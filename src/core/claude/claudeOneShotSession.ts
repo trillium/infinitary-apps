@@ -16,6 +16,7 @@ import {
   configDirFor,
   MessageQueue,
   userMessage,
+  withTurnFacts,
 } from "./claudeQueryCore";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 
@@ -42,6 +43,9 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
   /** A result arrived: the client exits on its own once its input ends. */
   private answered = false;
   private readonly request: RequestReading = {};
+  /** When the question went to the client (epoch ms), and the version the client named. */
+  private startedAt: number | undefined;
+  private clientVersion: string | undefined;
   private markClosed!: () => void;
   private readonly closedPromise = new Promise<void>((resolve) => {
     this.markClosed = resolve;
@@ -120,6 +124,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
     }
     this.query = query;
     this.input = input;
+    this.startedAt = (this.deps.clock ?? Date).now();
     input.push(userMessage(text));
     void this.pumpQuery(query, exit);
   }
@@ -194,6 +199,13 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
 
   protected observe(message: unknown, result: ClaudeNormalizeResult): void {
     if (result.rateLimit) this.deps.onRateLimit?.(this.accountId, result.rateLimit);
+    const init = message as { type?: unknown; subtype?: unknown; claude_code_version?: unknown };
+    if (
+      init.type === "system" &&
+      init.subtype === "init" &&
+      typeof init.claude_code_version === "string"
+    )
+      this.clientVersion = init.claude_code_version;
     readRequest(message, this.request);
     const cut = this.request.cutShort;
     if (!cut || this.answered) return;
@@ -228,7 +240,17 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
       type: "turn_failed",
       taskId: this.taskId,
       error: failure.error,
-      ...(failure.cutOff ? { cutOff: failure.cutOff } : {}),
+      ...(failure.cutOff
+        ? {
+            cutOff:
+              withTurnFacts(failure.cutOff, {
+                sessionId: this.sessionId,
+                resumed: false,
+                ...(this.startedAt !== undefined ? { turnStartedAt: this.startedAt } : {}),
+                ...(this.clientVersion ? { clientVersion: this.clientVersion } : {}),
+              }) ?? failure.cutOff,
+          }
+        : {}),
       ...(failure.contextOverflow ? { contextOverflow: true } : {}),
       ...(failure.refused ? { refused: failure.refused } : {}),
     });
@@ -240,7 +262,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
   }
 
   protected resultClean(result: ClaudeNormalizeResult): void {
-    this.deps.onServed?.(this.accountId);
+    this.deps.onServed?.(this.accountId, this.startedAt);
     this.answer(result, result.finalText?.trim() || undefined);
   }
 

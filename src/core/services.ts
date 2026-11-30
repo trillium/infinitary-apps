@@ -636,7 +636,7 @@ export async function createServices(
         loginFolders: claudeLoginFolders,
         clock: ticker,
         onRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
-        onServed: (accountId) => vault.noteAccepted(accountId),
+        onServed: (accountId, startedAt) => vault.noteServed(accountId, startedAt),
         // Once a run: every Claude session meets the same policy, and the
         // captain who put the notice away has read it.
         onBypassWithheld: () => {

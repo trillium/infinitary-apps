@@ -1784,4 +1784,96 @@ describe("ClaudeAuthBackend on access set up for Claude Code", () => {
     expect(health.authType).toBe("oauth");
     expect(health.access).toBeUndefined();
   });
+
+  const SETUP_TOKEN = "sk-ant-oat01-setup-token-not-a-real-token-0123456789";
+
+  function backendWithToken(
+    store: string,
+    client: FakeClient,
+    token: () => Promise<string | undefined>,
+    organization?: Record<string, unknown>,
+  ) {
+    return new ClaudeAuthBackend({
+      run: client.run,
+      available: () => true,
+      readStore: fakeStore,
+      configDir: () => store,
+      access: () =>
+        readClaudeAccess(
+          organization
+            ? (options) => resolveSettings({ ...options, serverManagedSettings: organization })
+            : undefined,
+        ),
+      setupToken: token,
+    });
+  }
+
+  it("connects on a setup token with no browser, and says so without ever holding its value", async () => {
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-none-"));
+    const client = fakeClient();
+    const store = accountDir("access-setup-token");
+    const backend = backendWithToken(store, client, async () => SETUP_TOKEN);
+    const relay = bridge();
+
+    await backend.login({
+      ...accountRef(accountDir("access-setup-token-vault")),
+      type: "oauth",
+      bridge: relay,
+    });
+
+    expect(client.calls, "the client was not asked to sign in").toEqual([]);
+    expect(relay.notices.map((notice) => notice.message)).toEqual([
+      CLAUDE_ACCESS_IN_USE_TEXT["setup-token"],
+    ]);
+    const health = await backend.health(accountRef(store));
+    expect(health).toMatchObject({ state: "healthy", authType: "api_key", access: "setup-token" });
+    expect(health.stamp?.login).toMatch(/^access:[0-9a-f]{16}$/);
+    expect(JSON.stringify(health), "nothing of the token is in what health says").not.toContain(
+      SETUP_TOKEN.slice(12, 30),
+    );
+    expect((await backend.status(accountRef(store))).connected).toBe(true);
+  });
+
+  it("reads a replaced setup token as another login, so a refusal of the old one ends", async () => {
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-none-"));
+    const store = accountDir("access-setup-token-swap");
+    let token = SETUP_TOKEN;
+    const backend = backendWithToken(store, fakeClient(), async () => token);
+
+    const before = (await backend.health(accountRef(store))).stamp?.login;
+    token = "sk-ant-oat01-a-replacement-token-not-real-9876543210";
+    const after = (await backend.health(accountRef(store))).stamp?.login;
+
+    expect(before).toMatch(/^access:/);
+    expect(after).toMatch(/^access:/);
+    expect(after).not.toBe(before);
+  });
+
+  it("keeps the organization's access, and the person's own token command, ahead of a setup token", async () => {
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-none-"));
+    const store = accountDir("access-setup-token-org");
+    const organization = backendWithToken(store, fakeClient(), async () => SETUP_TOKEN, {
+      apiKeyHelper: "/opt/corp/bin/claude-token",
+    });
+    expect(await organization.health(accountRef(store))).toMatchObject({
+      access: "organization",
+    });
+
+    ownSettings(OWN);
+    const own = backendWithToken(store, fakeClient(), async () => SETUP_TOKEN);
+    expect(await own.health(accountRef(store))).toMatchObject({ access: "claude-settings" });
+  });
+
+  it("reads the subscription as before when the program gives no token", async () => {
+    vi.stubEnv("CLAUDE_CONFIG_DIR", scratchDir("infinitary-claude-access-none-"));
+    const client = fakeClient({ identity: { email: "kun@example.com", plan: "max" } });
+    const store = accountDir("access-setup-token-none");
+    writeFileSync(join(store, "credential"), "a-subscription-login");
+
+    for (const token of [async () => undefined, async () => Promise.reject(new Error("gone"))]) {
+      const health = await backendWithToken(store, client, token).health(accountRef(store));
+      expect(health).toMatchObject({ state: "healthy", authType: "oauth" });
+      expect(health.access).toBeUndefined();
+    }
+  });
 });

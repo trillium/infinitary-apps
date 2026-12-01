@@ -165,7 +165,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       tokens: saved.tokens.map((token) =>
         "file" in token
           ? { account: token.account, file: token.file, paused: token.paused === true }
-          : { account: token.account, paused: token.paused === true },
+          : { account: token.account, ref: token.ref, paused: token.paused === true },
       ),
       rule: saved.rule,
       reservePercent: saved.reservePercent,

@@ -754,6 +754,20 @@ describe("trusted Secrets settings", () => {
     expect((await f.settings.view()).entries).toEqual(recreated.entries);
   });
 
+  it("marks a kept Claude token with the optional claudeToken field and no consumer, so an older view still reads the row", async () => {
+    const f = fixture();
+    const kept = await f.settings.keepHidden({
+      label: "Claude token mel@example.com",
+      value: Buffer.from("sk-ant-oat01-invented-token-not-real"),
+      consumer: "claude-token-pool",
+    });
+    if (!kept) throw new Error("No kept token.");
+    const row = (await f.settings.view()).entries.find((entry) => entry.ref === kept);
+    expect(row?.kept).toBe(true);
+    expect(row?.claudeToken).toBe(true);
+    expect(row?.consumer).toBeUndefined();
+  });
+
   // INF-4096's accepted plan: an app sign-in stays listed, kept for its service, with no
   // Replace, Forget or saved decision; a decision naming it stops applying and showing,
   // and the next decision the captain confirms leaves it out of the record.

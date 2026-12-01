@@ -410,11 +410,11 @@ describe("the pool's own order, with a reserve", () => {
     expect((await pickPoolToken())?.account).toBe("mel@example.com");
   });
 
-  it("moves past a token with nothing left, and falls back to the most left only when every one is spent", async () => {
+  it("moves past a token with nothing left to the next in order, though a later one has more", async () => {
     ordered({
       "mel@example.com": left(0),
-      "shared@example.com": left(6),
-      "third@example.com": left(3),
+      "shared@example.com": left(3),
+      "third@example.com": left(6),
     });
     expect((await pickPoolToken())?.account).toBe("shared@example.com");
   });

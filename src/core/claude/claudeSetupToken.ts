@@ -85,6 +85,8 @@ export type SetupTokenPool = {
   read(): Promise<string | undefined>;
   /** A turn on this token was refused as spent; true when another token can take the next turn. */
   refuse(token: string, cutOff: CutOff): boolean;
+  /** Names the tokens the pool holds, not the one a turn runs on: an edit changes it, a rotation does not. */
+  login: string;
 };
 
 /**
@@ -125,10 +127,11 @@ export async function readSetupTokenFrom(
  * The login a token signs the account in as, for the stamp a refusal is
  * recorded under. A pool is one login however its turns rotate between
  * tokens: a stamp that followed the token would read each step as a new
- * sign-in, which ends the account's cut-off and model holds.
+ * sign-in, which ends the account's cut-off and model holds. Adding, removing
+ * or replacing a token changes the stamp, so a held account gets its turn again.
  */
 export function setupTokenLogin(token: string): string {
-  return pool ? setupTokenDigest("pool") : setupTokenDigest(token);
+  return setupTokenDigest(pool ? `\0${pool.login}` : token);
 }
 
 export function registerSetupTokenPool(next: SetupTokenPool | undefined): void {

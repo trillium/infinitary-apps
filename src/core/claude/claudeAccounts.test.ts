@@ -360,6 +360,21 @@ describe("claude accounts: a refusal ends with the token", () => {
     expect(again.tested).toEqual({ ok: true });
     expect(again.view.rows[0]?.refused).toBeUndefined();
   });
+
+  it("keeps a refusal the person's test finds on the account in use", async () => {
+    const { accounts, probe } = build();
+    const saved = await accounts.save(paste("Work", TOKEN_A));
+    if (!saved.ok) throw new Error("save failed");
+    await accounts.read();
+    probe.mockResolvedValueOnce({
+      ok: false,
+      kind: "refused",
+      said: "billing_error, HTTP 402",
+    });
+    const tested = await accounts.change({ kind: "test", id: saved.id });
+    expect(tested.view.rows[0]?.refused?.code).toBe("billing_error, HTTP 402");
+    expect((await accounts.view()).rows[0]?.refused?.code).toBe("billing_error, HTTP 402");
+  });
 });
 
 describe("claude accounts: the app window reads the token with no run settings file", () => {

@@ -204,6 +204,7 @@ export function claudeAccounts(deps: ClaudeAccountsDeps): ClaudeAccounts {
   };
 
   /** Claude's record of a refusal belongs to the token the last launch used. */
+  const markedByStanding = new Set<string>();
   const noteStanding = (): void => {
     const standing = deps.standing();
     const used = lastUsed && accountById(lastUsed.id);
@@ -216,8 +217,13 @@ export function claudeAccounts(deps: ClaudeAccountsDeps): ClaudeAccounts {
         ...(standing.said ? { code: standing.said } : {}),
         at: standing.since ?? now(),
       };
+      markedByStanding.add(used.id);
       persist();
-    } else if (used.refused && used.refused.digest === lastUsed.digest) {
+    } else if (
+      used.refused &&
+      used.refused.digest === lastUsed.digest &&
+      markedByStanding.delete(used.id)
+    ) {
       delete used.refused;
       persist();
     }
@@ -477,6 +483,7 @@ export function claudeAccounts(deps: ClaudeAccountsDeps): ClaudeAccounts {
         return { view: await view(), tested: { ok: false, problem: "token" } };
       }
       if (answer.kind === "refused") {
+        markedByStanding.delete(account.id);
         account.refused = {
           digest: setupTokenDigest(token),
           ...(answer.said ? { code: answer.said } : {}),

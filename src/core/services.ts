@@ -45,6 +45,7 @@ import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
+import { shownMachineName } from "./devices/machineNames";
 import { saveThereFor } from "./devices/saveThere";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
@@ -763,6 +764,8 @@ export async function createServices(
     board: () => taskProtocol.board(),
   });
   const sourceComputer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
+  // What this computer is called where it is shown: the name a person set for it, else its own.
+  const homeShownName = shownMachineName(sourceComputer);
   const sourceLocation = {
     isPackaged: host.app.packaged,
     resourcesPath: host.app.resourcesDir,
@@ -936,7 +939,7 @@ export async function createServices(
   // Files on the captain's other computers, for every crewmate (docs/files.md).
   const files = startHomeFiles({
     paths,
-    homeName: sourceComputer,
+    homeName: homeShownName,
     machines: placed,
     onThisMac: (deviceId) => devices.onThisMac(deviceId),
     work: workDevices,
@@ -964,7 +967,7 @@ export async function createServices(
     eligible: (record): boolean => supervisor.placement.automaticFor(record),
     forgeSignIns: () => forgeSignIns.view().signIns,
     knownForgeHosts: () => forgeSignIns.knownHosts(),
-    homeName: () => sourceComputer,
+    homeName: () => homeShownName,
     chooser: computerChooser(decisions, knowledge.directions),
   });
   // What a closed task left running on this Mac stops at its close, before
@@ -975,7 +978,7 @@ export async function createServices(
   // them at a named computer (docs/devices.md, "Where the captain is").
   const captainPlaces = new CaptainPlaces({
     devices: () => devices.list(),
-    homeName: sourceComputer,
+    homeName: homeShownName,
     now: ticker.now,
     onPhone: () => emit("inf:window:captain-on-phone", {}),
   });
@@ -1265,7 +1268,7 @@ export async function createServices(
     integrationInbox,
     runbooks,
   });
-  const homeComputerName = await ownComputerName({ packaged: host.app.packaged, env: process.env });
+  const homeComputerName = homeShownName;
   const decisionUses = { db, tasks, models: decisions, settings, ticker };
   const corrections = startCorrections({
     ...decisionUses,
@@ -1765,7 +1768,7 @@ export async function createServices(
     computerLoads,
     automaticPlacement,
     placed,
-    keptRunning: keptRunningAt(placed.keptJobs, workDevices, devices, () => sourceComputer),
+    keptRunning: keptRunningAt(placed.keptJobs, workDevices, devices, () => homeShownName),
     leftovers: leftoverPrograms,
     deviceSignIns,
     forgeChanges: forges.changes,

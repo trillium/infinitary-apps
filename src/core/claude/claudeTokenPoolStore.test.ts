@@ -1,0 +1,157 @@
+import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { integrationKeys } from "../../../tests/helpers/integrationKeys";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { configureClaudeSetupToken, settleSetupTokenCutOff } from "./claudeSetupToken";
+import { configureClaudeTokenPool, pickPoolToken } from "./claudeTokenPool";
+import { CLAUDE_TOKEN_POOL_FILE, claudeTokenPoolStore } from "./claudeTokenPoolStore";
+
+/**
+ * SCR-120's approved plan, part pool-engine: the pool of Claude setup tokens
+ * a person adds in Settings, kept in protected storage or in their own file,
+ * and applied to the launch. Secrets is the real controller over disposable
+ * custody; every token is a made-up string.
+ */
+
+const MEL = "sk-ant-oat01-store-mel-not-a-real-token-1111111111";
+const SHARED = "sk-ant-oat01-store-shared-not-a-real-token-2222222222";
+
+afterEach(() => {
+  configureClaudeTokenPool(undefined);
+  configureClaudeSetupToken(undefined);
+});
+
+function setup() {
+  const secrets = integrationKeys();
+  const dir = scratchDir("claude-token-pool-store-");
+  const file = join(dir, CLAUDE_TOKEN_POOL_FILE);
+  const open = () => claudeTokenPoolStore({ file, keys: secrets.keys });
+  return { secrets, dir, file, open, store: open() };
+}
+
+describe("the Claude token pool a person keeps in Settings", () => {
+  it("keeps a pasted token in protected storage and writes none of its text to the saved file", async () => {
+    const { store, file, secrets } = setup();
+    await expect(store.add({ account: "mel@example.com", value: `${MEL}\n` })).resolves.toEqual({
+      saved: true,
+    });
+    const text = readFileSync(file, "utf8");
+    expect(text).not.toContain("oat01");
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expect(store.view().tokens).toEqual([{ account: "mel@example.com", kept: "protected" }]);
+    expect(await secrets.entries()).toHaveLength(1);
+  });
+
+  it("runs a turn on the kept token once applied, read back through Secrets", async () => {
+    const { store } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    expect((await pickPoolToken())?.token).toBe(MEL);
+    expect((await pickPoolToken())?.account).toBe("mel@example.com");
+  });
+
+  it("names a token file of the person's own by its path and reads it from there", async () => {
+    const { store, dir, file } = setup();
+    const own = join(dir, "own.token");
+    writeFileSync(own, `${SHARED}\n`, { mode: 0o600 });
+    await expect(store.add({ account: "shared@example.com", file: own })).resolves.toEqual({
+      saved: true,
+    });
+    expect(JSON.parse(readFileSync(file, "utf8")).tokens).toEqual([
+      { account: "shared@example.com", file: own },
+    ]);
+    expect((await pickPoolToken())?.token).toBe(SHARED);
+  });
+
+  it("refuses text that is not a setup token, a repeated account and a relative path", async () => {
+    const { store } = setup();
+    await expect(store.add({ account: "a", value: "hello" })).resolves.toEqual({
+      saved: false,
+      problem: "token",
+    });
+    await store.add({ account: "mel@example.com", value: MEL });
+    await expect(store.add({ account: "mel@example.com", value: SHARED })).resolves.toEqual({
+      saved: false,
+      problem: "twice",
+    });
+    await expect(store.add({ account: "b", file: "own.token" })).resolves.toEqual({
+      saved: false,
+      problem: "file",
+    });
+    await expect(store.add({ account: " ", value: MEL })).resolves.toEqual({
+      saved: false,
+      problem: "account",
+    });
+  });
+
+  it("forgets the kept token when its account is removed", async () => {
+    const { store, secrets } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.remove("mel@example.com");
+    expect(store.view().tokens).toEqual([]);
+    expect(await secrets.entries()).toEqual([]);
+    expect(await pickPoolToken()).toBeUndefined();
+  });
+
+  it("saves the rule and reserve, defaulting to most left with 10 percent, and refuses a reserve outside 0 to 50", () => {
+    const { store } = setup();
+    expect(store.view()).toMatchObject({ rule: "most-left", reservePercent: 10, source: "none" });
+    const base = { source: "none", allowPlainHttp: false } as const;
+    expect(store.save({ ...base, rule: "order", reservePercent: 15 })).toEqual({ saved: true });
+    expect(store.view()).toMatchObject({ rule: "order", reservePercent: 15 });
+    expect(store.save({ ...base, rule: "order", reservePercent: 51 })).toEqual({
+      saved: false,
+      problem: "reserve",
+    });
+    expect(store.save({ ...base, rule: "order", reservePercent: -5 })).toMatchObject({
+      saved: false,
+    });
+    expect(store.view().reservePercent).toBe(15);
+  });
+
+  it("refuses an allowance source it cannot use, keeping the saved one", () => {
+    const { store } = setup();
+    expect(
+      store.save({
+        rule: "most-left",
+        reservePercent: 10,
+        source: "url",
+        allowance: "http://example.com/quota.json",
+        allowPlainHttp: false,
+      }),
+    ).toEqual({ saved: false, problem: "allowance" });
+    expect(store.view().source).toBe("none");
+  });
+
+  it("keeps a token held until its reset in the saved file, and holds it again after a restart", async () => {
+    const { store, dir, file } = setup();
+    const own = { mel: join(dir, "mel.token"), shared: join(dir, "shared.token") };
+    writeFileSync(own.mel, MEL, { mode: 0o600 });
+    writeFileSync(own.shared, SHARED, { mode: 0o600 });
+    await store.add({ account: "mel@example.com", file: own.mel });
+    await store.add({ account: "shared@example.com", file: own.shared });
+    const resetsAt = Date.now() + 3_600_000;
+    await pickPoolToken();
+    expect(settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt })).toBe(true);
+    expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({ "mel@example.com": resetsAt });
+    expect(store.view().tokens[0]).toMatchObject({
+      account: "mel@example.com",
+      heldUntil: resetsAt,
+    });
+    configureClaudeTokenPool(undefined);
+    claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
+    expect((await pickPoolToken())?.token).toBe(SHARED);
+  });
+
+  it("yields to a run's settings file that already named where tokens come from", async () => {
+    const { store, dir, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    configureClaudeTokenPool(undefined);
+    const runFile = join(dir, "run.token");
+    writeFileSync(runFile, SHARED, { mode: 0o600 });
+    configureClaudeTokenPool({ tokens: [{ account: "run@example.com", file: runFile }] });
+    claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
+    expect((await pickPoolToken())?.account).toBe("run@example.com");
+  });
+});

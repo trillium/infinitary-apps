@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { CutOff } from "@shared/authFailure";
 import { type HostProgram, runHostProgram } from "../hostProgram";
 
 /**
@@ -80,7 +81,21 @@ export function configureClaudeSetupToken(command: SetupTokenCommand | undefined
  * itself here, so this module never imports it): the pool answers which token
  * a launch uses, and a run names the program or the pool, never both.
  */
-export type SetupTokenPool = { read(): Promise<string | undefined> };
+export type SetupTokenPool = {
+  read(): Promise<string | undefined>;
+  /** A turn on this token was refused as spent; true when another token can take the next turn. */
+  refuse(token: string, cutOff: CutOff): boolean;
+};
+
+/**
+ * A turn that ran on `token` was refused as spent until a reset. True when the
+ * pool holds that token alone and has another to run on, so the caller records
+ * no cut-off against the whole account; false when there is no pool, the token
+ * is not one of its own, or nothing else is left.
+ */
+export function settleSetupTokenCutOff(token: string, cutOff: CutOff): boolean {
+  return pool?.refuse(token, cutOff) ?? false;
+}
 
 let pool: SetupTokenPool | undefined;
 /**

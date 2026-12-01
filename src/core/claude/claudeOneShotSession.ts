@@ -104,6 +104,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
       if (!this.turn) return;
       const setupToken = await this.deps.setupToken?.().catch(() => undefined);
       if (!this.turn) return;
+      this.clientToken = setupToken;
       const options = claudeSessionOptions({
         spec: this.spec,
         env: this.env,

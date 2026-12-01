@@ -540,7 +540,24 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
 - **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
 
-`src/core/claude/claudeTokenPool.test.ts` holds the pick, the passed-over files, the hand-off to the client and the row.
+`src/core/claude/claudeTokenPool.test.ts` holds the pick, the order rule, the holds, the passed-over files, the hand-off to the client and the row.
+
+### The pool as a setting
+
+The pool is also an app setting, kept in `userData/claude-token-pool.json` (0600) by `claudeTokenPoolStore`, the file's one writer (`src/core/claude/claudeTokenPoolStore.ts`).
+It holds the tokens in the order the person gave them, the rule, the reserve, where the allowance is read from and the holds below, and no token's value.
+A token pasted in is a hidden Secrets entry the file names by reference, tagged with the `claude-token-pool` consumer and read only through the `claude-setup-token` broker, a sign-in broker ("App sign-ins", `docs/secrets.md`); a token the person keeps in a file of their own is named by its full path, as in a run's pool.
+`services.ts` applies the saved pool at launch, and a run's settings file that already named a program or a pool wins for its run: `apply` leaves it alone.
+
+- **Two rules.**
+  `most-left` is the pick above.
+  `order` keeps to the first token while its tightest window has more than the reserve left, then moves to the next such token; a token whose allowance cannot be read keeps its place, and when every token is at its reserve the pick is the most-left one.
+  The reserve is a whole percent from 0 to 50, 10 unless named.
+- **A token refused as spent is held on its own.**
+  When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account; the rolling session starts its next client on the pool's next pick.
+  The pool answers from the tokens its last pick read, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
+  When every token is held, the cut-off stands and the account is held as before, and a pick then runs on the token that resets first.
+  Holds are written to the saved file, so a restart keeps them.
 
 ## A folder of setup tokens
 

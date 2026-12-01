@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-token-pool-engine",
+      "reason": "The pool's saved setting, its order rule with a reserve and its per-token holds are engine work with no control yet; the Settings controls arrive in a later part, which carries the note."
+    }
+  ]
+}

@@ -11,6 +11,8 @@ import {
 import { seatSpec } from "../../../tests/helpers/seatSession";
 import type { SessionEvent } from "../session/session";
 import type { ClaudeCallCost } from "./claudeCallUsage";
+import { configureClaudeSetupToken, readSetupToken } from "./claudeSetupToken";
+import { configureClaudeTokenPool } from "./claudeTokenPool";
 import { encodeClaudeProjectDir } from "./claudeTranscript";
 
 afterEach(scriptedRecordsFlushed);
@@ -480,4 +482,109 @@ it("announces a failed first-mate result before its queued usage boundary", asyn
     session.dispose();
     await session.closed();
   }
+});
+
+
+/**
+ * SCR-120's approved plan, part pool-engine: a token the vendor refused as
+ * spent is held on its own, so the turn's failure carries no account-wide
+ * cut-off while another token can run, and the next turn runs on that token.
+ */
+describe("a pooled token refused as spent", () => {
+  const MEL = "sk-ant-oat01-session-mel-not-a-real-token-1111111111";
+  const SHARED = "sk-ant-oat01-session-shared-not-a-real-token-2222222222";
+  const state = (state: string) => ({ type: "system", subtype: "session_state_changed", state });
+
+  afterEach(() => {
+    configureClaudeTokenPool(undefined);
+    configureClaudeSetupToken(undefined);
+  });
+
+  function poolOf(names: Array<[string, string]>) {
+    const dir = scratchDir("infinitary-session-pool-");
+    configureClaudeTokenPool({
+      tokens: names.map(([account, value]) => {
+        const file = join(dir, `${account}.token`);
+        writeFileSync(file, value, { mode: 0o600 });
+        return { account, file };
+      }),
+      rule: "order",
+    });
+  }
+
+  async function runTwoTurns() {
+    let turns = 0;
+    const resetsAt = Math.floor(Date.now() / 1000) + 3600;
+    const { factory, attachments } = scriptedClaudeQuery({
+      onInput: (message, emit) => {
+        turns += 1;
+        emit(state("running"));
+        emit({ type: "user", isReplay: true, uuid: message.uuid, message: message.message });
+        if (turns === 1) {
+          emit({
+            type: "rate_limit_event",
+            rate_limit_info: { status: "rejected", resetsAt, rateLimitType: "five_hour" },
+          });
+          emit({ type: "assistant", message: { content: [] }, error: "rate_limit" });
+          emit({
+            type: "result",
+            subtype: "success",
+            is_error: true,
+            api_error_status: 429,
+            result: "You've hit your limit.",
+            total_cost_usd: 0,
+            modelUsage: {},
+          });
+        } else {
+          emit({
+            type: "result",
+            subtype: "success",
+            is_error: false,
+            result: "Aye.",
+            total_cost_usd: 0,
+            modelUsage: {},
+          });
+        }
+        emit(state("idle"));
+      },
+    });
+    const session = await scriptedClaudeFactory({
+      configDir: scratchDir("infinitary-session-pool-config-"),
+      query: factory,
+      setupToken: () => readSetupToken(),
+    }).open(codingSpec({ binding: { backend: "claude", accountId: "claude" }, cwd: "/worktree" }));
+    const events: SessionEvent[] = [];
+    session.subscribe((event) => events.push(event));
+    try {
+      await session.prompt("Start the work.");
+      await session.prompt("Carry on.");
+    } finally {
+      session.dispose();
+      await session.closed();
+    }
+    return {
+      events,
+      tokens: attachments.map((attachment) => attachment.options.env?.CLAUDE_CODE_OAUTH_TOKEN),
+    };
+  }
+
+  it("fails the turn with no cut-off and runs the next turn on the next token", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { events, tokens } = await runTwoTurns();
+    const failed = events.find((event) => event.type === "turn_failed");
+    expect(failed).toMatchObject({ error: "You've hit your limit." });
+    expect(failed).not.toHaveProperty("cutOff");
+    expect(tokens).toEqual([MEL, SHARED]);
+  });
+
+  it("keeps the account-wide cut-off when the pool has no other token to run on", async () => {
+    poolOf([["mel@example.com", MEL]]);
+    const { events } = await runTwoTurns();
+    expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
+      cutOff: { class: "no_headroom" },
+    });
+  });
 });

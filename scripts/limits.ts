@@ -209,6 +209,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     RENEWAL_LINES_MAX: physical(
       "a renewal keeps the client's newest refresh lines; the earlier ones of that run drop",
     ),
+  "src/core/claude/claudeTokenPoolStore.ts": {
+    // The captain chose 0 to 50 (SCR-120): past half, the first token would never be used.
+    MAX_RESERVE_PERCENT: {
+      rests: "consent",
+      way: "Settings refuses a larger reserve with its reason; the person names a smaller one",
+    },
   },
   "src/core/claude/claudeSessionOptions.ts": {
     CLAUDE_THINKING_FLOOR_TOKENS: outside("thinking turns off when the output cap is at or under it"),

@@ -15,6 +15,10 @@ import { openTaskChannel, startTaskBrowsers } from "./browser/homeTaskBrowsers";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
+import { readSetupToken } from "./claude/claudeSetupToken";
+import { adoptDefaultTokenFolder } from "./claude/claudeTokenFolder";
+import { keepClaudeTokenPool } from "./claude/claudeTokenPoolStore";
+import { createClaudeSessionFactory } from "./claude/session";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import type { CoreServices } from "./coreServices";
@@ -699,6 +703,8 @@ export async function createServices(
     use: async (input) =>
       (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
   });
+  // The Claude token pool the person keeps as a setting; a run's settings file, applied earlier, wins.
+  keepClaudeTokenPool(paths.userData, integrationKeys);
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
   const {
     integrations,

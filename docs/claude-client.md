@@ -495,7 +495,7 @@ Claude Code's own precedence applies in the client: a token command (`apiKeyHelp
 The account's access is then `setup-token` when no organization's or the person's own token command is set (`ClaudeAuthBackend`, `src/core/claude/claudeAuth.ts`), the same shape as "Access a company set up":
 
 - Connect, and the row's Try again, check the access and open no browser.
-- Health is healthy with the source `setup-token` and a stamp naming a digest of the token (`setupTokenDigest`, never the value), so a replaced token is a new sign-in that ends a refusal recorded under the old one; a pool's stamp is one digest for the whole pool (`setupTokenLogin`), so a step from one pooled token to another is no new sign-in.
+- Health is healthy with the source `setup-token` and a stamp naming a digest of the token (`setupTokenDigest`, never the value), so a replaced token is a new sign-in that ends a refusal recorded under the old one; a pool's stamp is one digest of the tokens it holds (`setupTokenLogin`: each account with its file or protected-storage reference), so a step from one pooled token to another is no new sign-in, while adding, removing or replacing a token is one and ends a refusal held under the old pool.
 - The allowance is `not_measured`: the token's plan is not read, and the row says so.
 - A refusal says to replace the token where the program reads it, then press Try again (`CLAUDE_ACCESS_REFUSED_TEXT`, `claudeAccessRefusedText`).
 

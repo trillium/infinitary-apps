@@ -33,6 +33,8 @@ import {
 export type PoolToken = {
   account: string;
   file?: string;
+  /** The protected-storage reference of a kept token: replacing a token under the same account changes it, which a login stamp reads as an edit. */
+  ref?: string;
   /** A paused token is never picked, and does not count as another to step to. */
   paused?: boolean;
 };
@@ -98,7 +100,11 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   readable = [];
   registerSetupTokenPool(
     configured
-      ? { read: async () => (await pooledPick())?.token, refuse: refusePoolToken }
+      ? {
+          read: async () => (await pooledPick())?.token,
+          refuse: refusePoolToken,
+          login: configured.tokens.map((t) => `${t.account}\0${t.file ?? t.ref ?? ""}`).join("\n"),
+        }
       : undefined,
   );
 }

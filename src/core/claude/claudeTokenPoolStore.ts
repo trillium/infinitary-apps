@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { SecretConsumer } from "@shared/secrets";
@@ -38,8 +38,16 @@ const CONSUMER = "claude-token-pool" satisfies SecretConsumer;
 export const MAX_RESERVE_PERCENT = 50;
 
 const tokenSchema = z.union([
-  z.strictObject({ account: z.string().min(1), ref: z.string().min(1) }),
-  z.strictObject({ account: z.string().min(1), file: z.string().min(1) }),
+  z.strictObject({
+    account: z.string().min(1),
+    ref: z.string().min(1),
+    paused: z.boolean().optional(),
+  }),
+  z.strictObject({
+    account: z.string().min(1),
+    file: z.string().min(1),
+    paused: z.boolean().optional(),
+  }),
 ]);
 
 const savedSchema = z.strictObject({
@@ -56,7 +64,7 @@ type Saved = z.infer<typeof savedSchema>;
 
 const EMPTY: Saved = {
   v: 1,
-  rule: "most-left",
+  rule: "order",
   reservePercent: DEFAULT_RESERVE_PERCENT,
   source: "none",
   allowPlainHttp: false,
@@ -71,7 +79,13 @@ export type ClaudeTokenPoolView = {
   source: Saved["source"];
   allowance?: string;
   allowPlainHttp: boolean;
-  tokens: { account: string; kept: "protected" | "file"; file?: string; heldUntil?: number }[];
+  tokens: {
+    account: string;
+    kept: "protected" | "file";
+    file?: string;
+    paused: boolean;
+    heldUntil?: number;
+  }[];
 };
 
 export type ClaudeTokenPoolSettings = Pick<
@@ -101,6 +115,8 @@ export type ClaudeTokenPoolStore = {
     file?: string;
   }): Promise<{ saved: true } | { saved: false; problem: TokenPoolProblem }>;
   remove(account: string): Promise<void>;
+  /** A paused token stays in the pool and is never picked until it is resumed. */
+  pause(account: string, paused: boolean): void;
   /** Names the saved pool to the launch, unless a run's settings file already named where tokens come from. */
   apply(): void;
 };
@@ -147,7 +163,9 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
     const place = allowanceOf(saved);
     return {
       tokens: saved.tokens.map((token) =>
-        "file" in token ? { account: token.account, file: token.file } : { account: token.account },
+        "file" in token
+          ? { account: token.account, file: token.file, paused: token.paused === true }
+          : { account: token.account, paused: token.paused === true },
       ),
       rule: saved.rule,
       reservePercent: saved.reservePercent,
@@ -225,6 +243,18 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       apply();
       return { saved: true };
     },
+    pause(account, paused) {
+      if (!saved.tokens.some((token) => token.account === account)) return;
+      write({
+        ...saved,
+        tokens: saved.tokens.map((token) => {
+          if (token.account !== account) return token;
+          const { paused: _before, ...rest } = token;
+          return paused ? { ...rest, paused: true } : rest;
+        }),
+      });
+      apply();
+    },
     async remove(account) {
       const gone = saved.tokens.find((token) => token.account === account);
       if (!gone) return;
@@ -275,6 +305,7 @@ function viewOf(saved: Saved, now: number): ClaudeTokenPoolView {
         account: token.account,
         kept: "file" in token ? "file" : "protected",
         ...("file" in token ? { file: token.file } : {}),
+        paused: token.paused === true,
         ...(until !== undefined && until > now ? { heldUntil: until } : {}),
       };
     }),
@@ -300,11 +331,6 @@ function writeFile(file: string, value: Saved): void {
   const temporary = `${file}.${process.pid}.tmp`;
   writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 });
   renameSync(temporary, file);
-}
-
-/** Removes the saved pool and forgets every token it kept; for a person who resets everything. */
-export function clearTokenPoolFile(file: string): void {
-  rmSync(file, { force: true });
 }
 
 /**

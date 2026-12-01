@@ -310,7 +310,7 @@
   "settingsClaudeTokenSecretLabel": "Claude-Token: {account}",
   "settingsClaudeTokenUseOperation": "Einen Claude-Durchgang mit dem Token von {account} starten",
   "settingsClaudeTokenUseReason": "Infinitary startet einen Claude-Durchgang mit dem Token, den du für {account} aufbewahrt hast.",
-  "settingsClaudeTokenUseResult": "Der Token geht nur an den Claude-Client und sonst nirgends hin",
+  "settingsClaudeTokenUseResult": "Der Token geht an den Claude-Client, der den Zug ausführt",
   "settingsCommandStartAtLogin": "Deinen ersten Offizier und deine Crew starten, wenn du dich anmeldest.",
   "settingsCommandStop": "Stoppen",
   "settingsCommandStopConfirm": "Stoppen bestätigen",

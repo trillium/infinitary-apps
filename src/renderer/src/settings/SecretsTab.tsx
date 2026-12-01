@@ -736,12 +736,10 @@ function SecretRow({
         <div className="fm-secrets-key-body">
           {entry.kept && entry.unnamed ? (
             <LeftOver entry={entry} asking={asking} canWrite={canWrite} />
+          ) : entry.kept && entry.claudeToken ? (
+            <KeptForClaudeToken />
           ) : entry.kept && entry.consumer ? (
-            entry.consumer === "claude-token-pool" ? (
-              <KeptForClaudeToken />
-            ) : (
-              <KeptForConnection />
-            )
+            <KeptForConnection />
           ) : entry.kept ? (
             <Kept
               forProgram={entry.forProgram === true}

@@ -305,7 +305,7 @@
   "settingsClaudeTokenSecretLabel": "Claude 令牌：{account}",
   "settingsClaudeTokenUseOperation": "使用 {account} 的令牌启动 Claude 对话轮次",
   "settingsClaudeTokenUseReason": "Infinitary 使用你为 {account} 保存的令牌启动 Claude 对话轮次。",
-  "settingsClaudeTokenUseResult": "令牌只交给 Claude 客户端，不会去往别处",
+  "settingsClaudeTokenUseResult": "令牌会交给执行该回合的 Claude 客户端",
   "settingsCommandStartAtLogin": "登录时开始你的大副和船员们。",
   "settingsCommandStop": "停止",
   "settingsCommandStopConfirm": "确认停止",

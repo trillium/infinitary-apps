@@ -39,6 +39,13 @@ export const SECRET_STATE_WORDS: Record<z.infer<typeof secretStateSchema>, strin
 export const secretConsumerSchema = z.enum(["usage-report", "claude-token-pool"]);
 export type SecretConsumer = z.infer<typeof secretConsumerSchema>;
 
+/**
+ * The consumers a view names for a kept entry. It is the set views were built
+ * against: the Claude token pool is flagged apart (`claudeToken`), so that a
+ * view from before it read no member it cannot name.
+ */
+export const secretViewConsumerSchema = z.enum(["usage-report"]);
+
 export const secretMetadataSchema = z.strictObject({
   ref: secretRefSchema,
   label: z.string(),
@@ -70,9 +77,14 @@ export const secretMetadataSchema = z.strictObject({
    * With `kept`: the app service that keeps it, when not an Integrations
    * sign-in; the page names that service and where to change it.
    */
-  consumer: secretConsumerSchema.optional(),
+  consumer: secretViewConsumerSchema.optional(),
   /**
-   * With `consumer`: no saved setting of that service names it any more, so
+   * With `kept`: the Claude token pool keeps it (docs/claude-client.md, "The
+   * pool as a setting"): removing it is the pool's, never this page's.
+   */
+  claudeToken: z.literal(true).optional(),
+  /**
+   * With `consumer` or `claudeToken`: no saved setting of that service names it any more, so
    * the page offers Forget.
    */
   unnamed: z.literal(true).optional(),

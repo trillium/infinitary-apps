@@ -428,7 +428,11 @@ export class SecretsSettings {
             : {
                 kept: true as const,
                 ...(forProgram ? { forProgram: true as const } : {}),
-                ...(consumer ? { consumer } : {}),
+                ...(consumer === "claude-token-pool"
+                  ? { claudeToken: true as const }
+                  : consumer
+                    ? { consumer }
+                    : {}),
                 ...(consumer && this.appServices.namedFor(consumer)?.includes(ref) === false
                   ? { unnamed: true as const }
                   : {}),

@@ -921,3 +921,13 @@ Nothing is dropped on the join: a theme or style whose name is taken by differen
 A project's `repos.batch_json` now keeps a held batch's state in one `repairSet` object (`BatchRepairSet`, `docs/forge.md`, "A held batch"): `held`, `members`, `sentBack`, `fixes` (each with `taskId`, `boundCommit`, `base`, `approved`, `trial` and `refusal`), `awaits` and `passed`.
 Records saved by earlier builds with the scattered fields (`fixes`, `fixHeads`, `fixBases`, `held`, `open.awaits`, `open.trial`, `open.passed` and `line[].fix`) map into `repairSet` on read (`normalizeBatchRecord` in `src/shared/batches.ts`, called by `RepoRegistry` on read and write) and strip those legacy fields on the next save.
 An older build's schema strips `repairSet`, and this build no longer writes the legacy fields, so an older build that opens a held batch still reads its `hold` and `members` but drops its declared fixes, bound commits, verified bases, early run, awaited fix and declared pass on its next save; no database migration or format revision change is needed, so the format revision stays at 1.
+## The Claude token pool
+
+`userData/claude-token-pool.json` (0600) holds the app's saved Claude token pool: the tokens by account and a reference or a file path, whether each is paused, the rule, the reserve, where the allowance is read from and the holds (`docs/claude-client.md`, "The pool as a setting").
+It holds no token's value; a pasted token is a hidden Secrets entry with the `claude-token-pool` consumer, which the file names by reference.
+The file's schema is strict at `v: 1`, and a field a later build adds is a new version, so this build reads a file it cannot parse whole as no pool and forgets no token for seeming unnamed.
+A missing file is no pool, and a start with no saved pool runs as it did before.
+An older build ignores the file, so its turns run on the machine's own login.
+An older build skips a Secrets entry carrying the new consumer value and refuses a recovery archive holding one, because its archive schema is strict; the archive and its token stay as they are, and a build that knows the consumer restores them.
+A view from before reads the entry as a kept sign-in: the entry carries the optional `claudeToken` field, and the view's `consumer` set is unchanged.
+The format revision therefore stays at 1.

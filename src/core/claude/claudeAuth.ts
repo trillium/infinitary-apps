@@ -56,7 +56,7 @@ import {
   cleanRenewalText,
   refreshLineCollector,
 } from "./claudeRenewalRecord";
-import { setupTokenDigest } from "./claudeSetupToken";
+import { setupTokenLogin } from "./claudeSetupToken";
 import { runExclusiveStoreTask, tryExclusiveStoreTask } from "./claudeStoreLease";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
@@ -323,7 +323,7 @@ export class ClaudeAuthBackend implements AccountBackend {
           return token
             ? {
                 ...read,
-                access: { source: "setup-token" as const, digest: setupTokenDigest(token) },
+                access: { source: "setup-token" as const, digest: setupTokenLogin(token) },
               }
             : read;
         }

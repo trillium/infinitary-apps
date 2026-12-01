@@ -1,7 +1,6 @@
 import type { z } from "zod";
 import { appFollowReasonSchema } from "./appFollow";
 import { deliverableSchema, workKindSchema } from "./routingPolicy";
-import { secretConsumerSchema } from "./secrets";
 import { taskKindSchema } from "./tasks";
 import { usageReportingRefusalReasonSchema, usageWorkKindSchema } from "./usage";
 import { workSetupReasonSchema } from "./workSetup";
@@ -36,8 +35,6 @@ export const VIEW_OPEN_LISTS: ReadonlyArray<{
   { list: workSetupReasonSchema, unknown: "not-reached" },
   // Why an app cannot follow its home's version: one this view cannot name is its installation's.
   { list: appFollowReasonSchema, unknown: "installation" },
-  // What keeps a hidden entry: one this view cannot name leaves it as an entry kept for a sign-in.
-  { list: secretConsumerSchema, unknown: null },
 ];
 
 type Issue = {

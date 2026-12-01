@@ -3685,7 +3685,7 @@
 "settingsClaudeTokenSecretLabel" = "Jeton Claude : %1$@";
 "settingsClaudeTokenUseOperation" = "Démarrer un tour Claude avec le jeton de %1$@";
 "settingsClaudeTokenUseReason" = "Infinitary démarre un tour Claude avec le jeton que vous avez gardé pour %1$@.";
-"settingsClaudeTokenUseResult" = "Le jeton va au client Claude et nulle part ailleurs";
+"settingsClaudeTokenUseResult" = "Le jeton est remis au client Claude qui exécute le tour";
 "settingsCommandStartAtLogin" = "Démarrer votre second et l’équipage quand vous vous connectez.";
 "settingsCommandStop" = "Arrêter";
 "settingsCommandStopConfirm" = "Confirmer l’arrêt";

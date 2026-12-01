@@ -2908,7 +2908,7 @@
   {"said":{"m":"settingsClaudeTokenSecretLabel","a":{"account":"‹account›"}},"words":"Claude token: ‹account›"},
   {"said":{"m":"settingsClaudeTokenUseOperation","a":{"account":"‹account›"}},"words":"Start a Claude turn on the ‹account› token"},
   {"said":{"m":"settingsClaudeTokenUseReason","a":{"account":"‹account›"}},"words":"Infinitary starts a Claude turn on the token you kept for ‹account›."},
-  {"said":{"m":"settingsClaudeTokenUseResult"},"words":"The token goes to the Claude client and nowhere else"},
+  {"said":{"m":"settingsClaudeTokenUseResult"},"words":"The token goes to the Claude client that runs the turn"},
   {"said":{"m":"settingsCommandStartAtLogin"},"words":"Start your first mate and crew when you sign in."},
   {"said":{"m":"settingsCommandStop"},"words":"Stop"},
   {"said":{"m":"settingsCommandStopConfirm"},"words":"Confirm stop"},

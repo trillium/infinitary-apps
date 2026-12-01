@@ -495,20 +495,20 @@ Claude Code's own precedence applies in the client: a token command (`apiKeyHelp
 The account's access is then `setup-token` when no organization's or the person's own token command is set (`ClaudeAuthBackend`, `src/core/claude/claudeAuth.ts`), the same shape as "Access a company set up":
 
 - Connect, and the row's Try again, check the access and open no browser.
-- Health is healthy with the source `setup-token` and a stamp naming a digest of the token (`setupTokenDigest`, never the value), so a replaced token is a new sign-in that ends a refusal recorded under the old one.
+- Health is healthy with the source `setup-token` and a stamp naming a digest of the token (`setupTokenDigest`, never the value), so a replaced token is a new sign-in that ends a refusal recorded under the old one; a pool's stamp is one digest for the whole pool (`setupTokenLogin`), so a step from one pooled token to another is no new sign-in.
 - The allowance is `not_measured`: the token's plan is not read, and the row says so.
 - A refusal says to replace the token where the program reads it, then press Try again (`CLAUDE_ACCESS_REFUSED_TEXT`, `claudeAccessRefusedText`).
 
 Only a settings tier can name the address requests go to (`CLAUDE_GATEWAY_SOURCES`); a setup token never does.
 It serves the computer the run is on: a computer a task is placed on, and the app's window with no run settings file, read none.
-Entering a token in Settings, and keeping one in the app's own protected secrets, are not built; the program the run names is the only source (`docs/secrets.md`, the Claude row).
+A token the app keeps in its own protected secrets is read the same way ("The pool as a setting"); a Settings control that adds one is not built yet, and the program or pool a run names comes first (`docs/secrets.md`, the Claude row).
 
 `src/core/claude/claudeSetupToken.test.ts` holds the program's reading, the token reaching a rolling and a one-shot client and no other, and `claudeAuth.test.ts` the account's access, stamp and order against a company's token command.
 
 ## A pool of setup tokens
 
 A run can hold several setup tokens and run each turn on the one whose account has the most allowance left (`claudeTokenPool`, `docs/run.md`, "A settings file"; `src/core/claude/claudeTokenPool.ts`).
-Each token is a file the person keeps, named beside its account, and the settings file holds the file's path, never the token (an entry that holds one is refused without echoing it).
+Each token in a run's settings is a file the person keeps, named beside its account, and the settings file holds the file's path, never the token (an entry that holds one is refused without echoing it).
 A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read the way the program's token is: `readSetupToken` answers from it, so the access, the stamp and the one-way route into a client are the ones in "A Claude setup token".
 
 - **The pick.**
@@ -533,13 +533,16 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
 
 - **Two rules.**
   `most-left` is the pick above.
-  `order` keeps to the first token while its tightest window has more than the reserve left, then moves to the next such token; a token whose allowance cannot be read keeps its place, and when every token is at its reserve the pick is the most-left one.
+  `order` keeps to the first token while its tightest window has more than the reserve left, then moves to the next such token; a token whose allowance cannot be read keeps its place, and when every token is at or below its reserve the order runs on to empty: the first token with anything left is used, and only when every token is spent is the pick the most-left one.
+  A paused token stays in the file and is never picked, and it is not another token to step to when a turn is refused.
+  A saved pool's rule is `order` unless it says otherwise.
   The reserve is a whole percent from 0 to 50, 10 unless named.
 - **A token refused as spent is held on its own.**
   When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account; the rolling session starts its next client on the pool's next pick.
   The pool answers from the tokens its last pick read, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
   When every token is held, the cut-off stands and the account is held as before, and a pick then runs on the token that resets first.
-  Holds are written to the saved file, so a restart keeps them.
+  Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
+  The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.
 
 ## A folder of setup tokens
 

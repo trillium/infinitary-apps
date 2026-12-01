@@ -3685,7 +3685,7 @@
 "settingsClaudeTokenSecretLabel" = "Claude 權杖：%1$@";
 "settingsClaudeTokenUseOperation" = "使用 %1$@ 的權杖啟動 Claude 對話輪次";
 "settingsClaudeTokenUseReason" = "Infinitary 使用你為 %1$@ 保存的權杖啟動 Claude 對話輪次。";
-"settingsClaudeTokenUseResult" = "權杖只交給 Claude 用戶端，不會去往他處";
+"settingsClaudeTokenUseResult" = "權杖會交給執行該回合的 Claude 用戶端";
 "settingsCommandStartAtLogin" = "登入時開始你的大副和船員。";
 "settingsCommandStop" = "停止";
 "settingsCommandStopConfirm" = "確認停止";

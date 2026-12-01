@@ -3685,7 +3685,7 @@
 "settingsClaudeTokenSecretLabel" = "Token de Claude: %1$@";
 "settingsClaudeTokenUseOperation" = "Iniciar un turno de Claude con el token de %1$@";
 "settingsClaudeTokenUseReason" = "Infinitary inicia un turno de Claude con el token que guardaste para %1$@.";
-"settingsClaudeTokenUseResult" = "El token solo llega al cliente de Claude y a ningún otro sitio";
+"settingsClaudeTokenUseResult" = "El token se entrega al cliente de Claude que ejecuta el turno";
 "settingsCommandStartAtLogin" = "Iniciar tu primer oficial y tu tripulación cuando inicies sesión.";
 "settingsCommandStop" = "Detener";
 "settingsCommandStopConfirm" = "Confirmar detención";

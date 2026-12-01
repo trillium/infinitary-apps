@@ -85015,29 +85015,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokenUseResult() {
     switch (currentLanguage()) {
       case "ar":
-        return `يذهب الرمز إلى عميل Claude فقط ولا يذهب إلى أي مكان آخر`;
+        return `يُسلَّم الرمز إلى عميل Claude الذي يشغّل الدور`;
       case "de":
-        return `Der Token geht nur an den Claude-Client und sonst nirgends hin`;
+        return `Der Token geht an den Claude-Client, der den Zug ausführt`;
       case "es":
-        return `El token solo llega al cliente de Claude y a ningún otro sitio`;
+        return `El token se entrega al cliente de Claude que ejecuta el turno`;
       case "fr":
-        return `Le jeton va au client Claude et nulle part ailleurs`;
+        return `Le jeton est remis au client Claude qui exécute le tour`;
       case "ja":
-        return `トークンは Claude クライアントにのみ渡され、他には送られません`;
+        return `トークンは、そのターンを実行する Claude クライアントに渡されます`;
       case "ko":
-        return `토큰은 Claude 클라이언트에만 전달되며 다른 곳으로 가지 않습니다`;
+        return `토큰은 해당 턴을 실행하는 Claude 클라이언트에 전달됩니다`;
       case "pt-BR":
-        return `O token vai só para o cliente do Claude e para mais nenhum lugar`;
+        return `O token é entregue ao cliente do Claude que executa o turno`;
       case "zh-Hans":
-        return `令牌只交给 Claude 客户端，不会去往别处`;
+        return `令牌会交给执行该回合的 Claude 客户端`;
       case "zh-Hant":
-        return `權杖只交給 Claude 用戶端，不會去往他處`;
+        return `權杖會交給執行該回合的 Claude 用戶端`;
       case "en-XA":
-        return `[Ţĥé ţöķéñ ĝöéš ţö ţĥé Çļáûðé çļîéñţ áñð ñöŵĥéŕé éļšé ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ţöķéñ ĝöéš ţö ţĥé Çļáûðé çļîéñţ ţĥáţ ŕûñš ţĥé ţûŕñ ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The token goes to the Claude client and nowhere else‬`;
+        return `‮The token goes to the Claude client that runs the turn‬`;
     }
-    return `The token goes to the Claude client and nowhere else`;
+    return `The token goes to the Claude client that runs the turn`;
   }
   function settingsCommandStartAtLogin() {
     switch (currentLanguage()) {

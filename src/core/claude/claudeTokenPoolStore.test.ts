@@ -39,7 +39,9 @@ describe("the Claude token pool a person keeps in Settings", () => {
     const text = readFileSync(file, "utf8");
     expect(text).not.toContain("oat01");
     expect(statSync(file).mode & 0o777).toBe(0o600);
-    expect(store.view().tokens).toEqual([{ account: "mel@example.com", kept: "protected" }]);
+    expect(store.view().tokens).toEqual([
+      { account: "mel@example.com", kept: "protected", paused: false },
+    ]);
     expect(await secrets.entries()).toHaveLength(1);
   });
 
@@ -85,6 +87,19 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
+  it("keeps a paused token in the file, never picks it, and picks it again once resumed", async () => {
+    const { store, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    store.pause("mel@example.com", true);
+    expect(JSON.parse(readFileSync(file, "utf8")).tokens[0]).toMatchObject({ paused: true });
+    expect(store.view().tokens.map((token) => token.paused)).toEqual([true, false]);
+    expect((await pickPoolToken())?.token).toBe(SHARED);
+    store.pause("mel@example.com", false);
+    expect(JSON.parse(readFileSync(file, "utf8")).tokens[0]).not.toHaveProperty("paused");
+    expect((await pickPoolToken())?.token).toBe(MEL);
+  });
+
   it("forgets the kept token when its account is removed", async () => {
     const { store, secrets } = setup();
     await store.add({ account: "mel@example.com", value: MEL });
@@ -94,12 +109,12 @@ describe("the Claude token pool a person keeps in Settings", () => {
     expect(await pickPoolToken()).toBeUndefined();
   });
 
-  it("saves the rule and reserve, defaulting to most left with 10 percent, and refuses a reserve outside 0 to 50", () => {
+  it("saves the rule and reserve, defaulting to the order rule with 10 percent, and refuses a reserve outside 0 to 50", () => {
     const { store } = setup();
-    expect(store.view()).toMatchObject({ rule: "most-left", reservePercent: 10, source: "none" });
+    expect(store.view()).toMatchObject({ rule: "order", reservePercent: 10, source: "none" });
     const base = { source: "none", allowPlainHttp: false } as const;
-    expect(store.save({ ...base, rule: "order", reservePercent: 15 })).toEqual({ saved: true });
-    expect(store.view()).toMatchObject({ rule: "order", reservePercent: 15 });
+    expect(store.save({ ...base, rule: "most-left", reservePercent: 15 })).toEqual({ saved: true });
+    expect(store.view()).toMatchObject({ rule: "most-left", reservePercent: 15 });
     expect(store.save({ ...base, rule: "order", reservePercent: 51 })).toEqual({
       saved: false,
       problem: "reserve",

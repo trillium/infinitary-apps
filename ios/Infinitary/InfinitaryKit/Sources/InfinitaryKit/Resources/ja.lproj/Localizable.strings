@@ -3685,7 +3685,7 @@
 "settingsClaudeTokenSecretLabel" = "Claude トークン: %1$@";
 "settingsClaudeTokenUseOperation" = "%1$@ のトークンで Claude のターンを開始";
 "settingsClaudeTokenUseReason" = "Infinitary は %1$@ 用に保管されたトークンで Claude のターンを開始します。";
-"settingsClaudeTokenUseResult" = "トークンは Claude クライアントにのみ渡され、他には送られません";
+"settingsClaudeTokenUseResult" = "トークンは、そのターンを実行する Claude クライアントに渡されます";
 "settingsCommandStartAtLogin" = "サインインしたときに一等航海士と乗組員を開始します。";
 "settingsCommandStop" = "停止";
 "settingsCommandStopConfirm" = "停止を確定";

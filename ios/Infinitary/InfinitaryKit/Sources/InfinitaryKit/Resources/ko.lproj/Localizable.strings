@@ -3685,7 +3685,7 @@
 "settingsClaudeTokenSecretLabel" = "Claude 토큰: %1$@";
 "settingsClaudeTokenUseOperation" = "%1$@ 토큰으로 Claude 턴 시작";
 "settingsClaudeTokenUseReason" = "Infinitary가 %1$@용으로 보관한 토큰으로 Claude 턴을 시작합니다.";
-"settingsClaudeTokenUseResult" = "토큰은 Claude 클라이언트에만 전달되며 다른 곳으로 가지 않습니다";
+"settingsClaudeTokenUseResult" = "토큰은 해당 턴을 실행하는 Claude 클라이언트에 전달됩니다";
 "settingsCommandStartAtLogin" = "로그인할 때 일등항해사와 선원들을 시작해요.";
 "settingsCommandStop" = "중지";
 "settingsCommandStopConfirm" = "중지 확인";

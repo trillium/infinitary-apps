@@ -277,7 +277,7 @@
   "settingsClaudeTokenSecretLabel": "رمز Claude: {account}",
   "settingsClaudeTokenUseOperation": "بدء دورة Claude برمز {account}",
   "settingsClaudeTokenUseReason": "يبدأ Infinitary دورة Claude بالرمز الذي حفظته لـ {account}.",
-  "settingsClaudeTokenUseResult": "يذهب الرمز إلى عميل Claude فقط ولا يذهب إلى أي مكان آخر",
+  "settingsClaudeTokenUseResult": "يُسلَّم الرمز إلى عميل Claude الذي يشغّل الدور",
   "settingsCommandStartAtLogin": "ابدأ نائب القبطان والطاقم عند تسجيل الدخول.",
   "settingsCommandStop": "إيقاف",
   "settingsCommandStopConfirm": "تأكيد الإيقاف",

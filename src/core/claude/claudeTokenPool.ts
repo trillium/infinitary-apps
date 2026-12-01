@@ -13,8 +13,8 @@ import {
 /**
  * Several Claude setup tokens, one of which a turn runs on
  * (docs/claude-client.md, "A pool of setup tokens"). Each token is a file the
- * person keeps (`claude setup-token` made it) beside the account it belongs
- * to; which one a turn uses is the one with the most allowance left,
+ * person keeps (`claude setup-token` made it) or a value the app keeps in
+ * protected storage, beside the account it belongs to; which one a turn uses is the one with the most allowance left,
  * according to a quota source (`quotaSource.ts`), the snapshot one machine
  * keeps for all. With no source, or a source that is down, the tokens are
  * unmetered and the first readable one in the settings' order is used: a
@@ -30,7 +30,12 @@ import {
  * kept. A `file` is the person's own token file; with none, the value is in
  * protected storage and `TokenPool.secret` reads it.
  */
-export type PoolToken = { account: string; file?: string };
+export type PoolToken = {
+  account: string;
+  file?: string;
+  /** A paused token is never picked, and does not count as another to step to. */
+  paused?: boolean;
+};
 
 /** How a turn picks: the most allowance left, or the person's own order until a token is nearly spent. */
 export type PoolRule = "most-left" | "order";
@@ -81,9 +86,10 @@ let readable: { account: string; digest: string }[] = [];
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 
 /**
- * Names the pool every launch picks from, or clears it with undefined (a
- * run's settings, src/main/runSettings.ts). It stands in for the one program
- * that prints a token (`claudeSetupTokenCommand`).
+ * Names the pool every launch picks from, or clears it with undefined: a run's
+ * settings (src/main/runSettings.ts) or the app's saved pool
+ * (`claudeTokenPoolStore.ts`). It stands in for the one program that prints a
+ * token (`claudeSetupTokenCommand`).
  */
 export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
@@ -101,7 +107,12 @@ const isHeld = (account: string, now: number): boolean => (held.get(account) ?? 
 
 function keepHolds(pool: TokenPool, now: number): void {
   for (const [account, until] of held) if (until <= now) held.delete(account);
-  pool.holds?.write(Object.fromEntries(held));
+  try {
+    pool.holds?.write(Object.fromEntries(held));
+  } catch {
+    // The hold stays in memory for this run: a failed write must not turn a spent token's
+    // refusal into a failed stream, which would lose the step to the next token.
+  }
 }
 
 /**
@@ -114,13 +125,9 @@ function keepHolds(pool: TokenPool, now: number): void {
  * arrives: a later turn may already be on its way by the time a fresh read of
  * protected storage finished.
  */
-function refusePoolToken(
-  token: string,
-  cutOff: CutOff,
-  options: { now?: () => number } = {},
-): boolean {
+function refusePoolToken(token: string, cutOff: CutOff): boolean {
   const pool = configured;
-  const now = (options.now ?? Date.now)();
+  const now = Date.now();
   if (!pool || cutOff.class !== "no_headroom" || cutOff.model) return false;
   if (cutOff.resetsAt === undefined || cutOff.resetsAt <= now) return false;
   const digest = setupTokenDigest(token);
@@ -185,7 +192,7 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
       pool.tokens.map(async (entry, index) => ({
         entry,
         index,
-        token: await tokenValue(pool, entry, read),
+        token: entry.paused ? undefined : await tokenValue(pool, entry, read),
       })),
     )
   ).flatMap((candidate) =>
@@ -221,9 +228,12 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
   );
   if (pool.rule === "order") {
     const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
-    // Unread allowance is not known spent, so the token keeps its place in the order.
+    // Unread allowance is not known spent, so the token keeps its place in the order. A token
+    // inside its reserve gives way to the next one with more; when every one is inside it, the
+    // order runs on to empty, and only then does the most-left ranking take over.
     const roomy = ranked.find((c) => c.headroom === undefined || c.headroom > reserve);
-    if (roomy) return { account: roomy.entry.account, token: roomy.token, view: roomy.view };
+    const left = roomy ?? ranked.find((c) => c.headroom === undefined || c.headroom > 0);
+    if (left) return { account: left.entry.account, token: left.token, view: left.view };
   }
   ranked.sort(
     (a, b) =>
@@ -237,9 +247,9 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
 
 /**
  * The pick, kept for `SETUP_TOKEN_CACHE_MS` like a program's answer: health
- * is asked for often, and a launch must see the same token the account's
- * identity was read on. The account changes between turns, never within one
- * check.
+ * is asked for often. Health and a launch each ask, so a keeping-time boundary can fall
+ * between them and the two see different tokens; the account's login stamp is one across
+ * the pool for that reason (`setupTokenLogin`).
  */
 async function pooledPick(options: ReadPoolOptions = {}): Promise<PoolPick | undefined> {
   const at = (options.now ?? (() => Date.now()))();

@@ -840,3 +840,14 @@ The file's values never write `repos.scope`, `rigor` or `no_checks_json`: the ap
 `RepoRegistry.applyFileSettings`, called only by `ProjectFileRules`, is the column's only writer.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 The published `v_repos_v1` reads the file's rigor from the column, so undoing it before any later writes drops the published views first (`docs/ui-plugins.md`), then the column, and removes the migration's history row; the next open re-creates the views, and each repository reads the app's own values.
+
+## The Claude token pool
+
+`userData/claude-token-pool.json` (0600) holds the app's saved Claude token pool: the tokens by account and a reference or a file path, whether each is paused, the rule, the reserve, where the allowance is read from and the holds (`docs/claude-client.md`, "The pool as a setting").
+It holds no token's value; a pasted token is a hidden Secrets entry with the `claude-token-pool` consumer, which the file names by reference.
+The file's schema is strict at `v: 1`, and a field a later build adds is a new version, so this build reads a file it cannot parse whole as no pool and forgets no token for seeming unnamed.
+A missing file is no pool, and a start with no saved pool runs as it did before.
+An older build ignores the file, so its turns run on the machine's own login.
+An older build skips a Secrets entry carrying the new consumer value and refuses a recovery archive holding one, because its archive schema is strict; the archive and its token stay as they are, and a build that knows the consumer restores them.
+A view from before reads the entry as a kept sign-in: the entry carries the optional `claudeToken` field, and the view's `consumer` set is unchanged.
+The format revision therefore stays at 1.

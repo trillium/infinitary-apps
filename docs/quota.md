@@ -139,7 +139,7 @@ It is opt-in: with neither key set, nothing here applies and the sections above 
 ## A snapshot another machine keeps
 
 When one machine measures the allowance for several Claude accounts, a computer reads that machine's snapshot instead of asking the vendor itself: a pool of setup tokens names the place (`claudeTokenPool.quota`, `docs/run.md`, "A settings file"; `docs/claude-client.md`, "A pool of setup tokens").
-It is opt-in: with no `claudeTokenPool` nothing here applies.
+It is opt-in: with no `claudeTokenPool` in a run's settings and no saved pool (`claude-token-pool.json`, `docs/claude-client.md`, "The pool as a setting") nothing here applies.
 
 - **A source is a thin read.**
   `QuotaSource` (`src/core/quota/quotaSource.ts`) answers for one account with a `ProviderOutcome`, the same shape every other reading has, so a new place to read from is one adapter and no new kind of reading.

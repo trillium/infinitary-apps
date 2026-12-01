@@ -401,13 +401,56 @@ describe("the pool's own order, with a reserve", () => {
     expect((await pickPoolToken())?.account).toBe("mel@example.com");
   });
 
-  it("falls back to the most left when every token is inside its reserve", async () => {
+  it("runs the order on to empty when every token is inside its reserve", async () => {
     ordered({
       "mel@example.com": left(8),
       "shared@example.com": left(9),
       "third@example.com": left(2),
     });
+    expect((await pickPoolToken())?.account).toBe("mel@example.com");
+  });
+
+  it("moves past a token with nothing left, and falls back to the most left only when every one is spent", async () => {
+    ordered({
+      "mel@example.com": left(0),
+      "shared@example.com": left(6),
+      "third@example.com": left(3),
+    });
     expect((await pickPoolToken())?.account).toBe("shared@example.com");
+  });
+});
+
+describe("a paused token", () => {
+  function twoPaused(paused: "mel" | "shared" | "both") {
+    const files = tokenFiles();
+    configureClaudeTokenPool({
+      tokens: [
+        { account: "mel@example.com", file: files.mel, paused: paused !== "shared" },
+        { account: "shared@example.com", file: files.shared, paused: paused !== "mel" },
+      ],
+      quota: quotaOf({ "mel@example.com": left(99), "shared@example.com": left(1) }),
+    });
+  }
+
+  it("is never picked, though it has the most left", async () => {
+    twoPaused("mel");
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+  });
+
+  it("leaves no token to pick when every one is paused", async () => {
+    twoPaused("both");
+    expect(await pickPoolToken()).toBeUndefined();
+  });
+
+  it("is not another token to step to when a turn is refused as spent", async () => {
+    twoPaused("mel");
+    await pickPoolToken();
+    expect(
+      settleSetupTokenCutOff(TOKENS.shared, {
+        class: "no_headroom",
+        resetsAt: Date.now() + 3_600_000,
+      }),
+    ).toBe(false);
   });
 });
 
@@ -441,6 +484,26 @@ describe("a token refused as spent", () => {
     expect(settleSetupTokenCutOff(TOKENS.mel, spent(resetsAt))).toBe(true);
     expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
     expect(written.at(-1)).toEqual({ "mel@example.com": resetsAt });
+  });
+
+  it("still steps to the next token when the holds file cannot be written", async () => {
+    const files = tokenFiles();
+    configureClaudeTokenPool({
+      tokens: [
+        { account: "mel@example.com", file: files.mel },
+        { account: "shared@example.com", file: files.shared },
+      ],
+      rule: "order",
+      holds: {
+        read: () => ({}),
+        write: () => {
+          throw new Error("disk full");
+        },
+      },
+    });
+    await pickPoolToken();
+    expect(settleSetupTokenCutOff(TOKENS.mel, spent(SOON()))).toBe(true);
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
   });
 
   it("leaves the cut-off standing when every token is held", async () => {

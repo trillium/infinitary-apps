@@ -121,11 +121,21 @@ export async function readSetupTokenFrom(
   );
 }
 
+/**
+ * The login a token signs the account in as, for the stamp a refusal is
+ * recorded under. A pool is one login however its turns rotate between
+ * tokens: a stamp that followed the token would read each step as a new
+ * sign-in, which ends the account's cut-off and model holds.
+ */
+export function setupTokenLogin(token: string): string {
+  return pool ? setupTokenDigest("pool") : setupTokenDigest(token);
+}
+
 export function registerSetupTokenPool(next: SetupTokenPool | undefined): void {
   pool = next;
 }
 
-/** Whether a run named a program or a pool at all, which is when the account shows a setup token. */
+/** Whether a run's settings or the app's saved pool named a program or a pool, which is when the account shows a setup token. */
 export function setupTokenConfigured(): boolean {
   return configured !== undefined || pool !== undefined;
 }

@@ -37,6 +37,7 @@ Switching accounts restarts the prompt cache, and the section says so.
 
 Claude's refusal is held on the token that earned it (`refused.digest`).
 A replaced or re-entered token has another digest, so the mark ends and the account's refusal is cleared the same moment (`tryAgain`); Try again ends it on the person's word, and Test marks a refusal it sees.
+Claude's own record clears only a mark it set (`markedByStanding`), never one Test found.
 The banner (`src/core/orchestrator/flagship.ts`), the feed line (`src/shared/plainProblem.ts`) and the account row (`accountRows.ts`) say the typed reason in words (`refusalKind`, `src/shared/authFailure.ts`): the organisation is not allowed, billing needs attention, or the allowance is spent.
 They keep the code beside it for support, offer to choose another account, and never say "Extra usage off" for an account Claude refused.
 

@@ -103,7 +103,10 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
       ? {
           read: async () => (await pooledPick())?.token,
           refuse: refusePoolToken,
-          login: configured.tokens.map((t) => `${t.account}\0${t.file ?? t.ref ?? ""}`).join("\n"),
+          login: configured.tokens
+            .filter((t) => !t.paused)
+            .map((t) => `${t.account}\0${t.file ?? t.ref ?? ""}`)
+            .join("\n"),
         }
       : undefined,
   );

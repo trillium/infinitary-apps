@@ -3,7 +3,11 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { configureClaudeSetupToken, settleSetupTokenCutOff } from "./claudeSetupToken";
+import {
+  configureClaudeSetupToken,
+  settleSetupTokenCutOff,
+  setupTokenLogin,
+} from "./claudeSetupToken";
 import { configureClaudeTokenPool, pickPoolToken } from "./claudeTokenPool";
 import { CLAUDE_TOKEN_POOL_FILE, claudeTokenPoolStore } from "./claudeTokenPoolStore";
 
@@ -98,6 +102,36 @@ describe("the Claude token pool a person keeps in Settings", () => {
     store.pause("mel@example.com", false);
     expect(JSON.parse(readFileSync(file, "utf8")).tokens[0]).not.toHaveProperty("paused");
     expect((await pickPoolToken())?.token).toBe(MEL);
+  });
+
+  // The account's login stamp decides whether a held account is let go: a pool edit that
+  // changes which tokens can serve must read as a new login, a rotation must not.
+  it("reads an added, replaced or unpaused token as a new login, and a step to another token as the same", async () => {
+    const { store } = setup();
+    const login = () => setupTokenLogin(MEL);
+    await store.add({ account: "mel@example.com", value: MEL });
+    const one = login();
+    await store.add({ account: "shared@example.com", value: SHARED });
+    const two = login();
+    expect(two).not.toBe(one);
+
+    await pickPoolToken();
+    expect(
+      settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt: Date.now() + 60_000 }),
+    ).toBe(true);
+    expect(login()).toBe(two);
+
+    store.pause("shared@example.com", true);
+    const paused = login();
+    expect(paused).not.toBe(two);
+    store.pause("shared@example.com", false);
+    expect(login()).toBe(two);
+
+    await store.remove("shared@example.com");
+    expect(login()).toBe(one);
+    await store.remove("mel@example.com");
+    await store.add({ account: "mel@example.com", value: MEL });
+    expect(login()).not.toBe(one);
   });
 
   it("forgets the kept token when its account is removed", async () => {

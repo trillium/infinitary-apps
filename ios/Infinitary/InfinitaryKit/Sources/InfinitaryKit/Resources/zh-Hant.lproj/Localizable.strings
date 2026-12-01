@@ -3682,6 +3682,10 @@
 "settingsAutomationZoneNote" = "依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。";
 "settingsAutomationZoneNoteThere" = "依你選擇的時區在這個時間執行。自動化在 %1$@ 上執行，只在那裡的 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。";
 "settingsAutomationZoneThisComputer" = "%1$@ · 這台電腦";
+"settingsClaudeTokenSecretLabel" = "Claude 權杖：%1$@";
+"settingsClaudeTokenUseOperation" = "使用 %1$@ 的權杖啟動 Claude 對話輪次";
+"settingsClaudeTokenUseReason" = "Infinitary 使用你為 %1$@ 保存的權杖啟動 Claude 對話輪次。";
+"settingsClaudeTokenUseResult" = "權杖只交給 Claude 用戶端，不會去往他處";
 "settingsCommandStartAtLogin" = "登入時開始你的大副和船員。";
 "settingsCommandStop" = "停止";
 "settingsCommandStopConfirm" = "確認停止";
@@ -4696,6 +4700,7 @@
 "settingsSecretsForgetRemovesThere" = "Infinitary 會將它從 %1$@ 移除，此後任何任務都無法使用它。";
 "settingsSecretsForgottenThere" = "已在 %1$@ 上忘記該密鑰。";
 "settingsSecretsHistoryExported" = "已匯出歷史紀錄。";
+"settingsSecretsKeptClaudeToken" = "Infinitary 為你的 Claude 權杖池保存此權杖，並在啟動對話輪次時不再詢問：加入它即表示你已同意。在設定 → 訂閱中移除。";
 "settingsSecretsKeptForProgram" = "Infinitary 為你在整合中新增的伺服器保存此項，並在伺服器每次啟動時直接交給它，不再詢問：隨伺服器一起新增即表示你已同意。在那裡移除該伺服器即可忘記它。";
 "settingsSecretsKeptLeftOver" = "已沒有報告連線使用此標頭，忘記它不會遺失任何東西。";
 "settingsSecretsKeptSignIn" = "Infinitary 為你在整合中完成的登入保存此項，並在使用時不再詢問：登入即表示你已同意。在那裡登出即可移除。";

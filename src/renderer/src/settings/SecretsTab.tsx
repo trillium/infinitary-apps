@@ -737,7 +737,11 @@ function SecretRow({
           {entry.kept && entry.unnamed ? (
             <LeftOver entry={entry} asking={asking} canWrite={canWrite} />
           ) : entry.kept && entry.consumer ? (
-            <KeptForConnection />
+            entry.consumer === "claude-token-pool" ? (
+              <KeptForClaudeToken />
+            ) : (
+              <KeptForConnection />
+            )
           ) : entry.kept ? (
             <Kept
               forProgram={entry.forProgram === true}
@@ -890,6 +894,18 @@ function KeptForConnection() {
           {m.settingsSecretsManageInIntelligence()}
         </Button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * A Claude token the pool keeps (docs/secrets.md, "App sign-ins"): adding it
+ * was the consent, and it is removed from the pool, not here.
+ */
+function KeptForClaudeToken() {
+  return (
+    <div className="fm-secrets-kept" data-secrets-kept="claude-token-pool">
+      <p className="fm-secrets-kept-note">{m.settingsSecretsKeptClaudeToken()}</p>
     </div>
   );
 }

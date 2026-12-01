@@ -3846,6 +3846,10 @@ public enum PhoneMessages {
     public static func `settingsAutomationZoneNote`() -> String { PhoneWords.format("settingsAutomationZoneNote", []) }
     public static func `settingsAutomationZoneNoteThere`(`where`: String) -> String { PhoneWords.format("settingsAutomationZoneNoteThere", [`where`]) }
     public static func `settingsAutomationZoneThisComputer`(`zone`: String) -> String { PhoneWords.format("settingsAutomationZoneThisComputer", [`zone`]) }
+    public static func `settingsClaudeTokenSecretLabel`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenSecretLabel", [`account`]) }
+    public static func `settingsClaudeTokenUseOperation`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenUseOperation", [`account`]) }
+    public static func `settingsClaudeTokenUseReason`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenUseReason", [`account`]) }
+    public static func `settingsClaudeTokenUseResult`() -> String { PhoneWords.format("settingsClaudeTokenUseResult", []) }
     public static func `settingsCommandStartAtLogin`() -> String { PhoneWords.format("settingsCommandStartAtLogin", []) }
     public static func `settingsCommandStop`() -> String { PhoneWords.format("settingsCommandStop", []) }
     public static func `settingsCommandStopConfirm`() -> String { PhoneWords.format("settingsCommandStopConfirm", []) }
@@ -4887,6 +4891,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsForgetRemovesThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgetRemovesThere", [`mac`]) }
     public static func `settingsSecretsForgottenThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgottenThere", [`mac`]) }
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
+    public static func `settingsSecretsKeptClaudeToken`() -> String { PhoneWords.format("settingsSecretsKeptClaudeToken", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
     public static func `settingsSecretsKeptSignIn`() -> String { PhoneWords.format("settingsSecretsKeptSignIn", []) }
@@ -9675,6 +9680,10 @@ extension PhoneWords {
         "settingsAutomationZoneNote": [],
         "settingsAutomationZoneNoteThere": ["where"],
         "settingsAutomationZoneThisComputer": ["zone"],
+        "settingsClaudeTokenSecretLabel": ["account"],
+        "settingsClaudeTokenUseOperation": ["account"],
+        "settingsClaudeTokenUseReason": ["account"],
+        "settingsClaudeTokenUseResult": [],
         "settingsCommandStartAtLogin": [],
         "settingsCommandStop": [],
         "settingsCommandStopConfirm": [],
@@ -10716,6 +10725,7 @@ extension PhoneWords {
         "settingsSecretsForgetRemovesThere": ["mac"],
         "settingsSecretsForgottenThere": ["mac"],
         "settingsSecretsHistoryExported": [],
+        "settingsSecretsKeptClaudeToken": [],
         "settingsSecretsKeptForProgram": [],
         "settingsSecretsKeptLeftOver": [],
         "settingsSecretsKeptSignIn": [],

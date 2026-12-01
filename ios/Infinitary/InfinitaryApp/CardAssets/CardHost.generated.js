@@ -84712,6 +84712,117 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${zone} · this computer`;
   }
+  function settingsClaudeTokenSecretLabel(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز Claude: ${account}`;
+      case "de":
+        return `Claude-Token: ${account}`;
+      case "es":
+        return `Token de Claude: ${account}`;
+      case "fr":
+        return `Jeton Claude : ${account}`;
+      case "ja":
+        return `Claude トークン: ${account}`;
+      case "ko":
+        return `Claude 토큰: ${account}`;
+      case "pt-BR":
+        return `Token do Claude: ${account}`;
+      case "zh-Hans":
+        return `Claude 令牌：${account}`;
+      case "zh-Hant":
+        return `Claude 權杖：${account}`;
+      case "en-XA":
+        return `[Çļáûðé ţöķéñ: ${account} ~~~~~]`;
+      case "ar-XB":
+        return `‮Claude token: ‬${account}`;
+    }
+    return `Claude token: ${account}`;
+  }
+  function settingsClaudeTokenUseOperation(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء دورة Claude برمز ${account}`;
+      case "de":
+        return `Einen Claude-Durchgang mit dem Token von ${account} starten`;
+      case "es":
+        return `Iniciar un turno de Claude con el token de ${account}`;
+      case "fr":
+        return `Démarrer un tour Claude avec le jeton de ${account}`;
+      case "ja":
+        return `${account} のトークンで Claude のターンを開始`;
+      case "ko":
+        return `${account} 토큰으로 Claude 턴 시작`;
+      case "pt-BR":
+        return `Iniciar um turno do Claude com o token de ${account}`;
+      case "zh-Hans":
+        return `使用 ${account} 的令牌启动 Claude 对话轮次`;
+      case "zh-Hant":
+        return `使用 ${account} 的權杖啟動 Claude 對話輪次`;
+      case "en-XA":
+        return `[Šţáŕţ á Çļáûðé ţûŕñ öñ ţĥé ${account} ţöķéñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start a Claude turn on the ‬${account}‮ token‬`;
+    }
+    return `Start a Claude turn on the ${account} token`;
+  }
+  function settingsClaudeTokenUseReason(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ Infinitary دورة Claude بالرمز الذي حفظته لـ ${account}.`;
+      case "de":
+        return `Infinitary startet einen Claude-Durchgang mit dem Token, den du für ${account} aufbewahrt hast.`;
+      case "es":
+        return `Infinitary inicia un turno de Claude con el token que guardaste para ${account}.`;
+      case "fr":
+        return `Infinitary démarre un tour Claude avec le jeton que vous avez gardé pour ${account}.`;
+      case "ja":
+        return `Infinitary は ${account} 用に保管されたトークンで Claude のターンを開始します。`;
+      case "ko":
+        return `Infinitary가 ${account}용으로 보관한 토큰으로 Claude 턴을 시작합니다.`;
+      case "pt-BR":
+        return `O Infinitary inicia um turno do Claude com o token que você guardou para ${account}.`;
+      case "zh-Hans":
+        return `Infinitary 使用你为 ${account} 保存的令牌启动 Claude 对话轮次。`;
+      case "zh-Hant":
+        return `Infinitary 使用你為 ${account} 保存的權杖啟動 Claude 對話輪次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţš á Çļáûðé ţûŕñ öñ ţĥé ţöķéñ ýöû ķéþţ ƒöŕ ${account}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary starts a Claude turn on the token you kept for ‬${account}‮.‬`;
+    }
+    return `Infinitary starts a Claude turn on the token you kept for ${account}.`;
+  }
+  function settingsClaudeTokenUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذهب الرمز إلى عميل Claude فقط ولا يذهب إلى أي مكان آخر`;
+      case "de":
+        return `Der Token geht nur an den Claude-Client und sonst nirgends hin`;
+      case "es":
+        return `El token solo llega al cliente de Claude y a ningún otro sitio`;
+      case "fr":
+        return `Le jeton va au client Claude et nulle part ailleurs`;
+      case "ja":
+        return `トークンは Claude クライアントにのみ渡され、他には送られません`;
+      case "ko":
+        return `토큰은 Claude 클라이언트에만 전달되며 다른 곳으로 가지 않습니다`;
+      case "pt-BR":
+        return `O token vai só para o cliente do Claude e para mais nenhum lugar`;
+      case "zh-Hans":
+        return `令牌只交给 Claude 客户端，不会去往别处`;
+      case "zh-Hant":
+        return `權杖只交給 Claude 用戶端，不會去往他處`;
+      case "en-XA":
+        return `[Ţĥé ţöķéñ ĝöéš ţö ţĥé Çļáûðé çļîéñţ áñð ñöŵĥéŕé éļšé ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The token goes to the Claude client and nowhere else‬`;
+    }
+    return `The token goes to the Claude client and nowhere else`;
+  }
   function settingsCommandStartAtLogin() {
     switch (currentLanguage()) {
       case "ar":
@@ -114996,6 +115107,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `History exported.`;
   }
+  function settingsSecretsKeptClaudeToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ Infinitary بهذا الرمز لمجموعة Claude لديك ويستخدمه لبدء الدورات دون أن يسألك: إضافته كانت موافقتك. أزله في الإعدادات ← الاشتراكات.`;
+      case "de":
+        return `Infinitary bewahrt diesen Token für deinen Claude-Pool auf und startet damit Durchgänge ohne Rückfrage: Das Hinzufügen war deine Zustimmung. Entferne ihn in Einstellungen → Abos.`;
+      case "es":
+        return `Infinitary guarda este token para tu grupo de Claude y lo usa para iniciar turnos sin preguntar: añadirlo fue tu consentimiento. Quítalo en Ajustes → Suscripciones.`;
+      case "fr":
+        return `Infinitary garde ce jeton pour votre groupe Claude et l’utilise pour démarrer des tours sans demander : l’ajouter valait consentement. Retirez-le dans Réglages → Abonnements.`;
+      case "ja":
+        return `Infinitary はこのトークンを Claude のプールのために保管し、確認せずにターンの開始に使います。追加したことが同意です。削除は 設定 → サブスクリプション で行ってください。`;
+      case "ko":
+        return `Infinitary는 이 토큰을 Claude 풀을 위해 보관하고 묻지 않고 턴을 시작하는 데 사용합니다. 추가한 것이 동의입니다. 설정 → 구독에서 제거하세요.`;
+      case "pt-BR":
+        return `O Infinitary guarda este token para o seu grupo do Claude e o usa para iniciar turnos sem perguntar: adicioná-lo foi o seu consentimento. Remova em Ajustes → Assinaturas.`;
+      case "zh-Hans":
+        return `Infinitary 为你的 Claude 令牌池保存此令牌，并在启动对话轮次时不再询问：添加它即表示你已同意。在设置 → 订阅中移除。`;
+      case "zh-Hant":
+        return `Infinitary 為你的 Claude 權杖池保存此權杖，並在啟動對話輪次時不再詢問：加入它即表示你已同意。在設定 → 訂閱中移除。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ķééþš ţĥîš ţöķéñ ƒöŕ ýöûŕ Çļáûðé þööļ áñð ûšéš îţ ţö šţáŕţ ţûŕñš ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Šûƀšçŕîþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary keeps this token for your Claude pool and uses it to start turns without asking: adding it was your consent. Remove it in Settings → Subscriptions.‬`;
+    }
+    return `Infinitary keeps this token for your Claude pool and uses it to start turns without asking: adding it was your consent. Remove it in Settings → Subscriptions.`;
+  }
   function settingsSecretsKeptForProgram() {
     switch (currentLanguage()) {
       case "ar":
@@ -144624,6 +144762,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationZoneNote,
     settingsAutomationZoneNoteThere,
     settingsAutomationZoneThisComputer,
+    settingsClaudeTokenSecretLabel,
+    settingsClaudeTokenUseOperation,
+    settingsClaudeTokenUseReason,
+    settingsClaudeTokenUseResult,
     settingsCommandStartAtLogin,
     settingsCommandStop,
     settingsCommandStopConfirm,
@@ -145665,6 +145807,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsForgetRemovesThere,
     settingsSecretsForgottenThere,
     settingsSecretsHistoryExported,
+    settingsSecretsKeptClaudeToken,
     settingsSecretsKeptForProgram,
     settingsSecretsKeptLeftOver,
     settingsSecretsKeptSignIn,
@@ -149232,6 +149375,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationZoneNote": [],
     "settingsAutomationZoneNoteThere": ["where"],
     "settingsAutomationZoneThisComputer": ["zone"],
+    "settingsClaudeTokenSecretLabel": ["account"],
+    "settingsClaudeTokenUseOperation": ["account"],
+    "settingsClaudeTokenUseReason": ["account"],
+    "settingsClaudeTokenUseResult": [],
     "settingsCommandStartAtLogin": [],
     "settingsCommandStop": [],
     "settingsCommandStopConfirm": [],
@@ -150273,6 +150420,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsForgetRemovesThere": ["mac"],
     "settingsSecretsForgottenThere": ["mac"],
     "settingsSecretsHistoryExported": [],
+    "settingsSecretsKeptClaudeToken": [],
     "settingsSecretsKeptForProgram": [],
     "settingsSecretsKeptLeftOver": [],
     "settingsSecretsKeptSignIn": [],

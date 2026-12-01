@@ -181,6 +181,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the file or the program's printout is refused and the row says it could not be read; the person keeps the reading to a few hundred bytes",
     ),
   },
+  "src/core/claude/claudeTokenPoolStore.ts": {
+    // The captain chose 0 to 50 (SCR-120): past half, the first token would never be used.
+    MAX_RESERVE_PERCENT: {
+      rests: "consent",
+      way: "Settings refuses a larger reserve with its reason; the person names a smaller one",
+    },
+  },
   "src/core/claude/claudeSessionOptions.ts": {
     CLAUDE_THINKING_FLOOR_TOKENS: outside("thinking turns off when the output cap is at or under it"),
     // The captain chose 3 days (2026-11-04), a policy value, not a measured need.

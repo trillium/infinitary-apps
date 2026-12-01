@@ -3682,6 +3682,10 @@
 "settingsAutomationZoneNote" = "S’exécute à cette heure dans le fuseau que vous choisissez, où que se trouve cet ordinateur. L’automatisation s’exécute seulement quand Infinitary est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.";
 "settingsAutomationZoneNoteThere" = "S’exécute à cette heure dans le fuseau que vous choisissez. L’automatisation s’exécute sur %1$@, seulement quand Infinitary y est ouvert et que l’ordinateur est éveillé ; une exécution manquée entre-temps a lieu une seule fois à son retour.";
 "settingsAutomationZoneThisComputer" = "%1$@ · cet ordinateur";
+"settingsClaudeTokenSecretLabel" = "Jeton Claude : %1$@";
+"settingsClaudeTokenUseOperation" = "Démarrer un tour Claude avec le jeton de %1$@";
+"settingsClaudeTokenUseReason" = "Infinitary démarre un tour Claude avec le jeton que vous avez gardé pour %1$@.";
+"settingsClaudeTokenUseResult" = "Le jeton va au client Claude et nulle part ailleurs";
 "settingsCommandStartAtLogin" = "Démarrer votre second et l’équipage quand vous vous connectez.";
 "settingsCommandStop" = "Arrêter";
 "settingsCommandStopConfirm" = "Confirmer l’arrêt";
@@ -4696,6 +4700,7 @@
 "settingsSecretsForgetRemovesThere" = "Infinitary le retire de %1$@, et aucune tâche ne peut plus l’utiliser ensuite.";
 "settingsSecretsForgottenThere" = "Secret oublié sur %1$@.";
 "settingsSecretsHistoryExported" = "Historique exporté.";
+"settingsSecretsKeptClaudeToken" = "Infinitary garde ce jeton pour votre groupe Claude et l’utilise pour démarrer des tours sans demander : l’ajouter valait consentement. Retirez-le dans Réglages → Abonnements.";
 "settingsSecretsKeptForProgram" = "Infinitary conserve ceci pour un serveur que vous avez ajouté dans Intégrations et le donne au serveur à chaque démarrage, sans demander : l’ajouter avec le serveur valait accord. Retirez le serveur là-bas pour l’oublier.";
 "settingsSecretsKeptLeftOver" = "Aucune connexion de rapports n’utilise plus cet en-tête : l’oublier ne fait rien perdre.";
 "settingsSecretsKeptSignIn" = "Infinitary conserve ceci pour une connexion que vous avez faite dans Intégrations et l’utilise sans demander : vous connecter valait accord. Déconnectez-vous là-bas pour le retirer.";

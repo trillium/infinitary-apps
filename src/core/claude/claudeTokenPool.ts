@@ -1,8 +1,14 @@
 import { readFile } from "node:fs/promises";
+import type { CutOff } from "@shared/authFailure";
 import { readClaudeQuotaSource } from "../quota/claudeQuotaSource";
 import type { ProviderOutcome } from "../quota/outcome";
 import type { CachedQuota, QuotaView } from "../quota/quotaSource";
-import { parseSetupToken, registerSetupTokenPool, SETUP_TOKEN_CACHE_MS } from "./claudeSetupToken";
+import {
+  parseSetupToken,
+  registerSetupTokenPool,
+  SETUP_TOKEN_CACHE_MS,
+  setupTokenDigest,
+} from "./claudeSetupToken";
 
 /**
  * Several Claude setup tokens, one of which a turn runs on
@@ -19,12 +25,37 @@ import { parseSetupToken, registerSetupTokenPool, SETUP_TOKEN_CACHE_MS } from ".
  * this module logs at all.
  */
 
-export type PoolToken = { account: string; file: string };
+/**
+ * One token of the pool: the account it belongs to, and where its value is
+ * kept. A `file` is the person's own token file; with none, the value is in
+ * protected storage and `TokenPool.secret` reads it.
+ */
+export type PoolToken = { account: string; file?: string };
+
+/** How a turn picks: the most allowance left, or the person's own order until a token is nearly spent. */
+export type PoolRule = "most-left" | "order";
+
+/** A token left alone while its share left is at or below this, when another has more (percent). */
+export const DEFAULT_RESERVE_PERCENT = 10;
 
 export type TokenPool = {
   tokens: readonly PoolToken[];
   /** Where each account's allowance is read from; absent means every token is unmetered. */
   quota?: CachedQuota;
+  /** Defaults to `most-left`, the rule a run's settings file always meant. */
+  rule?: PoolRule;
+  /** With the `order` rule: a token at or below this share left gives way to the next one. */
+  reservePercent?: number;
+  /** Reads the value of a token that has no file, by its account. */
+  secret?: (account: string) => Promise<string | undefined>;
+  /** Accounts held until a reset, kept across restarts; absent means holds last for this run only. */
+  holds?: HoldKeeper;
+};
+
+/** Where holds are kept: read once when the pool is configured, written on each change. */
+export type HoldKeeper = {
+  read(): Readonly<Record<string, number>>;
+  write(holds: Readonly<Record<string, number>>): void;
 };
 
 export type PoolPick = {
@@ -43,6 +74,10 @@ export type ReadPoolOptions = {
 };
 
 let configured: TokenPool | undefined;
+/** Epoch ms each held account is left alone until, from a refusal that named its reset. */
+let held = new Map<string, number>();
+/** The tokens the last pick could read, by account and digest, for a refusal to match against. */
+let readable: { account: string; digest: string }[] = [];
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 
 /**
@@ -53,8 +88,49 @@ let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
   kept = undefined;
+  held = new Map(Object.entries(configured?.holds?.read() ?? {}));
+  readable = [];
   registerSetupTokenPool(
-    configured ? { read: async () => (await pooledPick())?.token } : undefined,
+    configured
+      ? { read: async () => (await pooledPick())?.token, refuse: refusePoolToken }
+      : undefined,
+  );
+}
+
+const isHeld = (account: string, now: number): boolean => (held.get(account) ?? 0) > now;
+
+function keepHolds(pool: TokenPool, now: number): void {
+  for (const [account, until] of held) if (until <= now) held.delete(account);
+  pool.holds?.write(Object.fromEntries(held));
+}
+
+/**
+ * A turn on `token` was refused as spent until `cutOff.resetsAt`: that token
+ * is left alone until then, and the answer is whether the pool has another
+ * token a turn could run on. When it has, the refusal is the token's alone and
+ * the caller must not hold the whole Claude account for it; when every token
+ * is held, the account really has nothing to run on and the cut-off stands.
+ * It answers from the tokens the last pick read, in the same tick the failure
+ * arrives: a later turn may already be on its way by the time a fresh read of
+ * protected storage finished.
+ */
+function refusePoolToken(
+  token: string,
+  cutOff: CutOff,
+  options: { now?: () => number } = {},
+): boolean {
+  const pool = configured;
+  const now = (options.now ?? Date.now)();
+  if (!pool || cutOff.class !== "no_headroom" || cutOff.model) return false;
+  if (cutOff.resetsAt === undefined || cutOff.resetsAt <= now) return false;
+  const digest = setupTokenDigest(token);
+  const mine = readable.find((candidate) => candidate.digest === digest);
+  if (!mine) return false;
+  held.set(mine.account, cutOff.resetsAt);
+  keepHolds(pool, now);
+  kept = undefined;
+  return readable.some(
+    (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
   );
 }
 
@@ -82,12 +158,17 @@ function rank(headroom: number | undefined): number {
   return headroom > 0 ? 0 : 2;
 }
 
-const readToken = async (
-  file: string,
+const tokenValue = async (
+  pool: TokenPool,
+  entry: PoolToken,
   read: (path: string) => Promise<string>,
 ): Promise<string | undefined> => {
   try {
-    return parseSetupToken(await read(file));
+    if (entry.file === undefined) {
+      const value = await pool.secret?.(entry.account);
+      return value === undefined ? undefined : parseSetupToken(value);
+    }
+    return parseSetupToken(await read(entry.file));
   } catch {
     // A file that is gone or unreadable is a token not in the pool today; the next one is tried.
     return undefined;
@@ -104,26 +185,47 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
       pool.tokens.map(async (entry, index) => ({
         entry,
         index,
-        token: await readToken(entry.file, read),
+        token: await tokenValue(pool, entry, read),
       })),
     )
   ).flatMap((candidate) =>
     candidate.token === undefined ? [] : [{ ...candidate, token: candidate.token }],
   );
+  readable = found.map((candidate) => ({
+    account: candidate.entry.account,
+    digest: setupTokenDigest(candidate.token),
+  }));
   if (found.length === 0) return undefined;
+  const now = (options.now ?? Date.now)();
+  // A token held until its reset is left alone while another can run; with
+  // every one held the turn runs on the one that resets first and fails as it did.
+  const open = found.filter((candidate) => !isHeld(candidate.entry.account, now));
+  const usable =
+    open.length > 0
+      ? open
+      : [
+          [...found].sort(
+            (a, b) => (held.get(a.entry.account) ?? 0) - (held.get(b.entry.account) ?? 0),
+          )[0],
+        ].flatMap((only) => (only ? [only] : []));
   const quota = pool.quota;
   if (!quota) {
-    const first = found[0];
+    const first = usable[0];
     return first ? { account: first.entry.account, token: first.token } : undefined;
   }
-  const ranked = (
-    await Promise.all(
-      found.map(async (candidate) => {
-        const view = await quota.view(candidate.entry.account);
-        return { ...candidate, view, headroom: headroomOf(view.outcome) };
-      }),
-    )
-  ).sort(
+  const ranked = await Promise.all(
+    usable.map(async (candidate) => {
+      const view = await quota.view(candidate.entry.account);
+      return { ...candidate, view, headroom: headroomOf(view.outcome) };
+    }),
+  );
+  if (pool.rule === "order") {
+    const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
+    // Unread allowance is not known spent, so the token keeps its place in the order.
+    const roomy = ranked.find((c) => c.headroom === undefined || c.headroom > reserve);
+    if (roomy) return { account: roomy.entry.account, token: roomy.token, view: roomy.view };
+  }
+  ranked.sort(
     (a, b) =>
       rank(a.headroom) - rank(b.headroom) ||
       (b.headroom ?? 0) - (a.headroom ?? 0) ||

@@ -3682,6 +3682,10 @@
 "settingsAutomationZoneNote" = "Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.";
 "settingsAutomationZoneNoteThere" = "Runs at this time in the zone you pick. Automation runs on %1$@, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.";
 "settingsAutomationZoneThisComputer" = "%1$@ · this computer";
+"settingsClaudeTokenSecretLabel" = "Claude token: %1$@";
+"settingsClaudeTokenUseOperation" = "Start a Claude turn on the %1$@ token";
+"settingsClaudeTokenUseReason" = "Infinitary starts a Claude turn on the token you kept for %1$@.";
+"settingsClaudeTokenUseResult" = "The token goes to the Claude client and nowhere else";
 "settingsCommandStartAtLogin" = "Start your first mate and crew when you sign in.";
 "settingsCommandStop" = "Stop";
 "settingsCommandStopConfirm" = "Confirm stop";
@@ -4696,6 +4700,7 @@
 "settingsSecretsForgetRemovesThere" = "Infinitary removes it from %1$@, and no task can use it after this.";
 "settingsSecretsForgottenThere" = "Secret forgotten on %1$@.";
 "settingsSecretsHistoryExported" = "History exported.";
+"settingsSecretsKeptClaudeToken" = "Infinitary keeps this token for your Claude pool and uses it to start turns without asking: adding it was your consent. Remove it in Settings → Subscriptions.";
 "settingsSecretsKeptForProgram" = "Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.";
 "settingsSecretsKeptLeftOver" = "No reporting connection uses this header any more, so nothing is lost if you forget it.";
 "settingsSecretsKeptSignIn" = "Infinitary keeps this for a sign-in you made in Integrations and uses it without asking: signing in was your consent. Sign out there to remove it.";

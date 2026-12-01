@@ -157,6 +157,12 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   private instructions: ServedInstructions | undefined;
   /** New instructions wait for the next prompt's attachment. */
   private reopen = false;
+
+  protected override tokenStepped(): void {
+    // The client keeps the token it started with; the next prompt starts one on the pool's next pick.
+    this.reopen = true;
+  }
+
   private wantedEffort: ThinkingLevel | "off";
   private turn: Turn = { kind: "idle", pushed: [] };
   private life: Life = "open";
@@ -720,6 +726,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       await assertClaudeWorkSettings(this.deps.resolveWorkSettings);
       const access = await this.deps.accessSettings?.().catch(() => undefined);
       const setupToken = await this.deps.setupToken?.().catch(() => undefined);
+      this.clientToken = setupToken;
       // A company's reporting keys in the launch environment are a setup the
       // receiver passes records on to (`claudeReporting.ts`), not a reason
       // to step aside; any other reporting choice there still is.

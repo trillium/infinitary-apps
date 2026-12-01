@@ -7,7 +7,11 @@ import { configureClaudeQuotaSource } from "../quota/claudeQuotaSource";
 import { createQuotaFetcher } from "../quota/fetchQuota";
 import type { ProviderOutcome } from "../quota/outcome";
 import { type CachedQuota, QUOTA_SOURCE_DOWN, type QuotaView } from "../quota/quotaSource";
-import { configureClaudeSetupToken, readSetupToken } from "./claudeSetupToken";
+import {
+  configureClaudeSetupToken,
+  readSetupToken,
+  settleSetupTokenCutOff,
+} from "./claudeSetupToken";
 import {
   claudeOutsideReading,
   claudeTokenPoolConfigured,
@@ -353,5 +357,146 @@ describe("the allowance row while a pool is named", () => {
     expect(await claudeOutsideReading(NOW)).toBeUndefined();
     configureClaudeQuotaSource({ file: join(scratchDir("infinitary-token-pool-"), "gone.json") });
     expect((await claudeOutsideReading(NOW))?.reason).toBe("quota_source_failed");
+  });
+});
+
+describe("the pool's own order, with a reserve", () => {
+  function ordered(readings: Record<string, ProviderOutcome | QuotaView>, reservePercent?: number) {
+    const files = tokenFiles();
+    configureClaudeTokenPool({
+      tokens: (["mel", "shared", "third"] as const).map((name) => ({
+        account: `${name}@example.com`,
+        file: files[name],
+      })),
+      quota: quotaOf(readings),
+      rule: "order",
+      ...(reservePercent === undefined ? {} : { reservePercent }),
+    });
+  }
+
+  it("keeps to the first token while it has more than the reserve left, though another has more", async () => {
+    ordered({ "mel@example.com": left(40), "shared@example.com": left(95) });
+    expect((await pickPoolToken())?.account).toBe("mel@example.com");
+  });
+
+  it("gives way to the next token once the first is at the reserve, 10 percent unless named", async () => {
+    ordered({
+      "mel@example.com": left(10),
+      "shared@example.com": left(5),
+      "third@example.com": left(70),
+    });
+    expect((await pickPoolToken())?.account).toBe("third@example.com");
+  });
+
+  it("takes the reserve the person named", async () => {
+    ordered(
+      { "mel@example.com": left(30), "shared@example.com": left(60), "third@example.com": left(5) },
+      35,
+    );
+    expect((await pickPoolToken())?.account).toBe("shared@example.com");
+  });
+
+  it("leaves an unread account in its place in the order", async () => {
+    ordered({ "shared@example.com": left(90) });
+    expect((await pickPoolToken())?.account).toBe("mel@example.com");
+  });
+
+  it("falls back to the most left when every token is inside its reserve", async () => {
+    ordered({
+      "mel@example.com": left(8),
+      "shared@example.com": left(9),
+      "third@example.com": left(2),
+    });
+    expect((await pickPoolToken())?.account).toBe("shared@example.com");
+  });
+});
+
+describe("a token refused as spent", () => {
+  const SOON = () => Date.now() + 3_600_000;
+  const spent = (resetsAt: number) => ({ class: "no_headroom" as const, resetsAt });
+
+  /** The pool as a session meets it: a turn has picked a token before its refusal comes. */
+  async function twoInOrder(extra: { holds?: Record<string, number> } = {}) {
+    const files = tokenFiles();
+    const written: Array<Record<string, number>> = [];
+    configureClaudeTokenPool({
+      tokens: [
+        { account: "mel@example.com", file: files.mel },
+        { account: "shared@example.com", file: files.shared },
+      ],
+      rule: "order",
+      holds: {
+        read: () => extra.holds ?? {},
+        write: (holds) => written.push(holds),
+      },
+    });
+    await pickPoolToken();
+    return written;
+  }
+
+  it("is held on its own until its reset: the next token is picked and the account is not cut off", async () => {
+    const written = await twoInOrder();
+    const resetsAt = SOON();
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+    expect(settleSetupTokenCutOff(TOKENS.mel, spent(resetsAt))).toBe(true);
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+    expect(written.at(-1)).toEqual({ "mel@example.com": resetsAt });
+  });
+
+  it("leaves the cut-off standing when every token is held", async () => {
+    await twoInOrder();
+    settleSetupTokenCutOff(TOKENS.mel, spent(SOON()));
+    expect(settleSetupTokenCutOff(TOKENS.shared, spent(SOON()))).toBe(false);
+  });
+
+  it("runs on the token that resets first when every token is held", async () => {
+    await twoInOrder();
+    const first = SOON();
+    settleSetupTokenCutOff(TOKENS.mel, spent(first + 7_200_000));
+    settleSetupTokenCutOff(TOKENS.shared, spent(first));
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+  });
+
+  it("is held again from the saved holds after a restart", async () => {
+    await twoInOrder({ holds: { "mel@example.com": SOON() } });
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+  });
+
+  it("comes back once its reset has passed", async () => {
+    await twoInOrder({ holds: { "mel@example.com": Date.now() - 1000 } });
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+  });
+
+  it("holds nothing for a refusal with no reset, a past reset or one for a single model", async () => {
+    await twoInOrder();
+    expect(settleSetupTokenCutOff(TOKENS.mel, { class: "no_headroom" })).toBe(false);
+    expect(settleSetupTokenCutOff(TOKENS.mel, spent(Date.now() - 1000))).toBe(false);
+    expect(settleSetupTokenCutOff(TOKENS.mel, { ...spent(SOON()), model: "claude-opus-5-5" })).toBe(
+      false,
+    );
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+  });
+
+  it("is not the pool's business when the token is not one of its own", async () => {
+    await twoInOrder();
+    expect(
+      settleSetupTokenCutOff("sk-ant-oat01-someone-else-not-real-9999999999", spent(SOON())),
+    ).toBe(false);
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+  });
+});
+
+describe("a token kept in protected storage", () => {
+  it("is read through the pool's reader by its account, in the order given", async () => {
+    const asked: string[] = [];
+    configureClaudeTokenPool({
+      tokens: [{ account: "mel@example.com" }, { account: "shared@example.com" }],
+      secret: async (account) => {
+        asked.push(account);
+        return account.startsWith("mel") ? undefined : `${TOKENS.shared}\n`;
+      },
+    });
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+    expect(asked).toContain("mel@example.com");
   });
 });

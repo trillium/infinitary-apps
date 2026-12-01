@@ -16,6 +16,7 @@ import {
   fmEventsFromClaudeMessage,
 } from "./claudeEvents";
 import type { ClaudeCompanyReporting } from "./claudeReporting";
+import { settleSetupTokenCutOff } from "./claudeSetupToken";
 
 /**
  * The core both Claude sessions stand on - the rolling session
@@ -258,7 +259,13 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   protected abstract get disposed(): boolean;
   protected abstract get interrupted(): boolean;
 
+  /** The setup token the running client was started with; undefined when it signed in its own way. */
+  protected clientToken: string | undefined;
+
   constructor(protected readonly taskId: string) {}
+
+  /** The pool held the client's token; the next turn needs a client started on another one. */
+  protected tokenStepped(): void {}
 
   subscribe(listener: (event: E) => void): () => void {
     this.listeners.add(listener);
@@ -303,7 +310,20 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
     }
     const interruptLanded = this.interrupted && !result.failure?.cutOff;
     if (result.failure && !interruptLanded) {
-      this.resultFailed(result, result.failure);
+      const failure = result.failure;
+      const token = this.clientToken;
+      if (failure.cutOff?.class === "no_headroom" && token) {
+        // A spent token the pool can step past is that token's cut-off alone:
+        // the failure is told as it was, without the cut-off that would hold
+        // the whole Claude account, and the next turn runs on another token.
+        if (settleSetupTokenCutOff(token, failure.cutOff)) {
+          this.tokenStepped();
+          const { cutOff: _spent, ...rest } = failure;
+          this.resultFailed(result, rest);
+          return;
+        }
+      }
+      this.resultFailed(result, failure);
     } else if (this.interrupted) {
       this.resultInterrupted(result);
     } else {

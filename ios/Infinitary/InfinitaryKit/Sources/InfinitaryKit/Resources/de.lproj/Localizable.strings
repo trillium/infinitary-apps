@@ -3682,6 +3682,10 @@
 "settingsAutomationZoneNote" = "Läuft zu dieser Uhrzeit in der gewählten Zeitzone, wo auch immer dieser Computer ist. Die Automatisierung läuft nur, solange Infinitary geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.";
 "settingsAutomationZoneNoteThere" = "Läuft zu dieser Uhrzeit in der gewählten Zeitzone. Die Automatisierung läuft auf %1$@, nur solange Infinitary dort geöffnet und der Computer wach ist; ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald er zurück ist.";
 "settingsAutomationZoneThisComputer" = "%1$@ · dieser Computer";
+"settingsClaudeTokenSecretLabel" = "Claude-Token: %1$@";
+"settingsClaudeTokenUseOperation" = "Einen Claude-Durchgang mit dem Token von %1$@ starten";
+"settingsClaudeTokenUseReason" = "Infinitary startet einen Claude-Durchgang mit dem Token, den du für %1$@ aufbewahrt hast.";
+"settingsClaudeTokenUseResult" = "Der Token geht nur an den Claude-Client und sonst nirgends hin";
 "settingsCommandStartAtLogin" = "Deinen ersten Offizier und deine Crew starten, wenn du dich anmeldest.";
 "settingsCommandStop" = "Stoppen";
 "settingsCommandStopConfirm" = "Stoppen bestätigen";
@@ -4696,6 +4700,7 @@
 "settingsSecretsForgetRemovesThere" = "Infinitary entfernt es von %1$@, und danach kann keine Aufgabe es mehr nutzen.";
 "settingsSecretsForgottenThere" = "Secret auf %1$@ vergessen.";
 "settingsSecretsHistoryExported" = "Verlauf exportiert.";
+"settingsSecretsKeptClaudeToken" = "Infinitary bewahrt diesen Token für deinen Claude-Pool auf und startet damit Durchgänge ohne Rückfrage: Das Hinzufügen war deine Zustimmung. Entferne ihn in Einstellungen → Abos.";
 "settingsSecretsKeptForProgram" = "Infinitary bewahrt dies für einen Server auf, den du in Integrationen hinzugefügt hast, und gibt es dem Server bei jedem Start ohne Rückfrage: Es mit dem Server hinzuzufügen war deine Zustimmung. Entferne den Server dort, um es zu vergessen.";
 "settingsSecretsKeptLeftOver" = "Keine Berichtsverbindung nutzt diesen Header mehr, also geht nichts verloren, wenn du ihn vergisst.";
 "settingsSecretsKeptSignIn" = "Infinitary bewahrt dies für eine Anmeldung auf, die du in Integrationen vorgenommen hast, und nutzt es ohne Rückfrage: Die Anmeldung war deine Zustimmung. Melde dich dort ab, um es zu entfernen.";

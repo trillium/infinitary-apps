@@ -86,6 +86,13 @@
           "unpublished"
         ],
         "unknown": "installation"
+      },
+      {
+        "members": [
+          "usage-report",
+          "claude-token-pool"
+        ],
+        "unknown": null
       }
     ],
     "refusals": "The home checks more than these shapes can say, such as sizes in bytes and rules across fields. Its refusal comes back as the result's error."
@@ -85698,7 +85705,8 @@
                 "consumer": {
                   "type": "string",
                   "enum": [
-                    "usage-report"
+                    "usage-report",
+                    "claude-token-pool"
                   ]
                 },
                 "unnamed": {
@@ -86495,7 +86503,8 @@
                 "consumer": {
                   "type": "string",
                   "enum": [
-                    "usage-report"
+                    "usage-report",
+                    "claude-token-pool"
                   ]
                 },
                 "unnamed": {
@@ -87756,7 +87765,8 @@
                 "consumer": {
                   "type": "string",
                   "enum": [
-                    "usage-report"
+                    "usage-report",
+                    "claude-token-pool"
                   ]
                 },
                 "unnamed": {

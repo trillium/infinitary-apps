@@ -303,7 +303,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
-      // The account's own login and nothing ambient, none of the
+      // The account's own login, or the machine's default or the terminal's
+      // token, nothing else ambient, none of the
       // person's Claude notes, plus the session state events the settle rule
       // reads, the output bound, for the seat none of the client's per-turn
       // extras, and for a coding session the longest command time limit.
@@ -431,8 +432,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       stderr: input.stderr,
       ...(input.exit ? { exit: input.exit } : {}),
     }),
-    // The account's own login and nothing ambient, none of the person's
-    // Claude notes, plus the output bound.
+    // The account's own login, or the machine's default or the terminal's
+    // token, nothing else ambient, none of the person's Claude notes, plus the
+    // output bound.
     env: {
       ...claudeSessionEnv(input.env, input.configDir),
       ...CLAUDE_SESSION_ENV,

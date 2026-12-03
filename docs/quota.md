@@ -124,6 +124,7 @@ It is opt-in: with neither key set, nothing here applies and the sections above 
 
 - **What it holds** is the usage endpoint's own answer, the same JSON: a `limits` list, or `five_hour` and `seven_day` objects, each with a used percent and a reset time.
   One reader (`parseClaudeUsage`) serves both, so a source can be a saved copy of what the endpoint said or anything that prints the same numbers.
+  It may instead hold a quota-axi report, read as "A snapshot another machine keeps" describes, and then the report's own time dates the reading rather than the file's.
   A file is read as it stands; a program is a full path and its arguments, run without a shell with the environment every child gets, for no longer than ten seconds and with no more than 256 KiB printed.
 - **While a source is named it answers for every Claude account on the computer**, and the endpoint is not asked: no credential is resolved for the reading, the five-minute ask interval and the 429 backoff do not apply, and the account is not marked as having answered.
   A reading from outside proves nothing about the login, so it never clears a signed-out account (`noteAccepted` stays with the vendor's own answer); it does end a spent allowance when it shows more left, the same way a reading from the endpoint does (`AccountVault.noteReading`, "The cut-off on the account").
@@ -146,9 +147,12 @@ It is opt-in: with no `claudeTokenPool` nothing here applies.
   Two adapters are built (`src/core/quota/quotaSourceAdapters.ts`): an HTTP address with `{account}` in it, percent-encoded, and a path with `{account}` in it.
   A plain `http:` address is refused unless the settings say `allowInsecureTransport`, since a snapshot on a private network is often not served over TLS and that is the person's choice to make.
   An account name never reaches outside the folder a file path names.
-- **What the place serves** is the usage endpoint's own JSON for the account (`parseClaudeUsage`), the same as "A reading from outside", and an optional top-level `measuredAt` or `fetchedAt` (milliseconds, seconds or an ISO time) saying when it was measured.
-  Without one an address's answer is dated by the moment it was read and a file's by its modification time.
-  A body that holds no window is no reading, never "plenty left".
+- **What the place serves** is one of two shapes for the account.
+  The usage endpoint's own JSON (`parseClaudeUsage`), the same as "A reading from outside", with an optional top-level `measuredAt` or `fetchedAt` (milliseconds, seconds or an ISO time) saying when it was measured.
+  Or a quota-axi report, `{ generatedAt, schemaVersion, providers: [...] }`, the shape an `fm_quota`-style server answers `GET /fm_quota/<source>` with (`parseClaudeQuotaReport`): the first `provider: "claude"` entry's `windows` give each window's id, `percentRemaining` (or `100 - percentUsed`), `resetsAt` and `windowSeconds`, and its `pace.status` when it is one of ours.
+  A report is dated by its Claude entry's `state.refreshedAt`, else by `generatedAt`; an entry whose `state` says stale and gives no `refreshedAt` is no reading (`quota_source_failed`), since its windows are older than the report by an unknown amount.
+  Without a time an address's answer is dated by the moment it was read and a file's by its modification time.
+  A body that holds no window, including a report with no Claude entry, is no reading (`schema_unrecognized`), never "plenty left".
 - **The vendor is never asked in this mode.**
   While a pool names a source, the account row is read from the snapshot: no credential is resolved for it and the usage endpoint is not called, per token or otherwise (`claudeOutsideReading`, `src/core/claude/claudeTokenPool.ts`).
   The one machine that serves the snapshot is the only one that asks the vendor.
@@ -163,7 +167,7 @@ It is opt-in: with no `claudeTokenPool` nothing here applies.
 - **Reach.**
   It serves the home computer and a headless `Infinitary run`, like "A reading from outside", and it wins over `claudeQuotaFile` and `claudeQuotaCommand` when both are named.
 
-`src/core/quota/quotaSource.test.ts` holds the cache (one ask for a burst and none to the vendor, the age shown, a place that is down or silent) and both adapters; `src/core/claude/claudeTokenPool.test.ts` holds the row read from the snapshot without the vendor.
+`src/core/quota/quotaSource.test.ts` holds the cache (one ask for a burst and none to the vendor, the age shown, a place that is down or silent) and both adapters with both shapes; `src/core/claude/claudeTokenPool.test.ts` holds the row read from the snapshot without the vendor.
 
 ## Typed cut-offs
 

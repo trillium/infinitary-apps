@@ -10,6 +10,7 @@ import {
 } from "../outcome";
 import {
   buildWindow,
+  type PaceStatus,
   parseTimestamp,
   SESSION_WINDOW_SECONDS,
   WEEKLY_WINDOW_SECONDS,
@@ -105,6 +106,91 @@ export function parseClaudeUsage(
   windows.sort((a, b) => a.id.localeCompare(b.id));
   const credits = claudeCreditsFromUsage(extra);
   return { windows, ...(credits ? { credits } : {}) };
+}
+
+/** What a quota-axi report says about its Claude account, read by `parseClaudeQuotaReport`. */
+export type ClaudeQuotaReportReading = {
+  windows: QuotaWindowView[];
+  /**
+   * When the windows were measured: the provider's own `state.refreshedAt`,
+   * else the report's `generatedAt` unless the provider says it is stale.
+   * A stale provider without `refreshedAt` gives no time, since its windows
+   * are older than the report and nothing says by how much.
+   */
+  measuredAtMs?: number;
+  stale: boolean;
+};
+
+const PACE_STATUSES: readonly PaceStatus[] = ["ahead", "on_pace", "behind", "unknown"];
+
+/**
+ * Read a quota-axi report (`{ generatedAt, schemaVersion, providers: [...] }`,
+ * the shape a snapshot server such as `GET /fm_quota/<source>` serves) for
+ * its Claude account, or undefined when the body is not such a report.
+ *
+ * The windows are the first `provider: "claude"` entry's, each with its own
+ * `percentRemaining` (or `100 - percentUsed`), `resetsAt` and
+ * `windowSeconds`. The report's own pace status is kept when it is one of
+ * ours, since a stale provider says `unknown` there; otherwise the pace is
+ * worked out from the window's facts as for any reading. A report with no
+ * Claude entry, or one with no window, gives no windows.
+ */
+export function parseClaudeQuotaReport(
+  body: unknown,
+  now: number,
+): ClaudeQuotaReportReading | undefined {
+  const root = asRecord(body);
+  if (!root || !Array.isArray(root.providers)) return undefined;
+  const provider = root.providers
+    .map((entry) => asRecord(entry))
+    .find((entry) => entry?.provider === "claude");
+  if (!provider) return { windows: [], stale: false };
+
+  const windows: QuotaWindowView[] = [];
+  for (const entry of Array.isArray(provider.windows) ? provider.windows : []) {
+    const window = windowFromReport(asRecord(entry), now);
+    if (window && !windows.some((existing) => existing.id === window.id)) windows.push(window);
+  }
+  windows.sort((a, b) => a.id.localeCompare(b.id));
+
+  const state = asRecord(provider.state);
+  const stale = state?.stale === true || state?.status === "stale";
+  const refreshedAt = parseTimestamp(state?.refreshedAt);
+  const generatedAt = stale ? undefined : parseTimestamp(root.generatedAt);
+  const measuredAtMs = refreshedAt ?? generatedAt;
+  return { windows, stale, ...(measuredAtMs !== undefined ? { measuredAtMs } : {}) };
+}
+
+function windowFromReport(
+  slot: Record<string, unknown> | undefined,
+  now: number,
+): QuotaWindowView | undefined {
+  const id = slot ? asString(slot.id) : undefined;
+  if (!slot || !id) return undefined;
+  const used = asNumber(slot.percentUsed);
+  const remaining =
+    asNumber(slot.percentRemaining) ?? (used !== undefined ? clampPercent(100 - used) : undefined);
+  const resetsAtMs = parseTimestamp(slot.resetsAt);
+  if (remaining === undefined && resetsAtMs === undefined) return undefined;
+  const kind = asString(slot.kind);
+  const windowSeconds =
+    asNumber(slot.windowSeconds) ??
+    (kind === "session"
+      ? SESSION_WINDOW_SECONDS
+      : kind === "weekly" || kind === "model"
+        ? WEEKLY_WINDOW_SECONDS
+        : undefined);
+  const window = buildWindow({
+    id,
+    label: CLAUDE_WINDOW_LABELS[id] ?? asString(slot.label) ?? claudeWindowLabel(id),
+    ...(remaining !== undefined ? { percentRemaining: remaining } : {}),
+    ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
+    ...(windowSeconds !== undefined ? { windowSeconds } : {}),
+    now,
+  });
+  const reported = asString(asRecord(slot.pace)?.status);
+  const pace = PACE_STATUSES.find((status) => status === reported);
+  return pace ? { ...window, pace } : window;
 }
 
 /**

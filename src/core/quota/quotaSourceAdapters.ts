@@ -8,10 +8,12 @@ import type { QuotaSource } from "./quotaSource";
  * The places a snapshot can be read from (docs/quota.md, "A snapshot another
  * machine keeps"): a small HTTP server that machine runs, or a file it
  * keeps current. Each answers with the usage endpoint's own JSON for one
- * account (`parseClaudeUsage`), and a body that is not that is no reading,
+ * account (`parseClaudeUsage`) or a quota-axi report holding its `claude`
+ * entry (`parseClaudeQuotaReport`), and a body that is neither is no reading,
  * never "plenty left". A body may say when it was measured, in `measuredAt`
- * or `fetchedAt`; without that, an address's answer is dated by the moment it
- * was read and a file's by its own modification time.
+ * or `fetchedAt`, or a report in its Claude entry's `state.refreshedAt` or
+ * its `generatedAt`; without that, an address's answer is dated by the moment
+ * it was read and a file's by its own modification time.
  *
  * A place that cannot answer rejects, so the cache (`cachedQuotaSource`)
  * keeps the reading it holds instead of replacing it with nothing.
@@ -44,7 +46,10 @@ function measuredAtOf(body: unknown, now: number): number | undefined {
 function readingOf(body: unknown, now: number, fallbackAt: number): ProviderOutcome {
   const outcome = claudeQuotaFromBody(body, now);
   if (outcome.status !== "ok") return outcome;
-  return { ...outcome, measuredAt: measuredAtOf(body, now) ?? Math.min(now, fallbackAt) };
+  return {
+    ...outcome,
+    measuredAt: measuredAtOf(body, now) ?? outcome.measuredAt ?? Math.min(now, fallbackAt),
+  };
 }
 
 function withAccount(template: string, account: string): string {

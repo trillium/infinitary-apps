@@ -83,6 +83,25 @@ describe("scanTokenFolder", () => {
   });
 });
 
+describe("a folder laid out like a person's real one", () => {
+  it("makes only the plain .token files members; backups, .new, .meta, the index and subfolders are ignored", async () => {
+    const dir = folderWith({
+      "mel@example.com.meta": { text: "{}" },
+      "mel@example.com.token": { text: TOKENS.mel },
+      "mel@example.com.token.bak-20261115-revoked": { text: TOKENS.shared },
+      "shared.token": { text: TOKENS.shared },
+      "shared.token.bak-20261126-invalid": { text: TOKENS.mel },
+      "shared.token.new": { text: TOKENS.mel },
+      "INDEX.md": { text: "index" },
+    });
+    mkdirSync(join(dir, "backup-20261130-120650"));
+    writeFileSync(join(dir, "backup-20261130-120650", "old.token"), TOKENS.shared, { mode: 0o600 });
+    const scan = await scanTokenFolder(dir);
+    expect(scan.tokens.map((token) => token.account)).toEqual(["mel@example.com", "shared"]);
+    expect(scan.skipped).toEqual({ open: 0, notOwn: 0, notFile: 0 });
+  });
+});
+
 describe("the folder as the launch's token", () => {
   const start = (dir: string, log = vi.fn()) => {
     configureClaudeTokenFolder(dir, { log });

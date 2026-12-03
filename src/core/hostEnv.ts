@@ -132,6 +132,7 @@ async function runCapture(env: NodeJS.ProcessEnv): Promise<LoginPathCapture> {
  * that costs and what stands in. The token their terminal sets is then not
  * known, and the account is the token folder's (`claudeTokenFolder.ts`).
  */
+// i18n-exempt: a log line a developer reads, never shown in the app.
 export const TERMINAL_TIMEOUT_NOTE =
   "the terminal did not answer in time, so the Claude token it sets is not known; Claude runs on the token folder instead";
 

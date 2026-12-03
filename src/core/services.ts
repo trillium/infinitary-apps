@@ -31,7 +31,6 @@ import { describeClaudeClient, primeClaudeExecutable } from "./claude/claudeCli"
 import { claudeReportingDeps } from "./claude/claudeCostPolicy";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { readSetupToken } from "./claude/claudeSetupToken";
-import { adoptDefaultTokenFolder } from "./claude/claudeTokenFolder";
 import { createClaudeSessionFactory } from "./claude/session";
 import { AutoSavedResets } from "./codex/autoSavedResets";
 import {
@@ -209,9 +208,6 @@ export async function createServices(
   void loginPath
     .then(() => primeClaudeExecutable())
     .then(() => console.info(`[claude-client] ${describeClaudeClient()}`));
-  // The tokens the person already keeps in a folder on this Mac, so a launch
-  // that no shell answered still runs on them (docs/claude-client.md).
-  adoptDefaultTokenFolder();
   const claudeBackend = new ClaudeAuthBackend({
     keychain: host.keychain,
     setupToken: () => readSetupToken(),

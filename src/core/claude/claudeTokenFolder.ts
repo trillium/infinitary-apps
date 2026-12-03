@@ -122,6 +122,7 @@ function pickFromFolder(deps: FolderDeps): Promise<string | undefined> {
   if (!folder) return Promise.resolve(undefined);
   const token = (async () => {
     const scan = await scanTokenFolder(folder, deps);
+    // i18n-exempt: a log line a developer reads, never shown in the app.
     const log = deps.log ?? ((line: string) => console.info(`[claude-tokens] ${line}`));
     const line = describeScan(scan);
     if (line !== lastLogged) {
@@ -143,6 +144,7 @@ function pickFromFolder(deps: FolderDeps): Promise<string | undefined> {
   return token;
 }
 
+// i18n-exempt: the words below are a log line a developer reads, never shown in the app.
 /** One plain line: how many tokens the folder gave and how many files were passed over, no names. */
 export function describeScan(scan: TokenFolderScan): string {
   const { open, notOwn, notFile } = scan.skipped;

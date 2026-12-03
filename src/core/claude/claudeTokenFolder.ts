@@ -144,15 +144,16 @@ function pickFromFolder(deps: FolderDeps): Promise<string | undefined> {
   return token;
 }
 
-// i18n-exempt: the words below are a log line a developer reads, never shown in the app.
 /** One plain line: how many tokens the folder gave and how many files were passed over, no names. */
 export function describeScan(scan: TokenFolderScan): string {
   const { open, notOwn, notFile } = scan.skipped;
+  // i18n-exempt: a log line a developer reads, never shown in the app.
   const passed = [
     open > 0 ? `${open} readable by others` : "",
     notOwn > 0 ? `${notOwn} owned by someone else` : "",
     notFile > 0 ? `${notFile} not a plain file` : "",
   ].filter(Boolean);
+  // i18n-exempt: a log line a developer reads, never shown in the app.
   const base = `the token folder holds ${scan.tokens.length} usable token${scan.tokens.length === 1 ? "" : "s"}`;
   return passed.length > 0 ? `${base}; passed over: ${passed.join(", ")}` : base;
 }

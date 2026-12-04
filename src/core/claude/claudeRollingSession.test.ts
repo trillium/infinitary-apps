@@ -611,7 +611,16 @@ describe("a pooled token refused as spent", () => {
       ["mel@example.com", MEL],
       ["shared@example.com", SHARED],
     ]);
-    const { readings } = await runTwoTurns({ overageStatus: "allowed", isUsingOverage: true });
+    const { readings } = await runTwoTurns({ overageStatus: "allowed" });
+    expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
+  });
+
+  it("still tells the account when the turn is answering on extra usage and extra usage is not named as allowed", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { readings } = await runTwoTurns({ isUsingOverage: true });
     expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
   });
 

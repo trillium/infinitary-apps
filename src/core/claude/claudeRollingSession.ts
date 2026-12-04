@@ -110,6 +110,7 @@ type Starting = {
   stopAsked?: Interrupt;
 };
 /** Served to the model, in English: the turn went on a spent token and its work so far is in the conversation. */
+// i18n-exempt: served to the model, which is always told in English.
 const CARRY_ON_TEXT =
   "The token this turn ran on ran out part-way through. Carry on from where you stopped; do not start the request over.";
 

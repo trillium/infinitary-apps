@@ -519,7 +519,8 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
   With no source, every token is unmetered and the first readable one is used.
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
 - **Only the picked token is read.**
-  The account is chosen from the settings and the allowance readings, and then that one token's file or protected entry is read; a token a turn does not run on is never opened, and a picked token that cannot be read is passed over for the next in the order, and then for a held token, the soonest reset first. A token passed over as unreadable is not somewhere to step to until the pool is set up again, so a refusal whose only other token cannot be read stays the account's cut-off.
+  The account is chosen from the settings and the allowance readings, and then that one token's file or protected entry is read; a token a turn does not run on is never opened, and a picked token that cannot be read is passed over for the next in the order, and then for a held token, the soonest reset first.
+  A token passed over as unreadable is not somewhere to step to until the pool is set up again, so a refusal whose only other token cannot be read stays the account's cut-off.
 - **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch usually see one token; a read on each side of a thirty-second boundary can see two.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
 - **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.

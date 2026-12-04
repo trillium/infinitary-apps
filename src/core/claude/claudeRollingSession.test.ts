@@ -514,7 +514,7 @@ describe("a pooled token refused as spent", () => {
 
   async function runTwoTurns() {
     let turns = 0;
-    const readings: Array<{ status: string }> = [];
+    const readings: Array<{ status: string; resetsAt?: number }> = [];
     const resetsAt = Math.floor(Date.now() / 1000) + 3600;
     const { factory, attachments } = scriptedClaudeQuery({
       onInput: (message, emit) => {
@@ -615,9 +615,13 @@ describe("a pooled token refused as spent", () => {
       ],
       { "shared@example.com": earliest },
     );
-    const { events } = await runTwoTurns();
+    const { events, readings } = await runTwoTurns();
     expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
       cutOff: { class: "no_headroom", resetsAt: earliest },
     });
+    // The quota row ends at the same moment, in seconds, not at the last token's later reset.
+    expect(readings.filter((reading) => reading.status === "rejected")).toEqual([
+      expect.objectContaining({ resetsAt: Math.ceil(earliest / 1000) }),
+    ]);
   });
 });

@@ -444,10 +444,13 @@ if [ "$input" = 1 ] && [ "$turn" = 1 ]; then
   export TMPDIR="$HOME/.claude-client-tmp"
   mkdir -p "$CLAUDE_CONFIG_DIR" "$TMPDIR" || exit 2
   chmod 700 "$CLAUDE_CONFIG_DIR" || exit 2
+  app_token="$CLAUDE_CODE_OAUTH_TOKEN"
   unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_OAUTH_REFRESH_TOKEN
   unset ANTHROPIC_BASE_URL
   if [ "$mock_credential" = subscription ]; then
-    export CLAUDE_CODE_OAUTH_TOKEN=${shellLiteral(MOCK_CLAUDE_OAUTH_TOKEN)}
+    # A setup token the app itself passed (a pooled one) is the client's credential; only a
+    # run that passed none gets the stand-in, so the journeys that never pool read as before.
+    export CLAUDE_CODE_OAUTH_TOKEN="\${app_token:-${MOCK_CLAUDE_OAUTH_TOKEN}}"
   elif [ "$mock_credential" != settings ]; then
     export ANTHROPIC_API_KEY=${shellLiteral(MOCK_CLAUDE_API_KEY)}
   fi

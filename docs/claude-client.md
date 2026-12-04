@@ -500,7 +500,7 @@ The account's access is then `setup-token` when no organization's or the person'
 - A refusal says to replace the token where the program reads it, then press Try again (`CLAUDE_ACCESS_REFUSED_TEXT`, `claudeAccessRefusedText`).
 
 Only a settings tier can name the address requests go to (`CLAUDE_GATEWAY_SOURCES`); a setup token never does.
-It serves the computer the run is on: a computer a task is placed on, and the app's window with no run settings file, read none.
+It serves the computer the run is on: a computer a task is placed on reads none, and the app's window with no run settings file reads the saved pool and the token folder ("The pool as a setting", "A folder of setup tokens").
 A token the app keeps in its own protected secrets is read the same way ("The pool as a setting"); a Settings control that adds one is not built yet, and the program or pool a run names comes first (`docs/secrets.md`, the Claude row).
 
 `src/core/claude/claudeSetupToken.test.ts` holds the program's reading, the token reaching a rolling and a one-shot client and no other, and `claudeAuth.test.ts` the account's access, stamp and order against a company's token command.
@@ -518,7 +518,7 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
 - **Where the allowance comes from** is the pool's quota source, a snapshot one machine keeps ("A snapshot another machine keeps", `docs/quota.md`).
   With no source, every token is unmetered and the first readable one is used.
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
-- **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch see one token.
+- **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch usually see one token; a read on each side of a thirty-second boundary can see two.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
 - **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
 
@@ -529,7 +529,7 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
 The pool is also an app setting, kept in `userData/claude-token-pool.json` (0600) by `claudeTokenPoolStore`, the file's one writer (`src/core/claude/claudeTokenPoolStore.ts`).
 It holds the tokens in the order the person gave them, the rule, the reserve, where the allowance is read from and the holds below, and no token's value.
 A token pasted in is a hidden Secrets entry the file names by reference, tagged with the `claude-token-pool` consumer and read only through the `claude-setup-token` broker, a sign-in broker ("App sign-ins", `docs/secrets.md`); a token the person keeps in a file of their own is named by its full path, as in a run's pool.
-`services.ts` applies the saved pool at launch, and a run's settings file that already named a program or a pool wins for its run: `apply` leaves it alone.
+`services.ts` applies the saved pool at launch, and a run's settings file that already named a program, a pool or a token folder (`claudeTokenFolder`) wins for its run: `apply` leaves it alone.
 
 - **Two rules.**
   `most-left` is the pick above.
@@ -560,8 +560,8 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   The folder is listed again on every pick, so an added, replaced or removed token is in use within thirty seconds (`SETUP_TOKEN_CACHE_MS`).
   Nothing needs a restart.
 - **Which token a launch uses.**
-  In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; the account chosen in Settings; this folder; then the token the person's terminal sets.
-  The folder comes before the terminal's token so that a Dock launch, where the interactive-shell ask times out, never lands on a stale Keychain login by default.
+  In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`, or the app's saved pool ("The pool as a setting"); then this folder.
+  The saved pool is not applied while a run names a program, a pool or its own folder.
   With no allowance source the first readable token in name order is used.
 - **What is said.**
   When the shell ask times out the log says so in plain words and that the folder is used instead (`TERMINAL_TIMEOUT_NOTE`, `src/core/hostEnv.ts`).

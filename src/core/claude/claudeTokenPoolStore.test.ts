@@ -1,13 +1,15 @@
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   configureClaudeSetupToken,
+  readSetupToken,
   settleSetupTokenCutOff,
   setupTokenLogin,
 } from "./claudeSetupToken";
+import { configureClaudeTokenFolder } from "./claudeTokenFolder";
 import { configureClaudeTokenPool, pickPoolToken } from "./claudeTokenPool";
 import { CLAUDE_TOKEN_POOL_FILE, claudeTokenPoolStore } from "./claudeTokenPoolStore";
 
@@ -24,6 +26,7 @@ const SHARED = "sk-ant-oat01-store-shared-not-a-real-token-2222222222";
 afterEach(() => {
   configureClaudeTokenPool(undefined);
   configureClaudeSetupToken(undefined);
+  configureClaudeTokenFolder(undefined);
 });
 
 function setup() {
@@ -202,5 +205,18 @@ describe("the Claude token pool a person keeps in Settings", () => {
     configureClaudeTokenPool({ tokens: [{ account: "run@example.com", file: runFile }] });
     claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
     expect((await pickPoolToken())?.account).toBe("run@example.com");
+  });
+
+  it("yields to a token folder a run's settings file named", async () => {
+    const { store, dir, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    const folder = join(dir, "run-tokens");
+    mkdirSync(folder, { mode: 0o700 });
+    chmodSync(folder, 0o700);
+    writeFileSync(join(folder, "run@example.com.token"), SHARED, { mode: 0o600 });
+    configureClaudeTokenPool(undefined);
+    configureClaudeTokenFolder(folder);
+    claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
+    expect(await readSetupToken()).toBe(SHARED);
   });
 });

@@ -110,6 +110,11 @@ function start(deps: FolderDeps): void {
   registerFolderSetupTokens(configured ? { read: () => pickFromFolder(deps) } : undefined);
 }
 
+/** Whether a run's settings file named the folder, as opposed to the default one every Mac has. */
+export function claudeTokenFolderIsExplicit(): boolean {
+  return configured?.explicit === true;
+}
+
 /** The folder in use, for a line that says where tokens come from. */
 export function claudeTokenFolder(): string | undefined {
   return configured?.folder;

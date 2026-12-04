@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import { type HostProgram, runHostProgram } from "../hostProgram";
 import type { ProviderOutcome } from "./outcome";
-import { parseClaudeUsage } from "./providers/claude";
+import { parseClaudeQuotaReport, parseClaudeUsage } from "./providers/claude";
 
 /**
  * A Claude allowance reading the person supplies from outside
@@ -15,7 +15,8 @@ import { parseClaudeUsage } from "./providers/claude";
  * `limits`, `five_hour` and `seven_day` windows, each a used percent and a
  * reset time - so one reader (`parseClaudeUsage`) serves both, and a source
  * can be a saved copy of what the endpoint said, or built from anything else
- * that knows the numbers.
+ * that knows the numbers. A quota-axi report (`providers[]`, each with
+ * `windows[]`) is read too, for its `claude` entry (`parseClaudeQuotaReport`).
  *
  * A source that cannot answer is never papered over with the endpoint's
  * reading or with a zero: the row says it could not be read, and why.
@@ -72,8 +73,24 @@ const failed = (reason: string): ProviderOutcome => ({
   reason,
 });
 
-/** One answer's JSON read as a usage reading, or why it is none. */
+/**
+ * One answer's JSON read as a usage reading, or why it is none. A quota-axi
+ * report carries when it was measured, so its reading is dated by that; a
+ * stale one that says no time is not a reading, since its age is unknown.
+ */
 export function claudeQuotaFromBody(body: unknown, now: number): ProviderOutcome {
+  const report = parseClaudeQuotaReport(body, now);
+  if (report) {
+    if (report.windows.length === 0) return failed(QUOTA_SOURCE_UNRECOGNIZED);
+    if (report.stale && report.measuredAtMs === undefined) return failed(QUOTA_SOURCE_FAILED);
+    return {
+      status: "ok",
+      windows: report.windows,
+      ...(report.measuredAtMs !== undefined
+        ? { measuredAt: Math.min(now, report.measuredAtMs) }
+        : {}),
+    };
+  }
   const { windows, credits } = parseClaudeUsage(body, now);
   // A body with no window is not "nothing left" and not "plenty left": it is not a reading.
   if (windows.length === 0) return failed(QUOTA_SOURCE_UNRECOGNIZED);
@@ -95,9 +112,9 @@ async function readFileSource(path: string, now: number): Promise<ProviderOutcom
   const info = await stat(path);
   if (!info.isFile() || info.size > QUOTA_SOURCE_MAX_BYTES) return failed(QUOTA_SOURCE_FAILED);
   const outcome = claudeQuotaFromText(await readFile(path, "utf8"), now);
-  // The reading was taken when the file was last written, not when it was read.
+  // The reading was taken when the body says, or else when the file was last written, not when it was read.
   return outcome.status === "ok"
-    ? { ...outcome, measuredAt: Math.min(now, Math.round(info.mtimeMs)) }
+    ? { ...outcome, measuredAt: outcome.measuredAt ?? Math.min(now, Math.round(info.mtimeMs)) }
     : outcome;
 }
 

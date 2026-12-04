@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "claude-token-pool-quota-report",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "A command-started Infinitary on several Claude tokens now reads quota reports from another computer",
+      "body": "When the place a pool of Claude tokens reads its allowance from serves a quota report listing several services, Infinitary now reads the Claude part of it. Before, every account read as unknown and turns ran in the order the tokens were listed. A report that says its Claude reading is out of date and not when it was taken is not used.",
+      "noPicture": "The setting is read by a command started in a terminal or at boot; nothing on screen changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

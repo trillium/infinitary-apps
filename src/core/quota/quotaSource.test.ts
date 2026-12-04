@@ -31,6 +31,48 @@ const READING = {
   seven_day: { utilization: 60, resets_at: "2026-12-04T00:00:00Z" },
 };
 
+/** A quota-axi report, the shape an `fm_quota`-style snapshot server serves for one source. */
+const REPORT = {
+  generatedAt: "2026-12-01T11:40:00Z",
+  schemaVersion: 5,
+  providers: [
+    { provider: "codex", windows: [{ id: "window:720h", percentRemaining: 5 }] },
+    {
+      provider: "claude",
+      plan: "max",
+      state: { status: "fresh", stale: false, refreshedAt: "2026-12-01T11:39:00Z" },
+      windows: [
+        {
+          id: "five_hour",
+          label: "session",
+          kind: "session",
+          percentRemaining: 70,
+          resetsAt: "2026-12-01T15:00:00+00:00",
+          windowSeconds: 18000,
+          pace: { status: "behind" },
+        },
+        {
+          id: "seven_day",
+          label: "week",
+          kind: "weekly",
+          percentRemaining: 40,
+          resetsAt: "2026-12-04T00:00:00+00:00",
+          windowSeconds: 604800,
+          pace: { status: "ahead" },
+        },
+        {
+          id: "model:fable",
+          label: "Fable week",
+          kind: "model",
+          percentRemaining: 94,
+          resetsAt: "2026-12-04T00:00:00+00:00",
+          pace: { status: "unknown", reason: "stale" },
+        },
+      ],
+    },
+  ],
+};
+
 const okOutcome = (measuredAt: number, left = 40): ProviderOutcome => ({
   status: "ok",
   windows: [{ id: "seven_day", label: "Weekly", percentRemaining: left }],
@@ -253,6 +295,97 @@ describe("the HTTP place", () => {
     });
   });
 
+  it("reads the Claude entry of a quota-axi report, dated by when that entry was refreshed", async () => {
+    const source = httpQuotaSource({
+      id: "fm-quota",
+      url: SNAPSHOT_URL,
+      allowInsecureTransport: true,
+      http: ok(REPORT),
+      now: () => NOW,
+    });
+    const outcome = await source.read("a@example.com");
+    expect(outcome.status).toBe("ok");
+    expect(
+      outcome.windows.map((window) => [
+        window.id,
+        window.label,
+        window.percentRemaining,
+        window.pace,
+        window.windowSeconds,
+      ]),
+    ).toEqual([
+      ["five_hour", "session", 70, "behind", 18_000],
+      ["model:fable", "Fable week", 94, "unknown", 604_800],
+      ["seven_day", "weekly", 40, "ahead", 604_800],
+    ]);
+    expect(outcome.windows[0]?.resetsAtMs).toBe(Date.parse("2026-12-01T15:00:00Z"));
+    expect(outcome.measuredAt).toBe(Date.parse("2026-12-01T11:39:00Z"));
+  });
+
+  it("dates a report whose Claude entry says no refresh time by when the report was made", async () => {
+    const claude = { ...REPORT.providers[1], state: { status: "fresh", stale: false } };
+    const source = httpQuotaSource({
+      id: "fm-quota",
+      url: SNAPSHOT_URL,
+      allowInsecureTransport: true,
+      http: ok({ ...REPORT, providers: [claude] }),
+      now: () => NOW,
+    });
+    expect((await source.read("a")).measuredAt).toBe(Date.parse("2026-12-01T11:40:00Z"));
+  });
+
+  it("calls a stale report entry that says no time no reading, since its age is unknown", async () => {
+    const stale = { ...REPORT.providers[1], state: { status: "stale", stale: true } };
+    const source = httpQuotaSource({
+      id: "fm-quota",
+      url: SNAPSHOT_URL,
+      allowInsecureTransport: true,
+      http: ok({ ...REPORT, providers: [stale] }),
+      now: () => NOW,
+    });
+    expect(await source.read("a")).toMatchObject({
+      status: "unavailable",
+      windows: [],
+      reason: "quota_source_failed",
+    });
+
+    const dated = {
+      ...REPORT.providers[1],
+      state: { status: "stale", stale: true, refreshedAt: "2026-12-01T09:00:00Z" },
+    };
+    const datedSource = httpQuotaSource({
+      id: "fm-quota",
+      url: SNAPSHOT_URL,
+      allowInsecureTransport: true,
+      http: ok({ ...REPORT, providers: [dated] }),
+      now: () => NOW,
+    });
+    const outcome = await datedSource.read("a");
+    expect(outcome.status).toBe("ok");
+    expect(outcome.measuredAt).toBe(Date.parse("2026-12-01T09:00:00Z"));
+  });
+
+  it("calls a report with no Claude entry, or a Claude entry with no window, no reading", async () => {
+    for (const providers of [
+      [REPORT.providers[0]],
+      [{ provider: "claude", windows: [] }],
+      [{ provider: "claude", windows: [{ id: "five_hour", label: "session" }] }],
+    ]) {
+      const source = httpQuotaSource({
+        id: "fm-quota",
+        url: SNAPSHOT_URL,
+        allowInsecureTransport: true,
+        http: ok({ ...REPORT, providers }),
+        now: () => NOW,
+      });
+      expect(await source.read("a")).toMatchObject({
+        status: "unavailable",
+        windows: [],
+        reason: "schema_unrecognized",
+      });
+    }
+  });
+
   it("rejects an error answer so the cache can keep what it holds", async () => {
     const source = httpQuotaSource({
       id: "fm-quota",
@@ -306,6 +439,19 @@ describe("the file place", () => {
     const outcome = await source.read("a@example.com");
     expect(outcome.status).toBe("ok");
     expect(outcome.measuredAt).toBe(NOW - 20 * MINUTE);
+  });
+
+  it("dates a quota-axi report by its own time, not the file's", async () => {
+    const dir = snapshotDir({ "a@example.com.json": REPORT });
+    const source = fileQuotaSource({
+      id: "cache",
+      path: join(dir, "{account}.json"),
+      now: () => NOW,
+    });
+    const outcome = await source.read("a@example.com");
+    expect(outcome.status).toBe("ok");
+    expect(outcome.windows).toHaveLength(3);
+    expect(outcome.measuredAt).toBe(Date.parse("2026-12-01T11:39:00Z"));
   });
 
   it("rejects when the account has no file", async () => {

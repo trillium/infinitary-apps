@@ -65,6 +65,41 @@ describe("a Claude reading from a file", () => {
     expect(outcome?.windows).toMatchObject([{ id: "five_hour", percentRemaining: 90 }]);
   });
 
+  it("reads a quota-axi report's Claude entry, dated by the report rather than the file", async () => {
+    const report = {
+      generatedAt: "2026-11-30T11:00:00Z",
+      schemaVersion: 5,
+      providers: [
+        {
+          provider: "claude",
+          state: { status: "fresh", stale: false },
+          windows: [
+            {
+              id: "five_hour",
+              kind: "session",
+              percentRemaining: 70,
+              resetsAt: READING.five_hour.resets_at,
+            },
+            {
+              id: "seven_day",
+              kind: "weekly",
+              percentRemaining: 40,
+              resetsAt: READING.seven_day.resets_at,
+            },
+          ],
+        },
+      ],
+    };
+    configureClaudeQuotaSource({ file: readingFile(report) });
+    const outcome = await readClaudeQuotaSource({ now: () => NOW });
+    expect(outcome?.status).toBe("ok");
+    expect(outcome?.windows.map((window) => [window.id, window.percentRemaining])).toEqual([
+      ["five_hour", 70],
+      ["seven_day", 40],
+    ]);
+    expect(outcome?.measuredAt).toBe(Date.parse("2026-11-30T11:00:00Z"));
+  });
+
   it("says it could not read a file that is missing, or that is not a file", async () => {
     configureClaudeQuotaSource({
       file: join(scratchDir("infinitary-quota-source-"), "absent.json"),
@@ -82,7 +117,16 @@ describe("a Claude reading from a file", () => {
   });
 
   it("is not a reading when it holds nothing the reader recognizes, never a zero and never plenty", async () => {
-    for (const text of ["not json", "{}", "[]", JSON.stringify({ nimbus_quill: { percent: 5 } })]) {
+    for (const text of [
+      "not json",
+      "{}",
+      "[]",
+      JSON.stringify({ nimbus_quill: { percent: 5 } }),
+      JSON.stringify({
+        providers: [{ provider: "codex", windows: [{ id: "w", percentRemaining: 5 }] }],
+      }),
+      JSON.stringify({ providers: "claude" }),
+    ]) {
       configureClaudeQuotaSource({ file: readingFile(undefined, text) });
       expect(await readClaudeQuotaSource({ now: () => Date.now() })).toEqual({
         status: "unavailable",

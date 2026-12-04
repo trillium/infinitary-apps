@@ -10,7 +10,7 @@ import { seedTask } from "./seedTask";
 describe("a turn sent again on the next Claude token", () => {
   it("puts one feed line on the task's timeline", () => {
     const { tasks } = taskProtocolFixture();
-    seedTask(tasks, { id: "builder", title: "Build", status: "active" });
+    seedTask(tasks, { id: "builder", title: "Build", status: "idle" });
     tasks.turns.tokenStepped("builder");
     const lines = tasks.timeline("builder").filter((event) => event.text.includes("next token"));
     expect(lines).toHaveLength(1);

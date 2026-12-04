@@ -3699,7 +3699,7 @@
 "settingsClaudeTokensCancel" = "取消";
 "settingsClaudeTokensClose" = "关闭";
 "settingsClaudeTokensCodeLabel" = "页面显示的代码（如果有）";
-"settingsClaudeTokensDescription" = "Claude 使用此文件夹中的令牌文件登录，优先于终端中设置的任何令牌。";
+"settingsClaudeTokensDescription" = "此文件夹中的每个令牌文件都已由 Claude 使用，优先于终端中设置的任何令牌。无需导入。";
 "settingsClaudeTokensDigest" = "指纹 %1$@";
 "settingsClaudeTokensFolder" = "文件夹：%1$@";
 "settingsClaudeTokensFolderMissing" = "文件夹还不存在。添加令牌时会创建它。";

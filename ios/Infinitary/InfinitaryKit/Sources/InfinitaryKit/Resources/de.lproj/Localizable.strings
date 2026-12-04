@@ -3699,7 +3699,7 @@
 "settingsClaudeTokensCancel" = "Abbrechen";
 "settingsClaudeTokensClose" = "Schließen";
 "settingsClaudeTokensCodeLabel" = "Code von der Seite, falls sie einen anzeigt";
-"settingsClaudeTokensDescription" = "Claude meldet sich mit einer Token-Datei aus diesem Ordner an, vor jedem im Terminal gesetzten Token.";
+"settingsClaudeTokensDescription" = "Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.";
 "settingsClaudeTokensDigest" = "Fingerabdruck %1$@";
 "settingsClaudeTokensFolder" = "Ordner: %1$@";
 "settingsClaudeTokensFolderMissing" = "Der Ordner existiert noch nicht. Beim Hinzufügen eines Tokens wird er angelegt.";

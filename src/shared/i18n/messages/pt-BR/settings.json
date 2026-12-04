@@ -266,7 +266,7 @@
   "settingsClaudeTokensCancel": "Cancelar",
   "settingsClaudeTokensClose": "Fechar",
   "settingsClaudeTokensCodeLabel": "Código da página, se ela mostrar um",
-  "settingsClaudeTokensDescription": "O Claude entra com um arquivo de token desta pasta, antes de qualquer token definido em um terminal.",
+  "settingsClaudeTokensDescription": "O Claude já usa cada arquivo de token desta pasta, antes de qualquer token definido em um terminal. Não há nada para importar.",
   "settingsClaudeTokensDigest": "Impressão digital {digest}",
   "settingsClaudeTokensFolder": "Pasta: {path}",
   "settingsClaudeTokensFolderMissing": "A pasta ainda não existe. Adicionar um token a cria.",

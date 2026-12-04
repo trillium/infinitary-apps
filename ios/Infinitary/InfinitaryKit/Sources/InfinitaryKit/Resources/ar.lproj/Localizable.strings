@@ -3699,7 +3699,7 @@
 "settingsClaudeTokensCancel" = "إلغاء";
 "settingsClaudeTokensClose" = "إغلاق";
 "settingsClaudeTokensCodeLabel" = "الرمز من الصفحة، إن عرضت واحدًا";
-"settingsClaudeTokensDescription" = "يسجّل Claude الدخول بملف رمز من هذا المجلد، قبل أي رمز مضبوط في الطرفية.";
+"settingsClaudeTokensDescription" = "كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.";
 "settingsClaudeTokensDigest" = "البصمة %1$@";
 "settingsClaudeTokensFolder" = "المجلد: %1$@";
 "settingsClaudeTokensFolderMissing" = "المجلد غير موجود بعد. إضافة رمز تنشئه.";

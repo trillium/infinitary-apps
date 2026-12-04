@@ -266,7 +266,7 @@
   "settingsClaudeTokensCancel": "Cancelar",
   "settingsClaudeTokensClose": "Cerrar",
   "settingsClaudeTokensCodeLabel": "Código de la página, si muestra uno",
-  "settingsClaudeTokensDescription": "Claude inicia sesión con un archivo de token de esta carpeta, antes que cualquier token definido en una terminal.",
+  "settingsClaudeTokensDescription": "Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.",
   "settingsClaudeTokensDigest": "Huella {digest}",
   "settingsClaudeTokensFolder": "Carpeta: {path}",
   "settingsClaudeTokensFolderMissing": "La carpeta aún no existe. Al añadir un token se crea.",

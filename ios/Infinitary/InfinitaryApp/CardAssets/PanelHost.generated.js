@@ -85400,29 +85400,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يسجّل Claude الدخول بملف رمز من هذا المجلد، قبل أي رمز مضبوط في الطرفية.`;
+        return `كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.`;
       case "de":
-        return `Claude meldet sich mit einer Token-Datei aus diesem Ordner an, vor jedem im Terminal gesetzten Token.`;
+        return `Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.`;
       case "es":
-        return `Claude inicia sesión con un archivo de token de esta carpeta, antes que cualquier token definido en una terminal.`;
+        return `Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.`;
       case "fr":
-        return `Claude se connecte avec un fichier de jeton de ce dossier, avant tout jeton défini dans un terminal.`;
+        return `Claude utilise déjà chaque fichier de jeton de ce dossier, avant tout jeton défini dans un terminal. Rien à importer.`;
       case "ja":
-        return `Claude は、ターミナルで設定されたトークンより先に、このフォルダのトークンファイルでサインインします。`;
+        return `このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。`;
       case "ko":
-        return `Claude는 터미널에 설정된 토큰보다 먼저 이 폴더의 토큰 파일로 로그인합니다.`;
+        return `이 폴더의 모든 토큰 파일은 터미널에 설정된 토큰보다 먼저 Claude가 이미 사용하고 있습니다. 가져올 것은 없습니다.`;
       case "pt-BR":
-        return `O Claude entra com um arquivo de token desta pasta, antes de qualquer token definido em um terminal.`;
+        return `O Claude já usa cada arquivo de token desta pasta, antes de qualquer token definido em um terminal. Não há nada para importar.`;
       case "zh-Hans":
-        return `Claude 使用此文件夹中的令牌文件登录，优先于终端中设置的任何令牌。`;
+        return `此文件夹中的每个令牌文件都已由 Claude 使用，优先于终端中设置的任何令牌。无需导入。`;
       case "zh-Hant":
-        return `Claude 使用此資料夾中的權杖檔案登入，優先於終端機中設定的任何權杖。`;
+        return `此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。`;
       case "en-XA":
-        return `[Çļáûðé šîĝñš îñ ŵîţĥ á ţöķéñ ƒîļé ƒŕöɱ ţĥîš ƒöļðéŕ, áĥéáð öƒ áñý ţöķéñ šéţ îñ á ţéŕɱîñáļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ţöķéñ ƒîļé îñ ţĥîš ƒöļðéŕ îš áļŕéáðý îñ ûšé ƀý Çļáûðé, áĥéáð öƒ áñý ţöķéñ šéţ îñ á ţéŕɱîñáļ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude signs in with a token file from this folder, ahead of any token set in a terminal.‬`;
+        return `‮Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.‬`;
     }
-    return `Claude signs in with a token file from this folder, ahead of any token set in a terminal.`;
+    return `Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;

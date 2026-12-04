@@ -3699,7 +3699,7 @@
 "settingsClaudeTokensCancel" = "取消";
 "settingsClaudeTokensClose" = "關閉";
 "settingsClaudeTokensCodeLabel" = "頁面顯示的代碼（如果有）";
-"settingsClaudeTokensDescription" = "Claude 使用此資料夾中的權杖檔案登入，優先於終端機中設定的任何權杖。";
+"settingsClaudeTokensDescription" = "此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。";
 "settingsClaudeTokensDigest" = "指紋 %1$@";
 "settingsClaudeTokensFolder" = "資料夾：%1$@";
 "settingsClaudeTokensFolderMissing" = "資料夾尚未存在。新增權杖時會建立它。";

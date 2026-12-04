@@ -256,7 +256,7 @@
   "settingsClaudeTokensCancel": "キャンセル",
   "settingsClaudeTokensClose": "閉じる",
   "settingsClaudeTokensCodeLabel": "ページにコードが表示された場合はそのコード",
-  "settingsClaudeTokensDescription": "Claude は、ターミナルで設定されたトークンより先に、このフォルダのトークンファイルでサインインします。",
+  "settingsClaudeTokensDescription": "このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。",
   "settingsClaudeTokensDigest": "フィンガープリント {digest}",
   "settingsClaudeTokensFolder": "フォルダ: {path}",
   "settingsClaudeTokensFolderMissing": "フォルダがまだありません。トークンを追加すると作成されます。",

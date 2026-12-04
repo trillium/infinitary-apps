@@ -2922,7 +2922,7 @@
   {"said":{"m":"settingsClaudeTokensCancel"},"words":"Cancel"},
   {"said":{"m":"settingsClaudeTokensClose"},"words":"Close"},
   {"said":{"m":"settingsClaudeTokensCodeLabel"},"words":"Code from the page, if it shows one"},
-  {"said":{"m":"settingsClaudeTokensDescription"},"words":"Claude signs in with a token file from this folder, ahead of any token set in a terminal."},
+  {"said":{"m":"settingsClaudeTokensDescription"},"words":"Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing."},
   {"said":{"m":"settingsClaudeTokensDigest","a":{"digest":"‹digest›"}},"words":"Fingerprint ‹digest›"},
   {"said":{"m":"settingsClaudeTokensFolder","a":{"path":"‹path›"}},"words":"Folder: ‹path›"},
   {"said":{"m":"settingsClaudeTokensFolderMissing"},"words":"The folder is not there yet. Adding a token creates it."},

@@ -261,7 +261,7 @@
   "settingsClaudeTokensCancel": "Cancel",
   "settingsClaudeTokensClose": "Close",
   "settingsClaudeTokensCodeLabel": "Code from the page, if it shows one",
-  "settingsClaudeTokensDescription": "Claude signs in with a token file from this folder, ahead of any token set in a terminal.",
+  "settingsClaudeTokensDescription": "Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.",
   "settingsClaudeTokensDigest": "Fingerprint {digest}",
   "settingsClaudeTokensFolder": "Folder: {path}",
   "settingsClaudeTokensFolderMissing": "The folder is not there yet. Adding a token creates it.",

@@ -3699,7 +3699,7 @@
 "settingsClaudeTokensCancel" = "Cancelar";
 "settingsClaudeTokensClose" = "Cerrar";
 "settingsClaudeTokensCodeLabel" = "Código de la página, si muestra uno";
-"settingsClaudeTokensDescription" = "Claude inicia sesión con un archivo de token de esta carpeta, antes que cualquier token definido en una terminal.";
+"settingsClaudeTokensDescription" = "Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.";
 "settingsClaudeTokensDigest" = "Huella %1$@";
 "settingsClaudeTokensFolder" = "Carpeta: %1$@";
 "settingsClaudeTokensFolderMissing" = "La carpeta aún no existe. Al añadir un token se crea.";

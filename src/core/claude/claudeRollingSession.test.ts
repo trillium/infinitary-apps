@@ -512,7 +512,7 @@ describe("a pooled token refused as spent", () => {
     });
   }
 
-  async function runTwoTurns(extra: Record<string, unknown> = {}) {
+  async function runTwoTurns(extra: Record<string, unknown> = {}, workFirst = false) {
     let turns = 0;
     const readings: Array<{ status: string; resetsAt?: number }> = [];
     const sent: string[] = [];
@@ -524,6 +524,13 @@ describe("a pooled token refused as spent", () => {
         emit(state("running"));
         emit({ type: "user", isReplay: true, uuid: message.uuid, message: message.message });
         if (turns === 1) {
+          if (workFirst)
+            emit({
+              type: "assistant",
+              message: {
+                content: [{ type: "tool_use", id: "t1", name: "Bash", input: { command: "ls" } }],
+              },
+            });
           emit({
             type: "rate_limit_event",
             rate_limit_info: { status: "rejected", resetsAt, rateLimitType: "five_hour", ...extra },
@@ -587,6 +594,18 @@ describe("a pooled token refused as spent", () => {
     expect(events.filter((event) => event.type === "turn_failed")).toEqual([]);
     expect(events.filter((event) => event.type === "token_stepped")).toHaveLength(1);
     expect(tokens).toEqual([MEL, SHARED]);
+  });
+
+  it("tells the next token to carry on, not to start over, when the refusal comes after work in the turn", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { events, sent } = await runTwoTurns({}, true);
+    expect(sent).toHaveLength(3);
+    expect(sent[1]).not.toBe(sent[0]);
+    expect(sent[1]).toContain("Carry on from where you stopped");
+    expect(events.filter((event) => event.type === "turn_failed")).toEqual([]);
   });
 
   it("keeps the account-wide cut-off when the pool has no other token to run on", async () => {

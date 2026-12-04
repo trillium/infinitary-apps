@@ -358,9 +358,9 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
       const failure = result.failure;
       const token = this.clientToken;
       if (failure.cutOff?.class === "no_headroom" && token) {
-        // A spent token the pool can step past is that token's cut-off alone:
-        // the failure is told as it was, without the cut-off that would hold
-        // the whole Claude account, and the next turn runs on another token.
+        // A spent token the pool can step past is that token's cut-off alone, never the
+        // account's: a rolling session sends the turn again on another token and tells no
+        // failure; a one-shot session tells its failure without the cut-off.
         if (settleSetupTokenCutOff(token, failure.cutOff)) {
           this.tokenStepped();
           const { cutOff: _spent, ...rest } = failure;

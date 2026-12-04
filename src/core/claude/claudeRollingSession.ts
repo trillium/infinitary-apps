@@ -109,6 +109,16 @@ type Starting = {
   early: Steer[];
   stopAsked?: Interrupt;
 };
+/** Served to the model, in English: the turn went on a spent token and its work so far is in the conversation. */
+const CARRY_ON_TEXT =
+  "The token this turn ran on ran out part-way through. Carry on from where you stopped; do not start the request over.";
+
+/** The client's own refusal text is an assistant message with an error, never work. */
+function assistantHasContent(record: unknown): boolean {
+  const { message, error } = record as { message?: { content?: unknown }; error?: unknown };
+  return error === undefined && Array.isArray(message?.content) && message.content.length > 0;
+}
+
 type Running = {
   kind: "running";
   pushed: Pushed[];
@@ -161,6 +171,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   /** The prompt of the turn a refused token ended, to send again on the next token. */
   private stepped: { text: string; images?: SessionImage[]; order?: string } | undefined;
   private resend: { text: string; images?: SessionImage[]; order?: string } | undefined;
+  /** The client answered with content in this prompt's turn, so work may already be in the conversation. */
+  private partial = false;
   private lastPrompt: { text: string; images?: SessionImage[]; order?: string } | undefined;
 
   protected override tokenStepped(): void {
@@ -266,6 +278,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * through and a feed line, never a failure the person must answer.
    */
   async prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
+    this.partial = false;
     this.lastPrompt = { text, ...(images ? { images } : {}), ...(order ? { order } : {}) };
     await this.promptOnce(text, images, order);
     const again = this.resend;
@@ -1013,6 +1026,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         tasks: result.backgroundTasks ?? [],
       });
     }
+    if (record.type === "assistant" && assistantHasContent(record)) this.partial = true;
     if (record.type === "system" && record.subtype === "init")
       this.notePermissionMode(record.permissionMode);
     if (record.type === "system" && record.subtype === "init" && typeof record.model === "string") {
@@ -1082,7 +1096,11 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     this.stepped = undefined;
     if (again && this.turn.kind === "running" && this.turn.by === "prompt") {
       // The turn is told as sent again, not as failed: the owner words the feed line.
-      this.resend = again;
+      // A refusal that lands after the client answered leaves that work in the resumed
+      // conversation, so the next token is told to carry on instead of being handed the prompt again.
+      this.resend = this.partial
+        ? { text: CARRY_ON_TEXT, ...(again.order ? { order: again.order } : {}) }
+        : again;
       this.emit({ type: "token_stepped" });
       this.closeTurn(result, undefined);
       return;

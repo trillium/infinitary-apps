@@ -519,7 +519,7 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
   With no source, every token is unmetered and the first readable one is used.
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
 - **Only the picked token is read.**
-  The account is chosen from the settings and the allowance readings, and then that one token's file or protected entry is read; a token a turn does not run on is never opened, and a picked token that cannot be read is passed over for the next in the order.
+  The account is chosen from the settings and the allowance readings, and then that one token's file or protected entry is read; a token a turn does not run on is never opened, and a picked token that cannot be read is passed over for the next in the order, and then for a held token, the soonest reset first. A token passed over as unreadable is not somewhere to step to until the pool is set up again, so a refusal whose only other token cannot be read stays the account's cut-off.
 - **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch usually see one token; a read on each side of a thirty-second boundary can see two.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
 - **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
@@ -542,7 +542,7 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   The reserve is a whole percent from 0 to 50, 10 unless named.
 - **A token refused as spent is held on its own.**
   When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account.
-  A rolling session then sends the same prompt again at once on the pool's next pick, tells its owner with `token_stepped` instead of `turn_failed`, and the task's feed gets one line ("A Claude token ran out; the turn was sent again on the next token"); a turn that fails for another reason after that is told as it fails.
+  A rolling session then sends the same prompt again at once on the pool's next pick (a carry-on line instead when the client had already answered in that turn, so the model does not start the request over), tells its owner with `token_stepped` instead of `turn_failed`, and the task's feed gets one line ("A Claude token ran out; the turn was sent again on the next token"); a turn that fails for another reason after that is told as it fails.
   The pool answers from the tokens it has read and the settings, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
   The refusal's rate-limit reading stays off the account's pushed quota too (`spentOnPooledToken` leaves it out of `onRateLimit`, which `recordClaudeRateLimit` records), so the quota row and routing stay as they were while another token can run.
   Only a spent plan window is left out: a reading that says the turn answers on extra usage (allowed, with or without a warning), that a model needs credits, or that the credits window itself is spent always reaches the account, because Keep going on credits is the person's consent to spend them (`docs/quota.md`).

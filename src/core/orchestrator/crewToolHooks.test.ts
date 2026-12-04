@@ -230,6 +230,24 @@ describe("operational chatter is feed lines (interaction P0, WI-5)", () => {
     expect(events.filter((event) => event.type === "firstmate_note")).toEqual([]);
   });
 
+  it("a turn sent again on the next Claude token is one feed line, not a Firstmate wake", async () => {
+    const crewmate = fakeQueuedSteerCrewmate();
+    const { supervisor, ops, events, tasks } = setup(crewmate);
+    const { taskId } = await supervisor.intake.commission({
+      title: "Tidy the meter test",
+      intent: intentOf("Start"),
+    });
+    await tick();
+
+    crewmate.emit({ type: "token_stepped" });
+    await tick();
+
+    const lines = tasks.timeline(taskId).filter((event) => event.text.includes("next token"));
+    expect(lines).toEqual([expect.objectContaining({ kind: "status", feed: true })]);
+    expect(fmOps(ops)).toEqual([]);
+    expect(events.filter((event) => event.type === "firstmate_note")).toEqual([]);
+  });
+
   it("guidance a cancel leaves undelivered stays on the task's timeline and wakes nobody", async () => {
     const crewmate = fakeQueuedSteerCrewmate();
     const { supervisor, ops, tasks } = setup(crewmate);

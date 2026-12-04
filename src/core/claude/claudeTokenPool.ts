@@ -86,6 +86,7 @@ let configured: TokenPool | undefined;
 /** Epoch ms each held account is left alone until, from a refusal that named its reset. */
 let held = new Map<string, number>();
 /** The accounts of the tokens a pick has read, by digest, for a refusal to match against; only the tokens a turn ran on are ever read. */
+let unreadable = new Set<string>();
 let known = new Map<string, string>();
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 
@@ -106,6 +107,7 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   );
   held = new Map([...carriedHolds, ...Object.entries(configured?.holds?.read() ?? {})]);
   known = new Map([...known].filter(([, account]) => accounts.has(account)));
+  unreadable = new Set();
   registerSetupTokenPool(
     configured
       ? {
@@ -158,10 +160,14 @@ function refusePoolToken(token: string, cutOff: CutOff): boolean {
   return peersOf(mine).some((account) => !isHeld(account, now));
 }
 
-/** The other tokens a turn could step to: the configured ones that are not paused. */
+/**
+ * The other tokens a turn could step to: the configured ones that are not paused and were not
+ * passed over as unreadable by a pick, since a turn sent again on one of those would run on no
+ * pooled token at all.
+ */
 function peersOf(account: string | undefined): string[] {
   return (configured?.tokens ?? [])
-    .filter((entry) => !entry.paused && entry.account !== account)
+    .filter((entry) => !entry.paused && entry.account !== account && !unreadable.has(entry.account))
     .map((entry) => entry.account);
 }
 
@@ -242,17 +248,25 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
   const now = (options.now ?? Date.now)();
   const entries = pool.tokens.flatMap((entry, index) => (entry.paused ? [] : [{ entry, index }]));
   if (entries.length === 0) return undefined;
-  // A token held until its reset is left alone while another can run; with
-  // every one held the turn runs on the one that resets first and fails as it did.
+  // A token held until its reset is left alone while another can run; when none of the open
+  // ones can be read, or every one is held, the held ones are tried, the soonest reset first.
   const open = entries.filter((candidate) => !isHeld(candidate.entry.account, now));
-  const usable =
-    open.length > 0
-      ? open
-      : [
-          [...entries].sort(
-            (a, b) => (held.get(a.entry.account) ?? 0) - (held.get(b.entry.account) ?? 0),
-          )[0],
-        ].flatMap((only) => (only ? [only] : []));
+  const heldFirst = entries
+    .filter((candidate) => isHeld(candidate.entry.account, now))
+    .sort((x, y) => (held.get(x.entry.account) ?? 0) - (held.get(y.entry.account) ?? 0));
+  for (const group of [open, ...heldFirst.map((only) => [only])]) {
+    if (group.length === 0) continue;
+    const picked = await pickAmong(pool, group, read);
+    if (picked) return picked;
+  }
+  return undefined;
+}
+
+async function pickAmong(
+  pool: TokenPool,
+  usable: Array<{ entry: PoolToken; index: number }>,
+  read: (path: string) => Promise<string>,
+): Promise<PoolPick | undefined> {
   const quota = pool.quota;
   let order: Array<{ entry: PoolToken; view?: QuotaView }> = usable;
   if (quota) {
@@ -286,7 +300,11 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
   }
   for (const candidate of order) {
     const token = await tokenValue(pool, candidate.entry, read);
-    if (token === undefined) continue;
+    if (token === undefined) {
+      unreadable.add(candidate.entry.account);
+      continue;
+    }
+    unreadable.delete(candidate.entry.account);
     known.set(setupTokenDigest(token), candidate.entry.account);
     return {
       account: candidate.entry.account,

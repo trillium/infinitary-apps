@@ -540,6 +540,42 @@ describe("a token refused as spent", () => {
     expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
   });
 
+  // A token the pick could not read is no place to step to: a resent turn there would run on
+  // no pooled token, so the refusal must end as the account's own cut-off instead.
+  it("is not stepped past when the only other token cannot be read, and the held one runs again", async () => {
+    const files = tokenFiles();
+    configureClaudeTokenPool({
+      tokens: [
+        { account: "mel@example.com", file: files.mel },
+        { account: "shared@example.com", file: `${files.shared}.gone` },
+      ],
+      rule: "order",
+    });
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+    expect(settleSetupTokenCutOff(TOKENS.mel, spent(SOON()))).toBe(true);
+    // The resent turn passes over the unreadable token and falls back to the held one.
+    expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
+    expect(settleSetupTokenCutOff(TOKENS.mel, spent(SOON()))).toBe(false);
+  });
+
+  it("falls back to the held tokens, the soonest reset first, when no open one can be read", async () => {
+    const files = tokenFiles();
+    const soon = SOON();
+    configureClaudeTokenPool({
+      tokens: [
+        { account: "mel@example.com", file: files.mel },
+        { account: "shared@example.com", file: files.shared },
+        { account: "third@example.com", file: `${files.third}.gone` },
+      ],
+      rule: "order",
+      holds: {
+        read: () => ({ "mel@example.com": soon + 7_200_000, "shared@example.com": soon }),
+        write: () => {},
+      },
+    });
+    expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
+  });
+
   it("is not the pool's business when the token is not one of its own", async () => {
     await twoInOrder();
     expect(

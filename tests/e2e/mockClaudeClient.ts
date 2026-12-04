@@ -89,6 +89,11 @@ export type MockClaudeTurns = {
   credential?: "api-key" | "subscription" | "settings";
   /** The client's own retries of a failed request; its default when absent. */
   maxRetries?: number;
+  /**
+   * With `subscription`, the client signs in with the setup token the app handed it (a pooled
+   * one) instead of the dummy. Off by default so a token that leaks in reads as not ours.
+   */
+  passAppToken?: boolean;
 };
 
 /** The dummy key a turn-mode client holds; a request carrying any other credential is not ours. */
@@ -191,6 +196,7 @@ export function writeMockClaudeClient(dir: string, options: MockClaudeClientOpti
           : { ANTHROPIC_API_KEY: MOCK_CLAUDE_API_KEY },
     address:
       options.turns.credential === "settings" ? {} : { ANTHROPIC_BASE_URL: options.turns.baseUrl },
+    passAppToken: options.turns.passAppToken === true,
     retries:
       options.turns.maxRetries === undefined
         ? {}
@@ -206,6 +212,7 @@ export function writeMockClaudeClient(dir: string, options: MockClaudeClientOpti
     mock_client: turns.client,
     mock_base_url: turns.baseUrl,
     mock_credential: options.turns.credential ?? "api-key",
+    mock_pass_app_token: options.turns.passAppToken ? "1" : "",
     mock_retries: options.turns.maxRetries === undefined ? "" : String(options.turns.maxRetries),
   };
   writeFileSync(
@@ -260,11 +267,12 @@ if (turns !== null && runsTurns) {
   mkdirSync(configDir, { recursive: true, mode: 0o700 });
   mkdirSync(tmp, { recursive: true });
   const env = { ...process.env };
+  const appToken = turns.passAppToken ? env.CLAUDE_CODE_OAUTH_TOKEN : undefined;
   for (const name of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_OAUTH_REFRESH_TOKEN"]) {
     delete env[name];
   }
   delete env.ANTHROPIC_BASE_URL;
-  Object.assign(env, turns.credential, turns.address, turns.retries, {
+  Object.assign(env, turns.credential, turns.address, turns.retries, appToken ? { CLAUDE_CODE_OAUTH_TOKEN: appToken } : {}, {
     CLAUDE_CONFIG_DIR: configDir,
     TMPDIR: tmp,
     INFINITARY_MOCK_CLAUDE_KEYCHAIN_LOG: join(home, ${JSON.stringify(STATE_DIR)}, "keychain-lookups.log"),
@@ -448,9 +456,8 @@ if [ "$input" = 1 ] && [ "$turn" = 1 ]; then
   unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_OAUTH_REFRESH_TOKEN
   unset ANTHROPIC_BASE_URL
   if [ "$mock_credential" = subscription ]; then
-    # A setup token the app itself passed (a pooled one) is the client's credential; only a
-    # run that passed none gets the stand-in, so the journeys that never pool read as before.
-    export CLAUDE_CODE_OAUTH_TOKEN="\${app_token:-${MOCK_CLAUDE_OAUTH_TOKEN}}"
+    export CLAUDE_CODE_OAUTH_TOKEN=${shellLiteral(MOCK_CLAUDE_OAUTH_TOKEN)}
+    if [ -n "$mock_pass_app_token" ] && [ -n "$app_token" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$app_token"; fi
   elif [ "$mock_credential" != settings ]; then
     export ANTHROPIC_API_KEY=${shellLiteral(MOCK_CLAUDE_API_KEY)}
   fi

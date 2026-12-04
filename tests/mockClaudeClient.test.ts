@@ -368,6 +368,19 @@ describe("the e2e Claude stub in turn mode", () => {
     expect(recorded()).toBeUndefined();
   });
 
+  it("hands a subscription-shaped client the token the app passed only when the journey says so", async () => {
+    const pooled = "sk-ant-oat01-unit-pooled-not-a-real-token";
+    const { stub, env, recorded } = setup({
+      credential: "subscription",
+      maxRetries: 0,
+      passAppToken: true,
+    });
+    expect(
+      (await runStub(stub, SESSION_ARGS, { ...env, CLAUDE_CODE_OAUTH_TOKEN: pooled })).code,
+    ).toBe(7);
+    expect(recorded()?.env.CLAUDE_CODE_OAUTH_TOKEN).toBe(pooled);
+  });
+
   it("boxes a subscription-shaped client with a dummy token and no key", async () => {
     const { stub, env, recorded } = setup({ credential: "subscription", maxRetries: 0 });
     expect((await runStub(stub, SESSION_ARGS, env)).code).toBe(7);

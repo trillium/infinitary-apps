@@ -28,7 +28,12 @@ test("a pool saved in the app's data folder is the credential of the next Claude
 
     savePoolOfOne(userDataDir, "work@example.com", POOLED);
 
-    launched = await launchClaudeSeat({ mockProvider: mock, userDataDir, homeDir });
+    launched = await launchClaudeSeat({
+      mockProvider: mock,
+      userDataDir,
+      homeDir,
+      passAppToken: true,
+    });
     await say(launched.page, `why does the meter idle? ${ANSWER_PROMPT_MARKER}`);
     await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 45_000 });
     expect(claudeSeatRequests(mock).length).toBeGreaterThanOrEqual(1);

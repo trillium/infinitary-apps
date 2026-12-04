@@ -192,6 +192,8 @@ export type ClaudeSeatLaunch = Pick<
     codexPercent?: number;
     /** The Claude client the seat runs; the SDK's co-released one unless named. */
     client?: string;
+    /** The client signs in with the setup token the app hands it, not the dummy. */
+    passAppToken?: boolean;
     /**
      * A second Claude account. The seat starts on the account with the most
      * room, so one with less than the seat's 80% leaves the seat where it is.
@@ -221,6 +223,7 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
       claudeTurns: {
         credential: "subscription",
         maxRetries: 0,
+        ...(options.passAppToken ? { passAppToken: true } : {}),
         ...(options.client ? { client: options.client } : {}),
       },
       userDataDir,

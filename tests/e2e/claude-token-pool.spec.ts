@@ -11,7 +11,9 @@ import { shownCard } from "./stack";
  * SCR-120's approved plan, part pool-engine: "the window and crew apply the
  * saved pool". A pool saved in the app's data folder reaches the Claude
  * client of a turn through the started app, with no run settings file; a
- * start with no saved pool passes the client no token of the app's own.
+ * start with no saved pool passes the client no token of the app's own, so
+ * the stand-in's dummy token is what the client signs in with. Both tests
+ * launch with passAppToken, so a token the app did pass would show.
  */
 
 const POOLED = "sk-ant-oat01-e2e-pooled-not-a-real-token-1111111111";
@@ -53,7 +55,7 @@ test("with no saved pool the Claude turn runs on the client's own credential", a
   const mock = await startMockProvider();
   let launched: LaunchedApp | undefined;
   try {
-    launched = await launchClaudeSeat({ mockProvider: mock });
+    launched = await launchClaudeSeat({ mockProvider: mock, passAppToken: true });
     await say(launched.page, `why does the meter idle? ${ANSWER_PROMPT_MARKER}`);
     await expect(shownCard(launched.page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 45_000 });
     const bearers = mock

@@ -322,6 +322,7 @@ A session runs turns when it names a session (`--session-id=`, `--resume=`) or a
   `src/core/claude/claudeCrewAgents.integration.test.ts` plants one in each place; none reaches the model, and with the client's own agents off the crewmate is offered none.
   The client always reads one folder the box cannot move, the machine's managed Claude folder (`/Library/Application Support/ClaudeCode` on macOS, `/etc/claude-code` on Linux); on a machine with agents there, that test fails and names them.
   `credential: "subscription"` swaps the key for a dummy subscription token (`MOCK_CLAUDE_OAUTH_TOKEN`), with which the client pushes plan readings a key never gets, and `maxRetries` sets its retries; the Claude seat's integration test uses both.
+  The swap also replaces a token that leaks in; it is skipped only when a journey sets `passAppToken` and the app passed a setup token, which the client then signs in with (`claude-token-pool.spec.ts`).
 - **Reuse only executable preparation.**
   Turn-mode `writeMockClaudeClient(home, options)` prepares its launcher, auth/catalog script and Keychain shim once per worker process.
   Each test's options, API address, credentials, transcripts, temp files and lookup log remain under its own scratch HOME; `mockClaudeKeychainLookups(home)` reads only that test's log.

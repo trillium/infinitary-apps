@@ -9,8 +9,8 @@ import { cachedQuotaSource } from "../quota/quotaSource";
 import { type QuotaSourceSettings, quotaSourceFromSettings } from "../quota/quotaSourceAdapters";
 import type { SecretBroker } from "../secrets/brokers";
 import { canonical, sha256 } from "../secrets/custody";
-import { claudeTokenFolderIsExplicit } from "./claudeTokenFolder";
 import { parseSetupToken, setupTokenConfigured } from "./claudeSetupToken";
+import { claudeTokenFolderIsExplicit } from "./claudeTokenFolder";
 import {
   configureClaudeTokenPool,
   DEFAULT_RESERVE_PERCENT,

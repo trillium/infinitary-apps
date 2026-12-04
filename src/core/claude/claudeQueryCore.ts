@@ -301,14 +301,13 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   }
 
   /**
-   * A rate-limit reading goes to the account's pushed quota, except a spent
-   * one from a pooled token the pool can step past: that allowance is the
-   * token's alone, and laying it on the account would hold the crew's routing.
+   * A spent reading from a pooled token the pool can step past is that
+   * token's allowance alone: laid on the account's pushed quota it would hold
+   * the crew's routing, so the sessions leave it out.
    */
-  protected rateLimited(accountId: string, reading: ClaudeRateLimit): void {
+  protected spentOnPooledToken(reading: ClaudeRateLimit): boolean {
     const token = this.clientToken;
-    if (reading.status === "rejected" && token && setupTokenCanStepPast(token)) return;
-    this.deps.onRateLimit?.(accountId, reading);
+    return reading.status === "rejected" && token !== undefined && setupTokenCanStepPast(token);
   }
 
   protected apply(message: unknown): void {

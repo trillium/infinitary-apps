@@ -512,7 +512,7 @@ describe("a pooled token refused as spent", () => {
     });
   }
 
-  async function runTwoTurns() {
+  async function runTwoTurns(extra: Record<string, unknown> = {}) {
     let turns = 0;
     const readings: Array<{ status: string; resetsAt?: number }> = [];
     const resetsAt = Math.floor(Date.now() / 1000) + 3600;
@@ -524,7 +524,7 @@ describe("a pooled token refused as spent", () => {
         if (turns === 1) {
           emit({
             type: "rate_limit_event",
-            rate_limit_info: { status: "rejected", resetsAt, rateLimitType: "five_hour" },
+            rate_limit_info: { status: "rejected", resetsAt, rateLimitType: "five_hour", ...extra },
           });
           emit({ type: "assistant", message: { content: [] }, error: "rate_limit" });
           emit({
@@ -600,6 +600,15 @@ describe("a pooled token refused as spent", () => {
     expect(readings.filter((reading) => reading.status === "rejected")).toEqual([]);
   });
 
+  it("still tells the account when the pooled turn answers on extra usage", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { readings } = await runTwoTurns({ overageStatus: "allowed", isUsingOverage: true });
+    expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
+  });
+
   it("lays a refusal on the account's pushed quota when the pool has no other token", async () => {
     poolOf([["mel@example.com", MEL]]);
     const { readings } = await runTwoTurns();
@@ -619,9 +628,9 @@ describe("a pooled token refused as spent", () => {
     expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
       cutOff: { class: "no_headroom", resetsAt: earliest },
     });
-    // The quota row ends at the same moment, in seconds, not at the last token's later reset.
+    // The quota row ends at the same moment, not at the last token's later reset.
     expect(readings.filter((reading) => reading.status === "rejected")).toEqual([
-      expect.objectContaining({ resetsAt: Math.ceil(earliest / 1000) }),
+      expect.objectContaining({ resetsAt: earliest }),
     ]);
   });
 });

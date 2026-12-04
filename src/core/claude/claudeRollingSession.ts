@@ -1033,7 +1033,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       // One model request begins: the per-inference clock starts over.
       this.emit({ type: "request_started" });
     }
-    if (result.rateLimit) this.deps.onRateLimit?.(this.config.accountId, result.rateLimit);
+    if (result.rateLimit) this.rateLimited(this.config.accountId, result.rateLimit);
   }
 
   /**

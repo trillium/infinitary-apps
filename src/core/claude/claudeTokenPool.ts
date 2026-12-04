@@ -103,6 +103,8 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
       ? {
           read: async () => (await pooledPick())?.token,
           refuse: refusePoolToken,
+          canStepPast: (token) => otherTokenFree(token, Date.now()),
+          earliestReset,
           login: configured.tokens
             .filter((t) => !t.paused)
             .map((t) => `${t.account}\0${t.file ?? t.ref ?? ""}`)
@@ -148,6 +150,24 @@ function refusePoolToken(token: string, cutOff: CutOff): boolean {
   return readable.some(
     (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
   );
+}
+
+function otherTokenFree(token: string, now: number): boolean {
+  const digest = setupTokenDigest(token);
+  const mine = readable.find((candidate) => candidate.digest === digest);
+  return (
+    mine !== undefined &&
+    readable.some(
+      (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
+    )
+  );
+}
+
+function earliestReset(): number | undefined {
+  const now = Date.now();
+  if (readable.length === 0 || readable.some((candidate) => !isHeld(candidate.account, now)))
+    return undefined;
+  return Math.min(...readable.map((candidate) => held.get(candidate.account) ?? Infinity));
 }
 
 export function claudeTokenPoolConfigured(): boolean {

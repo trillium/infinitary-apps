@@ -541,7 +541,8 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
 - **A token refused as spent is held on its own.**
   When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account; the rolling session starts its next client on the pool's next pick.
   The pool answers from the tokens its last pick read, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
-  When every token is held, the cut-off stands and the account is held as before, and a pick then runs on the token that resets first.
+  The refusal's rate-limit reading stays off the account's pushed quota too (`rateLimited`), so the quota row and routing stay as they were while another token can run.
+  When every token is held, the cut-off stands and the account is held until the earliest held token's reset, and a pick then runs on the token that resets first.
   Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
   The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.
 

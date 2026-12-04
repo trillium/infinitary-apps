@@ -198,7 +198,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
   }
 
   protected observe(message: unknown, result: ClaudeNormalizeResult): void {
-    if (result.rateLimit) this.deps.onRateLimit?.(this.accountId, result.rateLimit);
+    if (result.rateLimit) this.rateLimited(this.accountId, result.rateLimit);
     readRequest(message, this.request);
     const cut = this.request.cutShort;
     if (!cut || this.answered) return;

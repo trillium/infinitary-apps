@@ -16,7 +16,11 @@ import {
   fmEventsFromClaudeMessage,
 } from "./claudeEvents";
 import type { ClaudeCompanyReporting } from "./claudeReporting";
-import { settleSetupTokenCutOff } from "./claudeSetupToken";
+import {
+  settleSetupTokenCutOff,
+  setupTokenCanStepPast,
+  setupTokenEarliestReset,
+} from "./claudeSetupToken";
 
 /**
  * The core both Claude sessions stand on - the rolling session
@@ -296,6 +300,17 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
     }
   }
 
+  /**
+   * A rate-limit reading goes to the account's pushed quota, except a spent
+   * one from a pooled token the pool can step past: that allowance is the
+   * token's alone, and laying it on the account would hold the crew's routing.
+   */
+  protected rateLimited(accountId: string, reading: ClaudeRateLimit): void {
+    const token = this.clientToken;
+    if (reading.status === "rejected" && token && setupTokenCanStepPast(token)) return;
+    this.deps.onRateLimit?.(accountId, reading);
+  }
+
   protected apply(message: unknown): void {
     this.normalizer.model = this.modelRef()?.id;
     const result = this.normalized(
@@ -320,6 +335,15 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
           this.tokenStepped();
           const { cutOff: _spent, ...rest } = failure;
           this.resultFailed(result, rest);
+          return;
+        }
+        // Every token is held: the account has nothing to run on until the first one resets.
+        const until = setupTokenEarliestReset();
+        if (until !== undefined && failure.cutOff.resetsAt !== undefined) {
+          this.resultFailed(result, {
+            ...failure,
+            cutOff: { ...failure.cutOff, resetsAt: Math.min(failure.cutOff.resetsAt, until) },
+          });
           return;
         }
       }

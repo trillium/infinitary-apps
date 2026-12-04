@@ -499,7 +499,7 @@ describe("a pooled token refused as spent", () => {
     configureClaudeSetupToken(undefined);
   });
 
-  function poolOf(names: Array<[string, string]>) {
+  function poolOf(names: Array<[string, string]>, holds: Record<string, number> = {}) {
     const dir = scratchDir("infinitary-session-pool-");
     configureClaudeTokenPool({
       tokens: names.map(([account, value]) => {
@@ -508,11 +508,13 @@ describe("a pooled token refused as spent", () => {
         return { account, file };
       }),
       rule: "order",
+      holds: { read: () => holds, write: () => {} },
     });
   }
 
   async function runTwoTurns() {
     let turns = 0;
+    const readings: Array<{ status: string }> = [];
     const resetsAt = Math.floor(Date.now() / 1000) + 3600;
     const { factory, attachments } = scriptedClaudeQuery({
       onInput: (message, emit) => {
@@ -551,6 +553,7 @@ describe("a pooled token refused as spent", () => {
       configDir: scratchDir("infinitary-session-pool-config-"),
       query: factory,
       setupToken: () => readSetupToken(),
+      onRateLimit: (_account, reading) => readings.push(reading),
     }).open(codingSpec({ binding: { backend: "claude", accountId: "claude" }, cwd: "/worktree" }));
     const events: SessionEvent[] = [];
     session.subscribe((event) => events.push(event));
@@ -563,6 +566,7 @@ describe("a pooled token refused as spent", () => {
     }
     return {
       events,
+      readings,
       tokens: attachments.map((attachment) => attachment.options.env?.CLAUDE_CODE_OAUTH_TOKEN),
     };
   }
@@ -584,6 +588,36 @@ describe("a pooled token refused as spent", () => {
     const { events } = await runTwoTurns();
     expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
       cutOff: { class: "no_headroom" },
+    });
+  });
+
+  it("keeps a pooled refusal off the account's pushed quota while another token can run", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { readings } = await runTwoTurns();
+    expect(readings.filter((reading) => reading.status === "rejected")).toEqual([]);
+  });
+
+  it("lays a refusal on the account's pushed quota when the pool has no other token", async () => {
+    poolOf([["mel@example.com", MEL]]);
+    const { readings } = await runTwoTurns();
+    expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
+  });
+
+  it("ends the account's hold at the earliest held token's reset when every token is held", async () => {
+    const earliest = Date.now() + 1_800_000;
+    poolOf(
+      [
+        ["mel@example.com", MEL],
+        ["shared@example.com", SHARED],
+      ],
+      { "shared@example.com": earliest },
+    );
+    const { events } = await runTwoTurns();
+    expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
+      cutOff: { class: "no_headroom", resetsAt: earliest },
     });
   });
 });

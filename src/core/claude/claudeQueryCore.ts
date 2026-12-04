@@ -316,27 +316,42 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   }
 
   /**
+   * A reading the pool settles as a token's own refusal: a plan window spent
+   * with no extra usage answering or allowed. A reading that says the turn
+   * runs on extra usage, or that a model needs credits, never becomes a
+   * refusal, and the account's Keep going on credits switch is the person's
+   * consent to spend them, so those always reach the account.
+   */
+  private settledByPool(reading: ClaudeRateLimit): boolean {
+    return (
+      reading.status === "rejected" &&
+      reading.windowId !== undefined &&
+      reading.usingOverage !== true &&
+      reading.overageStatus !== "allowed" &&
+      reading.errorCode !== "credits_required"
+    );
+  }
+
+  /**
    * A spent reading from a pooled token the pool can step past is that
    * token's allowance alone: laid on the account's pushed quota it would hold
    * the crew's routing, so the sessions leave it out.
    */
   protected spentOnPooledToken(reading: ClaudeRateLimit): boolean {
     const token = this.clientToken;
-    return reading.status === "rejected" && token !== undefined && setupTokenCanStepPast(token);
+    return this.settledByPool(reading) && token !== undefined && setupTokenCanStepPast(token);
   }
 
   /**
    * The last free token's spent reading is the account's own, but it ends no
-   * later than the earliest reset among the held tokens: the account has
-   * a token to run on again then, so routing must not stay off past it.
-   * A reading's reset is in seconds, a hold's in milliseconds.
+   * later than the earliest reset among the held tokens: the account has a
+   * token to run on again then, so routing must not stay off past it.
    */
   protected cappedToHeld(reading: ClaudeRateLimit): ClaudeRateLimit {
     const token = this.clientToken;
     const other = token ? setupTokenEarliestOtherReset(token) : undefined;
-    if (reading.status !== "rejected" || other === undefined) return reading;
-    const until = Math.ceil(other / 1000);
-    return { ...reading, resetsAt: Math.min(reading.resetsAt ?? until, until) };
+    if (!this.settledByPool(reading) || other === undefined) return reading;
+    return { ...reading, resetsAt: Math.min(reading.resetsAt ?? other, other) };
   }
 
   protected apply(message: unknown): void {

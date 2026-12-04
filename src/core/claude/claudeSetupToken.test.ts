@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   answering,
@@ -5,6 +7,7 @@ import {
   createClaudeSession,
   result,
 } from "../../../tests/helpers/claudeCrewmateScript";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   scriptedClaudeQuery as scriptedQuery,
   scriptedRecordsFlushed,
@@ -23,6 +26,7 @@ import {
   setupTokenDigest,
 } from "./claudeSetupToken";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
+import { configureClaudeTokenPool } from "./claudeTokenPool";
 import { createClaudeSessionFactory } from "./session";
 
 /**
@@ -43,6 +47,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   configureClaudeSetupToken(undefined);
+  configureClaudeTokenPool(undefined);
   vi.restoreAllMocks();
   await scriptedRecordsFlushed();
 });
@@ -224,5 +229,83 @@ describe("a session's client and the setup token", () => {
     await session.prompt("go");
     expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     session.dispose();
+  });
+});
+
+/**
+ * SCR-120's approved plan, part pool-engine, for a one-shot's client: a spent
+ * plan window of a pooled token the pool steps past stays off the account's
+ * pushed quota, while a reading that says the turn answers on extra usage
+ * always reaches it, because the Keep going on credits switch is the
+ * person's consent to spend credits (docs/quota.md).
+ */
+describe("a one-shot on a pooled token and the account's rate-limit readings", () => {
+  const MEL = "sk-ant-oat01-oneshot-mel-not-a-real-token-1111111111";
+  const SHARED = "sk-ant-oat01-oneshot-shared-not-a-real-token-2222222222";
+  const resetsAt = Math.floor(Date.now() / 1000) + 3600;
+  const spent = { status: "rejected", resetsAt, rateLimitType: "five_hour" };
+  const onExtraUsage = { ...spent, overageStatus: "allowed", isUsingOverage: true };
+
+  async function askOnce(info: Record<string, unknown>) {
+    const dir = scratchDir("infinitary-oneshot-pool-");
+    configureClaudeTokenPool({
+      tokens: [
+        ["mel@example.com", MEL],
+        ["shared@example.com", SHARED],
+      ].map(([account, value]) => {
+        const file = join(dir, `${account}.token`);
+        writeFileSync(file, value as string, { mode: 0o600 });
+        return { account: account as string, file };
+      }),
+      rule: "order",
+    });
+    const { factory } = scriptedQuery({
+      onInput: (_message, emit) => {
+        emit({ type: "rate_limit_event", rate_limit_info: info });
+        emit({
+          type: "result",
+          subtype: "success",
+          is_error: false,
+          result: "left",
+          total_cost_usd: 0,
+          modelUsage: {},
+        });
+      },
+    });
+    const readings: Array<{ status: string; usingOverage?: boolean }> = [];
+    const settings: ResolveClaudeSettings = async () => ({
+      effective: {},
+      provenance: {},
+      sources: [],
+    });
+    const session = await createClaudeSessionFactory({
+      configDir: "/home/person/.claude",
+      env: () => ({ PATH: "/usr/bin", HOME: "/home/person" }),
+      checkClient: async () => ({ state: "ready", executable: "/usr/local/bin/claude" }),
+      resolveWorkSettings: settings,
+      query: factory,
+      setupToken: () => readSetupToken(),
+      onRateLimit: (_account, reading) => readings.push(reading),
+    }).open(
+      questionSessionSpec({
+        homeDir: "/tmp/fm-home",
+        binding: { backend: "claude", accountId: "acct_claude" },
+        model: { provider: CLAUDE_MODEL_PROVIDER, id: CLAUDE_MODELS[0]?.id ?? "claude-haiku-4-5" },
+        instruction: "Answer with exactly one of: left, right.",
+      }),
+    );
+    await session.prompt("Which way?");
+    session.dispose();
+    return readings;
+  }
+
+  it("keeps a spent plan window of a token the pool can step past off the account", async () => {
+    expect(await askOnce(spent)).toEqual([]);
+  });
+
+  it("still tells the account when the turn answers on extra usage", async () => {
+    expect(await askOnce(onExtraUsage)).toEqual([
+      expect.objectContaining({ status: "rejected", usingOverage: true }),
+    ]);
   });
 });

@@ -274,7 +274,7 @@ function windowFromSlot(
   return buildWindow({
     id,
     label: label ?? claudeWindowLabel(id),
-    percentRemaining: remaining,
+    ...(remaining !== undefined ? { percentRemaining: remaining } : {}),
     ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
     ...(windowSeconds !== undefined
       ? { windowSeconds }

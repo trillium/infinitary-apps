@@ -232,4 +232,21 @@ describe("the Claude token pool a person keeps in Settings", () => {
     claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
     expect(await readSetupToken()).toBe(MEL);
   });
+
+  // A save or an add configures the pool again; a refusal that follows must still find the
+  // token a turn ran on and hold only that one, never the whole Claude account.
+  it("holds only the refused token when a refusal comes right after an add or a save", async () => {
+    const { store, dir, file } = setup();
+    const own = { mel: join(dir, "mel.token"), shared: join(dir, "shared.token") };
+    writeFileSync(own.mel, MEL, { mode: 0o600 });
+    writeFileSync(own.shared, SHARED, { mode: 0o600 });
+    await store.add({ account: "mel@example.com", file: own.mel });
+    await store.add({ account: "shared@example.com", file: own.shared });
+    await pickPoolToken();
+    await store.add({ account: "third@example.com", value: SHARED.replace("2222", "3333") });
+    store.save({ rule: "order", reservePercent: 10, source: "none", allowPlainHttp: false });
+    const resetsAt = Date.now() + 3_600_000;
+    expect(settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt })).toBe(true);
+    expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({ "mel@example.com": resetsAt });
+  });
 });

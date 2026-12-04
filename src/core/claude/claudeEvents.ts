@@ -527,12 +527,21 @@ function readRateLimit(info: unknown): ClaudeRateLimit | undefined {
   };
 }
 
+/** The client says the turn answers on extra usage, or would be allowed to (with or without a warning). */
+export function onExtraUsage(reading: ClaudeRateLimit): boolean {
+  return (
+    reading.usingOverage === true ||
+    reading.overageStatus === "allowed" ||
+    reading.overageStatus === "allowed_warning"
+  );
+}
+
 /**
  * A refused reading that names usage credits rather than the plan: the
  * client's `credits_required` (it then reports `rejected` against a plan
  * window that still has room), or a refused overage window.
  */
-function needsCredits(reading: ClaudeRateLimit): boolean {
+export function needsCredits(reading: ClaudeRateLimit): boolean {
   if (reading.status !== "rejected") return false;
   return (
     reading.errorCode === "credits_required" ||

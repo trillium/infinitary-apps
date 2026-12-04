@@ -1,6 +1,5 @@
 import type { Options, Query, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk";
 import type { FmEvent } from "@shared/events";
-import { boundsNothing } from "@shared/quotaSignals";
 import type { SessionClock } from "../session/bounds";
 import type { ControlProfile, SessionImage } from "../session/session";
 import { bareToolName } from "../storage/sessionReader";
@@ -15,6 +14,8 @@ import {
   type ClaudeRateLimit,
   createNormalizerState,
   fmEventsFromClaudeMessage,
+  needsCredits,
+  onExtraUsage,
 } from "./claudeEvents";
 import type { ClaudeCompanyReporting } from "./claudeReporting";
 import {
@@ -313,11 +314,8 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
     return (
       reading.status === "rejected" &&
       reading.windowId !== undefined &&
-      reading.usingOverage !== true &&
-      reading.overageStatus !== "allowed" &&
-      reading.overageStatus !== "allowed_warning" &&
-      !boundsNothing(reading.windowId) &&
-      reading.errorCode !== "credits_required"
+      !onExtraUsage(reading) &&
+      !needsCredits(reading)
     );
   }
 

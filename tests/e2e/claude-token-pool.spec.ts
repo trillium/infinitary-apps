@@ -1,8 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { claudeSeatRequests, launchClaudeSeat, say } from "./claudeSeat";
+import { savePoolOfOne } from "./claudeTokenPoolFixture";
 import type { LaunchedApp } from "./launch";
 import { MOCK_CLAUDE_OAUTH_TOKEN } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
@@ -27,23 +26,7 @@ test("a pool saved in the app's data folder is the credential of the next Claude
     await launched.close();
     launched = undefined;
 
-    const tokens = scratchDir("infinitary-pool-tokens-");
-    mkdirSync(tokens, { recursive: true });
-    const file = join(tokens, "work.token");
-    writeFileSync(file, `${POOLED}\n`, { mode: 0o600 });
-    writeFileSync(
-      join(userDataDir, "claude-token-pool.json"),
-      JSON.stringify({
-        v: 1,
-        rule: "order",
-        reservePercent: 10,
-        source: "none",
-        allowPlainHttp: false,
-        tokens: [{ account: "work@example.com", file }],
-        holds: {},
-      }),
-      { mode: 0o600 },
-    );
+    savePoolOfOne(userDataDir, "work@example.com", POOLED);
 
     launched = await launchClaudeSeat({ mockProvider: mock, userDataDir, homeDir });
     await say(launched.page, `why does the meter idle? ${ANSWER_PROMPT_MARKER}`);

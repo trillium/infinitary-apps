@@ -88,7 +88,12 @@ const SESSION_ARGS = [
 ];
 
 function setup(
-  turns: { credential?: "api-key" | "subscription"; maxRetries?: number; baseUrl?: string } = {},
+  turns: {
+    credential?: "api-key" | "subscription";
+    maxRetries?: number;
+    baseUrl?: string;
+    passAppToken?: boolean;
+  } = {},
   prefix = "infinitary-claude-stub-",
 ) {
   const dir = scratchDir(`${prefix}test-`);

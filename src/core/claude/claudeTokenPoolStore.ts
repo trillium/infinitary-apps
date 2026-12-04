@@ -182,7 +182,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
   const apply = (): void => {
     // A run's settings file names where tokens come from (a program, a pool or
     // a folder) and wins for its run.
-    if (!applied && setupTokenConfigured()) return;
+    if (!applied && (setupTokenConfigured() || claudeTokenFolderIsExplicit())) return;
     const pool = poolOf();
     configureClaudeTokenPool(pool);
     applied = pool !== undefined;

@@ -85,8 +85,9 @@ export type ReadPoolOptions = {
 let configured: TokenPool | undefined;
 /** Epoch ms each held account is left alone until, from a refusal that named its reset. */
 let held = new Map<string, number>();
-/** The accounts of the tokens a pick has read, by digest, for a refusal to match against; only the tokens a turn ran on are ever read. */
+/** Accounts a pick passed over because their token could not be read; a later pick that reads one clears it, and so does setting the pool up again. */
 let unreadable = new Set<string>();
+/** The accounts of the tokens a pick has read, by digest, for a refusal to match against; only the tokens a turn ran on are ever read. */
 let known = new Map<string, string>();
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 
@@ -162,8 +163,8 @@ function refusePoolToken(token: string, cutOff: CutOff): boolean {
 
 /**
  * The other tokens a turn could step to: the configured ones that are not paused and were not
- * passed over as unreadable by a pick, since a turn sent again on one of those would run on no
- * pooled token at all.
+ * passed over as unreadable by a pick. A token that cannot be read gives the resent turn nowhere
+ * new to run, so once the pick has found one, a refusal with no other free token is the account's.
  */
 function peersOf(account: string | undefined): string[] {
   return (configured?.tokens ?? [])

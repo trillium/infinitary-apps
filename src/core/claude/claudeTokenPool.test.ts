@@ -540,9 +540,9 @@ describe("a token refused as spent", () => {
     expect((await pickPoolToken())?.token).toBe(TOKENS.mel);
   });
 
-  // A token the pick could not read is no place to step to: a resent turn there would run on
-  // no pooled token, so the refusal must end as the account's own cut-off instead.
-  it("is not stepped past when the only other token cannot be read, and the held one runs again", async () => {
+  // Reads are lazy, so the first refusal cannot know the other token is unreadable and steps once;
+  // the resent turn passes it over and runs on the held token, and only the next refusal is the account's.
+  it("steps once onto the held token when the only other token cannot be read, then holds the account", async () => {
     const files = tokenFiles();
     configureClaudeTokenPool({
       tokens: [

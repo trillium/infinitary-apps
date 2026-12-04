@@ -535,7 +535,11 @@ describe("a pooled token refused as spent", () => {
             type: "rate_limit_event",
             rate_limit_info: { status: "rejected", resetsAt, rateLimitType: "five_hour", ...extra },
           });
-          emit({ type: "assistant", message: { content: [] }, error: "rate_limit" });
+          emit({
+            type: "assistant",
+            message: { content: [{ type: "text", text: "You've hit your limit." }] },
+            error: "rate_limit",
+          });
           emit({
             type: "result",
             subtype: "success",

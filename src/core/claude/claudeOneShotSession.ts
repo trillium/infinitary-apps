@@ -198,7 +198,8 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
   }
 
   protected observe(message: unknown, result: ClaudeNormalizeResult): void {
-    if (result.rateLimit) this.rateLimited(this.accountId, result.rateLimit);
+    if (result.rateLimit && !this.spentOnPooledToken(result.rateLimit))
+      this.deps.onRateLimit?.(this.accountId, result.rateLimit);
     if (result.failure?.limitRefused) this.deps.onLimitRefused?.(this.accountId);
     if (result.failure?.loginMissing) this.deps.onLoginMissing?.(this.accountId);
     readRequest(message, this.request);

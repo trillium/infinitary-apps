@@ -185,6 +185,23 @@ export class TaskTurns {
     private readonly tasks: TaskService,
   ) {}
 
+  /** A turn's Claude token ran out and the turn went again on the next one: one feed line. */
+  tokenStepped(id: string): void {
+    const run = this.writer.write(() => {
+      this.writer.mustGet(id);
+      this.writer.addEvent({
+        taskId: id,
+        at: this.writer.now(),
+        actor: "crewmate",
+        kind: "status",
+        // i18n-exempt: an English timeline line, as the stronger-model move's own lines are
+        text: "A Claude token ran out; the turn was sent again on the next token",
+        feed: true,
+      });
+    });
+    run();
+  }
+
   setActivity(id: string, activity: TaskActivity): void {
     const run = this.writer.write(() =>
       this.writer.patch(id, { activity, updatedAt: this.writer.now() }),

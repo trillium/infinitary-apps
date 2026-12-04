@@ -515,10 +515,12 @@ describe("a pooled token refused as spent", () => {
   async function runTwoTurns(extra: Record<string, unknown> = {}) {
     let turns = 0;
     const readings: Array<{ status: string; resetsAt?: number }> = [];
+    const sent: string[] = [];
     const resetsAt = Math.floor(Date.now() / 1000) + 3600;
     const { factory, attachments } = scriptedClaudeQuery({
       onInput: (message, emit) => {
         turns += 1;
+        sent.push(JSON.stringify(message.message));
         emit(state("running"));
         emit({ type: "user", isReplay: true, uuid: message.uuid, message: message.message });
         if (turns === 1) {
@@ -567,19 +569,23 @@ describe("a pooled token refused as spent", () => {
     return {
       events,
       readings,
+      sent,
       tokens: attachments.map((attachment) => attachment.options.env?.CLAUDE_CODE_OAUTH_TOKEN),
     };
   }
 
-  it("fails the turn with no cut-off and runs the next turn on the next token", async () => {
+  it("sends the refused turn again at once on the next token and says so, with no failure", async () => {
     poolOf([
       ["mel@example.com", MEL],
       ["shared@example.com", SHARED],
     ]);
-    const { events, tokens } = await runTwoTurns();
-    const failed = events.find((event) => event.type === "turn_failed");
-    expect(failed).toMatchObject({ error: "You've hit your limit." });
-    expect(failed).not.toHaveProperty("cutOff");
+    const { events, tokens, sent } = await runTwoTurns();
+    expect(sent).toHaveLength(3);
+    // The second send is the first prompt again; the third is the person's next one.
+    expect(sent[1]).toBe(sent[0]);
+    expect(sent[2]).not.toBe(sent[0]);
+    expect(events.filter((event) => event.type === "turn_failed")).toEqual([]);
+    expect(events.filter((event) => event.type === "token_stepped")).toHaveLength(1);
     expect(tokens).toEqual([MEL, SHARED]);
   });
 
@@ -606,6 +612,24 @@ describe("a pooled token refused as spent", () => {
       ["shared@example.com", SHARED],
     ]);
     const { readings } = await runTwoTurns({ overageStatus: "allowed", isUsingOverage: true });
+    expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
+  });
+
+  it("still tells the account when extra usage is allowed with a warning and not reported as in use", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { readings } = await runTwoTurns({ overageStatus: "allowed_warning" });
+    expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
+  });
+
+  it("still tells the account when the refused window is the credits window", async () => {
+    poolOf([
+      ["mel@example.com", MEL],
+      ["shared@example.com", SHARED],
+    ]);
+    const { readings } = await runTwoTurns({ rateLimitType: "overage" });
     expect(readings.filter((reading) => reading.status === "rejected")).toHaveLength(1);
   });
 

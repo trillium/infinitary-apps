@@ -562,4 +562,45 @@ describe("a token kept in protected storage", () => {
     expect((await pickPoolToken())?.token).toBe(TOKENS.shared);
     expect(asked).toContain("mel@example.com");
   });
+
+  it("reads only the token it picks, never a token file a turn does not run on", async () => {
+    const files = tokenFiles();
+    const opened: string[] = [];
+    const pick = await pickPoolToken({
+      pool: {
+        tokens: [
+          { account: "mel@example.com", file: files.mel },
+          { account: "shared@example.com", file: files.shared },
+        ],
+        rule: "order",
+      },
+      readFile: async (path) => {
+        opened.push(path);
+        return TOKENS.mel;
+      },
+    });
+    expect(pick?.account).toBe("mel@example.com");
+    expect(opened).toEqual([files.mel]);
+  });
+
+  it("passes over a picked token that cannot be read and reads the next in the order", async () => {
+    const files = tokenFiles();
+    const opened: string[] = [];
+    const pick = await pickPoolToken({
+      pool: {
+        tokens: [
+          { account: "mel@example.com", file: files.mel },
+          { account: "shared@example.com", file: files.shared },
+        ],
+        rule: "order",
+      },
+      readFile: async (path) => {
+        opened.push(path);
+        if (path === files.mel) throw new Error("gone");
+        return TOKENS.shared;
+      },
+    });
+    expect(pick?.account).toBe("shared@example.com");
+    expect(opened).toEqual([files.mel, files.shared]);
+  });
 });

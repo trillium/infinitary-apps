@@ -504,6 +504,10 @@ export class CrewToolHooks {
         task.directions = heardDirections(task.directions, event);
         // A fold is told on the next input, until its session reads it.
         this.core.sessions.hearFold(task, event);
+        if (event.type === "token_stepped") {
+          this.core.options.tasks.turns.tokenStepped(task.id);
+          return;
+        }
         if (event.type === "background_work_changed") {
           task.clientJobs = event.count;
           task.clientJobsSince =

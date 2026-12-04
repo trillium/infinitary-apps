@@ -87,6 +87,8 @@ export type SetupTokenPool = {
   refuse(token: string, cutOff: CutOff): boolean;
   /** Whether a spent reading on this token would leave another token to run on, before the refusal is told. */
   canStepPast?(token: string): boolean;
+  /** The earliest reset among the other tokens when each of them is held, else undefined. */
+  earliestOtherReset?(token: string): number | undefined;
   /** When every token is held, the earliest reset among them: the account's own hold ends there. */
   earliestReset?(): number | undefined;
   /** Names the tokens the pool holds, not the one a turn runs on: an edit changes it, a rotation does not. */
@@ -106,6 +108,11 @@ export function settleSetupTokenCutOff(token: string, cutOff: CutOff): boolean {
 /** Whether the pool can run on another token once this one is spent. */
 export function setupTokenCanStepPast(token: string): boolean {
   return pool?.canStepPast?.(token) ?? false;
+}
+
+/** The earliest reset among the pool's other tokens when each is held, else undefined. */
+export function setupTokenEarliestOtherReset(token: string): number | undefined {
+  return pool?.earliestOtherReset?.(token);
 }
 
 /** The earliest reset among the pool's tokens when all are held, else undefined. */

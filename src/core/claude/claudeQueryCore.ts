@@ -20,6 +20,7 @@ import { CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS } from "./claudeToolResults";
 import {
   settleSetupTokenCutOff,
   setupTokenCanStepPast,
+  setupTokenEarliestOtherReset,
   setupTokenEarliestReset,
 } from "./claudeSetupToken";
 
@@ -322,6 +323,20 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   protected spentOnPooledToken(reading: ClaudeRateLimit): boolean {
     const token = this.clientToken;
     return reading.status === "rejected" && token !== undefined && setupTokenCanStepPast(token);
+  }
+
+  /**
+   * The last free token's spent reading is the account's own, but it ends no
+   * later than the earliest reset among the held tokens: the account has
+   * a token to run on again then, so routing must not stay off past it.
+   * A reading's reset is in seconds, a hold's in milliseconds.
+   */
+  protected cappedToHeld(reading: ClaudeRateLimit): ClaudeRateLimit {
+    const token = this.clientToken;
+    const other = token ? setupTokenEarliestOtherReset(token) : undefined;
+    if (reading.status !== "rejected" || other === undefined) return reading;
+    const until = Math.ceil(other / 1000);
+    return { ...reading, resetsAt: Math.min(reading.resetsAt ?? until, until) };
   }
 
   protected apply(message: unknown): void {

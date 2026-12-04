@@ -105,6 +105,7 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
           refuse: refusePoolToken,
           canStepPast: (token) => otherTokenFree(token, Date.now()),
           earliestReset,
+          earliestOtherReset,
           login: configured.tokens
             .filter((t) => !t.paused)
             .map((t) => `${t.account}\0${t.file ?? t.ref ?? ""}`)
@@ -161,6 +162,15 @@ function otherTokenFree(token: string, now: number): boolean {
       (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
     )
   );
+}
+
+function earliestOtherReset(token: string): number | undefined {
+  const now = Date.now();
+  const digest = setupTokenDigest(token);
+  const mine = readable.find((candidate) => candidate.digest === digest);
+  const others = readable.filter((candidate) => candidate.account !== mine?.account);
+  if (!mine || others.length === 0 || others.some((c) => !isHeld(c.account, now))) return undefined;
+  return Math.min(...others.map((c) => held.get(c.account) ?? Infinity));
 }
 
 function earliestReset(): number | undefined {

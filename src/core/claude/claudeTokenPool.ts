@@ -83,8 +83,8 @@ export type ReadPoolOptions = {
 let configured: TokenPool | undefined;
 /** Epoch ms each held account is left alone until, from a refusal that named its reset. */
 let held = new Map<string, number>();
-/** The tokens the last pick could read, by account and digest, for a refusal to match against. */
-let readable: { account: string; digest: string }[] = [];
+/** The accounts of the tokens a pick has read, by digest, for a refusal to match against; only the tokens a turn ran on are ever read. */
+let known = new Map<string, string>();
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 
 /**
@@ -97,7 +97,7 @@ export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
   kept = undefined;
   held = new Map(Object.entries(configured?.holds?.read() ?? {}));
-  readable = [];
+  known = new Map();
   registerSetupTokenPool(
     configured
       ? {
@@ -142,42 +142,40 @@ function refusePoolToken(token: string, cutOff: CutOff): boolean {
   const now = Date.now();
   if (!pool || cutOff.class !== "no_headroom" || cutOff.model) return false;
   if (cutOff.resetsAt === undefined || cutOff.resetsAt <= now) return false;
-  const digest = setupTokenDigest(token);
-  const mine = readable.find((candidate) => candidate.digest === digest);
+  const mine = known.get(setupTokenDigest(token));
   if (!mine) return false;
-  held.set(mine.account, cutOff.resetsAt);
+  held.set(mine, cutOff.resetsAt);
   keepHolds(pool, now);
   kept = undefined;
-  return readable.some(
-    (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
-  );
+  return peersOf(mine).some((account) => !isHeld(account, now));
+}
+
+/** The other tokens a turn could step to: the configured ones that are not paused. */
+function peersOf(account: string | undefined): string[] {
+  return (configured?.tokens ?? [])
+    .filter((entry) => !entry.paused && entry.account !== account)
+    .map((entry) => entry.account);
 }
 
 function otherTokenFree(token: string, now: number): boolean {
-  const digest = setupTokenDigest(token);
-  const mine = readable.find((candidate) => candidate.digest === digest);
-  return (
-    mine !== undefined &&
-    readable.some(
-      (candidate) => candidate.account !== mine.account && !isHeld(candidate.account, now),
-    )
-  );
+  const mine = known.get(setupTokenDigest(token));
+  return mine !== undefined && peersOf(mine).some((account) => !isHeld(account, now));
 }
 
 function earliestOtherReset(token: string): number | undefined {
   const now = Date.now();
-  const digest = setupTokenDigest(token);
-  const mine = readable.find((candidate) => candidate.digest === digest);
-  const others = readable.filter((candidate) => candidate.account !== mine?.account);
-  if (!mine || others.length === 0 || others.some((c) => !isHeld(c.account, now))) return undefined;
-  return Math.min(...others.map((c) => held.get(c.account) ?? Infinity));
+  const mine = known.get(setupTokenDigest(token));
+  const others = peersOf(mine);
+  if (!mine || others.length === 0 || others.some((account) => !isHeld(account, now)))
+    return undefined;
+  return Math.min(...others.map((account) => held.get(account) ?? Infinity));
 }
 
 function earliestReset(): number | undefined {
   const now = Date.now();
-  if (readable.length === 0 || readable.some((candidate) => !isHeld(candidate.account, now)))
-    return undefined;
-  return Math.min(...readable.map((candidate) => held.get(candidate.account) ?? Infinity));
+  const all = peersOf(undefined);
+  if (all.length === 0 || all.some((account) => !isHeld(account, now))) return undefined;
+  return Math.min(...all.map((account) => held.get(account) ?? Infinity));
 }
 
 export function claudeTokenPoolConfigured(): boolean {
@@ -221,67 +219,74 @@ const tokenValue = async (
   }
 };
 
-/** The token a turn runs on, and the account it belongs to; undefined when none is readable. */
+/**
+ * The token a turn runs on, and the account it belongs to; undefined when none
+ * is readable. The account is chosen from the settings and the allowance
+ * readings alone, and only then is that one token's value read: a token a
+ * turn does not run on is never read, so a token file the person keeps for
+ * another use is not opened, and protected storage is asked for one value. A
+ * picked token that cannot be read is passed over for the next in the order.
+ */
 export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<PoolPick | undefined> {
   const pool = options.pool ?? configured;
   if (!pool) return undefined;
   const read = options.readFile ?? ((path: string) => readFile(path, "utf8"));
-  const found = (
-    await Promise.all(
-      pool.tokens.map(async (entry, index) => ({
-        entry,
-        index,
-        token: entry.paused ? undefined : await tokenValue(pool, entry, read),
-      })),
-    )
-  ).flatMap((candidate) =>
-    candidate.token === undefined ? [] : [{ ...candidate, token: candidate.token }],
-  );
-  readable = found.map((candidate) => ({
-    account: candidate.entry.account,
-    digest: setupTokenDigest(candidate.token),
-  }));
-  if (found.length === 0) return undefined;
   const now = (options.now ?? Date.now)();
+  const entries = pool.tokens.flatMap((entry, index) => (entry.paused ? [] : [{ entry, index }]));
+  if (entries.length === 0) return undefined;
   // A token held until its reset is left alone while another can run; with
   // every one held the turn runs on the one that resets first and fails as it did.
-  const open = found.filter((candidate) => !isHeld(candidate.entry.account, now));
+  const open = entries.filter((candidate) => !isHeld(candidate.entry.account, now));
   const usable =
     open.length > 0
       ? open
       : [
-          [...found].sort(
+          [...entries].sort(
             (a, b) => (held.get(a.entry.account) ?? 0) - (held.get(b.entry.account) ?? 0),
           )[0],
         ].flatMap((only) => (only ? [only] : []));
   const quota = pool.quota;
-  if (!quota) {
-    const first = usable[0];
-    return first ? { account: first.entry.account, token: first.token } : undefined;
+  let order: Array<{ entry: PoolToken; view?: QuotaView }> = usable;
+  if (quota) {
+    const ranked = await Promise.all(
+      usable.map(async (candidate) => {
+        const view = await quota.view(candidate.entry.account);
+        return { ...candidate, view, headroom: headroomOf(view.outcome) };
+      }),
+    );
+    const byMostLeft = (list: typeof ranked) =>
+      [...list].sort(
+        (a, b) =>
+          rank(a.headroom) - rank(b.headroom) ||
+          (b.headroom ?? 0) - (a.headroom ?? 0) ||
+          a.index - b.index,
+      );
+    if (pool.rule === "order") {
+      const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
+      // Unread allowance is not known spent, so the token keeps its place in the order. A token
+      // inside its reserve gives way to the next one with more; when every one is inside it, the
+      // order runs on to empty, and only then does the most-left ranking take over.
+      const roomy = ranked.filter((c) => c.headroom === undefined || c.headroom > reserve);
+      const left = ranked.filter(
+        (c) => !roomy.includes(c) && (c.headroom === undefined || c.headroom > 0),
+      );
+      const spent = ranked.filter((c) => !roomy.includes(c) && !left.includes(c));
+      order = [...roomy, ...left, ...byMostLeft(spent)];
+    } else {
+      order = byMostLeft(ranked);
+    }
   }
-  const ranked = await Promise.all(
-    usable.map(async (candidate) => {
-      const view = await quota.view(candidate.entry.account);
-      return { ...candidate, view, headroom: headroomOf(view.outcome) };
-    }),
-  );
-  if (pool.rule === "order") {
-    const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
-    // Unread allowance is not known spent, so the token keeps its place in the order. A token
-    // inside its reserve gives way to the next one with more; when every one is inside it, the
-    // order runs on to empty, and only then does the most-left ranking take over.
-    const roomy = ranked.find((c) => c.headroom === undefined || c.headroom > reserve);
-    const left = roomy ?? ranked.find((c) => c.headroom === undefined || c.headroom > 0);
-    if (left) return { account: left.entry.account, token: left.token, view: left.view };
+  for (const candidate of order) {
+    const token = await tokenValue(pool, candidate.entry, read);
+    if (token === undefined) continue;
+    known.set(setupTokenDigest(token), candidate.entry.account);
+    return {
+      account: candidate.entry.account,
+      token,
+      ...(candidate.view ? { view: candidate.view } : {}),
+    };
   }
-  ranked.sort(
-    (a, b) =>
-      rank(a.headroom) - rank(b.headroom) ||
-      (b.headroom ?? 0) - (a.headroom ?? 0) ||
-      a.index - b.index,
-  );
-  const best = ranked[0];
-  return best ? { account: best.entry.account, token: best.token, view: best.view } : undefined;
+  return undefined;
 }
 
 /**

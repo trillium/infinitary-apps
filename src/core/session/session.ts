@@ -302,6 +302,12 @@ export type BackgroundJobName = { id: string; command: string };
  */
 export type SessionEvent =
   /** The backend replaced older context with a summary. Owner-only, never a feed event. */
+  /**
+   * A turn's token was refused as spent and the pool has another: the session
+   * sends the same turn again at once on the next token (docs/claude-client.md,
+   * "The pool as a setting"). Owner-only: the owner words its feed line.
+   */
+  | { type: "token_stepped" }
   | {
       type: "context_compacted";
       /**

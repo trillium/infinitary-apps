@@ -536,6 +536,8 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
 - **Where the allowance comes from** is the pool's quota source, a snapshot one machine keeps ("A snapshot another machine keeps", `docs/quota.md`).
   With no source, every token is unmetered and the first readable one is used.
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
+- **Only the picked token is read.**
+  The account is chosen from the settings and the allowance readings, and then that one token's file or protected entry is read; a token a turn does not run on is never opened, and a picked token that cannot be read is passed over for the next in the order.
 - **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch usually see one token; a read on each side of a thirty-second boundary can see two.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
 - **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
@@ -557,9 +559,12 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   A saved pool's rule is `order` unless it says otherwise.
   The reserve is a whole percent from 0 to 50, 10 unless named.
 - **A token refused as spent is held on its own.**
-  When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account; the rolling session starts its next client on the pool's next pick.
-  The pool answers from the tokens its last pick read, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
-  The refusal's rate-limit reading stays off the account's pushed quota too (`spentOnPooledToken` leaves it out of `onRateLimit`, which `recordClaudeRateLimit` records), but only a spent plan window: a reading that says the turn answers on extra usage, or that a model needs credits, always reaches the account, because Keep going on credits is the person's consent to spend them (`docs/quota.md`), so the quota row and routing stay as they were while another token can run; the last free token's reading is the account's own but ends no later than the earliest held reset (`cappedToHeld`).
+  When a turn on a pooled token is refused with `no_headroom` and a future reset that names no single model, the pool holds that token until the reset and the turn's `turn_failed` carries no cut-off, so `AccountVault.noteCutOff` does not hold the whole Claude account.
+  A rolling session then sends the same prompt again at once on the pool's next pick, tells its owner with `token_stepped` instead of `turn_failed`, and the task's feed gets one line ("A Claude token ran out; the turn was sent again on the next token"); a turn that fails for another reason after that is told as it fails.
+  The pool answers from the tokens it has read and the settings, in the tick the failure arrives, so a turn already queued behind it never meets the old token.
+  The refusal's rate-limit reading stays off the account's pushed quota too (`spentOnPooledToken` leaves it out of `onRateLimit`, which `recordClaudeRateLimit` records), so the quota row and routing stay as they were while another token can run.
+  Only a spent plan window is left out: a reading that says the turn answers on extra usage (allowed, with or without a warning), that a model needs credits, or that the credits window itself is spent always reaches the account, because Keep going on credits is the person's consent to spend them (`docs/quota.md`).
+  The last free token's reading is the account's own but ends no later than the earliest held reset (`cappedToHeld`).
   When every token is held, the cut-off stands and the account is held until the earliest held token's reset, and a pick then runs on the token that resets first.
   Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
   The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.

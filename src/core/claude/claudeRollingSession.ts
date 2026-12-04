@@ -158,9 +158,15 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   /** New instructions wait for the next prompt's attachment. */
   private reopen = false;
 
+  /** The prompt of the turn a refused token ended, to send again on the next token. */
+  private stepped: { text: string; images?: SessionImage[]; order?: string } | undefined;
+  private resend: { text: string; images?: SessionImage[]; order?: string } | undefined;
+  private lastPrompt: { text: string; images?: SessionImage[]; order?: string } | undefined;
+
   protected override tokenStepped(): void {
     // The client keeps the token it started with; the next prompt starts one on the pool's next pick.
     this.reopen = true;
+    this.stepped = this.lastPrompt;
   }
 
   private wantedEffort: ThinkingLevel | "off";
@@ -254,7 +260,20 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     return claudeModelName(this.answering ?? this.asked);
   }
 
-  prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
+  /**
+   * A prompt whose token the pool found spent runs again at once on the next
+   * token, once per token it steps past, so the owner hears one turn that went
+   * through and a feed line, never a failure the person must answer.
+   */
+  async prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
+    this.lastPrompt = { text, ...(images ? { images } : {}), ...(order ? { order } : {}) };
+    await this.promptOnce(text, images, order);
+    const again = this.resend;
+    this.resend = undefined;
+    if (again) await this.prompt(again.text, again.images, again.order);
+  }
+
+  private promptOnce(text: string, images?: SessionImage[], order?: string): Promise<void> {
     if (this.life !== "open") return Promise.reject(new Error(ENDED_TEXT));
     if (this.isStreaming()) {
       // Overwriting the running turn would orphan whoever awaits it; work
@@ -1061,6 +1080,15 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   }
 
   protected resultFailed(result: ClaudeNormalizeResult, failure: ClaudeTurnFailure): void {
+    const again = this.stepped;
+    this.stepped = undefined;
+    if (again && this.turn.kind === "running" && this.turn.by === "prompt") {
+      // The turn is told as sent again, not as failed: the owner words the feed line.
+      this.resend = again;
+      this.emit({ type: "token_stepped" });
+      this.closeTurn(result, undefined);
+      return;
+    }
     if (this.turn.kind === "running") this.turn.failed = true;
     // An answer that kept running past the spec's output cap is the cap's
     // failure, said in the session's words rather than the client's.

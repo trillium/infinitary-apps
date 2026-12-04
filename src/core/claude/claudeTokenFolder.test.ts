@@ -143,7 +143,7 @@ describe("the folder as the launch's token", () => {
 
   it("yields to a pool and to a program", async () => {
     start(folderWith({ "mel.token": { text: TOKENS.mel } }));
-    registerSetupTokenPool({ read: async () => TOKENS.shared });
+    registerSetupTokenPool({ read: async () => TOKENS.shared, refuse: () => false, login: "pool" });
     expect(await readSetupToken()).toBe(TOKENS.shared);
     configureClaudeSetupToken(["/bin/echo", TOKENS.shared]);
     expect(await readSetupToken({ run: async () => TOKENS.shared })).toBe(TOKENS.shared);

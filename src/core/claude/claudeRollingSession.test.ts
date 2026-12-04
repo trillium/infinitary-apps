@@ -1,6 +1,6 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
@@ -483,7 +483,6 @@ it("announces a failed first-mate result before its queued usage boundary", asyn
     await session.closed();
   }
 });
-
 
 /**
  * SCR-120's approved plan, part pool-engine: a token the vendor refused as

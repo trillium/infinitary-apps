@@ -106,9 +106,9 @@ let pool: SetupTokenPool | undefined;
  * any token their shell sets, so the account never depends on a shell that
  * did not answer.
  */
-let folder: SetupTokenPool | undefined;
+let folder: Pick<SetupTokenPool, "read"> | undefined;
 
-export function registerFolderSetupTokens(next: SetupTokenPool | undefined): void {
+export function registerFolderSetupTokens(next: Pick<SetupTokenPool, "read"> | undefined): void {
   folder = next;
 }
 

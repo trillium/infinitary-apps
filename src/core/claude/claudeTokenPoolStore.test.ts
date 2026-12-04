@@ -9,7 +9,7 @@ import {
   settleSetupTokenCutOff,
   setupTokenLogin,
 } from "./claudeSetupToken";
-import { configureClaudeTokenFolder } from "./claudeTokenFolder";
+import { adoptDefaultTokenFolder, configureClaudeTokenFolder } from "./claudeTokenFolder";
 import { configureClaudeTokenPool, pickPoolToken } from "./claudeTokenPool";
 import { CLAUDE_TOKEN_POOL_FILE, claudeTokenPoolStore } from "./claudeTokenPoolStore";
 
@@ -209,7 +209,9 @@ describe("the Claude token pool a person keeps in Settings", () => {
 
   it("yields to a token folder a run's settings file named", async () => {
     const { store, dir, file } = setup();
-    await store.add({ account: "mel@example.com", value: MEL });
+    const own = join(dir, "mel.token");
+    writeFileSync(own, MEL, { mode: 0o600 });
+    await store.add({ account: "mel@example.com", file: own });
     const folder = join(dir, "run-tokens");
     mkdirSync(folder, { mode: 0o700 });
     chmodSync(folder, 0o700);
@@ -218,5 +220,16 @@ describe("the Claude token pool a person keeps in Settings", () => {
     configureClaudeTokenFolder(folder);
     claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
     expect(await readSetupToken()).toBe(SHARED);
+  });
+
+  it("applies over the default token folder every Mac has", async () => {
+    const { store, dir, file } = setup();
+    const own = join(dir, "mel.token");
+    writeFileSync(own, MEL, { mode: 0o600 });
+    await store.add({ account: "mel@example.com", file: own });
+    configureClaudeTokenPool(undefined);
+    adoptDefaultTokenFolder(dir);
+    claudeTokenPoolStore({ file, keys: integrationKeys().keys }).apply();
+    expect(await readSetupToken()).toBe(MEL);
   });
 });

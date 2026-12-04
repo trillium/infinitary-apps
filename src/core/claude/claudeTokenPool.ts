@@ -14,11 +14,13 @@ import {
  * Several Claude setup tokens, one of which a turn runs on
  * (docs/claude-client.md, "A pool of setup tokens"). Each token is a file the
  * person keeps (`claude setup-token` made it) or a value the app keeps in
- * protected storage, beside the account it belongs to; which one a turn uses is the one with the most allowance left,
- * according to a quota source (`quotaSource.ts`), the snapshot one machine
- * keeps for all. With no source, or a source that is down, the tokens are
- * unmetered and the first readable one in the settings' order is used: a
- * turn is never held for a reading.
+ * protected storage, beside the account it belongs to. A run's settings pick the
+ * one with the most allowance left (`most-left`); the saved pool's default is
+ * the person's own order (`order`), until a token is nearly spent. Allowance is
+ * read from a quota source (`quotaSource.ts`), the snapshot one machine keeps
+ * for all. With no source, or a source that is down, the tokens are unmetered
+ * and the first readable one in the settings' order is used: a turn is never
+ * held for a reading.
  *
  * A token's value is read here and handed to the code that starts a client,
  * and goes nowhere else: not a log, not a setting, not a message. Nothing in
@@ -96,8 +98,14 @@ let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
 export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
   kept = undefined;
-  held = new Map(Object.entries(configured?.holds?.read() ?? {}));
-  known = new Map();
+  // A save or an add configures the pool again while a refusal can still be on its way: the
+  // tokens already read and the holds of accounts still in the pool carry over.
+  const accounts = new Set((configured?.tokens ?? []).map((entry) => entry.account));
+  const carriedHolds = [...held].filter(
+    ([account, until]) => accounts.has(account) && until > Date.now(),
+  );
+  held = new Map([...carriedHolds, ...Object.entries(configured?.holds?.read() ?? {})]);
+  known = new Map([...known].filter(([, account]) => accounts.has(account)));
   registerSetupTokenPool(
     configured
       ? {

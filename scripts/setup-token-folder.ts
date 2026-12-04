@@ -253,7 +253,7 @@ printf '%s' "$account" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._@+-]{0,127}$' || { ec
 printf '%s' "$token" | grep -Eq '^[A-Za-z0-9._~+/=-]{20,}$' || { echo 'FAIL the value is not a setup token'; exit 1; }
 [ "$(printf '%s' "$token" | wc -c)" -le 2048 ] || { echo 'FAIL the value is not a setup token'; exit 1; }
 mkdir -p "$dir"
-[ "$(stat -f '%Lp' "$dir" 2>/dev/null || stat -c '%a' "$dir")" = 700 ] || chmod 700 "$dir" 2>/dev/null || true
+[ "$(stat -c '%a' "$dir" 2>/dev/null || stat -f '%Lp' "$dir")" = 700 ] || chmod 700 "$dir" 2>/dev/null || true
 f="$dir/$account.token"
 tmp="$f.$$.tmp"
 trap 'rm -f "$tmp"' EXIT
@@ -264,7 +264,7 @@ if [ -f "$f" ] && [ ! -L "$f" ] && cmp -s "$tmp" "$f"; then
 else
   mv "$tmp" "$f"; echo WROTE
 fi
-echo "MODE $(stat -f '%Lp' "$f" 2>/dev/null || stat -c '%a' "$f")"
+echo "MODE $(stat -c '%a' "$f" 2>/dev/null || stat -f '%Lp' "$f")"
 echo "FOLDER $dir"
 for s in "$HOME/.infinitary-setup/run-settings.json"; do
   if [ -f "$s" ] && grep -Eq 'claudeTokenPool|claudeSetupTokenCommand' "$s"; then echo "OVERRIDE $s"; fi

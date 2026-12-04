@@ -149,7 +149,7 @@ It is opt-in: with no `claudeTokenPool` nothing here applies.
   An account name never reaches outside the folder a file path names.
 - **What the place serves** is one of two shapes for the account.
   The usage endpoint's own JSON (`parseClaudeUsage`), the same as "A reading from outside", with an optional top-level `measuredAt` or `fetchedAt` (milliseconds, seconds or an ISO time) saying when it was measured.
-  Or a quota-axi report, `{ generatedAt, schemaVersion, providers: [...] }`, the shape an `fm_quota`-style server answers `GET /fm_quota/<source>` with (`parseClaudeQuotaReport`): the first `provider: "claude"` entry's `windows` give each window's id, `percentRemaining` (or `100 - percentUsed`), `resetsAt` and `windowSeconds`, and its `pace.status` when it is one of ours.
+  Or a quota-axi report, `{ generatedAt, schemaVersion, providers: [...] }`, the shape an `fm_quota`-style server answers `GET /fm_quota/<source>` with (`parseClaudeQuotaReport`): the first `provider: "claude"` entry's `windows` give each window's id, `percentRemaining`, `resetsAt` and `windowSeconds`, and its `pace.status` when it is one of ours; a window without `percentRemaining` is no reading and is skipped.
   A report is dated by its Claude entry's `state.refreshedAt`, else by `generatedAt`; an entry whose `state` says stale and gives no `refreshedAt` is no reading (`quota_source_failed`), since its windows are older than the report by an unknown amount.
   Without a time an address's answer is dated by the moment it was read and a file's by its modification time.
   A body that holds no window, including a report with no Claude entry, is no reading (`schema_unrecognized`), never "plenty left".

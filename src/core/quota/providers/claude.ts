@@ -129,8 +129,8 @@ const PACE_STATUSES: readonly PaceStatus[] = ["ahead", "on_pace", "behind", "unk
  * its Claude account, or undefined when the body is not such a report.
  *
  * The windows are the first `provider: "claude"` entry's, each with its own
- * `percentRemaining` (or `100 - percentUsed`), `resetsAt` and
- * `windowSeconds`. The report's own pace status is kept when it is one of
+ * `percentRemaining`, `resetsAt` and `windowSeconds`; a window without
+ * `percentRemaining` is no reading and is skipped. The report's own pace status is kept when it is one of
  * ours, since a stale provider says `unknown` there; otherwise the pace is
  * worked out from the window's facts as for any reading. A report with no
  * Claude entry, or one with no window, gives no windows.
@@ -167,11 +167,9 @@ function windowFromReport(
 ): QuotaWindowView | undefined {
   const id = slot ? asString(slot.id) : undefined;
   if (!slot || !id) return undefined;
-  const used = asNumber(slot.percentUsed);
-  const remaining =
-    asNumber(slot.percentRemaining) ?? (used !== undefined ? clampPercent(100 - used) : undefined);
+  const remaining = asNumber(slot.percentRemaining);
+  if (remaining === undefined) return undefined;
   const resetsAtMs = parseTimestamp(slot.resetsAt);
-  if (remaining === undefined && resetsAtMs === undefined) return undefined;
   const kind = asString(slot.kind);
   const windowSeconds =
     asNumber(slot.windowSeconds) ??
@@ -183,7 +181,7 @@ function windowFromReport(
   const window = buildWindow({
     id,
     label: CLAUDE_WINDOW_LABELS[id] ?? asString(slot.label) ?? claudeWindowLabel(id),
-    ...(remaining !== undefined ? { percentRemaining: remaining } : {}),
+    percentRemaining: remaining,
     ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
     ...(windowSeconds !== undefined ? { windowSeconds } : {}),
     now,
@@ -276,7 +274,7 @@ function windowFromSlot(
   return buildWindow({
     id,
     label: label ?? claudeWindowLabel(id),
-    ...(remaining !== undefined ? { percentRemaining: remaining } : {}),
+    percentRemaining: remaining,
     ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
     ...(windowSeconds !== undefined
       ? { windowSeconds }

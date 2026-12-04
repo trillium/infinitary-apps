@@ -83,7 +83,7 @@ describe("a Claude reading from a file", () => {
             {
               id: "seven_day",
               kind: "weekly",
-              percentUsed: 60,
+              percentRemaining: 40,
               resetsAt: READING.seven_day.resets_at,
             },
           ],

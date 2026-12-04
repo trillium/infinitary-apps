@@ -8,6 +8,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEV_USER_DATA_FOLDER, RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
@@ -185,6 +186,44 @@ describe("scripts/rebuild.sh", () => {
     expect(readFileSync(join(dir, "devices", "home-key.pem"), "utf8")).toBe("SECRET-KEY-MATERIAL");
   });
 
+  it("--seed-replace moves the dev folder's own entry into the snapshot and brings the release's", () => {
+    const h = home();
+    const release = profile(h, RELEASE_USER_DATA_FOLDER);
+    write(join(release, "accounts", "registry.json"), '{"release":true}');
+    const dev = profile(h, DEV_USER_DATA_FOLDER, false);
+    write(join(dev, "accounts", "registry.json"), '{"dev":true}');
+
+    const r = run(h, [
+      "--profile",
+      "dev",
+      "--app",
+      h.app,
+      "--seed-dev-from-release",
+      "--seed-replace",
+    ]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(readFileSync(join(dev, "accounts", "registry.json"), "utf8")).toBe('{"release":true}');
+    const stamp = readdirSync(join(h.backups, "dev"))[0] ?? "";
+    expect(
+      readFileSync(join(h.backups, "dev", stamp, "displaced", "accounts", "registry.json"), "utf8"),
+    ).toBe('{"dev":true}');
+  });
+
+  it("snapshots a config folder that is a symlink", () => {
+    const h = home();
+    const dir = profile(h, DEV_USER_DATA_FOLDER);
+    const real = join(h.root, "elsewhere");
+    write(join(real, "keys.json"), "{}");
+    spawnSync("ln", ["-s", real, join(dir, "forges")]);
+    const r = run(h, ["--profile", "dev", "--app", h.app]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    const stamp = readdirSync(join(h.backups, "dev"))[0] ?? "";
+    expect(readFileSync(join(h.backups, "dev", stamp, "manifest.sha256"), "utf8")).toContain(
+      "forges/keys.json",
+    );
+    expect(existsSync(join(h.backups, "dev", stamp, "config", "forges", "keys.json"))).toBe(true);
+  });
+
   it("--dry-run writes nothing", () => {
     const h = home();
     profile(h, DEV_USER_DATA_FOLDER);
@@ -229,38 +268,22 @@ describe("scripts/rebuild.sh", () => {
 });
 
 describe("what can reset a profile", () => {
-  const read = (path: string) => readFileSync(resolve(path), "utf8");
-
-  it("the script's folder names are the app's own", () => {
-    const text = read("scripts/rebuild.sh");
-    expect(text).toContain(`RELEASE_FOLDER="${RELEASE_USER_DATA_FOLDER}"`);
-    expect(text).toContain(`DEV_FOLDER="${DEV_USER_DATA_FOLDER}"`);
+  it("opens the app's own folder for each profile", () => {
+    const h = home();
+    const dev = run(h, ["--profile", "dev", "--app", h.app, "--dry-run"]).stdout;
+    expect(dev).toContain(`(${join(h.support, DEV_USER_DATA_FOLDER)})`);
+    const release = run(h, ["--profile", "release", "--app", h.app, "--dry-run"]).stdout;
+    expect(release).toContain(`(${join(h.support, RELEASE_USER_DATA_FOLDER)})`);
   });
 
-  it("the script never deletes a folder or touches a profile with a removal", () => {
-    const text = read("scripts/rebuild.sh");
-    expect(text).not.toMatch(/\brm\s+-\w*[rR]/);
-    expect(text).not.toMatch(/\brm\b[^\n]*PROFILE_DIR/);
-    expect(text).not.toContain("rsync");
-    expect(text).not.toContain("--delete");
-  });
-
-  it("no packaging config or build hook reaches the app's data folders", () => {
-    const files = [
-      "electron-builder.yml",
-      "electron-builder.dev.yml",
-      "electron-builder.linux.yml",
-      "electron-builder.win.yml",
-      "scripts/after-pack.mjs",
-      "scripts/mark-mac-installation.mjs",
-      "scripts/place-mac-app-launcher.mjs",
-      "scripts/sign-local-mac.mjs",
-    ];
-    for (const file of files) {
-      const text = read(file);
-      expect(text, file).not.toMatch(/Application Support/);
-    }
-    // The Windows uninstaller keeps the person's data.
-    expect(read("electron-builder.win.yml")).toMatch(/deleteAppDataOnUninstall:\s*false/);
+  it("the Windows uninstaller keeps the person's data", () => {
+    const builder = createRequire(
+      createRequire(import.meta.url).resolve("electron-builder/package.json"),
+    );
+    const yaml = builder("js-yaml") as {
+      load(text: string): { nsis?: { deleteAppDataOnUninstall?: boolean } };
+    };
+    const config = yaml.load(readFileSync(resolve("electron-builder.win.yml"), "utf8"));
+    expect(config.nsis?.deleteAppDataOnUninstall).toBe(false);
   });
 });

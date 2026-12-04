@@ -40,7 +40,8 @@ The app's own writes (`VOLATILE_PATHS`: the database files and the push records)
 The release and dev bundles keep separate folders, `infinitary` and `infinitary-dev` (`src/shared/userDataFolders.ts`), and nothing copies between them, so a new dev bundle starts on the welcome screen with no computers or accounts.
 `--seed-dev-from-release` copies `devices/`, `accounts/` and `auth/` from the release folder into the dev folder, each only when the dev folder has none of its own, and says which it kept.
 It never overwrites.
-To take the release's copies over a dev folder that has its own, move the dev folder's entry aside yourself first; the script will not.
+To take the release's copies over a dev folder that has its own, add `--seed-replace`: the dev folder's own entry is moved into the snapshot's `displaced/` folder first, so nothing is deleted and it can be moved back.
+On this Mac the dev profile already has `accounts/` and `auth/`, so `--seed-dev-from-release --seed-replace` is what brings the release's accounts over.
 The dev app then holds the same first-mate key and sign-ins as the release app, and the two share that identity.
 
 ## What can reset a profile

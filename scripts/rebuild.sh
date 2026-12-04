@@ -6,7 +6,7 @@
 # restore command, if one is missing or changed. It never deletes anything.
 #
 # usage: scripts/rebuild.sh [--profile release|dev] [--dry-run]
-#          [--seed-dev-from-release] [--app <bundle>] [--skip-build]
+#          [--seed-dev-from-release [--seed-replace]] [--app <bundle>] [--skip-build]
 #          [--install-dir <dir>] [--app-support <dir>] [--backup-root <dir>]
 #        scripts/rebuild.sh --verify <backup-dir> [--profile ...] [--app-support <dir>]
 #
@@ -18,6 +18,7 @@ set -euo pipefail
 PROFILE="dev"
 DRY_RUN=0
 SEED=0
+SEED_REPLACE=0
 SKIP_BUILD=0
 APP_ARG=""
 VERIFY_DIR=""
@@ -57,6 +58,7 @@ while [[ $# -gt 0 ]]; do
     --profile) PROFILE="${2:-}"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     --seed-dev-from-release) SEED=1; shift ;;
+    --seed-replace) SEED_REPLACE=1; shift ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --app) APP_ARG="${2:-}"; shift 2 ;;
     --install-dir) INSTALL_DIR="${2:-}"; shift 2 ;;
@@ -75,6 +77,7 @@ case "$PROFILE" in
 esac
 PROFILE_DIR="$APP_SUPPORT/$FOLDER"
 RELEASE_DIR="$APP_SUPPORT/$RELEASE_FOLDER"
+[[ "$SEED_REPLACE" -eq 0 || "$SEED" -eq 1 ]] || fail "--seed-replace goes with --seed-dev-from-release"
 [[ "$SEED" -eq 0 || "$PROFILE" == "dev" ]] || fail "--seed-dev-from-release only seeds the dev profile; use --profile dev"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -106,7 +109,7 @@ snapshot_item() {
     rel="${path#"$1"/}"
     mkdir -p "$2/$(dirname "$rel")"
     if command -v ditto >/dev/null 2>&1; then ditto "$path" "$2/$rel"; else cp -p "$path" "$2/$rel"; fi
-  done < <(find "$1" -type f ! -name 'Singleton*' -print0)
+  done < <(find -H "$1" -type f ! -name 'Singleton*' -print0)
 }
 
 hash_of() {
@@ -138,7 +141,7 @@ manifest_of() {
     if [[ -d "$1/$item" ]]; then
       while IFS= read -r -d '' path; do
         printf '%s  %s\n' "$(hash_of "$path")" "${path#"$1"/}" >>"$2"
-      done < <(find "$1/$item" -type f ! -name 'Singleton*' -print0 | sort -z)
+      done < <(find -H "$1/$item" -type f ! -name 'Singleton*' -print0 | sort -z)
     else
       printf '%s  %s\n' "$(hash_of "$1/$item")" "$item" >>"$2"
     fi
@@ -216,7 +219,8 @@ if [[ "$SKIP_BUILD" -eq 1 ]]; then say "build      skipped"; elif [[ -n "$NEW_AP
 say "install    $TARGET_APP (old bundle kept as $PRODUCT.app.bak-$STAMP)"
 if [[ "$SEED" -eq 1 ]]; then
   for item in $SEED_ITEMS; do
-    if [[ -e "$PROFILE_DIR/$item" ]]; then say "seed       $item: dev already has one, left alone"
+    if [[ -e "$PROFILE_DIR/$item" && "$SEED_REPLACE" -eq 1 && -e "$RELEASE_DIR/$item" ]]; then say "seed       $item: dev's own moved aside into the snapshot, the release's copied in"
+    elif [[ -e "$PROFILE_DIR/$item" ]]; then say "seed       $item: dev already has one, left alone (--seed-replace swaps it)"
     elif [[ -e "$RELEASE_DIR/$item" ]]; then say "seed       $item: copied from the release profile"
     else say "seed       $item: the release profile has none"; fi
   done
@@ -269,7 +273,13 @@ if [[ "$SEED" -eq 1 ]]; then
   if profile_open "$RELEASE_DIR"; then say "note: the release app is open; seeding copies only keys and sign-ins, which it does not rewrite"; fi
   mkdir -p "$PROFILE_DIR"
   for item in $SEED_ITEMS; do
-    if [[ -e "$PROFILE_DIR/$item" ]]; then say "seed: $item kept (dev already has one)"
+    if [[ -e "$PROFILE_DIR/$item" && "$SEED_REPLACE" -eq 1 && -e "$RELEASE_DIR/$item" ]]; then
+      # Moved, never deleted: the dev folder's own copy is kept in the snapshot's displaced/.
+      mkdir -p "$BACKUP_DIR/displaced"
+      mv "$PROFILE_DIR/$item" "$BACKUP_DIR/displaced/$item"
+      copy_item "$RELEASE_DIR/$item" "$PROFILE_DIR/$item"
+      say "seed: $item replaced by the release's; dev's own is in $BACKUP_DIR/displaced/$item"
+    elif [[ -e "$PROFILE_DIR/$item" ]]; then say "seed: $item kept (dev already has one)"
     elif [[ -e "$RELEASE_DIR/$item" ]]; then
       copy_item "$RELEASE_DIR/$item" "$PROFILE_DIR/$item"
       say "seed: $item copied from the release profile"

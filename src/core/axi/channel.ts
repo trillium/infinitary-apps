@@ -645,7 +645,7 @@ export class AxiChannel {
     try {
       child = this.options.spawner.spawn();
     } catch {
-      // The next command starts cold, which is what it did before.
+      // No spare is left standing; the next command starts its own process.
       return;
     }
     const idle = setTimeout(() => {

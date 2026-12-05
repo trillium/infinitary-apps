@@ -40,10 +40,9 @@ A request names its task by its key alone: the app looks the key up by its diges
 Anything on this Mac can reach a loopback port, a web page among them, so a request that names another host (a name rebound to this Mac) or carries an origin is refused before its key is read; the launcher sends neither.
 A task granted again keeps its key, so a shell already given it still answers, and the task's close revokes it and deletes its file.
 The app's quit stops every running command process and removes the keys; a heavy program already admitted by the native load wrapper is not a command process and keeps its group reservation.
-The captain's door keeps one spare command process, which makes `window` commands answer in about 10 milliseconds instead of about 240 (the median of 50 calls each, in an Electron utility process).
+The captain's door keeps one spare command process, so a command that comes after a `window` command skips the command process's start, which is nearly all of a call's wait.
 None runs until the first `window` command; then one is started ahead, the captain's next command (any verb of the door, never a crewmate's) takes it and the next is started as it is used.
 It stops after 10 idle minutes (`SPARE_IDLE_MS`) and at quit, none starts again until a `window` command asks, and a spare that has died is never handed a command: the command starts cold.
-An idle spare holds about 66 MB of physical memory.
 
 ## The command process
 

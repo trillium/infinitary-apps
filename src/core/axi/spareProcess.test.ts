@@ -6,8 +6,7 @@ import type { HostChildProcess } from "../host";
 import { AxiChannel, SPARE_IDLE_MS } from "./channel";
 
 /**
- * The spare command process of the captain's door (the approved plan for
- * moving the app by voice): none runs until the first window command, one
+ * The spare command process of the captain's door: none runs until the first window command, one
  * is used once per command and replaced as it is used, it stops after ten
  * idle minutes and at quit, and one that died is never handed a command.
  */
@@ -20,7 +19,8 @@ function spawner() {
     spawner: {
       spawn: (): HostChildProcess => {
         let messageListener: (message: unknown) => void = () => {};
-        let exitListener: (code: number | null) => void = () => {};
+        // Additive, as the app's own spawner is: every listener hears the exit.
+        const exitListeners: ((code: number | null) => void)[] = [];
         const child: Child = {
           id: children.length + 1,
           killed: false,
@@ -36,12 +36,12 @@ function spawner() {
             messageListener = listener;
           },
           onExit: (listener) => {
-            exitListener = listener;
+            exitListeners.push(listener);
           },
           kill: () => {
             if (child.killed) return;
             child.killed = true;
-            exitListener(null);
+            for (const listener of exitListeners) listener(null);
           },
           die: () => child.kill(),
         };
@@ -141,6 +141,20 @@ describe("the captain door's spare command process", () => {
     // A cold start for the command and a fresh spare behind it.
     expect(children).toHaveLength(4);
     expect(children[1]?.ran).toEqual([]);
+    expect(children[2]?.ran).toEqual(["window run settings.open"]);
+    channel.close();
+    expect(children[3]?.killed).toBe(true);
+  });
+
+  it("keeps the next spare when a used spare's own process exits, and stops it at quit", async () => {
+    const { children, channel, ask } = await door();
+    await ask("window", "commands");
+    // The command that used the first spare has finished and its process is gone; the next spare stays.
+    await ask("window", "run", "settings.open");
+    expect(children[1]?.killed).toBe(true);
+    expect(children[2]?.killed).toBe(false);
+    const out = await ask("window", "run", "settings.open");
+    expect(out).toContain("ok");
     expect(children[2]?.ran).toEqual(["window run settings.open"]);
     channel.close();
     expect(children[3]?.killed).toBe(true);

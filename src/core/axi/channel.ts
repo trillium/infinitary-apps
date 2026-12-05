@@ -341,8 +341,8 @@ export class AxiChannel {
   private readonly running = new Set<HostChildProcess>();
   /**
    * A command process started ahead for the captain's next command, once
-   * a window command has been asked; each next one starts once the command
-   * that took the last has answered (`run`). Only the captain's
+   * a window command has been asked. While armed and none stands, one
+   * starts after any of the captain's commands answers (`run`). Only the captain's
    * door keeps one, and only until it sits idle for `SPARE_IDLE_MS`.
    */
   private spare: { child: HostChildProcess; idle: ReturnType<typeof setTimeout> } | undefined;

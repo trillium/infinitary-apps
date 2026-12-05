@@ -230,4 +230,30 @@ describe("the captain door's spare command process", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(children.filter((child) => !child.killed)).toEqual([]);
   });
+
+  it("starts no spare when a crewmate's command answers while the captain's command runs", async () => {
+    const { children, hold, channel, ask } = await door();
+    const crew = (
+      channel as unknown as {
+        run: (
+          grant: unknown,
+          command: { tool: string; argv: string[]; bin: string; cwd: string },
+        ) => Promise<unknown>;
+      }
+    ).run.bind(channel);
+    const grant = { taskId: "crew", keyFile: "", digest: "", tools: {}, parked: new Map() };
+    await ask("window", "commands");
+    hold.on = true;
+    const captain = ask("window", "run", "settings.open");
+    await vi.waitFor(() => expect(hold.release).toHaveLength(1));
+    const crewmate = crew(grant, { tool: "infinitary-files-axi", argv: ["ls"], bin: "x", cwd: "" });
+    await vi.waitFor(() => expect(hold.release).toHaveLength(2));
+    hold.release[1]?.();
+    await crewmate;
+    expect(children).toHaveLength(3);
+    hold.release[0]?.();
+    await captain;
+    expect(children).toHaveLength(4);
+    expect(children[3]?.ran).toEqual([]);
+  });
 });

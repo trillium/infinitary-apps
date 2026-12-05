@@ -43,6 +43,7 @@ import type { CommandStarter } from "./commandStarter";
 import { type OwnedRun, sameRun } from "./runCommand";
 import type { RunStatus } from "./runStatus";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
+import { railWidthsFor } from "./view/railWidthsFor";
 import { answerOwnApp, OWN_APP } from "./view/viewBackend";
 import { ViewLook } from "./view/viewLook";
 import { ViewNotices } from "./view/viewNotices";
@@ -650,7 +651,10 @@ export class BesideWindow {
         return this.look.followAppearance(appearance) as InvokeResponse<C>;
       }
       case "inf:settings:layout:set": {
-        const layout = await this.ask("inf:settings:layout:set", rawArgs);
+        const layout = await this.ask(
+          "inf:settings:layout:set",
+          railWidthsFor(channel, rawArgs, this.window.homeChanges()),
+        );
         return this.look.followLayout(layout) as InvokeResponse<C>;
       }
       // A first mate from before the one list keeps its own in its look, so Remove

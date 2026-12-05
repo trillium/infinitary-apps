@@ -54,7 +54,9 @@ describe("window commands asked of the shell page", () => {
   it("does not front a window that is not there to ask", async () => {
     let fronted = false;
     const runs = new WindowRuns({ page: () => undefined, front: () => (fronted = true) });
-    await expect(runs.ask({ kind: "run", command: "settings.open", front: true })).rejects.toThrow();
+    await expect(
+      runs.ask({ kind: "run", command: "settings.open", front: true }),
+    ).rejects.toThrow();
     expect(fronted).toBe(false);
   });
 

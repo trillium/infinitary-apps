@@ -42,6 +42,8 @@ describe("window commands asked of the shell page", () => {
         },
       }),
       front: () => order.push("front"),
+      // The asks are never answered here, so none may time out into a rejection.
+      wait: () => {},
     });
     void runs.ask({ kind: "run", command: "settings.open" });
     void runs.ask({ kind: "list" });

@@ -65,6 +65,13 @@ Cuando una barra se queda sin espacio, los paneles más cercanos a su centro se 
 Si ni siquiera caben sus encabezados, una fila como **2 más** enumera el resto.
 Elige uno ahí para devolverlo a la barra.
 
+## Cambiar el ancho de una columna {#resize-a-rail}
+
+Arrastra el borde interior de una columna, el que mira a tu conversación, para hacerla más ancha o más estrecha.
+Cada columna conserva el ancho que le des la próxima vez que abras la app.
+Con el teclado, pulsa Tab para llegar al borde y usa las teclas de flecha para moverlo. Inicio y Fin van al ancho más estrecho y al más ancho, e Intro restablece el ancho habitual.
+Haz doble clic en el borde para restablecer el ancho habitual con el puntero.
+
 ## Quitar un panel {#remove-a-panel}
 
 Puedes quitar un panel que pediste, o uno que añadiste.

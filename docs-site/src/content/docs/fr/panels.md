@@ -65,6 +65,13 @@ Quand une colonne manque de place, les panneaux les plus proches de son milieu s
 Si même leurs en-têtes ne tiennent pas, une ligne comme **2 de plus** liste les autres.
 Choisissez-en un là pour le ramener sur la colonne.
 
+## Redimensionner une colonne {#resize-a-rail}
+
+Faites glisser le bord intérieur d'une colonne, celui qui fait face à votre conversation, pour l'élargir ou la rétrécir.
+Chaque colonne garde la largeur que vous lui donnez à la prochaine ouverture de l'app.
+Au clavier, appuyez sur Tab pour atteindre le bord, puis sur les touches fléchées pour le déplacer. Début et Fin vont à la largeur la plus étroite et la plus large, et Entrée rétablit la largeur habituelle.
+Double-cliquez sur le bord pour rétablir la largeur habituelle au pointeur.
+
 ## Retirer un panneau {#remove-a-panel}
 
 Vous pouvez retirer un panneau que vous avez demandé, ou un panneau que vous avez ajouté.

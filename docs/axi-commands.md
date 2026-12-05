@@ -41,7 +41,7 @@ Anything on this Mac can reach a loopback port, a web page among them, so a requ
 A task granted again keeps its key, so a shell already given it still answers, and the task's close revokes it and deletes its file.
 The app's quit stops every running command process and removes the keys; a heavy program already admitted by the native load wrapper is not a command process and keeps its group reservation.
 The captain's door keeps one spare command process, so a command that comes after a `window` command skips the command process's start, which is most of the wait of a command that answers at once.
-None runs until the first `window` command; then one is started ahead, the captain's next command (any verb of the door, never a crewmate's) takes it and the next is started as it is used.
+None runs until the first `window` command; then one is started ahead, the captain's next command (any verb of the door, never a crewmate's) takes it and the next is started once that command has answered.
 It stops after 10 idle minutes (`SPARE_IDLE_MS`) and at quit, none starts again until a `window` command asks, and a spare that has died is never handed a command: the command starts cold.
 
 ## The command process

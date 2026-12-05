@@ -7,8 +7,8 @@ import { AxiChannel, SPARE_IDLE_MS } from "./channel";
 
 /**
  * The spare command process of the captain's door: none runs until the
- * first window command, one is used once per command and replaced as it
- * is used, it stops after ten idle minutes and at quit, and one that died
+ * first window command, one is used once per command and the next starts
+ * once that command has answered, it stops after ten idle minutes and at quit, and one that died
  * is never handed a command.
  */
 type Child = HostChildProcess & { id: number; killed: boolean; ran: string[]; die: () => void };
@@ -111,7 +111,7 @@ describe("the captain door's spare command process", () => {
     expect(children[3]?.ran).toEqual([]);
   });
 
-  it("uses the spare once and starts the next one as it is used", async () => {
+  it("uses the spare once and starts the next one once that command has answered", async () => {
     const { children, ask } = await door();
     await ask("window", "commands");
     const spare = children[1];
@@ -201,5 +201,33 @@ describe("the captain door's spare command process", () => {
     await answered;
     expect(children).toHaveLength(2);
     expect(children[1]?.ran).toEqual([]);
+  });
+
+  it("keeps one spare when two of the captain's commands answer together", async () => {
+    const { children, hold, channel, ask } = await door();
+    await ask("window", "commands");
+    hold.on = true;
+    const first = ask("window", "run", "settings.open");
+    const second = ask("window", "run", "settings.open");
+    await vi.waitFor(() => expect(hold.release).toHaveLength(2));
+    for (const release of hold.release) release();
+    await Promise.all([first, second]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(children.filter((child) => !child.killed)).toHaveLength(1);
+    channel.close();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(children.filter((child) => !child.killed)).toEqual([]);
+  });
+
+  it("starts no spare when the app quits while the captain's command runs", async () => {
+    const { children, hold, channel, ask } = await door();
+    await ask("window", "commands");
+    hold.on = true;
+    const running = ask("window", "run", "settings.open");
+    await vi.waitFor(() => expect(hold.release).toHaveLength(1));
+    channel.close();
+    await running;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(children.filter((child) => !child.killed)).toEqual([]);
   });
 });

@@ -733,6 +733,10 @@ A main-process command chosen there (a size step) is asked of the main process b
   `LocalWindow` hands the ask to the main process's `WindowRuns` (`src/main/windowRuns.ts`), which sends it to the focused main window's shell page, else the first (`inf:keyboard:run-asked`), and the page answers by the ask's id on `inf:keyboard:run-answer` (`answerWindowRun`, `src/renderer/src/app/shellCommands.ts`).
   Only the page knows what the window shows now, so only it says whether a command can run: its own refusals (a dialog open, command search open, no card shown) come back as the answer's words, and the command then runs through `runWindowCommand` as a chosen row of command search does.
   A page that does not answer in five seconds is an error that says the command may or may not have run; no open window is an error that says to open it.
+- **In front.**
+  `window run <id> --front` asks `inf:window:run` for the window to come to the front before the command runs (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the main process does it just before the page hears the ask (`WindowRuns`).
+  The catalog's refusals come first, so a command the core refuses never fronts the window, but one the page itself refuses (a dialog open, no card shown) may have fronted it.
+  A window kept hidden stays hidden, and with no open window there is nothing to front.
 - **Never the crew's.**
   The verb is the person's own command (`docs/axi-commands.md`, "Never the crew's"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves the window.
 - **Only this computer.**

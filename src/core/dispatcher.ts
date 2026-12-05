@@ -797,11 +797,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // This computer's window runs or lists a window command from outside
     // (docs/keyboard.md, "From outside the window"). The refusal that needs
     // only the catalog is said before the window is asked.
-    "inf:window:run": async (command) => {
+    "inf:window:run": async (command, front) => {
       const refusal = windowRunRefusal(command);
       if (refusal) return { ran: false, message: refusal };
+      const asked = front === true ? [command, true] : [command];
       return windowRunResultSchema.parse(
-        (await viewWindows.ask(THIS_WINDOW, "inf:window:run", [command])).result,
+        (await viewWindows.ask(THIS_WINDOW, "inf:window:run", asked)).result,
       );
     },
     "inf:window:commands": async () =>

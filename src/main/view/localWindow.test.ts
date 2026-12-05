@@ -81,11 +81,17 @@ describe("the window command the first mate asks of this computer's window", () 
     try {
       onLive?.(WINDOW_ASK_LIVE, ask("one", "inf:window:run", ["settings.open"]));
       onLive?.(WINDOW_ASK_LIVE, ask("two", "inf:window:commands", []));
-      await vi.waitFor(() => expect(answers).toHaveLength(2));
-      expect(asked).toEqual([{ kind: "run", command: "settings.open" }, { kind: "list" }]);
+      onLive?.(WINDOW_ASK_LIVE, ask("three", "inf:window:run", ["settings.open", true]));
+      await vi.waitFor(() => expect(answers).toHaveLength(3));
+      expect(asked).toEqual([
+        { kind: "run", command: "settings.open" },
+        { kind: "list" },
+        { kind: "run", command: "settings.open", front: true },
+      ]);
       expect(answers).toEqual([
         ["inf:view:answer", "one", { ok: true, result: { ran: true, message: "ran" } }],
         ["inf:view:answer", "two", { ok: true, result: { commands: [] } }],
+        ["inf:view:answer", "three", { ok: true, result: { ran: true, message: "ran" } }],
       ]);
     } finally {
       window.close();

@@ -907,7 +907,7 @@ async function allowance(args: AxiArguments, connection: CaptainConnection): Pro
   );
 }
 
-const WINDOW_USAGE = "window [commands | run <id>] [--json]";
+const WINDOW_USAGE = "window [commands | run <id> [--front]] [--json]";
 
 /**
  * This computer's window, moved by name: `commands` lists what `run` takes,
@@ -942,7 +942,13 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
   }
   // i18n-exempt: a terminal command's answer, never shown in the window
   const id = one(args, "command id", WINDOW_USAGE);
-  const result = await read<WindowRunResult>(connection, "window", "inf:window:run", [id]);
+  // --front asks the window to come to the front first, so the move shows where the person is looking.
+  const result = await read<WindowRunResult>(
+    connection,
+    "window",
+    "inf:window:run",
+    args.flags["--front"] === true ? [id, true] : [id],
+  );
   if (!result.ran) throw new AxiError(result.message, "REFUSED");
   return printed(args, { window: id, result: WINDOW_RUN_WORDS.ran }, []);
 }
@@ -1447,8 +1453,8 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       usage: WINDOW_USAGE,
       // i18n-exempt: a terminal command's help, never shown in the window
       description:
-        "This computer's window, moved by name as command search moves it: commands lists the window's commands that navigate or show, with why one cannot run now, and run <id> does one and answers ran or the window's words for why not. A close or an edit is refused: press a card's button with card act.",
-      flags: { ...LIST_FLAGS },
+        "This computer's window, moved by name as command search moves it: commands lists the window's commands that navigate or show, with why one cannot run now, and run <id> does one and answers ran or the window's words for why not, bringing the window to the front first with --front. A close or an edit is refused: press a card's button with card act.",
+      flags: { ...LIST_FLAGS, "--front": "switch" },
       run: windowRun,
     },
     project: {

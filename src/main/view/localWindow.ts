@@ -126,7 +126,9 @@ export class LocalWindow {
                 if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
                 return options.windowRuns(
                   asked === "inf:window:run"
-                    ? { kind: "run", command: String(args[0]) }
+                    ? args[1] === true
+                      ? { kind: "run", command: String(args[0]), front: true }
+                      : { kind: "run", command: String(args[0]) }
                     : { kind: "list" },
                 );
               }

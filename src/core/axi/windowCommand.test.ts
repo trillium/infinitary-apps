@@ -43,6 +43,13 @@ describe("infinitary-axi window", () => {
     expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open"] }]);
   });
 
+  it("run --front asks for the window to come to the front, and without it asks no such thing", async () => {
+    const { open, asked } = connection({ "inf:window:run": { ran: true, message: "ran" } });
+    const out = await run(open, ["window", "run", "settings.open", "--front"]);
+    expect(out.exitCode).toBe(0);
+    expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
+  });
+
   it("run says the refusal's own words and exits 1 when the window did not run it", async () => {
     const words =
       "cards.choice-1 presses or closes a card's button. Press a card's button with card act.";

@@ -66,7 +66,8 @@ export const ownWindowChannels = {
     effect: "change",
     surface: "core",
     reach: "home",
-    request: z.tuple([z.string().min(1).max(128)]),
+    // The second word asks for the window to come to the front first (`window-run-front.md`).
+    request: z.tuple([z.string().min(1).max(128), z.boolean().optional()]),
     response: windowRunResultSchema,
   },
   /** The commands `inf:window:run` takes, each with why it cannot run now. */

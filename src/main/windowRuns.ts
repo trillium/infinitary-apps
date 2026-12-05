@@ -27,6 +27,11 @@ export class WindowRuns {
     private readonly options: {
       /** The page to ask: the focused main window's, else the first main window's. */
       page: () => RunPage | undefined;
+      /**
+       * Brings the window the page belongs to to the front, for an ask that
+       * names `front`. A window kept hidden stays hidden (`controlWindow`).
+       */
+      front?: () => void;
       /** Waits; a test plays the clock. */
       wait?: (ms: number, then: () => void) => void;
     },
@@ -35,6 +40,8 @@ export class WindowRuns {
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
     const page = this.options.page();
     if (!page || page.isDestroyed()) return Promise.reject(new Error(WINDOW_RUN_WORDS.noPage));
+    // Fronted before the page hears the ask, so a focus move lands in a window that is in front.
+    if (ask.kind === "run" && ask.front) this.options.front?.();
     const asked: WindowRunAsked = { id: randomUUID(), ask };
     return new Promise<WindowRunAnswer>((resolve, reject) => {
       this.waiting.set(asked.id, resolve);

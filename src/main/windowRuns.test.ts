@@ -30,6 +30,34 @@ describe("window commands asked of the shell page", () => {
     await expect(asked).resolves.toEqual({ ran: true, message: "ran" });
   });
 
+  it("brings the window to the front before the ask only when the ask names front", async () => {
+    const { own, sent } = page();
+    const order: string[] = [];
+    const runs = new WindowRuns({
+      page: () => ({
+        isDestroyed: own.isDestroyed,
+        send: (channel, payload) => {
+          order.push("sent");
+          own.send(channel, payload);
+        },
+      }),
+      front: () => order.push("front"),
+    });
+    void runs.ask({ kind: "run", command: "settings.open" });
+    void runs.ask({ kind: "list" });
+    expect(order).toEqual(["sent", "sent"]);
+    void runs.ask({ kind: "run", command: "settings.open", front: true });
+    expect(order).toEqual(["sent", "sent", "front", "sent"]);
+    expect(sent).toHaveLength(3);
+  });
+
+  it("does not front a window that is not there to ask", async () => {
+    let fronted = false;
+    const runs = new WindowRuns({ page: () => undefined, front: () => (fronted = true) });
+    await expect(runs.ask({ kind: "run", command: "settings.open", front: true })).rejects.toThrow();
+    expect(fronted).toBe(false);
+  });
+
   it("says there is no page to run it in when no window is open", async () => {
     const runs = new WindowRuns({ page: () => undefined });
     await expect(runs.ask({ kind: "list" })).rejects.toThrow(WINDOW_RUN_WORDS.noPage);

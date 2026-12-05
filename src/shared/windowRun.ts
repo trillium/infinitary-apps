@@ -16,7 +16,12 @@ import {
  * the window shows.
  */
 export const windowRunAskSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("run"), command: z.string().min(1).max(128) }),
+  z.strictObject({
+    kind: z.literal("run"),
+    command: z.string().min(1).max(128),
+    /** Bring the window to the front before it runs, as `window run --front` asks. */
+    front: z.boolean().optional(),
+  }),
   z.strictObject({ kind: z.literal("list") }),
 ]);
 export type WindowRunAsk = z.infer<typeof windowRunAskSchema>;

@@ -1085,8 +1085,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         commands: [{ id: "settings.open", label: "Open Settings" }],
       });
 
+      // --front travels as the second word, and only when it was asked.
       asked.length = 0;
-      const refused = await core.dispatch("inf:window:run", ["cards.choice-1"]);
+      await core.dispatch("inf:window:run", ["settings.open", true]);
+      expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
+
+      asked.length = 0;
+      const refused = await core.dispatch("inf:window:run", ["cards.choice-1", true]);
       expect(refused.ran).toBe(false);
       expect(refused.message).toContain("card act");
       expect(asked).toEqual([]);

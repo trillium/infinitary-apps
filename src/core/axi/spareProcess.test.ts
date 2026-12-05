@@ -1,0 +1,148 @@
+import { join } from "node:path";
+import { Readable } from "node:stream";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import type { HostChildProcess } from "../host";
+import { AxiChannel, SPARE_IDLE_MS } from "./channel";
+
+/**
+ * The spare command process of the captain's door (the approved plan for
+ * moving the app by voice): none runs until the first window command, one
+ * is used once per command and replaced as it is used, it stops after ten
+ * idle minutes and at quit, and one that died is never handed a command.
+ */
+type Child = HostChildProcess & { id: number; killed: boolean; ran: string[]; die: () => void };
+
+function spawner() {
+  const children: Child[] = [];
+  return {
+    children,
+    spawner: {
+      spawn: (): HostChildProcess => {
+        let messageListener: (message: unknown) => void = () => {};
+        let exitListener: (code: number | null) => void = () => {};
+        const child: Child = {
+          id: children.length + 1,
+          killed: false,
+          ran: [],
+          pid: children.length + 100,
+          postMessage: (message) => {
+            const run = message as { type: string; argv: string[] };
+            if (run.type !== "run") return;
+            child.ran.push(run.argv.join(" "));
+            messageListener({ type: "done", stdout: "ok\n", exitCode: 0 });
+          },
+          onMessage: (listener) => {
+            messageListener = listener;
+          },
+          onExit: (listener) => {
+            exitListener = listener;
+          },
+          kill: () => {
+            if (child.killed) return;
+            child.killed = true;
+            exitListener(null);
+          },
+          die: () => child.kill(),
+        };
+        children.push(child);
+        return child;
+      },
+    },
+  };
+}
+
+const channels: AxiChannel[] = [];
+afterEach(() => {
+  vi.useRealTimers();
+  for (const channel of channels.splice(0)) channel.close();
+});
+
+async function door() {
+  const stand = spawner();
+  const channel = await AxiChannel.open({
+    spawner: stand.spawner,
+    binDir: "/unused",
+    version: "9.9.9-test",
+    keysDir: join(scratchDir("infinitary-spare-"), "task-channel"),
+  });
+  channels.push(channel);
+  const ask = async (...argv: string[]): Promise<string> => {
+    const request = Object.assign(
+      Readable.from([
+        Buffer.from(
+          `tool=infinitary-axi&${argv.map((a) => `arg=${encodeURIComponent(a)}`).join("&")}`,
+        ),
+      ]),
+      { headers: {} },
+    );
+    let body = "";
+    const response = {
+      writeHead: () => {},
+      end: (text: string) => {
+        body = text;
+      },
+    };
+    await channel.person(request as never, response as never, {} as never);
+    return body;
+  };
+  return { ...stand, channel, ask };
+}
+
+describe("the captain door's spare command process", () => {
+  it("starts none for a command that is not a window command, and one when a window command first runs", async () => {
+    const { children, ask } = await door();
+    await ask("card", "list");
+    await ask("task", "list");
+    expect(children.map((child) => child.ran)).toEqual([["card list"], ["task list"]]);
+
+    await ask("window", "commands");
+    // This command's own process, and one more started ahead.
+    expect(children).toHaveLength(4);
+    expect(children[3]?.ran).toEqual([]);
+  });
+
+  it("uses the spare once and starts the next one as it is used", async () => {
+    const { children, ask } = await door();
+    await ask("window", "commands");
+    const spare = children[1];
+    await ask("window", "run", "settings.open");
+    expect(spare?.ran).toEqual(["window run settings.open"]);
+    expect(children).toHaveLength(3);
+    await ask("window", "run", "settings.open");
+    expect(children[2]?.ran).toEqual(["window run settings.open"]);
+    expect(children).toHaveLength(4);
+    expect(children.filter((child) => child.ran.length > 1)).toEqual([]);
+  });
+
+  it("stops the spare after ten idle minutes and starts none until a window command asks again", async () => {
+    vi.useFakeTimers();
+    const { children, ask } = await door();
+    await ask("window", "commands");
+    const spare = children[1];
+    vi.advanceTimersByTime(SPARE_IDLE_MS - 1);
+    expect(spare?.killed).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(spare?.killed).toBe(true);
+
+    await ask("card", "list");
+    expect(children).toHaveLength(3);
+    expect(children[2]?.ran).toEqual(["card list"]);
+    await ask("window", "commands");
+    expect(children).toHaveLength(5);
+  });
+
+  it("never hands a command a spare that has died, and stops the spare at quit", async () => {
+    const { children, channel, ask } = await door();
+    await ask("window", "commands");
+    children[1]?.die();
+    const out = await ask("window", "run", "settings.open");
+    expect(out).toContain("ok");
+    // A cold start for the command and a fresh spare behind it.
+    expect(children).toHaveLength(4);
+    expect(children[1]?.ran).toEqual([]);
+    expect(children[2]?.ran).toEqual(["window run settings.open"]);
+    channel.close();
+    expect(children[3]?.killed).toBe(true);
+  });
+});

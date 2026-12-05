@@ -15,8 +15,11 @@ type Child = HostChildProcess & { id: number; killed: boolean; ran: string[]; di
 
 function spawner() {
   const children: Child[] = [];
+  // While set, a command's process holds its answer back until `release` runs.
+  const hold = { on: false, release: [] as (() => void)[] };
   return {
     children,
+    hold,
     spawner: {
       spawn: (): HostChildProcess => {
         let messageListener: (message: unknown) => void = () => {};
@@ -31,7 +34,9 @@ function spawner() {
             const run = message as { type: string; argv: string[] };
             if (run.type !== "run") return;
             child.ran.push(run.argv.join(" "));
-            messageListener({ type: "done", stdout: "ok\n", exitCode: 0 });
+            const answer = () => messageListener({ type: "done", stdout: "ok\n", exitCode: 0 });
+            if (hold.on) hold.release.push(answer);
+            else answer();
           },
           onMessage: (listener) => {
             messageListener = listener;
@@ -181,5 +186,17 @@ describe("the captain door's spare command process", () => {
     expect(children).toHaveLength(4);
     expect(children[2]?.ran).toEqual([]);
     expect(children[3]?.ran).toEqual(["ls"]);
+  });
+
+  it("starts the spare once the first window command has answered, never beside it", async () => {
+    const { children, hold, ask } = await door();
+    hold.on = true;
+    const answered = ask("window", "commands");
+    await vi.waitFor(() => expect(hold.release).toHaveLength(1));
+    expect(children).toHaveLength(1);
+    hold.release[0]?.();
+    await answered;
+    expect(children).toHaveLength(2);
+    expect(children[1]?.ran).toEqual([]);
   });
 });

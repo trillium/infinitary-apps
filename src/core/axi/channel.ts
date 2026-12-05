@@ -621,9 +621,11 @@ export class AxiChannel {
   /**
    * The process for one command. The captain's window commands are asked
    * often and by voice, so the first one arms a spare: one process started
-   * ahead, used once by the captain's next command, with the next started
-   * as it is used (`SPARE_IDLE_MS`). A spare that has died since is never
-   * handed out; the command starts cold instead.
+   * ahead and used once by the captain's next command. A spare that has
+   * died since is never handed out; the command starts cold instead. The
+   * next spare starts once the command has answered (`run`), never beside
+   * it, where the two starts would compete for the same processors; one
+   * left unused stops after `SPARE_IDLE_MS`.
    */
   private takeProcess(command: { tool: string; argv: string[]; door?: boolean }): HostChildProcess {
     if (!command.door) return this.options.spawner.spawn();
@@ -636,7 +638,6 @@ export class AxiChannel {
       child = spare.child;
     }
     child ??= this.options.spawner.spawn();
-    if (this.spareArmed && !this.closed) this.startSpare();
     return child;
   }
 
@@ -702,6 +703,7 @@ export class AxiChannel {
         clearTimeout(bound);
         this.running.delete(child);
         child.kill();
+        if (command.door && this.spareArmed && !this.closed && !this.spare) this.startSpare();
         resolve(outcome);
       };
       const bound = setTimeout(() => finish(lateOutcome(command)), PROCESS_BOUND_MS);

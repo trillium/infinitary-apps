@@ -6,9 +6,10 @@ import type { HostChildProcess } from "../host";
 import { AxiChannel, SPARE_IDLE_MS } from "./channel";
 
 /**
- * The spare command process of the captain's door: none runs until the first window command, one
- * is used once per command and replaced as it is used, it stops after ten
- * idle minutes and at quit, and one that died is never handed a command.
+ * The spare command process of the captain's door: none runs until the
+ * first window command, one is used once per command and replaced as it
+ * is used, it stops after ten idle minutes and at quit, and one that died
+ * is never handed a command.
  */
 type Child = HostChildProcess & { id: number; killed: boolean; ran: string[]; die: () => void };
 
@@ -149,7 +150,8 @@ describe("the captain door's spare command process", () => {
   it("keeps the next spare when a used spare's own process exits, and stops it at quit", async () => {
     const { children, channel, ask } = await door();
     await ask("window", "commands");
-    // The command that used the first spare has finished and its process is gone; the next spare stays.
+    // The command that used the first spare has finished and its process is
+    // gone; the next spare stays.
     await ask("window", "run", "settings.open");
     expect(children[1]?.killed).toBe(true);
     expect(children[2]?.killed).toBe(false);

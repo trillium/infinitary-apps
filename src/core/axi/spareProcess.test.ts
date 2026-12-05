@@ -47,7 +47,10 @@ function spawner() {
           kill: () => {
             if (child.killed) return;
             child.killed = true;
-            for (const listener of exitListeners) listener(null);
+            // The app's own spawner reports an exit on a later turn, after the kill returns.
+            queueMicrotask(() => {
+              for (const listener of exitListeners) listener(null);
+            });
           },
           die: () => child.kill(),
         };

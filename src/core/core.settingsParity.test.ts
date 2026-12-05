@@ -1095,6 +1095,16 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(refused.ran).toBe(false);
       expect(refused.message).toContain("card act");
       expect(asked).toEqual([]);
+      // The five state-changing navigate commands are refused here too, before any front.
+      for (const id of [
+        "updates.now",
+        "updates.later",
+        "automation.pause-all",
+        "browser.control",
+        "viewer.save-picture",
+      ])
+        expect((await core.dispatch("inf:window:run", [id, true])).ran).toBe(false);
+      expect(asked).toEqual([]);
 
       for (const id of ["updates.now", "automation.pause-all"]) {
         const stopped = await core.dispatch("inf:window:run", [id]);

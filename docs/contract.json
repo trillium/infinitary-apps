@@ -103846,11 +103846,14 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          },
+          {
+            "type": "boolean"
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 1
+        "maxItems": 2
       },
       "response": {
         "type": "object",

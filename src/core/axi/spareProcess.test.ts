@@ -256,4 +256,48 @@ describe("the captain door's spare command process", () => {
     expect(children).toHaveLength(4);
     expect(children[3]?.ran).toEqual([]);
   });
+
+  it("answers the captain's command when its spare cannot start, and the next command starts cold", async () => {
+    const { children, spawner, ask } = await door();
+    const spawn = spawner.spawn;
+    let refuse = true;
+    spawner.spawn = () => {
+      if (children.length === 1 && refuse) {
+        refuse = false;
+        throw new Error("no process");
+      }
+      return spawn();
+    };
+    expect(await ask("window", "commands")).toContain("ok");
+    expect(children).toHaveLength(1);
+    expect(await ask("window", "run", "settings.open")).toContain("ok");
+    expect(children[1]?.ran).toEqual(["window run settings.open"]);
+  });
+
+  it("keeps the next spare its own ten idle minutes when the spare before it was used", async () => {
+    vi.useFakeTimers();
+    const { children, ask } = await door();
+    await ask("window", "commands");
+    vi.advanceTimersByTime(SPARE_IDLE_MS - 60_000);
+    await ask("window", "run", "settings.open");
+    const next = children[2];
+    vi.advanceTimersByTime(60_000);
+    expect(next?.killed).toBe(false);
+    vi.advanceTimersByTime(SPARE_IDLE_MS - 60_000);
+    expect(next?.killed).toBe(true);
+  });
+
+  it("keeps the next spare its own ten idle minutes when the spare before it died", async () => {
+    vi.useFakeTimers();
+    const { children, ask } = await door();
+    await ask("window", "commands");
+    children[1]?.die();
+    await Promise.resolve();
+    vi.advanceTimersByTime(60_000);
+    await ask("window", "run", "settings.open");
+    const next = children[3];
+    expect(next?.ran).toEqual([]);
+    vi.advanceTimersByTime(SPARE_IDLE_MS - 60_000);
+    expect(next?.killed).toBe(false);
+  });
 });

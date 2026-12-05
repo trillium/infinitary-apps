@@ -676,10 +676,98 @@ function anythingElseRefusal(body: string): string | undefined {
 }
 
 /**
+ * A typed fact the host holds: a computer its person renamed still has the
+ * name its system gave it, such as "Sam's Mac mini (2)". Cards use the chosen
+ * name only, so each such old name is refused in a card's words
+ * (docs/card-authoring.md, "The shape lint").
+ */
+export type RetiredComputerNames = readonly { old: string; chosen: string }[];
+
+export function retiredComputerNames(
+  machines:
+    | {
+        computers(): readonly string[];
+        nameOf(machine: string): string;
+        ownWordOf?(machine: string): string | undefined;
+        placeOf?(machine: string): { where: string };
+      }
+    | undefined,
+  home?: { name: string; chosen?: string | undefined },
+): RetiredComputerNames {
+  const retired: { old: string; chosen: string }[] = [];
+  const homeChosen = home?.chosen?.trim();
+  if (home && homeChosen && spoken(homeChosen) !== spoken(home.name)) {
+    retired.push({ old: home.name.trim(), chosen: homeChosen });
+  }
+  if (!machines) return retired;
+  const chosen = machines.computers().map((machine) => spoken(machines.nameOf(machine)));
+  for (const machine of machines.computers()) {
+    // Another user on this Mac has no system name of its own: its word is
+    // the user's, which can be any everyday word, so it is never refused.
+    if (machines.placeOf?.(machine).where.startsWith("as ")) continue;
+    const old = machines.ownWordOf?.(machine)?.trim();
+    if (old === undefined || old.length < 3) continue;
+    // A name the person chose for another computer, or one that sits inside
+    // a chosen name, is a current name and never a retired one.
+    if (chosen.some((name) => name.includes(spoken(old)))) continue;
+    retired.push({ old, chosen: machines.nameOf(machine) });
+  }
+  return retired;
+}
+
+/** Words lowered, curly apostrophes made straight and spaces collapsed, so a name matches however the card spells it. */
+function spoken(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+type AttributedNode = DomNode & { attribs?: Record<string, string> };
+
+/** Every word a person reads in a card: title, button labels, body text and the alt, aria-label and title of its elements. */
+function cardWords(card: ShapedCard): string {
+  const words: string[] = [card.title, ...card.actions.map((action) => action.label)];
+  const walk = (node: AttributedNode): void => {
+    for (const name of ["alt", "aria-label", "title"]) {
+      const value = node.attribs?.[name];
+      if (value) words.push(value);
+    }
+    for (const child of node.children ?? []) walk(child);
+  };
+  const root = parseDocument(card.body) as AttributedNode;
+  walk(root);
+  words.push((root.children ?? []).map(textOf).join(" "));
+  return spoken(words.join(" \n "));
+}
+
+function retiredComputerRefusal(
+  card: ShapedCard,
+  retired: RetiredComputerNames,
+): string | undefined {
+  if (retired.length === 0) return undefined;
+  const words = cardWords(card);
+  // Whole words only: "Mac mini" must not match inside a longer name.
+  const found = retired.find(({ old }) =>
+    new RegExp(
+      `(?<![\\p{L}\\p{N}])${spoken(old).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`,
+      "u",
+    ).test(words),
+  );
+  if (found === undefined) return undefined;
+  // i18n-exempt: served to a model, not shown to a person
+  return `the card names a computer "${found.old}", the name its system gave it; the captain chose "${found.chosen}" for it, so write "${found.chosen}" wherever the card names the computer, in titles, button labels and picture alt text too.`;
+}
+
+/**
  * The shape rules both boundaries share (WI-11). Returns the corrective
  * refusal, or undefined when the card passes.
  */
-export function lintCardShape(card: ShapedCard): string | undefined {
+export function lintCardShape(
+  card: ShapedCard,
+  retired: RetiredComputerNames = [],
+): string | undefined {
   // Consent: the host's own effect is the agent-down cards' and no agent's:
   // an agent that wants the captain in Settings declares open.
   const hostEffect = card.actions.find((action) => action.effect?.kind === "host");
@@ -688,6 +776,8 @@ export function lintCardShape(card: ShapedCard): string | undefined {
   }
   const fake = fakeSettleRefusal(card.actions);
   if (fake) return fake;
+  const oldName = retiredComputerRefusal(card, retired);
+  if (oldName) return oldName;
   // Consent, in a preview too: a secret is never typed into an agent's card.
   const password = passwordFieldRefusal(card.body);
   if (password) return password;
@@ -787,6 +877,8 @@ export type CardLintContext = {
    * Absent = the boundary cannot see the crew, so the rule does not apply.
    */
   crewmateOwesCompletion?: (taskId: string) => boolean;
+  /** The names the captain's renamed computers had before (`retiredComputerNames`). Absent = none known. */
+  retiredComputerNames?: RetiredComputerNames;
 };
 
 /**
@@ -922,7 +1014,7 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
     return crewmateOwesCompletionRefusal(card.taskId);
   }
 
-  return lintCardShape(card);
+  return lintCardShape(card, context.retiredComputerNames);
 }
 
 type PictureDeclaration = {
@@ -1013,9 +1105,13 @@ export function untaggedNewMarkRefusal(element: string): string {
  */
 export function lintCrewmateCard(
   card: ShapedCard,
-  options: { rigor?: Rigor; tieredStory?: boolean } = {},
+  options: {
+    rigor?: Rigor;
+    tieredStory?: boolean;
+    retiredComputerNames?: RetiredComputerNames;
+  } = {},
 ): string | undefined {
-  const shapeRefusal = lintCardShape(card);
+  const shapeRefusal = lintCardShape(card, options.retiredComputerNames);
   if (shapeRefusal) return shapeRefusal;
   const untagged = untaggedNewMark(card.body);
   if (untagged) return untaggedNewMarkRefusal(untagged);

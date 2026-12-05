@@ -46,7 +46,7 @@ import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
 import { contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
 import { crewmateCardPicturesDir } from "../paths";
-import { lintCrewmateCard } from "../pi/cardLint";
+import { lintCrewmateCard, type RetiredComputerNames, retiredComputerNames } from "../pi/cardLint";
 import {
   emittedAction,
   parseStableCardId,
@@ -882,6 +882,7 @@ export class CrewmateCards {
     // The shape lint runs at the crewmate boundary too (WI-11), whichever
     // backend's tool emitted the card; a refusal is the tool's error text.
     const refusal = lintCrewmateCard(finished, {
+      retiredComputerNames: this.retiredComputerNames(),
       rigor: this.options.tasks.policiesOf(this.options.tasks.get(task.id))?.rigor.value,
       tieredStory:
         presentationChecked !== undefined &&
@@ -1476,6 +1477,11 @@ export class CrewmateCards {
     if (this.host.mergeModeFor(taskId) !== "merge-pr") return false;
     const policies = this.options.tasks.policiesOf(this.options.tasks.get(taskId));
     return policies !== null && !policies.autonomy.value && policies.rigor.value !== "reviewed";
+  }
+
+  /** The names the captain's renamed computers had before, which no card may use. */
+  retiredComputerNames(): RetiredComputerNames {
+    return retiredComputerNames(this.options.machines, this.options.homeNames?.());
   }
 
   /**

@@ -16,6 +16,7 @@ import {
   lintFirstmateCard,
   NOTE_NAMES_TASK_REFUSAL,
   PASSWORD_FIELD_REFUSAL,
+  retiredComputerNames,
   steerNotAnswerRefusal,
   UNMARKED_SKIP_WORDS,
   unknownRelatedRefusal,
@@ -1362,5 +1363,122 @@ describe("ready-plan buttons", () => {
         }),
       ),
     ).toBeUndefined();
+  });
+});
+
+/**
+ * Cards name each computer by the name its person chose for it, never by the
+ * name its system gave it. The fixtures use made-up computers.
+ */
+describe("computers are named by their chosen names", () => {
+  const COMPUTERS = [
+    { id: "d1", name: "sam-desk", own: "Sam\u2019s Mac mini (2)" },
+    { id: "d2", name: "kim-desk", own: "Kim's Mac mini" },
+    { id: "d3", name: "lab", own: undefined },
+    { id: "d4", name: "night-shift", own: "Builder", user: true },
+  ];
+  const machines = {
+    computers: () => COMPUTERS.map((computer) => computer.id),
+    nameOf: (id: string) => COMPUTERS.find((computer) => computer.id === id)?.name ?? "",
+    ownWordOf: (id: string) => COMPUTERS.find((computer) => computer.id === id)?.own,
+    placeOf: (id: string) => ({
+      where: COMPUTERS.find((computer) => computer.id === id)?.user ? "as Builder" : "Mac mini",
+    }),
+  };
+  const retired = retiredComputerNames(machines);
+
+  it("lists the system's name of each renamed computer and none for one never renamed", () => {
+    expect(retired).toEqual([
+      { old: "Sam\u2019s Mac mini (2)", chosen: "sam-desk" },
+      { old: "Kim's Mac mini", chosen: "kim-desk" },
+    ]);
+  });
+
+  it("lists nothing when a system name sits inside the chosen name", () => {
+    expect(
+      retiredComputerNames({
+        computers: () => ["d"],
+        nameOf: () => "Studio Mac mini",
+        ownWordOf: () => "Mac mini",
+      }),
+    ).toEqual([]);
+    expect(retiredComputerNames(undefined)).toEqual([]);
+  });
+
+  it("refuses a body that uses a system name, whichever apostrophe and case it spells", () => {
+    for (const words of ["Sam's Mac mini (2)", "SAM\u2019S  mac mini (2)", "Kim\u2019s Mac mini"]) {
+      const refusal = lintCardShape(note({ body: `<p>Run it on ${words}.</p>` }), retired);
+      expect(refusal).toMatch(/chose "(sam-desk|kim-desk)" for it, so write/);
+    }
+  });
+
+  it("refuses a title that uses a system name", () => {
+    expect(lintCardShape(note({ title: "Move to Kim's Mac mini" }), retired)).toContain(
+      "Kim's Mac mini",
+    );
+  });
+
+  it("passes a card that names the computers by their chosen names", () => {
+    expect(
+      lintCardShape(note({ body: "<p>Run it on sam-desk and lab, then kim-desk.</p>" }), retired),
+    ).toBeUndefined();
+  });
+
+  it("refuses at the first mate's boundary and the crewmate's, and passes without the list", () => {
+    const card = note({ body: "<p>The build is on Sam's Mac mini (2).</p>" });
+    expect(lintFirstmateCard(card, context({ retiredComputerNames: retired }))).toMatch(/sam-desk/);
+    expect(lintCrewmateCard(card, { retiredComputerNames: retired })).toMatch(/sam-desk/);
+    expect(lintFirstmateCard(card, context())).toBeUndefined();
+  });
+
+  it("pairs the old name with the chosen one in the refusal", () => {
+    const refusal = lintCardShape(note({ body: "<p>On Kim's Mac mini.</p>" }), retired);
+    expect(refusal).toContain('"Kim\'s Mac mini"');
+    expect(refusal).toContain('chose "kim-desk"');
+    expect(lintCardShape(note({ body: "<p>On Sam's Mac mini (2).</p>" }), retired)).toContain(
+      'chose "sam-desk"',
+    );
+  });
+
+  it("matches whole words only", () => {
+    expect(
+      lintCardShape(
+        note({ body: "<p>Ran on xKim's Mac mini and Sam's Mac mini (2)0.</p>" }),
+        retired,
+      ),
+    ).toBeUndefined();
+  });
+
+  it("never lists another user on this Mac, whose word is the user's", () => {
+    expect(retired.map((entry) => entry.old)).not.toContain("Builder");
+    expect(
+      lintCardShape(note({ body: "<p>Builder finished the task.</p>" }), retired),
+    ).toBeUndefined();
+  });
+
+  it("refuses a button label and a picture's alt text that use a system name", () => {
+    const label = decision({
+      actions: [
+        { id: "wait", label: "Wait for Kim's Mac mini" },
+        { id: "go", label: "Go", default: true },
+      ],
+    });
+    expect(lintCardShape(label, retired)).toContain("Kim's Mac mini");
+    const alt = note({ body: `<img src="a.png" alt="The build on Sam\u2019s Mac mini (2)">` });
+    expect(lintCardShape(alt, retired)).toContain('chose "sam-desk"');
+  });
+
+  it("covers the first mate's own computer once it has a chosen name", () => {
+    const withHome = retiredComputerNames(machines, {
+      name: "sam\u2019s MacBook Pro",
+      chosen: "laptop",
+    });
+    expect(withHome[0]).toEqual({ old: "sam\u2019s MacBook Pro", chosen: "laptop" });
+    expect(
+      lintCardShape(note({ body: "<p>Merged on Sam's MacBook Pro.</p>" }), withHome),
+    ).toContain('chose "laptop"');
+    expect(lintCardShape(note({ body: "<p>Merged on laptop.</p>" }), withHome)).toBeUndefined();
+    expect(retiredComputerNames(machines, { name: "Studio" })).toEqual(retired);
+    expect(retiredComputerNames(undefined, { name: "Studio", chosen: "Studio" })).toEqual([]);
   });
 });

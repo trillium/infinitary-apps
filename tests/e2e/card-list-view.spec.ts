@@ -239,8 +239,8 @@ test("a row that shifts under the stationary pointer shows its hover buttons imm
   }
 });
 
-// B1 of the side-rail review: a rail's resize strip lies where the card list reaches
-// under the rails, and must leave a row there its press and the message box its clicks.
+// A rail's resize strip lies where the card list reaches under the rails, and must
+// leave a row there its press.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("the rails' resize strips leave a card list row its clicks", async ({}) => {
   const userDataDir = scratchDir("infinitary-card-list-strip-");

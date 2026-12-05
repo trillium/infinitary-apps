@@ -150,8 +150,6 @@ describe("the captain door's spare command process", () => {
   it("keeps the next spare when a used spare's own process exits, and stops it at quit", async () => {
     const { children, channel, ask } = await door();
     await ask("window", "commands");
-    // The command that used the first spare has finished and its process is
-    // gone; the next spare stays.
     await ask("window", "run", "settings.open");
     expect(children[1]?.killed).toBe(true);
     expect(children[2]?.killed).toBe(false);
@@ -160,5 +158,28 @@ describe("the captain door's spare command process", () => {
     expect(children[2]?.ran).toEqual(["window run settings.open"]);
     channel.close();
     expect(children[3]?.killed).toBe(true);
+  });
+
+  it("never arms a spare for a crewmate's command, nor gives it one", async () => {
+    const { children, channel, ask } = await door();
+    const crew = (
+      channel as unknown as {
+        run: (
+          grant: unknown,
+          command: { tool: string; argv: string[]; bin: string; cwd: string },
+        ) => Promise<unknown>;
+      }
+    ).run.bind(channel);
+    const grant = { taskId: "crew", keyFile: "", digest: "", tools: {}, parked: new Map() };
+    // A crewmate's window-named command arms nothing.
+    await crew(grant, { tool: "infinitary-files-axi", argv: ["window"], bin: "x", cwd: "" });
+    expect(children).toHaveLength(1);
+    // With a spare waiting for the captain, the crewmate still starts its own process.
+    await ask("window", "commands");
+    expect(children).toHaveLength(3);
+    await crew(grant, { tool: "infinitary-files-axi", argv: ["ls"], bin: "x", cwd: "" });
+    expect(children).toHaveLength(4);
+    expect(children[2]?.ran).toEqual([]);
+    expect(children[3]?.ran).toEqual(["ls"]);
   });
 });

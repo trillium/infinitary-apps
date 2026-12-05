@@ -920,6 +920,8 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
   if (verb === "commands") {
     // i18n-exempt: a terminal command's answer, never shown in the window
     if (args.positional.length > 1) invalid("window commands takes no words");
+    // i18n-exempt: a terminal command's answer, never shown in the window
+    if (args.flags["--front"] === true) invalid("--front belongs to window run");
     const { commands } = await read<WindowCommands>(connection, "window", "inf:window:commands");
     return printed(
       args,

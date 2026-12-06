@@ -13,7 +13,7 @@ function setup(
     phones?: number;
     pushed?: number;
     inReach?: number;
-    notifications?: boolean;
+    takesPushes?: number;
   } = {},
 ) {
   const told: SentForward[] = [];
@@ -27,7 +27,7 @@ function setup(
     },
     pairedPhones: () => opts.phones ?? 1,
     phonesInReach: () => opts.inReach ?? 1,
-    notificationsOn: () => opts.notifications ?? true,
+    pushTargets: () => opts.takesPushes ?? 1,
     pushToPhones: (c: Card) => {
       pushed.push(c.id);
       return opts.pushed ?? 1;
@@ -45,18 +45,14 @@ describe("sendForward", () => {
     expect(t.pushed).toEqual(["card-1"]);
   });
 
-  it("refuses a phone out of reach while notifications are off, and sends when either holds", () => {
-    const refused = setup({ inReach: 0, notifications: false });
+  it("refuses a phone out of reach that takes no push, and sends when it is in reach or takes one", () => {
+    const refused = setup({ inReach: 0, takesPushes: 0 });
     expect(sendForward(refused.deps, "card-1", "phone")).toEqual({ refusal: "out-of-reach" });
     expect(refused.told).toEqual([]);
     expect(refused.pushed).toEqual([]);
     expect(sendForward(setup({ inReach: 0 }).deps, "card-1", "phone")).toEqual({ phones: 1 });
-    expect(sendForward(setup({ notifications: false }).deps, "card-1", "phone")).toEqual({
-      phones: 1,
-    });
-    expect(
-      sendForward(setup({ inReach: 0, notifications: false }).deps, "card-1", "computer"),
-    ).toEqual({
+    expect(sendForward(setup({ takesPushes: 0 }).deps, "card-1", "phone")).toEqual({ phones: 1 });
+    expect(sendForward(setup({ inReach: 0, takesPushes: 0 }).deps, "card-1", "computer")).toEqual({
       phones: 0,
     });
   });

@@ -166,10 +166,10 @@ Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
 
 ## Eine Karte auf dem Telefon zeigen {#showing-a-card-on-your-phone}
 
-Jede offene Karte hat in ihrer Ecke eine Telefon-Schaltfläche, **Auf dem Telefon zeigen**, sobald ein iPhone oder iPad gekoppelt ist.
+Jede offene Karte hat in ihrer Ecke eine Telefon-Schaltfläche, **Auf dem Telefon anzeigen**, sobald ein iPhone oder iPad gekoppelt ist.
 Sie bringt diese Karte auf dem Telefon nach vorn, mit einer leisen Benachrichtigung dort, und ein Häkchen zeigt kurz **Auf deinem Telefon** an.
-Der Befehl heißt **Karte auf dem Telefon zeigen**; er hat keine Taste, bis du ihm in den Tastatureinstellungen eine gibst.
-Auf dem Telefon macht **Auf dem Computer zeigen** dasselbe in die andere Richtung: Die Karte kommt im Fenster deines Computers nach vorn, das an seinem Platz bleibt.
+Der Befehl heißt **Karte auf dem Telefon anzeigen**; er hat keine Taste, bis du ihm in den Tastatureinstellungen eine gibst.
+Auf dem Telefon macht **Auf dem Computer anzeigen** dasselbe in die andere Richtung: Die Karte kommt im Fenster deines Computers nach vorn, das an seinem Platz bleibt.
 Ist das Fenster im Hintergrund oder geschlossen, bekommst du eine leise Benachrichtigung, und die Karte wartet vorn, bis du das Fenster öffnest.
 Ist dein Telefon außer Reichweite und sind die Benachrichtigungen aus, sagt **Auf dem Telefon anzeigen** das, statt zu senden.
 

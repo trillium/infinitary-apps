@@ -166,9 +166,9 @@ Para trazer um cartão de volta, clique na tarefa dele em Tarefas.
 
 ## Mostrar um cartão no telefone {#showing-a-card-on-your-phone}
 
-Cada cartão aberto tem um botão de telefone no canto, **Mostrar no telefone**, depois que um iPhone ou iPad está pareado.
-Ele leva esse cartão para a frente no telefone, com uma notificação discreta lá, e uma marca diz **No seu telefone** por um instante.
-O comando é **Mostrar cartão no telefone**; ele não tem tecla até você dar uma nas configurações de teclado.
+Cada cartão aberto tem um botão de telefone no canto, **Mostrar no celular**, depois que um iPhone ou iPad está pareado.
+Ele leva esse cartão para a frente no telefone, com uma notificação discreta lá, e uma marca diz **No seu celular** por um instante.
+O comando é **Mostrar o cartão no celular**; ele não tem tecla até você dar uma nas configurações de teclado.
 No telefone, **Mostrar no computador** faz o mesmo no sentido contrário: o cartão vai para a frente na janela do seu computador, que fica onde está.
 Se a janela estiver em segundo plano ou fechada, você recebe uma notificação discreta, e o cartão espera na frente até você abrir a janela.
 Se o celular estiver fora de alcance e as notificações estiverem desativadas, **Mostrar no celular** avisa isso em vez de enviar.

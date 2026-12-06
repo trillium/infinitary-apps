@@ -1,5 +1,4 @@
 import { join } from "node:path";
-import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -10,6 +9,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { showCard, shownEntry } from "./stack";
+import { pairStandInPhone } from "./standInPhone";
 
 const TITLE = "Choose the launch window";
 const evidence = process.env.SEND_FORWARD_EVIDENCE;
@@ -49,6 +49,7 @@ test("Show on phone appears once a phone is paired and a press shows its check",
     db.close();
   }
   const app = await launchApp({ userDataDir });
+  let phoneToClose: Awaited<ReturnType<typeof pairStandInPhone>> | undefined;
   try {
     const { page } = app;
     await showCard(page, TITLE);
@@ -60,8 +61,8 @@ test("Show on phone appears once a phone is paired and a press shows its check",
     );
     expect(refused).toEqual({ refusal: "no-phone" });
 
-    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
-    await claimLink(link, { kind: "mac", name: "Kun's iPhone", system: "ios" });
+    const phone = await pairStandInPhone(page);
+    phoneToClose = phone;
     await expect(button).toHaveCount(1);
     await expect(button).toHaveAccessibleName(m.uiCardShowOnPhone());
     if (evidence) await regionShot(shownEntry(page), join(evidence, "send-forward-after.png"));
@@ -71,6 +72,12 @@ test("Show on phone appears once a phone is paired and a press shows its check",
         anchors: [button],
         name: "show-card-on-other-device",
       });
+    // Paired, but not in reach and with no push address: nothing could bring the card to it.
+    const unreachable = await page.evaluate(() =>
+      window.infinitary.cards.sendForward("send-choice", "phone"),
+    );
+    expect(unreachable).toEqual({ refusal: "out-of-reach" });
+    await phone.takePushes();
     await button.click();
     await expect(button).toHaveAttribute("data-card-send-forward", "sent");
     await expect(button).toHaveAccessibleName(m.uiCardOnYourPhone());
@@ -83,6 +90,7 @@ test("Show on phone appears once a phone is paired and a press shows its check",
     );
     expect(gone).toEqual({ refusal: "not-open" });
   } finally {
+    await phoneToClose?.close();
     await app.close();
   }
 });

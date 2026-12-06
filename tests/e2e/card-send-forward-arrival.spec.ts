@@ -13,6 +13,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { minimizeForLegacyView, showCard, shownCard } from "./stack";
+import { pairStandInPhone } from "./standInPhone";
 import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -110,6 +111,7 @@ test("the show-on-phone command refuses with no phone paired and sends once one 
   const userDataDir = scratchDir("infinitary-arrival-command-");
   seed(userDataDir);
   const app = await launchApp({ userDataDir });
+  let phoneToClose: Awaited<ReturnType<typeof pairStandInPhone>> | undefined;
   try {
     const { page } = app;
     await showCard(page, CARDS[0].title);
@@ -130,12 +132,15 @@ test("the show-on-phone command refuses with no phone paired and sends once one 
     await page.keyboard.press("Escape");
     await expect(search.dialog).toHaveCount(0);
 
-    await pairPhone(page);
+    const phone = await pairStandInPhone(page);
+    phoneToClose = phone;
+    await phone.takePushes();
     const button = page.locator("[data-card-send-forward]");
     await expect(button).toHaveCount(1);
     await runFromSearch(app.app, page, "cards.show-on-phone");
     await expect(button).toHaveAttribute("data-card-send-forward", "sent");
   } finally {
+    await phoneToClose?.close();
     await app.close();
   }
 });

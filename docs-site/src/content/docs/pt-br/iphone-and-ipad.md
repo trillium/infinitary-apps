@@ -136,7 +136,7 @@ Ela também volta quando a janela fica larga o suficiente.
 Cada cartão do **Início** tem um botão de computador na barra superior, **Mostrar no computador**, antes do controle de tamanho.
 Ele leva esse cartão para a frente na janela do seu computador e mostra **No seu computador** por um instante.
 Fica esmaecido quando o computador está fora de alcance e só aparece para um computador que tenha este recurso.
-No computador, **Mostrar no telefone** envia um cartão para cá da mesma forma.
+No computador, **Mostrar no celular** envia um cartão para cá da mesma forma.
 
 ## Falar com seu imediato {#talk-to-your-first-mate}
 

@@ -1649,7 +1649,7 @@ export async function createServices(
           pairedPhones: () => devices.list().filter((device) => isPhone(device)).length,
           phonesInReach: () =>
             computers.list().filter((device) => isPhone(device) && device.inReach === true).length,
-          notificationsOn: () => settings.getNotificationsEnabled(),
+          pushTargets: () => devices.pushTargets().length,
           pushToPhones: (card) => notifier.sendForward(card),
           tell: (sent) => emit("inf:cards:sent-forward", sent),
         },

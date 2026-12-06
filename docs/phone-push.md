@@ -54,7 +54,7 @@ A second `CardNotifier` (`src/core/notifications.ts`) sits beside the Mac's own 
 A body revision, an ended card and the cards found at start are not news.
 
 - It sends only while the Notifications switch (Settings → General) is on, except for a card the captain sent with Show on phone: that push (kind `sent`) ignores the switch, since the press is the captain asking, and only the withdrawal of a sent push waits for the switch, like every other withdrawal.
-  A press while no phone is in reach and the switch is off is refused instead (`out-of-reach`, `docs/view.md`).
+  A press while no phone is in reach and none has asked for pushes (a phone with notifications off in its own settings hands its computer none) is refused instead (`out-of-reach`, `docs/view.md`).
 - It holds each moment while someone is at a computer that shows this first mate, and sends at once when nobody is (`PhoneHold`, `src/core/phoneHold.ts`).
   When the last word that someone is there ends, it sends each held moment as its own push, oldest first, in its card's words at that time; a card held as new and then answered keeps its place as its newer moment.
   It drops a held moment whose card was seen, ended or left the stage, the same test a withdrawal uses (`withdrawable`), and drops every one while the Notifications switch is off.

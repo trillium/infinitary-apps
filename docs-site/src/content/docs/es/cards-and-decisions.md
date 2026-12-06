@@ -168,7 +168,7 @@ Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
 
 Cada tarjeta abierta tiene un botón de teléfono en su esquina, **Mostrar en el teléfono**, una vez que hay un iPhone o iPad emparejado.
 Lleva esa tarjeta al frente del teléfono, con una notificación discreta allí, y una marca indica **En tu teléfono** un momento.
-El comando es **Mostrar tarjeta en el teléfono**; no tiene tecla hasta que le des una en los ajustes de teclado.
+El comando es **Mostrar la tarjeta en el teléfono**; no tiene tecla hasta que le des una en los ajustes de teclado.
 En el teléfono, **Mostrar en el ordenador** hace lo mismo en sentido contrario: la tarjeta pasa al frente de la ventana de tu ordenador, que se queda donde está.
 Si la ventana está en segundo plano o cerrada, recibes una notificación discreta y la tarjeta espera al frente hasta que abras la ventana.
 Si tu teléfono está fuera de alcance y las notificaciones están desactivadas, **Mostrar en el teléfono** lo dice en lugar de enviar.

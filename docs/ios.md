@@ -739,7 +739,7 @@ Task moves (`moves`) are not offered to a panel on the phone yet, so its page re
 The phone tells a computer whose welcome lists `view-front` what it shows, so the computer knows which card is in front on the phone and in a window (`docs/devices.md`, "What is in front of the captain").
 `PhoneWorkspace.frontReport` is the entry on screen (a card with its lifecycle and offer, a past card, or a task), whether the app is active, and the last touch.
 The task's tab is the record's shown tab (`PhoneMessageContext.taskTab`, set by `PhoneTaskRecord`).
-`PhoneFrontOutbox` (`PhoneFront.swift`, `PhoneFrontTests`) sends it once per change and a touch alone at most once in five seconds; a touch held back is sent when its interval ends, so the computer learns who was touched last.
+`PhoneFrontOutbox` (`PhoneFront.swift`, `PhoneFrontTests`) sends it once per change and a touch alone at most once in ten seconds; a touch held back is sent when its interval ends, so the computer learns who was touched last.
 It sends `inFront: false` as the app goes inactive or to the background, again after each reconnect, and nothing while the phone only reads.
 
 ## Talk and tasks

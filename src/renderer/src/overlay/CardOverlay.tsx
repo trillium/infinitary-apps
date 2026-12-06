@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { holdsWords } from "@shared/overlayDraft";
+import { randomId } from "@shared/randomId";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { focusLanding } from "../app/focusLanding";
@@ -51,7 +52,7 @@ export function CardOverlay() {
     if (!framed) return;
     const reporter = startFrontReport({
       via: "panel",
-      source: crypto.randomUUID(),
+      source: randomId(),
       send: (report) => window.infinitary.view.front(report),
       home: () => window.infinitary.app.healthcheck(),
     });

@@ -836,11 +836,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
 
-    "inf:view:front": (report) => {
-      services.frontSurfaces.reportAsker(report);
-      return { ok: true as const };
-    },
-
     "inf:cards:seen-update": (cardId, lifecycleId, updateId) => {
       services.supervisor.cards.seenUpdate(cardId, lifecycleId, updateId);
       return { ok: true as const };
@@ -920,6 +915,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "inf:update:hold": () => {
       throw new Error(OWN_WINDOW_ONLY);
+    },
+    "inf:view:front": () => {
+      throw new Error(WINDOW_ONLY);
     },
     "inf:window:front": () => {
       throw new Error(WINDOW_ONLY);

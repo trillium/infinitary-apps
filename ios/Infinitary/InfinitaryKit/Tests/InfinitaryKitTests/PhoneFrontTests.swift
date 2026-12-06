@@ -12,10 +12,10 @@ struct PhoneFrontTests {
         let data = try JSONSerialization.data(withJSONObject: card.argument, options: [.sortedKeys])
         #expect(String(data: data, encoding: .utf8)
             == #"{"here":true,"inFront":true,"shows":{"cardId":"card-a","kind":"card","lifecycleId":"life-1","offerId":"offer-1"},"touchedAt":1000,"via":"window"}"#)
-        let backgrounded = PhoneFrontReport(shows: .nothing, inFront: false, here: nil, touchedAt: nil)
+        let backgrounded = PhoneFrontReport(shows: .nothing, inFront: false, here: false, touchedAt: nil)
         let other = try JSONSerialization.data(withJSONObject: backgrounded.argument, options: [.sortedKeys])
         #expect(String(data: other, encoding: .utf8)
-            == #"{"here":null,"inFront":false,"shows":{"kind":"nothing"},"touchedAt":null,"via":"window"}"#)
+            == #"{"here":false,"inFront":false,"shows":{"kind":"nothing"},"touchedAt":null,"via":"window"}"#)
     }
 
     @Test func sendsEachChangeOnceAndLeavingTheFrontAtOnce() {
@@ -23,7 +23,7 @@ struct PhoneFrontTests {
         let start = Date(timeIntervalSince1970: 100)
         #expect(outbox.take(card, now: start) != nil)
         #expect(outbox.take(card, now: start.addingTimeInterval(1)) == nil)
-        var inactive = card; inactive.inFront = false; inactive.here = nil
+        var inactive = card; inactive.inFront = false; inactive.here = false
         #expect(outbox.take(inactive, now: start.addingTimeInterval(1)) != nil)
         var other = inactive; other.shows = .pastCard(id: "card-old")
         #expect(outbox.take(other, now: start.addingTimeInterval(2)) != nil)

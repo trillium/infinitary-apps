@@ -76,7 +76,7 @@ export const windowPage: FrontPage = {
 };
 
 /** A touch moves a report at most this often, so a moving pointer sends a few a minute. */
-export const TOUCH_REPORT_EVERY_MS = 5_000;
+export const TOUCH_REPORT_EVERY_MS = 10_000;
 
 const SETTLE_MS = 50;
 

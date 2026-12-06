@@ -1,5 +1,4 @@
 import type { FrontReport } from "@shared/viewFront";
-import { askingView } from "../askedFromAView";
 import type { BrowserViewer } from "../browser/browserViews";
 
 /** The key of this computer's own windows and card panel, which ask with no device. */
@@ -68,11 +67,6 @@ export class FrontSurfaces {
       });
     }
     return this.settle(surface);
-  }
-
-  /** Keeps the report of the surface whose request is running: the paired device asking, or this computer. */
-  reportAsker(report: FrontReport, viewer?: BrowserViewer): boolean {
-    return this.report(askingView() ?? HOME_SURFACE, report, viewer);
   }
 
   /** The surface disconnected; false when it had no row. */

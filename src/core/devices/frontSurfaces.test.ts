@@ -5,7 +5,6 @@
  */
 import type { FrontReport } from "@shared/viewFront";
 import { describe, expect, it } from "vitest";
-import { asAView } from "../askedFromAView";
 import type { BrowserViewer } from "../browser/browserViews";
 import { FrontSurfaces, HOME_SURFACE } from "./frontSurfaces";
 
@@ -24,13 +23,11 @@ describe("FrontSurfaces", () => {
   it("keeps the newest report of the window here and of a phone, and drops the phone's at its disconnect", () => {
     let clock = 10;
     const front = new FrontSurfaces({ now: () => clock });
-    front.reportAsker(card("card-window"));
+    front.report(HOME_SURFACE, card("card-window"));
     clock = 20;
-    asAView(() => front.reportAsker(card("card-phone", { via: "window" })), { view: PHONE });
+    front.report(PHONE, card("card-phone", { via: "window" }));
     clock = 30;
-    asAView(() => front.reportAsker(card("card-phone-2", { inFront: false, touchedAt: 5_000 })), {
-      view: PHONE,
-    });
+    front.report(PHONE, card("card-phone-2", { inFront: false, touchedAt: 5_000 }));
 
     expect(
       front.all().map((row) => [row.surface, row.report.shows, row.since, row.change]),

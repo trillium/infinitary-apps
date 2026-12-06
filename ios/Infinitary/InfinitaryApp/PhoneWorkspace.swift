@@ -286,7 +286,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             shows = .nothing
         }
         let touched = messageContext.lastTouch.map { Int($0.at.timeIntervalSince1970 * 1000) }
-        return PhoneFrontReport(shows: shows, inFront: active, here: active ? true : nil, touchedAt: touched)
+        return PhoneFrontReport(shows: shows, inFront: active, here: active, touchedAt: touched)
     }
     private var tabs: [PhoneTab] {
         PhoneTab.allCases.filter { ($0 != .tasks || tasks != nil) && ($0 != .panels || panels.available) }

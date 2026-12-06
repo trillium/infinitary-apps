@@ -1806,7 +1806,7 @@ A click from a script in a card's frame names no window.
 ## What is in front of the captain
 
 Each surface tells the first mate's computer what it shows, so the computer knows which card is in front on the window here, on a Mac that controls it and on a phone, when more than one is open.
-A surface is each window of this computer and its card panel over other apps (both ask with no device, so they are one surface, `home`), each paired Mac that controls this one, and each paired phone or iPad, keyed by the device the connection proved (`askingView()`).
+A surface is each window of this computer and its card panel over other apps (both ask with no device, so they are one surface, `home`), each paired Mac that controls this one, and each paired phone or iPad, keyed by the device the connection proved (the connection's view, which it asks with); a request that comes with no connection's view, such as one of the first mate's own tools, is refused.
 
 A surface sends `inf:view:front` (`view-front.md`, `frontReportSchema` in `src/shared/viewFront.ts`) whenever one of these changes:
 
@@ -1814,7 +1814,7 @@ A surface sends `inf:view:front` (`view-front.md`, `frontReportSchema` in `src/s
 - `inFront`: the surface is the one in front now, a window visible and focused, a phone app active.
   The phone sends `false` as it goes inactive or to the background.
 - `here`: someone is at the computer or phone, or `null` where it cannot tell.
-- `touchedAt` and `via` (`window` or `panel`): the captain's last touch, which a surface sends at most once in five seconds when it alone changed.
+- `touchedAt` and `via` (`window` or `panel`): the captain's last touch, which a surface sends at most once in ten seconds when it alone changed.
 - `source`: which of one device's windows reports, where the connection does not tell windows apart.
   A window that is not the one in front says `inFront: false` without taking the front from a window that said `true`.
 - `gone`: with a `source`, that window ended, and the core forgets its report.

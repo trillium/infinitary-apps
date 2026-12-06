@@ -58,6 +58,16 @@ describe("what each view shows the captain", () => {
     ...over,
   });
 
+  // Review of 0a20dd5: a report with no connection's view would be a row nothing forgets.
+  it("refuses a report that comes with no window or connection to forget it", async () => {
+    await expect(core.dispatch("inf:view:front", [report("card-orphan")])).rejects.toThrow(
+      "Only a window says",
+    );
+    expect(core.services.frontSurfaces.all().map((row) => row.report.shows)).not.toContainEqual(
+      expect.objectContaining({ cardId: "card-orphan" }),
+    );
+  });
+
   it("keeps the window's row and a phone's row apart, and drops the phone's at its disconnect", async () => {
     const { link } = await core.dispatch("inf:devices:invite", [{ kind: "mac", at }]);
     await connection.settled();

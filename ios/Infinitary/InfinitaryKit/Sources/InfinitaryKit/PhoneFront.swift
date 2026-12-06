@@ -50,7 +50,7 @@ public struct PhoneFrontReport: Equatable, Sendable {
 /// `touchEvery` seconds, and never the same twice, so a moving finger sends a few a minute. A connection that came back
 /// sends the newest again, since the computer drops a phone's row when its last connection goes.
 public struct PhoneFrontOutbox: Sendable {
-    public static let touchEvery: TimeInterval = 5
+    public static let touchEvery: TimeInterval = 10
     private var sent: PhoneFrontReport?
     private var sentAt: Date?
     /// Seconds from the last take until a touch it held back may go; nil when nothing waits.

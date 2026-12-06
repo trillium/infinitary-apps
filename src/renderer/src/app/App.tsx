@@ -1,3 +1,4 @@
+import { randomId } from "@shared/randomId";
 import { useEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
@@ -44,7 +45,7 @@ export function App() {
     () =>
       startFrontReport({
         via: "window",
-        source: crypto.randomUUID(),
+        source: randomId(),
         send: (report) => window.infinitary.view.front(report),
         home: () => window.infinitary.app.healthcheck(),
       }).stop,

@@ -175115,7 +175115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const NO_COMPUTERS = /* @__PURE__ */ new Set();
   const URL_IN_TEXT = "https?:\\/\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]+";
   const URL_RE = new RegExp(URL_IN_TEXT, "gi");
-  const COMPUTER_ADDRESS_IN_TEXT = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
+  const COMPUTER_ADDRESS_IN_TEXT = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:[/?#][^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
   const COMPUTER_ADDRESS_RE = new RegExp(COMPUTER_ADDRESS_IN_TEXT, "gi");
   const COMPUTER_NAME_JOINED_AFTER = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:/@%";
   const URL_TRAILING_PUNCTUATION = ".,;:!?'";
@@ -179400,7 +179400,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-9Mc+C/9E9ARQQdx6M42gJfA9G6+QCBzVAO58TeP3j1k=";
+  const FRAME_BRIDGE_SHA256 = "sha256-O1hSvAYmMk2EMg/TPtY96rJpJR9lMybfBKjwSgysSdI=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

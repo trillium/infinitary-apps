@@ -236,3 +236,18 @@ test("a card body whose host names no computers leaves every short name as words
       { href: "https://openrouter.ai/activity", words: "https://openrouter.ai/activity" },
     ]);
 });
+
+test("a card body links a computer's address with its query or fragment, a closing question mark left outside", async () => {
+  await mount("computers-query", true, {
+    html: `<p>Runs at macbook:8300?tab=runs, the log at macbook:8300#log. Is it macbook:8300?</p><p id="late"></p>`,
+    computers: ["macbook"],
+  });
+  await expect
+    .poll(() => linked("computers-query"))
+    .toEqual([
+      { href: "http://macbook:8300?tab=runs", words: "macbook:8300?tab=runs" },
+      { href: "http://macbook:8300#log", words: "macbook:8300#log" },
+      { href: "http://macbook:8300", words: "macbook:8300" },
+      { href: "https://openrouter.ai/activity", words: "https://openrouter.ai/activity" },
+    ]);
+});

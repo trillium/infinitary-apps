@@ -147,6 +147,19 @@ describe("a computer's short name and port", () => {
     ]);
   });
 
+  it("keeps a query or fragment, and leaves a sentence-ending question mark outside", () => {
+    const body = "Runs at macbook:8300?tab=runs, the log at macbook:8300#log. Is it macbook:8300?";
+    expect(splitCardBodyUrls(body, computers)).toEqual([
+      { type: "text", value: "Runs at " },
+      { type: "url", value: "macbook:8300?tab=runs", href: "http://macbook:8300?tab=runs" },
+      { type: "text", value: ", the log at " },
+      { type: "url", value: "macbook:8300#log", href: "http://macbook:8300#log" },
+      { type: "text", value: ". Is it " },
+      { type: "url", value: "macbook:8300", href: "http://macbook:8300" },
+      { type: "text", value: "?" },
+    ]);
+  });
+
   it("reads the name in any case", () => {
     expect(splitCardBodyUrls("MacBook:8300", computers)).toEqual([
       { type: "url", value: "MacBook:8300", href: "http://MacBook:8300" },

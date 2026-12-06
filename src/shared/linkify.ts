@@ -43,14 +43,14 @@ const URL_RE = new RegExp(URL_IN_TEXT, "gi");
 
 /**
  * A computer's short name and port written as words, such as `macbook:8300`
- * or `mini0:3000/status`, as a case-blind pattern: one DNS label, a colon, a
- * port that no letter, digit, hyphen or underscore continues, then an
- * optional path ending where `URL_IN_TEXT` ends. It finds candidates only:
- * the name must be one of the person's computers, and the character before
- * it none of `COMPUTER_NAME_JOINED_AFTER`.
+ * or `studio:3000/status?tab=runs`, as a case-blind pattern: one DNS label,
+ * a colon, a port that no letter, digit, hyphen or underscore continues,
+ * then an optional path, query or fragment ending where `URL_IN_TEXT` ends.
+ * It finds candidates only: the name must be one of the person's computers,
+ * and the character before it none of `COMPUTER_NAME_JOINED_AFTER`.
  */
 export const COMPUTER_ADDRESS_IN_TEXT =
-  "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
+  "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:[/?#][^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
 const COMPUTER_ADDRESS_RE = new RegExp(COMPUTER_ADDRESS_IN_TEXT, "gi");
 /**
  * A character that makes the name part of something longer: a word, a
@@ -137,7 +137,7 @@ export type ComputerNameSource = {
  * every computer on the device list by the name it shows, its own name and
  * the host of the address it was added at, and this computer by its own name
  * and the one chosen for it, each kept only when it is one DNS label, such
- * as `macbook` or `mini0`, and not digits alone. A phone runs no server, so
+ * as `macbook` or `studio`, and not digits alone. A phone runs no server, so
  * its names never link. A dotted address (`sam@mini.local`) names no short
  * name, and a display name with spaces never resolves.
  */
@@ -163,7 +163,7 @@ export function computerLinkNames(
   return names;
 }
 
-/** The host of an address a computer was added at: `sam@mini0`, `ssh://sam@mini0:2222` and `mini0` all give `mini0`. */
+/** The host of an address a computer was added at: `sam@studio`, `ssh://sam@studio:2222` and `studio` all give `studio`. */
 function addressHost(address: string | undefined): string | undefined {
   if (!address) return undefined;
   const rest = address.replace(/^ssh:\/\//i, "");

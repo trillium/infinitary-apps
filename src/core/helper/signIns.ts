@@ -432,8 +432,7 @@ export class SignInHost {
         return { ok: true };
       case "inf:sign-ins:home-allowance": {
         const [readings] = request as SignInOrderRequest<"inf:sign-ins:home-allowance">;
-        this.options.accounts.applyHomeAllowance(readings);
-        await this.report();
+        if (this.options.accounts.applyHomeAllowance(readings)) await this.report();
         return { ok: true };
       }
       default:

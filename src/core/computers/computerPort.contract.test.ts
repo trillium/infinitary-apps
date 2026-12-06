@@ -157,7 +157,7 @@ async function remoteWorld(prefix: string) {
       providers: () => [],
       allowance: () => null,
       readAllowance: async () => null,
-      applyHomeAllowance: () => {},
+      applyHomeAllowance: () => false,
       setKeepGoingOnCredits: (accountId, on) => vault.setKeepGoingOnCredits(accountId, on),
       noteCutOff: () => {},
       setAllowanceReader: (accountId, command) => vault.setAllowanceReader(accountId, command),

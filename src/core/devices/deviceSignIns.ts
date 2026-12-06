@@ -146,6 +146,8 @@ export class DeviceSignIns {
   }
 
   private readonly said = new Map<string, Said>();
+  /** The readings last sent to each computer (`pushHomeAllowance`). */
+  private readonly homeSent = new Map<string, string>();
   private readonly running = new Map<string, Running>();
   /** Each older computer's last custom model check in line (`custom-checks-at-once.md`). */
   private readonly customChecks = new Map<string, Promise<void>>();
@@ -684,20 +686,27 @@ export class DeviceSignIns {
 
   /**
    * The MacBook's Claude readings, for each computer that adopted a
-   * setup-token file and lists that change. No token is sent.
+   * setup-token file and lists that change; one computer when `only` names
+   * it. A computer is sent a reading only when it differs from the last one
+   * sent there, because that computer reports back after applying one and
+   * its report reaches here again. No token is sent.
    */
-  pushHomeAllowance(snapshot: QuotaSnapshotView | null): void {
+  pushHomeAllowance(snapshot: QuotaSnapshotView | null, only?: string): void {
     const readings = homeAllowanceReadings(snapshot);
     if (readings.length === 0) return;
+    const key = JSON.stringify(readings);
     for (const device of this.options.devices()) {
+      if (only !== undefined && device.id !== only) continue;
       if (!deviceRunsWork(device.kind)) continue;
       if (!listsChange(this.options.work.version(device.id)?.changes, SETUP_TOKENS)) continue;
       const accounts = this.said.get(device.id)?.signIns?.accounts ?? [];
       if (!accounts.some((account) => account.setupToken)) continue;
       if (!this.options.work.inReach(device.id)) continue;
-      void this.options.work
-        .ask(device.id, "inf:sign-ins:home-allowance", [readings])
-        .catch(() => undefined);
+      if (this.homeSent.get(device.id) === key) continue;
+      this.homeSent.set(device.id, key);
+      void this.options.work.ask(device.id, "inf:sign-ins:home-allowance", [readings]).catch(() => {
+        if (this.homeSent.get(device.id) === key) this.homeSent.delete(device.id);
+      });
     }
   }
 

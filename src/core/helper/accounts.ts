@@ -107,9 +107,10 @@ export type ComputerAccounts = {
   close: () => void;
   /**
    * The home's Claude readings, matched to setup-token accounts by email.
-   * This computer does not ask Anthropic for those accounts.
+   * This computer does not ask Anthropic for those accounts. True when the
+   * readings differ from the last applied, which is when to report.
    */
-  applyHomeAllowance: (readings: readonly QuotaProviderView[]) => void;
+  applyHomeAllowance: (readings: readonly QuotaProviderView[]) => boolean;
 };
 
 export type ComputerAccountsOptions = {
@@ -325,10 +326,13 @@ export async function startComputerAccounts(
   vault.setupTokens.adopt(tokenDir);
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
-  const applyHomeAllowance = (readings: readonly QuotaProviderView[]): void => {
-    homeReadings = readings.filter((row) => row.provider === "claude");
+  const applyHomeAllowance = (readings: readonly QuotaProviderView[]): boolean => {
+    const next = readings.filter((row) => row.provider === "claude");
+    if (JSON.stringify(next) === JSON.stringify(homeReadings)) return false;
+    homeReadings = next;
     const view = withHome(stamped());
     if (view) options.onAllowance(view);
+    return true;
   };
   return {
     vault,

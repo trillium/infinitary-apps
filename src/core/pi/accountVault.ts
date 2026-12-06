@@ -157,6 +157,7 @@ export class AccountVault {
     storeDir: (providerId, id) => this.storeDir(providerId, id),
     forget: (account) => this.forgetRow(account.providerId, account.id),
     save: () => this.saveRegistry(),
+    unread: () => this.registryUnread,
     now: () => this.now(),
   });
   /** Who hears a cut-off recorded or cleared (`onCutOffChange`). */

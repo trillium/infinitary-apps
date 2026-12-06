@@ -19,6 +19,8 @@ type Host = {
   storeDir: (providerId: string, accountId: string) => string;
   forget: (account: AccountRecord) => void;
   save: () => void;
+  /** The registry file was there but not read; writing it would erase what it held. */
+  unread: () => boolean;
   now: () => number;
 };
 
@@ -34,6 +36,8 @@ export class SetupTokenAccounts {
   /** A file that is gone drops only the account this adopted from it. */
   adopt(tokenDir: string): void {
     this.tokenDir = tokenDir;
+    if (this.host.unread()) return;
+    let changed = false;
     const files = listSetupTokenFiles(tokenDir);
     const wanted = new Set(files.map((file) => file.file));
     for (const account of [...this.host.accounts()]) {
@@ -41,6 +45,7 @@ export class SetupTokenAccounts {
       const marker = readSetupTokenMarker(this.host.storeDir(account.providerId, account.id));
       if (!marker || wanted.has(marker.file)) continue;
       this.host.forget(account);
+      changed = true;
     }
     for (const file of files) {
       const id = setupTokenAccountId(file.email);
@@ -52,10 +57,12 @@ export class SetupTokenAccounts {
       const label = setupTokenLabel(file.email);
       const existing = this.host.accounts().find((account) => account.id === id);
       if (existing) {
+        if (existing.label !== label || !existing.enabled) changed = true;
         existing.label = label;
         existing.enabled = true;
         continue;
       }
+      changed = true;
       this.host.accounts().push({
         id,
         providerId: CLAUDE_PROVIDER_ID,
@@ -65,7 +72,7 @@ export class SetupTokenAccounts {
         createdAt: this.host.now(),
       });
     }
-    this.host.save();
+    if (changed) this.host.save();
   }
 
   /** The token a session for this account hands the client; undefined for any other account. */

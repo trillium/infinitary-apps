@@ -39,7 +39,8 @@ import { homeAllowanceReadings, setupTokenAccountId } from "./setupTokens";
 
 const NOW = Date.parse("2026-10-05T12:00:00Z");
 const ROOM = "room@example.com";
-const SPENT = "spent@example.com";
+// Sorts before ROOM, so a pick that ignores the readings lands on the spent account.
+const SPENT = "a-spent@example.com";
 const FILE_TOKEN = "stand-in-token-from-file";
 const NAMED = "claude-opus-5-5";
 const NAMED_KEY = `${CLAUDE_PROVIDER_ID}/${NAMED}`;
@@ -213,8 +214,8 @@ describe("setup-token files on a work computer", () => {
     writeToken(tokenDir, ROOM, FILE_TOKEN);
     writeToken(tokenDir, SPENT, "stand-in-token-shared");
     const { accounts, urls } = await startWork(tokenDir);
-    const sharedWindows = [windowOf("five_hour", "5-hour", 0)];
-    const mbcurtinWindows = [
+    const spentWindows = [windowOf("five_hour", "5-hour", 0)];
+    const roomWindows = [
       windowOf("five_hour", "5-hour", 98),
       windowOf("model:fable", "Fable", 99),
       windowOf("seven_day", "7-day", 20),
@@ -222,11 +223,13 @@ describe("setup-token files on a work computer", () => {
     const readings = homeAllowanceReadings({
       generatedAt: new Date(NOW).toISOString(),
       fetchedAt: NOW,
-      providers: [reading(SPENT, sharedWindows), reading(ROOM, mbcurtinWindows)],
+      providers: [reading(SPENT, spentWindows), reading(ROOM, roomWindows)],
     });
     expect(readings.every((row) => row.accountId === undefined)).toBe(true);
     expect(JSON.stringify(readings)).not.toContain(FILE_TOKEN);
-    accounts.applyHomeAllowance(readings);
+    expect(accounts.applyHomeAllowance(readings)).toBe(true);
+    // The home hears back only when the readings changed, or the two computers would trade them for ever.
+    expect(accounts.applyHomeAllowance(readings)).toBe(false);
     await accounts.readAllowance("demand");
     const report = await signInsReport({
       vault: accounts.vault,
@@ -240,14 +243,49 @@ describe("setup-token files on a work computer", () => {
       NOW,
       choiceOver("work", report, () => NOW),
     );
-    const expected =
-      leftOf(mbcurtinWindows) > leftOf(sharedWindows)
-        ? setupTokenAccountId(ROOM)
-        : setupTokenAccountId(SPENT);
-    expect(pool?.modelAccounts.get(NAMED_KEY)).toBe(expected);
+    expect(leftOf(roomWindows)).toBeGreaterThan(leftOf(spentWindows));
+    expect(pool?.modelAccounts.get(NAMED_KEY)).toBe(setupTokenAccountId(ROOM));
     expect(urls.some((url) => url === CLAUDE_USAGE_URL || url.includes("api.anthropic.com"))).toBe(
       false,
     );
+  });
+
+  it("leaves a registry it could not read as it was, with its other accounts", async () => {
+    const root = scratch();
+    const tokenDir = join(root, "tokens");
+    writeToken(tokenDir, ROOM, FILE_TOKEN);
+    const registry = join(root, "data", "accounts", "registry.json");
+    mkdirSync(join(root, "data", "accounts"), { recursive: true });
+    const cutShort = '{"accounts":[{"id":"codex-1","providerId":"openai-codex","label":"Codex"';
+    writeFileSync(registry, cutShort);
+    const { accounts } = await startWork(tokenDir);
+    await accounts.vault.views();
+    expect(readFileSync(registry, "utf8")).toBe(cutShort);
+  });
+
+  it("holds a refused file's account until the file changes, and the token file is the login", async () => {
+    const root = scratch();
+    const tokenDir = join(root, "tokens");
+    writeToken(tokenDir, ROOM, FILE_TOKEN);
+    const { accounts } = await startWork(tokenDir);
+    const id = setupTokenAccountId(ROOM);
+    await expect(accounts.vault.health(id, { refresh: true })).resolves.toMatchObject({
+      state: "healthy",
+    });
+    accounts.vault.noteCutOff(id, { class: "signed_out" });
+    // The first read after the cut-off adopts the file's stamp.
+    await expect(accounts.vault.health(id, { refresh: true })).resolves.toMatchObject({
+      state: "degraded",
+    });
+    await expect(accounts.vault.health(id, { refresh: true })).resolves.toMatchObject({
+      state: "degraded",
+    });
+    expect(accounts.vault.cutOff(id)?.class).toBe("signed_out");
+    writeToken(tokenDir, ROOM, "stand-in-replacement-token");
+    await expect(accounts.vault.health(id, { refresh: true })).resolves.toMatchObject({
+      state: "healthy",
+    });
+    expect(accounts.vault.cutOff(id)).toBeUndefined();
   });
 
   it("treats four computers that report the adopted accounts as able to run the named model", async () => {

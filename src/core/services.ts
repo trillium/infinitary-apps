@@ -1358,7 +1358,7 @@ export async function createServices(
       supervisor.reconcileCutOffs();
       deviceSetup.signInsChanged(deviceId);
       supervisor.placement.deviceSignInsChanged(deviceId);
-      deviceSignIns.pushHomeAllowance(quota.latest() ?? null);
+      deviceSignIns.pushHomeAllowance(quota.latest() ?? null, deviceId);
       syncClaudeCards();
       syncSignInAgain();
     },

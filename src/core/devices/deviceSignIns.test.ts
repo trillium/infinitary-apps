@@ -349,6 +349,74 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
+  // Review of INA-16: a work computer reports back after applying readings, and that report
+  // reaches the home again, so a push that is not remembered per computer loops for ever.
+  it("sends the home's Claude readings once to a computer, again only when they change", async () => {
+    const ask = vi.fn(async (_deviceId: string, channel: string) =>
+      channel === "inf:sign-ins:list"
+        ? {
+            providers: [],
+            accounts: [
+              {
+                id: "acct-token",
+                providerId: "anthropic-claude",
+                kind: "api_key",
+                label: "a-room@example.com",
+                enabled: true,
+                connected: true,
+                pinned: false,
+                createdAt: 1,
+                setupToken: true,
+              },
+            ],
+            quota: null,
+          }
+        : { ok: true },
+    );
+    const signIns = new DeviceSignIns({
+      devices: () => [MINI],
+      work: {
+        ask,
+        onWorkDevice: () => () => {},
+        inReach: () => true,
+        version: () => ({
+          contract: PROTOCOL_VERSION,
+          takesWork: true,
+          changes: ["setup-tokens-on-work"],
+        }),
+      },
+      emit: () => {},
+      broadcastEvent: () => {},
+    });
+    const snapshot = (used: number) =>
+      ({
+        generatedAt: "2026-12-05T00:00:00Z",
+        fetchedAt: 1,
+        providers: [
+          {
+            provider: "claude",
+            label: "Claude",
+            accountId: "home-1",
+            account: "a-room@example.com",
+            status: "ok",
+            windows: [{ id: "five_hour", label: "5h", usedPercent: used, resetsAt: null }],
+          },
+        ],
+      }) as unknown as Parameters<DeviceSignIns["pushHomeAllowance"]>[0];
+    const pushes = () =>
+      ask.mock.calls.filter(([, channel]) => channel === "inf:sign-ins:home-allowance");
+    try {
+      await signIns.refresh(MINI.id);
+      signIns.pushHomeAllowance(snapshot(10));
+      signIns.pushHomeAllowance(snapshot(10));
+      signIns.pushHomeAllowance(snapshot(10), MINI.id);
+      expect(pushes()).toHaveLength(1);
+      signIns.pushHomeAllowance(snapshot(90));
+      expect(pushes()).toHaveLength(2);
+    } finally {
+      signIns.dispose();
+    }
+  });
   // INF-5478's plan, piece 1: a computer's own Codex account's saved reset is
   // used there, never by the home, and only on a computer that takes the order.
   it("uses a computer's own saved reset there only when it lists the change, and answers with what it came to", async () => {

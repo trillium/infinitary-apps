@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type { MachineLoginOutcome } from "@shared/accounts";
@@ -937,16 +937,19 @@ export class ClaudeAuthBackend implements AccountBackend {
     if (!this.setupTokenDir) return undefined;
     const marker = readSetupTokenMarker(account.dir);
     if (!marker) return undefined;
+    let token: string;
     try {
-      readSetupToken(this.setupTokenDir, marker.file);
+      token = readSetupToken(this.setupTokenDir, marker.file);
     } catch {
       return { state: "unsigned" };
     }
+    // The stamp follows the file's content, so a refused token's cut-off
+    // clears when the file is replaced and not before.
     return {
       state: "healthy",
       authType: "api_key",
       stamp: {
-        login: `setup-token:${account.accountId}`,
+        login: `setup-token:${createHash("sha256").update(token).digest("hex").slice(0, 16)}`,
         ...(version ? { client: version } : {}),
       },
     };

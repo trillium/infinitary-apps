@@ -58,6 +58,7 @@ import {
 } from "./annotationBridge";
 import { CARD_BODY_WORDS } from "./cardBodyWords";
 import { closeCardFindFrom } from "./cardFind";
+import { computerNames, useComputerNames } from "./computerNames";
 import { useDraftFill } from "./draftFill";
 import { DrawnAtWidth } from "./drawnAtWidth";
 import { ExpandPartContext } from "./expandPart";
@@ -630,6 +631,7 @@ function cardFrameSpec(
           whenFrameHoldsFocus(() => frameRef.current, then, GESTURE_FOCUS_FRAMES, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
         open: (address) => window.infinitary.app.openExternal(address),
+        computers: computerNames,
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
@@ -998,9 +1000,11 @@ function SrcdocCardBody(props: SrcdocProps) {
   const fade = reveal && fadeDocument === shown;
 
   const drawing = useDrawnAtWidth(frameRef, shown);
+  const computers = useComputerNames();
   const controllerRef = useFrameController(
     frameRef,
     {
+      computers: [...computers],
       ...cardFrameSpec(
         props,
         frameRef,
@@ -1157,33 +1161,37 @@ function ScriptedCardBody(props: SrcdocProps) {
 
   const documentKey = state.phase === "mounted" ? state.mount.url : undefined;
   const drawing = useDrawnAtWidth(frameRef, documentKey);
+  const computers = useComputerNames();
   const controllerRef = useFrameController(
     frameRef,
-    cardFrameSpec(
-      props,
-      frameRef,
-      setHeight,
-      drawing,
-      () => {
-        // Removing the iframe detaches the wedged document; the browser reaps
-        // its dedicated process. The served document goes with it.
-        const mountId = mountIdRef.current;
-        mountIdRef.current = null;
-        if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
-        failed("stopped");
-      },
-      (held) => {
-        if (held) {
-          setHeldDrawn(true);
-          props.onHeld?.(false);
-          return;
-        }
-        if (revealDocument.current === null) revealDocument.current = mountIdRef.current;
-        setDrawn(true);
-        props.onDrawn?.();
-      },
-      () => controllerRef.current,
-    ),
+    {
+      computers: [...computers],
+      ...cardFrameSpec(
+        props,
+        frameRef,
+        setHeight,
+        drawing,
+        () => {
+          // Removing the iframe detaches the wedged document; the browser reaps
+          // its dedicated process. The served document goes with it.
+          const mountId = mountIdRef.current;
+          mountIdRef.current = null;
+          if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+          failed("stopped");
+        },
+        (held) => {
+          if (held) {
+            setHeldDrawn(true);
+            props.onHeld?.(false);
+            return;
+          }
+          if (revealDocument.current === null) revealDocument.current = mountIdRef.current;
+          setDrawn(true);
+          props.onDrawn?.();
+        },
+        () => controllerRef.current,
+      ),
+    },
     theme,
     documentKey,
   );

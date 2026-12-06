@@ -1,4 +1,4 @@
-import { isSafeCardHref } from "@shared/linkify";
+import { type ComputerNames, isSafeCardHref } from "@shared/linkify";
 
 /**
  * The quiet log lines a frame's link leaves on the window's console
@@ -32,6 +32,8 @@ export type FrameLinkSteps = {
   focusedOn: () => string;
   /** The browser: `inf:app:open-external`. */
   open: (href: string) => Promise<unknown>;
+  /** The person's computers, whose short names plain http may open (`computerLinkNames`). */
+  computers: () => ComputerNames;
   /** Called when the captain pressed a link whose address a card or the app refuses to open. */
   onRefused?: (href: string) => void;
   /** Called once the system browser accepted a link, so an earlier refusal notice can clear. */
@@ -57,7 +59,7 @@ function isRefusedOpenResult(result: unknown): boolean {
  * also notifies `onRefused` so the card can surface the address with Copy.
  */
 export function openFrameLink(href: string, steps: FrameLinkSteps): void {
-  if (!isSafeCardHref(href)) {
+  if (!isSafeCardHref(href, steps.computers())) {
     // i18n-exempt: not shown (a console line)
     noteFrameLink(href, "not opened, it is not an address a card may open");
     if (steps.onRefused && steps.admitted()) {

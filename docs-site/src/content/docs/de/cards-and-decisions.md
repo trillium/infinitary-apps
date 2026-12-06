@@ -23,7 +23,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "76ef400f18fbf0a6"
   "#merge-cards":
     "a40769bf23778a27"
   "#things-only-you-can-do":
@@ -199,6 +199,8 @@ Sie funktioniert genauso in einer früheren Karte, in [der ganzen Unterhaltung](
 Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, antippst oder auf ihr Enter drückst.
 Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschrieben hat, etwa in einem Schritt, der eine Anmeldeseite nennt, auf deinem Computer und auf deinem iPhone oder iPad.
 Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
+Auf deinem Computer öffnet sich auch einer deiner Computer, der mit seinem Kurznamen und einem Port geschrieben ist, etwa `macbook:8300`, als http://-Adresse.
+Ein Name, der keiner deiner Computer ist, bleibt einfacher Text, und dein iPhone oder iPad lässt diese Namen als Text.
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
 

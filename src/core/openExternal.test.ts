@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { isAllowedOpenExternalUrl } from "./openExternal";
+import { describe, expect, it, vi } from "vitest";
+import { isAllowedOpenExternalUrl, isAllowedWindowOpenUrl } from "./openExternal";
 
 describe("isAllowedOpenExternalUrl", () => {
   it("allows any https host", () => {
@@ -32,5 +32,32 @@ describe("isAllowedOpenExternalUrl", () => {
     expect(isAllowedOpenExternalUrl("javascript:alert(1)")).toBe(false);
     expect(isAllowedOpenExternalUrl("file:///etc/passwd")).toBe(false);
     expect(isAllowedOpenExternalUrl("ftp://example.com")).toBe(false);
+  });
+});
+
+// A Tailscale short name with a port opens from a card in plain http, but
+// only to the person's own computers (infinitary-labs/infinitary-apps#660).
+describe("isAllowedWindowOpenUrl", () => {
+  const macbook = async () => new Set(["macbook"]);
+
+  it("opens plain http to one of the person's computers by its short name", async () => {
+    await expect(isAllowedWindowOpenUrl("http://macbook:8300/status", macbook)).resolves.toBe(true);
+  });
+
+  it("refuses plain http to a short name that is not one of the person's computers", async () => {
+    await expect(isAllowedWindowOpenUrl("http://printer:8300", macbook)).resolves.toBe(false);
+  });
+
+  it("refuses plain http to a computer name when the names cannot be read", async () => {
+    const unreadable = () => Promise.reject(new Error("no first mate"));
+    await expect(isAllowedWindowOpenUrl("http://macbook:8300", unreadable)).resolves.toBe(false);
+  });
+
+  it("decides https, loopback and other schemes without reading the names", async () => {
+    const read = vi.fn(macbook);
+    await expect(isAllowedWindowOpenUrl("https://example.com", read)).resolves.toBe(true);
+    await expect(isAllowedWindowOpenUrl("http://localhost:5173", read)).resolves.toBe(true);
+    await expect(isAllowedWindowOpenUrl("file:///etc/passwd", read)).resolves.toBe(false);
+    expect(read).not.toHaveBeenCalled();
   });
 });

@@ -40,7 +40,12 @@
  * host's `keys` message says `addresses` (INF-7045): each https address, and
  * each http one to this computer, that src/shared/linkify.ts counts and the
  * safe opener takes, becomes `<a href data-inf-address>` with the address as
- * written for its words, its trailing punctuation left outside. Addresses
+ * written for its words, its trailing punctuation left outside. A computer's
+ * short name and port, such as `macbook:8300`, links the same way to its
+ * http address, but only for a name the host's `computers` message holds:
+ * the person's own computers, which the window reads (`computerLinkNames`),
+ * again whenever they change; an http address written to one of them links
+ * too. Addresses
  * link first, so a key inside an address stays part of it, and where keys do
  * (the same skip list, a choice's label included), at load and again whenever
  * the document changes. A press on one is any link's: the bridge's click
@@ -73,6 +78,9 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     }
     return depth < 0;
   }
+  function computer(name) {
+    return addresses.computers !== null && Object.prototype.hasOwnProperty.call(addresses.computers, name);
+  }
   // The safe opener's rule (linkify's isSafeCardHref): an address it would refuse stays words.
   function opens(address) {
     var url;
@@ -80,7 +88,33 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX;
+    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX || computer(host);
+  }
+  // Every address the words write that the opener takes, in order and apart
+  // (linkify's addressesIn): each scheme-anchored one, then each computer's
+  // short name and port that no scheme-anchored match covers.
+  function addressesFound(text) {
+    var found = [];
+    var covered = [];
+    var match;
+    ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = ADDRESS_IN_TEXT.exec(text))) {
+      covered.push([match.index, match.index + match[0].length]);
+      var address = addressIn(match[0]);
+      if (address && opens(address)) found.push({ start: match.index, words: address, href: address });
+    }
+    if (addresses.computers === null) return found;
+    COMPUTER_ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = COMPUTER_ADDRESS_IN_TEXT.exec(text))) {
+      var start = match.index;
+      var end = start + match[0].length;
+      if (start > 0 && COMPUTER_NAME_JOINED_AFTER.indexOf(text.charAt(start - 1)) >= 0) continue;
+      if (covered.some(function (range) { return start < range[1] && end > range[0]; })) continue;
+      var words = addressIn(match[0]);
+      var href = "http://" + words;
+      if (computer(words.slice(0, words.indexOf(":")).toLowerCase()) && opens(href)) found.push({ start: start, words: words, href: href });
+    }
+    return found.sort(function (a, b) { return a.start - b.start; });
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {
@@ -88,20 +122,16 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     var parts = null;
     var rest = [];
     var at = 0;
-    var match;
-    ADDRESS_IN_TEXT.lastIndex = 0;
-    while ((match = ADDRESS_IN_TEXT.exec(text))) {
-      var address = addressIn(match[0]);
-      if (!address || !opens(address)) continue;
+    addressesFound(text).forEach(function (found) {
       parts = parts || document.createDocumentFragment();
-      if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
+      if (found.start > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, found.start))));
       var link = document.createElement("a");
-      link.setAttribute("href", address);
+      link.setAttribute("href", found.href);
       link.setAttribute("data-inf-address", "");
-      link.textContent = address;
+      link.textContent = found.words;
       parts.appendChild(link);
-      at = match.index + address.length;
-    }
+      at = found.start + found.words.length;
+    });
     if (!parts) return [node];
     if (at < text.length) rest.push(parts.appendChild(document.createTextNode(text.slice(at))));
     node.parentNode.replaceChild(parts, node);
@@ -178,7 +208,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var node = walker.nextNode(); node; node = walker.nextNode()) {
       var words = node.nodeValue;
-      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf("://") >= 0)) continue;
+      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf(addresses.computers ? ":" : "://") >= 0)) continue;
       if (!node.parentElement || node.parentElement.closest(UNLINKED)) continue;
       found.push(node);
     }

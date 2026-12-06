@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isSafeCardHref, splitCardBodyUrls, trimTrailingUrlPunctuation } from "./linkify";
+import {
+  computerLinkNames,
+  isSafeCardHref,
+  splitCardBodyUrls,
+  trimTrailingUrlPunctuation,
+} from "./linkify";
 
 describe("trimTrailingUrlPunctuation", () => {
   it("strips sentence punctuation", () => {
@@ -115,5 +120,113 @@ describe("isSafeCardHref", () => {
     expect(isSafeCardHref("http://example.com")).toBe(false);
     expect(isSafeCardHref("javascript:alert(1)")).toBe(false);
     expect(isSafeCardHref("file:///etc/passwd")).toBe(false);
+  });
+});
+
+// A Tailscale short name with a port, such as macbook:8300, links in card
+// words, but only for the person's own computers, and opens in plain http
+// only to them (infinitary-labs/infinitary-apps#660).
+describe("a computer's short name and port", () => {
+  const computers = new Set(["macbook", "studio"]);
+
+  it("links one of the person's computers to its plain http address", () => {
+    expect(splitCardBodyUrls("The preview is up at macbook:8300 now", computers)).toEqual([
+      { type: "text", value: "The preview is up at " },
+      { type: "url", value: "macbook:8300", href: "http://macbook:8300" },
+      { type: "text", value: " now" },
+    ]);
+  });
+
+  it("keeps a path, and leaves trailing punctuation and an unopened bracket outside", () => {
+    expect(splitCardBodyUrls("Open studio:3000/runs/4. Or (macbook:8300).", computers)).toEqual([
+      { type: "text", value: "Open " },
+      { type: "url", value: "studio:3000/runs/4", href: "http://studio:3000/runs/4" },
+      { type: "text", value: ". Or (" },
+      { type: "url", value: "macbook:8300", href: "http://macbook:8300" },
+      { type: "text", value: ")." },
+    ]);
+  });
+
+  it("keeps a query or fragment, and leaves a sentence-ending question mark outside", () => {
+    const body = "Runs at macbook:8300?tab=runs, the log at macbook:8300#log. Is it macbook:8300?";
+    expect(splitCardBodyUrls(body, computers)).toEqual([
+      { type: "text", value: "Runs at " },
+      { type: "url", value: "macbook:8300?tab=runs", href: "http://macbook:8300?tab=runs" },
+      { type: "text", value: ", the log at " },
+      { type: "url", value: "macbook:8300#log", href: "http://macbook:8300#log" },
+      { type: "text", value: ". Is it " },
+      { type: "url", value: "macbook:8300", href: "http://macbook:8300" },
+      { type: "text", value: "?" },
+    ]);
+  });
+
+  it("reads the name in any case", () => {
+    expect(splitCardBodyUrls("MacBook:8300", computers)).toEqual([
+      { type: "url", value: "MacBook:8300", href: "http://MacBook:8300" },
+    ]);
+  });
+
+  it("leaves a name that is not one of the person's computers as words", () => {
+    const body = "printer:8300 and localhost-proxy:80 stay words";
+    expect(splitCardBodyUrls(body, computers)).toEqual([{ type: "text", value: body }]);
+  });
+
+  it("leaves every short name as words where no computer names are known", () => {
+    expect(splitCardBodyUrls("The preview is up at macbook:8300")).toEqual([
+      { type: "text", value: "The preview is up at macbook:8300" },
+    ]);
+  });
+
+  it("leaves a name that is part of something longer as words", () => {
+    const body =
+      "sam@macbook:22 a.macbook:80 notmacbook:80 macbook:80abc macbook:8300_x 10:30 macbook:";
+    expect(splitCardBodyUrls(body, computers)).toEqual([{ type: "text", value: body }]);
+  });
+
+  it("leaves a name inside another address to that address", () => {
+    const body = "See https://x.dev/macbook:80 or https://x.dev/?at=macbook:80 there";
+    expect(splitCardBodyUrls(body, computers)).toEqual([
+      { type: "text", value: "See " },
+      { type: "url", value: "https://x.dev/macbook:80" },
+      { type: "text", value: " or " },
+      { type: "url", value: "https://x.dev/?at=macbook:80" },
+      { type: "text", value: " there" },
+    ]);
+  });
+
+  it("links an http address written to one of the person's computers", () => {
+    expect(splitCardBodyUrls("http://macbook:8300/a and http://printer:80", computers)).toEqual([
+      { type: "url", value: "http://macbook:8300/a" },
+      { type: "text", value: " and http://printer:80" },
+    ]);
+  });
+
+  it("opens plain http only to the person's computers", () => {
+    expect(isSafeCardHref("http://macbook:8300", computers)).toBe(true);
+    expect(isSafeCardHref("http://MACBOOK:8300/x", computers)).toBe(true);
+    expect(isSafeCardHref("http://macbook:8300")).toBe(false);
+    expect(isSafeCardHref("http://printer:8300", computers)).toBe(false);
+    expect(isSafeCardHref("http://macbook.evil.com", computers)).toBe(false);
+    expect(isSafeCardHref("http://macbook@evil.com", computers)).toBe(false);
+  });
+});
+
+describe("computerLinkNames", () => {
+  it("keeps each computer's one-label names and the host it was added at, never a phone's", () => {
+    const names = computerLinkNames(
+      [
+        { name: "MacBook", ownName: "macbook-pro", remoteLogin: "sam@studio", system: "macos" },
+        { name: "desk-1", remoteLogin: "ssh://sam@build-box:2222", system: "linux" },
+        { name: "lab", remoteLogin: "sam@lab.local" },
+        { name: "Sam's iPhone", ownName: "iphone", system: "ios" },
+        { name: "Office PC", system: "windows" },
+        { name: "1234" },
+        { name: "localhost" },
+      ],
+      { name: "Mac mini", chosen: "mini" },
+    );
+    expect([...names].sort()).toEqual(
+      ["build-box", "desk-1", "lab", "macbook", "macbook-pro", "mini", "studio"].sort(),
+    );
   });
 });

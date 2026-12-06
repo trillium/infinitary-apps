@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "computer-short-name-links",
+      "kind": "feature",
+      "title": "Cards link your computers by their short names",
+      "body": "When a card or its thread names one of your computers by its short name and a port, such as macbook:8300, it is now a link that opens in your browser, by a click or Enter. Only the names of your own computers link; any other name stays plain words. Your iPhone or iPad leaves these names as words.",
+      "area": "cards",
+      "picture": {
+        "dark": "computer-short-name-links-dark.webp",
+        "light": "computer-short-name-links-light.webp",
+        "alt": "A card whose words link macbook:8300 while buildbox:8300 stays plain words, and the first mate's answer in its thread linking macbook:8300/status"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

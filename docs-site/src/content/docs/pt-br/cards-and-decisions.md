@@ -23,7 +23,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "76ef400f18fbf0a6"
   "#merge-cards":
     "a40769bf23778a27"
   "#things-only-you-can-do":
@@ -199,6 +199,8 @@ Funciona do mesmo jeito em um cartão anterior, na [conversa inteira](/pt-br/the
 Um endereço da web em um cartão abre no seu navegador padrão quando você clica nele, toca nele ou pressiona Enter sobre ele.
 Isso inclui um endereço que um tripulante escreveu como texto comum, como um passo que diz para abrir uma página de login, no seu computador e no seu iPhone ou iPad.
 Vale para endereços que começam com https:// e para endereços http:// do seu próprio computador.
+No seu computador, um dos seus computadores escrito pelo nome curto e uma porta, como `macbook:8300`, também abre, como endereço http://.
+Um nome que não é de um dos seus computadores fica como texto comum, e o seu iPhone ou iPad deixa esses nomes como texto.
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.
 

@@ -100,7 +100,8 @@ extension PhoneJourney {
                        "Home leaves the app")
         var newest: Bool?
         for _ in 0..<20 where newest != false {
-            let calls = try XCTUnwrap(try await home("card-state", method: "GET")["calls"] as? [[String: Any]])
+            let state = try await home("card-state", method: "GET")
+            let calls = try XCTUnwrap(state["calls"] as? [[String: Any]])
             let last = calls.last { $0["channel"] as? String == "inf:view:front" }
             newest = ((last?["args"] as? [[String: Any]])?.first)?["inFront"] as? Bool
             if newest != false { try await Task.sleep(for: .milliseconds(500)) }

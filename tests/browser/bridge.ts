@@ -78,6 +78,8 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
       if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
+      // Every window and panel says what it shows (docs/devices.md, "What is in front of the captain").
+      if (channel === "inf:view:front" && !table.has(channel)) return { ok: true };
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

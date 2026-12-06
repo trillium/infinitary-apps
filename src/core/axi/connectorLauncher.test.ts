@@ -231,6 +231,13 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(past.error?.message).toContain("too long");
 
+      // The launcher's id match reads strings, so an unmatched brace in a text, with the id last, still finds the id.
+      const braces = await mcp.callIdLast("tools/call", {
+        name: "note",
+        arguments: { text: `{ \\"id\\": 1 ${"{".repeat(2048 * 1024)}` },
+      });
+      expect(braces.error?.message).toContain("too long");
+
       const slow = mcp.send("tools/call", {
         name: "talk_to_first_mate",
         arguments: { words: "hello" },

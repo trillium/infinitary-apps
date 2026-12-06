@@ -112,7 +112,22 @@ if [ -n "$person" ]; then
         '{'*) ;;
         *)
           message=$(printf '%s' "$out" | head -n 1 | tr -d '\\"' | tr -cd '[:print:]')
-          id=$(printf '%s' "$first" | sed -nE -e ':a' -e 's/^(\{.*)\{[^{}]*\}/\1""/' -e 'ta' -e 's/^\{[^{}]*"id"[[:space:]]*:[[:space:]]*("[^"]*"|-?[0-9]+).*/\1/p')
+          # A character scan, so braces, quotes and escapes inside a text
+          # never confuse it: the id is the top-level "id" member's value.
+          id=$(printf '%s' "$first" | awk '{
+            rest = $0; d = 0
+            while (match(rest, /"([^"\\]|\\.)*"/)) {
+              pre = substr(rest, 1, RSTART - 1)
+              tok = substr(rest, RSTART, RLENGTH)
+              rest = substr(rest, RSTART + RLENGTH)
+              d += gsub(/[{[]/, "", pre) - gsub(/[}\]]/, "", pre)
+              if (d == 1 && tok == "\"id\"" && sub(/^[ \t]*:[ \t]*/, "", rest)) {
+                if (match(rest, /^"([^"\\]|\\.)*"/)) print substr(rest, 1, RLENGTH)
+                else if (match(rest, /^-?[0-9]+/)) print substr(rest, 1, RLENGTH)
+                exit
+              }
+            }
+          }')
           case $first in *'"id"'*) ;; *'"method"'*) rm -f "$file"; return ;; esac
           out=$(printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32603,"message":"%s"}}' "${id:-null}" "$message")
           ;;

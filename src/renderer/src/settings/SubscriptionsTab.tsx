@@ -2,7 +2,7 @@ import type { AccountView } from "@shared/accounts";
 import { readerSheetAccount } from "@shared/allowanceReader";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
-import { catalogEntry, isOneActiveProvider } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, catalogEntry, isOneActiveProvider } from "@shared/providers";
 import type {
   PiModelRefView,
   QuotaProviderView,
@@ -27,6 +27,7 @@ import { choicesForUseOn, savingUseOn, useUseOnProjects } from "../accounts/UseO
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
+import { focusWithRing } from "../design/focus";
 import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
 import { openReaderSheet, useReaderSheet } from "./AllowanceReaderSheet";
 import { HOME_GROUP } from "./accountArrival";
@@ -42,6 +43,8 @@ import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
 import { UsageConnectionRow } from "./UsageConnectionRow";
 import { useSettingSave } from "./useSettingSave";
+import { ClaudeTokenPoolBox, useClaudeTokenPool } from "./ClaudeTokenPoolBox";
+import { poolSummary } from "./claudeTokenPoolWords";
 import "./subscriptions.css";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 
@@ -231,6 +234,21 @@ export function SubscriptionsTab() {
   // A new account to rename at once, unless its sign-in named it.
   const [inviteRename, setInviteRename] = useState<string | null>(null);
   const [modelsOpen, setModelsOpen] = useState(true);
+  const pool = useClaudeTokenPool();
+  const [poolOpen, setPoolOpen] = useState(false);
+  const poolBack = useRef<string | null>(null);
+  useEffect(() => {
+    if (poolOpen || poolBack.current === null) return;
+    const id = poolBack.current;
+    poolBack.current = null;
+    const opener =
+      id === ""
+        ? document.querySelector<HTMLElement>("[data-pool-entry] button")
+        : document.querySelector<HTMLElement>(
+            `[data-account-row="${CSS.escape(id)}"] .fm-subs-menu button`,
+          );
+    if (opener) focusWithRing(opener);
+  }, [poolOpen]);
   const [modelsFocus, setModelsFocus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
@@ -658,6 +676,15 @@ export function SubscriptionsTab() {
     providers.find((provider) => provider.id === id)?.name ?? catalogEntry(id)?.name ?? id;
   const quotaRowFor = (account: AccountView): QuotaProviderView | undefined =>
     snapshot?.providers.find((row) => row.accountId === account.id);
+  // The pool's row: the first Claude sign-in listed here.
+  const poolAccountId = orderedAccounts(accounts, providers).find(
+    (account) => account.providerId === CLAUDE_PROVIDER_ID,
+  )?.id;
+  // Closing the box puts focus back where it opened from: the Claude row's menu, or the entry.
+  const closePool = () => {
+    poolBack.current = poolAccountId ?? "";
+    setPoolOpen(false);
+  };
   const seatProvider =
     seatModel?.provider ?? accounts.find((account) => account.id === flagshipAccountId)?.providerId;
   const firstmateChoices = firstmateAccountChoices(
@@ -736,12 +763,36 @@ export function SubscriptionsTab() {
           },
           ...(offersModelCheck(account) ? { onCheckModels: () => void checkModels(account) } : {}),
           ...(modelChecks[account.id] ? { modelCheck: modelChecks[account.id] } : {}),
+          ...(account.id === poolAccountId && pool.view
+            ? {
+                poolRow: {
+                  summary: `${m.settingsClaudePoolRowName()} · ${poolSummary(pool.view)}`,
+                  onOpen: () => setPoolOpen(true),
+                },
+                ...(poolOpen
+                  ? { below: <ClaudeTokenPoolBox pool={pool} onClose={closePool} /> }
+                  : {}),
+              }
+            : {}),
         })}
         foot={{ providers }}
         inviteRename={inviteRename}
       />
       <ComputerAccountGroups onGroups={setGrouped} />
       <CustomApiAccountsSection />
+      {poolAccountId !== undefined || !pool.view ? null : poolOpen ? (
+        <ClaudeTokenPoolBox pool={pool} onClose={closePool} />
+      ) : (
+        <div className="fm-pool-entry" data-pool-entry="">
+          <span>
+            {m.settingsClaudePoolTitle()}
+            {` · ${poolSummary(pool.view)}`}
+          </span>
+          <Button variant="secondary" size="sm" onClick={() => setPoolOpen(true)}>
+            {m.settingsClaudePoolOpen()}
+          </Button>
+        </div>
+      )}
       <IntelligenceBoard
         firstmateModel={
           <FirstmateModelRow

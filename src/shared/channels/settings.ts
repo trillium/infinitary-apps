@@ -6,6 +6,7 @@ import {
   claudeTokenMintAnswerSchema,
   claudeTokenMintRequestSchema,
 } from "../claudeTokenFolder";
+import {
   claudeTokenPoolChangedSchema,
   claudeTokenPoolChangeSchema,
   claudeTokenPoolViewSchema,

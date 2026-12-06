@@ -242,6 +242,7 @@ export function AccountRow({
   onResetSlots,
   onCheckModels,
   modelCheck,
+  poolRow,
   useOn,
   onAnswerUseOn,
   reader,
@@ -292,6 +293,8 @@ export function AccountRow({
   onCheckModels?: () => void;
   /** How this account's last Check for new models stands, told under the row. */
   modelCheck?: ModelCheckLine;
+  /** The Claude token pool, told by this row: its summary beside the row's state and a menu line that opens the box. */
+  poolRow?: { summary: string; onOpen: () => void };
   /** Its Use on item and checklist (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
   useOn?: UseOnOffer;
   onAnswerUseOn?: () => void;
@@ -339,6 +342,7 @@ export function AccountRow({
     rowView(terminalThere ? withoutLogin : account, quotaRow, Date.now()),
     account,
   );
+  if (poolRow) view.sub = [view.sub, poolRow.summary].filter(Boolean).join(" · ");
   // Its words say "this computer" of the computer the account is on.
   if (view.stateText)
     view.stateText = place === undefined ? here(view.stateText) : hereAs(view.stateText, place);
@@ -390,6 +394,9 @@ export function AccountRow({
           }
         : null,
       own.rename,
+      poolRow
+        ? { id: "token-pool", label: m.settingsClaudePoolMenu(), onSelect: poolRow.onOpen }
+        : null,
       onCheckModels
         ? {
             id: "check-models",

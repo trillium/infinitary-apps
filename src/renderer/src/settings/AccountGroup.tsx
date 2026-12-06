@@ -90,6 +90,9 @@ export type RowExtras = {
   onResetSlots?: () => void;
   onCheckModels?: () => void;
   modelCheck?: ModelCheckLine;
+  poolRow?: { summary: string; onOpen: () => void };
+  /** Drawn under the row: the Claude token pool's box while it is open. */
+  below?: React.ReactNode;
 };
 
 /**
@@ -299,6 +302,7 @@ export function AccountGroup({
               onResetSlots={more.onResetSlots ?? (() => {})}
               {...(more.onCheckModels ? { onCheckModels: more.onCheckModels } : {})}
               {...(more.modelCheck ? { modelCheck: more.modelCheck } : {})}
+              {...(more.poolRow ? { poolRow: more.poolRow } : {})}
               useOn={useOn}
               {...(!useOn.off && useQuestions.has(question)
                 ? {
@@ -319,6 +323,7 @@ export function AccountGroup({
               off={off}
               {...(place ? { place: place.who } : {})}
             />
+            {more.below}
             {refusalUnder(account.id)}
             {arrived ? landing.line : null}
             {flows.filter((flow) => flow.accountId === account.id).map(step)}

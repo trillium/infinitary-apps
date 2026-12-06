@@ -40,7 +40,7 @@ const TOKEN_LIKE = /\.token$/;
 export type PassedFile = { name: string; reason: TokenPassReason };
 
 export type TokenFolderScan = {
-  tokens: PoolToken[];
+  tokens: (PoolToken & { file: string })[];
   /** Files named like a token that were passed over, by why: a count, never a name. */
   skipped: { open: number; notOwn: number; notFile: number };
   /** The same files by name and plain reason, for Settings; a log line never carries these. */
@@ -177,7 +177,7 @@ export function forgetTokenFolderPick(): void {
 }
 
 /** The folder's tokens in the order a launch tries them: the pinned account first, the rest in name order. */
-export function inLaunchOrder(tokens: readonly PoolToken[]): PoolToken[] {
+export function inLaunchOrder<T extends PoolToken>(tokens: readonly T[]): T[] {
   const first = pinned === undefined ? undefined : tokens.find((entry) => entry.account === pinned);
   return first ? [first, ...tokens.filter((entry) => entry !== first)] : [...tokens];
 }

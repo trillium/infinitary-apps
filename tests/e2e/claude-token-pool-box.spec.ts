@@ -20,6 +20,25 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
 const HOME = "sk-ant-oat01-e2e-box-home-not-a-real-token-2222222222";
+const SPARE = "sk-ant-oat01-e2e-box-spare-not-a-real-token-3333333333";
+
+/** Adds one pasted token with the keyboard, as a person does. */
+async function addToken(page: Page, name: string, token: string): Promise<void> {
+  const box = page.locator("[data-claude-token-pool]");
+  await pressKey(box.locator("[data-pool-add]"), "Enter");
+  const form = box.locator("[data-pool-add-form]");
+  const nameField = form.getByLabel(m.settingsClaudePoolAddNameLabel());
+  await focusOn(nameField);
+  await typeInto(nameField, name);
+  const tokenField = form.getByLabel(m.settingsClaudePoolAddTokenLabel(), { exact: true });
+  await focusOn(tokenField);
+  await typeInto(tokenField, token);
+  await pressKey(
+    form.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
+    "Enter",
+  );
+  await expect(box.locator(`[data-pool-row="${name}"]`)).toBeVisible();
+}
 
 /** How many pixels differ between two PNGs of one region, decoded in the app's own Chromium. */
 function changedPixels(page: Page, before: Buffer, after: Buffer): Promise<number> {
@@ -49,7 +68,7 @@ function changedPixels(page: Page, before: Buffer, after: Buffer): Promise<numbe
   );
 }
 
-test("a person adds two tokens, moves one up and pauses it, and sees which token runs next", async () => {
+test("a person adds tokens, moves one up and pauses it, and sees which token runs next", async () => {
   const userDataDir = scratchDir("infinitary-e2e-");
   seedAccountStore(userDataDir, "anthropic-claude", "acct_claude_pool");
   seedAccountRegistry(userDataDir, [
@@ -111,19 +130,7 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
       ["Work", WORK],
       ["Home", HOME],
     ] as const) {
-      await pressKey(box.locator("[data-pool-add]"), "Enter");
-      const form = box.locator("[data-pool-add-form]");
-      const nameField = form.getByLabel(m.settingsClaudePoolAddNameLabel());
-      await focusOn(nameField);
-      await typeInto(nameField, name);
-      const tokenField = form.getByLabel(m.settingsClaudePoolAddTokenLabel(), { exact: true });
-      await focusOn(tokenField);
-      await typeInto(tokenField, token);
-      await pressKey(
-        form.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
-        "Enter",
-      );
-      await expect(box.locator(`[data-pool-row="${name}"]`)).toBeVisible();
+      await addToken(page, name, token);
     }
 
     const names = box.locator("[data-pool-row]");
@@ -163,6 +170,85 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     // The box is taller than the window now, and opening it keeps the Claude row in view.
     await expect(row).toBeInViewport({ ratio: 1 });
     await regionShot(box, test.info().outputPath("pool-home-paused-light.png"));
+
+    // A third token lets a move land mid-list, and a rename and a remove each drop the row that
+    // had focus: focus must follow the person's keys through all three.
+    await addToken(page, "Spare", SPARE);
+    await pressKey(box.locator('[data-pool-row="Spare"] [data-pool-up]'), "Enter");
+    await expect(names.nth(1)).toHaveAttribute("data-pool-row", "Spare");
+    await expect(box.locator('[data-pool-row="Spare"] [data-pool-up]')).toBeFocused();
+    const menuOf = (name: string) =>
+      box.locator(`[data-pool-row="${name}"]`).getByRole("button", {
+        name: m.settingsClaudePoolTokenMenu({ name }),
+      });
+    await pressKey(menuOf("Spare"), "Enter");
+    await pressKey(
+      page.getByRole("menuitem", { name: m.settingsClaudePoolTokenRename() }),
+      "Enter",
+    );
+    const renameField = box.getByLabel(m.settingsClaudePoolRenameLabel({ name: "Spare" }));
+    await focusOn(renameField);
+    await renameField.fill("Cold");
+    await pressKey(
+      box.getByRole("button", { name: m.settingsClaudePoolRenameSave(), exact: true }),
+      "Enter",
+    );
+    await expect(box.locator('[data-pool-row="Cold"]')).toBeVisible();
+    await expect(menuOf("Cold")).toBeFocused();
+    await pressKey(menuOf("Cold"), "Enter");
+    await pressKey(
+      page.getByRole("menuitem", { name: m.settingsClaudePoolTokenRemove() }),
+      "Enter",
+    );
+    await pressKey(box.locator("[data-pool-remove-confirm]"), "Enter");
+    await expect(box.locator('[data-pool-row="Cold"]')).toHaveCount(0);
+    await expect(menuOf("Work")).toBeFocused();
+
+    // A token the person keeps in a file of their own is named by its path, and a relative path is
+    // refused; the saved file holds the path and no value.
+    await pressKey(box.locator("[data-pool-add]"), "Enter");
+    const adding = box.locator("[data-pool-add-form]");
+    const diskName = adding.getByLabel(m.settingsClaudePoolAddNameLabel());
+    await focusOn(diskName);
+    await typeInto(diskName, "Disk");
+    await pressKey(
+      adding.getByRole("button", { name: m.settingsClaudePoolAddFileLink() }),
+      "Enter",
+    );
+    const diskFile = adding.getByLabel(m.settingsClaudePoolAddFileLabel());
+    await focusOn(diskFile);
+    await typeInto(diskFile, "tokens/disk.token");
+    await pressKey(
+      adding.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
+      "Enter",
+    );
+    await expect(adding.locator("[data-pool-add-error]")).toBeVisible();
+    await expect(box.locator('[data-pool-row="Disk"]')).toHaveCount(0);
+    const diskPath = join(userDataDir, "disk.token");
+    await diskFile.fill(diskPath);
+    await pressKey(
+      adding.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
+      "Enter",
+    );
+    await expect(box.locator('[data-pool-row="Disk"] [data-pool-print]')).toHaveText(
+      m.settingsClaudePoolTokenFile({ file: diskPath }),
+    );
+    const withDisk = JSON.parse(
+      readFileSync(join(userDataDir, "claude-token-pool.json"), "utf8"),
+    ) as {
+      tokens: { account: string; file?: string; ref?: string }[];
+    };
+    expect(withDisk.tokens.find((token) => token.account === "Disk")).toEqual({
+      account: "Disk",
+      file: diskPath,
+    });
+    await pressKey(menuOf("Disk"), "Enter");
+    await pressKey(
+      page.getByRole("menuitem", { name: m.settingsClaudePoolTokenRemove() }),
+      "Enter",
+    );
+    await pressKey(box.locator("[data-pool-remove-confirm]"), "Enter");
+    await expect(box.locator('[data-pool-row="Disk"]')).toHaveCount(0);
 
     // Closing the box leaves the row saying which token is next.
     await pressKey(box.locator("[data-pool-close]"), "Enter");

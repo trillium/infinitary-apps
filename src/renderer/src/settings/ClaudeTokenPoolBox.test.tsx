@@ -41,10 +41,16 @@ describe("the Claude token pool rows (SCR-120 pool-settings-ui)", () => {
     expect(html).not.toContain("sk-ant-");
   });
 
-  it("marks the next token and the paused one", () => {
+  it("marks the next token and the paused one on their own rows", () => {
     const html = rows(view);
-    expect(html).toContain(m.settingsClaudePoolTokenNext());
-    expect(html).toContain(m.settingsClaudePoolTokenPaused());
+    const rowOf = (name: string) =>
+      html.split("<li ").find((part) => part.includes(`data-pool-row="${name}"`)) ?? "";
+    expect(rowOf("Work")).toContain(m.settingsClaudePoolTokenNext());
+    expect(rowOf("Home")).not.toContain(m.settingsClaudePoolTokenNext());
+    expect(rowOf("Side")).not.toContain(m.settingsClaudePoolTokenNext());
+    expect(rowOf("Home")).toContain('aria-checked="true"');
+    expect(rowOf("Work")).toContain('aria-checked="false"');
+    expect(rowOf("Side")).toContain('aria-checked="false"');
   });
 
   it("offers every row both arrows, and a menu with Rename, Replace token and Remove", () => {

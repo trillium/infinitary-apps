@@ -1481,13 +1481,13 @@ export function SubscriptionsTab() {
         )}
       />
       <CustomApiAccountsSection />
-      {poolAccountId !== undefined ? null : poolOpen ? (
+      {poolAccountId !== undefined || !pool.view ? null : poolOpen ? (
         <ClaudeTokenPoolBox pool={pool} onClose={closePool} />
       ) : (
         <div className="fm-pool-entry" data-pool-entry="">
           <span>
             {m.settingsClaudePoolTitle()}
-            {pool.view ? ` · ${poolSummary(pool.view)}` : ""}
+            {` · ${poolSummary(pool.view)}`}
           </span>
           <Button variant="secondary" size="sm" onClick={() => setPoolOpen(true)}>
             {m.settingsClaudePoolOpen()}

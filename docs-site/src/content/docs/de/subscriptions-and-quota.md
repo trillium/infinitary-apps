@@ -1,5 +1,5 @@
 ---
-source: d45d3b3248d4a682
+source: 1d52e8a18ea23100
 title: Abos und Kontingent
 description: Wie du deine KI-Abos hinzufügst, das Kontingent deines Tarifs ablesen kannst und was deine Crew tut, wenn es aufgebraucht ist.
 ---
@@ -68,6 +68,7 @@ Zieh ein Token oder drück seine Pfeile, um es zu verschieben.
 Jedes Token hat **Pausiert**, **Umbenennen**, **Token ersetzen** und **Entfernen**.
 Zum Hinzufügen drückst du **Token hinzufügen** und fügst ein, was `claude setup-token` ausgibt.
 Infinitary bewahrt es in geschütztem Speicher auf und zeigt nur einen kurzen Fingerabdruck.
+Oder gib bei **Token hinzufügen** den Pfad einer Token-Datei an, die du selbst verwahrst: Infinitary zeigt dann den Pfad und nie das Token selbst.
 **In meiner Reihenfolge** nutzt das erste Token, bis nur noch deine Reserve übrig ist, und wechselt dann zum nächsten.
 **Meiste übrig zuerst** nutzt das Token mit dem meisten Kontingent.
 Um das Kontingent von einer Webadresse oder aus einer Datei zu lesen, setze `{account}` dorthin, wo der Name eines Tokens stehen soll.

@@ -1,5 +1,5 @@
 ---
-source: d45d3b3248d4a682
+source: 1d52e8a18ea23100
 title: Suscripciones y asignación
 description: Cómo agregar tus suscripciones de IA, leer cuánto queda de la asignación de tu plan y qué hace tu tripulación cuando se agota.
 ---
@@ -68,6 +68,7 @@ Arrastra un token, o pulsa sus flechas, para moverlo.
 Cada token tiene **En pausa**, **Cambiar nombre**, **Reemplazar token** y **Quitar**.
 Para agregar uno, pulsa **Agregar token** y pega lo que imprime `claude setup-token`.
 Infinitary lo guarda en almacenamiento protegido y solo muestra una huella corta.
+O indica en **Agregar token** la ruta de un archivo de token que guardas tú: Infinitary muestra entonces la ruta y nunca el token.
 **En mi orden** usa el primer token hasta que solo quede tu reserva y luego pasa al siguiente.
 **El que más tiene primero** usa el token con más cuota disponible.
 Para leer la cuota desde una dirección web o un archivo, escribe `{account}` donde va el nombre de un token.

@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -784,17 +784,19 @@ describe("which token the next turn runs on, and why", () => {
     });
   });
 
-  it("opens no token file to answer", async () => {
+  it("opens no token to answer, a pasted one through the store or a token file from its path", async () => {
     const files = tokenFiles();
     const opened: string[] = [];
     const configured = {
-      tokens: [{ account: "mel@example.com", file: files.mel }],
+      tokens: [{ account: "mel@example.com", file: files.mel }, { account: "shared@example.com" }],
       secret: async (account: string) => {
         opened.push(account);
         return undefined;
       },
     };
-    await poolNextOn(configured);
+    const answer = await poolNextOn(configured);
+    rmSync(files.mel);
+    expect(await poolNextOn(configured)).toEqual(answer);
     expect(opened).toEqual([]);
   });
 

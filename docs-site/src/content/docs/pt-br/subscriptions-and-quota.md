@@ -1,5 +1,5 @@
 ---
-source: d45d3b3248d4a682
+source: 1d52e8a18ea23100
 title: Assinaturas e franquia
 description: Como adicionar suas assinaturas de IA, ver quanto ainda resta da franquia do seu plano e o que sua tripulação faz quando ela acaba.
 ---
@@ -68,6 +68,7 @@ Arraste um token, ou toque nas setas dele, para movê-lo.
 Cada token tem **Pausado**, **Renomear**, **Substituir token** e **Remover**.
 Para adicionar um, toque em **Adicionar token** e cole o que o `claude setup-token` imprime.
 O Infinitary o guarda em armazenamento protegido e mostra só uma impressão digital curta.
+Ou informe em **Adicionar token** o caminho de um arquivo de token que você mesmo guarda: o Infinitary então mostra o caminho e nunca exibe o token.
 **Na minha ordem** usa o primeiro token até sobrar só a sua reserva e depois passa ao seguinte.
 **Mais sobra primeiro** usa o token com mais franquia sobrando.
 Para ler a franquia de um endereço web ou de um arquivo, coloque `{account}` onde vai o nome de um token.

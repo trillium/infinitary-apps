@@ -179,6 +179,7 @@ struct CardReadingTests {
 
     @Test func theSiriPhraseSaysOffBeforeAnythingElseAndReadsTheFirstWaitingCardWhenOn() {
         #expect(CardReadAsk.outcome(enabled: false, joined: true, firstCard: "card-1") == .off)
+        #expect(CardReadAsk.outcome(enabled: false, joined: false, firstCard: nil) == .off)
         #expect(CardReadAsk.outcome(enabled: true, joined: false, firstCard: nil) == .notJoined)
         #expect(CardReadAsk.outcome(enabled: true, joined: true, firstCard: nil) == .none)
         #expect(CardReadAsk.outcome(enabled: true, joined: true, firstCard: "card-1") == .read(card: "card-1"))

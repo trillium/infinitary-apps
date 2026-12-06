@@ -81,17 +81,6 @@ export type ReportIntakeHost = {
   ): { ok: true; words: string; at: number; line?: number } | { ok: false; text: string };
 };
 
-/**
- * What a crewmate reports, as the crew takes it in (docs/report-sort.md,
- * docs/card-threads.md "Shared cards", docs/delivery-rigor.md): its
- * follow-ups, its progress notes, its explicit report with what it declares
- * about whose turn follows, a response its card line carries, and its live
- * validation records with the write a validation request approved. The
- * report is sorted when the turn ends, not here, except a relay
- * (`needs_firstmate`), which wakes the first mate when it is made
- * (`CrewTurns.relayNow`). The crew supervisor
- * composes it and its callers reach it as `CrewSupervisor.reportIntake`.
- */
 /** The words of a recorded validation input that the merge card draws; ids, digests and file names are not read. */
 function validationWordsOf(input: KeptValidationInput): unknown {
   if (input.kind === "plan")
@@ -109,15 +98,23 @@ function validationWordsOf(input: KeptValidationInput): unknown {
     };
   if (input.kind === "review")
     return {
-      reason: input.reason,
-      coverageReason: input.coverageReason,
-      omitted: input.omitted,
-      risk: input.risk?.why,
-      findings: input.findings,
+      // The card draws a review's reason only as a no-surface run's accepted reason.
+      reason: input.verdict === "no-surface" ? input.reason : undefined,
     };
   return input;
 }
 
+/**
+ * What a crewmate reports, as the crew takes it in (docs/report-sort.md,
+ * docs/card-threads.md "Shared cards", docs/delivery-rigor.md): its
+ * follow-ups, its progress notes, its explicit report with what it declares
+ * about whose turn follows, a response its card line carries, and its live
+ * validation records with the write a validation request approved. The
+ * report is sorted when the turn ends, not here, except a relay
+ * (`needs_firstmate`), which wakes the first mate when it is made
+ * (`CrewTurns.relayNow`). The crew supervisor
+ * composes it and its callers reach it as `CrewSupervisor.reportIntake`.
+ */
 export class ReportIntake {
   constructor(
     private readonly options: CrewSupervisorOptions,

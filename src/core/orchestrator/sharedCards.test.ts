@@ -570,7 +570,7 @@ describe("shared cards", () => {
     );
     expect(reply).toMatchObject({ effect: "refused", cardId: id });
     expect(reply.refusal).toMatch(
-      /^your contribution names a loopback address \("localhost:5173"\)/,
+      /^your contribution's reply names a loopback address \("localhost:5173"\)/,
     );
     const revision = f.cards.contribute(
       t2,

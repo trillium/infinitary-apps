@@ -266,17 +266,28 @@ describe("what a crewmate reports", () => {
           scenarioRevision: 1,
           completion: "complete",
           verdict: "inconclusive",
-          reason: "The page at http://localhost:5173/ was read.",
-          observations: [],
+          reason: "The page was read.",
+          observations: [
+            {
+              scenario: "open-page",
+              result: "pass",
+              live: true,
+              actual: "The page at http://localhost:5173/ answered.",
+              evidence: [],
+              standIns: [],
+              unproven: [],
+              attempted: [],
+            },
+          ],
           evidence: [],
         },
       }),
     ).rejects.toThrow(
-      /^Live validation refused: the validation record's reason names a loopback address \("localhost:5173"\)/,
+      /^Live validation refused: the validation record's observations actual names a loopback address \("localhost:5173"\)/,
     );
   });
 
-  it("refuses a review record whose reason names a loopback address, before it asks who the reviewer is", async () => {
+  it("refuses a no-surface review record whose reason names a loopback address, before it asks who the reviewer is", async () => {
     // The merge card draws a review's reason as the accepted words.
     const h = await builder();
     vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
@@ -291,8 +302,8 @@ describe("what a crewmate reports", () => {
           coverageReason: "The scenario covers the captain's words.",
           effects: [],
           omitted: [],
-          verdict: "go",
-          reason: "The transcript shows the page served at localhost:5173 after restart.",
+          verdict: "no-surface",
+          reason: "Only the dev server at localhost:5173 serves it.",
         },
       }),
     ).rejects.toThrow(

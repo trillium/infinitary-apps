@@ -5,17 +5,12 @@ import { describe, expect, it } from "vitest";
 import { MAP_DATA } from "../../../tests/helpers/architectureMap";
 import { arrange, HEAD, TASK } from "../../../tests/helpers/changePresentationsHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { ChangePresentations } from "./changePresentations";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { recordValidation } from "../tasks/liveValidation";
-
-type Seeded = {
-  reason?: string;
-  actual?: string;
-};
+import { ChangePresentations } from "./changePresentations";
 
 /** A task whose record holds one plan and one run, seeded as the host would have kept them. */
-function seedRecord(at: Awaited<ReturnType<typeof arrange>>, words: Seeded = {}): void {
+function seedRecord(at: Awaited<ReturnType<typeof arrange>>): void {
   const proof = recordValidation(
     recordValidation(
       undefined,
@@ -52,12 +47,12 @@ function seedRecord(at: Awaited<ReturnType<typeof arrange>>, words: Seeded = {})
           scenario: "open-page",
           result: "untested" as const,
           live: false,
-          actual: words.actual ?? "Nothing ran.",
+          actual: "Nothing ran.",
           evidence: [],
           standIns: [],
           unproven: [],
           attempted: ["Tried the page."],
-          reason: words.reason ?? "The page could not be reached.",
+          reason: "The page could not be reached.",
         },
       ],
       evidence: [],
@@ -215,7 +210,7 @@ describe("a story whose words name a loopback address", () => {
     );
   });
 
-  it("prepares a story whose kept evidence quotes a loopback name the card never draws", async () => {
+  it("prepares a story whose kept evidence and accepted review reason quote a loopback name the card never draws", async () => {
     // The captain's rule reads the words a person sees; a transcript kept as
     // proof is a file the card names, not words it draws.
     const at = await arrange();
@@ -250,7 +245,7 @@ describe("a story whose words name a loopback address", () => {
         head: HEAD,
         scenarioRevision: 1,
         completion: "complete",
-        verdict: "inconclusive" as const,
+        verdict: "go" as const,
         reason: "The page was read.",
         observations: [
           {
@@ -277,6 +272,28 @@ describe("a story whose words name a loopback address", () => {
       },
       { head: HEAD, deviceId: null, at: 2 },
     );
+    proof = recordValidation(
+      proof,
+      {
+        kind: "review",
+        head: HEAD,
+        revision: 1,
+        code: "clear",
+        coverage: "complete",
+        coverageReason: "The one scenario covers the captain's words.",
+        effects: [],
+        omitted: [],
+        verdict: "go" as const,
+        reason: "The transcript shows the page served at localhost:5173.",
+      },
+      {
+        head: HEAD,
+        deviceId: null,
+        at: 3,
+        reviewer: "review",
+        assignment: { head: HEAD, revision: 1, scenarioRevision: 1, effects: [] },
+      },
+    );
     seedDelivery(at.tasks, TASK, { liveValidation: proof });
     const staged = await stageChangePresentation(
       {
@@ -290,10 +307,10 @@ describe("a story whose words name a loopback address", () => {
     await expect(at.service.prepare(TASK, staged, at.forge)).resolves.toBe(1);
   });
 
-  it("prepares a story that names the serving computer instead", async () => {
+  it("prepares a story that names the server by its kind and port", async () => {
     const at = await arrange();
     const staged = await stageChangePresentation(
-      { ...at.draft, verification: ["Opened http://studio:5173/uploads and saw the file."] },
+      { ...at.draft, verification: ["Opened the dev server on port 5173 and saw the file."] },
       { taskId: TASK, worktree: at.worktree, dir: at.media },
     );
     await expect(at.service.prepare(TASK, staged, at.forge)).resolves.toBe(1);

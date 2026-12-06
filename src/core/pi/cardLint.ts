@@ -338,6 +338,11 @@ export function loopbackInValue(
   return walk(value, "", false);
 }
 
+/** Whether any words in `value` name a loopback address, read as `loopbackInValue` reads them. */
+export function holdsLoopbackName(value: unknown): boolean {
+  return loopbackInValue(value, "") !== undefined;
+}
+
 /** A merge card's HTML body, drawn from a story and its records: the loopback name in it, if any. */
 export function loopbackInBody(
   body: string,

@@ -4,7 +4,7 @@ import type { CardSectionRecord, SavedCardSection } from "@shared/cardSections";
 import type { ChangePresentation } from "@shared/changePresentation";
 import { type LiveValidationSummary, liveValidationLine } from "@shared/liveValidationSummary";
 import { runbookManifestSchema } from "@shared/runbooks";
-import { LOOPBACK_NAME_WORDS, loopbackInValue } from "../pi/cardLint";
+import { holdsLoopbackName, LOOPBACK_NAME_WORDS } from "../pi/cardLint";
 import { storyPartRefusal } from "../pi/changePresentation";
 import {
   type CardSectionDefinition,
@@ -194,9 +194,7 @@ function recordDrawing(
   const section = drawn(replacement, data);
   const problem = replacementRefusal(section.card, section.title);
   // A name in the data is the data's, not the replacement's fault.
-  // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
-  if (loopbackInValue(data, "the data") !== undefined && problem?.includes(LOOPBACK_NAME_WORDS))
-    return { section: own() };
+  if (holdsLoopbackName(data) && problem?.includes(LOOPBACK_NAME_WORDS)) return { section: own() };
   return problem
     ? { section: own(), fallback: { title: section.title, problem, what } }
     : { section };

@@ -562,7 +562,7 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   The allowance address is read once a token name goes in, so it holds `{account}` where the name goes (`QUOTA_SOURCE_ACCOUNT_SLOT`); a save without it is refused, and the box's placeholders show it.
   One cached source (`cachedQuotaSource`) serves the box and the pick, rebuilt only when the saved source changes.
   Rows move by drag and by arrows, with a spoken line for the new place; a move to either end puts focus on the row's other arrow; each row has Paused, Rename, Replace token and Remove.
-  Renaming moves a token's hold with it, and a replaced token keeps its place and its paused state.
+  Renaming moves a token's hold with it; a replaced token keeps its place and its paused state, and its hold lifts, since the hold belonged to the old value.
   A run's settings file that names a token source leaves the box showing the saved pool with a line saying the run's own source wins.
 
 ## A folder of setup tokens

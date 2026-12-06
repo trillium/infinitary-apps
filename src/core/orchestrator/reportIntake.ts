@@ -107,6 +107,14 @@ function validationWordsOf(input: KeptValidationInput): unknown {
       })),
       evidence: input.evidence.map((e) => ({ description: e.description })),
     };
+  if (input.kind === "review")
+    return {
+      reason: input.reason,
+      coverageReason: input.coverageReason,
+      omitted: input.omitted,
+      risk: input.risk?.why,
+      findings: input.findings,
+    };
   return input;
 }
 
@@ -354,11 +362,16 @@ export class ReportIntake {
       // i18n-exempt: refusal served only to the crewmate
       lead: "Live validation refused",
     });
-    // The merge card draws a plan's and a run's words, and refuses a loopback
+    // The merge card draws a plan's, a run's and a review's words, and refuses a loopback
     // name there; refuse it as it is recorded, naming the record. Only the
     // words the card draws are read, so a plan or run may quote one in the
     // source it tested.
-    if (input.kind === "plan" || input.kind === "run" || input.kind === "request") {
+    if (
+      input.kind === "plan" ||
+      input.kind === "run" ||
+      input.kind === "review" ||
+      input.kind === "request"
+    ) {
       // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
       const loopback = loopbackInValue(validationWordsOf(input), "the validation record");
       // i18n-exempt: refusal served only to the crewmate

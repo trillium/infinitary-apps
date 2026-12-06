@@ -361,7 +361,7 @@ const CARD_PLACE = "the card";
  * are not copy. A hand-off's site names the page the captain is asked to
  * help on, and the browser requires it to be that page's own address.
  */
-function loopbackNameRefusal(card: ShapedCard, where = CARD_PLACE): string | undefined {
+export function loopbackNameRefusal(card: ShapedCard, where = CARD_PLACE): string | undefined {
   const titled = LOOPBACK_NAME.exec(card.title);
   if (titled) return loopbackRefusalFor(titled, where);
   for (const action of card.actions) {

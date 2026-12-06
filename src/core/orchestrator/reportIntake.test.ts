@@ -276,6 +276,30 @@ describe("what a crewmate reports", () => {
     );
   });
 
+  it("refuses a review record whose reason names a loopback address, before it asks who the reviewer is", async () => {
+    // The merge card draws a review's reason as the accepted words.
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    await expect(
+      h.report("Reviewed.", undefined, {
+        validation: {
+          kind: "review",
+          head: HEAD,
+          revision: 1,
+          code: "clear",
+          coverage: "complete",
+          coverageReason: "The scenario covers the captain's words.",
+          effects: [],
+          omitted: [],
+          verdict: "go",
+          reason: "The transcript shows the page served at localhost:5173 after restart.",
+        },
+      }),
+    ).rejects.toThrow(
+      /^Live validation refused: the validation record's reason names a loopback address \("localhost:5173"\)/,
+    );
+  });
+
   it("refuses an effect or gap request whose words name a loopback address", async () => {
     // The captain: all localhost names in cards are replaced by the Tailscale short name.
     const h = await builder();

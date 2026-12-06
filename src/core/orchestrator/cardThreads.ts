@@ -26,7 +26,7 @@ import type { RequiredActionText } from "@shared/requiredActions";
 import { cutText } from "@shared/textCut";
 import { revisedLineWords } from "@shared/threadLines";
 import type { MessageFile } from "../overflow";
-import { loopbackInValue } from "../pi/cardLint";
+import { loopbackInValue, loopbackNameRefusal } from "../pi/cardLint";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { EmittedCardInput } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
@@ -700,6 +700,14 @@ export class CardThreads {
     const repeated = this.repeatedContribution(facts.operationId, target.id, contributor);
     if (repeated) return repeated;
     const card = target.card;
+    // A write on someone else's card reaches the captain's card lint nowhere
+    // else, so its words are read here, replies and revisions alike.
+    // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+    const loopback = loopbackNameRefusal(
+      { ...raw, title: raw.title ?? "", body: raw.body ?? "", actions: raw.actions ?? [] },
+      "your contribution",
+    );
+    if (loopback) return this.refusedOn(card, contributor, loopback);
     if (facts.expectedRevision === undefined) {
       const text = raw.reply?.trim();
       if (!text) {

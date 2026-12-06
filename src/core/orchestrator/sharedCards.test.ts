@@ -558,6 +558,30 @@ describe("shared cards", () => {
     expect(f.cards.thread(id).messages).toEqual([]);
   });
 
+  it("refuses a reply or a revision on someone else's card that names a loopback address, and writes nothing", () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const f = setup();
+    const id = noteOnT1(f.cards);
+    const before = f.cards.get(id) as Card;
+    const reply = f.cards.contribute(
+      t2,
+      { id, title: "", body: "", actions: [], reply: "Served at localhost:5173." },
+      {},
+    );
+    expect(reply).toMatchObject({ effect: "refused", cardId: id });
+    expect(reply.refusal).toMatch(
+      /^your contribution names a loopback address \("localhost:5173"\)/,
+    );
+    const revision = f.cards.contribute(
+      t2,
+      { id, title: "Open 127.0.0.1:8300", body: before.body, actions: [] },
+      { expectedRevision: f.cards.cardRead(id)?.revision },
+    );
+    expect(revision).toMatchObject({ effect: "refused" });
+    expect(f.cards.get(id)).toEqual(before);
+    expect(f.cards.thread(id).messages).toEqual([]);
+  });
+
   it("refuses a correction whose words name a loopback address and keeps the generation", () => {
     // The captain: all localhost names in cards are replaced by the Tailscale short name.
     const f = setup();

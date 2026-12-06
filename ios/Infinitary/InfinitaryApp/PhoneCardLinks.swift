@@ -69,9 +69,14 @@ struct PhoneLinkedLine: View {
     var open: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var choosing = false
+    @Environment(\.openURL) private var openURL
 
     private func openCard(_ id: String) {
         if let open { open(id) } else if let session { messageContext?.openCard(id, session: session) }
+    }
+
+    private func follow(_ item: String, named: Set<String>) {
+        if named.contains(item) { openCard(item) } else if let url = URL(string: item) { openURL(url) }
     }
 
     private struct Asking: Equatable { let ids: [String]; let stack: [String] }
@@ -79,24 +84,30 @@ struct PhoneLinkedLine: View {
     var body: some View {
         let ids = PhoneLinkedWords.cardIds(in: text)
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
-        let kept = ids.filter { named.contains($0) }
+        // What Return can open from this line: each kept card, then each address the line links.
+        let items: [String] = PhoneLinkedWords.parts(text, cards: named).compactMap {
+            switch $0 {
+            case .card(let id), .address(let id): id
+            case .text: nil
+            }
+        }
         Text(PhoneCardLinkWords.attributed(text, named: named))
             .environment(\.openURL, OpenURLAction { url in
                 guard url.scheme == PhoneCardLinkWords.scheme, let id = url.host(percentEncoded: false) else { return .systemAction }
                 openCard(id)
                 return .handled
             })
-            // An iPad keyboard cannot reach a link inside text, so a line that names a kept card is itself one Tab stop:
-            // Return opens its card, or asks which when it names several (docs/keyboard.md, "A new feature").
-            .focusable(!kept.isEmpty)
+            // An iPad keyboard cannot reach a link inside text, so a line that holds a link is itself one Tab stop:
+            // Return opens it, or asks which when the line holds several (docs/keyboard.md, "A new feature").
+            .focusable(!items.isEmpty)
             .onKeyPress(.return) {
-                guard !kept.isEmpty else { return .ignored }
-                if kept.count == 1 { openCard(kept[0]) } else { choosing = true }
+                guard !items.isEmpty else { return .ignored }
+                if items.count == 1 { follow(items[0], named: named) } else { choosing = true }
                 return .handled
             }
             .confirmationDialog(PhoneMessages.cardLinkChoose(), isPresented: $choosing, titleVisibility: .visible) {
-                ForEach(kept, id: \.self) { id in
-                    Button(session?.namedCards[id]?.title ?? id) { openCard(id) }
+                ForEach(items, id: \.self) { item in
+                    Button(session?.namedCards[item]?.title ?? item) { follow(item, named: named) }
                 }
             }
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {

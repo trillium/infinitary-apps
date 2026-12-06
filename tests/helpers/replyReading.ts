@@ -71,11 +71,12 @@ export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: Fm
 }
 
 /**
- * INF-6366's cards on the phone's home, each answered from the phone so the strip and the Conversation show the act
- * as a card round: `conversation-card`, a first mate card answered with its own button; `conversation-waiting`, one
+ * INF-6366's cards on the phone's home. Four are answered from the phone so the strip and the Conversation show the
+ * act as a card round: `conversation-card`, a first mate card answered with its own button; `conversation-waiting`, one
  * left waiting for the Cards view and then pressed, so two card acts follow a message; `conversation-crew-card`, a
  * crewmate's note to type a line under, which is not a message; and `conversation-mate-card`, a first mate card to
- * type a line under, which is also a message and keeps its reply line.
+ * type a line under, which is also a message and keeps its reply line. `conversation-names-card` is not answered:
+ * it is a first mate card with a saved reply that names it by its id, for the Conversation's card link.
  */
 export function raiseConversationCard(core: Core, command?: string) {
   const firstmate = (card: Parameters<Core["services"]["supervisor"]["addFirstmateCard"]>[0]) => ({
@@ -125,7 +126,7 @@ export function raiseConversationCard(core: Core, command?: string) {
         text: "Where is the mooring plan?",
       });
       capture.setAskReply("reading-names-card", {
-        text: `It is card ${named.id}, and card-in-front is no card.`,
+        text: `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}.`,
       });
       capture.setAskDelivery("reading-names-card", "covered");
       capture.closeAsk("reading-names-card", "closed");

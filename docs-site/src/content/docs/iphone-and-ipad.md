@@ -39,7 +39,7 @@ Only join your own computer.
 
 ## Card ids are links
 
-When the first mate names a card by its id in the conversation or in a card's thread, such as `card-fm-165-fe1b84`, the id is a link once your computer still keeps that card.
+When the first mate names a card by its id in the conversation or in a card's thread, such as `card-fm-165-fe1b84`, the id is a link while your computer still keeps that card.
 Tap it to bring a card forward, bring a card you put aside back, or open one that has ended.
 An id your computer does not keep stays plain words.
 

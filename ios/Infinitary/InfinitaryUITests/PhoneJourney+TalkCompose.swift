@@ -301,19 +301,23 @@ extension PhoneJourney {
                     try await pressPhoneKey(XCUIKeyboardKey.tab.rawValue, modifiers: [], in: app)
                     focused = words.value(forKey: "hasKeyboardFocus") as? Bool == true
                 }
-                XCTAssertTrue(focused, "Tab reaches the line that names a kept card: \(app.debugDescription)")
+                XCTAssertTrue(focused, "Tab reaches the line that holds links: \(app.debugDescription)")
+                // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
                 try await pressPhoneKey(XCUIKeyboardKey.return.rawValue, modifiers: [], in: app)
+                let choice = app.buttons[try XCTUnwrap(named["title"] as? String)]
+                XCTAssertTrue(choice.waitForPresence(timeout: 10), "Return on a line with two links asks which: \(app.debugDescription)")
+                tapOnPhone(choice)
             } else {
                 tapOnPhone(link)
             }
             XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the card closes the Conversation: \(app.debugDescription)")
             XCTAssertTrue(heading.waitForPresence(timeout: 10), "The card comes forward: \(app.debugDescription)")
-            if round < rounds - 1 {
-                tapOnPhone(app.buttons["put-aside-card"])
-                XCTAssertTrue(heading.waitForAbsence(timeout: 10), "The card is put aside: \(app.debugDescription)")
-                if close.exists { tapOnPhone(close) }
-                XCTAssertTrue(reply.waitForPresence(timeout: 10), app.debugDescription)
-            }
+            // The card put aside, the Conversation it was opened from comes back, as it does for a tile.
+            tapOnPhone(app.buttons["put-aside-card"])
+            XCTAssertTrue(heading.waitForAbsence(timeout: 10), "The card is put aside: \(app.debugDescription)")
+            XCTAssertTrue(close.waitForPresence(timeout: 10), "The Conversation comes back: \(app.debugDescription)")
+            tapOnPhone(close)
+            XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
         }
         _ = try await home("empty-cards")
     }

@@ -7,7 +7,8 @@ import * as m from "../../src/shared/i18n/messages.generated";
 
 // SCR-120's token pool box, review INA-281 R2: a move the store refuses says why in the
 // box's live line and in a visible alert line, and the arrow that asked for it does not pull
-// focus on a later move. A refused pause shows the same alert line, and a new view clears it.
+// focus on a later move. A refused pause shows the same alert line, and a change that goes through clears it,
+// where a reload of the same pool does not.
 
 const REFUSAL = "The pool could not be saved.";
 
@@ -34,7 +35,7 @@ test("a refused arrow move announces the refusal and leaves focus where the pers
   const root = createRoot(mount);
   const said: string[] = [];
   const send = vi.fn(async () => REFUSAL);
-  const draw = (order: string[]) =>
+  const draw = (order: string[], changes = 0) =>
     flushSync(() =>
       root.render(
         <>
@@ -42,6 +43,7 @@ test("a refused arrow move announces the refusal and leaves focus where the pers
             view={viewOf(order)}
             send={send}
             announce={(words) => said.push(words)}
+            changes={changes}
           />
           <button type="button" data-elsewhere="" />
         </>,
@@ -56,10 +58,14 @@ test("a refused arrow move announces the refusal and leaves focus where the pers
     const refusal = () => mount.querySelector("[data-pool-refusal]")?.textContent;
     await expect.poll(refusal).toBe(REFUSAL);
 
+    // The pool's own reload hands the same pool in a new object; nothing went through, so the line stays.
+    draw(["Work", "Home", "Side"]);
+    expect(refusal()).toBe(REFUSAL);
+
     // A later change moves Work to the place the refused press asked for; focus is elsewhere.
     const elsewhere = mount.querySelector<HTMLElement>("[data-elsewhere]");
     elsewhere?.focus();
-    draw(["Home", "Work", "Side"]);
+    draw(["Home", "Work", "Side"], 1);
     expect(refusal()).toBeUndefined();
     expect(document.activeElement).toBe(elsewhere);
 

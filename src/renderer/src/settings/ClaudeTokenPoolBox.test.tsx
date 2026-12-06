@@ -23,7 +23,7 @@ const view: ClaudeTokenPoolView = {
 
 const rows = (v: ClaudeTokenPoolView) =>
   renderToStaticMarkup(
-    <ClaudeTokenPoolRows view={v} send={async () => null} announce={() => {}} />,
+    <ClaudeTokenPoolRows view={v} send={async () => null} announce={() => {}} changes={0} />,
   );
 
 describe("the Claude token pool rows (SCR-120 pool-settings-ui)", () => {

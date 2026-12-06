@@ -29,10 +29,13 @@ export function ClaudeTokenPoolRows({
   view,
   send,
   announce,
+  changes,
 }: {
   view: ClaudeTokenPoolView;
   send: PoolSend;
   announce: (words: string) => void;
+  /** Counts the changes that went through, which answer a refusal; a reload of the same view does not. */
+  changes: number;
 }) {
   const list = useRef<HTMLOListElement>(null);
   // A row that renames or is removed unmounts, so the menu to take focus is named before the
@@ -51,10 +54,10 @@ export function ClaudeTokenPoolRows({
     if (target) focusWithRing(target);
   }, [view.tokens]);
   // A refused move or pause is drawn under the list; the live line alone is hidden from sight.
-  const [refused, setRefused] = useState<{ view: ClaudeTokenPoolView; words: string } | null>(null);
-  // A change that goes through draws a new view and so answers the refusal, as the box's own line is.
-  const refusal = refused?.view === view ? refused.words : null;
-  const setRefusal = (words: string | null) => setRefused(words === null ? null : { view, words });
+  const [refused, setRefused] = useState<{ changes: number; words: string } | null>(null);
+  const refusal = refused?.changes === changes ? refused.words : null;
+  const setRefusal = (words: string | null) =>
+    setRefused(words === null ? null : { changes, words });
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ account: string; after: boolean } | null>(null);
   /** Says where the token went, or why it did not, and returns the refusal for the row to act on. */

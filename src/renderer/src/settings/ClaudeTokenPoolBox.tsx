@@ -47,6 +47,7 @@ export function ClaudeTokenPoolBox({
   const { view, setView } = pool;
   const [problem, setProblem] = useState<string | null>(null);
   const [said, setSaid] = useState("");
+  const [changes, setChanges] = useState(0);
   const send: PoolSend = useCallback(
     async (change) => {
       try {
@@ -54,6 +55,7 @@ export function ClaudeTokenPoolBox({
         if (answer.saved) {
           setView(answer.view);
           setProblem(null);
+          setChanges((count) => count + 1);
           return null;
         }
         return POOL_PROBLEM_WORDS[answer.problem]();
@@ -132,7 +134,7 @@ export function ClaudeTokenPoolBox({
       </div>
       <div className="fm-pool-box">
         <span className="fm-pool-label">{m.settingsClaudePoolTokensLabel()}</span>
-        <ClaudeTokenPoolRows view={view} send={send} announce={setSaid} />
+        <ClaudeTokenPoolRows view={view} send={send} announce={setSaid} changes={changes} />
         <AddToken send={send} />
         <span className="fm-pool-live" role="status" aria-live="polite">
           {said}

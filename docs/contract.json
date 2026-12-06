@@ -13255,6 +13255,10 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64
+              },
+              "gone": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [

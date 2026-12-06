@@ -47,6 +47,10 @@ export class FrontSurfaces {
   report(surface: string, report: FrontReport, viewer?: BrowserViewer): boolean {
     const mine = this.words.get(surface) ?? new Map();
     this.words.set(surface, mine);
+    if (report.gone) {
+      mine.delete(report.source ?? viewer ?? surface);
+      return this.settle(surface);
+    }
     this.seq += 1;
     // Windows on one connection (the local door's) share its viewer, so each is told apart by
     // its own source; the viewer only says when they all go.

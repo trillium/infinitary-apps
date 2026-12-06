@@ -12,6 +12,7 @@ import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc
 import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
+import { FrontKeeper } from "./frontKeeper";
 
 /**
  * The window on the first mate's own computer as a view of it
@@ -87,6 +88,7 @@ const DOOR_RETRY_MS: readonly number[] = [
 export class LocalWindow {
   private readonly link: Link;
   private readonly browsers: BrowserWatches;
+  private readonly fronts = new FrontKeeper((args) => this.link.invoke("inf:view:front", args));
   private welcomed: Promise<void>;
   private welcome: () => void = () => {};
   private closed = false;
@@ -135,6 +137,7 @@ export class LocalWindow {
       onCaughtUp: (catchUp) => {
         // A new connection: the first mate forgot every watch with the last one.
         this.browsers.again();
+        this.fronts.again();
         // The first welcome comes before the window reads anything; a later
         // reload means pushes the journal no longer held were missed.
         if (
@@ -198,6 +201,7 @@ export class LocalWindow {
   ): Promise<InvokeResponse<C>> {
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
+    if (channel === "inf:view:front") this.fronts.keep(rawArgs, viewer);
     // The window's preload reads the answer against the contract, as before.
     return (await this.link.invoke(channel, rawArgs)) as InvokeResponse<C>;
   }

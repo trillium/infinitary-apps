@@ -1817,13 +1817,16 @@ A surface sends `inf:view:front` (`view-front.md`, `frontReportSchema` in `src/s
 - `touchedAt` and `via` (`window` or `panel`): the captain's last touch, which a surface sends at most once in five seconds when it alone changed.
 - `source`: which of one device's windows reports, where the connection does not tell windows apart.
   A window that is not the one in front says `inFront: false` without taking the front from a window that said `true`.
+- `gone`: with a `source`, that window ended, and the core forgets its report.
 
 The core keeps the newest report per surface in `FrontSurfaces` (`src/core/devices/frontSurfaces.ts`), the one writer, in memory only and never saved.
 Each row has `since`, when what it shows, `inFront`, `here` or `via` last changed, and a change number: one counter for the computer that every kept change, and every dropped row, moves, so a reader can wait for the next change.
 A repeated report moves nothing.
 Each window's or connection's own report is kept with it and forgotten when it goes (`onGone`, as `SomeoneHere` does), so a window that dies without saying so holds no row.
-Windows of a program beside a first mate share the local door's one connection, so each window's report is kept by its `source`, and the program tells its first mate again what each page showed at every welcome after a redial, and that a page ended.
-A row goes when its surface's last window goes or its last connection goes (`onViewDevice`); this computer's own row is never dropped while a window of it lives, and a window that says it is not in front only sets `inFront: false`.
+The windows of this computer's program, and of a Mac that controls another, reach the first mate over one shared connection, so each window's report is kept by its `source` (`FrontKeeper`, `src/main/view/frontKeeper.ts`).
+A page that closes, is destroyed or crashes has its last report sent again with `gone: true`, and the core forgets that source's entry; it is never a report that becomes the newest.
+At each welcome after a redial the program sends again the newest report of every page it still has, because a first mate that dropped forgot them.
+A row goes when no window of its surface has an entry left, or when that surface's last connection goes (`onViewDevice`); this computer's row has no entry only while no page of it is open.
 
 Where it is sent:
 

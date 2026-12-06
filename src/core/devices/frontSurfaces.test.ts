@@ -112,4 +112,16 @@ describe("FrontSurfaces", () => {
     gone();
     expect(front.all()).toEqual([]);
   });
+
+  it("forgets one window's entry when it is reported gone, whatever it said last", () => {
+    const front = new FrontSurfaces({ now: () => 1 });
+    const door: BrowserViewer = { show: () => {}, onGone: () => {} };
+    front.report(HOME_SURFACE, card("card-main", { inFront: false, source: "main" }), door);
+    front.report(HOME_SURFACE, card("card-panel", { via: "panel", source: "panel-1" }), door);
+    expect(front.all()[0]?.report.shows).toMatchObject({ cardId: "card-panel" });
+    front.report(HOME_SURFACE, card("card-panel", { source: "panel-1", gone: true }), door);
+    expect(front.all()[0]?.report).toMatchObject({ via: "window", shows: { cardId: "card-main" } });
+    front.report(HOME_SURFACE, card("card-main", { source: "main", gone: true }), door);
+    expect(front.all()).toEqual([]);
+  });
 });

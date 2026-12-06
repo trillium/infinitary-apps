@@ -66,6 +66,7 @@ import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
 import { crewmateFilesUnheard, crewmateLineTooLong } from "./crewmateTabFiles";
+import { FrontKeeper } from "./frontKeeper";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover, type MacApproverHost } from "./macApprover";
 import { namedCards, namedHere, namedHereError } from "./namedHere";
@@ -389,6 +390,7 @@ export class ViewBackend {
    * watch per task, asked again whenever this connection is welcomed again.
    */
   private readonly browsers: BrowserWatches;
+  private readonly fronts = new FrontKeeper((args) => this.link.invoke("inf:view:front", args));
   /** The sign-in there whose return this computer waits for, and its listener while it has one. */
   private signInReturn: { id: string; caught: boolean; server: Server | null } | null = null;
   /** Take over from the copy this Mac keeps, while the first mate is out of reach. */
@@ -587,6 +589,7 @@ export class ViewBackend {
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
+        this.fronts.again();
         options.onConnected?.();
         // A home on a newer version has this app follow it.
         this.follows.connected();
@@ -711,6 +714,7 @@ export class ViewBackend {
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
+    if (channel === "inf:view:front") this.fronts.keep(rawArgs, viewer);
     if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
       const input = secretActionSchema.safeParse(rawArgs[0]);
       if (input.success && input.data.kind === "clear-copy") {

@@ -328,7 +328,7 @@ describe("the window beside a command's first mate", () => {
   // The captain's "know which card is at the forefront of the web of the desktop application": a
   // window beside a command reaches its first mate over the local door, one connection for every
   // page, and a first mate that dropped forgot what each page showed, so each is told again.
-  it("tells a first mate that dropped what each page showed, and that a page which ended left", async () => {
+  it("tells a first mate that dropped what each page showed, and that a page which ended is gone", async () => {
     const command = commandRun();
     await command.open().settled();
     const at = besideShell(command.doorDir);
@@ -356,7 +356,7 @@ describe("the window beside a command's first mate", () => {
     gone[0]?.();
     await expect.poll(() => command.asked("inf:view:front").length).toBe(5);
     expect(command.asked("inf:view:front")[4]).toEqual([
-      { ...report("page-1", "card-a"), inFront: false, shows: { kind: "nothing" } },
+      { ...report("page-1", "card-a"), gone: true },
     ]);
   });
 

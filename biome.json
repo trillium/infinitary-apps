@@ -378,6 +378,7 @@
         "!src/core/core.connection.test.ts",
         "!src/core/core.connection.phonePush.test.ts",
         "!src/core/core.connection.viewFront.test.ts",
+        "!src/main/view/frontLocalDoor.test.ts",
         "!src/core/dispatcher.media.test.ts",
         "!src/core/dispatcher.placement.test.ts",
         "!src/core/core.contract.test.ts",

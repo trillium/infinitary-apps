@@ -184,6 +184,8 @@ The connection answers the path by the door's key alone, never from a web page, 
 It sends no shell limit, start or id, so no answer is kept for a later command.
 The inbox's switch in Settings, Integrations, is the command's: off, every verb is refused with exit 1 and the notes stay (`docs/integrations.md`, "The inbox").
 
+`infinitary-axi mcp --as <name>` is an MCP server on stdio for a program of the person's (`docs/connector.md`): the launcher answers each request line on its own, in the background, so a slow call never holds the ones behind it; it writes the line to a file that curl reads for the hidden `mcp-call <service> -`, so a long line rides no command line; and the name must start with a letter or digit and stay within 40 characters.
+
 It follows the captain's AXI principles: TOON on stdout, `--json` on every command, three or four fields a row with `--fields` and `--limit` (50 by default), whole counts, `help` lines naming the next commands, exit 0 for an answer, 1 for a refusal and 2 for a malformed ask, and errors on stdout as `error` and `help` lines.
 Bare, it shows `bin`, `description`, the open cards, the task lanes' counts, the working tasks, the crew's counts and each provider's allowance, then the next commands.
 Its nouns are the window's own reads: `card` (list, show one as plain words with its buttons and questions, its thread), `task` (list by lane, show, search, the crewmate's record), `activity`, `allowance`, `project`, `automation` and `knowledge`.

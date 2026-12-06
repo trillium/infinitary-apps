@@ -15,8 +15,9 @@ export type ConnectorAbility = (typeof CONNECTOR_ABILITIES)[number];
  * The consents a service presses only on its named grant: each is a row on
  * the connect card, ticked as the service asked and ticked or cleared by the
  * captain. A press of a button of one kind needs that kind's grant, never
- * another's. Secrets' own approvals are not here: they are answered only in
- * the window (`inf:secrets:*` is no request the connector reaches).
+ * another's. Secrets' approvals and the host operations that spend, install
+ * or reach are not here: no grant covers them, so only the window presses them
+ * (`HOST_OP_PLACE` in `core/connector/grants.ts`).
  */
 export const CONSENT_KINDS = [
   "merge",

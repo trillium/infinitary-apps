@@ -20,7 +20,13 @@ export function plainWords(html: string): string {
 }
 
 /** One question a card body asks: its control's kind, its options, and whether it has a Something else row. */
-export type Question = { name: string; kind: string; options: string[]; writeIn: boolean };
+export type Question = {
+  name: string;
+  kind: string;
+  options: string[];
+  writeIn: boolean;
+  required: boolean;
+};
 
 export function questionFormsOf(html: string): Question[] {
   const found = new Map<string, Question>();
@@ -31,10 +37,11 @@ export function questionFormsOf(html: string): Question[] {
     const type = /\btype="([^"]*)"/i.exec(attributes)?.[1]?.toLowerCase();
     if (type === "hidden" || type === "submit" || type === "button") continue;
     const kind = tag.toLowerCase() === "input" ? (type ?? "text") : tag.toLowerCase();
-    const entry = found.get(name) ?? { name, kind, options: [], writeIn: false };
+    const entry = found.get(name) ?? { name, kind, options: [], writeIn: false, required: false };
     const value = /\bvalue="([^"]*)"/i.exec(attributes)?.[1];
     if ((kind === "radio" || kind === "checkbox") && value !== undefined) entry.options.push(value);
     if (/\bdata-inf-write-in\b/i.test(attributes)) entry.writeIn = true;
+    if (/\brequired\b/i.test(attributes)) entry.required = true;
     found.set(name, entry);
   }
   for (const match of html.matchAll(/<select\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/select>/gi)) {

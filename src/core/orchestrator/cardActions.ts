@@ -46,8 +46,8 @@ import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browse
 import {
   ConnectorGrantRefused,
   ConnectorWindowOnly,
-  consentKindOf,
-  isConnectCardButton,
+  consentKindsOf,
+  isWindowOnlyButton,
 } from "../connector/grants";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
@@ -497,13 +497,13 @@ export class CardActions {
     }
     // A connected service presses a consent only on its named grant (docs/connector.md).
     const service = connectorNow();
-    if (service && isConnectCardButton(chosen))
+    if (service && isWindowOnlyButton(chosen))
       throw new ConnectorWindowOnly(service.service, card.id);
     if (service && source === "chrome") {
-      const gaps = chromeValue(value)?.answers?.some(
-        (answer) => answer.name === VALIDATION_GAPS_FIELD,
+      const validation = associated?.delivery?.liveValidation?.permissions.some(
+        (item) => item.state === "requested" && item.decision?.card === card.id,
       );
-      const kind = consentKindOf(chosen, {
+      const kinds = consentKindsOf(chosen, {
         allowsMarked:
           card.taskId !== undefined &&
           card.author === "crewmate" &&
@@ -513,10 +513,12 @@ export class CardActions {
             card.offerId,
             actionId,
           ) !== undefined,
-        validationRow: gaps === true,
+        validationRow: validation === true,
+        stepCard: Boolean(card.taskId && associated?.delivery?.captainAction),
       });
-      if (kind && !service.holds(kind))
-        throw new ConnectorGrantRefused(service.service, kind, card.id, actionId, chosen.label);
+      const missing = kinds.find((kind) => !service.holds(kind));
+      if (missing)
+        throw new ConnectorGrantRefused(service.service, missing, card.id, actionId, chosen.label);
     }
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).

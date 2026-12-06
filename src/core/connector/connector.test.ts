@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConsentKind } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
 import { Connector } from "./connector";
@@ -53,8 +53,11 @@ function open(): Connector {
           .find((one) => one.id === card)
           ?.actions.find((one) => one.id === action);
         const holds = (await import("../askedFromTheCommand")).connectorNow();
-        if (chosen?.effect?.kind === "merge" && holds && !holds.holds("merge"))
-          throw new ConnectorGrantRefused(holds.service, "merge", card, action, "Merge");
+        // The host's own gate refuses a consent the service holds no grant for; which
+        // button asks for which kind is proved against the real gate in cardActions.connector.test.ts.
+        const kind = CONSENT_OF_BUTTON[action];
+        if (kind && holds && !holds.holds(kind))
+          throw new ConnectorGrantRefused(holds.service, kind, card, action, chosen?.label ?? "");
         pressed.push({ card, action, chrome, through: throughNow() });
         return {};
       }
@@ -105,6 +108,8 @@ beforeEach(() => {
   ];
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+const CONSENT_OF_BUTTON: Record<string, ConsentKind | undefined> = { merge: "merge" };
 
 describe("connecting a service", () => {
   it("refuses its tools until the captain allows it on the card, then lists all 21", async () => {
@@ -210,6 +215,25 @@ describe("pressing a card", () => {
     ).toBeUndefined();
   });
 
+  it("refuses to close a card that still offers a choice", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "close_card", { card: "card-ship" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("still offers a choice");
+  });
+
+  it("refuses pictures that would not fit the door's 1 MiB request", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "choose", {
+      card: "card-ship",
+      version: "o1/l1",
+      button: "go",
+      images: [{ mimeType: "image/png", data: "A".repeat(700_000) }],
+    });
+    expect(result.isError).toBe(true);
+    expect(pressed).toEqual([]);
+  });
+
   it("refuses a tool of an ability the captain did not tick", async () => {
     const connector = open();
     await connector.handle("chatbot", rpc(1, "tools/list"));
@@ -287,6 +311,66 @@ describe("chat channels without threads", () => {
     await call(connector, "chatbot", "chat_send", { channel: "room", words: "what is running?" });
     expect(JSON.stringify(said)).toContain("what is running?");
     expect(JSON.stringify(said)).toContain("C1");
+  });
+
+  it("refuses a talk-only service's press and answer by number, and sends its words to the thread", async () => {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: ["talk"], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    await call(connector, "chatbot", "chat_updates", { channel: "room" });
+
+    const button = await call(connector, "chatbot", "chat_send", {
+      channel: "room",
+      words: "C1 1",
+    });
+    const answer = await call(connector, "chatbot", "chat_send", {
+      channel: "room",
+      words: "C1 where 2",
+    });
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 wait, staging" });
+
+    expect([button.isError, answer.isError]).toEqual([true, true]);
+    expect(pressed).toEqual([]);
+    expect(replies).toEqual([["card-ship", { text: "wait, staging" }]]);
+  });
+
+  it("asks only for the questions a card marks required before a button press", async () => {
+    cards[0] = {
+      ...cards[0]!,
+      body: '<fieldset><label><input type="radio" name="where" value="staging" required> staging</label><label><input type="radio" name="where" value="prod"> prod</label></fieldset><label><input type="checkbox" name="notify" value="yes"> tell me</label>',
+    };
+    const connector = await chat();
+    await call(connector, "chatbot", "chat_updates", { channel: "room" });
+
+    const early = await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 1" });
+    expect(early.isError).toBe(true);
+    expect(early.content[0].text).toContain("where");
+    expect(early.content[0].text).not.toContain("notify");
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 where 1" });
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 1" });
+    expect(pressed).toHaveLength(1);
+  });
+
+  it("tells only a connected, unpaused service allowed to talk what the first mate said", async () => {
+    const talker = await chat();
+    await call(talker, "chatbot", "chat_updates", { channel: "room" });
+    talker.allow("quiet", []);
+    await talker.handle("quiet", rpc(1, "tools/list"));
+    talker.allow("quiet", [
+      { name: "abilities", values: ["read"], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    await call(talker, "quiet", "chat_updates", { channel: "room" }).catch(() => {});
+    talker.store.openChannel("quiet", "room");
+    talker.pause("chatbot", true);
+
+    talker.heard({ type: "firstmate_reply", text: "Hello." });
+
+    expect(talker.store.updates("chatbot", "room", 1, 10).items).toEqual([]);
+    expect(talker.store.updates("quiet", "room", 0, 10).items).toEqual([]);
   });
 
   it("keeps an unread item across a restart and never reuses a tag", async () => {

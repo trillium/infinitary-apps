@@ -35,12 +35,12 @@ A Not until is a button of the card like any other.
 
 ## Consents
 
-`consentKindOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names one of nine kinds: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
+`consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of nine kinds that applies, all of which a service must hold: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
 The connect card's own buttons (`connector-allow`, `connector-decline`) set the grants, so no grant covers them: `CardActions.act` refuses them to every service (`ConnectorWindowOnly`) and only the captain's window presses them.
-Secrets' approvals are not among them: a service never reaches a Secrets channel.
-`task_button` drop needs the `danger` grant.
+Secrets' approvals are not among them: `secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced). Also window-only: `stop-task` and `spent-start-answer`, a standing write (Yes, and make it standing) and every button that opens a window screen except the browser's. A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
+`task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it. `close_card` closes only a card that offers no choice.
 
 ## Whose change it is
 
@@ -61,7 +61,7 @@ Tags are numbered per channel and never reused; a card keeps its tag and the ver
 - words with no tag go to the first mate with the channel's recent tags beside them.
 
 `chat_updates(channel, after)` answers the items after a cursor, in order, each once; naming a cursor says everything up to it was read.
-Read items are trimmed to the last 200 and unread items are never dropped; all of it is kept across restarts.
+Read items are trimmed to the last 200 and unread items are kept up to 1,000 per channel, and past that the oldest go and the reader's list opens with a line saying how many; all of it is kept across restarts.
 
 ## What is kept
 

@@ -34,6 +34,8 @@ import {
   queueStartedRefusal,
 } from "@shared/taskQueue";
 import { isUnstartedWork } from "@shared/tasks";
+import { connectorNow } from "../askedFromTheCommand";
+import { ConnectorGrantRefused } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
@@ -97,6 +99,17 @@ export function backlogLeftLine(actor: "captain" | "firstmate"): string {
  * drop and pending-start doors that answer them. Shares the crew's state
  * through `CrewCore`.
  */
+/**
+ * A drop ends work and keeps only a copy, so a connected service presses it
+ * only on its danger grant, whichever way it reaches the host (stop and drop
+ * both end here; docs/connector.md, "Consents").
+ */
+function connectorDropRefusal(taskId: string): string | undefined {
+  const service = connectorNow();
+  if (!service || service.holds("danger")) return undefined;
+  return new ConnectorGrantRefused(service.service, "danger", taskId, "drop", "Drop task").message;
+}
+
 export class HostOps {
   /**
    * Starts that wait for the Firstmate to apply the captain's standing
@@ -550,6 +563,8 @@ export class HostOps {
     via: typeof TASK_CARD_VIA | "shell",
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId);
+    if (held) return held;
     const input = {
       actor: "captain" as const,
       reason: "cancelled" as const,
@@ -578,6 +593,8 @@ export class HostOps {
     review: DropTaskReview | undefined,
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId);
+    if (held) return held;
     const record = this.core.options.tasks.get(taskId);
     const key = record?.key || taskId;
     if (!record) return dropMissingRefusal(key);

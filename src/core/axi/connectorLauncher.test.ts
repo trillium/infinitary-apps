@@ -1,4 +1,4 @@
-import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
+import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -83,23 +83,49 @@ function client(service: string) {
     }
   });
   let id = 0;
+  const ask = async (method: string, params: unknown) => {
+    id += 1;
+    const mine = id;
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: mine, method, params })}\n`);
+    await waitFor(() => lines.some((one) => one.includes(`"id":${mine},`)), 90_000);
+    return JSON.parse(lines.find((one) => one.includes(`"id":${mine},`)) ?? "null") as {
+      result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
+      error?: { message: string };
+    };
+  };
   return {
-    async call(method: string, params: unknown = {}) {
-      id += 1;
-      const want = lines.length;
-      child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`);
-      await waitFor(() => lines.length > want, 30_000);
-      return JSON.parse(lines[want] ?? "null") as {
-        result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
-        error?: { message: string };
-      };
-    },
+    call: (method: string, params: unknown = {}) => ask(method, params),
+    /** Starts a request and gives its answer later, so a second call can pass it. */
+    send: (method: string, params: unknown = {}) => ask(method, params),
     close: () => child.kill(),
   };
 }
 
+/** The captain's own press of the connect card's Allow, as the window sends it. */
+function allowOnCard(service: string, grants: string[]) {
+  core.services.supervisor.cardActions.act(`card-connector-${service}`, "allow", "chrome", {
+    answers: [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: grants, changed: true },
+    ],
+  });
+}
+
+function probeCard(id: string, action: { id: string; label: string; effect?: { kind: string } }) {
+  core.services.supervisor.cards.hostCards.raiseHostCard({
+    id,
+    title: "A probe",
+    meta: "the app",
+    body: "<p>Go ahead?</p>",
+    actions: [action as never],
+  });
+}
+
+const reading = (result: { result?: { content?: { text: string }[] } }) =>
+  result.result?.content?.[0]?.text ?? "";
+
 describe("infinitary-axi mcp --as <name>", () => {
-  it("is refused until the captain allows it on the connect card, then serves the 21 tools", async () => {
+  it("is refused until the captain presses Allow on the connect card, then serves the 21 tools", async () => {
     const mcp = client("scripted-chat");
     try {
       const refused = await mcp.call("tools/list");
@@ -109,10 +135,7 @@ describe("infinitary-axi mcp --as <name>", () => {
         .find((one) => one.id === "card-connector-scripted-chat");
       expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "not-now"]);
 
-      core.services.connector.allow("scripted-chat", [
-        { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
-        { name: "grants", values: [], changed: true },
-      ]);
+      allowOnCard("scripted-chat", []);
       const listed = await mcp.call("tools/list");
       expect(listed.result?.tools).toHaveLength(21);
     } finally {
@@ -120,17 +143,102 @@ describe("infinitary-axi mcp --as <name>", () => {
     }
   });
 
-  it("records a press From the service and refuses a consent it holds no grant for", async () => {
+  it("refuses a merge without its grant and the connect card's Allow to every service, and presses an ordinary button", async () => {
     const mcp = client("scripted-chat");
+    const other = client("other-chat");
     try {
-      const home = await mcp.call("tools/call", { name: "home", arguments: {} });
-      expect(home.result?.isError).toBeUndefined();
-      const removed = core.services.connector.remove("scripted-chat");
-      expect(removed).toBe(true);
+      await other.call("tools/list");
+      probeCard("card-probe-merge", {
+        id: "merge",
+        label: "Merge",
+        effect: { kind: "merge", after: "close" },
+      });
+      probeCard("card-probe-plain", { id: "ok", label: "OK" });
+      const version = async (card: string) => {
+        const read = await mcp.call("tools/call", { name: "card", arguments: { card } });
+        return JSON.parse(reading(read)).version as string;
+      };
+
+      const merge = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-probe-merge",
+          version: await version("card-probe-merge"),
+          button: "merge",
+        },
+      });
+      expect(merge.result?.isError).toBe(true);
+      expect(reading(merge)).toContain("holds no merge grant");
+
+      const allow = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-connector-other-chat",
+          version: await version("card-connector-other-chat"),
+          button: "allow",
+        },
+      });
+      expect(allow.result?.isError).toBe(true);
+      expect(reading(allow)).toContain("cannot press that button");
+      expect((await other.call("tools/list")).error?.message).toContain(
+        "waiting for you to allow it",
+      );
+
+      const plain = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-probe-plain",
+          version: await version("card-probe-plain"),
+          button: "ok",
+        },
+      });
+      expect(plain.result?.isError).toBeUndefined();
+      expect(reading(plain)).toContain("OK");
+
+      expect(core.services.connector.remove("scripted-chat")).toBe(true);
       const after = await mcp.call("tools/list");
       expect(after.error?.message).toContain("waiting for you to allow it");
     } finally {
       mcp.close();
+      other.close();
     }
   });
+
+  it("carries a 300 KB line, answers a line past the door's 1 MiB with its id, refuses a name starting with a dash, and answers a later call while a slow one waits", async () => {
+    const mcp = client("big-chat");
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("big-chat", []);
+      const long = await mcp.call("tools/call", {
+        name: "note",
+        arguments: { text: "x".repeat(300 * 1024) },
+      });
+      expect(long.error).toBeUndefined();
+      expect(long.result?.isError).toBe(true);
+      expect(reading(long)).toContain("note: text");
+
+      const past = await mcp.call("tools/call", {
+        name: "note",
+        arguments: { text: "x".repeat(2048 * 1024) },
+      });
+      expect(past.error?.message).toContain("too long");
+
+      const slow = mcp.send("tools/call", {
+        name: "talk_to_first_mate",
+        arguments: { words: "hello" },
+      });
+      const quick = await mcp.call("tools/list");
+      expect(quick.result?.tools).toHaveLength(21);
+      await slow;
+    } finally {
+      mcp.close();
+    }
+
+    const dashed = spawnSync("/bin/sh", [join(BIN_DIR, "infinitary-axi"), "mcp", "--as", "-x"], {
+      env: { PATH: process.env.PATH ?? "", INFINITARY_DATA: userDataDir },
+      encoding: "utf8",
+    });
+    expect(dashed.status).toBe(2);
+    expect(dashed.stdout).toContain("VALIDATION_ERROR");
+  }, 120_000);
 });

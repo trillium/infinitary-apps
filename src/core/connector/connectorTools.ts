@@ -45,7 +45,7 @@ type Card = {
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
-const FIRSTMATE_WAIT_SECONDS = 45;
+const FIRSTMATE_WAIT_SECONDS = 50;
 
 const text = (max = 20_000) => z.string().min(1).max(max);
 const answer = z.strictObject({
@@ -54,11 +54,19 @@ const answer = z.strictObject({
   written: z.string().max(20_000).optional(),
 });
 const file = z.strictObject({ name: z.string().max(120), text: z.string().max(200_000) });
+/** The door takes a request of 1 MiB (src/core/axi/channel.ts), so the pictures of one press share a little over half of it, base64 and escaping included. */
+const IMAGES_BYTES = 600_000;
 const image = z.strictObject({
   mimeType: z.enum(["image/png", "image/jpeg", "image/gif", "image/webp"]),
-  data: z.string().min(1).max(7_500_000),
+  data: z.string().min(1).max(IMAGES_BYTES),
   name: z.string().max(120).optional(),
 });
+const images = z
+  .array(image)
+  .max(4)
+  .refine((all) => all.reduce((sum, one) => sum + one.data.length, 0) <= IMAGES_BYTES, {
+    message: `pictures together may be ${IMAGES_BYTES} characters of base64 at most, so the request fits the door`,
+  });
 const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
 
 type Tool = {
@@ -295,19 +303,25 @@ export class ConnectorTools {
         ? (event.words ?? event.text ?? "")
         : `${event.title ?? "A task"}: ${event.summary ?? "reported"}`;
     if (!body.trim()) return;
-    for (const service of this.store.names()) {
-      for (const channel of this.store.channelNames(service)) {
-        const tag = this.store.newTag(service, channel, kind, {
-          ...(event.taskId ? { task: event.taskId } : {}),
-        });
-        this.store.push(service, channel, {
-          tag: tag.tag,
-          kind,
-          text: `${tag.tag} ${cutText(body, 2000)}`,
-          ...(event.taskId ? { task: event.taskId } : {}),
-        });
+    this.store.batch(() => {
+      for (const service of this.store.names()) {
+        const found = this.store.get(service);
+        // Only a connected, unpaused service allowed to talk hears the first mate and the crew.
+        if (found?.state !== "connected" || found.paused || !found.abilities.includes("talk"))
+          continue;
+        for (const channel of this.store.channelNames(service)) {
+          const tag = this.store.newTag(service, channel, kind, {
+            ...(event.taskId ? { task: event.taskId } : {}),
+          });
+          this.store.push(service, channel, {
+            tag: tag.tag,
+            kind,
+            text: `${tag.tag} ${cutText(body, 2000)}`,
+            ...(event.taskId ? { task: event.taskId } : {}),
+          });
+        }
       }
-    }
+    });
   }
 
   private async chatSend(
@@ -317,10 +331,12 @@ export class ConnectorTools {
     const { service } = caller;
     const { channel } = input;
     this.store.openChannel(service, channel);
-    await this.sync(service, channel);
     const lead = /^\s*([CFT]\d+)\b[\s:,.-]*/i.exec(input.words);
     const quoted = input.reply_to ? /^\s*([CFT]\d+)\b/i.exec(input.reply_to)?.[1] : undefined;
     const named = (lead?.[1] ?? quoted)?.toUpperCase();
+    // The version the sender saw, read before the sync below sends a redrawn card again.
+    const seen = named ? this.store.tagOf(service, channel, named)?.version : undefined;
+    await this.sync(service, channel);
     const rest = lead ? input.words.slice(lead[0].length).trim() : input.words.trim();
     const tag = named ? this.store.tagOf(service, channel, named) : undefined;
     if (named && !tag)
@@ -332,7 +348,7 @@ export class ConnectorTools {
             .join(", ") || "none"
         }`,
       );
-    if (tag?.kind === "C" && tag.card) return this.chatCard(caller, channel, tag, rest);
+    if (tag?.kind === "C" && tag.card) return this.chatCard(caller, channel, tag, rest, seen);
     const recent = this.store
       .recentTags(service, channel, 8)
       .map((one) => one.tag)
@@ -350,24 +366,23 @@ export class ConnectorTools {
     channel: string,
     tag: ChatTag,
     rest: string,
+    seen: string | undefined,
   ): Promise<Record<string, unknown>> {
     const { service } = caller;
     const open = (await this.cards()).find((one) => one.id === tag.card);
     if (!open) throw new ToolRefused(`${tag.tag} is closed; its card is no longer open`);
-    if (tag.version !== versionOf(open)) {
-      // The card was redrawn since the tag was sent: say so, and send it again under the same tag.
-      this.store.versionSent(service, channel, tag.tag, versionOf(open));
-      this.store.push(service, channel, {
-        tag: tag.tag,
-        kind: "C",
-        text: cardLine(tag.tag, open),
-        card: open.id,
-      });
+    if (seen !== versionOf(open)) {
+      // The sync above already sent the new version again under the same tag.
       throw new ToolRefused(
         `${tag.tag} was redrawn since it was sent, so nothing was pressed; the new version is waiting in chat_updates under the same tag`,
       );
     }
     const button = /^(\d+)$/.exec(rest);
+    const answering = this.store.get(service)?.abilities.includes("answer") === true;
+    if ((button || /^\S+\s+\d+(?:\s*,\s*\d+)*$/.test(rest)) && !answering)
+      throw new ToolRefused(
+        `${service} was not allowed to answer cards, so ${tag.tag} was not pressed or answered; words without a button or question number go to the card's thread`,
+      );
     if (button) {
       const chosen = open.actions?.[Number(button[1]) - 1];
       if (!chosen)
@@ -376,8 +391,7 @@ export class ConnectorTools {
         );
       const answers = tag.answers ?? [];
       const missing = questionFormsOf(open.body).filter(
-        (one) =>
-          !answers.some((given) => given.name === one.name) && one.kind !== "text" && !one.writeIn,
+        (one) => one.required && !answers.some((given) => given.name === one.name),
       );
       if (missing.length > 0 && !chosen.until)
         throw new ToolRefused(
@@ -586,7 +600,7 @@ export class ConnectorTools {
           answers: z.array(answer).max(100).optional(),
           words: z.string().max(20_000).optional(),
           files: z.array(file).max(8).optional(),
-          images: z.array(image).max(4).optional(),
+          images: images.optional(),
         }),
         run: (input: Parameters<ConnectorTools["press"]>[1], caller) => this.press(caller, input),
       }),
@@ -599,7 +613,7 @@ export class ConnectorTools {
           version: text(256),
           words: z.string().max(20_000).optional(),
           files: z.array(file).max(8).optional(),
-          images: z.array(image).max(4).optional(),
+          images: images.optional(),
         }),
         run: async (input: {
           card: string;
@@ -632,7 +646,12 @@ export class ConnectorTools {
         description: "Close an open card without choosing.",
         input: z.strictObject({ card: text(128) }),
         run: async (input: { card: string }) => {
-          await this.openCard(input.card);
+          const open = await this.openCard(input.card);
+          // Closing a card that still offers a choice dismisses it, which no grant covers.
+          if (open.actions.length > 0)
+            throw new ToolRefused(
+              `${input.card} still offers a choice, so only your choose or the window closes it; close_card closes a note`,
+            );
           await this.host.dispatch("inf:cards:close", [input.card]);
           return { card: input.card, closed: "yes" };
         },
@@ -787,7 +806,7 @@ export class ConnectorTools {
         name: "task_button",
         ability: "run",
         description:
-          "Start, stop, continue, queue, unqueue or drop a task. Drop needs the danger grant.",
+          "Start, stop, continue, queue, unqueue or drop a task. Stop and drop end started work and need the danger grant.",
         input: z.strictObject({
           key: task,
           button: z.enum(["start", "stop", "continue", "queue", "unqueue", "drop"]),
@@ -801,13 +820,16 @@ export class ConnectorTools {
             queue: "queue-task",
             unqueue: "unqueue-task",
           } as const;
-          if (input.button === "drop" && !this.store.get(caller.service)?.grants.includes("danger"))
+          if (
+            (input.button === "drop" || input.button === "stop") &&
+            !this.store.get(caller.service)?.grants.includes("danger")
+          )
             throw new ConnectorGrantRefused(
               caller.service,
               "danger",
               input.key,
-              "drop",
-              "Drop task",
+              input.button,
+              input.button === "stop" ? "Stop task" : "Drop task",
             );
           const id = await this.taskId(input.key);
           const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as { status: string };
@@ -827,7 +849,7 @@ export class ConnectorTools {
       }),
       t({
         name: "note",
-        ability: "run",
+        ability: "notes",
         description: "Drop a note in the inbox for the first mate to find.",
         input: z.strictObject({ text: text(8000) }),
         run: async (input: { text: string }, caller) => this.host.note(input.text, caller.service),

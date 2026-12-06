@@ -1,64 +1,201 @@
 /**
- * A connected service cannot answer the connect card (docs/connector.md,
- * "Consents"): the review of INA-118 found a service holding no grants could
- * press Allow on another service's connect card and give it every kind,
- * merge included. The card stays up for the captain's own click.
+ * What a connected service may press on a card, through the real
+ * `CardActions` gate (docs/connector.md, "Consents"). The review of INA-118
+ * found a service holding no grants could press Allow on another service's
+ * connect card, and could press the Secrets and spending buttons; each stays
+ * for the captain's own click.
  */
-import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { CONSENT_KINDS, type ConsentKind } from "@shared/connector";
+import { HOST_OPS } from "@shared/hostOps";
+import { describe, expect, it, vi } from "vitest";
+import {
+  fakeCrewmate,
+  fakeCrewTimersEachTest,
+  intentOf,
+  setup,
+  tick,
+} from "../../../tests/helpers/crewHarness";
 import { asTheConnector } from "../askedFromTheCommand";
-import { ConnectorWindowOnly } from "../connector/grants";
+import {
+  ConnectorGrantRefused,
+  ConnectorWindowOnly,
+  isWindowOnlyButton,
+} from "../connector/grants";
 
 fakeCrewTimersEachTest();
 
-const CONNECT_CARD = "card-connector-other-service";
+type Harness = ReturnType<typeof setup>;
 
-function raiseConnectCard(h: ReturnType<typeof setup>) {
-  h.supervisor.cards.put({
-    id: CONNECT_CARD,
-    author: "host",
-    priority: 40,
-    title: "Allow other-service to use Infinitary?",
-    meta: "",
-    body: "<p>Allow it?</p>",
-    actions: [
-      {
-        id: "allow",
-        label: "Allow",
-        variant: "primary",
-        default: true,
-        effect: { kind: "host", op: "connector-allow", arg: "other-service" },
-      },
-      {
-        id: "not-now",
-        label: "Not now",
-        variant: "secondary",
-        declines: true,
-        effect: { kind: "host", op: "connector-decline", arg: "other-service" },
-      },
-    ],
-    status: "ready",
-    createdAt: 1,
-    width: "regular",
+const holding =
+  (...kinds: ConsentKind[]) =>
+  (kind: string) =>
+    kinds.includes(kind as ConsentKind);
+const everything = (kind: string) => (CONSENT_KINDS as readonly string[]).includes(kind);
+
+function press(h: Harness, card: string, action: string, holds: (kind: string) => boolean) {
+  return asTheConnector("granting-service", holds, () =>
+    h.supervisor.cardActions.act(card, action, "chrome"),
+  );
+}
+
+function raise(
+  h: Harness,
+  id: string,
+  action: {
+    id: string;
+    label: string;
+    danger?: boolean;
+    effect?: { kind: string; [k: string]: unknown };
+  },
+) {
+  h.supervisor.cards.hostCards.raiseHostCard({
+    id,
+    title: "A question the app asks",
+    meta: "the app",
+    body: "<p>Go ahead?</p>",
+    actions: [action as never],
   });
 }
 
-describe("a connected service pressing a connect card", () => {
-  it.each(["allow", "not-now"])(
-    "is refused on %s even with every grant held, and leaves the card up",
-    (action) => {
+/**
+ * The host operations a service may press: they only steer a task or answer
+ * a retry or a decline. Every other operation in `HOST_OPS` spends, installs,
+ * reaches, keeps a secret or ends started work (INA-144, findings 2, 4 and 12).
+ */
+const ORDINARY_OPS = [
+  "retry-firstmate",
+  "try-again",
+  "decline-plugin",
+  "decline-project-change",
+  "plan-queue",
+  "keep-delivery",
+  "decline-project",
+  "continue-task",
+  "backlog-task",
+  "start-task",
+  "ask-again",
+  "confirm-required-action",
+  "defer-required-action",
+  "stop-at-cost",
+];
+
+describe("a connected service pressing a button only the window presses", () => {
+  it.each(HOST_OPS.filter((op) => !ORDINARY_OPS.includes(op)))(
+    "refuses host operation %s even with every grant held, and leaves the card up",
+    (op) => {
       const h = setup(fakeCrewmate());
-      raiseConnectCard(h);
+      raise(h, "card-window-only", { id: "go", label: "Go", effect: { kind: "host", op } });
 
-      expect(() =>
-        asTheConnector(
-          "granting-service",
-          () => true,
-          () => h.supervisor.cardActions.act(CONNECT_CARD, action, "chrome"),
-        ),
-      ).toThrow(ConnectorWindowOnly);
+      expect(() => press(h, "card-window-only", "go", everything)).toThrow(ConnectorWindowOnly);
 
-      expect(h.supervisor.cards.get(CONNECT_CARD)).toBeDefined();
+      expect(h.supervisor.cards.get("card-window-only")).toBeDefined();
     },
   );
+
+  it.each(ORDINARY_OPS)("lets a service press host operation %s past the window gate", (op) => {
+    expect(isWindowOnlyButton({ effect: { kind: "host", op } } as never)).toBe(false);
+  });
+
+  it.each([
+    ["a standing write", { kind: "request_write", ask: "w1", standing: "Post replies." }],
+    ["Open settings", { kind: "open", target: "settings" }],
+    ["Open subscriptions", { kind: "open", target: "subscriptions" }],
+    ["Add account", { kind: "open", target: "subscriptions", addAccount: "anthropic" }],
+    ["Update now", { kind: "open", target: "settings", updateNow: "alpha" }],
+  ])("refuses %s even with every grant held, and leaves the card up", (_name, effect) => {
+    const h = setup(fakeCrewmate());
+    raise(h, "card-window-effect", { id: "go", label: "Go", effect });
+
+    expect(() => press(h, "card-window-effect", "go", everything)).toThrow(ConnectorWindowOnly);
+
+    expect(h.supervisor.cards.get("card-window-effect")).toBeDefined();
+  });
+});
+
+describe("a connected service pressing a consent", () => {
+  it("presses a danger button only on the danger grant, and no other grant opens it", () => {
+    const h = setup(fakeCrewmate());
+    raise(h, "card-danger", { id: "drop", label: "Drop it", danger: true });
+
+    const refusal = (() => {
+      try {
+        press(h, "card-danger", "drop", holding("merge", "discard"));
+      } catch (error) {
+        return error;
+      }
+    })();
+    expect(refusal).toBeInstanceOf(ConnectorGrantRefused);
+    expect((refusal as ConnectorGrantRefused).kind).toBe("danger");
+    expect(h.supervisor.cards.get("card-danger")).toBeDefined();
+
+    press(h, "card-danger", "drop", holding("danger"));
+    expect(h.supervisor.cards.get("card-danger")?.status).not.toBe("ready");
+  });
+
+  it("ends started work only on the danger grant, however the stop reaches the host", async () => {
+    const h = setup(fakeCrewmate());
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Stop it",
+      intent: intentOf("stop it"),
+    });
+    await tick();
+
+    const refused = asTheConnector("granting-service", holding("merge", "discard"), () =>
+      h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
+    );
+    expect(refused).toContain("danger");
+    expect(h.tasks.get(taskId)?.status).toBe("active");
+
+    const allowed = asTheConnector("granting-service", holding("danger"), () =>
+      h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
+    );
+    expect(allowed).toBeUndefined();
+  });
+
+  it("refuses a validation approval to a service holding no validation grant, read from the task's open request", async () => {
+    const h = setup(fakeCrewmate());
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Prove it",
+      intent: intentOf("prove it"),
+    });
+    await tick();
+    const record = h.tasks.get(taskId);
+    vi.spyOn(h.tasks, "get").mockImplementation((id: string) =>
+      id === taskId && record
+        ? ({
+            ...record,
+            delivery: {
+              ...record.delivery,
+              liveValidation: {
+                permissions: [{ state: "requested", decision: { card: "card-proof", offer: "x" } }],
+              },
+            },
+          } as never)
+        : undefined,
+    );
+    h.supervisor.cards.put({
+      id: "card-proof",
+      taskId,
+      author: "crewmate",
+      priority: 10,
+      title: "Run the check?",
+      meta: "",
+      body: "<p>Run it once.</p>",
+      actions: [{ id: "yes", label: "Run it" }],
+      status: "ready",
+      createdAt: 1,
+      width: "regular",
+    });
+
+    const refusal = (() => {
+      try {
+        press(h, "card-proof", "yes", holding("merge", "allows"));
+      } catch (error) {
+        return error;
+      }
+    })();
+
+    expect(refusal).toBeInstanceOf(ConnectorGrantRefused);
+    expect((refusal as ConnectorGrantRefused).kind).toBe("validation");
+  });
 });

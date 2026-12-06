@@ -21,6 +21,8 @@ import { CONNECTOR_NAME } from "@shared/through";
 
 /** How many chat items a channel keeps once read; unread items are never dropped. */
 const READ_ITEMS_KEPT = 200;
+/** Unread items a channel holds before the oldest go; a service that never reads cannot grow the file without end. */
+const UNREAD_ITEMS_KEPT = 1000;
 /** How many tags a channel remembers, oldest first out. */
 const TAGS_KEPT = 400;
 /** How many presses a grant did not cover Settings remembers per service. */
@@ -146,8 +148,29 @@ export class ConnectorStore {
     }
   }
 
+  private batching = 0;
+  private pending = false;
+
+  /** Several changes, one write: a push to every channel of every service saves the file once. */
+  batch(work: () => void): void {
+    this.batching += 1;
+    try {
+      work();
+    } finally {
+      this.batching -= 1;
+      if (this.batching === 0 && this.pending) {
+        this.pending = false;
+        this.save();
+      }
+    }
+  }
+
   /** One write, replacing the file whole so a crash leaves the earlier one. */
   private save(): void {
+    if (this.batching > 0) {
+      this.pending = true;
+      return;
+    }
     mkdirSync(dirname(this.file), { recursive: true, mode: 0o700 });
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
@@ -357,11 +380,27 @@ export class ConnectorStore {
     found.seq += 1;
     const kept: ChatItem = { ...item, seq: found.seq, at: this.now() };
     found.items.push(kept);
-    // Only what a read already named may go: unread items stay however many there are.
+    // A read item goes once the kept few are past; a channel nobody reads keeps its newest
+    // UNREAD_ITEMS_KEPT, and the first thing a reader then sees says how many went.
     const seen = found.items.filter((one) => one.seq <= found.read);
     if (seen.length > READ_ITEMS_KEPT) {
       const drop = new Set(seen.slice(0, seen.length - READ_ITEMS_KEPT).map((one) => one.seq));
       found.items = found.items.filter((one) => !drop.has(one.seq));
+    }
+    const unread = found.items.filter((one) => one.seq > found.read);
+    if (unread.length > UNREAD_ITEMS_KEPT) {
+      const gone = unread.slice(0, unread.length - UNREAD_ITEMS_KEPT);
+      const first = gone[0]?.seq ?? 0;
+      found.items = [
+        {
+          seq: first,
+          at: this.now(),
+          tag: "",
+          kind: "F",
+          text: `${gone.length} earlier items were dropped because they were not read; ask the first mate for the thread.`,
+        },
+        ...found.items.filter((one) => one.seq > (gone.at(-1)?.seq ?? 0)),
+      ];
     }
     this.save();
     return kept;

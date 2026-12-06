@@ -83,10 +83,14 @@ function client(service: string) {
     }
   });
   let id = 0;
-  const ask = async (method: string, params: unknown) => {
+  const ask = async (method: string, params: unknown, idLast = false) => {
     id += 1;
     const mine = id;
-    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: mine, method, params })}\n`);
+    // The SDK writes method and params before the id, so a fallback reply must find it there too.
+    const request = idLast
+      ? { jsonrpc: "2.0", method, params, id: mine }
+      : { jsonrpc: "2.0", id: mine, method, params };
+    child.stdin.write(`${JSON.stringify(request)}\n`);
     await waitFor(() => lines.some((one) => one.includes(`"id":${mine},`)), 90_000);
     return JSON.parse(lines.find((one) => one.includes(`"id":${mine},`)) ?? "null") as {
       result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
@@ -97,6 +101,7 @@ function client(service: string) {
     call: (method: string, params: unknown = {}) => ask(method, params),
     /** Starts a request and gives its answer later, so a second call can pass it. */
     send: (method: string, params: unknown = {}) => ask(method, params),
+    callIdLast: (method: string, params: unknown = {}) => ask(method, params, true),
     close: () => child.kill(),
   };
 }
@@ -111,7 +116,10 @@ function allowOnCard(service: string, grants: string[]) {
   });
 }
 
-function probeCard(id: string, action: { id: string; label: string; effect?: { kind: string; after?: string } }) {
+function probeCard(
+  id: string,
+  action: { id: string; label: string; effect?: { kind: string; after?: string } },
+) {
   core.services.supervisor.cards.hostCards.raiseHostCard({
     id,
     title: "A probe",
@@ -217,7 +225,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       expect(long.result?.isError).toBe(true);
       expect(reading(long)).toContain("note: text");
 
-      const past = await mcp.call("tools/call", {
+      const past = await mcp.callIdLast("tools/call", {
         name: "note",
         arguments: { text: "x".repeat(2048 * 1024) },
       });

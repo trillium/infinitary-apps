@@ -19,7 +19,7 @@ import { CONNECTOR_NAME } from "@shared/through";
  * drops nothing unread.
  */
 
-/** How many chat items a channel keeps once read; unread items are never dropped. */
+/** How many chat items a channel keeps once read. Unread items are kept up to UNREAD_ITEMS_KEPT. */
 const READ_ITEMS_KEPT = 200;
 /** Unread items a channel holds before the oldest go; a service that never reads cannot grow the file without end. */
 const UNREAD_ITEMS_KEPT = 1000;
@@ -49,6 +49,8 @@ export type ChatItem = {
   at: number;
   card?: string;
   task?: string;
+  /** On the one line that says unread items were dropped: how many went in all. */
+  dropped?: number;
 };
 
 type Channel = {
@@ -387,19 +389,22 @@ export class ConnectorStore {
       const drop = new Set(seen.slice(0, seen.length - READ_ITEMS_KEPT).map((one) => one.seq));
       found.items = found.items.filter((one) => !drop.has(one.seq));
     }
-    const unread = found.items.filter((one) => one.seq > found.read);
+    const notice = found.items.find((one) => one.dropped !== undefined);
+    const unread = found.items.filter((one) => one.seq > found.read && one.dropped === undefined);
     if (unread.length > UNREAD_ITEMS_KEPT) {
       const gone = unread.slice(0, unread.length - UNREAD_ITEMS_KEPT);
-      const first = gone[0]?.seq ?? 0;
+      const total = (notice?.dropped ?? 0) + gone.length;
+      const last = gone.at(-1)?.seq ?? 0;
       found.items = [
         {
-          seq: first,
+          seq: last,
           at: this.now(),
           tag: "",
           kind: "F",
-          text: `${gone.length} earlier items were dropped because they were not read; ask the first mate for the thread.`,
+          dropped: total,
+          text: `${total} earlier items were dropped because they were not read; ask the first mate for the thread.`,
         },
-        ...found.items.filter((one) => one.seq > (gone.at(-1)?.seq ?? 0)),
+        ...found.items.filter((one) => one.dropped === undefined && one.seq > last),
       ];
     }
     this.save();

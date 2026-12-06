@@ -43,7 +43,7 @@ Secrets' approvals are not among them: `secrets-decision`, `secrets-keep` and `s
 Also window-only: `stop-task` and `spent-start-answer`, a standing write (Yes, and make it standing) and every button that opens a window screen except the browser's.
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
-`close_card` closes only a card that offers no choice.
+`close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
 
 ## Whose change it is
 

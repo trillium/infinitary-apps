@@ -105,14 +105,14 @@ if [ -n "$person" ]; then
     trap 'rm -rf "$lines"; exit 1' TERM INT HUP
     answer_line() {
       file=$1
-      IFS= read -r first <"$file" || first=
+      IFS= read -r first <"$file" || :
       out=$(INFINITARY_MCP_LINE_FILE=$file "$0" mcp-call "$service" - 2>&1)
       case $out in
         '') ;;
         '{'*) ;;
         *)
           message=$(printf '%s' "$out" | head -n 1 | tr -d '\\"' | tr -cd '[:print:]')
-          id=$(printf '%s' "$first" | sed -nE 's/^\{[^{}]*"id"[[:space:]]*:[[:space:]]*("[^"]*"|-?[0-9]+).*/\1/p')
+          id=$(printf '%s' "$first" | sed -nE -e ':a' -e 's/^(\{.*)\{[^{}]*\}/\1""/' -e 'ta' -e 's/^\{[^{}]*"id"[[:space:]]*:[[:space:]]*("[^"]*"|-?[0-9]+).*/\1/p')
           case $first in *'"id"'*) ;; *'"method"'*) rm -f "$file"; return ;; esac
           out=$(printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32603,"message":"%s"}}' "${id:-null}" "$message")
           ;;

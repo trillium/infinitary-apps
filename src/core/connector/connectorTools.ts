@@ -33,6 +33,7 @@ type Card = {
   offerId?: string;
   lifecycleId?: string;
   status?: string;
+  ended?: unknown;
   actions?: {
     id: string;
     label: string;
@@ -53,9 +54,10 @@ const answer = z.strictObject({
   values: z.array(z.string().max(4000)).max(100),
   written: z.string().max(20_000).optional(),
 });
-const file = z.strictObject({ name: z.string().max(120), text: z.string().max(200_000) });
-/** The door takes a request of 1 MiB (src/core/axi/channel.ts), so the pictures of one press share a little over half of it, base64 and escaping included. */
-const IMAGES_BYTES = 600_000;
+/** The door takes a request of 1 MiB (src/core/axi/channel.ts), so the pictures and files of one press take at most 700,000 characters between them, escaping included. */
+const IMAGES_BYTES = 400_000;
+const FILES_CHARS = 300_000;
+const file = z.strictObject({ name: z.string().max(120), text: z.string().max(FILES_CHARS) });
 const image = z.strictObject({
   mimeType: z.enum(["image/png", "image/jpeg", "image/gif", "image/webp"]),
   data: z.string().min(1).max(IMAGES_BYTES),
@@ -66,6 +68,12 @@ const images = z
   .max(4)
   .refine((all) => all.reduce((sum, one) => sum + one.data.length, 0) <= IMAGES_BYTES, {
     message: `pictures together may be ${IMAGES_BYTES} characters of base64 at most, so the request fits the door`,
+  });
+const files = z
+  .array(file)
+  .max(8)
+  .refine((all) => all.reduce((sum, one) => sum + one.text.length, 0) <= FILES_CHARS, {
+    message: `files together may be ${FILES_CHARS} characters at most, so the request fits the door`,
   });
 const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
 
@@ -601,7 +609,7 @@ export class ConnectorTools {
           button: text(128),
           answers: z.array(answer).max(100).optional(),
           words: z.string().max(20_000).optional(),
-          files: z.array(file).max(8).optional(),
+          files: files.optional(),
           images: images.optional(),
         }),
         run: (input: Parameters<ConnectorTools["press"]>[1], caller) => this.press(caller, input),
@@ -614,7 +622,7 @@ export class ConnectorTools {
           card: text(128),
           version: text(256),
           words: z.string().max(20_000).optional(),
-          files: z.array(file).max(8).optional(),
+          files: files.optional(),
           images: images.optional(),
         }),
         run: async (input: {
@@ -645,14 +653,15 @@ export class ConnectorTools {
       t({
         name: "close_card",
         ability: "answer",
-        description: "Close an open card without choosing.",
+        description: "Close a card its author ended. A live note takes done instead.",
         input: z.strictObject({ card: text(128) }),
         run: async (input: { card: string }) => {
           const open = await this.openCard(input.card);
-          // Closing a card that still offers a choice dismisses it, which no grant covers.
-          if ((open.actions?.length ?? 0) > 0)
+          // The window's minus on a live card puts it aside without telling its author, which
+          // no grant covers; only an ended card closes this way.
+          if (!open.ended)
             throw new ToolRefused(
-              `${input.card} still offers a choice, so only your choose or the window closes it; close_card closes a note`,
+              `${input.card} is still live; close_card closes only a card its author ended. Use done on a note, or choose a button`,
             );
           await this.host.dispatch("inf:cards:close", [input.card]);
           return { card: input.card, closed: "yes" };
@@ -668,7 +677,7 @@ export class ConnectorTools {
           card: text(128).optional(),
           task: task.optional(),
           project: text(64).optional(),
-          files: z.array(file).max(8).optional(),
+          files: files.optional(),
           wait_seconds: z.number().int().min(0).max(FIRSTMATE_WAIT_SECONDS).optional(),
         }),
         run: async (input: {
@@ -715,7 +724,7 @@ export class ConnectorTools {
           card: text(128),
           words: text(),
           answers: z.array(answer).max(100).optional(),
-          files: z.array(file).max(8).optional(),
+          files: files.optional(),
         }),
         run: async (input: { card: string; words: string; answers?: unknown; files?: unknown }) => {
           await this.openCard(input.card);

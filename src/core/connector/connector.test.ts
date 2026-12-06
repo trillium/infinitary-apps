@@ -1,11 +1,10 @@
 import { mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConsentKind } from "@shared/connector";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
 import { Connector } from "./connector";
-import { ConnectorGrantRefused } from "./grants";
 
 /**
  * docs/connector.md: the connect flow, the named grants, the stale version and
@@ -53,11 +52,6 @@ function open(): Connector {
           .find((one) => one.id === card)
           ?.actions.find((one) => one.id === action);
         const holds = (await import("../askedFromTheCommand")).connectorNow();
-        // The host's own gate refuses a consent the service holds no grant for; which
-        // button asks for which kind is proved against the real gate in cardActions.connector.test.ts.
-        const kind = CONSENT_OF_BUTTON[action];
-        if (kind && holds && !holds.holds(kind))
-          throw new ConnectorGrantRefused(holds.service, kind, card, action, chosen?.label ?? "");
         pressed.push({ card, action, chrome, through: throughNow() });
         return {};
       }
@@ -109,8 +103,6 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-const CONSENT_OF_BUTTON: Record<string, ConsentKind | undefined> = { merge: "merge" };
-
 describe("connecting a service", () => {
   it("refuses its tools until the captain allows it on the card, then lists all 21", async () => {
     const connector = open();
@@ -132,6 +124,23 @@ describe("connecting a service", () => {
     connector.decline("chatbot");
     const out = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list")));
     expect(out.error.message).toContain("was not allowed");
+  });
+
+  it("counts every unread item it drops once, however many overflows it takes", () => {
+    const connector = open();
+    connector.store.ensure("chatbot", { abilities: [], grants: [] });
+    for (let number = 1; number <= 1005; number += 1)
+      connector.store.push("chatbot", "room", {
+        tag: `F${number}`,
+        kind: "F",
+        text: `line ${number}`,
+      });
+
+    const waiting = connector.store.updates("chatbot", "room", 0, 2000).items;
+
+    expect(waiting).toHaveLength(1001);
+    expect(waiting[0]?.text).toContain("5 earlier items were dropped");
+    expect(waiting[1]?.text).toBe("line 6");
   });
 
   it("keeps its grants in a file only the owner reads, across a restart", () => {
@@ -190,36 +199,19 @@ describe("pressing a card", () => {
     expect(pressed).toEqual([]);
   });
 
-  it("presses a consent only on its named grant, and keeps the pick without it", async () => {
-    const connector = await connected(["discard"]);
-    const refused = await call(connector, "chatbot", "choose", {
+  it("refuses files that would not fit the door's 1 MiB request", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "choose", {
       card: "card-ship",
       version: "o1/l1",
-      button: "merge",
+      button: "go",
+      files: [
+        { name: "a.txt", text: "a".repeat(200_000) },
+        { name: "b.txt", text: "b".repeat(200_000) },
+      ],
     });
-    expect(refused.isError).toBe(true);
-    expect(pressed).toEqual([]);
-    expect(connector.store.views()[0]?.picks).toMatchObject([
-      { card: "card-ship", action: "merge", kind: "merge" },
-    ]);
-
-    const named = await connected(["merge"]);
-    expect(
-      (
-        await call(named, "chatbot", "choose", {
-          card: "card-ship",
-          version: "o1/l1",
-          button: "merge",
-        })
-      ).isError,
-    ).toBeUndefined();
-  });
-
-  it("refuses to close a card that still offers a choice", async () => {
-    const connector = await connected();
-    const result = await call(connector, "chatbot", "close_card", { card: "card-ship" });
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toContain("still offers a choice");
+    expect(pressed).toEqual([]);
   });
 
   it("refuses pictures that would not fit the door's 1 MiB request", async () => {

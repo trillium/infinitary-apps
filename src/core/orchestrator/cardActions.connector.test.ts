@@ -5,9 +5,12 @@
  * connect card, and could press the Secrets and spending buttons; each stays
  * for the captain's own click.
  */
-import { CONSENT_KINDS, type ConsentKind } from "@shared/connector";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConsentKind } from "@shared/connector";
 import { HOST_OPS } from "@shared/hostOps";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -16,6 +19,7 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { asTheConnector } from "../askedFromTheCommand";
+import { Connector } from "../connector/connector";
 import {
   ConnectorGrantRefused,
   ConnectorWindowOnly,
@@ -197,5 +201,156 @@ describe("a connected service pressing a consent", () => {
 
     expect(refusal).toBeInstanceOf(ConnectorGrantRefused);
     expect((refusal as ConnectorGrantRefused).kind).toBe("validation");
+  });
+});
+
+/** The connector's own tools over the real card gate, not a stand-in (INA-144, finding 12). */
+describe("the connector's tools over the real card gate", () => {
+  const rpc = (name: string, args: unknown) =>
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: args },
+    });
+
+  const dirs: string[] = [];
+  afterEach(() => {
+    for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+  });
+
+  function connect(h: Harness, grants: string[]) {
+    const dir = mkdtempSync(join(tmpdir(), "infinitary-connector-real-"));
+    dirs.push(dir);
+    const connector = new Connector({
+      dataDir: dir,
+      host: { note: () => ({}) },
+      raiseCard: () => {},
+      withdrawCard: () => {},
+    });
+    connector.bind(async (channel, args) => {
+      switch (channel) {
+        case "inf:cards:list":
+          return h.supervisor.cards.ended.stack();
+        case "inf:cards:act": {
+          const [card, action, source, value, submission] = args as [
+            string,
+            string,
+            "chrome",
+            never,
+            never,
+          ];
+          return h.supervisor.cardActions.act(card, action, source, value, submission);
+        }
+        case "inf:cards:close":
+          h.supervisor.close(args[0] as string);
+          return {};
+        default:
+          throw new Error(`unstood channel ${channel}`);
+      }
+    });
+    return (async () => {
+      await connector.handle(
+        "svc",
+        JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      );
+      connector.allow("svc", [
+        { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+        { name: "grants", values: grants, changed: true },
+      ]);
+      const call = async (name: string, args: unknown) => {
+        const out = JSON.parse(await connector.handle("svc", rpc(name, args)));
+        return (out.result ?? out.error) as { isError?: boolean; content: { text: string }[] };
+      };
+      return Object.assign(call, { connector });
+    })();
+  }
+
+  const versionOf = (h: Harness, id: string) => {
+    const card = h.supervisor.cards.get(id);
+    return `${card?.offerId ?? ""}/${card?.lifecycleId ?? ""}`;
+  };
+
+  it("refuses a Merge to a service without the merge grant and keeps the pick", async () => {
+    const h = setup(fakeCrewmate());
+    raise(h, "card-ship", {
+      id: "merge",
+      label: "Merge",
+      effect: { kind: "merge", after: "close" },
+    });
+    const call = await connect(h, ["discard"]);
+
+    const result = await call("choose", {
+      card: "card-ship",
+      version: versionOf(h, "card-ship"),
+      button: "merge",
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0]?.text).toContain("merge grant");
+    expect(call.connector.store.views()[0]?.picks).toMatchObject([
+      { card: "card-ship", action: "merge", kind: "merge" },
+    ]);
+    expect(h.supervisor.cards.get("card-ship")?.status).toBe("ready");
+  });
+
+  it("refuses a step card's Decline without the required-action grant", async () => {
+    const h = setup(fakeCrewmate());
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "A step only you can do",
+      intent: intentOf("step"),
+    });
+    await tick();
+    const record = h.tasks.get(taskId);
+    vi.spyOn(h.tasks, "get").mockImplementation((id: string) =>
+      id === taskId && record
+        ? ({
+            ...record,
+            delivery: { ...record.delivery, captainAction: { state: "waiting" } },
+          } as never)
+        : undefined,
+    );
+    h.supervisor.cards.put({
+      id: "card-step",
+      taskId,
+      author: "host",
+      priority: 10,
+      title: "Do this step",
+      meta: "",
+      body: "<p>Only you can.</p>",
+      actions: [{ id: "no", label: "Decline", declines: true }],
+      status: "ready",
+      createdAt: 1,
+      width: "regular",
+    });
+    const call = await connect(h, ["danger", "merge"]);
+
+    const result = await call("choose", {
+      card: "card-step",
+      version: versionOf(h, "card-step"),
+      button: "no",
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0]?.text).toContain("required_action grant");
+    expect(h.supervisor.cards.get("card-step")?.status).toBe("ready");
+  });
+
+  it("refuses to close a live note, which the window would only put aside", async () => {
+    const h = setup(fakeCrewmate());
+    h.supervisor.cards.hostCards.raiseHostCard({
+      id: "card-note",
+      title: "A note",
+      meta: "the app",
+      body: "<p>Read this.</p>",
+      actions: [],
+    });
+    const call = await connect(h, []);
+
+    const result = await call("close_card", { card: "card-note" });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0]?.text).toContain("still live");
+    expect(h.supervisor.cards.shown("card-note")).toBeDefined();
   });
 });

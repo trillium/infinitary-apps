@@ -361,9 +361,7 @@ export class ReportIntake {
       // i18n-exempt: refusal served only to the crewmate
       lead: "Live validation refused",
     });
-    // A loopback name in the words a person reads on a card or on the task's
-    // record is refused as it is recorded, naming the record; only those words
-    // are read, so a plan or run may quote one in the source it tested.
+    // A loopback name in the words a person reads on a card or the task's record is refused as recorded, naming the record; only those words are read.
     if (
       input.kind === "plan" ||
       input.kind === "run" ||

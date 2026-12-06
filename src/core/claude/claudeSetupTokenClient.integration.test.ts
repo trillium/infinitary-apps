@@ -1,6 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { sdkBundledClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { CLIENT_TOKEN_DESCRIPTOR, claudeClientSpawn } from "./claudeClientProcess";
@@ -38,8 +39,8 @@ afterAll(async () => {
 });
 
 async function runClient(token: string): Promise<string> {
-  const executable = resolveClaudeExecutable();
-  if (!executable) throw new Error("The installed Claude client is missing.");
+  // The installed client, else the SDK's own copy, as the other real-client integration tests do.
+  const executable = resolveClaudeExecutable() ?? sdkBundledClaudeClient();
   const home = scratchDir("infinitary-setup-token-client-");
   const child = claudeClientSpawn({ token })({
     command: executable,

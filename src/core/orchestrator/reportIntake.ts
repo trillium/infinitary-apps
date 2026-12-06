@@ -81,7 +81,7 @@ export type ReportIntakeHost = {
   ): { ok: true; words: string; at: number; line?: number } | { ok: false; text: string };
 };
 
-/** The words of a recorded validation input that the merge card draws; ids, digests and file names are not read. */
+/** The words of a recorded validation input that a person reads on a card or on the task's record; ids, digests and file names are not read. */
 function validationWordsOf(input: KeptValidationInput): unknown {
   if (input.kind === "plan")
     return { reason: input.reason, scenarios: input.scenarios.map((s) => ({ action: s.action })) };
@@ -361,8 +361,8 @@ export class ReportIntake {
       // i18n-exempt: refusal served only to the crewmate
       lead: "Live validation refused",
     });
-    // The merge card draws a plan's, a run's and a review's words, and refuses a loopback
-    // name there; refuse it as it is recorded, naming the record. Only the
+    // The words a person reads on a card or on the task's record are a plan's, a
+    // run's and a review's; a loopback name there is refused; refuse it as it is recorded, naming the record. Only the
     // words the card draws are read, so a plan or run may quote one in the
     // source it tested.
     if (

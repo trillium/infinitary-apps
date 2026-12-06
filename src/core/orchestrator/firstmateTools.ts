@@ -501,7 +501,10 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       onReplyAlone: (reply) => {
         // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
         const loopback = loopbackInValue(reply.text, "your reply");
-        if (loopback) return `Nothing was written: ${loopback}`;
+        if (loopback) {
+          host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
+          return `Nothing was written: ${loopback}`;
+        }
         const target = supervisor.cards.targetOf({ actor: "firstmate" }, reply.cardId);
         const cardId = target.kind === "new" ? resolveFirstmateCardId(reply.cardId) : target.id;
         const others = target.kind !== "new" && target.kind !== "own";

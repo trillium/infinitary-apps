@@ -260,7 +260,7 @@ function loopbackRefusalFor(
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
   const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
-  return `${found}, which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
+  return `${found}, which only reaches the reader's own device, not the computer that serves the page; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
 }
 
 /** The first loopback name in an HTML body's copy and the attributes people read; script and style are not copy. */
@@ -357,9 +357,8 @@ export function loopbackInBody(
 const CARD_PLACE = "the card";
 
 /**
- * A product fact: a card is read on the captain's computer, where
- * `localhost` names that computer and nothing else, so a loopback name in a
- * card's words points at the wrong machine. The title, each action's label,
+ * A product fact: a loopback name only reaches the reader's own device, so
+ * in a card's words it points at the wrong machine. The title, each action's label,
  * the copy and the card's other shown words (`sinceSeen`, `requiredActions`,
  * `riskDeclaration`, `planParts`, `browserHandoff`'s reason and after, never
  * its site, `allows`, `standing` and `reply`) are read, and script and style

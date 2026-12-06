@@ -1058,7 +1058,7 @@ describe("FirstmateAgent", () => {
 
   it("refuses a first mate's reply alone that names a loopback address and writes no line", async () => {
     // The captain: all localhost names in cards are replaced by the Tailscale short name.
-    const { session, supervisor, specs } = setup();
+    const { session, supervisor, specs, tasks } = setup();
     const cardId = supervisor.addFirstmateCard({
       title: "Pick one",
       body: "<p>A or B.</p>",
@@ -1068,8 +1068,13 @@ describe("FirstmateAgent", () => {
     await drained(session, 1);
     const emit = toolsOf(specs).get("emit_card");
     const before = supervisor.cards.thread(cardId).messages.length;
+    const noted = vi.spyOn(tasks.capture, "noteDelivery");
     const refused = await emit?.execute("c9", { id: cardId, reply: "It is at localhost:5173." });
     expect(JSON.stringify(refused)).toContain("your reply names a loopback address");
+    expect(noted).toHaveBeenCalledWith(
+      expect.any(Array),
+      expect.objectContaining({ outcome: "refused", tool: "emit_card", reason: "card-refused" }),
+    );
     expect(supervisor.cards.thread(cardId).messages).toHaveLength(before);
     await emit?.execute("c10", { id: cardId, reply: "It is at studio:5173." });
     expect(supervisor.cards.thread(cardId).messages).toHaveLength(before + 1);

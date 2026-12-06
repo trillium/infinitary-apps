@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "卡片";
 "phoneShortcutOpenDescription" = "在等你處理的卡片上打開 Infinitary：最新的一張，或你選的那張。";
 "phoneShortcutOpenTitle" = "打開等待中的卡片";
+"phoneShortcutReadDescription" = "開啟第一張等待中的卡片並朗讀。";
+"phoneShortcutReadTitle" = "朗讀我的卡片";

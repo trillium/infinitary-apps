@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "Message my first mate in ${applicationName}";
 "Open my ${applicationName} card" = "Open my ${applicationName} card";
 "Open a waiting card in ${applicationName}" = "Open a waiting card in ${applicationName}";
+"Read my ${applicationName} card" = "Read my ${applicationName} card";
 "What’s waiting in ${applicationName}" = "What’s waiting in ${applicationName}";

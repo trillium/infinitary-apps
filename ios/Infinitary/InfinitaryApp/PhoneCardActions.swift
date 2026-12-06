@@ -176,6 +176,8 @@ extension PhoneCardPane {
     func perform(_ operation: @escaping @MainActor () async throws -> Void) {
         let activeHost = host
         guard activeHost.beginChange() else { return }
+        // An answer, a close or a put-away ends this card's reading.
+        CardReader.shared.handle(.answered(card: card.id))
         problem = nil
         side.refused = nil
         Task {

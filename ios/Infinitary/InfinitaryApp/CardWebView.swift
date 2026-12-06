@@ -62,6 +62,9 @@ import SwiftUI
     var onTask: ((String) -> Void)?
     /// A press on one of the body's sound clips' Listen buttons: the clip's served name, caption and length.
     var onSound: ((PhoneJSON) -> Void)?
+    /// Reading a card aloud: the body's frame, once it has said it is there, and the line a tap named while reading.
+    var readFrame: WKFrameInfo?
+    var onReadJump: ((Int) -> Void)?
     /// INF-3296's phone piece: a part or selected words to note, in the body view's points, which the card's popover
     /// opens on; the frame went back to how the card's notes stand; Point at ended in the body.
     var onAnnotate: ((PhoneJSON, CGRect) -> Void)?
@@ -168,6 +171,13 @@ import SwiftUI
         // INF-3468: where the body's focused text box sits, so the card keeps a margin under the whole box as it types.
         configuration.userContentController.addUserScript(CardFocus.script)
         configuration.userContentController.add(CardFocusReader(), contentWorld: CardFocus.world, name: CardFocus.handler)
+        // Reading a card aloud: the body's lines on request, and which line a tap names while reading.
+        if let script = CardReadScript.script {
+            configuration.userContentController.addUserScript(script)
+            let reader = CardReadReader()
+            reader.host = self
+            configuration.userContentController.add(reader, contentWorld: CardReadScript.world, name: CardReadScript.handler)
+        }
         let view = CardBodyView(frame: .zero, configuration: configuration)
         view.onLayout = { [weak self] in self?.revealIfShown() }
         view.onTyping = { [weak self] typing in self?.typing = typing }
@@ -240,6 +250,7 @@ import SwiftUI
         view?.configuration.userContentController.removeScriptMessageHandler(forName: "cardHost", contentWorld: .page)
         view?.configuration.userContentController.removeScriptMessageHandler(forName: CardClaims.handler, contentWorld: CardClaims.world)
         view?.configuration.userContentController.removeScriptMessageHandler(forName: CardFocus.handler, contentWorld: CardFocus.world)
+        view?.configuration.userContentController.removeScriptMessageHandler(forName: CardReadScript.handler, contentWorld: CardReadScript.world)
         assets?.cancel(); assets = nil
         view?.stopLoading(); view?.navigationDelegate = nil; view?.uiDelegate = nil; view = nil
         detachDraft?(); detachDraft = nil
@@ -972,5 +983,43 @@ struct CardWatchdog {
         }
         if cache.values.reduce(0, { $0 + $1.0.count }) + result.0.count <= 32 * 1024 * 1024 { cache[url.absoluteString] = result }
         return result
+    }
+}
+
+/// Reading a card aloud: the script `readAloudScript.ts` bundles, injected into every frame of the card's page in a content
+/// world of its own, which the body's scripts cannot see. It answers only for the body's own frame.
+@MainActor enum CardReadScript {
+    static let world = WKContentWorld.world(name: "card-read")
+    static let handler = "cardRead"
+    static let script: WKUserScript? = {
+        guard let file = Bundle.main.url(forResource: "CardRead.generated", withExtension: "js"),
+              let source = try? String(contentsOf: file, encoding: .utf8) else { return nil }
+        return WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: false, in: world)
+    }()
+}
+
+@MainActor final class CardReadReader: NSObject, WKScriptMessageHandler {
+    weak var host: CardWebHost?
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard !message.frameInfo.isMainFrame, let host, let body = message.body as? [String: Any] else { return }
+        if body["hello"] != nil { host.readFrame = message.frameInfo }
+        if let line = (body["jump"] as? NSNumber)?.intValue { host.onReadJump?(line) }
+    }
+}
+
+extension CardWebHost {
+    /// The lines the drawn body reads aloud, in drawn order, or nil when the body has not drawn or the script is not there.
+    func readLines() async -> [CardReadingPlan.BodyLine]? {
+        guard drawn, failure == nil, let view, let frame = readFrame else { return nil }
+        let result = try? await view.callAsyncJavaScript("return window.infRead ? window.infRead.lines() : null", arguments: [:],
+                                                         in: frame, contentWorld: CardReadScript.world)
+        guard let value = try? PhoneJSON.read(result as Any) else { return nil }
+        return value.list.compactMap(CardReadingPlan.BodyLine.init)
+    }
+
+    /// Tells the body's script whether a reading of this card is on, so a tap on a line names it.
+    func readingOn(_ on: Bool) {
+        guard let view, let frame = readFrame else { return }
+        view.callAsyncJavaScript("window.infRead?.reading(on)", arguments: ["on": on], in: frame, contentWorld: CardReadScript.world, completionHandler: nil)
     }
 }

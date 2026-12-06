@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "카드";
 "phoneShortcutOpenDescription" = "선장님을 기다리는 카드로 Infinitary를 열어요. 가장 최근 카드나 고른 카드를 열어요.";
 "phoneShortcutOpenTitle" = "기다리는 카드 열기";
+"phoneShortcutReadDescription" = "대기 중인 첫 카드를 열고 소리 내어 읽습니다.";
+"phoneShortcutReadTitle" = "내 카드 읽기";

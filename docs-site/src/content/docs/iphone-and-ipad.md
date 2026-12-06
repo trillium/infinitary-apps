@@ -143,6 +143,20 @@ It updates while Infinitary is open on your phone; while Infinitary is closed, i
 Card and task names show while your phone is unlocked.
 When you leave or forget the computer shown, the widget clears and asks you to open Infinitary.
 
+## Read a card aloud
+
+Turn on **Read cards aloud** in the phone's Settings to hear a card instead of reading it.
+It starts off, and while it is off none of this appears.
+
+- A speaker button on each card, or `⌥⌘S` with a keyboard, reads the card in your phone's own voice: its title, then its body as drawn, then its choices, naming the default.
+- A strip under the card shows the line, Pause or Play, Stop, the previous and next line and the speed. While it reads, tap a paragraph in the body to jump there.
+- Press and hold a first mate reply or a message in a card's thread, then choose **Read aloud**.
+- Say "Read my Infinitary card" to Siri to read the first waiting card. Your phone asks you to unlock it first.
+
+Reading stops when you press Stop, reach the end, answer or close the card, open another card, play a sound clip, or the card is revised.
+A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
+Reading never marks a card as seen.
+
 ## Shortcuts and Siri
 
 Infinitary adds three actions to the Shortcuts app, which you can also run from Siri or Spotlight.

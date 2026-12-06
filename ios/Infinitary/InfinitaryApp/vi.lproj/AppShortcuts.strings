@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "Nhắn cho thuyền phó của tôi trong ${applicationName}";
 "Open my ${applicationName} card" = "Mở thẻ ${applicationName} của tôi";
 "Open a waiting card in ${applicationName}" = "Mở thẻ đang chờ trong ${applicationName}";
+"Read my ${applicationName} card" = "Đọc thẻ ${applicationName} của tôi";
 "What’s waiting in ${applicationName}" = "Có gì đang chờ trong ${applicationName}";

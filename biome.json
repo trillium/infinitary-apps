@@ -15,6 +15,7 @@
       "*.md",
       "!.claude",
       "!.lavish",
+      "!tests/browser/fixtures",
       "!src/core/runbooks/parts/map.js",
       "!src/core/runbooks/parts/map.*.js",
       "!src/shared/glimmervoidLayout/vendor"

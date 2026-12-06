@@ -36,6 +36,8 @@ async function bundle(entry: string, name: string, file: string, target = "safar
   else throw new Error(`The phone bundle ${file} produced no script`);
 }
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js");
+// Reading a card aloud: the script the phone injects in a content world of its own into the body's frame.
+await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
 // INF-3830 piece 2: the parent page of each of the captain's panels, built from the desktop's frame controller.
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);

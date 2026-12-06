@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "カード";
 "phoneShortcutOpenDescription" = "あなた待ちのカードで Infinitary を開きます。最新のカードか、選んだカードです。";
 "phoneShortcutOpenTitle" = "待っているカードを開く";
+"phoneShortcutReadDescription" = "最初の待機中カードを開いて読み上げます。";
+"phoneShortcutReadTitle" = "カードを読み上げる";

@@ -1075,6 +1075,30 @@ With no computer joined, each action says to open Infinitary and join a computer
 The actions' fixed words are catalog messages, keyed by message name in the app's own `InfinitaryApp/<tag>.lproj/Localizable.strings`, and their phrases are keyed by the English phrase in `AppShortcuts.strings` (`docs/i18n.md`, "On the phone").
 `PhoneShortcutTests` covers what Check what's waiting says, live and from the record, and what each end of a send says; `PhoneShortcutSendTests` sends through the action's own send to the disposable real-core home and covers a send the computer accepts arriving once, a lost answer saying to check and never sending again, and a send while the computer is out of reach giving up at the limit with nothing arriving afterwards.
 
+## Reading a card aloud
+
+The captain's INA-167 plan, phone part: a card's words are spoken in the phone's own voice, behind the Read cards aloud switch.
+The switch is the phone's own (`@AppStorage("phone.readCardsAloud")`, `CardReader.enabledKey`), on the Appearance page of Settings, and it starts off.
+While it is off there is no speaker button, no ⌥⌘S, no Read aloud menu item, and the Siri phrase says reading is off; turning it off while reading stops the reading.
+
+- **What is read** (`CardRuntime/readAloud.ts`, bundled into `CardRead.generated.js`): the card's title, then the open body as drawn, then the choices, naming the default.
+  The body's lines are a figure's label then its sentence and caption, a picture's alt, a table by row, a question's legend then each option (an option marked recommended says so), and a folded section by its name only.
+  A drawing's own labels, controls and hidden parts are never read.
+  The script runs in a content world of its own in the body's frame (the pattern of `CardClaims`), so the body's scripts never see it, and returns plain facts; the phone words "recommended" and adds the title and the choices (`CardReadingPlan.lines`).
+  `tests/browser/phone-read-aloud.test.ts` holds the order to real card bodies.
+- **Where it starts**: the speaker button in the card's top bar, ⌥⌘S, Read aloud in the menu of a first mate reply or a card thread message, and the Siri phrase "Read my Infinitary card", which opens the first waiting card and reads it once its body has drawn and, like the other shortcuts, needs the phone unlocked.
+  Nothing starts reading by itself: no notification button, no reading of new cards.
+- **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
+  While a reading is on, a tap on a body line that is not a control jumps the reading there; the tap still does what it does without reading.
+  Pause then Play, and a new speed, say the current line again.
+- **When it stops or pauses** (`CardReading`, the pure state machine `CardReadingTests` drives): Stop, the end, an answer, close or put-away, another card in front, a sound clip starting (`CardSound` and a reading take the sound in turn) and a revision stop it; a call, unplugged headphones, the phone locking and the app leaving the front pause it.
+  A late end callback of a line already left is let go by a turn token.
+  There is no background audio mode, and no Lock Screen or Now Playing entry.
+  Reading changes no seen mark.
+- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on a queue of its own, in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings.
+  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=1` swaps in `ClockSpeech`, a stand-in that advances a line per tick, for the journeys.
+- A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
 ## Google in Settings
 
 Settings → Integrations has a Google row for the computer the phone controls, showing who is signed in, with Sign in and Sign out (INF-3454's phone part, the captain's choices where=settings and how=catch); the list's Integrations line names the signed-in account or says Not signed in.

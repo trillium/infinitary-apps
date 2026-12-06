@@ -66,7 +66,10 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+/** A render with no window to follow, such as a static one, reads the names as they stand and starts no read. */
+const namesAsTheyStand = (): ComputerNames => names;
+
 /** The names, drawing again when they change. */
 export function useComputerNames(): ComputerNames {
-  return useSyncExternalStore(subscribe, computerNames);
+  return useSyncExternalStore(subscribe, computerNames, namesAsTheyStand);
 }

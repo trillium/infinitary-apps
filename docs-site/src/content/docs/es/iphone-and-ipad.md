@@ -27,7 +27,7 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "b315f48604c41b5d"
+    "ac29510c2836849e"
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
@@ -189,7 +189,7 @@ Empieza desactivado y, mientras lo esté, nada de esto aparece.
 
 - Un botón de altavoz en cada tarjeta, o `⌥⌘S` con teclado, lee la tarjeta con la voz de tu teléfono: su título, luego su cuerpo tal como se ve y luego sus opciones, indicando la predeterminada.
 - Una barra bajo la tarjeta muestra la línea, Pausa o Reproducir, Detener, la línea anterior y la siguiente, y la velocidad. Mientras lee, toca un párrafo del cuerpo para saltar allí.
-- Mantén pulsada una respuesta del primer oficial o un mensaje del hilo de una tarjeta y elige **Leer en voz alta**.
+- Toca el botón de altavoz junto a una respuesta del primer oficial o un mensaje del hilo de una tarjeta para escuchar solo ese. Detener termina la lectura.
 - Dile a Siri «Read my Infinitary card» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
 
 La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.

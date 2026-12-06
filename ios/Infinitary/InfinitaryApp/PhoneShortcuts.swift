@@ -108,15 +108,17 @@ struct ReadWaitingCardIntent: AppIntent {
     @Dependency private var model: PhoneModel
 
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard CardReader.enabled else { return .result(dialog: "\(PhoneMessages.phoneReadOff())") }
         let glance = PhoneGlanceStore.shown()
-        guard let computer = glance?.computer else { return .result(dialog: "\(PhoneMessages.phoneWidgetJoin())") }
-        guard let first = glance?.cards.first else {
+        switch CardReadAsk.outcome(enabled: CardReader.enabled, joined: glance?.computer != nil, firstCard: glance?.cards.first?.id) {
+        case .off: return .result(dialog: "\(PhoneMessages.phoneReadOff())")
+        case .notJoined: return .result(dialog: "\(PhoneMessages.phoneWidgetJoin())")
+        case .none:
             model.open(.home)
             return .result(dialog: "\(PhoneMessages.phoneReadNone())")
+        case .read(let card):
+            CardReader.shared.read(onceDrawn: card)
+            if let computer = glance?.computer { model.open(.card(id: card, computer: computer.pin)) }
         }
-        CardReader.shared.read(onceDrawn: first.id)
-        model.open(.card(id: first.id, computer: computer.pin))
         return .result(dialog: "")
     }
 }

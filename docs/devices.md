@@ -1828,7 +1828,7 @@ A page that loads another document (a reload after a crash too), whose window is
 A window whose renderer crashed and has not loaded again keeps its last entry until it loads again or is destroyed, because the shell hears no end from a crashed page that stays.
 A panel that is mounted but not yet shown (the warm panel) reports nothing until the key shows it, and one whose first reads failed never reports.
 At each welcome after a redial the program sends again the newest report of every page it still has, because a first mate that dropped forgot them.
-A row goes when no window of its surface has an entry left, or when that surface's last connection goes (`onViewDevice`); this computer's row has no entry only while no page of it is open.
+A row goes when no window of its surface has an entry left, or when that surface's last connection goes (`onViewDevice`); this computer's row has no entry while no page of it is open, and between its connection closing and the redial, when its pages are told again.
 
 Where it is sent:
 

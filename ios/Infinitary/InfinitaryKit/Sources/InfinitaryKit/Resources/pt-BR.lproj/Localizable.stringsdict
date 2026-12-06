@@ -2955,6 +2955,42 @@
       <string>Sempre que chegam novos eventos. O Infinitary verifica a cada %1$ld minutos.</string>
     </dict>
   </dict>
+  <key>settingsClaudePoolSummaryCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld token</string>
+      <key>many</key>
+      <string>%1$ld de tokens</string>
+      <key>other</key>
+      <string>%1$ld tokens</string>
+    </dict>
+  </dict>
+  <key>settingsClaudePoolSummaryNext</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld token · o próximo usa %2$@</string>
+      <key>many</key>
+      <string>%1$ld de tokens · o próximo usa %2$@</string>
+      <key>other</key>
+      <string>%1$ld tokens · o próximo usa %2$@</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

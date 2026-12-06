@@ -4014,6 +4014,98 @@ public enum PhoneMessages {
     public static func `settingsAutomationZoneNote`() -> String { PhoneWords.format("settingsAutomationZoneNote", []) }
     public static func `settingsAutomationZoneNoteThere`(`where`: String) -> String { PhoneWords.format("settingsAutomationZoneNoteThere", [`where`]) }
     public static func `settingsAutomationZoneThisComputer`(`zone`: String) -> String { PhoneWords.format("settingsAutomationZoneThisComputer", [`zone`]) }
+    public static func `settingsClaudePoolAdd`() -> String { PhoneWords.format("settingsClaudePoolAdd", []) }
+    public static func `settingsClaudePoolAddFileLabel`() -> String { PhoneWords.format("settingsClaudePoolAddFileLabel", []) }
+    public static func `settingsClaudePoolAddFileLink`() -> String { PhoneWords.format("settingsClaudePoolAddFileLink", []) }
+    public static func `settingsClaudePoolAddFilePlaceholder`() -> String { PhoneWords.format("settingsClaudePoolAddFilePlaceholder", []) }
+    public static func `settingsClaudePoolAddNameLabel`() -> String { PhoneWords.format("settingsClaudePoolAddNameLabel", []) }
+    public static func `settingsClaudePoolAddNamePlaceholder`() -> String { PhoneWords.format("settingsClaudePoolAddNamePlaceholder", []) }
+    public static func `settingsClaudePoolAddPasteLink`() -> String { PhoneWords.format("settingsClaudePoolAddPasteLink", []) }
+    public static func `settingsClaudePoolAddSubmit`() -> String { PhoneWords.format("settingsClaudePoolAddSubmit", []) }
+    public static func `settingsClaudePoolAddTokenHint`() -> String { PhoneWords.format("settingsClaudePoolAddTokenHint", []) }
+    public static func `settingsClaudePoolAddTokenLabel`() -> String { PhoneWords.format("settingsClaudePoolAddTokenLabel", []) }
+    public static func `settingsClaudePoolCancel`() -> String { PhoneWords.format("settingsClaudePoolCancel", []) }
+    public static func `settingsClaudePoolClose`() -> String { PhoneWords.format("settingsClaudePoolClose", []) }
+    public static func `settingsClaudePoolKeep`() -> String { PhoneWords.format("settingsClaudePoolKeep", []) }
+    public static func `settingsClaudePoolMenu`() -> String { PhoneWords.format("settingsClaudePoolMenu", []) }
+    public static func `settingsClaudePoolMoved`(`name`: String, `place`: String) -> String { PhoneWords.format("settingsClaudePoolMoved", [`name`, `place`]) }
+    public static func `settingsClaudePoolNextAllPaused`() -> String { PhoneWords.format("settingsClaudePoolNextAllPaused", []) }
+    public static func `settingsClaudePoolNextAllUnreadable`() -> String { PhoneWords.format("settingsClaudePoolNextAllUnreadable", []) }
+    public static func `settingsClaudePoolNextEveryHeld`(`time`: String) -> String { PhoneWords.format("settingsClaudePoolNextEveryHeld", [`time`]) }
+    public static func `settingsClaudePoolNextFirst`() -> String { PhoneWords.format("settingsClaudePoolNextFirst", []) }
+    public static func `settingsClaudePoolNextFirstPaused`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextFirstPaused", [`name`]) }
+    public static func `settingsClaudePoolNextFirstReserve`() -> String { PhoneWords.format("settingsClaudePoolNextFirstReserve", []) }
+    public static func `settingsClaudePoolNextFirstRoom`() -> String { PhoneWords.format("settingsClaudePoolNextFirstRoom", []) }
+    public static func `settingsClaudePoolNextFirstSpent`() -> String { PhoneWords.format("settingsClaudePoolNextFirstSpent", []) }
+    public static func `settingsClaudePoolNextLabel`() -> String { PhoneWords.format("settingsClaudePoolNextLabel", []) }
+    public static func `settingsClaudePoolNextMostLeft`() -> String { PhoneWords.format("settingsClaudePoolNextMostLeft", []) }
+    public static func `settingsClaudePoolNextNone`() -> String { PhoneWords.format("settingsClaudePoolNextNone", []) }
+    public static func `settingsClaudePoolNextPassedHeld`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedHeld", [`name`]) }
+    public static func `settingsClaudePoolNextPassedReserve`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedReserve", [`name`]) }
+    public static func `settingsClaudePoolNextPassedSpent`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedSpent", [`name`]) }
+    public static func `settingsClaudePoolNextPassedUnreadable`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedUnreadable", [`name`]) }
+    public static func `settingsClaudePoolNextPausedReserve`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPausedReserve", [`name`]) }
+    public static func `settingsClaudePoolNextPausedSpent`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPausedSpent", [`name`]) }
+    public static func `settingsClaudePoolOpen`() -> String { PhoneWords.format("settingsClaudePoolOpen", []) }
+    public static func `settingsClaudePoolOverridden`() -> String { PhoneWords.format("settingsClaudePoolOverridden", []) }
+    public static func `settingsClaudePoolProblemAccount`() -> String { PhoneWords.format("settingsClaudePoolProblemAccount", []) }
+    public static func `settingsClaudePoolProblemAllowance`() -> String { PhoneWords.format("settingsClaudePoolProblemAllowance", []) }
+    public static func `settingsClaudePoolProblemFailed`() -> String { PhoneWords.format("settingsClaudePoolProblemFailed", []) }
+    public static func `settingsClaudePoolProblemFile`() -> String { PhoneWords.format("settingsClaudePoolProblemFile", []) }
+    public static func `settingsClaudePoolProblemMissing`() -> String { PhoneWords.format("settingsClaudePoolProblemMissing", []) }
+    public static func `settingsClaudePoolProblemReserve`() -> String { PhoneWords.format("settingsClaudePoolProblemReserve", []) }
+    public static func `settingsClaudePoolProblemSecretsLocked`() -> String { PhoneWords.format("settingsClaudePoolProblemSecretsLocked", []) }
+    public static func `settingsClaudePoolProblemToken`() -> String { PhoneWords.format("settingsClaudePoolProblemToken", []) }
+    public static func `settingsClaudePoolProblemTwice`() -> String { PhoneWords.format("settingsClaudePoolProblemTwice", []) }
+    public static func `settingsClaudePoolRemoveConfirm`() -> String { PhoneWords.format("settingsClaudePoolRemoveConfirm", []) }
+    public static func `settingsClaudePoolRemoveWarning`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolRemoveWarning", [`name`]) }
+    public static func `settingsClaudePoolRenameLabel`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolRenameLabel", [`name`]) }
+    public static func `settingsClaudePoolRenameSave`() -> String { PhoneWords.format("settingsClaudePoolRenameSave", []) }
+    public static func `settingsClaudePoolReplaceLabel`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolReplaceLabel", [`name`]) }
+    public static func `settingsClaudePoolReplaceSave`() -> String { PhoneWords.format("settingsClaudePoolReplaceSave", []) }
+    public static func `settingsClaudePoolReserveLess`() -> String { PhoneWords.format("settingsClaudePoolReserveLess", []) }
+    public static func `settingsClaudePoolReserveMore`() -> String { PhoneWords.format("settingsClaudePoolReserveMore", []) }
+    public static func `settingsClaudePoolReserveNeedsSource`() -> String { PhoneWords.format("settingsClaudePoolReserveNeedsSource", []) }
+    public static func `settingsClaudePoolReserveValue`(`percent`: String) -> String { PhoneWords.format("settingsClaudePoolReserveValue", [`percent`]) }
+    public static func `settingsClaudePoolRowName`() -> String { PhoneWords.format("settingsClaudePoolRowName", []) }
+    public static func `settingsClaudePoolRuleLabel`() -> String { PhoneWords.format("settingsClaudePoolRuleLabel", []) }
+    public static func `settingsClaudePoolRuleMostLeft`() -> String { PhoneWords.format("settingsClaudePoolRuleMostLeft", []) }
+    public static func `settingsClaudePoolRuleMostLeftHint`() -> String { PhoneWords.format("settingsClaudePoolRuleMostLeftHint", []) }
+    public static func `settingsClaudePoolRuleOrder`() -> String { PhoneWords.format("settingsClaudePoolRuleOrder", []) }
+    public static func `settingsClaudePoolRuleOrderHint`() -> String { PhoneWords.format("settingsClaudePoolRuleOrderHint", []) }
+    public static func `settingsClaudePoolSourceFile`() -> String { PhoneWords.format("settingsClaudePoolSourceFile", []) }
+    public static func `settingsClaudePoolSourceFilePlaceholder`() -> String { PhoneWords.format("settingsClaudePoolSourceFilePlaceholder", []) }
+    public static func `settingsClaudePoolSourceLabel`() -> String { PhoneWords.format("settingsClaudePoolSourceLabel", []) }
+    public static func `settingsClaudePoolSourceNone`() -> String { PhoneWords.format("settingsClaudePoolSourceNone", []) }
+    public static func `settingsClaudePoolSourceNoneHint`() -> String { PhoneWords.format("settingsClaudePoolSourceNoneHint", []) }
+    public static func `settingsClaudePoolSourcePlainHttp`() -> String { PhoneWords.format("settingsClaudePoolSourcePlainHttp", []) }
+    public static func `settingsClaudePoolSourceSave`() -> String { PhoneWords.format("settingsClaudePoolSourceSave", []) }
+    public static func `settingsClaudePoolSourceUrl`() -> String { PhoneWords.format("settingsClaudePoolSourceUrl", []) }
+    public static func `settingsClaudePoolSourceUrlPlaceholder`() -> String { PhoneWords.format("settingsClaudePoolSourceUrlPlaceholder", []) }
+    public static func `settingsClaudePoolSummaryCount`(`count`: Int) -> String { PhoneWords.format("settingsClaudePoolSummaryCount", [`count`]) }
+    public static func `settingsClaudePoolSummaryNext`(`count`: Int, `name`: String) -> String { PhoneWords.format("settingsClaudePoolSummaryNext", [`count`, `name`]) }
+    public static func `settingsClaudePoolSummaryNone`() -> String { PhoneWords.format("settingsClaudePoolSummaryNone", []) }
+    public static func `settingsClaudePoolTitle`() -> String { PhoneWords.format("settingsClaudePoolTitle", []) }
+    public static func `settingsClaudePoolTokenDrag`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolTokenDrag", [`name`]) }
+    public static func `settingsClaudePoolTokenFile`(`file`: String) -> String { PhoneWords.format("settingsClaudePoolTokenFile", [`file`]) }
+    public static func `settingsClaudePoolTokenHeld`(`time`: String) -> String { PhoneWords.format("settingsClaudePoolTokenHeld", [`time`]) }
+    public static func `settingsClaudePoolTokenKept`() -> String { PhoneWords.format("settingsClaudePoolTokenKept", []) }
+    public static func `settingsClaudePoolTokenLeft`(`percent`: String) -> String { PhoneWords.format("settingsClaudePoolTokenLeft", [`percent`]) }
+    public static func `settingsClaudePoolTokenMenu`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolTokenMenu", [`name`]) }
+    public static func `settingsClaudePoolTokenMoveDown`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolTokenMoveDown", [`name`]) }
+    public static func `settingsClaudePoolTokenMoveUp`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolTokenMoveUp", [`name`]) }
+    public static func `settingsClaudePoolTokenNext`() -> String { PhoneWords.format("settingsClaudePoolTokenNext", []) }
+    public static func `settingsClaudePoolTokenPauseLabel`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolTokenPauseLabel", [`name`]) }
+    public static func `settingsClaudePoolTokenPaused`() -> String { PhoneWords.format("settingsClaudePoolTokenPaused", []) }
+    public static func `settingsClaudePoolTokenPrint`(`fingerprint`: String) -> String { PhoneWords.format("settingsClaudePoolTokenPrint", [`fingerprint`]) }
+    public static func `settingsClaudePoolTokenRemove`() -> String { PhoneWords.format("settingsClaudePoolTokenRemove", []) }
+    public static func `settingsClaudePoolTokenRename`() -> String { PhoneWords.format("settingsClaudePoolTokenRename", []) }
+    public static func `settingsClaudePoolTokenReplace`() -> String { PhoneWords.format("settingsClaudePoolTokenReplace", []) }
+    public static func `settingsClaudePoolTokensLabel`() -> String { PhoneWords.format("settingsClaudePoolTokensLabel", []) }
+    public static func `settingsClaudeTokenSecretLabel`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenSecretLabel", [`account`]) }
+    public static func `settingsClaudeTokenUseOperation`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenUseOperation", [`account`]) }
+    public static func `settingsClaudeTokenUseReason`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokenUseReason", [`account`]) }
+    public static func `settingsClaudeTokenUseResult`() -> String { PhoneWords.format("settingsClaudeTokenUseResult", []) }
     public static func `settingsClaudeTokensAccountName`() -> String { PhoneWords.format("settingsClaudeTokensAccountName", []) }
     public static func `settingsClaudeTokensAdd`() -> String { PhoneWords.format("settingsClaudeTokensAdd", []) }
     public static func `settingsClaudeTokensAddUnavailable`() -> String { PhoneWords.format("settingsClaudeTokensAddUnavailable", []) }
@@ -5160,6 +5252,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsForgetRemovesThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgetRemovesThere", [`mac`]) }
     public static func `settingsSecretsForgottenThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsForgottenThere", [`mac`]) }
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
+    public static func `settingsSecretsKeptClaudeToken`() -> String { PhoneWords.format("settingsSecretsKeptClaudeToken", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
     public static func `settingsSecretsKeptSignIn`() -> String { PhoneWords.format("settingsSecretsKeptSignIn", []) }
@@ -10298,6 +10391,98 @@ extension PhoneWords {
         "settingsAutomationZoneNote": [],
         "settingsAutomationZoneNoteThere": ["where"],
         "settingsAutomationZoneThisComputer": ["zone"],
+        "settingsClaudePoolAdd": [],
+        "settingsClaudePoolAddFileLabel": [],
+        "settingsClaudePoolAddFileLink": [],
+        "settingsClaudePoolAddFilePlaceholder": [],
+        "settingsClaudePoolAddNameLabel": [],
+        "settingsClaudePoolAddNamePlaceholder": [],
+        "settingsClaudePoolAddPasteLink": [],
+        "settingsClaudePoolAddSubmit": [],
+        "settingsClaudePoolAddTokenHint": [],
+        "settingsClaudePoolAddTokenLabel": [],
+        "settingsClaudePoolCancel": [],
+        "settingsClaudePoolClose": [],
+        "settingsClaudePoolKeep": [],
+        "settingsClaudePoolMenu": [],
+        "settingsClaudePoolMoved": ["name", "place"],
+        "settingsClaudePoolNextAllPaused": [],
+        "settingsClaudePoolNextAllUnreadable": [],
+        "settingsClaudePoolNextEveryHeld": ["time"],
+        "settingsClaudePoolNextFirst": [],
+        "settingsClaudePoolNextFirstPaused": ["name"],
+        "settingsClaudePoolNextFirstReserve": [],
+        "settingsClaudePoolNextFirstRoom": [],
+        "settingsClaudePoolNextFirstSpent": [],
+        "settingsClaudePoolNextLabel": [],
+        "settingsClaudePoolNextMostLeft": [],
+        "settingsClaudePoolNextNone": [],
+        "settingsClaudePoolNextPassedHeld": ["name"],
+        "settingsClaudePoolNextPassedReserve": ["name"],
+        "settingsClaudePoolNextPassedSpent": ["name"],
+        "settingsClaudePoolNextPassedUnreadable": ["name"],
+        "settingsClaudePoolNextPausedReserve": ["name"],
+        "settingsClaudePoolNextPausedSpent": ["name"],
+        "settingsClaudePoolOpen": [],
+        "settingsClaudePoolOverridden": [],
+        "settingsClaudePoolProblemAccount": [],
+        "settingsClaudePoolProblemAllowance": [],
+        "settingsClaudePoolProblemFailed": [],
+        "settingsClaudePoolProblemFile": [],
+        "settingsClaudePoolProblemMissing": [],
+        "settingsClaudePoolProblemReserve": [],
+        "settingsClaudePoolProblemSecretsLocked": [],
+        "settingsClaudePoolProblemToken": [],
+        "settingsClaudePoolProblemTwice": [],
+        "settingsClaudePoolRemoveConfirm": [],
+        "settingsClaudePoolRemoveWarning": ["name"],
+        "settingsClaudePoolRenameLabel": ["name"],
+        "settingsClaudePoolRenameSave": [],
+        "settingsClaudePoolReplaceLabel": ["name"],
+        "settingsClaudePoolReplaceSave": [],
+        "settingsClaudePoolReserveLess": [],
+        "settingsClaudePoolReserveMore": [],
+        "settingsClaudePoolReserveNeedsSource": [],
+        "settingsClaudePoolReserveValue": ["percent"],
+        "settingsClaudePoolRowName": [],
+        "settingsClaudePoolRuleLabel": [],
+        "settingsClaudePoolRuleMostLeft": [],
+        "settingsClaudePoolRuleMostLeftHint": [],
+        "settingsClaudePoolRuleOrder": [],
+        "settingsClaudePoolRuleOrderHint": [],
+        "settingsClaudePoolSourceFile": [],
+        "settingsClaudePoolSourceFilePlaceholder": [],
+        "settingsClaudePoolSourceLabel": [],
+        "settingsClaudePoolSourceNone": [],
+        "settingsClaudePoolSourceNoneHint": [],
+        "settingsClaudePoolSourcePlainHttp": [],
+        "settingsClaudePoolSourceSave": [],
+        "settingsClaudePoolSourceUrl": [],
+        "settingsClaudePoolSourceUrlPlaceholder": [],
+        "settingsClaudePoolSummaryCount": ["count"],
+        "settingsClaudePoolSummaryNext": ["count", "name"],
+        "settingsClaudePoolSummaryNone": [],
+        "settingsClaudePoolTitle": [],
+        "settingsClaudePoolTokenDrag": ["name"],
+        "settingsClaudePoolTokenFile": ["file"],
+        "settingsClaudePoolTokenHeld": ["time"],
+        "settingsClaudePoolTokenKept": [],
+        "settingsClaudePoolTokenLeft": ["percent"],
+        "settingsClaudePoolTokenMenu": ["name"],
+        "settingsClaudePoolTokenMoveDown": ["name"],
+        "settingsClaudePoolTokenMoveUp": ["name"],
+        "settingsClaudePoolTokenNext": [],
+        "settingsClaudePoolTokenPauseLabel": ["name"],
+        "settingsClaudePoolTokenPaused": [],
+        "settingsClaudePoolTokenPrint": ["fingerprint"],
+        "settingsClaudePoolTokenRemove": [],
+        "settingsClaudePoolTokenRename": [],
+        "settingsClaudePoolTokenReplace": [],
+        "settingsClaudePoolTokensLabel": [],
+        "settingsClaudeTokenSecretLabel": ["account"],
+        "settingsClaudeTokenUseOperation": ["account"],
+        "settingsClaudeTokenUseReason": ["account"],
+        "settingsClaudeTokenUseResult": [],
         "settingsClaudeTokensAccountName": [],
         "settingsClaudeTokensAdd": [],
         "settingsClaudeTokensAddUnavailable": [],
@@ -11444,6 +11629,7 @@ extension PhoneWords {
         "settingsSecretsForgetRemovesThere": ["mac"],
         "settingsSecretsForgottenThere": ["mac"],
         "settingsSecretsHistoryExported": [],
+        "settingsSecretsKeptClaudeToken": [],
         "settingsSecretsKeptForProgram": [],
         "settingsSecretsKeptLeftOver": [],
         "settingsSecretsKeptSignIn": [],
@@ -12735,6 +12921,8 @@ extension PhoneWords {
         "settingsAutomationRunCatchingUpMissed": "count",
         "settingsAutomationRunEvents": "count",
         "settingsAutomationRunsEachTimeLooks": "count",
+        "settingsClaudePoolSummaryCount": "count",
+        "settingsClaudePoolSummaryNext": "count",
         "settingsDevicesCarryAsk": "count",
         "settingsDevicesCarryEarlier": "count",
         "settingsDevicesRemoveRunsAfter": "count",

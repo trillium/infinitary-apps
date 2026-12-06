@@ -8,6 +8,8 @@ source:
     "56bca856585f99c8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
+  "#several-claude-tokens":
+    "581fe96a811b4ef4"
   "#your-google-ai-plan-through-antigravity":
     "929b90bc58499424"
   "#read-your-plans-allowance":

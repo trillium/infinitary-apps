@@ -46,7 +46,6 @@ import {
 } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
 import { provisionTaskTemp } from "../tasks/taskTemp";
-import { withCommitName } from "../workspace/commitName";
 import type { CrewCore } from "./crewCore";
 import { foldRecoveryText, foldTold, heardFold } from "./crewFolds";
 import type { InterruptSource, MoveTarget, TaskRuntime } from "./crewRuntime";
@@ -271,8 +270,8 @@ export class CrewSessions {
     // A computer that runs work resolves its own (`SessionHost`); a fenced
     // session has no shell to commit from.
     const commitName = this.core.options.commitName;
-    if (commitName && crewmate.machineId === LOCAL_MACHINE_ID && !spec.fenced)
-      spec.shell = withCommitName(spec.shell, await commitName(spec.cwd));
+    if (crewmate.machineId === LOCAL_MACHINE_ID && !spec.fenced)
+      spec.shell = await this.core.toolHooks.homeShell(task.id, spec, commitName);
     if (this.core.disposed()) throw new Error("This computer is stopping.");
     beforeOpen?.(spec.model);
     const session = await factory.open(spec);
@@ -417,7 +416,8 @@ export class CrewSessions {
   /**
    * What a crewmate whose conversation replaced its task's earlier one is
    * told first, queued once on its lane: the brief its first turn served,
-   * read back off the record, and where its earlier conversation's
+   * read back off the record (a review's without its review section, which
+   * its current assignment carries, `refreshReview`), and where its earlier conversation's
    * transcript is saved on the computer it runs on. The turn that brings it
    * back serves the wake first, and a quit before that turn ends clean
    * still has the row.
@@ -428,11 +428,20 @@ export class CrewSessions {
     machine: string,
     restart: CrewmateRestart,
   ): void {
+    const record = this.core.options.tasks.get(taskId);
     const briefed = this.core.options.tasks
       .timeline(taskId)
       .filter((event) => event.kind === "briefed")
       .at(-1);
-    const brief = briefed ? this.core.options.tasks.servedBrief(briefed) : undefined;
+    const served = briefed ? this.core.options.tasks.servedBrief(briefed) : undefined;
+    // A review's served brief opens with its review section (`mintBrief` puts the
+    // task's prompt first), which names a version that may have moved: the
+    // restarted turn serves it current (`refreshReview`), so the wake keeps only
+    // the sections after it - the basis, the reviewed plan, policies - and the
+    // reviewer reads each once.
+    const prompt = record && this.core.reviewBuilderOf(record) ? record.prompt : "";
+    const review = Boolean(prompt) && served?.startsWith(prompt) === true;
+    const brief = review ? served?.slice(prompt.length).trimStart() : served;
     const earlier = this.savedConversation(taskId, machine, restart.from);
     this.core.options.inbox.enqueueWake(
       taskId,
@@ -440,6 +449,7 @@ export class CrewSessions {
         restart,
         taskKey,
         ...(brief ? { brief } : {}),
+        ...(review ? { reviewRest: true as const } : {}),
         ...(earlier ? { earlier } : {}),
       }),
       "agent",
@@ -1044,8 +1054,8 @@ export class CrewSessions {
           taskId: record.id,
           machineId: machine,
           cwd,
-          ...(fresh ? {} : { resumeToken: record.sessionFile }),
-          ...(restarting ? { fresh: true } : {}),
+          ...(fresh || move?.fresh ? {} : { resumeToken: record.sessionFile }),
+          ...(restarting || move?.fresh ? { fresh: true } : {}),
           ...(reattaching ? { reattach: true } : {}),
           ...asked,
           ...this.core.toolHooks.crewmateHooks(task, livePersonal),

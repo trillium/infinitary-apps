@@ -83,6 +83,8 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
    * the words the model acts on now, so its tools may name the message.
    */
   holdsWords(askId: string): boolean;
+  /** Captain messages accepted as mid-turn steers in the running turn that are not yet marked read. */
+  unreadSteers(): readonly string[];
   /** The app's catalog dispatch, once the window has bound it. */
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
@@ -167,6 +169,7 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
     // guidance: it holds a kept merge until its crewmate declares it (FI3-662).
     captainWords: host.turn.origin === "captain-turn",
     ...steeredPictures(host.asks),
+    ...(host.asks.actionFiles().length ? { attachedFiles: host.asks.actionFiles() } : {}),
     asks: host.asks.actionAsks().map((ask) => ask.id),
   });
   const steered = (taskId: string) => {
@@ -939,6 +942,7 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       host.asks,
       (id) => host.holdsWords(id),
       (id) => host.options.supervisor.askEnding.nameRefusal(id),
+      () => host.unreadSteers(),
     );
     return {
       ...attributed,

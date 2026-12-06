@@ -5,29 +5,31 @@ source:
   "#the-stack":
     "708592d99e378612"
   "#the-list":
-    "14ed0ede60e3adc8"
+    "849a894a786ac0a8"
   "#notes-and-decisions":
-    "2df084835111aaa8"
+    "bf6b3aee1900440d"
   "#answering-a-decision":
-    "f8589edcef5be450"
+    "1a7c11089dffd9a4"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
-    "35aa66e84f9138ba"
+    "e8a0fea915178768"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "0f0199e57c015636"
+    "991e188c22a3d426"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "ab5bbeeb4528aa03"
+    "a40769bf23778a27"
   "#things-only-you-can-do":
     "57e2669030332ef6"
   "#past-cards":
-    "b12b6f2d6a96a319"
+    "74377ec88be08c7d"
 title: Cartões e decisões
 description: Como o seu imediato e a sua tripulação trazem respostas e decisões para você em cartões, e como respondê-los.
 ---
@@ -54,10 +56,11 @@ As teclas desta página são as padrão; [Teclado](/pt-br/keyboard/) lista todas
 ## A lista {#the-list}
 
 Para ver todos os cartões em espera de uma vez, pressione **Lista** à esquerda dos números dos cartões, ou ⇧⌘U (Ctrl+Shift+U no Linux e no Windows).
-Cada cartão vira uma linha, na mesma ordem da pilha, com o tipo, a chave da tarefa, o título e quando chegou; um ponto marca um cartão que você ainda não leu.
+Cada cartão vira uma linha, na mesma ordem da pilha, com o tipo, a chave da tarefa, o título e quando chegou; um ponto azul marca um cartão que você ainda não leu, e um ponto laranja marca um cujo tripulante está trabalhando agora (substituindo o ponto azul enquanto o título continua claro e em negrito).
 Pressione uma linha, ou vá até ela com ↑ e ↓ e pressione Enter, para abrir o cartão.
 Depois que você responde ou deixa o cartão de lado, a lista volta com o próximo cartão selecionado; Esc ou **Voltar à lista** volta sem responder.
 Sob o ponteiro, uma linha oferece **Deixar de lado**, e uma nota oferece também a própria marca, para você resolvê-la sem abrir.
+O sinal de menos no canto superior direito da barra de título da lista deixa todos os cartões de lado de uma vez, como faz ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows), para liberar o meio da janela.
 Os cartões deixados de lado ficam recolhidos no fim da lista.
 Pressione **Pilha** para voltar a ver um cartão por vez; o app lembra a sua escolha.
 
@@ -73,7 +76,7 @@ Um cartão é de um entre dois tipos, indicado no topo:
 - Uma **Decisão** pede que você escolha.
   Ela oferece duas ou três escolhas, e a que o autor recomenda é o botão principal.
 
-A maioria das decisões também tem um botão discreto, **Recusar**, para dizer não a todas as escolhas.
+A maioria das decisões também tem um botão discreto, **Recusar**, para encerrar o cartão sem nenhuma das escolhas; escreva no campo abaixo se quiser dizer o motivo.
 
 ## Responder a uma decisão {#answering-a-decision}
 
@@ -89,6 +92,7 @@ Clicar dentro do cartão nunca envia nada por conta própria.
 - Uma pergunta que você pode pular marca essa opção como **Padrão**.
   Se você não mexer na pergunta, sua resposta é a padrão.
 - Uma contagem ao lado dos botões diz quantas perguntas ainda precisam de resposta.
+  Quando os botões não cabem em uma linha, a contagem e **Recusar** ficam ao lado do campo de resposta.
 - Cada pergunta com opções termina com **Outra coisa**.
   Escolha essa opção e escreva sua própria resposta no campo que se abre.
 
@@ -123,6 +127,14 @@ Ao lado, **Copiar** copia as palavras selecionadas por inteiro, como o ⌘C (Ctr
 Um clique com o botão direito em palavras selecionadas na janela principal do Infinitary abre um menu com **Copiar**; em um campo de texto, ele também tem **Recortar**, **Colar** e **Selecionar Tudo**.
 Uma página da web na aba Navegador de uma tarefa, uma imagem aberta e o grafo de conhecimento mantêm o próprio clique com o botão direito.
 
+Você também pode mover um cursor pelas palavras de um cartão e selecionar ou responder pelo teclado, como nos modos normal e visual do Vim.
+Com as teclas do Vim ou do Tmux, pressionar uma tecla de movimento em um cartão (`h`, `j`, `k`, `l`, `w`, `b`, `e`, `0`, `$`, `G`, ←, →, Home ou End) mostra o cursor onde você clicou ou nas primeiras palavras visíveis, enquanto ↑, ↓ e Espaço continuam rolando e levando o cursor junto.
+Com outras teclas, procure **Mover um cursor no cartão** nos comandos (ou **Selecionar palavras no cartão** para selecionar direto).
+Em um cartão de decisão, use `{` e `}` com Vim ou Tmux (ou **Próxima pergunta** e **Pergunta anterior** com outras teclas) para passar entre perguntas e para os botões do rodapé depois da última; Espaço escolhe uma opção, Enter escolhe uma opção única e passa à próxima pergunta, `1` a `9` escolhem por número, e `i` ou Enter abrem um campo de texto onde Esc volta ao cursor.
+A partir do cursor, pressione Shift com uma seta (ou `v` com Vim ou Tmux) para selecionar palavras, amplie a seleção com as teclas de movimento (`o` troca as pontas com Vim ou Tmux) e pressione Enter para escrever uma nota, `y` para copiar ou `V` (Shift+V) com Vim ou Tmux para apontar para a parte inteira.
+Esc sai da seleção de volta ao cursor e um segundo Esc oculta o cursor; depois de colocar uma nota na fila, o cursor volta ao fim dessas palavras.
+Uma faixa no pé da janela lista as teclas ativas de cada modo.
+
 Cada nota espera na conversa do cartão, marcada **Não enviada**, com **Editar** e **Remover**.
 **Apontar para** se desliga depois de cada nota, então pressione de novo para a próxima parte.
 Com duas notas esperando, **Chat** mostra **Enviar 2 notas**, e as envia juntas como uma única resposta.
@@ -147,11 +159,23 @@ Cada cartão tem um sinal de menos no canto, **Deixar de lado**.
 Ele esconde o cartão sem respondê-lo.
 Suas escolhas e o que você digitou ficam com ele.
 O cartão espera em Aguardando você, em Tarefas, e volta quando o autor o muda.
+Em uma decisão, o trabalho que aguarda essa decisão continua parado até você responder ou pressionar **Recusar**.
 
 - **Deixar o cartão de lado**: ⇧⌘M (Ctrl+Shift+M no Linux e no Windows).
 - **Deixar todos os cartões de lado ou trazê-los de volta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows).
 
 Para trazer um cartão de volta, clique na tarefa dele em Tarefas.
+
+## Quando um cartão não faz mais sentido {#when-a-card-no-longer-fits}
+
+Cada motivo pelo qual você quer encerrar ou tirar um cartão da frente tem um caminho:
+
+- **Não, nenhuma destas**: pressione **Recusar**. O cartão fecha e o autor segue em frente sem essas escolhas.
+- **Resolvido em outro lugar**: escreva onde foi resolvido e pressione **Recusar**. O cartão fecha e o autor lê esse trabalho e segue a partir dele sem refazê-lo nem desfazê-lo.
+- **Não se aplica mais**: escreva o motivo e pressione **Recusar**. O cartão fecha e o autor descarta a pergunta.
+- **Ainda não**: pressione **Deixar de lado**. O cartão se esconde e o trabalho continua esperando por você.
+- **Conversar sobre isso**: escreva sua mensagem e pressione **Chat**. O cartão continua aberto enquanto o autor responde, revisa ou retira.
+- **Visto e resolvido**: pressione **Fechar** em um cartão encerrado ou **Entendi** em uma nota. O cartão sai da tela e o registro não muda.
 
 ## Buscar palavras em um cartão {#finding-words-in-a-card}
 
@@ -199,6 +223,7 @@ Não há uma nota geral.
 **Arquivos para salvar.**
 Uma mudança pode trazer arquivos para você guardar, como um documento que ela edita ou uma imagem feita a partir dela.
 Cada um tem uma linha com **Salvar**, e nada chega ao seu computador até você apertar.
+Quando as palavras do cartão precisam do espaço, dois ou mais arquivos se recolhem em uma linha que os nomeia, com **Mostrar tudo** e **Salvar tudo**.
 Um arquivo da mudança vem da versão oferecida, e a linha diz quando um arquivo foi feito a partir de uma versão anterior.
 
 **Os botões.**
@@ -231,4 +256,5 @@ Se não deu certo, cole o que você viu no campo dele e escolha **Falhou**, e o 
 
 Um cartão que você respondeu fica guardado.
 Abra a tarefa dele e escolha a aba **Cartões** para lê-lo de novo, com o que você escolheu.
+Se o cartão trazia arquivos, eles voltam a aparecer abaixo dele com **Salvar** (ou **Abrir** depois de salvos) e **Salvar tudo** quando se recolhem, da versão mais recente do cartão; nada é copiado até você pressioná-los.
 [A conversa inteira](/pt-br/the-first-mate/#the-whole-conversation) também lista os cartões que você respondeu, na visualização **Cartões**.

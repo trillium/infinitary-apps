@@ -332,6 +332,13 @@ export class SignInHost {
         void this.report();
         return { ok: true };
       }
+      case "inf:sign-ins:allow-new-project": {
+        const [choice] = request as SignInOrderRequest<"inf:sign-ins:allow-new-project">;
+        this.ownAccount(choice.accountId);
+        this.options.accounts.vault.allowNewProject(choice.accountId, choice.projectId);
+        void this.report();
+        return { ok: true };
+      }
       case "inf:sign-ins:rename": {
         const [rename] = request as SignInOrderRequest<"inf:sign-ins:rename">;
         this.ownAccount(rename.accountId);
@@ -445,7 +452,15 @@ export class SignInHost {
         if (accountId) {
           if (!vault.get(accountId)) throw new Error("This computer has no account with that id.");
           await vault.signIn(accountId, bridge);
-        } else accountId = (await vault.add(start.providerId, start.type, bridge)).id;
+        } else
+          accountId = (
+            await vault.add(
+              start.providerId,
+              start.type,
+              bridge,
+              start.enterpriseHost ? { enterpriseHost: start.enterpriseHost } : {},
+            )
+          ).id;
         return { kind: "ended", outcome: "signed-in", accountId };
       },
       async (ended) => {

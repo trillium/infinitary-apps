@@ -5,29 +5,31 @@ source:
   "#the-stack":
     "708592d99e378612"
   "#the-list":
-    "14ed0ede60e3adc8"
+    "849a894a786ac0a8"
   "#notes-and-decisions":
-    "2df084835111aaa8"
+    "bf6b3aee1900440d"
   "#answering-a-decision":
-    "f8589edcef5be450"
+    "1a7c11089dffd9a4"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
-    "35aa66e84f9138ba"
+    "e8a0fea915178768"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "0f0199e57c015636"
+    "991e188c22a3d426"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "ab5bbeeb4528aa03"
+    "a40769bf23778a27"
   "#things-only-you-can-do":
     "57e2669030332ef6"
   "#past-cards":
-    "b12b6f2d6a96a319"
+    "74377ec88be08c7d"
 title: Karten und Entscheidungen
 description: Wie dein erster Offizier und deine Crew dir Antworten und Entscheidungen als Karten bringen und wie du sie beantwortest.
 ---
@@ -54,10 +56,11 @@ Die Tasten auf dieser Seite sind die Standardtasten; [Tastatur](/de/keyboard/) l
 ## Die Liste {#the-list}
 
 Um alle wartenden Karten auf einmal zu sehen, drücke **Liste** links neben den Kartennummern oder ⇧⌘U (Ctrl+Shift+U unter Linux und Windows).
-Jede Karte wird zu einer Zeile, in derselben Reihenfolge wie der Stapel, mit ihrer Art, ihrem Aufgabenschlüssel, ihrem Titel und wann sie ankam; ein Punkt markiert eine Karte, die du noch nicht gelesen hast.
+Jede Karte wird zu einer Zeile, in derselben Reihenfolge wie der Stapel, mit ihrer Art, ihrem Aufgabenschlüssel, ihrem Titel und wann sie ankam; ein blauer Punkt markiert eine Karte, die du noch nicht gelesen hast, und ein orangefarbener Punkt eine, an der gerade ein Crewmitglied arbeitet (er ersetzt den blauen Punkt, während der Titel hell und fett bleibt).
 Drücke eine Zeile oder geh mit ↑ und ↓ zu ihr und drücke Enter, um ihre Karte zu öffnen.
 Sobald du die Karte beantwortest oder beiseitelegst, kommt die Liste zurück, mit der nächsten Karte ausgewählt; Esc oder **Zurück zur Liste** kehrt zurück, ohne zu antworten.
 Unter dem Mauszeiger bietet eine Zeile **Beiseitelegen** an, und eine Notiz zusätzlich ihr eigenes Häkchen, sodass du sie erledigen kannst, ohne sie zu öffnen.
+Das Minus oben rechts in der Titelleiste der Liste legt alle Karten auf einmal beiseite, wie ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows), und macht die Fenstermitte frei.
 Karten, die du beiseitegelegt hast, liegen zusammengeklappt am Ende der Liste.
 Drücke **Stapel**, um wieder eine Karte nach der anderen zu sehen; die App merkt sich deine Wahl.
 
@@ -73,7 +76,7 @@ Eine Karte ist von einer von zwei Arten, die oben auf ihr steht:
 - Eine **Entscheidung** bittet dich zu wählen.
   Sie bietet zwei oder drei Möglichkeiten, und die, die ihr Verfasser empfiehlt, ist die Hauptschaltfläche.
 
-Die meisten Entscheidungen haben außerdem eine dezente Schaltfläche **Ablehnen**, um zu allen Möglichkeiten nein zu sagen.
+Die meisten Entscheidungen haben außerdem eine dezente Schaltfläche **Ablehnen**, um die Karte ohne eine ihrer Optionen zu beenden; tippe in das Feld darunter, wenn du den Grund nennen möchtest.
 
 ## Eine Entscheidung beantworten {#answering-a-decision}
 
@@ -89,6 +92,7 @@ Ein Klick in die Karte sendet nie von selbst etwas.
 - Eine Frage, die du überspringen darfst, kennzeichnet diese Möglichkeit stattdessen mit **Standard**.
   Lässt du die Frage unberührt, ist deine Antwort der Standard.
 - Eine Zahl bei den Schaltflächen sagt, wie viele Fragen noch eine Antwort brauchen.
+  Passen die Schaltflächen nicht in eine Zeile, stehen die Zahl und **Ablehnen** neben dem Antwortfeld.
 - Jede Frage mit Möglichkeiten endet mit **Etwas anderes**.
   Wähl es und schreib deine eigene Antwort in das Feld, das sich öffnet.
 
@@ -123,6 +127,14 @@ Daneben steht **Kopieren**, das die markierten Worte vollständig kopiert, wie �
 Ein Rechtsklick auf markierte Worte im Hauptfenster von Infinitary öffnet ein Menü mit **Kopieren**, in einem Textfeld auch mit **Ausschneiden**, **Einsetzen** und **Alles auswählen**.
 Eine Webseite im Browser-Tab einer Aufgabe, ein geöffnetes Bild und der Wissensgraph behalten ihren eigenen Rechtsklick.
 
+Du kannst auch einen Cursor durch die Worte einer Karte bewegen und mit der Tastatur markieren oder antworten, wie im Normal- und visuellen Modus von Vim.
+Mit den Vim- oder Tmux-Tasten zeigt eine Bewegungstaste auf einer Karte (`h`, `j`, `k`, `l`, `w`, `b`, `e`, `0`, `$`, `G`, ←, →, Pos1 oder Ende) den Cursor dort, wo du geklickt hast, oder bei den ersten sichtbaren Worten, während ↑, ↓ und Leertaste weiter scrollen und den Cursor mitnehmen.
+Mit anderen Tasten suchst du in den Befehlen nach **Cursor in der Karte bewegen** (oder **Wörter in der Karte auswählen**, um sofort zu markieren).
+Auf einer Entscheidungskarte springst du mit `{` und `}` unter Vim oder Tmux (oder **Nächste Frage** und **Vorherige Frage** mit anderen Tasten) zwischen Fragen und nach der letzten auf die unteren Schaltflächen; Leertaste wählt eine Option, Eingabetaste wählt eine Einzeloption und geht zur nächsten Frage, `1` bis `9` wählen nach Nummer, und `i` oder Eingabetaste öffnen ein Textfeld, aus dem Escape zurück zum Cursor führt.
+Vom Cursor aus startet Umschalt mit einem Pfeil (oder `v` unter Vim oder Tmux) die Wortauswahl, Bewegungstasten erweitern sie (`o` tauscht die Enden unter Vim oder Tmux), und Eingabetaste schreibt eine Notiz, `y` kopiert und `V` (Umschalt+V) unter Vim oder Tmux zeigt auf den ganzen Teil.
+Escape kehrt aus der Auswahl zum Cursor zurück und ein zweites Escape blendet den Cursor aus; nachdem du eine Notiz eingereiht hast, kehrt der Cursor an das Ende dieser Worte zurück.
+Ein Streifen unten im Fenster nennt die aktiven Tasten jedes Modus.
+
 Jede Notiz wartet im Verlauf, mit **Nicht gesendet** gekennzeichnet, mit **Bearbeiten** und **Entfernen**.
 **Zeigen auf** schaltet sich nach jeder Notiz aus, drück es also für den nächsten Teil noch einmal.
 Warten zwei Notizen, zeigt **Chat** **2 Notizen senden** und sendet sie zusammen als eine Antwort.
@@ -147,11 +159,23 @@ Jede Karte hat in ihrer Ecke ein Minus, **Beiseitelegen**.
 Es blendet die Karte aus, ohne sie zu beantworten.
 Deine Auswahl und alles, was du getippt hast, bleiben bei ihr.
 Die Karte wartet in „Aufgaben“ unter „Wartet auf dich“ und kommt zurück, wenn ihr Verfasser sie ändert.
+Bei einer Entscheidung bleibt die Arbeit, die auf diese Entscheidung wartet, angehalten, bis du antwortest oder **Ablehnen** drückst.
 
 - **Karte beiseitelegen**: ⇧⌘M (Ctrl+Shift+M unter Linux und Windows).
 - **Alle Karten beiseitelegen oder zurückholen**: ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows).
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
+
+## Wenn eine Karte nicht mehr passt {#when-a-card-no-longer-fits}
+
+Für jeden Grund, aus dem eine Karte weg soll, gibt es einen Weg:
+
+- **Nein, keine davon**: Drücke **Ablehnen**. Die Karte schließt sich, und ihr Verfasser macht ohne diese Optionen weiter.
+- **Anderswo geklärt**: Tippe ein, wo es geklärt wurde, und drücke **Ablehnen**. Die Karte schließt sich, und ihr Verfasser liest diese Arbeit und macht von dort weiter, ohne sie zu wiederholen oder rückgängig zu machen.
+- **Gilt nicht mehr**: Tippe warum und drücke **Ablehnen**. Die Karte schließt sich, und ihr Verfasser lässt die Frage fallen.
+- **Noch nicht**: Drücke **Beiseitelegen**. Die Karte wird ausgeblendet, und ihre Arbeit wartet weiter auf dich.
+- **Darüber sprechen**: Tippe deine Worte und drücke **Chat**. Die Karte bleibt offen, während ihr Verfasser antwortet, sie überarbeitet oder zurückzieht.
+- **Gesehen und erledigt**: Drücke **Schließen** auf einer beendeten Karte oder **Verstanden** auf einer Notiz. Die Karte verschwindet vom Bildschirm, und das Protokoll bleibt unverändert.
 
 ## Worte in einer Karte suchen {#finding-words-in-a-card}
 
@@ -199,6 +223,7 @@ Es gibt keine Gesamtnote.
 **Dateien zum Sichern.**
 Eine Änderung kann dir Dateien zum Behalten mitbringen, etwa ein Dokument, das sie bearbeitet, oder ein daraus erstelltes Bild.
 Jede hat eine Zeile mit **Sichern**, und nichts erreicht deinen Computer, bevor du darauf drückst.
+Brauchen die Worte der Karte den Platz, klappen zwei oder mehr Dateien zu einer Zeile ein, die sie nennt, mit **Alle anzeigen** und **Alle sichern**.
 Eine Datei in der Änderung stammt aus der angebotenen Version, und die Zeile sagt, wenn eine Datei aus einer früheren Version erstellt wurde.
 
 **Die Schaltflächen.**
@@ -231,4 +256,5 @@ Hat es nicht funktioniert, füg in ihr Feld ein, was du gesehen hast, und wähl 
 
 Eine Karte, die du beantwortet hast, bleibt erhalten.
 Öffne ihre Aufgabe und wähl den Tab **Karten**, um sie noch einmal zu lesen, zusammen mit dem, was du gewählt hast.
+Wenn die Karte Dateien enthielt, erscheinen sie wieder darunter mit **Sichern** (oder **Öffnen**, sobald gesichert) und **Alle sichern**, wenn sie eingeklappt sind, jeweils aus der neuesten Version der Karte; nichts wird kopiert, bis du darauf drückst.
 Auch [die ganze Unterhaltung](/de/the-first-mate/#the-whole-conversation) listet in ihrer Ansicht **Karten** die Karten, die du beantwortet hast.

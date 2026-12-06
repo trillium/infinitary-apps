@@ -335,6 +335,8 @@ describe("ipc contract", () => {
       // Reset Infinitary quits this program and starts it again (docs/reset.md).
       "inf:app:reset",
       "inf:app:restart-command",
+      // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
+      "inf:app:save-picture",
       "inf:app:start-here",
       "inf:app:stop-command",
       "inf:cards:open-saved-file",
@@ -729,6 +731,9 @@ describe("ipc contract", () => {
       "inf:settings:local-orchestrator:set",
       "inf:settings:notifications:get",
       "inf:settings:notifications:set",
+      "inf:settings:own-list:get",
+      "inf:settings:own-list:join",
+      "inf:settings:own-list:remove",
       "inf:settings:own-themes:get",
       "inf:settings:personal-resources:get",
       "inf:settings:personal-resources:set",

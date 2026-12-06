@@ -2,6 +2,7 @@ import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import type { AccountView } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
+import { allowanceReaderOfferLines } from "./allowanceReaderOfferActions";
 import { ambientLines } from "./ambientActions";
 import { appearanceLines } from "./appearanceActions";
 import { automationLines } from "./automationActions";
@@ -44,6 +45,7 @@ import { type CoreInvokeChannel, invokeContract } from "./ipc";
 import { keptFilesLines } from "./keptFilesActions";
 import type { KeptJobsView } from "./keptJobs";
 import {
+  type KnowledgeDirectionChanged,
   type KnowledgeDirectionHeard,
   type KnowledgeDirections,
   knowledgeDirectionChangeSchema,
@@ -264,6 +266,9 @@ export function integrationSignInValue(
 export function isMultiMachineLine(line: Pick<ActionLine, "handover" | "multiMachine">): boolean {
   return line.handover === "devices" || line.multiMachine === true;
 }
+function withOptional<T extends unknown[]>(args: T, last?: unknown): unknown[] {
+  return last === undefined ? args : [...args, last];
+}
 function cardSlug(id: string): string {
   return id
     .toLowerCase()
@@ -368,8 +373,11 @@ const actionLines = {
     change: "inf:repos:setup",
     current: "inf:repos:list",
     value: projectSetupProposalSchema,
-    line: "Propose a project at any time - on the captain's message, a crewmate's report, or your own judgment: app_change checks it, changes nothing, and puts up the captain's setup card, where only their Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). clone and init go in the projects folder; adopt links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the captain chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. work names, in a few words, the waiting work you start once they add it. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
+    line: "Propose a project at any time - on the captain's message, a crewmate's report, or your own judgment: app_change checks it, changes nothing, and puts up the captain's setup card, where only their Start or Add project click adds it. clone needs origin (remote URL), init needs name (new local project), adopt needs path (an existing folder, read from the home folder unless absolute; a plain one gets git). clone and init go in the projects folder; adopt links in place, and the card also offers a fresh clone when the folder has a remote. Pass key (2-4 letters or digits, INF for INF-1) only when the captain chose the task key; otherwise the app derives one from the name, and it refuses a key another project has. To add a repository to an existing project instead, pass project (that project's task key) and no key; its tasks then take that key, and Scratch and the personal workspace take none. Suggest delivery, autonomy, rigor and runsOn (work computer name/id, or null) only when you know them; the card otherwise shows today's defaults. Pass work whenever the captain's ask names work: a few words for what you start once they add it, which the setup card leads with. To propose 2 to 24 projects on one card, pass kind batch with projects (each a single proposal plus an optional one-line note shown beside its row) and one shared work: every row arrives ticked and opens to its five settings, and Add projects sets up each ticked row independently. You hear once how they answered. A project already on the list gets no card and is named instead; project-move puts it in another project. Settings adds its own projects at once.",
     toRequest: (v, _c, expandHome) => {
+      if (v.kind === "batch") {
+        throw new Error("Batch project-setup runs only through the captain's setup card.");
+      }
       const { delivery, autonomy, rigor, runsOn, work, ...spec } = v;
       return [
         { ...spec, ...(spec.kind === "adopt" ? { path: expandHome(spec.path as string) } : {}) },
@@ -398,7 +406,7 @@ const actionLines = {
       repoId: z.string().min(1),
       changes: repoPolicyPatchSchema,
     }),
-    line: "Change costLimit (estimated dollars as {usd}, {none:true} for no limit, null to follow the app), scope (what work belongs here; null clears it), delivery, autonomy, rigor, requireChecks (false records that the project runs no pull request checks; true ends that record), reviewGate (true when the project's merges need a person's review: the crew's pull requests open as drafts that the captain's merge click sends for review; false opens them ready, and a reading never turns it on again), batchGap (a batched project's least minutes from one batch's start to the next; null starts one as soon as a change is approved; for one early batch, use project-batch-control's start-now instead; a held batch's repair never waits), contributorDisclosure (the line opening what the crew posts to an outside contributor; an empty string posts none; null restores the default), declared computer requirements (placementRequirements: systems, chips, tools, profile; null restores defaults), name, path (an already moved folder, with no planned or working tasks), or origin (the folder’s current git address, never a git configuration write). Exact captain words apply; otherwise the app asks on its exact-change card. Origin always asks. Personal workspace settings stay fixed; keys and history stay. A repository's own .infinitary/settings.json may set its scope, rigor and requireChecks: a value its fileSettings.settings names is refused here, so propose a change to that file instead, and fileSettings.pending is a change to it that applies only after the captain's Apply in Settings.",
+    line: "Change costLimit (estimated dollars as {usd}, {none:true} for no limit, null to follow the app), scope (what work belongs here; null clears it), delivery, autonomy, decisionCards (who answers a crewmate's decision card there: ask, the default, waits for the captain; recommend waits with the card's recommended answers already picked; choose takes the card's default action and recommended answers at once and shows a note; set it only on the captain's exact words, never as your own suggestion; a consent or an effect always waits), rigor, requireChecks (false records that the project runs no pull request checks; true ends that record), reviewGate (true when the project's merges need a person's review: the crew's pull requests open as drafts that the captain's merge click sends for review; false opens them ready, and a reading never turns it on again), batchGap (a batched project's least minutes from one batch's start to the next; null starts one as soon as a change is approved; for one early batch, use project-batch-control's start-now instead; a held batch's repair never waits), contributorDisclosure (the line opening what the crew posts to an outside contributor; an empty string posts none; null restores the default), declared computer requirements (placementRequirements: systems, chips, tools, profile; null restores defaults), name, path (an already moved folder, with no planned or working tasks), or origin (the folder’s current git address, never a git configuration write). Exact captain words apply; otherwise the app asks on its exact-change card. Origin always asks. Personal workspace settings stay fixed; keys and history stay. A repository's own .infinitary/settings.json may set its scope, rigor and requireChecks: a value its fileSettings.settings names is refused here, so propose a change to that file instead, and fileSettings.pending is a change to it that applies only after the captain's Apply in Settings.",
     toRequest: (v) => [v.repoId, v.changes],
     readValue: (c) => ({
       projects: (c as RepoView[]).map(
@@ -412,6 +420,7 @@ const actionLines = {
           kind,
           delivery,
           autonomy,
+          decisionCards,
           rigor,
           costLimit,
           placementRequirements,
@@ -430,6 +439,7 @@ const actionLines = {
           kind,
           delivery,
           autonomy,
+          decisionCards: decisionCards ?? "ask",
           rigor,
           costLimit,
           placementRequirements,
@@ -1099,9 +1109,37 @@ const actionLines = {
           }
         : { unavailable: read.reason };
     },
+    answers: (result) => {
+      const { op, direction, wasHeard } = result as KnowledgeDirectionChanged;
+      const id = `d:${direction.id}`;
+      if (op === "retire") return { id, revision: direction.revision, retired: true };
+      if (direction.heard) return { id, revision: direction.revision, heard: direction.heard };
+      const note =
+        op === "add"
+          ? // i18n-exempt: tool answer served to the first mate, never shown to a person
+            `Saved ${id} (revision ${direction.revision}) without a citation: it is not heard from the captain, so it guides work as an instruction, is no yes, and passes no hold. To mark it heard, revise it citing from.`
+          : wasHeard
+            ? // i18n-exempt: tool answer served to the first mate, never shown to a person
+              `Revised ${id} to revision ${direction.revision} without a citation: it dropped heard from the earlier revision, so this revision is not heard from the captain, is no yes, and passes no hold. To mark it heard, revise it citing from.`
+            : // i18n-exempt: tool answer served to the first mate, never shown to a person
+              `Revised ${id} to revision ${direction.revision} without a citation: it is not heard from the captain, so it is no yes and passes no hold. To mark it heard, revise it citing from.`;
+      return { id, revision: direction.revision, heard: false, note };
+    },
     done: (v) => {
       const text = String(v.text);
-      return `${DIRECTION_DONE[v.op as keyof typeof DIRECTION_DONE]} the standing direction "${text.length > 120 ? `${cutText(text, 119)}…` : text}"`;
+      const shown = text.length > 120 ? `${cutText(text, 119)}…` : text;
+      const base = `${DIRECTION_DONE[v.op as keyof typeof DIRECTION_DONE]} the standing direction "${shown}"`;
+      if (v.op === "add" && v.heard === false)
+        return `${base} (${englishOf(said("knowledgeDirectionActivityNotHeard"))})`;
+      if (v.op === "revise") {
+        if (v.wasHeard === true && v.heard === false)
+          return `${base} (${englishOf(said("knowledgeDirectionActivityNoLongerHeard"))})`;
+        if (v.wasHeard === false && v.heard === true)
+          return `${base} (${englishOf(said("knowledgeDirectionActivityNowHeard"))})`;
+        if (v.heard === false)
+          return `${base} (${englishOf(said("knowledgeDirectionActivityNotHeard"))})`;
+      }
+      return base;
     },
   },
   "start-at-login": presence("startAtLogin", "start at login"),
@@ -1386,7 +1424,7 @@ const actionLines = {
       deviceId: z.string().min(1).max(64).optional(),
     }),
     line: "Rename an account by id. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
-    toRequest: (v) => (v.deviceId ? [v.accountId, v.label, v.deviceId] : [v.accountId, v.label]),
+    toRequest: (v) => withOptional([v.accountId, v.label], v.deviceId),
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({ id: a.id, label: a.label })),
     }),
@@ -1403,8 +1441,7 @@ const actionLines = {
       deviceId: z.string().min(1).max(64).optional(),
     }),
     line: "Pause or resume an account by id; keeps its sign-in. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
-    toRequest: (v) =>
-      v.deviceId ? [v.accountId, !v.paused, v.deviceId] : [v.accountId, !v.paused],
+    toRequest: (v) => withOptional([v.accountId, !v.paused], v.deviceId),
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({ id: a.id, paused: !a.enabled })),
     }),
@@ -1421,8 +1458,7 @@ const actionLines = {
       deviceId: z.string().min(1).max(64).optional(),
     }),
     line: "Prefer an account of a provider for crew work; null clears the preference. The first mate's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only crew work there, from device-sign-in's state.",
-    toRequest: (v) =>
-      v.deviceId ? [v.provider, v.accountId, v.deviceId] : [v.provider, v.accountId],
+    toRequest: (v) => withOptional([v.provider, v.accountId], v.deviceId),
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({
         id: a.id,
@@ -1464,7 +1500,7 @@ const actionLines = {
       deviceId: z.string().min(1).max(64).optional(),
     }),
     line: "Turn an account's Keep going on credits on or off by id, only on typed captain words: once its allowance is spent it keeps serving on credits set up with its provider, after every included allowance. Claude and Codex only. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
-    toRequest: (v) => (v.deviceId ? [v.accountId, v.on, v.deviceId] : [v.accountId, v.on]),
+    toRequest: (v) => withOptional([v.accountId, v.on], v.deviceId),
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({
         id: a.id,
@@ -1475,6 +1511,7 @@ const actionLines = {
     done: (v) => `account ${v.accountId} ${v.on ? "keeps going" : "stops"} on credits`,
   },
   ...savedResetLines,
+  ...allowanceReaderOfferLines,
   "account-disconnect": {
     area: "intelligence",
     tier: "own-words",
@@ -1485,7 +1522,7 @@ const actionLines = {
       deviceId: z.string().min(1).max(64).optional(),
     }),
     line: "Disconnect an account only on typed captain words. Cannot disconnect the account running the first mate. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
-    toRequest: (v) => (v.deviceId ? [v.accountId, v.deviceId] : [v.accountId]),
+    toRequest: (v) => withOptional([v.accountId], v.deviceId),
     readValue: (c) => ({ accounts: (c as AccountView[]).map((a) => ({ id: a.id })) }),
     done: (v) => `account ${v.accountId} disconnected`,
   },

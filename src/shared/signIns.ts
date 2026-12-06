@@ -261,6 +261,7 @@ export const signInOrders = {
         providerId: z.string().min(1).max(256),
         type: z.enum(["oauth", "api_key"]),
         accountId: z.string().min(1).max(256).optional(),
+        enterpriseHost: z.string().min(1).max(253).optional(),
       }),
     ]),
     response: okSchema,
@@ -464,6 +465,17 @@ export const signInOrders = {
     effect: "change",
     request: z.tuple([z.object({ command: allowanceReaderCommandSchema })]),
     response: allowanceReaderCheckSchema,
+  },
+  /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
+  "inf:sign-ins:allow-new-project": {
+    effect: "change",
+    request: z.tuple([
+      z.strictObject({
+        accountId: z.string().min(1).max(256),
+        projectId: z.string().min(1).max(128),
+      }),
+    ]),
+    response: okSchema,
   },
   /**
    * Renames, pauses or resumes, and prefers one of that computer's own
@@ -680,6 +692,7 @@ export const deviceSignInsSchema = z.object({
    * `account-use-on`). Absent means it does not, so the item stays dim.
    */
   useOn: z.boolean().optional(),
+  allowNewProject: z.boolean().optional(),
   /** Active sign-ins and failures awaiting Done; absent on an older home. */
   flows: z.array(deviceSignInFlowSchema).optional(),
 });
@@ -693,6 +706,7 @@ export const deviceSignInEventSchema = z.object({
   providerId: z.string(),
   /** The account signing in again, when it is not a new one. */
   accountId: z.string().optional(),
+  askUseOn: z.boolean().optional(),
   step: signInStepSchema,
 });
 export type DeviceSignInEvent = z.infer<typeof deviceSignInEventSchema>;

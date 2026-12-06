@@ -21,6 +21,8 @@ import {
   SIGN_IN_ATTEMPTS,
   SYSTEM_PACKAGE_HELLO,
   UPDATE_LET_GO_CHANGE,
+  USAGE_WRAPPED_CHOICES,
+  USAGE_WRAPPED_OPENED,
   WORK_UPDATE_SAVING,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
@@ -99,6 +101,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CARD_VIEW) ? [] : ["cardView"]),
     ...(listsChange(hello.changes, COLOR_THEME) ? [] : ["colorTheme"]),
     ...(listsChange(hello.changes, OWN_COLOR_THEMES) ? [] : ["ownColorThemes"]),
+    ...(listsChange(hello.changes, USAGE_WRAPPED_CHOICES) ? [] : ["usageWrapped"]),
+    ...(listsChange(hello.changes, USAGE_WRAPPED_OPENED) ? [] : ["usageWrappedOpened"]),
     ...(listsChange(hello.changes, SETTINGS_CURRENT) ? [] : ["settings.current"]),
     ...(listsChange(hello.changes, AMBIENT_OWN_STYLES) &&
     listsChange(hello.changes, AMBIENT_OWN_STYLES_UNCAPPED)

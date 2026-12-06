@@ -33,6 +33,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | borderless (a game's display mode) | 无边框 | As games name it in their display settings. |
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
+| builder (the crewmate whose change a review reads) | 构建者 | The crewmate whose change a review reads; 服务商 as in 构建者的服务商. |
 | built in place | 就地构建 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日历、云端硬盘、文档、表格 | Google's own Simplified Chinese names; Gmail stays Gmail. |
 | call (one request an integration action sends) | 调用 | “停止了这次调用”. |
@@ -55,6 +56,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | crewmate | 船员 | One helper of the first mate. |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
 | decision (a card kind) | 决定 | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
 | delivery | 交付方式 | |
 | demo / its recording | 演示 / 录制内容 | Used instead of video, clip or GIF. |
@@ -87,6 +89,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | holds an override passes (named on a task's Activity) | asking first: 先询问; the open decisions: 未决的决定; the waits: 对其他工作的等待; the open parts: 未完成的部分; the checks: 检查; the delivery proof: 交付证明; the saved story: 已保存的改动说明; the heavy-run line: 繁重运行的排队; the cost limit: 费用上限; a retired hold: 已停用的项目 | Joined as one list in the reader's language on the line. |
 | How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
+| idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | inspector | 检查器 | The Knowledge pane that reads one entry, as Apple's apps say. |
 | intake round (a docs site guide) | 受理轮次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
@@ -119,6 +122,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Observe | 观测 | |
 | Only this time (secrets approval button) | 仅此一次 | Gives the secret to one run. |
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
+| Overruled (the Wrapped number) | 推翻建议 | |
 | panel | 面板 | |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
@@ -205,5 +209,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | working copy | 工作副本 | Used instead of worktree. |
 | workspace (the personal workspace) | 工作区 | |
+| Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | your plan's allowance | 你的套餐额度 / 额度 | Used instead of quota, rate limit or usage window. |
 | your project | 你的项目 | |

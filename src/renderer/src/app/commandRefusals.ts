@@ -106,6 +106,8 @@ export type WindowFacts = {
   browserCard?: boolean;
   /** The find field is open on the shown card (docs/keyboard.md, "Finding in the shown card"). */
   cardFinding?: boolean;
+  /** The shown entry draws a body whose words can be selected by keys ("Selecting words by keys"). */
+  cardBodyShown?: boolean;
   /** The shown card's thread shows its jump down: the captain reads above its foot. */
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
@@ -282,6 +284,8 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.find-next",
   "cards.find-previous",
   "cards.find-or-task",
+  "cards.cursor",
+  "cards.select-words",
   "focus.card-reply",
 ]);
 
@@ -401,6 +405,11 @@ const REFUSALS: Readonly<
   // The shown card where it can be found, otherwise a task: refused only when neither can run.
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
+  // Words are moved through and selected where they are found, in a body the card draws.
+  "cards.cursor": (s, facts) =>
+    findRefusal(s) ?? (facts.cardBodyShown ? null : m.refuseThisCardHasNoBodyToSelect()),
+  "cards.select-words": (s, facts) =>
+    findRefusal(s) ?? (facts.cardBodyShown ? null : m.refuseThisCardHasNoBodyToSelect()),
   // A thread exists once its first message is sent; a recording keeps focus
   // where its words will go.
   "cards.next-revision": (s) => {
@@ -547,12 +556,16 @@ const REFUSALS: Readonly<
     (s.secretsShown ? null : m.refuseSecretsIsNotInThisBuild()) ??
     secretsMoveRefusal(s) ??
     mainMessageRefusal(s),
+  // Only while the message box takes words.
+  "projects.move-from-firstmate": mainMessageRefusal,
   "automation.pause-all": () => null,
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
   "ambient.style": () => null,
   "crew-grouping.toggle": () => null,
   "usage.unit": refusedUntilUpdate,
+  // Wrapped reads the first mate's record, which an older first mate cannot answer.
+  "usage.wrapped": refusedUntilUpdate,
   // The allowance is read where the first mate lives, from any Mac.
   "allowance.recheck": refusedUntilUpdate,
   // The reader is saved where the first mate lives, from any Mac.

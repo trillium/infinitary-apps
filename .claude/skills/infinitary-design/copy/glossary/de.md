@@ -37,6 +37,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | borderless (a game's display mode) | randlos | As games name it in their display settings. |
 | branch | Branch | Masculine; "main branch" is "Hauptbranch". |
 | bring up to date | auf den neuesten Stand bringen | Replaces rebase and conflict; "kollidiert mit neuerer Arbeit" says what happened. |
+| builder (the crewmate whose change a review reads) | Ersteller | The crewmate whose change a review reads; "der Anbieter des Erstellers". |
 | built in place | direkt im Ordner gebaut | Says where the work happened without "in place" jargon. |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalender, Drive, Docs, Tabellen | Google's own German names; Gmail stays Gmail. |
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
@@ -59,6 +60,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
 | custom API | eigene API | A connection to a model server the person adds; "Eigene API hinzufügen". |
 | decision / note (card kinds) | Entscheidung / Notiz | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Entscheidungskarten / Mich fragen / Standards vorschlagen / Automatisch entscheiden | |
 | decision records | Entscheidungsaufzeichnungen | Kept apart from "Protokoll", the task record; "redacted" is "geschwärzt". |
 | decisions / decision model | Entscheidungen / Entscheidungsmodell | |
 | default (a card question's option a skip sends) | Standardwahl | The option a skipped card question sends; "Standard" stays the rigor level. |
@@ -93,6 +95,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | holds an override passes (named on a task's Activity) | asking first: das Fragen vorher; the open decisions: die offenen Entscheidungen; the waits: das Warten auf andere Arbeit; the open parts: die offenen Teile; the checks: die Überprüfungen; the delivery proof: der Nachweis der Auslieferung; the saved story: die gespeicherte Geschichte; the heavy-run line: die Warteschlange für aufwendige Läufe; the cost limit: die Kostengrenze; a retired hold: ein Halt, den es nicht mehr gibt | Joined as one list in the reader's language on the line. |
 | How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
+| idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
 | Integrations | Integrationen | The Settings section; one of them is "eine Integration". |
@@ -124,6 +127,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | on pace / empty (allowance verdicts) | im Plan / leer | "leer in 2h", "jetzt leer". |
 | Only this time (secrets approval button) | Nur dieses Mal | Gives the secret to one run. |
 | out of reach | außer Reichweite | Replaces offline and unreachable. |
+| Overruled (the Wrapped number) | Überstimmt | The share of decisions where the recommendation was changed. |
 | panel | Panel | Neuter, plural "Panels"; common in German software. |
 | part (of a task) | Teil | Plural "Teile", as in "Alle Teile einklappen". |
 | passcode (iOS) | Code | iOS German says "Face ID & Code". |
@@ -205,5 +209,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
 | working copy | Arbeitskopie | Replaces worktree. |
 | workspace (the personal one) | Arbeitsbereich | Kept apart from "Arbeitskopie". |
+| Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | your plan's allowance | das Kontingent deines Tarifs | "Kontingent" replaces quota, rate limit and usage window. |
 | your project | dein Projekt | |

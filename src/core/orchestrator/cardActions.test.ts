@@ -38,7 +38,7 @@ import { KnowledgeService } from "../knowledge/knowledgeService";
 import { CARRIED_OUT_ASKER_WORDS } from "../prompts/choiceCarried";
 import { seedProject } from "../workspace/seedProject";
 import { THREAD_APP_CARD_PREAMBLE } from "./captainWakes";
-import { type CardActions, CardChoiceUnavailableError } from "./cardActions";
+import { type CardActions, CardChoiceUnavailableError, forgeHostOfSignIn } from "./cardActions";
 import { STANDING_YES_ACTION_ID } from "./cardYeses";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { integrationApprovalCard } from "./integrationApprovalCard";
@@ -974,5 +974,32 @@ describe('Yes, and make it standing on a crewmate\'s kept write (docs/forge.md, 
         scope: "meter",
       }).ok,
     ).toBe(false);
+  });
+
+  // INF-9094 part 4: replying to an unknown card lists open cards.
+  it("lists open cards when replyToCard names an unknown card", async () => {
+    const h = await askedStanding(vi.fn(async () => sent()));
+    expect(() => h.supervisor.cardActions.replyToCard("card-missing", "Hello")).toThrow(
+      `Unknown card "card-missing". Open cards: "${h.card.id}".`,
+    );
+    h.supervisor.cards.close(h.card.id, { kind: "crewmate", taskId: h.taskId });
+    expect(() => h.supervisor.cardActions.replyToCard("card-missing", "Hello")).toThrow(
+      'Unknown card "card-missing". No cards are open.',
+    );
+  });
+
+  // Issue #613 / INF-9680 finding 3: kind-name signIn values map to their
+  // public forge host, while non-forge integration names are ignored.
+  it("resolves forge host names and server-integration kind names for card sign-ins", () => {
+    expect(forgeHostOfSignIn("github")).toBe("github.com");
+    expect(forgeHostOfSignIn("github.com")).toBe("github.com");
+    expect(forgeHostOfSignIn("gitlab")).toBe("gitlab.com");
+    expect(forgeHostOfSignIn("bitbucket")).toBe("bitbucket.org");
+    expect(forgeHostOfSignIn("gitlab:git.corp.example")).toBe("git.corp.example");
+    expect(forgeHostOfSignIn("github-enterprise:ghe.corp.example")).toBe("ghe.corp.example");
+    expect(forgeHostOfSignIn("ghe.corp.example")).toBe("ghe.corp.example");
+    expect(forgeHostOfSignIn("github-enterprise")).toBeUndefined();
+    expect(forgeHostOfSignIn("google")).toBeUndefined();
+    expect(forgeHostOfSignIn("inbox")).toBeUndefined();
   });
 });

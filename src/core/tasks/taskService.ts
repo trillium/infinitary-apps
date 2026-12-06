@@ -1,5 +1,6 @@
 import type { TaskLifecycleOp } from "@shared/cards";
 import type { ChangeRecord } from "@shared/change";
+import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -708,9 +709,9 @@ export class TaskService {
     return this.writer.store.listWithRequirementFrom(source, sharedIds);
   }
 
-  /** The live set and every row closed at or after `since`, oldest first. */
-  listLiveOrClosedSince(since: number): TaskRecord[] {
-    return this.writer.store.listLiveOrClosedSince(since);
+  /** The ids of the live set and of every row closed at or after `since`, oldest first. */
+  liveOrClosedSinceIds(since: number): string[] {
+    return this.writer.store.liveOrClosedSinceIds(since);
   }
 
   /** Every pinned row, whatever its state or age, oldest first (INF-3127). */
@@ -1129,6 +1130,22 @@ export class TaskService {
       return record;
     });
     return run();
+  }
+
+  /** A repository by id, as the project settings hold it now. */
+  repoOf(repoId: string): (PolicyRepo & Partial<Pick<RepoView, "name" | "origin">>) | undefined {
+    return this.options.repos?.get(repoId);
+  }
+
+  /**
+   * Who answers a task's crewmate decision cards now (docs/fleet.md,
+   * "Decision cards"): the task's own setting, else its repository's.
+   */
+  decisionCardsOf(record: TaskRecord): { value: DecisionCards; source: "task" | "project" } {
+    return decisionCardsFor({
+      task: taskDecisionCards(record),
+      repo: record.repoId ? this.options.repos?.get(record.repoId) : undefined,
+    });
   }
 
   /** A task's policies now, read with its project's settings; none for a missing record. */

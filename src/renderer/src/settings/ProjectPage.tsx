@@ -10,6 +10,7 @@ import {
   contributorDisclosureLine,
   DEFAULT_CONTRIBUTOR_DISCLOSURE,
 } from "@shared/contributorDisclosure";
+import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hasChangeRequests } from "@shared/forge";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -639,7 +640,8 @@ function RepositorySettings({
         <BatchHoldPanel
           repo={repo}
           batch={{ ...held, hold: held.hold }}
-          fixes={repo.batch?.fixes}
+          fixes={repo.batch?.repairSet?.fixes.map((fix) => fix.taskId)}
+          repairSet={repo.batch?.repairSet}
         />
       )}
       {waiting && repo.batch?.open && (
@@ -720,6 +722,32 @@ function RepositorySettings({
           )
         }
       />
+      {!personal && repo.decisionCards !== undefined && (
+        <PolicyRow
+          title={DECISION_CARDS_WORDS.title}
+          wrapsBesideControl
+          description={
+            <>
+              <span style={{ display: "block" }}>
+                {DECISION_CARDS_WORDS.description(decisionCardsOf(repo.decisionCards))}
+              </span>
+              <span style={{ display: "block" }}>{DECISION_CARDS_WORDS.consents}</span>
+            </>
+          }
+          control={
+            <GroupedPills
+              name={DECISION_CARDS_WORDS.title}
+              htmlName={`decision-cards-${repo.id}`}
+              value={decisionCardsOf(repo.decisionCards)}
+              options={DECISION_CARDS.map((value) => ({
+                value,
+                label: DECISION_CARDS_WORDS.label(value),
+              }))}
+              onChange={(value) => onPatch({ decisionCards: decisionCardsOf(value) })}
+            />
+          }
+        />
+      )}
       <PolicyRow
         title={PROJECT_POLICY_WORDS.rigorTitle}
         description={

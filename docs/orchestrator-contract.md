@@ -44,7 +44,7 @@ Model changes still require the captain.
 ## App action catalog (4.54, pieces 1–4)
 
 `app_state` reads the shared catalog in `src/shared/actions.ts`: area, strict value schema, current value, tier, and consistent static `captainAllowed` / `firstmateAllowed` flags, plus `allowedNow` for the current code-stamped wake.
-`app_state` with `area: "reads"` lists the named reads with their args, and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`): what Settings shows beyond the lines' current values - usage, an automation's runs and next dates, kept jobs, the update, the computers' readings, one of the person's own ambient styles or color themes whole, the keyboard keys, copies and moves, and a runbook's crew part (`docs/runbooks.md`, "Reading a runbook's crew part").
+`app_state` with `area: "reads"` lists the named reads with their args, and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`): what Settings shows beyond the lines' current values - usage, an automation's runs and next dates, kept jobs, the update, the computers' readings, one of the person's own ambient styles or color themes whole, the keyboard keys, copies and moves, a runbook's crew part (`docs/runbooks.md`, "Reading a runbook's crew part"), and the offered models in no level, which the model list only counts (`docs/model-lists.md`, "What the first mate knows of models in no level").
 A read the window's read catalog names runs through that entry's own args and request; nothing a read answers joins the context a turn builds.
 `app_change` takes a top-level action enum, value, and evidence.
 The dispatcher enforces actor permissions independently.
@@ -67,10 +67,11 @@ The first mate reads its id from `tasks` by key; it has no action to minimize ca
 The existing `inf:cards:show-past` read-only closed-card door remains compatible.
 It is no tool of its own, raises no card and runs no effect; see `docs/card-evidence.md` "The past card".
 `show-whats-new` (FI3-932, `asked`) takes the What's new door, `inf:release-notes:show`: with no value the newest release note that listed changes, or the one for a `version` its current value lists, an open note to the front of the stack and a closed one read-only; it needs no card id (`docs/release-notes.md` "Reading a note again").
+`allowance-reader-offer` (INF-8894's part 3, `judgment`) keeps the first mate's offer to have a crewmate write an account's allowance reader as offered, started or declined, and its line is the one home of the card and what the crewmate is asked; the `quota` section lists each account on Claude Code access or enabled custom connection with a token command and no reader beside that offer and says when to offer, and `show-settings` opens the reader sheet or custom connection Edit dialog with the item `reader:<account id>` (`docs/quota.md`, "Offering a reader").
 `device-invite` and `device-remove` (FI3-679 at 4.72, `hands` since FI3-683) make a pairing link and remove a paired device, and `device-address` still answers and no longer chooses an address.
 They stay the captain's own on the home Mac's window: words typed on a paired view reach the first mate as the captain's, and a link never enters a conversation (`docs/devices.md`).
 Asked for one, `app_change` files a card the host writes from typed facts - "Connect your MacBook Air" with Make a link, or "Remove Mac mini?" with a danger Remove Mac mini - whose click opens Settings -> Devices and acts there.
-`project-setup` (FI3-1532, `hands`) proposes: any wake may call it, it changes nothing, and the host puts up its own setup card, whose Add project alone adds the project with the settings chosen there; the first mate hears the answer once as a `project-setup` wake (`docs/fleet.md` "Asking the first mate to add a project").
+`project-setup` (FI3-1532, INF-9448, `hands`) proposes: any wake may call it for one project or a batch of 2 to 24 projects (`kind: "batch"`), it changes nothing, and the host puts up its own setup card, whose Add project (or Add projects on a batch card) alone adds each ticked project with the settings chosen there; the first mate hears the answer as a `project-setup` wake (and a follow-up `project-setup` wake if a clone failed with not-signed-in and later resumed once that host's sign-in became ready; `docs/fleet.md` "Asking the first mate to add a project").
 Settings → Automation's changes are four lines over `inf:automation:list` (INF-752, `docs/automation.md` "One owner"): `automation-edit` (`asked`) edits a rule by id and turns a draft or a paused rule on with `enable`, and `automation-state`, `automation-pause-all` and `automation-delete` (`judgment`) pause, resume, pause all and delete, as making a schedule is the first mate's judgment (captain decision Q4).
 `cancel_schedule` is `automation-delete`; `schedule_prompt` stays the one way the first mate makes a rule.
 
@@ -164,7 +165,7 @@ A rule that the core, a tool description and a parameter each stated is said onc
   How a call works is the tool's own text: what a spawn's intent carries and what queues it, each `shape` fact's rule, the notes policy (`remember`), revise-in-place and what an effect is (`emit_card`), and that only a card's author withdraws it (`close_card`).
   A tool's text drops what the core already says: that crew_status outranks memory, that a red check is diagnosed first, where theme and panel changes go.
   A rule the host enforces is said once, as its refusal's text, and neither the core nor a tool's text repeats it: a note with no task, a second card beside a crewmate's, a merge card the crewmate owes, a merge with autonomy off.
-  A rule a wake carries leaves the core: what the captain's Start asks, and what a capped task holds until the steer.
+  A rule a wake carries leaves the core: what the captain's Start asks, what a queued task's first start asks (`ready-start`), and what a capped task holds until the steer.
   A sentence kept to compensate for today's model stays and is marked as a ceiling in a comment beside it (`docs/principles.md`, "Build the agent's reach, never its verdicts").
 - **A fixed choice is one string with an enum** (`stringEnum`, `src/core/session/tools.ts`), not a union of literals.
   The values and the validation are the same on both runtimes; `claudeTaskTools.ts` reads the form.
@@ -176,10 +177,10 @@ A rule that the core, a tool description and a parameter each stated is said onc
   A Claude seat was served no nested description until INF-744, so each nested rule rides its top-level parameter's description, such as `actions` or `asks_again`, or `CARD_MECHANICS`; `claudeToolSurface.test.ts` holds that no app tool describes a nested parameter.
 
 The first mate's budget is derived and then raised: the 65,536-token floor, minus the 12,288 reserve, minus a promised 33,476-token conversation, is 19,772, and the captain raised that by half to 29,658 when the first trim found its always-needed rules over it, which leaves the conversation 23,590.
-A crewmate's budget, for each runtime and kind of work, is derived from the same floor and reserve: the conversation is promised at least as much room as the fixed part takes, so the budget is half of what the floor leaves after the reserve, 26,624.
+A crewmate's budget, for each runtime and kind of work, is derived from the same floor and reserve: the conversation is promised at least as much room as the fixed part takes, so the budget is half of what the floor leaves after the reserve, 26,624, and the captain raised that by 4,096 to 30,720 when the trim after the per-task notes were counted stopped at moves of conditional text the captain did not pick, which leaves the conversation 22,528.
 `tests/helpers/promptBudget.ts` is the one measurement both read.
 Each budget has two lines (`docs/testing.md`, "The prompt budget's two lines").
-`tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` fail a change only past the hard line: a quarter over the first mate's raised budget, 37,072, and one and a half times a crewmate's, 39,936.
+`tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` fail a change only past the hard line: a quarter over the first mate's raised budget, 37,072, and one and a half times a crewmate's raised budget, 46,080.
 The prompt-budget check on main fails past the budget itself, and a red run files one trim task, which works as "How a trim works" says.
 A change that would cross the budget trims first where it can.
 A revision never raises a budget on its own.
@@ -188,7 +189,7 @@ When that window crosses the fresh-history rename, read the earlier tree in the 
 Report net growth, the chosen growth horizon, the restored room and the forecast's limits with the change's verification; these are measurements, not a second failing ceiling that makes the restored room unusable.
 Only the captain raises a budget, when a trim finds that what every task needs no longer fits; an overrun below the hard line spends promised conversation room only until its trim merges.
 Each revision file says what its words cost, and names the one home of each rule it adds.
-The test's ledger names, for every rule taken out of one text, the text that still says it: the core, a tool, a wake, or the refusal that answers the call breaking it.
+The test's ledger names, for every rule taken out of one text, the text that still says it: the core, a tool, a command's help, a wake, or the refusal that answers the call breaking it.
 A sentence that decides consent, what reaches the captain, merges, tests, private data or deleted files is protected word for word, and only the captain's approval changes one (`docs/testing.md`, "The protected sentences").
 The crewmate prompt follows the same homes: its tools say how `check_change`, `read_workflow`, `github_write` and `report` work, their refusals hold the repair, rerun and baseline limits, and the prompt keeps which move comes when.
 `file_followup` owns filing eligibility, duplicate searches, dependencies and continuations; `note_progress` owns the plan format, `report` owns waiting and finished declarations, and `emit_card` owns completion-card shapes.
@@ -214,7 +215,8 @@ It runs at the Careful level on the strongest model, so a second crewmate review
   When only text every task needs is left and it still does not fit, the trim stops.
   It reports each reading's measured size and how much of it every task needs, and asks the captain about the budget on a card.
 - **The list and its marks.**
-  `node scripts/served-sentences.ts` lists every served sentence a change removed or altered, before and after, for both instruction sets, from the text the budget tests count (`SERVED_TEXT_OUT` in `tests/helpers/promptBudget.ts`).
+  `node scripts/served-sentences.ts` lists every served sentence a change removed or altered, before and after, for both instruction sets, from the text the budget tests count (`SERVED_TEXT_OUT` in `tests/helpers/promptBudget.ts`), including bridged task-command help (`commandHelp`).
+  `tests/crewmate-fixed-context.test.ts` also counts the bridged command lines and each command's help, and `tests/app-tool-command-help.test.ts` checks per command that its help carries every sentence of its tools' descriptions and field descriptions.
   It compares the working copy with where it left `origin/main`, or any two versions with `--base` and `--head`.
   The script only lists.
   The trimmer marks each listed sentence kept, with its meaning unchanged; moved, quoting its new place; or dropped.
@@ -254,7 +256,7 @@ Each input the first mate is served opens with one context, and a context carrie
   `computers` is served only while another computer runs work, and `computer_versions` names each computer's running version.
   A computer added by its address carries `ssh` there, its address and this computer's connection to it, and while any does, `computers` adds the rule for using that reach (`docs/devices.md`, "What the first mate knows of SSH").
 - **The facts of one input.**
-  `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `project_filter` and `recovery` belong to the input they ride and are sent whenever they apply.
+  `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `project_filter`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.
 - **The crew lists started work.**
   `crew` lists every active task: running, idle, paused, held, and work on a computer that cannot be reached.
   Unstarted work is the `backlog` section's count per project; the `tasks` query reads it, a page at a time: a list that stops short names the `next` that alone reads its later pages from the one cut its first page took, under that page's filters, and a `next` whose cut is no longer kept, or was taken by an earlier session's tool, is refused.

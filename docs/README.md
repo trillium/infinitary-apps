@@ -34,6 +34,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
+- `from-firstmate.md`: the Moving from kunchenguid/firstmate runbook, its read-only survey, landing rule and mapping into Infinitary.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
@@ -114,7 +115,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `fleet.md`: how projects are set up, configured and removed, and how delivery and autonomy are enforced.
 - `forge.md`: where a project lives, pull requests, saved change stories, batches and verification requests.
 - `public-ci.md`: public CI admission and release credential boundaries.
-- `outside-intake.md`: the daily intake rounds that answer outside issues and pull requests, the method each round's reader follows, and how an accepted pull request's review starts.
+- `outside-intake.md`: the daily intake rounds that answer outside issues and pull requests, the method each round's reader and proposer follow, and how an accepted pull request's review starts.
 
 ## Tests, checks and releases
 

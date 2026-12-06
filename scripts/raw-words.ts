@@ -63,6 +63,7 @@ const NOT_SHOWN = [
   /\.generated\.tsx?$/,
   /^src\/core\/prompts\//,
   /^src\/core\/.*Tools\.ts$/,
+  /^src\/shared\/zodRefusal\.ts$/,
 ];
 
 /** JSX attributes whose value a person reads or hears. */
@@ -404,7 +405,8 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/devices/identity.ts": 2,
   "src/core/devices/joinCommand.ts": 54,
   "src/core/devices/joinedHome.ts": 1,
-  "src/core/devices/pairing.ts": 24,
+  "src/core/devices/pairing.ts": 23,
+  "src/core/devices/pairingHostTrust.ts": 1,
   "src/core/devices/pairingRules.ts": 9,
   "src/core/devices/pairingPushRecords.ts": 5,
   "src/core/devices/phoneDoor.ts": 3,

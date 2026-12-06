@@ -120,14 +120,14 @@ export class BatchRebuilds {
    * of batch versions; one that cannot be read now is read again next pass.
    */
   async markRebuilt(repo: RepoView, record: BatchRecord): Promise<BatchRecord> {
-    // A held batch's version is its repair's to build on: a version built on it is a fix,
-    // carried from the held version, never a change rebuilt on the batch.
+    // An unprompted build on a held batch's version is its repair's fix, carried from the held
+    // version; only a waiting change explicitly told a provisional practice ref is marked onBatch.
     const tried = this.triedAt(repo.id, record.open?.head ?? "");
     let next = record;
     for (const change of record.line) {
       // A part built on another's version is marked too: the combine counts a batch version
       // that carried that part as built on it (INF-6854). A stacked pull request is not.
-      if (change.onBatch || change.fix || stacked(change)) continue;
+      if (change.onBatch || stacked(change)) continue;
       if (declarationsOf(record, change).length) continue;
       const versions = rebuildVersions(record, change.taskId);
       if (versions.length === 0) continue;
@@ -173,7 +173,8 @@ export class BatchRebuilds {
     for (const change of record.line) {
       // A version rebuilt on a batch whose changes no longer stand in the open batch at their
       // versions, nor merged at them, is told once to rebuild on the open batch as it is now.
-      if (change.onBatch && !change.fix) {
+      const isFix = declarationsOf(record, change).length > 0;
+      if (change.onBatch && !isFix) {
         if (!this.batchStands(record, change.onBatch) && !rebuildTold(record, change))
           this.tellRebuild(repo.id, change, LEFT_OUT_WORDS.batchChanged(change.onBatch.head));
         continue;
@@ -184,7 +185,7 @@ export class BatchRebuilds {
       const merged = change.after ? this.mergedBase(record, change.after) : undefined;
       // An older approved boundary needs the receipt-based combine, not a whole-branch clash probe.
       if (
-        change.fix ||
+        isFix ||
         stacked(change) ||
         (change.after && !merged) ||
         (change.admission?.parent && merged && merged !== change.admission.base)
@@ -251,7 +252,6 @@ export class BatchRebuilds {
           candidate.head !== left.head ||
           candidate.number !== left.number ||
           candidate.fork !== undefined ||
-          candidate.fix ||
           candidate.heldBase)) ||
       !open.members.every((member) => options.approved?.(member.taskId, member.head, repo) === true)
     )

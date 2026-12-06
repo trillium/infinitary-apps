@@ -6,17 +6,21 @@ import {
   cardWord,
   isPreviewBody,
 } from "@shared/cards";
+import { HOME } from "@shared/deviceNames";
 import { forgePlace } from "@shared/forge";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { levelForFirstmate } from "@shared/levelWords";
+import { offModelsOf } from "@shared/modelSlots";
 import { pastCardEndingWords } from "@shared/pastCard";
 import { catalogEntry } from "@shared/providers";
 import { PREMIUM_SLOT, SLOTS, type Slot, servedModelKey, servedProviderOf } from "@shared/quota";
 import { opensPullRequest, type RepoView } from "@shared/repos";
 import { assignedToFirstmate } from "@shared/routingPolicy";
+import { STAGE_GREETING_ANSWER, STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { cutText } from "@shared/textCut";
 import { encode } from "@toon-format/toon";
+import type { CaptainInputPlace } from "../devices/captainPlaces";
 import { FROM_THE_COMMAND } from "../integrations/commandWords";
 import { contextSavedKnowledge, savedKnowledge } from "../knowledge/context";
 import { renderDirections } from "../knowledge/directions";
@@ -255,6 +259,7 @@ export class FirstmateContext {
     about?: AboutCard,
     pastCardId?: string,
     sourceFacts = this.source,
+    captainPlace?: CaptainInputPlace,
   ): string {
     this.source = sourceFacts;
     const builtAt = Date.now();
@@ -266,6 +271,7 @@ export class FirstmateContext {
         pastCardId,
         this.captainFilter,
         sourceFacts,
+        captainPlace,
       ),
     );
     const rendered = this.delivery.render(parts.saved);
@@ -451,10 +457,13 @@ export class FirstmateContext {
    * Every available offering the user has placed in a bucket (premium is
    * opt-in only - the automatic ladder never reaches it), grouped
    * strongest-first. An offering placed in more than one bucket is listed
-   * under each. An offering in no bucket (off) is not listed; it is still
-   * reachable by pinning it by name. Bucket order and names are the same
-   * four words the work-shape tier table and defer_until's bucket:<x>
-   * speak, each with the word the captain reads for it (`levelForFirstmate`).
+   * under each. Bucket order and names are the same four words the
+   * work-shape tier table and defer_until's bucket:<x> speak, each with the
+   * word the captain reads for it (`levelForFirstmate`).
+   *
+   * Offerings in no bucket (off) get no rows, only one line counting them per
+   * provider and naming the read that lists them: a provider can offer
+   * hundreds by name, and this context is served on every conversation.
    */
   private modelBucketLines(): string[] {
     const available = this.options.availableModels();
@@ -473,7 +482,9 @@ export class FirstmateContext {
         byBucket.set(slot, rows);
       }
     }
-    if (byBucket.size === 0) return ["- none placed; settings > models assigns a bucket"];
+    const off = this.offModelsLine();
+    if (byBucket.size === 0)
+      return ["- none placed; settings > models assigns a bucket", ...(off ? [off] : [])];
     const lines: string[] = [];
     for (const bucket of SLOTS) {
       const rows = byBucket.get(bucket);
@@ -483,7 +494,37 @@ export class FirstmateContext {
       );
       lines.push(...rows);
     }
+    if (off) lines.push(off);
     return lines;
+  }
+
+  /**
+   * The off offerings' count line. While nothing placed is available routing
+   * stands on a fallback rung that does route them, so the line says which
+   * (`ModelSlots.routable`).
+   */
+  private offModelsLine(): string | undefined {
+    const view = this.options.offeredModels?.();
+    if (!view) return undefined;
+    const perProvider = new Map<string, number>();
+    for (const row of offModelsOf(view))
+      perProvider.set(row.providerLabel, (perProvider.get(row.providerLabel) ?? 0) + 1);
+    if (perProvider.size === 0) return undefined;
+    const counts = [...perProvider]
+      .map(([provider, count]) => `${count} on ${provider}`)
+      .join(", ");
+    // i18n-exempt: the model list's line, served only to the first mate's model
+    const read = "app_state read models.offered lists their keys and names";
+    const rung = this.options.routingRung?.() ?? "placed";
+    // i18n-exempt: the model list's line, served only to the first mate's model
+    if (rung === "placed") return `off, run only when named: ${counts} - ${read}`;
+    // i18n-exempt: the model list's line, served only to the first mate's model
+    const fallback =
+      rung === "starter"
+        ? "the starter levels new sign-ins get"
+        : `every ${rung === "listed" ? "listed" : "signed-in"} model at ${levelForFirstmate("medium")}`;
+    // i18n-exempt: the model list's line, served only to the first mate's model
+    return `nothing placed, so automatic routing uses ${fallback}; all offered also run when named: ${counts} - ${read}`;
   }
 
   /** The snapshot whose lifetime is the current model context, not an app setting. */
@@ -525,6 +566,36 @@ export class FirstmateContext {
     const where = phone ? onPhone : inWindow;
     // i18n-exempt: the project filter line, served only to the first mate's model
     return `${project.key} "${project.name}" - ${where}. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${project.key}, answers cover ${project.key}'s work and say how much waits elsewhere, and actions on many tasks act on ${project.key}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the captain does`;
+  }
+
+  /**
+   * Where the captain's input came from (INF-9312 Part 1, docs/devices.md
+   * "Where the captain is"): served on a captain turn only while another
+   * computer or phone is paired. Which computer the words mean stays the
+   * first mate's judgment.
+   */
+  private captainAtLine(place: CaptainInputPlace | undefined, now: number): string | undefined {
+    if (!place) return undefined;
+    if (place.kind === "computer") {
+      // i18n-exempt: served only to the first mate's model
+      return `${place.name} - the captain wrote or clicked from this computer's window. A window's own setting (window true in app_state) goes to ${place.name} via app_change computer unless their words name another computer`;
+    }
+    if (place.kind === "home") {
+      const label = place.name ? `${place.name}, ${HOME.the}` : HOME.the;
+      // i18n-exempt: served only to the first mate's model
+      return `${label} - the captain wrote or clicked from the window here on this computer. Omit app_change computer for a window's own setting unless their words name another computer`;
+    }
+    // i18n-exempt: served only to the first mate's model
+    const base = `${place.name}, a phone - window settings belong to a computer, not a phone`;
+    if (!place.lastComputer) return base;
+    const lastLabel =
+      place.lastComputer.kind === "home"
+        ? place.lastComputer.name
+          ? `${place.lastComputer.name}, ${HOME.the}`
+          : HOME.the
+        : place.lastComputer.name;
+    // i18n-exempt: served only to the first mate's model
+    return `${base}. The computer whose window they last used was ${lastLabel}, ${ageText(Math.max(0, now - place.lastComputer.at))}`;
   }
 
   /**
@@ -573,6 +644,7 @@ export class FirstmateContext {
     pastCardId?: string,
     filter?: ProjectFilter,
     sourceFacts?: SelfSourceFacts,
+    captainPlace?: CaptainInputPlace,
   ): { saved: Record<string, ContextSection>; turn: Record<string, unknown> } {
     const repos = this.options.repos.list();
     const schedules = this.options.scheduler?.list() ?? [];
@@ -647,6 +719,7 @@ export class FirstmateContext {
         ? `about: ${hinted.key || hinted.id} "${this.taskTitle(hinted)}" (${indexStatus(hinted)}) - task_id ${hinted.id}; the open card points at it`
         : undefined);
     const filterLine = this.projectFilterLine(filter);
+    const captainAt = this.captainAtLine(captainPlace, this.now());
     const directions = this.options.knowledge
       ? renderDirections(
           this.options.knowledge.directions.standing({
@@ -660,7 +733,8 @@ export class FirstmateContext {
     const integrations = this.options.integrations?.rosterLine();
     const captainResolutions = this.renderCaptainResolutions(Date.now());
     const threadActivity = this.renderThreadActivity(Date.now());
-    const introductionId = this.options.settings.getFirstRun().welcomeCardId;
+    const firstRun = this.options.settings.getFirstRun();
+    const introductionId = firstRun.welcomeCardId;
     const introduction = introductionId
       ? this.options.tasks.capture.taskForCard(introductionId)
       : undefined;
@@ -738,7 +812,14 @@ export class FirstmateContext {
               body: introduction.outcome,
               already_created: true,
             }
-          : undefined,
+          : firstRun.greetingState === "stage"
+            ? {
+                surface: "stage",
+                title: STAGE_GREETING_TITLE,
+                body: STAGE_GREETING_ANSWER,
+                already_created: true,
+              }
+            : undefined,
       ),
       schedules: rows(
         schedules.map((record) => ({
@@ -787,6 +868,7 @@ export class FirstmateContext {
       ...(maybeCard ? { visible_card_hint: maybeCard } : {}),
       ...(about ? { about } : {}),
       ...(filterLine ? { project_filter: filterLine } : {}),
+      ...(captainAt ? { captain_at: captainAt } : {}),
     };
     return { saved, turn };
   }

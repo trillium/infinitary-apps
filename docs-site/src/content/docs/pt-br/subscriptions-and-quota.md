@@ -3,13 +3,13 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "ef953b053cf8d858"
+    "94df10e72b4de4bf"
   "#name-your-accounts":
-    "0bbdd5b2064b8f9c"
+    "56bca856585f99c8"
   "#more-than-one-claude-subscription":
-    "a9e8727a4b30bd9a"
+    "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "4e05643403a23f26"
+    "929b90bc58499424"
   "#read-your-plans-allowance":
     "768b25fe184bdda6"
   "#claude-code-access-through-a-hub":
@@ -37,7 +37,7 @@ source:
   "#on-your-other-computers":
     "4687a2d45ad0cb59"
   "#usage":
-    "0009a8c122a35cd2"
+    "b5ee4ecde9b11381"
   "#long-conversations":
     "929a6d93f00adcc5"
 title: Assinaturas e franquia
@@ -58,6 +58,8 @@ Você as gerencia nos Ajustes, em **Inteligência**, na lista **Assinaturas de I
 Você pode adicionar mais de uma conta do mesmo provedor.
 O botão passa então a dizer **Adicionar outra conta do Codex**, por exemplo.
 
+Ao entrar com outra conta aqui, a nova linha pergunta uma vez onde usá-la. Mantenha **Todos os projetos** selecionado ou escolha **Projetos selecionados** e marque os projetos desejados.
+
 ## Dar nome às suas contas {#name-your-accounts}
 
 Cada conta tem um rótulo, para você distinguir uma conta pessoal de uma de trabalho.
@@ -75,6 +77,7 @@ Sua própria configuração do Claude Code, como suas instruções, skills e plu
 
 Quando uma conta do Claude esgota a cota, as tarefas nela passam sozinhas, entre um turno e outro, para a conta do Claude com mais cota sobrando que o projeto delas pode usar, e cada conversa continua lá.
 Seu imediato passa do mesmo jeito, só para uma conta em **Todos os projetos**, e Atividade avisa a cada vez; nada volta quando a primeira conta é redefinida.
+Quando você move seu imediato para outro provedor a partir de um cartão de pausa, um cartão oferece voltar assim que a conta original puder atender de novo; toque em **Ficar em** para manter o provedor atual e parar de receber a pergunta nas próximas recuperações.
 Se nenhuma conta que o projeto pode usar tiver cota, o trabalho espera a redefinição.
 
 ## Mais de uma assinatura do Claude {#more-than-one-claude-subscription}
@@ -93,6 +96,7 @@ Quando uma conta de lá esgota a cota no meio de uma tarefa, as tarefas nela pas
 Uma conta do Claude conectada ali antes disso mantém o login do terminal, com **login do Claude em** e o nome desse computador abaixo do nome.
 Seu imediato pede uma vez em um cartão que você faça login nela de novo: aperte **Entrar**, abra o link e cole o código, e a conta passa para uma pasta própria ali.
 O cartão mostra a organização em que a conta fez login pela última vez e pergunta de novo se um login deixar a conta no login do terminal.
+Se você deixar o cartão de lado antes, a conta mantém o próprio **Entrar** na linha dela ali.
 Veja [Um computador que roda trabalho](/pt-br/your-other-computers/#a-computer-that-runs-work).
 
 Cada conta do Claude precisa ser uma assinatura sua.
@@ -104,14 +108,15 @@ Se o Antigravity do Google estiver instalado no seu computador, **Adicionar cont
 
 Um computador de trabalho emparelhado também pode usar sua própria instalação do Antigravity e seu próprio login do Google.
 Atualize os dois computadores e escolha **Antigravity** nas opções para adicionar uma conta desse computador.
-O Infinitary usa o login existente quando possível; caso contrário, abra o link do Google e cole o código nos ajustes.
+Abra o link do Google no computador principal e cole o código nos ajustes para entrar com essa conta na própria pasta dela no computador de trabalho.
 Seu imediato também pode usá-lo: escolha um modelo Gemini em **Modelo do imediato**.
 Enquanto roda no Antigravity, seu imediato não lê Gmail, Agenda nem outro conteúdo do Google por conta própria, porque o Antigravity guarda a própria cópia da conversa, que **Excluir conteúdo do Google** não alcança; seus tripulantes continuam lendo.
 Antes de você entrar, o Infinitary mostra o que dizem os termos do Google: eles permitem que outro app execute o Antigravity sem alterações, e se o Google decidir que um uso viola os termos, pode suspender seu acesso ao Antigravity, e você pode recorrer.
-O próprio login do Google do Antigravity faz sua entrada, então o Infinitary nunca vê sua senha nem seus tokens, e você pode conectar uma conta do Antigravity.
-Se o Antigravity já estiver com login no seu computador, **Fazer login com o Google** usa esse login sem abrir a página do Google, e a conta mostra seu plano, como Antigravity Starter Quota.
+O próprio login do Google do Antigravity entra cada conta em sua própria pasta dentro do Infinitary, separada do login do Antigravity do seu terminal, então o Infinitary nunca vê sua senha nem seus tokens.
+Contas do Antigravity já conectadas continuam usando o login do seu terminal até você entrar mais uma vez no cartão que o Infinitary mostra.
 O Infinitary pergunta ao Antigravity quais modelos Gemini seu plano oferece ao iniciar, a cada poucas horas e quando você abre **Inteligência** nos Ajustes, sem enviar nenhuma mensagem, então um modelo que o Google adiciona ao seu plano aparece sozinho.
-Para usar outra conta do Google, escolha **Fazer login com outra conta do Google** no menu da conta; isso também troca a conta que o Antigravity usa no seu terminal.
+Os modelos Orchestrator do Antigravity ficam de fora porque funcionam só dentro do Antigravity.
+Para usar outra conta do Google, escolha **Fazer login com outra conta do Google** no menu da conta; isso entra na pasta própria dessa linha e deixa o Antigravity do seu terminal intacto.
 A franquia dela é lida a cada cinco minutos enquanto sua tripulação ou seu imediato trabalham nela, e quando você abre **Inteligência**.
 
 ## Ver a franquia do seu plano {#read-your-plans-allowance}
@@ -305,6 +310,15 @@ Uma linha que sobe indica que as tarefas estão exigindo mais trabalho do que an
 **Projetos** e **Tipos** restringem o gráfico ao trabalho que você quer comparar.
 
 **Tarefas recentes** lista o que cada tarefa usou.
+Use **Ordenar** para mostrar primeiro as mais recentes ou o maior custo estimado; **Ver mais** acrescenta dez tarefas por vez.
+
+**Wrapped**, no canto superior direito de Uso, desenha uma imagem do que sua tripulação fez, para você publicar.
+Em dezembro, um botão **Wrapped** na barra superior também o abre, e seu imediato pode oferecê-lo quando você pedir para vê-lo.
+Escolha um **Estilo**, as **Cores** e um **Período**, e adicione seu nome se quiser.
+Pressione um número na imagem para colocar outro no lugar dele; **Redefinir números** os traz de volta.
+**Salvar imagem…** pergunta onde guardá-la, começando em Downloads, e **Copiar imagem** a coloca na área de transferência.
+O Wrapped lembra suas escolhas para a próxima vez.
+Ela é desenhada no seu computador, e nada é enviado.
 
 Em **Inteligência**, **Perguntar antes que uma tarefa gaste mais de** define um valor.
 Uma tarefa que passa dele para em um ponto seguro e pergunta a você em um cartão antes de gastar mais.

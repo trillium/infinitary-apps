@@ -134,12 +134,23 @@ export const BATCH_HOLD_WORDS = {
     checks.length
       ? m.settingsProjectsBatchHeldChecks({ since, checks: formatList(checks), count: changes })
       : m.settingsProjectsBatchHeldChecksUnnamed({ since, count: changes }),
+  notCarried: (since: string, changes: number) =>
+    m.settingsProjectsBatchHeldNotCarried({ since, count: changes }),
   noWay: (since: string) => m.settingsProjectsBatchHeldNoWay({ since }),
   refused: (since: string, detail: string) => m.settingsProjectsBatchHeldRefused({ since, detail }),
   rules: (since: string) => m.settingsProjectsBatchHeldRules({ since }),
   open: (label: string) => m.settingsProjectsBatchOpen({ label }),
   get tryAgain() {
     return m.settingsProjectsBatchTryAgain();
+  },
+  get tryAgainEffect() {
+    return m.settingsProjectsBatchTryAgainEffect();
+  },
+  get reviewFix() {
+    return m.settingsProjectsBatchReviewFix();
+  },
+  get openCard() {
+    return m.settingsProjectsBatchOpenCard();
   },
   get changes() {
     return m.settingsProjectsBatchChanges();
@@ -213,8 +224,13 @@ export const BATCH_HOLD_WORDS = {
         return null;
     }
   },
-  /** The declared fix its checks run with before approval (`OpenBatch.trial`), by key or title. */
+  /** The declared fix its checks run with before approval (`repairSet.fixes[].trial`), by key or title. */
   checkingFix: (key: string) => m.settingsProjectsBatchCheckingFix({ key }),
+  /** A held batch's declared fix could not be carried (INF-5323), naming the fix and combine's words. */
+  fixRefused: (key: string, reason: string) => m.settingsProjectsBatchFixRefused({ key, reason }),
+  /** A held batch's member could not be carried (INF-5323), naming the member and reason. */
+  memberRefused: (key: string, reason: string) =>
+    m.settingsProjectsBatchMemberRefused({ key, reason }),
   latestReport: (report: string) => m.settingsProjectsBatchLatestReport({ report }),
   openTask: (key: string) => m.settingsProjectsBatchOpenTask({ key }),
   get answerYourself() {
@@ -266,6 +282,12 @@ export const PROJECT_ROW_WORDS = {
     return m.settingsProjectsRowCare({ care: RIGOR_WORDS.reviewed });
   },
   runs: (where: string) => m.settingsProjectsRowRuns({ where }),
+  get chooses() {
+    return m.settingsProjectsRowChooses();
+  },
+  get recommends() {
+    return m.settingsProjectsRowRecommends();
+  },
   get noChecks() {
     return m.settingsProjectsRowNoChecks();
   },
@@ -286,7 +308,16 @@ export function inProjectsFolder(path: string, folder: string): boolean {
 export function projectRowWords(
   repo: Pick<
     RepoView,
-    "kind" | "path" | "delivery" | "autonomy" | "rigor" | "runsOn" | "noChecks" | "origin" | "host"
+    | "kind"
+    | "path"
+    | "delivery"
+    | "autonomy"
+    | "rigor"
+    | "runsOn"
+    | "noChecks"
+    | "origin"
+    | "host"
+    | "decisionCards"
   >,
   folder: string | null,
   runsWhere: string | null,
@@ -298,6 +329,8 @@ export function projectRowWords(
   if (repo.autonomy) words.push(PROJECT_ROW_WORDS.mergesOnItsOwn);
   if (repo.rigor === "quick") words.push(PROJECT_ROW_WORDS.quick);
   if (repo.rigor === "reviewed") words.push(PROJECT_ROW_WORDS.careful);
+  if (repo.decisionCards === "recommend") words.push(PROJECT_ROW_WORDS.recommends);
+  if (repo.decisionCards === "choose") words.push(PROJECT_ROW_WORDS.chooses);
   if (repo.noChecks && readsPullRequestChecks(repo)) words.push(PROJECT_ROW_WORDS.noChecks);
   if (runsWhere && repo.runsOn && repo.runsOn !== AUTOMATIC_COMPUTER)
     words.push(PROJECT_ROW_WORDS.runs(runsWhere));

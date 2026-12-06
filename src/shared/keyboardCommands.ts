@@ -669,6 +669,34 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
+  // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
+  "cards.cursor": {
+    get label() {
+      return m.commandCardsCursor();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsCursorWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  // Vim's visual mode in the shown card's body (docs/keyboard.md, "Selecting words by keys").
+  "cards.select-words": {
+    get label() {
+      return m.commandCardsSelectWords();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsSelectWordsWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
   "cards.next-revision": {
     get label() {
       return m.commandCardsNextRevision();
@@ -1269,6 +1297,22 @@ export const KEYBOARD_COMMANDS = {
     },
     section: "secrets",
   },
+  // INF-9424's plan, part 3: picks a kunchenguid/firstmate folder (or drafts
+  // the words alone in a view) and goes home with the migration ask drafted in
+  // the message box without sending; no default key.
+  "projects.move-from-firstmate": {
+    get label() {
+      return m.commandProjectsMoveFromFirstmate();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandProjectsMoveFromFirstmateWords());
+    },
+  },
   // Every running automation paused at once, as Settings → Automation's
   // Pause all does; it opens Automation so the change is seen. No default key.
   "automation.pause-all": {
@@ -1342,6 +1386,21 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandUsageUnitWords());
+    },
+  },
+  // Usage's Wrapped view (docs/usage.md, "Wrapped"): opens Usage with the
+  // picture to post. No default key.
+  "usage.wrapped": {
+    get label() {
+      return m.commandUsageWrapped();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandUsageWrappedWords());
     },
   },
   // Every account's allowance read again, as the spent-allowance card's

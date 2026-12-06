@@ -237,24 +237,6 @@
       <string>Lote #%2$@ · %1$ld alterações</string>
     </dict>
   </dict>
-  <key>batchesPanelFailed</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld falhou: %2$@</string>
-      <key>many</key>
-      <string>%1$ld falharam, a primeira %2$@</string>
-      <key>other</key>
-      <string>%1$ld falharam, a primeira %2$@</string>
-    </dict>
-  </dict>
   <key>batchesPanelLeftOutCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -327,6 +309,60 @@
       <string>Novo lote · %1$ld alterações</string>
     </dict>
   </dict>
+  <key>batchesPanelPracticeFits</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld encaixa</string>
+      <key>many</key>
+      <string>%1$ld encaixam</string>
+      <key>other</key>
+      <string>%1$ld encaixam</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeRebuilding</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld reconstruindo</string>
+      <key>many</key>
+      <string>%1$ld reconstruindo</string>
+      <key>other</key>
+      <string>%1$ld reconstruindo</string>
+    </dict>
+  </dict>
+  <key>batchesPanelPracticeWaitingRepair</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aguardando reparo</string>
+      <key>many</key>
+      <string>%1$ld aguardando reparo</string>
+      <key>other</key>
+      <string>%1$ld aguardando reparo</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -379,6 +415,24 @@
       <string>%1$ld esperando</string>
       <key>other</key>
       <string>%1$ld esperando</string>
+    </dict>
+  </dict>
+  <key>batchesPanelWhoPassedRunning</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>A verificação que falhou passou ao rodar de novo. Ele é mesclado sozinho assim que a outra %1$ld verificação terminar. Nada é necessário de você.</string>
+      <key>many</key>
+      <string>A verificação que falhou passou ao rodar de novo. Ele é mesclado sozinho assim que as outras %1$ld verificações terminarem. Nada é necessário de você.</string>
+      <key>other</key>
+      <string>A verificação que falhou passou ao rodar de novo. Ele é mesclado sozinho assim que as outras %1$ld verificações terminarem. Nada é necessário de você.</string>
     </dict>
   </dict>
   <key>cardAfterMergeWait</key>
@@ -1677,6 +1731,24 @@
       <string>%1$ld inícios falharam</string>
     </dict>
   </dict>
+  <key>nowPanelSummaryIdle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ociosa</string>
+      <key>many</key>
+      <string>%1$ld ociosas</string>
+      <key>other</key>
+      <string>%1$ld ociosas</string>
+    </dict>
+  </dict>
   <key>nowPanelSummaryWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2377,6 +2449,24 @@
       <string>%1$ld tarefas abertas entram em %2$@, com as chaves mantidas:</string>
       <key>other</key>
       <string>%1$ld tarefas abertas entram em %2$@, com as chaves mantidas:</string>
+    </dict>
+  </dict>
+  <key>projectsSetupBatchTitle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Adicionar %1$ld projeto?</string>
+      <key>many</key>
+      <string>Adicionar %1$ld projetos?</string>
+      <key>other</key>
+      <string>Adicionar %1$ld projetos?</string>
     </dict>
   </dict>
   <key>recordAgeDays</key>
@@ -3225,6 +3315,24 @@
       <string>Retido desde as %2$@: as verificações falharam, então %1$ld alterações aprovadas aguardam. As alterações que você aprovar enquanto isso aguardam na fila atrás dele.</string>
     </dict>
   </dict>
+  <key>settingsProjectsBatchHeldNotCarried</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Retido desde as %2$@: não foi possível incluir uma alteração, então uma alteração aprovada aguarda. As alterações que você aprovar enquanto isso aguardam na fila atrás dele.</string>
+      <key>many</key>
+      <string>Retido desde as %2$@: não foi possível incluir uma alteração, então %1$ld alterações aprovadas aguardam. As alterações que você aprovar enquanto isso aguardam na fila atrás dele.</string>
+      <key>other</key>
+      <string>Retido desde as %2$@: não foi possível incluir uma alteração, então %1$ld alterações aprovadas aguardam. As alterações que você aprovar enquanto isso aguardam na fila atrás dele.</string>
+    </dict>
+  </dict>
   <key>settingsProjectsBatchSentBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3513,6 +3621,42 @@
       <string>%3$@: %1$ld tarefas, poucas para uma mediana (pelo menos %2$@)</string>
     </dict>
   </dict>
+  <key>settingsUsageWrappedRoom</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ mostra %1$ld número. Pressione-o na imagem para trocá-lo.</string>
+      <key>many</key>
+      <string>%2$@ mostra %1$ld números. Pressione um deles na imagem para trocá-lo.</string>
+      <key>other</key>
+      <string>%2$@ mostra %1$ld números. Pressione um deles na imagem para trocá-lo.</string>
+    </dict>
+  </dict>
+  <key>settingsUsageWrappedRoomOrbit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ mostra %1$ld número, e o pico da tripulação sempre vem primeiro. Pressione-o na imagem para trocá-lo.</string>
+      <key>many</key>
+      <string>%2$@ mostra %1$ld números, e o pico da tripulação sempre vem primeiro. Pressione um deles na imagem para trocá-lo.</string>
+      <key>other</key>
+      <string>%2$@ mostra %1$ld números, e o pico da tripulação sempre vem primeiro. Pressione um deles na imagem para trocá-lo.</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3763,6 +3907,24 @@
       <string>O %1$@ ainda tem %3$ld commits mais recentes, até %2$@.</string>
       <key>other</key>
       <string>O %1$@ ainda tem %3$ld commits mais recentes, até %2$@.</string>
+    </dict>
+  </dict>
+  <key>wrappedRunUnit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>dia</string>
+      <key>many</key>
+      <string>dias</string>
+      <key>other</key>
+      <string>dias</string>
     </dict>
   </dict>
 </dict>

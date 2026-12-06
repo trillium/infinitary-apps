@@ -30,6 +30,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | branch | branch | GitHub's Portuguese docs keep "branch"; masculine ("o branch principal"). |
 | bring up to date | atualizar | Replaces rebase and conflict; "não foi possível atualizá-la". |
 | browser | navegador | |
+| builder (the crewmate whose change a review reads) | quem construiu a mudança | The crewmate whose change a review reads; "o provedor de quem construiu a mudança". |
 | built in place | feito no local | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Documentos, Planilhas | Google's own Brazilian names; Gmail stays Gmail. |
 | call (one request an integration action sends) | chamada | "O {place} parou a chamada". |
@@ -54,6 +55,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | crew's browser (a task's own browser) | navegador da tripulação | |
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
 | delivery | entrega | |
@@ -85,6 +87,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | holds an override passes (named on a task's Activity) | asking first: a consulta prévia; the open decisions: as decisões em aberto; the waits: as esperas; the open parts: as partes em aberto; the checks: as verificações; the delivery proof: a prova de entrega; the saved story: a história salva; the heavy-run line: a fila de execuções pesadas; the cost limit: o limite de custo; a retired hold: uma retenção que não existe mais | Joined as one list in the reader's language on the line. |
 | How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
+| idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated; masculine article: "o Infinitary". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
 | Intelligence | Inteligência | |
@@ -112,6 +115,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | note (a comment pointed at part of a card) | nota | The queued comment, feminine: "Não enviada", "Enviar 2 notas". |
 | Only this time (secrets approval button) | Só desta vez | Gives the secret to one run. |
 | out of reach | fora de alcance | |
+| Overruled (the Wrapped number) | Corrigidas | |
 | panel | painel | |
 | part (of a task) | parte | Feminine: "todas as partes". |
 | passcode (iOS) | código | iOS says "Face ID e Código". |
@@ -201,5 +205,6 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | working copy | cópia de trabalho | |
 | workspace (the personal one) | espaço de trabalho | Never "área de trabalho", which is the desktop. |
 | worktree (avoided) | cópia de trabalho | |
+| Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | your plan's allowance | a franquia do seu plano | "franquia" is the everyday Brazilian word for what a plan allows; avoids "cota" and "limite de uso". |
 | your project | seu projeto | |

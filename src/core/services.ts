@@ -57,6 +57,7 @@ import { startHomeChangeDelivery } from "./orchestrator/homeChangeDelivery";
 import { startHomeCrew } from "./orchestrator/homeCrew";
 import { startHomeFirstmate } from "./orchestrator/homeFirstmate";
 import { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
+import { OfferAnswers } from "./orchestrator/offerAnswers";
 import { TICK_PERIOD_MS, Ticker, tickPeriodFor } from "./orchestrator/ticker";
 import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
@@ -104,6 +105,7 @@ import { SharingService } from "./sharing/sharingService";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
+import { StartTimings } from "./startTimings";
 import { ActivityStore } from "./storage/activityStore";
 import { type CardResolution, CardStore } from "./storage/cardStore";
 import { assertSavedDataCompatible, openCheckedDatabase } from "./storage/db";
@@ -123,7 +125,7 @@ import { WorkPresentation } from "./tasks/workPresentation";
 import { createAppTelemetry } from "./telemetry";
 import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { createInstalledUpdateChecker } from "./update/updateChecker";
-import { sayingLetGo } from "./update/updateWork";
+import { crewWorkFor } from "./update/updateWork";
 import { usageReportRoutes } from "./usageReport/usageConnection";
 import { adoptBundledGit } from "./workspace/bundledGit";
 import { RepoRegistry } from "./workspace/repoRegistry";
@@ -147,9 +149,11 @@ export async function createServices(
   // `accepted`: told once the saved data is accepted, before anything starts; it may throw to start nothing.
   options: { computerLanguage?: string; paused?: boolean; accepted?: () => void } = {},
 ): Promise<CoreServices> {
+  const startTimings = new StartTimings();
   const paths = appPathsFor(host.app.userDataDir);
   // Refuse before account warming, shell probes, counters or any service writes.
   assertSavedDataCompatible(paths.userData);
+  startTimings.mark("saved-data-check");
   options.accepted?.();
   // A message-length cap that truncates spills its full text here (2026-09-04
   // captain decision) rather than just dropping it - wire the app-scoped dir
@@ -208,11 +212,16 @@ export async function createServices(
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
+  startTimings.mark("pi-accounts");
   await vault.warm();
+  startTimings.mark("account-warm");
   await loginPath;
+  startTimings.mark("shell-path");
   const claudeLoginFolders = () => claudeLoginFoldersOf(vault);
   // Checked at the top of this start, before anything could write to it.
-  const db = openCheckedDatabase(paths.userData);
+  // Optional query index builds run after startCore returns (INF-9443, INF-9464).
+  const db = openCheckedDatabase(paths.userData, undefined, { deferQueryIndexes: true });
+  startTimings.mark("database-open");
   // The one decision ledger (P6): routing, account and whose-turn sort rows,
   // one writer.
   const ledger = new DecisionStore(db);
@@ -259,6 +268,7 @@ export async function createServices(
             .map((repo) => repo.name)
         : [],
   );
+  startTimings.mark("settings-runbooks");
   const repos = new RepoRegistry(db, paths.fleetDir, {
     settings,
     appDataDir: paths.userData,
@@ -279,6 +289,7 @@ export async function createServices(
   });
   // Someone already batching keeps the runbook on after the update that started it off.
   runbooks.keepOffersInUse();
+  startTimings.mark("projects");
   // The app's own sign-ins and forges where projects live (docs/forge.md).
   // The wait before an act that cannot be taken back, which the copies on
   // other computers follow while they run (docs/devices.md, "Before an act
@@ -293,6 +304,7 @@ export async function createServices(
     push: (view) => emit("inf:forges", view),
     beforeAct,
   });
+  startTimings.mark("forges");
   const forgeSignIns = forges.signIns;
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();
@@ -402,7 +414,7 @@ export async function createServices(
   inbox.retireTypedWakes(FIRSTMATE_RECIPIENT, ["welcome"]);
   // The Crewmate tab's transcripts: what each crewmate is writing now, fed from the seam below.
   const crewLive = new CrewLiveText();
-  let scheduleWorkPresentation = () => {};
+  let scheduleWorkPresentation: (trigger?: string) => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
   const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
@@ -421,6 +433,7 @@ export async function createServices(
     searchClosed: host.recordProcess ? recordReader : undefined,
     modelLabel,
     step,
+    currentStep: () => passSteps.current(),
     standIns,
     broadcastEvent,
     emit,
@@ -439,13 +452,14 @@ export async function createServices(
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),
     now: ticker.now,
-    onChange: () => scheduleWorkPresentation(),
+    onChange: () => scheduleWorkPresentation("jobs"),
     shellGroups,
   });
   // A refresh can un-bench a quota-benched Firstmate; wired after creation.
   let onQuotaRefreshed: () => void = () => {};
   let reconcileFirstRun: () => void = () => {};
   let onCardsChanged: () => void = () => {};
+  let onCardPlaced: (card: import("@shared/cards").Card) => void = () => {};
   let onCaptainTurnAccepted: () => void = () => {};
   const placedWork = new PlacedWorkScores(
     db,
@@ -464,6 +478,7 @@ export async function createServices(
       reconcileFirstRun();
       emit("inf:quota", snapshot);
     },
+    allowanceReaderOffers: () => settings.allowanceReaderOffers(),
   });
   const quota = homeQuota.quota;
   antigravity.connect(vault, homeQuota.pushed, quota, homeQuota.noteCutOff, {
@@ -520,11 +535,13 @@ export async function createServices(
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),
+    noteCutOff,
     addBypassCard: () => supervisor.cards.hostCards.addClaudeBypassCard(),
   });
   // A clean copy `pnpm dev`'s starter started names its commit (docs/alpha.md, "Updates from source").
   const starterDir = host.app.packaged ? undefined : settingFrom(process.env, DEV_STARTER_SETTING);
   const starter = starterDir ? readStarterSession(starterDir.trim()) : null;
+  startTimings.mark("stores-quota");
   // The home's devices, each named where they are taken apart below (docs/devices.md).
   const homeDevices = await startHomeDevices({
     host,
@@ -537,10 +554,11 @@ export async function createServices(
     // A computer's Codex and Grok lists are judged by this Mac's rail.
     protectedIds: (providerId) => slots.protectedIds(providerId),
     // Late-bound: the board's presentation refresh is set up with the crew below.
-    scheduleWorkPresentation: () => scheduleWorkPresentation(),
+    scheduleWorkPresentation: () => scheduleWorkPresentation("devices"),
     // The build this Mac runs, which each computer is matched to (docs/devices.md, "Matching the home's build").
     ...(starter ? { homeBuild: starterBuild(starter) } : {}),
   });
+  startTimings.mark("devices");
   const {
     work: workDevices,
     loadLine,
@@ -587,7 +605,7 @@ export async function createServices(
     folderMissing: (repoId, taskId): string =>
       supervisor.inPlaceWork.folderMissing(repoId, "branch-home", tasks.get(taskId)),
     quotaCatalogModels,
-    scheduleWorkPresentation: () => scheduleWorkPresentation(),
+    scheduleWorkPresentation: () => scheduleWorkPresentation("device-reach"),
     broadcastEvent,
     now: ticker.now,
     homePersonalSet,
@@ -730,6 +748,7 @@ export async function createServices(
     emit,
   });
   const { personal, panelMounts } = homePersonal;
+  startTimings.mark("personal-workspace");
   // The decision models (decisions/homeDecisions.ts): typed, bounded questions for any module.
   const questionModels = {
     availableModels: () => decisionServedModels(),
@@ -785,6 +804,7 @@ export async function createServices(
     browsers,
   });
   if (browsers) taskFacts.browser = (taskId) => browsers.fact(taskId);
+  startTimings.mark("task-channel");
   // Files on the captain's other computers, for every crewmate (docs/files.md).
   const files = startHomeFiles({
     paths,
@@ -849,6 +869,7 @@ export async function createServices(
     timeline,
     githubGateway,
   });
+  const cardDrafts = new CardDrafts(db, (draft) => emit("inf:cards:draft", draft));
   const supervisor: CrewSupervisor = startHomeCrew({
     captainPlaces,
     decisions,
@@ -910,16 +931,19 @@ export async function createServices(
     availableModels,
     quota,
     broadcastEvent,
-    scheduleWorkPresentation: () => scheduleWorkPresentation(),
+    scheduleWorkPresentation: () => scheduleWorkPresentation("crew"),
     notifier,
+    cardDrafts,
     emit,
     onCardsChanged: () => onCardsChanged(),
+    onCardPlaced: (card) => onCardPlaced(card),
     later: {
       projectContributions: () => projectContributions,
       secrets: () => secrets,
       secretBrings: () => secretBrings,
       fileRules: (repoId) => scheduler.fileRules(repoId),
       port: () => computerPort,
+      firstmate: () => firstmate,
     },
   });
   taskFacts.runsOn = (record) => supervisor.placement.runsOnFact(record);
@@ -957,6 +981,7 @@ export async function createServices(
     broadcastEvent: (event) => broadcastEvent(event),
     measured: (durationMs) => measurePass("presentation-refresh", durationMs),
     step,
+    currentStep: () => passSteps.current(),
   });
   holdUpdates = () => {
     const presentation = workPresentation.hold();
@@ -970,11 +995,11 @@ export async function createServices(
     };
   };
   eventSeam.attachPresentation((event) => workPresentation.heard(event));
-  scheduleWorkPresentation = () => workPresentation.schedule();
-  inbox.onChange(scheduleWorkPresentation);
+  scheduleWorkPresentation = (trigger) => workPresentation.schedule(trigger);
+  inbox.onChange(() => scheduleWorkPresentation("inbox"));
   // Holds may change without a task write. Reconcile on the existing host clock too.
-  ticker.register("work-presentation", TICK_PERIOD_MS, scheduleWorkPresentation);
-  scheduleWorkPresentation();
+  ticker.register("work-presentation", TICK_PERIOD_MS, () => scheduleWorkPresentation("tick"));
+  scheduleWorkPresentation("boot");
 
   // The microphone note an earlier version raised on the first hold to talk
   // is a line under the input now (docs/composer.md, "Voice"); one still on
@@ -999,6 +1024,7 @@ export async function createServices(
     preferences,
     tasks,
   });
+  startTimings.mark("crew-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
     repos,
     tasks,
@@ -1014,7 +1040,13 @@ export async function createServices(
   });
   // A sign-in where projects live, as the captain meets it (PR 1.2), and
   // the first read of every sign-in, below the UI.
-  forges.attachCrew({ supervisor, tasks, broadcastEvent, settings });
+  forges.attachCrew({
+    supervisor,
+    tasks,
+    broadcastEvent,
+    settings,
+    resumeProjectSetups: (host) => projectSetups.resumeAfterSignIn(host),
+  });
   // The quiet-crewmate watchdog (P4): a stalled turn surfaces instead of
   // spinning forever; escalation only, never an automatic interrupt.
   supervisor.watch.startWatchdog(ticker);
@@ -1097,9 +1129,15 @@ export async function createServices(
     onSeat: (seat) => firstmateForSeat?.setLocalOrchestrator(seat),
   });
   const localSeat = await localOrchestrator.boot();
+  startTimings.mark("local-orchestrator");
   // Persistent cron prompts (R3) wake the first mate through the inbox, late-bound as it is built
   // below; the scheduler follows each delivery's row, and runbooks bring the heartbeat's rule.
   let notifyFirstmate: (wake: TypedWake, origin: "scheduled") => number | null = () => null;
+  // One home record of declined app-raised offers, written only by SettingsStore (INF-9313 part 2).
+  const offerAnswers = new OfferAnswers(settings, ticker.now);
+  supervisor.hostOps.setDeclineOffer((arg) => {
+    offerAnswers.recordFromArg(arg);
+  });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1115,6 +1153,7 @@ export async function createServices(
     repos,
     defaultBranchHead: async (repoDir, fetch) =>
       (await workspace.dispatchBase(repoDir, "origin", { fetch })).sha,
+    offerAnswers,
   });
   const decisionUses = { db, tasks, models: decisions, settings, ticker };
   const corrections = startCorrections({
@@ -1212,6 +1251,10 @@ export async function createServices(
     broadcast: broadcastEvent,
   });
   // The freeze recorder, in alpha builds only (docs/freeze-recorder.md).
+  let taskWriteCount = 0;
+  tasks.onChange((change) => {
+    if (!change.republish && !change.presentation) taskWriteCount += 1;
+  });
   const freezeRecorder = startHomeFreezeRecorder({
     host,
     paths,
@@ -1219,6 +1262,7 @@ export async function createServices(
     steps: passSteps,
     projects: () => repos.list(),
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
+    taskWrites: () => taskWriteCount,
   });
   holdSeat = (accountId) => firstmate.holdSeatFor(accountId);
   if (!options.paused) {
@@ -1296,6 +1340,7 @@ export async function createServices(
     supervisor,
     ticker,
     broadcastEvent,
+    offerAnswers,
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).
@@ -1305,7 +1350,7 @@ export async function createServices(
   // held lane goes on the moment its account serves again, and so does a
   // paused seat.
   vault.onCutOffChange(() => {
-    scheduleWorkPresentation();
+    scheduleWorkPresentation("cutoff");
     supervisor.reconcileCutOffs();
     firstmate.onCutOffChanged();
     syncClaudeCards();
@@ -1326,7 +1371,7 @@ export async function createServices(
       const reading = deviceSignIns.lastSaid(deviceId)?.quota;
       if (reading) placedWork.observe(deviceId, reading);
       onDeviceCredits(deviceId);
-      scheduleWorkPresentation();
+      scheduleWorkPresentation("device-sign-ins");
       supervisor.reconcileCutOffs();
       deviceSetup.signInsChanged(deviceId);
       supervisor.placement.deviceSignInsChanged(deviceId);
@@ -1355,6 +1400,7 @@ export async function createServices(
     models: decisions,
     version: host.app.version,
     broadcastEvent,
+    offerAnswers,
   });
   const { creditsCards, autoSavedResets } = credits;
   setKeepGoingOnCredits = credits.setKeepGoingOnCredits;
@@ -1417,6 +1463,7 @@ export async function createServices(
     repos,
     hasConnections: () => integrations.hasConnections() || devices.mayHoldDevices(),
     supervisor,
+    cardDrafts,
     sharing,
     deviceSetup,
     now: ticker.now,
@@ -1424,8 +1471,9 @@ export async function createServices(
   });
   reconcileFirstRun = () => firstLaunch.reconcile();
   onCardsChanged = () => firstLaunch.cardsChanged();
+  onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
-  eventSeam.attachFirstLaunch(() => firstLaunch.crewmateStarted());
+  eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));
   firstLaunch.begin();
   const livenessInterval = setInterval(
     () => {
@@ -1474,21 +1522,18 @@ export async function createServices(
     ...(host.endForInstaller ? { endForInstaller: host.endForInstaller } : {}),
     // This computer's crew saves its running work before an update
     // replaces the copy (docs/alpha.md, "Saving work before an update").
-    work: sayingLetGo(
-      {
-        save: (options) => supervisor.updates.saveForUpdate(options),
-        release: () => supervisor.updates.releaseUpdate(),
-        resuming: () => supervisor.updates.resumingAfterUpdate(),
-      },
-      (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
+    work: crewWorkFor(supervisor.updates, (fact) =>
+      broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     ),
   });
+  startTimings.mark("firstmate-wiring");
+  startTimings.finish();
   return {
     paths,
     someoneHere,
     recordDatabase: db,
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
-    cardDrafts: new CardDrafts(db, (draft) => emit("inf:cards:draft", draft)),
+    cardDrafts,
     captainPlaces,
     timeline,
     auth,

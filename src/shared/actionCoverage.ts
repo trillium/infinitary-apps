@@ -361,6 +361,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:cards:seen": ["not-a-setting", "View stamp"],
   "inf:cards:seen-update": ["not-a-setting", "View stamp"],
   "inf:settings:sharing:viewed": ["not-a-setting", "View stamp"],
+  "inf:settings:own-list:remove": [
+    "window",
+    "Remove beside Yours in Settings; the first mate removes through the ambient-own-style and own-theme lines, which save the list without it",
+  ],
+  "inf:settings:own-list:join": [
+    "not-a-setting",
+    "A paired computer's own styles and themes joining the one list once, on its first connect after the update; no control",
+  ],
   "inf:settings:sharing:phone": [
     "other-computer",
     "A paired phone handing its own usage events to Diagnostics; not an app setting",
@@ -498,6 +506,22 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     cardView: [
       "window",
       "Captain-only card presentation: the stack or the list, picked by the switch beside the pager or its key; it changes no card",
+    ],
+    usageWrapped: [
+      "window",
+      "The Wrapped picture's look, colors, name and order of numbers, picked in Usage's Wrapped view; it changes nothing but that picture",
+    ],
+    ambientOwnStyles: [
+      "not-a-setting",
+      "The one list as the look carries it; the first mate's computer saves it only through inf:settings:own-list:set (ambient-own-style)",
+    ],
+    ownColorThemes: [
+      "not-a-setting",
+      "The one list as the look carries it; the first mate's computer saves it only through inf:settings:own-list:set (own-theme)",
+    ],
+    usageWrappedOpened: [
+      "window",
+      "The day Wrapped last opened, which the window writes when the person opens it; it only quiets the top bar's December door",
     ],
   },
   "inf:settings:layout:set": {
@@ -679,6 +703,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "A window command, such as the size keys, run in the window that asked; window-size sets the size itself",
   ],
+  "inf:keyboard:run-answer": [
+    "window",
+    "The window's answer to a command asked from outside it (infinitary-axi window run), sent back by the ask's id",
+  ],
   "inf:keyboard:save": [
     "window",
     "The keys installed in this computer's window, saved and installed whole there (docs/keyboard.md)",
@@ -732,6 +760,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:app:choose-folder": [
     "window",
     "The system's folder picker on the computer the person is at",
+  ],
+  "inf:app:save-picture": [
+    "window",
+    "Wrapped's save sheet on the computer the person is at, and the picture written where they chose",
   ],
   "inf:app:choose-file": [
     "window",

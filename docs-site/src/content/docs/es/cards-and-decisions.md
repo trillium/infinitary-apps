@@ -5,29 +5,31 @@ source:
   "#the-stack":
     "708592d99e378612"
   "#the-list":
-    "14ed0ede60e3adc8"
+    "849a894a786ac0a8"
   "#notes-and-decisions":
-    "2df084835111aaa8"
+    "bf6b3aee1900440d"
   "#answering-a-decision":
-    "f8589edcef5be450"
+    "1a7c11089dffd9a4"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
-    "35aa66e84f9138ba"
+    "e8a0fea915178768"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "0f0199e57c015636"
+    "991e188c22a3d426"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "ab5bbeeb4528aa03"
+    "a40769bf23778a27"
   "#things-only-you-can-do":
     "57e2669030332ef6"
   "#past-cards":
-    "b12b6f2d6a96a319"
+    "74377ec88be08c7d"
 title: Tarjetas y decisiones
 description: Cómo tu primer oficial y tu tripulación te traen respuestas y decisiones como tarjetas, y cómo responderlas.
 ---
@@ -54,10 +56,11 @@ Las teclas de esta página son las estándar; [Teclado](/es/keyboard/) enumera c
 ## La lista {#the-list}
 
 Para ver todas las tarjetas en espera a la vez, pulsa **Lista** a la izquierda de los números de tarjeta, o ⇧⌘U (Ctrl+Shift+U en Linux y Windows).
-Cada tarjeta se convierte en una fila, en el mismo orden que la pila, con su tipo, la clave de su tarea, su título y cuándo llegó; un punto marca una tarjeta que no has leído.
+Cada tarjeta se convierte en una fila, en el mismo orden que la pila, con su tipo, la clave de su tarea, su título y cuándo llegó; un punto azul marca una tarjeta que no has leído y un punto naranja marca una en la que su tripulante está trabajando ahora (sustituye al punto azul mientras el título sigue brillante y en negrita).
 Pulsa una fila, o ve a ella con ↑ y ↓ y pulsa Enter, para abrir su tarjeta.
 Cuando respondes o apartas la tarjeta, vuelve la lista con la siguiente tarjeta seleccionada; Esc o **Volver a la lista** vuelve sin responder.
 Bajo el puntero, una fila ofrece **Apartar**, y una nota ofrece además su propia marca, para resolverla sin abrirla.
+El signo menos en la esquina superior derecha de la barra de título de la lista aparta todas las tarjetas a la vez, como hace ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows), para despejar el centro de la ventana.
 Las tarjetas que apartas quedan plegadas al pie de la lista.
 Pulsa **Pila** para volver a ver una tarjeta cada vez; la app recuerda tu elección.
 
@@ -73,7 +76,7 @@ Una tarjeta es de uno de dos tipos, marcado en su parte superior:
 - Una **Decisión** te pide que elijas.
   Ofrece dos o tres opciones, y la que recomienda su autor es el botón principal.
 
-La mayoría de las decisiones también tienen un discreto botón **Rechazar**, para decir que no a todas las opciones.
+La mayoría de las decisiones también tienen un discreto botón **Rechazar**, para terminar la tarjeta sin elegir ninguna de sus opciones; escribe en el campo de abajo si quieres explicar por qué.
 
 ## Responder una decisión {#answering-a-decision}
 
@@ -89,6 +92,7 @@ Hacer clic dentro de la tarjeta nunca envía nada por sí solo.
 - Una pregunta que puedes omitir marca esa opción como **Predeterminada**.
   Si no tocas la pregunta, tu respuesta es la predeterminada.
 - Un contador junto a los botones dice cuántas preguntas todavía necesitan respuesta.
+  Cuando los botones no caben en una fila, el contador y **Rechazar** se colocan junto al campo de respuesta.
 - Cada pregunta con opciones termina con **Otra cosa**.
   Elígela y escribe tu propia respuesta en el campo que se abre.
 
@@ -123,6 +127,14 @@ A su lado está **Copiar**, que copia las palabras seleccionadas completas, como
 Un clic derecho sobre palabras seleccionadas en la ventana principal de Infinitary abre un menú con **Copiar**; en un campo de texto también tiene **Cortar**, **Pegar** y **Seleccionar todo**.
 Una página web en la pestaña Navegador de una tarea, una imagen abierta y el grafo de conocimiento conservan su propio clic derecho.
 
+También puedes mover un cursor por las palabras de una tarjeta y seleccionar o responder con el teclado, como en los modos normal y visual de Vim.
+Con las teclas de Vim o Tmux, al pulsar una tecla de movimiento en una tarjeta (`h`, `j`, `k`, `l`, `w`, `b`, `e`, `0`, `$`, `G`, ←, →, Inicio o Fin) aparece el cursor donde hiciste clic o en las primeras palabras visibles, mientras ↑, ↓ y Espacio siguen desplazando y llevando el cursor consigo.
+Con otras teclas, busca en los comandos **Mover un cursor en la tarjeta** (o **Seleccionar palabras en la tarjeta** para seleccionar directamente).
+En una tarjeta de decisión, usa `{` y `}` con Vim o Tmux (o **Pregunta siguiente** y **Pregunta anterior** con otras teclas) para pasar entre preguntas y a los botones del pie al pasar la última; Espacio elige una opción, Intro elige una opción única y pasa a la siguiente pregunta, `1` a `9` eligen por número, e `i` o Intro abren un campo de texto para escribir y Escape vuelve al cursor.
+Desde el cursor, pulsa Mayús con una flecha (o `v` con Vim o Tmux) para seleccionar palabras, amplía la selección con las teclas de movimiento (`o` intercambia sus extremos con Vim o Tmux) y pulsa Intro para escribir una nota, `y` para copiar o `V` (Mayús+V) con Vim o Tmux para señalar la parte entera.
+Escape sale de la selección y vuelve al cursor, y un segundo Escape oculta el cursor; al poner una nota en cola, el cursor vuelve al final de esas palabras.
+Una franja al pie de la ventana muestra las teclas activas de cada modo.
+
 Cada nota espera en el hilo, marcada **Sin enviar**, con **Editar** y **Quitar**.
 **Señalar** se desactiva después de cada nota, así que presiónalo otra vez para la parte siguiente.
 Con dos notas en espera, **Conversar** dice **Enviar 2 notas**, y las envía juntas como una sola respuesta.
@@ -147,11 +159,23 @@ Cada tarjeta tiene un signo menos en su esquina, **Apartar**.
 Oculta la tarjeta sin responderla.
 Lo que elegiste y lo que escribiste se quedan con ella.
 La tarjeta espera en Esperándote, en Tareas, y vuelve cuando su autor la cambia.
+En una decisión, el trabajo que espera esa decisión sigue detenido hasta que respondas o pulses **Rechazar**.
 
 - **Apartar la tarjeta**: ⇧⌘M (Ctrl+Shift+M en Linux y Windows).
 - **Apartar todas las tarjetas o traerlas de vuelta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows).
 
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
+
+## Cuando una tarjeta ya no encaja {#when-a-card-no-longer-fits}
+
+Cada motivo por el que quieres quitar una tarjeta tiene una forma:
+
+- **No, ninguna de estas**: pulsa **Rechazar**. La tarjeta se cierra y su autor sigue adelante sin esas opciones.
+- **Resuelto en otro sitio**: escribe dónde se resolvió y pulsa **Rechazar**. La tarjeta se cierra y su autor lee ese trabajo y sigue desde ahí sin rehacerlo ni deshacerlo.
+- **Ya no aplica**: escribe por qué y pulsa **Rechazar**. La tarjeta se cierra y su autor descarta la pregunta.
+- **Todavía no**: pulsa **Apartar**. La tarjeta se oculta y su trabajo sigue esperándote.
+- **Hablarlo**: escribe tus palabras y pulsa **Chat**. La tarjeta sigue abierta mientras su autor responde, la corrige o la retira.
+- **Visto y listo**: pulsa **Cerrar** en una tarjeta terminada o **Entendido** en una nota. La tarjeta sale de tu pantalla y el registro no cambia.
 
 ## Buscar palabras en una tarjeta {#finding-words-in-a-card}
 
@@ -199,6 +223,7 @@ No hay una puntuación global.
 **Archivos para guardar.**
 Un cambio puede traerte archivos para conservar, como un documento que edita o una imagen hecha a partir de él.
 Cada uno tiene una fila con **Guardar**, y nada llega a tu computadora hasta que lo pulsas.
+Cuando las palabras de la tarjeta necesitan el espacio, dos o más archivos se pliegan en una sola fila que los nombra, con **Mostrar todo** y **Guardar todo**.
 Un archivo del cambio sale de la versión que se ofrece, y la fila indica cuándo un archivo se hizo a partir de una versión anterior.
 
 **Los botones.**
@@ -231,4 +256,5 @@ Si no funcionó, pega lo que viste en su campo y elige **Falló**, y tu primer o
 
 Una tarjeta que respondiste se guarda.
 Abre su tarea y elige la pestaña **Tarjetas** para volver a leerla, con lo que elegiste.
+Si la tarjeta traía archivos, vuelven a aparecer debajo con **Guardar** (o **Abrir** una vez guardados) y **Guardar todo** cuando se pliegan, desde la última versión de la tarjeta; nada se copia hasta que los presionas.
 [Toda la conversación](/es/the-first-mate/#the-whole-conversation) también enumera las tarjetas que respondiste, en su vista **Tarjetas**.

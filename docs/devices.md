@@ -21,7 +21,7 @@ The connection that carries a paired device's requests and pushes is `docs/conne
     A Mac still runs nothing until a project is set to run on it (`docs/helper.md`, "Runs on").
 - **What a device is** - the system it runs (`macos`, `linux`, `windows`, or `ios` for a phone) and its chip (`arm64` or `x64`, `deviceSystemSchema` and `deviceChipSchema`) - is the device's own word, said in every hello (`docs/connection.md`, "The handshake and the numbering") from the platform profile (`thisDeviceSystem`, `src/core/platform.ts`).
   The home keeps it beside the device's kind, never as a kind of its own, and Settings -> Devices and every other reader see it on the device as `system` and `chip`: a phone is a `view` whose system is `ios`.
-  A device that has not said it since the home began keeping it has neither, and a device keeps what it said last until it says something new.
+  A device that has not said it since the home began keeping it has neither, and a device keeps what it said last until it says something new, except that whether it is a phone is fixed by the first system it declares and never changes on a later hello.
   The words a person reads name a device by it (`deviceNoun`, `src/shared/deviceNames.ts`): a phone is "a phone", and every computer - a Mac, a Linux computer, later a Windows one - is "a computer", as is a device that never said.
   The saved kinds keep their ids: `mac` names the kind that both controls and runs work, whatever system it runs.
 - **`DevicePairing`** (`src/core/devices/pairing.ts`) is the one writer over `userData/devices/`.
@@ -154,7 +154,7 @@ So the moment one joins, the host files one card, "Finish setting up Mac mini" o
 - **While the first mate cannot answer.**
   A first mate whose first launch still asks for a subscription (`docs/first-launch.md`, the gate) keeps the card of a computer that joined from its own first launch, with its window, off the stack, since a card outranks that step in the window: the computer that just set it up from its own welcome screen, or pasted its link there, sees the subscription step first.
   A computer a command or its work mode joined gets its card at once, as ever: its window controls this first mate rather than signing it in, and the card is what it shows there.
-  The card waits for the first read that finds the gate closed (`FirstRunService`, `onGateClosed`), which commits the welcome before the card goes up, so the card never counts as the use that skips the welcome; it then reads its rows as they stand.
+  The card waits for the first read that finds the gate closed (`FirstRunService`, `onGateClosed`), which records the stage greeting before the card goes up, so the card never counts as prior use that skips the greeting; it then reads its rows as they stand.
   The wait lives only in this run, so a computer that joined while the first mate could not answer and is still waiting when this Mac restarts gets no card, as one that joined before this Mac started; a card already up stays up and keeps following its rows.
 - **The backstop** (`docs/helper.md`, "Runs on"; `docs/forge.md`, "A computer's own sign-in").
   A task about to start on a computer with no sign-in at all waits as queued work, the feed says "Mac mini has no sign-ins yet. website's next task waits until it has one.", and it starts by itself the moment that computer reports one.
@@ -332,7 +332,7 @@ It reads no known hosts, its known-hosts command only writes down the key it was
 A jump host is signed in to as their settings say, as any reach of that address does.
 The aside asks "Is this sam@mini.local?" and "Compare this line with the one that computer shows.", with the line, "This is the computer" and "Cancel".
 Cancel keeps the address and sends nothing.
-The yes is remembered in `devices/host-trust.json`, 0600, and in a known-hosts file beside it that only Infinitary's own SSH reads (`DevicePairing`, `src/core/devices/pairing.ts`).
+The yes is remembered in `devices/host-trust.json`, 0600, and in a known-hosts file beside it that only Infinitary's own SSH reads (`PairingHostTrust`, `src/core/devices/pairingHostTrust.ts`, which `DevicePairing` builds).
 The captain's SSH settings are not written, and a yes is never taken on first sight.
 A later add of that address does not ask again.
 A Mac that answers unlike the remembered key is refused as `host-changed` before a sign-in or a copy, and nothing is sent.
@@ -371,8 +371,8 @@ Once the key is in, the look runs again with it and the add goes on as above, wi
 A key placed that the Mac still does not let in is `key-not-taken`.
 
 Infinitary's own key is made with `/usr/bin/ssh-keygen` the first time it is needed: ed25519, no passphrase, named `infinitary`, in `devices/ssh-key/`, a 0700 folder that appears whole or not at all, with both halves 0600 (`makeOwnKey`, `src/core/devices/ownKey.ts`).
-The addresses where it is let in are kept in `devices/ssh-key-placed.json`, 0600 (`DevicePairing.ownKeyPlacedAt`).
-Every later `ssh` to such an address, the setup's, an update's, a removal's and this Mac's own connection, offers that key first with `-i`, only the keys named (`IdentitiesOnly=yes`) and none added to an agent (`DevicePairing.sshOptions`), so the captain's other keys and agent are not needed there.
+The addresses where it is let in are kept in `devices/ssh-key-placed.json`, 0600 (`PairingHostTrust.ownKeyPlacedAt`).
+Every later `ssh` to such an address, the setup's, an update's, a removal's and this Mac's own connection, offers that key first with `-i`, only the keys named (`IdentitiesOnly=yes`) and none added to an agent (`PairingHostTrust.sshOptions`), so the captain's other keys and agent are not needed there.
 The password is held only as the one request's argument in memory, and as bytes zeroed once written or once the run ends: it is in no feed line, log, saved file, task record or command's arguments.
 
 The same aside asks again when an Ubuntu package needs that account's password to install or update (below, "The Ubuntu package").
@@ -1673,7 +1673,7 @@ Nothing offers a chosen address.
 `inf:devices:address:set` still answers, and still refuses an address that is not this Mac's own, and changes nothing.
 A choice saved in `devices/address.json` is read no more.
 
-Pairing follows this Mac's network while the connection runs (`DevicePairing.followNetwork`), which the shell starts beside the connection.
+Pairing follows this Mac's network while the connection runs (`PairingAddresses.followNetwork`, `src/core/devices/pairingAddresses.ts`), which the shell starts beside the connection.
 Nothing tells the app when an address comes or goes, so pairing looks at this Mac's own private addresses every five seconds and tells its listeners once a change has held for two looks in a row.
 A moment off the network while this Mac changes Wi-Fi is no change.
 The connection then listens on the addresses this Mac has now, in a new listening run (`docs/connection.md`).
@@ -1697,7 +1697,7 @@ A Linux home looks at its own firewall (`firewallKeepsOut`, `src/core/devices/fi
   Its rules are an administrator's to read too.
 
 Anything else is no warning: a firewall it cannot tell of is never said to keep devices out.
-Pairing looks again at most once every ten seconds - each time Settings -> Devices reads where devices find this computer, and with each new link - and pushes what it found when it changed (`DevicePairing.checkFirewall`).
+Pairing looks again at most once every ten seconds - each time Settings -> Devices reads where devices find this computer, and with each new link - and pushes what it found when it changed (`PairingAddresses.checkFirewall`).
 Settings -> Devices then says, in `--warn`, "The firewall on this computer may keep your other computers out." and "To let them in, run this once in a terminal:" over `sudo ufw allow 47623/tcp`, or `sudo firewall-cmd --permanent --add-port=47623/tcp && sudo firewall-cmd --reload`; for NixOS, "To let them in, add this to your NixOS configuration and rebuild it:" over `networking.firewall.allowedTCPPorts = [ 47623 ];` (`firewallWords`, `src/shared/devices.ts`; design skill `components/devices/DevicesTab`, "A home's firewall").
 A Windows home reads Windows Defender Firewall's policy through `HNetCfg.FwPolicy2`, which any user may read, with Windows' own PowerShell (`windowsFirewallKeepsOut`): each network profile in use now, and each enabled incoming TCP rule that names this app's program or none (`windowsFirewallSchema`, with the port, the program, the profiles that keep devices out, and whether a rule blocks this app or the profile blocks every incoming connection).
 A profile keeps devices out while it is on and blocks every incoming connection, while a rule blocks this app or the port, or while no rule allows them and it blocks what no rule allows, as it does unless someone changed it.
@@ -1760,12 +1760,12 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 | `inf:devices:address:set` | views | `device-address`, tier `hands` |
 | `inf:devices:runs-on` | views | `project-runs-on`, tier `asked`: where a project's next task starts (`docs/helper.md`, "Runs on") |
 | `inf:devices:sign-ins` | views | the current value of `device-sign-in` |
-| `inf:devices:sign-in` | views | none: the captain's click starts it there; `device-sign-in`, tier `hands`, only offers the card (`docs/helper.md`, "Its own sign-ins") |
-| `inf:devices:sign-in:answer` | views | none: what the captain typed goes to that computer once and is kept nowhere here |
-| `inf:devices:sign-in:cancel` | views | none |
-| `inf:devices:sign-out` | views | none |
-| `inf:devices:forge-sign-in` | views | none: the captain's click in Settings -> Integrations starts that computer's own GitHub sign-in there (`docs/forge.md`, "A computer's own sign-in") |
-| `inf:devices:forge-sign-out` | views | none |
+| `inf:devices:sign-in` | views | none: alias of `inf:accounts:add` and `inf:accounts:sign-in` with a `deviceId`; `device-sign-in`, tier `hands`, only offers the card (`docs/helper.md`, "Its own sign-ins") |
+| `inf:devices:sign-in:answer` | views | none: alias of `inf:auth:prompt-reply` with a `signInId`; what the captain typed goes to that computer once and is kept nowhere here |
+| `inf:devices:sign-in:cancel` | views | none: alias of `inf:auth:cancel` with a `signInId` |
+| `inf:devices:sign-out` | views | none: alias of `inf:accounts:remove` with a `deviceId` |
+| `inf:devices:forge-sign-in` | views | none: alias of `inf:forges:sign-in` with a `deviceId`, which Settings -> Integrations uses to start that computer's own GitHub sign-in there (`docs/forge.md`, "A computer's own sign-in") |
+| `inf:devices:forge-sign-out` | views | none: alias of `inf:forges:sign-out` with a `deviceId` |
 
 The list is also pushed whole, `inf:devices`, after any change to it, to what the home reads of a computer that runs work, or to whether a Mac that controls this first mate is connected.
 Every task write reads the list again, so each computer's count of running tasks comes from `TaskService.activeCountsByDevice`, which reads only the computer each running task runs on and composes no task record.
@@ -1781,7 +1781,15 @@ A lost view can therefore ask for those until the captain removes it here, and i
 
 The captain may click and write from more than one window: the one on the computer where the first mate lives, a computer that controls it, or a phone.
 Each request says which, as a typed fact the connection proved: the window on the first mate's own computer asks as the captain with no device, and a paired view asks naming its device (`docs/connection.md`, "Requests").
-`CaptainPlaces` (`src/core/devices/captainPlaces.ts`) reads it for the captain's own input - a message, a Suggest tags press, a card's choice, close or Got it, a reply under a card, and a line in the Crewmate tab (`CAPTAIN_INPUT_CHANNELS`) - and keeps the latest, in memory only, with its time.
+`CaptainPlaces` (`src/core/devices/captainPlaces.ts`) reads it for the captain's own input - a message, a Suggest tags press, a card's choice, close or Got it, a reply under a card, and a line in the Crewmate tab (`CAPTAIN_INPUT_CHANNELS`) - and keeps both the latest input and the computer whose window the captain last used (`latestComputer`), in memory only, with their times.
+
+The first mate hears it on every captain turn while another computer or phone is paired, as `captain_at` beside `project_filter` (`FirstmateContext.contextParts`, `src/core/orchestrator/firstmateContext.ts`).
+The place is read at dispatch (`CaptainPlaces.place()`) and kept with the input (including parked turns and card choices) so a turn that runs after the request ends still knows where it came from:
+
+- A computer that controls this one: its name, and that a window's own setting goes there through `app_change` `computer` unless the words name another computer.
+- This computer: the window here, with `app_change` `computer` omitted unless the words name another computer.
+- A phone: its name, that window settings belong to a computer, and the computer whose window the captain last used with how long ago.
+- With no paired devices, or on a scheduled or operational turn, `captain_at` is omitted.
 
 A crewmate hears it in three places, and only while another computer or phone is paired: with one computer there is nowhere else to be.
 
@@ -1954,7 +1962,7 @@ A link that expires with nothing paired stops the listener.
 | A web page in a browser on either Mac | A request with an `Origin` is refused on `/connection` and `/pair`. The home sends no CORS headers, and a browser trusts neither key. |
 | A page or a document opens a link | The Mac does not handle the join scheme. The phone treats an opened link as a proposal and requires confirmation before sending it; it always joins as a view, never a computer that runs work. |
 | Someone on the same network sees the announcement | While a phone or a computer that dials this one at an address is on the list, or a direct computer invitation is open, any network this computer is on, public Wi-Fi included, learns that Infinitary runs here, this computer's name and the connection's port. It carries no key and no secret, and learning it joins nothing: a device still needs an open link and the home's pin. A device looking for its home dials what it hears and refuses any computer that does not answer with the home's key, keeping nothing of it. |
-| A device says `system` to change what it becomes | The word can only narrow a link for a Mac to a `view`; it never widens, and a link for another user refuses it. |
+| A device says `system` to change what it becomes | The word can only narrow a link for a Mac to a `view`; it never widens, and a link for another user refuses it. Whether a device is a phone is fixed by the first system it declares (at pairing, or at its first hello for a device paired before systems were kept): a later hello never changes it, and the home reset and Secrets page checks read that kept record. |
 | Work run as another macOS user on this Mac reads the captain's files | Nothing in the app: macOS opens every home folder to every user on the Mac, outside private folders such as Desktop, Documents and Library, so that user reads the rest of the captain's home folder. The card, the Terminal question and Devices say so, and the app changes no permission (the captain's pick on FI3-862, words only). The files command reaches no further: it reads a home file for that user's tasks as that user, never inside those private folders (`docs/files.md`, "Another user on this Mac"). |
 | Work run as the captain on the home Mac | A computer that runs work dialing from this Mac as the home's own macOS user is refused (`same-user`): its work would read and change everything the captain can. Where it dialed from is read off the socket; the user is its own word, so this guards a mistake, and code already running as the captain is out of pairing's reach (below). |
 | Someone else sees a link: on the clipboard, in a message, in a screen share, or pasted into a conversation | It works once, for ten minutes, for the kind set at home; that bound is the guard. If someone else uses it first, the device it was meant for is refused as `used`, and the other one is on the list to Remove. |

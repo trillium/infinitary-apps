@@ -90,17 +90,19 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 把卡片放到一边 | <kbd>Q</kbd> 不在打字时, <kbd>⌃W C</kbd> 不在打字时, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> 不在打字时, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
-| 拒绝卡片上的所有选项 | — | — |
+| 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃W O</kbd> 不在打字时 | — |
 | 在此卡片中查找 | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
+| 在卡片中移动光标 | — | — |
+| 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
 | 前往下一个问题 | <kbd>&#125;</kbd> 不在打字时, <kbd>⌘J</kbd> | <kbd>&#125;</kbd> 不在打字时, <kbd>Ctrl+J</kbd> |
 | 前往上一个问题 | <kbd>&#123;</kbd> 不在打字时, <kbd>⇧⌘J</kbd> | <kbd>&#123;</kbd> 不在打字时, <kbd>Ctrl+Shift+J</kbd> |
 | 前往下一个未回答的问题 | — | — |
-| 指向卡片的某个部分 | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
+| 指向卡片的某个部分 | <kbd>⇧V</kbd> 不在打字时, <kbd>⇧⌘A</kbd> | <kbd>Shift+V</kbd> 不在打字时, <kbd>Ctrl+Shift+A</kbd> |
 | 保存图片 | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
 | 显示或隐藏卡片的讨论 | <kbd>Z A</kbd> 不在打字时, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> 不在打字时, <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
@@ -149,11 +151,13 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 打开用量 | — | — |
 | 打开自动化 | — | — |
 | 打开集成 | — | — |
+| 迁移 kunchenguid&#47;firstmate 配置 | — | — |
 | 暂停所有自动化 | — | — |
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 按项目或按电脑分组船员动画 | — | — |
 | 切换用量单位 | — | — |
+| 打开 Wrapped | — | — |
 | 重新检查额度 | — | — |
 | 设置额度读取器 | — | — |
 | 检查新模型 | — | — |
@@ -222,12 +226,14 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 把卡片放到一边 | <kbd>⌃X 0</kbd>, <kbd>⌃X K</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+X 0</kbd> 不在打字时, <kbd>Ctrl+X K</kbd> 不在打字时, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
-| 拒绝卡片上的所有选项 | — | — |
+| 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃X 1</kbd> | <kbd>Ctrl+X 1</kbd> 不在打字时 |
 | 在此卡片中查找 | <kbd>⌘F</kbd> | <kbd>Alt+S</kbd> |
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>F3</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Shift+F3</kbd>, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 在卡片中移动光标 | — | — |
+| 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |
 | 前往下一个问题 | <kbd>⌃X ↓</kbd>, <kbd>⌘J</kbd> | <kbd>Ctrl+X ↓</kbd> 不在打字时, <kbd>Ctrl+J</kbd> |
 | 前往上一个问题 | <kbd>⌃X ↑</kbd>, <kbd>⇧⌘J</kbd> | <kbd>Ctrl+X ↑</kbd> 不在打字时, <kbd>Ctrl+Shift+J</kbd> |
@@ -281,11 +287,13 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 打开用量 | — | — |
 | 打开自动化 | — | — |
 | 打开集成 | — | — |
+| 迁移 kunchenguid&#47;firstmate 配置 | — | — |
 | 暂停所有自动化 | — | — |
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 按项目或按电脑分组船员动画 | — | — |
 | 切换用量单位 | — | — |
+| 打开 Wrapped | — | — |
 | 重新检查额度 | — | — |
 | 设置额度读取器 | — | — |
 | 检查新模型 | — | — |
@@ -354,12 +362,14 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 把卡片放到一边 | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
-| 拒绝卡片上的所有选项 | — | — |
+| 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
 | 在此卡片中查找 | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 在卡片中移动光标 | — | — |
+| 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | <kbd>F7</kbd> | <kbd>F7</kbd> |
 | 前往下一个问题 | <kbd>F8</kbd>, <kbd>⌘J</kbd> | <kbd>F8</kbd>, <kbd>Ctrl+J</kbd> |
 | 前往上一个问题 | <kbd>⇧F8</kbd>, <kbd>⇧⌘J</kbd> | <kbd>Shift+F8</kbd>, <kbd>Ctrl+Shift+J</kbd> |
@@ -413,11 +423,13 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 打开用量 | — | — |
 | 打开自动化 | — | — |
 | 打开集成 | — | — |
+| 迁移 kunchenguid&#47;firstmate 配置 | — | — |
 | 暂停所有自动化 | — | — |
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 按项目或按电脑分组船员动画 | — | — |
 | 切换用量单位 | — | — |
+| 打开 Wrapped | — | — |
 | 重新检查额度 | — | — |
 | 设置额度读取器 | — | — |
 | 检查新模型 | — | — |
@@ -453,7 +465,7 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 搜索命令 | <kbd>&#58;</kbd> 不在打字时, <kbd>⌃B &#58;</kbd>, <kbd>⌘K</kbd> | <kbd>&#58;</kbd> 不在打字时, <kbd>Ctrl+B &#58;</kbd>, <kbd>Ctrl+K</kbd> |
 | 前往主消息框 | <kbd>I</kbd> 不在打字时, <kbd>⌘L</kbd> | <kbd>I</kbd> 不在打字时, <kbd>Ctrl+L</kbd> |
 | 前往卡片的回复框 | <kbd>R</kbd> 不在打字时, <kbd>⇧⌘L</kbd> | <kbd>R</kbd> 不在打字时, <kbd>Ctrl+Shift+L</kbd> |
-| 前往卡片正文 | <kbd>G C</kbd> 不在打字时, <kbd>⌃B &#91;</kbd> | <kbd>G C</kbd> 不在打字时, <kbd>Ctrl+B &#91;</kbd> |
+| 前往卡片正文 | <kbd>G C</kbd> 不在打字时 | <kbd>G C</kbd> 不在打字时 |
 | 前往卡片的按钮 | <kbd>G A</kbd> 不在打字时 | <kbd>G A</kbd> 不在打字时 |
 | 点击推荐的选项 | <kbd>⌘1</kbd> | <kbd>Ctrl+1</kbd> |
 | 点击第二个选项 | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
@@ -486,17 +498,19 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 把卡片放到一边 | <kbd>Q</kbd> 不在打字时, <kbd>⌃W C</kbd> 不在打字时, <kbd>⌃B D</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> 不在打字时, <kbd>Ctrl+B D</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
-| 拒绝卡片上的所有选项 | — | — |
+| 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃W O</kbd> 不在打字时, <kbd>⌃B Z</kbd> | <kbd>Ctrl+B Z</kbd> |
 | 在此卡片中查找 | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
+| 在卡片中移动光标 | <kbd>⌃B &#91;</kbd> | <kbd>Ctrl+B &#91;</kbd> |
+| 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
 | 前往下一个问题 | <kbd>&#125;</kbd> 不在打字时, <kbd>⌘J</kbd> | <kbd>&#125;</kbd> 不在打字时, <kbd>Ctrl+J</kbd> |
 | 前往上一个问题 | <kbd>&#123;</kbd> 不在打字时, <kbd>⇧⌘J</kbd> | <kbd>&#123;</kbd> 不在打字时, <kbd>Ctrl+Shift+J</kbd> |
 | 前往下一个未回答的问题 | — | — |
-| 指向卡片的某个部分 | <kbd>⇧⌘A</kbd> | <kbd>Ctrl+Shift+A</kbd> |
+| 指向卡片的某个部分 | <kbd>⇧V</kbd> 不在打字时, <kbd>⇧⌘A</kbd> | <kbd>Shift+V</kbd> 不在打字时, <kbd>Ctrl+Shift+A</kbd> |
 | 保存图片 | <kbd>⌘S</kbd> | <kbd>Ctrl+S</kbd> |
 | 显示或隐藏卡片的讨论 | <kbd>Z A</kbd> 不在打字时, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> 不在打字时, <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
@@ -545,11 +559,13 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 打开用量 | — | — |
 | 打开自动化 | — | — |
 | 打开集成 | — | — |
+| 迁移 kunchenguid&#47;firstmate 配置 | — | — |
 | 暂停所有自动化 | — | — |
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 按项目或按电脑分组船员动画 | — | — |
 | 切换用量单位 | — | — |
+| 打开 Wrapped | — | — |
 | 重新检查额度 | — | — |
 | 设置额度读取器 | — | — |
 | 检查新模型 | — | — |
@@ -618,12 +634,14 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 把卡片放到一边 | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
-| 拒绝卡片上的所有选项 | — | — |
+| 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | — | — |
 | 在此卡片中查找 | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 在卡片中移动光标 | — | — |
+| 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |
 | 前往下一个问题 | <kbd>⌘J</kbd> | <kbd>Ctrl+J</kbd> |
 | 前往上一个问题 | <kbd>⇧⌘J</kbd> | <kbd>Ctrl+Shift+J</kbd> |
@@ -677,11 +695,13 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 打开用量 | — | — |
 | 打开自动化 | — | — |
 | 打开集成 | — | — |
+| 迁移 kunchenguid&#47;firstmate 配置 | — | — |
 | 暂停所有自动化 | — | — |
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 按项目或按电脑分组船员动画 | — | — |
 | 切换用量单位 | — | — |
+| 打开 Wrapped | — | — |
 | 重新检查额度 | — | — |
 | 设置额度读取器 | — | — |
 | 检查新模型 | — | — |

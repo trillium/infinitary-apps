@@ -21,9 +21,9 @@ Only the project's own batch branches reach it, never an outside fork's.
 An outside contributor's pull request takes hosted Ubuntu before any variable, so no variable can send it to the project's own machines ("Outside contributors").
 The existing private project keeps its variables until it is archived, since GitHub bills its hosted minutes.
 The Windows installer's unsigned build runs on hosted `windows-2025` whenever `WINDOWS_RUNNER` is unset (`docs/windows.md`, "The checks"); leave it unset.
-The batch runs three parallel journey groups on GitHub's Macs and the fourth on a split Mac, alongside the native and desktop jobs (`docs/testing.md`, "Each Mac job's kind and size").
-A release keeps the native job on GitHub's Macs.
-GitHub runs at most five of the project's Mac jobs at once, so a batch and an alpha whose Mac checks overlap wait for each other's, and an outside contributor's Mac lanes share the same five.
+The batch runs all four of its Mac lanes (native tests, replay and package, parallel journeys and both desktop groups) on the project's `release_split` Macs (`docs/testing.md`, "Each Mac job's kind and size").
+A release and crew requests keep the `native` kind on GitHub's Macs.
+GitHub runs at most five of the project's Mac jobs at once, so releases, crew requests and outside contributor Mac lanes share those five while batches stay isolated on the project's Macs.
 The other Mac jobs, the fresh Windows 11 check, signing and TestFlight keep their runner variables and stay on the project's own machines.
 Use neutral runner registration names that identify platform and queue, not people or machines.
 Keep routing labels intact, and verify an ordinary internal batch and release rehearsal select their existing lanes.
@@ -53,8 +53,8 @@ So from the click on, the batch's checks run it on the project's own machines wi
 1. **It opens.**
    GitHub starts the contributor agreement check and the Careful review check at once, which need no run approval ("The contributor agreement check", "The Careful review check"); every other check waits for the captain's approval of the run.
    The check-file flag labels it `needs triage` ("Intake").
-2. **An intake round reads it.**
-   Six times each day an intake round reads what changed since the crew last answered and drafts a reply for each item (`docs/outside-intake.md`).
+2. **An intake round reads it and proposes.**
+   Six times each day an intake round runs in two steps (`docs/outside-intake.md`): first a fenced reader ("Outside intake read") lists and reads what changed since the crew last answered and returns a digest; when it lists anything, a read-only crewmate ("Outside intake round") reads that digest and the task record, drafts a reply for each item and owns the captain's card.
    While either required check fails the pull request waits on its author unread.
    Once both pass, the round judges it against five criteria, among them its size and how it fits `STRATEGY.md` ("Which pull requests reach the tick"), and drafts the reply that fits; one that passes all five also gets a run approval drafted for each run waiting for approval, for up to three pull requests a round, which the send task approves once any of the project's own batch or alpha checks finish.
 3. **A send task sends the plain ones, and the captain ticks the rest.**
@@ -201,7 +201,7 @@ It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the
 ### The Careful review check
 
 An outside pull request is raised with Infinitary at the Careful rigor level: an independent review and live validation that the review accepted, of its newest version (`CONTRIBUTING.md`, "Infinitary's Careful review").
-Infinitary then writes a record at the end of the pull request's story: no-mistakes' signature line and its v1 attestation, with `producer` set to `infinitary` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
+Infinitary then writes a record at the end of the pull request's story, hidden from its page in HTML comments: no-mistakes' signature line and its v1 attestation, with `producer` set to `infinitary` and a `live_validation` object (`src/core/forge/pipelineAttestation.ts`).
 Infinitary writes that record only for a project whose default branch's check files name it, so `careful-review-check.yml` names `no-mistakes-pipeline-attestation` in its opening comment (`docs/forge.md`, "No-mistakes' attestation").
 `careful-review-check.yml` sets the commit status "PR raised with Infinitary's Careful review" on each pull request's newest commit (`scripts/careful-review-check.mjs`):
 

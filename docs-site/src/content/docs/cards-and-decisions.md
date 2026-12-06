@@ -25,10 +25,11 @@ The keys on this page are the standard ones; [Keyboard](/keyboard/) lists every 
 ## The list
 
 To see every waiting card at once, press **List** to the left of the card numbers, or ⇧⌘U (Ctrl+Shift+U on Linux and Windows).
-Each card becomes one row, in the same order as the stack, with its kind, its task key, its title and when it arrived; a dot marks a card you have not read.
+Each card becomes one row, in the same order as the stack, with its kind, its task key, its title and when it arrived; a blue dot marks a card you have not read, and an orange dot marks one whose crewmate is working now (replacing the blue dot while its title stays bright and bold).
 Press a row, or move to it with ↑ and ↓ and press Enter, to open its card.
 Once you answer or put the card aside, the list comes back with the next card selected; Esc or **Back to list** returns without answering.
 Under the pointer, a row offers **Put aside**, and a note also offers its own check, so you can handle it without opening it.
+The minus at the top right of the list's title bar puts every card aside at once, as ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows) does, to clear the middle of the window.
 Cards you put aside are folded at the foot of the list.
 Press **Stack** to go back to one card at a time; the app remembers your choice.
 
@@ -44,7 +45,7 @@ A card is one of two kinds, marked at its top:
 - A **Decision** asks you to choose.
   It offers two or three choices, and the one its author recommends is the main button.
 
-Most decisions also have a quiet **Decline** button, to say no to every choice.
+Most decisions also have a quiet **Decline** button, to end the card with none of its choices; type in the field below if you want to say why.
 
 ## Answering a decision
 
@@ -60,6 +61,7 @@ Clicking inside the card never sends anything on its own.
 - A question you may skip tags that option **Default** instead.
   If you leave the question untouched, your answer is the default.
 - A count by the buttons says how many questions still need an answer.
+  When the buttons would not fit on one row, the count and **Decline** sit beside the reply field.
 - Each question with options ends with **Something else**.
   Pick it and write your own answer in the field that opens.
 
@@ -94,6 +96,14 @@ You can also select words in the card and press **Annotate** under them.
 A right-click on selected words in Infinitary's main window opens a menu with **Copy**; in a text field it also has **Cut**, **Paste** and **Select All**.
 A web page on a task's Browser tab, an opened picture and the knowledge graph keep their own right-click.
 
+You can also move a cursor through a card's words and select or answer from the keyboard, like Vim's normal and visual modes.
+With the Vim or Tmux keys, pressing a move key on a card (`h`, `j`, `k`, `l`, `w`, `b`, `e`, `0`, `$`, `G`, ←, →, Home or End) shows the cursor where you clicked or at the first words in view, while ↑, ↓ and Space still scroll and carry the cursor along.
+With other keys, search commands for **Move a cursor in the card** (or **Select words in the card** to select straight away).
+On a decision card, use `{` and `}` with Vim or Tmux (or **Next question** and **Previous question** with other keys) to step between questions and onto the footer buttons past the last one; Space picks an option, Enter picks a radio choice and moves to the next question, `1` to `9` pick an option by number, and `i` or Enter opens a text field to type with Escape returning to the cursor.
+From the cursor, press Shift with an arrow (or `v` with Vim or Tmux) to select words, grow the selection with the move keys (`o` swaps its ends under Vim or Tmux), and press Enter to write a note, `y` to copy, or `V` (Shift+V) under Vim or Tmux to point at the whole part.
+Escape leaves selection back to the cursor and a second Escape hides the cursor; after you queue a note, the cursor returns to the end of those words.
+A strip at the bottom of the window lists the active keys for each mode.
+
 Each note waits in the thread, marked **Not sent**, with **Edit** and **Remove**.
 **Point at** turns off after each note, so press it again for the next part.
 With two notes waiting, **Chat** reads **Send 2 notes**, and sends them together as one reply.
@@ -118,11 +128,23 @@ Each card has a minus in its corner, **Put aside**.
 It hides the card without answering it.
 Your picks and anything you typed stay with it.
 The card waits under Waiting on you in Tasks, and comes back when its author changes it.
+On a decision, the work waiting on that decision stays held until you answer or press **Decline**.
 
 - **Put card aside**: ⇧⌘M (Ctrl+Shift+M on Linux and Windows).
 - **Put every card aside or bring them back**: ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows).
 
 To bring a card back, click its task in Tasks.
+
+## When a card no longer fits
+
+Each reason you want a card gone has one way:
+
+- **No, none of these**: press **Decline**. The card closes, and its author goes on without those choices.
+- **Settled elsewhere**: type where it was settled and press **Decline**. The card closes, and its author reads that work and goes on from it without redoing or undoing it.
+- **No longer applies**: type why and press **Decline**. The card closes, and its author drops the question.
+- **Not yet**: press **Put aside**. The card hides, and its work still waits on you.
+- **Talk it over**: type your words and press **Chat**. The card stays open while its author answers, revises or withdraws it.
+- **Seen and done with**: press **Close** on an ended card, or **Got it** on a note. The card leaves your screen and the record stays unchanged.
 
 ## Finding words in a card
 
@@ -170,6 +192,7 @@ There is no overall score.
 **Files to save.**
 A change can bring files for you to keep, such as a document it edits or a picture made from it.
 Each has a row with **Save**, and nothing reaches your computer until you press it.
+When the card's words need the room, two or more files fold to one row that names them, with **Show all** and **Save all**.
 A file in the change comes from the version on offer, and the row says when a file was made from an earlier version.
 
 **The buttons.**
@@ -202,4 +225,5 @@ If it did not work, paste what you saw into its field and choose **It failed**, 
 
 A card you answered is kept.
 Open its task and choose the **Cards** tab to read it again, with what you chose.
+If the card carried files, they appear under it again with **Save** (or **Open** once saved) and **Save all** when they fold, from the card's latest version; nothing is copied until you press them.
 [The whole conversation](/the-first-mate/#the-whole-conversation) lists the cards you answered too, in its **Cards** view.

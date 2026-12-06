@@ -32,6 +32,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | borderless (a game's display mode) | 테두리 없음 | As games name it in their display settings. |
 | branch | 분기 | GitHub's Korean docs say 분기; the main branch is 기본 분기 |
 | bring up to date | 최신 상태로 맞추다 | Replaces rebase and conflict; "conflicts with newer work" is 더 새로운 작업과 겹쳐요 |
+| builder (the crewmate whose change a review reads) | 빌더 | The crewmate whose change a review reads; 빌더의 제공자. |
 | built in place | 그 자리에서 만듦 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 캘린더, 드라이브, 문서, 스프레드시트 | Google's own Korean names; Gmail stays Gmail. |
 | call (one request an integration action sends) | 호출 | "호출을 중지". |
@@ -53,6 +54,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 결정 카드 / 나에게 묻기 / 기본값 추천 / 자동으로 결정 | |
 | decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
 | decisions / decision model | 결정 / 결정 모델 | The Decisions section |
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
@@ -86,6 +88,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | holds an override passes (named on a task's Activity) | asking first: 먼저 묻기; the open decisions: 열린 결정; the waits: 다른 작업 대기; the open parts: 열린 부분; the checks: 검사; the delivery proof: 전달 증명; the saved story: 저장된 스토리; the heavy-run line: 무거운 실행 대기열; the cost limit: 비용 한도; a retired hold: 더 이상 없는 보류 | Joined as one list in the reader's language on the line. |
 | How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
+| idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | Infinitary | Infinitary | Never translated |
 | inspector | 상세 보기 | Avoids 검사, which is the checks |
 | intake round (a docs site guide) | 접수 라운드 | A scheduled task that reads new issues and pull requests and drafts replies; 접수 as a desk takes in what arrives |
@@ -120,6 +123,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | offline, disconnected | (not used) | 연락 닿지 않음 instead |
 | Only this time (secrets approval button) | 이번만 | Gives the secret to one run. |
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
+| Overruled (the Wrapped number) | 추천 변경 | |
 | panel | 패널 | |
 | part (of a program) | 부분 | "Part of" is 상위 작업 |
 | passcode (iOS) | 암호 | iOS's own word. |
@@ -208,5 +212,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | working copy | 작업 사본 | |
 | workspace (the personal workspace) | 작업 공간 | The personal workspace is 개인 작업 공간 |
 | worktree | (not used) | 작업 사본 instead |
+| Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | your plan's allowance | 사용 한도 | "allowance left" is 남은 한도; never 할당량 |
 | your project | 프로젝트 | "Your" is dropped |

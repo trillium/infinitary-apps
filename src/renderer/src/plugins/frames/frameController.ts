@@ -76,8 +76,25 @@ export type FrameInset = { width: number; height: number };
 
 export type FrameMountSpec = {
   pluginId: string;
-  onAnnotation?: (target: FrameAnnotationTarget, box: FrameBox, focusComment: boolean) => void;
+  onAnnotation?: (
+    target: FrameAnnotationTarget,
+    box: FrameBox,
+    focusComment: boolean,
+    keys: boolean,
+  ) => void;
   onPointExit?: () => void;
+  /** Visual mode ended in the frame (docs/keyboard.md, "Selecting words by keys"). */
+  onVisualExit?: () => void;
+  /** Visual or cursor mode moved to this box, in the document. */
+  onVisualMoved?: (box: {
+    top: number;
+    height: number;
+    mode?: "cursor" | "visual";
+    options?: number;
+    field?: boolean;
+    focus?: "frame" | "buttons" | "card";
+    carry?: boolean;
+  }) => void;
   /** The selection a Copy and Annotate offer was shown for is gone. */
   onSelectionCleared?: () => void;
   /** The captain pressed inside the frame's annotated document. */
@@ -699,10 +716,24 @@ export class FrameController {
             (message.target.span.endPart >= message.target.start &&
               this.spec.revision.starts.includes(message.target.span.endPart)))
         )
-          this.spec.onAnnotation(message.target, message.box, message.focus);
+          this.spec.onAnnotation(message.target, message.box, message.focus, message.keys === true);
         return;
       case "point-exit":
         this.spec.onPointExit?.();
+        return;
+      case "visual-exit":
+        this.spec.onVisualExit?.();
+        return;
+      case "visual-moved":
+        this.spec.onVisualMoved?.({
+          top: message.top,
+          height: message.height,
+          ...(message.mode !== undefined ? { mode: message.mode } : {}),
+          ...(message.options !== undefined ? { options: message.options } : {}),
+          ...(message.field !== undefined ? { field: message.field } : {}),
+          ...(message.focus !== undefined ? { focus: message.focus } : {}),
+          ...(message.carry === true ? { carry: true } : {}),
+        });
         return;
       case "selection-cleared":
         this.spec.onSelectionCleared?.();
@@ -1088,6 +1119,68 @@ export class FrameController {
   returnFocus(): void {
     if (this.disposed || !this.ready) return;
     this.port.post({ fm: V, type: "focus" });
+  }
+
+  /**
+   * Starts visual or cursor mode in the body, leaves visual to cursor, or
+   * ends it with its selection cleared (docs/keyboard.md, "Selecting words by keys").
+   * Only the host starts it.
+   */
+  visual(
+    start:
+      | {
+          mode?: "cursor" | "visual";
+          vim: boolean;
+          top: number;
+          page: number;
+          initialMove?: string;
+          atWordsEnd?: boolean;
+        }
+      | { leaveToCursor: true }
+      | null,
+  ): void {
+    if (this.disposed || !this.ready || !this.documentId) return;
+    if (start && "leaveToCursor" in start) {
+      this.port.post({
+        fm: V,
+        type: "visual",
+        document: this.documentId,
+        on: false,
+        leaveToCursor: true,
+      });
+      return;
+    }
+    this.port.post({
+      fm: V,
+      type: "visual",
+      document: this.documentId,
+      on: start !== null,
+      ...(start ?? {}),
+    });
+  }
+
+  /** Sends a cursor key from the window to the body's bridge while focus stays on the card. */
+  cursorKey(input: {
+    key: string;
+    shift?: boolean;
+    repeat?: boolean;
+    top: number;
+    page: number;
+  }): void {
+    if (this.disposed || !this.ready || !this.documentId) return;
+    this.port.post({ fm: V, type: "cursor-key", document: this.documentId, ...input });
+  }
+
+  /** Carries the visible cursor into view after the card body scrolled. */
+  cursorScroll(view: { top: number; page: number }): void {
+    if (this.disposed || !this.ready || !this.documentId) return;
+    this.port.post({ fm: V, type: "cursor-scroll", document: this.documentId, ...view });
+  }
+
+  /** Steps between questions in cursor mode, or returns to the last/first question from buttons. */
+  cursorQuestion(ask: { step: 1 | -1; fromButtons?: boolean; top: number; page: number }): void {
+    if (this.disposed || !this.ready || !this.documentId) return;
+    this.port.post({ fm: V, type: "cursor-question", document: this.documentId, ...ask });
   }
 
   /** A movement command's key: the bridge presses it on the element focused inside. */

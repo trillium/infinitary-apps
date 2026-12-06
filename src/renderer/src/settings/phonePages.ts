@@ -21,11 +21,12 @@ import {
 } from "@shared/automationWords";
 import { COST_LIMIT_DEFAULT_USD, type CostLimit } from "@shared/costLimit";
 import { isCustomApiProvider } from "@shared/customApi";
+import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hereAs } from "@shared/deviceNames";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
-import { catalogEntry, type ProviderView } from "@shared/providers";
+import { catalogEntry, isOneActiveProvider, type ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { hostTakesBatches, projectDeliveryChoices, type RepoView } from "@shared/repos";
 import type { RunbookView } from "@shared/runbooks";
@@ -46,6 +47,7 @@ import {
   RIGOR_LABELS,
   RIGOR_WORDS,
 } from "@shared/vocabulary";
+import { orderedAccounts } from "../accounts/signInFlow";
 import { quotaMicroMeterLook } from "../design/quota/quotaMeterLook";
 import { accountsSummary, awayNote, clockOf, DEVICE_SIGN_INS_WORDS, rowView } from "./accountRows";
 import {
@@ -225,7 +227,13 @@ function accountRow(
     dot: view.dot,
     dotLabel: view.dotLabel,
     marks: [
-      ...(account.pinned ? [CREW_PREFERRED_MARK] : []),
+      ...(account.pinned
+        ? [
+            isOneActiveProvider(account.providerId)
+              ? m.settingsSubscriptionsActiveTag()
+              : CREW_PREFERRED_MARK,
+          ]
+        : []),
       ...(firstmate ? [SUBSCRIPTIONS_WORDS.firstmateAccountTag] : []),
       // Use on's quiet tag, as the computer's row shows it: absent on All projects.
       ...(account.useOn
@@ -269,18 +277,12 @@ function accountRow(
 /** Settings → Intelligence on the phone: every account, grouped by the computer it is on. Read only. */
 export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
   const { accounts, snapshot, providers, devices, home, now } = input;
-  const order = new Map(providers.map((provider, index) => [provider.id, index]));
   const nameIn = (list: readonly ProviderView[]) => (id: string) =>
     list.find((provider) => provider.id === id)?.name ??
     providers.find((provider) => provider.id === id)?.name ??
     catalogEntry(id)?.name ??
     (isCustomApiProvider(id) ? m.settingsGeneralCustomApi() : id);
-  const ordered = [...accounts].sort(
-    (a, b) =>
-      (order.get(a.providerId) ?? Number.MAX_SAFE_INTEGER) -
-        (order.get(b.providerId) ?? Number.MAX_SAFE_INTEGER) || a.createdAt - b.createdAt,
-  );
-  const homeRows = ordered.map((account) =>
+  const homeRows = orderedAccounts(accounts, providers).map((account) =>
     accountRow(
       account,
       snapshot,
@@ -300,7 +302,10 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
     ...devices.map((device): PhoneAccountGroup => {
       const place = wordedPlace(signInPlace(device));
       const note = awayNote(device);
-      const rows = (device.signIns?.accounts ?? []).map((account) =>
+      const rows = orderedAccounts(
+        device.signIns?.accounts ?? [],
+        device.signIns?.providers ?? [],
+      ).map((account) =>
         accountRow(
           account,
           device.signIns?.quota,
@@ -819,6 +824,18 @@ export type PhoneProject = {
     choices: PhoneChoice[];
   };
   asks: { title: string; label: string; description: string; fixed: boolean; asksFirst: boolean };
+  /**
+   * Who answers its crewmates' decision cards (docs/fleet.md, "Decision
+   * cards"); absent for the personal workspace, which always asks, and from a home that predates the setting.
+   */
+  decisionCards?: {
+    title: string;
+    description: string;
+    /** What always waits for the captain, whatever the value. */
+    consents: string;
+    value: string;
+    choices: PhoneChoice[];
+  };
   rigor: {
     title: string;
     description: string;
@@ -939,6 +956,20 @@ export function projectsPage(input: {
         fixed: personal,
         asksFirst: !repo.autonomy,
       },
+      ...(personal || repo.decisionCards === undefined
+        ? {}
+        : {
+            decisionCards: {
+              title: DECISION_CARDS_WORDS.title,
+              description: DECISION_CARDS_WORDS.description(decisionCardsOf(repo.decisionCards)),
+              consents: DECISION_CARDS_WORDS.consents,
+              value: decisionCardsOf(repo.decisionCards),
+              choices: DECISION_CARDS.map((value) => ({
+                value,
+                label: DECISION_CARDS_WORDS.label(value),
+              })),
+            },
+          }),
       rigor: {
         title: PROJECT_POLICY_WORDS.rigorTitle,
         description: rigorFromFile

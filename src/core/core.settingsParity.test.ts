@@ -172,7 +172,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       );
     const lofi = sample("lofi");
     const samples = [lofi, ...["bossa", "bowls", "warm-sleep", "hard-techno"].map(sample)];
-    // Three rounds of the five samples, cut at 13: the bowls' third round saves last and plays.
+    // Three rounds of the five samples, cut at 13: the bowls' third round saves last.
     const styles = [1, 2, 3]
       .flatMap((round) => samples.map((style) => ({ ...style, name: `${style.name} ${round}` })))
       .slice(0, 13);
@@ -192,10 +192,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       let saved: Awaited<ReturnType<typeof asked>> | undefined;
       for (const style of styles) saved = await asked("ambient-own-style", { save: style });
       // The value names each style by id and name alone, in the answer and in app_state.
-      const named = {
-        saved: names.map((name) => ({ id: ownStyleId(name), name })),
-        playing: ownStyleId(last),
-      };
+      const named = { saved: names.map((name) => ({ id: ownStyleId(name), name })) };
       expect(saved?.reply.current).toEqual(named);
       // The line names every style, which Activity and an operation's title cut short.
       const ownLines = () =>
@@ -214,33 +211,31 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(await read("Cold rain")).toMatch(
         `could not answer: No own style Cold rain. Saved: ${names.join(", ")}.`,
       );
-      // The style playing, read whole and saved again slower under its name,
+      // The last style, read whole and saved again slower under its name,
       // reads the same by name, yet the change leaves its line; saved again
       // the same, nothing does.
-      const { id: _id, bpm, ...playing } = (await read(last)) as SavedOwnStyle;
+      const { id: _id, bpm, ...lastStyle } = (await read(last)) as SavedOwnStyle;
       if (bpm === undefined) throw new Error(`${last} names no tempo of its own`);
-      const slower = await asked("ambient-own-style", { save: { ...playing, bpm: bpm - 4 } });
+      const slower = await asked("ambient-own-style", { save: { ...lastStyle, bpm: bpm - 4 } });
       expect(slower.reply.current).toEqual(named);
       expect(slower.lines).toHaveLength(1);
       expect(ownLines()).toBe(2);
       expect((await read(last)).bpm).toBe(bpm - 4);
       expect(
-        (await asked("ambient-own-style", { save: { ...playing, bpm: bpm - 4 } })).lines,
+        (await asked("ambient-own-style", { save: { ...lastStyle, bpm: bpm - 4 } })).lines,
       ).toEqual([]);
       expect(ownLines()).toBe(2);
     } finally {
       detach();
-      // A look without styles keeps the saved ones, so the restore names none.
-      await core.dispatch("inf:settings:appearance:set", [
-        { ...was, ambientOwnStyles: was.ambientOwnStyles ?? [] },
-      ]);
+      await core.dispatch("inf:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
     }
   });
 
   // The approved plan for color themes (INF-6888, part 2): the first mate saves a theme the
-  // person describes and the window wears it; the answer names what the app moved; the theme
-  // line wears it by its id; app_state reads it whole by name; a removed theme worn leaves its
-  // base. Fixture: the plan trial's old green terminal.
+  // person describes; the answer names what the app moved; the theme line wears it by its id;
+  // app_state reads it whole by name; a removed theme worn leaves its base. INF-9312's
+  // approved plan, part 2: saving keeps it in the one list and wears nothing by itself.
+  // Fixture: the plan trial's old green terminal.
   it("saves an own color theme, wears it, reads it whole and removes it to its base", async () => {
     const was = await appearance();
     const terminal = {
@@ -254,18 +249,22 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       },
     };
     try {
+      const before = await appearance();
       const saved = await asked("own-theme", { save: terminal });
-      expect(saved.reply.current).toMatchObject({
-        saved: [{ id: "own-old-terminal", name: "Old terminal" }],
-        chosen: "own-old-terminal",
-        moved: [expect.stringMatching(/^quiet text /), expect.stringMatching(/^faint text /)],
+      expect(saved.reply.current).toEqual({
+        saved: [
+          {
+            id: "own-old-terminal",
+            name: "Old terminal",
+            moved: [expect.stringMatching(/^quiet text /), expect.stringMatching(/^faint text /)],
+          },
+        ],
       });
-      // Activity says both what was saved and what the window now wears.
-      expect(saved.lines).toEqual([
-        "switched to the Old terminal theme",
-        "your own color themes: Old terminal",
-      ]);
-      expect(await appearance()).toMatchObject({ theme: "dark", colorTheme: "own-old-terminal" });
+      expect(saved.lines).toEqual(["your own color themes: Old terminal"]);
+      // Saving wears nothing: the look stays as it was.
+      const { ownColorThemes: _list, ...lookAfterSave } = await appearance();
+      const { ownColorThemes: _none, ...lookBefore } = before;
+      expect(lookAfterSave).toEqual(lookBefore);
 
       const read = JSON.parse(
         (await tool("app_state").run({ read: "theme.own-theme", args: { name: "old terminal" } }))
@@ -277,10 +276,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         colors: { ...terminal.colors, captain: expect.stringMatching(/^#[0-9a-f]{6}$/) },
       });
 
+      const worn = await asked("theme", { theme: "own-old-terminal" });
+      expect(worn.lines).toEqual(["switched to the Old terminal theme"]);
+      expect(await appearance()).toMatchObject({ theme: "dark", colorTheme: "own-old-terminal" });
       await asked("theme", { theme: "light" });
       expect((await appearance()).colorTheme).toBeUndefined();
       await asked("theme", { theme: "own-old-terminal" });
-      expect(await appearance()).toMatchObject({ theme: "dark", colorTheme: "own-old-terminal" });
 
       const refused = await tool("app_change").run({
         action: "own-theme",
@@ -296,7 +297,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(after.colorTheme).toBeUndefined();
       expect(after.ownColorThemes).toBeUndefined();
     } finally {
-      await core.dispatch("inf:settings:appearance:set", [{ ...was, ownColorThemes: [] }]);
+      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("inf:settings:appearance:set", [was]);
     }
   });
 
@@ -337,7 +339,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       await asked("own-theme", { remove: "Old terminal" });
       expect(await core.dispatch("inf:settings:own-themes:get", [])).toEqual({ themes: [] });
     } finally {
-      await core.dispatch("inf:settings:appearance:set", [{ ...was, ownColorThemes: [] }]);
+      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("inf:settings:appearance:set", [was]);
     }
   });
 
@@ -1444,5 +1447,180 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       evidence: "Turn key reminders on.",
     });
     expect(unanswered.text).toContain("is not connected now");
+  });
+
+  // INF-9312 Part 1: app_state takes computer so the first mate reads the
+  // remote window's values, and answers noWindow when disconnected. Part 2:
+  // own styles and themes are one list kept here, so their lines and reads
+  // answer this computer's list whichever window is named, and a read refuses computer.
+  it("reads window settings from a named computer's window, own styles and themes from the one list, and refuses when disconnected", async () => {
+    const devices = vi
+      .spyOn(core.services.computers, "list")
+      .mockReturnValue([device({ id: "studio", name: "Studio" })]);
+    const studioStyle: SavedOwnStyle = {
+      id: "own-studio-rain",
+      name: "Studio rain",
+      words: "soft rain on Studio",
+      like: "deep-drift",
+      bpm: 72,
+    };
+    const studioTheme = {
+      id: "own-studio-moss",
+      name: "Studio moss",
+      colors: {
+        background: "#08120c",
+        text: "#d6f2df",
+        accent: "#52d18a",
+        hot: "#f2c14e",
+        danger: "#e85d5d",
+        captain: "#7db7ff",
+      },
+    };
+    core.services.preferences.setOwnList({ styles: [studioStyle], themes: [studioTheme] });
+    const theirs: Parameters<typeof playWindow>[1] = {
+      appearance: {
+        ...(await appearance()),
+        usageUnit: "usd",
+        ambientOwnStyles: [studioStyle],
+        ambientStyle: studioStyle.id,
+        ownColorThemes: [studioTheme],
+        colorTheme: studioTheme.id,
+      },
+    };
+    const window = playWindow("studio", theirs);
+    const list = {
+      style: { saved: [{ id: studioStyle.id, name: studioStyle.name }] },
+      theme: { saved: [{ id: studioTheme.id, name: studioTheme.name }] },
+    };
+    try {
+      // app_state with computer reads Studio's window values, and the one list for its lines.
+      const studioLook = JSON.parse(
+        (await tool("app_state").run({ area: "appearance", computer: "Studio" })).text,
+      ) as Array<{ action: string; current: unknown }>;
+      expect(studioLook.find((line) => line.action === "usage-unit")?.current).toEqual({
+        unit: "usd",
+      });
+      expect(studioLook.find((line) => line.action === "ambient-music")?.current).toMatchObject({
+        style: studioStyle.id,
+      });
+      expect(studioLook.find((line) => line.action === "ambient-own-style")?.current).toEqual(
+        list.style,
+      );
+      expect(studioLook.find((line) => line.action === "own-theme")?.current).toEqual(list.theme);
+
+      // Omitting computer reads this computer's window values and the same list.
+      const homeLook = JSON.parse(
+        (await tool("app_state").run({ area: "appearance" })).text,
+      ) as Array<{ action: string; current: unknown }>;
+      expect(homeLook.find((line) => line.action === "usage-unit")?.current).not.toEqual({
+        unit: "usd",
+      });
+      expect(homeLook.find((line) => line.action === "ambient-own-style")?.current).toEqual(
+        list.style,
+      );
+
+      // ambient.own-style and theme.own-theme read the one list, and refuse a computer.
+      const readStyle = JSON.parse(
+        (await tool("app_state").run({ read: "ambient.own-style", args: { name: "Studio rain" } }))
+          .text,
+      ).value;
+      expect(readStyle).toEqual(studioStyle);
+      const readTheme = JSON.parse(
+        (await tool("app_state").run({ read: "theme.own-theme", args: { name: "Studio moss" } }))
+          .text,
+      ).value;
+      expect(readTheme).toEqual(studioTheme);
+      await expect(
+        tool("app_state").run({
+          read: "theme.own-theme",
+          args: { name: "Studio moss" },
+          computer: "Studio",
+        }),
+      ).rejects.toThrow(
+        "Reads answer the first mate's computer; computer names a window only for a window's own setting.",
+      );
+    } finally {
+      window.mockRestore();
+    }
+
+    // A disconnected window answers the existing noWindow words for app_state.
+    try {
+      const disconnectedState = await tool("app_state").run({
+        area: "appearance",
+        computer: "Studio",
+      });
+      expect(disconnectedState.text).toBe(WINDOW_ASK_WORDS.noWindow("Studio"));
+    } finally {
+      devices.mockRestore();
+      core.services.preferences.setOwnList({ styles: [], themes: [] });
+    }
+  });
+
+  // INF-9312 Part 1: every captain input path through the real core dispatcher
+  // carries the paired computer it came from to the first mate, and omits it
+  // when no other device is paired.
+  it("carries captainPlace from a paired Mac through the core dispatcher on converse, card reply, /feedback, and suggest-tags", async () => {
+    const studio = device({ id: "studio", name: "Studio" });
+    const devices = vi.spyOn(core.services.devices, "list").mockReturnValue([studio]);
+    const converse = vi.spyOn(core.services.firstmate, "converse").mockResolvedValue(undefined);
+    const fromStudio = { kind: "captain" as const, view: studio.id };
+    try {
+      await core.dispatch("inf:converse", [{ text: "write me rain music" }], fromStudio);
+      expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
+        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+      });
+
+      const cardId = core.services.supervisor.addFirstmateCard({
+        title: "Music style",
+        body: "<p>Adjust tempo.</p>",
+        actions: [{ id: "ok", label: "OK", default: true }],
+      });
+      await core.dispatch("inf:cards:reply", [cardId, "make it slower"], fromStudio);
+      expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
+        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+      });
+
+      await core.dispatch(
+        "inf:task:steer",
+        ["task-feedback-1", "/feedback rain is too loud"],
+        fromStudio,
+      );
+      expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
+        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+      });
+
+      const project = core.services.tasks.projects.scratch();
+      if (!core.services.tagging) throw new Error("expected tagging service");
+      const suggestion = vi.spyOn(core.services.tagging.tagger, "suggestion").mockReturnValue({
+        projectId: project.id,
+        key: project.key,
+        name: project.name,
+        reaches: { open: 1, week: 1, all: 1 },
+        auto: false,
+        answerer: null,
+      });
+      try {
+        await core.dispatch(
+          "inf:projects:suggest-tags",
+          [{ projectId: project.id, words: "suggest tags" }],
+          fromStudio,
+        );
+        expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
+          captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+        });
+      } finally {
+        suggestion.mockRestore();
+      }
+
+      // With no paired devices, captainPlace is omitted.
+      devices.mockReturnValue([]);
+      await core.dispatch("inf:converse", [{ text: "switch to light" }]);
+      expect((converse.mock.calls.at(-1)?.[0] as { captainPlace?: unknown })?.captainPlace).toBe(
+        undefined,
+      );
+    } finally {
+      converse.mockRestore();
+      devices.mockRestore();
+    }
   });
 });

@@ -132,6 +132,13 @@ Each account keeps its own hold and wait, the home and every computer that runs 
 Antigravity's allowance has no sensor: the program's own usage report is read every five minutes while a turn runs on it, and when the person opens Settings → Intelligence (`inf:quota:opened`, which reads only such allowances) or presses Recheck allowance (`demand`), never while the account is signed out (`AntigravityAllowance`, `docs/antigravity-client.md` "The allowance").
 Its Gemini weekly limit is kept as a `seven_day` pushed reading and drawn like Claude's pushed windows (`pushedProviderViews`), marked stale with its age; an account with no reading shows no meter, since unknown is never zero.
 
+## One active account per provider
+
+Each provider's catalog entry in `src/shared/providers.ts` declares `accountMode`: `"spread"` (default) or `"one_active"` (enabled for `google-antigravity`).
+In `one_active` mode, the provider's pin (`registry.pins`, `AccountVault.setPin`) is its one active account: the first account connected becomes active by itself (and a one-time registry migration pins the earliest-created enabled account saved before this mode existed; that is the only time the app picks one), and pausing or removing the active account leaves none active.
+`selectAccount` considers only the active account and binds none when it is spent, paused, withheld or signed out; `AccountSelector.crewAccount` still answers the active account when spent so routing reads its spent allowance; `runOutTarget`, `Flagship.sibling` and `Flagship.deriveForProvider` answer no other account of that provider, and `FirstmateSeat.climbLadder` goes straight to the cross-provider card or waits.
+`src/core/routing/oneActive.property.test.ts` checks this invariant across seeded cases over `selectAccount`, `AccountSelector` and `Flagship`.
+
 ## An allowance reader
 
 Claude Code access a company set up (`docs/claude-client.md`, "Access a company set up") bills wherever its hub bills, so the sensor cannot read its allowance and the row is not measured.
@@ -200,6 +207,31 @@ It is opt-in: with neither key set, nothing here applies and the sections above 
   An answer is kept for 15 seconds, and readers that arrive together share one read, so a burst of refreshes runs a program once.
 - **Reach.**
   It is read by the home computer and by a headless `Infinitary run`; a computer that runs placed work reads its own login as before (`docs/helper.md`).
+## Offering a reader
+
+The first mate offers, once per account, to have a crewmate write an account's allowance reader (INF-8894's approved plan, with the captain's offer answer: on the first refusal for the limit, and when asked about limits).
+
+- **The fact.**
+  The first mate's allowance line (`quotaContextLine` in `src/core/quota/homeQuota.ts`) lists each account whose row is `not_measured` with the reason `claude_access` (Claude Code access with no reader) and each enabled custom connection on the home that connects with a token command and has no allowance reader (`customTokenConnectionsWithoutReader`), by its account id.
+  Beside it are the time of the last refusal for the limit on the home, while this run lasts (`limitRefused`), and the first mate's allowance reader offer for that account.
+  The line lists only the home's own accounts, so an account kept on a computer that runs work is never listed or offered a reader.
+  The same line says when to offer (`READER_OFFER_WHEN`): once, when it shows a refusal for the limit or the captain asks about limits, allowance or routing, and after that only when asked for a reader.
+  It sits on the line because a refusal reaches the first mate as a bare report, in a turn that opens no `app_state`.
+- **The offer.**
+  The offer is the first mate's own record, kept at the home by account id as `offered`, `started` or `declined` (`SettingsStore.allowanceReaderOffers`, through `inf:accounts:allowance-reader-offer` and the catalog line `allowance-reader-offer` in `src/shared/allowanceReaderOfferActions.ts`).
+  What the card says and what the crewmate is asked are that catalog line's words, and offering is the first mate's judgment; the host checks none of it and names no hub.
+  The offer card names the account as its row does and has Start beside Not now; a Not now is kept, and the first mate offers again only when asked for a reader, and puts no button or draft on a card that invites the ask.
+- **The crewmate.**
+  On Start, a crewmate finds how the hub reports what is left and writes the reader.
+  A script longer than one command line goes in the kept folder `infinitary-stops-axi keep` answers, with the command as its check (`docs/leftover-programs.md`, "A job the captain asked to keep"), so it outlives the task and Settings, Automation lists it under Kept running.
+  A hub key stays where the account's token command keeps its own, never in the command: a reader runs with no task, so it reaches no Secrets.
+  The crewmate runs the command in its own shell; no crewmate tool reaches the sheet's Check now runner, which the person presses in the sheet.
+  When the hub reports no allowance, the crewmate says so and sets nothing.
+- **The sheet, filled in.**
+  The crewmate's card shows the reading and the whole command, which the closed card keeps after a Cancel, and its button is an open effect with `reader_account` and `reader_command` (`readerFill` in `src/core/pi/cardTool.ts`), which become the Intelligence item `reader:<account id>` and `readerCommand`.
+  For Claude Code access, the click opens that account's sheet with the command in its field (`openReaderSheet` in `src/renderer/src/settings/AllowanceReaderSheet.tsx`); for a custom connection with a token command, it opens that connection's Edit dialog with its Allowance reader field filled in (`CustomApiAccountsSection` in `src/renderer/src/accounts/CustomApiConnections.tsx`).
+  Neither saves anything: only Run it and save in the sheet, or Save and command approval in Edit, sets the reader, as for a command the person typed.
+  The first mate's `show-settings` opens the same sheet or Edit dialog with the item alone.
 
 ## Typed cut-offs
 
@@ -223,8 +255,12 @@ W1 S3, the Claude-seat plan's section 4.2.
 A cut-off - a provider that stops serving an account - is expected input, never an error path, and it is classified in ONE place from typed fields only: `classifyClaudeSignal` in `src/shared/authFailure.ts`, beside `isAuthFailureMessage`, which stays the classifier for Pi and for rows recorded as prose.
 Three product-neutral classes ride `turn_failed.cutOff` (`src/shared/events.ts`), so no provider's vocabulary crosses the event seam:
 
-- `signed_out`: a result with `api_error_status: 401`, or the assistant's `authentication_failed` with no status beside it.
+- `signed_out`: a result with `api_error_status: 401`.
   The client labels every 401 and 403 `authentication_failed`, and a 403 is also a firewall's block page in front of the API, which no sign-in changes; so `authentication_failed` beside a 403 is an ordinary failed turn, never "sign in again".
+  `authentication_failed` with no status at all is the client's own lookup finding no login before it sends any request ("Not logged in"), and a store it cannot reach answers the same way, as when macOS refuses its Keychain lookup.
+  So that turn is an ordinary failed turn marked `loginMissing` (`ClaudeTurnFailure.loginMissing`), and the account's store is read again (`checkMissingLogin` in `src/core/accounts/loginMissing.ts`, through the session's `onLoginMissing` on every computer).
+  Only a store that holds no login records `signed_out`, by that computer's own cut-off rule (`noteCutOff`); one that still holds it, or cannot be read, keeps what that read says, connected or degraded (`docs/claude-client.md`).
+  The real client reports a 401 with its status even when its words say "Not logged in", so the words decide nothing.
 - `refused`: `oauth_org_not_allowed` or `billing_error`; a bare `api_error_status: 403` is not a refusal.
   The client types Anthropic's "Credit balance is too low" as `billing_error` and nothing else, so that refusal carries `credits` (`CutOff.credits`): the vault keeps it on the account's hold, and the Subscriptions row says the credit balance is too low rather than that the sign-in is refused.
 - `no_headroom`: a pushed rate-limit `status: "rejected"` in the same failed turn, with `rate_limit` or no typed error at all; it carries that reading's `resetsAt` (epoch ms).
@@ -371,7 +407,9 @@ The row's menu offers it, and the provider's own limit is the only cap: Infinita
   The first mate on credits moves first to a sibling of the same provider with measured included allowance (`FirstmateSeat.admitTurn`), and when that sibling runs out, the ladder's first rung takes it back to an account that serves on credits before it pauses (`Flagship.sibling`).
 - **The run-out cards.**
   When the first mate's account runs out and its provider says credits are available while its switch is off, the spent-allowance card (`card-fm-no-headroom`) puts Keep going on credits first, with Recheck allowance beside it (`Flagship.creditsOffer`, the `keep-going-on-credits` host op).
-  When a crew decision would wait or drop a level because an account's allowance is spent, the router names those accounts (`RoutePreview.spentAt`), and the home raises one crew card per account until its allowance answers again (`creditsOffers`, `creditsOfferCard`, `forgetAnsweredOffers`), never keyed by a reset time, which moves with every Codex reading; the cards it offered are kept in memory, so a restart may offer one again.
+  When a crew decision would wait or drop a level because an account's allowance is spent, the router names those accounts (`RoutePreview.spentAt`), and the home raises one crew card per account (`creditsOffers`, `creditsOfferCard`), never keyed by a reset time, which moves with every Codex reading.
+  The card carries Keep waiting (`declines`, `decline-offer`), which keeps the no in `SettingsStore` (`OfferAnswers`) for that account and computer across restarts and resets while the card would offer the same choices; a new choice (such as a saved reset becoming available) or another account or computer asks again, and the account row keeps the switch and Use a saved reset.
+  An unanswered card put aside stays remembered in memory for the current spent episode until the allowance answers again (`answeredOfferAccounts`).
   Turning the switch on takes the account's card down.
   An account a computer that runs work signed in to on its own has the same switch, saved on that computer (`docs/helper.md`, "Its own sign-ins"): its row in Settings → Intelligence offers it, the `account-keep-going` line takes the computer's `deviceId`, and `inf:accounts:keep-going` takes it as a third argument.
   A crew decision that waits on such an account names the computer (`RoutePreview.spentOn`), and its card says where (`card-credits-offer-<deviceId>-<accountId>`, whose button carries `<accountId>@<deviceId>`), as do its feed lines (`CreditsCards` in `src/core/quota/creditsCards.ts`).

@@ -61,7 +61,7 @@ Changing the starting levels is a commit to that file in the tap; a development 
 | --- | --- | --- |
 | Claude | the installed client's `supportedModels()` (`readClaudeModelCatalog`), run in the account's own folder (the terminal's `~/.claude` only for an account connected before accounts had folders), checked for known-incomplete older metadata and an answer of aliases only, a one-shot under `claudeStoreLease` that **defers** while a crewmate session holds the store | `CLAUDE_MODELS` |
 | Codex, Grok | Pi's catalog (bundled plus the pi.dev overlay), filtered by the account's **own list**: `chatgpt.com/backend-api/codex/models?client_version=…` and `api.x.ai/v1/models`, read with the account's auth the way quota reads it, through the same bounded transport with a wider 8 MiB reply limit (a meter's is 64 KB; a list describing every model may run past that) | Pi's catalog, unfiltered |
-| Antigravity | the Gemini models the installed program offered when a session's conversation opened or the background offer check opened a session with no prompt, after the startup sweep, on each catalog pass and when Settings → Intelligence opens with offers over ten minutes old (`AntigravityOffers`), kept per account while the app runs (`docs/antigravity-client.md`, "The model list") | `ANTIGRAVITY_MODELS`, the model choice of the program's recorded answer |
+| Antigravity | the Gemini models (excluding Orchestrator models, which work only inside Antigravity) the installed program offered when a session's conversation opened or the background offer check opened a session with no prompt, after the startup sweep, on each catalog pass and when Settings → Intelligence opens with offers over ten minutes old (`AntigravityOffers`), kept per account while the app runs (`docs/antigravity-client.md`, "The model list") | `ANTIGRAVITY_MODELS`, the model choice of the program's recorded answer |
 | Kimi Code | Pi's catalog (Kimi serves no list of its own) | - |
 | Copilot | Pi's catalog, which Pi itself narrows at sign-in to the models the account may use (it stores their ids with the sign-in), and keeps narrowed while the catalog refreshes | - |
 | OpenCode Go | Pi's catalog; OpenCode publishes its own list at `opencode.ai/inference/go/v1/models`, which pi.dev's overlay follows and the app does not read itself | - |
@@ -73,7 +73,7 @@ Copilot's Fable 5.1 is in `HELD_BACK`: Pi 1.8.0 bundles Fable 5.2 there, which l
 OpenCode Go's starters (INF-6873) are Kimi K3 high, Grok 4.7 medium, and GPT-6 Luna and Claude Haiku 5.5 low, with nothing in premium; its other families get a row in no level, by the listing rule above.
 Codex's GPT-6.1 Sol (high) and GPT-6 Astra (premium) are in `HELD_BACK` for the same reason: Pi 1.8.0 bundles GPT-6.2 Sol and Astra for Codex, which list in no level.
 Moving any of these starters is a captain call, through the served starter list or a release.
-Antigravity's starters (captain, INF-9032: "hydrogen on simple, neon on normal, carbon on hard") are Gemini 4 Hydrogen low, Gemini 4 Neon medium and Gemini 4 Carbon high; the Orchestrator models get a row in no level, and a plan that offers only Hydrogen seeds only that row.
+Antigravity's starters (captain, INF-9032: "hydrogen on simple, neon on normal, carbon on hard") are Gemini 4 Hydrogen low, Gemini 4 Neon medium and Gemini 4 Carbon high; Orchestrator models are left out everywhere because they work only inside Antigravity, and a plan that offers only Hydrogen seeds only that row.
 The shipped Antigravity list names Hydrogen alone, so Neon and Carbon are seeded when the program first offers them, as models the install has not seen.
 Reconciliation seeds only unseen models, preserving saved Sonnet or Haiku 4.5 placements and leaving an already-seen, turned-off Haiku 5.5 off.
 A pre-2.1.293 client can run the explicit Haiku 5.5 id while omitting it from a successful picker catalog.
@@ -145,7 +145,7 @@ The answer is one of a closed set (`ModelCheckOutcome`, `src/shared/modelCheck.t
 Neither a busy nor a failed check needs a second press, and the row says it runs again on its own: a busy read is deferred and starts again at the next allowance reading (`ServedModels.retryDeferred`), and a failed or too slow one waits for the schedule above, the next catalog pass or an opening of Settings → Intelligence once its gap has passed.
 A development run's `INFINITARY_PI_CATALOG_URL` (`src/core/standIns.ts`) points every Pi runtime's catalog at a stand-in pi.dev, so a press's catalog request can be checked live without reaching pi.dev; `accountStore.test.ts` checks the press through the real Pi backend against such a stand-in.
 Bedrock, custom connections and a paused account offer no item (`checksModelsFree`): Bedrock's check sends a request per model that AWS may bill, and a custom connection's listing sends the person's key to their server, so both stay on their own Sign in again and Fetch from server.
-A computer that runs work's rows build their own menu and offer none either; their lists keep that computer's schedule.
+A computer that runs work's rows share this computer's row menu (`AccountRow`) but offer none either, since `ComputerAccountGroups` passes them no check; their lists keep that computer's schedule.
 Command search's `models.check`, Check for new models, checks every row that offers the item and opens Subscriptions on the first row, so each row says how its check ended (`docs/keyboard.md`).
 A window controlling a home without the `model-check` change sends nothing and says that home needs an update.
 It is the asked catalog line `models-check` (`src/shared/settingsActs.ts`), an act like Recheck allowance, so the first mate checks an account when the captain asks, and each check that found an account to read leaves one Activity line.
@@ -265,6 +265,19 @@ Specified in the design skill, `components/quota/ModelsBoard.prompt.md`:
 - **An empty Not in use lane** points to Add model while unlisted models exist, rather than saying every model is in a level.
 
 `ModelSlotsView.byName` carries what these controls offer.
+
+## What the first mate knows of models in no level
+
+The first mate's model list (`models_by_intelligence_bucket`, `FirstmateContext.modelBucketLines`) has one row per placed model and none for models in no level.
+After the placed rows, one line counts the offered models in no level per provider, listed and by-name alike, since each still runs when a task names it, and names the read that lists them.
+When nothing placed is available, the line says which fallback automatic routing uses instead (`ModelSlots.routable`'s rung): the starter levels, every listed model at medium, or every signed-in model at medium.
+The `models.offered` read (`app_state`, `src/core/pi/appReads.ts`) lists those models over `ModelSlots.view()`: key, name, provider, and computer when not this one, narrowed by an optional text to the rows holding each of its words, a hundred rows at most.
+A provider can offer hundreds of models by name, so the list carries the count and the read carries the rows.
+
+Turning the captain's everyday name ("Neon") into a key is the first mate's judgment, never the host's: `override_model_id`'s rule says to pass a key from the list or the read, to read the off models when no placed model fits, and to ask on a card when two names fit equally.
+The router still matches a named model only by its exact id or key, and a named model never falls back.
+When a task waits for a named model that no computer serves, the `named-model-wait` wake tells the first mate to set the key and start the task without asking when the waiting name is an everyday name that fits one placed model in the model list better than any other, or, when no placed model fits, one off model in the read better than any other, so a placed model wins as it does for `override_model_id`.
+Otherwise, as when the waiting name is itself a model's key, two models fit it equally or none does, the wake asks the captain, as the rule for `override_model_id` does.
 
 ## Tests
 

@@ -70,6 +70,8 @@ struct PhoneCards<Content: View>: View {
         VStack(spacing: PhoneTheme.space3) {
             if card != nil {
                 cardRow
+            } else if session.showsStageGreeting {
+                PhoneStageGreeting(session: session, pan: scenePan)
             } else {
                 // INF-1060 keeps the empty stage free of placeholder words; INF-1066 adds its native crew.
                 PhoneCrewScene(session: session, pan: scenePan)
@@ -1419,8 +1421,8 @@ struct PhoneCardPane: View {
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)
             }
-            // INF-7850 part 2: a card's files, each with Open; a past card draws none, as on the desktop.
-            if !card.isPast, case let files = PhoneCardFile.list(card.value["files"]), !files.isEmpty {
+            // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
+            if case let files = PhoneCardFile.list(card.value["files"]), !files.isEmpty {
                 PhoneCardFileRows(cardID: card.id, files: files, session: session)
             }
             // A computer from before every note had its button still sends only an answer's Done here.

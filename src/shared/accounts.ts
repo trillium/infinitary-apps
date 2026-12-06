@@ -83,6 +83,13 @@ export const accountViewSchema = z.object({
    */
   claudeLogin: z.enum(["own-folder", "terminal"]).optional(),
   /**
+   * Which login an Antigravity account on this computer uses: its own folder
+   * in the vault, signed in for Infinitary only, or the Terminal's Keychain
+   * sign-in an account connected before each kept its own folder still uses
+   * (docs/antigravity-client.md). Absent for other accounts.
+   */
+  antigravityLogin: z.enum(["own-folder", "terminal"]).optional(),
+  /**
    * Retired (`account-use-on`): a Claude subscription's plan kind, which a
    * side built before Use on may still send. Nothing reads it, and nothing
    * sends it any more.
@@ -141,6 +148,34 @@ export const accountViewSchema = z.object({
     .optional(),
 });
 export type AccountView = z.infer<typeof accountViewSchema>;
+
+/**
+ * Whether a Claude subscription asks for the one sign-in that moves it off
+ * the Terminal's login into a Claude Code folder of its own
+ * (docs/claude-client.md, "Accounts connected before the update"): it is
+ * on, it still runs on the Terminal's login, and it is not access set up
+ * for Claude Code, which has no sign-in. The once-more card is raised by
+ * it, on this computer and on a computer that runs work, and the account's
+ * row keeps its own Sign in by it, so the row and the card never disagree.
+ */
+export function asksOwnFolderSignIn(
+  account: Pick<AccountView, "enabled" | "claudeLogin" | "antigravityLogin" | "access">,
+): boolean {
+  return asksOwnFolderSignInOn({
+    enabled: account.enabled,
+    onTerminalLogin: account.claudeLogin === "terminal" || account.antigravityLogin === "terminal",
+    onAccess: account.access !== undefined,
+  });
+}
+
+/** `asksOwnFolderSignIn` over the three facts, as the account cards read them through the computer port. */
+export function asksOwnFolderSignInOn(facts: {
+  enabled: boolean;
+  onTerminalLogin: boolean;
+  onAccess: boolean;
+}): boolean {
+  return facts.enabled && facts.onTerminalLogin && !facts.onAccess;
+}
 
 /**
  * The cut-off an account row says stands at `now`: a spent allowance stands

@@ -33,6 +33,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | borderless (a game's display mode) | ボーダーレス | As games name it in their display settings. |
 | branch | ブランチ | GitHub Japanese docs. |
 | bring up to date | 最新の状態に更新 | Replaces rebase; 競合 (conflict) is avoided and the clash is said as 食い違い. |
+| builder (the crewmate whose change a review reads) | ビルダー | The crewmate whose change a review reads; ビルダーのプロバイダー. |
 | built in place | その場で作成 | Delivery with no branch or pull request. |
 | Calendar, Drive, Docs, Sheets (Google's products) | カレンダー、ドライブ、ドキュメント、スプレッドシート | Google's own Japanese names; Gmail stays Gmail. |
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
@@ -58,6 +59,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | crewmate | 乗組員 | Same word as crew; 担当の乗組員 when it means the crewmate assigned to a task. |
 | custom API (a connection the person adds) | カスタム API | A saved one is a 接続, and Disconnect is 接続を解除. |
 | decision (card kind) | 判断 | Short label for a card with choices. |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 判断カード / 毎回たずねる / 既定をおすすめ / 自動で決める | 毎回たずねる reads as a standing setting, where 私に聞く would read as a one-off request. |
 | decision model | 判断用モデル | The model that answers decision cards. |
 | Default | 標準 | Rigor level. |
 | default (a card question's option a skip sends) | 既定 | The option a skipped card question sends; 標準 stays the rigor level. |
@@ -130,6 +132,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | note (card kind) | お知らせ | A note card carries a fact for the person; メモ is kept for a crewmate's own notes and first mate's noted lines. |
 | Only this time (secrets approval button) | 今回のみ | Gives the secret to one run. |
 | out of reach | 連絡がつきません | Replaces offline; the short label is the same phrase. |
+| Overruled (the Wrapped number) | 推奨を変更 | |
 | panel | パネル | Plain loanword. |
 | part (of a program) | パート | A program's sub-task. |
 | pause / paused | 一時停止 / 一時停止中 | Standard; 停止 stays for stop. |
@@ -214,5 +217,6 @@ A number placeholder sits directly against its counter with no space (「{count}
 | window | ウインドウ | Apple's Japanese spelling. |
 | working copy | 作業コピー | The isolated copy the app makes. |
 | workspace (the personal workspace) | ワークスペース | Plain loanword, standard in Japanese software. |
+| Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |
 | your plan's allowance | プランの利用枠 | Replaces quota and rate limit; 「残り{percent}%」 for allowance left. |
 | your project | プロジェクト | The possessive is dropped as Japanese does; あなたのプロジェクト reads as translationese. |

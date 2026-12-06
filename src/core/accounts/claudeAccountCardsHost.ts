@@ -1,5 +1,6 @@
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { Said } from "@shared/i18n/said";
-import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import { wordedPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
 import type { Computer } from "../computers/computers";
@@ -17,13 +18,26 @@ export type ClaudeComputer = Pick<Computer, "id" | "place"> & {
 /** The computer port as these rules read it: null is the home. */
 export type ClaudeComputers = { at: (deviceId: string | null) => ClaudeComputer };
 
-/** A computer's Claude accounts now, each by `accountKeyOn`; null while it has said nothing. */
-function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
+/** A computer's Claude, Antigravity, and one-active provider accounts now, each by `accountKeyOn`; null while it has said nothing. */
+function cardAccountsAt(computers: ClaudeComputers, computer: string | null) {
   const now = computers.at(computer).signIns.now();
   if (!now) return null;
   return now.accounts
-    .filter((account) => account.providerId === CLAUDE_PROVIDER_ID)
+    .filter(
+      (account) =>
+        account.providerId === CLAUDE_PROVIDER_ID ||
+        account.providerId === ANTIGRAVITY_PROVIDER_ID ||
+        isOneActiveProvider(account.providerId),
+    )
     .map((account) => ({ ...account, id: accountKeyOn(computer, account.id) }));
+}
+
+function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
+  return (
+    cardAccountsAt(computers, computer)?.filter(
+      (account) => account.providerId === CLAUDE_PROVIDER_ID,
+    ) ?? null
+  );
 }
 
 /**
@@ -92,7 +106,14 @@ export function startClaudeAccountCards(deps: {
   /** A move that threw, said on the task with the account it could not leave. */
   couldNotMove: (taskId: string, fromLabel: string, error: unknown) => void;
   cards: ClaudeAccountCardsOptions["cards"];
+  offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
   ticker: Pick<Ticker, "register">;
+  /**
+   * Runs one sync inside one read projection of the task record and the
+   * facts it composes, the computers' sign-ins among them
+   * (`TaskService.readProjection`); absent, each read goes to its store.
+   */
+  readFacts?: <T>(read: () => T) => T;
 }): {
   sync: () => void;
   signInEnded: (accountKey: string) => void;
@@ -101,8 +122,9 @@ export function startClaudeAccountCards(deps: {
   const target = claudeRunOutTarget(deps);
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
-    const accounts = () => claudeAccountsAt(deps.computers(), computer) ?? [];
-    const account = (key: string) => accounts().find((row) => row.id === key);
+    const claudeAccounts = () => claudeAccountsAt(deps.computers(), computer) ?? [];
+    const cardAccounts = () => cardAccountsAt(deps.computers(), computer) ?? [];
+    const account = (key: string) => cardAccounts().find((row) => row.id === key);
     const startedOn = (key: string) =>
       deps.tasks
         .listActive()
@@ -110,7 +132,7 @@ export function startClaudeAccountCards(deps: {
           (record) => (record.deviceId ?? null) === computer && deps.boundAccount(record) === key,
         );
     const moves = new ClaudeRunoutMoves({
-      accounts,
+      accounts: claudeAccounts,
       spent: (key) => account(key)?.spent === true,
       tasksOn: startedOn,
       target,
@@ -118,7 +140,7 @@ export function startClaudeAccountCards(deps: {
       failed: deps.couldNotMove,
     });
     const cards = new ClaudeAccountCards({
-      accounts,
+      accounts: cardAccounts,
       where: () => {
         const place = deps.computers().at(computer).place;
         return place ? wordedPlace(place).where : undefined;
@@ -131,14 +153,46 @@ export function startClaudeAccountCards(deps: {
         startedOn(key)
           .filter((record) => !moves.movesByItself(record.id, key))
           .map((record) => ({ id: record.id, title: record.title, project: record.projectId })),
-      roomElsewhere: (key, project) => {
-        const to = deps
-          .selectors()
-          .at(computer)
-          .roomElsewhere(CLAUDE_PROVIDER_ID, accountOnKey(key).accountId, project);
+      roomElsewhere: (key, project, opts) => {
+        const providerId = opts?.providerId ?? account(key)?.providerId ?? CLAUDE_PROVIDER_ID;
+        const exclude = opts?.includeSelf ? undefined : accountOnKey(key).accountId;
+        const to = deps.selectors().at(computer).roomElsewhere(providerId, exclude, project);
         return to ? accountKeyOn(computer, to) : undefined;
       },
+      activeAccount: (providerId) => {
+        const active = deps.selectors().at(computer).activeAccount(providerId);
+        return active ? accountKeyOn(computer, active) : undefined;
+      },
+      providerCardKey: (providerId) => accountKeyOn(computer, providerId),
+      removedWaiting: () => {
+        const selector = deps.selectors().at(computer);
+        const current = new Set(cardAccounts().map((row) => row.id));
+        const byFrom = new Map<
+          string,
+          {
+            from: string;
+            providerId: string;
+            reason: "removed" | "none_active";
+            tasks: { id: string; title: string; project: string | null }[];
+          }
+        >();
+        for (const record of deps.tasks.listActive()) {
+          if ((record.deviceId ?? null) !== computer) continue;
+          const bound = deps.boundAccount(record);
+          const providerId = deps.servedModel(record.id)?.provider;
+          if (!providerId || !isOneActiveProvider(providerId)) continue;
+          if (bound && current.has(bound)) continue;
+          if (!bound && selector.activeAccount(providerId) !== undefined) continue;
+          const from = bound ?? accountKeyOn(computer, providerId);
+          const reason: "removed" | "none_active" = bound ? "removed" : "none_active";
+          const group = byFrom.get(from) ?? { from, providerId, reason, tasks: [] };
+          group.tasks.push({ id: record.id, title: record.title, project: record.projectId });
+          byFrom.set(from, group);
+        }
+        return [...byFrom.values()];
+      },
       cards: deps.cards,
+      offerAnswers: deps.offerAnswers,
     });
     return { cards, moves };
   };
@@ -161,9 +215,15 @@ export function startClaudeAccountCards(deps: {
       }
     return ids.filter((computer) => deps.computers().at(computer).signIns.now() !== null).map(at);
   };
+  const readFacts = deps.readFacts ?? (<T>(read: () => T): T => read());
+  // A sync asks a computer's selector about each task on a spent account,
+  // and each of its account lookups reads that computer's last report anew,
+  // narrowing it against the kept models in settings: one projection over
+  // the sync narrows each report once (docs/claude-client.md, "On a
+  // computer that runs work").
   const guarded = (run: () => void) => {
     try {
-      run();
+      readFacts(run);
     } catch (error) {
       console.warn("[claude-cards] could not sync:", error);
     }

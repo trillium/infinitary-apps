@@ -95,11 +95,13 @@ export type CombineInput = {
    */
   mergedBase?: (change: BatchChange) => MergedBase | undefined;
   /**
-   * The project's batch versions that held, newest first (`BatchRecord.held`). A
+   * The project's batch versions that held, newest first (`repairSet.held`). A
    * declared fix built on one of them combines as its own difference from
    * that version, so it can change lines a member added or changed.
    */
   held?: readonly string[];
+  /** Tasks carrying a declared fix from `repairSet`, so `combine` resolves their held base without `change.fix`. */
+  fixTasks?: ReadonlySet<string>;
   /**
    * The approved version of a task's change that merged, with a batch or
    * otherwise; absent while it has not. A change rebuilt on an open batch's
@@ -301,9 +303,9 @@ export async function combine(input: CombineInput): Promise<Combined> {
       based === "behind" &&
       ahead &&
       change.admission &&
-      !change.fix &&
-      !change.heldBase &&
+      !input.fixTasks?.has(change.taskId) &&
       !change.onBatch &&
+      !change.heldBase &&
       change.admission.base !== ahead.head
     ) {
       const replay = input.stackReplay?.(change, ahead);
@@ -331,7 +333,7 @@ export async function combine(input: CombineInput): Promise<Combined> {
         continue;
       }
       const standsAhead = (carried: { taskId: string; head: string }) =>
-        members.some(
+        preceding().some(
           (member) => member.taskId === carried.taskId && member.head === carried.head,
         ) || input.mergedWith?.(carried.taskId) === carried.head;
       if (!onBatch.members.every(standsAhead)) {
@@ -343,22 +345,61 @@ export async function combine(input: CombineInput): Promise<Combined> {
         leftOut.push({ change, reason: LEFT_OUT_WORDS.batchLost(onBatch.head), clash: true });
         continue;
       }
+      // Mixed-base child: when the branch descends from an older batch and then its verified
+      // approved parent (onBatch.head -> parent -> change.head), apply only the child's own
+      // difference from that parent while keeping onBatch.members as carrier constraints above.
+      const candidateParent = based === "own" ? builtOn : undefined;
+      const authoredFrom =
+        candidateParent &&
+        candidateParent !== onBatch.head &&
+        (await contains(input.repoDir, candidateParent, onBatch.head)) &&
+        (await contains(input.repoDir, change.head, candidateParent))
+          ? candidateParent
+          : undefined;
+      const from = authoredFrom ?? onBatch.head;
       const own = await mergedTree(
         input.repoDir,
-        await rebased(input.repoDir, head, onBatch.head),
+        await rebased(input.repoDir, head, from),
         change.head,
       );
       if (own === null) {
-        leftOut.push({ change, reason: LEFT_OUT_WORDS.batchClash(onBatch.head), clash: true });
+        if (authoredFrom) {
+          const clash = await clashAhead(input.repoDir, base, members, change.head, authoredFrom);
+          leftOut.push(
+            clash
+              ? {
+                  change,
+                  stackFrom: authoredFrom,
+                  reason: LEFT_OUT_WORDS.ahead(clash.title),
+                  ahead: clash.taskId,
+                  clash: true,
+                }
+              : {
+                  change,
+                  stackFrom: authoredFrom,
+                  reason: LEFT_OUT_WORDS.batchClash(authoredFrom),
+                  clash: true,
+                },
+          );
+        } else {
+          leftOut.push({ change, reason: LEFT_OUT_WORDS.batchClash(onBatch.head), clash: true });
+        }
         continue;
       }
       if (own === (await git(input.repoDir, ["rev-parse", `${head}^{tree}`]))) {
         leftOut.push({ change, reason: LEFT_OUT_WORDS.nothing });
         continue;
       }
-      const credit = await changeCredit(input.repoDir, base, change.head, [onBatch.head]);
+      const credit = await changeCredit(input.repoDir, base, change.head, [
+        onBatch.head,
+        authoredFrom,
+      ]);
       head = await commit(input.repoDir, own, head, change, input.at, credit);
-      members.push({ ...change, commit: head, ...(credit ? { credit } : {}) });
+      members.push({
+        ...change,
+        commit: head,
+        ...(credit ? { credit } : {}),
+      });
       continue;
     }
     if (based === "behind" || based === "unread") {
@@ -392,7 +433,7 @@ export async function combine(input: CombineInput): Promise<Combined> {
     // and once verified that version goes with it: a branch that lost it, or a version that
     // can no longer be read, is never carried whole.
     const found =
-      change.fix || change.heldBase
+      change.heldBase || input.fixTasks?.has(change.taskId)
         ? await fixBase(input.repoDir, change.head, change.heldBase, input.held)
         : undefined;
     if (found && "lost" in found) {
@@ -402,7 +443,7 @@ export async function combine(input: CombineInput): Promise<Combined> {
     }
     const heldOn = found?.held;
     // The version is verified now, whether its difference applies or not: it goes with the
-    // fix, left out or joined, so its repair keeps it (`fixBases`).
+    // fix, left out or joined, so its repair keeps it (`repairSet.fixes[].base`).
     if (heldOn) change = { ...change, heldBase: heldOn };
     const from = heldOn ?? stackFrom ?? (based === "own" ? builtOn : undefined);
     const tree = from
@@ -414,7 +455,8 @@ export async function combine(input: CombineInput): Promise<Combined> {
     }
     if (tree === null) {
       const clash = await clashAhead(input.repoDir, base, members, change.head, from);
-      const own = stackFrom ? { stackFrom } : {};
+      const ownFrom = stackFrom ?? (based === "own" && ahead && builtOn ? builtOn : undefined);
+      const own = ownFrom ? { stackFrom: ownFrom } : {};
       leftOut.push(
         clash
           ? {

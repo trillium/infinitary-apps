@@ -26,6 +26,7 @@ import {
   readingAnchor,
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
+import { useCardVisualStage } from "../../cards/cardVisual";
 import { ExpandedPart } from "../../cards/ExpandedPart";
 import { ExpandPartContext } from "../../cards/expandPart";
 import { usePastCard } from "../../cards/PastCard";
@@ -105,7 +106,7 @@ import {
   unpreparable,
   type ViewFacts,
 } from "./entryView";
-import { entryWorking } from "./entryWorking";
+import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import type { StackedCardProps } from "./StackedCard";
 
 /** Depth's one move: the stack's page duration, for its scale and its fade alike. */
@@ -939,7 +940,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         maximized,
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
-          : (card.corner ?? cardCornerOf("decision")),
+          : (card.corner ?? cardCornerOf("note")),
         toggle: toggleSize,
         ...maximizeKeys,
         minimize: { run: putAside, ...minimizeKeys },
@@ -962,6 +963,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     ? { open: finding, start: () => openCardFind(true), field: <CardFindField />, ...findKeys }
     : null;
   useCardFindStage(cardId && findable ? `${cardId}:${card?.recordView ?? ""}` : undefined);
+  useCardVisualStage(`${cardId ?? ""}:${card?.recordView ?? ""}`);
   useEffect(() => {
     if (!findable) closeCardFind();
   }, [findable]);
@@ -1141,6 +1143,11 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         cardsPutAside({ cards, letThroughCardIds, letThroughFocus, goingAsideCardIds }),
       )
     : null;
+  const workingIds = lines
+    ? [...lines.entries, ...lines.aside]
+        .filter((entry) => entryCrewmateWorking(entry, crewActivity))
+        .map((entry) => entry.id)
+    : [];
   // The switch beside the pager, named for where a press goes. It shows
   // wherever the pager does, and on an entry open in front of the list.
   // With one entry waiting both views show it open, and the switch hides with the pager.
@@ -1249,14 +1256,17 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
                 aside={lines.aside}
                 lit={index}
                 unreadIds={unreadCardIds}
+                workingIds={workingIds}
                 width={listWidth}
                 resting={listing}
+                minimizeAllKeys={minimizeAllKeys}
                 onLight={lightListRow}
                 onOpen={openListRow}
                 onPutAside={(entry) => {
                   if (isHeldEntry(entry)) closeHeldEntry(entry.id);
                   else closeCard(entry.id, entry);
                 }}
+                onPutAllAside={putEveryCardAside}
                 onDone={(row) => void pressNote(row.id, row)}
                 onBringBack={(row) => void focusCard(row.id)}
               />

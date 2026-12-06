@@ -1105,20 +1105,8 @@ struct PhoneCardPane: View {
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
-        .onDisappear { CardSound.shared.stop(card: card.id); CardReader.shared.handle(.closed(card: card.id)) }
-        // Reading stops as the sound does, and with the same reasons: another card in front, an answer, a revision, a clip.
-        .onChange(of: shown, initial: true) { _, shown in
-            if shown { CardReader.shared.setFront(card.id); startWaitingReading() }
-            else if CardReader.shared.front == card.id { CardReader.shared.setFront(nil) }
-        }
-        .onChange(of: card.isPast) { _, past in if past { CardReader.shared.handle(.answered(card: card.id)) } }
-        .onChange(of: card.currentUpdateID) { _, _ in CardReader.shared.handle(.revised(card: card.id)) }
-        // Only a demo recording makes sound; a picture or a log opening leaves a reading as it is.
-        .onChange(of: host.presentation?["type"].text == "demo") { _, open in if open { CardReader.shared.handle(.clipStarted) } }
-        // A Siri ask made while this card already shows and has drawn starts here; one made earlier starts as it draws.
-        .onChange(of: CardReader.shared.waiting?.card) { _, _ in startWaitingReading() }
-        .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
-        .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
+        .onDisappear { CardSound.shared.stop(card: card.id) }
+        .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, readCardsAloud: readCardsAloud, start: startWaitingReading))
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.

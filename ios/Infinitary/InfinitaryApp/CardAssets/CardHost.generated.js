@@ -94526,6 +94526,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `대신 카드에 답하기`;
       case "pt-BR":
         return `Responder cartões por você`;
+      case "vi":
+        return `Trả lời thẻ thay bạn`;
       case "zh-Hans":
         return `替你回答卡片`;
       case "zh-Hant":
@@ -94553,6 +94555,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `받은 편지함에 메모 남기기`;
       case "pt-BR":
         return `Deixar notas na caixa de entrada`;
+      case "vi":
+        return `Thả ghi chú vào hộp thư đến`;
       case "zh-Hans":
         return `在收件箱留下备注`;
       case "zh-Hant":
@@ -94580,6 +94584,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `카드, 작업, 대화 읽기`;
       case "pt-BR":
         return `Ler seus cartões, tarefas e conversa`;
+      case "vi":
+        return `Đọc thẻ, tác vụ và cuộc trò chuyện của bạn`;
       case "zh-Hans":
         return `读取你的卡片、任务和对话`;
       case "zh-Hant":
@@ -94607,6 +94613,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 시작, 중지, 대기열 추가`;
       case "pt-BR":
         return `Iniciar, parar e enfileirar tarefas`;
+      case "vi":
+        return `Bắt đầu, dừng và xếp hàng tác vụ`;
       case "zh-Hans":
         return `启动、停止和排队任务`;
       case "zh-Hant":
@@ -94634,6 +94642,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일등항해사와 크루에게 말하기`;
       case "pt-BR":
         return `Falar com seu imediato e sua tripulação`;
+      case "vi":
+        return `Trò chuyện với thuyền phó và thủy thủ đoàn của bạn`;
       case "zh-Hans":
         return `与你的大副和船员交谈`;
       case "zh-Hant":
@@ -94661,6 +94671,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용`;
       case "pt-BR":
         return `Permitir`;
+      case "vi":
+        return `Cho phép`;
       case "zh-Hans":
         return `允许`;
       case "zh-Hant":
@@ -94689,6 +94701,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `변경은 '${service}에서'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.`;
       case "pt-BR":
         return `As mudanças dele aparecem como De ${service}. Ajustes, Integrações o lista, com Pausar e Remover.`;
+      case "vi":
+        return `Các thay đổi nó thực hiện được ghi là Từ ${service}. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.`;
       case "zh-Hans":
         return `它的更改会显示为“来自 ${service}”。设置中的集成会列出它，并提供暂停和移除。`;
       case "zh-Hant":
@@ -94717,6 +94731,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 컴퓨터의 ${service}라는 프로그램이 MCP 명령으로 연결을 요청했어요. 아래 항목은 체크된 동안만 허용돼요.`;
       case "pt-BR":
         return `Um programa deste computador chamado ${service} pediu para se conectar pelo comando MCP. Cada item abaixo só é permitido enquanto estiver marcado.`;
+      case "vi":
+        return `Một chương trình trên máy tính này tên ${service} đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.`;
       case "zh-Hans":
         return `这台电脑上名为 ${service} 的程序请求通过 MCP 命令连接。下面每一项只在勾选时才被允许。`;
       case "zh-Hant":
@@ -94744,6 +94760,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `할 수 있는 일`;
       case "pt-BR":
         return `Ele pode`;
+      case "vi":
+        return `Nó có thể`;
       case "zh-Hans":
         return `它可以`;
       case "zh-Hant":
@@ -94771,6 +94789,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `지금은 안 함`;
       case "pt-BR":
         return `Agora não`;
+      case "vi":
+        return `Chưa phải bây giờ`;
       case "zh-Hans":
         return `暂不`;
       case "zh-Hant":
@@ -94798,6 +94818,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `스스로 누를 수 있는 것`;
       case "pt-BR":
         return `Ele pode apertar, por conta própria`;
+      case "vi":
+        return `Nó có thể bấm, theo đúng lời của chính nó`;
       case "zh-Hans":
         return `它可以自行按下`;
       case "zh-Hant":
@@ -94826,6 +94848,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${service}에 Infinitary 사용을 허용할까요?`;
       case "pt-BR":
         return `Permitir que ${service} use o Infinitary?`;
+      case "vi":
+        return `Cho phép ${service} dùng Infinitary?`;
       case "zh-Hans":
         return `允许 ${service} 使用 Infinitary 吗？`;
       case "zh-Hant":
@@ -94854,6 +94878,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `누를 수 있는 동의: ${kinds}`;
       case "pt-BR":
         return `Pode apertar: ${kinds}`;
+      case "vi":
+        return `Có thể bấm: ${kinds}`;
       case "zh-Hans":
         return `可按下：${kinds}`;
       case "zh-Hant":
@@ -94881,6 +94907,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.`;
       case "pt-BR":
         return `Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.`;
+      case "vi":
+        return `Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.`;
       case "zh-Hans":
         return `你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。`;
       case "zh-Hant":
@@ -94908,6 +94936,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용으로 남는 '예'`;
       case "pt-BR":
         return `Um sim guardado como permitido`;
+      case "vi":
+        return `Một lời đồng ý được giữ làm đã cho phép`;
       case "zh-Hans":
         return `作为已允许保留的“是”`;
       case "zh-Hant":
@@ -94935,6 +94965,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업의 브라우저 넘기기`;
       case "pt-BR":
         return `Entregar o navegador de uma tarefa`;
+      case "vi":
+        return `Giao trình duyệt của một tác vụ`;
       case "zh-Hans":
         return `交出任务的浏览器`;
       case "zh-Hant":
@@ -94962,6 +94994,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 삭제처럼 되돌릴 수 없는 버튼 누르기`;
       case "pt-BR":
         return `Apertar um botão destrutivo, como descartar uma tarefa`;
+      case "vi":
+        return `Bấm một nút phá hủy, chẳng hạn bỏ một tác vụ`;
       case "zh-Hans":
         return `按下破坏性按钮，例如放弃任务`;
       case "zh-Hant":
@@ -94989,6 +95023,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 폐기`;
       case "pt-BR":
         return `Descartar uma tarefa`;
+      case "vi":
+        return `Hủy một tác vụ`;
       case "zh-Hans":
         return `放弃任务`;
       case "zh-Hant":
@@ -95016,6 +95052,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `연동 호출 승인`;
       case "pt-BR":
         return `Aprovar uma chamada de integração`;
+      case "vi":
+        return `Chấp thuận một lệnh gọi tích hợp`;
       case "zh-Hans":
         return `批准集成调用`;
       case "zh-Hant":
@@ -95043,6 +95081,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `병합`;
       case "pt-BR":
         return `Mesclar`;
+      case "vi":
+        return `Gộp`;
       case "zh-Hans":
         return `合并`;
       case "zh-Hant":
@@ -95070,6 +95110,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `크루가 요청한 쓰기 보내기`;
       case "pt-BR":
         return `Enviar uma gravação que um tripulante pediu`;
+      case "vi":
+        return `Gửi một thao tác ghi mà một thủy thủ đã xin`;
       case "zh-Hans":
         return `发送船员请求的写入`;
       case "zh-Hant":
@@ -95097,6 +95139,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `필요한 작업 확인`;
       case "pt-BR":
         return `Confirmar uma ação necessária`;
+      case "vi":
+        return `Xác nhận một hành động bắt buộc`;
       case "zh-Hans":
         return `确认必需的操作`;
       case "zh-Hant":
@@ -95124,6 +95168,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `검증 요청 승인`;
       case "pt-BR":
         return `Aprovar um pedido de validação`;
+      case "vi":
+        return `Chấp thuận một yêu cầu kiểm chứng`;
       case "zh-Hans":
         return `批准验证请求`;
       case "zh-Hant":
@@ -95152,6 +95198,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `마지막 사용 ${when}`;
       case "pt-BR":
         return `Último uso ${when}`;
+      case "vi":
+        return `Dùng lần cuối ${when}`;
       case "zh-Hans":
         return `上次使用 ${when}`;
       case "zh-Hant":
@@ -95179,6 +95227,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `아직 사용 안 함`;
       case "pt-BR":
         return `Ainda não usado`;
+      case "vi":
+        return `Chưa dùng`;
       case "zh-Hans":
         return `尚未使用`;
       case "zh-Hant":
@@ -95206,6 +95256,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `동의를 누르지 않음`;
       case "pt-BR":
         return `Não aperta consentimentos`;
+      case "vi":
+        return `Không bấm sự đồng ý nào`;
       case "zh-Hans":
         return `不按任何同意`;
       case "zh-Hant":
@@ -95233,6 +95285,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일시중지`;
       case "pt-BR":
         return `Pausar`;
+      case "vi":
+        return `Tạm dừng`;
       case "zh-Hans":
         return `暂停`;
       case "zh-Hant":
@@ -95260,6 +95314,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일시중지됨`;
       case "pt-BR":
         return `Em pausa`;
+      case "vi":
+        return `Đã tạm dừng`;
       case "zh-Hans":
         return `已暂停`;
       case "zh-Hant":
@@ -95289,6 +95345,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${label} 버튼을 누르려 했지만 ${kind} 허용이 필요해요`;
       case "pt-BR":
         return `Quis apertar ${label}, que precisa da permissão ${kind}`;
+      case "vi":
+        return `Muốn bấm ${label}, cần quyền ${kind}`;
       case "zh-Hans":
         return `想按下 ${label}，但这需要 ${kind} 授权`;
       case "zh-Hant":
@@ -95316,6 +95374,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용되지 않음`;
       case "pt-BR":
         return `Não permitido`;
+      case "vi":
+        return `Không được phép`;
       case "zh-Hans":
         return `不允许`;
       case "zh-Hant":
@@ -95343,6 +95403,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `제거`;
       case "pt-BR":
         return `Remover`;
+      case "vi":
+        return `Gỡ bỏ`;
       case "zh-Hans":
         return `移除`;
       case "zh-Hant":
@@ -95370,6 +95432,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `다시 시작`;
       case "pt-BR":
         return `Retomar`;
+      case "vi":
+        return `Tiếp tục`;
       case "zh-Hans":
         return `继续`;
       case "zh-Hant":
@@ -95397,6 +95461,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `연결된 서비스`;
       case "pt-BR":
         return `Serviços conectados`;
+      case "vi":
+        return `Dịch vụ đã kết nối`;
       case "zh-Hans":
         return `已连接的服务`;
       case "zh-Hant":
@@ -95424,6 +95490,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `카드에서 답을 기다리는 중`;
       case "pt-BR":
         return `Esperando sua resposta no cartão`;
+      case "vi":
+        return `Đang chờ bạn trả lời trên thẻ của nó`;
       case "zh-Hans":
         return `正在卡片上等你回答`;
       case "zh-Hant":

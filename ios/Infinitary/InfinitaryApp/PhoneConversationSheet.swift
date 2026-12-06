@@ -181,7 +181,7 @@ struct PhoneConversationSheet: View {
                 let oldestFirst = Array(rounds.reversed())
                 ForEach(Array(oldestFirst.enumerated()), id: \.element.id) { index, round in
                     let before = index > 0 ? oldestFirst[index - 1] : nil
-                    PhoneConversationRoundView(round: round, before: before,
+                    PhoneConversationRoundView(session: session, round: round, before: before,
                                                working: session.firstmateBusy && round.id == newestMessage,
                                                openCard: openCard)
                         .id(round.id)
@@ -269,6 +269,7 @@ enum PhoneConversationTime {
 /// One round in Everything, as the desktop draws it: a day mark where the day changes, the time where the minute
 /// changes, a card's tile before an act on it, the captain's words in the bubble and what came back under them.
 private struct PhoneConversationRoundView: View {
+    let session: ReadOnlySession
     let round: PhoneConversationRound
     let before: PhoneConversationRound?
     let working: Bool
@@ -379,7 +380,10 @@ private struct PhoneConversationRoundView: View {
             } else {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
-            Text(words ?? PhoneMessages.phoneComposerWorking()).font(PhoneFont.callout)
+            Group {
+                if let words { PhoneLinkedLine(text: words, session: session, open: openCard) }
+                else { Text(PhoneMessages.phoneComposerWorking()) }
+            }.font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")

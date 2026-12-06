@@ -1,0 +1,169 @@
+[
+  {
+    "text": "Plan card card-fm-165-fe1b84 is up; nothing was changed.",
+    "ids": [
+      "card-fm-165-fe1b84"
+    ],
+    "kept": [
+      "card-fm-165-fe1b84"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "Plan card "
+      },
+      {
+        "type": "card",
+        "value": "card-fm-165-fe1b84"
+      },
+      {
+        "type": "text",
+        "value": " is up; nothing was changed."
+      }
+    ]
+  },
+  {
+    "text": "Answer on card-fm-157-5404fe: the batch is held. Then card-fm-157-5404fe. again, and (card-fm-165-fe1b84).",
+    "ids": [
+      "card-fm-157-5404fe",
+      "card-fm-165-fe1b84"
+    ],
+    "kept": [
+      "card-fm-157-5404fe",
+      "card-fm-165-fe1b84"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "Answer on "
+      },
+      {
+        "type": "card",
+        "value": "card-fm-157-5404fe"
+      },
+      {
+        "type": "text",
+        "value": ": the batch is held. Then "
+      },
+      {
+        "type": "card",
+        "value": "card-fm-157-5404fe"
+      },
+      {
+        "type": "text",
+        "value": ". again, and ("
+      },
+      {
+        "type": "card",
+        "value": "card-fm-165-fe1b84"
+      },
+      {
+        "type": "text",
+        "value": ")."
+      }
+    ]
+  },
+  {
+    "text": "The card-in-front rule and a card-reply line are plain words, but card-d649bbea-ask-fork-pr-short-name-links is a card.",
+    "ids": [
+      "card-in-front",
+      "card-reply",
+      "card-d649bbea-ask-fork-pr-short-name-links"
+    ],
+    "kept": [
+      "card-d649bbea-ask-fork-pr-short-name-links"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "The card-in-front rule and a card-reply line are plain words, but "
+      },
+      {
+        "type": "card",
+        "value": "card-d649bbea-ask-fork-pr-short-name-links"
+      },
+      {
+        "type": "text",
+        "value": " is a card."
+      }
+    ]
+  },
+  {
+    "text": "See https://example.com/card-fm-165-fe1b84 and card-fm-165-fe1b84 itself.",
+    "ids": [
+      "card-fm-165-fe1b84"
+    ],
+    "kept": [
+      "card-fm-165-fe1b84"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "See "
+      },
+      {
+        "type": "url",
+        "value": "https://example.com/card-fm-165-fe1b84"
+      },
+      {
+        "type": "text",
+        "value": " and "
+      },
+      {
+        "type": "card",
+        "value": "card-fm-165-fe1b84"
+      },
+      {
+        "type": "text",
+        "value": " itself."
+      }
+    ]
+  },
+  {
+    "text": "xcard-fm-165-fe1b84, Card-fm-165-fe1b84, card-fm-165-fe1b84_x and card-fm-165-fe1b84-x are not ids it keeps.",
+    "ids": [
+      "card-fm-165-fe1b84-x"
+    ],
+    "kept": [],
+    "parts": [
+      {
+        "type": "text",
+        "value": "xcard-fm-165-fe1b84, Card-fm-165-fe1b84, card-fm-165-fe1b84_x and card-fm-165-fe1b84-x are not ids it keeps."
+      }
+    ]
+  },
+  {
+    "text": "Two lines\ncard-fm-157-5404fe\nend",
+    "ids": [
+      "card-fm-157-5404fe"
+    ],
+    "kept": [
+      "card-fm-157-5404fe"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "Two lines\n"
+      },
+      {
+        "type": "card",
+        "value": "card-fm-157-5404fe"
+      },
+      {
+        "type": "text",
+        "value": "\nend"
+      }
+    ]
+  },
+  {
+    "text": "No ids here.",
+    "ids": [],
+    "kept": [],
+    "parts": [
+      {
+        "type": "text",
+        "value": "No ids here."
+      }
+    ]
+  }
+]

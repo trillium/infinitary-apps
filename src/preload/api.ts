@@ -508,6 +508,7 @@ export function createApi(
       draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
       screenShown: (shown) => invoke("inf:screens:shown", shown),
       past: (cardId) => invoke("inf:cards:past", cardId),
+      named: (ids) => invoke("inf:cards:named", [...ids]),
       showPast: (cardId) => invoke("inf:cards:show-past", cardId),
       openPage: (cardId) => invoke("inf:cards:open-page", cardId),
       data: (name) => invoke("inf:cards:data", name),

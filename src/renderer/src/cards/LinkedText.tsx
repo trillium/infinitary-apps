@@ -1,12 +1,68 @@
+import { cardIdParts } from "@shared/cardRefs";
 import { splitCardBodyUrls } from "@shared/linkify";
+import { useShellStore } from "../app/store";
 import { personsClick } from "../hats/doorPress";
+import { useCardLinks } from "./cardLinks";
 import { KeyedText } from "./TaskKey";
 
+const LINK_LOOK = {
+  color: "var(--accent)",
+  textDecoration: "underline",
+  textUnderlineOffset: 2,
+  overflowWrap: "anywhere",
+} as const;
+
 /**
- * A card thread's words with each address the safe opener takes a link, and
- * every recorded task's key in the rest linked as `KeyedText` links it
- * (INF-7045's plan, part 2). Addresses come first, so a key inside an
- * address never cuts it short. A click or Enter - only the captain's own -
+ * Words with each card id the computer keeps a card for a link, and every
+ * recorded task's key in the rest linked as `KeyedText` links it. A click or
+ * Enter, only the captain's own, opens the card as the Conversation's tile
+ * does: one on the stage comes forward, one put aside comes back, an ended
+ * one opens as a past card. Resting on the link shows the card's title.
+ */
+export function CardIdText({ text }: { text: string }) {
+  const card = useCardLinks(text);
+  let offset = 0;
+  return (
+    <>
+      {cardIdParts(text, (id) => card(id) !== undefined).map((part) => {
+        const at = offset;
+        offset += "card" in part ? part.card.length : part.text.length;
+        if ("text" in part) return <KeyedText key={at} text={part.text} />;
+        const named = card(part.card);
+        return (
+          <button
+            key={at}
+            type="button"
+            className="inf-card-link"
+            data-card-link={part.card}
+            title={named?.title}
+            onClick={(event) => {
+              if (!personsClick(event.nativeEvent)) return;
+              useShellStore.getState().openCardFromConversation(part.card);
+            }}
+            style={{
+              ...LINK_LOOK,
+              background: "none",
+              border: 0,
+              padding: 0,
+              font: "inherit",
+              cursor: "pointer",
+            }}
+          >
+            {part.card}
+          </button>
+        );
+      })}
+    </>
+  );
+}
+
+/**
+ * A card thread's, or the Conversation's, words with each address the safe
+ * opener takes a link, then each card id the computer keeps a card for
+ * (`CardIdText`), and every recorded task's key in the rest linked as
+ * `KeyedText` links it (INF-7045's plan, part 2). Addresses come first, so
+ * an id or a key inside an address never cuts it short. A click or Enter - only the captain's own -
  * opens the address in the default browser through the app's opener, never
  * by the window following the link.
  */
@@ -17,7 +73,7 @@ export function LinkedText({ text }: { text: string }) {
       {splitCardBodyUrls(text).map((part) => {
         const at = offset;
         offset += part.value.length;
-        if (part.type === "text") return <KeyedText key={at} text={part.value} />;
+        if (part.type === "text") return <CardIdText key={at} text={part.value} />;
         return (
           <a
             key={at}
@@ -28,12 +84,7 @@ export function LinkedText({ text }: { text: string }) {
               if (!personsClick(event.nativeEvent)) return;
               void window.infinitary.app.openExternal(part.value).catch(() => {});
             }}
-            style={{
-              color: "var(--accent)",
-              textDecoration: "underline",
-              textUnderlineOffset: 2,
-              overflowWrap: "anywhere",
-            }}
+            style={LINK_LOOK}
           >
             {part.value}
           </a>

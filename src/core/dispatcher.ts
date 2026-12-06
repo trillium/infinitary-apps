@@ -843,6 +843,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
+    "inf:cards:named": (ids) => services.supervisor.cards.named(ids),
     "inf:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
     "inf:cards:search": (request) => services.cardSearch.search(request),
     "inf:cards:show-past": (cardId) => {

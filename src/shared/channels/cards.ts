@@ -32,6 +32,7 @@ import {
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
 import { cardPlacesSchema } from "../cardPlace";
+import { CARD_ID_MAX_CHARS, CARD_IDS_PER_READ, namedCardSchema } from "../cardRefs";
 import {
   cardSearchAnswerSchema,
   cardSearchRequestSchema,
@@ -412,6 +413,18 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: pastCardSchema.nullable(),
+  },
+  // The cards the words name by id (the design skill's "Card ids"): for each
+  // id this computer keeps a card for, its title and where it is - on the
+  // stage, put aside or ended. An id that names no card is left out.
+  "inf:cards:named": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      z.array(z.string().min(1).max(CARD_ID_MAX_CHARS)).min(1).max(CARD_IDS_PER_READ),
+    ]),
+    response: z.array(namedCardSchema),
   },
   // One search over open and ended cards with a JSON filter, a page at a time
   // (docs/connector.md, "Searching cards"); the core reads the filter and

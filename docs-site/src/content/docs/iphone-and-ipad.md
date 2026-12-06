@@ -37,6 +37,12 @@ If the camera is not allowed, paste the link instead.
 Your phone and your computer need to share a network: the same Wi-Fi, or the same private network when you are away.
 Only join your own computer.
 
+## Card ids are links
+
+When the first mate names a card by its id in the conversation or in a card's thread, such as `card-fm-165-fe1b84`, the id is a link once your computer still keeps that card.
+Tap it to bring a card forward, bring a card you put aside back, or open one that has ended.
+An id your computer does not keep stays plain words.
+
 ## Look around a sample
 
 Without a computer to join yet, tap **Look around a sample** under the three ways in.

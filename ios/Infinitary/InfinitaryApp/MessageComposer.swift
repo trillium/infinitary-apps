@@ -429,8 +429,8 @@ struct MessageComposer: View {
         }.frame(maxWidth: .infinity)
     }
 
-    /// A card from a Conversation tile, shown on Home: one on the stage comes forward, one put aside comes
-    /// back first, and an ended one opens as a past card. The Conversation steps away while it shows.
+    /// A card from a Conversation tile or a link in it, shown on Home (`PhoneMessageContext.openCard`). The
+    /// Conversation steps away while it shows.
     private func openCard(_ id: String) {
         messageContext.openCard(id, in: session) {
             guard conversationOpen != nil else { return }

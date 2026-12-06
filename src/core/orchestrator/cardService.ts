@@ -11,6 +11,7 @@ import {
 import type { CardPlace, CardPlaces } from "@shared/cardPlace";
 import { type SnoozeRequest, snoozeTime } from "@shared/cardSnooze";
 import type { CardRevisionLinks } from "@shared/cards";
+import type { NamedCard } from "@shared/cardRefs";
 import {
   type Card,
   type CardAnswer,
@@ -1005,6 +1006,27 @@ export class CardService {
     const past = this.host.cardStore.past(cardId);
     const taskKey = past?.taskId ? this.host.tasks.get(past.taskId)?.key : undefined;
     return past && taskKey ? { ...past, taskKey } : past;
+  }
+
+  /**
+   * The cards among `ids` this computer keeps, with where each is: on the
+   * stage the views draw, put aside, or ended and so opened as a past card.
+   * An id that names no card is left out, so the words that wrote it stay
+   * plain. Read only.
+   */
+  named(ids: readonly string[]): NamedCard[] {
+    const shown = new Map(this.ended.stack().map((card) => [card.id, card]));
+    const found: NamedCard[] = [];
+    for (const id of new Set(ids)) {
+      const card = shown.get(id);
+      if (card) {
+        found.push({ id, title: card.title, place: card.minimized ? "aside" : "stage" });
+        continue;
+      }
+      const kept = this.host.cardStore.ref(id);
+      if (kept?.resolved) found.push({ id, title: kept.title, place: "ended" });
+    }
+    return found;
   }
 
   /** A card's thread as it stands, oldest first (`CardThreads`). */

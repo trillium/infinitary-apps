@@ -233,7 +233,7 @@ extension PhoneJourney {
         _ = try await home("show-past")
         XCTAssertTrue(app.staticTexts["Past"].waitForPresence(timeout: 10))
         XCTAssertFalse(app.buttons["card-action-choose"].isEnabled)
-        XCTAssertFalse(app.textFields["card-reply"].exists)
+        XCTAssertFalse(app.textViews["card-reply"].exists)
         picture("past-card")
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch.label, "Past card")
         tapOnPhone(app.buttons["put-aside-card"])

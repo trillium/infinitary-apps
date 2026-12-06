@@ -197,7 +197,7 @@ extension PhoneJourney {
 
     /// Types `words` in the message box and sends them, returning the message as the computer received it (`heard`).
     private func send(_ words: String, heard: String) async throws -> [String: Any] {
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(words)
         tapOnPhone(app.buttons["send-message"])
         let message = try await home(heard)

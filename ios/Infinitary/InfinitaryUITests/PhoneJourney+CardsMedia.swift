@@ -159,7 +159,7 @@ extension PhoneJourney {
         _ = try await home("capture-stop")
         tapOnPhone(app.buttons["Done"])
         try await verifyCardSound()
-        let reply = app.textFields["card-reply"]
+        let reply = app.textViews["card-reply"]
         reveal(reply)
         _ = try await home("capture-reply-start")
         focusForPhoneTyping(reply, in: app); reply.typeText("Keep the northern entrance clear.")

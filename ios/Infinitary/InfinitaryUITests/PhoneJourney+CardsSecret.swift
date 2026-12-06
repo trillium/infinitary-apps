@@ -44,12 +44,12 @@ extension PhoneJourney {
         waitForShownBodyRevealed()
         let field = app.secureTextFields["secret-ask-s1"]
         XCTAssertTrue(field.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.textFields["card-reply"].exists, "A plain field sits beside the masked one\n\(app.debugDescription)")
+        XCTAssertFalse(app.textViews["card-reply"].exists, "A plain field sits beside the masked one\n\(app.debugDescription)")
         let chat = app.buttons["card-chat"]
         reveal(chat); tapOnPhone(chat)
         let back = app.descendants(matching: .any).matching(identifier: "card-back").firstMatch
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
-        let reply = app.textFields["card-reply"]
+        let reply = app.textViews["card-reply"]
         XCTAssertTrue(reply.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), "Chat left the thread's field without the caret")
         let question = "Which Stripe account should this key come from?"

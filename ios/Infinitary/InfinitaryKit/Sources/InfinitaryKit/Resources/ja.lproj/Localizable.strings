@@ -2516,6 +2516,7 @@
 "phoneComposerAddingPhotos" = "写真を追加中…";
 "phoneComposerConversationHint" = "会話を開きます";
 "phoneComposerEditLast" = "最後のメッセージを編集";
+"phoneComposerPasteFailed" = "この画像を貼り付けできませんでした。";
 "phoneComposerPhotoFailed" = "この写真を追加できませんでした。別の写真を選んでください。";
 "phoneComposerPhotoTooLarge" = "この写真は大きすぎます。もっと小さい写真を選んでください。";
 "phoneComposerPhotos" = "写真";

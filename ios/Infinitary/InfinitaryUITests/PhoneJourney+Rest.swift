@@ -55,7 +55,7 @@ extension PhoneJourney {
         // Start before the real typing and Send journey, not immediately before releasing the held turn.
         // The simulator's first recorded frame otherwise arrives after the working state has finished.
         _ = try await home("capture-conversation-start")
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(try XCTUnwrap(fixture["text"] as? String))
         XCTAssertEqual(character.value as? String, "idle", "Typing is not evidence of dictation or listening")
         tapOnPhone(app.buttons["send-message"])
@@ -788,7 +788,7 @@ extension PhoneJourney {
         waitForShownBodyRevealed()
         // The words left in the card's field go with its Got it to the note's author, as with any other choice.
         let words = try XCTUnwrap(fixture["noteWords"] as? String)
-        let reply = app.textFields["card-reply"]
+        let reply = app.textViews["card-reply"]
         reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(words)
         // INF-2794: the note's own Got it reads it into the past; the corner would only put it aside.
         let gotIt = app.buttons["note-done"]
@@ -810,7 +810,7 @@ extension PhoneJourney {
         XCTAssertEqual(read["captainLines"] as? [String], [words], "Got it carried the field's words to the note's author")
         _ = try await home("show-context-past")
         XCTAssertTrue(app.staticTexts["Past"].waitForPresence(timeout: 10))
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(try XCTUnwrap(fixture["text"] as? String))
         tapOnPhone(app.buttons["send-message"])
         let sent = try await home("context-sent")

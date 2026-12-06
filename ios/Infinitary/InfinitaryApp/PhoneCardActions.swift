@@ -292,6 +292,14 @@ extension PhoneCardPane {
             catch { problem = error.localizedDescription }
         }
     }
+    func loadPastedPhotos() async {
+        guard !pastedPhotos.isEmpty else { return }
+        let providers = pastedPhotos
+        pastingPhotos = true; problem = nil
+        defer { pastingPhotos = false; pastedPhotos = [] }
+        if let words = await addPastedPhotos(providers, to: $photos, sets: session.homeTakesPictureSets) { problem = words }
+    }
+
     func loadPhotos() async {
         guard !photoSelection.isEmpty else { return }
         defer { photoSelection = [] }

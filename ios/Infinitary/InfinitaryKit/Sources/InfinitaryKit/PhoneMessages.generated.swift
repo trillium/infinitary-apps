@@ -2626,6 +2626,7 @@ public enum PhoneMessages {
     public static func `phoneComposerAddingPhotos`() -> String { PhoneWords.format("phoneComposerAddingPhotos", []) }
     public static func `phoneComposerConversationHint`() -> String { PhoneWords.format("phoneComposerConversationHint", []) }
     public static func `phoneComposerEditLast`() -> String { PhoneWords.format("phoneComposerEditLast", []) }
+    public static func `phoneComposerPasteFailed`() -> String { PhoneWords.format("phoneComposerPasteFailed", []) }
     public static func `phoneComposerPhotoFailed`() -> String { PhoneWords.format("phoneComposerPhotoFailed", []) }
     public static func `phoneComposerPhotoTooLarge`() -> String { PhoneWords.format("phoneComposerPhotoTooLarge", []) }
     public static func `phoneComposerPhotos`() -> String { PhoneWords.format("phoneComposerPhotos", []) }
@@ -8779,6 +8780,7 @@ extension PhoneWords {
         "phoneComposerAddingPhotos": [],
         "phoneComposerConversationHint": [],
         "phoneComposerEditLast": [],
+        "phoneComposerPasteFailed": [],
         "phoneComposerPhotoFailed": [],
         "phoneComposerPhotoTooLarge": [],
         "phoneComposerPhotos": [],

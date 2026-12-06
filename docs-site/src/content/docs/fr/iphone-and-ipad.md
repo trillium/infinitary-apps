@@ -19,7 +19,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "d0da0e41ba6eb58b"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -134,6 +134,7 @@ Elle revient aussi quand la fenêtre s’élargit suffisamment.
 La zone de message se trouve au bas de **Accueil**.
 Tapez, ou utilisez la dictée de votre clavier, et joignez des photos de votre photothèque.
 Un message prend des photos jusqu’à 25 Mo au total ; depuis un ordinateur doté d’une version plus ancienne d’Infinitary, il en prend quatre.
+Vous pouvez aussi coller une image copiée : touchez **Coller** dans la zone de message ou appuyez sur Commande-V.
 Dans la fiche d’une tâche, la zone au pied de son onglet **Équipier** prend aussi des photos, et les envoie même sans rien taper.
 Vos derniers messages et les réponses de votre second s’affichent au-dessus de la zone.
 

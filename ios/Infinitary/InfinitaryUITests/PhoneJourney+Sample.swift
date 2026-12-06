@@ -37,7 +37,7 @@ extension PhoneJourney {
         picture("sample-home")
 
         // A message gets the sample's one fixed reply, and stays on this phone; sending closes the keyboard (MessageComposer).
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText("When is the plant swap?")
         tapOnPhone(app.buttons["send-message"])
         let reply = app.descendants(matching: .any).matching(identifier: "last-turn-reply").firstMatch

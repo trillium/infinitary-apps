@@ -24,7 +24,7 @@ extension PhoneJourney {
         _ = try await home("empty-cards")
         let hero = try await home("hero-card")
         let heading = cardHeading(try XCTUnwrap(hero["title"] as? String))
-        let box = app.textFields["message-box"]
+        let box = app.textViews["message-box"]
         app.launchEnvironment["INFINITARY_PENCIL_SEEN"] = "1"
         defer { app.launchEnvironment.removeValue(forKey: "INFINITARY_PENCIL_SEEN") }
         app.terminate(); try await launchPhoneApp(app)
@@ -72,7 +72,7 @@ extension PhoneJourney {
     private func pencilSteadyThenOff() async throws {
         let hero = try await home("hero-card")
         let heading = cardHeading(try XCTUnwrap(hero["title"] as? String))
-        let box = app.textFields["message-box"]
+        let box = app.textViews["message-box"]
         let older = app.buttons["last-turn-older-reply"]
         app.launchEnvironment["INFINITARY_PENCIL_SEEN"] = "1"
         defer { app.launchEnvironment.removeValue(forKey: "INFINITARY_PENCIL_SEEN") }
@@ -268,14 +268,14 @@ extension PhoneJourney {
                 // A real first mate turn the mock holds open, so the line below lands while the first mate works.
                 _ = try await home("empty-cards")
                 let hold = try await home("character-fixture")
-                let box = app.textFields["message-box"]
+                let box = app.textViews["message-box"]
                 focusForPhoneTyping(box, in: app); box.typeText(try XCTUnwrap(hold["text"] as? String))
                 tapOnPhone(app.buttons["send-message"])
             }
             let card = try await home(command)
             let cardTitle = try XCTUnwrap(card["title"] as? String)
             XCTAssertTrue(cardHeading(cardTitle).waitForPresence(timeout: 10), app.debugDescription)
-            let reply = app.textFields["card-reply"]
+            let reply = app.textViews["card-reply"]
             reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(words)
             let send = app.buttons["send-reply"]
             reveal(send)
@@ -335,7 +335,7 @@ extension PhoneJourney {
         let fixture = try await home("talk-fixture")
         let words = try XCTUnwrap(fixture["text"] as? String)
         addPhoneJourneyPhoto(app: app)
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(words)
         picture("message-and-photo")
         let beforeDraft = try await home("talk-state", method: "GET")
@@ -378,7 +378,7 @@ extension PhoneJourney {
     /// Resources: this part's own simulator.
     private func verifyTakeBack() async throws {
         let words = "Chart the buoys by colour", added = ", then by depth"
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(words)
         tapOnPhone(app.buttons["send-message"])
         let sent = try await ask(words, takenBack: false)

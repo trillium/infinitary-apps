@@ -134,6 +134,7 @@
   "phoneComposerAddingPhotos": "Adding photos…",
   "phoneComposerConversationHint": "Opens the conversation",
   "phoneComposerEditLast": "Edit your last message",
+  "phoneComposerPasteFailed": "Could not paste this picture.",
   "phoneComposerPhotoFailed": "Could not add this photo. Choose another.",
   "phoneComposerPhotoTooLarge": "This photo is too large. Choose a smaller photo.",
   "phoneComposerPhotos": "Photos",

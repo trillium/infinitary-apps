@@ -27,7 +27,8 @@ struct PhoneTaskRecord: View {
     @State private var steerPhotos: [PhonePhoto] = []
     @State private var steerSelection: [PhotosPickerItem] = []
     @State private var steerLoading = false
-    @FocusState private var steerFocused: Bool
+    @State private var steerFocused = false
+    @State private var steerPasted: [NSItemProvider] = []
     @Environment(\.phoneRecordInPlace) private var inPlace
     @State private var busy = false
     @State private var pressed: String?
@@ -700,14 +701,14 @@ struct PhoneTaskRecord: View {
                         .accessibilityIdentifier("steer-photos")
                 }
                 // INF-2553: the steer shows in the transcript at the tap, so the box stays open for the next one.
-                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: $draft, axis: .vertical)
-                    .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.crewField).accessibilityIdentifier("steer-box")
+                PhoneTextBox(text: $draft, isFocused: $steerFocused,
+                             placeholder: working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle,
+                             lines: 1...4, identifier: "steer-box", label: PhoneRecordWords.crewField,
+                             takesPictures: { photosOffered && !steerLoading && !busy && session.canChange
+                                              && PhonePictureBudget.hasRoom(held: sizes, sets: session.homeTakesPictureSets) },
+                             onPictures: { providers in steerPasted = providers })
                     // The captain: steering from a record in the panel's place brings the panel above the fold.
-                    .focused($steerFocused).phonePanelField(steerFocused)
-                    .phonePastesPictures(into: $steerPhotos, problem: $problem, sets: session.homeTakesPictureSets,
-                                         failed: PhoneMessages.phoneComposerPhotoFailed(),
-                                         enabled: photosOffered && !steerLoading && !busy && session.canChange
-                                            && PhonePictureBudget.hasRoom(held: sizes, sets: session.homeTakesPictureSets))
+                    .phonePanelField(steerFocused)
                 Button { steer(photosOffered: photosOffered) } label: {
                     Label(PhoneMessages.phoneRecordSteer(), systemImage: "arrow.up.circle.fill").labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
@@ -722,6 +723,7 @@ struct PhoneTaskRecord: View {
                 .background(PhoneTheme.surface, in: Capsule())
                 .overlay { Capsule().strokeBorder(PhoneTheme.line) }
         }.task(id: steerSelection) { await loadSteerPhotos() }
+            .task(id: steerPasted.map(\.hashValue)) { await loadSteerPasted() }
     }
 
     /// The line goes with the box's photos beside its words, as the Mac's box sends them (`inf:task:steer`'s third value).
@@ -731,6 +733,14 @@ struct PhoneTaskRecord: View {
         if !pictures.isEmpty { args.append(["images": pictures.map(\.wire)]) }
         change(.steer(task: task.id, text: draft, before: PhoneIntentLedger.captainSteers(transcript)), .steer,
                args: args, clearDraft: true, photos: pictures, from: "steer-task")
+    }
+
+    private func loadSteerPasted() async {
+        guard !steerPasted.isEmpty else { return }
+        let providers = steerPasted
+        steerLoading = true; problem = nil
+        defer { steerLoading = false; steerPasted = [] }
+        if let words = await addPastedPhotos(providers, to: $steerPhotos, sets: session.homeTakesPictureSets) { problem = words }
     }
 
     private func loadSteerPhotos() async {

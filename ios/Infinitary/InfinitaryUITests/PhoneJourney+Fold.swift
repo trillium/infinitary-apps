@@ -88,7 +88,7 @@ extension PhoneJourney {
     private func cardFirstOnDuo(title: String) async throws {
         let toggle = app.buttons["toggle-phone-panels"]
         let card = app.scrollViews["card-scroll"].firstMatch
-        let box = app.textFields["message-box"].firstMatch
+        let box = app.textViews["message-box"].firstMatch
         let pager = app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch
         let reply = app.buttons["last-turn-reply"].firstMatch
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
@@ -287,7 +287,7 @@ extension PhoneJourney {
         let title = try XCTUnwrap(long["title"] as? String), words = try XCTUnwrap(long["line"] as? String)
         XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 15), "The long card shows: \(app.debugDescription)")
         let card = app.scrollViews["card-scroll"].firstMatch
-        let box = app.textFields["message-box"].firstMatch
+        let box = app.textViews["message-box"].firstMatch
         waitForSteadyTarget(card)
         waitForSteadyTarget(box)
         let first = card.frame, firstBox = box.frame

@@ -51,7 +51,7 @@ extension PhoneJourney {
         // At its foot the thread follows: after an exchange the captain's reply and the answer are in view, and no jump
         // down shows. INF-4241 cut a second exchange, which repeated the first.
         let answer = try XCTUnwrap(fixture["replyAnswer"] as? String)
-        let reply = app.textFields["card-reply"]
+        let reply = app.textViews["card-reply"]
         let send = app.buttons["send-reply"]
         for exchange in [1] {
             XCTAssertFalse(jump.exists, "The thread left its foot before exchange \(exchange)\n\(app.debugDescription)")

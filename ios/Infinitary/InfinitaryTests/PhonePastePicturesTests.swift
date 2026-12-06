@@ -5,7 +5,7 @@ import XCTest
 @testable import InfinitaryKit
 
 /// The captain's ask (INA-171): Paste and Command-V in the message box, a card's reply field and a task's steer box add
-/// pictures. The three boxes share `phonePastesPictures`, which weighs each pasted picture with `addPhotoBytes`, the
+/// pictures. The three boxes are `PhoneTextBox`, which hands pasted pictures to a loop that weighs each pasted picture with `addPhotoBytes`, the
 /// weighing the library picker already uses, so these read what a box holds after a paste.
 @MainActor final class PhonePastePicturesTests: XCTestCase {
     private final class Box { var photos: [PhonePhoto] = [] }
@@ -44,55 +44,75 @@ import XCTest
         XCTAssertNotNil(words)
     }
 
-    /// A box on screen, as the three boxes draw one: Paste with a picture on the pasteboard adds it, and Paste with words
-    /// on it still pastes the words.
-    private struct Host: View {
-        let box: Box
-        @State var text = ""
-        @State var photos: [PhonePhoto] = []
-        @State var problem: String?
-        let onChange: () -> Void
-        var body: some View {
-            TextField("box", text: $text, axis: .vertical).accessibilityIdentifier("paste-test-box")
-                .phonePastesPictures(into: $photos, problem: $problem, sets: true, failed: "not added")
-                .onChange(of: photos.count) { box.photos = photos; onChange() }
-                .onChange(of: text) { onChange() }
+    /// A box on screen, as the three boxes draw one: `PhoneTextBox` hands a pasted picture to its owner and pastes words itself.
+    private func boxField(takes: Bool, onPictures: @escaping ([NSItemProvider]) -> Void) async throws -> (UIWindow, PhoneTextBox.Field) {
+        struct Host: View {
+            let takes: Bool
+            let onPictures: ([NSItemProvider]) -> Void
+            @State var text = ""
+            @State var focused = false
+            var body: some View {
+                PhoneTextBox(text: $text, isFocused: $focused, placeholder: "box", identifier: "paste-test-box",
+                             takesPictures: { takes }, onPictures: onPictures)
+            }
         }
-    }
-
-    func testPasteInABoxAddsAPictureAndStillPastesWords() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
-        let box = Box()
-        var typed = ""
-        let host = UIHostingController(rootView: Host(box: box, onChange: {}))
-        window.rootViewController = host
+        window.rootViewController = UIHostingController(rootView: Host(takes: takes, onPictures: onPictures))
         window.makeKeyAndVisible()
-        defer { window.isHidden = true; window.rootViewController = nil; UIPasteboard.general.items = [] }
-        func input() -> UITextView? {
+        func find() -> PhoneTextBox.Field? {
             var queue: [UIView] = [window]
             while let view = queue.popLast() {
                 queue.append(contentsOf: view.subviews)
-                if let text = view as? UITextView { return text }
+                if let field = view as? PhoneTextBox.Field { return field }
             }
             return nil
         }
-        for _ in 0..<50 where input()?.pasteDelegate == nil { try await Task.sleep(for: .milliseconds(100)) }
-        let field = try XCTUnwrap(input())
-        XCTAssertNotNil(field.pasteDelegate)
+        for _ in 0..<50 where find() == nil { try await Task.sleep(for: .milliseconds(100)) }
+        let field = try XCTUnwrap(find())
         field.becomeFirstResponder()
+        return (window, field)
+    }
 
+    func testPasteWithAPictureOnThePasteboardHandsItToTheBoxAndTypesNothing() async throws {
+        var handed: [NSItemProvider] = []
+        let (window, field) = try await boxField(takes: true) { handed = $0 }
+        defer { window.isHidden = true; window.rootViewController = nil; UIPasteboard.general.items = [] }
         UIPasteboard.general.image = UIImage(data: try png(.red))
+        XCTAssertTrue(field.canPerformAction(#selector(UIResponderStandardEditActions.paste(_:)), withSender: nil))
         field.paste(nil)
-        for _ in 0..<50 where box.photos.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
-        XCTAssertEqual(box.photos.count, 1)
-        typed = field.text
-        XCTAssertEqual(typed, "")
+        XCTAssertEqual(handed.count, 1)
+        XCTAssertEqual(field.text, "")
+    }
 
+    func testPasteWithWordsOnThePasteboardStillPastesWords() async throws {
+        var handed: [NSItemProvider] = []
+        let (window, field) = try await boxField(takes: true) { handed = $0 }
+        defer { window.isHidden = true; window.rootViewController = nil; UIPasteboard.general.items = [] }
         UIPasteboard.general.string = "words"
         field.paste(nil)
         for _ in 0..<50 where field.text.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
         XCTAssertEqual(field.text, "words")
-        XCTAssertEqual(box.photos.count, 1)
+        XCTAssertTrue(handed.isEmpty)
+    }
+
+    func testAPictureWinsOverWordsWhenBothAreOnThePasteboard() async throws {
+        var handed: [NSItemProvider] = []
+        let (window, field) = try await boxField(takes: true) { handed = $0 }
+        defer { window.isHidden = true; window.rootViewController = nil; UIPasteboard.general.items = [] }
+        UIPasteboard.general.items = [["public.png": try png(.blue), "public.utf8-plain-text": "caption"]]
+        field.paste(nil)
+        XCTAssertEqual(handed.count, 1)
+        XCTAssertEqual(field.text, "")
+    }
+
+    func testAFullBoxOffersNoPasteForAPictureAloneAndTypesNothing() async throws {
+        var handed: [NSItemProvider] = []
+        let (window, field) = try await boxField(takes: false) { handed = $0 }
+        defer { window.isHidden = true; window.rootViewController = nil; UIPasteboard.general.items = [] }
+        UIPasteboard.general.image = UIImage(data: try png(.green))
+        XCTAssertFalse(field.canPerformAction(#selector(UIResponderStandardEditActions.paste(_:)), withSender: nil))
+        field.paste(nil)
+        XCTAssertTrue(handed.isEmpty)
     }
 }

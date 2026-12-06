@@ -6,7 +6,7 @@ import XCTest
     app: XCUIApplication, words: String, tab: (String) -> Void, picture: (String) -> Void,
     recordKeyboard: (Bool) async throws -> Void
 ) async throws {
-    let input = app.textFields["message-box"]
+    let input = app.textViews["message-box"]
     verifyPhoneComposerBounds(app: app)
     picture("composed-draft-keyboard")
     try await recordKeyboard(true)
@@ -19,6 +19,12 @@ import XCTest
     tapOnPhone(app.buttons["photo-chip"])
     XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 0)
     XCTAssertEqual(input.value as? String, words)
+    // INA-171: Paste in the box, with a picture on the pasteboard, adds it as a chip and types nothing.
+    pastePhoneJourneyPicture(app: app, into: input, chip: "photo-chip")
+    XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 1, "Paste adds the picture on the pasteboard")
+    XCTAssertEqual(input.value as? String, words, "A pasted picture types nothing into the box")
+    tapOnPhone(app.buttons["photo-chip"])
+    XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 0)
     addPhoneJourneyPhoto(app: app)
     // INF-944 item 6: the tabs in their order, Activity last. INF-1062: the message box is Home's alone, so Tasks and
     // Activity show none, and the draft waits out of view until Home comes back.
@@ -314,7 +320,7 @@ struct PhonePhotoObservation {
 @MainActor func verifyPhoneComposerBounds(app: XCUIApplication) {
     let footer = app.otherElements["phone-composer"].firstMatch
     XCTAssertTrue(footer.waitForPresence(timeout: 10))
-    let controls = [app.textFields["message-box"], app.buttons["add-photos"], app.buttons["send-message"],
+    let controls = [app.textViews["message-box"], app.buttons["add-photos"], app.buttons["send-message"],
                     app.buttons["photo-chip"], app.staticTexts["last-turn-you"],
                     app.descendants(matching: .any).matching(identifier: "last-turn-reply").firstMatch,
                     app.staticTexts["connection-refusal"], app.staticTexts["message-problem"]]
@@ -415,4 +421,22 @@ struct PhonePhotoObservation {
 /// INF-209: read the sidebar's own Activity or Tasks segment, never the identically named tab.
 @MainActor func phoneSidebarRail(_ name: String, in sidebar: XCUIElement) -> XCUIElement {
     sidebar.buttons[name]
+}
+
+
+/// INA-171: puts a picture on the pasteboard and pastes it into `field` from its edit menu, as a person does, then waits
+/// for the chip it adds. A system prompt asking to allow the paste is allowed.
+@MainActor func pastePhoneJourneyPicture(app: XCUIApplication, into field: XCUIElement, chip: String) {
+    let image = UIGraphicsImageRenderer(size: CGSize(width: 60, height: 60)).image { context in
+        UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 60, height: 60))
+    }
+    UIPasteboard.general.image = image
+    focusForPhoneTyping(field, in: app)
+    field.press(forDuration: 1.2)
+    let paste = app.menuItems["Paste"]
+    XCTAssertTrue(paste.waitForPresence(timeout: 10), "The box's menu offers Paste for a picture: \(app.debugDescription)")
+    tapOnPhone(paste)
+    let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow Paste"]
+    if allow.waitForExistence(timeout: 2) { tapOnPhone(allow) }
+    XCTAssertTrue(app.buttons[chip].waitForPresence(timeout: 20), app.debugDescription)
 }

@@ -138,6 +138,7 @@
   "phoneComposerAddingPhotos": "Adicionando fotos…",
   "phoneComposerConversationHint": "Abre a conversa",
   "phoneComposerEditLast": "Editar sua última mensagem",
+  "phoneComposerPasteFailed": "Não foi possível colar esta imagem.",
   "phoneComposerPhotoFailed": "Não foi possível adicionar esta foto. Escolha outra.",
   "phoneComposerPhotoTooLarge": "Esta foto é grande demais. Escolha uma foto menor.",
   "phoneComposerPhotos": "Fotos",

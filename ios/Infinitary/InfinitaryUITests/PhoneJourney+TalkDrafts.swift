@@ -10,7 +10,7 @@ extension PhoneJourney {
     }
 
     private func draftsAcrossHomes(_ words: String) async throws {
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         // The talk part's writes before its draft: every write is the captain's, as the steered task's were.
         let talkState = try await home("talk-state", method: "GET")
         let allWrites = try XCTUnwrap(talkState["writes"] as? [[String: Any]])

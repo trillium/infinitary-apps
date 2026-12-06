@@ -19,7 +19,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "d0da0e41ba6eb58b"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -134,6 +134,7 @@ iPhone 或 iPad 上的设置 → 外观 → “**主题**”只属于这台设�
 消息框位于 **主页** 的底部。
 你可以输入文字，或使用键盘自带的听写，并从你的照片库添加照片。
 一条消息可以附带总计不超过 25 MB 的照片；电脑上的 Infinitary 版本较旧时，最多附带四张。
+你也可以粘贴已复制的图片：在消息框中点按 **粘贴**，或按 Command-V。
 在任务的记录里，它的 **船员** 标签页底部的输入框也能添加照片，不输入文字也能发送。
 你最近的消息和大副的回复显示在消息框上方。
 

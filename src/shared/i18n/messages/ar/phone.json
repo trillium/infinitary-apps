@@ -150,6 +150,7 @@
   "phoneComposerAddingPhotos": "جارٍ إضافة الصور…",
   "phoneComposerConversationHint": "يفتح المحادثة",
   "phoneComposerEditLast": "تعديل آخر رسالة لك",
+  "phoneComposerPasteFailed": "تعذّر لصق هذه الصورة.",
   "phoneComposerPhotoFailed": "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.",
   "phoneComposerPhotoTooLarge": "هذه الصورة كبيرة جدًا. اختر صورة أصغر.",
   "phoneComposerPhotos": "الصور",

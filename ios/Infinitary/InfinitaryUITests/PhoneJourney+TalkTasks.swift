@@ -330,9 +330,12 @@ extension PhoneJourney {
         tapOnPhone(crewmateTab)
         XCTAssertTrue(stop.waitForPresence(timeout: 20))
         let steer = try XCTUnwrap(fixture["steer"] as? String)
-        let steerField = app.textFields["steer-box"]
+        let steerField = app.textViews["steer-box"]
         // Part 4 of the approved plan to hand a whole set of pictures to a running task: the steer carries a photo.
         addPhoneSteerPhoto(app: app)
+        // INA-171: Paste in the steer box adds a second picture beside the one already there.
+        pastePhoneJourneyPicture(app: app, into: steerField, chip: "steer-photo-chip")
+        XCTAssertEqual(app.buttons.matching(identifier: "steer-photo-chip").count, 2, "Paste adds to the steer's pictures")
         focusForPhoneTyping(steerField, in: app); steerField.typeText(steer)
         // Both themes, for the change's hero picture (release-notes/pictures/).
         try await appearances("task-steer-photo", showing: app.buttons["steer-photo-chip"])

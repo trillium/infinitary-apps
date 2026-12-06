@@ -2516,6 +2516,7 @@
 "phoneComposerAddingPhotos" = "사진 추가하는 중…";
 "phoneComposerConversationHint" = "대화를 열어요";
 "phoneComposerEditLast" = "마지막 메시지 편집";
+"phoneComposerPasteFailed" = "이 사진을 붙여넣을 수 없습니다.";
 "phoneComposerPhotoFailed" = "이 사진을 추가할 수 없어요. 다른 사진을 고르세요.";
 "phoneComposerPhotoTooLarge" = "사진이 너무 커요. 더 작은 사진을 고르세요.";
 "phoneComposerPhotos" = "사진";

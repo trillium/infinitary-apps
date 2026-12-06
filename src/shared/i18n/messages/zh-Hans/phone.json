@@ -130,6 +130,7 @@
   "phoneComposerAddingPhotos": "正在添加照片…",
   "phoneComposerConversationHint": "打开对话",
   "phoneComposerEditLast": "编辑你的上一条消息",
+  "phoneComposerPasteFailed": "无法粘贴这张图片。",
   "phoneComposerPhotoFailed": "无法添加这张照片。请换一张。",
   "phoneComposerPhotoTooLarge": "这张照片太大了。请选择一张更小的照片。",
   "phoneComposerPhotos": "照片",

@@ -698,7 +698,10 @@ struct PhoneCardPane: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @Environment(\.verticalSizeClass) var verticalSize
     /// The field has the focus on this side; a turn carries it to the field on the other.
-    @FocusState var replyFocus: CardSide?
+    @State var replyFocus: CardSide?
+    /// Pictures Paste or Command-V handed the reply, waiting for the loop that weighs them, and whether it still runs.
+    @State var pastedPhotos: [NSItemProvider] = []
+    @State var pastingPhotos = false
     /// INF-2568: where the face's field sits in the pane, read in the pane's own space before the lift moves it.
     @State var faceReplyFrame: CGRect?
     /// Counts the moments the face's scroller follows its focused field's caret: the field taking the focus or growing,
@@ -954,6 +957,7 @@ struct PhoneCardPane: View {
                       maxSelectionCount: PhonePictureBudget.selectionLimit(held: photos.map(\.data.count), sets: session.homeTakesPictureSets),
                       matching: .images)
         .task(id: photoSelection) { await loadPhotos() }
+        .task(id: pastedPhotos.map(\.hashValue)) { await loadPastedPhotos() }
         .fullScreenCover(isPresented: $cameraOpen) {
             PhoneCamera { image in
                 do {

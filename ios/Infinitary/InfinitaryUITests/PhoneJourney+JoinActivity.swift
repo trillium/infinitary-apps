@@ -93,7 +93,7 @@ extension PhoneJourney {
         tab("Activity")
         // INF-1062, the captain: Activity runs to the foot with nothing over it, so after scrolling to its end
         // the last row is whole in the window and pressable; the message box belongs to Home.
-        XCTAssertFalse(app.textFields["message-box"].exists, "Activity has no message box over it")
+        XCTAssertFalse(app.textViews["message-box"].exists, "Activity has no message box over it")
         XCTAssertFalse(app.otherElements["phone-composer"].exists)
         let long = try await home("long-activity")
         let newestLine = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", try XCTUnwrap(long["newest"] as? String))).firstMatch

@@ -236,12 +236,14 @@ extension PhoneCardPane {
                 }
                 .disabled(!PhonePictureBudget.hasRoom(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) || host.changing)
                 .accessibilityIdentifier("reply-photos")
-                TextField(PhoneCardWords.replyHint, text: $reply, axis: .vertical).lineLimit(messageContext.pencilRoom ? 4...5 : 1...5)
+                PhoneTextBox(text: $reply,
+                             isFocused: Binding(get: { replyFocus == side },
+                                                set: { replyFocus = $0 ? side : (replyFocus == side ? nil : replyFocus) }),
+                             placeholder: PhoneCardWords.replyHint, lines: messageContext.pencilRoom ? 4...5 : 1...5,
+                             identifier: "card-reply",
+                             takesPictures: { !pastingPhotos && PhonePictureBudget.hasRoom(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) && !host.changing },
+                             onPictures: { providers in pastedPhotos = providers })
                     .padding(.vertical, PhoneTheme.space2).frame(minHeight: 44)
-                    .focused($replyFocus, equals: side).accessibilityIdentifier("card-reply")
-                    .phonePastesPictures(into: $photos, problem: $problem, sets: session.homeTakesPictureSets,
-                                         failed: PhoneMessages.phoneCardsPhotoNotAdded(),
-                                         enabled: PhonePictureBudget.hasRoom(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) && !host.changing)
                     .onAppear { if pendingFocus == side { replyFocus = side; pendingFocus = nil } }
                 // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {

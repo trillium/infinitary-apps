@@ -181,7 +181,7 @@ import XCTest
         if !button.exists {
             XCTAssertEqual(words, "Live", "With the keyboard open only Live, the line gone, can be read")
             // The line is drawn only on a computer's workspace, so its absence says Live only once the workspace shows.
-            XCTAssertTrue(app.textFields["message-box"].waitForPresence(timeout: timeout), app.debugDescription)
+            XCTAssertTrue(app.textViews["message-box"].waitForPresence(timeout: timeout), app.debugDescription)
             XCTAssertTrue(line.waitForAbsence(timeout: timeout), "Live, the line under the bar goes: \(app.debugDescription)")
             return
         }
@@ -396,7 +396,7 @@ import XCTest
         let hero = try await home("hero-card")
         XCTAssertTrue(cardHeading(try XCTUnwrap(hero["title"] as? String)).waitForPresence(timeout: 10), app.debugDescription)
         let fixture = try await home("talk-fixture")
-        let input = app.textFields["message-box"]
+        let input = app.textViews["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText(try XCTUnwrap(fixture["text"] as? String))
         tapOnPhone(app.buttons["send-message"])
         let sent = try await home("talk-sent")

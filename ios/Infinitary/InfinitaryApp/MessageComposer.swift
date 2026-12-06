@@ -12,7 +12,9 @@ struct MessageComposer: View {
     @State private var loading = false
     @State private var problem: String?
     @State private var sent = 0
-    @FocusState private var focused: Bool
+    @State private var focused = false
+    /// Pictures Paste or Command-V handed the box, waiting for the loop that weighs them.
+    @State private var pasted: [NSItemProvider] = []
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -110,16 +112,15 @@ struct MessageComposer: View {
                         // photo glyph dims itself: only words can go until Infinitary is updated.
                         .opacity(session.messagesWhileReading ? 0.35 : 1)
                         .accessibilityIdentifier("add-photos")
-                    TextField(PhoneMessages.phoneComposerPlaceholder(), text: $text, axis: .vertical)
-                        // With a Pencil in hand the box reserves four lines, as Apple's own handwriting fields do.
-                        .lineLimit(messageContext.pencilRoom ? 4...4 : 1...(compact ? 2 : 4)).focused($focused)
+                    PhoneTextBox(text: $text, isFocused: $focused, placeholder: PhoneMessages.phoneComposerPlaceholder(),
+                                 // With a Pencil in hand the box reserves four lines, as Apple's own handwriting fields do.
+                                 lines: messageContext.pencilRoom ? 4...4 : 1...(compact ? 2 : 4),
+                                 identifier: "message-box",
+                                 takesPictures: { !loading && PhonePictureBudget.hasRoom(held: photoSizes, sets: session.homeTakesPictureSets) && !session.messagesWhileReading },
+                                 onPictures: { providers in pasted = providers; },
+                                 onTap: { messageContext.replyTucked = false })
                         .padding(.vertical, PhoneTheme.space3).frame(minHeight: 48)
                         .padding(.leading, 3)
-                        .accessibilityIdentifier("message-box")
-                        .phonePastesPictures(into: $photos, problem: $problem, sets: session.homeTakesPictureSets,
-                                             failed: PhoneMessages.phoneComposerPhotoFailed(),
-                                             enabled: !loading && PhonePictureBudget.hasRoom(held: photoSizes, sets: session.homeTakesPictureSets) && !session.messagesWhileReading)
-                        .simultaneousGesture(TapGesture().onEnded { messageContext.replyTucked = false })
                     Button { send() } label: {
                         Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(PhoneTheme.onAccent)
@@ -158,6 +159,7 @@ struct MessageComposer: View {
             // INF-589 item 15: the message box lines up with the card above it, inside the gutters the footer keeps.
             .frame(maxWidth: PhoneColumn.inside).frame(maxWidth: .infinity)
             .task(id: selection) { await loadPhotos() }
+            .task(id: pasted.map(\.hashValue)) { await loadPasted() }
             .onChange(of: focused) { _, focused in
                 messageContext.composerFocused = focused
                 if focused { messageContext.replyTucked = false }
@@ -429,6 +431,14 @@ struct MessageComposer: View {
                 sent += 1
             } catch {}
         }
+    }
+
+    private func loadPasted() async {
+        guard !pasted.isEmpty else { return }
+        let providers = pasted
+        loading = true; problem = nil
+        defer { loading = false; pasted = [] }
+        if let words = await addPastedPhotos(providers, to: $photos, sets: session.homeTakesPictureSets) { problem = words }
     }
 
     private func loadPhotos() async {

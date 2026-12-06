@@ -220,7 +220,7 @@ extension PhoneJourney {
                       app.debugDescription)
         // Typed words are not lost to a close without a question.
         // On iPhone the merge card's head and foot outgrow its stage, so the whole card scrolls between them.
-        let reply = app.textFields["card-reply"]
+        let reply = app.textViews["card-reply"]
         reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(words)
         // INF-5448's plan: while the reply types, the choices rest quiet under the field (INF-3468), and a tap on one only puts
         // the keyboard down, keeping the words and the card. Both appearances supply the release note's hero pair.

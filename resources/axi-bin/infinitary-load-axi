@@ -76,6 +76,97 @@ if [ -n "$person" ]; then
     printf 'error: %s is for you, never for the crew, so it does not run in a task'"'"'s shell\ncode: REFUSED\n' "$tool"
     exit 1
   fi
+  # `mcp --as <name>` is an MCP server on stdio for a program of this user
+  # (docs/connector.md): each line the client writes is one request to the
+  # door, run as the hidden mcp-call, and each answer is one line back.
+  if [ "$tool" = infinitary-axi ] && [ "${1:-}" = mcp ]; then
+    shift
+    service=
+    while [ $# -gt 0 ]; do
+      case $1 in
+        --as) service=${2:-}; [ $# -gt 1 ] && shift; shift ;;
+        --as=*) service=${1#--as=}; shift ;;
+        *) shift ;;
+      esac
+    done
+    # The name is one short word that starts with a letter or digit, so no
+    # option, flag or path can ride in it.
+    case $service in
+      '' | [!A-Za-z0-9]* | *[!A-Za-z0-9._-]* | ?????????????????????????????????????????*)
+        printf 'error: mcp takes the name of the service, as --as <name> of at most 40 letters, digits, dots, dashes and underscores, starting with a letter or digit\ncode: VALIDATION_ERROR\nhelp[1]: Run %s mcp --as <name>\n' "$tool"
+        exit 2
+        ;;
+    esac
+    # Each line is answered on its own, so a long wait for the first mate
+    # never holds the calls behind it. A line travels in a file, never in a
+    # command line twice, and answers print one at a time under a lock.
+    lines=$(mktemp -d) || exit 1
+    trap 'rm -rf "$lines"' EXIT
+    trap 'rm -rf "$lines"; exit 1' TERM INT HUP
+    answer_line() {
+      file=$1
+      IFS= read -r first <"$file" || :
+      # The door takes a request of 1 MiB, and curl cannot even encode a much
+      # longer one, so a longer line is answered here with its id.
+      if [ "$(wc -c <"$file")" -gt 1048576 ]; then
+        out='error: the request is too long, the door takes at most 1048576 bytes'
+      else
+        out=$(INFINITARY_MCP_LINE_FILE=$file "$0" mcp-call "$service" - 2>&1)
+      fi
+      case $out in
+        '') ;;
+        '{'*) ;;
+        *)
+          message=$(printf '%s' "$out" | head -n 1 | tr -d '\\"' | tr -cd '[:print:]')
+          # The top-level "id" member's value, read without a pattern that can
+          # backtrack over a long text: sed stands for each escape in one
+          # character, tr puts every quote on a line of its own, and awk reads
+          # the lines in turn, strings on the even ones. Every step is linear,
+          # and braces inside a string never count.
+          id=$(printf '%s' "$first" | sed -e "s/\\\\\\\\/$(printf '\001')/g" -e "s/\\\\\"/$(printf '\002')/g" | tr '"' '\n' | awk '
+            NR % 2 == 0 {
+              if (want == 2) {
+                print "\"" $0 "\""
+                exit
+              }
+              if (d == 1 && $0 == "id") want = 1
+              next
+            }
+            {
+              if (want == 1) {
+                want = 0
+                if ($0 ~ /^[ \t]*:[ \t]*$/) { want = 2; next }
+                if ($0 ~ /^[ \t]*:[ \t]*-?[0-9]+/) {
+                  rest = $0
+                  sub(/^[ \t]*:[ \t]*/, "", rest)
+                  match(rest, /^-?[0-9]+/)
+                  print substr(rest, 1, RLENGTH)
+                  exit
+                }
+              }
+              piece = $0
+              d += gsub(/[[{]/, "", piece) - gsub(/[]}]/, "", piece)
+            }' | sed -e "s/$(printf '\002')/\\\\\"/g" -e "s/$(printf '\001')/\\\\\\\\/g")
+          case $first in *'"id"'*) ;; *'"method"'*) rm -f "$file"; return ;; esac
+          out=$(printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32603,"message":"%s"}}' "${id:-null}" "$message")
+          ;;
+      esac
+      rm -f "$file"
+      [ -n "$out" ] || return
+      until mkdir "$lines/lock" 2>/dev/null; do sleep 0.02; done
+      printf '%s\n' "$out"
+      rmdir "$lines/lock"
+    }
+    n=0
+    while IFS= read -r line; do
+      [ -n "$line" ] || continue
+      n=$((n + 1))
+      printf '%s' "$line" >"$lines/$n"
+      answer_line "$lines/$n" &
+    done
+    wait
+    exit 0
+  fi
   data=${INFINITARY_DATA:-}
   if [ -z "$data" ] && [ -n "${INFINITARY_INBOX:-}" ]; then
     data=${INFINITARY_INBOX%/}
@@ -118,7 +209,13 @@ if [ -n "$person" ]; then
   while [ "$count" -gt 0 ]; do
     arg=$1
     shift
-    set -- "$@" --data-urlencode "arg=$arg"
+    # The hidden mcp-call reads its one line from the file mcp wrote it to,
+    # so a long line never rides a command line.
+    if [ "$count" -eq 1 ] && [ "$arg" = - ] && [ -n "${INFINITARY_MCP_LINE_FILE:-}" ]; then
+      set -- "$@" --data-urlencode "arg@$INFINITARY_MCP_LINE_FILE"
+    else
+      set -- "$@" --data-urlencode "arg=$arg"
+    fi
     count=$((count - 1))
   done
   # -q first: no ~/.curlrc may add options. -k with the pin: the door's

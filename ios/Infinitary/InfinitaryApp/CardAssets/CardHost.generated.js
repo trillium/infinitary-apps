@@ -94790,7 +94790,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Agora não`;
       case "vi":
-        return `Chưa phải bây giờ`;
+        return `Để sau`;
       case "zh-Hans":
         return `暂不`;
       case "zh-Hant":
@@ -94995,7 +94995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Apertar um botão destrutivo, como descartar uma tarefa`;
       case "vi":
-        return `Bấm một nút phá hủy, chẳng hạn bỏ một tác vụ`;
+        return `Bấm một nút phá hủy, chẳng hạn bỏ qua một tác vụ`;
       case "zh-Hans":
         return `按下破坏性按钮，例如放弃任务`;
       case "zh-Hant":
@@ -95024,7 +95024,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Descartar uma tarefa`;
       case "vi":
-        return `Hủy một tác vụ`;
+        return `Hủy bỏ một tác vụ`;
       case "zh-Hans":
         return `放弃任务`;
       case "zh-Hant":

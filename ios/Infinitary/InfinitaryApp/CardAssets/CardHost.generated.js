@@ -98811,6 +98811,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Replace the existing token`;
   }
+  function settingsClaudeTokensRoutePool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموعة الرموز التي حفظتها في الإعدادات لها الأولوية، لذا لا يُستخدم هذا المجلد.`;
+      case "de":
+        return `Der in den Einstellungen gespeicherte Token-Pool hat Vorrang, daher wird dieser Ordner nicht verwendet.`;
+      case "es":
+        return `El grupo de tokens que guardaste en Ajustes tiene prioridad, así que esta carpeta no se usa.`;
+      case "fr":
+        return `Le groupe de jetons enregistré dans les réglages passe en premier, donc ce dossier n’est pas utilisé.`;
+      case "ja":
+        return `設定に保存したトークンプールが優先されるため、このフォルダは使われません。`;
+      case "ko":
+        return `설정에 저장한 토큰 풀이 먼저이므로 이 폴더는 사용되지 않습니다.`;
+      case "pt-BR":
+        return `O conjunto de tokens salvo nas configurações vem primeiro, então esta pasta não é usada.`;
+      case "vi":
+        return `Nhóm mã bạn đã lưu trong Cài đặt được ưu tiên, nên thư mục này không được dùng.`;
+      case "zh-Hans":
+        return `你在设置中保存的令牌池优先，所以不使用此文件夹。`;
+      case "zh-Hant":
+        return `你在設定中儲存的權杖池優先，所以不使用此資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ţöķéñ þööļ ýöû šáṽéð îñ Šéţţîñĝš çöɱéš ƒîŕšţ, šö ţĥîš ƒöļðéŕ îš ñöţ ûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The token pool you saved in Settings comes first, so this folder is not used.‬`;
+    }
+    return `The token pool you saved in Settings comes first, so this folder is not used.`;
+  }
   function settingsClaudeTokensRouteRunSettings() {
     switch (currentLanguage()) {
       case "ar":
@@ -170968,6 +170997,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudeTokensProblemWrite,
     settingsClaudeTokensRefused,
     settingsClaudeTokensReplace,
+    settingsClaudeTokensRoutePool,
     settingsClaudeTokensRouteRunSettings,
     settingsClaudeTokensRouteSignIn,
     settingsClaudeTokensSendCode,
@@ -176108,6 +176138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudeTokensProblemWrite": [],
     "settingsClaudeTokensRefused": [],
     "settingsClaudeTokensReplace": [],
+    "settingsClaudeTokensRoutePool": [],
     "settingsClaudeTokensRouteRunSettings": [],
     "settingsClaudeTokensRouteSignIn": [],
     "settingsClaudeTokensSendCode": [],

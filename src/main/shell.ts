@@ -37,6 +37,7 @@ import type { WindowKeyReminders } from "@shared/windowAnswer";
 import type { WorkSetupReport } from "@shared/workSetup";
 import { Attendance, type AttendanceOptions } from "./attendance";
 import { type BesideOptions, BesideWindow } from "./besideWindow";
+import { announceSentForward } from "./forwardCard";
 import type { PictureSource } from "./frames/frameProtocol";
 import { InstalledKeymap, type SizeCommandHandlers } from "./keyboard";
 import { PresenceWatch } from "./presenceWatch";
@@ -904,15 +905,10 @@ export class Shell {
     const stopHearingSent = core.events.subscribe((channel, payload) => {
       if (channel !== "inf:cards:sent-forward") return;
       const sent = payload as PushPayload<"inf:cards:sent-forward">;
-      if (sent.to !== "computer") return;
-      const notice = {
+      announceSentForward(this.options.notifications, sent, {
         title: m.noticeCardSentFromPhone(),
         body: core.services.supervisor.cards.shown(sent.cardId)?.title ?? "",
-        cardId: sent.cardId,
-      };
-      const { notifications } = this.options;
-      if (notifications.forward) notifications.forward(notice);
-      else notifications.show(notice);
+      });
     });
     this.mode = {
       kind: "home",

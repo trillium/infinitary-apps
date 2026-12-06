@@ -5,6 +5,7 @@ import { cardsSnapshotSchema } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { readKeepingUnknown } from "@shared/openLists";
+import { announceSentForward } from "../forwardCard";
 
 /**
  * A window's card notifications for a first mate in another program
@@ -49,14 +50,10 @@ export class ViewNotices {
   sentForward(payload: unknown, replayed: boolean): void {
     const sent = sentForwardSchema.safeParse(payload);
     if (!sent.success || replayed || sent.data.to !== "computer" || this.stopped) return;
-    const { cardId } = sent.data;
-    const notice = {
+    announceSentForward(this.notifications, sent.data, {
       title: m.noticeCardSentFromPhone(),
-      body: this.titles.get(cardId) ?? "",
-      cardId,
-    };
-    if (this.notifications.forward) this.notifications.forward(notice);
-    else this.notifications.show(notice);
+      body: this.titles.get(sent.data.cardId) ?? "",
+    });
   }
 
   /** What the first mate shows now, so the next card it gains is news here. */

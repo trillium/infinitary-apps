@@ -31,3 +31,22 @@ export function forwardCard(host: ForwardCardHost): "front" | "notified" | "kept
   win?.tell();
   return "kept";
 }
+
+/**
+ * A card sent from the phone, announced by what the window's host can do
+ * (`HostNotifications`): the one place the home shell and a view window turn
+ * `inf:cards:sent-forward` into a notice. A replay and a send to the phone are old news here.
+ */
+export function announceSentForward(
+  notifications: {
+    show: (notice: { title: string; body: string; cardId: string }) => void;
+    forward?: ((notice: { title: string; body: string; cardId: string }) => void) | undefined;
+  },
+  sent: { cardId: string; to: string },
+  words: { title: string; body: string },
+): void {
+  if (sent.to !== "computer") return;
+  const notice = { ...words, cardId: sent.cardId };
+  if (notifications.forward) notifications.forward(notice);
+  else notifications.show(notice);
+}

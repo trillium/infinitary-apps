@@ -1,6 +1,6 @@
 // Intent: the captain's ask "a button to send this card to the forefront of the desktop app and vice versa" (INA-174); review finding F4: no window is opened for a send.
 import { describe, expect, it } from "vitest";
-import { forwardCard } from "./forwardCard";
+import { announceSentForward, forwardCard } from "./forwardCard";
 
 function host(over: { inFront?: boolean; window?: boolean; canNotify?: boolean }) {
   const calls: string[] = [];
@@ -42,5 +42,35 @@ describe("forwardCard", () => {
     const none = host({ canNotify: false, window: false });
     expect(forwardCard(none.host)).toBe("kept");
     expect(none.calls).toEqual(["note"]);
+  });
+});
+
+describe("announceSentForward", () => {
+  const words = { title: "Card sent from your phone", body: "Merge the footer fix" };
+  const notifications = () => {
+    const calls: string[] = [];
+    return {
+      calls,
+      show: () => void calls.push("show"),
+      forward: () => void calls.push("forward"),
+    };
+  };
+
+  it("hands a card sent to the computer to the host's forward", () => {
+    const n = notifications();
+    announceSentForward(n, { cardId: "card-1", to: "computer" }, words);
+    expect(n.calls).toEqual(["forward"]);
+  });
+
+  it("falls back to an ordinary notification on a host that cannot forward", () => {
+    const n = notifications();
+    announceSentForward({ show: n.show }, { cardId: "card-1", to: "computer" }, words);
+    expect(n.calls).toEqual(["show"]);
+  });
+
+  it("says nothing for a card sent to the phone", () => {
+    const n = notifications();
+    announceSentForward(n, { cardId: "card-1", to: "phone" }, words);
+    expect(n.calls).toEqual([]);
   });
 });

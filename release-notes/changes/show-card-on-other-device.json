@@ -12,7 +12,8 @@
       ],
       "provenance": {
         "origin": "change"
-      }
+      },
+      "noPicture": "The button appears only once a phone is paired, and the other half is on the phone, so no hero picture of the window alone shows it."
     }
   ],
   "exclusions": []

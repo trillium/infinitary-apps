@@ -303,7 +303,8 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         void forwardCard({
           inFront: () => appWindows().some((win) => win.isFocused()),
           window: () => {
-            const win = frontWindows()[0];
+            const win =
+              appWindows().find((candidate) => candidate.isFocused()) ?? frontWindows()[0];
             return win ? { tell: () => win.webContents.send("inf:cards:notified", {}) } : undefined;
           },
           canNotify: () => Notification.isSupported() && !isolatedUserDataDir,

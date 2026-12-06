@@ -415,6 +415,11 @@ struct PhonePushTests {
         await pushes.reached(takesPushes: true, takesWithdrawals: true, hand: outside.hand)
         #expect(outside.handed.last??.withdrawals == true)
         #expect(outside.handed.last??.argument["withdrawals"] as? Bool == true)
+        // INA-174: a phone says it opens a sent card's push only to a computer that lists card-send-forward.
+        #expect(outside.handed.last??.argument["sent"] == nil)
+        await pushes.reached(takesPushes: true, takesWithdrawals: true, takesSent: true, hand: outside.hand)
+        #expect(outside.handed.last??.sent == true)
+        #expect(outside.handed.last??.argument["sent"] as? Bool == true)
     }
 
     /// INF-5209's plan, piece 1: a card whose newest version was seen anywhere needs no notification left on the phone.

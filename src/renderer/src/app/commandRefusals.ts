@@ -403,6 +403,8 @@ const REFUSALS: Readonly<
     const refused = cardRefusal(s);
     if (refused) return refused;
     if (!facts.cardSend?.phonePaired) return m.refuseNoPhoneIsPaired();
+    // A first mate from before the change cannot send, so the command refuses as the missing button would.
+    if (!facts.cardSend.homeLists) return m.uiCardSendFailed();
     const entry = shownEntry(s);
     return entry && !isHeldEntry(entry) ? null : m.refuseThisCardCannotBeSent();
   },

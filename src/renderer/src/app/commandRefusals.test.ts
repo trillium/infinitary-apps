@@ -765,3 +765,18 @@ describe("why a panel's command cannot run now", () => {
     );
   });
 });
+
+describe("cards.show-on-phone", () => {
+  const facts = (cardSend: WindowFacts["cardSend"]): WindowFacts => ({ cardSend }) as WindowFacts;
+  it("refuses with no paired phone, and with a first mate that lacks the change", () => {
+    expect(
+      commandRefusal("cards.show-on-phone", HOME, facts({ phonePaired: false, homeLists: true })),
+    ).toBe(m.refuseNoPhoneIsPaired());
+    expect(
+      commandRefusal("cards.show-on-phone", HOME, facts({ phonePaired: true, homeLists: false })),
+    ).toBe(m.uiCardSendFailed());
+    expect(
+      commandRefusal("cards.show-on-phone", HOME, facts({ phonePaired: true, homeLists: true })),
+    ).toBeNull();
+  });
+});

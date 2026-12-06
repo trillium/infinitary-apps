@@ -338,6 +338,12 @@ export function loopbackInValue(
   return walk(value, "", false);
 }
 
+/** Throws the refusal for a loopback name in `value`, naming `where`; a caller with no words of its own to repair uses it. */
+export function refuseLoopbackName(value: unknown, where: string): void {
+  const refusal = loopbackInValue(value, where);
+  if (refusal) throw new Error(refusal);
+}
+
 /** Whether any words in `value` name a loopback address, read as `loopbackInValue` reads them. */
 export function holdsLoopbackName(value: unknown): boolean {
   return loopbackInValue(value, "") !== undefined;

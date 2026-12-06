@@ -32,6 +32,7 @@ import {
 import { unknownCloseCardRefusal } from "@shared/refusalList";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { unstepped } from "../freeze/passSteps";
+import { refuseLoopbackName } from "../pi/cardLint";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { EmittedCardInput } from "../session/tools";
 import type { CardResolution, DuplicateResult, ResolutionHead } from "../storage/cardStore";
@@ -946,6 +947,7 @@ export class CardService {
   ): string {
     const id = cardId.trim();
     if (!id) throw new Error("card_id is required.");
+    refuseLoopbackName(reason, "your close reason"); // i18n-exempt: served to the agent only
     const card = this.cards.get(id);
     if (!card) {
       if (this.host.cardStore.get(id)) throw new Error(`Card "${id}" is already closed.`);

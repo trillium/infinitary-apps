@@ -226,6 +226,20 @@ describe("CardService", () => {
     restored.dispose();
   });
 
+  it("refuses a close reason that names a loopback address and keeps the card open", () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const { make } = setup();
+    const cards = make();
+    const id = cards.addFirstmateCard({ ...decision, id: "launch-review" });
+    expect(() => cards.close(id, { kind: "firstmate" }, "Moved to localhost:5173.")).toThrow(
+      /^your close reason names a loopback address \("localhost:5173"\)/,
+    );
+    expect(cards.snapshot().map((card) => card.id)).toContain(id);
+    cards.close(id, { kind: "firstmate" }, "Moved to studio:5173.");
+    expect(cards.snapshot().map((card) => card.id)).not.toContain(id);
+    cards.dispose();
+  });
+
   // INF-1610: every card about one of the captain's messages carries that
   // message, read from the saved message and never from the card's words.
   it("puts the captain's message on each card about it, from the saved message", () => {

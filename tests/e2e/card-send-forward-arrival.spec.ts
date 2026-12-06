@@ -227,13 +227,14 @@ test("a card of another project, held back by the project focus, comes to the fr
   try {
     const { page } = app;
     await pairPhone(page);
-    await expect(shownCard(page, FOCUS_CARDS.shown)).toBeVisible();
+    await showCard(page, FOCUS_CARDS.held);
     const pill = page.locator("[data-project-focus-pill]");
     await pressKey(pill, "Enter");
     await pressKey(page.locator('[data-project-focus-option="APP"]'), "Enter");
     await expect(pill).toHaveAttribute("data-pf-focused", "");
     await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
     await expect(shownCard(page, FOCUS_CARDS.held)).toHaveCount(0);
+    await expect(shownCard(page, FOCUS_CARDS.shown)).toBeVisible();
     expect(await sendToComputer(page, "pricing-review")).not.toHaveProperty("refusal");
     await expect(shownCard(page, FOCUS_CARDS.held)).toBeVisible();
   } finally {

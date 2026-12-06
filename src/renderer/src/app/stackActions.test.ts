@@ -985,7 +985,8 @@ describe("the project focus holds other projects' cards back (docs/project-focus
     expect(state().focusCard("web")).toBe(true);
     expect(shownId()).toBe("web");
     expect(state().cardView).toBe("list");
-    expect(state().listOpen).toBe(false);
+    // In the list view a brought-forward card opens in front of the list (toFront).
+    expect(state().listOpen).toBe(true);
   });
 
   it("takes another project's cards off the stack as a close would, keeping cards about no task", () => {

@@ -130,7 +130,7 @@ export function readBody(root: Element): ReadMap {
   };
 
   function walk(element: Element): void {
-    if (element.localName === "select" && !hidden(element)) {
+    if (element.localName === "select") {
       choose(element);
       return;
     }
@@ -146,10 +146,12 @@ export function readBody(root: Element): ReadMap {
     else if (name === "fieldset") fieldset(element);
     else if (name === "table") table(element);
     else if (name === "img") say(element.getAttribute("alt") ?? "", element);
-    else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
-    else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+    else if (BLOCK_TEXT.has(name) && !hasBlock(element)) {
       say(words(element), element);
-      for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+      chooseWithin(element);
+    } else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+      say(words(element), element);
+      chooseWithin(element);
     } else run(element);
   }
 
@@ -171,10 +173,9 @@ export function readBody(root: Element): ReadMap {
         pending += words(child);
         // A select inside inline text (a label wrapping one) is read after the words that name it.
         if (child instanceof Element && !hidden(child)) {
-          const inside = Array.from(child.querySelectorAll("select"));
-          if (inside.length) {
+          if (child.querySelector("select")) {
             flush();
-            for (const select of inside) choose(select);
+            chooseWithin(child);
           }
         }
       }
@@ -233,10 +234,16 @@ export function readBody(root: Element): ReadMap {
         input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
       say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
     }
-    for (const select of Array.from(box.querySelectorAll("select"))) choose(select);
+    chooseWithin(box);
   }
 
+  function chooseWithin(element: Element): void {
+    for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+  }
+
+  /** A select's options, unless the select or anything around it is hidden. */
   function choose(select: Element): void {
+    for (let up: Element | null = select; up; up = up.parentElement) if (hidden(up)) return;
     for (const option of Array.from(select.querySelectorAll("option"))) {
       if (option.getAttribute("value") === "" || hidden(option)) continue;
       say(

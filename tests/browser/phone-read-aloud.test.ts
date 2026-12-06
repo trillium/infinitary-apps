@@ -76,6 +76,15 @@ test("a select's options are read whether the select sits bare in a fieldset, be
   ]);
 });
 
+test("a select in a paragraph is read, and one that is hidden or inside something hidden is not", () => {
+  const read = lines(`
+    <p>Pick one <select name="a"><option value="1">Alpha</option></select></p>
+    <label>Hidden own <select name="b" hidden><option value="1">Bravo</option></select></label>
+    <label>Hidden parent <span aria-hidden="true"><select name="c"><option value="1">Charlie</option></select></span></label>
+    <fieldset><legend>Q</legend><div hidden><select name="d"><option value="1">Delta</option></select></div></fieldset>`);
+  expect(texts(read)).toEqual(["Pick one", "Alpha", "Hidden own", "Hidden parent", "Q"]);
+});
+
 test("a folded section is named only, its words left unread", () => {
   const read = lines(fixture);
   expect(read.filter((line) => line.folded).map((line) => line.text)).toEqual([

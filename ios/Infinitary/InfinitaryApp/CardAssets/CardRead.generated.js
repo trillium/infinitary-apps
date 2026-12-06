@@ -111,7 +111,7 @@
       owners.push(owner);
     };
     function walk(element) {
-      if (element.localName === "select" && !hidden(element)) {
+      if (element.localName === "select") {
         choose(element);
         return;
       }
@@ -123,10 +123,12 @@
       else if (name === "fieldset") fieldset(element);
       else if (name === "table") table(element);
       else if (name === "img") say(element.getAttribute("alt") ?? "", element);
-      else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
-      else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+      else if (BLOCK_TEXT.has(name) && !hasBlock(element)) {
         say(words(element), element);
-        for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+        chooseWithin(element);
+      } else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+        say(words(element), element);
+        chooseWithin(element);
       } else run(element);
     }
     function run(element) {
@@ -145,10 +147,9 @@
         } else {
           pending += words(child);
           if (child instanceof Element && !hidden(child)) {
-            const inside = Array.from(child.querySelectorAll("select"));
-            if (inside.length) {
+            if (child.querySelector("select")) {
               flush();
-              for (const select of inside) choose(select);
+              chooseWithin(child);
             }
           }
         }
@@ -190,9 +191,13 @@
         const marked = input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
         say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
       }
-      for (const select of Array.from(box.querySelectorAll("select"))) choose(select);
+      chooseWithin(box);
+    }
+    function chooseWithin(element) {
+      for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
     }
     function choose(select) {
+      for (let up = select; up; up = up.parentElement) if (hidden(up)) return;
       for (const option of Array.from(select.querySelectorAll("option"))) {
         if (option.getAttribute("value") === "" || hidden(option)) continue;
         say(

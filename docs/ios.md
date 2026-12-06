@@ -1081,7 +1081,7 @@ The captain's INA-167 plan, phone part: a card's words are spoken in the phone's
 The switch is the phone's own (`@AppStorage("phone.readCardsAloud")`, `CardReader.enabledKey`), on the Appearance page of Settings, and it starts off.
 While it is off there is no speaker button, no ⌥⌘S, no speaker button beside a message, and the Siri phrase says reading is off; turning it off while reading stops the reading.
 
-- **What is read** (`src/shared/readAloud.ts`, which the Mac reuses, bundled into `CardRead.generated.js`): the card's title, then the open body as drawn, then the choices, naming the default.
+- **What is read** (`src/shared/readAloud.ts`, which the Mac part will reuse, bundled into `CardRead.generated.js`): the card's title, then the open body as drawn, then the choices, naming the default.
   The body's lines are a figure's label then its sentence and caption, a picture's alt, a table by row, a question's legend then each option (an option marked recommended says so), and a folded section by its name only.
   A drawing's own labels, controls and hidden parts are never read.
   The script runs in a content world of its own in the body's frame (the pattern of `CardClaims`), so the body's scripts never see it, and returns plain facts; the phone words "recommended" and adds the title and the choices (`CardReadingPlan.lines`).

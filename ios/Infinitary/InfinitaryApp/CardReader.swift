@@ -187,7 +187,8 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        queue.async { self.pending.removeValue(forKey: ObjectIdentifier(utterance))?() }
+        let key = ObjectIdentifier(utterance)
+        queue.async { self.pending.removeValue(forKey: key)?() }
     }
 }
 

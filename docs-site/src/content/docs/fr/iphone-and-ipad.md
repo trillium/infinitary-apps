@@ -133,7 +133,7 @@ Elle revient aussi quand la fenêtre s’élargit suffisamment.
 
 ## Afficher une carte sur l'ordinateur {#show-a-card-on-your-computer}
 
-Chaque carte d'**Accueil** a un bouton ordinateur dans sa barre supérieure, **Afficher sur l’ordinateur**, avant le contrôle de taille.
+Chaque carte d’**Accueil** a un bouton ordinateur dans sa barre supérieure, **Afficher sur l’ordinateur**, avant le contrôle de taille.
 Il met cette carte au premier plan dans la fenêtre de votre ordinateur et indique **Sur votre ordinateur** un instant.
 Il est atténué quand votre ordinateur est hors de portée et n'apparaît que pour un ordinateur qui offre cette fonction.
 Sur l'ordinateur, **Afficher sur le téléphone** envoie une carte ici de la même façon.

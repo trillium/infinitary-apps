@@ -174,6 +174,7 @@ describe("command search's list", () => {
         keys: undefined,
         refusal: null,
       },
+      { id: "cards.show-on-phone", label: "Show card on phone", keys: undefined, refusal: null },
       { id: "cards.maximize", label: "Maximize or restore card", keys: undefined, refusal: null },
       { id: "cards.find", label: "Find in this card", keys: "⌘F", refusal: null },
       // INF-8998's plan: Vim's / is a command of its own, with no key in Legacy.
@@ -248,6 +249,7 @@ describe("command search's list", () => {
       ["cards.minimize-all", "⌥⇧⌘M"],
       ["cards.done", undefined],
       ["cards.decline", undefined],
+      ["cards.show-on-phone", undefined],
       ["cards.maximize", undefined],
       ["cards.find", "⌘F"],
       ["cards.find-or-task", undefined],

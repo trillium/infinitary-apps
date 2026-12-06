@@ -337,6 +337,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} is down to its reserve, so this token takes over.",
   "settingsClaudePoolNextPassedSpent": "{name} is used up, so this token takes over.",
   "settingsClaudePoolNextPassedUnreadable": "{name} could not be read, so this token takes over.",
+  "settingsClaudePoolNextPausedReserve": "{name} is paused, so this is the first open token in your order. It is down to the reserve, but so is every other open token, so the order runs on.",
+  "settingsClaudePoolNextPausedSpent": "{name} is paused, so this is the first open token in your order. Every open token is used up, so the order runs on.",
   "settingsClaudePoolOpen": "Open",
   "settingsClaudePoolOverridden": "A settings file for this run names the tokens, so the pool below is not used until it ends.",
   "settingsClaudePoolProblemAccount": "Give the token a name.",

@@ -15,7 +15,7 @@
       "picture": {
         "dark": "claude-token-pool-box-dark.webp",
         "light": "claude-token-pool-box-light.webp",
-        "alt": "The Claude account row reading token pool, 3 tokens, next on Home, above the open Claude token pool box, which says Home runs next because Work is paused."
+        "alt": "The Claude account row reading subscription, token pool, 2 tokens, next on Home, above the open Claude token pool box, which says Home runs next because Work is paused, with Work and Home listed in order below."
       }
     }
   ],

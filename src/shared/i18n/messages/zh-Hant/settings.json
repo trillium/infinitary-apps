@@ -332,6 +332,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} 已降到預留額度，因此由這個權杖接手。",
   "settingsClaudePoolNextPassedSpent": "{name} 已用完，因此由這個權杖接手。",
   "settingsClaudePoolNextPassedUnreadable": "無法讀取 {name}，因此由這個權杖接手。",
+  "settingsClaudePoolNextPausedReserve": "{name} 已暫停，因此這是你的順序中第一個可用的權杖。它已降到預留額度，但其他可用權杖也一樣，因此依順序繼續。",
+  "settingsClaudePoolNextPausedSpent": "{name} 已暫停，因此這是你的順序中第一個可用的權杖。所有可用權杖都已用完，因此依順序繼續。",
   "settingsClaudePoolOpen": "開啟",
   "settingsClaudePoolOverridden": "本次執行的設定檔指定了權杖，因此在它結束前不會使用下方的權杖池。",
   "settingsClaudePoolProblemAccount": "請為權杖取個名稱。",

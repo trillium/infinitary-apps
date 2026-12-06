@@ -66,9 +66,14 @@ export function ClaudeTokenPoolBox({
   const section = useRef<HTMLElement>(null);
   const drawn = view !== undefined;
   const opened = onClose !== undefined;
-  // The box opens by a press on the row's menu or the entry, so focus goes into it.
+  // The box opens by a press on the row's menu or the entry, so focus goes into it. Focus alone
+  // would scroll the box into view and carry the Claude row under the window header, so it
+  // keeps the page where it is and brings the row, the box's anchor, into view instead.
   useEffect(() => {
-    if (drawn && opened) focusWithRing(section.current as HTMLElement);
+    const box = section.current;
+    if (!drawn || !opened || !box) return;
+    focusWithRing(box, { preventScroll: true });
+    (box.previousElementSibling ?? box).scrollIntoView?.({ block: "nearest" });
   }, [drawn, opened]);
   if (view === undefined) return null;
   const save = (patch: Partial<Extract<ClaudeTokenPoolChange, { op: "save" }>>) =>

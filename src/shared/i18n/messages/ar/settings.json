@@ -357,6 +357,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} وصل إلى احتياطيه، لذا يتولى هذا الرمز.",
   "settingsClaudePoolNextPassedSpent": "{name} استُنفد، لذا يتولى هذا الرمز.",
   "settingsClaudePoolNextPassedUnreadable": "تعذّرت قراءة {name}، لذا يتولى هذا الرمز.",
+  "settingsClaudePoolNextPausedReserve": "{name} متوقف مؤقتًا، لذا هذا أول رمز مفتوح في ترتيبك. وصل إلى الاحتياطي، وكذلك كل رمز مفتوح آخر، لذا يستمر الترتيب.",
+  "settingsClaudePoolNextPausedSpent": "{name} متوقف مؤقتًا، لذا هذا أول رمز مفتوح في ترتيبك. استُنفدت كل الرموز المفتوحة، لذا يستمر الترتيب.",
   "settingsClaudePoolOpen": "فتح",
   "settingsClaudePoolOverridden": "ملف إعدادات لهذا التشغيل يحدد الرموز، فلا تُستخدم المجموعة أدناه حتى ينتهي.",
   "settingsClaudePoolProblemAccount": "امنح الرمز اسمًا.",

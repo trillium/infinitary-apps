@@ -99,7 +99,14 @@
   display: grid;
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
-  overflow: hidden;
+}
+.fm-pool-row:first-child {
+  border-start-start-radius: var(--radius-m);
+  border-start-end-radius: var(--radius-m);
+}
+.fm-pool-row:last-child {
+  border-end-start-radius: var(--radius-m);
+  border-end-end-radius: var(--radius-m);
 }
 .fm-pool-row {
   display: flex;
@@ -190,8 +197,13 @@
   border-top: 1px solid var(--line-1);
   border-radius: 0;
 }
-.fm-pool:focus-visible {
+[data-subscriptions-list] .fm-pool:focus-visible {
   outline: none;
+  box-shadow: var(--focus-ring-inset);
+}
+/* The row above an open box keeps clear of the window header when the box scrolls it into view. */
+[data-subscriptions-list] > :has(+ .fm-pool) {
+  scroll-margin-top: 56px;
 }
 .fm-pool-entry {
   margin-top: var(--space-6);

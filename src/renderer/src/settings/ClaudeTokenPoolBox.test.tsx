@@ -112,6 +112,19 @@ describe("the box's words", () => {
     expect(poolNextReason(skipped)).toBe(m.settingsClaudePoolNextFirstPaused({ name: "Home" }));
   });
 
+  it("names the paused token above a top token that is at its reserve or used up, not 'first in your order'", () => {
+    const skipped = (low: "reserve" | "spent") => ({
+      ...view,
+      next: { account: "Side", why: "first" as const, pausedAbove: "Home", low },
+    });
+    expect(poolNextReason(skipped("reserve"))).toBe(
+      m.settingsClaudePoolNextPausedReserve({ name: "Home" }),
+    );
+    expect(poolNextReason(skipped("spent"))).toBe(
+      m.settingsClaudePoolNextPausedSpent({ name: "Home" }),
+    );
+  });
+
   it("tells every token paused from every open token unreadable", () => {
     const { next: _next, ...none } = view;
     expect(poolNextReason({ ...none, blocked: "paused" })).toBe(

@@ -337,6 +337,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} ist bei seiner Reserve angelangt, deshalb übernimmt dieses Token.",
   "settingsClaudePoolNextPassedSpent": "{name} ist aufgebraucht, deshalb übernimmt dieses Token.",
   "settingsClaudePoolNextPassedUnreadable": "{name} ließ sich nicht lesen, deshalb übernimmt dieses Token.",
+  "settingsClaudePoolNextPausedReserve": "{name} ist pausiert, daher ist dies das erste offene Token in deiner Reihenfolge. Es ist bei der Reserve angelangt, ebenso wie jedes andere offene Token, daher läuft die Reihenfolge weiter.",
+  "settingsClaudePoolNextPausedSpent": "{name} ist pausiert, daher ist dies das erste offene Token in deiner Reihenfolge. Alle offenen Tokens sind aufgebraucht, daher läuft die Reihenfolge weiter.",
   "settingsClaudePoolOpen": "Öffnen",
   "settingsClaudePoolOverridden": "Eine Einstellungsdatei für diesen Lauf nennt die Tokens, daher wird der Pool unten erst nach dem Lauf verwendet.",
   "settingsClaudePoolProblemAccount": "Gib dem Token einen Namen.",

@@ -342,6 +342,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} llegó a su reserva, así que este token toma el relevo.",
   "settingsClaudePoolNextPassedSpent": "{name} se agotó, así que este token toma el relevo.",
   "settingsClaudePoolNextPassedUnreadable": "No se pudo leer {name}, así que este token toma el relevo.",
+  "settingsClaudePoolNextPausedReserve": "{name} está en pausa, así que este es el primer token abierto de tu orden. Llegó a la reserva, igual que todos los demás tokens abiertos, así que se sigue el orden.",
+  "settingsClaudePoolNextPausedSpent": "{name} está en pausa, así que este es el primer token abierto de tu orden. Todos los tokens abiertos se agotaron, así que se sigue el orden.",
   "settingsClaudePoolOpen": "Abrir",
   "settingsClaudePoolOverridden": "Un archivo de ajustes de esta ejecución nombra los tokens, así que el grupo de abajo no se usa hasta que termine.",
   "settingsClaudePoolProblemAccount": "Ponle un nombre al token.",

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { askFirstmate, conversation, conversationReplies, mateBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { CARD_ID_ASK, cardIdReply, cardIdTarget, NOT_A_CARD } from "./scenarios/cardIdReply";
 import {
@@ -9,7 +10,7 @@ import {
   BACKLOG_CARD_TITLE,
   conversationRounds,
 } from "./scenarios/conversationRounds";
-import { noteDone, shownCard } from "./stack";
+import { cardSurface, noteDone, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -51,6 +52,7 @@ test("a card id the computer keeps is a link in the conversation and opens its c
   await expect(link).toHaveAttribute("title", BACKLOG_CARD_TITLE);
   await expect(reply.locator("[data-card-link]")).toHaveCount(1);
   await expect(reply).toContainText(NOT_A_CARD);
+  await regionShot(cardSurface(page), test.info().outputPath("conversation-card-id-link.png"));
   await pressKey(link, "Enter");
   await expect(page.locator(`[data-past-card="${cardIdTarget.id}"]`)).toBeVisible();
 });

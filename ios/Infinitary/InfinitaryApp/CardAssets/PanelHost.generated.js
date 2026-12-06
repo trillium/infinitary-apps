@@ -94732,6 +94732,931 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopping...`;
   }
+  function settingsConnectorAbilityAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرد على البطاقات نيابةً عنك`;
+      case "de":
+        return `Karten für dich beantworten`;
+      case "es":
+        return `Responder tarjetas por ti`;
+      case "fr":
+        return `Répondre aux cartes pour vous`;
+      case "ja":
+        return `あなたに代わってカードに答える`;
+      case "ko":
+        return `대신 카드에 답하기`;
+      case "pt-BR":
+        return `Responder cartões por você`;
+      case "zh-Hans":
+        return `替你回答卡片`;
+      case "zh-Hant":
+        return `替你回答卡片`;
+      case "en-XA":
+        return `[Åñšŵéŕ çáŕðš ƒöŕ ýöû ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer cards for you‬`;
+    }
+    return `Answer cards for you`;
+  }
+  function settingsConnectorAbilityNotes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترك ملاحظات في صندوق الوارد`;
+      case "de":
+        return `Notizen im Posteingang ablegen`;
+      case "es":
+        return `Dejar notas en la bandeja de entrada`;
+      case "fr":
+        return `Déposer des notes dans la boîte de réception`;
+      case "ja":
+        return `受信箱にメモを残す`;
+      case "ko":
+        return `받은 편지함에 메모 남기기`;
+      case "pt-BR":
+        return `Deixar notas na caixa de entrada`;
+      case "zh-Hans":
+        return `在收件箱留下备注`;
+      case "zh-Hant":
+        return `在收件匣留下備註`;
+      case "en-XA":
+        return `[Ðŕöþ ñöţéš îñ ţĥé îñƀöẋ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop notes in the inbox‬`;
+    }
+    return `Drop notes in the inbox`;
+  }
+  function settingsConnectorAbilityRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة بطاقاتك ومهامك والمحادثة`;
+      case "de":
+        return `Deine Karten, Aufgaben und das Gespräch lesen`;
+      case "es":
+        return `Leer tus tarjetas, tareas y conversación`;
+      case "fr":
+        return `Lire vos cartes, tâches et conversation`;
+      case "ja":
+        return `カード、タスク、会話を読む`;
+      case "ko":
+        return `카드, 작업, 대화 읽기`;
+      case "pt-BR":
+        return `Ler seus cartões, tarefas e conversa`;
+      case "zh-Hans":
+        return `读取你的卡片、任务和对话`;
+      case "zh-Hant":
+        return `讀取你的卡片、任務和對話`;
+      case "en-XA":
+        return `[Ŕéáð ýöûŕ çáŕðš, ţášķš áñð çöñṽéŕšáţîöñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read your cards, tasks and conversation‬`;
+    }
+    return `Read your cards, tasks and conversation`;
+  }
+  function settingsConnectorAbilityRun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء المهام وإيقافها ووضعها في الطابور`;
+      case "de":
+        return `Aufgaben starten, stoppen und einreihen`;
+      case "es":
+        return `Iniciar, detener y poner en cola tareas`;
+      case "fr":
+        return `Démarrer, arrêter et mettre des tâches en file`;
+      case "ja":
+        return `タスクを開始、停止、キュー登録する`;
+      case "ko":
+        return `작업 시작, 중지, 대기열 추가`;
+      case "pt-BR":
+        return `Iniciar, parar e enfileirar tarefas`;
+      case "zh-Hans":
+        return `启动、停止和排队任务`;
+      case "zh-Hant":
+        return `啟動、停止和排入任務`;
+      case "en-XA":
+        return `[Šţáŕţ, šţöþ áñð ǫûéûé ţášķš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start, stop and queue tasks‬`;
+    }
+    return `Start, stop and queue tasks`;
+  }
+  function settingsConnectorAbilityTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحدث إلى مساعدك الأول وطاقمك`;
+      case "de":
+        return `Mit deinem ersten Offizier und deiner Crew sprechen`;
+      case "es":
+        return `Hablar con tu primer oficial y tu tripulación`;
+      case "fr":
+        return `Parler à votre second et à votre équipage`;
+      case "ja":
+        return `ファーストメイトやクルーと話す`;
+      case "ko":
+        return `일등항해사와 크루에게 말하기`;
+      case "pt-BR":
+        return `Falar com seu imediato e sua tripulação`;
+      case "zh-Hans":
+        return `与你的大副和船员交谈`;
+      case "zh-Hant":
+        return `與你的大副和船員交談`;
+      case "en-XA":
+        return `[Ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Talk to your first mate and your crew‬`;
+    }
+    return `Talk to your first mate and your crew`;
+  }
+  function settingsConnectorCardAllow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سماح`;
+      case "de":
+        return `Erlauben`;
+      case "es":
+        return `Permitir`;
+      case "fr":
+        return `Autoriser`;
+      case "ja":
+        return `許可`;
+      case "ko":
+        return `허용`;
+      case "pt-BR":
+        return `Permitir`;
+      case "zh-Hans":
+        return `允许`;
+      case "zh-Hant":
+        return `允許`;
+      case "en-XA":
+        return `[Åļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮Allow‬`;
+    }
+    return `Allow`;
+  }
+  function settingsConnectorCardFrom(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر تغييراته بعبارة من ${service}. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.`;
+      case "de":
+        return `Seine Änderungen erscheinen als Von ${service}. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.`;
+      case "es":
+        return `Sus cambios aparecen como De ${service}. Ajustes, Integraciones lo lista, con Pausar y Quitar.`;
+      case "fr":
+        return `Ses changements apparaissent comme De ${service}. Réglages, Intégrations le liste, avec Mettre en pause et Retirer.`;
+      case "ja":
+        return `その変更は「${service} から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。`;
+      case "ko":
+        return `변경은 '${service}에서'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.`;
+      case "pt-BR":
+        return `As mudanças dele aparecem como De ${service}. Ajustes, Integrações o lista, com Pausar e Remover.`;
+      case "zh-Hans":
+        return `它的更改会显示为“来自 ${service}”。设置中的集成会列出它，并提供暂停和移除。`;
+      case "zh-Hant":
+        return `它的變更會顯示為「來自 ${service}」。設定中的整合會列出它，並提供暫停和移除。`;
+      case "en-XA":
+        return `[Çĥáñĝéš îţ ɱáķéš ŕéáð Ƒŕöɱ ${service}. Šéţţîñĝš, Îñţéĝŕáţîöñš ļîšţš îţ, ŵîţĥ Þáûšé áñð Ŕéɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changes it makes read From ‬${service}‮. Settings, Integrations lists it, with Pause and Remove.‬`;
+    }
+    return `Changes it makes read From ${service}. Settings, Integrations lists it, with Pause and Remove.`;
+  }
+  function settingsConnectorCardIntro(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب برنامج على هذا الكمبيوتر اسمه ${service} الاتصال عبر أمر MCP. كل بند أدناه مسموح فقط ما دام محددًا.`;
+      case "de":
+        return `Ein Programm auf diesem Computer namens ${service} möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.`;
+      case "es":
+        return `Un programa de este ordenador llamado ${service} pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.`;
+      case "fr":
+        return `Un programme de cet ordinateur nommé ${service} demande à se connecter avec la commande MCP. Chaque élément ci-dessous n'est permis que s'il est coché.`;
+      case "ja":
+        return `このコンピュータの ${service} というプログラムが、MCP コマンドでの接続を求めています。下の項目は、チェックされている間だけ許可されます。`;
+      case "ko":
+        return `이 컴퓨터의 ${service}라는 프로그램이 MCP 명령으로 연결을 요청했어요. 아래 항목은 체크된 동안만 허용돼요.`;
+      case "pt-BR":
+        return `Um programa deste computador chamado ${service} pediu para se conectar pelo comando MCP. Cada item abaixo só é permitido enquanto estiver marcado.`;
+      case "zh-Hans":
+        return `这台电脑上名为 ${service} 的程序请求通过 MCP 命令连接。下面每一项只在勾选时才被允许。`;
+      case "zh-Hant":
+        return `這台電腦上名為 ${service} 的程式要求透過 MCP 指令連線。下面每一項只在勾選時才被允許。`;
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ öñ ţĥîš çöɱþûţéŕ çáļļéð ${service} ášķéð ţö çöññéçţ ţĥŕöûĝĥ ţĥé ṀÇÞ çöɱɱáñð. Éáçĥ ţĥîñĝ ƀéļöŵ îš áļļöŵéð öñļý ŵĥîļé îţ îš ţîçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program on this computer called ‬${service}‮ asked to connect through the MCP command. Each thing below is allowed only while it is ticked.‬`;
+    }
+    return `A program on this computer called ${service} asked to connect through the MCP command. Each thing below is allowed only while it is ticked.`;
+  }
+  function settingsConnectorCardMay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنه`;
+      case "de":
+        return `Es darf`;
+      case "es":
+        return `Puede`;
+      case "fr":
+        return `Il peut`;
+      case "ja":
+        return `できること`;
+      case "ko":
+        return `할 수 있는 일`;
+      case "pt-BR":
+        return `Ele pode`;
+      case "zh-Hans":
+        return `它可以`;
+      case "zh-Hant":
+        return `它可以`;
+      case "en-XA":
+        return `[Îţ ɱáý ~~]`;
+      case "ar-XB":
+        return `‮It may‬`;
+    }
+    return `It may`;
+  }
+  function settingsConnectorCardNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس الآن`;
+      case "de":
+        return `Nicht jetzt`;
+      case "es":
+        return `Ahora no`;
+      case "fr":
+        return `Pas maintenant`;
+      case "ja":
+        return `今はしない`;
+      case "ko":
+        return `지금은 안 함`;
+      case "pt-BR":
+        return `Agora não`;
+      case "zh-Hans":
+        return `暂不`;
+      case "zh-Hant":
+        return `暫不`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function settingsConnectorCardPress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنه الضغط من تلقاء نفسه`;
+      case "de":
+        return `Es darf auf eigenes Wort drücken`;
+      case "es":
+        return `Puede pulsar, por su cuenta`;
+      case "fr":
+        return `Il peut appuyer, de son propre chef`;
+      case "ja":
+        return `自分の判断で押せるもの`;
+      case "ko":
+        return `스스로 누를 수 있는 것`;
+      case "pt-BR":
+        return `Ele pode apertar, por conta própria`;
+      case "zh-Hans":
+        return `它可以自行按下`;
+      case "zh-Hant":
+        return `它可以自行按下`;
+      case "en-XA":
+        return `[Îţ ɱáý þŕéšš, öñ îţš öŵñ ŵöŕð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It may press, on its own word‬`;
+    }
+    return `It may press, on its own word`;
+  }
+  function settingsConnectorCardTitle(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تسمح لـ ${service} باستخدام Infinitary؟`;
+      case "de":
+        return `${service} die Nutzung von Infinitary erlauben?`;
+      case "es":
+        return `¿Permitir que ${service} use Infinitary?`;
+      case "fr":
+        return `Autoriser ${service} à utiliser Infinitary ?`;
+      case "ja":
+        return `${service} に Infinitary の使用を許可しますか？`;
+      case "ko":
+        return `${service}에 Infinitary 사용을 허용할까요?`;
+      case "pt-BR":
+        return `Permitir que ${service} use o Infinitary?`;
+      case "zh-Hans":
+        return `允许 ${service} 使用 Infinitary 吗？`;
+      case "zh-Hant":
+        return `允許 ${service} 使用 Infinitary 嗎？`;
+      case "en-XA":
+        return `[Åļļöŵ ${service} ţö ûšé Îñƒîñîţáŕý? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow ‬${service}‮ to use Infinitary?‬`;
+    }
+    return `Allow ${service} to use Infinitary?`;
+  }
+  function settingsConnectorGrants(input2) {
+    const kinds = input2.kinds;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنه الضغط على: ${kinds}`;
+      case "de":
+        return `Darf bestätigen: ${kinds}`;
+      case "es":
+        return `Puede pulsar: ${kinds}`;
+      case "fr":
+        return `Peut appuyer sur : ${kinds}`;
+      case "ja":
+        return `押せる同意: ${kinds}`;
+      case "ko":
+        return `누를 수 있는 동의: ${kinds}`;
+      case "pt-BR":
+        return `Pode apertar: ${kinds}`;
+      case "zh-Hans":
+        return `可按下：${kinds}`;
+      case "zh-Hant":
+        return `可按下：${kinds}`;
+      case "en-XA":
+        return `[Ṁáý þŕéšš: ${kinds} ~~~~]`;
+      case "ar-XB":
+        return `‮May press: ‬${kinds}`;
+    }
+    return `May press: ${kinds}`;
+  }
+  function settingsConnectorIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.`;
+      case "de":
+        return `Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.`;
+      case "es":
+        return `Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.`;
+      case "fr":
+        return `Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement qu'avec l'autorisation que vous avez nommée.`;
+      case "ja":
+        return `MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。`;
+      case "ko":
+        return `MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.`;
+      case "pt-BR":
+        return `Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.`;
+      case "zh-Hans":
+        return `你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。`;
+      case "zh-Hant":
+        return `你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只能憑你指定的授權按下對應的同意。`;
+      case "en-XA":
+        return `[Þŕöĝŕáɱš ýöû ļéţ ûšé Îñƒîñîţáŕý ţĥŕöûĝĥ îţš ṀÇÞ çöɱɱáñð. Éáçĥ þŕéššéš á çöñšéñţ öñļý öñ ţĥé ĝŕáñţ ýöû ñáɱéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.‬`;
+    }
+    return `Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.`;
+  }
+  function settingsConnectorKindAllows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم محفوظة كإذن`;
+      case "de":
+        return `Ein Ja, das als erlaubt gilt`;
+      case "es":
+        return `Un sí guardado como permitido`;
+      case "fr":
+        return `Un oui gardé comme autorisé`;
+      case "ja":
+        return `許可として残る「はい」`;
+      case "ko":
+        return `허용으로 남는 '예'`;
+      case "pt-BR":
+        return `Um sim guardado como permitido`;
+      case "zh-Hans":
+        return `作为已允许保留的“是”`;
+      case "zh-Hant":
+        return `作為已允許保留的「是」`;
+      case "en-XA":
+        return `[Å ýéš ķéþţ áš áļļöŵéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A yes kept as allowed‬`;
+    }
+    return `A yes kept as allowed`;
+  }
+  function settingsConnectorKindBrowser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسليم متصفح مهمة`;
+      case "de":
+        return `Den Browser einer Aufgabe übergeben`;
+      case "es":
+        return `Entregar el navegador de una tarea`;
+      case "fr":
+        return `Remettre le navigateur d'une tâche`;
+      case "ja":
+        return `タスクのブラウザを引き渡す`;
+      case "ko":
+        return `작업의 브라우저 넘기기`;
+      case "pt-BR":
+        return `Entregar o navegador de uma tarefa`;
+      case "zh-Hans":
+        return `交出任务的浏览器`;
+      case "zh-Hant":
+        return `交出任務的瀏覽器`;
+      case "en-XA":
+        return `[Ĥáñð öṽéŕ á ţášķ'š ƀŕöŵšéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hand over a task's browser‬`;
+    }
+    return `Hand over a task's browser`;
+  }
+  function settingsConnectorKindDanger() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الضغط على زر مدمّر، مثل إسقاط مهمة`;
+      case "de":
+        return `Eine zerstörerische Schaltfläche drücken, etwa eine Aufgabe fallen lassen`;
+      case "es":
+        return `Pulsar un botón destructivo, como abandonar una tarea`;
+      case "fr":
+        return `Appuyer sur un bouton destructif, comme abandonner une tâche`;
+      case "ja":
+        return `タスクの削除など、元に戻せないボタンを押す`;
+      case "ko":
+        return `작업 삭제처럼 되돌릴 수 없는 버튼 누르기`;
+      case "pt-BR":
+        return `Apertar um botão destrutivo, como descartar uma tarefa`;
+      case "zh-Hans":
+        return `按下破坏性按钮，例如放弃任务`;
+      case "zh-Hant":
+        return `按下破壞性按鈕，例如捨棄任務`;
+      case "en-XA":
+        return `[Þŕéšš á ðéšţŕûçţîṽé ƀûţţöñ, šûçĥ áš ðŕöþþîñĝ á ţášķ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press a destructive button, such as dropping a task‬`;
+    }
+    return `Press a destructive button, such as dropping a task`;
+  }
+  function settingsConnectorKindDiscard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاهل مهمة`;
+      case "de":
+        return `Eine Aufgabe verwerfen`;
+      case "es":
+        return `Descartar una tarea`;
+      case "fr":
+        return `Abandonner une tâche`;
+      case "ja":
+        return `タスクを破棄`;
+      case "ko":
+        return `작업 폐기`;
+      case "pt-BR":
+        return `Descartar uma tarefa`;
+      case "zh-Hans":
+        return `放弃任务`;
+      case "zh-Hant":
+        return `捨棄任務`;
+      case "en-XA":
+        return `[Ðîšçáŕð á ţášķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Discard a task‬`;
+    }
+    return `Discard a task`;
+  }
+  function settingsConnectorKindIntegration() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموافقة على استدعاء تكامل`;
+      case "de":
+        return `Einen Integrationsaufruf genehmigen`;
+      case "es":
+        return `Aprobar una llamada de integración`;
+      case "fr":
+        return `Approuver un appel d'intégration`;
+      case "ja":
+        return `連携の呼び出しを承認する`;
+      case "ko":
+        return `연동 호출 승인`;
+      case "pt-BR":
+        return `Aprovar uma chamada de integração`;
+      case "zh-Hans":
+        return `批准集成调用`;
+      case "zh-Hant":
+        return `核准整合呼叫`;
+      case "en-XA":
+        return `[Åþþŕöṽé áñ îñţéĝŕáţîöñ çáļļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Approve an integration call‬`;
+    }
+    return `Approve an integration call`;
+  }
+  function settingsConnectorKindMerge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمج`;
+      case "de":
+        return `Zusammenführen`;
+      case "es":
+        return `Fusionar`;
+      case "fr":
+        return `Fusionner`;
+      case "ja":
+        return `マージ`;
+      case "ko":
+        return `병합`;
+      case "pt-BR":
+        return `Mesclar`;
+      case "zh-Hans":
+        return `合并`;
+      case "zh-Hant":
+        return `合併`;
+      case "en-XA":
+        return `[Ṁéŕĝé ~~]`;
+      case "ar-XB":
+        return `‮Merge‬`;
+    }
+    return `Merge`;
+  }
+  function settingsConnectorKindRequestWrite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال كتابة طلبها أحد الطاقم`;
+      case "de":
+        return `Einen Schreibzugriff senden, um den ein Crewmitglied bat`;
+      case "es":
+        return `Enviar una escritura que pidió un tripulante`;
+      case "fr":
+        return `Envoyer une écriture demandée par un équipier`;
+      case "ja":
+        return `クルーが求めた書き込みを送る`;
+      case "ko":
+        return `크루가 요청한 쓰기 보내기`;
+      case "pt-BR":
+        return `Enviar uma gravação que um tripulante pediu`;
+      case "zh-Hans":
+        return `发送船员请求的写入`;
+      case "zh-Hant":
+        return `傳送船員要求的寫入`;
+      case "en-XA":
+        return `[Šéñð á ŵŕîţé á çŕéŵɱáţé ášķéð ƒöŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send a write a crewmate asked for‬`;
+    }
+    return `Send a write a crewmate asked for`;
+  }
+  function settingsConnectorKindRequiredAction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأكيد إجراء مطلوب`;
+      case "de":
+        return `Eine erforderliche Aktion bestätigen`;
+      case "es":
+        return `Confirmar una acción necesaria`;
+      case "fr":
+        return `Confirmer une action requise`;
+      case "ja":
+        return `必要な操作を確認する`;
+      case "ko":
+        return `필요한 작업 확인`;
+      case "pt-BR":
+        return `Confirmar uma ação necessária`;
+      case "zh-Hans":
+        return `确认必需的操作`;
+      case "zh-Hant":
+        return `確認必要的操作`;
+      case "en-XA":
+        return `[Çöñƒîŕɱ á ŕéǫûîŕéð áçţîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Confirm a required action‬`;
+    }
+    return `Confirm a required action`;
+  }
+  function settingsConnectorKindValidation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموافقة على طلب تحقق`;
+      case "de":
+        return `Eine Validierungsanfrage genehmigen`;
+      case "es":
+        return `Aprobar una solicitud de validación`;
+      case "fr":
+        return `Approuver une demande de validation`;
+      case "ja":
+        return `検証リクエストを承認する`;
+      case "ko":
+        return `검증 요청 승인`;
+      case "pt-BR":
+        return `Aprovar um pedido de validação`;
+      case "zh-Hans":
+        return `批准验证请求`;
+      case "zh-Hant":
+        return `核准驗證要求`;
+      case "en-XA":
+        return `[Åþþŕöṽé á ṽáļîðáţîöñ ŕéǫûéšţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Approve a validation request‬`;
+    }
+    return `Approve a validation request`;
+  }
+  function settingsConnectorLastUsed(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر استخدام ${when}`;
+      case "de":
+        return `Zuletzt benutzt ${when}`;
+      case "es":
+        return `Último uso ${when}`;
+      case "fr":
+        return `Dernier usage ${when}`;
+      case "ja":
+        return `最終使用 ${when}`;
+      case "ko":
+        return `마지막 사용 ${when}`;
+      case "pt-BR":
+        return `Último uso ${when}`;
+      case "zh-Hans":
+        return `上次使用 ${when}`;
+      case "zh-Hant":
+        return `上次使用 ${when}`;
+      case "en-XA":
+        return `[Ļášţ ûšéð ${when} ~~~~]`;
+      case "ar-XB":
+        return `‮Last used ‬${when}`;
+    }
+    return `Last used ${when}`;
+  }
+  function settingsConnectorNeverUsed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُستخدم بعد`;
+      case "de":
+        return `Noch nicht benutzt`;
+      case "es":
+        return `Aún sin usar`;
+      case "fr":
+        return `Pas encore utilisé`;
+      case "ja":
+        return `未使用`;
+      case "ko":
+        return `아직 사용 안 함`;
+      case "pt-BR":
+        return `Ainda não usado`;
+      case "zh-Hans":
+        return `尚未使用`;
+      case "zh-Hant":
+        return `尚未使用`;
+      case "en-XA":
+        return `[Ñöţ ûšéð ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Not used yet‬`;
+    }
+    return `Not used yet`;
+  }
+  function settingsConnectorNoGrants() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يضغط على أي موافقة`;
+      case "de":
+        return `Bestätigt keine Einwilligungen`;
+      case "es":
+        return `No pulsa consentimientos`;
+      case "fr":
+        return `N'appuie sur aucun consentement`;
+      case "ja":
+        return `同意は押しません`;
+      case "ko":
+        return `동의를 누르지 않음`;
+      case "pt-BR":
+        return `Não aperta consentimentos`;
+      case "zh-Hans":
+        return `不按任何同意`;
+      case "zh-Hant":
+        return `不按任何同意`;
+      case "en-XA":
+        return `[Þŕéššéš ñö çöñšéñţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Presses no consents‬`;
+    }
+    return `Presses no consents`;
+  }
+  function settingsConnectorPause() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف مؤقت`;
+      case "de":
+        return `Pausieren`;
+      case "es":
+        return `Pausar`;
+      case "fr":
+        return `Mettre en pause`;
+      case "ja":
+        return `一時停止`;
+      case "ko":
+        return `일시중지`;
+      case "pt-BR":
+        return `Pausar`;
+      case "zh-Hans":
+        return `暂停`;
+      case "zh-Hant":
+        return `暫停`;
+      case "en-XA":
+        return `[Þáûšé ~~]`;
+      case "ar-XB":
+        return `‮Pause‬`;
+    }
+    return `Pause`;
+  }
+  function settingsConnectorPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا`;
+      case "de":
+        return `Pausiert`;
+      case "es":
+        return `En pausa`;
+      case "fr":
+        return `En pause`;
+      case "ja":
+        return `一時停止中`;
+      case "ko":
+        return `일시중지됨`;
+      case "pt-BR":
+        return `Em pausa`;
+      case "zh-Hans":
+        return `已暂停`;
+      case "zh-Hant":
+        return `已暫停`;
+      case "en-XA":
+        return `[Þáûšéð ~~]`;
+      case "ar-XB":
+        return `‮Paused‬`;
+    }
+    return `Paused`;
+  }
+  function settingsConnectorPick(input2) {
+    const kind = input2.kind;
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أراد الضغط على ${label}، وهذا يحتاج إلى إذن ${kind}`;
+      case "de":
+        return `Wollte ${label} drücken, was die Freigabe ${kind} braucht`;
+      case "es":
+        return `Quiso pulsar ${label}, que necesita el permiso ${kind}`;
+      case "fr":
+        return `A voulu appuyer sur ${label}, qui demande l'autorisation ${kind}`;
+      case "ja":
+        return `${label} を押そうとしましたが、${kind} の許可が必要です`;
+      case "ko":
+        return `${label} 버튼을 누르려 했지만 ${kind} 허용이 필요해요`;
+      case "pt-BR":
+        return `Quis apertar ${label}, que precisa da permissão ${kind}`;
+      case "zh-Hans":
+        return `想按下 ${label}，但这需要 ${kind} 授权`;
+      case "zh-Hant":
+        return `想按下 ${label}，但這需要 ${kind} 授權`;
+      case "en-XA":
+        return `[Ŵáñţéð ţö þŕéšš ${label}, ŵĥîçĥ ñééðš ţĥé ${kind} ĝŕáñţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Wanted to press ‬${label}‮, which needs the ‬${kind}‮ grant‬`;
+    }
+    return `Wanted to press ${label}, which needs the ${kind} grant`;
+  }
+  function settingsConnectorRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مسموح`;
+      case "de":
+        return `Nicht erlaubt`;
+      case "es":
+        return `No permitido`;
+      case "fr":
+        return `Non autorisé`;
+      case "ja":
+        return `許可されていません`;
+      case "ko":
+        return `허용되지 않음`;
+      case "pt-BR":
+        return `Não permitido`;
+      case "zh-Hans":
+        return `不允许`;
+      case "zh-Hant":
+        return `不允許`;
+      case "en-XA":
+        return `[Ñöţ áļļöŵéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not allowed‬`;
+    }
+    return `Not allowed`;
+  }
+  function settingsConnectorRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pt-BR":
+        return `Remover`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function settingsConnectorResume() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استئناف`;
+      case "de":
+        return `Fortsetzen`;
+      case "es":
+        return `Reanudar`;
+      case "fr":
+        return `Reprendre`;
+      case "ja":
+        return `再開`;
+      case "ko":
+        return `다시 시작`;
+      case "pt-BR":
+        return `Retomar`;
+      case "zh-Hans":
+        return `继续`;
+      case "zh-Hant":
+        return `繼續`;
+      case "en-XA":
+        return `[Ŕéšûɱé ~~]`;
+      case "ar-XB":
+        return `‮Resume‬`;
+    }
+    return `Resume`;
+  }
+  function settingsConnectorTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخدمات المتصلة`;
+      case "de":
+        return `Verbundene Dienste`;
+      case "es":
+        return `Servicios conectados`;
+      case "fr":
+        return `Services connectés`;
+      case "ja":
+        return `接続済みのサービス`;
+      case "ko":
+        return `연결된 서비스`;
+      case "pt-BR":
+        return `Serviços conectados`;
+      case "zh-Hans":
+        return `已连接的服务`;
+      case "zh-Hant":
+        return `已連線的服務`;
+      case "en-XA":
+        return `[Çöññéçţéð šéŕṽîçéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Connected services‬`;
+    }
+    return `Connected services`;
+  }
+  function settingsConnectorWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار ردك على بطاقته`;
+      case "de":
+        return `Wartet auf deine Antwort auf seiner Karte`;
+      case "es":
+        return `Esperando tu respuesta en su tarjeta`;
+      case "fr":
+        return `En attente de votre réponse sur sa carte`;
+      case "ja":
+        return `カードでのあなたの返答を待っています`;
+      case "ko":
+        return `카드에서 답을 기다리는 중`;
+      case "pt-BR":
+        return `Esperando sua resposta no cartão`;
+      case "zh-Hans":
+        return `正在卡片上等你回答`;
+      case "zh-Hant":
+        return `正在卡片上等你回答`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ öñ îţš çáŕð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your answer on its card‬`;
+    }
+    return `Waiting for your answer on its card`;
+  }
   function settingsControllingAway(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -165509,6 +166434,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCommandStopFailed,
     settingsCommandStopTitle,
     settingsCommandStopping,
+    settingsConnectorAbilityAnswer,
+    settingsConnectorAbilityNotes,
+    settingsConnectorAbilityRead,
+    settingsConnectorAbilityRun,
+    settingsConnectorAbilityTalk,
+    settingsConnectorCardAllow,
+    settingsConnectorCardFrom,
+    settingsConnectorCardIntro,
+    settingsConnectorCardMay,
+    settingsConnectorCardNotNow,
+    settingsConnectorCardPress,
+    settingsConnectorCardTitle,
+    settingsConnectorGrants,
+    settingsConnectorIntro,
+    settingsConnectorKindAllows,
+    settingsConnectorKindBrowser,
+    settingsConnectorKindDanger,
+    settingsConnectorKindDiscard,
+    settingsConnectorKindIntegration,
+    settingsConnectorKindMerge,
+    settingsConnectorKindRequestWrite,
+    settingsConnectorKindRequiredAction,
+    settingsConnectorKindValidation,
+    settingsConnectorLastUsed,
+    settingsConnectorNeverUsed,
+    settingsConnectorNoGrants,
+    settingsConnectorPause,
+    settingsConnectorPaused,
+    settingsConnectorPick,
+    settingsConnectorRefused,
+    settingsConnectorRemove,
+    settingsConnectorResume,
+    settingsConnectorTitle,
+    settingsConnectorWaiting,
     settingsControllingAway,
     settingsControllingCarriedOn,
     settingsControllingJoined,
@@ -170467,6 +171426,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCommandStopFailed": [],
     "settingsCommandStopTitle": [],
     "settingsCommandStopping": [],
+    "settingsConnectorAbilityAnswer": [],
+    "settingsConnectorAbilityNotes": [],
+    "settingsConnectorAbilityRead": [],
+    "settingsConnectorAbilityRun": [],
+    "settingsConnectorAbilityTalk": [],
+    "settingsConnectorCardAllow": [],
+    "settingsConnectorCardFrom": ["service"],
+    "settingsConnectorCardIntro": ["service"],
+    "settingsConnectorCardMay": [],
+    "settingsConnectorCardNotNow": [],
+    "settingsConnectorCardPress": [],
+    "settingsConnectorCardTitle": ["service"],
+    "settingsConnectorGrants": ["kinds"],
+    "settingsConnectorIntro": [],
+    "settingsConnectorKindAllows": [],
+    "settingsConnectorKindBrowser": [],
+    "settingsConnectorKindDanger": [],
+    "settingsConnectorKindDiscard": [],
+    "settingsConnectorKindIntegration": [],
+    "settingsConnectorKindMerge": [],
+    "settingsConnectorKindRequestWrite": [],
+    "settingsConnectorKindRequiredAction": [],
+    "settingsConnectorKindValidation": [],
+    "settingsConnectorLastUsed": ["when"],
+    "settingsConnectorNeverUsed": [],
+    "settingsConnectorNoGrants": [],
+    "settingsConnectorPause": [],
+    "settingsConnectorPaused": [],
+    "settingsConnectorPick": ["kind", "label"],
+    "settingsConnectorRefused": [],
+    "settingsConnectorRemove": [],
+    "settingsConnectorResume": [],
+    "settingsConnectorTitle": [],
+    "settingsConnectorWaiting": [],
     "settingsControllingAway": ["name"],
     "settingsControllingCarriedOn": ["name"],
     "settingsControllingJoined": ["address", "when"],
@@ -175030,7 +176023,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secrets-keep",
     "turn-on-event-screen",
     "secrets-bring",
-    "answer-run-card"
+    "answer-run-card",
+    "connector-allow",
+    "connector-decline"
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),
@@ -175451,7 +176446,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const SPELLINGS = ["fm", "inf"];
   const OWN_SPELLING = "inf";
   const THROUGH_THE_COMMAND = "command";
-  const throughSchema = literal(THROUGH_THE_COMMAND);
+  const CONNECTOR_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/;
+  const CONNECTOR_PREFIX = "connector:";
+  const throughSchema = union([
+    literal(THROUGH_THE_COMMAND),
+    string().startsWith(CONNECTOR_PREFIX).refine((value) => CONNECTOR_NAME.test(value.slice(CONNECTOR_PREFIX.length)))
+  ]);
   function isReadyDecision(card) {
     return !card.awaiting && card.actions.length > 0;
   }

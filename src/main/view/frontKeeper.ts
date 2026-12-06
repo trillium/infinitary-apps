@@ -19,6 +19,10 @@ export class FrontKeeper {
   keep(args: unknown[], viewer?: BrowserViewer): void {
     const source = (args[0] as { source?: string } | undefined)?.source;
     if (!source) return;
+    if ((args[0] as { gone?: true }).gone) {
+      this.pages.delete(source);
+      return;
+    }
     const first = !this.pages.has(source);
     this.pages.set(source, args);
     if (!first || !viewer) return;

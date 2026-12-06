@@ -43,7 +43,10 @@ type Phase = "starting" | "cards" | "nothing";
  */
 export function CardOverlay() {
   const frontReport = useRef<FrontReporter | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  // A warm panel is mounted before anyone sees it: it says what it shows once the key shows it.
   useEffect(() => {
+    if (!revealed) return;
     const reporter = startFrontReport({
       via: "panel",
       source: crypto.randomUUID(),
@@ -51,8 +54,11 @@ export function CardOverlay() {
       home: () => window.infinitary.app.healthcheck(),
     });
     frontReport.current = reporter;
-    return reporter.stop;
-  }, []);
+    return () => {
+      frontReport.current = null;
+      reporter.stop();
+    };
+  }, [revealed]);
   // A card that closes here takes focus with it: it lands on the next card, as in the window.
   useEffect(() => {
     const landing = focusLanding();
@@ -68,7 +74,6 @@ export function CardOverlay() {
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
   const [phase, setPhase] = useState<Phase>("starting");
-  const [revealed, setRevealed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     useShellStore.setState({ cardOverlayArriving: true });

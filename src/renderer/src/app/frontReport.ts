@@ -116,6 +116,7 @@ export function startFrontReport(options: {
   let reading: Promise<boolean> | undefined;
   let stopped = false;
   let leaving = false;
+  let sentOnce = false;
 
   const homeReads = (): Promise<boolean> => {
     if (reads !== undefined) return Promise.resolve(reads);
@@ -171,6 +172,7 @@ export function startFrontReport(options: {
     last = key;
     lastTouched = touchedAt;
     lastSentAt = now();
+    sentOnce = true;
     await options.send(report).catch(() => {
       // A report that did not arrive is sent again with the next change.
       last = undefined;
@@ -203,9 +205,25 @@ export function startFrontReport(options: {
   return {
     leave,
     stop: () => {
+      if (stopped) return;
       stopped = true;
       clearTimeout(timer);
       for (const stop of stops) stop();
+      // A page that stops while its window lives on (App remounted under a new language)
+      // must not leave its last word outranking the page that replaces it.
+      if (sentOnce) {
+        void options
+          .send({
+            shows: { kind: "nothing" },
+            inFront: false,
+            here: false,
+            touchedAt: null,
+            via: options.via,
+            source: options.source,
+            gone: true,
+          })
+          .catch(() => {});
+      }
     },
   };
 }

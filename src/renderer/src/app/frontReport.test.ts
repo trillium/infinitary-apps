@@ -150,6 +150,22 @@ describe("startFrontReport", () => {
     reporter.stop();
   });
 
+  // The review of 0596c4f: a language change remounts App under a new source, and the old
+  // reporter's last word (inFront true) must not outrank the page that replaces it.
+  it("says its page is gone when it stops after it reported, and says nothing if it never did", async () => {
+    const silent = start(["view-front"]);
+    silent.stop();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toEqual([]);
+
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toHaveLength(1);
+    reporter.stop();
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toMatchObject({ gone: true, inFront: false, source: sent[0]?.source });
+  });
+
   it("says it is not in front as the page goes", async () => {
     const reporter = start(["view-front"]);
     await vi.advanceTimersByTimeAsync(100);

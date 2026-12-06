@@ -232,8 +232,8 @@ The first mate offers, once per account, to have a crewmate write an account's a
   For Claude Code access, the click opens that account's sheet with the command in its field (`openReaderSheet` in `src/renderer/src/settings/AllowanceReaderSheet.tsx`); for a custom connection with a token command, it opens that connection's Edit dialog with its Allowance reader field filled in (`CustomApiAccountsSection` in `src/renderer/src/accounts/CustomApiConnections.tsx`).
   Neither saves anything: only Run it and save in the sheet, or Save and command approval in Edit, sets the reader, as for a command the person typed.
   The first mate's `show-settings` opens the same sheet or Edit dialog with the item alone.
-When one machine measures the allowance for several Claude accounts, a computer reads that machine's snapshot instead of asking the vendor itself: a pool of setup tokens names the place (`claudeTokenPool.quota`, `docs/run.md`, "A settings file"; `docs/claude-client.md`, "A pool of setup tokens").
-It is opt-in: with no `claudeTokenPool` in a run's settings and no saved pool (`claude-token-pool.json`, `docs/claude-client.md`, "The pool as a setting") nothing here applies.
+  When one machine measures the allowance for several Claude accounts, a computer reads that machine's snapshot instead of asking the vendor itself: a pool of setup tokens names the place (`claudeTokenPool.quota`, `docs/run.md`, "A settings file"; `docs/claude-client.md`, "A pool of setup tokens").
+  It is opt-in: with no `claudeTokenPool` in a run's settings and no saved pool (`claude-token-pool.json`, `docs/claude-client.md`, "The pool as a setting") nothing here applies.
 
 - **A source is a thin read.**
   `QuotaSource` (`src/core/quota/quotaSource.ts`) answers for one account with a `ProviderOutcome`, the same shape every other reading has, so a new place to read from is one adapter and no new kind of reading.

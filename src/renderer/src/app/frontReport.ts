@@ -1,7 +1,7 @@
 import type { FrontReport, FrontShows } from "@shared/viewFront";
 import { readsViewFront } from "@shared/viewFront";
 import { usePresence } from "../ambient/presence";
-import { lastWindowTouchAt, onWindowTouched } from "../cards/useSeenReport";
+import { frameFocusNotice, lastWindowTouchAt, onWindowTouched } from "../cards/useSeenReport";
 import { isHeldEntry, listRests, shownEntry } from "./stack";
 import { type ShellState, useShellStore } from "./store";
 
@@ -59,7 +59,13 @@ export const windowPage: FrontPage = {
     window.addEventListener("blur", changed);
     document.addEventListener("visibilitychange", changed);
     window.addEventListener("pagehide", left);
+    // Focus moving into or out of a card's frame passes the page by; the frame says so itself.
+    const notice = (event: MessageEvent) => {
+      if (frameFocusNotice(event)) changed();
+    };
+    window.addEventListener("message", notice);
     return () => {
+      window.removeEventListener("message", notice);
       stopTouches();
       window.removeEventListener("focus", changed);
       window.removeEventListener("blur", changed);
@@ -79,8 +85,9 @@ const contactOf = (mac: ShellState["thisMac"]) => (mac?.role === "view" ? mac.co
 type Home = { changes?: readonly string[] };
 
 export type FrontReporter = {
-  /** A page that fires events in a test or in the app; the stop ends the following. */
   stop: () => void;
+  /** Says at once that this page is not in front; resolves when the report is sent or cannot be. */
+  leave: () => Promise<void>;
 };
 
 /**
@@ -103,6 +110,8 @@ export function startFrontReport(options: {
   let lastTouched: number | null = null;
   let lastSentAt = Number.NEGATIVE_INFINITY;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  // A touch's wait is the only one a real change may replace.
+  let touchWait = false;
   let reads: boolean | undefined;
   let reading: Promise<boolean> | undefined;
   let stopped = false;
@@ -128,13 +137,19 @@ export function startFrontReport(options: {
     return mac?.role !== "view" || mac.contact === "in-reach";
   };
 
-  const settle = (ms: number) => {
-    if (stopped || timer !== undefined) return;
+  const settle = (ms: number, touch = false) => {
+    if (stopped) return;
+    if (timer !== undefined) {
+      if (!(touchWait && !touch)) return;
+      clearTimeout(timer);
+    }
+    touchWait = touch;
     timer = setTimeout(() => void flush(), ms);
   };
 
   const flush = async () => {
     timer = undefined;
+    touchWait = false;
     if (stopped || !reachable() || !(await homeReads()) || stopped) return;
     const touchedAt = page.touchedAt();
     const report: FrontReport = {
@@ -151,7 +166,7 @@ export function startFrontReport(options: {
       if (touchedAt === lastTouched) return;
       // A touch alone moves a report at most once in `TOUCH_REPORT_EVERY_MS`.
       const wait = TOUCH_REPORT_EVERY_MS - (now() - lastSentAt);
-      if (wait > 0) return settle(wait);
+      if (wait > 0) return settle(wait, true);
     }
     last = key;
     lastTouched = touchedAt;
@@ -163,11 +178,11 @@ export function startFrontReport(options: {
   };
 
   const schedule = () => settle(SETTLE_MS);
-  const leave = () => {
+  const leave = (): Promise<void> => {
     leaving = true;
     clearTimeout(timer);
     timer = undefined;
-    void flush();
+    return flush();
   };
 
   const stops = [
@@ -181,11 +196,12 @@ export function startFrontReport(options: {
       schedule();
     }),
     usePresence.subscribe(schedule),
-    page.follow(schedule, leave),
+    page.follow(schedule, () => void leave()),
   ];
   schedule();
 
   return {
+    leave,
     stop: () => {
       stopped = true;
       clearTimeout(timer);

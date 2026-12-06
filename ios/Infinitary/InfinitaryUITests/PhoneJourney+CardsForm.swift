@@ -94,6 +94,20 @@ extension PhoneJourney {
         XCTAssertEqual(shows["kind"] as? String, "card")
         XCTAssertNotNil(shows["cardId"] as? String)
         XCTAssertEqual(report["inFront"] as? Bool, true)
+        // Leaving the app tells the computer the phone is no longer in front, and coming back says it is again.
+        XCUIDevice.shared.press(.home)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.state != .runningForeground }, object: nil, timeout: 10), .completed,
+                       "Home leaves the app")
+        var newest: Bool?
+        for _ in 0..<20 where newest != false {
+            let calls = try XCTUnwrap(try await home("card-state", method: "GET")["calls"] as? [[String: Any]])
+            let last = calls.last { $0["channel"] as? String == "inf:view:front" }
+            newest = ((last?["args"] as? [[String: Any]])?.first)?["inFront"] as? Bool
+            if newest != false { try await Task.sleep(for: .milliseconds(500)) }
+        }
+        XCTAssertEqual(newest, false, "The newest front report says the phone left the front")
+        app.activate()
+        XCTAssertTrue(app.webViews.buttons["Try to leave the card"].waitForPresence(timeout: 10), app.debugDescription)
         let leaveFrame = app.webViews.buttons["Try to leave the card"]
         reveal(leaveFrame); tapOnPhone(leaveFrame)
         // A loaded child cannot navigate away or contact the loopback endpoint; the form journey still works below.

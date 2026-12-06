@@ -8,7 +8,13 @@ import type { Card } from "@shared/cards";
 import type { FrontReport } from "@shared/viewFront";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePresence } from "../ambient/presence";
-import { type FrontPage, frontShows, startFrontReport, TOUCH_REPORT_EVERY_MS } from "./frontReport";
+import {
+  type FrontPage,
+  frontShows,
+  startFrontReport,
+  TOUCH_REPORT_EVERY_MS,
+  windowPage,
+} from "./frontReport";
 import { useShellStore } from "./store";
 
 const card = (id: string): Card =>
@@ -161,5 +167,70 @@ describe("startFrontReport", () => {
     await vi.advanceTimersByTimeAsync(100);
     expect(sent).toEqual([]);
     reporter.stop();
+  });
+
+  it("sends a real change at once while a touch waits for its interval", async () => {
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    touched = 1_100;
+    clock += 100;
+    changed();
+    await vi.advanceTimersByTimeAsync(100);
+    shell({ cards: [card("card-b")] });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent.map((report) => report.shows)).toEqual([
+      { kind: "card", cardId: "card-a", lifecycleId: "life-1", offerId: "offer-1" },
+      { kind: "card", cardId: "card-b", lifecycleId: "life-1", offerId: "offer-1" },
+    ]);
+    reporter.stop();
+  });
+
+  it("on a Mac that controls another, sends only while that Mac is in reach and again at each reconnect", async () => {
+    const mac = (contact: string) => ({ role: "view", contact }) as never;
+    useShellStore.setState({ thisMac: mac("gone") });
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toEqual([]);
+
+    useShellStore.setState({ thisMac: mac("in-reach") });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toHaveLength(1);
+
+    useShellStore.setState({ thisMac: mac("gone") });
+    await vi.advanceTimersByTimeAsync(100);
+    useShellStore.setState({ thisMac: mac("in-reach") });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent.map((report) => report.shows)).toEqual([sent[0]?.shows, sent[0]?.shows]);
+    reporter.stop();
+  });
+
+  it("resolves leave once inFront false has been sent", async () => {
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    await reporter.leave();
+    expect(sent.map((report) => report.inFront)).toEqual([true, false]);
+    reporter.stop();
+  });
+});
+
+describe("windowPage.follow", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("hears a card frame's focus notice, as the seen report does, and nothing else posted", () => {
+    const heard = new Map<string, (event: unknown) => void>();
+    vi.stubGlobal("window", {
+      addEventListener: (type: string, listener: (event: unknown) => void) =>
+        heard.set(type, listener),
+      removeEventListener: (type: string) => heard.delete(type),
+    });
+    vi.stubGlobal("document", { addEventListener: () => {}, removeEventListener: () => {} });
+    const changed = vi.fn();
+    const stop = windowPage.follow(changed, () => {});
+    heard.get("message")?.({ data: { type: "interaction" } });
+    expect(changed).not.toHaveBeenCalled();
+    heard.get("message")?.({ data: { type: "focused" } });
+    expect(changed).toHaveBeenCalledTimes(1);
+    stop();
+    expect(heard.has("message")).toBe(false);
   });
 });

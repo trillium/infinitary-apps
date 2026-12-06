@@ -35,7 +35,10 @@ struct PhoneFrontTests {
         _ = outbox.take(card, now: start)
         var touched = card; touched.touchedAt = 1_500
         #expect(outbox.take(touched, now: start.addingTimeInterval(1)) == nil)
+        // The held touch says when it may go, so the phone sends it then instead of dropping it.
+        #expect(outbox.touchDue == PhoneFrontOutbox.touchEvery - 1)
         #expect(outbox.take(touched, now: start.addingTimeInterval(PhoneFrontOutbox.touchEvery)) != nil)
+        #expect(outbox.touchDue == nil)
     }
 
     @Test func aConnectionThatCameBackOrAFailureSendsTheNewestAgain() {

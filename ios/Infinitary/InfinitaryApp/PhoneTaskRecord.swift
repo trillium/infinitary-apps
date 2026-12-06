@@ -88,6 +88,7 @@ struct PhoneTaskRecord: View {
             // INF-589 item 12: a soft tap once the computer accepts a change from the record.
             .sensoryFeedback(.phone, trigger: sent)
             .onAppear { messageContext.taskID = initial.id }
+            .onChange(of: shown, initial: true) { _, now in messageContext.taskTab = now }
             .task(id: "\(session.contact)|\(shown)") {
                 guard session.contact == "in-reach" else { return }
                 // Only the open record polls; the board follows pushes. Transcript writes may follow their event.

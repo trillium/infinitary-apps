@@ -15,7 +15,7 @@ function windowPresent(): boolean {
  * focus sits inside a card's body gives that frame the focus, and the
  * window's own page hears no focus of its own.
  */
-function frameFocusNotice(event: MessageEvent): boolean {
+export function frameFocusNotice(event: MessageEvent): boolean {
   const data: unknown = event.data;
   return typeof data === "object" && data !== null && "type" in data && data.type === "focused";
 }

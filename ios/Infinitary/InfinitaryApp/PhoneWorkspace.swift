@@ -17,6 +17,8 @@ extension EnvironmentValues {
     var card: Card?
     var cardsVisible = true
     var taskID: String?
+    /// The tab the open task record shows, for what this phone tells the computer is in front.
+    var taskTab = "info"
     /// INF-1517: a card a Tasks row brought back, shown on Home once the computer's stack holds it again.
     var restoring: String?
     /// INF-1524: a task key pressed on a card, for Tasks to open its record.
@@ -136,6 +138,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     let composer: Composer?
     @Environment(\.scenePhase) private var scenePhase
     @State private var front = PhoneFrontOutbox()
+    @State private var frontLater: Task<Void, Never>?
     @State private var panelKeySelected = false
     @Environment(\.horizontalSizeClass) private var horizontalSize
     @Environment(\.verticalSizeClass) private var verticalSize
@@ -249,7 +252,15 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
 
     /// Sends what this phone shows to a computer that keeps it, once per change (`PhoneFrontOutbox`).
     private func tellFront() {
-        guard session.homeHearsFront, session.canChange, let argument = front.take(frontReport, now: Date()) else { return }
+        guard session.homeHearsFront, session.canChange else { return }
+        frontLater?.cancel()
+        guard let argument = front.take(frontReport, now: Date()) else {
+            // A touch held back goes once its interval is over, so the computer learns who was touched last.
+            if let due = front.touchDue {
+                frontLater = Task { try? await Task.sleep(for: .seconds(due)); if !Task.isCancelled { tellFront() } }
+            }
+            return
+        }
         Task {
             do { _ = try await session.request(.viewFront, args: [argument], as: PhoneJSON.self) }
             catch { front.failed() }
@@ -262,7 +273,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         let active = scenePhase == .active
         let shows: PhoneFrontReport.Shows
         if let task = messageContext.taskID {
-            shows = .task(id: task, tab: "info")
+            shows = .task(id: task, tab: messageContext.taskTab)
         } else if shown == .home, messageContext.cardsVisible {
             switch messageContext.card {
             case .current(let id):

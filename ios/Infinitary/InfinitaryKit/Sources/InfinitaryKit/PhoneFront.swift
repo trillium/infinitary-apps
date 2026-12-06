@@ -53,15 +53,20 @@ public struct PhoneFrontOutbox: Sendable {
     public static let touchEvery: TimeInterval = 5
     private var sent: PhoneFrontReport?
     private var sentAt: Date?
+    /// Seconds from the last take until a touch it held back may go; nil when nothing waits.
+    public private(set) var touchDue: TimeInterval?
 
     public init() {}
 
     /// The argument to send for `report` now, or nil when the computer already has it.
     public mutating func take(_ report: PhoneFrontReport, now: Date) -> [String: Any]? {
+        touchDue = nil
         if let sent, let sentAt {
             var rest = report; rest.touchedAt = sent.touchedAt
             if rest == sent {
-                guard report.touchedAt != sent.touchedAt, now.timeIntervalSince(sentAt) >= Self.touchEvery else { return nil }
+                guard report.touchedAt != sent.touchedAt else { return nil }
+                let waited = now.timeIntervalSince(sentAt)
+                guard waited >= Self.touchEvery else { touchDue = Self.touchEvery - waited; return nil }
             }
         }
         sent = report; sentAt = now
@@ -69,7 +74,7 @@ public struct PhoneFrontOutbox: Sendable {
     }
 
     /// The computer did not take the last report: the next one goes whole.
-    public mutating func failed() { sent = nil; sentAt = nil }
+    public mutating func failed() { sent = nil; sentAt = nil; touchDue = nil }
 
     /// A connection came back: the computer holds no row of this phone.
     public mutating func reconnected() { failed() }

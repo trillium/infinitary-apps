@@ -66,7 +66,9 @@ describe("what each view shows the captain", () => {
     const rows = () =>
       core.services.frontSurfaces.all().map((row) => [row.surface, row.report.shows]);
 
-    await core.dispatch("inf:view:front", [report("card-window")]);
+    const gone: (() => void)[] = [];
+    const window = { show: () => {}, onGone: (listener: () => void) => gone.push(listener) };
+    await core.dispatch("inf:view:front", [report("card-window")], { kind: "captain" }, window);
     await phone.invoke("inf:view:front", [report("card-phone")]);
     expect(rows()).toEqual([
       [
@@ -87,14 +89,13 @@ describe("what each view shows the captain", () => {
       false,
     ]);
 
+    // A window that dies without saying it left (a crash, no pagehide) holds no row either.
+    for (const listener of gone) listener();
+    await waitFor(() => core.services.frontSurfaces.all().length === 1, 10_000);
+    expect(rows()[0]?.[0]).toBe(grant.deviceId);
+
     await core.dispatch("inf:devices:remove", [grant.deviceId]);
     expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
-    await waitFor(() => core.services.frontSurfaces.all().length === 1, 10_000);
-    expect(rows()).toEqual([
-      [
-        HOME_SURFACE,
-        { kind: "card", cardId: "card-window", lifecycleId: "life-1", offerId: "offer-1" },
-      ],
-    ]);
+    await waitFor(() => core.services.frontSurfaces.all().length === 0, 10_000);
   }, 60_000);
 });

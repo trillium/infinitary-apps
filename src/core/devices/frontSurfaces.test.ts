@@ -6,6 +6,7 @@
 import type { FrontReport } from "@shared/viewFront";
 import { describe, expect, it } from "vitest";
 import { asAView } from "../askedFromAView";
+import type { BrowserViewer } from "../browser/browserViews";
 import { FrontSurfaces, HOME_SURFACE } from "./frontSurfaces";
 
 const PHONE = "device-phone";
@@ -78,5 +79,24 @@ describe("FrontSurfaces", () => {
       true,
     );
     expect(front.all()[0]?.report.inFront).toBe(false);
+  });
+
+  it("forgets a window's report when its viewer goes, so a window that died without saying so holds no row", () => {
+    const front = new FrontSurfaces({ now: () => 1 });
+    const gone: (() => void)[] = [];
+    const viewer = (): BrowserViewer => ({
+      show: () => {},
+      onGone: (listener) => gone.push(listener),
+    });
+    const [first, second] = [viewer(), viewer()];
+    front.report(HOME_SURFACE, card("card-a"), first);
+    front.report(HOME_SURFACE, card("card-b", { inFront: false }), second);
+    expect(front.all()[0]?.report.shows).toMatchObject({ cardId: "card-a" });
+
+    gone[0]?.();
+    expect(front.all()[0]?.report).toMatchObject({ inFront: false, shows: { cardId: "card-b" } });
+    gone[1]?.();
+    expect(front.all()).toEqual([]);
+    expect(front.change()).toBe(3);
   });
 });

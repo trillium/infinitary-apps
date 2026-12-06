@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
-import { startFrontReport } from "../app/frontReport";
+import { type FrontReporter, startFrontReport } from "../app/frontReport";
 import { guardHeldPresses } from "../app/heldKeys";
 import { mainDraftOf } from "../app/lendDraft";
 import { followNotTypingKeys } from "../app/notTypingKeys";
@@ -42,16 +42,17 @@ type Phase = "starting" | "cards" | "nothing";
  * and the window's message, back before it goes.
  */
 export function CardOverlay() {
-  useEffect(
-    () =>
-      startFrontReport({
-        via: "panel",
-        source: crypto.randomUUID(),
-        send: (report) => window.infinitary.view.front(report),
-        home: () => window.infinitary.app.healthcheck(),
-      }).stop,
-    [],
-  );
+  const frontReport = useRef<FrontReporter | null>(null);
+  useEffect(() => {
+    const reporter = startFrontReport({
+      via: "panel",
+      source: crypto.randomUUID(),
+      send: (report) => window.infinitary.view.front(report),
+      home: () => window.infinitary.app.healthcheck(),
+    });
+    frontReport.current = reporter;
+    return reporter.stop;
+  }, []);
   // A card that closes here takes focus with it: it lands on the next card, as in the window.
   useEffect(() => {
     const landing = focusLanding();
@@ -115,9 +116,11 @@ export function CardOverlay() {
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
-    void settleOverlayDrafts()
-      .catch(() => {})
-      .finally(() => void window.infinitary.cardOverlay.hide());
+    // The panel's window is destroyed after hide, which runs no pagehide: it says it is gone first.
+    void Promise.all([
+      settleOverlayDrafts().catch(() => {}),
+      frontReport.current?.leave().catch(() => {}),
+    ]).finally(() => void window.infinitary.cardOverlay.hide());
   }, []);
 
   useEffect(() => window.infinitary.cardOverlay.onLeave(leave), [leave]);

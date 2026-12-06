@@ -36,6 +36,7 @@ import { prepareComposerTurn } from "./composerTurn";
 import { CONTRACT_CHANGES } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
+import { HOME_SURFACE } from "./devices/frontSurfaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
@@ -158,6 +159,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:browser:watch",
   "inf:browser:unwatch",
   "inf:browser:size",
+  "inf:view:front",
   // This computer's window, named by its own connection: it says it is
   // open, and holds the crew's saved work while it installs an update.
   "inf:own-window:here",
@@ -1563,6 +1565,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     channel: CoreInvokeChannel,
     rawArgs: unknown,
     viewer: BrowserViewer,
+    actor?: CoreActor,
   ): Promise<unknown> => {
     if (channel === "inf:browser:watch") {
       const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
@@ -1589,6 +1592,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     if (channel === "inf:update:hold") {
       return updateHold(viewer, ...parseInvokeRequest("inf:update:hold", rawArgs));
     }
+    if (channel === "inf:view:front") {
+      const [report] = parseInvokeRequest("inf:view:front", rawArgs);
+      // The surface is the paired device that asks, which only the actor says this early.
+      const surface = actor?.kind === "captain" && actor.view ? actor.view : HOME_SURFACE;
+      services.frontSurfaces.report(surface, report, viewer);
+      return { ok: true };
+    }
     if (channel === "inf:window:front" || channel === "inf:window:someone-here") {
       const [said] = parseInvokeRequest(channel, rawArgs);
       services.someoneHere[channel === "inf:window:front" ? "front" : "here"](viewer, said);
@@ -1607,7 +1617,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<InvokeResponse<C>> => {
     if (isWorkInvokeChannel(channel)) return answerWork(channel, rawArgs, actor);
     if (viewer && VIEWER_CHANNELS.has(channel) && (actor ?? { kind: "captain" }).kind === "captain")
-      return answerViewer(channel, rawArgs, viewer) as Promise<InvokeResponse<C>>;
+      return answerViewer(channel, rawArgs, viewer, actor) as Promise<InvokeResponse<C>>;
     // A paired phone's own word, handed only by that phone (`./phoneAsks.ts`).
     if (isPhoneAsk(channel))
       return answerPhoneAsk(services, channel, rawArgs, actor) as Promise<InvokeResponse<C>>;

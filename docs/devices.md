@@ -1815,13 +1815,14 @@ A surface sends `inf:view:front` (`view-front.md`, `frontReportSchema` in `src/s
   The phone sends `false` as it goes inactive or to the background.
 - `here`: someone is at the computer or phone, or `null` where it cannot tell.
 - `touchedAt` and `via` (`window` or `panel`): the captain's last touch, which a surface sends at most once in five seconds when it alone changed.
-- `source`: which of one device's windows reports.
-  A window that is not the one in front says `inFront: false` without taking the front from the window that said `true`.
+- `source`: which of one device's windows reports, where the connection does not tell windows apart.
+  A window that is not the one in front says `inFront: false` without taking the front from a window that said `true`.
 
 The core keeps the newest report per surface in `FrontSurfaces` (`src/core/devices/frontSurfaces.ts`), the one writer, in memory only and never saved.
 Each row has `since`, when what it shows, `inFront`, `here` or `via` last changed, and a change number: one counter for the computer that every kept change, and every dropped row, moves, so a reader can wait for the next change.
 A repeated report moves nothing.
-A row goes when its surface's last connection goes (`onViewDevice`); this computer's own row stays until its window reports it is not in front.
+Each window's or connection's own report is kept with it and forgotten when it goes (`onGone`, as `SomeoneHere` does), so a window that dies without saying so holds no row.
+A row goes when its surface's last window goes or its last connection goes (`onViewDevice`); this computer's own row is never dropped while a window of it lives, and a window that says it is not in front only sets `inFront: false`.
 
 Where it is sent:
 

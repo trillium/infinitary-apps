@@ -196,26 +196,45 @@ function passwordFieldRefusal(body: string): string | undefined {
   return walk(parseDocument(body).children as DomNode[]) ? PASSWORD_FIELD_REFUSAL : undefined;
 }
 
+// i18n-exempt: served to the agent that wrote the card, never shown to a person
+export const LOOPBACK_NAME_WORDS = "names a loopback address";
+
+/**
+ * Typed forms of a loopback name: `localhost` and any `.localhost` name under
+ * it (`app.localhost`), the IPv4 loopback and unspecified addresses and IPv6's
+ * `[::1]`, each with an optional port. A longer name that merely contains one
+ * (`mylocalhost`, `localhost.example.com`) is another machine's.
+ */
+const LOOPBACK_NAME =
+  /(?<![\w.-])(?:(?:[a-z0-9-]+\.)*localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?![\w-]|\.\w)(:\d+)?/i;
+
+/** Attributes whose words a person reads or sends: links, pictures, labels, fields and drafts. */
+const LOOPBACK_ATTRIBUTES = [
+  "href",
+  "src",
+  "alt",
+  "title",
+  "aria-label",
+  "value",
+  "placeholder",
+  "data-inf-draft",
+];
+
 /**
  * A product fact: a card is read on the captain's computer, where
  * `localhost` names that computer and nothing else, so a loopback name in a
  * card's words points at the wrong machine. The refusal names the repair:
- * the computer's Tailscale short name with the same port, such as
- * `macbook:8300`. Only the name's typed forms are read (the word, the IPv4
- * and IPv6 loopback addresses and the unspecified address), never a
- * judgment of what the sentence means. Script and style are not copy.
+ * the private network name of the computer that serves it, such as its
+ * Tailscale short name, with the card's own port. Only the name's typed forms
+ * are read, never a judgment of what the sentence means; the title, each
+ * action's label and the copy are read, and script and style are not copy.
  */
-// i18n-exempt: served to the agent that wrote the card, never shown to a person
-export const LOOPBACK_NAME_WORDS = "names a loopback address";
-
-const LOOPBACK_NAME =
-  /(?<![\w.-])(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?![\w-]|\.\w)(:\d+)?/i;
-
-const LOOPBACK_ATTRIBUTES = ["href", "src", "alt", "title", "aria-label"];
-
 function loopbackNameRefusal(card: ShapedCard): string | undefined {
   const found = (text: string) => LOOPBACK_NAME.exec(text);
   let hit = found(card.title);
+  for (const action of card.actions) {
+    if (!hit && action.label) hit = found(action.label);
+  }
   const walk = (nodes: DomNode[]): void => {
     for (const node of nodes) {
       if (hit) return;
@@ -233,9 +252,9 @@ function loopbackNameRefusal(card: ShapedCard): string | undefined {
   };
   walk(parseDocument(card.body, { decodeEntities: true }).children as DomNode[]);
   if (!hit) return undefined;
-  const port = hit[1] ?? ":8300";
+  const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
-  return `the card ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write that computer's Tailscale short name with the same port instead, such as macbook${port}.`;
+  return `the card ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
 }
 
 /** A product fact: the usual card's figure column, a 560 px card less its

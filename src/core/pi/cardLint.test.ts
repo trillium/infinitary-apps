@@ -27,6 +27,7 @@ import {
   writeInGaps,
 } from "./cardLint";
 import { type EmittedCard, resolveFirstmateCardId } from "./cardTool";
+import { storyPartRefusal } from "./changePresentation";
 
 /** The one settle effect a merge offer carries (cards/tasks/agents P1): the host resolves the posture. */
 const MERGE = { kind: "merge", after: "close" } as const;
@@ -256,6 +257,11 @@ describe("lintCardShape (both boundaries)", () => {
       ["<p>Listening on 0.0.0.0:8300.</p>", "0.0.0.0:8300"],
       ['<p>See <a href="http://localhost:4000/x">the page</a>.</p>', "localhost:4000"],
       ['<p>Shown:</p><img src="x.png" alt="the app at localhost:8300">', "localhost:8300"],
+      ['<p>Open it.</p><input name="u" value="http://localhost:8300/">', "localhost:8300"],
+      ['<p>Open it.</p><input name="u" placeholder="localhost:3000">', "localhost:3000"],
+      ['<p>Ask:</p><button data-inf-draft="Is localhost:8300 up?">Ask</button>', "localhost:8300"],
+      ["<p>Open app.localhost:1355 now.</p>", "app.localhost:1355"],
+      ["<p>Open a.b.localhost:1355 now.</p>", "a.b.localhost:1355"],
     ];
     for (const [body, name] of hits) {
       const refusal = lintCardShape(note({ body }));
@@ -263,15 +269,32 @@ describe("lintCardShape (both boundaries)", () => {
       expect(refusal, body).toContain(`"${name}"`);
     }
     // The repair keeps the card's own port.
-    expect(lintCardShape(note({ body: "<p>Open localhost:5173.</p>" }))).toContain("macbook:5173");
+    expect(lintCardShape(note({ body: "<p>Open localhost:5173.</p>" }))).toContain(
+      "with the same port (name:5173)",
+    );
+    // A card that gave no port gets no invented one, and no real computer's name.
+    const noPort = lintCardShape(note({ body: "<p>Open localhost to look.</p>" })) ?? "";
+    expect(noPort).toContain(LOOPBACK_NAME_WORDS);
+    expect(noPort).not.toMatch(/port|macbook|8300/);
     // A decision's title is card text too.
     expect(lintCardShape(decision({ title: "Is localhost:8300 right?" }))).toContain(
       LOOPBACK_NAME_WORDS,
     );
+    // An action's label is card text too.
+    expect(
+      lintCardShape(
+        decision({
+          actions: [
+            { id: "open", label: "Open localhost:8300", default: true },
+            { id: "wait", label: "Wait" },
+          ],
+        }),
+      ),
+    ).toContain(LOOPBACK_NAME_WORDS);
     // The short name, a longer address or name, and a script's words are not refused.
     for (const body of [
       "<p>Open macbook:8300 to look.</p>",
-      "<p>Open 1127.0.0.1 or 127.0.0.1.5 or mylocalhost or localhost.example.com.</p>",
+      "<p>Open 1127.0.0.1 or 127.0.0.1.5 or mylocalhost or localhost.example.com or app.localhost.example.com.</p>",
       "<p>Done.</p><figure><script>const u = 'http://localhost:8300';</script></figure>",
     ]) {
       expect(lintCardShape(note({ body })) ?? "", body).not.toContain(LOOPBACK_NAME_WORDS);
@@ -863,7 +886,28 @@ describe("lintCardShape (both boundaries)", () => {
   });
 });
 
+describe("a story part at prepare_change", () => {
+  it("refuses a loopback name in a part and passes one that names the serving computer", () => {
+    expect(storyPartRefusal("<p>Served at localhost:5173.</p>", "Show the page")).toContain(
+      "with the same port (name:5173)",
+    );
+    expect(storyPartRefusal("<p>Served at studio:5173.</p>", "Show the page")).toBeUndefined();
+  });
+});
+
 describe("lintCrewmateCard", () => {
+  it("refuses a loopback name at the crewmate's boundary and passes look-alikes", () => {
+    expect(lintCrewmateCard(note({ title: "Try localhost:8300" }))).toContain(
+      "with the same port (name:8300)",
+    );
+    expect(lintCrewmateCard(note({ body: "<p>Open 127.0.0.1:8300.</p>" }))).toContain(
+      LOOPBACK_NAME_WORDS,
+    );
+    expect(
+      lintCrewmateCard(note({ body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>" })),
+    ).toBeUndefined();
+  });
+
   it("refuses the host's own effect: the agent-down cards are the app's, never a crewmate's", () => {
     expect(
       lintCrewmateCard(
@@ -1159,6 +1203,27 @@ describe("lintCrewmateCard", () => {
 });
 
 describe("lintFirstmateCard", () => {
+  it("refuses a loopback name at the first mate's boundary and passes look-alikes", () => {
+    const known = context();
+    expect(lintFirstmateCard(note({ body: "<p>Open localhost:8300.</p>" }), known)).toContain(
+      "with the same port (name:8300)",
+    );
+    expect(
+      lintFirstmateCard(
+        note({ body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>" }),
+        known,
+      ),
+    ).toBeUndefined();
+    expect(
+      lintFirstmateCard(
+        note({
+          body: "<p>Done.</p><figure><script>fetch('http://localhost:8300')</script></figure>",
+        }),
+        known,
+      ),
+    ).toBeUndefined();
+  });
+
   it("INF-2714: a note is the first mate's own card, naming its tasks only in related, apart from a review relay", () => {
     // The captain's direction A: an answer that names a task as its own
     // took that task's head, origin line and question life (card-fm-12).

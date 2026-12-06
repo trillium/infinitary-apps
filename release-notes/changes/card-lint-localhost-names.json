@@ -1,9 +1,0 @@
-{
-  "entries": [],
-  "exclusions": [
-    {
-      "id": "card-lint-localhost-names",
-      "reason": "The card check refuses a loopback name such as localhost:8300 in an agent's card and names the computer's Tailscale short name as the repair; it changes only what agents are told when a card is refused."
-    }
-  ]
-}

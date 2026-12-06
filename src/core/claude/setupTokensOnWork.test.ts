@@ -403,6 +403,9 @@ describe("setup-token files on a work computer", () => {
         idleClients += 1;
       },
       setupTokenDir: tokenDir,
+      // A scratch folder and a stand-in store read, so a renewal that got past its guard never reads the real ~/.claude.
+      configDir: () => join(root, "claude"),
+      readStore: async () => ({ state: "absent" }),
     });
     await expect(
       backend.renew({ providerId: CLAUDE_PROVIDER_ID, accountId: id, dir }, "vendor_rejected"),

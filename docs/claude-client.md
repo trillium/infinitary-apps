@@ -519,7 +519,7 @@ The account's access is then `setup-token` when no organization's or the person'
 
 Only a settings tier can name the address requests go to (`CLAUDE_GATEWAY_SOURCES`); a setup token never does.
 It serves the computer the run is on: a computer a task is placed on reads none, and the app's window with no run settings file reads the saved pool and the token folder ("The pool as a setting", "A folder of setup tokens").
-A token the app keeps in its own protected secrets is read the same way ("The pool as a setting"); a Settings control that adds one is not built yet, and the program or pool a run names comes first (`docs/secrets.md`, the Claude row).
+A token the app keeps in its own protected secrets is read the same way ("The pool as a setting"); Settings → Intelligence → Subscriptions adds one ([The pool as a setting](#the-pool-as-a-setting)), and the program or pool a run names comes first (`docs/secrets.md`, the Claude row).
 
 `src/core/claude/claudeSetupToken.test.ts` holds the program's reading, the token reaching a rolling and a one-shot client and no other, and `claudeAuth.test.ts` the account's access, stamp and order against a company's token command.
 
@@ -570,6 +570,14 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   When every token is held, the cut-off stands and the account is held until the earliest held token's reset, and a pick then runs on the token that resets first.
   Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
   The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.
+- **The box in Settings.**
+  Settings → Intelligence → Subscriptions holds the pool's box (`ClaudeTokenPoolBox`, beside the Custom API accounts): the token the next turn runs on and why, the rule, the reserve, the allowance source and the tokens in order.
+  The window reads and changes the pool through two channels, `inf:settings:claude-pool:get` and `inf:settings:claude-pool:change` (`claudeTokenPoolRoutes`, `src/core/claude/claudeTokenPoolChange.ts`); a change is one of save, add, replace, rename, move, pause or remove, answers the view it leaves or a named problem, and the store stays the file's one writer.
+  A view names a pasted token only by a fingerprint, eight hex digits of a one-way hash of its value, and a token file by its path; it never carries a value.
+  The next token comes from the same pick a turn makes (`poolNextOn`) without opening any token, and the box says why it is first, is the most left, or took its place when the token above it was held, spent, at its reserve or unreadable.
+  Rows move by drag and by arrows, with a spoken line for the new place; each row has Paused, Rename, Replace token and Remove.
+  Renaming moves a token's hold with it, and a replaced token keeps its place and its paused state.
+  A run's settings file that names a token source leaves the box showing the saved pool with a line saying the run's own source wins.
 
 ## A folder of setup tokens
 

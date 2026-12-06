@@ -45,6 +45,11 @@ import type {
   ClaudeTokenMintAnswer,
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
+import type {
+  ClaudeTokenPoolChange,
+  ClaudeTokenPoolChanged,
+  ClaudeTokenPoolView,
+} from "./claudeTokenPool";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -978,6 +983,8 @@ export type FirstmateApi = {
     getClaudeTokens: () => Promise<ClaudeTokenFolderView>;
     changeClaudeTokens: (change: ClaudeTokenChange) => Promise<ClaudeTokenChanged>;
     mintClaudeToken: (request: ClaudeTokenMintRequest) => Promise<ClaudeTokenMintAnswer>;
+    getClaudeTokenPool: () => Promise<ClaudeTokenPoolView>;
+    changeClaudeTokenPool: (change: ClaudeTokenPoolChange) => Promise<ClaudeTokenPoolChanged>;
     getUsageConnection: () => Promise<UsageConnectionView>;
     saveUsageConnection: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
     removeUsageConnection: () => Promise<UsageConnectionView>;

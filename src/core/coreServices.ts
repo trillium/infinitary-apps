@@ -1,3 +1,8 @@
+import type {
+  ClaudeTokenPoolChange,
+  ClaudeTokenPoolChanged,
+  ClaudeTokenPoolView,
+} from "@shared/claudeTokenPool";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
 import type { DeviceChip, DeviceInvite, DeviceInviteRequest, DeviceSystem } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
@@ -206,6 +211,11 @@ export type CoreServices = {
       save: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
       remove: () => Promise<UsageConnectionView>;
     };
+  };
+  /** Settings → Subscriptions' Claude token pool box (docs/claude-client.md, "The pool as a setting"). */
+  claudeTokenPool: {
+    view: () => Promise<ClaudeTokenPoolView>;
+    change: (change: ClaudeTokenPoolChange) => Promise<ClaudeTokenPoolChanged>;
   };
   /** Settings → Intelligence's cost limit row: the app's own limit and what it would have asked about (docs/usage.md). */
   costLimit: {

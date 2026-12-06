@@ -17,7 +17,7 @@ import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
 import { readSetupToken } from "./claude/claudeSetupToken";
 import { adoptDefaultTokenFolder } from "./claude/claudeTokenFolder";
-import { keepClaudeTokenPool } from "./claude/claudeTokenPoolStore";
+import { keepClaudeTokenPoolRoutes } from "./claude/claudeTokenPoolChange";
 import { createClaudeSessionFactory } from "./claude/session";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
@@ -704,7 +704,7 @@ export async function createServices(
       (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
   });
   // The Claude token pool the person keeps as a setting; a run's settings file, applied earlier, wins.
-  keepClaudeTokenPool(paths.userData, integrationKeys);
+  const claudeTokenPool = keepClaudeTokenPoolRoutes(paths.userData, integrationKeys);
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
   const {
     integrations,
@@ -1590,6 +1590,7 @@ export async function createServices(
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
     claudeTokens: claudeTokenFoldersFor({ dir: paths.userData }),
+    claudeTokenPool,
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

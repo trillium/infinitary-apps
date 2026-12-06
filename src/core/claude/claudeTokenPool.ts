@@ -263,43 +263,50 @@ export async function pickPoolToken(options: ReadPoolOptions = {}): Promise<Pool
   return undefined;
 }
 
+type Candidate = { entry: PoolToken; index: number; view?: QuotaView; headroom?: number };
+
+/**
+ * The usable tokens in the order a turn tries them: the settings' order, or,
+ * with a quota source, the rule's own ranking of the readings.
+ */
+async function orderAmong(
+  pool: TokenPool,
+  usable: Array<{ entry: PoolToken; index: number }>,
+): Promise<Candidate[]> {
+  const quota = pool.quota;
+  if (!quota) return usable;
+  const ranked: Candidate[] = await Promise.all(
+    usable.map(async (candidate) => {
+      const view = await quota.view(candidate.entry.account);
+      return { ...candidate, view, headroom: headroomOf(view.outcome) };
+    }),
+  );
+  const byMostLeft = (list: Candidate[]) =>
+    [...list].sort(
+      (a, b) =>
+        rank(a.headroom) - rank(b.headroom) ||
+        (b.headroom ?? 0) - (a.headroom ?? 0) ||
+        a.index - b.index,
+    );
+  if (pool.rule !== "order") return byMostLeft(ranked);
+  const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
+  // Unread allowance is not known spent, so the token keeps its place in the order. A token
+  // inside its reserve gives way to the next one with more; when every one is inside it, the
+  // order runs on to empty, and only then does the most-left ranking take over.
+  const roomy = ranked.filter((c) => c.headroom === undefined || c.headroom > reserve);
+  const left = ranked.filter(
+    (c) => !roomy.includes(c) && (c.headroom === undefined || c.headroom > 0),
+  );
+  const spent = ranked.filter((c) => !roomy.includes(c) && !left.includes(c));
+  return [...roomy, ...left, ...byMostLeft(spent)];
+}
+
 async function pickAmong(
   pool: TokenPool,
   usable: Array<{ entry: PoolToken; index: number }>,
   read: (path: string) => Promise<string>,
 ): Promise<PoolPick | undefined> {
-  const quota = pool.quota;
-  let order: Array<{ entry: PoolToken; view?: QuotaView }> = usable;
-  if (quota) {
-    const ranked = await Promise.all(
-      usable.map(async (candidate) => {
-        const view = await quota.view(candidate.entry.account);
-        return { ...candidate, view, headroom: headroomOf(view.outcome) };
-      }),
-    );
-    const byMostLeft = (list: typeof ranked) =>
-      [...list].sort(
-        (a, b) =>
-          rank(a.headroom) - rank(b.headroom) ||
-          (b.headroom ?? 0) - (a.headroom ?? 0) ||
-          a.index - b.index,
-      );
-    if (pool.rule === "order") {
-      const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
-      // Unread allowance is not known spent, so the token keeps its place in the order. A token
-      // inside its reserve gives way to the next one with more; when every one is inside it, the
-      // order runs on to empty, and only then does the most-left ranking take over.
-      const roomy = ranked.filter((c) => c.headroom === undefined || c.headroom > reserve);
-      const left = ranked.filter(
-        (c) => !roomy.includes(c) && (c.headroom === undefined || c.headroom > 0),
-      );
-      const spent = ranked.filter((c) => !roomy.includes(c) && !left.includes(c));
-      order = [...roomy, ...left, ...byMostLeft(spent)];
-    } else {
-      order = byMostLeft(ranked);
-    }
-  }
-  for (const candidate of order) {
+  for (const candidate of await orderAmong(pool, usable)) {
     const token = await tokenValue(pool, candidate.entry, read);
     if (token === undefined) {
       unreadable.add(candidate.entry.account);
@@ -314,6 +321,86 @@ async function pickAmong(
     };
   }
   return undefined;
+}
+
+/**
+ * The account the next turn runs on and why, for the pool's box in Settings.
+ * It makes the pick's choice from the settings and the readings and reads no
+ * token's value, so it never opens a file or asks protected storage; a token
+ * the last pick could not read is passed over as that pick passed it.
+ */
+export type PoolNext = {
+  account: string;
+  /** `first` is the top of the order, with room; `most-left` the rule's own ranking; `passed` a token above it gave way (`because`). */
+  why: "first" | "most-left" | "passed" | "every-held";
+  passed?: { account: string; because: "held" | "spent" | "reserve" | "unreadable" };
+  /** With `every-held`: the earliest reset among the held tokens, epoch ms. */
+  resetsAt?: number;
+};
+
+export async function poolNextOn(
+  pool: TokenPool,
+  now: number = Date.now(),
+): Promise<PoolNext | undefined> {
+  const entries = pool.tokens.flatMap((entry, index) => (entry.paused ? [] : [{ entry, index }]));
+  const top = entries[0];
+  if (!top) return undefined;
+  const open = entries.filter(
+    (c) => !isHeld(c.entry.account, now) && !unreadable.has(c.entry.account),
+  );
+  const heldOnes = entries.filter((c) => isHeld(c.entry.account, now));
+  const ordered = open.length > 0 ? await orderAmong(pool, open) : [];
+  const chosen = ordered[0];
+  if (!chosen) {
+    const soonest = [...heldOnes].sort(
+      (x, y) => (held.get(x.entry.account) ?? 0) - (held.get(y.entry.account) ?? 0),
+    )[0];
+    if (!soonest) return undefined;
+    return {
+      account: soonest.entry.account,
+      why: "every-held",
+      resetsAt: held.get(soonest.entry.account) ?? 0,
+    };
+  }
+  if (chosen.entry.account === top.entry.account)
+    return {
+      account: chosen.entry.account,
+      why: pool.rule === "most-left" && pool.quota ? "most-left" : "first",
+    };
+  if (pool.rule !== "order" && pool.quota)
+    return { account: chosen.entry.account, why: "most-left" };
+  const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
+  let because: NonNullable<PoolNext["passed"]>["because"] = "unreadable";
+  if (isHeld(top.entry.account, now)) because = "held";
+  else if (!unreadable.has(top.entry.account)) {
+    const reading = await orderAmong(pool, [top]);
+    const headroom = reading[0]?.headroom;
+    because =
+      headroom !== undefined && headroom <= 0
+        ? "spent"
+        : headroom !== undefined && headroom <= reserve
+          ? "reserve"
+          : "unreadable";
+  }
+  return {
+    account: chosen.entry.account,
+    why: "passed",
+    passed: { account: top.entry.account, because },
+  };
+}
+
+/** The share left on each of the pool's tokens from its quota source, for the rows in Settings; absent when none is named or a reading is unknown. */
+export async function poolLeftOn(pool: TokenPool): Promise<Record<string, number>> {
+  const quota = pool.quota;
+  if (!quota) return {};
+  const found: Record<string, number> = {};
+  await Promise.all(
+    pool.tokens.map(async (entry) => {
+      const share = headroomOf((await quota.view(entry.account)).outcome);
+      if (share !== undefined) found[entry.account] = Math.round(share);
+    }),
+  );
+  return found;
 }
 
 /**

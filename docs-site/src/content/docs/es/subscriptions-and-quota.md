@@ -102,6 +102,18 @@ Consulta [Una computadora que hace trabajo](/es/your-other-computers/#a-computer
 Cada cuenta de Claude debe ser tu propia suscripción.
 Los términos de Anthropic no permiten compartir un inicio de sesión, y los límites de sus planes suponen un uso normal e individual.
 
+### Varios tokens de Claude {#several-claude-tokens}
+
+Si tienes varias suscripciones de Claude, puedes darle a tu tripulación un token de configuración para cada una y elegir con cuál se ejecuta un turno.
+Bajo las cuentas de **Suscripciones de IA**, el cuadro **Grupo de tokens de Claude** muestra tus tokens en el orden en que un turno los prueba.
+Arrastra un token, o pulsa sus flechas, para moverlo.
+Cada token tiene **En pausa**, **Cambiar nombre**, **Reemplazar token** y **Quitar**.
+Para agregar uno, pulsa **Agregar token** y pega lo que imprime `claude setup-token`.
+Infinitary lo guarda en almacenamiento protegido y solo muestra una huella corta.
+**En mi orden** usa el primer token hasta que solo quede tu reserva y luego pasa al siguiente.
+**El que más tiene primero** usa el token con más cuota disponible.
+El cuadro siempre indica con qué token se ejecuta el siguiente turno y por qué.
+
 ## Tu plan de Google AI con Antigravity {#your-google-ai-plan-through-antigravity}
 
 Si Antigravity de Google está instalado en tu computadora, **Agregar cuenta** también ofrece **Antigravity**, para que tus tripulantes trabajen con los modelos Gemini de tu plan de Google AI.

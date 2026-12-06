@@ -715,6 +715,8 @@ describe("ipc contract", () => {
       "inf:settings:claude-tokens:change",
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",
+      "inf:settings:claude-pool:change",
+      "inf:settings:claude-pool:get",
       "inf:settings:cost-limit:get",
       "inf:settings:cost-limit:set",
       "inf:settings:crew-grouping:get",

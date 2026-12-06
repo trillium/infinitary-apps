@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -46,9 +47,15 @@ describe("the Claude token pool a person keeps in Settings", () => {
     const text = readFileSync(file, "utf8");
     expect(text).not.toContain("oat01");
     expect(statSync(file).mode & 0o777).toBe(0o600);
+    // The fingerprint is the first eight hex digits of a digest of the value, never the value.
+    const fingerprint = createHash("sha256")
+      .update(`claude-token-pool\0${MEL}`)
+      .digest("hex")
+      .slice(0, 8);
     expect(store.view().tokens).toEqual([
-      { account: "mel@example.com", kept: "protected", paused: false },
+      { account: "mel@example.com", kept: "protected", fingerprint, paused: false },
     ]);
+    expect(text).toContain(fingerprint);
     expect(await secrets.entries()).toHaveLength(1);
   });
 
@@ -248,5 +255,99 @@ describe("the Claude token pool a person keeps in Settings", () => {
     const resetsAt = Date.now() + 3_600_000;
     expect(settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt })).toBe(true);
     expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({ "mel@example.com": resetsAt });
+  });
+  // SCR-120, part pool-settings-ui: the box's order arrows and drag, Rename, Replace token and
+  // the line that names the next turn's token.
+  it("moves a token to a place in the order and picks by the new order", async () => {
+    const { store, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    store.move("shared@example.com", 0);
+    expect(
+      JSON.parse(readFileSync(file, "utf8")).tokens.map((t: { account: string }) => t.account),
+    ).toEqual(["shared@example.com", "mel@example.com"]);
+    expect((await pickPoolToken())?.token).toBe(SHARED);
+    store.move("shared@example.com", 99);
+    expect(store.view().tokens.map((token) => token.account)).toEqual([
+      "mel@example.com",
+      "shared@example.com",
+    ]);
+    store.move("nobody@example.com", 0);
+    expect(store.view().tokens).toHaveLength(2);
+  });
+
+  it("renames a token, keeping its place, pause and hold, and refuses a name taken or empty", async () => {
+    const { store, dir, file } = setup();
+    const own = { mel: join(dir, "mel.token"), shared: join(dir, "shared.token") };
+    writeFileSync(own.mel, MEL, { mode: 0o600 });
+    writeFileSync(own.shared, SHARED, { mode: 0o600 });
+    await store.add({ account: "mel@example.com", file: own.mel });
+    await store.add({ account: "shared@example.com", file: own.shared });
+    store.pause("shared@example.com", true);
+    const resetsAt = Date.now() + 3_600_000;
+    await pickPoolToken();
+    settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt });
+    expect(store.rename("mel@example.com", "Work")).toEqual({ saved: true });
+    expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({ Work: resetsAt });
+    expect(store.view().tokens.map((t) => [t.account, t.paused])).toEqual([
+      ["Work", false],
+      ["shared@example.com", true],
+    ]);
+    expect(store.rename("Work", "shared@example.com")).toEqual({ saved: false, problem: "twice" });
+    expect(store.rename("Work", "  ")).toEqual({ saved: false, problem: "account" });
+    expect(store.rename("gone", "x")).toEqual({ saved: false, problem: "missing" });
+  });
+
+  it("replaces a token's value under its name, forgetting the old one and keeping its place", async () => {
+    const { store, file, secrets } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    const before = store.view().tokens[0]?.fingerprint;
+    const fresh = MEL.replace("1111", "9999");
+    await expect(store.replace({ account: "mel@example.com", value: fresh })).resolves.toEqual({
+      saved: true,
+    });
+    expect(store.view().tokens.map((t) => t.account)).toEqual([
+      "mel@example.com",
+      "shared@example.com",
+    ]);
+    expect(store.view().tokens[0]?.fingerprint).not.toBe(before);
+    expect(readFileSync(file, "utf8")).not.toContain("oat01");
+    expect(await secrets.entries()).toHaveLength(2);
+    expect((await pickPoolToken())?.token).toBe(fresh);
+    await expect(store.replace({ account: "mel@example.com", value: "hello" })).resolves.toEqual({
+      saved: false,
+      problem: "token",
+    });
+    await expect(store.replace({ account: "gone", value: fresh })).resolves.toEqual({
+      saved: false,
+      problem: "missing",
+    });
+  });
+
+  it("describes the next token and why, without opening a token", async () => {
+    const { store } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    store.pause("mel@example.com", true);
+    expect(await store.describe()).toMatchObject({
+      overridden: false,
+      left: {},
+      next: { account: "shared@example.com", why: "first" },
+    });
+  });
+
+  it("says when a run's settings file, not the saved pool, names the tokens", async () => {
+    const { store, dir, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    configureClaudeTokenPool(undefined);
+    const runFile = join(dir, "run.token");
+    writeFileSync(runFile, SHARED, { mode: 0o600 });
+    configureClaudeTokenPool({ tokens: [{ account: "run@example.com", file: runFile }] });
+    const second = claudeTokenPoolStore({ file, keys: integrationKeys().keys });
+    second.apply();
+    const described = await second.describe();
+    expect(described.overridden).toBe(true);
+    expect(described.next).toBeUndefined();
   });
 });

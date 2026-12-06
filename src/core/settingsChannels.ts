@@ -1,3 +1,4 @@
+import type { ClaudeTokenPoolChange } from "@shared/claudeTokenPool";
 import type { SummaryPoint, SummaryPointView } from "@shared/summaryPoint";
 import type { CoreServices } from "./coreServices";
 import { priceSteps } from "./models/priceSteps";
@@ -16,6 +17,7 @@ export function plainSettingsChannels(
   services: Pick<
     CoreServices,
     | "runbooks"
+    | "claudeTokenPool"
     | "costLimit"
     | "settings"
     | "usage"
@@ -55,6 +57,9 @@ export function plainSettingsChannels(
     "inf:settings:claude-tokens:mint": (
       request: Parameters<CoreServices["claudeTokens"]["mint"]>[0],
     ) => services.claudeTokens.mint(request),
+    "inf:settings:claude-pool:get": () => services.claudeTokenPool.view(),
+    "inf:settings:claude-pool:change": (change: ClaudeTokenPoolChange) =>
+      services.claudeTokenPool.change(change),
     "inf:settings:summary-point:get": () => summaryPointView(services),
     "inf:settings:summary-point:set": (point: SummaryPoint) => {
       services.settings.setSummaryPoint(point);

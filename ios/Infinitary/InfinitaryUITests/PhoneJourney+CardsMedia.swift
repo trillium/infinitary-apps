@@ -10,7 +10,8 @@ extension PhoneJourney {
         app.launchEnvironment["INFINITARY_TEST_SOUND_CLOCK"] = "1"
         // Reading a card aloud has no sound device on the check's simulators either: its lines run on the stand-in clock,
         // and the device's own Read cards aloud switch starts on, as a person turns it on in Settings.
-        app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "1"
+        // A line takes four seconds at speed 1, so a check pauses the reading before the next line comes.
+        app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "4"
         app.launchArguments += ["-phone.readCardsAloud", "YES"]
         try await launchJoined()
         try await verifyCardMediaAndBody()
@@ -69,28 +70,30 @@ extension PhoneJourney {
         XCTAssertTrue(count.label.hasPrefix("Line 1 of "), "The strip starts at the title: \(count.label)")
         XCTAssertEqual(speaker.label, "Stop reading", "The speaker now stops the reading")
         XCTAssertTrue(sound.waitForAbsence(timeout: 10), "A reading takes the sound from the clip that was playing")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !count.label.hasPrefix("Line 1 of ") && !count.label.hasPrefix("Line 2 of ") },
-                                             object: nil, timeout: 20), .completed,
-                       "The speech clock ends each line and the reading moves on by itself: \(count.label)")
-        // A tap on the body's first line, which is the reading's second after the title, jumps the reading there.
-        let first = app.webViews.staticTexts.element(boundBy: 0)
-        reveal(first); tapOnPhone(first)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in count.label.hasPrefix("Line 2 of ") }, object: nil, timeout: 10), .completed,
-                       "A tap on a body line jumps the reading to it: \(count.label)")
+        // Pause at once, so the checks below drive a reading that holds still.
         let toggle = app.buttons["card-reading-toggle"]
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        // A tap on the card body's own first line, which is the reading's second after the title, jumps the reading there.
+        let bodyLine = app.webViews.element(boundBy: 0).staticTexts.matching(NSPredicate(format: "label.length > 0")).element(boundBy: 0)
+        reveal(bodyLine); tapOnPhone(bodyLine)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in count.label.hasPrefix("Line 2 of ") }, object: nil, timeout: 10), .completed,
+                       "A tap on a body line jumps the reading to it: \(count.label)")
+        XCTAssertEqual(toggle.label, "Play", "A jump keeps a paused reading paused")
         let held = count.label
-        tapOnPhone(app.buttons["card-reading-back"])
-        XCTAssertNotEqual(count.label, held, "A line back moves the paused reading")
         tapOnPhone(app.buttons["card-reading-forward"])
-        XCTAssertEqual(count.label, held, "A line forward moves it on again")
-        tapOnPhone(toggle)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Pause" }, object: nil, timeout: 10), .completed, "Play goes on")
+        XCTAssertNotEqual(count.label, held, "A line forward moves the paused reading")
+        tapOnPhone(app.buttons["card-reading-back"])
+        XCTAssertEqual(count.label, held, "A line back moves it again")
         let speed = app.buttons["card-reading-speed"]
         XCTAssertEqual(speed.label, "Speed 1×")
         tapOnPhone(speed)
         XCTAssertEqual(speed.label, "Speed 1.25×", "The speed button steps the speed")
+        // Play goes on, and the stand-in clock ends the line so the reading moves on by itself.
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Pause" }, object: nil, timeout: 10), .completed, "Play goes on")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in count.label.hasPrefix("Line 3 of ") }, object: nil, timeout: 20), .completed,
+                       "The speech clock ends the line and the reading moves on by itself: \(count.label)")
         picture("card-reading")
         // A sound clip takes the sound back and stops the reading.
         let listen = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen,")).firstMatch
@@ -254,6 +257,14 @@ extension PhoneJourney {
         let answerLine = app.staticTexts.matching(NSPredicate(format: "label == %@", threadAnswer)).firstMatch
         XCTAssertTrue(answerLine.waitForPresence(timeout: 10), app.debugDescription)
         picture("card-thread")
+        // A first mate message in the thread has a speaker button of its own; its reading shows the strip and Stop ends it.
+        let messageSpeaker = app.buttons["read-aloud-message"].firstMatch
+        XCTAssertTrue(messageSpeaker.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(messageSpeaker)
+        let threadReading = app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch
+        XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A thread message reads in a strip: \(app.debugDescription)")
+        tapOnPhone(app.buttons["card-reading-stop"])
+        XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends a message's reading")
         // INF-7045's plan, part 2: the answer's https address is a link that a tap opens in the browser; its comma and
         // the older public http address stay words.
         let address = try XCTUnwrap(answered["threadAddress"] as? String)
@@ -295,10 +306,14 @@ extension PhoneJourney {
         // INF-2553 (the captain: "the card leaves at the tap and the next card is up at once"): the body's choice
         // takes the card off Home while the computer still holds its request, so no second input can reach it.
         _ = try await home("hold-card-action")
+        // A reading stops with the card's answer.
+        reveal(app.buttons["read-aloud-card"]); tapOnPhone(app.buttons["read-aloud-card"])
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch.waitForPresence(timeout: 20), app.debugDescription)
         reveal(bodyButton); tapOnPhone(bodyButton)
         _ = try await home("card-action-held")
         XCTAssertTrue(cardHeading(chart).waitForAbsence(timeout: 10), "A body choice shows at the tap, before the computer answers")
         picture("card-choice-at-tap")
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch.exists, "An answer stops the reading with the card")
         _ = try await home("release-card-action")
         XCTAssertFalse(cardHeading(chart).exists, "The computer's answer leaves the choice as shown")
         let bodyChoice = try await home("card-state", method: "GET")

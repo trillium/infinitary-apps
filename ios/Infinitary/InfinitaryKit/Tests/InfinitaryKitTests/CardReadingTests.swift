@@ -174,4 +174,23 @@ struct CardReadingTests {
         #expect(reading.apply(.stop) == .none)
         #expect(reading.pause() == .none && reading.play() == .none)
     }
+
+    // MARK: The Siri phrase (INA-167: "Siri says reading is off while the switch is off")
+
+    @Test func theSiriPhraseSaysOffBeforeAnythingElseAndReadsTheFirstWaitingCardWhenOn() {
+        #expect(CardReadAsk.outcome(enabled: false, joined: true, firstCard: "card-1") == .off)
+        #expect(CardReadAsk.outcome(enabled: true, joined: false, firstCard: nil) == .notJoined)
+        #expect(CardReadAsk.outcome(enabled: true, joined: true, firstCard: nil) == .none)
+        #expect(CardReadAsk.outcome(enabled: true, joined: true, firstCard: "card-1") == .read(card: "card-1"))
+    }
+
+    @Test func anAskStartsOnlyTheAskedCardAndOnlyWithinFifteenSeconds() {
+        let asked = Date(timeIntervalSince1970: 1_000_000)
+        let ask = (card: "card-1", at: asked)
+        #expect(CardReadAsk.starts(card: "card-1", asked: ask, now: asked.addingTimeInterval(14)))
+        #expect(!CardReadAsk.starts(card: "card-1", asked: ask, now: asked.addingTimeInterval(16)))
+        #expect(!CardReadAsk.starts(card: "card-2", asked: ask, now: asked.addingTimeInterval(1)))
+        #expect(CardReadAsk.expired(at: asked, now: asked.addingTimeInterval(16)))
+        #expect(!CardReadAsk.expired(at: asked, now: asked.addingTimeInterval(14)))
+    }
 }

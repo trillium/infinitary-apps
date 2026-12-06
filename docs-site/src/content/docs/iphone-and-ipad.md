@@ -150,7 +150,7 @@ It starts off, and while it is off none of this appears.
 
 - A speaker button on each card, or `⌥⌘S` with a keyboard, reads the card in your phone's own voice: its title, then its body as drawn, then its choices, naming the default.
 - A strip under the card shows the line, Pause or Play, Stop, the previous and next line and the speed. While it reads, tap a paragraph in the body to jump there.
-- Press and hold a first mate reply or a message in a card's thread, then choose **Read aloud**.
+- Tap the speaker button beside a first mate reply or a message in a card's thread to hear just that one. Stop ends it.
 - Say "Read my Infinitary card" to Siri to read the first waiting card. Your phone asks you to unlock it first.
 
 Reading stops when you press Stop, reach the end, answer or close the card, open another card, play a sound clip, or the card is revised.

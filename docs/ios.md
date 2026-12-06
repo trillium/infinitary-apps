@@ -1079,14 +1079,14 @@ The actions' fixed words are catalog messages, keyed by message name in the app'
 
 The captain's INA-167 plan, phone part: a card's words are spoken in the phone's own voice, behind the Read cards aloud switch.
 The switch is the phone's own (`@AppStorage("phone.readCardsAloud")`, `CardReader.enabledKey`), on the Appearance page of Settings, and it starts off.
-While it is off there is no speaker button, no ⌥⌘S, no Read aloud menu item, and the Siri phrase says reading is off; turning it off while reading stops the reading.
+While it is off there is no speaker button, no ⌥⌘S, no speaker button beside a message, and the Siri phrase says reading is off; turning it off while reading stops the reading.
 
 - **What is read** (`src/shared/readAloud.ts`, which the Mac reuses, bundled into `CardRead.generated.js`): the card's title, then the open body as drawn, then the choices, naming the default.
   The body's lines are a figure's label then its sentence and caption, a picture's alt, a table by row, a question's legend then each option (an option marked recommended says so), and a folded section by its name only.
   A drawing's own labels, controls and hidden parts are never read.
   The script runs in a content world of its own in the body's frame (the pattern of `CardClaims`), so the body's scripts never see it, and returns plain facts; the phone words "recommended" and adds the title and the choices (`CardReadingPlan.lines`).
   `tests/browser/phone-read-aloud.test.ts` holds the order to real card bodies.
-- **Where it starts**: the speaker button in the card's top bar, ⌥⌘S, Read aloud in the menu of a first mate reply or a card thread message, and the Siri phrase "Read my Infinitary card", which opens the first waiting card and reads it once its body has drawn and, like the other shortcuts, needs the phone unlocked.
+- **Where it starts**: the speaker button in the card's top bar, ⌥⌘S, a speaker button beside a first mate reply or a card thread message (the words keep their own long-press for selecting text), and the Siri phrase "Read my Infinitary card", which opens the first waiting card and reads it once its body has drawn and, like the other shortcuts, needs the phone unlocked.
   Nothing starts reading by itself: no notification button, no reading of new cards.
 - **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
   While a reading is on, a tap on a body line that is not a control jumps the reading there; the tap still does what it does without reading.
@@ -1095,8 +1095,8 @@ While it is off there is no speaker button, no ⌥⌘S, no Read aloud menu item,
   A late end callback of a line already left is let go by a turn token.
   There is no background audio mode, and no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
-- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on a queue of its own, in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings.
-  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=1` swaps in `ClockSpeech`, a stand-in that advances a line per tick, for the journeys.
+- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings.
+  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
 
 ## Google in Settings

@@ -213,3 +213,28 @@ public struct CardReading: Equatable, Sendable {
         return .halt
     }
 }
+
+/// What the Siri phrase "Read my Infinitary card" does, and how long its ask holds for the card's body to draw.
+public enum CardReadAsk {
+    public enum Outcome: Equatable, Sendable { case off, notJoined, none, read(card: String) }
+
+    /// How long an ask holds: the app opens the card and draws its body within seconds, and an ask the card never
+    /// answered must not start a reading when the card is opened much later.
+    public static let waitLimit: TimeInterval = 15
+
+    /// The phrase's outcome: the switch off says so before anything else, then no computer joined, then no card waiting.
+    public static func outcome(enabled: Bool, joined: Bool, firstCard: String?) -> Outcome {
+        guard enabled else { return .off }
+        guard joined else { return .notJoined }
+        guard let firstCard else { return .none }
+        return .read(card: firstCard)
+    }
+
+    /// Whether a card whose body drew starts the reading asked at `asked`: only the asked card, and only within the limit.
+    public static func starts(card: String, asked: (card: String, at: Date), now: Date) -> Bool {
+        now.timeIntervalSince(asked.at) <= waitLimit && asked.card == card
+    }
+
+    /// Whether an ask made at `at` is past its limit and is dropped.
+    public static func expired(at: Date, now: Date) -> Bool { now.timeIntervalSince(at) > waitLimit }
+}

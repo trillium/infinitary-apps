@@ -17,9 +17,6 @@ import SwiftUI
     private(set) var reading = CardReading()
     /// The card Siri asked to read, until its body has drawn and it starts, and when it asked.
     private(set) var waiting: (card: String, at: Date)?
-    /// How long a Siri ask holds: the app opens the card and draws its body within seconds, and an ask the card never
-    /// answered must not start a reading when the card is opened much later.
-    static let waitLimit: TimeInterval = 15
     /// Whether the reading is of a card's body, whose lines a tap on the body can name.
     private(set) var readsBody = false
     /// The card in front, so a message read from its thread stops with it.
@@ -71,8 +68,8 @@ import SwiftUI
     /// A card whose body drew tells the reader; the one Siri asked for, if the ask still holds, is read.
     func drew(card: String) -> Bool {
         guard let ask = waiting else { return false }
-        if Date().timeIntervalSince(ask.at) > Self.waitLimit { waiting = nil; return false }
-        guard ask.card == card else { return false }
+        if CardReadAsk.expired(at: ask.at, now: Date()) { waiting = nil; return false }
+        guard CardReadAsk.starts(card: card, asked: ask, now: Date()) else { return false }
         waiting = nil
         return true
     }
@@ -135,9 +132,9 @@ protocol CardSpeech: AnyObject, Sendable {
 
 enum CardSpeechFactory {
     /// The phone check's simulators run on machines with no sound device, where the speech engine waits on the system's
-    /// sound service; there `INFINITARY_TEST_SPEECH_CLOCK` (`1`) stands in with a clock, as `INFINITARY_TEST_SOUND_CLOCK` does for a clip.
+    /// sound service; there `INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) stands in with a clock, as `INFINITARY_TEST_SOUND_CLOCK` does for a clip.
     static func make() -> CardSpeech {
-        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"] == "1" ? ClockSpeech() : PhoneSpeech()
+        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"].flatMap(Double.init).map { ClockSpeech(lineSeconds: $0) } ?? PhoneSpeech()
     }
 }
 
@@ -198,12 +195,15 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
 final class ClockSpeech: CardSpeech, @unchecked Sendable {
     private let queue = DispatchQueue(label: "infinitary.card-reading-clock")
     private var current = 0
+    private let lineSeconds: Double
+
+    init(lineSeconds: Double) { self.lineSeconds = lineSeconds }
 
     func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
         queue.async {
             self.current += 1
             let mine = self.current
-            self.queue.asyncAfter(deadline: .now() + 0.6 / speed) { if mine == self.current { done() } }
+            self.queue.asyncAfter(deadline: .now() + self.lineSeconds / speed) { if mine == self.current { done() } }
         }
     }
 

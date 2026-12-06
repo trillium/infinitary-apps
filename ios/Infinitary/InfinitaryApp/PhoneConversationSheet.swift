@@ -345,7 +345,7 @@ private struct PhoneConversationRoundView: View {
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")
-            if !crewmate, let words { ReadAloudButton(lines: [words]).frame(height: 16) }
+            if !crewmate, let words { ReadAloudButton(lines: [words]) }
         }
     }
 }

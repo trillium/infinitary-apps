@@ -434,7 +434,6 @@ private struct PhoneThreadMessage: View {
                 // A button, not a long-press menu: the words below keep their own long-press for selecting text.
                 ReadAloudButton(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]),
                                 card: card)
-                    .frame(height: 16)
             }
             let sent = who == "captain" ? PhoneSentPictures(message["sent"]) : nil
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []

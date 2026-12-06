@@ -21,7 +21,7 @@ Only the captain's Create link click on that card makes a link (host op `create-
 The card action refuses the op from anywhere else (`cardActions.ts`): from a card body's frame, from a card any agent wrote, and from the captain's command, `infinitary-axi`, whose press would make a link the captain never read.
 A window or a phone may press it, since each shows the card whole.
 Not now (`decline-share-link`) makes nothing.
-After Create link the window lands on Settings → General → Sharing with the new link's Copy link focused.
+After Create link the window lands on Settings → General → Sharing with the new link's Copy link focused; on a computer that controls the first mate's, which draws no Copy link, the list itself takes focus.
 
 A view whose hello does not list the `share-links` contract change gets the card with neither button (`src/shared/contract-changes/share-links.md`); the phone reads a host op as text and always gets both.
 

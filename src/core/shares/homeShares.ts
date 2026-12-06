@@ -99,7 +99,8 @@ export function startShareLinks({
     raiseCard: (shareCard) => supervisor.cards.hostCards.raiseHostCard(shareCard),
   });
   supervisor.hostOps.setShareLinks((arg, answers) => shares.create(arg, answers));
-  // A kept link answers again after a restart; one that cannot listen says why on Copy link.
+  // A kept link answers again after a restart. A listener that cannot start is not fatal here:
+  // Copy link starts it again and, failing, says it could not copy the link.
   void shares.sync().catch(() => undefined);
   return shares;
 }

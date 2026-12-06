@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "작업, 대화, 기록, 탭";
 "commandCardsShowInfo" = "정보 보기";
 "commandCardsShowInfoWords" = "작업, 기록, 탭, 열기";
+"commandCardsShowOnPhone" = "카드를 휴대폰에 표시";
+"commandCardsShowOnPhoneWords" = "휴대폰, iPad, 보내기, 넘기기, 이어서";
 "commandCardsSound" = "카드의 소리 재생 또는 일시정지";
 "commandCardsSoundWords" = "카드, 소리, 오디오, 듣기, 재생, 일시정지, 내레이션";
 "commandCardsThread" = "카드 스레드 보기 또는 숨기기";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "빌더의 제공자에서 %1$@ 검토";
 "modelReasonReviewKeptUnnamed" = "빌더의 제공자에서 검토";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "휴대폰에서 보낸 카드";
 "noticeReadyToMerge" = "병합 준비 완료";
 "noticeReply" = "답장";
 "nowPanelAllTags" = "모든 태그";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ / %2$@";
 "phoneCardFileTooLarge" = "이 파일은 1GB보다 커서 여기에서 열 수 없어요.";
 "phoneCardNoAnswer" = "답 없음";
+"phoneCardOnYourComputer" = "컴퓨터에 표시됨";
 "phoneCardOpenBrowser" = "브라우저 열기";
 "phoneCardRisk" = "위험도";
+"phoneCardShowOnComputer" = "컴퓨터에 표시";
 "phoneCardWebCannotDo" = "이 카드는 그렇게 할 수 없어요.";
 "phoneCardWebChoiceInProgress" = "이 카드에는 이미 진행 중인 선택이 있어요.";
 "phoneCardWebDataUnreadable" = "이 카드의 데이터 파일을 읽을 수 없어요.";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "되돌릴 메시지가 없어요. 1분이 지났거나 이미 되돌렸어요";
 "refuseNoOtherCardIsNew" = "다른 새 카드가 없어요";
 "refuseNoPageToPointAt" = "가리킬 페이지가 표시되어 있지 않아요";
+"refuseNoPhoneIsPaired" = "카드를 표시할 페어링된 휴대폰이나 iPad가 없습니다";
 "refuseNoPictureIsOpen" = "먼저 카드의 사진을 여세요";
 "refuseNoReleaseNotesYet" = "아직 릴리스 노트가 없어요";
 "refuseNoUpdateIsAvailable" = "사용 가능한 업데이트가 없어요";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "마지막 프로젝트들이에요";
 "refuseThisCardAsksNoQuestions" = "이 카드에는 질문이 없어요";
 "refuseThisCardCannotBeFound" = "단어는 카드, 지난 카드, 작업 기록에서 찾을 수 있어요";
+"refuseThisCardCannotBeSent" = "열려 있는 카드만 휴대폰에 표시할 수 있습니다";
 "refuseThisCardHasNoBodyToSelect" = "이 카드에는 단어를 선택할 본문이 없어요";
 "refuseThisCardHasNoButtons" = "이 카드에는 버튼이 없어요";
 "refuseThisCardHasNoChangeLinks" = "이 카드에는 변경 링크가 없어요";
@@ -5732,10 +5739,15 @@
 "uiCardListWorking" = "선원이 작업 중";
 "uiCardMaximize" = "카드 최대화";
 "uiCardNextQuestion" = "다음 질문";
+"uiCardOnYourPhone" = "휴대폰에 표시됨";
 "uiCardPreviousQuestion" = "이전 질문";
 "uiCardPutEveryCardAside" = "모든 카드 치워 두기";
 "uiCardPutEveryCardAsideRest" = "모든 카드 치워 두기 · 각 카드는 작업에서 기다리다가 바뀌면 다시 나와요";
 "uiCardRestore" = "카드 복원";
+"uiCardSendFailed" = "카드를 보내지 못했습니다";
+"uiCardSendNoPhone" = "페어링된 휴대폰이나 iPad가 없습니다";
+"uiCardSendNotOpen" = "이 카드는 더 이상 열려 있지 않습니다";
+"uiCardShowOnPhone" = "휴대폰에 표시";
 "uiCardStackNext" = "다음 카드";
 "uiCardStackPrevious" = "이전 카드";
 "uiCardStackShowNew" = "다음 새 카드 보기";

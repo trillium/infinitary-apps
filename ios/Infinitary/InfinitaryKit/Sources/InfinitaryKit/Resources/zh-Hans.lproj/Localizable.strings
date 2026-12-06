@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "任务, 对话, 记录, 标签页";
 "commandCardsShowInfo" = "显示信息";
 "commandCardsShowInfoWords" = "任务, 记录, 标签页, 打开";
+"commandCardsShowOnPhone" = "在手机上显示卡片";
+"commandCardsShowOnPhoneWords" = "手机, iPad, 发送, 交接, 继续";
 "commandCardsSound" = "播放或暂停卡片的声音";
 "commandCardsSoundWords" = "卡片, 声音, 音频, 收听, 播放, 暂停, 旁白";
 "commandCardsThread" = "显示或隐藏卡片的讨论";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "在构建者的服务商上审查 %1$@";
 "modelReasonReviewKeptUnnamed" = "在构建者的服务商上审查";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "来自你手机的卡片";
 "noticeReadyToMerge" = "可以合并";
 "noticeReply" = "回复";
 "nowPanelAllTags" = "所有标签";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ / %2$@";
 "phoneCardFileTooLarge" = "这个文件超过 1 GB，太大，无法在这里打开。";
 "phoneCardNoAnswer" = "未回答";
+"phoneCardOnYourComputer" = "已在你的电脑上";
 "phoneCardOpenBrowser" = "打开浏览器";
 "phoneCardRisk" = "风险";
+"phoneCardShowOnComputer" = "在电脑上显示";
 "phoneCardWebCannotDo" = "这张卡片无法执行此操作。";
 "phoneCardWebChoiceInProgress" = "这张卡片已有一个选择正在处理。";
 "phoneCardWebDataUnreadable" = "无法读取这张卡片的数据文件。";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "没有可撤回的消息：已超过一分钟或已经撤回";
 "refuseNoOtherCardIsNew" = "没有其他新卡片";
 "refuseNoPageToPointAt" = "没有可指向的页面";
+"refuseNoPhoneIsPaired" = "没有配对的手机或 iPad 可以显示卡片";
 "refuseNoPictureIsOpen" = "请先打开卡片中的图片";
 "refuseNoReleaseNotesYet" = "还没有发布说明";
 "refuseNoUpdateIsAvailable" = "没有可用的更新";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "这已是最后一组项目";
 "refuseThisCardAsksNoQuestions" = "这张卡片没有提问";
 "refuseThisCardCannotBeFound" = "只能在卡片、过去的卡片或任务记录中查找文字";
+"refuseThisCardCannotBeSent" = "只有打开的卡片才能在手机上显示";
 "refuseThisCardHasNoBodyToSelect" = "此卡片没有可选择文字的正文";
 "refuseThisCardHasNoButtons" = "这张卡片没有按钮";
 "refuseThisCardHasNoChangeLinks" = "这张卡片没有改动链接";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "船员正在工作";
 "uiCardMaximize" = "最大化卡片";
 "uiCardNextQuestion" = "下一个问题";
+"uiCardOnYourPhone" = "已在你的手机上";
 "uiCardPreviousQuestion" = "上一个问题";
 "uiCardPutEveryCardAside" = "把所有卡片放到一边";
 "uiCardPutEveryCardAsideRest" = "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来";
 "uiCardRestore" = "还原卡片";
+"uiCardSendFailed" = "无法发送卡片";
+"uiCardSendNoPhone" = "没有配对的手机或 iPad";
+"uiCardSendNotOpen" = "这张卡片已不再打开";
+"uiCardShowOnPhone" = "在手机上显示";
 "uiCardStackNext" = "下一张卡片";
 "uiCardStackPrevious" = "上一张卡片";
 "uiCardStackShowNew" = "显示下一张新卡片";

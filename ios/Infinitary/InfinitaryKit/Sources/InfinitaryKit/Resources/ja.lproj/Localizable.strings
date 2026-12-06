@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "タスク, 会話, ノート, タブ";
 "commandCardsShowInfo" = "情報を表示";
 "commandCardsShowInfoWords" = "タスク, 記録, タブ, 開く";
+"commandCardsShowOnPhone" = "カードを iPhone に表示";
+"commandCardsShowOnPhoneWords" = "電話, iPad, 送る, 引き継ぐ, 続ける";
 "commandCardsSound" = "カードのサウンドを再生または一時停止";
 "commandCardsSoundWords" = "カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション";
 "commandCardsThread" = "カードのスレッドを表示/非表示";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "ビルダーのプロバイダーで %1$@ をレビュー";
 "modelReasonReviewKeptUnnamed" = "ビルダーのプロバイダーでレビュー";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "iPhone から送られたカード";
 "noticeReadyToMerge" = "マージの準備完了";
 "noticeReply" = "返信";
 "nowPanelAllTags" = "すべてのタグ";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ / %2$@";
 "phoneCardFileTooLarge" = "このファイルは 1 GB を超えているため、ここでは開けません。";
 "phoneCardNoAnswer" = "回答なし";
+"phoneCardOnYourComputer" = "コンピュータに表示しました";
 "phoneCardOpenBrowser" = "ブラウザを開く";
 "phoneCardRisk" = "リスク";
+"phoneCardShowOnComputer" = "コンピュータに表示";
 "phoneCardWebCannotDo" = "このカードではその操作はできません。";
 "phoneCardWebChoiceInProgress" = "このカードではすでに選択を処理中です。";
 "phoneCardWebDataUnreadable" = "このカードのデータファイルを読み込めませんでした。";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "取り消せるメッセージがありません。送信から 1 分を過ぎたか、すでに取り消しています";
 "refuseNoOtherCardIsNew" = "ほかに新着カードはありません";
 "refuseNoPageToPointAt" = "指し示せるページが表示されていません";
+"refuseNoPhoneIsPaired" = "カードを表示できる iPhone や iPad がペアリングされていません";
 "refuseNoPictureIsOpen" = "まずカードの画像を開いてください";
 "refuseNoReleaseNotesYet" = "リリースノートはまだありません";
 "refuseNoUpdateIsAvailable" = "利用可能なアップデートはありません";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "最後のプロジェクトを表示しています";
 "refuseThisCardAsksNoQuestions" = "このカードには質問がありません";
 "refuseThisCardCannotBeFound" = "言葉を検索できるのはカード、過去のカード、タスクの記録です";
+"refuseThisCardCannotBeSent" = "開いているカードだけを iPhone に表示できます";
 "refuseThisCardHasNoBodyToSelect" = "このカードには言葉を選択できる本文がありません";
 "refuseThisCardHasNoButtons" = "このカードにはボタンがありません";
 "refuseThisCardHasNoChangeLinks" = "このカードには変更箇所へのリンクがありません";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "乗組員が作業中";
 "uiCardMaximize" = "カードを最大化";
 "uiCardNextQuestion" = "次の質問";
+"uiCardOnYourPhone" = "iPhone に表示しました";
 "uiCardPreviousQuestion" = "前の質問";
 "uiCardPutEveryCardAside" = "すべてのカードを脇に置く";
 "uiCardPutEveryCardAsideRest" = "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります";
 "uiCardRestore" = "カードを元に戻す";
+"uiCardSendFailed" = "カードを送れませんでした";
+"uiCardSendNoPhone" = "ペアリングされた iPhone や iPad がありません";
+"uiCardSendNotOpen" = "このカードはもう開いていません";
+"uiCardShowOnPhone" = "iPhone に表示";
 "uiCardStackNext" = "次のカード";
 "uiCardStackPrevious" = "前のカード";
 "uiCardStackShowNew" = "次の新着カードを表示";

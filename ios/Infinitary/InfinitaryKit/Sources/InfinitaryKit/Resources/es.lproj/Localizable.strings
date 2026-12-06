@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "tarea, conversación, notas, pestaña";
 "commandCardsShowInfo" = "Mostrar información";
 "commandCardsShowInfoWords" = "tarea, registro, pestaña, abrir";
+"commandCardsShowOnPhone" = "Mostrar la tarjeta en el teléfono";
+"commandCardsShowOnPhoneWords" = "teléfono, iPad, enviar, pasar, continuar";
 "commandCardsSound" = "Reproducir o pausar el sonido de la tarjeta";
 "commandCardsSoundWords" = "tarjeta, sonido, audio, escuchar, reproducir, pausar, narración";
 "commandCardsThread" = "Mostrar u ocultar el hilo de la tarjeta";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "Revisando %1$@ en el proveedor de quien construyó el cambio";
 "modelReasonReviewKeptUnnamed" = "Revisando en el proveedor de quien construyó el cambio";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "Tarjeta enviada desde tu teléfono";
 "noticeReadyToMerge" = "Listo para fusionar";
 "noticeReply" = "Respuesta";
 "nowPanelAllTags" = "Todas las etiquetas";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ de %2$@";
 "phoneCardFileTooLarge" = "Este archivo ocupa más de 1 GB y es demasiado grande para abrirlo aquí.";
 "phoneCardNoAnswer" = "sin respuesta";
+"phoneCardOnYourComputer" = "En tu ordenador";
 "phoneCardOpenBrowser" = "Abrir navegador";
 "phoneCardRisk" = "Riesgo";
+"phoneCardShowOnComputer" = "Mostrar en el ordenador";
 "phoneCardWebCannotDo" = "Esta tarjeta no puede hacer eso.";
 "phoneCardWebChoiceInProgress" = "Esta tarjeta ya tiene una elección en curso.";
 "phoneCardWebDataUnreadable" = "No se pudo leer el archivo de datos de esta tarjeta.";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "No hay mensaje que revertir: tiene más de un minuto o ya se revirtió";
 "refuseNoOtherCardIsNew" = "No hay otra tarjeta nueva";
 "refuseNoPageToPointAt" = "No se muestra ninguna página que señalar";
+"refuseNoPhoneIsPaired" = "No hay ningún teléfono ni iPad vinculado para mostrar tarjetas";
 "refuseNoPictureIsOpen" = "Abre primero una imagen de una tarjeta";
 "refuseNoReleaseNotesYet" = "Aún no hay notas de la versión";
 "refuseNoUpdateIsAvailable" = "No hay ninguna actualización disponible";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "Estos son los últimos proyectos";
 "refuseThisCardAsksNoQuestions" = "Esta tarjeta no hace preguntas";
 "refuseThisCardCannotBeFound" = "Las palabras se buscan en una tarjeta, una tarjeta anterior o el registro de una tarea";
+"refuseThisCardCannotBeSent" = "Solo se puede mostrar en el teléfono una tarjeta abierta";
 "refuseThisCardHasNoBodyToSelect" = "Esta tarjeta no tiene un cuerpo donde seleccionar palabras";
 "refuseThisCardHasNoButtons" = "Esta tarjeta no tiene botones";
 "refuseThisCardHasNoChangeLinks" = "Esta tarjeta no tiene enlaces de cambios";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "Tripulante trabajando";
 "uiCardMaximize" = "Maximizar la tarjeta";
 "uiCardNextQuestion" = "Pregunta siguiente";
+"uiCardOnYourPhone" = "En tu teléfono";
 "uiCardPreviousQuestion" = "Pregunta anterior";
 "uiCardPutEveryCardAside" = "Apartar todas las tarjetas";
 "uiCardPutEveryCardAsideRest" = "Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie";
 "uiCardRestore" = "Restaurar la tarjeta";
+"uiCardSendFailed" = "No se pudo enviar la tarjeta";
+"uiCardSendNoPhone" = "No hay ningún teléfono ni iPad vinculado";
+"uiCardSendNotOpen" = "Esta tarjeta ya no está abierta";
+"uiCardShowOnPhone" = "Mostrar en el teléfono";
 "uiCardStackNext" = "Tarjeta siguiente";
 "uiCardStackPrevious" = "Tarjeta anterior";
 "uiCardStackShowNew" = "Mostrar la siguiente tarjeta nueva";

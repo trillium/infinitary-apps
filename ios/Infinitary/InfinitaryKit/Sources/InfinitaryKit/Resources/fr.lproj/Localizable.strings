@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "tâche, conversation, notes, onglet";
 "commandCardsShowInfo" = "Afficher Infos";
 "commandCardsShowInfoWords" = "tâche, fiche, onglet, ouvrir";
+"commandCardsShowOnPhone" = "Afficher la carte sur le téléphone";
+"commandCardsShowOnPhoneWords" = "téléphone, iPad, envoyer, transférer, continuer";
 "commandCardsSound" = "Lire ou mettre en pause le son de la carte";
 "commandCardsSoundWords" = "carte, son, audio, écouter, lire, pause, narration";
 "commandCardsThread" = "Afficher ou masquer le fil de la carte";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "Revue de %1$@ chez le fournisseur du constructeur";
 "modelReasonReviewKeptUnnamed" = "Revue chez le fournisseur du constructeur";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "Carte envoyée depuis votre téléphone";
 "noticeReadyToMerge" = "Prêt à fusionner";
 "noticeReply" = "Réponse";
 "nowPanelAllTags" = "Toutes les étiquettes";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ sur %2$@";
 "phoneCardFileTooLarge" = "Ce fichier dépasse 1 Go, il est trop volumineux pour être ouvert ici.";
 "phoneCardNoAnswer" = "aucune réponse";
+"phoneCardOnYourComputer" = "Sur votre ordinateur";
 "phoneCardOpenBrowser" = "Ouvrir le navigateur";
 "phoneCardRisk" = "Risque";
+"phoneCardShowOnComputer" = "Afficher sur l’ordinateur";
 "phoneCardWebCannotDo" = "Cette carte ne peut pas faire cela.";
 "phoneCardWebChoiceInProgress" = "Cette carte a déjà un choix en cours.";
 "phoneCardWebDataUnreadable" = "Le fichier de données de cette carte n’a pas pu être lu.";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé";
 "refuseNoOtherCardIsNew" = "Aucune autre carte n’est nouvelle";
 "refuseNoPageToPointAt" = "Aucune page n’est affichée à désigner";
+"refuseNoPhoneIsPaired" = "Aucun téléphone ni iPad n’est associé pour afficher des cartes";
 "refuseNoPictureIsOpen" = "Ouvre d’abord une image d’une carte";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
 "refuseNoUpdateIsAvailable" = "Aucune mise à jour n’est disponible";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "Ce sont les derniers projets";
 "refuseThisCardAsksNoQuestions" = "Cette carte ne pose aucune question";
 "refuseThisCardCannotBeFound" = "Les mots se recherchent dans une carte, une carte passée ou le dossier d’une tâche";
+"refuseThisCardCannotBeSent" = "Seule une carte ouverte peut s’afficher sur le téléphone";
 "refuseThisCardHasNoBodyToSelect" = "Cette carte n’a pas de corps où sélectionner des mots";
 "refuseThisCardHasNoButtons" = "Cette carte n’a pas de boutons";
 "refuseThisCardHasNoChangeLinks" = "Cette carte n’a pas de liens de modification";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "Équipier au travail";
 "uiCardMaximize" = "Agrandir la carte";
 "uiCardNextQuestion" = "Question suivante";
+"uiCardOnYourPhone" = "Sur votre téléphone";
 "uiCardPreviousQuestion" = "Question précédente";
 "uiCardPutEveryCardAside" = "Mettre toutes les cartes de côté";
 "uiCardPutEveryCardAsideRest" = "Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change";
 "uiCardRestore" = "Restaurer la carte";
+"uiCardSendFailed" = "Impossible d’envoyer la carte";
+"uiCardSendNoPhone" = "Aucun téléphone ni iPad n’est associé";
+"uiCardSendNotOpen" = "Cette carte n’est plus ouverte";
+"uiCardShowOnPhone" = "Afficher sur le téléphone";
 "uiCardStackNext" = "Carte suivante";
 "uiCardStackPrevious" = "Carte précédente";
 "uiCardStackShowNew" = "Afficher la carte nouvelle suivante";

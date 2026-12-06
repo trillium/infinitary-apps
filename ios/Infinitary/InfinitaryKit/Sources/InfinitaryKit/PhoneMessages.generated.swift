@@ -1042,6 +1042,8 @@ public enum PhoneMessages {
     public static func `commandCardsShowCrewmateWords`() -> String { PhoneWords.format("commandCardsShowCrewmateWords", []) }
     public static func `commandCardsShowInfo`() -> String { PhoneWords.format("commandCardsShowInfo", []) }
     public static func `commandCardsShowInfoWords`() -> String { PhoneWords.format("commandCardsShowInfoWords", []) }
+    public static func `commandCardsShowOnPhone`() -> String { PhoneWords.format("commandCardsShowOnPhone", []) }
+    public static func `commandCardsShowOnPhoneWords`() -> String { PhoneWords.format("commandCardsShowOnPhoneWords", []) }
     public static func `commandCardsSound`() -> String { PhoneWords.format("commandCardsSound", []) }
     public static func `commandCardsSoundWords`() -> String { PhoneWords.format("commandCardsSoundWords", []) }
     public static func `commandCardsThread`() -> String { PhoneWords.format("commandCardsThread", []) }
@@ -2230,6 +2232,7 @@ public enum PhoneMessages {
     public static func `modelReasonReviewKept`(`task`: String) -> String { PhoneWords.format("modelReasonReviewKept", [`task`]) }
     public static func `modelReasonReviewKeptUnnamed`() -> String { PhoneWords.format("modelReasonReviewKeptUnnamed", []) }
     public static func `noticeAskInProject`(`ask`: String, `project`: String) -> String { PhoneWords.format("noticeAskInProject", [`ask`, `project`]) }
+    public static func `noticeCardSentFromPhone`() -> String { PhoneWords.format("noticeCardSentFromPhone", []) }
     public static func `noticeReadyToMerge`() -> String { PhoneWords.format("noticeReadyToMerge", []) }
     public static func `noticeReply`() -> String { PhoneWords.format("noticeReply", []) }
     public static func `nowPanelAllTags`() -> String { PhoneWords.format("nowPanelAllTags", []) }
@@ -2599,8 +2602,10 @@ public enum PhoneMessages {
     public static func `phoneCardFileProgress`(`received`: String, `total`: String) -> String { PhoneWords.format("phoneCardFileProgress", [`received`, `total`]) }
     public static func `phoneCardFileTooLarge`() -> String { PhoneWords.format("phoneCardFileTooLarge", []) }
     public static func `phoneCardNoAnswer`() -> String { PhoneWords.format("phoneCardNoAnswer", []) }
+    public static func `phoneCardOnYourComputer`() -> String { PhoneWords.format("phoneCardOnYourComputer", []) }
     public static func `phoneCardOpenBrowser`() -> String { PhoneWords.format("phoneCardOpenBrowser", []) }
     public static func `phoneCardRisk`() -> String { PhoneWords.format("phoneCardRisk", []) }
+    public static func `phoneCardShowOnComputer`() -> String { PhoneWords.format("phoneCardShowOnComputer", []) }
     public static func `phoneCardWebCannotDo`() -> String { PhoneWords.format("phoneCardWebCannotDo", []) }
     public static func `phoneCardWebChoiceInProgress`() -> String { PhoneWords.format("phoneCardWebChoiceInProgress", []) }
     public static func `phoneCardWebDataUnreadable`() -> String { PhoneWords.format("phoneCardWebDataUnreadable", []) }
@@ -3532,6 +3537,7 @@ public enum PhoneMessages {
     public static func `refuseNoMessageToRevert`() -> String { PhoneWords.format("refuseNoMessageToRevert", []) }
     public static func `refuseNoOtherCardIsNew`() -> String { PhoneWords.format("refuseNoOtherCardIsNew", []) }
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
+    public static func `refuseNoPhoneIsPaired`() -> String { PhoneWords.format("refuseNoPhoneIsPaired", []) }
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
@@ -3561,6 +3567,7 @@ public enum PhoneMessages {
     public static func `refuseTheseAreTheLastProjects`() -> String { PhoneWords.format("refuseTheseAreTheLastProjects", []) }
     public static func `refuseThisCardAsksNoQuestions`() -> String { PhoneWords.format("refuseThisCardAsksNoQuestions", []) }
     public static func `refuseThisCardCannotBeFound`() -> String { PhoneWords.format("refuseThisCardCannotBeFound", []) }
+    public static func `refuseThisCardCannotBeSent`() -> String { PhoneWords.format("refuseThisCardCannotBeSent", []) }
     public static func `refuseThisCardHasNoBodyToSelect`() -> String { PhoneWords.format("refuseThisCardHasNoBodyToSelect", []) }
     public static func `refuseThisCardHasNoButtons`() -> String { PhoneWords.format("refuseThisCardHasNoButtons", []) }
     public static func `refuseThisCardHasNoChangeLinks`() -> String { PhoneWords.format("refuseThisCardHasNoChangeLinks", []) }
@@ -5943,10 +5950,15 @@ public enum PhoneMessages {
     public static func `uiCardListWorking`() -> String { PhoneWords.format("uiCardListWorking", []) }
     public static func `uiCardMaximize`() -> String { PhoneWords.format("uiCardMaximize", []) }
     public static func `uiCardNextQuestion`() -> String { PhoneWords.format("uiCardNextQuestion", []) }
+    public static func `uiCardOnYourPhone`() -> String { PhoneWords.format("uiCardOnYourPhone", []) }
     public static func `uiCardPreviousQuestion`() -> String { PhoneWords.format("uiCardPreviousQuestion", []) }
     public static func `uiCardPutEveryCardAside`() -> String { PhoneWords.format("uiCardPutEveryCardAside", []) }
     public static func `uiCardPutEveryCardAsideRest`() -> String { PhoneWords.format("uiCardPutEveryCardAsideRest", []) }
     public static func `uiCardRestore`() -> String { PhoneWords.format("uiCardRestore", []) }
+    public static func `uiCardSendFailed`() -> String { PhoneWords.format("uiCardSendFailed", []) }
+    public static func `uiCardSendNoPhone`() -> String { PhoneWords.format("uiCardSendNoPhone", []) }
+    public static func `uiCardSendNotOpen`() -> String { PhoneWords.format("uiCardSendNotOpen", []) }
+    public static func `uiCardShowOnPhone`() -> String { PhoneWords.format("uiCardShowOnPhone", []) }
     public static func `uiCardStackNew`(`count`: Int) -> String { PhoneWords.format("uiCardStackNew", [`count`]) }
     public static func `uiCardStackNext`() -> String { PhoneWords.format("uiCardStackNext", []) }
     public static func `uiCardStackPrevious`() -> String { PhoneWords.format("uiCardStackPrevious", []) }
@@ -7234,6 +7246,8 @@ extension PhoneWords {
         "commandCardsShowCrewmateWords": [],
         "commandCardsShowInfo": [],
         "commandCardsShowInfoWords": [],
+        "commandCardsShowOnPhone": [],
+        "commandCardsShowOnPhoneWords": [],
         "commandCardsSound": [],
         "commandCardsSoundWords": [],
         "commandCardsThread": [],
@@ -8422,6 +8436,7 @@ extension PhoneWords {
         "modelReasonReviewKept": ["task"],
         "modelReasonReviewKeptUnnamed": [],
         "noticeAskInProject": ["ask", "project"],
+        "noticeCardSentFromPhone": [],
         "noticeReadyToMerge": [],
         "noticeReply": [],
         "nowPanelAllTags": [],
@@ -8791,8 +8806,10 @@ extension PhoneWords {
         "phoneCardFileProgress": ["received", "total"],
         "phoneCardFileTooLarge": [],
         "phoneCardNoAnswer": [],
+        "phoneCardOnYourComputer": [],
         "phoneCardOpenBrowser": [],
         "phoneCardRisk": [],
+        "phoneCardShowOnComputer": [],
         "phoneCardWebCannotDo": [],
         "phoneCardWebChoiceInProgress": [],
         "phoneCardWebDataUnreadable": [],
@@ -9724,6 +9741,7 @@ extension PhoneWords {
         "refuseNoMessageToRevert": [],
         "refuseNoOtherCardIsNew": [],
         "refuseNoPageToPointAt": [],
+        "refuseNoPhoneIsPaired": [],
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
         "refuseNoUpdateIsAvailable": [],
@@ -9753,6 +9771,7 @@ extension PhoneWords {
         "refuseTheseAreTheLastProjects": [],
         "refuseThisCardAsksNoQuestions": [],
         "refuseThisCardCannotBeFound": [],
+        "refuseThisCardCannotBeSent": [],
         "refuseThisCardHasNoBodyToSelect": [],
         "refuseThisCardHasNoButtons": [],
         "refuseThisCardHasNoChangeLinks": [],
@@ -12135,10 +12154,15 @@ extension PhoneWords {
         "uiCardListWorking": [],
         "uiCardMaximize": [],
         "uiCardNextQuestion": [],
+        "uiCardOnYourPhone": [],
         "uiCardPreviousQuestion": [],
         "uiCardPutEveryCardAside": [],
         "uiCardPutEveryCardAsideRest": [],
         "uiCardRestore": [],
+        "uiCardSendFailed": [],
+        "uiCardSendNoPhone": [],
+        "uiCardSendNotOpen": [],
+        "uiCardShowOnPhone": [],
         "uiCardStackNew": ["count"],
         "uiCardStackNext": [],
         "uiCardStackPrevious": [],

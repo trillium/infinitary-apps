@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "tác vụ, cuộc trò chuyện, tab, thẻ mục";
 "commandCardsShowInfo" = "Hiện Thông tin";
 "commandCardsShowInfoWords" = "tác vụ, hồ sơ, tab, thẻ mục, mở";
+"commandCardsShowOnPhone" = "Hiển thị thẻ trên điện thoại";
+"commandCardsShowOnPhoneWords" = "điện thoại, iPad, gửi, chuyển, tiếp tục";
 "commandCardsSound" = "Phát hoặc tạm dừng âm thanh của thẻ";
 "commandCardsSoundWords" = "thẻ, âm thanh, nghe, phát, tạm dừng, thuyết minh";
 "commandCardsThread" = "Hiện hoặc ẩn chuỗi trao đổi của thẻ";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "Đang rà soát %1$@ trên nhà cung cấp của người xây dựng";
 "modelReasonReviewKeptUnnamed" = "Đang rà soát trên nhà cung cấp của người xây dựng";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "Thẻ được gửi từ điện thoại của bạn";
 "noticeReadyToMerge" = "Sẵn sàng gộp";
 "noticeReply" = "Trả lời";
 "nowPanelAllTags" = "Tất cả nhãn";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ / %2$@";
 "phoneCardFileTooLarge" = "Tệp này lớn hơn 1 GB, quá lớn để mở tại đây.";
 "phoneCardNoAnswer" = "không có câu trả lời";
+"phoneCardOnYourComputer" = "Trên máy tính của bạn";
 "phoneCardOpenBrowser" = "Mở trình duyệt";
 "phoneCardRisk" = "Rủi ro";
+"phoneCardShowOnComputer" = "Hiển thị trên máy tính";
 "phoneCardWebCannotDo" = "Thẻ này không thể thực hiện việc đó.";
 "phoneCardWebChoiceInProgress" = "Thẻ này đang xử lý một lựa chọn khác.";
 "phoneCardWebDataUnreadable" = "Không thể đọc tệp dữ liệu của thẻ này.";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi";
 "refuseNoOtherCardIsNew" = "Không có thẻ mới nào khác";
 "refuseNoPageToPointAt" = "Không có trang nào đang hiển thị để chỉ vào";
+"refuseNoPhoneIsPaired" = "Chưa ghép nối điện thoại hoặc iPad nào để hiển thị thẻ";
 "refuseNoPictureIsOpen" = "Hãy mở một ảnh trong thẻ trước";
 "refuseNoReleaseNotesYet" = "Chưa có ghi chú phát hành";
 "refuseNoUpdateIsAvailable" = "Không có bản cập nhật nào";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "Đây là các dự án cuối cùng";
 "refuseThisCardAsksNoQuestions" = "Thẻ này không hỏi câu nào";
 "refuseThisCardCannotBeFound" = "Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ";
+"refuseThisCardCannotBeSent" = "Chỉ thẻ đang mở mới hiển thị được trên điện thoại";
 "refuseThisCardHasNoBodyToSelect" = "Thẻ này không có nội dung để chọn từ";
 "refuseThisCardHasNoButtons" = "Thẻ này không có nút nào";
 "refuseThisCardHasNoChangeLinks" = "Thẻ này không có liên kết thay đổi nào";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "Thủy thủ đang làm việc";
 "uiCardMaximize" = "Phóng to thẻ";
 "uiCardNextQuestion" = "Câu hỏi tiếp theo";
+"uiCardOnYourPhone" = "Trên điện thoại của bạn";
 "uiCardPreviousQuestion" = "Câu hỏi trước";
 "uiCardPutEveryCardAside" = "Gác tất cả thẻ sang một bên";
 "uiCardPutEveryCardAsideRest" = "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi";
 "uiCardRestore" = "Khôi phục kích thước thẻ";
+"uiCardSendFailed" = "Không gửi được thẻ";
+"uiCardSendNoPhone" = "Chưa ghép nối điện thoại hoặc iPad nào";
+"uiCardSendNotOpen" = "Thẻ này không còn mở";
+"uiCardShowOnPhone" = "Hiển thị trên điện thoại";
 "uiCardStackNext" = "Thẻ tiếp theo";
 "uiCardStackPrevious" = "Thẻ trước";
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";

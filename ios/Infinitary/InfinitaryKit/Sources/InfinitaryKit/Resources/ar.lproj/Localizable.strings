@@ -983,6 +983,8 @@
 "commandCardsShowCrewmateWords" = "مهمة, محادثة, ملاحظات, علامة تبويب";
 "commandCardsShowInfo" = "عرض المعلومات";
 "commandCardsShowInfoWords" = "مهمة, سجل, علامة تبويب, فتح";
+"commandCardsShowOnPhone" = "عرض البطاقة على الهاتف";
+"commandCardsShowOnPhoneWords" = "هاتف, iPad, إرسال, تسليم, متابعة";
 "commandCardsSound" = "تشغيل صوت البطاقة أو إيقافه مؤقتًا";
 "commandCardsSoundWords" = "بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد";
 "commandCardsThread" = "إظهار سلسلة البطاقة أو إخفاؤها";
@@ -2137,6 +2139,7 @@
 "modelReasonReviewKept" = "مراجعة %1$@ لدى مزوّد من بنى التغيير";
 "modelReasonReviewKeptUnnamed" = "المراجعة لدى مزوّد من بنى التغيير";
 "noticeAskInProject" = "%1$@ · %2$@";
+"noticeCardSentFromPhone" = "بطاقة مرسلة من هاتفك";
 "noticeReadyToMerge" = "جاهز للدمج";
 "noticeReply" = "رد";
 "nowPanelAllTags" = "كل الوسوم";
@@ -2491,8 +2494,10 @@
 "phoneCardFileProgress" = "%1$@ من %2$@";
 "phoneCardFileTooLarge" = "هذا الملف أكبر من 1 غيغابايت، وهو أكبر من أن يُفتح هنا.";
 "phoneCardNoAnswer" = "بلا إجابة";
+"phoneCardOnYourComputer" = "على كمبيوترك";
 "phoneCardOpenBrowser" = "فتح المتصفح";
 "phoneCardRisk" = "المخاطر";
+"phoneCardShowOnComputer" = "عرض على الكمبيوتر";
 "phoneCardWebCannotDo" = "لا تستطيع هذه البطاقة فعل ذلك.";
 "phoneCardWebChoiceInProgress" = "لدى هذه البطاقة اختيار قيد التنفيذ بالفعل.";
 "phoneCardWebDataUnreadable" = "تعذّرت قراءة ملف بيانات هذه البطاقة.";
@@ -3374,6 +3379,7 @@
 "refuseNoMessageToRevert" = "لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها";
 "refuseNoOtherCardIsNew" = "لا توجد بطاقة جديدة أخرى";
 "refuseNoPageToPointAt" = "لا توجد صفحة معروضة للإشارة إليها";
+"refuseNoPhoneIsPaired" = "لا يوجد هاتف أو iPad مقترن لعرض البطاقات";
 "refuseNoPictureIsOpen" = "افتح صورة في بطاقة أولًا";
 "refuseNoReleaseNotesYet" = "لا توجد ملاحظات إصدار بعد";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
@@ -3403,6 +3409,7 @@
 "refuseTheseAreTheLastProjects" = "هذه المشاريع الأخيرة";
 "refuseThisCardAsksNoQuestions" = "لا تطرح هذه البطاقة أسئلة";
 "refuseThisCardCannotBeFound" = "يُبحث عن الكلمات في بطاقة أو بطاقة سابقة أو سجل مهمة";
+"refuseThisCardCannotBeSent" = "يمكن عرض البطاقة المفتوحة فقط على الهاتف";
 "refuseThisCardHasNoBodyToSelect" = "لا تحتوي هذه البطاقة على نص لتحديد كلماته";
 "refuseThisCardHasNoButtons" = "ليس في هذه البطاقة أزرار";
 "refuseThisCardHasNoChangeLinks" = "ليس في هذه البطاقة روابط تغيير";
@@ -5730,10 +5737,15 @@
 "uiCardListWorking" = "فرد الطاقم يعمل";
 "uiCardMaximize" = "تكبير البطاقة";
 "uiCardNextQuestion" = "السؤال التالي";
+"uiCardOnYourPhone" = "على هاتفك";
 "uiCardPreviousQuestion" = "السؤال السابق";
 "uiCardPutEveryCardAside" = "وضع كل البطاقات جانبًا";
 "uiCardPutEveryCardAsideRest" = "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر";
 "uiCardRestore" = "استعادة البطاقة";
+"uiCardSendFailed" = "تعذّر إرسال البطاقة";
+"uiCardSendNoPhone" = "لا يوجد هاتف أو iPad مقترن";
+"uiCardSendNotOpen" = "لم تعد هذه البطاقة مفتوحة";
+"uiCardShowOnPhone" = "عرض على الهاتف";
 "uiCardStackNext" = "البطاقة التالية";
 "uiCardStackPrevious" = "البطاقة السابقة";
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";

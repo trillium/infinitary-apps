@@ -130,6 +130,10 @@ export function readBody(root: Element): ReadMap {
   };
 
   function walk(element: Element): void {
+    if (element.localName === "select" && !hidden(element)) {
+      choose(element);
+      return;
+    }
     if (
       hidden(element) ||
       SKIPPED.has(element.localName) ||
@@ -142,11 +146,11 @@ export function readBody(root: Element): ReadMap {
     else if (name === "fieldset") fieldset(element);
     else if (name === "table") table(element);
     else if (name === "img") say(element.getAttribute("alt") ?? "", element);
-    else if (name === "select") choose(element);
     else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
-    else if (name === "label" && element.querySelector(OPTION_INPUTS) === null)
+    else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
       say(words(element), element);
-    else run(element);
+      for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+    } else run(element);
   }
 
   /** A container's children in order: each block child its own lines, the inline text between them one line. */
@@ -163,7 +167,17 @@ export function readBody(root: Element): ReadMap {
       } else if (child instanceof Element && child.localName === "img") {
         flush();
         walk(child);
-      } else pending += words(child);
+      } else {
+        pending += words(child);
+        // A select inside inline text (a label wrapping one) is read after the words that name it.
+        if (child instanceof Element && !hidden(child)) {
+          const inside = Array.from(child.querySelectorAll("select"));
+          if (inside.length) {
+            flush();
+            for (const select of inside) choose(select);
+          }
+        }
+      }
     }
     flush();
   }

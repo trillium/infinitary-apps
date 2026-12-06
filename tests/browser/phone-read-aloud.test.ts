@@ -56,6 +56,26 @@ test("a question reads its legend then each option, the recommended ones marked,
   expect(texts(read)).not.toContain("The tradeoff as a table");
 });
 
+test("a select's options are read whether the select sits bare in a fieldset, beside a label for it, or inside a label", () => {
+  const read = lines(`
+    <fieldset><legend>Which voice?</legend>
+      <select name="voice"><option value="">Choose</option><option value="a">Phone voice</option><option value="b" data-inf-recommended>Seam voice</option></select>
+    </fieldset>
+    <label for="speed">Speed</label>
+    <select id="speed" name="speed"><option value="1">Normal</option><option value="2">Fast</option></select>
+    <label>Language <select name="lang"><option value="en">English</option></select></label>`);
+  expect(read).toEqual([
+    { text: "Which voice?" },
+    { text: "Phone voice" },
+    { text: "Seam voice", recommended: true },
+    { text: "Speed" },
+    { text: "Normal" },
+    { text: "Fast" },
+    { text: "Language" },
+    { text: "English" },
+  ]);
+});
+
 test("a folded section is named only, its words left unread", () => {
   const read = lines(fixture);
   expect(read.filter((line) => line.folded).map((line) => line.text)).toEqual([

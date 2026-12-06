@@ -111,6 +111,10 @@
       owners.push(owner);
     };
     function walk(element) {
+      if (element.localName === "select" && !hidden(element)) {
+        choose(element);
+        return;
+      }
       if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer"))
         return;
       const name = element.localName;
@@ -119,11 +123,11 @@
       else if (name === "fieldset") fieldset(element);
       else if (name === "table") table(element);
       else if (name === "img") say(element.getAttribute("alt") ?? "", element);
-      else if (name === "select") choose(element);
       else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
-      else if (name === "label" && element.querySelector(OPTION_INPUTS) === null)
+      else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
         say(words(element), element);
-      else run(element);
+        for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+      } else run(element);
     }
     function run(element) {
       let pending = "";
@@ -138,7 +142,16 @@
         } else if (child instanceof Element && child.localName === "img") {
           flush();
           walk(child);
-        } else pending += words(child);
+        } else {
+          pending += words(child);
+          if (child instanceof Element && !hidden(child)) {
+            const inside = Array.from(child.querySelectorAll("select"));
+            if (inside.length) {
+              flush();
+              for (const select of inside) choose(select);
+            }
+          }
+        }
       }
       flush();
     }

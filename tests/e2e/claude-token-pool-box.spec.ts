@@ -15,7 +15,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
  * turn tries them and reads which one the next turn runs on. A pasted token
  * appears only as a fingerprint and the saved file never holds its value.
  * The box opens from the Claude row's ⋯ menu, and the journey adds, moves and
- * pauses by keys alone, apart from one pointer drag (docs/keyboard.md, "A new feature").
+ * pauses by keys alone, apart from two pointer drags (docs/keyboard.md, "A new feature").
  */
 
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
@@ -264,6 +264,7 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
     await expect(live).toHaveText(m.settingsClaudePoolMoved({ name: "Work", place: "1" }));
     await expect(box.locator('[data-pool-row="Work"] [data-pool-up]')).toBeDisabled();
+    await expect(box.locator('[data-pool-row="Home"] [data-pool-down]')).toBeDisabled();
 
     // Replace token keeps the token's place and changes its fingerprint, and a taken name is
     // refused by Rename.

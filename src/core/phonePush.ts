@@ -212,11 +212,11 @@ export class PhonePushes {
    * one that does not. Answers how many phones it went to.
    */
   sendForward(notice: CardNotice): number {
-    this.sentCards.set(notice.cardId, {
-      armed: false,
-      updateId: this.lastCards?.get(notice.cardId)?.currentUpdateId,
-    });
-    return this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
+    const updateId = this.lastCards?.get(notice.cardId)?.currentUpdateId;
+    const sent = this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
+    // A push that went nowhere (every phone waiting out the relay's back-off) leaves nothing on a phone to keep.
+    if (sent > 0) this.sentCards.set(notice.cardId, { armed: false, updateId });
+    return sent;
   }
 
   private deliver(

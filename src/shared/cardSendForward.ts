@@ -22,9 +22,9 @@ export const sendForwardRefusalSchema = z.enum(["not-open", "no-phone", "out-of-
 export type SendForwardRefusal = z.infer<typeof sendForwardRefusalSchema>;
 
 /**
- * What `inf:cards:send-forward` answers: how many phones a push was sealed
- * for (zero for a card sent to a computer, whose windows hear the push), or
- * the refusal.
+ * What `inf:cards:send-forward` answers: how many phones the card went to, by
+ * a sealed push or over a connection in reach (zero for a card sent to a
+ * computer, whose windows hear the push), or the refusal.
  */
 export const sendForwardAnswerSchema = z.union([
   z.strictObject({ phones: z.number().int().nonnegative() }),

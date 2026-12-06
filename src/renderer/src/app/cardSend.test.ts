@@ -41,6 +41,15 @@ describe("Show on phone", () => {
     expect(cardSendState().sent).toBeNull();
   });
 
+  it("keeps words on the card and no check when the answer reached no phone", async () => {
+    answerWith({ phones: 0 });
+    await showOnPhone("card-1");
+    expect(cardSendState()).toMatchObject({
+      sent: null,
+      refused: { cardId: "card-1", words: m.uiCardSendFailed() },
+    });
+  });
+
   it("keeps a refusal on the card in words and shows no check", async () => {
     answerWith({ refusal: "no-phone" });
     await showOnPhone("card-1");

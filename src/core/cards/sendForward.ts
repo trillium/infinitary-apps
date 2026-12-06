@@ -43,5 +43,7 @@ export function sendForward(
   if (open.minimized === true) deps.cards.showOpenCard(cardId);
   deps.tell({ cardId, to, from: to === "phone" ? "computer" : "phone" });
   const card = deps.cards.shown(cardId) ?? open;
-  return { phones: to === "phone" ? deps.pushToPhones(card) : 0 };
+  if (to !== "phone") return { phones: 0 };
+  // A phone in reach is told over its own connection, so it counts as reached even when no push went out.
+  return { phones: Math.max(deps.pushToPhones(card), deps.phonesInReach()) };
 }

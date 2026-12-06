@@ -66,6 +66,8 @@ export async function showOnPhone(cardId: string): Promise<void> {
   try {
     const answer = await window.infinitary.cards.sendForward(cardId, "phone");
     if ("refusal" in answer) words = refusalWords(answer.refusal);
+    // No push went out and no phone is in reach (every phone waits out the relay's back-off): nothing was sent.
+    else if (answer.phones === 0) words = m.uiCardSendFailed();
   } catch {
     words = m.uiCardSendFailed();
   }

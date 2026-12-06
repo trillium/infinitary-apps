@@ -57,6 +57,15 @@ describe("sendForward", () => {
     });
   });
 
+  it("answers the phones in reach when no push went out, and none when no phone was reached", () => {
+    expect(sendForward(setup({ pushed: 0, inReach: 2 }).deps, "card-1", "phone")).toEqual({
+      phones: 2,
+    });
+    expect(sendForward(setup({ pushed: 0, inReach: 0 }).deps, "card-1", "phone")).toEqual({
+      phones: 0,
+    });
+  });
+
   it("brings a put-aside card back first, and leaves a card on the stage alone", () => {
     const aside = setup({ open: card({ minimized: true }) });
     sendForward(aside.deps, "card-1", "phone");

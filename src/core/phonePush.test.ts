@@ -155,6 +155,35 @@ describe("PhonePushes", () => {
     expect(openAsThePhone(older.key, sealed[1] ?? "").kind).toBe("card");
   });
 
+  // A send that reached no phone leaves nothing on one to keep: the card's later pushes withdraw as any card's do.
+  it("keeps no sent-card memory for a send that went to no phone", async () => {
+    const phone = { ...registration(), withdrawals: true as const };
+    const relay = relayStandIn();
+    let targets: { deviceId: string; registration: typeof phone }[] = [];
+    const pushes = new PhonePushes({
+      targets: () => targets,
+      forget: () => {},
+      relay: "https://relay.test/v1/push",
+      fetch: relay.fetch,
+      onProblem: (text) => {
+        throw new Error(text);
+      },
+    });
+    const card = stageCard("card-3f2a9c1e-merge-footer-fix", {
+      currentUpdateSeen: true,
+      currentUpdateId: "u1",
+    });
+    pushes.observe([card]);
+    expect(pushes.sendForward({ ...NOTICE, cardId: card.id })).toBe(0);
+    targets = [{ deviceId: PHONE, registration: phone }];
+    pushes.send({ ...NOTICE, cardId: card.id });
+    await pushes.settled();
+    pushes.observe([card]);
+    await pushes.settled();
+    const withdrawn = relay.posts.filter((post) => post.url.endsWith("/v1/withdraw"));
+    expect(withdrawn).toHaveLength(1);
+  });
+
   it("cuts a long title so a push stays inside Apple's payload, and keeps a reply a reply", async () => {
     const phone = registration();
     const relay = relayStandIn();

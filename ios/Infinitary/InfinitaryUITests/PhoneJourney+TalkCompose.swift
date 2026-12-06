@@ -268,6 +268,53 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["close-conversation"])
         XCTAssertTrue(app.buttons["close-conversation"].waitForAbsence(timeout: 10))
         try await verifyCardActsOnTheStrip(chart: title, waiting: waiting)
+        try await verifyConversationCardLink()
+        _ = try await home("empty-cards")
+    }
+
+    /// The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": the first mate's
+    /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
+    /// link; a tap on it closes the sheet and brings the card forward; a card put aside comes back by the same tap; and
+    /// on an iPad a keyboard reaches the line and Return opens the card. Data: this part's test home, one first mate card
+    /// and one saved reply naming it. Resources: this part's own simulator.
+    private func verifyConversationCardLink() async throws {
+        _ = try await home("empty-cards")
+        let named = try await home("conversation-names-card")
+        let id = try XCTUnwrap(named["id"] as? String)
+        let heading = cardHeading(try XCTUnwrap(named["title"] as? String))
+        XCTAssertTrue(heading.waitForPresence(timeout: 10), app.debugDescription)
+        let reply = app.buttons["last-turn-reply"]
+        let close = app.buttons["close-conversation"]
+        // Round 0 meets the card on the stage, round 1 the card put aside by round 0, and on an iPad round 2 opens it
+        // from the keyboard.
+        let rounds = UIDevice.current.userInterfaceIdiom == .pad ? 3 : 2
+        for round in 0..<rounds {
+            tapOnPhone(reply)
+            let link = app.links[id]
+            XCTAssertTrue(link.waitForPresence(timeout: 10), "A kept card's id is a link in the Conversation: \(app.debugDescription)")
+            XCTAssertFalse(app.links["card-in-front"].exists, "An id no card has stays words")
+            if round == 0 { picture("conversation-card-link") }
+            if round == 2 {
+                let words = app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", id)).firstMatch
+                var focused = false
+                for _ in 0..<12 where !focused {
+                    try await pressPhoneKey(XCUIKeyboardKey.tab.rawValue, modifiers: [], in: app)
+                    focused = words.value(forKey: "hasKeyboardFocus") as? Bool == true
+                }
+                XCTAssertTrue(focused, "Tab reaches the line that names a kept card: \(app.debugDescription)")
+                try await pressPhoneKey(XCUIKeyboardKey.return.rawValue, modifiers: [], in: app)
+            } else {
+                tapOnPhone(link)
+            }
+            XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the card closes the Conversation: \(app.debugDescription)")
+            XCTAssertTrue(heading.waitForPresence(timeout: 10), "The card comes forward: \(app.debugDescription)")
+            if round < rounds - 1 {
+                tapOnPhone(app.buttons["put-aside-card"])
+                XCTAssertTrue(heading.waitForAbsence(timeout: 10), "The card is put aside: \(app.debugDescription)")
+                if close.exists { tapOnPhone(close) }
+                XCTAssertTrue(reply.waitForPresence(timeout: 10), app.debugDescription)
+            }
+        }
         _ = try await home("empty-cards")
     }
 

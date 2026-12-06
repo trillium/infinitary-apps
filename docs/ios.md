@@ -384,7 +384,8 @@ A card id in the Conversation's reply words or a card's thread (`card-fm-165-fe1
 A tap opens the card by the Conversation tile's path (`PhoneMessageContext.openCard`): a stage card comes forward, a put-aside one comes back, an ended one opens as a past card, and one that has gone says so in a notice.
 The reply line above the message box stays a door to the Conversation, where its ids are links.
 The Conversation's words also link their web addresses, and a thread's ids open their card with the thread's card still selected, so closing a past card returns to it.
-Inline links in text take no Tab stop on iPad with a keyboard: they open by touch or pointer only.
+On an iPad with a keyboard a line that names a kept card is one Tab stop: Return opens the card, or lists the cards to pick from when the line names several.
+An address in the same words opens by touch or pointer only.
 A line someone other than the card's answerer wrote carries the same small line as on the Mac, "Revised by …" or "Written by …", and ", after the card closed" on a clarification (`PhoneCardWords.contributor`, generated from `contributorWords`; `docs/card-threads.md`, "Shared cards").
 The body's change bars mark the parts the revised line counts, and the body's task keys open their records: every key of a task the phone holds links, the card's own task's included, as on the Mac (`docs/card-authoring.md`, "Task keys").
 A card that takes replies takes notes on its body as the Mac's do (INF-3296; `docs/card-threads.md`, "Pointing at a card"), once the home is on major 16 or later or lists `card-annotations`.

@@ -17,9 +17,10 @@ extension PhoneMessageContext {
             return
         }
         Task {
-            try? await session.readPast(id)
+            // A read that failed, such as one made out of reach, says nothing about the card: only an answer with no card
+            // means it went between the read that named it and the tap.
+            do { try await session.readPast(id) } catch { return }
             guard session.pastCards.contains(where: { $0.id == id }) else {
-                // The card went between the read that named it and the tap.
                 session.changeNotice = PhoneChangeNotice(words: PhoneMessages.cardLinkGone())
                 return
             }
@@ -67,19 +68,38 @@ struct PhoneLinkedLine: View {
     /// How a card opens; by default as a thread's link does, from the card's own place on Home.
     var open: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
+    @State private var choosing = false
+
+    private func openCard(_ id: String) {
+        if let open { open(id) } else if let session { messageContext?.openCard(id, session: session) }
+    }
 
     private struct Asking: Equatable { let ids: [String]; let stack: [String] }
 
     var body: some View {
         let ids = PhoneLinkedWords.cardIds(in: text)
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
+        let kept = ids.filter { named.contains($0) }
         Text(PhoneCardLinkWords.attributed(text, named: named))
             .environment(\.openURL, OpenURLAction { url in
                 guard url.scheme == PhoneCardLinkWords.scheme, let id = url.host(percentEncoded: false) else { return .systemAction }
-                if let open { open(id) } else if let session { messageContext?.openCard(id, session: session) }
+                openCard(id)
                 return .handled
             })
-            .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized)" })) {
+            // An iPad keyboard cannot reach a link inside text, so a line that names a kept card is itself one Tab stop:
+            // Return opens its card, or asks which when it names several (docs/keyboard.md, "A new feature").
+            .focusable(!kept.isEmpty)
+            .onKeyPress(.return) {
+                guard !kept.isEmpty else { return .ignored }
+                if kept.count == 1 { openCard(kept[0]) } else { choosing = true }
+                return .handled
+            }
+            .confirmationDialog(PhoneMessages.cardLinkChoose(), isPresented: $choosing, titleVisibility: .visible) {
+                ForEach(kept, id: \.self) { id in
+                    Button(session?.namedCards[id]?.title ?? id) { openCard(id) }
+                }
+            }
+            .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)
             }

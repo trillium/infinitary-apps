@@ -16,4 +16,5 @@ It follows the task-key rule (`TaskKey.prompt.md`): one rule, one way of opening
   The reply line above the message box stays a door to the Conversation, so its ids are links one tap later.
   A card's body and the task record keep their ids as text for now.
 - **Keyboard.**
-  Each link is a Tab stop, and Enter opens it.
+  On the Mac each link is a Tab stop, and Enter opens it.
+  On an iPad with a keyboard a line that names a kept card is one Tab stop, and Return opens its card, or asks which when the line names several.

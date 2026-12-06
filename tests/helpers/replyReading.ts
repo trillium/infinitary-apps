@@ -109,6 +109,29 @@ export function raiseConversationCard(core: Core, command?: string) {
         }),
         label: "North first",
       };
+    case "conversation-names-card": {
+      // The first mate's saved reply names this card by its id and card-in-front, which no card has, so the Conversation
+      // sheet links the first only.
+      const named = firstmate({
+        id: "phone-conversation-mooring",
+        title: "The mooring plan",
+        body: "<p>Three berths are free on the north quay.</p>",
+        actions: [{ id: "ok", label: "Looks right", default: true }],
+      });
+      const { capture } = core.services.tasks;
+      capture.openAsk({
+        id: "reading-names-card",
+        at: Date.now(),
+        text: "Where is the mooring plan?",
+      });
+      capture.setAskReply("reading-names-card", {
+        text: `It is card ${named.id}, and card-in-front is no card.`,
+      });
+      capture.setAskDelivery("reading-names-card", "covered");
+      capture.closeAsk("reading-names-card", "closed");
+      capture.markAnswered("reading-names-card", null);
+      return named;
+    }
     case "conversation-mate-card":
       return firstmate({
         id: "phone-conversation-reminder",

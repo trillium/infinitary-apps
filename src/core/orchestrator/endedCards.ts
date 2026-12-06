@@ -106,7 +106,7 @@ export class EndedCards {
   /**
    * The cards among `ids` this computer keeps, with where each is: on the
    * stage the views draw, put aside, or ended and so opened as a past card.
-   * An id that names no card is left out, so the words that wrote it stay
+   * An id that names no card, or a card held off the stage, is left out, so the words that wrote it stay
    * plain. Read only.
    */
   named(ids: readonly string[]): NamedCard[] {
@@ -115,7 +115,9 @@ export class EndedCards {
     for (const id of new Set(ids)) {
       const card = shown.get(id);
       if (card) {
-        found.push({ id, title: card.title, place: card.minimized ? "aside" : "stage" });
+        // A card held off the stage until its author closes out is not one a tap could bring forward.
+        if (onStage(card))
+          found.push({ id, title: card.title, place: card.minimized ? "aside" : "stage" });
         continue;
       }
       const kept = this.store.ref(id);

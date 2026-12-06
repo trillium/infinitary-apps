@@ -160,6 +160,17 @@ Amazon Bedrock and custom API connections are not checked this way.
 To check one account right away, open its **⋯** menu and choose **Check for new models**.
 It uses no allowance, and the row then says **Checked just now** or why the check could not run.
 
+## Filter the models
+
+When **Models** shows more than you want to look through, type in **Filter models** at its top.
+Each word you type must appear in a model's provider, name or id: `flash` shows every Flash model, and `copilot claude` shows Copilot's Claude models.
+Pick a provider to see only its models, or **New** to see only models that just arrived.
+Every level and **Not in use** narrow together, and a count beside the filter says how many models show.
+A model your subscriptions offer that is not in **Models** is found by name under **Add model** in a level.
+**Clear filter** brings every model back, and Infinitary never saves a filter: folding **Models** or closing Settings clears it.
+**Model slots** in an account's **⋯** menu opens **Models** showing only that account's provider.
+From the keyboard, choose **Filter models** in command search.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

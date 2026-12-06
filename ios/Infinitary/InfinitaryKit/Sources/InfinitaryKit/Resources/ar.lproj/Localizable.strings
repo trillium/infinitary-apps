@@ -1041,6 +1041,8 @@
 "commandMessageTakeBackWords" = "تراجع, إلغاء, سحب, رسالة";
 "commandModelsCheck" = "التحقق من نماذج جديدة";
 "commandModelsCheckWords" = "نماذج, تحديث, جديد, قائمة, اشتراك, حساب";
+"commandModelsFilter" = "تصفية النماذج";
+"commandModelsFilterWords" = "نماذج, تصفية, بحث, عثور, مزوّد, جديد, مستوى, غير مستخدمة";
 "commandMoveDown" = "التحرك لأسفل";
 "commandMoveDownWords" = "سهم, أسفل, التالي";
 "commandMoveFirst" = "الانتقال إلى البداية";
@@ -4510,6 +4512,15 @@
 "settingsLevelsEmptyRunsOnHigh" = "فارغ. تعمل المهام العادية على نماذج المهام الصعبة.";
 "settingsLevelsEmptyRunsOnMedium" = "فارغ. تعمل المهام الصعبة على نماذج المهام العادية.";
 "settingsLevelsEmptySimple" = "فارغ. تعمل المهام البسيطة على نماذج المهام العادية.";
+"settingsLevelsFilterClear" = "مسح التصفية";
+"settingsLevelsFilterLabel" = "تصفية النماذج في جدول النماذج";
+"settingsLevelsFilterNew" = "جديد";
+"settingsLevelsFilterNewGroup" = "إظهار النماذج الجديدة فقط";
+"settingsLevelsFilterNoMatch" = "لا يطابق أي نموذج هنا التصفية.";
+"settingsLevelsFilterPlaceholder" = "تصفية النماذج";
+"settingsLevelsFilterProviders" = "إظهار المزوّدين";
+"settingsLevelsFilterShown" = "%1$@ من %2$@ معروضة";
+"settingsLevelsFilterUnlisted" = "ابحث عن المزيد من اشتراكاتك بالاسم تحت «إضافة نموذج».";
 "settingsLevelsHintHigh" = "الخطط والبحث وإعادة الإنتاج والعمل دون أساس مُتحقَّق منه";
 "settingsLevelsHintLow" = "الإعدادات والمستندات والتحسينات الشكلية";
 "settingsLevelsHintMedium" = "البناء أو الإصلاح وفق خطة أو مواصفات أو إعادة إنتاج مُتحقَّق منها";

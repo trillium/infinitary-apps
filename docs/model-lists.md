@@ -266,6 +266,21 @@ Specified in the design skill, `components/quota/ModelsBoard.prompt.md`:
 
 `ModelSlotsView.byName` carries what these controls offer.
 
+## Filtering the board
+
+A row of filters sits at the top of the Models board, above every lane (design skill, `components/quota/ModelsBoard.prompt.md`, "The filter row").
+It narrows what the board draws and nothing else: it never changes what is listed, placed or routed, and it is never saved.
+`src/renderer/src/settings/modelFilter.ts` owns the match:
+- **Words**: every typed word must appear in the model's provider, label or id, in any order, as the Add model search matches.
+- **Providers**: one pill per provider on the board, in board order; none picked means every provider.
+- **New**: keeps only models carrying the board's new mark ("The news").
+
+Every level and Not in use narrow together; a lane the filter empties says so instead of where its work goes, and still takes a dropped pill.
+The count beside the pills counts each model once, however many levels it sits in.
+Unlisted models stay out of the board: when nothing on it matches and an unlisted model would, a hint points to Add model, where they are found by name.
+The filter lives as long as the board is unfolded, so folding the board or closing Settings clears it, and Escape in a field holding words clears only the words.
+A subscription row's "Model slots" opens the board with that provider alone picked, and `models.filter` ("Filter models" in command search) opens it with focus in the field.
+
 ## What the first mate knows of models in no level
 
 The first mate's model list (`models_by_intelligence_bucket`, `FirstmateContext.modelBucketLines`) has one row per placed model and none for models in no level.
@@ -290,7 +305,8 @@ Otherwise, as when the waiting name is itself a model's key, two models fit it e
 - `modelSlots.test.ts`: listing, news and the board's new mark, departures, the fallback rungs.
 - `servedStarters.test.ts`: a served list seeds first-seen models and reset, leaves saved levels alone, survives a start with no network, and a 404 withdraws it.
 - `modelRuntime.test.ts`: the create never waits on pi.dev.
-- `tests/e2e/model-lists.spec.ts`: a read that never answers, a successful read, a departure across a relaunch, a failed read, and a model gained while the app is open showing in Add model after Settings opens, with no turn - all end to end, over a Claude account whose stand-in client answers the SDK's model list.
+- `modelFilter.test.ts`: the filter's words, providers and New over the Not in use lane of a real board.
+- `tests/e2e/model-lists.spec.ts`: a read that never answers, a successful read, a departure across a relaunch, a failed read, a model gained while the app is open showing in Add model after Settings opens, with no turn, and the board's filter row narrowing every lane from the keyboard - all end to end, over a Claude account whose stand-in client answers the SDK's model list.
 
 ## Notes moved from AGENTS.md
 

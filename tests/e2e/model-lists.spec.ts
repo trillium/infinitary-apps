@@ -12,19 +12,26 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { levelList } from "../../src/shared/levelWords";
 import { CLAUDE_PROVIDER_ID, catalogEntry } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
-import { SHORT_TICK } from "./launch";
+import { launchApp, SHORT_TICK } from "./launch";
 import {
   type MockClaudeClientOptions,
   writeClaudeModelListing,
   writeMockClaudeClient,
 } from "./mockClaudeClient";
-import { modelsSection } from "./modelsBoard";
+import {
+  filterCount,
+  levelLane,
+  modelsFilterField,
+  modelsSection,
+  providerFilter,
+  shownPills,
+} from "./modelsBoard";
 import { regionShot } from "./pictures";
 import { feedLine } from "./rails";
 import { claudeStarter } from "./starters";
-import { focusOn, pressKey, runFromSearch } from "./windowKeys";
+import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * Lean model lists (captain, 2026-09-23; docs/model-lists.md), end to end
@@ -427,6 +434,168 @@ test("Check for new models reads an account's list now, from its row's menu or c
     await expect.poll(readCount, { timeout: 25_000 }).toBeGreaterThanOrEqual(before + 2);
 
     expect(answered().filter((line) => line === "message user")).toEqual([]);
+  } finally {
+    await app.close();
+  }
+});
+
+const GO_ACCOUNT = "acct_go_filter";
+const GROK_ACCOUNT = "acct_grok_filter";
+const GO = catalogEntry("opencode-go")?.name ?? "opencode-go";
+const GROK = catalogEntry("xai")?.name ?? "xai";
+
+/** An OpenCode Go key and a Grok key: two providers' shipped lists on one board. */
+function seedTwoKeys(userDataDir: string): void {
+  for (const [provider, id] of [
+    ["opencode-go", GO_ACCOUNT],
+    ["xai", GROK_ACCOUNT],
+  ] as const) {
+    seedAccountStore(userDataDir, provider, id, { recursive: true, mode: 0o700 });
+    seedAccountAuth(userDataDir, provider, id, {
+      [provider]: { type: "api_key", key: "disposable-key" },
+    });
+  }
+  seedAccountRegistry(userDataDir, [
+    {
+      id: GO_ACCOUNT,
+      providerId: "opencode-go",
+      kind: "api_key",
+      label: "Go key",
+      enabled: true,
+      createdAt: Date.parse("2026-11-20T00:00:00Z"),
+    },
+    {
+      id: GROK_ACCOUNT,
+      providerId: "xai",
+      kind: "api_key",
+      label: "Grok key",
+      enabled: true,
+      createdAt: Date.parse("2026-11-21T00:00:00Z"),
+    },
+  ]);
+}
+
+type Pill = Awaited<ReturnType<typeof shownPills>>[number];
+
+/** A pill's lane and key, so the same model in two levels counts in each. */
+const placed = (pills: readonly Pill[]) => pills.map((pill) => `${pill.lane} ${pill.key}`).sort();
+
+/** The models among `pills`, each once however many levels hold it. */
+const modelCount = (pills: readonly Pill[]) => new Set(pills.map((pill) => pill.key)).size;
+
+/** Whether a word shows on a pill or sits in its key, as a person reads the board. */
+const holds = (word: string) => (pill: Pill) =>
+  `${pill.words} ${pill.key}`.toLowerCase().includes(word);
+
+// INA-114's approved plan, for the captain's "this feature set needs the
+// ability to filter it down": one filter row above every lane narrows them
+// all, from the keyboard. Command search opens it on a folded board, words
+// and a provider narrow it, Clear filter and Escape bring the board back,
+// a row's Model slots opens it on that row's provider, and folding forgets.
+test("the Models board's filter narrows every lane, from the keyboard", async () => {
+  test.setTimeout(3 * 60_000);
+  const userDataDir = scratchDir("infinitary-e2e-");
+  seedTwoKeys(userDataDir);
+  const app = await launchApp({ userDataDir });
+  try {
+    const { page } = app;
+    const models = await openModels(page);
+    await expect(models.locator("[data-slot-group] [data-model-row]").first()).toBeVisible({
+      timeout: 30_000,
+    });
+    const all = await shownPills(models);
+    const total = modelCount(all);
+    expect(all.some((pill) => pill.key.startsWith("xai/"))).toBe(true);
+    expect(all.some((pill) => pill.key.startsWith("opencode-go/"))).toBe(true);
+    await expect(filterCount(models)).toHaveText(m.settingsLevelsFilterTotal({ count: total }));
+
+    /**
+     * The lanes hold exactly the unfiltered board's pills that `keep`
+     * keeps, and a lane the filter emptied says so; returns how many
+     * models that leaves.
+     */
+    const expectShown = async (keep: (pill: Pill) => boolean): Promise<number> => {
+      const kept = all.filter(keep);
+      await expect.poll(async () => placed(await shownPills(models))).toEqual(placed(kept));
+      for (const lane of ["premium", "high", "medium", "low", "off"] as const) {
+        const emptied =
+          all.some((pill) => pill.lane === lane) && !kept.some((pill) => pill.lane === lane);
+        await expect(
+          levelLane(models, lane).getByText(m.settingsLevelsFilterNoMatch(), { exact: true }),
+        ).toHaveCount(emptied ? 1 : 0);
+      }
+      const shown = modelCount(kept);
+      await expect(filterCount(models)).toHaveText(
+        shown === total
+          ? m.settingsLevelsFilterTotal({ count: total })
+          : m.settingsLevelsFilterShown({ shown: String(shown), total: String(total) }),
+      );
+      return shown;
+    };
+
+    // Command search unfolds a folded board with focus in the field.
+    const head = models.getByRole("button", { name: /^Models/ });
+    await pressKey(head, "Enter");
+    await expect(head).toHaveAttribute("aria-expanded", "false");
+    await runFromSearch(app.app, page, "models.filter");
+    await expect(head).toHaveAttribute("aria-expanded", "true");
+    const field = modelsFilterField(models);
+    await expect(field).toBeFocused();
+
+    // Words narrow every lane to the models holding them.
+    await typeInto(field, "grok");
+    const grok = await expectShown(holds("grok"));
+    expect(grok).toBeGreaterThan(0);
+    expect(grok).toBeLessThan(total);
+
+    // Space on a provider's pill keeps that provider's models alone.
+    const grokPill = providerFilter(models, GROK);
+    await pressKey(grokPill, "Space");
+    await expect(grokPill).toBeChecked();
+    const grokOnly = await expectShown(
+      (pill) => holds("grok")(pill) && pill.key.startsWith("xai/"),
+    );
+    expect(grokOnly).toBeLessThan(grok);
+
+    // Clear filter brings every model back and focus to the field.
+    const clear = models.getByRole("button", { name: m.settingsLevelsFilterClear(), exact: true });
+    await pressKey(clear, "Enter");
+    await expectShown(() => true);
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue("");
+    await expect(grokPill).not.toBeChecked();
+    await expect(clear).toHaveCount(0);
+
+    // Escape in a field holding words takes the words alone: Settings stays.
+    await typeInto(field, "flash");
+    expect(await expectShown(holds("flash"))).toBeLessThan(total);
+    await pressKey(field, "Escape");
+    await expect(field).toHaveValue("");
+    await expectShown(() => true);
+    await expect(page.getByRole("tab", { name: "Intelligence" })).toBeVisible();
+
+    // A row's Model slots opens the board on that row's provider alone.
+    const kebab = page
+      .locator(`[data-account-row="${GO_ACCOUNT}"]`)
+      .getByRole("button", { name: m.settingsSubscriptionsRowActions({ account: "Go key" }) });
+    await focusOn(kebab);
+    await pressKey(kebab, "Enter");
+    const slots = page.getByRole("menuitem", {
+      name: new RegExp(m.settingsSubscriptionsMenuModelSlots()),
+    });
+    await focusOn(slots);
+    await pressKey(slots, "Enter");
+    await expect(providerFilter(models, GO)).toBeChecked();
+    expect(await expectShown((pill) => pill.key.startsWith("opencode-go/"))).toBeLessThan(total);
+
+    // Folding the board forgets the filter: it unfolds whole.
+    await pressKey(head, "Enter");
+    await expect(head).toHaveAttribute("aria-expanded", "false");
+    await pressKey(head, "Enter");
+    await expect(head).toHaveAttribute("aria-expanded", "true");
+    await expect(field).toHaveValue("");
+    await expect(providerFilter(models, GO)).not.toBeChecked();
+    await expectShown(() => true);
   } finally {
     await app.close();
   }

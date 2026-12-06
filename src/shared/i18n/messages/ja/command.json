@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "取り消し, 元に戻す, 送信取消, メッセージ",
   "commandModelsCheck": "新しいモデルを確認",
   "commandModelsCheckWords": "モデル, 更新, 新しい, 一覧, サブスクリプション, アカウント",
+  "commandModelsFilter": "モデルを絞り込む",
+  "commandModelsFilterWords": "モデル, 絞り込み, 探す, 検索, プロバイダー, 新規, レベル, 未使用",
   "commandMoveDown": "下へ移動",
   "commandMoveDownWords": "矢印, 下, 次",
   "commandMoveFirst": "先頭へ移動",

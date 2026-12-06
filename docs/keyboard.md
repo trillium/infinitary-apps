@@ -150,6 +150,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `allowance.recheck`, Recheck allowance | window, run by the shell page | none: chosen by name (quota, refresh, usage, limit, account and switch find it too) |
 | `allowance.reader`, Set an allowance reader | window, run by the shell page | none: chosen by name (quota, hub, gateway, usage, limit, command and measure find it too) |
 | `models.check`, Check for new models | window, run by the shell page | none: chosen by name (models, refresh, new, list, subscription and account find it too) |
+| `models.filter`, Filter models | window, run by the shell page | none: chosen by name (models, filter, find, search, provider, new, level and not in use find it too) |
 | `devices.update-now`, Update a let-go computer now | window, run by the shell page | none: chosen by name (devices, update, now, let go and computers find it too), only where Devices shows |
 | `devices.try-again`, Try again to reach your computers | window, run by the shell page | none: chosen by name (devices, ssh, reconnect and connect find it too), only where Devices shows |
 | `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter, project and pill find it too) |
@@ -414,6 +415,7 @@ The main process's own commands, the size keys, are never refused by the page.
 - `allowance.recheck`, Recheck allowance, reads which login each account's store names and its allowance again, the way the spent-allowance card's button does, so a switched Claude login is heard at once (`docs/quota.md`, "A changed login").
 - `allowance.reader`, Set an allowance reader, opens Subscriptions with the allowance reader sheet on this Mac's first Claude Code access row and focus on its command, as the row's Allowance reader item does (`docs/quota.md`, "An allowance reader"); with no such row it opens Subscriptions on its rows.
 - `models.check`, Check for new models, reads the model list of every account of this Mac's whose row offers Check for new models, as that item does, and opens Subscriptions so each row says how its check ended (`docs/model-lists.md`, "Checking one account now").
+- `models.filter`, Filter models, opens Settings → Intelligence with the Models board unfolded and focus in its filter field (`docs/model-lists.md`, "Filtering the board").
 - `devices.try-again`, Try again to reach your computers, opens Settings at Devices and tries this Mac's own SSH connection once more to every Mac it stopped trying (`docs/devices.md`, "Through the home's SSH").
 - `project-focus.open`, Focus on a project, opens the top bar's project pill into its row with focus on the checked pill, where the arrows, Home and End move and Enter picks (`docs/project-focus.md`); it refuses in Settings and while there is only one project.
 - `project-focus.clear`, Show all projects, lets the window's project focus go; it refuses while every project is shown.

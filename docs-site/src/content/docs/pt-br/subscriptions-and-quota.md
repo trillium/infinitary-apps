@@ -20,6 +20,8 @@ source:
     "8049cabb52c45143"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#filter-the-models":
+    "d57c585116eb0cb3"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -200,6 +202,17 @@ Uma verificação não envia nenhum prompt, então não gasta nada da sua franqu
 Conexões do Amazon Bedrock e de API personalizada não são verificadas assim.
 Para verificar uma conta na hora, abra o menu **⋯** dela e escolha **Verificar novos modelos**.
 Isso não usa a franquia, e a linha mostra **Verificado agora mesmo** ou por que a verificação não pôde ser feita.
+
+## Filtrar os modelos {#filter-the-models}
+
+Quando **Modelos** mostra mais do que você quer percorrer, digite em **Filtrar modelos**, no topo.
+Cada palavra que você digita precisa aparecer no provedor, no nome ou no id de um modelo: `flash` mostra cada modelo Flash, e `copilot claude` os modelos Claude do Copilot.
+Escolha um provedor para ver só os modelos dele, ou **Novo** para ver só os modelos que acabaram de chegar.
+Cada nível e **Sem uso** se reduzem juntos, e um número ao lado do filtro diz quantos modelos aparecem.
+Um modelo que suas assinaturas oferecem e que não está em **Modelos** é encontrado pelo nome em **Adicionar modelo**, dentro de um nível.
+**Limpar filtro** traz cada modelo de volta, e o Infinitary nunca salva um filtro: recolher **Modelos** ou fechar os Ajustes o limpa.
+**Níveis dos modelos**, no menu **⋯** de uma conta, abre **Modelos** mostrando só o provedor dessa conta.
+Pelo teclado, escolha **Filtrar modelos** na busca de comandos.
 
 ## Quando uma franquia acaba {#when-an-allowance-runs-out}
 

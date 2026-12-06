@@ -572,6 +572,8 @@ const REFUSALS: Readonly<
   "allowance.reader": refusedUntilUpdate,
   // Lists are read where the first mate lives, from any Mac.
   "models.check": refusedUntilUpdate,
+  // The filter narrows only what this window draws of the board.
+  "models.filter": () => null,
   // The first mate's devices, from its window or a view of it (docs/devices.md).
   "devices.update-now": (s) => (s.devicesShown ? null : m.refuseDevicesOn({ home: HOME.the })),
   "devices.try-again": (s) => (s.devicesShown ? null : m.refuseDevicesOn({ home: HOME.the })),

@@ -70,6 +70,7 @@ export function ModelsSection({
   open,
   onToggle,
   focusAccountId,
+  focusProvider = null,
   onFocused,
   onSaveRouting,
   routingError,
@@ -91,6 +92,8 @@ export function ModelsSection({
   onToggle: () => void;
   /** Kept so a kebab "Model slots" can open the board; no per-account card. */
   focusAccountId: string | null;
+  /** The provider of the row whose "Model slots" opened the board: the filter picks it alone. */
+  focusProvider?: string | null;
   onFocused: () => void;
   onSaveRouting: (settings: RoutingSettings) => void;
   routingError?: string | null;
@@ -241,6 +244,7 @@ export function ModelsSection({
             onSetSlotMembership={onSetSlotMembership}
             onSetReasoning={onSetReasoning}
             onSetSpeed={onSetSpeed}
+            pickProvider={focusProvider}
           />
           {decisions && slots && (
             <DecisionsGroup

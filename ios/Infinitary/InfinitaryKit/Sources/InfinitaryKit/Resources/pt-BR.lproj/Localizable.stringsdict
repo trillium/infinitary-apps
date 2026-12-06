@@ -3225,6 +3225,24 @@
       <string>%1$ld ações</string>
     </dict>
   </dict>
+  <key>settingsLevelsFilterTotal</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld modelo</string>
+      <key>many</key>
+      <string>%1$ld de modelos</string>
+      <key>other</key>
+      <string>%1$ld modelos</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

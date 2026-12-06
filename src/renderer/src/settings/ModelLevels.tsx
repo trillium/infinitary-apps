@@ -1,4 +1,5 @@
 import type { CrewSpeed } from "@shared/crewSpeed";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningChoice, Slot, SlotModelView } from "@shared/modelSlots";
 import { offeringKey, SLOTS } from "@shared/modelSlots";
@@ -7,7 +8,15 @@ import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type React from "react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Button, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
+import {
+  Button,
+  GroupedChecks,
+  IconButton,
+  Input,
+  SlotBadge,
+  Switch,
+  useRestLabel,
+} from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
 import {
@@ -22,6 +31,14 @@ import {
   removeAllLine,
   usedLine,
 } from "./levelDrops";
+import {
+  boardProviders,
+  filterIsOn,
+  type ModelFilter,
+  matchesFilter,
+  matchesQuery,
+  NO_FILTER,
+} from "./modelFilter";
 import { MODELS_WORDS, removeFromLevelOnly } from "./modelsWords";
 import { ReasoningControl } from "./ReasoningControl";
 import { SpeedControl } from "./SpeedControl";
@@ -37,7 +54,8 @@ import "./models.css";
  * Everything about a model as a whole lives in the panel its name opens:
  * all four levels at once, always use (the ✱ pin, which skips the levels),
  * and removing it from all of them. The panel is absent until a name is
- * clicked.
+ * clicked. The filter row above the lanes narrows every lane at once; it
+ * lives only as long as the board is unfolded, so it is never saved.
  */
 
 const SLOT_HINT: Record<Slot, () => string> = {
@@ -78,19 +96,6 @@ const BY_NAME_LIMIT = 12;
 /** How far the pointer travels before a press on a pill becomes a drag. */
 const DRAG_START_DISTANCE = 5;
 
-/**
- * Whether a row matches what was typed: every word, anywhere in the
- * provider, the label or the id - "opus 4.8" finds "Claude Opus 4.8".
- */
-function matchesQuery(model: SlotModelView, query: string): boolean {
-  const haystack = `${model.providerLabel} ${model.label} ${model.id}`.toLowerCase();
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((term) => haystack.includes(term));
-}
-
 /** One press on a pill, from pointer down until it is released. */
 type Press = {
   key: string;
@@ -112,6 +117,9 @@ type DragView = { key: string; from: LevelTarget; over: LevelTarget | null; keep
 
 /** The board's own instruction, which every pill's name points at. */
 const BOARD_HINT_ID = "models-board-hint";
+
+/** The New pill's one value. */
+const NEW_ONLY = "new";
 
 /**
  * A pill's name, the button that opens its model's panel. Its description
@@ -174,6 +182,7 @@ export function ModelLevels({
   onSetSlotMembership,
   onSetReasoning,
   onSetSpeed,
+  pickProvider = null,
 }: {
   models: SlotModelView[];
   byName: SlotModelView[];
@@ -185,8 +194,20 @@ export function ModelLevels({
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
+  /**
+   * A provider a subscription row's "Model slots" named: the filter starts
+   * over with only it picked, whenever it names one.
+   */
+  pickProvider?: string | null;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [filter, setFilter] = useState<ModelFilter>(() =>
+    pickProvider ? { ...NO_FILTER, providers: [pickProvider] } : NO_FILTER,
+  );
+  const filterField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (pickProvider) setFilter({ ...NO_FILTER, providers: [pickProvider] });
+  }, [pickProvider]);
   const [addingTo, setAddingTo] = useState<Slot | null>(null);
   /** What the open picker's search holds; cleared whenever a picker opens or closes. */
   const [pickerQuery, setPickerQuery] = useState("");
@@ -218,6 +239,9 @@ export function ModelLevels({
   const dragged = drag ? models.find((model) => offeringKey(model) === drag.key) : undefined;
   const inLevel = (slot: Slot) => models.filter((model) => model.slots.includes(slot));
   const notInUse = models.filter((model) => model.slots.length === 0);
+  const filtering = filterIsOn(filter);
+  const shows = (model: SlotModelView) => matchesFilter(model, filter);
+  const shownCount = models.filter(shows).length;
 
   const apply = (model: SlotModelView, plan: DropPlan) => {
     const key = offeringKey(model);
@@ -403,6 +427,7 @@ export function ModelLevels({
 
   const lane = (slot: Slot) => {
     const rows = inLevel(slot);
+    const visible = rows.filter(shows);
     const pickerOpen = addingTo === slot;
     // Everything not already HERE - a model already in another level may
     // still be added to this one, so the picker excludes only membership
@@ -486,7 +511,7 @@ export function ModelLevels({
           </Button>
         </div>
         <div className="fm-models-chips">
-          {rows.map((model) => (
+          {visible.map((model) => (
             <div key={offeringKey(model)} className="fm-models-reasoning-row">
               {pill(model, slot)}
               <ReasoningControl model={model} slot={slot} onSave={onSetReasoning} />
@@ -495,6 +520,7 @@ export function ModelLevels({
           {rows.length === 0 && !plan && (
             <span className="fm-models-hint">{EMPTY_HINT[slot]()}</span>
           )}
+          {rows.length > 0 && visible.length === 0 && !plan && noMatch}
           {dropHint(plan)}
         </div>
         {pickerOpen && (
@@ -648,6 +674,83 @@ export function ModelLevels({
     );
   };
 
+  const noMatch = (
+    <span className="fm-models-hint" data-models-filter-none="">
+      {m.settingsLevelsFilterNoMatch()}
+    </span>
+  );
+
+  const providers = boardProviders(models);
+  const clearFilter = () => {
+    setFilter(NO_FILTER);
+    filterField.current?.focus();
+  };
+  const filterRow = (
+    <div className="fm-models-filter" data-models-filter="">
+      <div className="fm-models-filter-field">
+        <Input
+          ref={filterField}
+          mono
+          data-models-filter-field=""
+          aria-label={m.settingsLevelsFilterLabel()}
+          placeholder={m.settingsLevelsFilterPlaceholder()}
+          value={filter.query}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(event) => {
+            const query = event.target.value;
+            setFilter((current) => ({ ...current, query }));
+          }}
+          onKeyDown={(event) => {
+            // Escape takes the words away and stops there; in an empty
+            // field it goes on to Settings as before.
+            if (event.key !== "Escape" || filter.query === "") return;
+            event.preventDefault();
+            event.stopPropagation();
+            setFilter((current) => ({ ...current, query: "" }));
+          }}
+          style={{ fontSize: "var(--text-sm)", padding: "var(--space-2) var(--space-3)" }}
+        />
+      </div>
+      {(providers.length > 1 || filter.providers.length > 0) && (
+        <GroupedChecks
+          name={m.settingsLevelsFilterProviders()}
+          values={filter.providers}
+          options={providers.map((one) => ({ value: one.provider, label: one.label }))}
+          onChange={(picked) => setFilter((current) => ({ ...current, providers: picked }))}
+        />
+      )}
+      {(models.some((model) => model.isNew) || filter.newOnly) && (
+        <GroupedChecks
+          name={m.settingsLevelsFilterNewGroup()}
+          values={filter.newOnly ? [NEW_ONLY] : []}
+          options={[{ value: NEW_ONLY, label: m.settingsLevelsFilterNew() }]}
+          onChange={(picked) =>
+            setFilter((current) => ({ ...current, newOnly: picked.includes(NEW_ONLY) }))
+          }
+        />
+      )}
+      <span className="fm-models-hint" data-models-filter-count="" aria-live="polite">
+        {filtering
+          ? m.settingsLevelsFilterShown({
+              shown: formatNumber(shownCount),
+              total: formatNumber(models.length),
+            })
+          : m.settingsLevelsFilterTotal({ count: models.length })}
+      </span>
+      {filtering && (
+        <Button variant="ghost" size="sm" onClick={clearFilter}>
+          {m.settingsLevelsFilterClear()}
+        </Button>
+      )}
+      {filtering && shownCount === 0 && byName.some(shows) && (
+        <span className="fm-models-hint fm-models-filter-more" data-models-filter-more="">
+          {m.settingsLevelsFilterUnlisted()}
+        </span>
+      )}
+    </div>
+  );
+
   const first = alwaysUse[0];
   const second = alwaysUse[1];
   const offPlan = planOver("off");
@@ -684,6 +787,7 @@ export function ModelLevels({
         data-dragging={drag ? "" : undefined}
       >
         <div className="fm-models-lanes">
+          {filterRow}
           <span className="fm-models-hint" id={BOARD_HINT_ID}>
             {m.settingsLevelsBoardHint({ key: thisDesktop().mac ? "⌥" : "Alt" })}
           </span>
@@ -699,7 +803,8 @@ export function ModelLevels({
               <span className="fm-models-hint">{m.settingsLevelsNotInUseHint()}</span>
             </div>
             <div className="fm-models-chips">
-              {notInUse.map((model) => pill(model, "off"))}
+              {notInUse.filter(shows).map((model) => pill(model, "off"))}
+              {notInUse.length > 0 && !notInUse.some(shows) && !offPlan && noMatch}
               {notInUse.length === 0 && !offPlan && (
                 <span className="fm-models-hint">
                   {/* Unlisted models are in no level either, so never claim all are placed. */}

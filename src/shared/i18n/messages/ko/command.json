@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "되돌리기, 취소, 보내기 취소, 메시지",
   "commandModelsCheck": "새 모델 확인",
   "commandModelsCheckWords": "모델, 새로고침, 새, 목록, 구독, 계정",
+  "commandModelsFilter": "모델 필터",
+  "commandModelsFilterWords": "모델, 필터, 찾기, 검색, 제공자, 새, 수준, 사용 안 함",
   "commandMoveDown": "아래로 이동",
   "commandMoveDownWords": "화살표, 아래, 다음",
   "commandMoveFirst": "처음으로 이동",

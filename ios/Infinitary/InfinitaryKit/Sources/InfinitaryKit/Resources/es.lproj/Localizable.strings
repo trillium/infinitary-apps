@@ -1041,6 +1041,8 @@
 "commandMessageTakeBackWords" = "revertir, deshacer, retirar, mensaje";
 "commandModelsCheck" = "Buscar modelos nuevos";
 "commandModelsCheckWords" = "modelos, actualizar, nuevo, lista, suscripción, cuenta";
+"commandModelsFilter" = "Filtrar modelos";
+"commandModelsFilterWords" = "modelos, filtrar, encontrar, buscar, proveedor, nuevo, nivel, sin usar";
 "commandMoveDown" = "Mover hacia abajo";
 "commandMoveDownWords" = "flecha, abajo, siguiente";
 "commandMoveFirst" = "Ir al principio";
@@ -4510,6 +4512,15 @@
 "settingsLevelsEmptyRunsOnHigh" = "Vacío. Las tareas normales usan tus modelos para tareas difíciles.";
 "settingsLevelsEmptyRunsOnMedium" = "Vacío. Las tareas difíciles usan tus modelos para tareas normales.";
 "settingsLevelsEmptySimple" = "Vacío. Las tareas sencillas usan tus modelos para tareas normales.";
+"settingsLevelsFilterClear" = "Borrar filtro";
+"settingsLevelsFilterLabel" = "Filtrar los modelos mostrados";
+"settingsLevelsFilterNew" = "Nuevo";
+"settingsLevelsFilterNewGroup" = "Mostrar solo modelos nuevos";
+"settingsLevelsFilterNoMatch" = "Ningún modelo de aquí coincide con el filtro.";
+"settingsLevelsFilterPlaceholder" = "Filtrar modelos";
+"settingsLevelsFilterProviders" = "Mostrar proveedores";
+"settingsLevelsFilterShown" = "%1$@ de %2$@ mostrados";
+"settingsLevelsFilterUnlisted" = "Busca más de tus suscripciones por nombre en Agregar modelo.";
 "settingsLevelsHintHigh" = "Planes, investigación, reproducción y trabajo sin una base verificada";
 "settingsLevelsHintLow" = "Configuración, documentación, retoques visuales";
 "settingsLevelsHintMedium" = "Construir o corregir a partir de un plan, una especificación o una reproducción verificados";

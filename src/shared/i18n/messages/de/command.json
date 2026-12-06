@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "zurücknehmen, rückgängig, widerrufen, Nachricht",
   "commandModelsCheck": "Nach neuen Modellen suchen",
   "commandModelsCheckWords": "Modelle, aktualisieren, neu, Liste, Abo, Konto",
+  "commandModelsFilter": "Modelle filtern",
+  "commandModelsFilterWords": "Modelle, filtern, finden, suchen, Anbieter, neu, Stufe, nicht in Gebrauch",
   "commandMoveDown": "Nach unten",
   "commandMoveDownWords": "Pfeil, unten, runter, nächste",
   "commandMoveFirst": "Zum Anfang",

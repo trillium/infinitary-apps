@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "撤回, 撤销, 取消发送, 消息",
   "commandModelsCheck": "检查新模型",
   "commandModelsCheckWords": "模型, 刷新, 新, 列表, 订阅, 账户",
+  "commandModelsFilter": "筛选模型",
+  "commandModelsFilterWords": "模型, 筛选, 查找, 搜索, 服务商, 新, 级别, 未使用",
   "commandMoveDown": "向下移动",
   "commandMoveDownWords": "方向键, 下, 下一个",
   "commandMoveFirst": "移到开头",

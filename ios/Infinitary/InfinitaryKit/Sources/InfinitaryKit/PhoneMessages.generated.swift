@@ -1100,6 +1100,8 @@ public enum PhoneMessages {
     public static func `commandMessageTakeBackWords`() -> String { PhoneWords.format("commandMessageTakeBackWords", []) }
     public static func `commandModelsCheck`() -> String { PhoneWords.format("commandModelsCheck", []) }
     public static func `commandModelsCheckWords`() -> String { PhoneWords.format("commandModelsCheckWords", []) }
+    public static func `commandModelsFilter`() -> String { PhoneWords.format("commandModelsFilter", []) }
+    public static func `commandModelsFilterWords`() -> String { PhoneWords.format("commandModelsFilterWords", []) }
     public static func `commandMoveDown`() -> String { PhoneWords.format("commandMoveDown", []) }
     public static func `commandMoveDownWords`() -> String { PhoneWords.format("commandMoveDownWords", []) }
     public static func `commandMoveFirst`() -> String { PhoneWords.format("commandMoveFirst", []) }
@@ -4694,6 +4696,16 @@ public enum PhoneMessages {
     public static func `settingsLevelsEmptyRunsOnHigh`() -> String { PhoneWords.format("settingsLevelsEmptyRunsOnHigh", []) }
     public static func `settingsLevelsEmptyRunsOnMedium`() -> String { PhoneWords.format("settingsLevelsEmptyRunsOnMedium", []) }
     public static func `settingsLevelsEmptySimple`() -> String { PhoneWords.format("settingsLevelsEmptySimple", []) }
+    public static func `settingsLevelsFilterClear`() -> String { PhoneWords.format("settingsLevelsFilterClear", []) }
+    public static func `settingsLevelsFilterLabel`() -> String { PhoneWords.format("settingsLevelsFilterLabel", []) }
+    public static func `settingsLevelsFilterNew`() -> String { PhoneWords.format("settingsLevelsFilterNew", []) }
+    public static func `settingsLevelsFilterNewGroup`() -> String { PhoneWords.format("settingsLevelsFilterNewGroup", []) }
+    public static func `settingsLevelsFilterNoMatch`() -> String { PhoneWords.format("settingsLevelsFilterNoMatch", []) }
+    public static func `settingsLevelsFilterPlaceholder`() -> String { PhoneWords.format("settingsLevelsFilterPlaceholder", []) }
+    public static func `settingsLevelsFilterProviders`() -> String { PhoneWords.format("settingsLevelsFilterProviders", []) }
+    public static func `settingsLevelsFilterShown`(`shown`: String, `total`: String) -> String { PhoneWords.format("settingsLevelsFilterShown", [`shown`, `total`]) }
+    public static func `settingsLevelsFilterTotal`(`count`: Int) -> String { PhoneWords.format("settingsLevelsFilterTotal", [`count`]) }
+    public static func `settingsLevelsFilterUnlisted`() -> String { PhoneWords.format("settingsLevelsFilterUnlisted", []) }
     public static func `settingsLevelsHintHigh`() -> String { PhoneWords.format("settingsLevelsHintHigh", []) }
     public static func `settingsLevelsHintLow`() -> String { PhoneWords.format("settingsLevelsHintLow", []) }
     public static func `settingsLevelsHintMedium`() -> String { PhoneWords.format("settingsLevelsHintMedium", []) }
@@ -7384,6 +7396,8 @@ extension PhoneWords {
         "commandMessageTakeBackWords": [],
         "commandModelsCheck": [],
         "commandModelsCheckWords": [],
+        "commandModelsFilter": [],
+        "commandModelsFilterWords": [],
         "commandMoveDown": [],
         "commandMoveDownWords": [],
         "commandMoveFirst": [],
@@ -10978,6 +10992,16 @@ extension PhoneWords {
         "settingsLevelsEmptyRunsOnHigh": [],
         "settingsLevelsEmptyRunsOnMedium": [],
         "settingsLevelsEmptySimple": [],
+        "settingsLevelsFilterClear": [],
+        "settingsLevelsFilterLabel": [],
+        "settingsLevelsFilterNew": [],
+        "settingsLevelsFilterNewGroup": [],
+        "settingsLevelsFilterNoMatch": [],
+        "settingsLevelsFilterPlaceholder": [],
+        "settingsLevelsFilterProviders": [],
+        "settingsLevelsFilterShown": ["shown", "total"],
+        "settingsLevelsFilterTotal": ["count"],
+        "settingsLevelsFilterUnlisted": [],
         "settingsLevelsHintHigh": [],
         "settingsLevelsHintLow": [],
         "settingsLevelsHintMedium": [],
@@ -12750,6 +12774,7 @@ extension PhoneWords {
         "settingsGeneralResetOpenTasks": "count",
         "settingsGeneralTasksPurged": "count",
         "settingsIntegrationsActionCount": "count",
+        "settingsLevelsFilterTotal": "count",
         "settingsPhonePauseAllAsk": "count",
         "settingsProjectsBatchGapHours": "count",
         "settingsProjectsBatchGapMinutes": "count",

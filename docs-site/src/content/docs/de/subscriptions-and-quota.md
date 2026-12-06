@@ -20,6 +20,8 @@ source:
     "8049cabb52c45143"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#filter-the-models":
+    "d57c585116eb0cb3"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -200,6 +202,17 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+
+## Modelle filtern {#filter-the-models}
+
+Wenn **Modelle** mehr zeigt, als du durchsehen möchtest, tippe oben in **Modelle filtern**.
+Jedes Wort, das du tippst, muss im Anbieter, im Namen oder in der ID eines Modells vorkommen: `flash` zeigt jedes Flash-Modell, und `copilot claude` zeigt die Claude-Modelle von Copilot.
+Wähle einen Anbieter, um nur seine Modelle zu sehen, oder **Neu**, um nur gerade hinzugekommene Modelle zu sehen.
+Jede Stufe und **Nicht in Gebrauch** werden zusammen eingegrenzt, und eine Zahl neben dem Filter sagt, wie viele Modelle zu sehen sind.
+Ein Modell, das deine Abos anbieten und das nicht in **Modelle** steht, findest du über seinen Namen unter **Modell hinzufügen** in einer Stufe.
+**Filter löschen** zeigt wieder jedes Modell, und Infinitary speichert nie einen Filter: Wenn du **Modelle** zuklappst oder die Einstellungen schließt, ist er weg.
+**Modellstufen** im Menü **⋯** eines Kontos öffnet **Modelle** und zeigt nur den Anbieter dieses Kontos.
+Mit der Tastatur wählst du **Modelle filtern** in der Befehlssuche.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

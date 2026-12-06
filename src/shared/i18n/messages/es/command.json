@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "revertir, deshacer, retirar, mensaje",
   "commandModelsCheck": "Buscar modelos nuevos",
   "commandModelsCheckWords": "modelos, actualizar, nuevo, lista, suscripción, cuenta",
+  "commandModelsFilter": "Filtrar modelos",
+  "commandModelsFilterWords": "modelos, filtrar, encontrar, buscar, proveedor, nuevo, nivel, sin usar",
   "commandMoveDown": "Mover hacia abajo",
   "commandMoveDownWords": "flecha, abajo, siguiente",
   "commandMoveFirst": "Ir al principio",

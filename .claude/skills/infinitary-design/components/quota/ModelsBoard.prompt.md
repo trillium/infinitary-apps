@@ -42,6 +42,18 @@ Where a control sits says how far it reaches (captain's pick from the three-way 
 - The Models disclosure explains automatic choice even while closed.
   When an upgrade kept dormant pins, list them in saved order and offer "Restore saved pins" without enabling them by default.
 - No row menu, and no action that reaches past the lane it sits in.
+- **The filter row sits above every lane, so it narrows every lane.**
+  It is the board's first row, above the board's drag hint, wrapping on narrow layouts: a mono `Input` (placeholder "Filter models", named "Filter the models on the board") taking the free width, then a `GroupedChecks` named "Show providers" with one pill per provider on the board in board order, then a one-pill `GroupedChecks` named "Show new models only" whose pill reads "New", then a muted `--text-xs` / `--fg-3` count, then a ghost "Clear filter".
+  Every typed word must appear in the model's provider, label or id, in any order, as the Add model search matches; no provider picked means every provider; New keeps only models with the `new` mark.
+  The provider pills show only while the board holds two or more providers, and New only while a model on the board is new; a pick already made keeps its group shown.
+  The count reads "41 models" with no filter and "9 of 41 shown" with one, counting each model once however many levels it sits in; "Clear filter" shows only while a filter is on and puts focus back in the field.
+  A level or Not in use that the filter empties reads "No model here matches the filter." in `--fg-3`, `--text-xs`, never its empty-level hint about where work goes; a lane already empty keeps that hint.
+  Every lane stays a drop target while filtered, so a drag still moves a model.
+  When nothing on the board matches and an unlisted model would, a hint under the row points to Add model: "Find more from your subscriptions by name under Add model."
+  Escape in a field holding words clears it and stops there; in an empty field it goes on as before.
+  The filter is never saved: folding the board or closing Settings clears it, so a hidden model never looks missing later.
+  A subscription row's "Model slots" opens the board with only that provider picked.
+  The window command "Filter models", chosen by name in command search, opens the board unfolded with focus in the field.
 
 One pill per LISTED model per level, never one per catalog id.
 A provider can serve hundreds of ids (OpenRouter's 47 vendors; Claude's re-listed older generations), so the board lists the newest generation of each family the app tracks, the starter rows, and whatever the person placed in a level, pinned, or chose as the first mate's model (`docs/model-lists.md`).

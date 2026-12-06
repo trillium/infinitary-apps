@@ -545,7 +545,7 @@ describe("PhonePushes withdrawals", () => {
   const DOCS = "card-07d3aa58-docs-site-plan";
 
   // INA-174 review: a card sent with Show on phone is already seen on the computer, so it must not be withdrawn at once.
-  it("keeps a card sent from the computer on the phone although it was seen, until it ends or a newer update is seen", async () => {
+  it("keeps a card sent from the computer on the phone although it was seen, until a newer update is seen", async () => {
     const w = withdrawing();
     w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
     w.pushes.sendForward({ ...NOTICE, cardId: FOOTER });

@@ -174,7 +174,8 @@ export class PhonePushes {
   private readonly sentCards = new Map<string, { armed: boolean; updateId: string | undefined }>();
   /**
    * Each push the relay has not yet answered, by name, and whether its card
-   * was seen or left the stage since: a later unread update of the card does
+   * came due for withdrawal since (seen or left the stage; a Show on phone
+   * push is due by its own rule): a later unread update of the card does
    * not keep this push's notification (`pushedTo`).
    */
   private readonly unanswered = new Map<string, { cardId: string; due: boolean }>();
@@ -332,7 +333,8 @@ export class PhonePushes {
   /**
    * Whether a card's pushes are withdrawn now. A card the captain sent is
    * already seen on the computer, so its push stays until the card ends or
-   * leaves the stage, or until a newer update (a different update id than the one sent) has arrived and is seen.
+   * leaves the stage, or until a newer update (a different update id than
+   * the one sent) has arrived and is seen.
    */
   private due(cardId: string, card: Card | undefined): boolean {
     const sent = this.sentCards.get(cardId);
@@ -341,8 +343,9 @@ export class PhonePushes {
       this.sentCards.delete(cardId);
       return true;
     }
-    // Only a newer update than the one sent arms the withdrawal; the sent update's own seen mark never does. A card
-    // that names no update ids falls back to its unseen state.
+    // Only a newer update than the one sent arms the withdrawal; the sent
+    // update's own seen mark never does. A card that names no update ids
+    // falls back to its unseen state.
     const newer =
       sent.updateId !== undefined
         ? card.currentUpdateId !== sent.updateId
@@ -375,7 +378,7 @@ export class PhonePushes {
   /**
    * The relay took a card push for a phone that takes withdrawals: the card
    * is withdrawn once due, at once when the newest broadcast already shows it
-   * seen or gone. A push whose card was seen or left the stage while the
+   * due. A push whose card came due while the
    * relay had not answered is withdrawn alone, even if a newer update of the
    * card now waits unread. Only while the phone's push address and key are
    * still the ones the push went to: a phone that handed the same ones again

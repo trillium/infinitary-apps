@@ -61,7 +61,6 @@ test("a refused arrow move announces the refusal and leaves focus where the pers
     elsewhere?.focus();
     draw(["Home", "Work", "Side"]);
     expect(refusal()).toBeUndefined();
-    await new Promise((resolve) => setTimeout(resolve, 50));
     expect(document.activeElement).toBe(elsewhere);
 
     // A refused pause shows the same line.

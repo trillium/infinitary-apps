@@ -44,8 +44,8 @@ describe("which consent a button asks for", () => {
 
 describe("the move-back card's Stay", () => {
   it("is a button only the window presses, since it decides what the app spends", () => {
-    expect(
-      isWindowOnlyButton({ effect: { kind: "host", op: "decline-move-back" } } as never),
-    ).toBe(true);
+    expect(isWindowOnlyButton({ effect: { kind: "host", op: "decline-move-back" } } as never)).toBe(
+      true,
+    );
   });
 });

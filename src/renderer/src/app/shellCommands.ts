@@ -375,7 +375,6 @@ export function closeCommandSearch(): void {
   else landLostFocus();
 }
 
-/** Each shell command, told how it came: a card's button it presses says so. */
 /**
  * Puts up the app's share card (docs/share-links.md) and brings it to the
  * front once it arrives, so its fields and Create link take the keyboard.
@@ -397,6 +396,7 @@ function proposeShare(proposal: ShareProposal): void {
   );
 }
 
+/** Each shell command, told how it came: a card's button it presses says so. */
 const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>> = {
   // Its own key closes it again.
   "commands.search": () => {

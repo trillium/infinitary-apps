@@ -5507,7 +5507,7 @@
 "shareCardLastsUntilRemoved" = "直到你移除";
 "shareCardLastsWeek" = "7 天";
 "shareCardLead" = "在連結到期或被你移除之前，任何拿到這個連結的人都能閱讀這裡列出的內容，但看不到按鈕。在你按下「建立連結」之前，不會分享任何內容。";
-"shareCardNever" = "絕不會顯示：按鈕、Infinitary 本身的通知、其他專案、你的設定或你的電腦。";
+"shareCardNever" = "絕不會顯示：按鈕、Infinitary 本身的通知、其他專案的任務或 Infinitary 的設定。卡片、討論串和回報會照原樣顯示，包括其中的電腦名稱、檔案路徑或帳號名稱。";
 "shareCardNotNow" = "暫時不要";
 "shareCardOpen" = "未關閉";
 "shareCardReach" = "這個連結只能在這台電腦上開啟。「設定 → 一般 → 分享」中的「你分享的連結」會列出它，並提供「複製連結」和「移除」。";

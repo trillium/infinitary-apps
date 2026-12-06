@@ -4886,7 +4886,7 @@
   {"said":{"m":"shareCardLastsUntilRemoved"},"words":"Until you remove it"},
   {"said":{"m":"shareCardLastsWeek"},"words":"Seven days"},
   {"said":{"m":"shareCardLead"},"words":"Anyone with this link can read what is listed here, without buttons, until it ends or you remove it. Nothing is shared until you press Create link."},
-  {"said":{"m":"shareCardNever"},"words":"Never shown: buttons, the app's own notices, other projects, your settings or your computers."},
+  {"said":{"m":"shareCardNever"},"words":"Never shown: buttons, the app's own notices, other projects' tasks or the app's settings. Cards, threads and reports show as written, including any computer names, file paths or account names in them."},
   {"said":{"m":"shareCardNotNow"},"words":"Not now"},
   {"said":{"m":"shareCardOpen"},"words":"open"},
   {"said":{"m":"shareCardReach"},"words":"The link opens only on this computer. Links you shared, in Settings → General → Sharing, lists it with Copy link and Remove."},

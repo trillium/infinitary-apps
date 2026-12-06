@@ -5507,7 +5507,7 @@
 "shareCardLastsUntilRemoved" = "Hasta que lo quites";
 "shareCardLastsWeek" = "Siete días";
 "shareCardLead" = "Cualquiera que tenga este enlace puede leer lo que aparece aquí, sin botones, hasta que el enlace termine o lo quites. No se comparte nada hasta que presiones Crear enlace.";
-"shareCardNever" = "Nunca se muestran: los botones, los avisos propios de la app, otros proyectos, tu configuración ni tus computadoras.";
+"shareCardNever" = "Nunca se muestran: los botones, los avisos propios de la app, las tareas de otros proyectos ni la configuración de la app. Las tarjetas, los hilos y los informes se muestran tal como están escritos, con cualquier nombre de computadora, ruta de archivo o nombre de cuenta que contengan.";
 "shareCardNotNow" = "Ahora no";
 "shareCardOpen" = "abierta";
 "shareCardReach" = "El enlace solo se abre en esta computadora. «Enlaces que compartiste», en Configuración → General → Compartir, lo muestra con Copiar enlace y Quitar.";

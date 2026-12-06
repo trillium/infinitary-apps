@@ -13,7 +13,7 @@
   "shareCardLastsUntilRemoved": "Jusqu’à ce que vous le retiriez",
   "shareCardLastsWeek": "Sept jours",
   "shareCardLead": "Toute personne qui a ce lien peut lire ce qui est indiqué ici, sans boutons, jusqu’à ce qu’il expire ou que vous le retiriez. Rien n’est partagé tant que vous n’avez pas appuyé sur Créer le lien.",
-  "shareCardNever": "Jamais affichés : les boutons, les avis de l’app elle-même, les autres projets, vos réglages ou vos ordinateurs.",
+  "shareCardNever": "Jamais affichés : les boutons, les avis de l’app elle-même, les tâches des autres projets ou les réglages de l’app. Les cartes, les fils et les rapports s’affichent tels qu’ils sont écrits, y compris les noms d’ordinateurs, chemins de fichiers ou noms de comptes qu’ils contiennent.",
   "shareCardNotNow": "Pas maintenant",
   "shareCardOpen": "ouverte",
   "shareCardReach": "Le lien ne s’ouvre que sur cet ordinateur. « Liens que vous avez partagés », dans Réglages → Général → Partage, l’affiche avec Copier le lien et Retirer.",

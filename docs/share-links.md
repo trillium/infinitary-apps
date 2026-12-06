@@ -30,7 +30,7 @@ A view whose hello does not list the `share-links` contract change gets the card
 A link's scope is fixed when it is made: one project, or a list of card ids.
 What it shows of that scope is read from the task and card stores on every request, so a project link shows new tasks and cards as they come, and a picked card shows its newest words.
 
-- A project link lists the project's tasks, most recently changed first, up to 200, with each task's state and its cards.
+- A project link lists every task of the project, most recently changed first, with each task's state and its cards.
   A task moved to another project leaves the link.
 - A picked-cards link lists only those cards, grouped under their tasks; no other card of those tasks is shown.
 - The app's own notices (cards the host writes about this computer, its accounts and its settings) are never shown: a project link leaves them out and a proposal naming one is refused.
@@ -69,7 +69,8 @@ Its pictures are served only when the body names them, from the crewmate's verif
 
 A link lasts until the captain removes it, or ends after one day, seven days or 30 days, as the share card's last question says.
 An ended link answers 404 and stays in the list, marked ended, until removed.
-Remove ends a link at once: the store forgets its key, and the listener stops when no kept link can still open.
+Remove ends a link at once: the store forgets its key, and its address no longer opens.
+The listener checks whether any kept link can still open when the app starts and at each Create link, Copy link and Remove, and stops when none can; a link that reaches its end between those moments answers 404 while the listener runs.
 
 ## Links you shared
 
@@ -80,7 +81,7 @@ The first mate reads the same list as `share-remove`'s current value and can end
 
 ## Where it listens
 
-The listener listens on loopback only, at port 47625, or at a port the system picks when another program holds that one, and only while a kept link can still open.
+The listener listens on loopback only, at port 47625, or at a port the system picks when another program holds that one, while a kept link can still open ("How long it lasts" says when it checks).
 Copy link's address names the port it took, so a link opens on the computer where the first mate lives.
 Reaching it from another computer is a separate step in front of the listener, such as a proxy the captain runs; nothing in the app opens it to a network.
 `inf:shares:link` stays on the first mate's computer, since its address is that computer's own.

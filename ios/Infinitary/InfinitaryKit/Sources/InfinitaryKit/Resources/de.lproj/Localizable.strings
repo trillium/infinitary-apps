@@ -5507,7 +5507,7 @@
 "shareCardLastsUntilRemoved" = "Bis du ihn entfernst";
 "shareCardLastsWeek" = "Sieben Tage";
 "shareCardLead" = "Wer diesen Link hat, kann lesen, was hier aufgeführt ist, ohne Schaltflächen, bis der Link abläuft oder du ihn entfernst. Geteilt wird erst, wenn du „Link erstellen“ drückst.";
-"shareCardNever" = "Nie gezeigt: Schaltflächen, die eigenen Hinweise der App, andere Projekte, deine Einstellungen oder deine Computer.";
+"shareCardNever" = "Nie gezeigt: Schaltflächen, die eigenen Hinweise der App, Aufgaben anderer Projekte oder die Einstellungen der App. Karten, Verläufe und Berichte erscheinen so, wie sie geschrieben sind, samt darin genannter Computernamen, Dateipfade oder Kontonamen.";
 "shareCardNotNow" = "Nicht jetzt";
 "shareCardOpen" = "offen";
 "shareCardReach" = "Der Link öffnet sich nur auf diesem Computer. „Von dir geteilte Links“ unter Einstellungen → Allgemein → Teilen führt ihn mit „Link kopieren“ und „Entfernen“ auf.";

@@ -147665,31 +147665,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shareCardNever() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يُعرض أبدًا: الأزرار، وتنبيهات التطبيق نفسه، والمشاريع الأخرى، وإعداداتك أو حواسيبك.`;
+        return `لا يُعرض أبدًا: الأزرار، وتنبيهات التطبيق نفسه، ومهام المشاريع الأخرى، وإعدادات التطبيق. تظهر البطاقات والسلاسل والتقارير كما كُتبت، بما فيها أي أسماء حواسيب أو مسارات ملفات أو أسماء حسابات وردت فيها.`;
       case "de":
-        return `Nie gezeigt: Schaltflächen, die eigenen Hinweise der App, andere Projekte, deine Einstellungen oder deine Computer.`;
+        return `Nie gezeigt: Schaltflächen, die eigenen Hinweise der App, Aufgaben anderer Projekte oder die Einstellungen der App. Karten, Verläufe und Berichte erscheinen so, wie sie geschrieben sind, samt darin genannter Computernamen, Dateipfade oder Kontonamen.`;
       case "es":
-        return `Nunca se muestran: los botones, los avisos propios de la app, otros proyectos, tu configuración ni tus computadoras.`;
+        return `Nunca se muestran: los botones, los avisos propios de la app, las tareas de otros proyectos ni la configuración de la app. Las tarjetas, los hilos y los informes se muestran tal como están escritos, con cualquier nombre de computadora, ruta de archivo o nombre de cuenta que contengan.`;
       case "fr":
-        return `Jamais affichés : les boutons, les avis de l’app elle-même, les autres projets, vos réglages ou vos ordinateurs.`;
+        return `Jamais affichés : les boutons, les avis de l’app elle-même, les tâches des autres projets ou les réglages de l’app. Les cartes, les fils et les rapports s’affichent tels qu’ils sont écrits, y compris les noms d’ordinateurs, chemins de fichiers ou noms de comptes qu’ils contiennent.`;
       case "ja":
-        return `決して表示されないもの：ボタン、アプリ自体の通知、ほかのプロジェクト、設定、コンピューター。`;
+        return `決して表示されないもの：ボタン、アプリ自体の通知、ほかのプロジェクトのタスク、アプリの設定。カード、スレッド、報告は書かれたとおりに表示され、そこに含まれるコンピューター名、ファイルパス、アカウント名もそのまま表示されます。`;
       case "ko":
-        return `절대 보이지 않는 것: 버튼, 앱 자체 알림, 다른 프로젝트, 설정, 컴퓨터.`;
+        return `절대 보이지 않는 것: 버튼, 앱 자체 알림, 다른 프로젝트의 작업, 앱 설정. 카드, 스레드, 보고는 쓰인 그대로 보이며, 그 안의 컴퓨터 이름, 파일 경로, 계정 이름도 그대로 보여요.`;
       case "pt-BR":
-        return `Nunca aparecem: botões, os avisos do próprio app, outros projetos, seus ajustes nem seus computadores.`;
+        return `Nunca aparecem: botões, os avisos do próprio app, as tarefas de outros projetos nem os ajustes do app. Cartões, conversas e relatórios aparecem como foram escritos, com qualquer nome de computador, caminho de arquivo ou nome de conta que tenham.`;
       case "vi":
-        return `Không bao giờ hiển thị: các nút, thông báo riêng của ứng dụng, các dự án khác, cài đặt hay máy tính của bạn.`;
+        return `Không bao giờ hiển thị: các nút, thông báo riêng của ứng dụng, tác vụ của các dự án khác hay cài đặt của ứng dụng. Thẻ, chuỗi trao đổi và báo cáo hiển thị đúng như đã viết, kể cả tên máy tính, đường dẫn tệp hay tên tài khoản có trong đó.`;
       case "zh-Hans":
-        return `绝不会显示：按钮、应用自身的通知、其他项目、你的设置或你的电脑。`;
+        return `绝不会显示：按钮、应用自身的通知、其他项目的任务或应用的设置。卡片、讨论和汇报按原样显示，包括其中的电脑名称、文件路径或账户名称。`;
       case "zh-Hant":
-        return `絕不會顯示：按鈕、Infinitary 本身的通知、其他專案、你的設定或你的電腦。`;
+        return `絕不會顯示：按鈕、Infinitary 本身的通知、其他專案的任務或 Infinitary 的設定。卡片、討論串和回報會照原樣顯示，包括其中的電腦名稱、檔案路徑或帳號名稱。`;
       case "en-XA":
-        return `[Ñéṽéŕ šĥöŵñ: ƀûţţöñš, ţĥé áþþ'š öŵñ ñöţîçéš, öţĥéŕ þŕöĵéçţš, ýöûŕ šéţţîñĝš öŕ ýöûŕ çöɱþûţéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñéṽéŕ šĥöŵñ: ƀûţţöñš, ţĥé áþþ'š öŵñ ñöţîçéš, öţĥéŕ þŕöĵéçţš' ţášķš öŕ ţĥé áþþ'š šéţţîñĝš. Çáŕðš, ţĥŕéáðš áñð ŕéþöŕţš šĥöŵ áš ŵŕîţţéñ, îñçļûðîñĝ áñý çöɱþûţéŕ ñáɱéš, ƒîļé þáţĥš öŕ áççöûñţ ñáɱéš îñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Never shown: buttons, the app's own notices, other projects, your settings or your computers.‬`;
+        return `‮Never shown: buttons, the app's own notices, other projects' tasks or the app's settings. Cards, threads and reports show as written, including any computer names, file paths or account names in them.‬`;
     }
-    return `Never shown: buttons, the app's own notices, other projects, your settings or your computers.`;
+    return `Never shown: buttons, the app's own notices, other projects' tasks or the app's settings. Cards, threads and reports show as written, including any computer names, file paths or account names in them.`;
   }
   function shareCardNotNow() {
     switch (currentLanguage()) {

@@ -5507,7 +5507,7 @@
 "shareCardLastsUntilRemoved" = "Đến khi bạn gỡ bỏ";
 "shareCardLastsWeek" = "Bảy ngày";
 "shareCardLead" = "Bất kỳ ai có liên kết này đều có thể đọc những gì được liệt kê ở đây, không kèm nút bấm, cho đến khi liên kết hết hạn hoặc bạn gỡ bỏ. Chưa có gì được chia sẻ cho đến khi bạn nhấn Tạo liên kết.";
-"shareCardNever" = "Không bao giờ hiển thị: các nút, thông báo riêng của ứng dụng, các dự án khác, cài đặt hay máy tính của bạn.";
+"shareCardNever" = "Không bao giờ hiển thị: các nút, thông báo riêng của ứng dụng, tác vụ của các dự án khác hay cài đặt của ứng dụng. Thẻ, chuỗi trao đổi và báo cáo hiển thị đúng như đã viết, kể cả tên máy tính, đường dẫn tệp hay tên tài khoản có trong đó.";
 "shareCardNotNow" = "Để sau";
 "shareCardOpen" = "đang mở";
 "shareCardReach" = "Liên kết chỉ mở được trên máy tính này. Mục Liên kết bạn đã chia sẻ, trong Cài đặt → Chung → Chia sẻ, liệt kê liên kết này cùng Sao chép liên kết và Gỡ bỏ.";

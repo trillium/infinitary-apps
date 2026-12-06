@@ -13,7 +13,7 @@
   "shareCardLastsUntilRemoved": "直到你移除",
   "shareCardLastsWeek": "7 天",
   "shareCardLead": "在链接到期或被你移除之前，任何拿到这个链接的人都能阅读这里列出的内容，但看不到按钮。点击“创建链接”之前，不会共享任何内容。",
-  "shareCardNever": "绝不会显示：按钮、应用自身的通知、其他项目、你的设置或你的电脑。",
+  "shareCardNever": "绝不会显示：按钮、应用自身的通知、其他项目的任务或应用的设置。卡片、讨论和汇报按原样显示，包括其中的电脑名称、文件路径或账户名称。",
   "shareCardNotNow": "暂不",
   "shareCardOpen": "未关闭",
   "shareCardReach": "这个链接只能在这台电脑上打开。“设置 → 通用 → 共享”中的“你共享的链接”会列出它，并提供“复制链接”和“移除”。",

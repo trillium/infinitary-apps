@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "Card";
 "phoneShortcutOpenDescription" = "Opens Infinitary on a card waiting on you: the newest, or the one you pick.";
 "phoneShortcutOpenTitle" = "Open a waiting card";
+"phoneShortcutReadDescription" = "Opens the first waiting card and reads it aloud.";
+"phoneShortcutReadTitle" = "Read my card";

@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "${applicationName}で一等航海士にメッセージを送る";
 "Open my ${applicationName} card" = "${applicationName}のカードを開く";
 "Open a waiting card in ${applicationName}" = "${applicationName}で待っているカードを開く";
+"Read my ${applicationName} card" = "${applicationName}のカードを読み上げて";
 "What’s waiting in ${applicationName}" = "${applicationName}で待っているもの";

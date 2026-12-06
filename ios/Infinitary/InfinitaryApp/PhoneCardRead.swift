@@ -1,0 +1,67 @@
+import InfinitaryKit
+import SwiftUI
+
+/// Reading the shown card aloud (docs/ios.md, "Reading a card aloud"): the speaker button in each side's head, ⌥⌘S, and
+/// what the card hands the reader to speak. `CardReader` keeps the reading; `CardReading` its rules.
+extension PhoneCardPane {
+    /// Whether this card offers reading: Read cards aloud is on in Settings, and the card is a live one.
+    var offersReading: Bool { readCardsAloud && !card.isPast }
+
+    /// The head's speaker: Read aloud, then Stop reading while this card reads. ⌥⌘S presses the one on the side that shows.
+    @ViewBuilder
+    func readAloudButton(_ side: CardSide) -> some View {
+        if offersReading {
+            let reading = CardReader.shared.isReading(card.id)
+            Button(action: toggleReading) {
+                Label(reading ? PhoneMessages.phoneReadStop() : PhoneMessages.phoneReadAloud(),
+                      systemImage: reading ? "speaker.slash" : "speaker.wave.2")
+                    .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+            .keyboardShortcut(shown && showsBack == (side == .back) ? KeyboardShortcut("s", modifiers: [.command, .option]) : nil)
+            .accessibilityIdentifier(side == .face ? "read-aloud-card" : "read-aloud-thread")
+        }
+    }
+
+    func toggleReading() {
+        if CardReader.shared.isReading(card.id) { CardReader.shared.stop() } else { beginReading() }
+    }
+
+    /// Reads the card from its title: the body's lines in drawn order, then the choices naming the default; with the
+    /// thread showing, the messages, each with who wrote it.
+    func beginReading() {
+        guard CardReader.enabled, offersReading, shown else { return }
+        let back = showsBack
+        Task {
+            let lines: [String]
+            if back {
+                let thread = messages.map {
+                    CardReadingPlan.Message(who: PhoneCardWords.threadWho[$0["who"].text ?? "host"] ?? ($0["who"].text ?? ""),
+                                            words: PhoneSentLine.words($0))
+                }
+                lines = [card.title] + CardReadingPlan.lines(thread: thread)
+            } else {
+                let body = await host.readLines() ?? []
+                let choices = footerOrder.map { CardReadingPlan.Choice(label: card.label(of: $0) ?? "", isDefault: $0["default"].flag) }
+                lines = CardReadingPlan.lines(title: card.title, body: body, choices: choices)
+            }
+            // The card may have left the front while the body answered.
+            guard shown, offersReading else { return }
+            CardReader.shared.start(card: card.id, lines: lines)
+            host.readingOn(true)
+        }
+    }
+
+    /// A reading Siri asked for starts once this card is in front and its body has drawn.
+    func startWaitingReading() {
+        guard shown, host.drawn, CardReader.shared.drew(card: card.id) else { return }
+        beginReading()
+    }
+
+    /// Wires the body's taps to the reader: while this card reads, a tap on a line of its body jumps the reading there.
+    func connectReading() {
+        host.onReadJump = { line in
+            guard CardReader.shared.isReading(card.id), !showsBack else { return }
+            CardReader.shared.jump(to: 1 + line)
+        }
+    }
+}

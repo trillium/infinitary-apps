@@ -26,6 +26,8 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "b315f48604c41b5d"
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
@@ -179,6 +181,20 @@ El widget muestra lo último que vio Infinitary, con la hora en que lo vio, en e
 Se actualiza mientras Infinitary está abierto en tu teléfono; mientras Infinitary está cerrado, se actualiza cada vez que tu computadora envía la notificación de una tarjeta o quita una.
 Los nombres de tarjetas y tareas se muestran mientras tu teléfono está desbloqueado.
 Cuando dejas u olvidas la computadora mostrada, el widget se vacía y te pide abrir Infinitary.
+
+## Leer una tarjeta en voz alta {#read-a-card-aloud}
+
+Activa **Leer tarjetas en voz alta** en los ajustes del teléfono para escuchar una tarjeta en vez de leerla.
+Empieza desactivado y, mientras lo esté, nada de esto aparece.
+
+- Un botón de altavoz en cada tarjeta, o `⌥⌘S` con teclado, lee la tarjeta con la voz de tu teléfono: su título, luego su cuerpo tal como se ve y luego sus opciones, indicando la predeterminada.
+- Una barra bajo la tarjeta muestra la línea, Pausa o Reproducir, Detener, la línea anterior y la siguiente, y la velocidad. Mientras lee, toca un párrafo del cuerpo para saltar allí.
+- Mantén pulsada una respuesta del primer oficial o un mensaje del hilo de una tarjeta y elige **Leer en voz alta**.
+- Dile a Siri «Read my Infinitary card» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
+
+La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.
+Una llamada, desconectar los auriculares, bloquear el teléfono o salir de Infinitary la pausan.
+Leer nunca marca una tarjeta como vista.
 
 ## Atajos y Siri {#shortcuts-and-siri}
 

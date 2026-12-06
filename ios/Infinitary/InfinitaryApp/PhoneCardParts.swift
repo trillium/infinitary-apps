@@ -458,6 +458,9 @@ private struct PhoneThreadMessage: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
+        .contextMenu {
+            ReadAloudItem(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]))
+        }
     }
 
     /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac

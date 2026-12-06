@@ -42,6 +42,8 @@ import SwiftUI
     /// A press on a clip's Listen button: it replaces any sound before it and plays once its bytes are in.
     func play(card: String, payload: PhoneJSON, session: ReadOnlySession) {
         guard let src = payload["src"].text, let url = URL(string: src) else { return }
+        // One sound at a time: a clip stops a card being read aloud.
+        CardReader.shared.handle(.clipStarted)
         stop()
         presses += 1
         let clip = Clip(cardID: card, src: src, caption: payload["caption"].text ?? "",

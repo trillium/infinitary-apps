@@ -820,6 +820,8 @@ struct PhoneCardPane: View {
     @State var footHeight: CGFloat = 0
     @State var footMeasured: CGFloat = 0
     @State var host: CardWebHost
+    /// Settings' Read cards aloud switch: the speaker button, ⌥⌘S and the thread's Read aloud show only while it is on.
+    @AppStorage(CardReader.enabledKey) var readCardsAloud = false
     /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?
@@ -1103,7 +1105,17 @@ struct PhoneCardPane: View {
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
-        .onDisappear { CardSound.shared.stop(card: card.id) }
+        .onDisappear { CardSound.shared.stop(card: card.id); CardReader.shared.handle(.closed(card: card.id)) }
+        // Reading stops as the sound does, and with the same reasons: another card in front, an answer, a revision, a clip.
+        .onChange(of: shown, initial: true) { _, shown in
+            if shown { CardReader.shared.setFront(card.id); startWaitingReading() }
+            else if CardReader.shared.front == card.id { CardReader.shared.setFront(nil) }
+        }
+        .onChange(of: card.isPast) { _, past in if past { CardReader.shared.handle(.answered(card: card.id)) } }
+        .onChange(of: card.currentUpdateID) { _, _ in CardReader.shared.handle(.revised(card: card.id)) }
+        .onChange(of: host.presentation != nil) { _, open in if open { CardReader.shared.handle(.clipStarted) } }
+        .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
+        .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
@@ -1367,6 +1379,7 @@ struct PhoneCardPane: View {
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
                     // The captain's ask: a card showing its thread still offers its minus, and its size control too.
+                    readAloudButton(.back)
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
@@ -1384,6 +1397,9 @@ struct PhoneCardPane: View {
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
+            if CardReader.shared.isReading(card.id), showsBack {
+                CardReadingStrip(reader: CardReader.shared).padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
+            }
             backFoot.fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
         }
@@ -1467,6 +1483,7 @@ struct PhoneCardPane: View {
                     .layoutPriority(-1).accessibilityIdentifier("card-place")
             }
             Spacer(minLength: 0)
+            readAloudButton(.face)
             PhoneCardSizeButton()
             putAsideButton(.face)
         }
@@ -1599,6 +1616,9 @@ struct PhoneCardPane: View {
             if let notice = host.notice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice") }
             if card.value["attachment"] != .null {
                 PhoneBrowserStrip(attachment: card.value["attachment"], session: session) { host.notice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name) }
+            }
+            if !card.isPast, CardReader.shared.isReading(card.id), !showsBack {
+                CardReadingStrip(reader: CardReader.shared)
             }
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)

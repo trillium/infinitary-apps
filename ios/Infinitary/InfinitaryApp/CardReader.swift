@@ -1,0 +1,265 @@
+@preconcurrency import AVFoundation
+import InfinitaryKit
+import SwiftUI
+
+/// Reading a card aloud (docs/ios.md, "Reading a card aloud"): the one reading in the app, started only by the speaker
+/// button, ⌥⌘S, a message's Read aloud or the Siri phrase, and only while Read cards aloud is on in Settings. What is
+/// read and when it stops are `CardReading`'s; this class carries them to the speech engine and to the screen. It is the
+/// app's one sound with `CardSound`: a clip or demo stops it, and it stops a clip.
+@MainActor @Observable final class CardReader: NSObject {
+    static let shared = CardReader()
+    /// Settings' Read cards aloud switch, this device's own, off at first.
+    static let enabledKey = "phone.readCardsAloud"
+    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    /// The reading's own id for words that belong to no card, such as a first mate reply.
+    static let messageID = "message"
+
+    private(set) var reading = CardReading()
+    /// The card Siri asked to read, until its body has drawn and it starts.
+    private(set) var waiting: String?
+    /// The card in front, so a message read from its thread stops with it.
+    private(set) var front: String?
+    @ObservationIgnored private var language: String?
+    /// A new one for each line spoken or stop, so a line that ends late after a stop, pause or jump is let go.
+    @ObservationIgnored private var turn = 0
+    @ObservationIgnored private var speech: CardSpeech = CardSpeechFactory.make()
+
+    override private init() {
+        super.init()
+        let center = NotificationCenter.default
+        center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { CardReader.shared.handle(.leftFront) }
+        }
+        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+            let began = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue
+            if began { MainActor.assumeIsolated { CardReader.shared.handle(.interrupted) } }
+        }
+        center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { note in
+            let why = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+            if why == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
+                MainActor.assumeIsolated { CardReader.shared.handle(.headphonesUnplugged) }
+            }
+        }
+    }
+
+    var isReading: Bool { reading.phase != .idle }
+    func isReading(_ card: String) -> Bool { isReading && reading.card == card }
+
+    // MARK: Starting
+
+    /// Reads `lines` as the card's, from the first, in place of any reading and any clip.
+    func start(card: String, lines: [String]) {
+        CardSound.shared.stop()
+        language = CardVoice.language(of: lines.joined(separator: " "))
+        perform(reading.start(card: card, lines: lines, enabled: Self.enabled))
+    }
+
+    /// Words that belong to no card, a first mate reply or one thread message.
+    func read(words lines: [String]) { start(card: Self.messageID, lines: lines) }
+
+    /// Siri's ask: the card starts reading once its body has drawn.
+    func read(onceDrawn card: String) { waiting = card }
+
+    /// A card whose body drew tells the reader; the one Siri asked for is read.
+    func drew(card: String) -> Bool {
+        guard waiting == card else { return false }
+        waiting = nil
+        return true
+    }
+
+    // MARK: Following the card and the phone
+
+    func handle(_ event: CardReading.Event) {
+        guard isReading else { return }
+        perform(reading.apply(event))
+    }
+
+    /// The shown card changes: a reading of any other card or message stops.
+    func setFront(_ card: String?) {
+        front = card
+        handle(.front(card: card))
+    }
+
+    // MARK: The strip's controls
+
+    func stop() { handle(.stop) }
+    func toggle() { perform(reading.phase == .paused ? reading.play() : reading.pause()) }
+    func back() { perform(reading.back()) }
+    func forward() { perform(reading.forward()) }
+    func jump(to line: Int) { perform(reading.jump(to: line)) }
+    func cycleSpeed() { perform(reading.cycleSpeed()) }
+
+    // MARK: Speaking
+
+    private func perform(_ effect: CardReading.Effect) {
+        switch effect {
+        case .none: break
+        case .halt:
+            turn += 1
+            speech.halt()
+        case .speak(let line):
+            turn += 1
+            let turn = turn
+            speech.speak(reading.lines[line], language: language, speed: reading.speed) { [weak self] in
+                Task { @MainActor in self?.spoke(line, turn: turn) }
+            }
+        }
+    }
+
+    private func spoke(_ line: Int, turn: Int) {
+        guard turn == self.turn else { return }
+        perform(reading.finished(line))
+    }
+}
+
+/// What speaks one line at a time: the phone's own voices, or, in the phone check, a clock. The voice a person picks to
+/// swap in later goes behind this, as another conformer; the reading rules above never change for it.
+protocol CardSpeech: AnyObject, Sendable {
+    /// Speaks `line`, replacing anything now speaking, and calls `done` once, off the main thread, when it has been
+    /// spoken whole. A line stopped or replaced never calls it.
+    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void)
+    /// Stops what speaks and gives the sound session back.
+    func halt()
+}
+
+enum CardSpeechFactory {
+    /// The phone check's simulators run on machines with no sound device, where the speech engine waits on the system's
+    /// sound service; there `INFINITARY_TEST_SPEECH_CLOCK` (`1`) stands in with a clock, as `INFINITARY_TEST_SOUND_CLOCK` does for a clip.
+    static func make() -> CardSpeech {
+        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"] == "1" ? ClockSpeech() : PhoneSpeech()
+    }
+}
+
+/// AVSpeechSynthesizer under the playback category in spoken-audio mode, so it speaks with the silent switch on, with the
+/// synthesizer and the sound session used only on a queue of their own: the sound service can stall a start, and the
+/// screen keeps answering meanwhile.
+final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unchecked Sendable {
+    private let queue = DispatchQueue(label: "infinitary.card-reading", qos: .userInitiated)
+    private var synthesizer: AVSpeechSynthesizer?
+    private var pending: [ObjectIdentifier: @Sendable () -> Void] = [:]
+    private var picked: [String: String?] = [:]
+
+    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
+        queue.async {
+            let synthesizer = self.synthesizer ?? { let made = AVSpeechSynthesizer(); made.delegate = self; return made }()
+            self.synthesizer = synthesizer
+            // A line replaced here is cancelled, and a cancelled line never calls its `done`.
+            self.pending.removeAll()
+            synthesizer.stopSpeaking(at: .immediate)
+            let session = AVAudioSession.sharedInstance()
+            try? session.setCategory(.playback, mode: .spokenAudio)
+            try? session.setActive(true)
+            let utterance = AVSpeechUtterance(string: line)
+            utterance.voice = self.voice(for: language)
+            utterance.rate = min(AVSpeechUtteranceMaximumSpeechRate, AVSpeechUtteranceDefaultSpeechRate * Float(speed))
+            self.pending[ObjectIdentifier(utterance)] = done
+            synthesizer.speak(utterance)
+        }
+    }
+
+    func halt() {
+        queue.async {
+            self.pending.removeAll()
+            self.synthesizer?.stopSpeaking(at: .immediate)
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
+
+    /// The best installed voice for the card's language, then the phone's: premium, then enhanced, then default.
+    private func voice(for language: String?) -> AVSpeechSynthesisVoice? {
+        let key = language ?? ""
+        if let known = picked[key] { return known.flatMap { AVSpeechSynthesisVoice(identifier: $0) } }
+        let candidates = AVSpeechSynthesisVoice.speechVoices().map { voice in
+            CardVoice.Candidate(id: voice.identifier, language: voice.language,
+                                quality: voice.quality == .premium ? 3 : voice.quality == .enhanced ? 2 : 1)
+        }
+        let id = CardVoice.best(candidates, for: language, phone: Locale.preferredLanguages.first ?? "en-US")
+        picked[key] = id
+        return id.flatMap { AVSpeechSynthesisVoice(identifier: $0) }
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        queue.async { self.pending.removeValue(forKey: ObjectIdentifier(utterance))?() }
+    }
+}
+
+/// The phone check's stand-in: each line takes a fixed time, shorter at a higher speed, with no sound device.
+final class ClockSpeech: CardSpeech, @unchecked Sendable {
+    private let queue = DispatchQueue(label: "infinitary.card-reading-clock")
+    private var current = 0
+
+    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
+        queue.async {
+            self.current += 1
+            let mine = self.current
+            self.queue.asyncAfter(deadline: .now() + 0.6 / speed) { if mine == self.current { done() } }
+        }
+    }
+
+    func halt() { queue.async { self.current += 1 } }
+}
+
+/// The reading strip, in the sound strip's place under the card's body: the micro label with the line count, then Pause or
+/// Play, Stop, a line back and forward, and the speed.
+struct CardReadingStrip: View {
+    let reader: CardReader
+
+    var body: some View {
+        let reading = reader.reading
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(PhoneMessages.phoneReadWord()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking)
+                    .foregroundStyle(PhoneTheme.secondary).fixedSize()
+                Text(PhoneMessages.phoneReadLines(current: "\(reading.index + 1)", count: "\(reading.lines.count)"))
+                    .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
+                    .accessibilityIdentifier("card-reading-count")
+            }
+            HStack(spacing: PhoneTheme.space3) {
+                control(reading.phase == .paused ? "play.fill" : "pause.fill",
+                        reading.phase == .paused ? PhoneMessages.uiPictureViewerPlay() : PhoneMessages.uiPictureViewerPause(),
+                        "card-reading-toggle", reader.toggle)
+                control("stop.fill", PhoneMessages.phoneReadStop(), "card-reading-stop", reader.stop)
+                control("backward.fill", PhoneMessages.phoneReadPrevious(), "card-reading-back", reader.back)
+                    .disabled(reading.index == 0)
+                control("forward.fill", PhoneMessages.phoneReadNext(), "card-reading-forward", reader.forward)
+                    .disabled(reading.index + 1 >= reading.lines.count)
+                Spacer(minLength: 0)
+                Button(action: reader.cycleSpeed) {
+                    Text(verbatim: Self.rate(reading.speed)).font(PhoneFont.mono).foregroundStyle(PhoneTheme.text)
+                        .frame(minWidth: 44, minHeight: 36).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(PhoneMessages.phoneReadSpeed(rate: Self.rate(reading.speed)))
+                .accessibilityIdentifier("card-reading-speed")
+            }
+        }
+        .accessibilityElement(children: .contain).accessibilityIdentifier("card-reading")
+    }
+
+    private func control(_ symbol: String, _ label: String, _ id: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 14, weight: .semibold)).foregroundStyle(PhoneTheme.text)
+                .frame(width: 36, height: 36).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityLabel(label).accessibilityIdentifier(id)
+    }
+
+    /// 1, 1.25, 1.5 and 2, each with the multiplication sign.
+    static func rate(_ speed: Double) -> String {
+        (speed == speed.rounded() ? String(Int(speed)) : String(speed)) + "×"
+    }
+}
+
+/// A message's Read aloud, in its long-press menu, only while Read cards aloud is on.
+struct ReadAloudItem: View {
+    let lines: [String]
+    @AppStorage(CardReader.enabledKey) private var enabled = false
+
+    var body: some View {
+        if enabled && !lines.isEmpty {
+            Button { CardReader.shared.read(words: lines) } label: {
+                Label(PhoneMessages.phoneReadAloud(), systemImage: "speaker.wave.2")
+            }.accessibilityIdentifier("read-aloud-menu")
+        }
+    }
+}

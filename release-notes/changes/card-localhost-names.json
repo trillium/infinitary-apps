@@ -4,7 +4,7 @@
       "id": "card-localhost-names",
       "kind": "fix",
       "title": "Cards name the computer that serves a page, not localhost",
-      "body": "When a crewmate or your first mate points you to a page or server on another computer, the card now names that computer's private network name, such as its Tailscale short name, with the port, instead of localhost, which only ever meant your own computer.",
+      "body": "When a crewmate or your first mate points you to a page or server on another computer, the card now names that computer's private network name, such as its Tailscale short name, with the port, instead of localhost, which only reaches the device the card is read on.",
       "area": "cards",
       "noPicture": "The change is the words a card carries; a refused card is rewritten before it is shown, so no view differs.",
       "provenance": { "origin": "change" }

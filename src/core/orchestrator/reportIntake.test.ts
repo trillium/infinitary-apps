@@ -191,7 +191,7 @@ describe("what a crewmate reports", () => {
 
   it("refuses a validation plan whose words name a loopback address, naming the record, and keeps none", async () => {
     // The captain: all localhost names in cards are replaced by the Tailscale
-    // short name; the merge card draws the record's words.
+    // short name; a plan's words are read on the card and on the task's record.
     const h = await builder();
     vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
     await expect(

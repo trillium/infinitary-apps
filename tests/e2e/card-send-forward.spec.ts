@@ -23,7 +23,7 @@ const evidence = process.env.SEND_FORWARD_EVIDENCE;
  * observed here (the phone joins as a stand-in); the arrival half is in
  * card-send-forward-arrival.spec.ts.
  */
-test("Show on phone appears once a phone is paired and a press sends the card", async () => {
+test("Show on phone appears once a phone is paired and a press shows its check", async () => {
   test.setTimeout(150_000);
   const userDataDir = scratchDir("infinitary-send-forward-");
   const db = openDatabase(userDataDir);

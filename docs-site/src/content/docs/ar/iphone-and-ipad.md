@@ -7,7 +7,7 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#card-ids-are-links":
-    "9b5f4591a216fd25"
+    "c139110f8498069a"
   "#look-around-a-sample":
     "713dc2a4a62d330a"
   "#more-than-one-computer":

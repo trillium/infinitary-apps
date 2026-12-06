@@ -56,8 +56,8 @@ struct PhoneLinkedWordsTests {
         }
     }
 
-    /// The captain's ask, on a computer that does not list `card-id-links`: the phone asks it nothing and leaves every
-    /// id plain. A session that has heard no welcome lists no change, so it stands for such a computer.
+    /// A session that has heard no welcome lists no change and names nothing, whatever it is asked. This shows the
+    /// session's starting state, not the guard in `nameCards`: the journey covers a computer that lists the change.
     @Test @MainActor func aComputerWithoutTheChangeNamesNoCard() async throws {
         let mac = JoinedMac(addresses: ["192.168.1.24:47321"], pin: "b8f1c3e0a9d24f7e8c6b5a4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f",
                             deviceID: "6F1D2C3B-4A59-4E8F-9B7A-1C2D3E4F5A6B", name: "Studio Mac")

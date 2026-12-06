@@ -17,4 +17,4 @@ It follows the task-key rule (`TaskKey.prompt.md`): one rule, one way of opening
   A card's body and the task record keep their ids as text for now.
 - **Keyboard.**
   On the Mac each link is a Tab stop, and Enter opens it.
-  On an iPad with a keyboard a line that names a kept card is one Tab stop, and Return opens its card, or asks which when the line names several.
+  On an iPad with a keyboard a line that holds a link, a kept card's id or a web address, is one Tab stop, and Return opens it, or asks which when the line holds several.

@@ -19,6 +19,7 @@ import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import { PiAuthService } from "../pi/piAuth";
+import { hostPlatform } from "../platform";
 import { quotaEntryForPiProvider } from "../quota/auth";
 import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
@@ -163,7 +164,8 @@ export async function startComputerAccounts(
   // Only an installed app reads the person's own token folder; a run from source never adopts the files of the Mac it runs on.
   // Windows adopts none: the client reads the token from /dev/fd/<n>, which Windows has no path for.
   const tokenDir =
-    options.tokenDir ?? (options.packaged && process.platform !== "win32" ? setupTokenDir() : undefined);
+    options.tokenDir ??
+    (options.packaged && hostPlatform() !== "win32" ? setupTokenDir() : undefined);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,

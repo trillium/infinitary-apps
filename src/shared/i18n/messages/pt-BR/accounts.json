@@ -394,5 +394,6 @@
   },
   "accountsSavedResetUsedAutoChecking": "O Infinitary usou uma redefinição salva de {account} para o trabalho em espera continuar. Ele está lendo a franquia de novo.",
   "accountsSavedResetUsedChecking": "Uma redefinição salva de {account} foi usada. O Infinitary está lendo a franquia de novo.",
+  "accountsSetupTokenMissing": "O arquivo de token do Claude desta conta está ausente ou vazio.",
   "accountsUseSavedResetsSignInFirst": "O Codex ainda não fez login em {account}, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex."
 }

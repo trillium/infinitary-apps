@@ -55,6 +55,7 @@ import {
 import { runExclusiveStoreTask, tryExclusiveStoreTask } from "./claudeStoreLease";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
+import { readSetupToken, readSetupTokenMarker } from "./setupTokens";
 
 /**
  * The Claude account backend (account-broker phase 7). Each Claude account
@@ -263,6 +264,11 @@ export type ClaudeAuthBackendOptions = {
    * absent, nothing is recorded.
    */
   renewalRecord?: string;
+  /**
+   * The folder of setup-token files already on this computer. Set only on
+   * a computer that runs work. Absent, health reads the subscription store.
+   */
+  setupTokenDir?: string;
 };
 
 export class ClaudeAuthBackend implements AccountBackend {
@@ -276,6 +282,7 @@ export class ClaudeAuthBackend implements AccountBackend {
   private readonly readAccess: () => Promise<ClaudeAccessRead>;
   private readonly usageRead: NonNullable<ClaudeAuthBackendOptions["usageRead"]>;
   private readonly renewalRecord: ClaudeRenewalRecord | undefined;
+  private readonly setupTokenDir: string | undefined;
 
   constructor(options: ClaudeAuthBackendOptions = {}) {
     const keychain = options.keychain ?? absentKeychain;
@@ -308,6 +315,7 @@ export class ClaudeAuthBackend implements AccountBackend {
     this.renewalRecord = options.renewalRecord
       ? claudeRenewalRecordAt(options.renewalRecord)
       : undefined;
+    this.setupTokenDir = options.setupTokenDir;
   }
 
   /**
@@ -900,6 +908,8 @@ export class ClaudeAuthBackend implements AccountBackend {
   async health(account: AccountRef): Promise<CredentialHealth> {
     const client = await this.client();
     const version = client.state === "missing" ? undefined : client.version;
+    const fromFile = this.setupTokenHealth(account, version);
+    if (fromFile) return this.besideClient(fromFile, client);
     const { access, gateway } = await this.readAccess();
     // A token command set up for Claude Code is what the client signs in
     // with, ahead of any subscription in the store: the store is not read,
@@ -913,9 +923,44 @@ export class ClaudeAuthBackend implements AccountBackend {
           stamp: { login: `access:${access.digest}`, ...(version ? { client: version } : {}) },
         }
       : await this.subscriptionHealth(account, version, gateway);
-    // The client is a fact beside the credential (F14): a live login with
-    // no client to run it is degraded with the sentence, never a sign-out,
-    // and a sign-out stays a sign-out whatever the client's state.
+    return this.besideClient(health, client);
+  }
+
+  /**
+   * A setup-token file is the credential. The subscription store is not
+   * read, and no usage request is sent. Absent when this account has no marker.
+   */
+  private setupTokenHealth(
+    account: AccountRef,
+    version: string | undefined,
+  ): CredentialHealth | undefined {
+    if (!this.setupTokenDir) return undefined;
+    const marker = readSetupTokenMarker(account.dir);
+    if (!marker) return undefined;
+    try {
+      readSetupToken(this.setupTokenDir, marker.file);
+    } catch {
+      return { state: "unsigned" };
+    }
+    return {
+      state: "healthy",
+      authType: "api_key",
+      stamp: {
+        login: `setup-token:${account.accountId}`,
+        ...(version ? { client: version } : {}),
+      },
+    };
+  }
+
+  /**
+   * The client is a fact beside the credential (F14): a live login with
+   * no client to run it is degraded with the sentence, never a sign-out,
+   * and a sign-out stays a sign-out whatever the client's state.
+   */
+  private besideClient(
+    health: CredentialHealth,
+    client: Awaited<ReturnType<ClaudeAuthBackend["client"]>>,
+  ): CredentialHealth {
     const issue = claudeClientIssueReason(client);
     if (issue === undefined || health.state === "unsigned" || health.state === "needs_reauth") {
       return health;

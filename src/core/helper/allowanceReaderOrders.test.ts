@@ -36,6 +36,7 @@ async function world() {
       providers: () => [],
       allowance: () => null,
       readAllowance: async () => null,
+      applyHomeAllowance: () => {},
       setKeepGoingOnCredits: (accountId, on) => vault.setKeepGoingOnCredits(accountId, on),
       noteCutOff: () => {},
       checkReader: async () => ({ ok: false, reason: "reader_failed" }),

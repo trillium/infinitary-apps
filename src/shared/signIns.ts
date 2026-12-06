@@ -34,7 +34,7 @@ import * as m from "./i18n/messages.generated.ts";
 import { listedIds } from "./modelListing";
 import { reasoningCapabilitiesSchema } from "./modelSlots";
 import { authNoticeSchema, authPromptSchema, providerViewSchema } from "./providers";
-import { quotaSnapshotViewSchema } from "./quota";
+import { quotaProviderViewSchema, quotaSnapshotViewSchema } from "./quota";
 import { savedResetResultSchema } from "./savedResets";
 import { deviceWorkSetupSchema } from "./workSetup";
 
@@ -555,6 +555,17 @@ export const signInOrders = {
   "inf:sign-ins:read-allowance": {
     effect: "change",
     request: z.tuple([]),
+    response: okSchema,
+  },
+  /**
+   * The home's Claude allowance readings, with no token, for accounts this
+   * computer adopted from setup-token files (`setup-tokens-on-work.md`).
+   * This computer does not ask Anthropic. The next sign-in report carries
+   * the readings on this computer's own account ids.
+   */
+  "inf:sign-ins:home-allowance": {
+    effect: "change",
+    request: z.tuple([z.array(quotaProviderViewSchema).max(32)]),
     response: okSchema,
   },
 } as const satisfies Record<

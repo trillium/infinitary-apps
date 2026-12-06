@@ -741,6 +741,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         }
         this.stillServing(mine);
       }
+      const setupToken = await this.deps.setupToken?.(this.config.accountId);
       const options = claudeSessionOptions({
         spec: this.spec,
         env,
@@ -749,6 +750,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         stderr: (data) => this.note((costReports?.redact(data) ?? data).trimEnd()),
         exit,
         ...(access ? { access } : {}),
+        ...(setupToken ? { setupToken } : {}),
         attachment: {
           ...(this.asked ? { model: this.asked } : {}),
           ...(this.instructions?.text ? { served: this.instructions.text } : {}),

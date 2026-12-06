@@ -1,0 +1,3 @@
+Adds the order `inf:sign-ins:home-allowance`, which sends this computer's Claude allowance readings to a computer that runs work. The readings name the account by its email. They carry no token.
+Adds the optional `setupToken` on an account view: that computer adopted the account from a setup-token file already in its own folder, and it did not sign in.
+An older home sends no such order, so a computer that runs work keeps reading allowance only from its own sign-ins. An older computer does not list this change, so it is not sent the order, and a home that does not list it is not told `setupToken`.

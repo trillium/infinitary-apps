@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: حل المشكلات
@@ -164,6 +164,7 @@ infinitary reset
 من دونه، يقول Infinitary: «Claude Code غير مثبّت على هذا الحاسوب. ثبّته لاستخدام Claude هنا.»
 إذا كانت نسختك قديمة جدًا، يذكر النسخة المطلوبة ويطلب تشغيل `claude update`.
 على حاسوب آخر، يسجّل Claude Code الدخول هناك بنفسه: سجّل الدخول إليه هناك مرة واحدة، وسيستخدم Infinitary تسجيل الدخول ذلك.
+إذا كان في ذلك الحاسوب ملفات رمز إعداد في مجلد رموز Claude، يستخدم Infinitary تلك الملفات ولا يفتح تسجيل دخول.
 
 ## ما زلت عالقًا {#still-stuck}
 

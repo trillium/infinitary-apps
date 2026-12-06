@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: 故障排除
@@ -164,6 +164,7 @@ Infinitary 的工作很少需要这些文件，所以通常点击“**不允许*
 没有它的话，Infinitary 会说“这台电脑上没有安装 Claude Code。请安装它，以便在这里使用 Claude。”
 如果你的版本太旧，它会写出所需的版本，并提示运行 `claude update`。
 在另一台电脑上，Claude Code 在那里自行登录：只需在那里登录一次，Infinitary 就会使用那个登录。
+如果那台电脑的 Claude 令牌文件夹里已有设置令牌文件，Infinitary 会使用这些文件，不会打开登录。
 
 ## 仍然卡住 {#still-stuck}
 

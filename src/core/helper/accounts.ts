@@ -4,13 +4,14 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import type { ProviderView } from "@shared/providers";
-import type { QuotaSnapshotView } from "@shared/quota";
+import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import { createOwnAccounts } from "../accounts/ownAccounts";
 import { providerViewsOf } from "../accounts/providerViews";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { overlaySetupTokenAllowance, SETUP_TOKEN_DIR } from "../claude/setupTokens";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -104,6 +105,11 @@ export type ComputerAccounts = {
   accountList?: (accountId: string) => readonly string[] | undefined;
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
+  /**
+   * The home's Claude readings, matched to setup-token accounts by email.
+   * This computer does not ask Anthropic for those accounts.
+   */
+  applyHomeAllowance: (readings: readonly QuotaProviderView[]) => void;
 };
 
 export type ComputerAccountsOptions = {
@@ -127,6 +133,8 @@ export type ComputerAccountsOptions = {
   keychain?: HostKeychain;
   /** Starts the clock; tests drive `readAllowance` themselves. */
   clock?: boolean;
+  /** The setup-token folder. Production is `~/.config/claude-tokens`; tests pass a scratch folder. */
+  tokenDir?: string;
   /** A runtime's model list settled: the home should hear which models this computer serves. */
   onModels?: () => void;
   log?: (line: string) => void;
@@ -151,11 +159,13 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
+  const tokenDir = options.tokenDir ?? SETUP_TOKEN_DIR;
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,
     ...options.claude,
     pasteCode: true,
+    setupTokenDir: tokenDir,
   });
   const claudeDir = options.claude?.configDir ?? (() => defaultClaudeConfigDir());
   const pi = new PiAccountBackend({
@@ -236,6 +246,9 @@ export async function startComputerAccounts(
   // routes a spent account here on credits while the switch serves.
   const stamped = (): QuotaSnapshotView | null =>
     latest && stampSnapshot(latest, (accountId) => vault.servesOnCredits(accountId));
+  let homeReadings: readonly QuotaProviderView[] = [];
+  const withHome = (snapshot: QuotaSnapshotView | null): QuotaSnapshotView | null =>
+    overlaySetupTokenAllowance(snapshot, homeReadings, vault.setupTokens.accounts(), now());
   let reading: Promise<QuotaSnapshotView | null> | undefined;
   const readAllowance = (reason: string): Promise<QuotaSnapshotView | null> => {
     // Each account's own model list is read here when it is first seen and
@@ -249,13 +262,13 @@ export async function startComputerAccounts(
         // Credits that answer again (a top-up) end a refusal held here; the
         // home says the feed's lines from the rows it hears.
         sensor.noteCredits(latest);
-        const view = stamped() ?? latest;
-        options.onAllowance(view);
+        const view = withHome(stamped() ?? latest);
+        if (view) options.onAllowance(view);
         return view;
       })
       .catch((error: unknown) => {
         options.log?.(`the allowance could not be read: ${messageOf(error)}`);
-        return stamped();
+        return withHome(stamped());
       })
       .finally(() => {
         reading = undefined;
@@ -309,8 +322,14 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
+  vault.setupTokens.adopt(tokenDir);
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
+  const applyHomeAllowance = (readings: readonly QuotaProviderView[]): void => {
+    homeReadings = readings.filter((row) => row.provider === "claude");
+    const view = withHome(stamped());
+    if (view) options.onAllowance(view);
+  };
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
@@ -332,8 +351,9 @@ export async function startComputerAccounts(
     },
     ...servedLists(served),
     providers,
-    allowance: stamped,
+    allowance: () => withHome(stamped()),
     readAllowance: readAntigravity,
+    applyHomeAllowance,
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: 문제 해결
@@ -164,6 +164,7 @@ Claude 구독을 쓰려면 먼저 그 컴퓨터에 Claude Code를 설치하세�
 없으면 Infinitary가 "이 컴퓨터에 Claude Code가 설치되어 있지 않아요. 여기서 Claude를 쓰려면 설치하세요."라고 알려 줘요.
 설치된 버전이 너무 오래되었다면, 필요한 버전을 알려 주고 `claude update`를 실행하라고 해요.
 다른 컴퓨터에서는 Claude Code가 그곳에서 직접 로그인해요: 그곳에서 한 번 로그인하면 Infinitary가 그 로그인을 사용해요.
+그 컴퓨터의 Claude 토큰 폴더에 설정 토큰 파일이 이미 있으면 Infinitary는 그 파일을 사용하고 로그인을 열지 않아요.
 
 ## 그래도 해결되지 않으면 {#still-stuck}
 

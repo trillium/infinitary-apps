@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: トラブルシューティング
@@ -164,6 +164,7 @@ Claude のサブスクリプションを使うには、まずそのコンピュ�
 インストールされていないと、Infinitary に「このコンピューターには Claude Code がインストールされていません。ここで Claude を使うにはインストールしてください。」と表示されます。
 バージョンが古すぎる場合は、必要なバージョンが表示され、`claude update` を実行するよう案内されます。
 別のコンピューターでは、Claude Code はそのコンピューター上で自分でサインインします。そこで一度 Claude Code にログインすれば、Infinitary はそのログインを使います。
+そのコンピューターの Claude トークンフォルダーにセットアップトークンのファイルがすでにある場合、Infinitary はそのファイルを使い、サインインは開きません。
 
 ## それでも解決しない場合 {#still-stuck}
 

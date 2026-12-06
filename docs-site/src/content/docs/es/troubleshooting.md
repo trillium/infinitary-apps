@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Solución de problemas
@@ -164,6 +164,7 @@ Para usar una suscripción de Claude, instala primero Claude Code en esa computa
 Sin él, Infinitary dice «Claude Code no está instalado en esta computadora. Instálalo para usar Claude aquí».
 Si el tuyo es demasiado antiguo, nombra la versión necesaria y dice que ejecutes `claude update`.
 En otra computadora, Claude Code inicia sesión ahí por sí mismo: inicia sesión en él ahí una vez, e Infinitary usa ese inicio de sesión.
+Si esa computadora ya tiene archivos de token de configuración en su carpeta de tokens de Claude, Infinitary usa esos archivos y no abre un inicio de sesión.
 
 ## Sigues atascado {#still-stuck}
 

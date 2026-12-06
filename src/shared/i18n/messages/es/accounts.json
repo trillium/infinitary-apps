@@ -394,5 +394,6 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary usó un restablecimiento guardado de {account} para que el trabajo en espera continúe. Vuelve a consultar la asignación.",
   "accountsSavedResetUsedChecking": "Se usó un restablecimiento guardado de {account}. Infinitary vuelve a consultar su asignación.",
+  "accountsSetupTokenMissing": "Falta el archivo de token de Claude de esta cuenta, o está vacío.",
   "accountsUseSavedResetsSignInFirst": "Codex todavía no inició sesión en {account}, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex."
 }

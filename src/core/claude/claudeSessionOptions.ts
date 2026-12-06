@@ -22,6 +22,7 @@ import {
   CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
 } from "./claudeToolResults";
 import { claudeCodingReasoning } from "./reasoning";
+import { redactSetupToken } from "./setupTokens";
 
 /**
  * The exact options a Claude session's query hands the SDK, and the client
@@ -169,6 +170,8 @@ type ClaudeSessionOptionsInput = {
    * (`claudeReporting.ts`).
    */
   access?: ClaudeAccessSettings;
+  /** The setup-token file for this account. Laid on after the ambient strip, and nowhere else. */
+  setupToken?: string;
   /**
    * A rolling session's client attachment: the model it asks for (never
    * one the client swapped in), the captain's text served right now, and
@@ -242,8 +245,21 @@ function sessionHooks(
  * one Claude touchpoint, pinned by the seat's and the question's tests;
  * change them together.
  */
+function credentialOf(input: ClaudeSessionOptionsInput): {
+  env: NodeJS.ProcessEnv;
+  stderr: (data: string) => void;
+} {
+  if (!input.setupToken) return { env: {}, stderr: input.stderr };
+  const token = input.setupToken;
+  return {
+    env: { CLAUDE_CODE_OAUTH_TOKEN: token },
+    stderr: (data) => input.stderr(redactSetupToken(data, token)),
+  };
+}
+
 export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options {
   const { spec } = input;
+  const credential = credentialOf(input);
   const request = spec.bounds?.request;
   const level = spec.thinking.level;
   const attachment = input.attachment;
@@ -279,7 +295,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // a coding session's client is its task's process root on macOS and
       // Linux.
       spawnClaudeCodeProcess: claudeClientSpawn({
-        stderr: input.stderr,
+        stderr: credential.stderr,
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
@@ -289,6 +305,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // extras, and for a coding session the longest command time limit.
       env: {
         ...claudeSessionEnv(input.env, input.configDir),
+        ...credential.env,
         ...CLAUDE_SESSION_ENV,
         ...CLAUDE_ROLLING_ENV,
         ...(coding ? CLAUDE_CODING_ENV : CLAUDE_SEAT_ENV),
@@ -397,7 +414,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ? { resume: attachment.session.resume }
         : { sessionId: attachment.session.sessionId }),
       ...(input.executable ? { pathToClaudeCodeExecutable: input.executable } : {}),
-      stderr: input.stderr,
+      stderr: credential.stderr,
       // The client acknowledges each pushed message, by its uuid, as a turn
       // takes it in.
       extraArgs: { "replay-user-messages": null },
@@ -407,13 +424,14 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
     cwd: spec.cwd,
     // The app spawns the client, so the session knows when it has exited.
     spawnClaudeCodeProcess: claudeClientSpawn({
-      stderr: input.stderr,
+      stderr: credential.stderr,
       ...(input.exit ? { exit: input.exit } : {}),
     }),
     // The account's own login and nothing ambient, none of the person's
     // Claude notes, plus the output bound.
     env: {
       ...claudeSessionEnv(input.env, input.configDir),
+      ...credential.env,
       ...CLAUDE_SESSION_ENV,
       // A one-shot without an explicit bound uses the client's allowance,
       // never an answer-only cap inherited from the shell (INF-1451).
@@ -449,7 +467,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
     persistSession: false,
     ...(spec.model ? { model: spec.model.id } : {}),
     ...(input.executable ? { pathToClaudeCodeExecutable: input.executable } : {}),
-    stderr: input.stderr,
+    stderr: credential.stderr,
     // The request's typed stop rides its streamed `message_delta`: how an
     // answer the output cap cut short is known in time to stop the client's
     // own recovery from asking again.

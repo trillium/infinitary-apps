@@ -346,6 +346,7 @@
 "accountsSavedResetUnverified" = "Codex が %1$@ と同じ ChatGPT アカウントにサインインしていることを Infinitary が確認できなかったため、リセットは使っていません。";
 "accountsSavedResetUsedAutoChecking" = "待っている作業を続けるため、Infinitary が %1$@ の保存済みのリセットを使いました。利用枠を読み取り直しています。";
 "accountsSavedResetUsedChecking" = "%1$@ の保存済みのリセットを使いました。Infinitary が利用枠を読み取り直しています。";
+"accountsSetupTokenMissing" = "このアカウントの Claude トークンファイルがないか、空です。";
 "accountsUseSavedResetsSignInFirst" = "Codex はまだ %1$@ にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。";
 "activityPanelLinesLabel" = "アクティビティの行";
 "attachCancelled" = "%1$@ を取り消しました";

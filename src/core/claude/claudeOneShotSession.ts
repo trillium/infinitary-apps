@@ -101,6 +101,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
       await assertClaudeWorkSettings(this.deps.resolveWorkSettings);
       // Abort and dispose settle the turn and return the lease while settings are pending.
       if (!this.turn) return;
+      const setupToken = await this.deps.setupToken?.(this.accountId);
       const options = claudeSessionOptions({
         spec: this.spec,
         env: this.env,
@@ -109,6 +110,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
         stderr: (data) => this.deps.log?.(data.trimEnd()),
         exit,
         ...(this.access ? { access: this.access } : {}),
+        ...(setupToken ? { setupToken } : {}),
       });
       query = (this.deps.query ?? sdkQuery)({ prompt: input, options });
     } catch (caught) {

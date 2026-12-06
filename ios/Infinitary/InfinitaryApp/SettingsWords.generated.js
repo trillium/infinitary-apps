@@ -18628,6 +18628,13 @@ ${events}` : prompt;
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
     /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription, and on a row sent to a home that does not
+     * list that change.
+     */
+    setupToken: boolean().optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -19262,6 +19269,15 @@ ${events}` : prompt;
      */
     "inf:sign-ins:read-allowance": {
       request: tuple([])
+    },
+    /**
+     * The home's Claude allowance readings, with no token, for accounts this
+     * computer adopted from setup-token files (`setup-tokens-on-work.md`).
+     * This computer does not ask Anthropic. The next sign-in report carries
+     * the readings on this computer's own account ids.
+     */
+    "inf:sign-ins:home-allowance": {
+      request: tuple([array(quotaProviderViewSchema).max(32)])
     }
   });
   ({

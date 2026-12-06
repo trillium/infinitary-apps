@@ -11,6 +11,7 @@ import {
   signInOrders,
 } from "@shared/signIns";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { SETUP_TOKENS } from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
   redeemOwnSavedReset,
@@ -80,11 +81,13 @@ export function rowsForHome(
   const useOnRows = listsChange(homeChanges, ACCOUNT_USE_ON);
   const holds = listsChange(homeChanges, MODEL_HOLD_ROWS);
   const antigravity = listsChange(homeChanges, ANTIGRAVITY_ON_COMPUTERS);
+  const setupTokens = listsChange(homeChanges, SETUP_TOKENS);
   return views
     .filter((view) => antigravity || view.providerId !== ANTIGRAVITY_PROVIDER_ID)
-    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, ...view }) => ({
+    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, setupToken, ...view }) => ({
       ...view,
       ...(login && claudeLogin ? { claudeLogin } : {}),
+      ...(setupTokens && setupToken ? { setupToken: true } : {}),
       ...(useOnRows && useOn ? { useOn } : {}),
       ...(holds && modelHolds ? { modelHolds } : {}),
     }));
@@ -427,6 +430,12 @@ export class SignInHost {
         // The reading reaches the home as this computer's sign-ins, whole.
         await this.options.accounts.readAllowance("demand");
         return { ok: true };
+      case "inf:sign-ins:home-allowance": {
+        const [readings] = request as SignInOrderRequest<"inf:sign-ins:home-allowance">;
+        this.options.accounts.applyHomeAllowance(readings);
+        await this.report();
+        return { ok: true };
+      }
       default:
         throw new Error(`${channel} is not a request this computer answers.`);
     }

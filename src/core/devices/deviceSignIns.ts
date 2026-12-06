@@ -15,6 +15,7 @@ import {
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { catalogEntry } from "@shared/providers";
+import type { QuotaSnapshotView } from "@shared/quota";
 import type { SavedResetResult } from "@shared/savedResets";
 import {
   type ComputerSignIns,
@@ -30,6 +31,7 @@ import {
 } from "@shared/signIns";
 import { savedUseOn } from "../../shared/accountUseOn";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { homeAllowanceReadings, SETUP_TOKENS } from "../claude/setupTokens";
 import { accountWords } from "../codex/savedResets";
 import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
 import { contractChange, listsChange } from "../connection/contractChanges";
@@ -678,6 +680,25 @@ export class DeviceSignIns {
   /** Whether that computer takes `inf:sign-ins:allowance-reader` (`allowance-reader.md`). */
   takesAllowanceReader(deviceId: string): boolean {
     return listsChange(this.options.work.version(deviceId)?.changes, ALLOWANCE_READER);
+  }
+
+  /**
+   * The MacBook's Claude readings, for each computer that adopted a
+   * setup-token file and lists that change. No token is sent.
+   */
+  pushHomeAllowance(snapshot: QuotaSnapshotView | null): void {
+    const readings = homeAllowanceReadings(snapshot);
+    if (readings.length === 0) return;
+    for (const device of this.options.devices()) {
+      if (!deviceRunsWork(device.kind)) continue;
+      if (!listsChange(this.options.work.version(device.id)?.changes, SETUP_TOKENS)) continue;
+      const accounts = this.said.get(device.id)?.signIns?.accounts ?? [];
+      if (!accounts.some((account) => account.setupToken)) continue;
+      if (!this.options.work.inReach(device.id)) continue;
+      void this.options.work
+        .ask(device.id, "inf:sign-ins:home-allowance", [readings])
+        .catch(() => undefined);
+    }
   }
 
   /**

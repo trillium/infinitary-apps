@@ -257,6 +257,9 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // old fails its open with the client's sentence, as any attach does.
       await refuseMissingClient(deps, env);
       await assertClaudeWorkSettings(deps.resolveWorkSettings);
+      // A setup-token account has no other credential. A missing file
+      // refuses the open before a lease is taken.
+      await deps.setupToken?.(binding.accountId);
       if (spec.shape.turns === "rolling" && clock) {
         return openRolling(spec, spec.shape.record, binding.accountId, clock, env);
       }

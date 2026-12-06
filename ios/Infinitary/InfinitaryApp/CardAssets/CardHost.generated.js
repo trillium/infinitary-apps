@@ -16755,6 +16755,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Used a saved reset on ${account}. Infinitary is checking its allowance again.`;
   }
+  function accountsSetupTokenMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف رمز Claude لهذا الحساب مفقود أو فارغ.`;
+      case "de":
+        return `Die Claude-Token-Datei dieses Kontos fehlt oder ist leer.`;
+      case "es":
+        return `Falta el archivo de token de Claude de esta cuenta, o está vacío.`;
+      case "fr":
+        return `Le fichier de jeton Claude de ce compte est absent ou vide.`;
+      case "ja":
+        return `このアカウントの Claude トークンファイルがないか、空です。`;
+      case "ko":
+        return `이 계정의 Claude 토큰 파일이 없거나 비어 있습니다.`;
+      case "pt-BR":
+        return `O arquivo de token do Claude desta conta está ausente ou vazio.`;
+      case "zh-Hans":
+        return `此账户的 Claude 令牌文件缺失或为空。`;
+      case "zh-Hant":
+        return `此帳戶的 Claude 權杖檔案缺失或為空。`;
+      case "en-XA":
+        return `[Ţĥé Çļáûðé ţöķéñ ƒîļé ƒöŕ ţĥîš áççöûñţ îš ɱîššîñĝ öŕ éɱþţý. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Claude token file for this account is missing or empty.‬`;
+    }
+    return `The Claude token file for this account is missing or empty.`;
+  }
   function accountsUseSavedResetsSignInFirst(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
@@ -150724,6 +150751,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupTokenMissing,
     accountsUseSavedResetsSignInFirst,
     attachCancelled,
     automationEventsSkipped,
@@ -155617,6 +155645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupTokenMissing": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "attachCancelled": ["name"],
     "automationEventsSkipped": [],
@@ -172887,6 +172916,13 @@ ${startersHtml()}`;
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
     /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription, and on a row sent to a home that does not
+     * list that change.
+     */
+    setupToken: boolean().optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -176276,6 +176312,15 @@ ${startersHtml()}`;
      */
     "inf:sign-ins:read-allowance": {
       request: tuple([])
+    },
+    /**
+     * The home's Claude allowance readings, with no token, for accounts this
+     * computer adopted from setup-token files (`setup-tokens-on-work.md`).
+     * This computer does not ask Anthropic. The next sign-in report carries
+     * the readings on this computer's own account ids.
+     */
+    "inf:sign-ins:home-allowance": {
+      request: tuple([array(quotaProviderViewSchema).max(32)])
     }
   });
   ({

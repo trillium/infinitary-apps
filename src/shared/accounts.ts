@@ -96,6 +96,13 @@ export const accountViewSchema = z.object({
    */
   access: z.enum(CLAUDE_ACCESS_SOURCES).optional(),
   /**
+   * This computer adopted the account from a setup-token file already in
+   * its own folder, and did not sign in (`setup-tokens-on-work.md`).
+   * Absent for a subscription, and on a row sent to a home that does not
+   * list that change.
+   */
+  setupToken: z.boolean().optional(),
+  /**
    * Who set the address a Claude subscription's requests go to, when Claude
    * Code's settings name an address and no token command. Absent otherwise.
    */

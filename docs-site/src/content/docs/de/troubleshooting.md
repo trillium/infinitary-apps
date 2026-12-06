@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Fehlerbehebung
@@ -164,6 +164,7 @@ Um ein Claude-Abo zu nutzen, installiere zuerst Claude Code auf diesem Computer.
 Ohne es sagt Infinitary: „Claude Code ist auf diesem Computer nicht installiert. Installiere es, um Claude hier zu nutzen.“
 Wenn deines zu alt ist, nennt es die nötige Version und sagt, du sollst `claude update` ausführen.
 Auf einem anderen Computer meldet sich Claude Code dort selbst an: Melde dich dort einmal bei ihm an, und Infinitary nutzt diese Anmeldung.
+Wenn auf diesem Computer bereits Setup-Token-Dateien in seinem Claude-Token-Ordner liegen, nutzt Infinitary diese Dateien und öffnet keine Anmeldung.
 
 ## Immer noch festgefahren {#still-stuck}
 

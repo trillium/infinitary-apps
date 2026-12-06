@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: Dépannage
@@ -164,6 +164,7 @@ Pour utiliser un abonnement Claude, installez d’abord Claude Code sur cet ordi
 Sans lui, Infinitary indique « Claude Code n’est pas installé sur cet ordinateur. Installez-le pour utiliser Claude ici. »
 Si le vôtre est trop ancien, il nomme la version nécessaire et vous dit d’exécuter `claude update`.
 Sur un autre ordinateur, Claude Code s’y connecte lui-même : connectez-vous-y une fois sur place, et Infinitary utilise cette connexion.
+Si cet ordinateur a déjà des fichiers de jeton de configuration dans son dossier de jetons Claude, Infinitary utilise ces fichiers et n’ouvre aucune connexion.
 
 ## Toujours bloqué {#still-stuck}
 

@@ -135,6 +135,7 @@ To use a Claude subscription, install Claude Code on that computer first.
 Without it, Infinitary says "Claude Code isn't installed on this computer. Install it to use Claude here."
 If yours is too old, it names the version needed and says to run `claude update`.
 On another computer, Claude Code signs in there itself: log in to it there once, and Infinitary uses that login.
+If that computer already has setup-token files in its Claude token folder, Infinitary uses those files and does not open a sign-in.
 
 ## Still stuck
 

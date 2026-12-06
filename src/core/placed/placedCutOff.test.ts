@@ -575,6 +575,7 @@ async function world(options: { api?: boolean } = {}) {
     providers: () => [],
     allowance: () => null,
     readAllowance: async () => null,
+    applyHomeAllowance: () => {},
     setKeepGoingOnCredits: () => {},
     noteCutOff,
     close: () => {},

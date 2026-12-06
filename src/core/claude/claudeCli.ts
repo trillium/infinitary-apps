@@ -425,10 +425,10 @@ export function claudeEnvFor(
   delete env.CLAUDE_SECURESTORAGE_CONFIG_DIR;
   if (ownFolder !== undefined) env.CLAUDE_CONFIG_DIR = ownFolder;
   // Ambient credentials would silently serve a key the user never connected
-  // here. The machine login, and a token command an organization or the
-  // person set up for Claude Code with the address it is sent to
-  // (`claudeAccess.ts`, handed over as settings, never as environment), are
-  // the only credential sources a run of ours may have.
+  // here. A setup-token file's token is laid on after this strip, in
+  // `claudeSessionOptions`, and only for the account that file belongs to.
+  // A token command an organization or the person set up for Claude Code
+  // rides settings (`claudeAccess.ts`), never this environment.
   delete env.ANTHROPIC_API_KEY;
   delete env.ANTHROPIC_AUTH_TOKEN;
   delete env.CLAUDE_CODE_OAUTH_TOKEN;

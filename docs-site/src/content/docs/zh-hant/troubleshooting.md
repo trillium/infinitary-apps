@@ -25,7 +25,7 @@ source:
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
+    "d2bec5bada256dc2"
   "#still-stuck":
     "0226f3408ff7aff0"
 title: 疑難排解
@@ -164,6 +164,7 @@ Infinitary 的工作很少需要它們，所以按 **不允許** 通常沒問題
 沒有它的話，Infinitary 會顯示「這台電腦沒有安裝 Claude Code。安裝後才能在這裡使用 Claude。」
 如果你的版本太舊，它會說出需要的版本，並告訴你執行 `claude update`。
 在另一台電腦上，Claude Code 會自己在那裡登入：在那裡登入一次，Infinitary 就會使用那份登入。
+如果那台電腦的 Claude 權杖資料夾裡已有設定權杖檔案，Infinitary 會使用這些檔案，不會開啟登入。
 
 ## 還是卡住了 {#still-stuck}
 

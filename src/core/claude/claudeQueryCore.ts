@@ -132,6 +132,11 @@ export type ClaudeSessionDeps = {
    * settings reader; tests that leave it out hand the client none.
    */
   accessSettings?: () => Promise<ClaudeAccessSettings>;
+  /**
+   * The setup-token file for this account, or undefined when the account
+   * is a subscription. A missing file throws, and the open is refused.
+   */
+  setupToken?: (accountId: string) => Promise<string | undefined>;
   resolveWorkSettings?: ResolveClaudeSettings;
 };
 

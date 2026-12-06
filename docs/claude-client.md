@@ -464,6 +464,12 @@ A token command only such a program sets is not seen here, so the account reads 
 The person's own tier is their user settings file; a project's settings stay unread.
 Infinitary never runs the command and never sees what it prints: the client does both.
 
+A computer that runs work can also serve Claude from a setup-token file already in `~/.config/claude-tokens`, named for the account's email.
+The file is not copied from the home.
+The session lays that file's token into the client environment after the ambient credential strip, and a missing file refuses the open.
+The home's allowance readings choose which of those accounts a turn uses.
+This computer does not ask Anthropic for their allowance.
+
 The organization's tier needs nothing from the app, because the client reads it in every session whatever `settingSources` says.
 Of the person's own settings the token command, the address and a gateway's custom headers (below) reach a session, as the app's own flag settings (`accessSettings` on the session deps, laid under the app's other flag settings), read again each time a client starts, and `settingSources` stays empty.
 Two other parts of that file are read: a company's usage reporting setup, its `env` reporting keys and its `otelHeadersHelper`, which the app runs itself and passes on through its receiver (`docs/usage.md`, "A company's Claude Code setup"); and, when its `env` turns Amazon Bedrock on, the Bedrock address, region and profile an Amazon Bedrock sign-in starts from, and whether it skips AWS auth, never a key (`readClaudeBedrockSetup`, `docs/subscriptions-tab.md`, "Amazon Bedrock"); everything else in that file stays out.

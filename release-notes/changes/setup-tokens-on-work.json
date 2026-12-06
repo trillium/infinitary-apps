@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "setup-tokens-on-work",
+      "kind": "fix",
+      "title": "A work computer uses Claude token files already on it",
+      "body": "A Mac that runs work and already has Claude setup-token files uses those files, with no sign-in. The home's allowance readings choose which account a turn uses, and Claude work can run on that Mac again.",
+      "area": "devices",
+      "noPicture": "No new screen. The browser stays closed, and the Mac is a candidate for Claude work again.",
+      "docsSite": ["troubleshooting"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

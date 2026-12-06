@@ -72,6 +72,7 @@ import { modelLookup } from "./modelRuntime";
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
+import { SetupTokenAccounts } from "./setupTokenAccounts";
 
 /**
  * The AccountVault: the one owner of the multi-account store matrix
@@ -147,6 +148,15 @@ export class AccountVault {
     row: (id) => this.registry.accounts.find((entry) => entry.id === id),
     save: () => this.saveRegistry(),
     changed: (id) => this.cutOffChanged(id),
+    now: () => this.now(),
+  });
+  /** Accounts adopted from setup-token files already on this computer (`./setupTokenAccounts`). */
+  readonly setupTokens = new SetupTokenAccounts({
+    accounts: () => this.registry.accounts,
+    live: () => this.liveAccounts(),
+    storeDir: (providerId, id) => this.storeDir(providerId, id),
+    forget: (account) => this.forgetRow(account.providerId, account.id),
+    save: () => this.saveRegistry(),
     now: () => this.now(),
   });
   /** Who hears a cut-off recorded or cleared (`onCutOffChange`). */
@@ -262,6 +272,7 @@ export class AccountVault {
           ...(status.identity?.organization ? { organization: status.identity.organization } : {}),
           ...(status.claudeLogin ? { claudeLogin: status.claudeLogin } : {}),
           ...(status.access ? { access: status.access } : {}),
+          ...(this.setupTokens.has(account.id) ? { setupToken: true as const } : {}),
           ...(status.gateway ? { gateway: status.gateway } : {}),
           ...(status.sentThrough ? { sentThrough: status.sentThrough } : {}),
           ...(status.detail && isClientIssueReason(status.reason) ? { detail: status.detail } : {}),
@@ -655,12 +666,7 @@ export class AccountVault {
     if (this.options.signOutCodex && existsSync(codexHome))
       await this.options.signOutCodex(codexHome).catch(() => undefined);
     backend.forget?.(accountId);
-    this.lastStatus.delete(accountId);
-    this.statusReadAt.delete(accountId);
-    this.lastHealth.delete(accountId);
-    this.healthReadAt.delete(accountId);
-    this.removeStoreDir(account.providerId, accountId);
-    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
+    this.forgetRow(account.providerId, accountId);
     if (this.registry.pins[account.providerId] === accountId) {
       delete this.registry.pins[account.providerId];
     }
@@ -1737,6 +1743,15 @@ export class AccountVault {
     }
     this.registryUnread = true;
     return { version: REGISTRY_VERSION, accounts: [], pins: {} };
+  }
+
+  private forgetRow(providerId: string, accountId: string): void {
+    this.lastStatus.delete(accountId);
+    this.statusReadAt.delete(accountId);
+    this.lastHealth.delete(accountId);
+    this.healthReadAt.delete(accountId);
+    this.removeStoreDir(providerId, accountId);
+    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
   }
 
   private saveRegistry(): void {

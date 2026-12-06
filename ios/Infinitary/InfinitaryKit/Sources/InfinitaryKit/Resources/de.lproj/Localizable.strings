@@ -346,6 +346,7 @@
 "accountsSavedResetUnverified" = "Infinitary konnte nicht bestätigen, dass Codex beim selben ChatGPT-Konto wie %1$@ angemeldet ist, daher wurde kein Reset eingelöst.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary hat einen gespeicherten Reset von %1$@ eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.";
 "accountsSavedResetUsedChecking" = "Einen gespeicherten Reset von %1$@ eingelöst. Infinitary prüft sein Kontingent erneut.";
+"accountsSetupTokenMissing" = "Die Claude-Token-Datei dieses Kontos fehlt oder ist leer.";
 "accountsUseSavedResetsSignInFirst" = "Codex ist noch nicht bei %1$@ angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
 "attachCancelled" = "%1$@ abgebrochen";

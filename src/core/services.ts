@@ -1358,6 +1358,7 @@ export async function createServices(
       supervisor.reconcileCutOffs();
       deviceSetup.signInsChanged(deviceId);
       supervisor.placement.deviceSignInsChanged(deviceId);
+      deviceSignIns.pushHomeAllowance(quota.latest() ?? null);
       syncClaudeCards();
       syncSignInAgain();
     },
@@ -1398,6 +1399,7 @@ export async function createServices(
     autoSavedResets.read();
     syncClaudeCards();
     firstmate.onQuotaRefreshed();
+    deviceSignIns.pushHomeAllowance(snapshot ?? null);
     // A refresh may clear a quota-reset gate (R1).
     void supervisor.watch.sweepGates(ticker.now());
     reconcileActivation();

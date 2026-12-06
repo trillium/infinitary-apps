@@ -259,6 +259,9 @@ export function createAccountStore(
   ): Promise<CatalogReadSettled | undefined> => {
     const account = vault.list().find((entry) => entry.id === accountId && entry.enabled);
     if (!account) return undefined;
+    // A setup-token account serves the shipped Claude list. Its client is
+    // not started to ask which models it has.
+    if (vault.setupTokens.has(accountId)) return "ok";
     if (!isPi(account.providerId)) return ownLists.refresh(accountId);
     piTried.set(accountId, now());
     const landed = await pi.refreshCatalog(

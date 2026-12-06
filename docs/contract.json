@@ -20052,6 +20052,9 @@
                               "claude-settings"
                             ]
                           },
+                          "setupToken": {
+                            "type": "boolean"
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -40554,6 +40557,9 @@
                 "claude-settings"
               ]
             },
+            "setupToken": {
+              "type": "boolean"
+            },
             "gateway": {
               "type": "string",
               "enum": [
@@ -40754,6 +40760,9 @@
                   "organization",
                   "claude-settings"
                 ]
+              },
+              "setupToken": {
+                "type": "boolean"
               },
               "gateway": {
                 "type": "string",
@@ -40960,6 +40969,9 @@
                   "organization",
                   "claude-settings"
                 ]
+              },
+              "setupToken": {
+                "type": "boolean"
               },
               "gateway": {
                 "type": "string",
@@ -131258,6 +131270,9 @@
                         "claude-settings"
                       ]
                     },
+                    "setupToken": {
+                      "type": "boolean"
+                    },
                     "gateway": {
                       "type": "string",
                       "enum": [
@@ -148819,6 +148834,9 @@
                               "claude-settings"
                             ]
                           },
+                          "setupToken": {
+                            "type": "boolean"
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -150766,6 +150784,9 @@
                               "organization",
                               "claude-settings"
                             ]
+                          },
+                          "setupToken": {
+                            "type": "boolean"
                           },
                           "gateway": {
                             "type": "string",
@@ -155475,6 +155496,9 @@
                       "organization",
                       "claude-settings"
                     ]
+                  },
+                  "setupToken": {
+                    "type": "boolean"
                   },
                   "gateway": {
                     "type": "string",
@@ -160539,6 +160563,182 @@
           "type": "array",
           "items": false,
           "maxItems": 0
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:home-allowance": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "maxItems": 32,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "accountId": {
+                    "type": "string"
+                  },
+                  "accountLabel": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "account": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "auth_required",
+                      "rate_limited",
+                      "unavailable",
+                      "not_measured",
+                      "error",
+                      "skipped"
+                    ]
+                  },
+                  "stale": {
+                    "type": "boolean"
+                  },
+                  "measuredAt": {
+                    "type": "number"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "retryAfter": {
+                    "type": "string"
+                  },
+                  "windows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "percentRemaining": {
+                          "type": "number"
+                        },
+                        "pace": {
+                          "type": "string",
+                          "enum": [
+                            "ahead",
+                            "on_pace",
+                            "behind",
+                            "unknown"
+                          ]
+                        },
+                        "resetText": {
+                          "type": "string"
+                        },
+                        "resetsAtMs": {
+                          "type": "number"
+                        },
+                        "startsAtMs": {
+                          "type": "number"
+                        },
+                        "windowSeconds": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label"
+                      ]
+                    }
+                  },
+                  "credits": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "available",
+                          "spent",
+                          "off",
+                          "unknown"
+                        ]
+                      },
+                      "usedPercent": {
+                        "type": "number"
+                      },
+                      "balance": {
+                        "type": "string"
+                      },
+                      "unlimited": {
+                        "type": "boolean"
+                      },
+                      "inUse": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  },
+                  "savedResets": {
+                    "type": "object",
+                    "properties": {
+                      "available": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "applicable": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "available"
+                    ]
+                  },
+                  "keepGoingOnCredits": {
+                    "type": "boolean"
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "label",
+                  "status",
+                  "stale",
+                  "windows"
+                ]
+              }
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
         },
         "response": {
           "type": "object",

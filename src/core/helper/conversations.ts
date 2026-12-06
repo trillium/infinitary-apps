@@ -407,6 +407,8 @@ export async function startConversations(options: {
         onLimitRefused: (accountId) => {
           void options.signedIn?.()?.then((accounts) => accounts.limitRefused?.(accountId));
         },
+        setupToken: async (accountId) =>
+          (await options.signedIn?.())?.vault.setupTokens.token(accountId),
         onLoginMissing: (accountId) => {
           const loaded = options.signedIn?.();
           if (!loaded) return;

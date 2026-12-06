@@ -347,6 +347,9 @@ export function ownAllowance(
           accounts: () =>
             vault.list().flatMap((account): QuotaAccountRef[] => {
               if (!account.enabled) return [];
+              // A setup-token account's allowance is the home's reading.
+              // This computer does not ask Anthropic for it.
+              if (vault.setupTokens.has(account.id)) return [];
               if (customReaderOf(vault, account.id))
                 return [
                   {

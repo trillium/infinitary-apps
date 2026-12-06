@@ -83,6 +83,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCardDeck.swift",
     // The Maximize card control in every card head beside a side panel (PhoneCards.swift).
     "ios/Infinitary/InfinitaryApp/PhoneCardSize.swift",
+    // Card ids in the Conversation and a thread link to their cards (PhoneLinkedLine, openCard).
+    "ios/Infinitary/InfinitaryApp/PhoneCardLinks.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
     "ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift",

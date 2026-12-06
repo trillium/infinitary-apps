@@ -191,7 +191,7 @@ export type StackSlice = {
    * shown on the stack, a closed one, or one the stack does not show, as a
    * past card. Its Esc, Hide or leaving brings the conversation back.
    */
-  openCardFromConversation: (cardId: string) => void;
+  openCardFromConversation: (cardId: string, from?: string) => void;
   /**
    * Opens or focuses one task's browser view at the front (docs/task-browser.md),
    * from a card's live attachment when `from` names it ("From a card").
@@ -692,8 +692,20 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     },
     setConversationView: (view) =>
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),
-    openCardFromConversation: (cardId) => {
+    openCardFromConversation: (cardId, back) => {
       const s = get();
+      if (back !== undefined) {
+        // From a card's thread the Conversation is not the place to come back to: a card on the stage comes
+        // forward and a past card returns to the thread's card.
+        const there = s.cards.find((card) => card.id === cardId);
+        if (there?.minimized && !changesOff(s.thisMac)) {
+          restoreCard(get, set, cardId, () => get().openCardFromConversation(cardId, back));
+          return;
+        }
+        if (there && get().focusCard(cardId)) return;
+        get().openPastCard(cardId, { cardId: back });
+        return;
+      }
       // Side by side the conversation stands in its own column, opened or
       // not, and a tile shows its card in the card's column.
       const beside = sideBySide(s) && conversationOnScreen(s);

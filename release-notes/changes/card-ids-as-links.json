@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Card ids in the conversation open the card, on iPhone, iPad and Mac",
-      "body": "When the first mate names a card by its id in the conversation or in a card's thread, the id is now a link. Tap it and the card comes forward, comes back from aside, or opens as a past card.",
+      "body": "When the first mate names a card by its id in the conversation or in a card's thread, the id is now a link. Tap it and the card comes forward, comes back from aside, or opens as a past card. The conversation's words also link web addresses and, on the Mac, task keys, as a card's thread already did.",
       "noPicture": "A card id turns into a link in the middle of a line of words; the iPhone pictures are retaken once the change is reviewed.",
       "docsSite": ["iphone-and-ipad"],
       "provenance": { "origin": "change" }

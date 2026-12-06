@@ -811,7 +811,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
-    "inf:cards:named": (ids) => services.supervisor.cards.named(ids),
+    "inf:cards:named": (ids) => services.supervisor.cards.ended.named(ids),
     "inf:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
     "inf:cards:show-past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);

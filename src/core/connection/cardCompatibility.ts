@@ -295,6 +295,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   if (
     channel === "inf:settings:appearance:get" ||
     channel === "inf:settings:layout:get" ||
+    channel === "inf:settings:layout:set" ||
     ADDRESS_CHANNELS.has(channel)
   )
     return without(value, unread);

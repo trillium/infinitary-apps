@@ -1,5 +1,6 @@
 import Foundation
-import InfinitaryKit
+@testable import InfinitaryKit
+import PhoneTestIdentity
 import Testing
 
 /// INF-7045's plan, part 2 (the captain's pick "Card bodies and the card's thread replies"): the phone links a thread
@@ -53,5 +54,16 @@ struct PhoneLinkedWordsTests {
             }
             #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept)) == expected, "\(reading.text)")
         }
+    }
+
+    /// The captain's ask, on a computer that does not list `card-id-links`: the phone asks it nothing and leaves every
+    /// id plain. A session that has heard no welcome lists no change, so it stands for such a computer.
+    @Test @MainActor func aComputerWithoutTheChangeNamesNoCard() async throws {
+        let mac = JoinedMac(addresses: ["192.168.1.24:47321"], pin: "b8f1c3e0a9d24f7e8c6b5a4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f",
+                            deviceID: "6F1D2C3B-4A59-4E8F-9B7A-1C2D3E4F5A6B", name: "Studio Mac")
+        let session = ReadOnlySession(mac: mac, phone: try ScratchPhone.identity())
+        #expect(!session.homeNamesCards)
+        await session.nameCards(["card-fm-165-fe1b84"])
+        #expect(session.namedCards.isEmpty)
     }
 }

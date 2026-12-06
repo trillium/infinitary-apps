@@ -793,6 +793,7 @@
 "cardLeaveHide" = "Ocultar";
 "cardLeaveHidePanelRest" = "Ocultar · a visualização continua disponível";
 "cardLeaveHideRest" = "Ocultar · a tarefa continua";
+"cardLinkChoose" = "Qual cartão abrir?";
 "cardLinkGone" = "Esse cartão não existe mais.";
 "cardLinkRefused" = "O Infinitary não abriu este endereço";
 "cardLinkRefusedDismiss" = "Dispensar";

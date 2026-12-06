@@ -11,7 +11,7 @@ describe("cards named by id", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("says where each kept card is and leaves out an id that names no card", () => {
+  it("says where each kept card is and leaves out an id that names no card and a card held off the stage", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Link card ids", status: "running" });
     const cards = make();
@@ -25,11 +25,25 @@ describe("cards named by id", () => {
     const onStage = emit("card-t1-on-stage", "On the stage");
     const asideId = emit("card-t1-put-aside", "Put aside");
     const endedId = emit("card-t1-ended", "Ended by a choice");
-    cards.setMinimized(asideId, true);
     cards.resolve(cards.get(endedId) as Card, "go", "go", undefined, "crewmate");
+    // A crewmate's card shows once its author closes out; the next one stays held until it does.
+    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.setMinimized(asideId, true);
+    const held = cards.emitCrewmateCard(
+      "t1",
+      {
+        id: "card-t1-held",
+        title: "Held",
+        body: "<p>Words.</p>",
+        holdsPlace: true,
+        actions: [{ id: "go", label: "Go", default: true }],
+      },
+      "Link card ids",
+      "model",
+    );
 
     expect(
-      cards.ended.named([onStage, asideId, endedId, "card-in-front", "card-reply", onStage]),
+      cards.ended.named([onStage, asideId, endedId, held, "card-in-front", "card-reply", onStage]),
     ).toEqual([
       { id: onStage, title: "On the stage", place: "stage" },
       { id: asideId, title: "Put aside", place: "aside" },

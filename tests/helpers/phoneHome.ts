@@ -2250,6 +2250,7 @@ export async function startPhoneHome(
         case "POST conversation-waiting":
         case "POST conversation-crew-card":
         case "POST conversation-mate-card":
+        case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
@@ -2676,8 +2677,7 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing
-          // words before it left that reply open.
+          // The first mate's answer names the captain's reply; its closing words before it left that reply open.
           const { cards } = core.services.supervisor;
           const harbourReply = cards
             .thread(cardIDs.conversation)

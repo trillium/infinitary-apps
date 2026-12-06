@@ -793,6 +793,7 @@
 "cardLeaveHide" = "隱藏";
 "cardLeaveHidePanelRest" = "隱藏 · 這個檢視仍可使用";
 "cardLeaveHideRest" = "隱藏 · 任務繼續進行";
+"cardLinkChoose" = "要打開哪張卡片？";
 "cardLinkGone" = "該卡片已不存在。";
 "cardLinkRefused" = "Infinitary 沒有開啟此位址";
 "cardLinkRefusedDismiss" = "關閉";

@@ -98,7 +98,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
-  it("refuses a pasted token while protected storage is unavailable", async () => {
+  it("refuses a pasted token when this build keeps no protected storage", async () => {
     const { secrets, store } = setup(() => ({ shown: () => false }));
     await expect(store.add({ account: "mel@example.com", value: MEL })).resolves.toEqual({
       saved: false,
@@ -108,15 +108,11 @@ describe("the Claude token pool a person keeps in Settings", () => {
     expect(await secrets.entries()).toEqual([]);
   });
 
-  it("refuses a pasted token and a replacement when protected storage keeps nothing, and leaves the saved file as it was", async () => {
-    let keeps = true;
-    const { secrets, file, store } = setup((keys) => ({
-      keepHidden: (...input: Parameters<typeof keys.keepHidden>) =>
-        keeps ? keys.keepHidden(...input) : Promise.resolve(undefined),
-    }));
+  it("refuses a pasted token and a replacement while protected storage is locked, and leaves the saved file as it was", async () => {
+    const { secrets, file, store } = setup();
     await store.add({ account: "mel@example.com", value: MEL });
     const before = readFileSync(file, "utf8");
-    keeps = false;
+    secrets.custody.state = "locked";
     await expect(store.add({ account: "shared@example.com", value: SHARED })).resolves.toEqual({
       saved: false,
       problem: "secrets-locked",
@@ -126,6 +122,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
       problem: "secrets-locked",
     });
     expect(readFileSync(file, "utf8")).toBe(before);
+    secrets.custody.state = "open";
     expect(await secrets.entries()).toHaveLength(1);
   });
 

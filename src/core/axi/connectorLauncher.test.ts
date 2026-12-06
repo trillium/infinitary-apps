@@ -238,12 +238,18 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(braces.error?.message).toContain("too long");
 
-      // A request past 1 MiB made of many short strings is read in linear time, well inside the SDK's 60 s timeout.
-      const many = await mcp.callIdLast("tools/call", {
-        name: "note",
-        arguments: { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
-      });
-      expect(many.error?.message).toContain("too long");
+      // A request past 1 MiB that is all short strings, or all escaped quotes or backslashes, is read
+      // in linear time: the old whole-line gsub scan took over a minute on macOS, past the SDK's 60 s.
+      for (const arguments_ of [
+        { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
+        { text: '"'.repeat(1_500_000) },
+        { text: "\\".repeat(1_500_000) },
+      ]) {
+        const started = Date.now();
+        const many = await mcp.callIdLast("tools/call", { name: "note", arguments: arguments_ });
+        expect(many.error?.message).toContain("too long");
+        expect(Date.now() - started).toBeLessThan(20_000);
+      }
 
       const slow = mcp.send("tools/call", {
         name: "talk_to_first_mate",

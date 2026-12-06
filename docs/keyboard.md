@@ -67,7 +67,8 @@ Each command in `KEYBOARD_COMMANDS` has:
 - a label, the words a person reads in a list of commands;
 - a scope, where it works (below), and for a window command who runs it: the main process itself, or the shell page it tells (`runs`);
 - a repeat rule: whether a held key runs it again or only the first press does;
-- a risk, what running it may change: `view` (how the window looks), `edit` (the focused field's words), `navigate` (where focus is and what the window shows, with nothing saved) or `close` (a card it closes);
+- a risk, what running it may change: `view` (how the window looks), `edit` (the focused field's words), `navigate` (where focus is and what the window shows, with nothing saved) or `close` (a card it closes).
+  A navigate command that changes saved or running state or writes a file goes in `STATE_CHANGES` (`src/shared/windowRun.ts`), which `infinitary-axi window run` refuses;
 - its default keys, the first of which a menu and a hint show; a window command may have none and is then chosen by name in command search.
 - optionally other words command search finds it by (`searchWords`), the words a person might type for it that its label does not hold.
 - optionally the Settings section it acts in (`section`), which this build may not offer: command search and Keyboard settings list it only where that section shows (`commandOffered`, read from the shell's `devicesShown` and `secretsShown`), and it is refused anywhere else.
@@ -716,6 +717,30 @@ When focus was inside a card's or a panel's frame, the field inside it gets it b
 When nothing had focus, focus lands by the rule in "Where focus lands": the main message while the person was typing, unless the chosen command puts focus somewhere itself in the same render (`focusMainMessage`'s `yields`, `focusTakenElsewhere`), and otherwise the shown card, or the main message when no card is left.
 Each opening starts with an empty field and the first row chosen, also when search opens again while its last closing still fades out.
 A main-process command chosen there (a size step) is asked of the main process by its id on `inf:keyboard:run`, which runs the same handler its key runs.
+
+## From outside the window
+
+`infinitary-axi window run <id>` runs one window command as command search would run it, for a program the person runs, a voice control program among them, which can then move what the window shows without sending a key (`docs/axi-commands.md`, "Infinitary from your terminal").
+`window commands` lists the commands it takes, each with why it cannot run now.
+
+- **Which commands.**
+  The ones command search lists, by the catalog's risk (`windowRunRefusal`, `src/shared/windowRun.ts`): a command that navigates or shows runs, and a panel's command, which only navigates, runs.
+  `updates.now` (installs and restarts with no wait for running work), `updates.later` (saves that the update waits), `automation.pause-all` (pauses and saves every automation), `browser.control` (takes or hands back the task's browser) and `viewer.save-picture` (writes the open picture to a file) are all marked navigate but change saved or running state, or write a file, at once, and `message.take-back` (takes back the last message you sent) is marked close though no card closes, so all six are refused in words of their own (`STATE_CHANGES`, `src/shared/windowRun.ts`).
+  A command that presses a card's button (the footer choices `cards.choice-1` to `-4`, `cards.done` and `cards.decline`) is refused in words that point to `card act`, one that edits what a person is typing is refused, and command search itself and a name that is no window command say so.
+  The core says the catalog's refusals before it asks the window, and the window says them again, so neither relies on the other's check.
+- **Where it runs.**
+  `inf:window:run` and `inf:window:commands` (`src/shared/channels/ownWindow.ts`, `reach: "home"`) go as a window ask (`docs/view.md`, "What the first mate asks of a window") to the window on the computer where the first mate lives, the one `LocalWindow` is.
+  `LocalWindow` hands the ask to the main process's `WindowRuns` (`src/main/windowRuns.ts`), which sends it to the focused main window's shell page, else the first (`inf:keyboard:run-asked`), and the page answers by the ask's id on `inf:keyboard:run-answer` (`answerWindowRun`, `src/renderer/src/app/shellCommands.ts`).
+  Only the page knows what the window shows now, so only it says whether a command can run: its own refusals (a dialog open, command search open, no card shown) come back as the answer's words, and the command then runs through `runWindowCommand` as a chosen row of command search does.
+  A page that does not answer in five seconds is an error that says the command may or may not have run; no open window is an error that says to open it.
+- **In front.**
+  `window run <id> --front` asks `inf:window:run` for the window to come to the front before the command runs (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the main process does it just before the page hears the ask (`WindowRuns`).
+  The catalog's refusals come first, so a command the core refuses never fronts the window, but one the page itself refuses (a dialog open, no card shown) may have fronted it.
+  A window kept hidden stays hidden, and with no open window there is nothing to front.
+- **Never the crew's.**
+  The verb is the person's own command (`docs/axi-commands.md`, "Never the crew's"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves the window.
+- **Only this computer.**
+  A paired view never asks it, and a window on another computer is not reached; a first mate moved to another computer answers it of that computer's window.
 
 ## Two-key shortcuts
 

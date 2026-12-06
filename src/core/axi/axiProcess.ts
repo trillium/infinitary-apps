@@ -22,7 +22,8 @@ import { type StopsOp, stopsAxi } from "./stopCommands";
 /**
  * The command process's entry (docs/axi-commands.md, "The channel"): one
  * process for one `infinitary-<tool>-axi` command, started by the app when the
- * task's channel accepted it. axi-sdk-js writes `process.exitCode` and
+ * task's channel accepted it, or, for the captain's door, one it started ahead
+ * (`AxiChannel`'s spare). axi-sdk-js writes `process.exitCode` and
  * reads `process.argv`, so its dispatcher runs here, in a process of its
  * own, and never in the app's.
  *

@@ -140,6 +140,7 @@ import {
   type RendererSourceOptions,
 } from "./security/rendererSource";
 import { Shell } from "./shell";
+import { windowRuns } from "./shellWindowRuns";
 import { ownStartEntry } from "./startAtBootContext";
 import { onStopSignals, STOP_SIGNALS } from "./stopSignals";
 import { showTrayIcon } from "./trayIcon";
@@ -1271,6 +1272,7 @@ export async function startApp(
       };
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
+        windowRuns: (ask) => windowRuns.ask(ask),
         keySystem: desktop.keys,
         joined: new JoinedHome(join(dataDir, "joined")),
         // Beside a run: its local door, its pictures, and this window's own look.

@@ -211,6 +211,8 @@ const KEY_HEADER = AXI_KEY_HEADER;
 const CAP_MARGIN_MS = 750;
 /** A command process that has not answered by now is stopped. */
 const PROCESS_BOUND_MS = 60_000;
+/** A spare command process nobody has used for this long is stopped. */
+export const SPARE_IDLE_MS = 10 * 60_000;
 /** The largest request a command sends: its arguments and working folder. */
 const REQUEST_MAX = 1024 * 1024;
 
@@ -337,6 +339,14 @@ export class AxiChannel {
   private readonly grants = new Map<string, Grant>();
   private readonly byDigest = new Map<string, Grant>();
   private readonly running = new Set<HostChildProcess>();
+  /**
+   * A command process started ahead for the captain's next command, once
+   * a window command has been asked. While armed and none stands, one
+   * starts after any of the captain's commands answers (`run`). Only the captain's
+   * door keeps one, and only until it sits idle for `SPARE_IDLE_MS`.
+   */
+  private spare: { child: HostChildProcess; idle: ReturnType<typeof setTimeout> } | undefined;
+  private spareArmed = false;
   /** Load claims and receipts the host is answering itself, each ended by its grant's revoke or the quit. */
   private readonly hostAnswered = new Map<AbortController, Grant>();
   private closed = false;
@@ -465,6 +475,7 @@ export class AxiChannel {
           argv: form.getAll("arg"),
           bin: form.get("bin") || tool,
           cwd: form.get("cwd") ?? "",
+          door: true,
         },
       ),
     );
@@ -494,6 +505,7 @@ export class AxiChannel {
     this.closed = true;
     for (const child of this.running) child.kill();
     this.running.clear();
+    this.dropSpare();
     for (const controller of this.hostAnswered.keys()) controller.abort();
     this.hostAnswered.clear();
     this.grants.clear();
@@ -607,10 +619,70 @@ export class AxiChannel {
     });
   }
 
+  /**
+   * The process for one command. The captain's window commands are asked
+   * often and by voice, so the first one arms a spare: one process started
+   * ahead and used once by the captain's next command. A spare that has
+   * died since is never handed out; the command starts cold instead. The
+   * next spare starts once the command has answered (`run`), never beside
+   * it, where the two starts would compete for the same processors; one
+   * left unused stops after `SPARE_IDLE_MS`.
+   */
+  private takeProcess(command: { tool: string; argv: string[]; door?: boolean }): HostChildProcess {
+    if (!command.door) return this.options.spawner.spawn();
+    if (command.argv[0] === "window") this.spareArmed = true;
+    const spare = this.spare;
+    this.spare = undefined;
+    let child: HostChildProcess | undefined;
+    if (spare) {
+      clearTimeout(spare.idle);
+      child = spare.child;
+    }
+    child ??= this.options.spawner.spawn();
+    return child;
+  }
+
+  private startSpare(): void {
+    let child: HostChildProcess;
+    try {
+      child = this.options.spawner.spawn();
+    } catch {
+      // No spare is left standing; the next command starts its own process.
+      return;
+    }
+    const idle = setTimeout(() => {
+      this.dropSpare();
+      this.spareArmed = false;
+    }, SPARE_IDLE_MS);
+    idle.unref?.();
+    const spare = { child, idle };
+    this.spare = spare;
+    child.onExit(() => {
+      if (this.spare !== spare) return;
+      clearTimeout(idle);
+      this.spare = undefined;
+    });
+  }
+
+  private dropSpare(): void {
+    const spare = this.spare;
+    this.spare = undefined;
+    if (!spare) return;
+    clearTimeout(spare.idle);
+    spare.child.kill();
+  }
+
   /** Run one command in its own process, answering its calls for this task alone. */
   private run(
     grant: Grant,
-    command: { tool: string; argv: string[]; bin: string; cwd: string; deadline?: number },
+    command: {
+      tool: string;
+      argv: string[];
+      bin: string;
+      cwd: string;
+      deadline?: number;
+      door?: boolean;
+    },
   ): Promise<Outcome> {
     if (command.tool === LOAD_COMMAND && loadOperation(command.argv))
       return this.answerLoad(grant, command);
@@ -619,7 +691,7 @@ export class AxiChannel {
     return new Promise((resolve) => {
       let child: HostChildProcess;
       try {
-        child = this.options.spawner.spawn();
+        child = this.takeProcess(command);
       } catch {
         resolve(interruptedOutcome(command, `${HERE.This} could not start the command right now.`));
         return;
@@ -632,6 +704,7 @@ export class AxiChannel {
         clearTimeout(bound);
         this.running.delete(child);
         child.kill();
+        if (command.door && this.spareArmed && !this.closed && !this.spare) this.startSpare();
         resolve(outcome);
       };
       const bound = setTimeout(() => finish(lateOutcome(command)), PROCESS_BOUND_MS);

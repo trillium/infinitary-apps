@@ -47,7 +47,9 @@ test("a warm panel reports nothing while its start is held, then one report nami
   await expect.element(page.getByRole("region", { name: TITLES[0], exact: true })).toBeVisible();
   await stageAtRest();
   await expect.poll(() => bridge.requests("inf:view:front").length).toBe(1);
-  const [[report]] = bridge.requests("inf:view:front") as [[Record<string, unknown>]];
-  expect(report).toMatchObject({ via: "panel", shows: { kind: "card", cardId: "front-1" } });
+  expect(bridge.requests("inf:view:front")[0]?.[0]).toMatchObject({
+    via: "panel",
+    shows: { kind: "card", cardId: "front-1" },
+  });
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -11,6 +11,7 @@ import {
   closedTaskChoiceRefusal,
   crewmateOwesCompletionRefusal,
   ESCAPED_BODY_REFUSAL,
+  LOOPBACK_NAME_WORDS,
   lintCardShape,
   lintCrewmateCard,
   lintFirstmateCard,
@@ -242,6 +243,39 @@ describe("lintCardShape (both boundaries)", () => {
     expect(
       lintCardShape(note({ body: '<p>Shipped.</p><textarea name="anything_else"></textarea>' })),
     ).toBeUndefined();
+  });
+
+  it("refuses a localhost name in a card and points to the computer's Tailscale short name", () => {
+    // The captain: all localhost names need to be replaced in cards by their
+    // Tailscale short name, e.g. macbook:8300.
+    const hits: [string, string][] = [
+      ["<p>Open http://localhost:8300/ to look.</p>", "localhost:8300"],
+      ["<p>Open <code>LOCALHOST:5173</code>.</p>", "LOCALHOST:5173"],
+      ["<p>Serving on 127.0.0.1:3000 now.</p>", "127.0.0.1:3000"],
+      ["<p>Bound to [::1]:9000.</p>", "[::1]:9000"],
+      ["<p>Listening on 0.0.0.0:8300.</p>", "0.0.0.0:8300"],
+      ['<p>See <a href="http://localhost:4000/x">the page</a>.</p>', "localhost:4000"],
+      ['<p>Shown:</p><img src="x.png" alt="the app at localhost:8300">', "localhost:8300"],
+    ];
+    for (const [body, name] of hits) {
+      const refusal = lintCardShape(note({ body }));
+      expect(refusal, body).toContain(LOOPBACK_NAME_WORDS);
+      expect(refusal, body).toContain(`"${name}"`);
+    }
+    // The repair keeps the card's own port.
+    expect(lintCardShape(note({ body: "<p>Open localhost:5173.</p>" }))).toContain("macbook:5173");
+    // A decision's title is card text too.
+    expect(lintCardShape(decision({ title: "Is localhost:8300 right?" }))).toContain(
+      LOOPBACK_NAME_WORDS,
+    );
+    // The short name, a longer address or name, and a script's words are not refused.
+    for (const body of [
+      "<p>Open macbook:8300 to look.</p>",
+      "<p>Open 1127.0.0.1 or 127.0.0.1.5 or mylocalhost or localhost.example.com.</p>",
+      "<p>Done.</p><figure><script>const u = 'http://localhost:8300';</script></figure>",
+    ]) {
+      expect(lintCardShape(note({ body })) ?? "", body).not.toContain(LOOPBACK_NAME_WORDS);
+    }
   });
 
   it("refuses an agent's own password field and points to the ask to keep a secret (INF-4239)", () => {

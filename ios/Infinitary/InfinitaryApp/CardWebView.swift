@@ -1012,7 +1012,7 @@ extension CardWebHost {
     func readLines() async -> [CardReadingPlan.BodyLine]? {
         guard drawn, failure == nil, let view, let frame = readFrame else { return nil }
         let result = try? await view.callAsyncJavaScript("return window.infRead ? window.infRead.lines() : null", arguments: [:],
-                                                         in: frame, in: CardReadScript.world)
+                                                         in: frame, contentWorld: CardReadScript.world)
         guard let value = try? PhoneJSON.read(result as Any) else { return nil }
         return value.list.compactMap(CardReadingPlan.BodyLine.init)
     }

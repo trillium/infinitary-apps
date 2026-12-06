@@ -1,0 +1,46 @@
+// Intent: the captain's ask "a button to send this card to the forefront of the desktop app and vice versa" (INA-174); review finding F4: no window is opened for a send.
+import { describe, expect, it } from "vitest";
+import { forwardCard } from "./forwardCard";
+
+function host(over: { inFront?: boolean; window?: boolean; canNotify?: boolean }) {
+  const calls: string[] = [];
+  return {
+    calls,
+    host: {
+      inFront: () => over.inFront ?? false,
+      window: () => (over.window === false ? undefined : { tell: () => void calls.push("tell") }),
+      canNotify: () => over.canNotify ?? true,
+      notify: () => void calls.push("notify"),
+      note: () => void calls.push("note"),
+    },
+  };
+}
+
+describe("forwardCard", () => {
+  it("brings the card to a window in front without a notification", () => {
+    const h = host({ inFront: true });
+    expect(forwardCard(h.host)).toBe("front");
+    expect(h.calls).toEqual(["note", "tell"]);
+  });
+
+  it("posts one notification when the window is behind other apps", () => {
+    const h = host({});
+    expect(forwardCard(h.host)).toBe("notified");
+    expect(h.calls).toEqual(["notify"]);
+  });
+
+  it("posts a notification, and opens nothing, when no window is open", () => {
+    const h = host({ window: false });
+    expect(forwardCard(h.host)).toBe("notified");
+    expect(h.calls).toEqual(["notify"]);
+  });
+
+  it("keeps the card for the window when nothing can post", () => {
+    const h = host({ canNotify: false });
+    expect(forwardCard(h.host)).toBe("kept");
+    expect(h.calls).toEqual(["note", "tell"]);
+    const none = host({ canNotify: false, window: false });
+    expect(forwardCard(none.host)).toBe("kept");
+    expect(none.calls).toEqual(["note"]);
+  });
+});

@@ -31,9 +31,17 @@ describe("sendForward", () => {
   it("sends an open card to the phone, restoring it and sealing a push", () => {
     const t = setup({ pushed: 2 });
     expect(sendForward(t.deps, "card-1", "phone")).toEqual({ phones: 2 });
-    expect(t.restored).toEqual(["card-1"]);
     expect(t.told).toEqual([{ cardId: "card-1", to: "phone", from: "computer" }]);
     expect(t.pushed).toEqual(["card-1"]);
+  });
+
+  it("brings a put-aside card back first, and leaves a card on the stage alone", () => {
+    const aside = setup({ open: card({ minimized: true }) });
+    sendForward(aside.deps, "card-1", "phone");
+    expect(aside.restored).toEqual(["card-1"]);
+    const staged = setup();
+    sendForward(staged.deps, "card-1", "phone");
+    expect(staged.restored).toEqual([]);
   });
 
   it("sends a card to the computer without pushing to any phone", () => {

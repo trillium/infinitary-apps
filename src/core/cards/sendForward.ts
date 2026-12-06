@@ -30,8 +30,9 @@ export function sendForward(
   const open = deps.cards.shown(cardId);
   if (!open || open.ended !== undefined) return { refusal: "not-open" };
   if (to === "phone" && deps.pairedPhones() === 0) return { refusal: "no-phone" };
-  // Put aside is the captain's own tidying: sending the card says they want it, so it comes back first.
-  deps.cards.showOpenCard(cardId);
+  // Put aside is the captain's own tidying: sending the card says they want it, so it comes back first. A card
+  // already on the stage is left alone, since showing it would tell every window to focus it.
+  if (open.minimized === true) deps.cards.showOpenCard(cardId);
   deps.tell({ cardId, to, from: to === "phone" ? "computer" : "phone" });
   const card = deps.cards.shown(cardId) ?? open;
   return { phones: to === "phone" ? deps.pushToPhones(card) : 0 };

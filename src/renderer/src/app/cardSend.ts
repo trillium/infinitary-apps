@@ -41,6 +41,7 @@ export function useCardSend(): CardSendState {
       return () => listeners.delete(listener);
     },
     () => state,
+    () => state,
   );
 }
 
@@ -76,16 +77,32 @@ export async function showOnPhone(cardId: string): Promise<void> {
   sentTimer = setTimeout(() => set({ sent: null }), SENT_CHECK_MS);
 }
 
-/** Keeps the pairing and the first mate's change current; once, at the window's start. */
+/**
+ * Keeps the pairing and the first mate's change current, from the window's start. A first mate that cannot be
+ * asked yet, such as a Mac out of reach, is asked again at the next device change until it answers; one that
+ * answers without the change keeps the button away.
+ */
 export function startCardSend(): void {
-  const readDevices = (devices: readonly { system?: Parameters<typeof isPhone>[0]["system"] }[]) =>
+  let asked = false;
+  const readHome = () => {
+    if (asked) return;
+    asked = true;
+    void window.infinitary.app.healthcheck().then(
+      (home) => set({ homeLists: home.changes?.includes(CARD_SEND_FORWARD) ?? false }),
+      () => {
+        asked = false;
+      },
+    );
+  };
+  const readDevices = (
+    devices: readonly { system?: Parameters<typeof isPhone>[0]["system"] }[],
+  ) => {
     set({ phonePaired: devices.some((device) => isPhone(device)) });
+    readHome();
+  };
   window.infinitary.devices.onDevices(readDevices);
   void window.infinitary.devices.list().then(readDevices, () => undefined);
-  void window.infinitary.app.healthcheck().then(
-    (home) => set({ homeLists: home.changes?.includes(CARD_SEND_FORWARD) ?? false }),
-    () => undefined,
-  );
+  readHome();
 }
 
 /** Forgets everything; tests start from here. */

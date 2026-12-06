@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import { app, clipboard, dialog, Notification, shell } from "electron";
 import { hostDesktop, hostPlatform, hostPlatformProfile } from "../../core/platform";
+import { forwardCard } from "../forwardCard";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
 import { packagedFlavor, readPackageJsonAt } from "../userDataDir";
 import { appWindows, frontWindows } from "../windows";
@@ -298,18 +299,17 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       supported: () => !isolatedUserDataDir && Notification.isSupported(),
       focused: () => appWindows().some((win) => win.isFocused()),
       show: showNotification,
-      forward: ({ title, body, cardId }) => {
-        const inFront = appWindows().some((win) => win.isFocused());
-        const win = frontWindows()[0];
-        if (inFront || !win || !Notification.isSupported() || isolatedUserDataDir) {
-          // The window takes the card where it stands: it is in front, or nothing can announce it.
-          noteNotifiedCard(cardId);
-          if (win) win.webContents.send("inf:cards:notified", {});
-          else openWindow?.();
-          return;
-        }
-        showNotification({ title, body, cardId });
-      },
+      forward: ({ title, body, cardId }) =>
+        void forwardCard({
+          inFront: () => appWindows().some((win) => win.isFocused()),
+          window: () => {
+            const win = frontWindows()[0];
+            return win ? { tell: () => win.webContents.send("inf:cards:notified", {}) } : undefined;
+          },
+          canNotify: () => Notification.isSupported() && !isolatedUserDataDir,
+          notify: () => showNotification({ title, body, cardId }),
+          note: () => noteNotifiedCard(cardId),
+        }),
     },
     presence: {
       // A native login item where Electron has one; the desktop's autostart

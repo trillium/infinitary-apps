@@ -175,6 +175,8 @@ export class PhonePushes {
    * was seen or left the stage since: a later unread update of the card does
    * not keep this push's notification (`pushedTo`).
    */
+  /** Cards sent with Show on phone, each until its push may be withdrawn (`due`). */
+  private readonly sentCards = new Map<string, { armed: boolean }>();
   private readonly unanswered = new Map<string, { cardId: string; due: boolean }>();
   private readonly later: (run: () => void, ms: number) => void;
 
@@ -210,6 +212,7 @@ export class PhonePushes {
    * one that does not. Answers how many phones it went to.
    */
   sendForward(notice: CardNotice): number {
+    this.sentCards.set(notice.cardId, { armed: false });
     return this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
   }
 
@@ -291,7 +294,7 @@ export class PhonePushes {
     const byId = new Map(cards.map((card) => [card.id, card]));
     this.lastCards = byId;
     for (const sending of this.unanswered.values())
-      if (withdrawable(byId.get(sending.cardId))) sending.due = true;
+      if (this.due(sending.cardId, byId.get(sending.cardId))) sending.due = true;
     if (this.withdrawals.size === 0) return;
     const targets = new Map(this.options.targets().map((target) => [target.deviceId, target]));
     for (const id of this.withdrawals.keys()) {
@@ -321,8 +324,26 @@ export class PhonePushes {
     this.inFlight.add(tracked);
   }
 
+  /**
+   * Whether a card's pushes are withdrawn now. A card the captain sent is
+   * already seen on the computer, so its push stays until the card ends or
+   * leaves the stage, or until a newer update arrives unseen and is then seen.
+   */
+  private due(cardId: string, card: Card | undefined): boolean {
+    const sent = this.sentCards.get(cardId);
+    if (!sent) return withdrawable(card);
+    if (!card || card.ended !== undefined || !onStage(card)) {
+      this.sentCards.delete(cardId);
+      return true;
+    }
+    if (card.currentUpdateSeen !== true) sent.armed = true;
+    if (!sent.armed || card.currentUpdateSeen !== true) return false;
+    this.sentCards.delete(cardId);
+    return true;
+  }
+
   private withdrawDue(deviceId: string, phone: PhoneWithdrawals, byId: Map<string, Card>): void {
-    const due = [...phone.pushed].filter(([id]) => withdrawable(byId.get(id)));
+    const due = [...phone.pushed].filter(([id]) => this.due(id, byId.get(id)));
     if (due.length === 0) return;
     for (const [cardId, pushes] of due) {
       phone.pushed.delete(cardId);

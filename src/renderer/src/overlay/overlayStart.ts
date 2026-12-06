@@ -1,6 +1,7 @@
 import type { LentDraft } from "@shared/overlayDraft";
 import { followPresence } from "../ambient/presence";
 import { startCardDrafts } from "../app/cardDrafts";
+import { startCardSend } from "../app/cardSend";
 import type { DraftSync } from "../app/draftSync";
 import { composerOf, mainDraftOf } from "../app/lendDraft";
 import { projectFocus } from "../app/projectFocus";
@@ -38,6 +39,8 @@ export function startOverlayStore(): Promise<void> {
   projectFocus.subscribe(() => get().applyHold());
   window.infinitary.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
   drafts = startCardDrafts(get, set, subscribe);
+  // The card corner's Show on phone needs the pairing and the home's change here as in the window.
+  startCardSend();
   window.infinitary.events.on((event) => {
     if (ROUND_EVENTS.has(event.type)) get().applyEvent(event);
   });

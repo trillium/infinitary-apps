@@ -82,6 +82,7 @@ describe("the command catalog", () => {
       "project-focus.clear",
       "cards.done",
       "cards.decline",
+      "cards.show-on-phone", // INA-174: Show on phone, chosen by name.
       "cards.maximize",
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
@@ -191,6 +192,7 @@ describe("the command catalog", () => {
       "cards.minimize-all",
       "cards.done",
       "cards.decline",
+      "cards.show-on-phone",
       "cards.maximize",
       "cards.find",
       "cards.find-next",

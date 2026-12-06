@@ -515,6 +515,35 @@ describe("PhonePushes withdrawals", () => {
   const VENUE = "card-c5e92f13-launch-venue";
   const DOCS = "card-07d3aa58-docs-site-plan";
 
+  // INA-174 review: a card sent with Show on phone is already seen on the computer, so it must not be withdrawn at once.
+  it("keeps a card sent from the computer on the phone although it was seen, until it ends or a newer update is seen", async () => {
+    const w = withdrawing();
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
+    w.pushes.sendForward({ ...NOTICE, cardId: FOOTER });
+    await w.pushes.settled();
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([]);
+
+    // Its author answers, the new version waits unseen, then the captain sees it.
+    w.pushes.observe([stageCard(FOOTER)]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([]);
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([[FOOTER]]);
+  });
+
+  it("withdraws a card sent from the computer once it leaves the stage", async () => {
+    const w = withdrawing();
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
+    w.pushes.sendForward({ ...NOTICE, cardId: FOOTER });
+    await w.pushes.settled();
+    w.pushes.observe([]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([[FOOTER]]);
+  });
+
   it("withdraws a pushed card once seen, sealed for the phone that takes withdrawals alone", async () => {
     const w = withdrawing();
     await w.push(FOOTER, LOGIN);

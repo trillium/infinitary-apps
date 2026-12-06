@@ -7,6 +7,7 @@ import {
   resetCardSend,
   SENT_CHECK_MS,
   showOnPhone,
+  startCardSend,
 } from "./cardSend";
 
 function answerWith(answer: unknown) {
@@ -61,5 +62,35 @@ describe("Show on phone", () => {
     });
     await showOnPhone("card-1");
     expect(cardSendState().refused?.words).toBe(m.uiCardSendFailed());
+  });
+
+  // Review F11: a home that cannot answer yet is asked again, and one without the change keeps the button away.
+  it("asks the home again at the next device change when it could not answer, and hides the button for a home without the change", async () => {
+    const phone = [{ system: "ios" }];
+    let devicesHeard: (devices: unknown[]) => void = () => {};
+    let healthy = false;
+    const healthcheck = vi.fn(async () => {
+      if (!healthy) throw new Error("out of reach");
+      return { changes: ["something-else"] };
+    });
+    vi.stubGlobal("window", {
+      infinitary: {
+        app: { healthcheck },
+        devices: {
+          onDevices: (run: (devices: unknown[]) => void) => {
+            devicesHeard = run;
+          },
+          list: async () => phone,
+        },
+      },
+    });
+    startCardSend();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(cardSendState()).toMatchObject({ phonePaired: true, homeLists: false });
+    healthy = true;
+    devicesHeard(phone);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(healthcheck).toHaveBeenCalledTimes(2);
+    expect(canShowOnPhone(cardSendState())).toBe(false);
   });
 });

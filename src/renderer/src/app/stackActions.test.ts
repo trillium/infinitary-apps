@@ -974,6 +974,17 @@ describe("the project focus holds other projects' cards back (docs/project-focus
   const web = ready("web", { taskId: "web-1" });
   const mate = ready("mate");
 
+  // INA-174 plan item 7: a card sent from the phone reaches the front through focusCard, whatever holds it back.
+  it("brings a card sent from the phone to the front although the focus holds it back or it was put aside", () => {
+    const aside = { ...web, minimized: true as const };
+    state().applyCards([inf, mate, aside]);
+    focusOn("repo-inf");
+    expect(stackIds()).toEqual(["inf", "mate"]);
+    state().applyCards([inf, mate, { ...web, minimized: undefined }]);
+    expect(state().focusCard("web")).toBe(true);
+    expect(shownId()).toBe("web");
+  });
+
   it("takes another project's cards off the stack as a close would, keeping cards about no task", () => {
     state().applyCards([web, inf, mate]);
     expect(shownId()).toBe("web");

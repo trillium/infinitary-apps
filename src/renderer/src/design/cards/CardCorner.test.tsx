@@ -36,3 +36,35 @@ for (const kind of Object.keys(CARD_LEAVE) as CardLeaveKind[]) {
     expect(paths).toEqual(["M5 12h14"]);
   });
 }
+
+// INA-174: Show on phone sits in the corner of an open card once a phone is paired and the home lists the change.
+it("draws Show on phone only with a paired phone, a home that lists the change and a card to send", async () => {
+  const { resetCardSend, startCardSend } = await import("../../app/cardSend");
+  const { vi } = await import("vitest");
+  const draw = (cardId?: string) =>
+    renderToStaticMarkup(
+      <CardSizeContext.Provider
+        value={{
+          maximized: false,
+          toggle: () => {},
+          ...(cardId ? { sendForward: { cardId } } : {}),
+        }}
+      >
+        <CardCorner />
+      </CardSizeContext.Provider>,
+    );
+  resetCardSend();
+  expect(draw("card-1")).not.toContain("data-card-send-forward");
+  vi.stubGlobal("window", {
+    infinitary: {
+      app: { healthcheck: async () => ({ changes: ["card-send-forward"] }) },
+      devices: { onDevices: () => {}, list: async () => [{ system: "ios" }] },
+    },
+  });
+  startCardSend();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(draw("card-1")).toContain("data-card-send-forward");
+  expect(draw()).not.toContain("data-card-send-forward");
+  vi.unstubAllGlobals();
+  resetCardSend();
+});

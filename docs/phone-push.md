@@ -79,7 +79,7 @@ The push's kind is `card`, `reply` or `sent`.
 
 ## What is sealed
 
-The sealed text is the JSON `{ "v": 1, "kind": "card" | "reply", "cardId", "title", "body", "push", "glance" }` (`phonePushCardSchema`; `glance` is "What the widget is told" below), holding the same words the Mac's own notification shows, which `CardNotifier` writes in three parts (INF-5030's plan, arrangement A; the design skill's vocabulary page, "A notification's words"):
+The sealed text is the JSON `{ "v": 1, "kind": "card" | "reply" | "sent", "cardId", "title", "body", "push", "glance" }` (`phonePushCardSchema`; `glance` is "What the widget is told" below), holding the same words the Mac's own notification shows, which `CardNotifier` writes in three parts (INF-5030's plan, arrangement A; the design skill's vocabulary page, "A notification's words"):
 
 - The title is the ask line: what the card asks, then " · " and the project of the card's task when it has one, cut at 200 characters.
   The ask comes from typed facts alone: Ready to merge for a card with a merge button, Merges on its own for the story note of a task that merges by itself, Reply for an author's answer to the captain's reply, and otherwise the card's kind chip, Decision, Attention or Note.

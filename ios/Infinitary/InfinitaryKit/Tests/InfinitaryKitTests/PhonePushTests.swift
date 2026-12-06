@@ -15,6 +15,7 @@ struct PhonePushTests {
         let key: String
         let card: Push
         let reply: Push
+        let sent: Push
         let otherKey: Push
         let withdrawal: Withdrawal
         let otherKeyWithdrawal: Push
@@ -65,6 +66,11 @@ struct PhonePushTests {
         // The notification keeps which push of the card it shows; an older computer's push names none.
         #expect(reply?.push == "q3Vn8yLk0TfA")
         #expect(card?.push == nil)
+        // INA-174: a card sent from the computer's Show on phone is sealed as kind sent and opens like any card push.
+        let sent = PhonePushSeal.notice(relayed(fixture.sent.sealed), key: fixture.key)
+        #expect(sent?.title == "Plan the launch week")
+        #expect(sent?.cardID == "card-7f3a9c1e-plan-launch-week")
+        #expect(sent?.push == "s9Wk2Lp7QxAb")
     }
 
     /// The notification then keeps the relay's own words, "A card is ready", and opens no card.

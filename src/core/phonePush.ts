@@ -214,7 +214,9 @@ export class PhonePushes {
   sendForward(notice: CardNotice): number {
     const updateId = this.lastCards?.get(notice.cardId)?.currentUpdateId;
     const sent = this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
-    // A push that went nowhere (every phone waiting out the relay's back-off, or a paired phone that takes no pushes) leaves nothing on a phone to keep.
+    // Remember the card only when a push went out: with no phone to deliver to
+    // (every phone waiting out the relay's back-off, or none taking pushes),
+    // nothing is on a phone to keep or withdraw.
     if (sent > 0) this.sentCards.set(notice.cardId, { armed: false, updateId });
     return sent;
   }

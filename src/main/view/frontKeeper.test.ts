@@ -41,6 +41,16 @@ describe("the pages kept for the first mate", () => {
     expect(sent).toEqual([[word("main", "a")]]);
   });
 
+  it("resends pages in the order they were last reported", () => {
+    const sent: unknown[][] = [];
+    const keeper = new FrontKeeper(async (args) => void sent.push(args));
+    keeper.keep([word("main", "a")], page().viewer);
+    keeper.keep([word("panel", "b")], page().viewer);
+    keeper.keep([word("main", "c")]);
+    keeper.again();
+    expect(sent).toEqual([[word("panel", "b")], [word("main", "c")]]);
+  });
+
   it("forgets a page that said it was gone itself, and keeps nothing without a source", () => {
     const sent: unknown[][] = [];
     const keeper = new FrontKeeper(async (args) => void sent.push(args));

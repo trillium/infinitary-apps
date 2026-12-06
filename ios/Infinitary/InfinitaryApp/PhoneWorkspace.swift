@@ -382,8 +382,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
         .onChange(of: frontReport, initial: true) { _, _ in tellFront() }
         // A connection that came back, or a phone that may change things now, finds no row of this phone there.
-        .onChange(of: session.contact) { _, _ in front = PhoneFrontOutbox(); tellFront() }
-        .onChange(of: session.canChange) { _, _ in front = PhoneFrontOutbox(); tellFront() }
+        // One handler for both, so a contact and a change right that move together send the report once.
+        .onChange(of: "\(session.contact)|\(session.canChange)") { _, _ in front.reconnected(); tellFront() }
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
         .onChange(of: shown) { _, tab in if tab != .home { dismissPhoneKeyboard() } }

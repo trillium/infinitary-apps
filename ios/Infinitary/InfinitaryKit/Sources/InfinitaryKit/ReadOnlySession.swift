@@ -127,7 +127,8 @@ import Observation
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
-    public private(set) var homeHearsFront = false // `view-front`: the computer keeps what this phone shows (docs/devices.md)
+    /// `view-front`: the computer keeps what this phone shows (docs/devices.md).
+    public private(set) var homeHearsFront = false
     /// Whether the revert icon and Edit may stand beside the newest message now.
     public var canTakeBack: Bool { homeTakesBack && canChange }
     /// How the computer's crew animation groups the crew (`crew-grouping`, docs/ios.md, "Grouping the crew by
@@ -1416,7 +1417,8 @@ import Observation
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)
-            homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown); homeHearsFront = homeChanges.contains(PhoneContract.viewFront)
+            homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown)
+            homeHearsFront = homeChanges.contains(PhoneContract.viewFront)
             homeTakesBack = homeChanges.contains(PhoneContract.takeBackMessage)
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)

@@ -25,6 +25,8 @@ export class FrontKeeper {
       return;
     }
     const first = !this.pages.has(source);
+    // Deleted first, so the pages stay in the order they were last reported.
+    this.pages.delete(source);
     this.pages.set(source, args);
     if (!first || !viewer) return;
     viewer.onGone(() => {

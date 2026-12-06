@@ -119,38 +119,52 @@ if [ -n "$person" ]; then
         *)
           message=$(printf '%s' "$out" | head -n 1 | tr -d '\\"' | tr -cd '[:print:]')
           # The top-level "id" member's value, read without a pattern that can
-          # backtrack over a long text: sed stands for each escape in one
-          # character, tr puts every quote on a line of its own, and awk reads
-          # the lines in turn, strings on the even ones. Every step is linear,
-          # and braces inside a string never count.
-          id=$(printf '%s' "$first" | sed -e "s/\\\\\\\\/$(printf '\001')/g" -e "s/\\\\\"/$(printf '\002')/g" | tr '"' '\n' | awk '
-            NR % 2 == 0 {
-              if (want == 2) {
-                print "\"" $0 "\""
+          # backtrack over a long text and without awk ever holding a long
+          # line: sed stands for each escape in one character, tr marks each
+          # quote with another, fold cuts the line into 256-byte pieces, and
+          # awk walks each piece's parts in turn, a string between two marks.
+          # No step measures or copies a whole long line, so the time grows with
+          # the line's length, and braces inside a string never count.
+          q=$(printf '\003')
+          id=$(printf '%s' "$first" | sed -e "s/\\\\\\\\/$(printf '\001')/g" -e "s/\\\\\"/$(printf '\002')/g" | tr '"' "$q" | LC_ALL=C fold -b -w 256 | LC_ALL=C awk -v q="$q" '
+            function number() {
+              if (head ~ /^[ \t]*:[ \t]*-?[0-9]+/) {
+                sub(/^[ \t]*:[ \t]*/, "", head)
+                match(head, /^-?[0-9]+/)
+                print substr(head, 1, RLENGTH)
                 exit
               }
-              if (d == 1 && $0 == "id") want = 1
-              next
+            }
+            function token_ends() {
+              if (instr) {
+                if (want == 2) { print "\"" tok "\""; exit }
+                if (d == 1 && tok == "id") want = 1
+              } else if (want == 1) {
+                want = 0
+                if (head ~ /^[ \t]*:[ \t]*$/) want = 2
+                else number()
+              }
+              tok = ""
+              head = ""
             }
             {
-              if (want == 1) {
-                want = 0
-                if ($0 ~ /^[ \t]*:[ \t]*$/) { want = 2; next }
-                if ($0 ~ /^[ \t]*:[ \t]*-?[0-9]+/) {
-                  rest = $0
-                  sub(/^[ \t]*:[ \t]*/, "", rest)
-                  match(rest, /^-?[0-9]+/)
-                  print substr(rest, 1, RLENGTH)
-                  exit
+              n = split($0, part, q)
+              for (i = 1; i <= n; i++) {
+                if (i > 1) { token_ends(); instr = !instr }
+                piece = part[i]
+                if (instr) {
+                  if (want == 2 || length(tok) < 3) tok = tok piece
+                  continue
                 }
+                if (want == 1) {
+                  head = head piece
+                  if (head ~ /^[ \t]*:[ \t]*-?[0-9]+[^0-9]/) number()
+                  if (length(head) > 1024 || head !~ /^[ \t]*(:[ \t]*-?[0-9]*)?$/) want = 0
+                }
+                d += gsub(/[[{]/, "", piece) - gsub(/[]}]/, "", piece)
               }
-              # Counted in short slices: gsub on a long piece with many
-              # matches slows with the square of the matches.
-              for (at = 1; at <= length($0); at += 256) {
-                slice = substr($0, at, 256)
-                d += gsub(/[[{]/, "", slice) - gsub(/[]}]/, "", slice)
-              }
-            }' | sed -e "s/$(printf '\002')/\\\\\"/g" -e "s/$(printf '\001')/\\\\\\\\/g")
+            }
+            END { if (!instr && want == 1) number() }' | sed -e "s/$(printf '\002')/\\\\\"/g" -e "s/$(printf '\001')/\\\\\\\\/g")
           case $first in *'"id"'*) ;; *'"method"'*) rm -f "$file"; return ;; esac
           out=$(printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32603,"message":"%s"}}' "${id:-null}" "$message")
           ;;

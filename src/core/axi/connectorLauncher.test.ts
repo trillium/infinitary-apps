@@ -238,11 +238,12 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(braces.error?.message).toContain("too long");
 
-      // A request past 1 MiB that is all short strings, or all escaped quotes or backslashes, is read
-      // in linear time: the old whole-line gsub scan took over a minute on macOS, past the SDK's 60 s.
+      // A request past 1 MiB that is all short strings, empty arrays, escaped quotes or backslashes is
+      // read in time that grows with its length: a scan that measured the whole line on every step
+      // took over 20 s on 3 MB and over a minute at 18 MB, past the SDK's 60 s.
       for (const arguments_ of [
         { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
-        { text: "x", more: Array.from({ length: 700_000 }, () => []) },
+        { text: "x", more: Array.from({ length: 1_000_000 }, () => []) },
         { text: '"'.repeat(1_500_000) },
         { text: "\\".repeat(1_500_000) },
       ]) {

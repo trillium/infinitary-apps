@@ -360,7 +360,8 @@ export class ChangePresentations {
           const { destination: _where, ...storyWords } = story;
           // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
           const loopback =
-            loopbackInValue(storyWords, "the story") ?? loopbackInBody(cardBody, "the merge card");
+            loopbackInValue(storyWords, "the story", "story") ??
+            loopbackInBody(cardBody, "the merge card", "story");
           if (loopback) throw new Error(loopback);
           // Before media for a surviving view stays the original comparison, never silently refreshed.
           for (const view of prior?.views ?? []) {

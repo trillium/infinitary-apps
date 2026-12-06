@@ -221,6 +221,38 @@ describe("what a crewmate reports", () => {
     expect(h.tasks.get(h.taskId)?.delivery?.liveValidation?.scenarios ?? []).toEqual([]);
   });
 
+  it("refuses an effect or gap request whose words name a loopback address", async () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    await expect(
+      h.report("Request the effect.", undefined, {
+        validation: {
+          kind: "request",
+          request: {
+            kind: "effect",
+            id: "post-count",
+            head: HEAD,
+            scenario: "count-press",
+            action: "Post the count to http://localhost:5173/",
+            destination: "The staging dashboard",
+            audience: "Only the captain",
+            visibility: "captain-only",
+            persistent: false,
+            purpose: "Show the count reaches the dashboard",
+            lastingEffects: "None",
+            cleanup: "Nothing to clean up",
+            access: "A disposable dashboard",
+            preChange: true,
+            prerequisitePublication: false,
+          },
+        },
+      }),
+    ).rejects.toThrow(
+      /^Live validation refused: the validation record's request action names a loopback address/,
+    );
+  });
+
   it("refuses a validation decision by report, and an effect before review on a changed branch", async () => {
     const h = await builder();
     vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);

@@ -16,7 +16,7 @@ describe("a story whose words name a loopback address", () => {
       { taskId: TASK, worktree: at.worktree, dir: at.media },
     );
     await expect(at.service.prepare(TASK, staged, at.forge)).rejects.toThrow(
-      /^the story's verification names a loopback address \("localhost:5173"\).*Tailscale short name with the same port \(name:5173\)/,
+      /^the story's verification names a loopback address \("localhost:5173"\).*published where the project lives.*"the dev server on port 5173"/,
     );
     expect(at.tasks.delivery.changePresentation(TASK)?.revisions ?? []).toEqual([]);
   });

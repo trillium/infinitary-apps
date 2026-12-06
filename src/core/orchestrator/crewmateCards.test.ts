@@ -1175,6 +1175,19 @@ describe("a loopback name on a crewmate's card", () => {
     expect(h.own()).toHaveLength(1);
   });
 
+  it("puts up a hand-off on a page this computer serves, whose site is a loopback address", async () => {
+    // The browser requires the site to be the page's own address, which for a
+    // page the computer serves is a loopback one: only the words are refused.
+    const browsers = taskBrowser();
+    const h = await crewmateOn({ browsers });
+    await h.emitCard.run({
+      ...SIGN_IN,
+      browser_handoff: { ...HANDOFF, site: "localhost:5173" },
+    });
+    expect(browsers.requestHelp).toHaveBeenCalledTimes(1);
+    expect(h.own()).toHaveLength(1);
+  });
+
   it("passes look-alikes and a script's own text", async () => {
     const h = await crewmateOn();
     await h.emitCard.run({

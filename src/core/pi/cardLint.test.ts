@@ -367,6 +367,13 @@ describe("lintCardShape (both boundaries)", () => {
       expect(refusal, field).toContain("(name:5173)");
     }
     expect(lintCardShape({ ...note(), reply: "Open studio:5173" })).toBeUndefined();
+    // A hand-off's site is the page's own address, which a served page makes a loopback one.
+    expect(
+      lintCardShape({
+        ...note(),
+        browserHandoff: { site: "localhost:5173", reason: "Sign in", after: "I fill the form" },
+      }),
+    ).toBeUndefined();
   });
 
   it("refuses an agent's own password field and points to the ask to keep a secret (INF-4239)", () => {
@@ -965,6 +972,38 @@ describe("loopbackInValue", () => {
     expect(
       loopbackInValue({ views: [{ after: [{ path: "/evidence/localhost.png" }] }] }, "the story"),
     ).toBeUndefined();
+  });
+});
+
+describe("a loopback name in a story's HTML", () => {
+  it("reads copy and links as words and a script or comment as none", () => {
+    const where = "the story";
+    expect(
+      loopbackInValue(
+        { cardSections: [{ card: "<p>Open <a href='http://localhost:5173/'>it</a>.</p>" }] },
+        where,
+        "story",
+      ),
+    ).toContain("the story's cardSections card names a loopback address");
+    expect(
+      loopbackInValue(
+        {
+          whatChangedPart:
+            "<p>Done.</p><!-- localhost:5173 --><figure><script>fetch('http://localhost:5173')</script></figure>",
+        },
+        where,
+        "story",
+      ),
+    ).toBeUndefined();
+  });
+
+  it("repairs a story by the server's kind and port, never a computer's name", () => {
+    expect(loopbackInValue({ why: ["Served at localhost:5173"] }, "the story", "story")).toMatch(
+      /published where the project lives.*"the dev server on port 5173"/,
+    );
+    expect(loopbackInValue({ why: ["Served at localhost"] }, "the story", "story")).toContain(
+      'such as "the dev server"',
+    );
   });
 });
 

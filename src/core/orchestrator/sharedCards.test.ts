@@ -558,6 +558,27 @@ describe("shared cards", () => {
     expect(f.cards.thread(id).messages).toEqual([]);
   });
 
+  it("refuses a correction whose words name a loopback address and keeps the generation", () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const f = setup();
+    const { taskId, cardId } = requiredAction(f);
+    const result = f.cards.reviseRequiredAction(t2, {
+      action: cardId,
+      source: "dop208",
+      actionId: "remove-job-host",
+      expectedGeneration: 1,
+      patch: { instructions: ["Open http://localhost:5173/ and run the remover."] },
+      reason: "The remover lives elsewhere",
+      operationId: "op-loopback",
+      sameAction: true,
+    });
+    expect(result).toMatchObject({ effect: "refused" });
+    expect(result.refusal).toContain(
+      "your correction's patch instructions names a loopback address",
+    );
+    expect(f.tasks.get(taskId)?.delivery?.captainAction).toMatchObject({ generation: 1 });
+  });
+
   it("corrects the DOP-217 remover path on its required action, keeping the filing and moving the generation", () => {
     const f = setup();
     const { taskId, cardId } = requiredAction(f);

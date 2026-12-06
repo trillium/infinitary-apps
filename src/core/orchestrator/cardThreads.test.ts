@@ -19,6 +19,22 @@ describe("CardService", () => {
     vi.useRealTimers();
   });
 
+  it("refuses a crewmate's reply that names a loopback address and writes nothing", () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const { tasks, make } = setup();
+    seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
+    const cards = make();
+    const id = cards.emitCrewmateCard("t1", decision, "m");
+    cards.addMessage(id, "captain", "where is it served?");
+    expect(cards.replyFromCrewmate("t1", { cardId: id, text: "At localhost:5173." })).toMatch(
+      /^Nothing was written: your reply names a loopback address \("localhost:5173"\)/,
+    );
+    expect(tasks.timeline("t1").filter((event) => event.kind === "replied")).toEqual([]);
+    expect(cards.replyFromCrewmate("t1", { cardId: id, text: "At studio:5173." })).toContain(
+      "Replied in the thread",
+    );
+  });
+
   it("records an author's thread answer as a row on the card's task, and never the captain's words", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });

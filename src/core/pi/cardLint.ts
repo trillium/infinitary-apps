@@ -233,24 +233,65 @@ const LOOPBACK_ATTRIBUTES = [
   "data-inf-draft",
 ];
 
+/** Where the refused words go: to the captain's card, or to a story published beside the project. */
+type LoopbackRepair = "card" | "story";
+
 /**
  * The refusal for a loopback name found in `where`, naming the place so its
- * author knows which words to repair. The repair is the private network name
- * of the computer that serves it, such as its Tailscale short name, with the
- * card's own port.
+ * author knows which words to repair. A card's repair is the private network
+ * name of the computer that serves it, such as its Tailscale short name, with
+ * the card's own port. A story is published where the project lives, so its
+ * repair names the server by its kind and port and no computer.
  */
-function loopbackRefusalFor(hit: RegExpExecArray, where: string): string {
+function loopbackRefusalFor(
+  hit: RegExpExecArray,
+  where: string,
+  repair: LoopbackRepair = "card",
+): string {
+  const found = `${where} ${LOOPBACK_NAME_WORDS} ("${hit[0]}")`;
+  if (repair === "story") {
+    // i18n-exempt: served to the agent that wrote the story, never shown to a person
+    const port = hit[1]
+      ? ` and port, such as "the dev server on port ${hit[1].slice(1)}"`
+      : ` such as "the dev server"`;
+    // i18n-exempt: served to the agent that wrote the story, never shown to a person
+    return `${found}, and the story is published where the project lives, where no computer's name belongs; name the server by its kind${port}, instead.`;
+  }
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
   const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
-  return `${where} ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
+  return `${found}, which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
+}
+
+/** The first loopback name in an HTML body's copy and the attributes people read; script and style are not copy. */
+function loopbackInHtml(body: string): RegExpExecArray | undefined {
+  let hit: RegExpExecArray | null = null;
+  const walk = (nodes: DomNode[]): void => {
+    for (const node of nodes) {
+      if (hit) return;
+      if (node.type === ElementType.Text) {
+        hit = LOOPBACK_NAME.exec(node.data ?? "");
+        continue;
+      }
+      if (!ELEMENT_TYPES.has(node.type) || NON_COPY.has(node.name?.toLowerCase() ?? "")) continue;
+      const attrs = (node as FigureNode).attribs ?? {};
+      for (const name of LOOPBACK_ATTRIBUTES) {
+        if (!hit && attrs[name]) hit = LOOPBACK_NAME.exec(attrs[name]);
+      }
+      walk(node.children ?? []);
+    }
+  };
+  walk(parseDocument(body, { decodeEntities: true }).children as DomNode[]);
+  return hit ?? undefined;
 }
 
 /**
  * Words a person reads that are not HTML: the first loopback name in any
  * string of `value`, however deeply it sits, refused with the key path that
  * leads to it (`where` names the whole, such as "the story"). Keys that hold
- * a file, a commit or a hash, not words, are not read.
+ * a file, a commit or a hash, not words, are not read, and keys that hold
+ * HTML (a story's free-form part and its sections' cards) are read as HTML,
+ * so a script or comment in them is not copy.
  */
 const NOT_WORDS_KEYS = new Set([
   "path",
@@ -263,16 +304,23 @@ const NOT_WORDS_KEYS = new Set([
   "uploadSha256",
   "sha256",
 ]);
+const HTML_KEYS = new Set(["whatChangedPart", "card"]);
 
-export function loopbackInValue(value: unknown, where: string): string | undefined {
-  const walk = (node: unknown, trail: string): string | undefined => {
+export function loopbackInValue(
+  value: unknown,
+  where: string,
+  repair: LoopbackRepair = "card",
+): string | undefined {
+  const walk = (node: unknown, trail: string, html: boolean): string | undefined => {
     if (typeof node === "string") {
-      const hit = LOOPBACK_NAME.exec(node);
-      return hit ? loopbackRefusalFor(hit, trail ? `${where}'s ${trail}` : where) : undefined;
+      const hit = html ? loopbackInHtml(node) : LOOPBACK_NAME.exec(node);
+      return hit
+        ? loopbackRefusalFor(hit, trail ? `${where}'s ${trail}` : where, repair)
+        : undefined;
     }
     if (Array.isArray(node)) {
       for (const item of node) {
-        const found = walk(item, trail);
+        const found = walk(item, trail, html);
         if (found) return found;
       }
       return undefined;
@@ -280,18 +328,23 @@ export function loopbackInValue(value: unknown, where: string): string | undefin
     if (node && typeof node === "object") {
       for (const [key, item] of Object.entries(node)) {
         if (NOT_WORDS_KEYS.has(key)) continue;
-        const found = walk(item, trail ? `${trail} ${key}` : key);
+        const found = walk(item, trail ? `${trail} ${key}` : key, HTML_KEYS.has(key));
         if (found) return found;
       }
     }
     return undefined;
   };
-  return walk(value, "");
+  return walk(value, "", false);
 }
 
 /** A merge card's HTML body, drawn from a story and its records: the loopback name in it, if any. */
-export function loopbackInBody(body: string, where: string): string | undefined {
-  return loopbackNameRefusal({ title: "", body, actions: [] }, where);
+export function loopbackInBody(
+  body: string,
+  where: string,
+  repair: LoopbackRepair = "card",
+): string | undefined {
+  const hit = loopbackInHtml(body);
+  return hit ? loopbackRefusalFor(hit, where, repair) : undefined;
 }
 
 // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
@@ -302,39 +355,29 @@ const CARD_PLACE = "the card";
  * `localhost` names that computer and nothing else, so a loopback name in a
  * card's words points at the wrong machine. The title, each action's label,
  * the copy and the card's other shown words (`sinceSeen`, `requiredActions`,
- * `riskDeclaration`, `planParts`, `browserHandoff`, `allows`, `standing` and
- * `reply`) are read, and script and style are not copy.
+ * `riskDeclaration`, `planParts`, `browserHandoff`'s reason and after, never
+ * its site, `allows`, `standing` and `reply`) are read, and script and style
+ * are not copy. A hand-off's site names the page the captain is asked to
+ * help on, and the browser requires it to be that page's own address.
  */
 function loopbackNameRefusal(card: ShapedCard, where = CARD_PLACE): string | undefined {
-  const found = (text: string) => LOOPBACK_NAME.exec(text);
-  let hit = found(card.title);
+  const titled = LOOPBACK_NAME.exec(card.title);
+  if (titled) return loopbackRefusalFor(titled, where);
   for (const action of card.actions) {
-    if (!hit && action.label) hit = found(action.label);
+    const labelled = action.label ? LOOPBACK_NAME.exec(action.label) : null;
+    if (labelled) return loopbackRefusalFor(labelled, where);
   }
-  const walk = (nodes: DomNode[]): void => {
-    for (const node of nodes) {
-      if (hit) return;
-      if (node.type === ElementType.Text) {
-        hit = found(node.data ?? "");
-        continue;
-      }
-      if (!ELEMENT_TYPES.has(node.type) || NON_COPY.has(node.name?.toLowerCase() ?? "")) continue;
-      const attrs = (node as FigureNode).attribs ?? {};
-      for (const name of LOOPBACK_ATTRIBUTES) {
-        if (!hit && attrs[name]) hit = found(attrs[name]);
-      }
-      walk(node.children ?? []);
-    }
-  };
-  walk(parseDocument(card.body, { decodeEntities: true }).children as DomNode[]);
-  if (hit) return loopbackRefusalFor(hit, where);
+  const copy = loopbackInHtml(card.body);
+  if (copy) return loopbackRefusalFor(copy, where);
   return loopbackInValue(
     {
       sinceSeen: card.sinceSeen,
       requiredActions: card.requiredActions,
       riskDeclaration: card.riskDeclaration,
       planParts: card.planParts,
-      browserHandoff: card.browserHandoff,
+      browserHandoff: card.browserHandoff
+        ? { reason: card.browserHandoff.reason, after: card.browserHandoff.after }
+        : undefined,
       allows: card.allows,
       standing: card.standing,
       reply: card.reply,

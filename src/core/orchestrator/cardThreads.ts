@@ -26,6 +26,7 @@ import type { RequiredActionText } from "@shared/requiredActions";
 import { cutText } from "@shared/textCut";
 import { revisedLineWords } from "@shared/threadLines";
 import type { MessageFile } from "../overflow";
+import { loopbackInValue } from "../pi/cardLint";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { EmittedCardInput } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
@@ -253,6 +254,10 @@ export class CardThreads {
     if (!card) {
       return `Unknown card "${id}". Read the card's id again; a reply names a card on the record.`;
     }
+    // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+    const loopback = loopbackInValue(input.text, "your reply");
+    // i18n-exempt: the crewmate's tool answer, served only to a model
+    if (loopback) return `Nothing was written: ${loopback}`;
     const caller: CardCaller = { actor: "crewmate", taskId };
     const signsOff = input.signsOff === true;
     if (signsOff) {
@@ -967,6 +972,19 @@ export class CardThreads {
     },
   ): CardMutation {
     const contributor = this.contributorOf(caller);
+    // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+    const loopback = loopbackInValue(
+      { patch: input.patch, reason: input.reason },
+      "your correction",
+    );
+    if (loopback)
+      return {
+        cardId: input.action.trim(),
+        contributor,
+        display: "available",
+        effect: "refused",
+        refusal: loopback,
+      };
     const ref = input.action.trim();
     const rowId = ref.startsWith("card-fm-required-action-")
       ? ref.slice("card-fm-required-action-".length)

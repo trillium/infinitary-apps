@@ -338,7 +338,7 @@ export class ReportIntake {
     });
     // The merge card draws a plan's and a run's words, and refuses a loopback
     // name there; refuse it as it is recorded, naming the record.
-    if (input.kind === "plan" || input.kind === "run") {
+    if (input.kind === "plan" || input.kind === "run" || input.kind === "request") {
       // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
       const loopback = loopbackInValue(input, "the validation record");
       // i18n-exempt: refusal served only to the crewmate

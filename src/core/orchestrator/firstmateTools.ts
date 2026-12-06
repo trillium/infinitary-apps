@@ -13,7 +13,7 @@ import {
   RECORD_KNOWLEDGE_TOOL,
 } from "../knowledge/knowledgeTools";
 import { createAppTools } from "../pi/appTools";
-import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
+import { lintFirstmateCard, loopbackInValue, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
   createCloseCardTool,
   createEmitCardTool,
@@ -499,6 +499,9 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       // (INF-6128). The id resolves as a revision's would: a card on the
       // record by its own id, else its own card under that stable id.
       onReplyAlone: (reply) => {
+        // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+        const loopback = loopbackInValue(reply.text, "your reply");
+        if (loopback) return `Nothing was written: ${loopback}`;
         const target = supervisor.cards.targetOf({ actor: "firstmate" }, reply.cardId);
         const cardId = target.kind === "new" ? resolveFirstmateCardId(reply.cardId) : target.id;
         const others = target.kind !== "new" && target.kind !== "own";

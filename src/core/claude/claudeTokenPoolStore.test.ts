@@ -97,6 +97,18 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
+  it("refuses a pasted token while protected storage is locked", async () => {
+    const { secrets, file } = setup();
+    const locked = claudeTokenPoolStore({
+      file,
+      keys: Object.assign(Object.create(secrets.keys), { shown: () => false }),
+    });
+    await expect(locked.add({ account: "mel@example.com", value: MEL })).resolves.toEqual({
+      saved: false,
+      problem: "secrets-locked",
+    });
+  });
+
   it("keeps a paused token in the file, never picks it, and picks it again once resumed", async () => {
     const { store, file } = setup();
     await store.add({ account: "mel@example.com", value: MEL });

@@ -73,10 +73,9 @@ test("Show on phone appears once a phone is paired and a press shows its check",
         name: "show-card-on-other-device",
       });
     // Paired, but not in reach and with no push address: nothing could bring the card to it.
-    const unreachable = await page.evaluate(() =>
-      window.infinitary.cards.sendForward("send-choice", "phone"),
-    );
-    expect(unreachable).toEqual({ refusal: "out-of-reach" });
+    await button.click();
+    await expect(page.locator("[data-card-send-refusal]")).toHaveText(m.uiCardSendOutOfReach());
+    await expect(button).toHaveAttribute("data-card-send-forward", "");
     await phone.takePushes();
     await button.click();
     await expect(button).toHaveAttribute("data-card-send-forward", "sent");

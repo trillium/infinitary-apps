@@ -170,13 +170,13 @@ export class PhonePushes {
    * was already seen is withdrawn against it (`pushedTo`).
    */
   private lastCards: Map<string, Card> | undefined;
+  /** Cards sent with Show on phone, each until its push may be withdrawn (`due`). */
+  private readonly sentCards = new Map<string, { armed: boolean; updateId: string | undefined }>();
   /**
    * Each push the relay has not yet answered, by name, and whether its card
    * was seen or left the stage since: a later unread update of the card does
    * not keep this push's notification (`pushedTo`).
    */
-  /** Cards sent with Show on phone, each until its push may be withdrawn (`due`). */
-  private readonly sentCards = new Map<string, { armed: boolean; updateId: string | undefined }>();
   private readonly unanswered = new Map<string, { cardId: string; due: boolean }>();
   private readonly later: (run: () => void, ms: number) => void;
 
@@ -330,7 +330,7 @@ export class PhonePushes {
   /**
    * Whether a card's pushes are withdrawn now. A card the captain sent is
    * already seen on the computer, so its push stays until the card ends or
-   * leaves the stage, or until a newer update arrives unseen and is then seen.
+   * leaves the stage, or until a newer update (a different update id than the one sent) has arrived and is seen.
    */
   private due(cardId: string, card: Card | undefined): boolean {
     const sent = this.sentCards.get(cardId);

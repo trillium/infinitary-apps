@@ -6,7 +6,7 @@
  * never opens a window the captain did not ask for.
  */
 export type ForwardCardHost = {
-  /** A window of the app has the focus. */
+  /** A window that can show the card has the focus; a focused card overlay does not count. */
   inFront: () => boolean;
   /** The first window that can take the card, when one is open. */
   window: () => { tell: () => void } | undefined;

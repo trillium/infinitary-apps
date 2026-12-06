@@ -1647,6 +1647,9 @@ export async function createServices(
         {
           cards: supervisor.cards,
           pairedPhones: () => devices.list().filter((device) => isPhone(device)).length,
+          phonesInReach: () =>
+            computers.list().filter((device) => isPhone(device) && device.inReach === true).length,
+          notificationsOn: () => settings.getNotificationsEnabled(),
           pushToPhones: (card) => notifier.sendForward(card),
           tell: (sent) => emit("inf:cards:sent-forward", sent),
         },

@@ -16,6 +16,10 @@ export type SendForwardDeps = {
   };
   /** How many phones or iPads are paired, whether or not they asked for pushes. */
   pairedPhones: () => number;
+  /** How many paired phones or iPads are in reach of this computer now. */
+  phonesInReach: () => number;
+  /** The Notifications switch (Settings -> General), which lets a push reach a phone out of reach. */
+  notificationsOn: () => boolean;
   /** Seals and posts the card to each phone that asked for pushes; answers how many. */
   pushToPhones: (card: Card) => number;
   /** Tells every surface (`inf:cards:sent-forward`). */
@@ -29,7 +33,11 @@ export function sendForward(
 ): SendForwardAnswer {
   const open = deps.cards.shown(cardId);
   if (!open || open.ended !== undefined) return { refusal: "not-open" };
-  if (to === "phone" && deps.pairedPhones() === 0) return { refusal: "no-phone" };
+  if (to === "phone") {
+    if (deps.pairedPhones() === 0) return { refusal: "no-phone" };
+    // A phone out of reach hears only the relay's push, which the Notifications switch turns off.
+    if (deps.phonesInReach() === 0 && !deps.notificationsOn()) return { refusal: "out-of-reach" };
+  }
   // Put aside is the captain's own tidying: sending the card says they want it, so it comes back first. A card
   // already on the stage is left alone, since showing it would tell every window to focus it.
   if (open.minimized === true) deps.cards.showOpenCard(cardId);

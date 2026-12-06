@@ -19,7 +19,7 @@ source:
   "#putting-a-card-aside":
     "0f0199e57c015636"
   "#showing-a-card-on-your-phone":
-    "14e86b52885df40e"
+    "71d4af53bfeb7d1d"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -170,7 +170,8 @@ Jede offene Karte hat in ihrer Ecke eine Telefon-Schaltfläche, **Auf dem Telefo
 Sie bringt diese Karte auf dem Telefon nach vorn, mit einer leisen Benachrichtigung dort, und ein Häkchen zeigt kurz **Auf deinem Telefon** an.
 Der Befehl heißt **Karte auf dem Telefon zeigen**; er hat keine Taste, bis du ihm in den Tastatureinstellungen eine gibst.
 Auf dem Telefon macht **Auf dem Computer zeigen** dasselbe in die andere Richtung: Die Karte kommt im Fenster deines Computers nach vorn, das an seinem Platz bleibt.
-Ist das Fenster im Hintergrund oder geschlossen, bekommst du stattdessen eine leise Benachrichtigung.
+Ist das Fenster im Hintergrund oder geschlossen, bekommst du eine leise Benachrichtigung, und die Karte wartet vorn, bis du das Fenster öffnest.
+Ist dein Telefon außer Reichweite und sind die Benachrichtigungen aus, sagt **Auf dem Telefon anzeigen** das, statt zu senden.
 
 ## Worte in einer Karte suchen {#finding-words-in-a-card}
 

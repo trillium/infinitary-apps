@@ -19,7 +19,7 @@ source:
   "#putting-a-card-aside":
     "0f0199e57c015636"
   "#showing-a-card-on-your-phone":
-    "14e86b52885df40e"
+    "71d4af53bfeb7d1d"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -170,7 +170,8 @@ Cada tarjeta abierta tiene un botón de teléfono en su esquina, **Mostrar en el
 Lleva esa tarjeta al frente del teléfono, con una notificación discreta allí, y una marca indica **En tu teléfono** un momento.
 El comando es **Mostrar tarjeta en el teléfono**; no tiene tecla hasta que le des una en los ajustes de teclado.
 En el teléfono, **Mostrar en el ordenador** hace lo mismo en sentido contrario: la tarjeta pasa al frente de la ventana de tu ordenador, que se queda donde está.
-Si la ventana está en segundo plano o cerrada, recibes en cambio una notificación discreta.
+Si la ventana está en segundo plano o cerrada, recibes una notificación discreta y la tarjeta espera al frente hasta que abras la ventana.
+Si tu teléfono está fuera de alcance y las notificaciones están desactivadas, **Mostrar en el teléfono** lo dice en lugar de enviar.
 
 ## Buscar palabras en una tarjeta {#finding-words-in-a-card}
 

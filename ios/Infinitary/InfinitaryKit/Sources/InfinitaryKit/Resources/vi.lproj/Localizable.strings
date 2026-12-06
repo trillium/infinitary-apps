@@ -5745,6 +5745,7 @@
 "uiCardSendFailed" = "Không gửi được thẻ";
 "uiCardSendNoPhone" = "Chưa ghép nối điện thoại hoặc iPad nào";
 "uiCardSendNotOpen" = "Thẻ này không còn mở";
+"uiCardSendOutOfReach" = "Điện thoại của bạn ngoài tầm kết nối và thông báo đang tắt";
 "uiCardShowOnPhone" = "Hiển thị trên điện thoại";
 "uiCardStackNext" = "Thẻ tiếp theo";
 "uiCardStackPrevious" = "Thẻ trước";

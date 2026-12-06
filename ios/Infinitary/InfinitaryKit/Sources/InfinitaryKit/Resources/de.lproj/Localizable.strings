@@ -5745,6 +5745,7 @@
 "uiCardSendFailed" = "Die Karte konnte nicht gesendet werden";
 "uiCardSendNoPhone" = "Kein Telefon und kein iPad ist gekoppelt";
 "uiCardSendNotOpen" = "Diese Karte ist nicht mehr offen";
+"uiCardSendOutOfReach" = "Dein Telefon ist außer Reichweite und die Benachrichtigungen sind aus";
 "uiCardShowOnPhone" = "Auf dem Telefon anzeigen";
 "uiCardStackNext" = "Nächste Karte";
 "uiCardStackPrevious" = "Vorherige Karte";

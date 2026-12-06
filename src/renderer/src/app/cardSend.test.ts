@@ -50,6 +50,16 @@ describe("Show on phone", () => {
     });
   });
 
+  it("keeps the out-of-reach refusal on the card in its own words", async () => {
+    answerWith({ refusal: "out-of-reach" });
+    await showOnPhone("card-1");
+    expect(cardSendState().refused).toEqual({
+      cardId: "card-1",
+      words: m.uiCardSendOutOfReach(),
+    });
+    expect(m.uiCardSendOutOfReach()).not.toBe(m.uiCardSendNoPhone());
+  });
+
   it("says it failed when the request throws", async () => {
     vi.stubGlobal("window", {
       infinitary: {

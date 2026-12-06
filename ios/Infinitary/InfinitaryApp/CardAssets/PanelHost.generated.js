@@ -155183,6 +155183,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This card is no longer open`;
   }
+  function uiCardSendOutOfReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هاتفك خارج النطاق والإشعارات متوقفة`;
+      case "de":
+        return `Dein Telefon ist außer Reichweite und die Benachrichtigungen sind aus`;
+      case "es":
+        return `Tu teléfono está fuera de alcance y las notificaciones están desactivadas`;
+      case "fr":
+        return `Votre téléphone est hors de portée et les notifications sont désactivées`;
+      case "ja":
+        return `iPhone に接続できず、通知もオフです`;
+      case "ko":
+        return `휴대폰에 연결할 수 없고 알림도 꺼져 있습니다`;
+      case "pt-BR":
+        return `Seu celular está fora de alcance e as notificações estão desativadas`;
+      case "vi":
+        return `Điện thoại của bạn ngoài tầm kết nối và thông báo đang tắt`;
+      case "zh-Hans":
+        return `你的手机不在连接范围内，且通知已关闭`;
+      case "zh-Hant":
+        return `你的手機不在連線範圍內，且通知已關閉`;
+      case "en-XA":
+        return `[Ýöûŕ þĥöñé îš öûţ öƒ ŕéáçĥ áñð ñöţîƒîçáţîöñš áŕé öƒƒ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your phone is out of reach and notifications are off‬`;
+    }
+    return `Your phone is out of reach and notifications are off`;
+  }
   function uiCardShowOnPhone() {
     switch (currentLanguage()) {
       case "ar":
@@ -167755,6 +167784,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardSendFailed,
     uiCardSendNoPhone,
     uiCardSendNotOpen,
+    uiCardSendOutOfReach,
     uiCardShowOnPhone,
     uiCardStackNew,
     uiCardStackNext,
@@ -172723,6 +172753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardSendFailed": [],
     "uiCardSendNoPhone": [],
     "uiCardSendNotOpen": [],
+    "uiCardSendOutOfReach": [],
     "uiCardShowOnPhone": [],
     "uiCardStackNew": ["count"],
     "uiCardStackNext": [],

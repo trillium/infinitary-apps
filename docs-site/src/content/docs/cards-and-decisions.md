@@ -139,7 +139,8 @@ Each open card has a phone button in its corner, **Show on phone**, once an iPho
 It brings that card to the front of the phone, with a quiet notification there, and a check reads **On your phone** for a moment.
 The command is **Show card on phone**; it has no key until you give it one in Keyboard settings.
 On the phone, **Show on computer** does the same the other way: the card comes to the front of your computer's window, which stays where it is.
-When the window is in the background, or closed, you get one quiet notification instead.
+When the window is in the background, or closed, you get one quiet notification, and the card waits at the front for when you open the window.
+If your phone is out of reach and notifications are off, **Show on phone** says so instead of sending.
 
 ## Finding words in a card
 

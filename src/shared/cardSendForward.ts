@@ -14,10 +14,11 @@ export type SendForwardTarget = z.infer<typeof sendForwardTargetSchema>;
 
 /**
  * Why a card was not sent, as a typed fact each surface words itself:
- * the card is not open (it was answered, closed or never existed), or no
- * phone or iPad is paired.
+ * the card is not open (it was answered, closed or never existed), no
+ * phone or iPad is paired, or every paired phone is out of reach while the
+ * Notifications switch is off, so nothing could bring the card to it.
  */
-export const sendForwardRefusalSchema = z.enum(["not-open", "no-phone"]);
+export const sendForwardRefusalSchema = z.enum(["not-open", "no-phone", "out-of-reach"]);
 export type SendForwardRefusal = z.infer<typeof sendForwardRefusalSchema>;
 
 /**

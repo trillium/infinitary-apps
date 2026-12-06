@@ -26604,7 +26604,8 @@
                 "type": "string",
                 "enum": [
                   "not-open",
-                  "no-phone"
+                  "no-phone",
+                  "out-of-reach"
                 ]
               }
             },

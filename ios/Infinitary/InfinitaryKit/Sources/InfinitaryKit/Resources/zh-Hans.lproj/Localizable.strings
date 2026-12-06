@@ -5745,6 +5745,7 @@
 "uiCardSendFailed" = "无法发送卡片";
 "uiCardSendNoPhone" = "没有配对的手机或 iPad";
 "uiCardSendNotOpen" = "这张卡片已不再打开";
+"uiCardSendOutOfReach" = "你的手机不在连接范围内，且通知已关闭";
 "uiCardShowOnPhone" = "在手机上显示";
 "uiCardStackNext" = "下一张卡片";
 "uiCardStackPrevious" = "上一张卡片";

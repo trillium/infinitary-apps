@@ -52,7 +52,8 @@ export function canShowOnPhone(s: Pick<CardSendState, "phonePaired" | "homeLists
 
 /** Why a card was not sent, in the words a person reads. */
 export function refusalWords(refusal: SendForwardRefusal): string {
-  return refusal === "no-phone" ? m.uiCardSendNoPhone() : m.uiCardSendNotOpen();
+  if (refusal === "no-phone") return m.uiCardSendNoPhone();
+  return refusal === "out-of-reach" ? m.uiCardSendOutOfReach() : m.uiCardSendNotOpen();
 }
 
 /**

@@ -45,6 +45,7 @@
   "uiCardSendFailed": "تعذّر إرسال البطاقة",
   "uiCardSendNoPhone": "لا يوجد هاتف أو iPad مقترن",
   "uiCardSendNotOpen": "لم تعد هذه البطاقة مفتوحة",
+  "uiCardSendOutOfReach": "هاتفك خارج النطاق والإشعارات متوقفة",
   "uiCardShowOnPhone": "عرض على الهاتف",
   "uiCardStackNew": {
     "plural": "count",

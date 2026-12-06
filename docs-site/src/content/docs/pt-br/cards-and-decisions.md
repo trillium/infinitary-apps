@@ -19,7 +19,7 @@ source:
   "#putting-a-card-aside":
     "0f0199e57c015636"
   "#showing-a-card-on-your-phone":
-    "14e86b52885df40e"
+    "71d4af53bfeb7d1d"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -170,7 +170,8 @@ Cada cartão aberto tem um botão de telefone no canto, **Mostrar no telefone**,
 Ele leva esse cartão para a frente no telefone, com uma notificação discreta lá, e uma marca diz **No seu telefone** por um instante.
 O comando é **Mostrar cartão no telefone**; ele não tem tecla até você dar uma nas configurações de teclado.
 No telefone, **Mostrar no computador** faz o mesmo no sentido contrário: o cartão vai para a frente na janela do seu computador, que fica onde está.
-Se a janela estiver em segundo plano ou fechada, você recebe uma notificação discreta.
+Se a janela estiver em segundo plano ou fechada, você recebe uma notificação discreta, e o cartão espera na frente até você abrir a janela.
+Se o celular estiver fora de alcance e as notificações estiverem desativadas, **Mostrar no celular** avisa isso em vez de enviar.
 
 ## Buscar palavras em um cartão {#finding-words-in-a-card}
 

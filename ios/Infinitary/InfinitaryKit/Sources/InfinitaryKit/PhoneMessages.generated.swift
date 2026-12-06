@@ -5958,6 +5958,7 @@ public enum PhoneMessages {
     public static func `uiCardSendFailed`() -> String { PhoneWords.format("uiCardSendFailed", []) }
     public static func `uiCardSendNoPhone`() -> String { PhoneWords.format("uiCardSendNoPhone", []) }
     public static func `uiCardSendNotOpen`() -> String { PhoneWords.format("uiCardSendNotOpen", []) }
+    public static func `uiCardSendOutOfReach`() -> String { PhoneWords.format("uiCardSendOutOfReach", []) }
     public static func `uiCardShowOnPhone`() -> String { PhoneWords.format("uiCardShowOnPhone", []) }
     public static func `uiCardStackNew`(`count`: Int) -> String { PhoneWords.format("uiCardStackNew", [`count`]) }
     public static func `uiCardStackNext`() -> String { PhoneWords.format("uiCardStackNext", []) }
@@ -12162,6 +12163,7 @@ extension PhoneWords {
         "uiCardSendFailed": [],
         "uiCardSendNoPhone": [],
         "uiCardSendNotOpen": [],
+        "uiCardSendOutOfReach": [],
         "uiCardShowOnPhone": [],
         "uiCardStackNew": ["count"],
         "uiCardStackNext": [],

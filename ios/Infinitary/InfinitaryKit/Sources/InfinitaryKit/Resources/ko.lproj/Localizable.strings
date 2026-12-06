@@ -5747,6 +5747,7 @@
 "uiCardSendFailed" = "카드를 보내지 못했습니다";
 "uiCardSendNoPhone" = "페어링된 휴대폰이나 iPad가 없습니다";
 "uiCardSendNotOpen" = "이 카드는 더 이상 열려 있지 않습니다";
+"uiCardSendOutOfReach" = "휴대폰에 연결할 수 없고 알림도 꺼져 있습니다";
 "uiCardShowOnPhone" = "휴대폰에 표시";
 "uiCardStackNext" = "다음 카드";
 "uiCardStackPrevious" = "이전 카드";

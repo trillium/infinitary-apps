@@ -7,7 +7,15 @@ import { sendForward } from "./sendForward";
 const card = (over: Partial<Card> = {}) =>
   ({ id: "card-1", title: "Merge the footer fix", ...over }) as Card;
 
-function setup(opts: { open?: Card; phones?: number; pushed?: number } = {}) {
+function setup(
+  opts: {
+    open?: Card;
+    phones?: number;
+    pushed?: number;
+    inReach?: number;
+    notifications?: boolean;
+  } = {},
+) {
   const told: SentForward[] = [];
   const restored: string[] = [];
   const pushed: string[] = [];
@@ -18,6 +26,8 @@ function setup(opts: { open?: Card; phones?: number; pushed?: number } = {}) {
       showOpenCard: (id: string) => void restored.push(id),
     },
     pairedPhones: () => opts.phones ?? 1,
+    phonesInReach: () => opts.inReach ?? 1,
+    notificationsOn: () => opts.notifications ?? true,
     pushToPhones: (c: Card) => {
       pushed.push(c.id);
       return opts.pushed ?? 1;
@@ -33,6 +43,22 @@ describe("sendForward", () => {
     expect(sendForward(t.deps, "card-1", "phone")).toEqual({ phones: 2 });
     expect(t.told).toEqual([{ cardId: "card-1", to: "phone", from: "computer" }]);
     expect(t.pushed).toEqual(["card-1"]);
+  });
+
+  it("refuses a phone out of reach while notifications are off, and sends when either holds", () => {
+    const refused = setup({ inReach: 0, notifications: false });
+    expect(sendForward(refused.deps, "card-1", "phone")).toEqual({ refusal: "out-of-reach" });
+    expect(refused.told).toEqual([]);
+    expect(refused.pushed).toEqual([]);
+    expect(sendForward(setup({ inReach: 0 }).deps, "card-1", "phone")).toEqual({ phones: 1 });
+    expect(sendForward(setup({ notifications: false }).deps, "card-1", "phone")).toEqual({
+      phones: 1,
+    });
+    expect(
+      sendForward(setup({ inReach: 0, notifications: false }).deps, "card-1", "computer"),
+    ).toEqual({
+      phones: 0,
+    });
   });
 
   it("brings a put-aside card back first, and leaves a card on the stage alone", () => {

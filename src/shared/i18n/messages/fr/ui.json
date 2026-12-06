@@ -39,6 +39,7 @@
   "uiCardSendFailed": "Impossible d’envoyer la carte",
   "uiCardSendNoPhone": "Aucun téléphone ni iPad n’est associé",
   "uiCardSendNotOpen": "Cette carte n’est plus ouverte",
+  "uiCardSendOutOfReach": "Votre téléphone est hors de portée et les notifications sont désactivées",
   "uiCardShowOnPhone": "Afficher sur le téléphone",
   "uiCardStackNew": {
     "plural": "count",

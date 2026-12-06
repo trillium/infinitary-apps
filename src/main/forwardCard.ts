@@ -1,9 +1,10 @@
 /**
  * What the computer does with a card sent from the phone (docs/view.md,
  * "Showing a card on the other device"): a window in front takes the card
- * where it stands; otherwise one quiet notification announces it; where
- * nothing can announce it the card is kept for the window's next look. It
- * never opens a window the captain did not ask for.
+ * where it stands; otherwise it is also kept and told to the window, so it is
+ * the front card whenever the window is next seen, and one quiet notification
+ * announces it; where nothing can announce it the card is only kept and told.
+ * It never opens a window the captain did not ask for.
  */
 export type ForwardCardHost = {
   /** A window that can show the card has the focus; a focused card overlay does not count. */
@@ -24,6 +25,9 @@ export function forwardCard(host: ForwardCardHost): "front" | "notified" | "kept
     return "front";
   }
   if (host.canNotify()) {
+    // The card also waits for the window and the window is told, so it is at the front when the window comes up.
+    host.note();
+    win?.tell();
     host.notify();
     return "notified";
   }

@@ -5745,6 +5745,7 @@
 "uiCardSendFailed" = "カードを送れませんでした";
 "uiCardSendNoPhone" = "ペアリングされた iPhone や iPad がありません";
 "uiCardSendNotOpen" = "このカードはもう開いていません";
+"uiCardSendOutOfReach" = "iPhone に接続できず、通知もオフです";
 "uiCardShowOnPhone" = "iPhone に表示";
 "uiCardStackNext" = "次のカード";
 "uiCardStackPrevious" = "前のカード";

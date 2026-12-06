@@ -53,7 +53,8 @@ A `pushes.json` that cannot be read is never written over, and nothing is pushed
 A second `CardNotifier` (`src/core/notifications.ts`) sits beside the Mac's own on the same `inf:cards` broadcast seam (`cardNotifiers`, `src/core/phonePush.ts`), so a phone hears exactly the moments the Mac's notifications show: a new card on the stage, or a card whose author answered the captain's reply.
 A body revision, an ended card and the cards found at start are not news.
 
-- It sends only while the Notifications switch (Settings → General) is on.
+- It sends only while the Notifications switch (Settings → General) is on, except for a card the captain sent with Show on phone: that push (kind `sent`) ignores the switch, since the press is the captain asking, and only the withdrawal of a sent push waits for the switch, like every other withdrawal.
+  A press while no phone is in reach and the switch is off is refused instead (`out-of-reach`, `docs/view.md`).
 - It holds each moment while someone is at a computer that shows this first mate, and sends at once when nobody is (`PhoneHold`, `src/core/phoneHold.ts`).
   When the last word that someone is there ends, it sends each held moment as its own push, oldest first, in its card's words at that time; a card held as new and then answered keeps its place as its newer moment.
   It drops a held moment whose card was seen, ended or left the stage, the same test a withdrawal uses (`withdrawable`), and drops every one while the Notifications switch is off.
@@ -75,7 +76,7 @@ A body revision, an ended card and the cards found at start are not news.
 The phone shows nothing for a push while Infinitary is open, in front and in reach of its computer, and its in-app notice shows the card instead; away from its computer the push shows, and a computer the phone forgot may still show notifications while Infinitary is closed, reading only "A card is ready" (`docs/ios.md`, "Card pushes").
 
 The push's kind is `card`, `reply` or `sent`.
-`sent` is a card sent from the computer's **Show on phone**: it goes past the hold that keeps pushes back while someone is at a computer, and only to a phone whose registration says `sent: true`, which a phone sends only to a computer that lists `card-send-forward`; otherwise the card goes as kind `card` (`docs/view.md`, "Showing a card on the other device").
+`sent` is a card sent from the computer's **Show on phone**: it goes past the hold that keeps pushes back while someone is at a computer and past the Notifications switch, and its withdrawal waits for the switch like any other; it goes only to a phone whose registration says `sent: true`, which a phone sends only to a computer that lists `card-send-forward`; otherwise the card goes as kind `card` (`docs/view.md`, "Showing a card on the other device").
 
 ## What is sealed
 

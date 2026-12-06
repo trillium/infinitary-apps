@@ -23,16 +23,16 @@ describe("forwardCard", () => {
     expect(h.calls).toEqual(["note", "tell"]);
   });
 
-  it("posts one notification when the window is behind other apps", () => {
+  it("notes the card and tells the window, then posts one notification, when the window is behind other apps", () => {
     const h = host({});
     expect(forwardCard(h.host)).toBe("notified");
-    expect(h.calls).toEqual(["notify"]);
+    expect(h.calls).toEqual(["note", "tell", "notify"]);
   });
 
-  it("posts a notification, and opens nothing, when no window is open", () => {
+  it("notes the card and posts a notification, and opens nothing, when no window is open", () => {
     const h = host({ window: false });
     expect(forwardCard(h.host)).toBe("notified");
-    expect(h.calls).toEqual(["notify"]);
+    expect(h.calls).toEqual(["note", "notify"]);
   });
 
   it("keeps the card for the window when nothing can post", () => {

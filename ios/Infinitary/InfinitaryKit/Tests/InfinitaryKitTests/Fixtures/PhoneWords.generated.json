@@ -5137,6 +5137,7 @@
   {"said":{"m":"uiCardSendFailed"},"words":"Could not send the card"},
   {"said":{"m":"uiCardSendNoPhone"},"words":"No phone or iPad is paired"},
   {"said":{"m":"uiCardSendNotOpen"},"words":"This card is no longer open"},
+  {"said":{"m":"uiCardSendOutOfReach"},"words":"Your phone is out of reach and notifications are off"},
   {"said":{"m":"uiCardShowOnPhone"},"words":"Show on phone"},
   {"said":{"m":"uiCardStackNew","a":{"count":0}},"words":"0 new"},
   {"said":{"m":"uiCardStackNew","a":{"count":1}},"words":"1 new"},

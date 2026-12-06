@@ -19,7 +19,7 @@ source:
   "#putting-a-card-aside":
     "0f0199e57c015636"
   "#showing-a-card-on-your-phone":
-    "14e86b52885df40e"
+    "71d4af53bfeb7d1d"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -170,7 +170,8 @@ Chaque carte ouverte a un bouton téléphone dans son coin, **Afficher sur le t�
 Il met cette carte au premier plan sur le téléphone, avec une notification discrète, et une coche indique **Sur votre téléphone** un instant.
 La commande est **Afficher la carte sur le téléphone** ; elle n'a pas de touche tant que vous ne lui en donnez pas une dans les réglages du clavier.
 Sur le téléphone, **Afficher sur l'ordinateur** fait de même dans l'autre sens : la carte passe au premier plan dans la fenêtre de votre ordinateur, qui reste où elle est.
-Si la fenêtre est en arrière-plan ou fermée, vous recevez à la place une notification discrète.
+Si la fenêtre est en arrière-plan ou fermée, vous recevez une notification discrète, et la carte attend au premier plan jusqu'à ce que vous ouvriez la fenêtre.
+Si votre téléphone est hors de portée et que les notifications sont désactivées, **Afficher sur le téléphone** le dit au lieu d'envoyer.
 
 ## Rechercher des mots dans une carte {#finding-words-in-a-card}
 

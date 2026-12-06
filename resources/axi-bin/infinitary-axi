@@ -76,6 +76,39 @@ if [ -n "$person" ]; then
     printf 'error: %s is for you, never for the crew, so it does not run in a task'"'"'s shell\ncode: REFUSED\n' "$tool"
     exit 1
   fi
+  # `mcp --as <name>` is an MCP server on stdio for a program of this user
+  # (docs/connector.md): each line the client writes is one request to the
+  # door, run as the hidden mcp-call, and each answer is one line back.
+  if [ "$tool" = infinitary-axi ] && [ "${1:-}" = mcp ]; then
+    shift
+    service=
+    while [ $# -gt 0 ]; do
+      case $1 in
+        --as) service=${2:-}; [ $# -gt 1 ] && shift; shift ;;
+        --as=*) service=${1#--as=}; shift ;;
+        *) shift ;;
+      esac
+    done
+    case $service in
+      '' | *[!A-Za-z0-9._-]*)
+        printf 'error: mcp takes the name of the service, as --as <name> with letters, digits, dots, dashes and underscores\ncode: VALIDATION_ERROR\nhelp[1]: Run %s mcp --as <name>\n' "$tool"
+        exit 2
+        ;;
+    esac
+    while IFS= read -r line; do
+      [ -n "$line" ] || continue
+      out=$("$0" mcp-call "$service" "$line" 2>&1)
+      case $out in
+        '') ;;
+        '{'*) printf '%s\n' "$out" ;;
+        *)
+          message=$(printf '%s' "$out" | head -n 1 | tr -d '\\"' | tr -cd '[:print:]')
+          printf '{"jsonrpc":"2.0","id":null,"error":{"code":-32603,"message":"%s"}}\n' "$message"
+          ;;
+      esac
+    done
+    exit 0
+  fi
   data=${INFINITARY_DATA:-}
   if [ -z "$data" ] && [ -n "${INFINITARY_INBOX:-}" ]; then
     data=${INFINITARY_INBOX%/}

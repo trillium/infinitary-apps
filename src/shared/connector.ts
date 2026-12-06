@@ -1,0 +1,62 @@
+import { z } from "zod";
+import { CONNECTOR_NAME } from "./through";
+
+/**
+ * Outside services that call into Infinitary through `infinitary-axi mcp`
+ * (docs/connector.md): what a service may do, as the captain allowed it on
+ * the connect card, and how Settings, Integrations lists it.
+ */
+
+/** The five abilities a service asks for on its connect card: its tools' groups. */
+export const CONNECTOR_ABILITIES = ["read", "notes", "talk", "answer", "run"] as const;
+export type ConnectorAbility = (typeof CONNECTOR_ABILITIES)[number];
+
+/**
+ * The consents a service presses only on its named grant: each is a row on
+ * the connect card, ticked as the service asked and ticked or cleared by the
+ * captain. A press of a button of one kind needs that kind's grant, never
+ * another's. Secrets' own approvals are not here: they are answered only in
+ * the window (`inf:secrets:*` is no request the connector reaches).
+ */
+export const CONSENT_KINDS = [
+  "merge",
+  "discard",
+  "request_write",
+  "allows",
+  "validation",
+  "required_action",
+  "browser",
+  "integration",
+  "danger",
+] as const;
+export type ConsentKind = (typeof CONSENT_KINDS)[number];
+
+export const connectorNameSchema = z.string().regex(CONNECTOR_NAME);
+
+export const connectorServiceViewSchema = z.strictObject({
+  name: connectorNameSchema,
+  /** `pending` waits on the connect card; `refused` was answered Not now. */
+  state: z.enum(["pending", "connected", "refused"]),
+  paused: z.boolean(),
+  abilities: z.array(z.enum(CONNECTOR_ABILITIES)),
+  grants: z.array(z.enum(CONSENT_KINDS)),
+  /** Milliseconds since the epoch of the service's last call; absent before its first. */
+  lastUsedAt: z.number().int().nonnegative().optional(),
+  /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
+  picks: z
+    .array(
+      z.strictObject({
+        card: z.string().max(128),
+        action: z.string().max(128),
+        label: z.string().max(200),
+        kind: z.enum(CONSENT_KINDS),
+        at: z.number().int().nonnegative(),
+      }),
+    )
+    .max(20),
+});
+export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
+
+/** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */
+export const CHAT_TAG_KINDS = ["C", "F", "T"] as const;
+export type ChatTagKind = (typeof CHAT_TAG_KINDS)[number];

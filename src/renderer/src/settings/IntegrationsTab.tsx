@@ -1,4 +1,6 @@
 import type { AutomationList, AutomationRule } from "@shared/automation";
+import type { ConnectorServiceView } from "@shared/connector";
+import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { changeRequestHostAt, isServerIntegration } from "@shared/forgeKinds";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS, type ForgesView } from "@shared/forges";
 import { formatDateTime, formatNumber } from "@shared/i18n/format";
@@ -835,6 +837,17 @@ export function IntegrationsTab() {
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
+      {view.connectors && view.connectors.length > 0 && (
+        <ConnectorsSection
+          services={view.connectors}
+          onPause={(name, paused) =>
+            void window.infinitary.integrations.pauseConnector(name, paused).then(setView)
+          }
+          onRemove={(name) =>
+            void window.infinitary.integrations.removeConnector(name).then(setView)
+          }
+        />
+      )}
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (
@@ -1338,6 +1351,84 @@ function IntegrationActions({
  * the connection's pause (INF-1567, direction C): off, the notes and the key
  * stay and scripts get an error.
  */
+/**
+ * The services connected through `infinitary-axi mcp` (docs/connector.md):
+ * what each may press, when it last asked, Pause and Remove.
+ */
+function ConnectorsSection({
+  services,
+  onPause,
+  onRemove,
+}: {
+  services: readonly ConnectorServiceView[];
+  onPause: (name: string, paused: boolean) => void;
+  onRemove: (name: string) => void;
+}) {
+  return (
+    <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
+      <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
+      <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
+      {services.map((service) => (
+        <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
+          <div className="fm-integrations-door-line">
+            <code>{service.name}</code>
+            <span>
+              {service.state === "connected" && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => onPause(service.name, !service.paused)}
+                >
+                  {service.paused ? m.settingsConnectorResume() : m.settingsConnectorPause()}
+                </Button>
+              )}
+              <Button variant="secondary" size="sm" onClick={() => onRemove(service.name)}>
+                {m.settingsConnectorRemove()}
+              </Button>
+            </span>
+          </div>
+          <p className="fm-integrations-door-note" data-connector-state={service.state}>
+            {service.state === "pending"
+              ? m.settingsConnectorWaiting()
+              : service.state === "refused"
+                ? m.settingsConnectorRefused()
+                : service.paused
+                  ? m.settingsConnectorPaused()
+                  : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ")}
+          </p>
+          {service.state === "connected" && (
+            <p className="fm-integrations-door-note" data-connector-grants="">
+              {service.grants.length > 0
+                ? m.settingsConnectorGrants({
+                    kinds: service.grants.map((one) => KIND_WORDS[one]()).join(" · "),
+                  })
+                : m.settingsConnectorNoGrants()}
+              {" · "}
+              {service.lastUsedAt === undefined
+                ? m.settingsConnectorNeverUsed()
+                : m.settingsConnectorLastUsed({
+                    when: formatDateTime(service.lastUsedAt, {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    }),
+                  })}
+            </p>
+          )}
+          {service.picks.slice(-3).map((pick) => (
+            <p
+              key={`${pick.card}-${pick.action}`}
+              className="fm-integrations-door-note"
+              data-connector-pick=""
+            >
+              {m.settingsConnectorPick({ label: pick.label, kind: KIND_WORDS[pick.kind]() })}
+            </p>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function InboxSection({
   inbox,
   rules,

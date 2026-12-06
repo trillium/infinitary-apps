@@ -932,6 +932,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           : invoke("inf:integrations:sign-in-cancel"),
       signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
       linkInbox: () => invoke("inf:integrations:inbox-link"),
+      pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
+      removeConnector: (name) => invoke("inf:connector:remove", name),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

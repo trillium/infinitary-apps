@@ -109,6 +109,12 @@ export type ProjectSetupHandler = {
   decline: (offer: string | undefined) => void;
 };
 
+/** The connect card's two host ops (docs/connector.md): the service is the argument, the ticks the answers. */
+export type ConnectorConsentHandler = {
+  allow: (service: string, answers?: readonly CardAnswer[]) => void;
+  decline: (service: string) => void;
+};
+
 export type FirstmateHooks = {
   /**
    * Queue an [fm-op] operational message for the Firstmate agent: a typed

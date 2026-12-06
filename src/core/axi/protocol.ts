@@ -82,12 +82,18 @@ export type InboxOpInput = {
  * published contract, a channel's argument list, and the changes pushed
  * after a cursor - `CommandDoor`'s, nothing more.
  */
-export type CaptainOp = "captain.request" | "captain.channels" | "captain.watch";
+export type CaptainOp =
+  | "captain.request"
+  | "captain.channels"
+  | "captain.watch"
+  | "captain.connector";
 
 export type CaptainOpInput = {
   "captain.request": { channel: string; args: unknown[] };
   "captain.channels": { channel?: string };
   "captain.watch": { after?: string; waitMs: number; channels?: string[]; full?: boolean };
+  /** One JSON-RPC line from the MCP client of a connected service (`Connector.handle`). */
+  "captain.connector": { service: string; line: string };
 };
 
 export type IntegrationChannelAnswer = {

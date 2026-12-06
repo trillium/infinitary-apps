@@ -43,6 +43,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
+- `connector.md`: programs that connect through `infinitary-axi mcp`, their 21 tools, named consents and chat relay.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.

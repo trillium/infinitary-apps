@@ -10,7 +10,7 @@ import {
   type ConversationRound,
   newerRound,
 } from "@shared/conversation";
-import { THROUGH_THE_COMMAND } from "@shared/through";
+import { throughOf } from "@shared/through";
 import { z } from "zod";
 import { parseDeliveryFacts } from "../orchestrator/answerDelivery";
 import { askReceipt, replyOf } from "./askStore";
@@ -226,7 +226,7 @@ function roundOf(
       kind: "message",
       you,
       reply,
-      ...(row.through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
+      ...(throughOf(row.through) ? { through: throughOf(row.through) } : {}),
       ...(row.taken_back_at !== null ? { takenBack: true as const } : {}),
       ...(row.replaced !== null
         ? {

@@ -1,0 +1,73 @@
+# The connector
+
+Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
+Through 21 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks and relays chats that have no threads.
+`src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
+
+## How a line travels
+
+The launcher (`resources/axi-bin/infinitary-axi`) reads one JSON-RPC line at a time from stdin, runs itself as the hidden `mcp-call <service> <line>`, and prints the one line it answers.
+`mcp-call` posts to the local door like every other verb of the command, as the `captain.connector` operation, and `CommandDoor` hands it to `Connector.handle`.
+Nothing is held between lines, so a service may start and stop at will; what lasts is in `connector.json`.
+The door's checks stand: a program Infinitary started is refused, and the inbox switch in Settings, Integrations, turns the connector off with the rest of the command.
+
+## Connecting
+
+A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
+It lists the five abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
+Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
+Until the captain answers, every call is refused naming the card.
+
+## The 21 tools
+
+| Ability | Tools |
+| --- | --- |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge` |
+| answer | `choose`, `done`, `close_card` |
+| talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
+| run | `task_button`, `note` |
+
+A tool is served only when its ability is ticked.
+Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
+`choose` names the card version the service read and is refused when the card was redrawn since; it carries every answer, the card's field as words, files and pictures.
+A Not until is a button of the card like any other.
+`talk_to_first_mate` waits up to 45 seconds for the reply line and any new card.
+
+## Consents
+
+`consentKindOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names one of nine kinds: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
+`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
+A kind is pressed only on its own grant; one grant never opens another.
+Secrets' approvals are not among them: a service never reaches a Secrets channel.
+`task_button` drop needs the `danger` grant.
+
+## Whose change it is
+
+`asTheConnector(service, holds, work)` (`askedFromTheCommand.ts`) runs a tool; `throughNow()` then marks what it records `connector:<service>` (`Through`, `src/shared/through.ts`), and the window draws From that name.
+`askedFromTheCommand()` stays true under it, so every record path the command has serves a service too.
+
+## Chat channels without threads
+
+A channel is a name the service gives each place it relays to.
+Every card, first mate reply and crewmate report that reaches a channel is one item with a tag: `C` a card, `F` a first mate reply, `T` a task's report.
+Tags are numbered per channel and never reused; a card keeps its tag and the version last sent under it.
+
+`chat_send(channel, words, reply_to)` routes by typed tokens only:
+
+- a tag and a button number presses that button on the version sent; a card redrawn since is refused and sent again under the same tag;
+- a tag, a question's name and an option number keeps that answer for the next press, and a press missing an answer is refused with the questions listed;
+- a tag and other words write in the card's thread;
+- words with no tag go to the first mate with the channel's recent tags beside them.
+
+`chat_updates(channel, after)` answers the items after a cursor, in order, each once; naming a cursor says everything up to it was read.
+Read items are trimmed to the last 200 and unread items are never dropped; all of it is kept across restarts.
+
+## What is kept
+
+`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, last use, the presses its grants did not cover, and its channels.
+Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
+
+## A new feature
+
+A new tool goes in `connectorTools.ts` under one of the five abilities and in the table above.
+A new consent kind goes in `CONSENT_KINDS`, `consentKindOf`, the catalog words in every language and this page.

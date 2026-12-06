@@ -43,7 +43,11 @@ import { CardChoiceUnavailableError } from "./cardActions";
 import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
 import type { InterruptSource } from "./crewRuntime";
-import type { PluginConsentHandler, ProjectSetupHandler } from "./crewSupervisorOptions";
+import type {
+  ConnectorConsentHandler,
+  PluginConsentHandler,
+  ProjectSetupHandler,
+} from "./crewSupervisorOptions";
 import { stallCardId } from "./idleLadder";
 import { awaitsGo } from "./readyGo";
 import { describeStatus } from "./settleService";
@@ -177,12 +181,18 @@ export class HostOps {
   }
 
   private projectSetup: ProjectSetupHandler | null = null;
+  private connectorConsent: ConnectorConsentHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
   /** The installer answers the consent card's host ops (A2a). */
   setPluginConsent(handler: PluginConsentHandler): void {
     this.pluginConsent = handler;
+  }
+
+  /** The connector's store answers the connect card's host ops (docs/connector.md). */
+  setConnectorConsent(handler: ConnectorConsentHandler): void {
+    this.connectorConsent = handler;
   }
 
   setProjectChange(handler: NonNullable<HostOps["projectChange"]>): void {
@@ -269,6 +279,12 @@ export class HostOps {
         };
       case "add-plugin":
         if (effect.arg) this.pluginConsent?.add(effect.arg);
+        return {};
+      case "connector-allow":
+        if (effect.arg) this.connectorConsent?.allow(effect.arg, answers);
+        return {};
+      case "connector-decline":
+        if (effect.arg) this.connectorConsent?.decline(effect.arg);
         return {};
       case "decline-plugin":
         if (effect.arg) this.pluginConsent?.decline(effect.arg);

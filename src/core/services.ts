@@ -17,6 +17,7 @@ import { primeClaudeExecutable } from "./claude/claudeCli";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
+import { Connector } from "./connector/connector";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeDecisions } from "./decisions/homeDecisions";
@@ -1012,6 +1013,21 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
+  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md).
+  const connector = new Connector({
+    dataDir: paths.userData,
+    host: {
+      note: (text, source) => integrationInbox.door.note({ text, source }),
+    },
+    raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
+    withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
+  });
+  integrations.connectorsThrough(() => connector.store.views());
+  connector.store.onChange(() => integrations.changed());
+  supervisor.hostOps.setConnectorConsent({
+    allow: (service, answers) => connector.allow(service, answers),
+    decline: (service) => connector.decline(service),
+  });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
     runbooks,
@@ -1593,6 +1609,7 @@ export async function createServices(
     forges: forgeSignIns,
     integrations,
     integrationInbox,
+    connector,
     secrets,
     secretBrings,
     savedOutsideData,

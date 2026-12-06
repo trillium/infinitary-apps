@@ -44,7 +44,7 @@ import { heldMerges } from "@shared/mergeHeld";
 import { pastCardEndingWords } from "@shared/pastCard";
 import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
 import type { TaskCardRow } from "@shared/tasks";
-import { THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import { type Through, throughOf } from "@shared/through";
 import { z } from "zod";
 import { throughNow } from "../askedFromTheCommand";
 import type { MessageFile } from "../overflow";
@@ -716,7 +716,7 @@ export class CardStore {
       ...(carried ? { carried } : {}),
       ...(offer?.kind === "offer" ? { offer: offer.payload } : {}),
       ...(answers?.success && answers.data.length > 0 ? { answers: answers.data } : {}),
-      ...(row.resolved_through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
+      ...(throughOf(row.resolved_through) ? { through: throughOf(row.resolved_through) } : {}),
     };
   }
 

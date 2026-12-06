@@ -90,4 +90,6 @@ export const HOST_OPS = [
   "turn-on-event-screen",
   "secrets-bring",
   "answer-run-card",
+  "connector-allow",
+  "connector-decline",
 ] as const;

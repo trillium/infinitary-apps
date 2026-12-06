@@ -51,9 +51,10 @@ export function ClaudeTokenPoolRows({
     if (target) focusWithRing(target);
   }, [view.tokens]);
   // A refused move or pause is drawn under the list; the live line alone is hidden from sight.
-  const [refusal, setRefusal] = useState<string | null>(null);
-  // A change that goes through draws a new view and answers the refusal, as the box's own line is.
-  useEffect(() => setRefusal(null), [view]);
+  const [refused, setRefused] = useState<{ view: ClaudeTokenPoolView; words: string } | null>(null);
+  // A change that goes through draws a new view and so answers the refusal, as the box's own line is.
+  const refusal = refused?.view === view ? refused.words : null;
+  const setRefusal = (words: string | null) => setRefused(words === null ? null : { view, words });
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ account: string; after: boolean } | null>(null);
   /** Says where the token went, or why it did not, and returns the refusal for the row to act on. */

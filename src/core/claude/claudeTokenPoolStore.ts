@@ -260,7 +260,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
           : { allowance: settings.allowance }),
       };
       if (settings.source === "none" || !settings.allowance) delete next.allowance;
-      if (settings.source !== "none" && !sourceOf(next))
+      if (settings.source !== "none" && !allowanceOf(next))
         return { saved: false, problem: "allowance" };
       write(next);
       apply();

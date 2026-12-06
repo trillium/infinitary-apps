@@ -58,6 +58,14 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
       await expect(box).toBeVisible();
     };
     await openBox();
+    // The box opens directly under the row and takes focus.
+    await expect(box).toBeFocused();
+    expect(
+      await row.evaluate((node, selector) => {
+        const next = node.nextElementSibling;
+        return next?.matches(selector) ?? false;
+      }, "[data-claude-token-pool]"),
+    ).toBe(true);
     await expect(box.locator("[data-pool-summary]")).toHaveText(m.settingsClaudePoolSummaryNone());
 
     for (const [name, token] of [
@@ -118,6 +126,11 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     // Closing the box leaves the row saying which token is next.
     await pressKey(box.locator("[data-pool-close]"), "Enter");
     await expect(box).toHaveCount(0);
+    await expect(
+      row.getByRole("button", {
+        name: m.settingsSubscriptionsRowActions({ account: "Personal" }),
+      }),
+    ).toBeFocused();
     await expect(row).toContainText(
       `${m.settingsClaudePoolRowName()} · ${m.settingsClaudePoolSummaryNext({ count: 2, name: "Work" })}`,
     );
@@ -128,6 +141,27 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     const file = JSON.parse(saved) as { tokens: { account: string; paused?: boolean }[] };
     expect(file.tokens.map((token) => token.account)).toEqual(["Home", "Work"]);
     expect(file.tokens[0]?.paused).toBe(true);
+  } finally {
+    await app.close();
+  }
+});
+
+test("with no Claude account the box waits behind a one-line entry, and Close returns to it", async () => {
+  const app = await launchSecrets({ userDataDir: scratchDir("infinitary-e2e-") });
+  try {
+    const { page } = app;
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Intelligence" }).click();
+    const box = page.locator("[data-claude-token-pool]");
+    const entry = page.locator("[data-pool-entry]");
+    await expect(entry).toBeVisible();
+    await expect(box).toHaveCount(0);
+    await pressKey(entry.getByRole("button", { name: m.settingsClaudePoolOpen() }), "Enter");
+    await expect(box).toBeVisible();
+    await expect(box).toBeFocused();
+    await pressKey(box.locator("[data-pool-close]"), "Enter");
+    await expect(box).toHaveCount(0);
+    await expect(entry.getByRole("button", { name: m.settingsClaudePoolOpen() })).toBeFocused();
   } finally {
     await app.close();
   }

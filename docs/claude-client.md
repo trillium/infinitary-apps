@@ -571,7 +571,8 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
   The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.
 - **The box in Settings.**
-  Settings → Intelligence → Subscriptions holds the pool's box (`ClaudeTokenPoolBox`): the first Claude account's row reads "token pool · N tokens · next on X", its ⋯ menu has Token pool, and that opens the box, which closes again; with no Claude account listed the box stays open under the accounts.
+  Settings → Intelligence → Subscriptions holds the pool's box (`ClaudeTokenPoolBox`): the first Claude account's row reads "token pool · N tokens · next on X", its ⋯ menu has Token pool, and that opens the box directly under the row with focus inside it; Close returns focus to that menu.
+  With no Claude account listed, a one-line entry above the model settings opens the box and Close returns focus to the entry.
   The box shows the token the next turn runs on and why, the rule, the reserve, the allowance source and the tokens in order.
   The window reads and changes the pool through two channels, `inf:settings:claude-pool:get` and `inf:settings:claude-pool:change` (`claudeTokenPoolRoutes`, `src/core/claude/claudeTokenPoolChange.ts`); a change is one of save, add, replace, rename, move, pause or remove, answers the view it leaves or a named problem, and the store stays the file's one writer.
   A view names a pasted token only by a fingerprint, eight hex digits of a one-way hash of its value, and a token file by its path; it never carries a value.

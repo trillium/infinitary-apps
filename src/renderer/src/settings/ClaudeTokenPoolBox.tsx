@@ -3,6 +3,7 @@ import { POOL_RESERVE_MAX, POOL_RESERVE_STEP } from "@shared/claudeTokenPool";
 import * as m from "@shared/i18n/messages.generated";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button, IconButton, Input, SecretField, type SecretFieldHandle, Switch } from "../design";
+import { focusWithRing } from "../design/focus";
 import { ClaudeTokenPoolRows, type PoolSend } from "./ClaudeTokenPoolRows";
 import { POOL_PROBLEM_WORDS, poolNextReason, poolSummary } from "./claudeTokenPoolWords";
 import "./claudeTokenPool.css";
@@ -62,6 +63,13 @@ export function ClaudeTokenPoolBox({
     },
     [setView],
   );
+  const section = useRef<HTMLElement>(null);
+  const drawn = view !== undefined;
+  const opened = onClose !== undefined;
+  // The box opens by a press on the row's menu or the entry, so focus goes into it.
+  useEffect(() => {
+    if (drawn && opened) focusWithRing(section.current as HTMLElement);
+  }, [drawn, opened]);
   if (view === undefined) return null;
   const save = (patch: Partial<Extract<ClaudeTokenPoolChange, { op: "save" }>>) =>
     send({
@@ -77,7 +85,13 @@ export function ClaudeTokenPoolBox({
       return refused;
     });
   return (
-    <section className="fm-pool" data-claude-token-pool="" aria-labelledby="fm-pool-title">
+    <section
+      ref={section}
+      tabIndex={-1}
+      className="fm-pool"
+      data-claude-token-pool=""
+      aria-labelledby="fm-pool-title"
+    >
       <div className="fm-pool-box">
         <div className="fm-pool-head">
           <div>

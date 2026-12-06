@@ -719,6 +719,27 @@ describe("which token the next turn runs on, and why", () => {
     });
   });
 
+  it("says the top token is down to its reserve, or used up, when every open token is, and claims no room", async () => {
+    const reserved = pool(["mel", "shared"], {
+      "mel@example.com": left(8),
+      "shared@example.com": left(5),
+    });
+    expect(await poolNextOn(reserved)).toEqual({
+      account: "mel@example.com",
+      why: "first",
+      low: "reserve",
+    });
+    const spent = pool(["mel", "shared"], {
+      "mel@example.com": left(0),
+      "shared@example.com": left(0),
+    });
+    expect(await poolNextOn(spent)).toEqual({
+      account: "mel@example.com",
+      why: "first",
+      low: "spent",
+    });
+  });
+
   it("is the one with the most left under the most-left rule", async () => {
     const configured = pool(
       ["mel", "shared"],

@@ -34,6 +34,8 @@ export const claudeTokenPoolNextSchema = z.object({
   pausedAbove: z.string().optional(),
   /** With `first`: an allowance source read this token's share. */
   roomRead: z.boolean().optional(),
+  /** With `first`: its share is at or below the reserve, or empty. */
+  low: z.enum(["reserve", "spent"]).optional(),
 });
 export type ClaudeTokenPoolNext = z.infer<typeof claudeTokenPoolNextSchema>;
 

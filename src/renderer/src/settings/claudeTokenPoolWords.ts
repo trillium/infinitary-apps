@@ -33,6 +33,8 @@ export function poolNextReason(view: ClaudeTokenPoolView): string {
       : m.settingsClaudePoolNextAllPaused();
   switch (next.why) {
     case "first":
+      if (next.low === "spent") return m.settingsClaudePoolNextFirstSpent();
+      if (next.low === "reserve") return m.settingsClaudePoolNextFirstReserve();
       if (next.pausedAbove !== undefined)
         return m.settingsClaudePoolNextFirstPaused({ name: next.pausedAbove });
       return next.roomRead ? m.settingsClaudePoolNextFirstRoom() : m.settingsClaudePoolNextFirst();

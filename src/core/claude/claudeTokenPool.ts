@@ -338,8 +338,10 @@ export type PoolNext = {
   resetsAt?: number;
   /** With `first`: a paused token listed above it, so it is first among the open ones only. */
   pausedAbove?: string;
-  /** With `first`: an allowance source read this token's share, so "room left" is something read. */
+  /** With `first`: an allowance source read more than the reserve left on this token, so "room left" is something read. */
   roomRead?: boolean;
+  /** With `first`: its share read at or below the reserve (`reserve`) or empty (`spent`), and so did every open token's. */
+  low?: "reserve" | "spent";
 };
 
 export async function poolNextOn(
@@ -370,11 +372,20 @@ export async function poolNextOn(
     if (pool.rule === "most-left" && pool.quota)
       return { account: chosen.entry.account, why: "most-left" };
     const pausedAbove = pool.tokens.slice(0, top.index).find((token) => token.paused)?.account;
+    const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;
+    // The order ran on past a token only when every open one was inside its reserve or empty.
+    const low =
+      chosen.headroom === undefined || chosen.headroom > reserve
+        ? undefined
+        : chosen.headroom <= 0
+          ? "spent"
+          : "reserve";
     return {
       account: chosen.entry.account,
       why: "first",
       ...(pausedAbove === undefined ? {} : { pausedAbove }),
-      ...(chosen.headroom === undefined ? {} : { roomRead: true }),
+      ...(chosen.headroom !== undefined && low === undefined ? { roomRead: true } : {}),
+      ...(low === undefined ? {} : { low }),
     };
   }
   if (pool.rule !== "order" && pool.quota)

@@ -1,4 +1,4 @@
-import { DEFAULT_APPEARANCE } from "@shared/preferences";
+import { DEFAULT_APPEARANCE, DEFAULT_SHELL_PREFERENCES } from "@shared/preferences";
 import {
   WINDOW_ANSWER_WAIT_MS,
   WINDOW_ASK_LIVE,
@@ -94,4 +94,35 @@ it("stops holding an ask once its wait runs out, so the window's late answer rea
   await window.invoke("inf:view:answer", [frame.id, { ok: true, result: DEFAULT_APPEARANCE }]);
   expect(answers).toEqual([]);
   await window.close();
+});
+
+// The review of the rail widths: a layout save asked of a window that does not list
+// `rail-widths` read the layout strictly and refused it, with the panel change it carried.
+it("asks a window without rail-widths a layout save that carries no rail widths", async () => {
+  const at = await home({
+    dispatch: (async () => {
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const windows = new ViewWindows({
+    liveToView: (deviceId, channel, payload, change) =>
+      at.connection.liveToView(deviceId, channel, payload, change, true),
+  });
+  const grantOlder = await at.join("view", "Older");
+  const older = await connectClient(grantOlder, { changes: [WINDOW_ASKS] });
+  const layout = { ...DEFAULT_SHELL_PREFERENCES.layout, railWidths: { left: 412 } };
+  void windows
+    .ask({ deviceId: grantOlder.deviceId, name: "Older" }, "inf:settings:layout:set", [layout])
+    .catch(() => undefined);
+  const olderAsk = await askOf(older);
+  expect(olderAsk.args).toEqual([DEFAULT_SHELL_PREFERENCES.layout]);
+  await older.close();
+
+  const grantCurrent = await at.join("view", "Current");
+  const current = await connectClient(grantCurrent, { changes: [WINDOW_ASKS, "rail-widths"] });
+  void windows
+    .ask({ deviceId: grantCurrent.deviceId, name: "Current" }, "inf:settings:layout:set", [layout])
+    .catch(() => undefined);
+  expect((await askOf(current)).args).toEqual([layout]);
+  await current.close();
 });

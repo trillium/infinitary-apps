@@ -367,6 +367,19 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
   );
 }
 
+/**
+ * A layout save asked of a window as that window can read it: a window that
+ * does not list `rail-widths` reads the layout strictly and would refuse one
+ * carrying `railWidths`, which would also lose the panel change it carries.
+ */
+export function windowAskFor(ask: unknown, unread: readonly string[]): unknown {
+  if (!unread.includes("railWidths") || !ask || typeof ask !== "object") return ask;
+  const asked = ask as { channel?: unknown; args?: unknown };
+  if (asked.channel !== "inf:settings:layout:set" || !Array.isArray(asked.args)) return ask;
+  const [layout, ...rest] = asked.args;
+  return { ...asked, args: [without(layout, ["railWidths"]), ...rest] };
+}
+
 function without(appearance: unknown, unread: readonly string[]): unknown {
   if (!appearance || typeof appearance !== "object") return appearance;
   return Object.fromEntries(

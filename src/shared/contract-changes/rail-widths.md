@@ -6,3 +6,4 @@ A home that does not list this change parses a layout carrying `railWidths` stri
 A save that omits `railWidths` keeps the saved widths; `railWidths: {}` clears them.
 Against a home that does not list this change, a window drops `railWidths` before sending, and the home's answer carries none, so a dragged rail returns to its default width there until the home is built with the change.
 The home leaves `railWidths` out of the layout it sends a view whose hello does not list this change, in the preferences push and in the layout answer, so that view's strict layout still parses.
+The home also leaves `railWidths` out of a layout save it asks of such a window (a first mate's change of that computer's panels), so that window's strict layout still accepts the save.

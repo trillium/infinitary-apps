@@ -74,8 +74,12 @@ extension PhoneJourney {
         let toggle = app.buttons["card-reading-toggle"]
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        // Step on to a later line first, so the jump below has somewhere to come back from whatever line the pause caught.
+        tapOnPhone(app.buttons["card-reading-forward"])
+        tapOnPhone(app.buttons["card-reading-forward"])
+        XCTAssertFalse(count.label.hasPrefix("Line 1 of ") || count.label.hasPrefix("Line 2 of "), "Two lines forward leave the first two: \(count.label)")
         // A tap on the card body's own first line, which is the reading's second after the title, jumps the reading there.
-        let bodyLine = app.webViews.element(boundBy: 0).staticTexts.matching(NSPredicate(format: "label.length > 0")).element(boundBy: 0)
+        let bodyLine = app.webViews.matching(identifier: "card-body").firstMatch.staticTexts.element(boundBy: 0)
         reveal(bodyLine); tapOnPhone(bodyLine)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in count.label.hasPrefix("Line 2 of ") }, object: nil, timeout: 10), .completed,
                        "A tap on a body line jumps the reading to it: \(count.label)")
@@ -106,6 +110,11 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(reading.waitForAbsence(timeout: 10), "Stop ends the reading")
         XCTAssertEqual(speaker.label, "Read aloud")
+        // ⌥⌘S starts a reading of the shown card and, pressed again, stops it.
+        try await pressPhoneKey("s", modifiers: [.command, .option], in: app)
+        XCTAssertTrue(count.waitForPresence(timeout: 20), "⌥⌘S starts a reading: \(app.debugDescription)")
+        try await pressPhoneKey("s", modifiers: [.command, .option], in: app)
+        XCTAssertTrue(reading.waitForAbsence(timeout: 10), "⌥⌘S pressed again stops it")
     }
 
     private func verifyCardMediaAndBody() async throws {

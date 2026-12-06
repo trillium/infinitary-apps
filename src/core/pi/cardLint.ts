@@ -252,6 +252,7 @@ function loopbackNameRefusal(card: ShapedCard): string | undefined {
   };
   walk(parseDocument(card.body, { decodeEntities: true }).children as DomNode[]);
   if (!hit) return undefined;
+  // i18n-exempt: served to the agent that wrote the card, never shown to a person
   const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
   // i18n-exempt: served to the agent that wrote the card, never shown to a person
   return `the card ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;

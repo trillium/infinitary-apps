@@ -1,4 +1,4 @@
-import { readBody, type ReadMap } from "./readAloud";
+import { readBody, type ReadMap } from "../../../src/shared/readAloud";
 
 /**
  * The script the phone injects into every frame of a card's page, in a content world of its own

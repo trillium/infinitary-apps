@@ -8,6 +8,10 @@ extension PhoneJourney {
         app.launchEnvironment["INFINITARY_TEST_RETRIED_CARD_LAG"] = "3"
         // The check's simulators have no sound device, so a clip keeps its time on the app's stand-in clock.
         app.launchEnvironment["INFINITARY_TEST_SOUND_CLOCK"] = "1"
+        // Reading a card aloud has no sound device on the check's simulators either: its lines run on the stand-in clock,
+        // and the device's own Read cards aloud switch starts on, as a person turns it on in Settings.
+        app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "1"
+        app.launchArguments += ["-phone.readCardsAloud", "YES"]
         try await launchJoined()
         try await verifyCardMediaAndBody()
     }
@@ -47,6 +51,58 @@ extension PhoneJourney {
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed,
                        "Leaving the app stopped the clip: \(toggle.label)")
+    }
+
+    /// INA-167's phone part ("Reading a card aloud", docs/ios.md): the speaker button reads the shown card in a strip with its
+    /// line count, which steps with the stand-in speech clock, goes back and forward, pauses, changes speed and stops; a
+    /// card sound clip and a reading take the sound in turn, one stopping the other.
+    private func verifyCardReading() async throws {
+        let reading = app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch
+        let sound = app.buttons["card-sound-toggle"]
+        XCTAssertFalse(reading.exists, "Nothing reads before the press")
+        let speaker = app.buttons["read-aloud-card"]
+        XCTAssertTrue(speaker.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(speaker.label, "Read aloud")
+        tapOnPhone(speaker)
+        let count = app.staticTexts["card-reading-count"]
+        XCTAssertTrue(count.waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(count.label.hasPrefix("Line 1 of "), "The strip starts at the title: \(count.label)")
+        XCTAssertEqual(speaker.label, "Stop reading", "The speaker now stops the reading")
+        XCTAssertTrue(sound.waitForAbsence(timeout: 10), "A reading takes the sound from the clip that was playing")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !count.label.hasPrefix("Line 1 of ") && !count.label.hasPrefix("Line 2 of ") },
+                                             object: nil, timeout: 20), .completed,
+                       "The speech clock ends each line and the reading moves on by itself: \(count.label)")
+        // A tap on the body's first line, which is the reading's second after the title, jumps the reading there.
+        let first = app.webViews.staticTexts.element(boundBy: 0)
+        reveal(first); tapOnPhone(first)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in count.label.hasPrefix("Line 2 of ") }, object: nil, timeout: 10), .completed,
+                       "A tap on a body line jumps the reading to it: \(count.label)")
+        let toggle = app.buttons["card-reading-toggle"]
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        let held = count.label
+        tapOnPhone(app.buttons["card-reading-back"])
+        XCTAssertNotEqual(count.label, held, "A line back moves the paused reading")
+        tapOnPhone(app.buttons["card-reading-forward"])
+        XCTAssertEqual(count.label, held, "A line forward moves it on again")
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Pause" }, object: nil, timeout: 10), .completed, "Play goes on")
+        let speed = app.buttons["card-reading-speed"]
+        XCTAssertEqual(speed.label, "Speed 1×")
+        tapOnPhone(speed)
+        XCTAssertEqual(speed.label, "Speed 1.25×", "The speed button steps the speed")
+        picture("card-reading")
+        // A sound clip takes the sound back and stops the reading.
+        let listen = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen,")).firstMatch
+        reveal(listen); tapOnPhone(listen)
+        XCTAssertTrue(sound.waitForPresence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(reading.waitForAbsence(timeout: 10), "A clip stops the reading")
+        // Stop ends a reading and leaves the card as it was.
+        reveal(speaker); tapOnPhone(speaker)
+        XCTAssertTrue(count.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(app.buttons["card-reading-stop"])
+        XCTAssertTrue(reading.waitForAbsence(timeout: 10), "Stop ends the reading")
+        XCTAssertEqual(speaker.label, "Read aloud")
     }
 
     private func verifyCardMediaAndBody() async throws {
@@ -159,6 +215,7 @@ extension PhoneJourney {
         _ = try await home("capture-stop")
         tapOnPhone(app.buttons["Done"])
         try await verifyCardSound()
+        try await verifyCardReading()
         let reply = app.textFields["card-reply"]
         reveal(reply)
         _ = try await home("capture-reply-start")

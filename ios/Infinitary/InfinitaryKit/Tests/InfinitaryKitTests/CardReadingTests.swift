@@ -31,7 +31,7 @@ struct CardReadingTests {
 
     @Test func aThreadReadsWhoWroteEachMessageThenItsWords() {
         #expect(CardReadingPlan.lines(thread: [.init(who: "First mate", words: "Done."), .init(who: "You", words: "Thanks")])
-            == ["First mate says", "Done.", "You says", "Thanks"])
+            == ["First mate:", "Done.", "You:", "Thanks"])
     }
 
     // MARK: The voice
@@ -50,6 +50,15 @@ struct CardReadingTests {
         #expect(CardVoice.best(voices, for: "en", phone: "en-GB") == "daniel-premium")
     }
 
+    @Test func chineseByScriptFindsTheVoiceNamedByRegion() {
+        let chinese: [CardVoice.Candidate] = [.init(id: "tingting", language: "zh-CN", quality: 1), .init(id: "meijia", language: "zh-TW", quality: 1),
+                                              .init(id: "sinji", language: "zh-HK", quality: 1)]
+        #expect(CardVoice.best(chinese, for: "zh-Hans", phone: "en-US") == "tingting")
+        #expect(CardVoice.best(chinese, for: "zh-Hant", phone: "en-US") == "meijia")
+        #expect(CardVoice.best(chinese, for: nil, phone: "zh-Hant-HK") == "sinji")
+        #expect(CardVoice.best(chinese, for: nil, phone: "zh-Hans-US") == "tingting")
+    }
+
     @Test func aLanguageWithNoVoiceFallsBackToThePhonesLanguage() {
         #expect(CardVoice.best(voices, for: "de", phone: "ja-JP") == "kyoko")
         #expect(CardVoice.best(voices, for: nil, phone: "fr-FR") == "thomas")
@@ -57,7 +66,7 @@ struct CardReadingTests {
     }
 
     @Test func theLanguageOfWordsIsRecognisedWhenTheyAreLongEnough() {
-        #expect(CardVoice.language(of: "Je plan a speaker button on each card, mais la carte est lue à voix haute dans la langue du téléphone.")?.hasPrefix("fr") == true)
+        #expect(CardVoice.language(of: "Un bouton haut-parleur est sur chaque carte, et la carte est lue à voix haute dans la langue du téléphone.")?.hasPrefix("fr") == true)
         #expect(CardVoice.language(of: "The speaker button reads the whole card aloud in the phone's own voice.") == "en")
     }
 

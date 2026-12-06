@@ -223,6 +223,8 @@ struct PhoneBrowserStrip: View {
 struct PhoneCardThread: View {
     let messages: [PhoneJSON]
     let working: Bool
+    /// The card the thread belongs to: a message read aloud reads under it, so it stops and shows its strip with the card.
+    var card: String = CardReader.messageID
     /// INF-3296's phone piece: a sent note's press lights it in the card's body.
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
 
@@ -234,7 +236,7 @@ struct PhoneCardThread: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space3) {
             ForEach(Array(messages.enumerated()), id: \.offset) { index, message in
-                PhoneThreadMessage(message: message, onNote: onNote).id(index)
+                PhoneThreadMessage(message: message, card: card, onNote: onNote).id(index)
             }
             if working {
                 HStack(spacing: PhoneTheme.space2) {
@@ -254,6 +256,7 @@ struct PhoneCardThread: View {
 struct PhoneThreadScroller: View {
     let messages: [PhoneJSON]
     let working: Bool
+    var card: String = CardReader.messageID
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void
@@ -279,7 +282,7 @@ struct PhoneThreadScroller: View {
     var body: some View {
         ScrollViewReader { scroller in
             ScrollView {
-                PhoneCardThread(messages: messages, working: working, onNote: onNote)
+                PhoneCardThread(messages: messages, working: working, card: card, onNote: onNote)
                     .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)
@@ -406,6 +409,7 @@ private struct ThreadFoot: Equatable {
 
 private struct PhoneThreadMessage: View {
     let message: PhoneJSON
+    let card: String
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
     @State private var settingsOpen = false
 
@@ -426,6 +430,11 @@ private struct PhoneThreadMessage: View {
                 } else {
                     Text(time).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted)
                 }
+                Spacer(minLength: 0)
+                // A button, not a long-press menu: the words below keep their own long-press for selecting text.
+                ReadAloudButton(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]),
+                                card: card)
+                    .frame(height: 16)
             }
             let sent = who == "captain" ? PhoneSentPictures(message["sent"]) : nil
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
@@ -458,9 +467,6 @@ private struct PhoneThreadMessage: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
-        .contextMenu {
-            ReadAloudItem(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]))
-        }
     }
 
     /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac

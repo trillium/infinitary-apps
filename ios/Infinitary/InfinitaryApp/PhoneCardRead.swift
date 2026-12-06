@@ -29,8 +29,9 @@ extension PhoneCardPane {
     /// Reads the card from its title: the body's lines in drawn order, then the choices naming the default; with the
     /// thread showing, the messages, each with who wrote it.
     func beginReading() {
-        guard CardReader.enabled, offersReading, shown else { return }
+        guard CardReader.enabled, offersReading, CardReader.shared.front == card.id else { return }
         let back = showsBack
+        let id = card.id
         Task {
             let lines: [String]
             if back {
@@ -44,23 +45,24 @@ extension PhoneCardPane {
                 let choices = footerOrder.map { CardReadingPlan.Choice(label: card.label(of: $0) ?? "", isDefault: $0["default"].flag) }
                 lines = CardReadingPlan.lines(title: card.title, body: body, choices: choices)
             }
-            // The card may have left the front while the body answered.
-            guard shown, offersReading else { return }
-            CardReader.shared.start(card: card.id, lines: lines)
+            // The card may have left the front while the body answered; the reader's own front says so, since this
+            // view's copy of it can be one change behind.
+            guard CardReader.shared.front == id, offersReading else { return }
+            CardReader.shared.start(card: id, lines: lines, body: !back)
             host.readingOn(true)
         }
     }
 
     /// A reading Siri asked for starts once this card is in front and its body has drawn.
     func startWaitingReading() {
-        guard shown, host.drawn, CardReader.shared.drew(card: card.id) else { return }
+        guard CardReader.shared.front == card.id, host.drawn, CardReader.shared.drew(card: card.id) else { return }
         beginReading()
     }
 
     /// Wires the body's taps to the reader: while this card reads, a tap on a line of its body jumps the reading there.
     func connectReading() {
         host.onReadJump = { line in
-            guard CardReader.shared.isReading(card.id), !showsBack else { return }
+            guard CardReader.shared.isReading(card.id), CardReader.shared.readsBody, !showsBack else { return }
             CardReader.shared.jump(to: 1 + line)
         }
     }

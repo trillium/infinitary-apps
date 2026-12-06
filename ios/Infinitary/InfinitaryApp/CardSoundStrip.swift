@@ -158,7 +158,9 @@ import SwiftUI
     /// starting the sound can wait on the system's sound service; Apple warns that such a wait on the main thread
     /// stops the screen answering, so none of it runs there.
     final class Output: @unchecked Sendable {
-        private static let queue = DispatchQueue(label: "infinitary.card-sound", qos: .userInitiated)
+        /// Also the queue `PhoneSpeech` speaks on: a clip and a reading share the one sound session, so their starts and
+        /// ends run in the order the main thread gave them.
+        static let queue = DispatchQueue(label: "infinitary.card-sound", qos: .userInitiated)
         /// The phone check's simulators run on machines with no sound device, where starting any sound waits minutes on
         /// the system's sound service; there `INFINITARY_TEST_SOUND_CLOCK` (`1`) keeps the decoded clip's time on a clock
         /// in place of the sound output, standing in for it, and the clip is read but never prepared for the output. A phone always plays through the sound output.

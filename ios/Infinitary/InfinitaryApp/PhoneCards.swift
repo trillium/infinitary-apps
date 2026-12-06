@@ -1113,7 +1113,10 @@ struct PhoneCardPane: View {
         }
         .onChange(of: card.isPast) { _, past in if past { CardReader.shared.handle(.answered(card: card.id)) } }
         .onChange(of: card.currentUpdateID) { _, _ in CardReader.shared.handle(.revised(card: card.id)) }
-        .onChange(of: host.presentation != nil) { _, open in if open { CardReader.shared.handle(.clipStarted) } }
+        // Only a demo recording makes sound; a picture or a log opening leaves a reading as it is.
+        .onChange(of: host.presentation?["type"].text == "demo") { _, open in if open { CardReader.shared.handle(.clipStarted) } }
+        // A Siri ask made while this card already shows and has drawn starts here; one made earlier starts as it draws.
+        .onChange(of: CardReader.shared.waiting?.card) { _, _ in startWaitingReading() }
         .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
         .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
@@ -1392,7 +1395,7 @@ struct PhoneCardPane: View {
             .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeadHeight = $0 }
-            PhoneThreadScroller(messages: messages, working: working, bounce: bounce,
+            PhoneThreadScroller(messages: messages, working: working, card: card.id, bounce: bounce,
                                 onHeight: { threadHeight = $0 }, onPhase: scrolled,
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)

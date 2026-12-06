@@ -9,14 +9,81 @@ export type ReadLine = { text: string; recommended?: true; folded?: true };
 /** What a tap on the body names: the line it belongs to, found from the element the tap landed in. */
 export type ReadMap = { lines: ReadLine[]; owners: Element[] };
 
-const INLINE = new Set(["a", "abbr", "b", "bdi", "bdo", "cite", "code", "data", "del", "dfn", "em", "i", "ins", "kbd",
-  "mark", "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var", "wbr", "br", "label"]);
-const SKIPPED = new Set(["script", "style", "template", "noscript", "svg", "canvas", "button", "input", "select",
-  "textarea", "option", "datalist", "audio", "video", "iframe", "object", "embed", "head", "meta", "link", "title"]);
-const BLOCK_TEXT = new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "pre", "dt", "dd", "li", "figcaption", "summary", "legend"]);
+const INLINE = new Set([
+  "a",
+  "abbr",
+  "b",
+  "bdi",
+  "bdo",
+  "cite",
+  "code",
+  "data",
+  "del",
+  "dfn",
+  "em",
+  "i",
+  "ins",
+  "kbd",
+  "mark",
+  "q",
+  "s",
+  "samp",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "time",
+  "u",
+  "var",
+  "wbr",
+  "br",
+  "label",
+]);
+const SKIPPED = new Set([
+  "script",
+  "style",
+  "template",
+  "noscript",
+  "svg",
+  "canvas",
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "option",
+  "datalist",
+  "audio",
+  "video",
+  "iframe",
+  "object",
+  "embed",
+  "head",
+  "meta",
+  "link",
+  "title",
+]);
+const BLOCK_TEXT = new Set([
+  "p",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "blockquote",
+  "pre",
+  "dt",
+  "dd",
+  "li",
+  "figcaption",
+  "summary",
+  "legend",
+]);
 const OPTION_INPUTS = "input[type=radio], input[type=checkbox]";
 
-const squash = (text: string | null | undefined): string => (text ?? "").replace(/\s+/g, " ").trim();
+const squash = (text: string | null | undefined): string =>
+  (text ?? "").replace(/\s+/g, " ").trim();
 
 function hidden(element: Element): boolean {
   if (element.hasAttribute("hidden") || element.getAttribute("aria-hidden") === "true") return true;
@@ -63,23 +130,32 @@ export function readBody(root: Element): ReadMap {
   };
 
   function walk(element: Element): void {
-    if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer")) return;
+    if (
+      hidden(element) ||
+      SKIPPED.has(element.localName) ||
+      element.hasAttribute("data-inf-revision-offer")
+    )
+      return;
     const name = element.localName;
-    if (name === "figure") return figure(element);
-    if (name === "details") return details(element);
-    if (name === "fieldset") return fieldset(element);
-    if (name === "table") return table(element);
-    if (name === "img") return say(element.getAttribute("alt") ?? "", element);
-    if (name === "select") return choose(element);
-    if (BLOCK_TEXT.has(name) && !hasBlock(element)) return say(words(element), element);
-    if (name === "label" && element.querySelector(OPTION_INPUTS) === null) return say(words(element), element);
-    run(element);
+    if (name === "figure") figure(element);
+    else if (name === "details") details(element);
+    else if (name === "fieldset") fieldset(element);
+    else if (name === "table") table(element);
+    else if (name === "img") say(element.getAttribute("alt") ?? "", element);
+    else if (name === "select") choose(element);
+    else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
+    else if (name === "label" && element.querySelector(OPTION_INPUTS) === null)
+      say(words(element), element);
+    else run(element);
   }
 
   /** A container's children in order: each block child its own lines, the inline text between them one line. */
   function run(element: Element): void {
     let pending = "";
-    const flush = () => { say(pending, element); pending = ""; };
+    const flush = () => {
+      say(pending, element);
+      pending = "";
+    };
     for (const child of Array.from(element.childNodes)) {
       if (child instanceof Element && !INLINE.has(child.localName) && child.localName !== "img") {
         flush();
@@ -103,9 +179,16 @@ export function readBody(root: Element): ReadMap {
     if (caption && !hidden(caption)) say(words(caption), caption);
   }
 
-  /** A folded section is named only; an open one is read through. */
+  /**
+   * A folded section is named only; an open one is read through. The fold the card draws under a tradeoff chart holds
+   * the table the chart shows, the only words of it, so it is read as an open section would be, its name left out.
+   */
   function details(element: Element): void {
     const summary = element.querySelector(":scope > summary");
+    if (element.hasAttribute("data-inf-tradeoff-table")) {
+      for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+      return;
+    }
     if (summary) say(words(summary), summary, element.hasAttribute("open") ? {} : { folded: true });
     if (!element.hasAttribute("open")) return;
     for (const child of Array.from(element.children)) if (child !== summary) walk(child);
@@ -115,17 +198,25 @@ export function readBody(root: Element): ReadMap {
   function fieldset(element: Element): void {
     for (const child of Array.from(element.children)) {
       if (child.localName === "legend") say(words(child), child);
-      else if (child.matches(OPTION_INPUTS) || child.localName === "label" || child.querySelector(OPTION_INPUTS)) options(child);
+      else if (
+        child.matches(OPTION_INPUTS) ||
+        child.localName === "label" ||
+        child.querySelector(OPTION_INPUTS)
+      )
+        options(child);
       else walk(child);
     }
   }
 
   function options(box: Element): void {
-    const inputs = box.matches(OPTION_INPUTS) ? [box] : Array.from(box.querySelectorAll(OPTION_INPUTS));
+    const inputs = box.matches(OPTION_INPUTS)
+      ? [box]
+      : Array.from(box.querySelectorAll(OPTION_INPUTS));
     for (const input of inputs) {
       if (hidden(input.closest("label") ?? input)) continue;
       const label = input.closest("label");
-      const marked = input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
+      const marked =
+        input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
       say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
     }
     for (const select of Array.from(box.querySelectorAll("select"))) choose(select);
@@ -134,7 +225,11 @@ export function readBody(root: Element): ReadMap {
   function choose(select: Element): void {
     for (const option of Array.from(select.querySelectorAll("option"))) {
       if (option.getAttribute("value") === "" || hidden(option)) continue;
-      say(option.textContent ?? "", option, option.hasAttribute("data-inf-recommended") ? { recommended: true } : {});
+      say(
+        option.textContent ?? "",
+        option,
+        option.hasAttribute("data-inf-recommended") ? { recommended: true } : {},
+      );
     }
   }
 
@@ -142,7 +237,9 @@ export function readBody(root: Element): ReadMap {
   function table(element: Element): void {
     for (const row of Array.from(element.querySelectorAll("tr"))) {
       if (hidden(row)) continue;
-      const cells = Array.from(row.children).map((cell) => squash(words(cell))).filter(Boolean);
+      const cells = Array.from(row.children)
+        .map((cell) => squash(words(cell)))
+        .filter(Boolean);
       say(cells.join(", "), row);
     }
   }

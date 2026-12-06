@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
-import { type ReadLine, readBody } from "../../ios/Infinitary/CardRuntime/readAloud";
 import script from "../../ios/Infinitary/InfinitaryApp/CardAssets/CardRead.generated.js?raw";
+import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
+import { type ReadLine, readBody } from "../../src/shared/readAloud";
 import fixture from "./fixtures/plan-card-body.html?raw";
 
 /**
@@ -10,9 +11,13 @@ import fixture from "./fixtures/plan-card-body.html?raw";
  * script is the bundle the phone injects (`CardRead.generated.js`).
  */
 
-function lines(markup: string): ReadLine[] {
+/** A body as the card frame draws it: through `cardBodyMarkup`, under the frame's own stylesheet. */
+function lines(body: string): ReadLine[] {
+  const style = document.createElement("style");
+  style.textContent = cardStylesheet();
   const box = document.createElement("div");
-  box.innerHTML = markup;
+  box.innerHTML = cardBodyMarkup(body).html;
+  document.head.replaceChildren(style);
   document.body.replaceChildren(box);
   return readBody(box).lines;
 }
@@ -47,6 +52,8 @@ test("a question reads its legend then each option, the recommended ones marked,
     { text: "Phone and Mac, two apps, two parts, reads aloud on every device" },
   ]);
   expect(read.filter((line) => line.recommended).length).toBe(7);
+  // The fold the card draws under a tradeoff chart is its table's only words: read, and its name left out.
+  expect(texts(read)).not.toContain("The tradeoff as a table");
 });
 
 test("a folded section is named only, its words left unread", () => {

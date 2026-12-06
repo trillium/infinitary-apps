@@ -138,8 +138,8 @@ function ClaudeTokenPoolRow({
   const [busy, setBusy] = useState(false);
   const row = useRef<HTMLLIElement>(null);
   const name = token.account;
-  // A move makes React reorder the row's node, which blurs the arrow that was pressed, and a move
-  // to an end also disables it, so focus goes back to the arrow that can press on or back.
+  // After a move focus returns to the arrow that can press on: the pressed one mid-list, the other
+  // at an end, where the move disables the pressed one.
   const refocus = useRef<{ to: number; arrow: string } | null>(null);
   useEffect(() => {
     const wanted = refocus.current;

@@ -54,7 +54,7 @@ const answer = z.strictObject({
   values: z.array(z.string().max(4000)).max(100),
   written: z.string().max(20_000).optional(),
 });
-/** The door takes a request of 1 MiB (src/core/axi/channel.ts), so the pictures and files of one press take at most 700,000 characters between them, escaping included. */
+/** These caps count characters after the request is parsed, 700,000 together for the pictures and files of one press. The real limit is the door's 1,048,576 bytes on the URL-encoded body (src/core/axi/channel.ts), which escaping can inflate past the caps; a press over it is answered "too long" by the launcher. */
 const IMAGES_BYTES = 400_000;
 const FILES_CHARS = 300_000;
 const file = z.strictObject({ name: z.string().max(120), text: z.string().max(FILES_CHARS) });

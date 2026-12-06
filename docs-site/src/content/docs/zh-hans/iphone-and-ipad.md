@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "9b5f4591a216fd25"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,12 @@ iPhone 和 iPad 上的 Infinitary 会显示你电脑上的大副。
 
 你的手机和你的电脑需要处于同一个网络：同一个 Wi-Fi，或者你外出时的同一个私有网络。
 只加入你自己的电脑。
+
+## 卡片 ID 是链接 {#card-ids-are-links}
+
+当大副在对话或卡片的讨论串里用 ID 提到某张卡片时，例如 `card-fm-165-fe1b84`，只要你的电脑仍保存着那张卡片，这个 ID 就是一个链接。
+点按它，可以把卡片带到前面，把你搁置的卡片拿回来，或打开已结束的卡片。
+你的电脑没有保存的 ID 仍是普通文字。
 
 ## 看看示例 {#look-around-a-sample}
 

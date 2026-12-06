@@ -18,8 +18,10 @@ const LINK_LOOK = {
  * Enter, only the captain's own, opens the card as the Conversation's tile
  * does: one on the stage comes forward, one put aside comes back, an ended
  * one opens as a past card. Resting on the link shows the card's title.
+ * `from` is the card whose thread the words are in: a past card opened from it
+ * returns to it on close, as one opened from a Conversation tile returns there.
  */
-export function CardIdText({ text }: { text: string }) {
+export function CardIdText({ text, from }: { text: string; from?: string | undefined }) {
   const card = useCardLinks(text);
   let offset = 0;
   return (
@@ -38,7 +40,7 @@ export function CardIdText({ text }: { text: string }) {
             title={named?.title}
             onClick={(event) => {
               if (!personsClick(event.nativeEvent)) return;
-              useShellStore.getState().openCardFromConversation(part.card);
+              useShellStore.getState().openCardFromConversation(part.card, true, from);
             }}
             style={{
               ...LINK_LOOK,
@@ -66,14 +68,14 @@ export function CardIdText({ text }: { text: string }) {
  * opens the address in the default browser through the app's opener, never
  * by the window following the link.
  */
-export function LinkedText({ text }: { text: string }) {
+export function LinkedText({ text, from }: { text: string; from?: string | undefined }) {
   let offset = 0;
   return (
     <>
       {splitCardBodyUrls(text).map((part) => {
         const at = offset;
         offset += part.value.length;
-        if (part.type === "text") return <CardIdText key={at} text={part.value} />;
+        if (part.type === "text") return <CardIdText key={at} text={part.value} from={from} />;
         return (
           <a
             key={at}

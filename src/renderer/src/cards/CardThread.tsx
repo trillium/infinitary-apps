@@ -871,6 +871,7 @@ export function LiveMessageList({
       ended={card.ended && card.id ? <EndedLine card={{ ...card, id: card.id }} /> : undefined}
       endedAt={card.ended?.at}
       status={card.offerId ?? card.id ?? ""}
+      cardId={card.id}
     />
   );
 }
@@ -957,8 +958,11 @@ export function MessageList({
   ended,
   endedAt,
   status,
+  cardId,
 }: {
   messages: readonly CardMessage[];
+  /** The card whose thread this is: a card id in its words opens with this card to come back to. */
+  cardId?: string | undefined;
   pending?: ReactNode;
   pendingCount?: number;
   working?: boolean;
@@ -1121,11 +1125,11 @@ export function MessageList({
         }}
       >
         {earlier.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message key={message.id} message={message} cardId={cardId} />
         ))}
         {ended}
         {later.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message key={message.id} message={message} cardId={cardId} />
         ))}
         {pending}
         {status !== undefined ? <StatusLine version={status}>{tailRow}</StatusLine> : tailRow}
@@ -1310,7 +1314,7 @@ function pictureOnly(message: CardMessage): string {
  * task's key in them a link to that task, the card's own task's included
  * (FI3-1271), and every address the opener takes a link to that address.
  */
-function Message({ message }: { message: CardMessage }) {
+function Message({ message, cardId }: { message: CardMessage; cardId?: string | undefined }) {
   const reveal = useMessageEntrance(message.id, message.at);
   const who = WHO[message.who];
   const host = message.who === "host";
@@ -1340,7 +1344,7 @@ function Message({ message }: { message: CardMessage }) {
       >
         {/* Line breaks kept: a multi-line reply reads the way it was typed. */}
         <span style={{ alignSelf: "stretch", overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
-          <LinkedText text={shownText(message)} />
+          <LinkedText text={shownText(message)} from={cardId} />
           <span style={{ ...TIME_STYLE, color: "var(--fg-3)" }}>{timeOf(message.at)}</span>
         </span>
         {message.contributor || message.clarification ? (

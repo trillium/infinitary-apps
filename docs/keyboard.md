@@ -45,7 +45,7 @@ The captain chose complete keyboard access with conventional controls and custom
 
 Every feature works from the keyboard.
 The short rule is in `AGENTS.md`; the record is `docs/principles.md` ("Standing product principle (captain, 2026-10-04)").
-A card id the Conversation shows is a link, so each is a Tab stop and Enter opens it (`.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
+On the Mac a card id the Conversation shows is a link, so each is a Tab stop and Enter opens it; on iPhone and iPad an inline link is a tap or pointer target only, since SwiftUI text takes no Tab stop, and that is the one place the phone's links stay short of the Mac's (`.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
 A new control is reached with Tab, or the arrows inside a list, and draws the focus ring.
 A list is one Tab stop and the arrows move through it ("Lists and Settings"); a control that is not in a list is its own Tab stop.
 A focus a key moves goes through `focusWithRing` (`src/renderer/src/design/focus.ts`), which asks for the ring, and the window and every frame draw that ring on whatever the keyboard reaches.

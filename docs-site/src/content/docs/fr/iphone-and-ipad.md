@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "9b5f4591a216fd25"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,12 @@ Si l’appareil photo n’est pas autorisé, collez plutôt le lien.
 
 Votre téléphone et votre ordinateur doivent partager un réseau : le même Wi-Fi, ou le même réseau privé quand vous êtes ailleurs.
 Ne rejoignez que votre propre ordinateur.
+
+## Les identifiants de carte sont des liens {#card-ids-are-links}
+
+Quand le second nomme une carte par son identifiant dans la conversation ou dans le fil d'une carte, comme `card-fm-165-fe1b84`, l'identifiant devient un lien tant que ton ordinateur garde cette carte.
+Touche-le pour amener une carte devant, rappeler une carte mise de côté ou ouvrir une carte terminée.
+Un identifiant que ton ordinateur ne garde pas reste du texte simple.
 
 ## Découvrir un exemple {#look-around-a-sample}
 

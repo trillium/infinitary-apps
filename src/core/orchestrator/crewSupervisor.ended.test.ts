@@ -296,7 +296,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
       seen: true,
     });
     const ended = new EndedCards(
-      { markEnded: () => {}, listEnded: () => [] },
+      { markEnded: () => {}, listEnded: () => [], ref: () => undefined },
       { snapshot: () => [], scheduleBroadcast: () => {} },
     );
     for (const [id, strip] of [
@@ -319,7 +319,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     const steps =
       '<section class="inf-plan-steps" data-inf-plan-steps><p class="inf-plan-steps-k">Steps only you can do</p><ul><li><strong>Ask Google to verify the app</strong></li></ul></section>';
     const ended = new EndedCards(
-      { markEnded: () => {}, listEnded: () => [] },
+      { markEnded: () => {}, listEnded: () => [], ref: () => undefined },
       { snapshot: () => [], scheduleBroadcast: () => {} },
     );
     const shown: Card = {

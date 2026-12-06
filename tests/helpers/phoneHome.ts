@@ -2594,7 +2594,7 @@ export async function startPhoneHome(
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            THREAD_WORDS.threadAnswer,
+            `${THREAD_WORDS.threadAnswer} The tide note is card ${cardIDs.note}, and card-in-front is no card.`,
             undefined,
             undefined,
             undefined,
@@ -2602,7 +2602,12 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...THREAD_WORDS };
+          result = {
+            ok: true,
+            ...THREAD_WORDS,
+            threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardIDs.note}, and card-in-front is no card.`,
+            threadCard: cardIDs.note,
+          };
           break;
         }
         case "POST show-past":

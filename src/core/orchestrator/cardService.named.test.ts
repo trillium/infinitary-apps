@@ -29,7 +29,7 @@ describe("cards named by id", () => {
     cards.resolve(cards.get(endedId) as Card, "go", "go", undefined, "crewmate");
 
     expect(
-      cards.named([onStage, asideId, endedId, "card-in-front", "card-reply", onStage]),
+      cards.ended.named([onStage, asideId, endedId, "card-in-front", "card-reply", onStage]),
     ).toEqual([
       { id: onStage, title: "On the stage", place: "stage" },
       { id: asideId, title: "Put aside", place: "aside" },

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
@@ -20,6 +20,34 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
 const HOME = "sk-ant-oat01-e2e-box-home-not-a-real-token-2222222222";
+
+/** How many pixels differ between two PNGs of one region, decoded in the app's own Chromium. */
+function changedPixels(page: Page, before: Buffer, after: Buffer): Promise<number> {
+  return page.evaluate(
+    async ([a, b]) => {
+      const read = async (base64: string) => {
+        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext("2d") as OffscreenCanvasRenderingContext2D;
+        context.drawImage(bitmap, 0, 0);
+        return context.getImageData(0, 0, bitmap.width, bitmap.height);
+      };
+      const [x, y] = await Promise.all([read(a as string), read(b as string)]);
+      if (x.width !== y.width || x.height !== y.height) return Number.POSITIVE_INFINITY;
+      let changed = 0;
+      for (let at = 0; at < x.data.length; at += 4)
+        if (
+          x.data[at] !== y.data[at] ||
+          x.data[at + 1] !== y.data[at + 1] ||
+          x.data[at + 2] !== y.data[at + 2]
+        )
+          changed += 1;
+      return changed;
+    },
+    [before.toString("base64"), after.toString("base64")],
+  );
+}
 
 test("a person adds two tokens, moves one up and pauses it, and sees which token runs next", async () => {
   const userDataDir = scratchDir("infinitary-e2e-");
@@ -60,6 +88,17 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     await openBox();
     // The box opens directly under the row and takes focus.
     await expect(box).toBeFocused();
+    // The focus ring is drawn over the box's own opaque panels, so a strip down the box's left
+    // edge changes when the box loses focus; a ring painted under the panels changes only the
+    // gap between them.
+    const edge = await box.evaluate((node) => {
+      const outer = node.getBoundingClientRect();
+      return { x: outer.x, y: outer.y + 16, width: 12, height: outer.height - 32 };
+    });
+    const ringed = await page.screenshot({ clip: edge });
+    await box.evaluate((node) => (node as HTMLElement).blur());
+    const plain = await page.screenshot({ clip: edge });
+    expect(await changedPixels(page, ringed, plain)).toBeGreaterThan(edge.height * 3);
     expect(
       await row.evaluate((node, selector) => {
         const next = node.nextElementSibling;

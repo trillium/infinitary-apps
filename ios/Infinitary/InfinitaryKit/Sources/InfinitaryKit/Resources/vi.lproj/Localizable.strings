@@ -793,6 +793,7 @@
 "cardLeaveHide" = "Ẩn";
 "cardLeaveHidePanelRest" = "Ẩn · chế độ xem vẫn có thể mở lại";
 "cardLeaveHideRest" = "Ẩn · tác vụ vẫn tiếp tục";
+"cardLinkGone" = "Thẻ đó không còn nữa.";
 "cardLinkRefused" = "Infinitary không mở địa chỉ này";
 "cardLinkRefusedDismiss" = "Bỏ qua";
 "cardModelCreditsMove" = "Chuyển thuyền phó của bạn sang %1$@ cho đến lúc đó?";

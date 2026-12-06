@@ -29,6 +29,7 @@ import type {
   TaskFileRef,
 } from "./cardFiles";
 import type { CardNote } from "./cardNotes";
+import type { NamedCard } from "./cardRefs";
 import type {
   Card,
   CardActionSource,
@@ -890,6 +891,8 @@ export type FirstmateApi = {
     onNotified: (listener: () => void) => () => void;
     /** A closed card as the captain last saw it; null while it is open or unknown. */
     past: (cardId: string) => Promise<PastCard | null>;
+    /** Which of these card ids (at most `CARD_IDS_PER_READ`) this computer keeps a card for, and where; an id with no card is left out. */
+    named: (ids: readonly string[]) => Promise<NamedCard[]>;
     /** Bring a closed card forward as the read-only past card (the shared show-card door). */
     showPast: (cardId: string) => Promise<PastCard>;
     /**

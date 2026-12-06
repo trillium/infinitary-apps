@@ -161,6 +161,11 @@ import Observation
     /// How the computer's crew animation groups the crew (`crew-grouping`, docs/ios.md, "Grouping the crew by
     /// project"): `project` seats each project's crew together, as the computer's own Appearance chose.
     public private(set) var crewGrouping = "computer"
+    /// The computer answers `inf:cards:named` (`card-id-links`), so a card id in the Conversation and in a thread may link.
+    public private(set) var homeNamesCards = false
+    /// The cards the computer keeps among the ids the phone's words wrote, by id, as it last answered. An id it keeps no
+    /// card for is not here, so words such as `card-in-front` stay plain.
+    public private(set) var namedCards: [String: PhoneNamedCard] = [:]
     /// Whether the computer reads and sets the grouping, so the phone's Appearance offers its switch.
     public private(set) var homeGroupsCrew = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
@@ -626,6 +631,19 @@ import Observation
     /// The strip's rounds again once the focus moved off the one they were read for.
     private func readStripForFocus() {
         if conversationFocus != stripFocus { readStrip() }
+    }
+
+    /// Asks the computer which of `ids` it keeps a card for and where, and keeps its answer: an id it no longer keeps
+    /// leaves `namedCards`. A computer that does not answer, or one without the change, names none.
+    public func nameCards(_ ids: [String]) async {
+        let wanted = Array(ids.prefix(PhoneCardIdRule.perRead))
+        guard homeNamesCards, !wanted.isEmpty,
+              let answer = try? await ask(.named, [.array(wanted.map { .string($0) })]) else { return }
+        var kept = namedCards.filter { !wanted.contains($0.key) }
+        for card in answer.list {
+            if let named = PhoneNamedCard(card), wanted.contains(named.id) { kept[named.id] = named }
+        }
+        if kept != namedCards { namedCards = kept }
     }
 
     public func readPast(_ id: String) async throws {
@@ -1283,7 +1301,7 @@ import Observation
                         PhoneContract.removalNotice,
                         PhoneContract.crewGrouping, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
-                        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails, PhoneContract.screens]]
+                        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails, PhoneContract.screens, PhoneContract.cardIdLinks]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
@@ -1435,6 +1453,8 @@ import Observation
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
+            homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
+            if !homeNamesCards { namedCards = [:] }
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)

@@ -17,6 +17,7 @@ import {
   CARD_MEDIA_TYPES,
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
+import { CARD_ID_MAX_CHARS, CARD_IDS_PER_READ, namedCardSchema } from "../cardRefs";
 import {
   CARD_REPLY_MAX_CHARS,
   cardActionSourceSchema,
@@ -380,6 +381,18 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: pastCardSchema.nullable(),
+  },
+  // The cards the words name by id (the design skill's "Card ids"): for each
+  // id this computer keeps a card for, its title and where it is - on the
+  // stage, put aside or ended. An id that names no card is left out.
+  "inf:cards:named": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      z.array(z.string().min(1).max(CARD_ID_MAX_CHARS)).min(1).max(CARD_IDS_PER_READ),
+    ]),
+    response: z.array(namedCardSchema),
   },
   // Bring a closed card forward as the read-only past card on every window's
   // stage (FI3-579 piece 4). The one door the Cards row, the filter and the

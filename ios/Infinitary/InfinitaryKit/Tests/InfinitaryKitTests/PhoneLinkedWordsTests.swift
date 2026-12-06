@@ -28,4 +28,30 @@ struct PhoneLinkedWordsTests {
             #expect(PhoneLinkedWords.parts(reading.text) == expected, "\(reading.text)")
         }
     }
+
+    private struct CardReading: Decodable {
+        let text: String
+        let ids: [String]
+        let kept: [String]
+        let parts: [Piece]
+    }
+
+    /// The captain's ask: a card id the computer keeps becomes a link on the phone, split where the computer splits it
+    /// (`cardIdParts`, written by scripts/generate-phone-scene.ts); ids no card has, such as card-in-front, stay words.
+    @Test func linksOnlyTheCardIdsTheComputerKeepsAsTheComputerSplitsThem() throws {
+        let url = try #require(Bundle.module.url(forResource: "PhoneCardIds.generated", withExtension: "json", subdirectory: "Fixtures"))
+        let readings = try JSONDecoder().decode([CardReading].self, from: Data(contentsOf: url))
+        #expect(readings.contains { !$0.kept.isEmpty } && readings.contains { $0.ids.count > $0.kept.count })
+        for reading in readings {
+            #expect(PhoneLinkedWords.cardIds(in: reading.text) == reading.ids, "\(reading.text)")
+            let expected = reading.parts.map { piece -> PhoneLinkedWords.Part in
+                switch piece.type {
+                case "url": .address(piece.value)
+                case "card": .card(piece.value)
+                default: .text(piece.value)
+                }
+            }
+            #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept)) == expected, "\(reading.text)")
+        }
+    }
 }

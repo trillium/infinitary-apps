@@ -115,15 +115,32 @@ if [ -n "$person" ]; then
           # A character scan, so braces, quotes and escapes inside a text
           # never confuse it: the id is the top-level "id" member's value.
           id=$(printf '%s' "$first" | awk '{
-            rest = $0; d = 0
-            while (match(rest, /"([^"\\]|\\.)*"/)) {
-              pre = substr(rest, 1, RSTART - 1)
-              tok = substr(rest, RSTART, RLENGTH)
-              rest = substr(rest, RSTART + RLENGTH)
-              d += gsub(/[{[]/, "", pre) - gsub(/[}\]]/, "", pre)
-              if (d == 1 && tok == "\"id\"" && sub(/^[ \t]*:[ \t]*/, "", rest)) {
-                if (match(rest, /^"([^"\\]|\\.)*"/)) print substr(rest, 1, RLENGTH)
-                else if (match(rest, /^-?[0-9]+/)) print substr(rest, 1, RLENGTH)
+            line = $0
+            gsub(/\\\\/, "\001", line)
+            gsub(/\\"/, "\002", line)
+            n = split(line, part, "\"")
+            d = 0
+            for (i = 1; i <= n; i += 2) {
+              piece = part[i]
+              d += gsub(/[[{]/, "", piece) - gsub(/[]}]/, "", piece)
+              if (i + 2 <= n && d == 1 && part[i + 1] == "id" && part[i + 2] ~ /^[ \t]*:[ \t]*$/) {
+                value = part[i + 2]
+                sub(/^[ \t]*:[ \t]*/, "", value)
+                if (value == "" && i + 3 <= n) {
+                  text = part[i + 3]
+                  gsub(/\002/, "\\\"", text)
+                  gsub(/\001/, "\\\\", text)
+                  print "\"" text "\""
+                }
+                exit
+              }
+              if (i + 1 <= n && d == 1 && part[i + 1] == "id") {
+                rest = part[i + 2]
+                if (rest ~ /^[ \t]*:[ \t]*-?[0-9]+/) {
+                  sub(/^[ \t]*:[ \t]*/, "", rest)
+                  match(rest, /^-?[0-9]+/)
+                  print substr(rest, 1, RLENGTH)
+                }
                 exit
               }
             }

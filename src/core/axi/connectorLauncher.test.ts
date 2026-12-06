@@ -238,6 +238,13 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(braces.error?.message).toContain("too long");
 
+      // A request past 1 MiB made of many short strings is read in linear time, well inside the SDK's 60 s timeout.
+      const many = await mcp.callIdLast("tools/call", {
+        name: "note",
+        arguments: { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
+      });
+      expect(many.error?.message).toContain("too long");
+
       const slow = mcp.send("tools/call", {
         name: "talk_to_first_mate",
         arguments: { words: "hello" },

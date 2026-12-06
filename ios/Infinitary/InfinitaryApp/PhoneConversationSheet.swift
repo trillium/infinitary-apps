@@ -107,6 +107,7 @@ struct PhoneConversationSheet: View {
                 case .everything: everything
                 case .cards: cards
                 }
+                MessageReadingStrip().padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
             }
             .phoneTitle(PhoneMessages.shellConversationHeading())
             .toolbar { ToolbarItem(placement: .confirmationAction) {
@@ -344,7 +345,7 @@ private struct PhoneConversationRoundView: View {
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")
-                .contextMenu { if !crewmate, let words { ReadAloudItem(lines: [words]) } }
+            if !crewmate, let words { ReadAloudButton(lines: [words]).frame(height: 16) }
         }
     }
 }

@@ -316,7 +316,7 @@
   "phoneReadOff": "Vorlesen ist aus. Schalte „Karten vorlesen“ in den Einstellungen ein.",
   "phoneReadPrevious": "Vorherige Zeile",
   "phoneReadRecommended": "empfohlen",
-  "phoneReadSays": "{who} sagt",
+  "phoneReadSays": "{who}:",
   "phoneReadSetting": "Karten vorlesen",
   "phoneReadSettingHint": "Fügt jeder Karte eine Vorlesen-Taste hinzu. Das Vorlesen endet, wenn du antwortest oder die Karte verlässt.",
   "phoneReadSpeed": "Tempo {rate}",

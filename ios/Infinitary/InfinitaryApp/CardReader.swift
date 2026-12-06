@@ -15,8 +15,13 @@ import SwiftUI
     static let messageID = "message"
 
     private(set) var reading = CardReading()
-    /// The card Siri asked to read, until its body has drawn and it starts.
-    private(set) var waiting: String?
+    /// The card Siri asked to read, until its body has drawn and it starts, and when it asked.
+    private(set) var waiting: (card: String, at: Date)?
+    /// How long a Siri ask holds: the app opens the card and draws its body within seconds, and an ask the card never
+    /// answered must not start a reading when the card is opened much later.
+    static let waitLimit: TimeInterval = 15
+    /// Whether the reading is of a card's body, whose lines a tap on the body can name.
+    private(set) var readsBody = false
     /// The card in front, so a message read from its thread stops with it.
     private(set) var front: String?
     @ObservationIgnored private var language: String?
@@ -48,21 +53,26 @@ import SwiftUI
     // MARK: Starting
 
     /// Reads `lines` as the card's, from the first, in place of any reading and any clip.
-    func start(card: String, lines: [String]) {
+    func start(card: String, lines: [String], body: Bool = false) {
+        waiting = nil
+        readsBody = body
         CardSound.shared.stop()
         language = CardVoice.language(of: lines.joined(separator: " "))
         perform(reading.start(card: card, lines: lines, enabled: Self.enabled))
     }
 
-    /// Words that belong to no card, a first mate reply or one thread message.
-    func read(words lines: [String]) { start(card: Self.messageID, lines: lines) }
+    /// Words that are one message's: a thread message of `card`, which the card's own reading stops follow, or, with no
+    /// card, a first mate reply.
+    func read(words lines: [String], card: String = messageID) { start(card: card, lines: lines) }
 
     /// Siri's ask: the card starts reading once its body has drawn.
-    func read(onceDrawn card: String) { waiting = card }
+    func read(onceDrawn card: String) { waiting = (card, Date()) }
 
-    /// A card whose body drew tells the reader; the one Siri asked for is read.
+    /// A card whose body drew tells the reader; the one Siri asked for, if the ask still holds, is read.
     func drew(card: String) -> Bool {
-        guard waiting == card else { return false }
+        guard let ask = waiting else { return false }
+        if Date().timeIntervalSince(ask.at) > Self.waitLimit { waiting = nil; return false }
+        guard ask.card == card else { return false }
         waiting = nil
         return true
     }
@@ -70,6 +80,7 @@ import SwiftUI
     // MARK: Following the card and the phone
 
     func handle(_ event: CardReading.Event) {
+        if case .switchedOff = event { waiting = nil }
         guard isReading else { return }
         perform(reading.apply(event))
     }
@@ -134,7 +145,7 @@ enum CardSpeechFactory {
 /// synthesizer and the sound session used only on a queue of their own: the sound service can stall a start, and the
 /// screen keeps answering meanwhile.
 final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unchecked Sendable {
-    private let queue = DispatchQueue(label: "infinitary.card-reading", qos: .userInitiated)
+    private let queue = CardSound.Output.queue
     private var synthesizer: AVSpeechSynthesizer?
     private var pending: [ObjectIdentifier: @Sendable () -> Void] = [:]
     private var picked: [String: String?] = [:]
@@ -250,16 +261,28 @@ struct CardReadingStrip: View {
     }
 }
 
-/// A message's Read aloud, in its long-press menu, only while Read cards aloud is on.
-struct ReadAloudItem: View {
+/// A message's Read aloud, only while Read cards aloud is on. `card` is the card whose thread the message is from, so its
+/// reading stops and shows its strip with that card; a first mate reply belongs to none.
+struct ReadAloudButton: View {
     let lines: [String]
+    var card: String = CardReader.messageID
     @AppStorage(CardReader.enabledKey) private var enabled = false
 
     var body: some View {
         if enabled && !lines.isEmpty {
-            Button { CardReader.shared.read(words: lines) } label: {
-                Label(PhoneMessages.phoneReadAloud(), systemImage: "speaker.wave.2")
-            }.accessibilityIdentifier("read-aloud-menu")
+            Button { CardReader.shared.read(words: lines, card: card) } label: {
+                Image(systemName: "speaker.wave.2").font(.system(size: 13, weight: .medium)).foregroundStyle(PhoneTheme.secondary)
+                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).accessibilityLabel(PhoneMessages.phoneReadAloud())
+            .accessibilityIdentifier("read-aloud-message")
         }
+    }
+}
+
+/// The reading strip for words that belong to no card (a first mate reply), drawn where the reply is.
+struct MessageReadingStrip: View {
+    var body: some View {
+        if CardReader.shared.isReading(CardReader.messageID) { CardReadingStrip(reader: CardReader.shared) }
     }
 }

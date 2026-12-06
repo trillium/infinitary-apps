@@ -76,7 +76,9 @@ public enum CardVoice {
 
     /// Premium before enhanced before default, among the voices that speak the card's language (its region first when the
     /// phone's own language names one), falling back to the phone's language, then to nothing: the speech engine's own pick.
-    public static func best(_ voices: [Candidate], for language: String?, phone: String) -> String? {
+    public static func best(_ voices: [Candidate], for language: String?, phone rawPhone: String) -> String? {
+        let phone = voiceTag(rawPhone)
+        let language = language.map(voiceTag)
         func primary(_ tag: String) -> String { String(tag.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "").lowercased() }
         func pick(_ tag: String) -> Candidate? {
             let wanted = primary(tag)
@@ -88,6 +90,18 @@ public enum CardVoice {
         }
         if let language, let found = pick(language == primary(language) ? regioned(language, phone: phone) : language) { return found.id }
         return pick(phone)?.id
+    }
+
+    /// The language's tag as the phone's voices write it: the language recognizer and the phone's own language name
+    /// Chinese by script (`zh-Hans`, `zh-Hant`), where its voices name it by region (`zh-CN`, `zh-TW`, `zh-HK`).
+    public static func voiceTag(_ tag: String) -> String {
+        let parts = tag.split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
+        guard parts.first?.lowercased() == "zh" else { return tag }
+        // i18n-exempt: BCP 47 language tags the speech engine's voices are named by, never shown
+        if parts.contains("Hans") { return "zh-CN" }
+        // i18n-exempt: BCP 47 language tags the speech engine's voices are named by, never shown
+        if parts.contains("Hant") { return parts.contains("HK") || parts.contains("MO") ? "zh-HK" : "zh-TW" }
+        return tag
     }
 
     /// A bare language takes the phone's region when the phone speaks it too, so English words read in the phone's own English.

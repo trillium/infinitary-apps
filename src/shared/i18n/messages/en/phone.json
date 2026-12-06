@@ -316,7 +316,7 @@
   "phoneReadOff": "Reading aloud is off. Turn on Read cards aloud in Settings.",
   "phoneReadPrevious": "Previous line",
   "phoneReadRecommended": "recommended",
-  "phoneReadSays": "{who} says",
+  "phoneReadSays": "{who}:",
   "phoneReadSetting": "Read cards aloud",
   "phoneReadSettingHint": "Adds a Read aloud button to each card. Reading stops when you answer or leave the card.",
   "phoneReadSpeed": "Speed {rate}",

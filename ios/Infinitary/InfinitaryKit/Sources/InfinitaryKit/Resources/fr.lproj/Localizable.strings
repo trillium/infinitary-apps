@@ -3018,7 +3018,7 @@
 "phoneReadOff" = "La lecture à voix haute est désactivée. Activez « Lire les cartes à voix haute » dans les réglages.";
 "phoneReadPrevious" = "Ligne précédente";
 "phoneReadRecommended" = "recommandé";
-"phoneReadSays" = "%1$@ dit";
+"phoneReadSays" = "%1$@:";
 "phoneReadSetting" = "Lire les cartes à voix haute";
 "phoneReadSettingHint" = "Ajoute un bouton de lecture à voix haute à chaque carte. La lecture s’arrête quand vous répondez ou quittez la carte.";
 "phoneReadSpeed" = "Vitesse %1$@";

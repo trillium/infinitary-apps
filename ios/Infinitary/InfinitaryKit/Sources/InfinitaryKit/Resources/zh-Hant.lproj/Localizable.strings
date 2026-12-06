@@ -3018,7 +3018,7 @@
 "phoneReadOff" = "朗讀已關閉。請在「設定」中開啟「朗讀卡片」。";
 "phoneReadPrevious" = "上一行";
 "phoneReadRecommended" = "推薦";
-"phoneReadSays" = "%1$@說";
+"phoneReadSays" = "%1$@:";
 "phoneReadSetting" = "朗讀卡片";
 "phoneReadSettingHint" = "為每張卡片加入「朗讀」按鈕。你回答或離開卡片時，朗讀會停止。";
 "phoneReadSpeed" = "速度 %1$@";

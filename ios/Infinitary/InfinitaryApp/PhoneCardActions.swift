@@ -188,7 +188,8 @@ extension PhoneCardPane {
     func connectHost() {
         atRest.visible = visible
         bindDeckBridge()
-        host.onDrawn = { markSeen(); syncNotes() }
+        host.onDrawn = { markSeen(); syncNotes(); startWaitingReading() }
+        connectReading()
         host.annotates = takesNotes && shown
         host.onAnnotate = { note, box in
             guard takesNotes, shown, !host.changing else { syncNotes(); return }

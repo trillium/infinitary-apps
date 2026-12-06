@@ -310,7 +310,7 @@
   "phoneReadOff": "Tính năng đọc to đang tắt. Hãy bật “Đọc to thẻ” trong Cài đặt.",
   "phoneReadPrevious": "Dòng trước",
   "phoneReadRecommended": "được đề xuất",
-  "phoneReadSays": "{who} nói",
+  "phoneReadSays": "{who}:",
   "phoneReadSetting": "Đọc to thẻ",
   "phoneReadSettingHint": "Thêm nút Đọc to vào mỗi thẻ. Việc đọc dừng khi bạn trả lời hoặc rời khỏi thẻ.",
   "phoneReadSpeed": "Tốc độ {rate}",

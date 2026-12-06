@@ -54,7 +54,23 @@
     "link",
     "title"
   ]);
-  const BLOCK_TEXT = /* @__PURE__ */ new Set(["p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "pre", "dt", "dd", "li", "figcaption", "summary", "legend"]);
+  const BLOCK_TEXT = /* @__PURE__ */ new Set([
+    "p",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "blockquote",
+    "pre",
+    "dt",
+    "dd",
+    "li",
+    "figcaption",
+    "summary",
+    "legend"
+  ]);
   const OPTION_INPUTS = "input[type=radio], input[type=checkbox]";
   const squash = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   function hidden(element) {
@@ -95,17 +111,19 @@
       owners.push(owner);
     };
     function walk(element) {
-      if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer")) return;
+      if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer"))
+        return;
       const name = element.localName;
-      if (name === "figure") return figure(element);
-      if (name === "details") return details(element);
-      if (name === "fieldset") return fieldset(element);
-      if (name === "table") return table(element);
-      if (name === "img") return say(element.getAttribute("alt") ?? "", element);
-      if (name === "select") return choose(element);
-      if (BLOCK_TEXT.has(name) && !hasBlock(element)) return say(words(element), element);
-      if (name === "label" && element.querySelector(OPTION_INPUTS) === null) return say(words(element), element);
-      run(element);
+      if (name === "figure") figure(element);
+      else if (name === "details") details(element);
+      else if (name === "fieldset") fieldset(element);
+      else if (name === "table") table(element);
+      else if (name === "img") say(element.getAttribute("alt") ?? "", element);
+      else if (name === "select") choose(element);
+      else if (BLOCK_TEXT.has(name) && !hasBlock(element)) say(words(element), element);
+      else if (name === "label" && element.querySelector(OPTION_INPUTS) === null)
+        say(words(element), element);
+      else run(element);
     }
     function run(element) {
       let pending = "";
@@ -135,6 +153,10 @@
     }
     function details(element) {
       const summary = element.querySelector(":scope > summary");
+      if (element.hasAttribute("data-inf-tradeoff-table")) {
+        for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+        return;
+      }
       if (summary) say(words(summary), summary, element.hasAttribute("open") ? {} : { folded: true });
       if (!element.hasAttribute("open")) return;
       for (const child of Array.from(element.children)) if (child !== summary) walk(child);
@@ -142,7 +164,8 @@
     function fieldset(element) {
       for (const child of Array.from(element.children)) {
         if (child.localName === "legend") say(words(child), child);
-        else if (child.matches(OPTION_INPUTS) || child.localName === "label" || child.querySelector(OPTION_INPUTS)) options(child);
+        else if (child.matches(OPTION_INPUTS) || child.localName === "label" || child.querySelector(OPTION_INPUTS))
+          options(child);
         else walk(child);
       }
     }
@@ -159,7 +182,11 @@
     function choose(select) {
       for (const option of Array.from(select.querySelectorAll("option"))) {
         if (option.getAttribute("value") === "" || hidden(option)) continue;
-        say(option.textContent ?? "", option, option.hasAttribute("data-inf-recommended") ? { recommended: true } : {});
+        say(
+          option.textContent ?? "",
+          option,
+          option.hasAttribute("data-inf-recommended") ? { recommended: true } : {}
+        );
       }
     }
     function table(element) {

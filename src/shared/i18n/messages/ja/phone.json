@@ -310,7 +310,7 @@
   "phoneReadOff": "読み上げはオフです。設定で「カードを読み上げる」をオンにしてください。",
   "phoneReadPrevious": "前の行",
   "phoneReadRecommended": "おすすめ",
-  "phoneReadSays": "{who}の発言",
+  "phoneReadSays": "{who}:",
   "phoneReadSetting": "カードを読み上げる",
   "phoneReadSettingHint": "各カードに読み上げボタンを追加します。回答するかカードを離れると読み上げは止まります。",
   "phoneReadSpeed": "速度 {rate}",

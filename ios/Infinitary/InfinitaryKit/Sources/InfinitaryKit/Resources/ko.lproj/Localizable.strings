@@ -3018,7 +3018,7 @@
 "phoneReadOff" = "소리 내어 읽기가 꺼져 있습니다. 설정에서 ‘카드 소리 내어 읽기’를 켜세요.";
 "phoneReadPrevious" = "이전 줄";
 "phoneReadRecommended" = "추천";
-"phoneReadSays" = "%1$@의 말";
+"phoneReadSays" = "%1$@:";
 "phoneReadSetting" = "카드 소리 내어 읽기";
 "phoneReadSettingHint" = "각 카드에 소리 내어 읽기 버튼을 추가합니다. 답하거나 카드를 벗어나면 읽기가 멈춥니다.";
 "phoneReadSpeed" = "속도 %1$@";

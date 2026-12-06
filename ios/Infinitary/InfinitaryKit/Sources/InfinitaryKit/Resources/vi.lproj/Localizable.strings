@@ -3018,7 +3018,7 @@
 "phoneReadOff" = "Tính năng đọc to đang tắt. Hãy bật “Đọc to thẻ” trong Cài đặt.";
 "phoneReadPrevious" = "Dòng trước";
 "phoneReadRecommended" = "được đề xuất";
-"phoneReadSays" = "%1$@ nói";
+"phoneReadSays" = "%1$@:";
 "phoneReadSetting" = "Đọc to thẻ";
 "phoneReadSettingHint" = "Thêm nút Đọc to vào mỗi thẻ. Việc đọc dừng khi bạn trả lời hoặc rời khỏi thẻ.";
 "phoneReadSpeed" = "Tốc độ %1$@";

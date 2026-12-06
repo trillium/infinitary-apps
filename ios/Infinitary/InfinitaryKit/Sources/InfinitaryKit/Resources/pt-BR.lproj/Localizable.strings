@@ -3018,7 +3018,7 @@
 "phoneReadOff" = "A leitura em voz alta está desativada. Ative “Ler cartões em voz alta” em Ajustes.";
 "phoneReadPrevious" = "Linha anterior";
 "phoneReadRecommended" = "recomendado";
-"phoneReadSays" = "%1$@ diz";
+"phoneReadSays" = "%1$@:";
 "phoneReadSetting" = "Ler cartões em voz alta";
 "phoneReadSettingHint" = "Adiciona um botão de leitura em voz alta a cada cartão. A leitura para quando você responde ou sai do cartão.";
 "phoneReadSpeed" = "Velocidade %1$@";

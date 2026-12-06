@@ -44,13 +44,21 @@ async function scriptHash(script: string): Promise<string> {
 
 type Heard = { type: string; href?: string };
 
-/** Mounts the body in a frame named `name`, the host saying `addresses` or not, and answers what the frame posts. */
-async function mount(name: string, addresses: boolean): Promise<Heard[]> {
+/**
+ * Mounts a body in a frame named `name`, the host saying `addresses` or not,
+ * and naming the person's computers first when `computers` lists them, as a
+ * card's mount does; answers what the frame posts.
+ */
+async function mount(
+  name: string,
+  addresses: boolean,
+  { html = BODY, computers }: { html?: string; computers?: string[] } = {},
+): Promise<Heard[]> {
   const frameDocument = buildFrameDocument({
     csp: frameCsp([await scriptHash(LATE_WORDS)]),
     theme: "dark",
     style: "body{font:14px sans-serif;color:#ddd;background:#111}",
-    html: BODY,
+    html,
     script: LATE_WORDS,
   });
   const frame = document.createElement("iframe");
@@ -63,6 +71,12 @@ async function mount(name: string, addresses: boolean): Promise<Heard[]> {
     const data = event.data as Heard & { document?: unknown };
     heard.push(data);
     if (data.type !== "ready") return;
+    if (computers) {
+      frame.contentWindow?.postMessage(
+        { fm: FRAME_BRIDGE_VERSION, type: "computers", names: computers },
+        "*",
+      );
+    }
     frame.contentWindow?.postMessage(
       {
         fm: FRAME_BRIDGE_VERSION,
@@ -155,4 +169,70 @@ test("a panel's mount, which says no addresses, leaves its addresses as words", 
     )
     .toContain("https://openrouter.ai/activity");
   expect(await linked("addresses-panel")).toEqual([]);
+});
+
+// A Tailscale short name with a port links in a card, but only for the
+// person's own computers (infinitary-labs/infinitary-apps#660).
+const COMPUTERS_BODY = `
+  <p id="preview">The preview is up at macbook:8300. The old build box at buildbox:8300 is gone, and the review is at 10:30.</p>
+  <p>Status at macbook:8300/status or http://macbook:8300/a; log in with sam@macbook:22; search https://x.dev/?at=macbook:80.</p>
+  <p>The studio serves studio:3000.</p>
+  <p id="late"></p>`;
+
+test("a card body links its words naming one of the person's computers and a port", async () => {
+  const heard = await mount("computers-card", true, {
+    html: COMPUTERS_BODY,
+    computers: ["macbook"],
+  });
+  await expect
+    .poll(() => linked("computers-card"))
+    .toEqual([
+      { href: "http://macbook:8300", words: "macbook:8300" },
+      { href: "http://macbook:8300/status", words: "macbook:8300/status" },
+      { href: "http://macbook:8300/a", words: "http://macbook:8300/a" },
+      { href: "https://x.dev/?at=macbook:80", words: "https://x.dev/?at=macbook:80" },
+      { href: "https://openrouter.ai/activity", words: "https://openrouter.ai/activity" },
+    ]);
+  expect(
+    await inFrame("computers-card", () => document.getElementById("preview")?.textContent),
+  ).toBe(
+    "The preview is up at macbook:8300. The old build box at buildbox:8300 is gone, and the review is at 10:30.",
+  );
+
+  // A computer the window hears of later links where the words already name it.
+  document
+    .querySelector("iframe")
+    ?.contentWindow?.postMessage(
+      { fm: FRAME_BRIDGE_VERSION, type: "computers", names: ["macbook", "studio"] },
+      "*",
+    );
+  await expect
+    .poll(async () => (await linked("computers-card")).map((link) => link.words))
+    .toEqual([
+      "macbook:8300",
+      "macbook:8300/status",
+      "http://macbook:8300/a",
+      "https://x.dev/?at=macbook:80",
+      "studio:3000",
+      "https://openrouter.ai/activity",
+    ]);
+
+  await inFrame("computers-card", () =>
+    document.querySelector<HTMLElement>("#preview a[data-inf-address]")?.click(),
+  );
+  await inFrame("computers-card", () => new Promise((done) => requestAnimationFrame(done)));
+  expect(heard.filter((message) => message.type === "link").map((message) => message.href)).toEqual(
+    ["http://macbook:8300"],
+  );
+});
+
+test("a card body whose host names no computers leaves every short name as words", async () => {
+  await mount("computers-none", true, { html: COMPUTERS_BODY });
+  // The words written later link, so the bridge has read the whole body by then.
+  await expect
+    .poll(() => linked("computers-none"))
+    .toEqual([
+      { href: "https://x.dev/?at=macbook:80", words: "https://x.dev/?at=macbook:80" },
+      { href: "https://openrouter.ai/activity", words: "https://openrouter.ai/activity" },
+    ]);
 });

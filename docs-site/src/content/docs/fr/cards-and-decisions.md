@@ -23,7 +23,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "76ef400f18fbf0a6"
   "#merge-cards":
     "a40769bf23778a27"
   "#things-only-you-can-do":
@@ -199,6 +199,8 @@ Elle marche de la même façon dans une carte passée, dans [toute la conversati
 Une adresse web dans une carte s’ouvre dans votre navigateur par défaut quand vous cliquez dessus, la touchez ou appuyez sur Entrée.
 Cela vaut aussi pour une adresse qu’un membre d’équipage a écrite en texte simple, comme une étape qui dit d’ouvrir une page de connexion, sur votre ordinateur et sur votre iPhone ou iPad.
 Cela concerne les adresses qui commencent par https://, et les adresses http:// de votre propre ordinateur.
+Sur votre ordinateur, l’un de vos ordinateurs écrit par son nom court et un port, comme `macbook:8300`, s’ouvre aussi, comme adresse http://.
+Un nom qui n’est pas celui de l’un de vos ordinateurs reste du texte simple, et votre iPhone ou iPad laisse ces noms en texte.
 Une longue adresse passe à la ligne dans la carte.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
 

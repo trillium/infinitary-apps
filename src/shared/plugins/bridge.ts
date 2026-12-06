@@ -790,6 +790,12 @@ export type HostMessage =
    */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
+  /**
+   * The short names of the person's own computers (`computerLinkNames`,
+   * src/shared/linkify.ts): a card body's bridge links each one's name and
+   * port written as words, such as `macbook:8300`.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "computers"; names: string[] }
   /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each link to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */

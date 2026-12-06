@@ -37,6 +37,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
+import { computerNames } from "./computerNames";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { RecordCost } from "./RecordCost";
 import { RecordAttention, RecordDelivered, RecordGoal, RecordRelations } from "./RecordHead";
@@ -338,7 +339,7 @@ export function RecordCard({
   const [refusedState, setRefusedState] = useState<{ taskId: string; href: string } | null>(null);
   const refusedLink = refusedState?.taskId === taskId ? refusedState.href : null;
   const openLink = (href: string) => {
-    if (!isSafeCardHref(href)) {
+    if (!isSafeCardHref(href, computerNames())) {
       setRefusedState({ taskId, href });
       return;
     }

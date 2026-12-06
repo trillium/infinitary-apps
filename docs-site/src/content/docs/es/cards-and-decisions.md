@@ -23,7 +23,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "76ef400f18fbf0a6"
   "#merge-cards":
     "a40769bf23778a27"
   "#things-only-you-can-do":
@@ -199,6 +199,8 @@ Funciona igual en una tarjeta anterior, en [toda la conversación](/es/the-first
 Una dirección web en una tarjeta se abre en tu navegador predeterminado cuando haces clic en ella, la tocas o pulsas Intro sobre ella.
 Eso incluye una dirección que un tripulante escribió como texto normal, como un paso que dice que abras una página de inicio de sesión, en tu computadora y en tu iPhone o iPad.
 Se aplica a las direcciones que empiezan por https:// y a las direcciones http:// de tu propia computadora.
+En tu computadora, también se abre una de tus computadoras escrita con su nombre corto y un puerto, como `macbook:8300`, como dirección http://.
+Un nombre que no es de una de tus computadoras queda como texto normal, y tu iPhone o iPad deja estos nombres como texto.
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
 

@@ -177429,6 +177429,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     unavailableSchema
   ]);
   const URL_IN_TEXT = "https?:\\/\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]+";
+  const COMPUTER_ADDRESS_IN_TEXT = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
+  const COMPUTER_NAME_JOINED_AFTER = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:/@%";
   const URL_TRAILING_PUNCTUATION = ".,;:!?'";
   const URL_CLOSERS = { ")": "(", "]": "[", "}": "{" };
   const LOOPBACK_HOSTS = ["localhost", "127.0.0.1", "::1", "[::1]"];
@@ -179379,6 +179381,9 @@ ${FRAME_TAG_SCRIPT}
     }
     return depth < 0;
   }
+  function computer(name) {
+    return addresses.computers !== null && Object.prototype.hasOwnProperty.call(addresses.computers, name);
+  }
   // The safe opener's rule (linkify's isSafeCardHref): an address it would refuse stays words.
   function opens(address) {
     var url;
@@ -179386,7 +179391,33 @@ ${FRAME_TAG_SCRIPT}
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX;
+    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX || computer(host);
+  }
+  // Every address the words write that the opener takes, in order and apart
+  // (linkify's addressesIn): each scheme-anchored one, then each computer's
+  // short name and port that no scheme-anchored match covers.
+  function addressesFound(text) {
+    var found = [];
+    var covered = [];
+    var match;
+    ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = ADDRESS_IN_TEXT.exec(text))) {
+      covered.push([match.index, match.index + match[0].length]);
+      var address = addressIn(match[0]);
+      if (address && opens(address)) found.push({ start: match.index, words: address, href: address });
+    }
+    if (addresses.computers === null) return found;
+    COMPUTER_ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = COMPUTER_ADDRESS_IN_TEXT.exec(text))) {
+      var start = match.index;
+      var end = start + match[0].length;
+      if (start > 0 && COMPUTER_NAME_JOINED_AFTER.indexOf(text.charAt(start - 1)) >= 0) continue;
+      if (covered.some(function (range) { return start < range[1] && end > range[0]; })) continue;
+      var words = addressIn(match[0]);
+      var href = "http://" + words;
+      if (computer(words.slice(0, words.indexOf(":")).toLowerCase()) && opens(href)) found.push({ start: start, words: words, href: href });
+    }
+    return found.sort(function (a, b) { return a.start - b.start; });
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {
@@ -179394,20 +179425,16 @@ ${FRAME_TAG_SCRIPT}
     var parts = null;
     var rest = [];
     var at = 0;
-    var match;
-    ADDRESS_IN_TEXT.lastIndex = 0;
-    while ((match = ADDRESS_IN_TEXT.exec(text))) {
-      var address = addressIn(match[0]);
-      if (!address || !opens(address)) continue;
+    addressesFound(text).forEach(function (found) {
       parts = parts || document.createDocumentFragment();
-      if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
+      if (found.start > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, found.start))));
       var link = document.createElement("a");
-      link.setAttribute("href", address);
+      link.setAttribute("href", found.href);
       link.setAttribute("data-inf-address", "");
-      link.textContent = address;
+      link.textContent = found.words;
       parts.appendChild(link);
-      at = match.index + address.length;
-    }
+      at = found.start + found.words.length;
+    });
     if (!parts) return [node];
     if (at < text.length) rest.push(parts.appendChild(document.createTextNode(text.slice(at))));
     node.parentNode.replaceChild(parts, node);
@@ -179484,7 +179511,7 @@ ${FRAME_TAG_SCRIPT}
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var node = walker.nextNode(); node; node = walker.nextNode()) {
       var words = node.nodeValue;
-      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf("://") >= 0)) continue;
+      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf(addresses.computers ? ":" : "://") >= 0)) continue;
       if (!node.parentElement || node.parentElement.closest(UNLINKED)) continue;
       found.push(node);
     }
@@ -180863,9 +180890,11 @@ ${FRAME_TAG_SCRIPT}
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
+  var COMPUTER_ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(COMPUTER_ADDRESS_IN_TEXT)}, "gi");
+  var COMPUTER_NAME_JOINED_AFTER = ${JSON.stringify(COMPUTER_NAME_JOINED_AFTER)};
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
-  var addresses = { on: false };
+  var addresses = { on: false, computers: null };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
@@ -181116,6 +181145,16 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (typeof key === "string") { known[key] = true; any = true; }
       });
       keys.known = any ? known : null;
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
+      else linkWords();
+    } else if (data.type === "computers") {
+      var names = {};
+      var listed = false;
+      (Array.isArray(data.names) ? data.names : []).forEach(function (name) {
+        if (typeof name === "string") { names[name.toLowerCase()] = true; listed = true; }
+      });
+      addresses.computers = listed ? names : null;
+      if (!addresses.on) return;
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
       else linkWords();
     } else if (data.type === "lit") {
@@ -181586,7 +181625,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-hnpsu823Gnaom6oi7E72r5VVyngMWa7TbNS7Uug+NnM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-9Mc+C/9E9ARQQdx6M42gJfA9G6+QCBzVAO58TeP3j1k=";
   const APP_FRAME_SCHEME = "app-frame";
   const FRAME_LIB_HOST = "lib";
   const FRAME_LIB_BOOT = "boot.mjs";
@@ -191739,6 +191778,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.spec = { ...this.spec, taskKeys: keys };
       if (this.ready && keys) this.port.post({ fm: V, type: "tasks", keys: [...keys] });
     }
+    /** Pushes the computer names a card body links; a document not yet born gets them on its `ready`. */
+    setComputers(names) {
+      this.spec = { ...this.spec, computers: names };
+      if (this.ready && names) this.port.post({ fm: V, type: "computers", names: [...names] });
+    }
     /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
     setLitKey(key) {
       if ((this.spec.litKey ?? null) === key) return;
@@ -191814,6 +191858,9 @@ ${FRAME_KEYBOARD_SCRIPT}
           if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
           if (this.spec.markup !== void 0)
             this.port.post({ fm: V, type: "markup", html: this.spec.markup });
+          if (this.spec.computers) {
+            this.port.post({ fm: V, type: "computers", names: [...this.spec.computers] });
+          }
           if (this.spec.onImage || this.spec.onEscape || this.spec.onExpand || this.spec.onSound || this.spec.addresses) {
             this.port.post({
               fm: V,

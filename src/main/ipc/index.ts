@@ -9,7 +9,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { isAllowedWindowOpenUrl } from "@core/openExternal";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
 import { writePrivateFile } from "@core/secrets/custody";
@@ -23,6 +23,7 @@ import {
   type PushPayload,
 } from "@shared/ipc";
 import { isMoveCommand } from "@shared/keyboard";
+import { computerLinkNames } from "@shared/linkify";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
 import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
@@ -272,7 +273,14 @@ export function registerIpc(options: IpcOptions): void {
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
+    // The person's computer names come from the first mate this window
+    // shows, as the window's own link gate read them.
+    const computers = async () =>
+      computerLinkNames(
+        await shell.dispatch("inf:devices:list", []),
+        await shell.dispatch("inf:devices:own-name", []),
+      );
+    if (!(await isAllowedWindowOpenUrl(url, computers))) {
       console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
       return { ok: false as const, refused: true as const };
     }

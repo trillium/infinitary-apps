@@ -28,6 +28,32 @@ export function consentKindOf(
   return undefined;
 }
 
+/**
+ * The connect card's own buttons: they set what a service may press, so only
+ * the captain's window presses them. A grant a service held could not cover
+ * them, or a service with none could give every kind, merge included, to
+ * another.
+ */
+export function isConnectCardButton(action: Pick<CardAction, "effect">): boolean {
+  const effect = action.effect;
+  return (
+    effect?.kind === "host" &&
+    (effect.op === "connector-allow" || effect.op === "connector-decline")
+  );
+}
+
+/** A service pressed a connect card button, which only the captain's window may press. */
+export class ConnectorWindowOnly extends Error {
+  constructor(
+    readonly service: string,
+    readonly card: string,
+  ) {
+    super(
+      `${service} cannot answer the connect card ${card}: what a service may do is the captain's to set in the window.`,
+    );
+  }
+}
+
 /** A press the service's grants do not cover: kept as its pick, never run. */
 export class ConnectorGrantRefused extends Error {
   constructor(

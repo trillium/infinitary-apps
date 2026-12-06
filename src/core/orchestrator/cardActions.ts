@@ -43,7 +43,12 @@ import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { connectorNow, throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import { ConnectorGrantRefused, consentKindOf } from "../connector/grants";
+import {
+  ConnectorGrantRefused,
+  ConnectorWindowOnly,
+  consentKindOf,
+  isConnectCardButton,
+} from "../connector/grants";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -492,6 +497,8 @@ export class CardActions {
     }
     // A connected service presses a consent only on its named grant (docs/connector.md).
     const service = connectorNow();
+    if (service && isConnectCardButton(chosen))
+      throw new ConnectorWindowOnly(service.service, card.id);
     if (service && source === "chrome") {
       const gaps = chromeValue(value)?.answers?.some(
         (answer) => answer.name === VALIDATION_GAPS_FIELD,

@@ -38,6 +38,7 @@ A Not until is a button of the card like any other.
 `consentKindOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names one of nine kinds: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
+The connect card's own buttons (`connector-allow`, `connector-decline`) set the grants, so no grant covers them: `CardActions.act` refuses them to every service (`ConnectorWindowOnly`) and only the captain's window presses them.
 Secrets' approvals are not among them: a service never reaches a Secrets channel.
 `task_button` drop needs the `danger` grant.
 

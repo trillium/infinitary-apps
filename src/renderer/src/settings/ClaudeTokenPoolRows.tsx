@@ -50,11 +50,14 @@ export function ClaudeTokenPoolRows({
     const target = account === "" ? document.querySelector<HTMLElement>("[data-pool-add]") : menu;
     if (target) focusWithRing(target);
   }, [view.tokens]);
+  // A refused move or pause is drawn under the list; the live line alone is hidden from sight.
+  const [refusal, setRefusal] = useState<string | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ account: string; after: boolean } | null>(null);
   /** Says where the token went, or why it did not, and returns the refusal for the row to act on. */
   const move = async (account: string, to: number): Promise<string | null> => {
     const refused = await send({ op: "move", account, to });
+    setRefusal(refused);
     announce(refused ?? m.settingsClaudePoolMoved({ name: account, place: String(to + 1) }));
     return refused;
   };
@@ -70,33 +73,41 @@ export function ClaudeTokenPoolRows({
   };
   if (view.tokens.length === 0) return null;
   return (
-    <ol ref={list} className="fm-pool-rows" data-pool-rows="">
-      {view.tokens.map((token, index) => (
-        <ClaudeTokenPoolRow
-          key={token.account}
-          token={token}
-          index={index}
-          lastIndex={view.tokens.length - 1}
-          neighbour={view.tokens[index + 1]?.account ?? view.tokens[index - 1]?.account ?? ""}
-          onFocusMenu={(account) => {
-            menuToFocus.current = account;
-          }}
-          next={!view.overridden && view.next?.account === token.account}
-          left={view.left[token.account]}
-          send={send}
-          onMove={(to) => move(token.account, to)}
-          dragging={dragging === token.account}
-          drop={over?.account === token.account ? (over.after ? "after" : "before") : null}
-          onDragStart={() => setDragging(token.account)}
-          onDragEnd={() => {
-            setDragging(null);
-            setOver(null);
-          }}
-          onDragOver={(after) => dragging && setOver({ account: token.account, after })}
-          onDrop={(after) => drop(token.account, after)}
-        />
-      ))}
-    </ol>
+    <>
+      <ol ref={list} className="fm-pool-rows" data-pool-rows="">
+        {view.tokens.map((token, index) => (
+          <ClaudeTokenPoolRow
+            key={token.account}
+            token={token}
+            index={index}
+            lastIndex={view.tokens.length - 1}
+            neighbour={view.tokens[index + 1]?.account ?? view.tokens[index - 1]?.account ?? ""}
+            onFocusMenu={(account) => {
+              menuToFocus.current = account;
+            }}
+            next={!view.overridden && view.next?.account === token.account}
+            left={view.left[token.account]}
+            send={send}
+            onRefuse={setRefusal}
+            onMove={(to) => move(token.account, to)}
+            dragging={dragging === token.account}
+            drop={over?.account === token.account ? (over.after ? "after" : "before") : null}
+            onDragStart={() => setDragging(token.account)}
+            onDragEnd={() => {
+              setDragging(null);
+              setOver(null);
+            }}
+            onDragOver={(after) => dragging && setOver({ account: token.account, after })}
+            onDrop={(after) => drop(token.account, after)}
+          />
+        ))}
+      </ol>
+      {refusal ? (
+        <span className="fm-pool-error" role="alert" data-pool-refusal="">
+          {refusal}
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -109,6 +120,7 @@ function ClaudeTokenPoolRow({
   next,
   left,
   send,
+  onRefuse,
   onMove,
   dragging,
   drop,
@@ -125,6 +137,7 @@ function ClaudeTokenPoolRow({
   next: boolean;
   left: number | undefined;
   send: PoolSend;
+  onRefuse: (words: string | null) => void;
   onMove: (to: number) => Promise<string | null>;
   dragging: boolean;
   drop: "before" | "after" | null;
@@ -161,6 +174,10 @@ function ClaudeTokenPoolRow({
     void onMove(to).then((refused) => {
       if (refused !== null) refocus.current = null;
     });
+  };
+  const open = (next: Edit) => {
+    setProblem(null);
+    setEdit(next);
   };
   const close = () => {
     setEdit(null);
@@ -254,7 +271,7 @@ function ClaudeTokenPoolRow({
         label={m.settingsClaudePoolTokenPaused()}
         labelPosition="before"
         checked={token.paused}
-        onChange={(paused) => void run({ op: "pause", account: name, paused })}
+        onChange={(paused) => void send({ op: "pause", account: name, paused }).then(onRefuse)}
       />
       <span data-pool-menu="">
         <RowMenu
@@ -263,18 +280,18 @@ function ClaudeTokenPoolRow({
             {
               id: "rename",
               label: m.settingsClaudePoolTokenRename(),
-              onSelect: () => setEdit("rename"),
+              onSelect: () => open("rename"),
             },
             {
               id: "replace",
               label: m.settingsClaudePoolTokenReplace(),
-              onSelect: () => setEdit("replace"),
+              onSelect: () => open("replace"),
             },
             {
               id: "remove",
               label: m.settingsClaudePoolTokenRemove(),
               tone: "danger",
-              onSelect: () => setEdit("remove"),
+              onSelect: () => open("remove"),
             },
           ]}
         />

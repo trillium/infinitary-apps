@@ -174107,7 +174107,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return { body: body.slice(0, at) + body.slice(end), facts: body.slice(at, end), at };
   }
   const THROUGH_THE_COMMAND = "command";
-  const CONNECTOR_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/;
+  const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
   const CONNECTOR_PREFIX = "connector:";
   const throughSchema = union([
     literal(THROUGH_THE_COMMAND),

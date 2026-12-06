@@ -389,6 +389,8 @@ export class ConnectorTools {
         throw new ToolRefused(
           `${tag.tag} has no button ${button[1]}; it has ${open.actions?.length ?? 0}`,
         );
+      if (tag.version === undefined)
+        throw new ToolRefused(`${tag.tag} is not a card message, so it has no button to press`);
       const answers = tag.answers ?? [];
       const missing = questionFormsOf(open.body).filter(
         (one) => one.required && !answers.some((given) => given.name === one.name),
@@ -648,7 +650,7 @@ export class ConnectorTools {
         run: async (input: { card: string }) => {
           const open = await this.openCard(input.card);
           // Closing a card that still offers a choice dismisses it, which no grant covers.
-          if (open.actions.length > 0)
+          if ((open.actions?.length ?? 0) > 0)
             throw new ToolRefused(
               `${input.card} still offers a choice, so only your choose or the window closes it; close_card closes a note`,
             );

@@ -43871,7 +43871,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -43992,7 +43992,7 @@
         "prefixItems": [
           {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+            "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
           },
           {
             "type": "boolean"
@@ -44616,7 +44616,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -44737,7 +44737,7 @@
         "prefixItems": [
           {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+            "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
           }
         ],
         "items": false,
@@ -45358,7 +45358,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -46154,7 +46154,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -46908,7 +46908,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -47997,7 +47997,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -48739,7 +48739,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -49497,7 +49497,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -50253,7 +50253,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -51036,7 +51036,7 @@
                   "properties": {
                     "name": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                      "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                     },
                     "state": {
                       "type": "string",
@@ -51784,7 +51784,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -52535,7 +52535,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -53306,7 +53306,7 @@
                   "properties": {
                     "name": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                      "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                     },
                     "state": {
                       "type": "string",
@@ -54113,7 +54113,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -54848,7 +54848,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",
@@ -150325,7 +150325,7 @@
               "properties": {
                 "name": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+                  "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
                 },
                 "state": {
                   "type": "string",

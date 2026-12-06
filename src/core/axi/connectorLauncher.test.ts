@@ -111,7 +111,7 @@ function allowOnCard(service: string, grants: string[]) {
   });
 }
 
-function probeCard(id: string, action: { id: string; label: string; effect?: { kind: string } }) {
+function probeCard(id: string, action: { id: string; label: string; effect?: { kind: string; after?: string } }) {
   core.services.supervisor.cards.hostCards.raiseHostCard({
     id,
     title: "A probe",

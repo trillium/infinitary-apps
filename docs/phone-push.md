@@ -119,7 +119,7 @@ Nothing is tried again and a card skipped while waiting is not sent later, since
 
 A notification for a card the captain has since seen, answered or closed is withdrawn from a phone that takes withdrawals (INF-5209's plan, piece 3), so the phone removes it while Infinitary is in the background there.
 `PhonePushes` remembers which cards it pushed to each such phone, in memory only for this run, and reads each cards broadcast beside the notifiers (`PhonePushes.observe`).
-A pushed card is withdrawn once its newest version was seen anywhere (`currentUpdateSeen`), or once it left the stage: gone, ended, or waiting on its author's answer to the captain's reply.
+A pushed card, other than one sent with Show on phone, is withdrawn once its newest version was seen anywhere (`currentUpdateSeen`), or once it left the stage: gone, ended, or waiting on its author's answer to the captain's reply.
 The record does not say which window or device saw a card, so a card seen on the phone itself or in a view of another Mac is withdrawn too.
 A card sent to a phone with Show on phone is kept until its card ends, leaves the stage, or a newer update of it is seen.
 A card seen before the relay answered its push is withdrawn once the relay takes it, against the newest cards broadcast; a push whose card was seen or left the stage while the relay had not answered is withdrawn alone once it does, even if a newer update of the card now waits unread; and only while the phone keeps the push address and key that push went to; a phone that hands the same ones again still shows it, while a new address or key forgets the pushes sent to the old ones.

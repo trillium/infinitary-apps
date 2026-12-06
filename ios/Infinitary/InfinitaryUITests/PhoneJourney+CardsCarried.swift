@@ -54,6 +54,9 @@ extension PhoneJourney {
         XCTAssertTrue(keyboard.waitForAbsence(timeout: 10), app.debugDescription)
         // A library photo in the card's field.
         addPhoneCardPhoto(app: app)
+        // INA-171: Paste in the card's reply field adds a second picture beside the library one.
+        pastePhoneJourneyPicture(app: app, into: app.textViews["card-reply"], chip: "reply-photo-chip")
+        XCTAssertEqual(app.buttons.matching(identifier: "reply-photo-chip").count, 2, "Paste adds to the card's pictures")
         // The footer names what goes with whichever choice is pressed, in the Mac's words, and the choices stay lit.
         let line = app.staticTexts["carried-line"]
         XCTAssertTrue(line.waitForPresence(timeout: 10), app.debugDescription)

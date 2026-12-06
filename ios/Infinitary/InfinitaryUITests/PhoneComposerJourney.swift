@@ -25,6 +25,16 @@ import XCTest
     XCTAssertEqual(input.value as? String, words, "A pasted picture types nothing into the box")
     tapOnPhone(app.buttons["photo-chip"])
     XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 0)
+    // Command-V on a keyboard does the same where a keyboard is attached (the iPad).
+    if UIDevice.current.userInterfaceIdiom == .pad {
+        UIPasteboard.general.image = UIGraphicsImageRenderer(size: CGSize(width: 60, height: 60)).image { context in
+            UIColor.systemOrange.setFill(); context.fill(CGRect(x: 0, y: 0, width: 60, height: 60))
+        }
+        app.typeKey("v", modifierFlags: .command)
+        XCTAssertTrue(app.buttons["photo-chip"].waitForPresence(timeout: 20), "Command-V adds the picture: \(app.debugDescription)")
+        XCTAssertEqual(input.value as? String, words, "Command-V types nothing")
+        tapOnPhone(app.buttons["photo-chip"])
+    }
     addPhoneJourneyPhoto(app: app)
     // INF-944 item 6: the tabs in their order, Activity last. INF-1062: the message box is Home's alone, so Tasks and
     // Activity show none, and the draft waits out of view until Home comes back.

@@ -135,6 +135,7 @@ A question that needs a structured answer uses the questions in the body ([decis
 - The run card `card-run-<rule>` with Send my picks and Not now, which answer each row through its own card's click (`docs/automation.md`, "A run's card").
 - The cost limit card `card-cost-<task>` with Allow more, No limit for this task and Stop here, a host card the first mate answers (`docs/usage.md`, "The cost limit").
 - The answer-delivery notice `card-ask-<message>` (`docs/task-capture.md`) and the project setup card `card-project-setup-<project>` (`docs/fleet.md`).
+- The share card `app-share-<digest>` with Create link and Not now, whose Create link alone makes a read-only share link and is refused from a frame, from an agent's card and from the captain's command (`docs/share-links.md`).
 - Required captain actions after a merge, confirmed by their host button (`docs/required-actions.md`).
 
 ## Checks

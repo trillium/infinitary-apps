@@ -33,6 +33,7 @@
   "refuseShowABrowserPageYouControlFirst": "Show a browser page you have control of first",
   "refuseShowABrowserWithControlAvailableFirst": "Show a browser with control available first",
   "refuseShowACardBesideABrowserPageFirst": "Show a card beside a browser page first",
+  "refuseShowACardToShare": "Show a card your crew or first mate wrote first",
   "refuseShowAStartedTaskThatCanMove": "Show a started task that can move to another computer first",
   "refuseShowAStartedTasksRecordFirst": "Show a started task's record first",
   "refuseShowATaggableTasksRecordFirst": "Show the record of a task whose project has tags first",

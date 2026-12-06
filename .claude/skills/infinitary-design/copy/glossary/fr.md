@@ -51,6 +51,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | conversation | conversation | Never "session" or "transcription" for a crewmate's notes. |
 | cost limit | plafond de coût | A project's estimated-dollar cap; "plafond" keeps it apart from the plan's allowance. |
 | could not start (the Tasks count) | démarrage échoué | "2 démarrages échoués": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
+| Create link (share card button) | Créer le lien | |
 | credits (a provider's, paid past the allowance) | crédits | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
@@ -100,6 +101,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | land, ship (never said) | fusionner | |
 | Leave (a device) | Quitter | |
 | level (a model's slot) | niveau | "slot" is never said: "Niveaux des modèles", "en {level}". |
+| link (a read-only share link) | lien | As in « Copier le lien ». |
+| Links you shared (Settings → General → Sharing) | Liens que vous avez partagés | Quoted « … » mid-sentence. |
 | live validation | validation en direct | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | le journal | Distinct from the task's record, "la fiche". |
 | machine (never said) | ordinateur | "Il fonctionne sur cet ordinateur" in the voice consent line. |
@@ -120,11 +123,13 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Only this time (secrets approval button) | Seulement cette fois | Gives the secret to one run. |
 | out of reach | hors de portée | Never "hors ligne" or "déconnecté". |
 | Overruled (the Wrapped number) | Corrigées | |
+| owner (share page author tag) | propriétaire | |
 | panel | panneau | |
 | part (of a task) | partie | Feminine: "toutes les parties". |
 | passcode (iOS) | code | As French iOS says "Face ID et code". |
 | phone | téléphone | |
 | plan | forfait | The word on a French bill. |
+| planned (a task's state on a share page) | prévue | Feminine, agreeing with tâche. |
 | plugin, extension (never said) | panneau | |
 | Point at | Désigner | The button; "désignez-la" in a sentence. |
 | PR #N | PR #N | Kept as is, in mono. |
@@ -142,6 +147,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | quota, rate limit (never said) | allocation de votre forfait | |
 | rail | colonne | Only in search words ("colonnes"); a plain word for the side column of panels. |
 | reach (another computer) | joindre | "Impossible de joindre {host}", "joint sur ce réseau"; never "atteindre". |
+| read-only | en lecture seule | |
 | reading (of the allowance) | lecture | "la dernière lecture n’est plus à jour", "aucune lecture de l’allocation". |
 | Reasoning | Raisonnement | |
 | rebase merges, merge commits (the host's settings) | fusion par rebasage (rebase), commits de fusion | Named only as the settings where the project lives, with "rebase" beside it because that settings page is in English; the app's own action stays "mettre à jour". |
@@ -168,8 +174,10 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | server, address (a custom API's) | serveur, adresse | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | conversation | |
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |
+| share (by a read-only link) | partager | The Settings section stays « Partage ». |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
+| someone outside / people outside | quelqu’un de l’extérieur / personnes extérieures | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |

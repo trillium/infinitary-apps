@@ -748,6 +748,11 @@ describe("ipc contract", () => {
       "inf:settings:usage-connection:get",
       "inf:settings:usage-connection:remove",
       "inf:settings:usage-connection:save",
+      // The approved share-links plan: a paired window lists, proposes and removes share links;
+      // Copy link, the one answer that names a key, stays on the first mate's own computer.
+      "inf:shares:list",
+      "inf:shares:propose",
+      "inf:shares:remove",
       "inf:shell:preferences",
       "inf:sql:query",
       "inf:standby:keep-home",

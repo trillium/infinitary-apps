@@ -19,6 +19,9 @@ const EVENT_SCREEN_OFFER = contractChange("event-screen-offer");
 /** A rule's run card's Send my picks and Not now (`run-card.md`). */
 const RUN_CARD = contractChange("run-card");
 
+/** The share card's Create link and Not now (`share-links.md`). */
+const SHARE_LINKS = contractChange("share-links");
+
 /** A card's Open Wrapped, an open effect on the Wrapped view (`card-open-wrapped.md`). */
 const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
 
@@ -74,6 +77,16 @@ export function readsEventScreenOffer(changes?: readonly string[], system?: stri
  */
 export function readsRunCard(changes?: readonly string[], system?: string): boolean {
   return system === "ios" || listsChange(changes, RUN_CARD);
+}
+
+/**
+ * Whether a view reads the share card's Create link and Not now
+ * (`share-links.md`): a desktop view that lists the change; the phone reads
+ * a host effect's operation as text. One without it reads the card's words
+ * with no button, and the captain answers it from a view that has it.
+ */
+export function readsShareLinks(changes?: readonly string[], system?: string): boolean {
+  return system === "ios" || listsChange(changes, SHARE_LINKS);
 }
 
 /**
@@ -149,6 +162,8 @@ export interface ActionReads {
   autoSavedResets?: boolean;
   /** Send my picks and Not now on a run card (`readsRunCard`); absent reads as true. */
   runCard?: boolean;
+  /** Create link and Not now on the share card (`readsShareLinks`); absent reads as true. */
+  shareLinks?: boolean;
   /** Open Wrapped, an open effect on the Wrapped view (`readsOpenWrapped`); absent reads as true. */
   openWrapped?: boolean;
   /** Stay on the move-back offer (`readsMoveBackStay`); absent reads as true. */
@@ -172,6 +187,7 @@ export function actionReadsFor(hello: {
     savedReset: readsSavedReset(hello.changes),
     autoSavedResets: readsAutoSavedResets(hello.changes),
     runCard: readsRunCard(hello.changes, hello.system),
+    shareLinks: readsShareLinks(hello.changes, hello.system),
     openWrapped: readsOpenWrapped(hello.changes),
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
     offerAnswers: readsOfferAnswers(hello.changes, hello.system),
@@ -187,6 +203,8 @@ const SECRET_BRING_MARK = '"op":"secrets-bring"';
 const SAVED_RESET_MARK = '"op":"use-saved-reset"';
 const AUTO_SAVED_RESETS_MARK = '"op":"use-saved-resets"';
 const RUN_CARD_MARK = '"op":"answer-run-card"';
+const CREATE_SHARE_MARK = '"op":"create-share-link"';
+const DECLINE_SHARE_MARK = '"op":"decline-share-link"';
 const OPEN_WRAPPED_MARK = '"target":"wrapped"';
 const MOVE_BACK_STAY_MARK = '"op":"decline-move-back"';
 const OFFER_ANSWERS_MARK = '"op":"decline-offer"';
@@ -216,6 +234,12 @@ function unread(action: unknown, reads: ActionReads): boolean {
     return true;
   if (reads.runCard === false && effect.kind === "host" && effect.op === "answer-run-card")
     return true;
+  if (
+    reads.shareLinks === false &&
+    effect.kind === "host" &&
+    (effect.op === "create-share-link" || effect.op === "decline-share-link")
+  )
+    return true;
   if (reads.openWrapped === false && effect.kind === "open" && effect.target === "wrapped")
     return true;
   if (reads.moveBackStay === false && effect.kind === "host" && effect.op === "decline-move-back")
@@ -243,6 +267,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.savedReset !== false &&
     reads.autoSavedResets !== false &&
     reads.runCard !== false &&
+    reads.shareLinks !== false &&
     reads.openWrapped !== false &&
     reads.moveBackStay !== false &&
     reads.offerAnswers !== false
@@ -282,6 +307,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.savedReset === false && text.includes(SAVED_RESET_MARK)) ||
     (reads.autoSavedResets === false && text.includes(AUTO_SAVED_RESETS_MARK)) ||
     (reads.runCard === false && text.includes(RUN_CARD_MARK)) ||
+    (reads.shareLinks === false &&
+      (text.includes(CREATE_SHARE_MARK) || text.includes(DECLINE_SHARE_MARK))) ||
     (reads.openWrapped === false && text.includes(OPEN_WRAPPED_MARK)) ||
     (reads.moveBackStay === false && text.includes(MOVE_BACK_STAY_MARK)) ||
     (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK));

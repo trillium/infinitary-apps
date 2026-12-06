@@ -520,6 +520,12 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       tagCheck: (change) => invoke("inf:projects:tag-check", change),
       suggestTags: (request) => invoke("inf:projects:suggest-tags", request),
     },
+    shares: {
+      propose: (proposal) => invoke("inf:shares:propose", proposal),
+      list: () => invoke("inf:shares:list"),
+      link: (id) => invoke("inf:shares:link", id),
+      remove: (id) => invoke("inf:shares:remove", id),
+    },
     quota: {
       snapshot: () => invoke("inf:quota:snapshot"),
       refresh: () => readableRequest("inf:quota:refresh", () => invoke("inf:quota:refresh")),

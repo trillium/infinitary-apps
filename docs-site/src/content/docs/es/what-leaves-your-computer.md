@@ -22,6 +22,8 @@ source:
     "dc4c93e934515f49"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#pages-you-share":
+    "3a65b90e3ea1832a"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Lo que sale de tu computadora
@@ -139,6 +141,22 @@ Tu clic en **Enviar comentarios** la publica, públicamente, con tu propia cuent
 - Antes de tu clic, una sola cosa va a GitHub: una búsqueda de incidencias parecidas, cuyas palabras pasan la misma comprobación.
 
 Consulta [Obtener ayuda](/es/get-help/#send-feedback-from-the-app).
+
+## Las páginas que compartes {#pages-you-share}
+
+Puedes dejar que alguien de fuera vea un proyecto o unas pocas tarjetas, en solo lectura, a través de un enlace.
+**Compartir este proyecto** y **Compartir esta tarjeta**, en la búsqueda de comandos, muestran una tarjeta que enumera exactamente lo que mostraría el enlace.
+Tu primer oficial muestra la misma tarjeta cuando le pides que comparta un proyecto o algunas tarjetas.
+No se comparte nada hasta que indiques para quién es el enlace y presiones **Crear enlace**.
+
+- El enlace muestra el texto, los gráficos y las imágenes de las tarjetas y, si lo eliges, el hilo de cada tarjeta y los informes de su tarea.
+- Nunca muestra un botón, los avisos propios de Infinitary, otro proyecto ni tu configuración.
+- El enlace de un proyecto muestra las tarjetas nuevas a medida que llegan.
+- El enlace se abre en la computadora donde vive tu primer oficial; llegar a él desde cualquier otro lugar es un paso que preparas tú mismo.
+
+Configuración → **General** → **Compartir** muestra **Enlaces que compartiste**, cuántas veces se abrió cada enlace, y **Copiar enlace** y **Quitar** en cada uno.
+**Quitar** pone fin a un enlace al instante.
+No nos llega nada sobre un enlace.
 
 ## Secretos {#secrets}
 

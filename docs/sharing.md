@@ -7,6 +7,7 @@ This page is the one home for what may leave this machine for us, and the code t
 Settings → General → Sharing on the computer and Settings → General on the phone link it (`PRIVACY_POLICY_PAGE` in `src/shared/sitePages.ts`); the policy is published in English only.
 It does not cover Contribution, which stays hidden and off until approved terms are published.
 Until then this page and the alpha notice (`packaging/alpha-notice.txt`) are what describe the build.
+The same Settings section lists the captain's share links, read-only pages they make for people they choose; those send nothing to us (`docs/share-links.md`).
 
 ## The promise, in code
 

@@ -52,6 +52,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | conversation | cuộc trò chuyện | Never "phiên" or "bản ghi" for a crewmate's notes. |
 | cost limit | giới hạn chi phí | A project's estimated-dollar cap; kept apart from the plan's allowance ("hạn mức"). |
 | could not start (the Tasks count) | không khởi chạy được | Short enough for the collapsed Tasks header; a task's own status keeps its full wording. |
+| Create link (share card button) | Tạo liên kết | |
 | credits (a provider's, paid past the allowance) | tín dụng | ChatGPT's Codex credits; Claude's are called mức dùng thêm. |
 | crew | thủy thủ đoàn | |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
@@ -102,6 +103,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | land, ship (never said) | gộp | |
 | Leave (a device) | Rời khỏi | |
 | level (a model's slot) | mức | "slot" is never said: "Mức mô hình", "ở mức {level}". |
+| link (a read-only share link) | liên kết | As in Sao chép liên kết. |
+| Links you shared (Settings → General → Sharing) | Liên kết bạn đã chia sẻ | |
 | live validation | kiểm chứng trực tiếp | Trying the change for real; kept apart from các kiểm tra. |
 | log (a check's kept output) | nhật ký | Distinct from the task's record, "hồ sơ". |
 | machine (never said) | máy tính | "Chạy trên máy tính này" in the voice consent line. |
@@ -122,6 +125,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Only this time (secrets approval button) | Chỉ lần này | Gives the secret to one run. |
 | out of reach | ngoài tầm với | Never "ngoại tuyến" or "mất kết nối". |
 | Overruled (the Wrapped number) | Đã điều chỉnh | |
+| owner (share page author tag) | chủ sở hữu | |
 | panel | bảng | |
 | part (of a task) | phần | "tất cả các phần". |
 | passcode (iOS) | mật mã | As Vietnamese iOS says "Face ID & Mật mã". |
@@ -129,6 +133,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | phone | điện thoại | |
 | picture | ảnh | |
 | plan | gói | The word on a subscription bill. |
+| planned (a task's state on a share page) | đã lên kế hoạch | |
 | plugin, extension (never said) | bảng | |
 | Point at | Chỉ vào | The button; "chỉ vào đó" in a sentence. |
 | port (a computer's SSH port) | cổng | "cổng, nếu khác 22". |
@@ -149,6 +154,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | quota, rate limit (never said) | hạn mức gói của bạn | |
 | rail | thanh bên | The column of panels at a window's side. |
 | reach (another computer) | liên lạc | "Không thể liên lạc với {host}", matching "ngoài tầm với". |
+| read-only | chỉ đọc | |
 | reading (of the allowance) | lần đọc | "lần đọc gần nhất đã cũ", "chưa có lần đọc hạn mức". |
 | Reasoning | Suy luận | None / Minimal / Low / Medium / High / Extra high: Không / Tối thiểu / Thấp / Trung bình / Cao / Rất cao. |
 | rebase merges, merge commits (the host's settings) | gộp kiểu rebase, commit gộp | Named only as the settings where the project lives; the app's own action stays "cập nhật". |
@@ -177,8 +183,10 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | cuộc trò chuyện | |
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
+| share (by a read-only link) | chia sẻ | The Settings section stays Chia sẻ. |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
+| someone outside / people outside | người bên ngoài | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |
 | start | bắt đầu / khởi chạy | "Đã khởi chạy", "Bắt đầu dự án mới". |
 | starter | gợi ý mở đầu | A sentence start the person finishes. |

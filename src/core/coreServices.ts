@@ -84,6 +84,7 @@ import type { ModelSlots } from "./routing/modelSlots";
 import type { Runbooks } from "./runbooks/runbooks";
 import type { SecretBrings } from "./secrets/bring";
 import type { SecretsSettings } from "./secrets/settings";
+import type { ShareLinks } from "./shares/shareLinks";
 import type { SharingService } from "./sharing/sharingService";
 import type { SomeoneHere } from "./someoneHere";
 import type { SqlService } from "./sql/sqlService";
@@ -235,6 +236,8 @@ export type CoreServices = {
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;
   projectChanges: ProjectChanges;
+  /** Read-only links to one project or picked cards, and their listener (docs/share-links.md). */
+  shareLinks: ShareLinks;
   /** The one look, per project, for files of the team queue the app once shipped. */
   teamQueueLeft: TeamQueueLeft;
   /** The captain's own batches of approved changes, one line and one open batch per project. */

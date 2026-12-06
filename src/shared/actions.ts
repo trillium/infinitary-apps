@@ -73,6 +73,7 @@ import {
 import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
+import { type ShareLinksView, shareLinkIdSchema, shareProposalSchema } from "./shareLinks";
 import type { SharingView } from "./sharing";
 import { showLines } from "./showActions";
 import { type DeviceSignIns, signInPlace } from "./signIns";
@@ -396,6 +397,33 @@ const actionLines = {
     toRequest: (v) => [v.repoId],
     readValue: (c) => ({ projects: (c as RepoView[]).map(({ id, name }) => ({ id, name })) }),
     done: (v) => `Removed project ${(v.repo as RepoView).name}`,
+  },
+  "share-link": {
+    area: "general",
+    tier: "hands",
+    proposes: true,
+    change: "inf:shares:propose",
+    current: "inf:shares:list",
+    value: shareProposalSchema,
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Propose a read-only link for someone outside the app when the captain asks to share a project or some cards: pass project (its task key) or cards (their ids), and forWhom when they named the person. app_change checks it, changes nothing and puts up the captain's share card, which lists what the link would show; only their Create link click makes it, and the link itself never reaches you. The app's own notices are never shared. Settings → General → Sharing lists each link, and share-remove ends one.",
+    toRequest: (v) => [v],
+    readValue: (c) => ({ links: (c as ShareLinksView).links }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: () => "Put up the share card",
+  },
+  "share-remove": {
+    area: "general",
+    tier: "asked",
+    change: "inf:shares:remove",
+    current: "inf:shares:list",
+    value: z.strictObject({ id: shareLinkIdSchema }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "End a share link at once when the captain asks, by its id from current: its page answers nothing from then on.",
+    toRequest: (v) => [v.id],
+    readValue: (c) => ({ links: (c as ShareLinksView).links }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: () => "Ended a share link",
   },
   "project-settings": {
     area: "projects",

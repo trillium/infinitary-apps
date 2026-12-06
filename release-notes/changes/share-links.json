@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "share-links",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Share a project or a card with someone outside by a read-only link",
+      "body": "Choose Share this project or Share this card from the keyboard's command search, or ask your first mate. A card lists exactly what the link shows; only your Create link makes it. The page shows the cards' words, figures and pictures with no buttons, and new cards in a shared project appear as they come. Settings → General → Sharing lists each link, how often it was opened, and Remove, which ends it at once. For now a link opens only on this computer.",
+      "picture": {
+        "dark": "share-links-dark.webp",
+        "light": "share-links-light.webp",
+        "alt": "The share card for a project, listing what the link shows, a field for who it is for, and Create link"
+      },
+      "docsSite": ["what-leaves-your-computer", "settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

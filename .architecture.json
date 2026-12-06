@@ -129,6 +129,10 @@
     {
       "name": "usage collectors",
       "about": "The OpenTelemetry collectors a company or a person points the usage report at"
+    },
+    {
+      "name": "people outside",
+      "about": "The browsers of the people a share link was made for"
     }
   ],
   "links": [
@@ -321,6 +325,11 @@
       "from": "main",
       "to": "Installed browsers",
       "why": "opens task browsers with a private pipe and isolated profiles"
+    },
+    {
+      "from": "core",
+      "to": "people outside",
+      "why": "serves share links' read-only pages"
     }
   ]
 }

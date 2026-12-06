@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "97c7780bc51f87b9"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -75,6 +75,8 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
 - “**共享**”中有“**诊断**”开关、一行说明无论该开关如何设置检查更新都会告诉我们什么的文字，以及“**哪些内容会离开这台电脑**”。
   “**隐私政策**”会在浏览器中打开我们的英文隐私政策；手机的设置 → **通用** 中也有。
   请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
+  它们下方的“**你共享的链接**”列出你为外部人员制作的只读链接，每个都带有“**复制链接**”和“**移除**”。
+  请参阅[你共享的页面](/zh-hans/what-leaves-your-computer/#pages-you-share)。
 - “**版本**”会写出你运行的版本，并可再次打开你看过的每一条发布说明。
   在它下面，Infinitary 会说明你是否已是最新版本，并带有一个按钮，例如“**检查更新**”。
   请参阅[更新和移除 Infinitary](/zh-hans/update-and-remove/)。

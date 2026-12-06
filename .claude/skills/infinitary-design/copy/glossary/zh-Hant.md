@@ -52,6 +52,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | connection (between concepts) | 關聯 | A graph link, counter 條. |
 | connection file | 連線檔案 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 對話 | Also used for a crewmate's session; 工作階段 is avoided. |
+| Create link (share card button) | 建立連結 | |
 | credits (a provider's, paid past the allowance) | 點數 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | 船員 | Chinese needs no plural; the orbit label reads 船員 and counts take 位. |
 | crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
@@ -102,7 +103,9 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | land, ship (never said) | 合併 | Never 落地 or 上線. |
 | Leave (a device) | 退出 | As in {name} 已退出. |
 | level (a model's level; also "slot") | 等級 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| link (a read-only share link) | 連結 | The same word as the link that adds a device. |
 | link (to add a device) | 連結 | The one-time link that adds a computer or phone. |
+| Links you shared (Settings → General → Sharing) | 你分享的連結 | |
 | live validation | 實際驗證 | Trying the change for real; kept apart from the checks. |
 | local merge | 本機合併 | Taiwan writes 本機, not 本地. |
 | log (a check's kept output) | 日誌 | Distinct from the record, 紀錄. |
@@ -122,6 +125,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Only this time (secrets approval button) | 僅此一次 | Gives the secret to one run. |
 | out of reach | 連絡不上 | Avoids 離線 (offline) and 斷線 (disconnected). |
 | Overruled (the Wrapped number) | 推翻建議 | |
+| owner (share page author tag) | 擁有者 | Taiwan's word, never 所有者. |
 | panel | 面板 | Counter 個. |
 | part (of a task) | 部分 | 各個部分 for its parts. |
 | personal context (Knowledge) | 個人背景 | What the person tells the first mate about themselves. |
@@ -129,6 +133,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | pin (a task) | 釘選 | Taiwan's word, as for a pinned model. |
 | place (a secret's, such as staging or production) | 用途場所 | Tells two secrets with the same name apart; the field is 用途場所（選填）. |
 | plan | 方案 | Taiwan's word for a subscription plan. |
+| planned (a task's state on a share page) | 計畫中 | |
 | plugin, extension (never said) | 面板 | Never 外掛. |
 | Point at | 指向 | The button and the verb alike. |
 | port (a computer's SSH port) | 連接埠 | Taiwan's word; 端口 is mainland. |
@@ -148,6 +153,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | quota, rate limit (never said) | 方案額度 | Never 配額. |
 | rail | 側欄 | Used in command search words. |
+| read-only | 唯讀 | |
 | reading (of the allowance) | 讀數 / 讀取 | The noun is 讀數 and the verb 讀取, as in 尚未讀取. |
 | Reasoning | 推理 | The fact strip's label. |
 | rebase merges, merge commits (the host's settings) | rebase 合併、合併提交 | Named only as the settings where the project lives, where rebase stays in English; the app's own action stays 更新到最新. |
@@ -178,9 +184,11 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
 | Settings | 設定 | Taiwan's word; 設置 is mainland. |
 | SHA, hash (never said) | 版本 | Never 雜湊. |
+| share (by a read-only link) | 分享 | Matches the Settings section 分享. |
 | shortcut | 快速鍵 | Taiwan's word; 快捷鍵 is mainland. |
 | sign in again | 重新登入 | Standard. |
 | sign-in / sign in | 登入 | Taiwan's word; 登錄 is mainland. |
+| someone outside / people outside | 外部人士 | Also the name a share link keeps when none is typed. |
 | standing direction | 長期指引 | A direction meant to last; 指引 alone where the context is clear. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回覆 | |
 | start | 開始 | Standard. |

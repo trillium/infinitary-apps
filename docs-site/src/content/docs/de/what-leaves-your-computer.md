@@ -22,6 +22,8 @@ source:
     "dc4c93e934515f49"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#pages-you-share":
+    "3a65b90e3ea1832a"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Was deinen Computer verlässt
@@ -139,6 +141,22 @@ Dein Klick auf **Feedback absenden** veröffentlicht es, öffentlich, unter dein
 - Vor deinem Klick geht eines an GitHub: eine Suche nach ähnlichen Issues, deren Worte dieselbe Prüfung durchlaufen.
 
 Siehe [Hilfe bekommen](/de/get-help/#send-feedback-from-the-app).
+
+## Seiten, die du teilst {#pages-you-share}
+
+Du kannst jemanden von außen über einen Link ein Projekt oder ein paar Karten ansehen lassen, nur zum Lesen.
+**Dieses Projekt teilen** und **Diese Karte teilen** in der Befehlssuche zeigen eine Karte, die genau aufführt, was der Link zeigen würde.
+Dein erster Offizier zeigt dieselbe Karte, wenn du ihn bittest, ein Projekt oder einige Karten zu teilen.
+Geteilt wird erst, wenn du angibst, für wen der Link ist, und auf **Link erstellen** drückst.
+
+- Der Link zeigt Text, Grafiken und Bilder der Karten und, wenn du willst, den Verlauf jeder Karte und die Berichte ihrer Aufgabe.
+- Er zeigt nie eine Schaltfläche, die eigenen Hinweise von Infinitary, ein anderes Projekt oder deine Einstellungen.
+- Der Link eines Projekts zeigt neue Karten, sobald sie dazukommen.
+- Der Link öffnet sich auf dem Computer, auf dem dein erster Offizier lebt; ihn von anderswo zu erreichen, richtest du selbst ein.
+
+Einstellungen → **Allgemein** → **Teilen** führt **Von dir geteilte Links** auf, jeden mit der Angabe, wie oft er geöffnet wurde, und mit **Link kopieren** und **Entfernen**.
+**Entfernen** beendet einen Link sofort.
+Nichts über einen Link geht an uns.
 
 ## Geheimnisse {#secrets}
 

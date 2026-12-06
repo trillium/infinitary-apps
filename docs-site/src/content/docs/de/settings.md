@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "97c7780bc51f87b9"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -75,6 +75,8 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Allgemein** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+  Darunter listet **Von dir geteilte Links** die Links nur zum Lesen auf, die du für Leute von außen erstellt hast, mit **Link kopieren** und **Entfernen** für jeden.
+  Siehe [Seiten, die du teilst](/de/what-leaves-your-computer/#pages-you-share).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
   Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
   Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).

@@ -337,6 +337,12 @@
       "group": "The app's upkeep"
     },
     {
+      "name": "shares",
+      "path": "src/core/shares",
+      "about": "Read-only links to a project or picked cards for someone outside, and the page that serves them",
+      "group": "The app's upkeep"
+    },
+    {
       "name": "usageReport",
       "path": "src/core/usageReport",
       "about": "Infinitary's own usage report, one format per destination",
@@ -420,6 +426,10 @@
     {
       "name": "usage collectors",
       "about": "The OpenTelemetry collectors a company or a person points the usage report at"
+    },
+    {
+      "name": "people outside",
+      "about": "The browsers of the people a share link was made for"
     }
   ],
   "links": [
@@ -2147,6 +2157,46 @@
       "from": "routing",
       "to": "antigravity",
       "why": "reads the thinking levels the program offers"
+    },
+    {
+      "from": "shares",
+      "to": "orchestrator",
+      "why": "puts up the share card, runs its Create link and reads card threads"
+    },
+    {
+      "from": "shares",
+      "to": "tasks",
+      "why": "reads a shared project's tasks and reports"
+    },
+    {
+      "from": "shares",
+      "to": "storage",
+      "why": "reads the cards a link shows"
+    },
+    {
+      "from": "shares",
+      "to": "devices",
+      "why": "writes its file privately"
+    },
+    {
+      "from": "shares",
+      "to": "shared",
+      "why": "reads share shapes, page policies and words"
+    },
+    {
+      "from": "shares",
+      "to": "people outside",
+      "why": "serves a link's read-only pages"
+    },
+    {
+      "from": "orchestrator",
+      "to": "shares",
+      "why": "asks for the share card the first mate proposes"
+    },
+    {
+      "from": "connection",
+      "to": "shares",
+      "why": "leaves the share card's buttons off older views"
     }
   ],
   "machines": [

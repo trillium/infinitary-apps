@@ -54,6 +54,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | concept / finding | مفهوم / نتيجة | As the card references already say; "نتيجة" is feminine. |
 | connection file | ملف الاتصالات | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | المحادثة | Also said for a crewmate's session ("محادثة فرد الطاقم"), never "جلسة". |
+| Create link (share card button) | إنشاء رابط | Quoted «إنشاء رابط» mid-sentence. |
 | credits (a provider's, paid past the allowance) | الاعتمادات | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | الطاقم | |
 | crew's browser | متصفح الطاقم | |
@@ -110,6 +111,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | land, ship (never said) | دمج | |
 | Leave (a device) | مغادرة | "غادر {name}." in the feed. |
 | level (premium / high / medium / low) | مستوى | Plural "مستويات"; "model slots" is "مستويات النماذج", never a word for slot. |
+| link (a read-only share link) | رابط | As in نسخ الرابط. |
+| Links you shared (Settings → General → Sharing) | الروابط التي شاركتها | |
 | live validation | التحقق المباشر | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | سجل التشغيل | Never "سجل" alone, which reads as the task's record ("سجل المهمة"). |
 | machine, server, home computer (never said) | الحاسوب باسمه | "هذا الحاسوب" on itself. |
@@ -132,6 +135,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Only this time (secrets approval button) | هذه المرة فقط | Gives the secret to one run. |
 | out of reach | خارج المتناول | Chosen over "غير متصل", which is the "offline" the vocabulary avoids. |
 | Overruled (the Wrapped number) | خالفت التوصية | |
+| owner (share page author tag) | المالك | |
 | panel | لوحة | Plural "لوحات"; "لوحة المفاتيح" stays the keyboard. |
 | part (of a task) | جزء | Plural "أجزاء"; the task that holds them is "المهمة الحاوية". |
 | passcode (iOS) | رمز الدخول | Apple's Arabic word. |
@@ -140,6 +144,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | pin / unpin (a task) | تثبيت / إلغاء التثبيت | |
 | plan (a task's plan) | خطة | |
 | plan (what the person subscribes to) | باقة | Kept apart from a task's "خطة" so one word never names two things. |
+| planned (a task's state on a share page) | مخطط لها | Feminine, agreeing with مهمة. |
 | plugin, extension (never said) | لوحة | |
 | Point at | الإشارة إلى | The button's verbal noun; the imperative in a sentence is "أشر إليه". |
 | port (a computer's SSH port) | منفذ | "ومنفذه إن لم يكن 22". |
@@ -160,6 +165,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Quick answer (a card's mark) | إجابة سريعة | The chip on a quick answer's card. |
 | quota, rate limit (never said) | رصيد باقتك | "حصة" appears only as an extra search word. |
 | rail | شريط | Only in search words ("أشرطة"), for the side column of panels. |
+| read-only | للقراءة فقط | |
 | Reasoning | الاستدلال | As the task facts already say it. |
 | rebase merges, merge commits (the host's settings) | الدمج بإعادة التأسيس (rebase)، إيداعات الدمج | Named only as the settings where the project lives, with "rebase" beside it because that settings page is in English; the app's own action stays "تحديثه بآخر التغييرات". |
 | record (a Usage record) | سجل | Plural "سجلات". |
@@ -187,7 +193,9 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | server (a model API server) | الخادم | Only for the custom API form, where the person types a server address; a computer is still never "خادم". |
 | session, transcript (never said) | المحادثة | |
 | Settings | الإعدادات | |
+| share (by a read-only link) | مشاركة | The Settings section stays المشاركة. |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
+| someone outside / people outside | شخص من الخارج / أشخاص من الخارج | Also the name a share link keeps when none is typed. |
 | standing direction | توجيه دائم | Plural "توجيهات دائمة". |
 | standing reply (your words kept on a task, which pass its holds) | الرد القائم | |
 | start | بدء | "بدأت" in the feed. |

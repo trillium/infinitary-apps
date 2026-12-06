@@ -154,6 +154,28 @@ export function panelFrameCsp(
 }
 
 /**
+ * A share link's page (docs/share-links.md), which a browser outside the app
+ * opens: no script runs at all, it loads only its own pictures, and it frames
+ * only its own card bodies. Its addresses are relative, so a proxy in front of
+ * the listener changes nothing here.
+ */
+export const SHARE_PAGE_CSP =
+  // i18n-exempt: a Content-Security-Policy header, never shown
+  "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+
+/**
+ * A shared card's body, framed by its page: resting markup with no script, in
+ * a sandbox with no tokens at all, whose `sandbox` directive also holds when
+ * the body is opened by itself. Pictures come only from the link's own paths
+ * or the body's inline data.
+ */
+export const SHARE_BODY_CSP =
+  "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; sandbox";
+
+/** The sandbox attribute a share page frames a body with: no tokens. */
+export const SHARE_BODY_SANDBOX = "";
+
+/**
  * CSP directives that would each open a network path if ever added with a
  * network source. `font-src` and `img-src` are on the list on purpose: the
  * test allows each ONLY with its own constant as its whole value - the host's

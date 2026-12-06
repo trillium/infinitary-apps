@@ -27,6 +27,12 @@ import {
   shellEffectSchema,
 } from "../cards";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
+import {
+  shareLinkIdSchema,
+  shareLinksViewSchema,
+  shareProposalSchema,
+  shareProposedSchema,
+} from "../shareLinks";
 import { taskBrowserHandleSchema } from "../taskBrowser";
 import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
 
@@ -362,5 +368,38 @@ export const cardChannels = {
       z.boolean().optional(),
     ]),
     response: cardThreadSchema,
+  },
+  // Read-only links to one project or picked cards (docs/share-links.md). A
+  // proposal only puts up the app's share card; only the captain's Create
+  // link click on it makes a link. The list never carries a link's key.
+  "inf:shares:propose": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([shareProposalSchema]),
+    response: shareProposedSchema,
+  },
+  "inf:shares:list": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: shareLinksViewSchema,
+  },
+  // Copy link: the one answer that carries a key, kept to this computer's
+  // own window, where the address it names answers.
+  "inf:shares:link": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([shareLinkIdSchema]),
+    response: z.string(),
+  },
+  "inf:shares:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([shareLinkIdSchema]),
+    response: shareLinksViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

@@ -46,6 +46,11 @@ export type AppPaths = {
    */
   privateSitesFile: string;
   /**
+   * The captain's share links (docs/share-links.md): one 0600 file in a 0700
+   * folder holding each link's key, written only by `ShareStore`.
+   */
+  shareLinksFile: string;
+  /**
    * The freeze recorder's bounded record (docs/freeze-recorder.md): one
    * JSON line per main thread stall, written only by its watchdog thread.
    */
@@ -192,6 +197,7 @@ export function appPathsFor(userData: string): AppPaths {
     devicesDir: join(userData, "devices"),
     webSignInsDir: join(userData, "web-sign-ins"),
     privateSitesFile: join(userData, "private-sites.json"),
+    shareLinksFile: join(userData, "shares", "shares.json"),
     freezeRecordPath: join(userData, "freezes.jsonl"),
     freezeTallyPath: join(userData, "freeze-tally.json"),
     passRecordPath: join(userData, "minute-passes.jsonl"),

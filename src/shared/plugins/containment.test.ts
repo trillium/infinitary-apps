@@ -14,6 +14,9 @@ import {
   NETWORK_CSP_DIRECTIVES,
   panelFrameCsp,
   panelScriptSources,
+  SHARE_BODY_CSP,
+  SHARE_BODY_SANDBOX,
+  SHARE_PAGE_CSP,
   SRCDOC_FONT_SOURCE,
   SRCDOC_FRAME_CSP,
   STRUCTURALLY_IMPOSSIBLE,
@@ -97,6 +100,32 @@ describe("the plugin frame boundary", () => {
       `'${FRAME_BRIDGE_SHA256}'`,
       "'sha256-template'",
     ]);
+  });
+
+  // The share-links plan's step 4, approved by the captain: a share page and
+  // the card bodies it frames are resting markup, scripts never run, and
+  // nothing loads but the link's own pictures (docs/share-links.md).
+  it("serves a share link's page and bodies with no script, no network and a tokenless sandbox", () => {
+    // The page frames only its own bodies; a body frames nothing.
+    for (const [csp, allowed] of [
+      [SHARE_PAGE_CSP, { "img-src": ["'self'"], "frame-src": ["'self'"] }],
+      [SHARE_BODY_CSP, { "img-src": ["'self'", "data:"] }],
+    ] as const) {
+      const share = directives(csp);
+      expect(share.get("default-src")).toEqual(["'none'"]);
+      expect(share.has("script-src")).toBe(false);
+      for (const directive of NETWORK_CSP_DIRECTIVES) {
+        const sources = (allowed as Record<string, readonly string[]>)[directive];
+        if (sources) expect(share.get(directive), directive).toEqual(sources);
+        else expect(share.has(directive), directive).toBe(false);
+      }
+      expect(share.get("form-action")).toEqual(["'none'"]);
+      expect(share.get("base-uri")).toEqual(["'none'"]);
+    }
+    expect(directives(SHARE_PAGE_CSP).get("frame-ancestors")).toEqual(["'none'"]);
+    // A body opened by itself is still sandboxed, with no token.
+    expect(directives(SHARE_BODY_CSP).get("sandbox")).toEqual([]);
+    expect(SHARE_BODY_SANDBOX).toBe("");
   });
 
   // INF-145's review, decided for the captain's security ask: a project font

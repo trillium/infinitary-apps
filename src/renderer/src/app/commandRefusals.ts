@@ -462,6 +462,18 @@ const REFUSALS: Readonly<
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
+  "share.card": (s) => {
+    const refused = cardRefusal(s);
+    if (refused) return refused;
+    const entry = shownEntry(s);
+    // A closed card shares as itself; the core refuses one of the app's own notices.
+    if (entry?.pastCardId !== undefined) return null;
+    return !entry || isHeldEntry(entry) || entry.author === "host"
+      ? m.refuseShowACardToShare()
+      : null;
+  },
+  "share.project": (_s, facts) =>
+    facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),
   "cards.next-tab": (s) => tabRefusal(s, "cards.next-tab"),
   "cards.previous-tab": (s) => tabRefusal(s, "cards.previous-tab"),

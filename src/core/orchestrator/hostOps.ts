@@ -28,6 +28,7 @@ import {
   dropStartedRefusal,
 } from "@shared/recordDrop";
 import { assignedToFirstmate } from "@shared/routingPolicy";
+import { SHARE_LINKS_SETTINGS_ITEM } from "@shared/shareLinks";
 import {
   queueMissingRefusal,
   queueStartedBacklogRefusal,
@@ -132,6 +133,15 @@ export class HostOps {
   /** The event screen's offer card turns the screen on (docs/automation.md, "Offering the screen"). */
   setEventScreen(turnOn: (arg: string | undefined) => void): void {
     this.eventScreen = turnOn;
+  }
+
+  private shareLinks:
+    | ((arg: string | undefined, answers?: readonly CardAnswer[]) => void)
+    | undefined;
+
+  /** The share card's Create link makes the link (docs/share-links.md). */
+  setShareLinks(create: (arg: string | undefined, answers?: readonly CardAnswer[]) => void): void {
+    this.shareLinks = create;
   }
 
   /** App-raised offer cards record a no across restarts (`OfferAnswers`, INF-9313 part 2). */
@@ -297,6 +307,19 @@ export class HostOps {
         return {};
       case "decline-project":
         this.projectSetup?.decline(effect.arg);
+        return {};
+      case "create-share-link":
+        this.shareLinks?.(effect.arg, answers);
+        return {
+          effect: {
+            kind: "open",
+            target: "settings",
+            section: "general",
+            item: SHARE_LINKS_SETTINGS_ITEM,
+          },
+        };
+      case "decline-share-link":
+        // Not now makes nothing: the card's close is the whole answer.
         return {};
       case "move-task": {
         // The sign-in card's Move (INF-849): `arg` is the task, the

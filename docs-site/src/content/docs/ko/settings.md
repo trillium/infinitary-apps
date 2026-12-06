@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "97c7780bc51f87b9"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -78,6 +78,8 @@ description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반�
 - **공유**에는 **진단** 스위치, 그 스위치와 상관없이 업데이트 확인이 저희에게 알리는 내용에 대한 한 줄, 그리고 **이 컴퓨터에서 나가게 될 내용**이 있어요.
   **개인정보 처리방침**은 영어로 된 개인정보 처리방침을 브라우저에서 열어요. 휴대폰의 설정 → **일반**에도 있어요.
   [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)을 보세요.
+  그 아래의 **공유한 링크**에는 외부 사람을 위해 만든 읽기 전용 링크가 링크마다 **링크 복사**, **제거**와 함께 나와요.
+  [선장님이 공유하는 페이지](/ko/what-leaves-your-computer/#pages-you-share)를 보세요.
 - **버전**은 쓰고 있는 버전을 알려 주고, 보여 줬던 릴리스 노트를 다시 열어요.
   그 아래에서 Infinitary가 최신 상태인지 알려 주고, **업데이트 확인** 같은 버튼이 있어요.
   [Infinitary 업데이트와 제거](/ko/update-and-remove/)를 보세요.

@@ -3091,6 +3091,38 @@
       <string>%1$ld tasks</string>
     </dict>
   </dict>
+  <key>settingsShareLinksCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld card</string>
+      <key>other</key>
+      <string>%1$ld cards</string>
+    </dict>
+  </dict>
+  <key>settingsShareLinksOpened</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Opened %1$ld time, last %2$@</string>
+      <key>other</key>
+      <string>Opened %1$ld times, last %2$@</string>
+    </dict>
+  </dict>
   <key>settingsSubscriptionsSavedResets</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3249,6 +3281,54 @@
       <string>%2$@ shows %1$ld number, and peak crew always leads. Press one on the picture to change it.</string>
       <key>other</key>
       <string>%2$@ shows %1$ld numbers, and peak crew always leads. Press one on the picture to change it.</string>
+    </dict>
+  </dict>
+  <key>shareCardShowsMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>and %1$ld more card</string>
+      <key>other</key>
+      <string>and %1$ld more cards</string>
+    </dict>
+  </dict>
+  <key>shareCardTitleCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Share %1$ld card by a read-only link</string>
+      <key>other</key>
+      <string>Share %1$ld cards by a read-only link</string>
+    </dict>
+  </dict>
+  <key>sharePickedTitle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld shared card</string>
+      <key>other</key>
+      <string>%1$ld shared cards</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

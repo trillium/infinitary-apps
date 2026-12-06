@@ -49,6 +49,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | concept / finding | 개념 / 발견 | As the card references already say |
 | connection file | 연결 파일 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 대화 | Replaces session and transcript; "The crewmate's session" is 선원의 대화 |
+| Create link (share card button) | 링크 만들기 | |
 | credits (a provider's, paid past the allowance) | 크레딧 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | 선원들 | The first mate's helpers as a group |
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
@@ -103,6 +104,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | land, ship | (not used) | 병합 instead |
 | Leave (a device) | 나가기 | "{name} left." is {name} 컴퓨터가 나갔어요. |
 | level (premium / high / medium / low) | 수준 | Settings → Models places; "Reset model slots" is 모델 수준 재설정, never 슬롯 |
+| link (a read-only share link) | 링크 | As in 링크 복사. |
+| Links you shared (Settings → General → Sharing) | 공유한 링크 | |
 | live validation | 실제 검증 | Trying the change for real; kept apart from the checks |
 | log (a check's kept output) | 로그 | Plain loanword, distinct from the record, 기록. |
 | machine | (not used) | 컴퓨터 instead |
@@ -124,6 +127,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Only this time (secrets approval button) | 이번만 | Gives the secret to one run. |
 | out of reach | 연락 닿지 않음 | Avoids 오프라인 and 연결 끊김 |
 | Overruled (the Wrapped number) | 추천 변경 | |
+| owner (share page author tag) | 소유자 | |
 | panel | 패널 | |
 | part (of a program) | 부분 | "Part of" is 상위 작업 |
 | passcode (iOS) | 암호 | iOS's own word. |
@@ -131,6 +135,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | pin / unpin (a task) | 고정 / 고정 해제 | |
 | plan (a task's steps) | 계획 | "Why there was no plan" is 계획이 없었던 이유 |
 | plan (billing) | 요금제 | |
+| planned (a task's state on a share page) | 계획됨 | |
 | plugin, extension | (not used) | 패널 instead |
 | Point at | 가리키기 | The button, as a noun phrase. |
 | PR #N | PR #N | Kept as written, in mono |
@@ -150,6 +155,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Quick answer (a card's mark) | 빠른 답변 | The chip on a quick answer's card. |
 | quota, rate limit | (not used) | 사용 한도 instead |
 | rail | 레일 | Only in command search words |
+| read-only | 읽기 전용 | |
 | Reasoning | 추론 | |
 | rebase merges, merge commits (the host's settings) | 리베이스 병합, 병합 커밋 | Named only as the settings where the project lives; the app's own action stays 최신 상태로 맞추다 |
 | rebase, conflict | (not used) | 최신 상태로 맞추다 and 겹치다 instead |
@@ -178,7 +184,9 @@ Particles after a filled value are avoided by word order, or written in the pair
 | send back (a change out of a batch) | 돌려보내다 | 이유와 함께 돌려보내기 |
 | session, transcript | (not used) | 대화 instead |
 | Settings | 설정 | |
+| share (by a read-only link) | 공유 | Matches the Settings section 공유. |
 | sign-in / sign in | 로그인 / 로그인하다 | Korean software uses 로그인 for both the noun and the verb |
+| someone outside / people outside | 외부 사람 | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |
 | start | 시작 | |
 | starter | 시작 문구 | |

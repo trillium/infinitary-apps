@@ -101,6 +101,7 @@ import { JobEnds, type Told } from "./session/conversationRules";
 import { homePersonalSetOver } from "./session/homePersonalSet";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import type { SessionFactories } from "./session/session";
+import { startShareLinks } from "./shares/homeShares";
 import { SharingService } from "./sharing/sharingService";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
@@ -1138,6 +1139,8 @@ export async function createServices(
   supervisor.hostOps.setDeclineOffer((arg) => {
     offerAnswers.recordFromArg(arg);
   });
+  // Read-only links to one project or picked cards (docs/share-links.md).
+  const shareLinks = startShareLinks({ paths, tasks, cardStore, supervisor, now: ticker.now });
   const { scheduleStore, eventScreenOffer, scheduler, projectFiles } = startHomeAutomation({
     db,
     decisions,
@@ -1223,6 +1226,7 @@ export async function createServices(
     panelMounts,
     projectSetups,
     projectChanges,
+    shareLinks,
   });
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
@@ -1602,6 +1606,7 @@ export async function createServices(
     projectSetups,
     projectContributions,
     projectChanges,
+    shareLinks,
     teamQueueLeft,
     batches,
     workspace,

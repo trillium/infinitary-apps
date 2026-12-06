@@ -28,6 +28,7 @@ import type { Runbooks } from "../runbooks/runbooks";
 import type { SecretsSettings } from "../secrets/settings";
 import { readSelfSourceAsync, type SelfSourceFacts } from "../selfSource/resolve";
 import type { SessionFactories } from "../session/session";
+import type { ShareLinks } from "../shares/shareLinks";
 import type { SharingService } from "../sharing/sharingService";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
@@ -105,6 +106,7 @@ export function startHomeFirstmate({
   panelMounts,
   projectSetups,
   projectChanges,
+  shareLinks,
 }: {
   corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
   workDevices: Pick<WorkDevices, "runningVersions">;
@@ -167,6 +169,7 @@ export function startHomeFirstmate({
   panelMounts: HomePersonal["panelMounts"];
   projectSetups: Pick<ProjectSetups, "propose">;
   projectChanges: Pick<ProjectChanges, "request">;
+  shareLinks: Pick<ShareLinks, "propose">;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
 }): FirstmateAgent {
@@ -293,6 +296,7 @@ export function startHomeFirstmate({
     },
     installPlugin: (request) => pluginInstaller.install(request),
     proposeProject: (value) => projectSetups.propose(value),
+    proposeShare: async (value) => shareLinks.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });

@@ -6,6 +6,7 @@ import {
   type ShellCommandId,
   type WindowCommandId,
 } from "@shared/keyboard";
+import type { ShareProposal } from "@shared/shareLinks";
 import { openStyleList } from "../ambient/styleList";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
@@ -375,6 +376,27 @@ export function closeCommandSearch(): void {
 }
 
 /** Each shell command, told how it came: a card's button it presses says so. */
+/**
+ * Puts up the app's share card (docs/share-links.md) and brings it to the
+ * front once it arrives, so its fields and Create link take the keyboard.
+ */
+function proposeShare(proposal: ShareProposal): void {
+  void window.infinitary.shares.propose(proposal).then(
+    ({ cardId }) =>
+      whenReady(
+        () => useShellStore.getState().cards.some((card) => card.id === cardId),
+        () => {
+          const s = useShellStore.getState();
+          if (s.focusCard(cardId) && s.view !== "home") s.setView("home");
+        },
+        PANEL_CARD_DRAW_FRAMES,
+      ),
+    (error: unknown) => {
+      console.warn("[infinitary] The share card did not go up:", error);
+    },
+  );
+}
+
 const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>> = {
   // Its own key closes it again.
   "commands.search": () => {
@@ -509,6 +531,14 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
+  "share.card": () => {
+    const entry = shownEntry(useShellStore.getState());
+    if (entry) proposeShare({ cards: [entry.pastCardId ?? entry.id] });
+  },
+  "share.project": () => {
+    const focus = projectFocus.state().focus;
+    if (focus) proposeShare({ project: focus });
+  },
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),

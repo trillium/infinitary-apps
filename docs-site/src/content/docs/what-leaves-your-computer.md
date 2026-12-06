@@ -115,6 +115,22 @@ Your click on **Submit feedback** publishes it, publicly, under your own GitHub 
 
 See [Get help](/get-help/#send-feedback-from-the-app).
 
+## Pages you share
+
+You can let someone outside see one project or a few cards, read-only, through a link.
+**Share this project** and **Share this card**, in command search, put up a card that lists exactly what the link would show.
+Your first mate puts up the same card when you ask it to share a project or some cards.
+Nothing is shared until you name who the link is for and press **Create link**.
+
+- The link shows the cards' words, figures and pictures, and, if you choose, each card's thread and its task's reports.
+- It never shows a button, Infinitary's own notices, another project or your settings.
+- A project's link shows new cards as they come.
+- The link opens on the computer where your first mate lives; reaching it from anywhere else is a step you set up yourself.
+
+Settings → **General** → **Sharing** lists **Links you shared**, how often each was opened, and **Copy link** and **Remove** for each.
+**Remove** ends a link at once.
+Nothing about a link goes to us.
+
 ## Secrets
 
 Values you keep in Settings → **Secrets** stay on the computer where your first mate lives.

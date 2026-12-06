@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "97c7780bc51f87b9"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -75,6 +75,8 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.
   **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **General** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+  Debajo de ellos, **Enlaces que compartiste** enumera los enlaces de solo lectura que creaste para personas de fuera, con **Copiar enlace** y **Quitar** en cada uno.
+  Consulta [Las páginas que compartes](/es/what-leaves-your-computer/#pages-you-share).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
   Debajo, Infinitary dice si estás al día, con un botón como **Buscar actualizaciones**.
   Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).

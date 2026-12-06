@@ -1093,6 +1093,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...projectHandlers(services),
 
+    // Read-only links (docs/share-links.md): a proposal puts up the share card and makes nothing.
+    "inf:shares:propose": (proposal) => ({
+      cardId: services.shareLinks.propose(proposal).cardId,
+    }),
+    "inf:shares:list": () => services.shareLinks.view(),
+    "inf:shares:link": (id) => services.shareLinks.link(id),
+    "inf:shares:remove": (id) => services.shareLinks.remove(id),
+
     "inf:quota:snapshot": () => services.quota.latest() ?? null,
 
     // Settings' Refresh and command search's Recheck allowance are the

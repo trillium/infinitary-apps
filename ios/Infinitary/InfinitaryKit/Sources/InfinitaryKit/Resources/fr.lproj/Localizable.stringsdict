@@ -3477,6 +3477,42 @@
       <string>%1$ld tâches</string>
     </dict>
   </dict>
+  <key>settingsShareLinksCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld carte</string>
+      <key>many</key>
+      <string>%1$ld cartes</string>
+      <key>other</key>
+      <string>%1$ld cartes</string>
+    </dict>
+  </dict>
+  <key>settingsShareLinksOpened</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ouvert %1$ld fois, dernière fois le %2$@</string>
+      <key>many</key>
+      <string>Ouvert %1$ld fois, dernière fois le %2$@</string>
+      <key>other</key>
+      <string>Ouvert %1$ld fois, dernière fois le %2$@</string>
+    </dict>
+  </dict>
   <key>settingsSubscriptionsSavedResets</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3655,6 +3691,60 @@
       <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
       <key>other</key>
       <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+    </dict>
+  </dict>
+  <key>shareCardShowsMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>et %1$ld autre carte</string>
+      <key>many</key>
+      <string>et %1$ld autres cartes</string>
+      <key>other</key>
+      <string>et %1$ld autres cartes</string>
+    </dict>
+  </dict>
+  <key>shareCardTitleCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Partager %1$ld carte par un lien en lecture seule</string>
+      <key>many</key>
+      <string>Partager %1$ld cartes par un lien en lecture seule</string>
+      <key>other</key>
+      <string>Partager %1$ld cartes par un lien en lecture seule</string>
+    </dict>
+  </dict>
+  <key>sharePickedTitle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld carte partagée</string>
+      <key>many</key>
+      <string>%1$ld cartes partagées</string>
+      <key>other</key>
+      <string>%1$ld cartes partagées</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

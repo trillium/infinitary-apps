@@ -59,6 +59,8 @@ See [Your other computers](/your-other-computers/).
 - **Sharing** holds the **Diagnostics** switch, a line on what the update check tells us whatever that switch says, and **What would leave this computer**.
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **General** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+  Below them, **Links you shared** lists the read-only links you made for people outside, with **Copy link** and **Remove** for each.
+  See [Pages you share](/what-leaves-your-computer/#pages-you-share).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
   See [Update and remove Infinitary](/update-and-remove/).

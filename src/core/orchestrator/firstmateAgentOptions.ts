@@ -239,6 +239,12 @@ export type FirstmateAgentOptions = {
    * id. Absent = app_change answers with the line alone.
    */
   proposeProject?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
+  /**
+   * The share card behind `app_change share-link` (docs/share-links.md):
+   * checks the proposal and puts up the host's card, answering what the
+   * first mate is told and the card's id. It throws why nothing went up.
+   */
+  proposeShare?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
   changeProject?: (
     action: ActionName,
     value: unknown,

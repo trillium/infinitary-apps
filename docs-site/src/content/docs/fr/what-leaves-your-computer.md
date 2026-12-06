@@ -22,6 +22,8 @@ source:
     "dc4c93e934515f49"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#pages-you-share":
+    "3a65b90e3ea1832a"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Ce qui quitte votre ordinateur
@@ -139,6 +141,22 @@ Votre clic sur **Envoyer l’avis** le publie, publiquement, sous votre propre c
 - Avant votre clic, une seule chose part vers GitHub : une recherche de tickets similaires, dont les mots passent le même contrôle.
 
 Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
+
+## Les pages que vous partagez {#pages-you-share}
+
+Vous pouvez laisser quelqu’un de l’extérieur voir un projet ou quelques cartes, en lecture seule, par un lien.
+**Partager ce projet** et **Partager cette carte**, dans la recherche de commandes, affichent une carte qui indique exactement ce que le lien montrerait.
+Votre second affiche la même carte quand vous lui demandez de partager un projet ou des cartes.
+Rien n’est partagé tant que vous n’avez pas indiqué pour qui est le lien et appuyé sur **Créer le lien**.
+
+- Le lien montre le texte, les figures et les images des cartes et, si vous le choisissez, le fil de chaque carte et les rapports de sa tâche.
+- Il ne montre jamais de bouton, ni les avis propres à Infinitary, ni un autre projet, ni vos réglages.
+- Le lien d’un projet montre les nouvelles cartes au fur et à mesure qu’elles arrivent.
+- Le lien s’ouvre sur l’ordinateur où vit votre second ; y accéder depuis ailleurs est une étape que vous mettez en place vous-même.
+
+Réglages → **Général** → **Partage** affiche **Liens que vous avez partagés**, combien de fois chacun a été ouvert, et **Copier le lien** et **Retirer** pour chacun.
+**Retirer** met fin à un lien aussitôt.
+Rien sur un lien ne nous parvient.
 
 ## Secrets {#secrets}
 

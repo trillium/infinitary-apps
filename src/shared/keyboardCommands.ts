@@ -984,6 +984,35 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandTaskEditTagsWords());
     },
   },
+  // A read-only link (docs/share-links.md): puts up the app's share card for
+  // the shown card, which makes nothing until its own Create link.
+  "share.card": {
+    get label() {
+      return m.commandShareCard();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandShareCardWords());
+    },
+  },
+  // The same share card for the project the top bar focuses.
+  "share.project": {
+    get label() {
+      return m.commandShareProject();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandShareProjectWords());
+    },
+  },
   "cards.show-browser": {
     get label() {
       return m.commandCardsShowBrowser();

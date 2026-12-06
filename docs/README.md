@@ -134,6 +134,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 ## Sharing and data
 
 - `sharing.md`: Diagnostics and contribution, and what leaves the computer.
+- `share-links.md`: read-only share links to a project or picked cards, the share card that makes them and the listener that serves them.
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
 - `dev-observe.md`: Observe, development observability in development and alpha builds.
 - `provenance-capture.md`: prospective provenance capture on the task record.

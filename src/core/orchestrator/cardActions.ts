@@ -40,7 +40,7 @@ import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
-import { THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
+import { askedFromTheCommand, THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
@@ -526,6 +526,14 @@ export class CardActions {
       if (source !== "chrome" || card.author !== "host" || chosen.effect.arg !== card.id)
         throw new CardChoiceUnavailableError("undeclared");
       this.core.hostOps.checkFseventsd(card.id, chosen.effect.op === FSEVENTSD_AUTO_RESTART_OP);
+    }
+    // A share link is made only by the captain's own click on the app's
+    // share card (docs/share-links.md): never a body's script, an agent's
+    // card, or a press the captain's command sends for whoever runs it.
+    if (chosen.effect?.kind === "host" && chosen.effect.op === "create-share-link") {
+      if (source !== "chrome" || card.author !== "host")
+        throw new CardChoiceUnavailableError("undeclared");
+      if (askedFromTheCommand()) throw new Error(m.shareCreateInWindow());
     }
     if (chosen.effect?.kind === "host" && chosen.effect.op === FSEVENTSD_AUTO_OFF_OP) {
       if (source !== "chrome" || card.author !== "host" || chosen.effect.arg !== card.id)

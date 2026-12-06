@@ -54,6 +54,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | connection file | 接続ファイル | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 会話 | Replaces session and transcript. |
 | could not start (the Tasks count) | 開始できず | 「1件が開始できず」: short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
+| Create link (share card button) | リンクを作成 | |
 | credits (a provider's, paid past the allowance) | クレジット | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | 乗組員 | The native ship word reads warmer than クルー and works for one or many. |
 | crewmate | 乗組員 | Same word as crew; 担当の乗組員 when it means the crewmate assigned to a task. |
@@ -110,7 +111,9 @@ A number placeholder sits directly against its counter with no space (「{count}
 | land / ship (avoided) | マージ | Never 反映 or 取り込み for a merge. |
 | Leave (a device) | 離脱 | At a computer that controls the first mate. |
 | level (a model's level; also "slot") | レベル | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| link (a read-only share link) | リンク | The same word as the link that adds a device. |
 | link (to add a device) | リンク | The one-time link that adds a computer or phone. |
+| Links you shared (Settings → General → Sharing) | 共有したリンク | |
 | live validation | 実地検証 | Trying the change for real; kept apart from チェック. |
 | local merge | ローカルマージ | Delivery pill. |
 | log (a check's kept output) | ログ | Plain loanword, distinct from the record, 記録. |
@@ -133,12 +136,14 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Only this time (secrets approval button) | 今回のみ | Gives the secret to one run. |
 | out of reach | 連絡がつきません | Replaces offline; the short label is the same phrase. |
 | Overruled (the Wrapped number) | 推奨を変更 | |
+| owner (share page author tag) | オーナー | Used where the outside reader sees the person, instead of あなた. |
 | panel | パネル | Plain loanword. |
 | part (of a program) | パート | A program's sub-task. |
 | pause / paused | 一時停止 / 一時停止中 | Standard; 停止 stays for stop. |
 | phone | スマートフォン | 電話 would read as a call. |
 | pin (a task) | 固定 | 「タスクの先頭に固定」, as for a pinned model. |
 | plan | プラン | Standard billing word. |
+| planned (a task's state on a share page) | 計画済み | |
 | plugin / extension (avoided) | パネル | Vocabulary rule. |
 | Point at | 指し示す | The button, in dictionary form. |
 | PR #N | PR #N | Kept as the identifier, in mono. |
@@ -155,6 +160,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Quick | クイック | Rigor level. |
 | Quick answer (a card's mark) | クイック回答 | The chip on a quick answer's card. |
 | rail | パネル列 | The column of panels; レール would be opaque. |
+| read-only | 読み取り専用 | |
 | reading (of the allowance) | 読み取り | As in 「読み取り中…」 and 「利用枠の読み取りなし」. |
 | Reasoning | 推論 | The fact strip's label. |
 | rebase merges, merge commits (the host's settings) | リベースマージ、マージコミット | Named only as the settings where the project lives, as GitHub's Japanese docs say them; the app's own action stays 最新の状態に更新. |
@@ -179,7 +185,9 @@ A number placeholder sits directly against its counter with no space (「{count}
 | send back (a change out of a batch) | 差し戻す | The usual word for returning work with a reason. |
 | server (a custom API's) | サーバー | Long-vowel mark, as for コンピューター. |
 | Settings | 設定 | macOS Japanese. |
+| share (by a read-only link) | 共有 | Matches the Settings section 共有; シェア only as a search word. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
+| someone outside / people outside | 外部の人 | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | 有効な返信 | |
 | start | 開始 | Standard. |
 | starter | 書き出し | The welcome's sentence starters. |
@@ -201,6 +209,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | the record (a task's record) | 記録 | 「タスクの記録」 for the pane's title. |
 | Theme: Device / Dark / Light | テーマ: デバイスに合わせる / ダーク / ライト |  |
 | this computer | このコンピューター | Never 本機 or ホスト. |
+| thread (a card's replies) | スレッド | |
 | time zone | タイムゾーン | The common software word; Apple's 時間帯 also means a time of day and would blur beside a schedule. |
 | token (a custom API's token command and model sizes) | トークン | Only where the person chose a command that prints one, and for context and output sizes. |
 | token (what Usage counts) | トークン | The same unit as the model sizes in the custom API row above; a sign-in or a key is never a トークン. |

@@ -51,6 +51,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | connection (between concepts) | 关联 | A graph link. |
 | connection file | 连接文件 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 对话 | Used instead of session or transcript. |
+| Create link (share card button) | 创建链接 | |
 | credits (a provider's, paid past the allowance) | 点数 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | 船员 / 船员们 | 船员们 where the sentence needs the group. |
 | crewmate | 船员 | One helper of the first mate. |
@@ -102,7 +103,9 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Knowledge (the panel) | 知识 | The panel's name. |
 | Leave (a device) | 离开 | |
 | level (a model's level; also "slot") | 级别 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| link (a read-only share link) | 链接 | The same word as the link that adds a device. |
 | link (to add a device) | 链接 | The one-time link that adds a computer or phone. |
+| Links you shared (Settings → General → Sharing) | 你共享的链接 | |
 | live validation | 实测验证 | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | 日志 | Distinct from the record, 记录. |
 | maintainers (of another project, who review a contribution) | 维护者 | |
@@ -123,6 +126,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Only this time (secrets approval button) | 仅此一次 | Gives the secret to one run. |
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
 | Overruled (the Wrapped number) | 推翻建议 | |
+| owner (share page author tag) | 所有者 | Used where the outside reader sees the person, instead of 你. |
 | panel | 面板 | |
 | part (of a program or task) | 部分 / 组成部分 | |
 | passcode (iOS) | 密码 | iOS's word. |
@@ -131,6 +135,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | pin (a task) | 固定 | As for a pinned model. |
 | plan | 套餐 | A subscription plan, distinct from a task's 计划. |
 | plan (a task's list of steps) | 计划 | |
+| planned (a task's state on a share page) | 已计划 | |
 | Point at | 指向 | The button and the verb alike. |
 | port (a computer's SSH port) | 端口 | |
 | PR #N | PR #N | Kept as is in mono. |
@@ -150,6 +155,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | queued | 排队中 | |
 | Quick answer (a card's mark) | 快速回答 | The chip on a quick answer's card. |
 | rail | 侧栏 | |
+| read-only | 只读 | |
 | Reasoning | 推理 | Used instead of thinking level or effort. |
 | rebase merges, merge commits (the host's settings) | 变基合并、合并提交 | Named only as the settings where the project lives, in GitHub's own Simplified Chinese wording; the app's own action stays 更新到最新. |
 | redacted (decision records) | 脱敏 | The mainland word for records with personal details stripped. |
@@ -172,8 +178,10 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | send back (a change out of a batch) | 退回 | |
 | server (a custom API's) | 服务器 | Only for the custom API's server, never for a computer of the person's. |
 | Settings | 设置 | |
+| share (by a read-only link) | 共享 | Matches the Settings section 共享; 分享 only as a search word. |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
+| someone outside / people outside | 外部人员 | Also the name a share link keeps when none is typed. |
 | standing direction | 长期指引 | 指引 with 长期 for standing. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |

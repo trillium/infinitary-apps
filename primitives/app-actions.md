@@ -47,7 +47,7 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - A line that runs only part of its request's acts names the others in `refuses`, and the dispatcher refuses them for the first mate: turning a decision model use on, any secret action but ending a read, starting to keep a copy.
 - Settle: a run of the captain's own steps on one setting is one feed line and one operation, rewritten in place until `SETTLE_MS` (10 seconds) pass, another line enters Activity, or another setting changes; a run that returns to its start is withdrawn (`TaskService.archive.withdrawOperation`).
 - Each first mate change stays its own line and operation, so the answer check finds one action per captain message (`docs/task-capture.md`).
-- Propose: a `proposes` line (such as `project-setup`) changes nothing; the host puts up its own card from typed facts, and only that card's button runs the change.
+- Propose: a `proposes` line (such as `project-setup` or `share-link`) changes nothing; the host puts up its own card from typed facts, and only that card's button runs the change.
 - A window's own setting: a line on a window's own request (`WINDOW_CHANNELS`, its look, layout, update and key reminder) is marked `window: true` in `app_state`, and `app_change`'s `computer` names the Mac that controls this one whose window it changes; the core asks that window, which sets only the fields the request sets (`sets`, for a line that owns several) and only while each still reads as the first mate read it or already as asked, answering as its own Settings would (`ViewWindows`, docs/view.md, "What the first mate asks of a window"), and the trail reads the window's own before and after values and names the computer.
 - Hand over: a `hands` line the first mate asks for becomes a host-written card (`HandoverOffer`) whose button opens the relevant Settings section; it never submits credentials.
 - A hand-over card opens the exact place: its open effect names the Settings `section` and the `item` that section shows on arrival, a project in Projects, a computer in Devices, a page in Secrets, `inbox` in Integrations, `mcp?name=…&runs=…` in Integrations (the MCP form filled in) or `kept:<id>` in Automation, the same `item` a panel's `point.openSettings` passes.
@@ -99,6 +99,7 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - Settings → Automation's Remove for good and Check on a job kept running (`kept-job-remove`, `kept-job-check`).
 - Settings' undo and repair buttons, run by the first mate when asked: Keep it, Cancel a move, Stop keeping a copy, Fix it, Try again, Retry and Ask again on a panel, End now on a read of secrets, Remove on a private site, and turning a decision model use off.
 - The first mate's `project-setup` proposal card and its hand-over cards.
+- Settings → General → Sharing's share links: the first mate's `share-link` proposal card and Remove (`share-remove`; `docs/share-links.md`).
 - The first mate's `show-task` and `show-settings`, beside a panel's `point.openRecord` and `point.openSettings`.
 - A panel's `settings.change`, for the lines its `actions` grant names (`src/core/personal/panelChange.ts`).
 - A batched project's batches by hand, `project-batch-control` (Start now, Pause, Resume, Stop), from the Batches panel or the first mate (`docs/forge.md`, "Batch controls").

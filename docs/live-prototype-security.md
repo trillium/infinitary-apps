@@ -375,6 +375,20 @@ The pins protect the lib's integrity, not its correctness.
 - [x] Content provenance
   - Bodies come only from the task's own crewmate session or the first mate through the emit_card tool, and are never interpreted outside the sandbox (no innerHTML in the app document).
 
+## Share links
+
+A share link (`docs/share-links.md`) shows card bodies to a browser outside the app, which holds none of the app's frames, bridge or scheme, so it carries a containment of its own (`src/shared/plugins/containment.ts`).
+
+- The share page itself is plain markup the core writes, every word the app's own or escaped, under `SHARE_PAGE_CSP`: `default-src 'none'` with inline style, pictures and frames from the link's own origin only, `frame-ancestors 'none'`, `base-uri 'none'` and `form-action 'none'`.
+  It runs no script, so it needs none.
+- A card's body is its own document, served under `SHARE_BODY_CSP`: `default-src 'none'`, inline style, pictures from the link's own paths or `data:`, `frame-ancestors 'self'` and the `sandbox` directive with no tokens.
+  The page frames it with an empty `sandbox` attribute too (`SHARE_BODY_SANDBOX`), so no script in a body runs, inline, in a handler or injected, whether it is framed or opened by itself.
+  With no `allow-scripts`, the browser also refuses a body's `<meta http-equiv="refresh">`, so a body cannot send its reader elsewhere.
+- No form submits and no body reaches the network: `form-action 'none'` and `default-src 'none'` hold in both documents, and a picture loads only from the link's own `p/<card id>/<picture>`, which serves a verified card picture only when that card's body names it.
+- Every response carries `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff` and `Cache-Control: no-store`, so the key in the path leaves in no referrer and stays in no cache.
+- A body's app parts and buttons are drawn as resting markup and do nothing; no card action, host op or read is reachable from a share page.
+- `tests/e2e/share-links.spec.ts` opens a shared body holding an inline script, an image error handler and a meta refresh in Chromium and finds none of them ran and no request left the link's own paths.
+
 ## Desktop annotation comments
 
 Desktop annotation targets name only parts the current card declared for revision navigation, with bounded excerpts and text offsets.

@@ -6412,6 +6412,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "Adding a project stays on its own setup card and Settings → Projects (FI3-1531)"
     ],
     "project-remove": ["destructive", "Takes a project off the list and ends its planned work"],
+    "share-link": [
+      "consent",
+      "Making a share link stays the captain's Create link on the app's share card"
+    ],
+    "share-remove": ["destructive", "Ends a share link at once for the person it was made for"],
     "project-settings": true,
     "project-move": true,
     "project-name": true,
@@ -40319,6 +40324,122 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮tokens, models, cost, dollars‬`;
     }
     return `tokens, models, cost, dollars`;
+  }
+  function commandShareCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة هذه البطاقة`;
+      case "de":
+        return `Diese Karte teilen`;
+      case "es":
+        return `Compartir esta tarjeta`;
+      case "fr":
+        return `Partager cette carte`;
+      case "ja":
+        return `このカードを共有`;
+      case "ko":
+        return `이 카드 공유`;
+      case "pt-BR":
+        return `Compartilhar este cartão`;
+      case "vi":
+        return `Chia sẻ thẻ này`;
+      case "zh-Hans":
+        return `共享这张卡片`;
+      case "zh-Hant":
+        return `分享這張卡片`;
+      case "en-XA":
+        return `[Šĥáŕé ţĥîš çáŕð ~~~~~]`;
+      case "ar-XB":
+        return `‮Share this card‬`;
+    }
+    return `Share this card`;
+  }
+  function commandShareCardWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة, رابط, للقراءة فقط, خارجي, إرسال, عرض, بطاقة`;
+      case "de":
+        return `teilen, Link, nur lesen, schreibgeschützt, außen, extern, senden, zeigen, Karte`;
+      case "es":
+        return `compartir, enlace, solo lectura, fuera, externo, enviar, mostrar, tarjeta`;
+      case "fr":
+        return `partager, lien, lecture seule, extérieur, externe, envoyer, montrer, afficher, carte`;
+      case "ja":
+        return `共有, シェア, リンク, 読み取り専用, 外部, 送る, 見せる, カード`;
+      case "ko":
+        return `공유, 링크, 읽기 전용, 외부, 보내기, 보여 주기, 카드`;
+      case "pt-BR":
+        return `compartilhar, link, somente leitura, fora, externo, enviar, mostrar, cartão`;
+      case "vi":
+        return `chia sẻ, liên kết, chỉ đọc, bên ngoài, gửi, hiển thị, thẻ`;
+      case "zh-Hans":
+        return `共享, 分享, 链接, 只读, 外部, 发送, 展示, 卡片`;
+      case "zh-Hant":
+        return `分享, 共享, 連結, 唯讀, 外部, 傳送, 展示, 卡片`;
+      case "en-XA":
+        return `[šĥáŕé, ļîñķ, ŕéáð-öñļý, öûţšîðé, šéñð, šĥöŵ, çáŕð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮share, link, read-only, outside, send, show, card‬`;
+    }
+    return `share, link, read-only, outside, send, show, card`;
+  }
+  function commandShareProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة هذا المشروع`;
+      case "de":
+        return `Dieses Projekt teilen`;
+      case "es":
+        return `Compartir este proyecto`;
+      case "fr":
+        return `Partager ce projet`;
+      case "ja":
+        return `このプロジェクトを共有`;
+      case "ko":
+        return `이 프로젝트 공유`;
+      case "pt-BR":
+        return `Compartilhar este projeto`;
+      case "vi":
+        return `Chia sẻ dự án này`;
+      case "zh-Hans":
+        return `共享这个项目`;
+      case "zh-Hant":
+        return `分享這個專案`;
+      case "en-XA":
+        return `[Šĥáŕé ţĥîš þŕöĵéçţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Share this project‬`;
+    }
+    return `Share this project`;
+  }
+  function commandShareProjectWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة, رابط, للقراءة فقط, خارجي, إرسال, عرض, مشروع`;
+      case "de":
+        return `teilen, Link, nur lesen, schreibgeschützt, außen, extern, senden, zeigen, Projekt`;
+      case "es":
+        return `compartir, enlace, solo lectura, fuera, externo, enviar, mostrar, proyecto`;
+      case "fr":
+        return `partager, lien, lecture seule, extérieur, externe, envoyer, montrer, afficher, projet`;
+      case "ja":
+        return `共有, シェア, リンク, 読み取り専用, 外部, 送る, 見せる, プロジェクト`;
+      case "ko":
+        return `공유, 링크, 읽기 전용, 외부, 보내기, 보여 주기, 프로젝트`;
+      case "pt-BR":
+        return `compartilhar, link, somente leitura, fora, externo, enviar, mostrar, projeto`;
+      case "vi":
+        return `chia sẻ, liên kết, chỉ đọc, bên ngoài, gửi, hiển thị, dự án`;
+      case "zh-Hans":
+        return `共享, 分享, 链接, 只读, 外部, 发送, 展示, 项目`;
+      case "zh-Hant":
+        return `分享, 共享, 連結, 唯讀, 外部, 傳送, 展示, 專案`;
+      case "en-XA":
+        return `[šĥáŕé, ļîñķ, ŕéáð-öñļý, öûţšîðé, šéñð, šĥöŵ, þŕöĵéçţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮share, link, read-only, outside, send, show, project‬`;
+    }
+    return `share, link, read-only, outside, send, show, project`;
   }
   function commandSizeLarger() {
     switch (currentLanguage()) {
@@ -80968,6 +81089,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show a card beside a browser page first‬`;
     }
     return `Show a card beside a browser page first`;
+  }
+  function refuseShowACardToShare() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرض أولًا بطاقة كتبها الطاقم أو نائب القبطان`;
+      case "de":
+        return `Zeig zuerst eine Karte, die deine Crew oder dein erster Offizier geschrieben hat`;
+      case "es":
+        return `Primero muestra una tarjeta que haya escrito tu tripulación o tu primer oficial`;
+      case "fr":
+        return `Affichez d’abord une carte écrite par votre équipage ou votre second`;
+      case "ja":
+        return `先に乗組員か一等航海士が書いたカードを表示してください`;
+      case "ko":
+        return `선원들이나 일등항해사가 쓴 카드를 먼저 표시하세요`;
+      case "pt-BR":
+        return `Mostre primeiro um cartão escrito pela sua tripulação ou pelo seu imediato`;
+      case "vi":
+        return `Hãy mở một thẻ do thủy thủ đoàn hoặc thuyền phó viết trước`;
+      case "zh-Hans":
+        return `请先显示一张由船员或大副写的卡片`;
+      case "zh-Hant":
+        return `請先顯示一張由船員或大副撰寫的卡片`;
+      case "en-XA":
+        return `[Šĥöŵ á çáŕð ýöûŕ çŕéŵ öŕ ƒîŕšţ ɱáţé ŵŕöţé ƒîŕšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show a card your crew or first mate wrote first‬`;
+    }
+    return `Show a card your crew or first mate wrote first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -130176,6 +130326,646 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wait for saving to finish.`;
   }
+  function settingsShareLinksCards(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} بطاقة`;
+          case "one":
+            return `${count} بطاقة`;
+          case "two":
+            return `${count} بطاقتان`;
+          case "few":
+            return `${count} بطاقات`;
+          case "many":
+            return `${count} بطاقةً`;
+          default:
+            return `${count} بطاقة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Karte`;
+          default:
+            return `${count} Karten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} tarjeta`;
+          case "many":
+            return `${count} de tarjetas`;
+          default:
+            return `${count} tarjetas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} carte`;
+          case "many":
+            return `${count} cartes`;
+          default:
+            return `${count} cartes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}枚のカード`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `카드 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cartão`;
+          case "many":
+            return `${count} cartões`;
+          default:
+            return `${count} cartões`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thẻ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 张卡片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 張卡片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çáŕð ~~]`;
+          default:
+            return `[${count} çáŕðš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ card‬`;
+          default:
+            return `${count}‮ cards‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} card`;
+      default:
+        return `${count} cards`;
+    }
+  }
+  function settingsShareLinksCopied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُسخ`;
+      case "de":
+        return `Kopiert`;
+      case "es":
+        return `Copiado`;
+      case "fr":
+        return `Copié`;
+      case "ja":
+        return `コピーしました`;
+      case "ko":
+        return `복사됨`;
+      case "pt-BR":
+        return `Copiado`;
+      case "vi":
+        return `Đã sao chép`;
+      case "zh-Hans":
+        return `已复制`;
+      case "zh-Hant":
+        return `已複製`;
+      case "en-XA":
+        return `[Çöþîéð ~~]`;
+      case "ar-XB":
+        return `‮Copied‬`;
+    }
+    return `Copied`;
+  }
+  function settingsShareLinksCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ الرابط`;
+      case "de":
+        return `Link kopieren`;
+      case "es":
+        return `Copiar enlace`;
+      case "fr":
+        return `Copier le lien`;
+      case "ja":
+        return `リンクをコピー`;
+      case "ko":
+        return `링크 복사`;
+      case "pt-BR":
+        return `Copiar link`;
+      case "vi":
+        return `Sao chép liên kết`;
+      case "zh-Hans":
+        return `复制链接`;
+      case "zh-Hant":
+        return `複製連結`;
+      case "en-XA":
+        return `[Çöþý ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Copy link‬`;
+    }
+    return `Copy link`;
+  }
+  function settingsShareLinksCopyLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ الرابط المخصص لـ ${name}`;
+      case "de":
+        return `Link für ${name} kopieren`;
+      case "es":
+        return `Copiar el enlace para ${name}`;
+      case "fr":
+        return `Copier le lien pour ${name}`;
+      case "ja":
+        return `${name} のリンクをコピー`;
+      case "ko":
+        return `${name} 대상 링크 복사`;
+      case "pt-BR":
+        return `Copiar o link para ${name}`;
+      case "vi":
+        return `Sao chép liên kết dành cho ${name}`;
+      case "zh-Hans":
+        return `复制 ${name} 的链接`;
+      case "zh-Hant":
+        return `複製 ${name} 的連結`;
+      case "en-XA":
+        return `[Çöþý ţĥé ļîñķ ƒöŕ ${name} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Copy the link for ‬${name}`;
+    }
+    return `Copy the link for ${name}`;
+  }
+  function settingsShareLinksCouldNotCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر نسخ الرابط.`;
+      case "de":
+        return `Der Link konnte nicht kopiert werden.`;
+      case "es":
+        return `No se pudo copiar el enlace.`;
+      case "fr":
+        return `Impossible de copier le lien.`;
+      case "ja":
+        return `リンクをコピーできませんでした。`;
+      case "ko":
+        return `링크를 복사할 수 없어요.`;
+      case "pt-BR":
+        return `Não foi possível copiar o link.`;
+      case "vi":
+        return `Không thể sao chép liên kết.`;
+      case "zh-Hans":
+        return `无法复制链接。`;
+      case "zh-Hant":
+        return `無法複製連結。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ çöþý ţĥé ļîñķ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not copy the link.‬`;
+    }
+    return `Could not copy the link.`;
+  }
+  function settingsShareLinksCouldNotRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إزالة الرابط.`;
+      case "de":
+        return `Der Link konnte nicht entfernt werden.`;
+      case "es":
+        return `No se pudo quitar el enlace.`;
+      case "fr":
+        return `Impossible de retirer le lien.`;
+      case "ja":
+        return `リンクを削除できませんでした。`;
+      case "ko":
+        return `링크를 제거할 수 없어요.`;
+      case "pt-BR":
+        return `Não foi possível remover o link.`;
+      case "vi":
+        return `Không thể gỡ bỏ liên kết.`;
+      case "zh-Hans":
+        return `无法移除链接。`;
+      case "zh-Hant":
+        return `無法移除連結。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéɱöṽé ţĥé ļîñķ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not remove the link.‬`;
+    }
+    return `Could not remove the link.`;
+  }
+  function settingsShareLinksEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد روابط بعد. اختر «مشاركة هذا المشروع» أو «مشاركة هذه البطاقة» في البحث في الأوامر لتظهر بطاقة تُنشئ رابطًا.`;
+      case "de":
+        return `Noch keine Links. „Dieses Projekt teilen“ oder „Diese Karte teilen“ in der Befehlssuche zeigt eine Karte, die einen erstellt.`;
+      case "es":
+        return `Aún no hay enlaces. «Compartir este proyecto» o «Compartir esta tarjeta», en la búsqueda de comandos, muestra una tarjeta que crea uno.`;
+      case "fr":
+        return `Aucun lien pour l’instant. « Partager ce projet » ou « Partager cette carte », dans la recherche de commandes, affiche une carte qui en crée un.`;
+      case "ja":
+        return `リンクはまだありません。コマンド検索で「このプロジェクトを共有」か「このカードを共有」を選ぶと、リンクを作成するカードが表示されます。`;
+      case "ko":
+        return `아직 링크가 없어요. 명령 검색에서 이 프로젝트 공유 또는 이 카드 공유를 고르면 링크를 만드는 카드가 나타나요.`;
+      case "pt-BR":
+        return `Nenhum link ainda. “Compartilhar este projeto” ou “Compartilhar este cartão”, na busca de comandos, mostra um cartão que cria um.`;
+      case "vi":
+        return `Chưa có liên kết nào. Lệnh Chia sẻ dự án này hoặc Chia sẻ thẻ này, trong tìm kiếm lệnh, sẽ hiện một thẻ để tạo liên kết.`;
+      case "zh-Hans":
+        return `还没有链接。在命令搜索中选择“共享这个项目”或“共享这张卡片”，会出现一张用来创建链接的卡片。`;
+      case "zh-Hant":
+        return `還沒有連結。在指令搜尋中選擇「分享這個專案」或「分享這張卡片」，會出現一張用來建立連結的卡片。`;
+      case "en-XA":
+        return `[Ñö ļîñķš ýéţ. Šĥáŕé ţĥîš þŕöĵéçţ öŕ Šĥáŕé ţĥîš çáŕð, îñ çöɱɱáñð šéáŕçĥ, þûţš ûþ á çáŕð ţĥáţ ɱáķéš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No links yet. Share this project or Share this card, in command search, puts up a card that makes one.‬`;
+    }
+    return `No links yet. Share this project or Share this card, in command search, puts up a card that makes one.`;
+  }
+  function settingsShareLinksEnded(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى في ${when}`;
+      case "de":
+        return `Abgelaufen am ${when}`;
+      case "es":
+        return `Terminó el ${when}`;
+      case "fr":
+        return `A expiré le ${when}`;
+      case "ja":
+        return `${when} に期限切れ`;
+      case "ko":
+        return `${when}에 종료됨`;
+      case "pt-BR":
+        return `Expirou em ${when}`;
+      case "vi":
+        return `Đã kết thúc lúc ${when}`;
+      case "zh-Hans":
+        return `已于 ${when} 到期`;
+      case "zh-Hant":
+        return `已於 ${when} 到期`;
+      case "en-XA":
+        return `[Éñðéð ${when} ~~]`;
+      case "ar-XB":
+        return `‮Ended ‬${when}`;
+    }
+    return `Ended ${when}`;
+  }
+  function settingsShareLinksEnds(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتهي في ${when}`;
+      case "de":
+        return `Läuft am ${when} ab`;
+      case "es":
+        return `Termina el ${when}`;
+      case "fr":
+        return `Expire le ${when}`;
+      case "ja":
+        return `有効期限 ${when}`;
+      case "ko":
+        return `${when}에 종료 예정`;
+      case "pt-BR":
+        return `Expira em ${when}`;
+      case "vi":
+        return `Kết thúc lúc ${when}`;
+      case "zh-Hans":
+        return `${when} 到期`;
+      case "zh-Hant":
+        return `${when} 到期`;
+      case "en-XA":
+        return `[Éñðš ${when} ~~]`;
+      case "ar-XB":
+        return `‮Ends ‬${when}`;
+    }
+    return `Ends ${when}`;
+  }
+  function settingsShareLinksFor(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مخصص لـ ${name}`;
+      case "de":
+        return `Für ${name}`;
+      case "es":
+        return `Para ${name}`;
+      case "fr":
+        return `Pour ${name}`;
+      case "ja":
+        return `${name} 向け`;
+      case "ko":
+        return `대상: ${name}`;
+      case "pt-BR":
+        return `Para ${name}`;
+      case "vi":
+        return `Dành cho ${name}`;
+      case "zh-Hans":
+        return `共享给 ${name}`;
+      case "zh-Hant":
+        return `分享給 ${name}`;
+      case "en-XA":
+        return `[Ƒöŕ ${name} ~~]`;
+      case "ar-XB":
+        return `‮For ‬${name}`;
+    }
+    return `For ${name}`;
+  }
+  function settingsShareLinksLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحات للقراءة فقط أنشأتها لأشخاص من الخارج. تُنهي «إزالة» أيًّا منها فورًا.`;
+      case "de":
+        return `Seiten nur zum Lesen, die du für Leute von außen erstellt hast. „Entfernen“ beendet eine sofort.`;
+      case "es":
+        return `Páginas de solo lectura que creaste para personas de fuera. Quitar pone fin a una al instante.`;
+      case "fr":
+        return `Des pages en lecture seule que vous avez créées pour des personnes extérieures. Retirer met fin à l’une d’elles aussitôt.`;
+      case "ja":
+        return `外部の人向けに作成した読み取り専用のページです。「削除」を押すと、すぐに見られなくなります。`;
+      case "ko":
+        return `외부 사람을 위해 만든 읽기 전용 페이지예요. 제거를 누르면 그 페이지가 바로 끝나요.`;
+      case "pt-BR":
+        return `Páginas somente leitura que você criou para pessoas de fora. Remover encerra uma na hora.`;
+      case "vi":
+        return `Các trang chỉ đọc bạn đã tạo cho người bên ngoài. Gỡ bỏ sẽ kết thúc trang đó ngay lập tức.`;
+      case "zh-Hans":
+        return `你为外部人员制作的只读页面。“移除”会让链接立即失效。`;
+      case "zh-Hant":
+        return `你為外部人士製作的唯讀頁面。「移除」會讓連結立即失效。`;
+      case "en-XA":
+        return `[Ŕéáð-öñļý þáĝéš ýöû ɱáðé ƒöŕ þéöþļé öûţšîðé. Ŕéɱöṽé éñðš öñé áţ öñçé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read-only pages you made for people outside. Remove ends one at once.‬`;
+    }
+    return `Read-only pages you made for people outside. Remove ends one at once.`;
+  }
+  function settingsShareLinksNeverOpened() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُفتح بعد`;
+      case "de":
+        return `Noch nicht geöffnet`;
+      case "es":
+        return `Aún no se ha abierto`;
+      case "fr":
+        return `Pas encore ouvert`;
+      case "ja":
+        return `まだ開かれていません`;
+      case "ko":
+        return `아직 열리지 않음`;
+      case "pt-BR":
+        return `Ainda não aberto`;
+      case "vi":
+        return `Chưa được mở`;
+      case "zh-Hans":
+        return `尚未打开`;
+      case "zh-Hant":
+        return `尚未開啟`;
+      case "en-XA":
+        return `[Ñöţ öþéñéð ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Not opened yet‬`;
+    }
+    return `Not opened yet`;
+  }
+  function settingsShareLinksOpened(input2) {
+    const count = formatNumber(input2.count);
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `فُتح ${count} مرة، آخرها في ${when}`;
+          case "one":
+            return `فُتح ${count} مرة، في ${when}`;
+          case "two":
+            return `فُتح ${count} مرتين، آخرهما في ${when}`;
+          case "few":
+            return `فُتح ${count} مرات، آخرها في ${when}`;
+          case "many":
+            return `فُتح ${count} مرةً، آخرها في ${when}`;
+          default:
+            return `فُتح ${count} مرة، آخرها في ${when}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count}-mal geöffnet, zuletzt am ${when}`;
+          default:
+            return `${count}-mal geöffnet, zuletzt am ${when}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Abierto ${count} vez, la última el ${when}`;
+          case "many":
+            return `Abierto ${count} de veces, la última el ${when}`;
+          default:
+            return `Abierto ${count} veces, la última el ${when}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ouvert ${count} fois, dernière fois le ${when}`;
+          case "many":
+            return `Ouvert ${count} fois, dernière fois le ${when}`;
+          default:
+            return `Ouvert ${count} fois, dernière fois le ${when}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}回開かれました（最終 ${when}）`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}번 열림, 마지막 ${when}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aberto ${count} vez, a última em ${when}`;
+          case "many":
+            return `Aberto ${count} vezes, a última em ${when}`;
+          default:
+            return `Aberto ${count} vezes, a última em ${when}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đã mở ${count} lần, gần nhất lúc ${when}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已打开 ${count} 次，最近一次在 ${when}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已開啟 ${count} 次，最近一次在 ${when}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Öþéñéð ${count} ţîɱé, ļášţ ${when} ~~~~~~~]`;
+          default:
+            return `[Öþéñéð ${count} ţîɱéš, ļášţ ${when} ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Opened ‬${count}‮ time, last ‬${when}`;
+          default:
+            return `‮Opened ‬${count}‮ times, last ‬${when}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Opened ${count} time, last ${when}`;
+      default:
+        return `Opened ${count} times, last ${when}`;
+    }
+  }
+  function settingsShareLinksProject(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشروع ${name}`;
+      case "de":
+        return `Projekt ${name}`;
+      case "es":
+        return `Proyecto ${name}`;
+      case "fr":
+        return `Projet ${name}`;
+      case "ja":
+        return `プロジェクト ${name}`;
+      case "ko":
+        return `프로젝트 ${name}`;
+      case "pt-BR":
+        return `Projeto ${name}`;
+      case "vi":
+        return `Dự án ${name}`;
+      case "zh-Hans":
+        return `项目 ${name}`;
+      case "zh-Hant":
+        return `專案 ${name}`;
+      case "en-XA":
+        return `[Þŕöĵéçţ ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Project ‬${name}`;
+    }
+    return `Project ${name}`;
+  }
+  function settingsShareLinksRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pt-BR":
+        return `Remover`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function settingsShareLinksRemoveLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة الرابط المخصص لـ ${name}`;
+      case "de":
+        return `Link für ${name} entfernen`;
+      case "es":
+        return `Quitar el enlace para ${name}`;
+      case "fr":
+        return `Retirer le lien pour ${name}`;
+      case "ja":
+        return `${name} のリンクを削除`;
+      case "ko":
+        return `${name} 대상 링크 제거`;
+      case "pt-BR":
+        return `Remover o link para ${name}`;
+      case "vi":
+        return `Gỡ bỏ liên kết dành cho ${name}`;
+      case "zh-Hans":
+        return `移除 ${name} 的链接`;
+      case "zh-Hant":
+        return `移除 ${name} 的連結`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥé ļîñķ ƒöŕ ${name} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove the link for ‬${name}`;
+    }
+    return `Remove the link for ${name}`;
+  }
+  function settingsShareLinksTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الروابط التي شاركتها`;
+      case "de":
+        return `Von dir geteilte Links`;
+      case "es":
+        return `Enlaces que compartiste`;
+      case "fr":
+        return `Liens que vous avez partagés`;
+      case "ja":
+        return `共有したリンク`;
+      case "ko":
+        return `공유한 링크`;
+      case "pt-BR":
+        return `Links que você compartilhou`;
+      case "vi":
+        return `Liên kết bạn đã chia sẻ`;
+      case "zh-Hans":
+        return `你共享的链接`;
+      case "zh-Hant":
+        return `你分享的連結`;
+      case "en-XA":
+        return `[Ļîñķš ýöû šĥáŕéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Links you shared‬`;
+    }
+    return `Links you shared`;
+  }
   function settingsSharingAskBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -146692,6 +147482,1466 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The project address changed. Show a new merge card.‬`;
     }
     return `The project address changed. Show a new merge card.`;
+  }
+  function shareBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى القائمة`;
+      case "de":
+        return `Zurück zur Liste`;
+      case "es":
+        return `Volver a la lista`;
+      case "fr":
+        return `Revenir à la liste`;
+      case "ja":
+        return `リストに戻る`;
+      case "ko":
+        return `목록으로 돌아가기`;
+      case "pt-BR":
+        return `Voltar à lista`;
+      case "vi":
+        return `Quay lại danh sách`;
+      case "zh-Hans":
+        return `返回列表`;
+      case "zh-Hant":
+        return `返回清單`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ţĥé ļîšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to the list‬`;
+    }
+    return `Back to the list`;
+  }
+  function shareCardClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مغلقة`;
+      case "de":
+        return `geschlossen`;
+      case "es":
+        return `cerrada`;
+      case "fr":
+        return `fermée`;
+      case "ja":
+        return `終了`;
+      case "ko":
+        return `닫힘`;
+      case "pt-BR":
+        return `fechado`;
+      case "vi":
+        return `đã đóng`;
+      case "zh-Hans":
+        return `已关闭`;
+      case "zh-Hant":
+        return `已關閉`;
+      case "en-XA":
+        return `[çļöšéð ~~]`;
+      case "ar-XB":
+        return `‮closed‬`;
+    }
+    return `closed`;
+  }
+  function shareCardCreate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء رابط`;
+      case "de":
+        return `Link erstellen`;
+      case "es":
+        return `Crear enlace`;
+      case "fr":
+        return `Créer le lien`;
+      case "ja":
+        return `リンクを作成`;
+      case "ko":
+        return `링크 만들기`;
+      case "pt-BR":
+        return `Criar link`;
+      case "vi":
+        return `Tạo liên kết`;
+      case "zh-Hans":
+        return `创建链接`;
+      case "zh-Hant":
+        return `建立連結`;
+      case "en-XA":
+        return `[Çŕéáţé ļîñķ ~~~~]`;
+      case "ar-XB":
+        return `‮Create link‬`;
+    }
+    return `Create link`;
+  }
+  function shareCardDepth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما تعرضه كل بطاقة`;
+      case "de":
+        return `Was jede Karte zeigt`;
+      case "es":
+        return `Qué muestra cada tarjeta`;
+      case "fr":
+        return `Ce que montre chaque carte`;
+      case "ja":
+        return `各カードに表示する内容`;
+      case "ko":
+        return `각 카드에 보이는 것`;
+      case "pt-BR":
+        return `O que cada cartão mostra`;
+      case "vi":
+        return `Mỗi thẻ hiển thị gì`;
+      case "zh-Hans":
+        return `每张卡片显示的内容`;
+      case "zh-Hant":
+        return `每張卡片顯示的內容`;
+      case "en-XA":
+        return `[Ŵĥáţ éáçĥ çáŕð šĥöŵš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What each card shows‬`;
+    }
+    return `What each card shows`;
+  }
+  function shareCardDepthCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمات البطاقة ورسومها وصورها`;
+      case "de":
+        return `Text, Grafiken und Bilder der Karte`;
+      case "es":
+        return `El texto, los gráficos y las imágenes de la tarjeta`;
+      case "fr":
+        return `Le texte, les figures et les images de la carte`;
+      case "ja":
+        return `カードの文章、図、画像`;
+      case "ko":
+        return `카드의 글, 그림, 사진`;
+      case "pt-BR":
+        return `O texto, os gráficos e as imagens do cartão`;
+      case "vi":
+        return `Chữ, hình vẽ và ảnh của thẻ`;
+      case "zh-Hans":
+        return `卡片的文字、图表和图片`;
+      case "zh-Hant":
+        return `卡片的文字、圖表和圖片`;
+      case "en-XA":
+        return `[Ţĥé çáŕð'š ŵöŕðš, ƒîĝûŕéš áñð þîçţûŕéš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card's words, figures and pictures‬`;
+    }
+    return `The card's words, figures and pictures`;
+  }
+  function shareCardDepthThread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مع سلسلتها وتقارير المهمة أيضًا`;
+      case "de":
+        return `Auch ihr Verlauf und die Berichte der Aufgabe`;
+      case "es":
+        return `También su hilo y los informes de la tarea`;
+      case "fr":
+        return `En plus, son fil et les rapports de la tâche`;
+      case "ja":
+        return `スレッドとタスクの報告も含める`;
+      case "ko":
+        return `카드의 스레드와 작업의 보고까지`;
+      case "pt-BR":
+        return `Também a conversa do cartão e os relatórios da tarefa`;
+      case "vi":
+        return `Thêm chuỗi trao đổi của thẻ và các báo cáo của tác vụ`;
+      case "zh-Hans":
+        return `还包括它的讨论和任务的汇报`;
+      case "zh-Hant":
+        return `還包括它的討論串和任務的回報`;
+      case "en-XA":
+        return `[Åļšö îţš ţĥŕéáð áñð ţĥé ţášķ'š ŕéþöŕţš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Also its thread and the task's reports‬`;
+    }
+    return `Also its thread and the task's reports`;
+  }
+  function shareCardDepthTitles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العناوين فقط`;
+      case "de":
+        return `Nur Titel`;
+      case "es":
+        return `Solo los títulos`;
+      case "fr":
+        return `Titres seulement`;
+      case "ja":
+        return `タイトルのみ`;
+      case "ko":
+        return `제목만`;
+      case "pt-BR":
+        return `Só os títulos`;
+      case "vi":
+        return `Chỉ tiêu đề`;
+      case "zh-Hans":
+        return `仅标题`;
+      case "zh-Hant":
+        return `僅標題`;
+      case "en-XA":
+        return `[Ţîţļéš öñļý ~~~~]`;
+      case "ar-XB":
+        return `‮Titles only‬`;
+    }
+    return `Titles only`;
+  }
+  function shareCardFor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لمن هذا الرابط`;
+      case "de":
+        return `Für wen`;
+      case "es":
+        return `Para quién es`;
+      case "fr":
+        return `Pour qui`;
+      case "ja":
+        return `共有する相手`;
+      case "ko":
+        return `공유 대상`;
+      case "pt-BR":
+        return `Para quem é`;
+      case "vi":
+        return `Dành cho ai`;
+      case "zh-Hans":
+        return `共享给谁`;
+      case "zh-Hant":
+        return `分享給誰`;
+      case "en-XA":
+        return `[Ŵĥö îţ îš ƒöŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Who it is for‬`;
+    }
+    return `Who it is for`;
+  }
+  function shareCardLasts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدة الصلاحية`;
+      case "de":
+        return `Wie lange er gilt`;
+      case "es":
+        return `Cuánto dura`;
+      case "fr":
+        return `Durée de validité`;
+      case "ja":
+        return `有効期間`;
+      case "ko":
+        return `유지 기간`;
+      case "pt-BR":
+        return `Quanto tempo dura`;
+      case "vi":
+        return `Thời hạn`;
+      case "zh-Hans":
+        return `有效期`;
+      case "zh-Hant":
+        return `有效期限`;
+      case "en-XA":
+        return `[Ĥöŵ ļöñĝ îţ ļášţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮How long it lasts‬`;
+    }
+    return `How long it lasts`;
+  }
+  function shareCardLastsDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يوم واحد`;
+      case "de":
+        return `Ein Tag`;
+      case "es":
+        return `Un día`;
+      case "fr":
+        return `Un jour`;
+      case "ja":
+        return `1日間`;
+      case "ko":
+        return `하루`;
+      case "pt-BR":
+        return `Um dia`;
+      case "vi":
+        return `Một ngày`;
+      case "zh-Hans":
+        return `1 天`;
+      case "zh-Hant":
+        return `1 天`;
+      case "en-XA":
+        return `[Öñé ðáý ~~~]`;
+      case "ar-XB":
+        return `‮One day‬`;
+    }
+    return `One day`;
+  }
+  function shareCardLastsMonth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `30 يومًا`;
+      case "de":
+        return `30 Tage`;
+      case "es":
+        return `30 días`;
+      case "fr":
+        return `30 jours`;
+      case "ja":
+        return `30日間`;
+      case "ko":
+        return `30일`;
+      case "pt-BR":
+        return `30 dias`;
+      case "vi":
+        return `30 ngày`;
+      case "zh-Hans":
+        return `30 天`;
+      case "zh-Hant":
+        return `30 天`;
+      case "en-XA":
+        return `[30 ðáýš ~~~]`;
+      case "ar-XB":
+        return `‮30 days‬`;
+    }
+    return `30 days`;
+  }
+  function shareCardLastsUntilRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى تزيله`;
+      case "de":
+        return `Bis du ihn entfernst`;
+      case "es":
+        return `Hasta que lo quites`;
+      case "fr":
+        return `Jusqu’à ce que vous le retiriez`;
+      case "ja":
+        return `削除するまで`;
+      case "ko":
+        return `제거할 때까지`;
+      case "pt-BR":
+        return `Até você removê-lo`;
+      case "vi":
+        return `Đến khi bạn gỡ bỏ`;
+      case "zh-Hans":
+        return `直到你移除`;
+      case "zh-Hant":
+        return `直到你移除`;
+      case "en-XA":
+        return `[Ûñţîļ ýöû ŕéɱöṽé îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Until you remove it‬`;
+    }
+    return `Until you remove it`;
+  }
+  function shareCardLastsWeek() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سبعة أيام`;
+      case "de":
+        return `Sieben Tage`;
+      case "es":
+        return `Siete días`;
+      case "fr":
+        return `Sept jours`;
+      case "ja":
+        return `7日間`;
+      case "ko":
+        return `7일`;
+      case "pt-BR":
+        return `Sete dias`;
+      case "vi":
+        return `Bảy ngày`;
+      case "zh-Hans":
+        return `7 天`;
+      case "zh-Hant":
+        return `7 天`;
+      case "en-XA":
+        return `[Šéṽéñ ðáýš ~~~~]`;
+      case "ar-XB":
+        return `‮Seven days‬`;
+    }
+    return `Seven days`;
+  }
+  function shareCardLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستطيع أي شخص لديه هذا الرابط قراءة ما هو مُدرج هنا، من دون أزرار، حتى تنتهي صلاحيته أو تزيله. لا يُشارَك شيء حتى تضغط «إنشاء رابط».`;
+      case "de":
+        return `Wer diesen Link hat, kann lesen, was hier aufgeführt ist, ohne Schaltflächen, bis der Link abläuft oder du ihn entfernst. Geteilt wird erst, wenn du „Link erstellen“ drückst.`;
+      case "es":
+        return `Cualquiera que tenga este enlace puede leer lo que aparece aquí, sin botones, hasta que el enlace termine o lo quites. No se comparte nada hasta que presiones Crear enlace.`;
+      case "fr":
+        return `Toute personne qui a ce lien peut lire ce qui est indiqué ici, sans boutons, jusqu’à ce qu’il expire ou que vous le retiriez. Rien n’est partagé tant que vous n’avez pas appuyé sur Créer le lien.`;
+      case "ja":
+        return `このリンクを持っている人は誰でも、期限が切れるか削除するまで、ここに挙げた内容をボタンなしで読めます。「リンクを作成」を押すまで、何も共有されません。`;
+      case "ko":
+        return `이 링크가 있으면 누구나 링크가 끝나거나 제거될 때까지 여기 나열된 내용을 버튼 없이 읽을 수 있어요. 링크 만들기를 누르기 전에는 아무것도 공유되지 않아요.`;
+      case "pt-BR":
+        return `Qualquer pessoa com este link pode ler o que está listado aqui, sem botões, até o link expirar ou você removê-lo. Nada é compartilhado até você pressionar Criar link.`;
+      case "vi":
+        return `Bất kỳ ai có liên kết này đều có thể đọc những gì được liệt kê ở đây, không kèm nút bấm, cho đến khi liên kết hết hạn hoặc bạn gỡ bỏ. Chưa có gì được chia sẻ cho đến khi bạn nhấn Tạo liên kết.`;
+      case "zh-Hans":
+        return `在链接到期或被你移除之前，任何拿到这个链接的人都能阅读这里列出的内容，但看不到按钮。点击“创建链接”之前，不会共享任何内容。`;
+      case "zh-Hant":
+        return `在連結到期或被你移除之前，任何拿到這個連結的人都能閱讀這裡列出的內容，但看不到按鈕。在你按下「建立連結」之前，不會分享任何內容。`;
+      case "en-XA":
+        return `[Åñýöñé ŵîţĥ ţĥîš ļîñķ çáñ ŕéáð ŵĥáţ îš ļîšţéð ĥéŕé, ŵîţĥöûţ ƀûţţöñš, ûñţîļ îţ éñðš öŕ ýöû ŕéɱöṽé îţ. Ñöţĥîñĝ îš šĥáŕéð ûñţîļ ýöû þŕéšš Çŕéáţé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Anyone with this link can read what is listed here, without buttons, until it ends or you remove it. Nothing is shared until you press Create link.‬`;
+    }
+    return `Anyone with this link can read what is listed here, without buttons, until it ends or you remove it. Nothing is shared until you press Create link.`;
+  }
+  function shareCardNever() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يُعرض أبدًا: الأزرار، وتنبيهات التطبيق نفسه، والمشاريع الأخرى، وإعداداتك أو حواسيبك.`;
+      case "de":
+        return `Nie gezeigt: Schaltflächen, die eigenen Hinweise der App, andere Projekte, deine Einstellungen oder deine Computer.`;
+      case "es":
+        return `Nunca se muestran: los botones, los avisos propios de la app, otros proyectos, tu configuración ni tus computadoras.`;
+      case "fr":
+        return `Jamais affichés : les boutons, les avis de l’app elle-même, les autres projets, vos réglages ou vos ordinateurs.`;
+      case "ja":
+        return `決して表示されないもの：ボタン、アプリ自体の通知、ほかのプロジェクト、設定、コンピューター。`;
+      case "ko":
+        return `절대 보이지 않는 것: 버튼, 앱 자체 알림, 다른 프로젝트, 설정, 컴퓨터.`;
+      case "pt-BR":
+        return `Nunca aparecem: botões, os avisos do próprio app, outros projetos, seus ajustes nem seus computadores.`;
+      case "vi":
+        return `Không bao giờ hiển thị: các nút, thông báo riêng của ứng dụng, các dự án khác, cài đặt hay máy tính của bạn.`;
+      case "zh-Hans":
+        return `绝不会显示：按钮、应用自身的通知、其他项目、你的设置或你的电脑。`;
+      case "zh-Hant":
+        return `絕不會顯示：按鈕、Infinitary 本身的通知、其他專案、你的設定或你的電腦。`;
+      case "en-XA":
+        return `[Ñéṽéŕ šĥöŵñ: ƀûţţöñš, ţĥé áþþ'š öŵñ ñöţîçéš, öţĥéŕ þŕöĵéçţš, ýöûŕ šéţţîñĝš öŕ ýöûŕ çöɱþûţéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Never shown: buttons, the app's own notices, other projects, your settings or your computers.‬`;
+    }
+    return `Never shown: buttons, the app's own notices, other projects, your settings or your computers.`;
+  }
+  function shareCardNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس الآن`;
+      case "de":
+        return `Nicht jetzt`;
+      case "es":
+        return `Ahora no`;
+      case "fr":
+        return `Pas maintenant`;
+      case "ja":
+        return `今はしない`;
+      case "ko":
+        return `나중에`;
+      case "pt-BR":
+        return `Agora não`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `暂不`;
+      case "zh-Hant":
+        return `暫時不要`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function shareCardOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتوحة`;
+      case "de":
+        return `offen`;
+      case "es":
+        return `abierta`;
+      case "fr":
+        return `ouverte`;
+      case "ja":
+        return `未終了`;
+      case "ko":
+        return `열림`;
+      case "pt-BR":
+        return `aberto`;
+      case "vi":
+        return `đang mở`;
+      case "zh-Hans":
+        return `未关闭`;
+      case "zh-Hant":
+        return `未關閉`;
+      case "en-XA":
+        return `[öþéñ ~~]`;
+      case "ar-XB":
+        return `‮open‬`;
+    }
+    return `open`;
+  }
+  function shareCardReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يُفتح الرابط إلا على هذا الحاسوب. يُدرجه قسم «الروابط التي شاركتها» في الإعدادات ← عام ← المشاركة مع «نسخ الرابط» و«إزالة».`;
+      case "de":
+        return `Der Link öffnet sich nur auf diesem Computer. „Von dir geteilte Links“ unter Einstellungen → Allgemein → Teilen führt ihn mit „Link kopieren“ und „Entfernen“ auf.`;
+      case "es":
+        return `El enlace solo se abre en esta computadora. «Enlaces que compartiste», en Configuración → General → Compartir, lo muestra con Copiar enlace y Quitar.`;
+      case "fr":
+        return `Le lien ne s’ouvre que sur cet ordinateur. « Liens que vous avez partagés », dans Réglages → Général → Partage, l’affiche avec Copier le lien et Retirer.`;
+      case "ja":
+        return `このリンクはこのコンピューターでのみ開けます。設定 → 一般 → 共有の「共有したリンク」に表示され、「リンクをコピー」と「削除」を使えます。`;
+      case "ko":
+        return `링크는 이 컴퓨터에서만 열려요. 설정 → 일반 → 공유에 있는 공유한 링크 목록에 링크 복사, 제거와 함께 나와요.`;
+      case "pt-BR":
+        return `O link só abre neste computador. “Links que você compartilhou”, em Ajustes → Geral → Compartilhamento, mostra o link com Copiar link e Remover.`;
+      case "vi":
+        return `Liên kết chỉ mở được trên máy tính này. Mục Liên kết bạn đã chia sẻ, trong Cài đặt → Chung → Chia sẻ, liệt kê liên kết này cùng Sao chép liên kết và Gỡ bỏ.`;
+      case "zh-Hans":
+        return `这个链接只能在这台电脑上打开。“设置 → 通用 → 共享”中的“你共享的链接”会列出它，并提供“复制链接”和“移除”。`;
+      case "zh-Hant":
+        return `這個連結只能在這台電腦上開啟。「設定 → 一般 → 分享」中的「你分享的連結」會列出它，並提供「複製連結」和「移除」。`;
+      case "en-XA":
+        return `[Ţĥé ļîñķ öþéñš öñļý öñ ţĥîš çöɱþûţéŕ. Ļîñķš ýöû šĥáŕéð, îñ Šéţţîñĝš → Ĝéñéŕáļ → Šĥáŕîñĝ, ļîšţš îţ ŵîţĥ Çöþý ļîñķ áñð Ŕéɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The link opens only on this computer. Links you shared, in Settings → General → Sharing, lists it with Copy link and Remove.‬`;
+    }
+    return `The link opens only on this computer. Links you shared, in Settings → General → Sharing, lists it with Copy link and Remove.`;
+  }
+  function shareCardShowsCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعرض الرابط هذه البطاقات، كلٌّ منها بحالتها لحظة فتحه:`;
+      case "de":
+        return `Der Link zeigt diese Karten so, wie jede beim Öffnen gerade ist:`;
+      case "es":
+        return `El enlace muestra estas tarjetas tal como esté cada una al abrirse:`;
+      case "fr":
+        return `Le lien montre ces cartes telles que chacune se présente à l’ouverture :`;
+      case "ja":
+        return `このリンクには次のカードが、それぞれリンクを開いた時点の状態で表示されます：`;
+      case "ko":
+        return `링크에는 이 카드들이 링크를 열 때의 상태 그대로 보여요:`;
+      case "pt-BR":
+        return `O link mostra estes cartões do jeito que cada um estiver quando for aberto:`;
+      case "vi":
+        return `Liên kết hiển thị các thẻ này đúng như trạng thái của từng thẻ lúc liên kết được mở:`;
+      case "zh-Hans":
+        return `这个链接会显示以下卡片，每张都是链接被打开时的样子：`;
+      case "zh-Hant":
+        return `這個連結會顯示以下卡片，每張都是連結被開啟當下的樣子：`;
+      case "en-XA":
+        return `[Ţĥé ļîñķ šĥöŵš ţĥéšé çáŕðš áš éáçĥ šţáñðš ŵĥéñ îţ îš öþéñéð: ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The link shows these cards as each stands when it is opened:‬`;
+    }
+    return `The link shows these cards as each stands when it is opened:`;
+  }
+  function shareCardShowsMore(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `و${count} بطاقة أخرى`;
+          case "one":
+            return `و${count} بطاقة أخرى`;
+          case "two":
+            return `و${count} بطاقتان أخريان`;
+          case "few":
+            return `و${count} بطاقات أخرى`;
+          case "many":
+            return `و${count} بطاقةً أخرى`;
+          default:
+            return `و${count} بطاقة أخرى`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `und ${count} weitere Karte`;
+          default:
+            return `und ${count} weitere Karten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `y ${count} tarjeta más`;
+          case "many":
+            return `y ${count} de tarjetas más`;
+          default:
+            return `y ${count} tarjetas más`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `et ${count} autre carte`;
+          case "many":
+            return `et ${count} autres cartes`;
+          default:
+            return `et ${count} autres cartes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `ほか${count}枚のカード`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `그 외 카드 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `e mais ${count} cartão`;
+          case "many":
+            return `e mais ${count} cartões`;
+          default:
+            return `e mais ${count} cartões`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `và ${count} thẻ khác`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `还有 ${count} 张卡片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `還有 ${count} 張卡片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[áñð ${count} ɱöŕé çáŕð ~~~~~]`;
+          default:
+            return `[áñð ${count} ɱöŕé çáŕðš ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮and ‬${count}‮ more card‬`;
+          default:
+            return `‮and ‬${count}‮ more cards‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `and ${count} more card`;
+      default:
+        return `and ${count} more cards`;
+    }
+  }
+  function shareCardShowsProject(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعرض الرابط ${name}: مهامه وبطاقاتها، بما فيها البطاقات التي تأتي لاحقًا.`;
+      case "de":
+        return `Der Link zeigt ${name}: die Aufgaben darin und ihre Karten, auch Karten, die später dazukommen.`;
+      case "es":
+        return `El enlace muestra ${name}: sus tareas y sus tarjetas, incluidas las tarjetas que lleguen después.`;
+      case "fr":
+        return `Le lien montre ${name} : ses tâches et leurs cartes, y compris celles qui viendront plus tard.`;
+      case "ja":
+        return `このリンクには ${name} のタスクとそのカードが表示されます。あとから出てくるカードも含まれます。`;
+      case "ko":
+        return `링크에는 ${name}의 작업과 그 카드가 보여요. 나중에 생기는 카드도 포함돼요.`;
+      case "pt-BR":
+        return `O link mostra ${name}: as tarefas e os cartões delas, incluindo cartões que vierem depois.`;
+      case "vi":
+        return `Liên kết hiển thị ${name}: các tác vụ và thẻ của chúng, kể cả những thẻ có sau này.`;
+      case "zh-Hans":
+        return `这个链接会显示 ${name}：其中的任务和它们的卡片，包括之后出现的卡片。`;
+      case "zh-Hant":
+        return `這個連結會顯示 ${name}：其中的任務和它們的卡片，包括之後出現的卡片。`;
+      case "en-XA":
+        return `[Ţĥé ļîñķ šĥöŵš ${name}: îţš ţášķš áñð ţĥéîŕ çáŕðš, îñçļûðîñĝ çáŕðš ţĥáţ çöɱé ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The link shows ‬${name}‮: its tasks and their cards, including cards that come later.‬`;
+    }
+    return `The link shows ${name}: its tasks and their cards, including cards that come later.`;
+  }
+  function shareCardTitleCards(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `مشاركة ${count} بطاقة برابط للقراءة فقط`;
+          case "one":
+            return `مشاركة ${count} بطاقة برابط للقراءة فقط`;
+          case "two":
+            return `مشاركة ${count} بطاقتين برابط للقراءة فقط`;
+          case "few":
+            return `مشاركة ${count} بطاقات برابط للقراءة فقط`;
+          case "many":
+            return `مشاركة ${count} بطاقةً برابط للقراءة فقط`;
+          default:
+            return `مشاركة ${count} بطاقة برابط للقراءة فقط`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Karte per Link nur zum Lesen teilen`;
+          default:
+            return `${count} Karten per Link nur zum Lesen teilen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Compartir ${count} tarjeta con un enlace de solo lectura`;
+          case "many":
+            return `Compartir ${count} de tarjetas con un enlace de solo lectura`;
+          default:
+            return `Compartir ${count} tarjetas con un enlace de solo lectura`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Partager ${count} carte par un lien en lecture seule`;
+          case "many":
+            return `Partager ${count} cartes par un lien en lecture seule`;
+          default:
+            return `Partager ${count} cartes par un lien en lecture seule`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}枚のカードを読み取り専用リンクで共有`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `읽기 전용 링크로 카드 ${count}개 공유`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Compartilhar ${count} cartão por um link somente leitura`;
+          case "many":
+            return `Compartilhar ${count} cartões por um link somente leitura`;
+          default:
+            return `Compartilhar ${count} cartões por um link somente leitura`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Chia sẻ ${count} thẻ bằng liên kết chỉ đọc`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `通过只读链接共享 ${count} 张卡片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `透過唯讀連結分享 ${count} 張卡片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šĥáŕé ${count} çáŕð ƀý á ŕéáð-öñļý ļîñķ ~~~~~~~~~~~]`;
+          default:
+            return `[Šĥáŕé ${count} çáŕðš ƀý á ŕéáð-öñļý ļîñķ ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Share ‬${count}‮ card by a read-only link‬`;
+          default:
+            return `‮Share ‬${count}‮ cards by a read-only link‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Share ${count} card by a read-only link`;
+      default:
+        return `Share ${count} cards by a read-only link`;
+    }
+  }
+  function shareCardTitleProject(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة ${name} برابط للقراءة فقط`;
+      case "de":
+        return `${name} per Link nur zum Lesen teilen`;
+      case "es":
+        return `Compartir ${name} con un enlace de solo lectura`;
+      case "fr":
+        return `Partager ${name} par un lien en lecture seule`;
+      case "ja":
+        return `${name} を読み取り専用リンクで共有`;
+      case "ko":
+        return `읽기 전용 링크로 ${name} 공유`;
+      case "pt-BR":
+        return `Compartilhar ${name} por um link somente leitura`;
+      case "vi":
+        return `Chia sẻ ${name} bằng liên kết chỉ đọc`;
+      case "zh-Hans":
+        return `通过只读链接共享 ${name}`;
+      case "zh-Hant":
+        return `透過唯讀連結分享 ${name}`;
+      case "en-XA":
+        return `[Šĥáŕé ${name} ƀý á ŕéáð-öñļý ļîñķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Share ‬${name}‮ by a read-only link‬`;
+    }
+    return `Share ${name} by a read-only link`;
+  }
+  function shareCreateInWindow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل «إنشاء رابط» إلا في نافذة التطبيق أو على هاتف، حيث تقرأ ما يعرضه الرابط.`;
+      case "de":
+        return `„Link erstellen“ funktioniert nur im Fenster der App oder auf einem Telefon, wo du liest, was der Link zeigt.`;
+      case "es":
+        return `Crear enlace solo funciona en la ventana de la app o en un teléfono, donde lees lo que muestra el enlace.`;
+      case "fr":
+        return `Créer le lien ne fonctionne que dans la fenêtre de l’app ou sur un téléphone, là où vous lisez ce que montre le lien.`;
+      case "ja":
+        return `「リンクを作成」は、リンクに表示される内容を読めるアプリのウインドウかスマートフォンでのみ使えます。`;
+      case "ko":
+        return `링크 만들기는 링크에 보일 내용을 읽을 수 있는 앱 창이나 휴대폰에서만 작동해요.`;
+      case "pt-BR":
+        return `Criar link só funciona na janela do app ou em um celular, onde você lê o que o link mostra.`;
+      case "vi":
+        return `Tạo liên kết chỉ hoạt động trong cửa sổ ứng dụng hoặc trên điện thoại, nơi bạn đọc được những gì liên kết hiển thị.`;
+      case "zh-Hans":
+        return `“创建链接”只能在应用窗口或手机上使用，在那里你能读到链接会显示的内容。`;
+      case "zh-Hant":
+        return `「建立連結」只能在 Infinitary 的視窗或手機上使用，在那裡你能讀到連結會顯示的內容。`;
+      case "en-XA":
+        return `[Çŕéáţé ļîñķ ŵöŕķš öñļý îñ ţĥé áþþ'š ŵîñðöŵ öŕ öñ á þĥöñé, ŵĥéŕé ýöû ŕéáð ŵĥáţ ţĥé ļîñķ šĥöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Create link works only in the app's window or on a phone, where you read what the link shows.‬`;
+    }
+    return `Create link works only in the app's window or on a phone, where you read what the link shows.`;
+  }
+  function shareFoot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة للقراءة فقط مُشارَكة من Infinitary. تتوقف عن الاستجابة عندما يزيل مالكها الرابط.`;
+      case "de":
+        return `Eine Seite nur zum Lesen, aus Infinitary geteilt. Sie antwortet nicht mehr, sobald ihr Eigentümer den Link entfernt.`;
+      case "es":
+        return `Una página de solo lectura compartida desde Infinitary. Deja de responder cuando su propietario quita el enlace.`;
+      case "fr":
+        return `Une page en lecture seule partagée depuis Infinitary. Elle cesse de répondre quand son propriétaire retire le lien.`;
+      case "ja":
+        return `Infinitary から共有された読み取り専用のページです。オーナーがリンクを削除すると、このページは開けなくなります。`;
+      case "ko":
+        return `Infinitary에서 공유한 읽기 전용 페이지예요. 소유자가 링크를 제거하면 더 이상 열리지 않아요.`;
+      case "pt-BR":
+        return `Uma página somente leitura compartilhada a partir do Infinitary. Ela deixa de responder quando o proprietário remove o link.`;
+      case "vi":
+        return `Một trang chỉ đọc được chia sẻ từ Infinitary. Trang sẽ ngừng phản hồi khi chủ sở hữu gỡ bỏ liên kết.`;
+      case "zh-Hans":
+        return `这是从 Infinitary 共享的只读页面。所有者移除链接后，此页面将无法再打开。`;
+      case "zh-Hant":
+        return `這是從 Infinitary 分享的唯讀頁面。擁有者移除連結後，這個頁面就無法再開啟。`;
+      case "en-XA":
+        return `[Å ŕéáð-öñļý þáĝé šĥáŕéð ƒŕöɱ Îñƒîñîţáŕý. Îţ šţöþš áñšŵéŕîñĝ ŵĥéñ îţš öŵñéŕ ŕéɱöṽéš ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A read-only page shared from Infinitary. It stops answering when its owner removes the link.‬`;
+    }
+    return `A read-only page shared from Infinitary. It stops answering when its owner removes the link.`;
+  }
+  function shareForWhom(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مُشارَكة مع ${name}`;
+      case "de":
+        return `Geteilt mit ${name}`;
+      case "es":
+        return `Compartido con ${name}`;
+      case "fr":
+        return `Partagé avec ${name}`;
+      case "ja":
+        return `${name} と共有`;
+      case "ko":
+        return `${name}에게 공유됨`;
+      case "pt-BR":
+        return `Compartilhado com ${name}`;
+      case "vi":
+        return `Chia sẻ với ${name}`;
+      case "zh-Hans":
+        return `共享给 ${name}`;
+      case "zh-Hant":
+        return `分享給 ${name}`;
+      case "en-XA":
+        return `[Šĥáŕéð ŵîţĥ ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Shared with ‬${name}`;
+    }
+    return `Shared with ${name}`;
+  }
+  function shareNoCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد بطاقات بعد.`;
+      case "de":
+        return `Noch keine Karten.`;
+      case "es":
+        return `Aún no hay tarjetas.`;
+      case "fr":
+        return `Aucune carte pour l’instant.`;
+      case "ja":
+        return `まだカードはありません。`;
+      case "ko":
+        return `아직 카드가 없어요.`;
+      case "pt-BR":
+        return `Nenhum cartão ainda.`;
+      case "vi":
+        return `Chưa có thẻ nào.`;
+      case "zh-Hans":
+        return `还没有卡片。`;
+      case "zh-Hant":
+        return `還沒有卡片。`;
+      case "en-XA":
+        return `[Ñö çáŕðš ýéţ. ~~~~~]`;
+      case "ar-XB":
+        return `‮No cards yet.‬`;
+    }
+    return `No cards yet.`;
+  }
+  function shareNoTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد مهام بعد.`;
+      case "de":
+        return `Noch keine Aufgaben.`;
+      case "es":
+        return `Aún no hay tareas.`;
+      case "fr":
+        return `Aucune tâche pour l’instant.`;
+      case "ja":
+        return `タスクはまだありません。`;
+      case "ko":
+        return `아직 작업이 없어요.`;
+      case "pt-BR":
+        return `Nenhuma tarefa ainda.`;
+      case "vi":
+        return `Chưa có tác vụ nào.`;
+      case "zh-Hans":
+        return `还没有任务。`;
+      case "zh-Hant":
+        return `還沒有任務。`;
+      case "en-XA":
+        return `[Ñö ţášķš ýéţ. ~~~~~]`;
+      case "ar-XB":
+        return `‮No tasks yet.‬`;
+    }
+    return `No tasks yet.`;
+  }
+  function shareNotFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه الصفحة غير موجودة. ربما انتهت صلاحية الرابط أو أُزيل.`;
+      case "de":
+        return `Diese Seite gibt es hier nicht. Der Link ist vielleicht abgelaufen oder wurde entfernt.`;
+      case "es":
+        return `Esta página no está aquí. Puede que el enlace haya terminado o que lo hayan quitado.`;
+      case "fr":
+        return `Cette page n’est pas ici. Le lien a peut-être expiré ou été retiré.`;
+      case "ja":
+        return `このページはありません。リンクの期限が切れたか、削除された可能性があります。`;
+      case "ko":
+        return `이 페이지는 없어요. 링크가 끝났거나 제거됐을 수 있어요.`;
+      case "pt-BR":
+        return `Esta página não está aqui. O link pode ter expirado ou sido removido.`;
+      case "vi":
+        return `Trang này không có ở đây. Liên kết có thể đã hết hạn hoặc đã bị gỡ bỏ.`;
+      case "zh-Hans":
+        return `这个页面不存在。链接可能已到期或已被移除。`;
+      case "zh-Hant":
+        return `這個頁面不存在。連結可能已到期或已被移除。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé îš ñöţ ĥéŕé. Ţĥé ļîñķ ɱáý ĥáṽé éñðéð öŕ ƀééñ ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page is not here. The link may have ended or been removed.‬`;
+    }
+    return `This page is not here. The link may have ended or been removed.`;
+  }
+  function shareNotFoundTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء هنا`;
+      case "de":
+        return `Hier ist nichts`;
+      case "es":
+        return `Aquí no hay nada`;
+      case "fr":
+        return `Rien ici`;
+      case "ja":
+        return `何もありません`;
+      case "ko":
+        return `여기에 아무것도 없어요`;
+      case "pt-BR":
+        return `Nada aqui`;
+      case "vi":
+        return `Không có gì ở đây`;
+      case "zh-Hans":
+        return `这里什么都没有`;
+      case "zh-Hant":
+        return `這裡什麼都沒有`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here‬`;
+    }
+    return `Nothing here`;
+  }
+  function shareOpenAlone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح البطاقة وحدها`;
+      case "de":
+        return `Karte einzeln öffnen`;
+      case "es":
+        return `Abrir la tarjeta por separado`;
+      case "fr":
+        return `Ouvrir la carte à part`;
+      case "ja":
+        return `カードだけを開く`;
+      case "ko":
+        return `카드만 따로 열기`;
+      case "pt-BR":
+        return `Abrir só o cartão`;
+      case "vi":
+        return `Mở riêng thẻ này`;
+      case "zh-Hans":
+        return `单独打开这张卡片`;
+      case "zh-Hant":
+        return `單獨開啟這張卡片`;
+      case "en-XA":
+        return `[Öþéñ ţĥé çáŕð ƀý îţšéļƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the card by itself‬`;
+    }
+    return `Open the card by itself`;
+  }
+  function sharePickedTitle(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} بطاقة مُشارَكة`;
+          case "one":
+            return `${count} بطاقة مُشارَكة`;
+          case "two":
+            return `${count} بطاقتان مُشارَكتان`;
+          case "few":
+            return `${count} بطاقات مُشارَكة`;
+          case "many":
+            return `${count} بطاقةً مُشارَكةً`;
+          default:
+            return `${count} بطاقة مُشارَكة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} geteilte Karte`;
+          default:
+            return `${count} geteilte Karten`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} tarjeta compartida`;
+          case "many":
+            return `${count} de tarjetas compartidas`;
+          default:
+            return `${count} tarjetas compartidas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} carte partagée`;
+          case "many":
+            return `${count} cartes partagées`;
+          default:
+            return `${count} cartes partagées`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `共有された${count}枚のカード`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `공유된 카드 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cartão compartilhado`;
+          case "many":
+            return `${count} cartões compartilhados`;
+          default:
+            return `${count} cartões compartilhados`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thẻ được chia sẻ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 张共享的卡片`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 張分享的卡片`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} šĥáŕéð çáŕð ~~~~]`;
+          default:
+            return `[${count} šĥáŕéð çáŕðš ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ shared card‬`;
+          default:
+            return `${count}‮ shared cards‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} shared card`;
+      default:
+        return `${count} shared cards`;
+    }
+  }
+  function shareReports() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقارير المهمة`;
+      case "de":
+        return `Berichte der Aufgabe`;
+      case "es":
+        return `Los informes de la tarea`;
+      case "fr":
+        return `Les rapports de la tâche`;
+      case "ja":
+        return `タスクの報告`;
+      case "ko":
+        return `작업의 보고`;
+      case "pt-BR":
+        return `Os relatórios da tarefa`;
+      case "vi":
+        return `Các báo cáo của tác vụ`;
+      case "zh-Hans":
+        return `任务的汇报`;
+      case "zh-Hant":
+        return `任務的回報`;
+      case "en-XA":
+        return `[Ţĥé ţášķ'š ŕéþöŕţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮The task's reports‬`;
+    }
+    return `The task's reports`;
+  }
+  function shareSomeoneOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شخص من الخارج`;
+      case "de":
+        return `Jemand von außen`;
+      case "es":
+        return `Alguien de fuera`;
+      case "fr":
+        return `Quelqu’un de l’extérieur`;
+      case "ja":
+        return `外部の人`;
+      case "ko":
+        return `외부 사람`;
+      case "pt-BR":
+        return `Alguém de fora`;
+      case "vi":
+        return `Người bên ngoài`;
+      case "zh-Hans":
+        return `外部人员`;
+      case "zh-Hant":
+        return `外部人士`;
+      case "en-XA":
+        return `[Šöɱéöñé öûţšîðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Someone outside‬`;
+    }
+    return `Someone outside`;
+  }
+  function shareTaskActive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد العمل`;
+      case "de":
+        return `in Arbeit`;
+      case "es":
+        return `trabajando`;
+      case "fr":
+        return `en cours`;
+      case "ja":
+        return `作業中`;
+      case "ko":
+        return `작업 중`;
+      case "pt-BR":
+        return `trabalhando`;
+      case "vi":
+        return `đang làm`;
+      case "zh-Hans":
+        return `处理中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[ŵöŕķîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮working‬`;
+    }
+    return `working`;
+  }
+  function shareTaskDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتملت`;
+      case "de":
+        return `erledigt`;
+      case "es":
+        return `hecha`;
+      case "fr":
+        return `terminée`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `concluída`;
+      case "vi":
+        return `xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[ðöñé ~~]`;
+      case "ar-XB":
+        return `‮done‬`;
+    }
+    return `done`;
+  }
+  function shareTaskDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُسقطت`;
+      case "de":
+        return `aufgegeben`;
+      case "es":
+        return `abandonada`;
+      case "fr":
+        return `écartée`;
+      case "ja":
+        return `取りやめ`;
+      case "ko":
+        return `중단됨`;
+      case "pt-BR":
+        return `abandonada`;
+      case "vi":
+        return `đã bỏ qua`;
+      case "zh-Hans":
+        return `已放弃`;
+      case "zh-Hant":
+        return `已放棄`;
+      case "en-XA":
+        return `[ðŕöþþéð ~~~]`;
+      case "ar-XB":
+        return `‮dropped‬`;
+    }
+    return `dropped`;
+  }
+  function shareTaskOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مخطط لها`;
+      case "de":
+        return `geplant`;
+      case "es":
+        return `planificada`;
+      case "fr":
+        return `prévue`;
+      case "ja":
+        return `計画済み`;
+      case "ko":
+        return `계획됨`;
+      case "pt-BR":
+        return `planejada`;
+      case "vi":
+        return `đã lên kế hoạch`;
+      case "zh-Hans":
+        return `已计划`;
+      case "zh-Hant":
+        return `計畫中`;
+      case "en-XA":
+        return `[þļáññéð ~~~]`;
+      case "ar-XB":
+        return `‮planned‬`;
+    }
+    return `planned`;
+  }
+  function shareThread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السلسلة`;
+      case "de":
+        return `Verlauf`;
+      case "es":
+        return `Hilo`;
+      case "fr":
+        return `Fil`;
+      case "ja":
+        return `スレッド`;
+      case "ko":
+        return `스레드`;
+      case "pt-BR":
+        return `Conversa`;
+      case "vi":
+        return `Chuỗi trao đổi`;
+      case "zh-Hans":
+        return `讨论`;
+      case "zh-Hant":
+        return `討論串`;
+      case "en-XA":
+        return `[Ţĥŕéáð ~~]`;
+      case "ar-XB":
+        return `‮Thread‬`;
+    }
+    return `Thread`;
+  }
+  function shareWhoCaptain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المالك`;
+      case "de":
+        return `Eigentümer`;
+      case "es":
+        return `propietario`;
+      case "fr":
+        return `propriétaire`;
+      case "ja":
+        return `オーナー`;
+      case "ko":
+        return `소유자`;
+      case "pt-BR":
+        return `proprietário`;
+      case "vi":
+        return `chủ sở hữu`;
+      case "zh-Hans":
+        return `所有者`;
+      case "zh-Hant":
+        return `擁有者`;
+      case "en-XA":
+        return `[öŵñéŕ ~~]`;
+      case "ar-XB":
+        return `‮owner‬`;
+    }
+    return `owner`;
+  }
+  function shareWhoCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الطاقم`;
+      case "de":
+        return `Crew`;
+      case "es":
+        return `tripulante`;
+      case "fr":
+        return `équipier`;
+      case "ja":
+        return `乗組員`;
+      case "ko":
+        return `선원`;
+      case "pt-BR":
+        return `tripulante`;
+      case "vi":
+        return `thủy thủ`;
+      case "zh-Hans":
+        return `船员`;
+      case "zh-Hant":
+        return `船員`;
+      case "en-XA":
+        return `[çŕéŵ ~~]`;
+      case "ar-XB":
+        return `‮crew‬`;
+    }
+    return `crew`;
+  }
+  function shareWhoFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `Erster Offizier`;
+      case "es":
+        return `primer oficial`;
+      case "fr":
+        return `second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등항해사`;
+      case "pt-BR":
+        return `imediato`;
+      case "vi":
+        return `thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮first mate‬`;
+    }
+    return `first mate`;
+  }
+  function shareWhoHost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التطبيق`;
+      case "de":
+        return `App`;
+      case "es":
+        return `app`;
+      case "fr":
+        return `app`;
+      case "ja":
+        return `アプリ`;
+      case "ko":
+        return `앱`;
+      case "pt-BR":
+        return `app`;
+      case "vi":
+        return `ứng dụng`;
+      case "zh-Hans":
+        return `应用`;
+      case "zh-Hant":
+        return `程式`;
+      case "en-XA":
+        return `[áþþ ~]`;
+      case "ar-XB":
+        return `‮app‬`;
+    }
+    return `app`;
   }
   function shellAmbientPlay() {
     switch (currentLanguage()) {
@@ -164511,6 +166761,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandSettingsSecretsWords,
     commandSettingsUsage,
     commandSettingsUsageWords,
+    commandShareCard,
+    commandShareCardWords,
+    commandShareProject,
+    commandShareProjectWords,
     commandSizeLarger,
     commandSizeReset,
     commandSizeSmaller,
@@ -165780,6 +168034,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowABrowserPageYouControlFirst,
     refuseShowABrowserWithControlAvailableFirst,
     refuseShowACardBesideABrowserPageFirst,
+    refuseShowACardToShare,
     refuseShowAStartedTaskThatCanMove,
     refuseShowAStartedTasksRecordFirst,
     refuseShowATaggableTasksRecordFirst,
@@ -167362,6 +169617,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsUnlockToUse,
     settingsSecretsWaitForChange,
     settingsSecretsWaitForSaving,
+    settingsShareLinksCards,
+    settingsShareLinksCopied,
+    settingsShareLinksCopy,
+    settingsShareLinksCopyLabel,
+    settingsShareLinksCouldNotCopy,
+    settingsShareLinksCouldNotRemove,
+    settingsShareLinksEmpty,
+    settingsShareLinksEnded,
+    settingsShareLinksEnds,
+    settingsShareLinksFor,
+    settingsShareLinksLead,
+    settingsShareLinksNeverOpened,
+    settingsShareLinksOpened,
+    settingsShareLinksProject,
+    settingsShareLinksRemove,
+    settingsShareLinksRemoveLabel,
+    settingsShareLinksTitle,
     settingsSharingAskBody,
     settingsSharingAskContribute,
     settingsSharingAskNotNow,
@@ -167902,6 +170174,49 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingChange,
     settleMergingChangeAfterTurn,
     settleProjectAddressChanged,
+    shareBack,
+    shareCardClosed,
+    shareCardCreate,
+    shareCardDepth,
+    shareCardDepthCard,
+    shareCardDepthThread,
+    shareCardDepthTitles,
+    shareCardFor,
+    shareCardLasts,
+    shareCardLastsDay,
+    shareCardLastsMonth,
+    shareCardLastsUntilRemoved,
+    shareCardLastsWeek,
+    shareCardLead,
+    shareCardNever,
+    shareCardNotNow,
+    shareCardOpen,
+    shareCardReach,
+    shareCardShowsCards,
+    shareCardShowsMore,
+    shareCardShowsProject,
+    shareCardTitleCards,
+    shareCardTitleProject,
+    shareCreateInWindow,
+    shareFoot,
+    shareForWhom,
+    shareNoCards,
+    shareNoTasks,
+    shareNotFound,
+    shareNotFoundTitle,
+    shareOpenAlone,
+    sharePickedTitle,
+    shareReports,
+    shareSomeoneOutside,
+    shareTaskActive,
+    shareTaskDone,
+    shareTaskDropped,
+    shareTaskOpen,
+    shareThread,
+    shareWhoCaptain,
+    shareWhoCrewmate,
+    shareWhoFirstmate,
+    shareWhoHost,
     shellAmbientPlay,
     shellAmbientQuiet,
     shellAmbientStop,
@@ -169491,6 +171806,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandSettingsSecretsWords": [],
     "commandSettingsUsage": [],
     "commandSettingsUsageWords": [],
+    "commandShareCard": [],
+    "commandShareCardWords": [],
+    "commandShareProject": [],
+    "commandShareProjectWords": [],
     "commandSizeLarger": [],
     "commandSizeReset": [],
     "commandSizeSmaller": [],
@@ -170760,6 +173079,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowABrowserPageYouControlFirst": [],
     "refuseShowABrowserWithControlAvailableFirst": [],
     "refuseShowACardBesideABrowserPageFirst": [],
+    "refuseShowACardToShare": [],
     "refuseShowAStartedTaskThatCanMove": [],
     "refuseShowAStartedTasksRecordFirst": [],
     "refuseShowATaggableTasksRecordFirst": [],
@@ -172342,6 +174662,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsUnlockToUse": [],
     "settingsSecretsWaitForChange": [],
     "settingsSecretsWaitForSaving": [],
+    "settingsShareLinksCards": ["count"],
+    "settingsShareLinksCopied": [],
+    "settingsShareLinksCopy": [],
+    "settingsShareLinksCopyLabel": ["name"],
+    "settingsShareLinksCouldNotCopy": [],
+    "settingsShareLinksCouldNotRemove": [],
+    "settingsShareLinksEmpty": [],
+    "settingsShareLinksEnded": ["when"],
+    "settingsShareLinksEnds": ["when"],
+    "settingsShareLinksFor": ["name"],
+    "settingsShareLinksLead": [],
+    "settingsShareLinksNeverOpened": [],
+    "settingsShareLinksOpened": ["count", "when"],
+    "settingsShareLinksProject": ["name"],
+    "settingsShareLinksRemove": [],
+    "settingsShareLinksRemoveLabel": ["name"],
+    "settingsShareLinksTitle": [],
     "settingsSharingAskBody": [],
     "settingsSharingAskContribute": [],
     "settingsSharingAskNotNow": [],
@@ -172882,6 +175219,49 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
     "settleProjectAddressChanged": [],
+    "shareBack": [],
+    "shareCardClosed": [],
+    "shareCardCreate": [],
+    "shareCardDepth": [],
+    "shareCardDepthCard": [],
+    "shareCardDepthThread": [],
+    "shareCardDepthTitles": [],
+    "shareCardFor": [],
+    "shareCardLasts": [],
+    "shareCardLastsDay": [],
+    "shareCardLastsMonth": [],
+    "shareCardLastsUntilRemoved": [],
+    "shareCardLastsWeek": [],
+    "shareCardLead": [],
+    "shareCardNever": [],
+    "shareCardNotNow": [],
+    "shareCardOpen": [],
+    "shareCardReach": [],
+    "shareCardShowsCards": [],
+    "shareCardShowsMore": ["count"],
+    "shareCardShowsProject": ["name"],
+    "shareCardTitleCards": ["count"],
+    "shareCardTitleProject": ["name"],
+    "shareCreateInWindow": [],
+    "shareFoot": [],
+    "shareForWhom": ["name"],
+    "shareNoCards": [],
+    "shareNoTasks": [],
+    "shareNotFound": [],
+    "shareNotFoundTitle": [],
+    "shareOpenAlone": [],
+    "sharePickedTitle": ["count"],
+    "shareReports": [],
+    "shareSomeoneOutside": [],
+    "shareTaskActive": [],
+    "shareTaskDone": [],
+    "shareTaskDropped": [],
+    "shareTaskOpen": [],
+    "shareThread": [],
+    "shareWhoCaptain": [],
+    "shareWhoCrewmate": [],
+    "shareWhoFirstmate": [],
+    "shareWhoHost": [],
     "shellAmbientPlay": [],
     "shellAmbientQuiet": [],
     "shellAmbientStop": [],
@@ -174299,6 +176679,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandTaskEditTagsWords());
+      }
+    },
+    // A read-only link (docs/share-links.md): puts up the app's share card for
+    // the shown card, which makes nothing until its own Create link.
+    "share.card": {
+      get label() {
+        return commandShareCard();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandShareCardWords());
+      }
+    },
+    // The same share card for the project the top bar focuses.
+    "share.project": {
+      get label() {
+        return commandShareProject();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandShareProjectWords());
       }
     },
     "cards.show-browser": {
@@ -175790,7 +178199,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secrets-keep",
     "turn-on-event-screen",
     "secrets-bring",
-    "answer-run-card"
+    "answer-run-card",
+    "create-share-link",
+    "decline-share-link"
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),

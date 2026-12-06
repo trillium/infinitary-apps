@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "97c7780bc51f87b9"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -75,6 +75,8 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.
   **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Général** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+  En dessous, **Liens que vous avez partagés** liste les liens en lecture seule que vous avez créés pour des personnes extérieures, avec **Copier le lien** et **Retirer** pour chacun.
+  Voir [Les pages que vous partagez](/fr/what-leaves-your-computer/#pages-you-share).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
   En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
   Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).

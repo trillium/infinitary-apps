@@ -1189,6 +1189,10 @@ public enum PhoneMessages {
     public static func `commandSettingsSecretsWords`() -> String { PhoneWords.format("commandSettingsSecretsWords", []) }
     public static func `commandSettingsUsage`() -> String { PhoneWords.format("commandSettingsUsage", []) }
     public static func `commandSettingsUsageWords`() -> String { PhoneWords.format("commandSettingsUsageWords", []) }
+    public static func `commandShareCard`() -> String { PhoneWords.format("commandShareCard", []) }
+    public static func `commandShareCardWords`() -> String { PhoneWords.format("commandShareCardWords", []) }
+    public static func `commandShareProject`() -> String { PhoneWords.format("commandShareProject", []) }
+    public static func `commandShareProjectWords`() -> String { PhoneWords.format("commandShareProjectWords", []) }
     public static func `commandSizeLarger`() -> String { PhoneWords.format("commandSizeLarger", []) }
     public static func `commandSizeReset`() -> String { PhoneWords.format("commandSizeReset", []) }
     public static func `commandSizeSmaller`() -> String { PhoneWords.format("commandSizeSmaller", []) }
@@ -3559,6 +3563,7 @@ public enum PhoneMessages {
     public static func `refuseShowABrowserPageYouControlFirst`() -> String { PhoneWords.format("refuseShowABrowserPageYouControlFirst", []) }
     public static func `refuseShowABrowserWithControlAvailableFirst`() -> String { PhoneWords.format("refuseShowABrowserWithControlAvailableFirst", []) }
     public static func `refuseShowACardBesideABrowserPageFirst`() -> String { PhoneWords.format("refuseShowACardBesideABrowserPageFirst", []) }
+    public static func `refuseShowACardToShare`() -> String { PhoneWords.format("refuseShowACardToShare", []) }
     public static func `refuseShowAStartedTaskThatCanMove`() -> String { PhoneWords.format("refuseShowAStartedTaskThatCanMove", []) }
     public static func `refuseShowAStartedTasksRecordFirst`() -> String { PhoneWords.format("refuseShowAStartedTasksRecordFirst", []) }
     public static func `refuseShowATaggableTasksRecordFirst`() -> String { PhoneWords.format("refuseShowATaggableTasksRecordFirst", []) }
@@ -5141,6 +5146,23 @@ public enum PhoneMessages {
     public static func `settingsSecretsUnlockToUse`() -> String { PhoneWords.format("settingsSecretsUnlockToUse", []) }
     public static func `settingsSecretsWaitForChange`() -> String { PhoneWords.format("settingsSecretsWaitForChange", []) }
     public static func `settingsSecretsWaitForSaving`() -> String { PhoneWords.format("settingsSecretsWaitForSaving", []) }
+    public static func `settingsShareLinksCards`(`count`: Int) -> String { PhoneWords.format("settingsShareLinksCards", [`count`]) }
+    public static func `settingsShareLinksCopied`() -> String { PhoneWords.format("settingsShareLinksCopied", []) }
+    public static func `settingsShareLinksCopy`() -> String { PhoneWords.format("settingsShareLinksCopy", []) }
+    public static func `settingsShareLinksCopyLabel`(`name`: String) -> String { PhoneWords.format("settingsShareLinksCopyLabel", [`name`]) }
+    public static func `settingsShareLinksCouldNotCopy`() -> String { PhoneWords.format("settingsShareLinksCouldNotCopy", []) }
+    public static func `settingsShareLinksCouldNotRemove`() -> String { PhoneWords.format("settingsShareLinksCouldNotRemove", []) }
+    public static func `settingsShareLinksEmpty`() -> String { PhoneWords.format("settingsShareLinksEmpty", []) }
+    public static func `settingsShareLinksEnded`(`when`: String) -> String { PhoneWords.format("settingsShareLinksEnded", [`when`]) }
+    public static func `settingsShareLinksEnds`(`when`: String) -> String { PhoneWords.format("settingsShareLinksEnds", [`when`]) }
+    public static func `settingsShareLinksFor`(`name`: String) -> String { PhoneWords.format("settingsShareLinksFor", [`name`]) }
+    public static func `settingsShareLinksLead`() -> String { PhoneWords.format("settingsShareLinksLead", []) }
+    public static func `settingsShareLinksNeverOpened`() -> String { PhoneWords.format("settingsShareLinksNeverOpened", []) }
+    public static func `settingsShareLinksOpened`(`count`: Int, `when`: String) -> String { PhoneWords.format("settingsShareLinksOpened", [`count`, `when`]) }
+    public static func `settingsShareLinksProject`(`name`: String) -> String { PhoneWords.format("settingsShareLinksProject", [`name`]) }
+    public static func `settingsShareLinksRemove`() -> String { PhoneWords.format("settingsShareLinksRemove", []) }
+    public static func `settingsShareLinksRemoveLabel`(`name`: String) -> String { PhoneWords.format("settingsShareLinksRemoveLabel", [`name`]) }
+    public static func `settingsShareLinksTitle`() -> String { PhoneWords.format("settingsShareLinksTitle", []) }
     public static func `settingsSharingAskBody`() -> String { PhoneWords.format("settingsSharingAskBody", []) }
     public static func `settingsSharingAskContribute`() -> String { PhoneWords.format("settingsSharingAskContribute", []) }
     public static func `settingsSharingAskNotNow`() -> String { PhoneWords.format("settingsSharingAskNotNow", []) }
@@ -5681,6 +5703,49 @@ public enum PhoneMessages {
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
+    public static func `shareBack`() -> String { PhoneWords.format("shareBack", []) }
+    public static func `shareCardClosed`() -> String { PhoneWords.format("shareCardClosed", []) }
+    public static func `shareCardCreate`() -> String { PhoneWords.format("shareCardCreate", []) }
+    public static func `shareCardDepth`() -> String { PhoneWords.format("shareCardDepth", []) }
+    public static func `shareCardDepthCard`() -> String { PhoneWords.format("shareCardDepthCard", []) }
+    public static func `shareCardDepthThread`() -> String { PhoneWords.format("shareCardDepthThread", []) }
+    public static func `shareCardDepthTitles`() -> String { PhoneWords.format("shareCardDepthTitles", []) }
+    public static func `shareCardFor`() -> String { PhoneWords.format("shareCardFor", []) }
+    public static func `shareCardLasts`() -> String { PhoneWords.format("shareCardLasts", []) }
+    public static func `shareCardLastsDay`() -> String { PhoneWords.format("shareCardLastsDay", []) }
+    public static func `shareCardLastsMonth`() -> String { PhoneWords.format("shareCardLastsMonth", []) }
+    public static func `shareCardLastsUntilRemoved`() -> String { PhoneWords.format("shareCardLastsUntilRemoved", []) }
+    public static func `shareCardLastsWeek`() -> String { PhoneWords.format("shareCardLastsWeek", []) }
+    public static func `shareCardLead`() -> String { PhoneWords.format("shareCardLead", []) }
+    public static func `shareCardNever`() -> String { PhoneWords.format("shareCardNever", []) }
+    public static func `shareCardNotNow`() -> String { PhoneWords.format("shareCardNotNow", []) }
+    public static func `shareCardOpen`() -> String { PhoneWords.format("shareCardOpen", []) }
+    public static func `shareCardReach`() -> String { PhoneWords.format("shareCardReach", []) }
+    public static func `shareCardShowsCards`() -> String { PhoneWords.format("shareCardShowsCards", []) }
+    public static func `shareCardShowsMore`(`count`: Int) -> String { PhoneWords.format("shareCardShowsMore", [`count`]) }
+    public static func `shareCardShowsProject`(`name`: String) -> String { PhoneWords.format("shareCardShowsProject", [`name`]) }
+    public static func `shareCardTitleCards`(`count`: Int) -> String { PhoneWords.format("shareCardTitleCards", [`count`]) }
+    public static func `shareCardTitleProject`(`name`: String) -> String { PhoneWords.format("shareCardTitleProject", [`name`]) }
+    public static func `shareCreateInWindow`() -> String { PhoneWords.format("shareCreateInWindow", []) }
+    public static func `shareFoot`() -> String { PhoneWords.format("shareFoot", []) }
+    public static func `shareForWhom`(`name`: String) -> String { PhoneWords.format("shareForWhom", [`name`]) }
+    public static func `shareNoCards`() -> String { PhoneWords.format("shareNoCards", []) }
+    public static func `shareNoTasks`() -> String { PhoneWords.format("shareNoTasks", []) }
+    public static func `shareNotFound`() -> String { PhoneWords.format("shareNotFound", []) }
+    public static func `shareNotFoundTitle`() -> String { PhoneWords.format("shareNotFoundTitle", []) }
+    public static func `shareOpenAlone`() -> String { PhoneWords.format("shareOpenAlone", []) }
+    public static func `sharePickedTitle`(`count`: Int) -> String { PhoneWords.format("sharePickedTitle", [`count`]) }
+    public static func `shareReports`() -> String { PhoneWords.format("shareReports", []) }
+    public static func `shareSomeoneOutside`() -> String { PhoneWords.format("shareSomeoneOutside", []) }
+    public static func `shareTaskActive`() -> String { PhoneWords.format("shareTaskActive", []) }
+    public static func `shareTaskDone`() -> String { PhoneWords.format("shareTaskDone", []) }
+    public static func `shareTaskDropped`() -> String { PhoneWords.format("shareTaskDropped", []) }
+    public static func `shareTaskOpen`() -> String { PhoneWords.format("shareTaskOpen", []) }
+    public static func `shareThread`() -> String { PhoneWords.format("shareThread", []) }
+    public static func `shareWhoCaptain`() -> String { PhoneWords.format("shareWhoCaptain", []) }
+    public static func `shareWhoCrewmate`() -> String { PhoneWords.format("shareWhoCrewmate", []) }
+    public static func `shareWhoFirstmate`() -> String { PhoneWords.format("shareWhoFirstmate", []) }
+    public static func `shareWhoHost`() -> String { PhoneWords.format("shareWhoHost", []) }
     public static func `shellAmbientPlay`() -> String { PhoneWords.format("shellAmbientPlay", []) }
     public static func `shellAmbientQuiet`() -> String { PhoneWords.format("shellAmbientQuiet", []) }
     public static func `shellAmbientStop`() -> String { PhoneWords.format("shellAmbientStop", []) }
@@ -7406,6 +7471,10 @@ extension PhoneWords {
         "commandSettingsSecretsWords": [],
         "commandSettingsUsage": [],
         "commandSettingsUsageWords": [],
+        "commandShareCard": [],
+        "commandShareCardWords": [],
+        "commandShareProject": [],
+        "commandShareProjectWords": [],
         "commandSizeLarger": [],
         "commandSizeReset": [],
         "commandSizeSmaller": [],
@@ -9776,6 +9845,7 @@ extension PhoneWords {
         "refuseShowABrowserPageYouControlFirst": [],
         "refuseShowABrowserWithControlAvailableFirst": [],
         "refuseShowACardBesideABrowserPageFirst": [],
+        "refuseShowACardToShare": [],
         "refuseShowAStartedTaskThatCanMove": [],
         "refuseShowAStartedTasksRecordFirst": [],
         "refuseShowATaggableTasksRecordFirst": [],
@@ -11358,6 +11428,23 @@ extension PhoneWords {
         "settingsSecretsUnlockToUse": [],
         "settingsSecretsWaitForChange": [],
         "settingsSecretsWaitForSaving": [],
+        "settingsShareLinksCards": ["count"],
+        "settingsShareLinksCopied": [],
+        "settingsShareLinksCopy": [],
+        "settingsShareLinksCopyLabel": ["name"],
+        "settingsShareLinksCouldNotCopy": [],
+        "settingsShareLinksCouldNotRemove": [],
+        "settingsShareLinksEmpty": [],
+        "settingsShareLinksEnded": ["when"],
+        "settingsShareLinksEnds": ["when"],
+        "settingsShareLinksFor": ["name"],
+        "settingsShareLinksLead": [],
+        "settingsShareLinksNeverOpened": [],
+        "settingsShareLinksOpened": ["count", "when"],
+        "settingsShareLinksProject": ["name"],
+        "settingsShareLinksRemove": [],
+        "settingsShareLinksRemoveLabel": ["name"],
+        "settingsShareLinksTitle": [],
         "settingsSharingAskBody": [],
         "settingsSharingAskContribute": [],
         "settingsSharingAskNotNow": [],
@@ -11898,6 +11985,49 @@ extension PhoneWords {
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
         "settleProjectAddressChanged": [],
+        "shareBack": [],
+        "shareCardClosed": [],
+        "shareCardCreate": [],
+        "shareCardDepth": [],
+        "shareCardDepthCard": [],
+        "shareCardDepthThread": [],
+        "shareCardDepthTitles": [],
+        "shareCardFor": [],
+        "shareCardLasts": [],
+        "shareCardLastsDay": [],
+        "shareCardLastsMonth": [],
+        "shareCardLastsUntilRemoved": [],
+        "shareCardLastsWeek": [],
+        "shareCardLead": [],
+        "shareCardNever": [],
+        "shareCardNotNow": [],
+        "shareCardOpen": [],
+        "shareCardReach": [],
+        "shareCardShowsCards": [],
+        "shareCardShowsMore": ["count"],
+        "shareCardShowsProject": ["name"],
+        "shareCardTitleCards": ["count"],
+        "shareCardTitleProject": ["name"],
+        "shareCreateInWindow": [],
+        "shareFoot": [],
+        "shareForWhom": ["name"],
+        "shareNoCards": [],
+        "shareNoTasks": [],
+        "shareNotFound": [],
+        "shareNotFoundTitle": [],
+        "shareOpenAlone": [],
+        "sharePickedTitle": ["count"],
+        "shareReports": [],
+        "shareSomeoneOutside": [],
+        "shareTaskActive": [],
+        "shareTaskDone": [],
+        "shareTaskDropped": [],
+        "shareTaskOpen": [],
+        "shareThread": [],
+        "shareWhoCaptain": [],
+        "shareWhoCrewmate": [],
+        "shareWhoFirstmate": [],
+        "shareWhoHost": [],
         "shellAmbientPlay": [],
         "shellAmbientQuiet": [],
         "shellAmbientStop": [],
@@ -12630,6 +12760,8 @@ extension PhoneWords {
         "settingsProjectsTagsCheckProgress": "total",
         "settingsProjectsTagsRemoveQuestion": "count",
         "settingsProjectsTagsTasks": "count",
+        "settingsShareLinksCards": "count",
+        "settingsShareLinksOpened": "count",
         "settingsSubscriptionsSavedResets": "count",
         "settingsSubscriptionsUseOnCount": "count",
         "settingsUsageCostMissingTokens": "count",
@@ -12640,6 +12772,9 @@ extension PhoneWords {
         "settingsUsageCostPointTooFew": "count",
         "settingsUsageWrappedRoom": "count",
         "settingsUsageWrappedRoomOrbit": "count",
+        "shareCardShowsMore": "count",
+        "shareCardTitleCards": "count",
+        "sharePickedTitle": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "taskLeftoversEvidenceAnd": "count",

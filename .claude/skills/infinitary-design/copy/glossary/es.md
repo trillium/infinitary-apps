@@ -48,6 +48,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | conversation | conversación | A crewmate's session is "las notas del tripulante". |
 | cost limit | límite de costo | A project's estimated-dollar cap; kept apart from the plan's allowance, which never says "límite". |
 | could not start (the Tasks count) | inicio fallido | "inicios fallidos: 2": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
+| Create link (share card button) | Crear enlace | |
 | credits (a provider's, paid past the allowance) | créditos | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | tripulación | |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
@@ -98,6 +99,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | land, ship (never said) | fusionar | |
 | Leave (a device) | Salir | "{name} salió." |
 | level (a model's slot) | nivel | "slot" is never said: "Niveles de modelos", "tu modelo más barato con nivel asignado". |
+| link (a read-only share link) | enlace | As in „Copiar enlace“. |
+| Links you shared (Settings → General → Sharing) | Enlaces que compartiste | Quoted «…» mid-sentence. |
 | live validation | validación en vivo | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | el log | "Registro" already names the task's record. |
 | machine, server, host (never said) | computadora, por su nombre | "this machine" in the voice consent reads "esta computadora". |
@@ -119,11 +122,13 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Only this time (secrets approval button) | Solo esta vez | Gives the secret to one run. |
 | out of reach | fuera de alcance | Never "desconectado" or "sin conexión". |
 | Overruled (the Wrapped number) | Corregidas | |
+| owner (share page author tag) | propietario | As Google Drive's Spanish says it. |
 | panel | panel | |
 | part (of a task) | parte | Feminine: "todas las partes". |
 | passcode (iOS) | código | As in Apple's "Face ID y código". |
 | phone | teléfono | |
 | plan | plan | |
+| planned (a task's state on a share page) | planificada | Feminine, agreeing with tarea. |
 | plugin, extension (never said) | panel | |
 | Point at | Señalar | The button; in a sentence "señálala". |
 | port (a computer's SSH port) | puerto | "su puerto si no es el 22". |
@@ -143,6 +148,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Quick answer (a card's mark) | Respuesta rápida | The chip on a quick answer's card. |
 | quota, rate limit (never said) | asignación de tu plan | |
 | rail | barra | The column of panels at a window's side; "barras" in command search words. |
+| read-only | de solo lectura | |
 | reading (of an allowance) | lectura | From "leer": "leyendo…", "sin lectura de la asignación". |
 | Reasoning | Razonamiento | |
 | rebase merges, merge commits (the host's settings) | fusiones con cambio de base (rebase), confirmaciones de fusión | Named only as the settings where the project lives, following GitHub's Spanish docs, with "rebase" beside it because that settings page is in English; the app's own action stays "poner al día". |
@@ -168,7 +174,9 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | server, address (a custom API's) | servidor, dirección | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | conversación, notas | |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
+| share (by a read-only link) | compartir | The Settings section stays „Compartir“. |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
+| someone outside / people outside | alguien de fuera / personas de fuera | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
 | start | iniciar, empezar | "Iniciada" for a task; "empezar" for the person beginning something. |
 | starter | sugerencia | The welcome's buttons that begin a sentence: "presiona una sugerencia de abajo". |

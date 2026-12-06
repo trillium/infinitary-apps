@@ -27383,7 +27383,9 @@
                               "secrets-keep",
                               "turn-on-event-screen",
                               "secrets-bring",
-                              "answer-run-card"
+                              "answer-run-card",
+                              "create-share-link",
+                              "decline-share-link"
                             ]
                           },
                           "arg": {
@@ -28934,7 +28936,9 @@
                                 "secrets-keep",
                                 "turn-on-event-screen",
                                 "secrets-bring",
-                                "answer-run-card"
+                                "answer-run-card",
+                                "create-share-link",
+                                "decline-share-link"
                               ]
                             },
                             "arg": {
@@ -37529,6 +37533,359 @@
         "required": [
           "cardId",
           "messages"
+        ]
+      }
+    },
+    "inf:shares:propose": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "cards": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "forWhom": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "cardId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cardId"
+        ]
+      }
+    },
+    "inf:shares:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "forWhom": {
+                  "type": "string"
+                },
+                "scope": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "project"
+                        },
+                        "projectId": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "projectId",
+                        "key",
+                        "name"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "cards"
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "cards"
+                      ]
+                    }
+                  ]
+                },
+                "depth": {
+                  "type": "string",
+                  "enum": [
+                    "titles",
+                    "card",
+                    "thread"
+                  ]
+                },
+                "createdAt": {
+                  "type": "number"
+                },
+                "endsAt": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "opens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "lastOpenedAt": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "forWhom",
+                "scope",
+                "depth",
+                "createdAt",
+                "endsAt",
+                "ended",
+                "opens",
+                "lastOpenedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "links"
+        ]
+      }
+    },
+    "inf:shares:link": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "string"
+      }
+    },
+    "inf:shares:remove": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "forWhom": {
+                  "type": "string"
+                },
+                "scope": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "project"
+                        },
+                        "projectId": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "projectId",
+                        "key",
+                        "name"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "cards"
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "cards"
+                      ]
+                    }
+                  ]
+                },
+                "depth": {
+                  "type": "string",
+                  "enum": [
+                    "titles",
+                    "card",
+                    "thread"
+                  ]
+                },
+                "createdAt": {
+                  "type": "number"
+                },
+                "endsAt": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "opens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "lastOpenedAt": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "forWhom",
+                "scope",
+                "depth",
+                "createdAt",
+                "endsAt",
+                "ended",
+                "opens",
+                "lastOpenedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "links"
         ]
       }
     },
@@ -119491,7 +119848,9 @@
                                     "secrets-keep",
                                     "turn-on-event-screen",
                                     "secrets-bring",
-                                    "answer-run-card"
+                                    "answer-run-card",
+                                    "create-share-link",
+                                    "decline-share-link"
                                   ]
                                 },
                                 "arg": {
@@ -137889,7 +138248,9 @@
                               "secrets-keep",
                               "turn-on-event-screen",
                               "secrets-bring",
-                              "answer-run-card"
+                              "answer-run-card",
+                              "create-share-link",
+                              "decline-share-link"
                             ]
                           },
                           "arg": {

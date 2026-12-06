@@ -55,6 +55,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | connection file | Verbindungsdatei | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | Unterhaltung | Replaces session and transcript. |
 | could not start (the Tasks count) | Start gescheitert | "1 Start gescheitert": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Konnte nicht starten". |
+| Create link (share card button) | Link erstellen | Quoted „Link erstellen“ mid-sentence. |
 | credits (a provider's, paid past the allowance) | Guthaben | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | Crew | Common in German; "Besatzung" reads stiffer. |
 | crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
@@ -83,6 +84,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | file (to the backlog) | im Backlog ablegen | "Warum sie abgelegt wurde". |
 | fingerprint (a computer's key) | Fingerabdruck |  |
 | first mate | erster Offizier | The German merchant-navy rank for a ship's second-in-command; a common noun with a lowercase adjective mid-sentence ("dein erster Offizier"), "Erster Offizier" only at a sentence start or as a short label. |
+| first mate (share page author tag) | Erster Offizier | The full form, capitalized as a label; the card thread's short tag stays „Offizier“. |
 | first mate (thread author tag) | Offizier | The very short author label in a card's thread. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
@@ -107,6 +109,8 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Knowledge (panel) | Wissen | "Wissen öffnen" |
 | Leave (a device) | Verlassen | "{name} hat deine Geräte verlassen." |
 | level (premium / high / medium / low) | Stufe | Settings → Models places; "model slots" is Modellstufen, never Slots. |
+| link (a read-only share link) | Link | Masculine, as in „Link kopieren“. |
+| Links you shared (Settings → General → Sharing) | Von dir geteilte Links | |
 | live validation | Live-Prüfung | Trying the change for real; kept apart from "Überprüfungen". |
 | log (a check's kept output) | das Log | "Protokoll" already names the task's record. |
 | main message | Hauptnachricht | |
@@ -128,6 +132,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Only this time (secrets approval button) | Nur dieses Mal | Gives the secret to one run. |
 | out of reach | außer Reichweite | Replaces offline and unreachable. |
 | Overruled (the Wrapped number) | Überstimmt | The share of decisions where the recommendation was changed. |
+| owner (share page author tag) | Eigentümer | The person who shared the link, as the outside reader sees them. |
 | panel | Panel | Neuter, plural "Panels"; common in German software. |
 | part (of a task) | Teil | Plural "Teile", as in "Alle Teile einklappen". |
 | passcode (iOS) | Code | iOS German says "Face ID & Code". |
@@ -135,6 +140,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | pin / unpin (a task) | anheften / nicht mehr angeheftet | |
 | plan (a task's steps) | Plan | |
 | plan (subscription) | Tarif | Kept apart from a task's "Plan". |
+| planned (a task's state on a share page) | geplant | |
 | Point at | Zeigen auf | The button; in a sentence "zeig darauf". |
 | port (a computer's SSH port) | Port | Masculine: "seinen Port, falls er nicht 22 ist". |
 | PR #N | PR #N | Stays as is, in mono. |
@@ -152,6 +158,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Queued (board lane) | Eingereiht | |
 | Quick answer (a card's mark) | Schnelle Antwort | The chip on a quick answer's card. |
 | rail | Leiste | |
+| read-only | nur zum Lesen | „schreibgeschützt“ stays a search word only. |
 | Reasoning | Denkaufwand | |
 | rebase merges, merge commits (the host's settings) | Rebase-Merges, Merge-Commits | Named only as the settings where the project lives, as GitHub's German docs say them; the app's own action stays "auf den neuesten Stand bringen". |
 | record (a Usage record) | Eintrag | Kept apart from a task's Protokoll. |
@@ -173,7 +180,9 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Secrets | Geheimnisse | As GitHub's German docs name secrets. |
 | send back (a change out of a batch) | zurückschicken | "Mit Begründung zurückschicken"; the change "geht zurück" to its crewmate. |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
+| share (by a read-only link) | teilen | The Settings section stays „Teilen“. |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
+| someone outside / people outside | jemand von außen / Leute von außen | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
 | starter | Einstieg | A button that begins a sentence in the message box. |

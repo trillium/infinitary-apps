@@ -20,6 +20,7 @@ import { useShellStore } from "../app/store";
 import { Button, Disclosure, Empty, Switch } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { waitsForUpdate } from "../devices/viewWords";
+import { ShareLinksSection } from "./ShareLinksSection";
 import {
   ROW_GAP,
   SECTION_GAP,
@@ -94,6 +95,8 @@ export type SharingSectionViewProps = {
   onSwitch: (channel: SharingChannel, enabled: boolean) => void;
   onViewer: (open: boolean) => void;
   onTerms: (open: boolean) => void;
+  /** Links you shared, last in the section (docs/share-links.md). */
+  children?: React.ReactNode;
 };
 
 export function SharingSectionView({
@@ -106,6 +109,7 @@ export function SharingSectionView({
   onSwitch,
   onViewer,
   onTerms,
+  children,
 }: SharingSectionViewProps) {
   const place = useFirstMatePlace();
   const pendingCount = preview
@@ -184,6 +188,7 @@ export function SharingSectionView({
           ) : null}
         </div>
       </div>
+      {children}
     </div>
   );
 }
@@ -553,7 +558,9 @@ export function SharingSection() {
       }}
       onViewer={setViewerOpen}
       onTerms={setTermsOpen}
-    />
+    >
+      <ShareLinksSection />
+    </SharingSectionView>
   );
 }
 

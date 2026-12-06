@@ -22,6 +22,8 @@ source:
     "dc4c93e934515f49"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#pages-you-share":
+    "3a65b90e3ea1832a"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: O que sai do seu computador
@@ -139,6 +141,22 @@ Seu clique em **Enviar feedback** a publica, publicamente, na sua própria conta
 - Antes do seu clique, uma única coisa vai para o GitHub: uma busca por issues parecidas, cujas palavras passam pela mesma verificação.
 
 Veja [Obter ajuda](/pt-br/get-help/#send-feedback-from-the-app).
+
+## As páginas que você compartilha {#pages-you-share}
+
+Você pode deixar alguém de fora ver um projeto ou alguns cartões, somente para leitura, por meio de um link.
+**Compartilhar este projeto** e **Compartilhar este cartão**, na busca de comandos, mostram um cartão que lista exatamente o que o link mostraria.
+Seu imediato mostra o mesmo cartão quando você pede a ele que compartilhe um projeto ou alguns cartões.
+Nada é compartilhado até você dizer para quem é o link e pressionar **Criar link**.
+
+- O link mostra o texto, os gráficos e as imagens dos cartões e, se você quiser, a conversa de cada cartão e os relatórios da tarefa dele.
+- Ele nunca mostra um botão, os avisos do próprio Infinitary, outro projeto nem seus ajustes.
+- O link de um projeto mostra os cartões novos conforme eles chegam.
+- O link abre no computador onde vive seu imediato; acessá-lo de qualquer outro lugar é um passo que você mesmo configura.
+
+Ajustes → **Geral** → **Compartilhamento** lista **Links que você compartilhou**, quantas vezes cada um foi aberto, e **Copiar link** e **Remover** em cada um.
+**Remover** encerra um link na hora.
+Nada sobre um link vai para nós.
 
 ## Segredos {#secrets}
 

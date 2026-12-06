@@ -32,6 +32,11 @@ export const PANEL_CHANGES = {
     "Adding a project stays on its own setup card and Settings → Projects (FI3-1531)",
   ],
   "project-remove": ["destructive", "Takes a project off the list and ends its planned work"],
+  "share-link": [
+    "consent",
+    "Making a share link stays the captain's Create link on the app's share card",
+  ],
+  "share-remove": ["destructive", "Ends a share link at once for the person it was made for"],
   "project-settings": true,
   "project-move": true,
   "project-name": true,

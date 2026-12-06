@@ -72,6 +72,8 @@ export type PanelSettingValuesRead = {
 export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   ...readable,
   "project-setup": { unreadable: "names" },
+  "share-link": { unreadable: "names" },
+  "share-remove": { unreadable: "names" },
   "project-remove": { unreadable: "names" },
   "project-settings": { unreadable: "names" },
   "project-move": { unreadable: "names" },

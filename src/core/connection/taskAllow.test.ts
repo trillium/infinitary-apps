@@ -1,10 +1,12 @@
-import { cardSchema } from "@shared/cards";
+import { join } from "node:path";
+import { type Card, cardSchema } from "@shared/cards";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { eventScreenOfferCard } from "../decisions/eventScreenOffer";
 import type { CoreDispatch } from "../dispatcher";
 import {
@@ -15,6 +17,7 @@ import {
 } from "../orchestrator/hostCards";
 import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard";
 import { bringCardBody } from "../secrets/bringCard";
+import { ShareLinks } from "../shares/shareLinks";
 import { frameWithoutTaskAllow, readsTaskAllow } from "./taskAllow";
 
 // INF-2993: a view that does not list `integration-task-allow` reads a
@@ -534,4 +537,61 @@ it("strips decline-offer effects for desktop views without offer-answers while k
       ?.effect,
   ).toBeUndefined();
   for (const view of [old, oldPhone, current]) await view.close();
+});
+
+// Intent: share links (`share-links.md`) — an older desktop view reads host
+// operations strictly, so the home leaves Create link and Not now off the
+// share card until the view lists `share-links`; the phone reads host ops as
+// text and gets the card whole.
+it("sends the share card's Create link and Not now only to views that read them", async () => {
+  const dir = scratchDir("share-card-");
+  let raised: Omit<Card, "author" | "priority" | "status" | "createdAt" | "replies"> | undefined;
+  const project = { id: "project-1", key: "INA", name: "Infinitary" };
+  const shares = new ShareLinks({
+    file: join(dir, "share-links.json"),
+    now: () => 1000,
+    reads: {
+      project: () => project,
+      tasks: () => [],
+      task: () => undefined,
+      cardIds: () => [],
+      card: () => undefined,
+      thread: () => [],
+      reports: () => [],
+      picture: async () => undefined,
+    },
+    projects: { byKey: (key) => (key === "INA" ? project : undefined), get: () => project },
+    raiseCard: (shareCard) => {
+      raised = shareCard;
+    },
+  });
+  shares.propose({ project: "INA" });
+  if (!raised) throw new Error("No share card went up");
+  const card = cardSchema.parse({ ...hostCard(raised), createdAt: 1000 });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  expect(ids(card)).toEqual(["create", "not-now"]);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["share-links"],
+  });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual([]);
+  expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  at.events.emit("inf:cards", [card]);
+  expect(
+    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+  ).toEqual([]);
+  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  for (const view of [old, phone, current]) await view.close();
+  shares.close();
 });

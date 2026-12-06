@@ -174,6 +174,7 @@ import type {
   SecretRehearsalInput,
   SecretsView,
 } from "./secrets";
+import type { ShareLinksView, ShareProposal, ShareProposed } from "./shareLinks";
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
@@ -926,6 +927,17 @@ export type FirstmateApi = {
     tagCheck: (change: TagCheckChange) => Promise<TagCheckView>;
     /** Ask the first mate to suggest tags for a project that has none (docs/task-tags.md). */
     suggestTags: (request: TagSuggestionRequest) => Promise<TagSuggestionResult>;
+  };
+  /** Read-only links to one project or picked cards (docs/share-links.md). */
+  shares: {
+    /** Puts up the app's share card for one project or the picked cards; makes nothing. */
+    propose: (proposal: ShareProposal) => Promise<ShareProposed>;
+    /** Every link, newest first, without its key. */
+    list: () => Promise<ShareLinksView>;
+    /** A link's address, for Copy link; only this computer's own window asks it. */
+    link: (id: string) => Promise<string>;
+    /** Ends a link at once. */
+    remove: (id: string) => Promise<ShareLinksView>;
   };
   quota: {
     snapshot: () => Promise<QuotaSnapshotView | null>;

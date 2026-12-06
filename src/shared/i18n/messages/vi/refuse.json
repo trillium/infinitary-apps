@@ -33,6 +33,7 @@
   "refuseShowABrowserPageYouControlFirst": "Hãy mở một trang trình duyệt mà bạn đang điều khiển trước",
   "refuseShowABrowserWithControlAvailableFirst": "Hãy mở một trình duyệt có thể tiếp quản điều khiển trước",
   "refuseShowACardBesideABrowserPageFirst": "Hãy mở một thẻ bên cạnh trang trình duyệt trước",
+  "refuseShowACardToShare": "Hãy mở một thẻ do thủy thủ đoàn hoặc thuyền phó viết trước",
   "refuseShowAStartedTaskThatCanMove": "Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước",
   "refuseShowAStartedTasksRecordFirst": "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước",
   "refuseShowATaggableTasksRecordFirst": "Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước",

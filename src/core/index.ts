@@ -275,6 +275,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.nearbyMacs.dispose();
       services.homeAnnouncement.dispose();
       services.phoneDoor?.close();
+      services.shareLinks.close();
       services.privacyWatch?.dispose();
       services.freezeRecorder?.stop();
       // A clean quit is not a crash, however early it comes (Step 5).

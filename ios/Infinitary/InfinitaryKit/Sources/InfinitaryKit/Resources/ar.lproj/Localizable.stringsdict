@@ -4635,6 +4635,54 @@
       <string>%1$ld مهمة</string>
     </dict>
   </dict>
+  <key>settingsShareLinksCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld بطاقة</string>
+      <key>one</key>
+      <string>%1$ld بطاقة</string>
+      <key>two</key>
+      <string>%1$ld بطاقتان</string>
+      <key>few</key>
+      <string>%1$ld بطاقات</string>
+      <key>many</key>
+      <string>%1$ld بطاقةً</string>
+      <key>other</key>
+      <string>%1$ld بطاقة</string>
+    </dict>
+  </dict>
+  <key>settingsShareLinksOpened</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>فُتح %1$ld مرة، آخرها في %2$@</string>
+      <key>one</key>
+      <string>فُتح %1$ld مرة، في %2$@</string>
+      <key>two</key>
+      <string>فُتح %1$ld مرتين، آخرهما في %2$@</string>
+      <key>few</key>
+      <string>فُتح %1$ld مرات، آخرها في %2$@</string>
+      <key>many</key>
+      <string>فُتح %1$ld مرةً، آخرها في %2$@</string>
+      <key>other</key>
+      <string>فُتح %1$ld مرة، آخرها في %2$@</string>
+    </dict>
+  </dict>
   <key>settingsSubscriptionsSavedResets</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4873,6 +4921,78 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>other</key>
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+    </dict>
+  </dict>
+  <key>shareCardShowsMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>و%1$ld بطاقة أخرى</string>
+      <key>one</key>
+      <string>و%1$ld بطاقة أخرى</string>
+      <key>two</key>
+      <string>و%1$ld بطاقتان أخريان</string>
+      <key>few</key>
+      <string>و%1$ld بطاقات أخرى</string>
+      <key>many</key>
+      <string>و%1$ld بطاقةً أخرى</string>
+      <key>other</key>
+      <string>و%1$ld بطاقة أخرى</string>
+    </dict>
+  </dict>
+  <key>shareCardTitleCards</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>مشاركة %1$ld بطاقة برابط للقراءة فقط</string>
+      <key>one</key>
+      <string>مشاركة %1$ld بطاقة برابط للقراءة فقط</string>
+      <key>two</key>
+      <string>مشاركة %1$ld بطاقتين برابط للقراءة فقط</string>
+      <key>few</key>
+      <string>مشاركة %1$ld بطاقات برابط للقراءة فقط</string>
+      <key>many</key>
+      <string>مشاركة %1$ld بطاقةً برابط للقراءة فقط</string>
+      <key>other</key>
+      <string>مشاركة %1$ld بطاقة برابط للقراءة فقط</string>
+    </dict>
+  </dict>
+  <key>sharePickedTitle</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld بطاقة مُشارَكة</string>
+      <key>one</key>
+      <string>%1$ld بطاقة مُشارَكة</string>
+      <key>two</key>
+      <string>%1$ld بطاقتان مُشارَكتان</string>
+      <key>few</key>
+      <string>%1$ld بطاقات مُشارَكة</string>
+      <key>many</key>
+      <string>%1$ld بطاقةً مُشارَكةً</string>
+      <key>other</key>
+      <string>%1$ld بطاقة مُشارَكة</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>

@@ -100,6 +100,9 @@ describe("the command catalog", () => {
       "task.move-computer",
       "task.close-done",
       "task.edit-tags",
+      // The approved share-links plan: Share this card and Share this project, chosen by name.
+      "share.card",
+      "share.project",
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",
@@ -225,6 +228,9 @@ describe("the command catalog", () => {
       "task.move-computer",
       "task.close-done",
       "task.edit-tags",
+      // The approved share-links plan: Share this card and Share this project, chosen by name.
+      "share.card",
+      "share.project",
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",

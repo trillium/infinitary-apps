@@ -50,6 +50,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | conversation | conversa | Also used for a card's thread. |
 | cost limit | limite de custo | A project's estimated-dollar cap, never the plan's allowance ("franquia"). |
 | could not start (the Tasks count) | início falhou | "2 inícios falharam": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
+| Create link (share card button) | Criar link | |
 | credits (a provider's, paid past the allowance) | créditos | ChatGPT's Codex credits; Claude's are called extra usage. |
 | crew | tripulação | |
 | crew's browser (a task's own browser) | navegador da tripulação | |
@@ -98,6 +99,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Knowledge (the panel) | Conhecimento | The panel's name: "Abrir Conhecimento", "o Conhecimento". |
 | land, ship (avoided) | mesclar | |
 | level (a model's slot) | nível | "slot" is never said: "Níveis dos modelos", "seu modelo mais barato com nível". |
+| link (a read-only share link) | link | Masculine, as in “Copiar link”. |
+| Links you shared (Settings → General → Sharing) | Links que você compartilhou | Quoted “…” mid-sentence. |
 | live validation | validação ao vivo | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | o log | "Registro" already names the task's record. |
 | machine (avoided) | computador | Also in the voice consent line, where the English says "this machine". |
@@ -116,6 +119,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Only this time (secrets approval button) | Só desta vez | Gives the secret to one run. |
 | out of reach | fora de alcance | |
 | Overruled (the Wrapped number) | Corrigidas | |
+| owner (share page author tag) | proprietário | As Google Drive's Brazilian Portuguese says it. |
 | panel | painel | |
 | part (of a task) | parte | Feminine: "todas as partes". |
 | passcode (iOS) | código | iOS says "Face ID e Código". |
@@ -123,6 +127,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | phone | celular | The Brazilian everyday word. |
 | picture | imagem | |
 | plan | plano | |
+| planned (a task's state on a share page) | planejada | Feminine, agreeing with tarefa. |
 | Point at | Apontar para | The button; "aponte para ela" in a sentence. |
 | port (a computer's SSH port) | porta | "a porta, se não for a 22". |
 | PR #N | PR #N | Stays as it is, in mono. |
@@ -142,6 +147,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | quota, rate limit, usage (avoided) | franquia | |
 | rail | barra lateral | The column of panels at a window's side. |
 | reach (another computer) | alcançar | "Não foi possível alcançar o {host}", matching "fora de alcance". |
+| read-only | somente leitura | |
 | reading (of the allowance) | leitura, ler | "a última leitura está desatualizada", "lendo…". |
 | Reasoning | Raciocínio | |
 | rebase merges, merge commits (the host's settings) | mesclagens com rebase, commits de mesclagem | Named only as the settings where the project lives, as GitHub's Portuguese docs say them; the app's own action stays "atualizar". |
@@ -169,7 +175,9 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
+| share (by a read-only link) | compartilhar | The Settings section stays “Compartilhamento”. |
 | sign-in / sign in | login, fazer login | "seu login do GitHub", "faça login de novo". |
+| someone outside / people outside | alguém de fora / pessoas de fora | Also the name a share link keeps when none is typed. |
 | standing reply (your words kept on a task, which pass its holds) | resposta permanente | Feminine. |
 | start | iniciar, começar | |
 | starter | ponto de partida | |

@@ -98,13 +98,19 @@ let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
  * token (`claudeSetupTokenCommand`).
  */
 export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
+  const before = new Map((configured?.tokens ?? []).map((t) => [t.account, t.file ?? t.ref]));
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
   kept = undefined;
   // A save or an add configures the pool again while a refusal can still be on its way: the
-  // tokens already read and the holds of accounts still in the pool carry over.
+  // tokens already read and the holds of accounts still in the pool carry over. A replaced token
+  // has a new file or ref, and its hold belonged to the old value.
   const accounts = new Set((configured?.tokens ?? []).map((entry) => entry.account));
+  const sameToken = (account: string) =>
+    configured?.tokens.some(
+      (t) => t.account === account && (t.file ?? t.ref) === before.get(account),
+    );
   const carriedHolds = [...held].filter(
-    ([account, until]) => accounts.has(account) && until > Date.now(),
+    ([account, until]) => accounts.has(account) && sameToken(account) && until > Date.now(),
   );
   held = new Map([...carriedHolds, ...Object.entries(configured?.holds?.read() ?? {})]);
   known = new Map([...known].filter(([, account]) => accounts.has(account)));

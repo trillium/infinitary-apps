@@ -98,7 +98,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
-  it("refuses a pasted token while protected storage is locked", async () => {
+  it("refuses a pasted token while protected storage is unavailable", async () => {
     const { secrets, store } = setup(() => ({ shown: () => false }));
     await expect(store.add({ account: "mel@example.com", value: MEL })).resolves.toEqual({
       saved: false,
@@ -112,7 +112,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
     let keeps = true;
     const { secrets, file, store } = setup((keys) => ({
       keepHidden: (...input: Parameters<typeof keys.keepHidden>) =>
-        keeps ? keys.keepHidden(...input) : Promise.resolve(null),
+        keeps ? keys.keepHidden(...input) : Promise.resolve(undefined),
     }));
     await store.add({ account: "mel@example.com", value: MEL });
     const before = readFileSync(file, "utf8");
@@ -302,6 +302,29 @@ describe("the Claude token pool a person keeps in Settings", () => {
     ]);
     store.move("nobody@example.com", 0);
     expect(store.view().tokens).toHaveLength(2);
+  });
+
+  it("lifts a token's hold when its value is replaced, and keeps its place and paused state", async () => {
+    const { store, file } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    await store.add({ account: "shared@example.com", value: SHARED });
+    await pickPoolToken();
+    const resetsAt = Date.now() + 3_600_000;
+    expect(settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt })).toBe(true);
+    store.pause("shared@example.com", true);
+    expect(store.view().tokens[0]?.heldUntil).toBe(resetsAt);
+    const fresh = MEL.replace("1111", "4444");
+    await expect(store.replace({ account: "mel@example.com", value: fresh })).resolves.toEqual({
+      saved: true,
+    });
+    expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({});
+    expect(store.view().tokens[0]?.heldUntil).toBeUndefined();
+    expect((await pickPoolToken())?.token).toBe(fresh);
+    await store.replace({ account: "shared@example.com", value: SHARED.replace("2222", "5555") });
+    expect(store.view().tokens.map((token) => [token.account, token.paused])).toEqual([
+      ["mel@example.com", false],
+      ["shared@example.com", true],
+    ]);
   });
 
   it("renames a token, keeping its place, pause and hold, and refuses a name taken or empty", async () => {

@@ -351,6 +351,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       });
       if (!ref) return { saved: false, problem: "secrets-locked" };
       const { paused } = old;
+      const { [input.account]: _lifted, ...holds } = saved.holds;
       const entry: Saved["tokens"][number] = {
         account: old.account,
         ref,
@@ -361,6 +362,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
         write({
           ...saved,
           tokens: saved.tokens.map((token) => (token === old ? entry : token)),
+          holds,
         });
       } catch (caught) {
         await deps.keys.forgetHidden(ref).catch(() => false);

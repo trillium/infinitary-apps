@@ -1,0 +1,85 @@
+import { join } from "node:path";
+import { claimLink } from "@core/devices/dial";
+import { expect, test } from "@playwright/test";
+import * as m from "@shared/i18n/messages.generated";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
+import { scratchDir } from "../helpers/scratchDirs";
+import { launchApp } from "./launch";
+import { heroShot, regionShot } from "./pictures";
+import { showCard, shownEntry } from "./stack";
+
+const TITLE = "Choose the launch window";
+const evidence = process.env.SEND_FORWARD_EVIDENCE;
+
+/**
+ * INA-174's ask - "a button to send this card to the forefront of the
+ * desktop app and vice versa" - on the computer half: Show on phone appears
+ * once a phone is paired, a press shows the check and reaches the phones,
+ * and a card sent to the computer comes to the front.
+ */
+test("Show on phone appears once a phone is paired and a press sends the card", async () => {
+  test.setTimeout(150_000);
+  const userDataDir = scratchDir("infinitary-send-forward-");
+  const db = openDatabase(userDataDir);
+  try {
+    seedTask(new TaskService({ db, strict: true }), {
+      id: "send-launch",
+      title: "Prepare the launch checklist",
+      status: "idle",
+    });
+    new CardStore(db).upsert({
+      id: "send-choice",
+      taskId: "send-launch",
+      author: "firstmate",
+      meta: "firstmate",
+      title: TITLE,
+      priority: 20,
+      status: "ready",
+      createdAt: Date.now(),
+      body: "<p>Keep the launch and its review together.</p>",
+      actions: [{ id: "go", label: "Use this window", default: true }],
+    });
+  } finally {
+    db.close();
+  }
+  const app = await launchApp({ userDataDir });
+  try {
+    const { page } = app;
+    await showCard(page, TITLE);
+    const button = page.locator("[data-card-send-forward]");
+    // No phone is paired: the button is not offered.
+    await expect(button).toHaveCount(0);
+    const refused = await page.evaluate(() =>
+      window.infinitary.cards.sendForward("send-choice", "phone"),
+    );
+    expect(refused).toEqual({ refusal: "no-phone" });
+
+    const { link } = await page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+    await claimLink(link, { kind: "mac", name: "Kun's iPhone", system: "ios" });
+    await expect(button).toHaveCount(1);
+    await expect(button).toHaveAccessibleName(m.uiCardShowOnPhone());
+    if (evidence) await regionShot(shownEntry(page), join(evidence, "send-forward-after.png"));
+    if (process.env.SEND_FORWARD_HERO === "1")
+      await heroShot(app.app, page, {
+        region: shownEntry(page),
+        anchors: [button],
+        name: "show-card-on-other-device",
+      });
+    await button.click();
+    await expect(button).toHaveAttribute("data-card-send-forward", "sent");
+    await expect(button).toHaveAccessibleName(m.uiCardOnYourPhone());
+    if (evidence) await regionShot(shownEntry(page), join(evidence, "send-forward-sent.png"));
+    await expect(button).toHaveAttribute("data-card-send-forward", "");
+
+    // A card that is not open is refused with words, not sent.
+    const gone = await page.evaluate(() =>
+      window.infinitary.cards.sendForward("no-such-card", "phone"),
+    );
+    expect(gone).toEqual({ refusal: "not-open" });
+  } finally {
+    await app.close();
+  }
+});

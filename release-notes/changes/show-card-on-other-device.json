@@ -13,7 +13,11 @@
       "provenance": {
         "origin": "change"
       },
-      "noPicture": "The button appears only once a phone is paired, and the other half is on the phone, so no hero picture of the window alone shows it."
+      "picture": {
+        "dark": "show-card-on-other-device-dark.webp",
+        "light": "show-card-on-other-device-light.webp",
+        "alt": "An open card with the Show on phone button between its Find and Size buttons"
+      }
     }
   ],
   "exclusions": []

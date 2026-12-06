@@ -547,6 +547,21 @@ describe("PhonePushes withdrawals", () => {
     expect(w.withdrawals()).toEqual([[FOOTER]]);
   });
 
+  it("keeps a push just sent while the sent update itself reads unseen, then seen, and withdraws only for a newer update", async () => {
+    const w = withdrawing();
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateId: "u1" })]);
+    w.pushes.sendForward({ ...NOTICE, cardId: FOOTER });
+    await w.pushes.settled();
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateId: "u1" })]);
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true, currentUpdateId: "u1" })]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([]);
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateId: "u2" })]);
+    w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true, currentUpdateId: "u2" })]);
+    await w.pushes.settled();
+    expect(w.withdrawals()).toEqual([[FOOTER]]);
+  });
+
   it("withdraws a card sent from the computer once it leaves the stage", async () => {
     const w = withdrawing();
     w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);

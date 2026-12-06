@@ -339,12 +339,13 @@ export class PhonePushes {
       this.sentCards.delete(cardId);
       return true;
     }
-    // A newer update, unseen or with another id than the one sent, is what lets the next seen mark withdraw it.
-    if (
-      card.currentUpdateSeen !== true ||
-      (sent.updateId !== undefined && card.currentUpdateId !== sent.updateId)
-    )
-      sent.armed = true;
+    // Only a newer update than the one sent arms the withdrawal; the sent update's own seen mark never does. A card
+    // that names no update ids falls back to its unseen state.
+    const newer =
+      sent.updateId !== undefined
+        ? card.currentUpdateId !== sent.updateId
+        : card.currentUpdateSeen !== true;
+    if (newer) sent.armed = true;
     if (!sent.armed || card.currentUpdateSeen !== true) return false;
     this.sentCards.delete(cardId);
     return true;

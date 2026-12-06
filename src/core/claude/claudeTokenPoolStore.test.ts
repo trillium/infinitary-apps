@@ -308,7 +308,6 @@ describe("the Claude token pool a person keeps in Settings", () => {
     await pickPoolToken();
     const resetsAt = Date.now() + 3_600_000;
     expect(settleSetupTokenCutOff(MEL, { class: "no_headroom", resetsAt })).toBe(true);
-    store.pause("shared@example.com", true);
     expect(store.view().tokens[0]?.heldUntil).toBe(resetsAt);
     const fresh = MEL.replace("1111", "4444");
     await expect(store.replace({ account: "mel@example.com", value: fresh })).resolves.toEqual({
@@ -317,6 +316,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
     expect(JSON.parse(readFileSync(file, "utf8")).holds).toEqual({});
     expect(store.view().tokens[0]?.heldUntil).toBeUndefined();
     expect((await pickPoolToken())?.token).toBe(fresh);
+    store.pause("shared@example.com", true);
     await store.replace({ account: "shared@example.com", value: SHARED.replace("2222", "5555") });
     expect(store.view().tokens.map((token) => [token.account, token.paused])).toEqual([
       ["mel@example.com", false],

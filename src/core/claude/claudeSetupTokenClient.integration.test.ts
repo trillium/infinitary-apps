@@ -9,10 +9,10 @@ import { CLIENT_TOKEN_DESCRIPTOR, claudeClientSpawn } from "./claudeClientProces
 vi.setConfig({ testTimeout: 30_000 });
 
 /**
- * A setup token reaches the installed client on descriptor 3 and is the
- * Bearer credential it sends, and an empty descriptor leaves it signed out
- * (review of INA-16: the claim rests on the client, so the client runs here,
- * started by the same spawn the session uses).
+ * A setup token reaches the Claude client on descriptor 3 and is the Bearer
+ * credential it sends, and an empty descriptor leaves it signed out. The claim
+ * rests on the client, so the client runs here (the installed one, else the
+ * SDK's own), started by the same spawn the session uses.
  */
 
 const TOKEN = "sk-ant-oat01-stand-in-for-the-descriptor";
@@ -39,7 +39,7 @@ afterAll(async () => {
 });
 
 async function runClient(token: string): Promise<string> {
-  // The installed client, else the SDK's own copy, as the other real-client integration tests do.
+  // The SDK's own copy runs where no client is installed, such as the hosted Linux check, as the other real-client integration tests do.
   const executable = resolveClaudeExecutable() ?? sdkBundledClaudeClient();
   const home = scratchDir("infinitary-setup-token-client-");
   const child = claudeClientSpawn({ token })({
@@ -63,7 +63,7 @@ async function runClient(token: string): Promise<string> {
   return output;
 }
 
-describe("the installed client and a setup token on descriptor 3", () => {
+describe("the Claude client and a setup token on descriptor 3", () => {
   it("sends the stand-in token as its Bearer credential", async () => {
     seen.length = 0;
     await runClient(TOKEN);

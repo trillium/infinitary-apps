@@ -117,7 +117,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
+import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -2594,7 +2594,7 @@ export async function startPhoneHome(
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            `${THREAD_WORDS.threadAnswer} The tide note is card ${cardIDs.note}, and card-in-front is no card.`,
+            threadWordsFor(cardIDs.note).threadAnswer,
             undefined,
             undefined,
             undefined,
@@ -2602,12 +2602,7 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = {
-            ok: true,
-            ...THREAD_WORDS,
-            threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardIDs.note}, and card-in-front is no card.`,
-            threadCard: cardIDs.note,
-          };
+          result = { ok: true, ...threadWordsFor(cardIDs.note) };
           break;
         }
         case "POST show-past":

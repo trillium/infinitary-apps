@@ -3,7 +3,7 @@ import { askFirstmate, conversation, conversationReplies, mateBubble } from "./l
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { promptInput } from "./prompt";
-import { CARD_ID_ASK, cardIdReply, NOT_A_CARD } from "./scenarios/cardIdReply";
+import { CARD_ID_ASK, cardIdReply, cardIdTarget, NOT_A_CARD } from "./scenarios/cardIdReply";
 import {
   BACKLOG_ASK,
   BACKLOG_CARD_TITLE,
@@ -35,22 +35,22 @@ test("a card id the computer keeps is a link in the conversation and opens its c
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  cardIdReply.id = await page.evaluate(async (title) => {
+  cardIdTarget.id = await page.evaluate(async (title) => {
     const cards = await window.infinitary.cards.list();
     return cards.find((card) => card.title === title)?.id ?? "";
   }, BACKLOG_CARD_TITLE);
-  expect(cardIdReply.id).toMatch(/^card-/);
+  expect(cardIdTarget.id).toMatch(/^card-/);
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
   await askFirstmate(page, CARD_ID_ASK);
   await mateBubble(page).click();
   const reply = conversationReplies(page).last();
   await expect(conversation(page)).toBeVisible();
-  const link = reply.locator(`[data-card-link="${cardIdReply.id}"]`);
-  await expect(link).toHaveText(cardIdReply.id);
+  const link = reply.locator(`[data-card-link="${cardIdTarget.id}"]`);
+  await expect(link).toHaveText(cardIdTarget.id);
   await expect(link).toHaveAttribute("title", BACKLOG_CARD_TITLE);
   await expect(reply.locator("[data-card-link]")).toHaveCount(1);
   await expect(reply).toContainText(NOT_A_CARD);
   await pressKey(link, "Enter");
-  await expect(page.locator(`[data-past-card="${cardIdReply.id}"]`)).toBeVisible();
+  await expect(page.locator(`[data-past-card="${cardIdTarget.id}"]`)).toBeVisible();
 });

@@ -27,6 +27,15 @@ export const THREAD_WORDS = {
   threadAddress: THREAD_ADDRESS,
 };
 
+/** The answer on the chart's thread once it also names a card the home keeps by its id, and one it does not. */
+export function threadWordsFor(cardId: string) {
+  return {
+    ...THREAD_WORDS,
+    threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardId}, and card-in-front is no card.`,
+    threadCard: cardId,
+  };
+}
+
 /** Real saved-round shapes through the task owner, not a replacement reply store or renderer hook. */
 export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: FmEvent) => void) {
   const problemWords = plainProblem(undefined);

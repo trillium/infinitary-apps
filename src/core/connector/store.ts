@@ -402,6 +402,7 @@ export class ConnectorStore {
           tag: "",
           kind: "F",
           dropped: total,
+          // i18n-exempt: read by the connected program, in English
           text: `${total} earlier items were dropped because they were not read; ask the first mate for the thread.`,
         },
         ...found.items.filter((one) => one.dropped === undefined && one.seq > last),

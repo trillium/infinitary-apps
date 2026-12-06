@@ -77,6 +77,7 @@ export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
 
 /** The same line for a mark, naming a connected service as it names the command. */
 export function captainWordsFrom(through: Through): string {
+  // i18n-exempt: a line in the first mate's turn, which reads English
   return `Sent ${fromThrough(through)}.`;
 }
 

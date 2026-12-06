@@ -1415,7 +1415,9 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       run: note,
     },
     mcp: {
+      // i18n-exempt: the command answers in English, as its usage line does
       usage: "mcp --as <name>",
+      // i18n-exempt: the command answers in English, as its usage line does
       description:
         "An MCP server on stdio for a program of yours, as the service you name (docs/connector.md). Put this command in the program's MCP configuration; its first call raises a card where you allow it.",
       flags: { "--as": "value" },
@@ -1423,12 +1425,15 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         throw new AxiError(
           `${C} mcp serves a program over stdio; set it as that program's MCP command`,
           "VALIDATION_ERROR",
+          // i18n-exempt: the command answers in English, as its usage line does
           [`${C} mcp --as <name>`],
         );
       },
     },
     "mcp-call": {
+      // i18n-exempt: the command answers in English, as its usage line does
       usage: "mcp-call <service> <json-rpc line>",
+      // i18n-exempt: the command answers in English, as its usage line does
       description: "One line of an MCP client, answered with one line; run by `mcp`.",
       flags: {},
       run: async (args, connection) => {

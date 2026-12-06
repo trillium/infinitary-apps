@@ -31,6 +31,7 @@ export const FROM_THE_COMMAND = `from ${INFINITARY_COMMAND}`;
 
 /** The same words for a mark: the command's, or the connected service's name. */
 export function fromThrough(through: Through): string {
+  // i18n-exempt: served to the first mate, which reads English
   return `from ${throughName(through)}`;
 }
 

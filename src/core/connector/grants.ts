@@ -109,6 +109,7 @@ export class ConnectorWindowOnly extends Error {
     readonly service: string,
     readonly card: string,
   ) {
+    // i18n-exempt: the refusal goes back to the connected program in English
     super(
       `${service} cannot press that button on ${card}: it sets what a service may do, spend or keep secret, which is the captain's to answer in the window.`,
     );
@@ -124,6 +125,7 @@ export class ConnectorGrantRefused extends Error {
     readonly action: string,
     readonly label: string,
   ) {
+    // i18n-exempt: the refusal goes back to the connected program in English
     super(
       `${service} holds no ${kind} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click.`,
     );

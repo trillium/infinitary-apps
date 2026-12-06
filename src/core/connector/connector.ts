@@ -150,11 +150,13 @@ export class Connector {
   /** One JSON-RPC message from a service's client; the empty string answers a notification. */
   async handle(service: string, raw: string): Promise<string> {
     if (!CONNECTOR_NAME.test(service))
+      // i18n-exempt: answered to the connected program in English
       return reply(null, { error: { code: -32600, message: `${service} is not a service name` } });
     let message: Rpc;
     try {
       message = JSON.parse(raw) as Rpc;
     } catch {
+      // i18n-exempt: answered to the connected program in English
       return reply(null, { error: { code: -32700, message: "That line is not JSON" } });
     }
     const { id, method = "", params = {} } = message;
@@ -202,6 +204,7 @@ export class Connector {
           }
         }
         default:
+          // i18n-exempt: answered to the connected program in English
           return reply(id, {
             error: { code: -32601, message: `${method} is not a method of this server` },
           });
@@ -218,11 +221,14 @@ export class Connector {
     const { service: found, created } = this.store.ensure(service, this.asked());
     if (found.state === "pending") {
       if (created || !found.card) this.cardOf(service);
+      // i18n-exempt: answered to the connected program in English
       return `${service} is waiting for you to allow it on the card Allow ${service} to use Infinitary? Try again after you answer it.`;
     }
     if (found.state === "refused") {
+      // i18n-exempt: answered to the connected program in English
       return `${service} was not allowed. Remove it in Settings, Integrations, then connect again.`;
     }
+    // i18n-exempt: answered to the connected program in English
     if (found.paused) return `${service} is paused in Settings, Integrations.`;
     return undefined;
   }

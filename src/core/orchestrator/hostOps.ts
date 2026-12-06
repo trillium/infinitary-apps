@@ -107,6 +107,7 @@ export function backlogLeftLine(actor: "captain" | "firstmate"): string {
 function connectorDropRefusal(taskId: string): string | undefined {
   const service = connectorNow();
   if (!service || service.holds("danger")) return undefined;
+  // i18n-exempt: the refusal goes back to the connected program in English
   return new ConnectorGrantRefused(service.service, "danger", taskId, "drop", "Drop task").message;
 }
 

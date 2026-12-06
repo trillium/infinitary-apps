@@ -84619,6 +84619,507 @@
         ]
       }
     },
+    "inf:settings:claude-pool:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "enum": [
+              "order",
+              "most-left"
+            ]
+          },
+          "reservePercent": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "none",
+              "url",
+              "file"
+            ]
+          },
+          "allowance": {
+            "type": "string"
+          },
+          "allowPlainHttp": {
+            "type": "boolean"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "kept": {
+                  "type": "string",
+                  "enum": [
+                    "protected",
+                    "file"
+                  ]
+                },
+                "file": {
+                  "type": "string"
+                },
+                "fingerprint": {
+                  "type": "string"
+                },
+                "paused": {
+                  "type": "boolean"
+                },
+                "heldUntil": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "account",
+                "kept",
+                "paused"
+              ]
+            }
+          },
+          "overridden": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string",
+                "enum": [
+                  "first",
+                  "most-left",
+                  "passed",
+                  "every-held"
+                ]
+              },
+              "passed": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "because": {
+                    "type": "string",
+                    "enum": [
+                      "held",
+                      "spent",
+                      "reserve",
+                      "unreadable"
+                    ]
+                  }
+                },
+                "required": [
+                  "account",
+                  "because"
+                ]
+              },
+              "resetsAt": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "account",
+              "why"
+            ]
+          },
+          "left": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "rule",
+          "reservePercent",
+          "source",
+          "allowPlainHttp",
+          "tokens",
+          "overridden",
+          "left"
+        ]
+      }
+    },
+    "inf:settings:claude-pool:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "save"
+                  },
+                  "rule": {
+                    "type": "string",
+                    "enum": [
+                      "order",
+                      "most-left"
+                    ]
+                  },
+                  "reservePercent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 50
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "url",
+                      "file"
+                    ]
+                  },
+                  "allowance": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "allowPlainHttp": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "op",
+                  "rule",
+                  "reservePercent",
+                  "source",
+                  "allowPlainHttp"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "add"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "file": {
+                    "type": "string",
+                    "maxLength": 4096
+                  }
+                },
+                "required": [
+                  "op",
+                  "account"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "replace"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 8192
+                  }
+                },
+                "required": [
+                  "op",
+                  "account",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "rename"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "op",
+                  "account",
+                  "name"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "move"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "to": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "op",
+                  "account",
+                  "to"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "pause"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "paused": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "op",
+                  "account",
+                  "paused"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "const": "remove"
+                  },
+                  "account": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "op",
+                  "account"
+                ]
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": true
+              },
+              "view": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "string",
+                    "enum": [
+                      "order",
+                      "most-left"
+                    ]
+                  },
+                  "reservePercent": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "url",
+                      "file"
+                    ]
+                  },
+                  "allowance": {
+                    "type": "string"
+                  },
+                  "allowPlainHttp": {
+                    "type": "boolean"
+                  },
+                  "tokens": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string"
+                        },
+                        "kept": {
+                          "type": "string",
+                          "enum": [
+                            "protected",
+                            "file"
+                          ]
+                        },
+                        "file": {
+                          "type": "string"
+                        },
+                        "fingerprint": {
+                          "type": "string"
+                        },
+                        "paused": {
+                          "type": "boolean"
+                        },
+                        "heldUntil": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "kept",
+                        "paused"
+                      ]
+                    }
+                  },
+                  "overridden": {
+                    "type": "boolean"
+                  },
+                  "next": {
+                    "type": "object",
+                    "properties": {
+                      "account": {
+                        "type": "string"
+                      },
+                      "why": {
+                        "type": "string",
+                        "enum": [
+                          "first",
+                          "most-left",
+                          "passed",
+                          "every-held"
+                        ]
+                      },
+                      "passed": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "type": "string"
+                          },
+                          "because": {
+                            "type": "string",
+                            "enum": [
+                              "held",
+                              "spent",
+                              "reserve",
+                              "unreadable"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "account",
+                          "because"
+                        ]
+                      },
+                      "resetsAt": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "account",
+                      "why"
+                    ]
+                  },
+                  "left": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "rule",
+                  "reservePercent",
+                  "source",
+                  "allowPlainHttp",
+                  "tokens",
+                  "overridden",
+                  "left"
+                ]
+              }
+            },
+            "required": [
+              "saved",
+              "view"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "saved": {
+                "type": "boolean",
+                "const": false
+              },
+              "problem": {
+                "type": "string",
+                "enum": [
+                  "missing",
+                  "reserve",
+                  "allowance",
+                  "account",
+                  "twice",
+                  "token",
+                  "file",
+                  "secrets-locked"
+                ]
+              }
+            },
+            "required": [
+              "saved",
+              "problem"
+            ]
+          }
+        ]
+      }
+    },
     "inf:settings:notifications:get": {
       "effect": "read",
       "reach": "views",

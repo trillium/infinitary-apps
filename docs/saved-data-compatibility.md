@@ -847,6 +847,7 @@ The published `v_repos_v1` reads the file's rigor from the column, so undoing it
 It holds no token's value; a pasted token is a hidden Secrets entry with the `claude-token-pool` consumer, which the file names by reference.
 The file's schema is strict at `v: 1`, and a field a later build adds is a new version, so this build reads a file it cannot parse whole as no pool and forgets no token for seeming unnamed.
 A missing file is no pool, and a start with no saved pool runs as it did before.
+A pasted token's entry also carries a fingerprint, eight hex digits of a one-way hash of the token with a fixed prefix, so the pool box can tell tokens apart without showing one; a build from before the box cannot parse an entry with it and reads the file as no pool.
 An older build ignores the file, so its turns run on the machine's own login.
 An older build skips a Secrets entry carrying the new consumer value and refuses a recovery archive holding one, because its archive schema is strict; the archive and its token stay as they are, and a build that knows the consumer restores them.
 A view from before reads the entry as a kept sign-in: the entry carries the optional `claudeToken` field, and the view's `consumer` set is unchanged.

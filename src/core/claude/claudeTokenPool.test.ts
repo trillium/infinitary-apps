@@ -18,6 +18,8 @@ import {
   configureClaudeTokenPool,
   headroomOf,
   pickPoolToken,
+  poolLeftOn,
+  poolNextOn,
   poolQuotaReading,
 } from "./claudeTokenPool";
 
@@ -638,5 +640,129 @@ describe("a token kept in protected storage", () => {
     });
     expect(pick?.account).toBe("shared@example.com");
     expect(opened).toEqual([files.mel, files.shared]);
+  });
+});
+
+// SCR-120, part pool-settings-ui: the box in Settings names the token the next turn runs on and
+// why, from the same ranking a turn uses, and reads no token's value to do it.
+describe("which token the next turn runs on, and why", () => {
+  function pool(
+    order: Array<keyof typeof TOKENS>,
+    readings: Record<string, ProviderOutcome | QuotaView>,
+    rule: "order" | "most-left" = "order",
+  ) {
+    const files = tokenFiles();
+    const configured = {
+      tokens: order.map((name) => ({ account: `${name}@example.com`, file: files[name] })),
+      quota: quotaOf(readings),
+      rule,
+    };
+    configureClaudeTokenPool(configured);
+    return configured;
+  }
+
+  it("is the top of the order while it has room, whatever the others hold", async () => {
+    const configured = pool(["mel", "shared"], {
+      "mel@example.com": left(40),
+      "shared@example.com": left(95),
+    });
+    expect(await poolNextOn(configured)).toEqual({ account: "mel@example.com", why: "first" });
+  });
+
+  it("is the top of the order when no allowance source is named", async () => {
+    const files = tokenFiles();
+    const bare = {
+      tokens: [
+        { account: "shared@example.com", file: files.shared },
+        { account: "mel@example.com", file: files.mel },
+      ],
+    };
+    expect(await poolNextOn(bare)).toEqual({ account: "shared@example.com", why: "first" });
+  });
+
+  it("names the token that gave way and because it is inside its reserve or spent", async () => {
+    const reserved = pool(["mel", "shared"], {
+      "mel@example.com": left(10),
+      "shared@example.com": left(60),
+    });
+    expect(await poolNextOn(reserved)).toEqual({
+      account: "shared@example.com",
+      why: "passed",
+      passed: { account: "mel@example.com", because: "reserve" },
+    });
+    const spent = pool(["mel", "shared"], {
+      "mel@example.com": left(0),
+      "shared@example.com": left(5),
+    });
+    expect(await poolNextOn(spent)).toMatchObject({
+      account: "shared@example.com",
+      passed: { account: "mel@example.com", because: "spent" },
+    });
+  });
+
+  it("is the one with the most left under the most-left rule", async () => {
+    const configured = pool(
+      ["mel", "shared"],
+      { "mel@example.com": left(40), "shared@example.com": left(95) },
+      "most-left",
+    );
+    expect(await poolNextOn(configured)).toEqual({
+      account: "shared@example.com",
+      why: "most-left",
+    });
+  });
+
+  it("passes over a paused token and one held until its reset, and says when every one is held", async () => {
+    const files = tokenFiles();
+    const configured = {
+      tokens: [
+        { account: "mel@example.com", file: files.mel, paused: true },
+        { account: "shared@example.com", file: files.shared },
+        { account: "third@example.com", file: files.third },
+      ],
+      rule: "order" as const,
+    };
+    configureClaudeTokenPool(configured);
+    await pickPoolToken();
+    const resetsAt = Date.now() + 3_600_000;
+    expect(settleSetupTokenCutOff(TOKENS.shared, { class: "no_headroom", resetsAt })).toBe(true);
+    expect(await poolNextOn(configured)).toEqual({
+      account: "third@example.com",
+      why: "passed",
+      passed: { account: "shared@example.com", because: "held" },
+    });
+    await pickPoolToken();
+    const later = resetsAt + 60_000;
+    // The last free token's refusal is the account's own: no other token is left to step to.
+    expect(settleSetupTokenCutOff(TOKENS.third, { class: "no_headroom", resetsAt: later })).toBe(
+      false,
+    );
+    expect(await poolNextOn(configured)).toEqual({
+      account: "shared@example.com",
+      why: "every-held",
+      resetsAt,
+    });
+  });
+
+  it("opens no token file to answer", async () => {
+    const files = tokenFiles();
+    const opened: string[] = [];
+    const configured = {
+      tokens: [{ account: "mel@example.com", file: files.mel }],
+      secret: async (account: string) => {
+        opened.push(account);
+        return undefined;
+      },
+    };
+    await poolNextOn(configured);
+    expect(opened).toEqual([]);
+  });
+
+  it("reads the share left of each token, leaving out one the source cannot read", async () => {
+    const configured = pool(["mel", "shared"], {
+      "mel@example.com": left(80, 42.4),
+      "shared@example.com": unmetered,
+    });
+    expect(await poolLeftOn(configured)).toEqual({ "mel@example.com": 42 });
   });
 });

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { POOL_RESERVE_MAX } from "@shared/claudeTokenPool";
 import * as m from "@shared/i18n/messages.generated";
 import type { SecretConsumer } from "@shared/secrets";
 import { z } from "zod";
@@ -14,7 +15,10 @@ import { claudeTokenFolderIsExplicit } from "./claudeTokenFolder";
 import {
   configureClaudeTokenPool,
   DEFAULT_RESERVE_PERCENT,
+  type PoolNext,
   type PoolRule,
+  poolLeftOn,
+  poolNextOn,
   type TokenPool,
 } from "./claudeTokenPool";
 
@@ -35,13 +39,15 @@ export const CLAUDE_TOKEN_BROKER = "claude-setup-token";
 
 const CONSUMER = "claude-token-pool" satisfies SecretConsumer;
 
-/** The most a person may reserve: past it the first token would never be used. */
-export const MAX_RESERVE_PERCENT = 50;
-
 const tokenSchema = z.union([
   z.strictObject({
     account: z.string().min(1),
     ref: z.string().min(1),
+    /** The first eight hex digits of the value's digest, kept so Settings can tell tokens apart without reading one. */
+    fingerprint: z
+      .string()
+      .regex(/^[0-9a-f]{8}$/)
+      .optional(),
     paused: z.boolean().optional(),
   }),
   z.strictObject({
@@ -54,7 +60,7 @@ const tokenSchema = z.union([
 const savedSchema = z.strictObject({
   v: z.literal(1),
   rule: z.enum(["most-left", "order"]),
-  reservePercent: z.number().int().min(0).max(MAX_RESERVE_PERCENT),
+  reservePercent: z.number().int().min(0).max(POOL_RESERVE_MAX),
   source: z.enum(["none", "url", "file"]),
   allowance: z.string().optional(),
   allowPlainHttp: z.boolean(),
@@ -84,9 +90,19 @@ export type ClaudeTokenPoolView = {
     account: string;
     kept: "protected" | "file";
     file?: string;
+    /** A pasted token's fingerprint; a token the person keeps in a file has none, its path says where it is. */
+    fingerprint?: string;
     paused: boolean;
     heldUntil?: number;
   }[];
+};
+
+export type ClaudeTokenPoolDescription = ClaudeTokenPoolView & {
+  /** A run's settings file named where tokens come from, so the saved pool is not what a turn uses. */
+  overridden: boolean;
+  next?: PoolNext;
+  /** The share left by account, whole percent, where the allowance source read one. */
+  left: Record<string, number>;
 };
 
 export type ClaudeTokenPoolSettings = Pick<
@@ -95,6 +111,7 @@ export type ClaudeTokenPoolSettings = Pick<
 >;
 
 export type TokenPoolProblem =
+  | "missing"
   | "reserve"
   | "allowance"
   | "account"
@@ -118,6 +135,20 @@ export type ClaudeTokenPoolStore = {
   remove(account: string): Promise<void>;
   /** A paused token stays in the pool and is never picked until it is resumed. */
   pause(account: string, paused: boolean): void;
+  /** Puts a token at a place in the order, 0 first; a place past the end is the last. */
+  move(account: string, to: number): void;
+  /** Gives a token another name, its hold and its place kept. */
+  rename(
+    account: string,
+    name: string,
+  ): { saved: true } | { saved: false; problem: TokenPoolProblem };
+  /** Keeps a new value under a token's name, the old value forgotten. */
+  replace(input: {
+    account: string;
+    value: string;
+  }): Promise<{ saved: true } | { saved: false; problem: TokenPoolProblem }>;
+  /** The view with the account the next turn runs on, and why, and each token's share left. */
+  describe(): Promise<ClaudeTokenPoolDescription>;
   /** Names the saved pool to the launch, unless a run's settings file already named where tokens come from. */
   apply(): void;
 };
@@ -190,12 +221,22 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
 
   return {
     view: () => viewOf(saved, deps.now?.() ?? Date.now()),
+    async describe() {
+      const now = deps.now?.() ?? Date.now();
+      const pool = poolOf();
+      return {
+        ...viewOf(saved, now),
+        overridden: pool !== undefined && !applied,
+        ...(pool && applied ? await describeNext(pool, now) : {}),
+        left: pool ? await poolLeftOn(pool) : {},
+      };
+    },
     apply,
     save(settings) {
       if (
         !Number.isInteger(settings.reservePercent) ||
         settings.reservePercent < 0 ||
-        settings.reservePercent > MAX_RESERVE_PERCENT
+        settings.reservePercent > POOL_RESERVE_MAX
       )
         return { saved: false, problem: "reserve" };
       const next: Saved = {
@@ -234,7 +275,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
           consumer: CONSUMER,
         });
         if (!ref) return { saved: false, problem: "secrets-locked" };
-        entry = { account, ref };
+        entry = { account, ref, fingerprint: fingerprintOf(value) };
       }
       try {
         write({ ...saved, tokens: [...saved.tokens, entry] });
@@ -257,6 +298,68 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       });
       apply();
     },
+    move(account, to) {
+      const from = saved.tokens.findIndex((token) => token.account === account);
+      if (from < 0) return;
+      const tokens = [...saved.tokens];
+      const [mine] = tokens.splice(from, 1);
+      if (!mine) return;
+      tokens.splice(Math.max(0, Math.min(to, tokens.length)), 0, mine);
+      if (tokens.every((token, index) => token === saved.tokens[index])) return;
+      write({ ...saved, tokens });
+      apply();
+    },
+    rename(account, name) {
+      const next = name.trim();
+      if (!saved.tokens.some((token) => token.account === account))
+        return { saved: false, problem: "missing" };
+      if (!next) return { saved: false, problem: "account" };
+      if (next === account) return { saved: true };
+      if (saved.tokens.some((token) => token.account === next))
+        return { saved: false, problem: "twice" };
+      const { [account]: until, ...others } = saved.holds;
+      write({
+        ...saved,
+        tokens: saved.tokens.map((token) =>
+          token.account === account ? { ...token, account: next } : token,
+        ),
+        holds: until === undefined ? others : { ...others, [next]: until },
+      });
+      apply();
+      return { saved: true };
+    },
+    async replace(input) {
+      const old = saved.tokens.find((token) => token.account === input.account);
+      if (!old) return { saved: false, problem: "missing" };
+      const value = parseSetupToken(input.value);
+      if (!value) return { saved: false, problem: "token" };
+      if (!deps.keys.shown()) return { saved: false, problem: "secrets-locked" };
+      const ref = await deps.keys.keepHidden({
+        label: m.settingsClaudeTokenSecretLabel({ account: old.account }),
+        value: Buffer.from(value, "utf8"),
+        consumer: CONSUMER,
+      });
+      if (!ref) return { saved: false, problem: "secrets-locked" };
+      const { paused } = old;
+      const entry: Saved["tokens"][number] = {
+        account: old.account,
+        ref,
+        fingerprint: fingerprintOf(value),
+        ...(paused ? { paused } : {}),
+      };
+      try {
+        write({
+          ...saved,
+          tokens: saved.tokens.map((token) => (token === old ? entry : token)),
+        });
+      } catch (caught) {
+        await deps.keys.forgetHidden(ref).catch(() => false);
+        throw caught;
+      }
+      apply();
+      if ("ref" in old) await deps.keys.forgetHidden(old.ref).catch(() => false);
+      return { saved: true };
+    },
     async remove(account) {
       const gone = saved.tokens.find((token) => token.account === account);
       if (!gone) return;
@@ -273,6 +376,16 @@ export function keepClaudeTokenPool(userData: string, keys: IntegrationKeys): Cl
   const store = claudeTokenPoolStore({ file: join(userData, CLAUDE_TOKEN_POOL_FILE), keys });
   store.apply();
   return store;
+}
+
+async function describeNext(pool: TokenPool, now: number): Promise<{ next?: PoolNext }> {
+  const next = await poolNextOn(pool, now);
+  return next ? { next } : {};
+}
+
+/** Eight hex digits that tell one token from another and say nothing of its text. */
+function fingerprintOf(value: string): string {
+  return sha256(`claude-token-pool\0${value}`).slice(0, 8);
 }
 
 function refsOf(saved: Saved): string[] {
@@ -307,6 +420,7 @@ function viewOf(saved: Saved, now: number): ClaudeTokenPoolView {
         account: token.account,
         kept: "file" in token ? "file" : "protected",
         ...("file" in token ? { file: token.file } : {}),
+        ...("fingerprint" in token && token.fingerprint ? { fingerprint: token.fingerprint } : {}),
         paused: token.paused === true,
         ...(until !== undefined && until > now ? { heldUntil: until } : {}),
       };

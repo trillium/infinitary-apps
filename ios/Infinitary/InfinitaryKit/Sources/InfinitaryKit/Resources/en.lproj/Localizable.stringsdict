@@ -2547,6 +2547,38 @@
       <string>Each time new events arrive. Infinitary looks every %1$ld minutes.</string>
     </dict>
   </dict>
+  <key>settingsClaudePoolSummaryCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld token</string>
+      <key>other</key>
+      <string>%1$ld tokens</string>
+    </dict>
+  </dict>
+  <key>settingsClaudePoolSummaryNext</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld token · next on %2$@</string>
+      <key>other</key>
+      <string>%1$ld tokens · next on %2$@</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

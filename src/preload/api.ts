@@ -604,6 +604,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:cost-limit:set", () =>
           invoke("inf:settings:cost-limit:set", limit),
         ),
+      getClaudeTokenPool: () => invoke("inf:settings:claude-pool:get"),
+      changeClaudeTokenPool: (change) => invoke("inf:settings:claude-pool:change", change),
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),

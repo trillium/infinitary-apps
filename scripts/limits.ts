@@ -181,9 +181,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the file or the program's printout is refused and the row says it could not be read; the person keeps the reading to a few hundred bytes",
     ),
   },
-  "src/core/claude/claudeTokenPoolStore.ts": {
+  "src/shared/claudeTokenPool.ts": {
     // The captain chose 0 to 50 (SCR-120): past half, the first token would never be used.
-    MAX_RESERVE_PERCENT: {
+    POOL_RESERVE_MAX: {
       rests: "consent",
       way: "Settings refuses a larger reserve with its reason; the person names a smaller one",
     },

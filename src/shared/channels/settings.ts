@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  claudeTokenPoolChangedSchema,
+  claudeTokenPoolChangeSchema,
+  claudeTokenPoolViewSchema,
+} from "../claudeTokenPool";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { dictationSettingsSchema } from "../dictation";
 import { workedOwnThemeSchema } from "../ownColorThemes";
@@ -341,6 +346,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([]),
     response: usageConnectionViewSchema,
+  },
+  // The Claude token pool box in Subscriptions (docs/claude-client.md, "The pool as a setting").
+  "inf:settings:claude-pool:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: claudeTokenPoolViewSchema,
+  },
+  "inf:settings:claude-pool:change": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([claudeTokenPoolChangeSchema]),
+    response: claudeTokenPoolChangedSchema,
   },
   // A view of this Mac follows the switch for its own notifications (docs/view.md).
   "inf:settings:notifications:get": {

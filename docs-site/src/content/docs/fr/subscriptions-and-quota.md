@@ -1,5 +1,5 @@
 ---
-source: f70a38a190654dd7
+source: da0334c7266ad8a5
 title: Abonnements et allocation
 description: Comment ajouter vos abonnements d’IA, voir ce qui reste de l’allocation de votre forfait, et ce que fait votre équipage quand elle est épuisée.
 ---
@@ -58,6 +58,18 @@ Voir [Un ordinateur qui exécute le travail](/fr/your-other-computers/#a-compute
 
 Chaque compte Claude doit être votre propre abonnement.
 Les conditions d’Anthropic n’autorisent pas le partage d’une connexion, et les limites de ses forfaits supposent un usage ordinaire et individuel.
+
+### Plusieurs jetons Claude {#several-claude-tokens}
+
+Si vous avez plusieurs abonnements Claude, vous pouvez donner à votre équipage un jeton de configuration pour chacun et choisir celui sur lequel un tour s’exécute.
+Sous les comptes de **Abonnements d’IA**, le cadre **Groupe de jetons Claude** liste vos jetons dans l’ordre où un tour les essaie.
+Faites glisser un jeton, ou appuyez sur ses flèches, pour le déplacer.
+Chaque jeton a **En pause**, **Renommer**, **Remplacer le jeton** et **Retirer**.
+Pour en ajouter un, appuyez sur **Ajouter un jeton** et collez ce que `claude setup-token` affiche.
+Infinitary le garde dans le stockage protégé et n’en montre qu’une courte empreinte.
+**Dans mon ordre** utilise le premier jeton jusqu’à ce qu’il ne reste que votre réserve, puis passe au suivant.
+**Le plus de restant d’abord** utilise le jeton qui a le plus de quota restant.
+Le cadre indique toujours sur quel jeton s’exécute le prochain tour, et pourquoi.
 
 ## Votre forfait Google AI via Antigravity {#your-google-ai-plan-through-antigravity}
 

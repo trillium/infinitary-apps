@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "claude-token-pool-box",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Choose which Claude token your crew uses next, and in what order",
+      "body": "Settings → Intelligence now has a Claude token pool. Paste a setup token under Add token and it is kept in protected storage, shown only as a short fingerprint. Drag the tokens, or press their arrows, into the order you want, and pause, rename, replace or remove any of them. Pick In my order, which keeps to the first token until only your reserve is left, or Most left first. The box always says which token the next turn runs on, and why.",
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "claude-token-pool-box-dark.webp",
+        "light": "claude-token-pool-box-light.webp",
+        "alt": "The Claude token pool box in Settings, showing that the next turn runs on Work because it is first in the order and has room left, above the usage rule choices."
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,3 +1,4 @@
+import type { ClaudeTokenPoolChange } from "@shared/claudeTokenPool";
 import type { SummaryPoint, SummaryPointView } from "@shared/summaryPoint";
 import type { CoreServices } from "./coreServices";
 import { priceSteps } from "./models/priceSteps";
@@ -15,7 +16,14 @@ import { modelLookup } from "./pi/modelRuntime";
 export function plainSettingsChannels(
   services: Pick<
     CoreServices,
-    "runbooks" | "costLimit" | "settings" | "usage" | "auth" | "availableModels" | "slots"
+    | "runbooks"
+    | "claudeTokenPool"
+    | "costLimit"
+    | "settings"
+    | "usage"
+    | "auth"
+    | "availableModels"
+    | "slots"
   > &
     Partial<Pick<CoreServices, "placed">>,
 ) {
@@ -41,6 +49,9 @@ export function plainSettingsChannels(
       input: Parameters<CoreServices["usage"]["connection"]["save"]>[0],
     ) => services.usage.connection.save(input),
     "inf:settings:usage-connection:remove": () => services.usage.connection.remove(),
+    "inf:settings:claude-pool:get": () => services.claudeTokenPool.view(),
+    "inf:settings:claude-pool:change": (change: ClaudeTokenPoolChange) =>
+      services.claudeTokenPool.change(change),
     "inf:settings:summary-point:get": () => summaryPointView(services),
     "inf:settings:summary-point:set": (point: SummaryPoint) => {
       services.settings.setSummaryPoint(point);

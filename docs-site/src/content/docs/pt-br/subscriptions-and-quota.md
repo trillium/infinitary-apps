@@ -1,5 +1,5 @@
 ---
-source: f70a38a190654dd7
+source: da0334c7266ad8a5
 title: Assinaturas e franquia
 description: Como adicionar suas assinaturas de IA, ver quanto ainda resta da franquia do seu plano e o que sua tripulação faz quando ela acaba.
 ---
@@ -58,6 +58,18 @@ Veja [Um computador que roda trabalho](/pt-br/your-other-computers/#a-computer-t
 
 Cada conta do Claude precisa ser uma assinatura sua.
 Os termos da Anthropic não permitem compartilhar um login, e os limites dos planos dela pressupõem um uso comum e individual.
+
+### Vários tokens do Claude {#several-claude-tokens}
+
+Se você tem várias assinaturas do Claude, pode dar à sua tripulação um token de configuração para cada uma e escolher com qual um turno roda.
+Abaixo das contas em **Assinaturas de IA**, a caixa **Grupo de tokens do Claude** lista seus tokens na ordem em que um turno os tenta.
+Arraste um token, ou toque nas setas dele, para movê-lo.
+Cada token tem **Pausado**, **Renomear**, **Substituir token** e **Remover**.
+Para adicionar um, toque em **Adicionar token** e cole o que o `claude setup-token` imprime.
+O Infinitary o guarda em armazenamento protegido e mostra só uma impressão digital curta.
+**Na minha ordem** usa o primeiro token até sobrar só a sua reserva e depois passa ao seguinte.
+**Mais sobra primeiro** usa o token com mais franquia sobrando.
+A caixa sempre diz com qual token o próximo turno roda e por quê.
 
 ## Seu plano do Google AI pelo Antigravity {#your-google-ai-plan-through-antigravity}
 

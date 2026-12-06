@@ -58,6 +58,18 @@ See [A computer that runs work](/your-other-computers/#a-computer-that-runs-work
 Each Claude account must be your own subscription.
 Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordinary, individual use.
 
+### Several Claude tokens
+
+If you have several Claude subscriptions, you can give your crew a setup token for each and choose which one a turn runs on.
+Under the accounts in **AI subscriptions**, the **Claude token pool** box lists your tokens in the order a turn tries them.
+Drag a token, or press its arrows, to move it.
+Each token has **Paused**, **Rename**, **Replace token** and **Remove**.
+To add one, press **Add token** and paste what `claude setup-token` prints.
+Infinitary keeps it in protected storage and shows only a short fingerprint.
+**In my order** uses the first token until only your reserve is left, then moves to the next.
+**Most left first** uses the token with the most allowance left.
+The box always says which token the next turn runs on, and why.
+
 ## Your Google AI plan through Antigravity
 
 If Google's Antigravity is installed on your computer, **Add account** also offers **Antigravity**, so your crewmates can work on the Gemini models in your Google AI plan.

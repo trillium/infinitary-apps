@@ -84928,6 +84928,2240 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${zone} · this computer`;
   }
+  function settingsClaudePoolAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة رمز`;
+      case "de":
+        return `Token hinzufügen`;
+      case "es":
+        return `Agregar token`;
+      case "fr":
+        return `Ajouter un jeton`;
+      case "ja":
+        return `トークンを追加`;
+      case "ko":
+        return `토큰 추가`;
+      case "pt-BR":
+        return `Adicionar token`;
+      case "zh-Hans":
+        return `添加令牌`;
+      case "zh-Hant":
+        return `新增權杖`;
+      case "en-XA":
+        return `[Åðð ţöķéñ ~~~]`;
+      case "ar-XB":
+        return `‮Add token‬`;
+    }
+    return `Add token`;
+  }
+  function settingsClaudePoolAddFileLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف الرمز`;
+      case "de":
+        return `Token-Datei`;
+      case "es":
+        return `Archivo de token`;
+      case "fr":
+        return `Fichier de jeton`;
+      case "ja":
+        return `トークンファイル`;
+      case "ko":
+        return `토큰 파일`;
+      case "pt-BR":
+        return `Arquivo de token`;
+      case "zh-Hans":
+        return `令牌文件`;
+      case "zh-Hant":
+        return `權杖檔案`;
+      case "en-XA":
+        return `[Ţöķéñ ƒîļé ~~~~]`;
+      case "ar-XB":
+        return `‮Token file‬`;
+    }
+    return `Token file`;
+  }
+  function settingsClaudePoolAddFileLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام ملف رمز بدلًا من ذلك`;
+      case "de":
+        return `Stattdessen eine Token-Datei verwenden`;
+      case "es":
+        return `Usar un archivo de token`;
+      case "fr":
+        return `Utiliser un fichier de jeton`;
+      case "ja":
+        return `代わりにトークンファイルを使う`;
+      case "ko":
+        return `대신 토큰 파일 사용`;
+      case "pt-BR":
+        return `Usar um arquivo de token`;
+      case "zh-Hans":
+        return `改用令牌文件`;
+      case "zh-Hant":
+        return `改用權杖檔案`;
+      case "en-XA":
+        return `[Ûšé á ţöķéñ ƒîļé îñšţéáð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use a token file instead‬`;
+    }
+    return `Use a token file instead`;
+  }
+  function settingsClaudePoolAddFilePlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `/Users/you/.config/claude-tokens/work.token`;
+      case "de":
+        return `/Users/du/.config/claude-tokens/work.token`;
+      case "es":
+        return `/Users/tu/.config/claude-tokens/work.token`;
+      case "fr":
+        return `/Users/vous/.config/claude-tokens/work.token`;
+      case "ja":
+        return `/Users/you/.config/claude-tokens/work.token`;
+      case "ko":
+        return `/Users/you/.config/claude-tokens/work.token`;
+      case "pt-BR":
+        return `/Users/voce/.config/claude-tokens/work.token`;
+      case "zh-Hans":
+        return `/Users/you/.config/claude-tokens/work.token`;
+      case "zh-Hant":
+        return `/Users/you/.config/claude-tokens/work.token`;
+      case "en-XA":
+        return `[/Ûšéŕš/ýöû/.çöñƒîĝ/çļáûðé-ţöķéñš/ŵöŕķ.ţöķéñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮/Users/you/.config/claude-tokens/work.token‬`;
+    }
+    return `/Users/you/.config/claude-tokens/work.token`;
+  }
+  function settingsClaudePoolAddNameLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاسم`;
+      case "de":
+        return `Name`;
+      case "es":
+        return `Nombre`;
+      case "fr":
+        return `Nom`;
+      case "ja":
+        return `名前`;
+      case "ko":
+        return `이름`;
+      case "pt-BR":
+        return `Nome`;
+      case "zh-Hans":
+        return `名称`;
+      case "zh-Hant":
+        return `名稱`;
+      case "en-XA":
+        return `[Ñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Name‬`;
+    }
+    return `Name`;
+  }
+  function settingsClaudePoolAddNamePlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل`;
+      case "de":
+        return `Arbeit`;
+      case "es":
+        return `Trabajo`;
+      case "fr":
+        return `Travail`;
+      case "ja":
+        return `仕事`;
+      case "ko":
+        return `업무`;
+      case "pt-BR":
+        return `Trabalho`;
+      case "zh-Hans":
+        return `工作`;
+      case "zh-Hant":
+        return `工作`;
+      case "en-XA":
+        return `[Ŵöŕķ ~~]`;
+      case "ar-XB":
+        return `‮Work‬`;
+    }
+    return `Work`;
+  }
+  function settingsClaudePoolAddPasteLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لصق رمز بدلًا من ذلك`;
+      case "de":
+        return `Stattdessen ein Token einfügen`;
+      case "es":
+        return `Pegar un token`;
+      case "fr":
+        return `Coller un jeton à la place`;
+      case "ja":
+        return `代わりにトークンを貼り付ける`;
+      case "ko":
+        return `대신 토큰 붙여넣기`;
+      case "pt-BR":
+        return `Colar um token`;
+      case "zh-Hans":
+        return `改为粘贴令牌`;
+      case "zh-Hant":
+        return `改為貼上權杖`;
+      case "en-XA":
+        return `[Þášţé á ţöķéñ îñšţéáð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paste a token instead‬`;
+    }
+    return `Paste a token instead`;
+  }
+  function settingsClaudePoolAddSubmit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة`;
+      case "de":
+        return `Hinzufügen`;
+      case "es":
+        return `Agregar`;
+      case "fr":
+        return `Ajouter`;
+      case "ja":
+        return `追加`;
+      case "ko":
+        return `추가`;
+      case "pt-BR":
+        return `Adicionar`;
+      case "zh-Hans":
+        return `添加`;
+      case "zh-Hant":
+        return `新增`;
+      case "en-XA":
+        return `[Åðð ~]`;
+      case "ar-XB":
+        return `‮Add‬`;
+    }
+    return `Add`;
+  }
+  function settingsClaudePoolAddTokenHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصق الرمز الذي يطبعه claude setup-token. يُحفظ في تخزين محمي ولا يظهر إلا كبصمة.`;
+      case "de":
+        return `Füge das Token ein, das claude setup-token ausgibt. Es wird in geschütztem Speicher aufbewahrt und nur als Fingerabdruck gezeigt.`;
+      case "es":
+        return `Pega el token que imprime claude setup-token. Se guarda en almacenamiento protegido y solo se muestra como huella.`;
+      case "fr":
+        return `Collez le jeton affiché par claude setup-token. Il est gardé dans le stockage protégé et n'apparaît que sous forme d'empreinte.`;
+      case "ja":
+        return `claude setup-token が出力するトークンを貼り付けてください。保護されたストレージに保管され、フィンガープリントだけが表示されます。`;
+      case "ko":
+        return `claude setup-token이 출력하는 토큰을 붙여넣으세요. 보호된 저장소에 보관되며 지문으로만 표시됩니다.`;
+      case "pt-BR":
+        return `Cole o token que o claude setup-token imprime. Ele fica em armazenamento protegido e aparece só como impressão digital.`;
+      case "zh-Hans":
+        return `粘贴 claude setup-token 输出的令牌。它保存在受保护的存储中，只显示指纹。`;
+      case "zh-Hant":
+        return `貼上 claude setup-token 輸出的權杖。它保存在受保護的儲存空間中，只顯示指紋。`;
+      case "en-XA":
+        return `[Þášţé ţĥé ţöķéñ ţĥáţ çļáûðé šéţûþ-ţöķéñ þŕîñţš. Îţ îš ķéþţ îñ þŕöţéçţéð šţöŕáĝé áñð šĥöŵñ öñļý áš á ƒîñĝéŕþŕîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paste the token that claude setup-token prints. It is kept in protected storage and shown only as a fingerprint.‬`;
+    }
+    return `Paste the token that claude setup-token prints. It is kept in protected storage and shown only as a fingerprint.`;
+  }
+  function settingsClaudePoolAddTokenLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرمز`;
+      case "de":
+        return `Token`;
+      case "es":
+        return `Token`;
+      case "fr":
+        return `Jeton`;
+      case "ja":
+        return `トークン`;
+      case "ko":
+        return `토큰`;
+      case "pt-BR":
+        return `Token`;
+      case "zh-Hans":
+        return `令牌`;
+      case "zh-Hant":
+        return `權杖`;
+      case "en-XA":
+        return `[Ţöķéñ ~~]`;
+      case "ar-XB":
+        return `‮Token‬`;
+    }
+    return `Token`;
+  }
+  function settingsClaudePoolCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function settingsClaudePoolKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاؤه`;
+      case "de":
+        return `Behalten`;
+      case "es":
+        return `Conservarlo`;
+      case "fr":
+        return `Le garder`;
+      case "ja":
+        return `残す`;
+      case "ko":
+        return `유지`;
+      case "pt-BR":
+        return `Manter`;
+      case "zh-Hans":
+        return `保留`;
+      case "zh-Hant":
+        return `保留`;
+      case "en-XA":
+        return `[Ķééþ îţ ~~~]`;
+      case "ar-XB":
+        return `‮Keep it‬`;
+    }
+    return `Keep it`;
+  }
+  function settingsClaudePoolMoved(input2) {
+    const name = input2.name;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} أصبح الآن رقم ${place} في الترتيب`;
+      case "de":
+        return `${name} ist jetzt Nummer ${place} in der Reihenfolge`;
+      case "es":
+        return `${name} es ahora el número ${place} del orden`;
+      case "fr":
+        return `${name} est maintenant le numéro ${place} de l'ordre`;
+      case "ja":
+        return `${name} は順番の ${place} 番目になりました`;
+      case "ko":
+        return `${name}이(가) 순서의 ${place}번째가 되었습니다`;
+      case "pt-BR":
+        return `${name} agora é o número ${place} da ordem`;
+      case "zh-Hans":
+        return `${name} 现在排在第 ${place} 位`;
+      case "zh-Hant":
+        return `${name} 現在排在第 ${place} 位`;
+      case "en-XA":
+        return `[${name} îš ñöŵ ñûɱƀéŕ ${place} îñ ţĥé öŕðéŕ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is now number ‬${place}‮ in the order‬`;
+    }
+    return `${name} is now number ${place} in the order`;
+  }
+  function settingsClaudePoolNextAllPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل الرموز متوقفة مؤقتًا، فلا يمكن لأي دورة أن تعمل على المجموعة.`;
+      case "de":
+        return `Alle Tokens sind pausiert, daher kann kein Durchgang auf dem Pool laufen.`;
+      case "es":
+        return `Todos los tokens están en pausa, así que ningún turno puede usar el grupo.`;
+      case "fr":
+        return `Tous les jetons sont en pause : aucun tour ne peut s'exécuter sur le groupe.`;
+      case "ja":
+        return `すべてのトークンが一時停止中のため、プールではターンを実行できません。`;
+      case "ko":
+        return `모든 토큰이 일시 중지되어 풀에서 턴을 실행할 수 없습니다.`;
+      case "pt-BR":
+        return `Todos os tokens estão pausados, então nenhum turno pode rodar no grupo.`;
+      case "zh-Hans":
+        return `所有令牌都已暂停，令牌池无法运行任何对话轮次。`;
+      case "zh-Hant":
+        return `所有權杖都已暫停，權杖池無法執行任何對話輪次。`;
+      case "en-XA":
+        return `[Éṽéŕý ţöķéñ îš þáûšéð, šö ñö ţûŕñ çáñ ŕûñ öñ ţĥé þööļ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every token is paused, so no turn can run on the pool.‬`;
+    }
+    return `Every token is paused, so no turn can run on the pool.`;
+  }
+  function settingsClaudePoolNextEveryHeld(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل الرموز تنتظر إعادة التعيين. هذا الرمز يعود أولًا، في ${time2}.`;
+      case "de":
+        return `Jedes Token wartet auf einen Reset. Dieses ist als Erstes wieder frei, um ${time2}.`;
+      case "es":
+        return `Todos los tokens esperan un reinicio. Este vuelve primero, a las ${time2}.`;
+      case "fr":
+        return `Tous les jetons attendent une réinitialisation. Celui-ci revient en premier, à ${time2}.`;
+      case "ja":
+        return `すべてのトークンがリセット待ちです。このトークンが ${time2} に最初に戻ります。`;
+      case "ko":
+        return `모든 토큰이 초기화를 기다리는 중입니다. 이 토큰이 ${time2}에 가장 먼저 돌아옵니다.`;
+      case "pt-BR":
+        return `Todos os tokens esperam uma renovação. Este volta primeiro, às ${time2}.`;
+      case "zh-Hans":
+        return `所有令牌都在等待重置。这个令牌最先在 ${time2} 恢复。`;
+      case "zh-Hant":
+        return `所有權杖都在等待重置。這個權杖最先在 ${time2} 恢復。`;
+      case "en-XA":
+        return `[Éṽéŕý ţöķéñ ŵáîţš ƒöŕ á ŕéšéţ. Ţĥîš öñé çöɱéš ƀáçķ ƒîŕšţ, áţ ${time2}. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every token waits for a reset. This one comes back first, at ‬${time2}‮.‬`;
+    }
+    return `Every token waits for a reset. This one comes back first, at ${time2}.`;
+  }
+  function settingsClaudePoolNextFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هو الأول في ترتيبك ولا يزال لديه متسع.`;
+      case "de":
+        return `Es steht in deiner Reihenfolge ganz oben und hat noch Platz.`;
+      case "es":
+        return `Es el primero de tu orden y todavía tiene margen.`;
+      case "fr":
+        return `C'est le premier dans votre ordre et il lui reste de la marge.`;
+      case "ja":
+        return `順番の先頭で、まだ余裕があります。`;
+      case "ko":
+        return `순서에서 첫 번째이고 아직 여유가 있습니다.`;
+      case "pt-BR":
+        return `É o primeiro na sua ordem e ainda tem folga.`;
+      case "zh-Hans":
+        return `它排在你的顺序第一位，额度还有富余。`;
+      case "zh-Hant":
+        return `它排在你的順序第一位，額度還有餘裕。`;
+      case "en-XA":
+        return `[Îţ îš ƒîŕšţ îñ ýöûŕ öŕðéŕ áñð ĥáš ŕööɱ ļéƒţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is first in your order and has room left.‬`;
+    }
+    return `It is first in your order and has room left.`;
+  }
+  function settingsClaudePoolNextLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدورة التالية تعمل على`;
+      case "de":
+        return `Der nächste Durchgang läuft mit`;
+      case "es":
+        return `El próximo turno usa`;
+      case "fr":
+        return `Le prochain tour utilise`;
+      case "ja":
+        return `次のターンで使うトークン`;
+      case "ko":
+        return `다음 턴에 사용할 토큰`;
+      case "pt-BR":
+        return `O próximo turno usa`;
+      case "zh-Hans":
+        return `下一轮使用`;
+      case "zh-Hant":
+        return `下一輪使用`;
+      case "en-XA":
+        return `[Ñéẋţ ţûŕñ ŕûñš öñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Next turn runs on‬`;
+    }
+    return `Next turn runs on`;
+  }
+  function settingsClaudePoolNextMostLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هو الأكثر حصة متبقية.`;
+      case "de":
+        return `Es hat das meiste Kontingent übrig.`;
+      case "es":
+        return `Es el que más cuota tiene disponible.`;
+      case "fr":
+        return `C'est celui qui a le plus de quota restant.`;
+      case "ja":
+        return `残りの利用枠が最も多いトークンです。`;
+      case "ko":
+        return `남은 사용량이 가장 많습니다.`;
+      case "pt-BR":
+        return `É o que tem mais franquia sobrando.`;
+      case "zh-Hans":
+        return `它剩余的额度最多。`;
+      case "zh-Hant":
+        return `它剩餘的額度最多。`;
+      case "en-XA":
+        return `[Îţ ĥáš ţĥé ɱöšţ áļļöŵáñçé ļéƒţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It has the most allowance left.‬`;
+    }
+    return `It has the most allowance left.`;
+  }
+  function settingsClaudePoolNextNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف رمزًا ليكون لدورات Claude مكان تعمل عليه.`;
+      case "de":
+        return `Füge ein Token hinzu, damit Claude-Durchgänge laufen können.`;
+      case "es":
+        return `Agrega un token para que los turnos de Claude tengan dónde ejecutarse.`;
+      case "fr":
+        return `Ajoutez un jeton pour que les tours Claude aient où s'exécuter.`;
+      case "ja":
+        return `トークンを追加すると、Claude のターンを実行できます。`;
+      case "ko":
+        return `토큰을 추가하면 Claude 턴이 실행될 곳이 생깁니다.`;
+      case "pt-BR":
+        return `Adicione um token para que os turnos do Claude tenham onde rodar.`;
+      case "zh-Hans":
+        return `添加令牌后，Claude 对话轮次才有可用的账户。`;
+      case "zh-Hant":
+        return `新增權杖後，Claude 對話輪次才有可用的帳號。`;
+      case "en-XA":
+        return `[Åðð á ţöķéñ ţö ĝîṽé Çļáûðé ţûŕñš á þļáçé ţö ŕûñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a token to give Claude turns a place to run.‬`;
+    }
+    return `Add a token to give Claude turns a place to run.`;
+  }
+  function settingsClaudePoolNextPassedHeld(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} ينتظر إعادة التعيين، لذا يتولى هذا الرمز.`;
+      case "de":
+        return `${name} wartet auf den Reset, deshalb übernimmt dieses Token.`;
+      case "es":
+        return `${name} espera su reinicio, así que este token toma el relevo.`;
+      case "fr":
+        return `${name} attend sa réinitialisation, donc ce jeton prend le relais.`;
+      case "ja":
+        return `${name} はリセット待ちのため、このトークンが引き継ぎます。`;
+      case "ko":
+        return `${name}은(는) 초기화를 기다리는 중이라 이 토큰이 이어받습니다.`;
+      case "pt-BR":
+        return `${name} espera a renovação, então este token assume.`;
+      case "zh-Hans":
+        return `${name} 在等待重置，因此由这个令牌接手。`;
+      case "zh-Hant":
+        return `${name} 正在等待重置，因此由這個權杖接手。`;
+      case "en-XA":
+        return `[${name} ŵáîţš ƒöŕ îţš ŕéšéţ, šö ţĥîš ţöķéñ ţáķéš öṽéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ waits for its reset, so this token takes over.‬`;
+    }
+    return `${name} waits for its reset, so this token takes over.`;
+  }
+  function settingsClaudePoolNextPassedReserve(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} وصل إلى احتياطيه، لذا يتولى هذا الرمز.`;
+      case "de":
+        return `${name} ist bei seiner Reserve angelangt, deshalb übernimmt dieses Token.`;
+      case "es":
+        return `${name} llegó a su reserva, así que este token toma el relevo.`;
+      case "fr":
+        return `${name} est descendu à sa réserve, donc ce jeton prend le relais.`;
+      case "ja":
+        return `${name} は予備枠まで減ったため、このトークンが引き継ぎます。`;
+      case "ko":
+        return `${name}은(는) 예비 한도까지 줄어서 이 토큰이 이어받습니다.`;
+      case "pt-BR":
+        return `${name} chegou à reserva, então este token assume.`;
+      case "zh-Hans":
+        return `${name} 已降到预留额度，因此由这个令牌接手。`;
+      case "zh-Hant":
+        return `${name} 已降到預留額度，因此由這個權杖接手。`;
+      case "en-XA":
+        return `[${name} îš ðöŵñ ţö îţš ŕéšéŕṽé, šö ţĥîš ţöķéñ ţáķéš öṽéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is down to its reserve, so this token takes over.‬`;
+    }
+    return `${name} is down to its reserve, so this token takes over.`;
+  }
+  function settingsClaudePoolNextPassedSpent(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} استُنفد، لذا يتولى هذا الرمز.`;
+      case "de":
+        return `${name} ist aufgebraucht, deshalb übernimmt dieses Token.`;
+      case "es":
+        return `${name} se agotó, así que este token toma el relevo.`;
+      case "fr":
+        return `${name} est épuisé, donc ce jeton prend le relais.`;
+      case "ja":
+        return `${name} は使い切ったため、このトークンが引き継ぎます。`;
+      case "ko":
+        return `${name}은(는) 모두 사용되어 이 토큰이 이어받습니다.`;
+      case "pt-BR":
+        return `${name} se esgotou, então este token assume.`;
+      case "zh-Hans":
+        return `${name} 已用完，因此由这个令牌接手。`;
+      case "zh-Hant":
+        return `${name} 已用完，因此由這個權杖接手。`;
+      case "en-XA":
+        return `[${name} îš ûšéð ûþ, šö ţĥîš ţöķéñ ţáķéš öṽéŕ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is used up, so this token takes over.‬`;
+    }
+    return `${name} is used up, so this token takes over.`;
+  }
+  function settingsClaudePoolNextPassedUnreadable(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ${name}، لذا يتولى هذا الرمز.`;
+      case "de":
+        return `${name} ließ sich nicht lesen, deshalb übernimmt dieses Token.`;
+      case "es":
+        return `No se pudo leer ${name}, así que este token toma el relevo.`;
+      case "fr":
+        return `${name} n'a pas pu être lu, donc ce jeton prend le relais.`;
+      case "ja":
+        return `${name} を読み取れなかったため、このトークンが引き継ぎます。`;
+      case "ko":
+        return `${name}을(를) 읽을 수 없어 이 토큰이 이어받습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler ${name}, então este token assume.`;
+      case "zh-Hans":
+        return `无法读取 ${name}，因此由这个令牌接手。`;
+      case "zh-Hant":
+        return `無法讀取 ${name}，因此由這個權杖接手。`;
+      case "en-XA":
+        return `[${name} çöûļð ñöţ ƀé ŕéáð, šö ţĥîš ţöķéñ ţáķéš öṽéŕ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ could not be read, so this token takes over.‬`;
+    }
+    return `${name} could not be read, so this token takes over.`;
+  }
+  function settingsClaudePoolOverridden() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف إعدادات لهذا التشغيل يحدد الرموز، فلا تُستخدم المجموعة أدناه حتى ينتهي.`;
+      case "de":
+        return `Eine Einstellungsdatei für diesen Lauf nennt die Tokens, daher wird der Pool unten erst nach dem Lauf verwendet.`;
+      case "es":
+        return `Un archivo de ajustes de esta ejecución nombra los tokens, así que el grupo de abajo no se usa hasta que termine.`;
+      case "fr":
+        return `Un fichier de réglages de cette exécution nomme les jetons : le groupe ci-dessous n'est pas utilisé avant sa fin.`;
+      case "ja":
+        return `この実行の設定ファイルがトークンを指定しているため、終了するまで下のプールは使われません。`;
+      case "ko":
+        return `이 실행의 설정 파일이 토큰을 지정하므로, 끝날 때까지 아래 풀은 사용되지 않습니다.`;
+      case "pt-BR":
+        return `Um arquivo de ajustes desta execução nomeia os tokens, então o grupo abaixo não é usado até ela terminar.`;
+      case "zh-Hans":
+        return `本次运行的设置文件指定了令牌，因此在它结束前不会使用下面的令牌池。`;
+      case "zh-Hant":
+        return `本次執行的設定檔指定了權杖，因此在它結束前不會使用下方的權杖池。`;
+      case "en-XA":
+        return `[Å šéţţîñĝš ƒîļé ƒöŕ ţĥîš ŕûñ ñáɱéš ţĥé ţöķéñš, šö ţĥé þööļ ƀéļöŵ îš ñöţ ûšéð ûñţîļ îţ éñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A settings file for this run names the tokens, so the pool below is not used until it ends.‬`;
+    }
+    return `A settings file for this run names the tokens, so the pool below is not used until it ends.`;
+  }
+  function settingsClaudePoolProblemAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `امنح الرمز اسمًا.`;
+      case "de":
+        return `Gib dem Token einen Namen.`;
+      case "es":
+        return `Ponle un nombre al token.`;
+      case "fr":
+        return `Donnez un nom au jeton.`;
+      case "ja":
+        return `トークンに名前を付けてください。`;
+      case "ko":
+        return `토큰에 이름을 지어 주세요.`;
+      case "pt-BR":
+        return `Dê um nome ao token.`;
+      case "zh-Hans":
+        return `请给令牌起个名称。`;
+      case "zh-Hant":
+        return `請為權杖取個名稱。`;
+      case "en-XA":
+        return `[Ĝîṽé ţĥé ţöķéñ á ñáɱé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give the token a name.‬`;
+    }
+    return `Give the token a name.`;
+  }
+  function settingsClaudePoolProblemAllowance() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن استخدام مصدر الرصيد. تحقق من العنوان أو الملف.`;
+      case "de":
+        return `Die Kontingentquelle ist nicht nutzbar. Prüfe Adresse oder Datei.`;
+      case "es":
+        return `No se puede usar la fuente de la cuota. Revisa la dirección o el archivo.`;
+      case "fr":
+        return `La source du quota est inutilisable. Vérifiez l'adresse ou le fichier.`;
+      case "ja":
+        return `利用枠の取得元を使えません。アドレスまたはファイルを確認してください。`;
+      case "ko":
+        return `사용량 출처를 쓸 수 없습니다. 주소나 파일을 확인하세요.`;
+      case "pt-BR":
+        return `A fonte da franquia não pode ser usada. Confira o endereço ou o arquivo.`;
+      case "zh-Hans":
+        return `无法使用该额度来源。请检查地址或文件。`;
+      case "zh-Hant":
+        return `無法使用該額度來源。請檢查位址或檔案。`;
+      case "en-XA":
+        return `[Ţĥé áļļöŵáñçé šöûŕçé çáññöţ ƀé ûšéð. Çĥéçķ ţĥé áððŕéšš öŕ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The allowance source cannot be used. Check the address or file.‬`;
+    }
+    return `The allowance source cannot be used. Check the address or file.`;
+  }
+  function settingsClaudePoolProblemFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تغيير المجموعة. حاول مرة أخرى.`;
+      case "de":
+        return `Der Pool konnte nicht geändert werden. Versuche es noch einmal.`;
+      case "es":
+        return `No se pudo cambiar el grupo. Inténtalo de nuevo.`;
+      case "fr":
+        return `Le groupe n'a pas pu être modifié. Réessayez.`;
+      case "ja":
+        return `プールを変更できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `풀을 변경하지 못했습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `Não foi possível alterar o grupo. Tente de novo.`;
+      case "zh-Hans":
+        return `无法更改令牌池。请重试。`;
+      case "zh-Hant":
+        return `無法變更權杖池。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥé þööļ çöûļð ñöţ ƀé çĥáñĝéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The pool could not be changed. Try again.‬`;
+    }
+    return `The pool could not be changed. Try again.`;
+  }
+  function settingsClaudePoolProblemFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب المسار الكامل لملف الرمز، بادئًا بـ /.`;
+      case "de":
+        return `Gib den vollständigen Pfad der Token-Datei an, beginnend mit /.`;
+      case "es":
+        return `Escribe la ruta completa del archivo de token, que empiece con /.`;
+      case "fr":
+        return `Indiquez le chemin complet du fichier de jeton, commençant par /.`;
+      case "ja":
+        return `トークンファイルのフルパスを / から入力してください。`;
+      case "ko":
+        return `토큰 파일의 전체 경로를 /로 시작해 입력하세요.`;
+      case "pt-BR":
+        return `Informe o caminho completo do arquivo de token, começando com /.`;
+      case "zh-Hans":
+        return `请给出令牌文件的完整路径，以 / 开头。`;
+      case "zh-Hant":
+        return `請提供權杖檔案的完整路徑，以 / 開頭。`;
+      case "en-XA":
+        return `[Ĝîṽé ţĥé ţöķéñ ƒîļé'š ƒûļļ þáţĥ, šţáŕţîñĝ ŵîţĥ /. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give the token file's full path, starting with /.‬`;
+    }
+    return `Give the token file's full path, starting with /.`;
+  }
+  function settingsClaudePoolProblemMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الرمز لم يعد في المجموعة.`;
+      case "de":
+        return `Dieses Token ist nicht mehr im Pool.`;
+      case "es":
+        return `Ese token ya no está en el grupo.`;
+      case "fr":
+        return `Ce jeton n'est plus dans le groupe.`;
+      case "ja":
+        return `そのトークンはもうプールにありません。`;
+      case "ko":
+        return `그 토큰은 더 이상 풀에 없습니다.`;
+      case "pt-BR":
+        return `Esse token não está mais no grupo.`;
+      case "zh-Hans":
+        return `该令牌已不在令牌池中。`;
+      case "zh-Hant":
+        return `該權杖已不在權杖池中。`;
+      case "en-XA":
+        return `[Ţĥáţ ţöķéñ îš ñö ļöñĝéŕ îñ ţĥé þööļ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That token is no longer in the pool.‬`;
+    }
+    return `That token is no longer in the pool.`;
+  }
+  function settingsClaudePoolProblemReserve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاحتياطي نسبة مئوية صحيحة من 0 إلى 50.`;
+      case "de":
+        return `Die Reserve ist ein ganzer Prozentwert von 0 bis 50.`;
+      case "es":
+        return `La reserva es un porcentaje entero de 0 a 50.`;
+      case "fr":
+        return `La réserve est un pourcentage entier de 0 à 50.`;
+      case "ja":
+        return `予備枠は 0 から 50 までの整数のパーセントです。`;
+      case "ko":
+        return `예비 한도는 0에서 50 사이의 정수 퍼센트입니다.`;
+      case "pt-BR":
+        return `A reserva é um percentual inteiro de 0 a 50.`;
+      case "zh-Hans":
+        return `预留额度是 0 到 50 之间的整数百分比。`;
+      case "zh-Hant":
+        return `預留額度是 0 到 50 之間的整數百分比。`;
+      case "en-XA":
+        return `[Ţĥé ŕéšéŕṽé îš á ŵĥöļé þéŕçéñţ ƒŕöɱ 0 ţö 50. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The reserve is a whole percent from 0 to 50.‬`;
+    }
+    return `The reserve is a whole percent from 0 to 50.`;
+  }
+  function settingsClaudePoolProblemSecretsLocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التخزين المحمي مقفل أو غير متاح، فتعذّر حفظ هذا الرمز.`;
+      case "de":
+        return `Der geschützte Speicher ist gesperrt oder nicht verfügbar, daher konnte das Token nicht aufbewahrt werden.`;
+      case "es":
+        return `El almacenamiento protegido está bloqueado o no disponible, así que no se pudo guardar el token.`;
+      case "fr":
+        return `Le stockage protégé est verrouillé ou indisponible : le jeton n'a pas pu être gardé.`;
+      case "ja":
+        return `保護されたストレージがロックされているか利用できないため、トークンを保管できませんでした。`;
+      case "ko":
+        return `보호된 저장소가 잠겨 있거나 사용할 수 없어 토큰을 보관하지 못했습니다.`;
+      case "pt-BR":
+        return `O armazenamento protegido está bloqueado ou indisponível, então o token não pôde ser guardado.`;
+      case "zh-Hans":
+        return `受保护的存储已锁定或不可用，无法保存此令牌。`;
+      case "zh-Hant":
+        return `受保護的儲存空間已鎖定或無法使用，無法保存此權杖。`;
+      case "en-XA":
+        return `[Þŕöţéçţéð šţöŕáĝé îš ļöçķéð öŕ ûñáṽáîļáƀļé, šö ţĥîš ţöķéñ çöûļð ñöţ ƀé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Protected storage is locked or unavailable, so this token could not be kept.‬`;
+    }
+    return `Protected storage is locked or unavailable, so this token could not be kept.`;
+  }
+  function settingsClaudePoolProblemToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا ليس رمز إعداد Claude. شغّل claude setup-token والصق ما يطبعه.`;
+      case "de":
+        return `Das ist kein Claude-Setup-Token. Führe claude setup-token aus und füge die Ausgabe ein.`;
+      case "es":
+        return `Eso no es un token de configuración de Claude. Ejecuta claude setup-token y pega lo que imprime.`;
+      case "fr":
+        return `Ce n'est pas un jeton de configuration Claude. Lancez claude setup-token et collez ce qu'il affiche.`;
+      case "ja":
+        return `Claude のセットアップトークンではありません。claude setup-token を実行し、出力を貼り付けてください。`;
+      case "ko":
+        return `Claude 설정 토큰이 아닙니다. claude setup-token을 실행해 출력된 내용을 붙여넣으세요.`;
+      case "pt-BR":
+        return `Isso não é um token de configuração do Claude. Execute claude setup-token e cole o que ele imprime.`;
+      case "zh-Hans":
+        return `这不是 Claude 的设置令牌。请运行 claude setup-token 并粘贴它输出的内容。`;
+      case "zh-Hant":
+        return `這不是 Claude 的設定權杖。請執行 claude setup-token 並貼上它輸出的內容。`;
+      case "en-XA":
+        return `[Ţĥáţ îš ñöţ á Çļáûðé šéţûþ ţöķéñ. Ŕûñ çļáûðé šéţûþ-ţöķéñ áñð þášţé ŵĥáţ îţ þŕîñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That is not a Claude setup token. Run claude setup-token and paste what it prints.‬`;
+    }
+    return `That is not a Claude setup token. Run claude setup-token and paste what it prints.`;
+  }
+  function settingsClaudePoolProblemTwice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يوجد رمز بهذا الاسم بالفعل.`;
+      case "de":
+        return `Ein Token hat diesen Namen bereits.`;
+      case "es":
+        return `Ya hay un token con ese nombre.`;
+      case "fr":
+        return `Un jeton porte déjà ce nom.`;
+      case "ja":
+        return `その名前のトークンがすでにあります。`;
+      case "ko":
+        return `같은 이름의 토큰이 이미 있습니다.`;
+      case "pt-BR":
+        return `Já existe um token com esse nome.`;
+      case "zh-Hans":
+        return `已有同名令牌。`;
+      case "zh-Hant":
+        return `已有同名權杖。`;
+      case "en-XA":
+        return `[Å ţöķéñ ĥáš ţĥáţ ñáɱé áļŕéáðý. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A token has that name already.‬`;
+    }
+    return `A token has that name already.`;
+  }
+  function settingsClaudePoolRemoveConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة الرمز`;
+      case "de":
+        return `Token entfernen`;
+      case "es":
+        return `Quitar token`;
+      case "fr":
+        return `Retirer le jeton`;
+      case "ja":
+        return `トークンを削除`;
+      case "ko":
+        return `토큰 제거`;
+      case "pt-BR":
+        return `Remover token`;
+      case "zh-Hans":
+        return `移除令牌`;
+      case "zh-Hant":
+        return `移除權杖`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Remove token‬`;
+    }
+    return `Remove token`;
+  }
+  function settingsClaudePoolRemoveWarning(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${name}؟ سيُنسى رمزه على هذا الكمبيوتر.`;
+      case "de":
+        return `${name} entfernen? Das Token wird von diesem Computer vergessen.`;
+      case "es":
+        return `¿Quitar ${name}? Este equipo olvida su token.`;
+      case "fr":
+        return `Retirer ${name} ? Ce jeton est oublié sur cet ordinateur.`;
+      case "ja":
+        return `${name} を削除しますか？ このコンピュータからトークンが消去されます。`;
+      case "ko":
+        return `${name}을(를) 제거할까요? 이 컴퓨터에서 토큰이 삭제됩니다.`;
+      case "pt-BR":
+        return `Remover ${name}? Este computador esquece o token.`;
+      case "zh-Hans":
+        return `移除 ${name}？这台电脑会忘掉它的令牌。`;
+      case "zh-Hant":
+        return `移除 ${name}？這台電腦會忘掉它的權杖。`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name}? Îţš ţöķéñ îš ƒöŕĝöţţéñ ƒŕöɱ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}‮? Its token is forgotten from this computer.‬`;
+    }
+    return `Remove ${name}? Its token is forgotten from this computer.`;
+  }
+  function settingsClaudePoolRenameLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم جديد لـ ${name}`;
+      case "de":
+        return `Neuer Name für ${name}`;
+      case "es":
+        return `Nuevo nombre para ${name}`;
+      case "fr":
+        return `Nouveau nom pour ${name}`;
+      case "ja":
+        return `${name} の新しい名前`;
+      case "ko":
+        return `${name}의 새 이름`;
+      case "pt-BR":
+        return `Novo nome para ${name}`;
+      case "zh-Hans":
+        return `${name} 的新名称`;
+      case "zh-Hant":
+        return `${name} 的新名稱`;
+      case "en-XA":
+        return `[Ñéŵ ñáɱé ƒöŕ ${name} ~~~~~]`;
+      case "ar-XB":
+        return `‮New name for ‬${name}`;
+    }
+    return `New name for ${name}`;
+  }
+  function settingsClaudePoolRenameSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ الاسم`;
+      case "de":
+        return `Namen speichern`;
+      case "es":
+        return `Guardar nombre`;
+      case "fr":
+        return `Enregistrer le nom`;
+      case "ja":
+        return `名前を保存`;
+      case "ko":
+        return `이름 저장`;
+      case "pt-BR":
+        return `Salvar nome`;
+      case "zh-Hans":
+        return `保存名称`;
+      case "zh-Hant":
+        return `儲存名稱`;
+      case "en-XA":
+        return `[Šáṽé ñáɱé ~~~]`;
+      case "ar-XB":
+        return `‮Save name‬`;
+    }
+    return `Save name`;
+  }
+  function settingsClaudePoolReplaceLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز جديد لـ ${name}`;
+      case "de":
+        return `Neues Token für ${name}`;
+      case "es":
+        return `Nuevo token para ${name}`;
+      case "fr":
+        return `Nouveau jeton pour ${name}`;
+      case "ja":
+        return `${name} の新しいトークン`;
+      case "ko":
+        return `${name}의 새 토큰`;
+      case "pt-BR":
+        return `Novo token para ${name}`;
+      case "zh-Hans":
+        return `${name} 的新令牌`;
+      case "zh-Hant":
+        return `${name} 的新權杖`;
+      case "en-XA":
+        return `[Ñéŵ ţöķéñ ƒöŕ ${name} ~~~~~]`;
+      case "ar-XB":
+        return `‮New token for ‬${name}`;
+    }
+    return `New token for ${name}`;
+  }
+  function settingsClaudePoolReplaceSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استبدال الرمز`;
+      case "de":
+        return `Token ersetzen`;
+      case "es":
+        return `Reemplazar token`;
+      case "fr":
+        return `Remplacer le jeton`;
+      case "ja":
+        return `トークンを置き換え`;
+      case "ko":
+        return `토큰 교체`;
+      case "pt-BR":
+        return `Substituir token`;
+      case "zh-Hans":
+        return `替换令牌`;
+      case "zh-Hant":
+        return `取代權杖`;
+      case "en-XA":
+        return `[Ŕéþļáçé ţöķéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Replace token‬`;
+    }
+    return `Replace token`;
+  }
+  function settingsClaudePoolReserveLess() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خفض الاحتياطي`;
+      case "de":
+        return `Reserve senken`;
+      case "es":
+        return `Bajar la reserva`;
+      case "fr":
+        return `Baisser la réserve`;
+      case "ja":
+        return `予備枠を減らす`;
+      case "ko":
+        return `예비 한도 낮추기`;
+      case "pt-BR":
+        return `Diminuir a reserva`;
+      case "zh-Hans":
+        return `降低预留额度`;
+      case "zh-Hant":
+        return `降低預留額度`;
+      case "en-XA":
+        return `[Ļöŵéŕ ţĥé ŕéšéŕṽé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Lower the reserve‬`;
+    }
+    return `Lower the reserve`;
+  }
+  function settingsClaudePoolReserveMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفع الاحتياطي`;
+      case "de":
+        return `Reserve erhöhen`;
+      case "es":
+        return `Subir la reserva`;
+      case "fr":
+        return `Augmenter la réserve`;
+      case "ja":
+        return `予備枠を増やす`;
+      case "ko":
+        return `예비 한도 높이기`;
+      case "pt-BR":
+        return `Aumentar a reserva`;
+      case "zh-Hans":
+        return `提高预留额度`;
+      case "zh-Hant":
+        return `提高預留額度`;
+      case "en-XA":
+        return `[Ŕáîšé ţĥé ŕéšéŕṽé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Raise the reserve‬`;
+    }
+    return `Raise the reserve`;
+  }
+  function settingsClaudePoolReserveNeedsSource() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسري الاحتياطي بعد تحديد مصدر للرصيد.`;
+      case "de":
+        return `Die Reserve gilt, sobald eine Kontingentquelle festgelegt ist.`;
+      case "es":
+        return `La reserva se aplica cuando hay una fuente de cuota.`;
+      case "fr":
+        return `La réserve s'applique dès qu'une source de quota est définie.`;
+      case "ja":
+        return `予備枠は、利用枠の取得元を設定すると有効になります。`;
+      case "ko":
+        return `예비 한도는 사용량 출처를 지정하면 적용됩니다.`;
+      case "pt-BR":
+        return `A reserva vale quando houver uma fonte de franquia.`;
+      case "zh-Hans":
+        return `设置额度来源后，预留额度才会生效。`;
+      case "zh-Hant":
+        return `設定額度來源後，預留額度才會生效。`;
+      case "en-XA":
+        return `[Ţĥé ŕéšéŕṽé ţáķéš éƒƒéçţ öñçé áñ áļļöŵáñçé šöûŕçé îš šéţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The reserve takes effect once an allowance source is set.‬`;
+    }
+    return `The reserve takes effect once an allowance source is set.`;
+  }
+  function settingsClaudePoolReserveValue(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال عند بقاء ${percent}%`;
+      case "de":
+        return `Bei ${percent} % Rest weiterziehen`;
+      case "es":
+        return `Pasar al siguiente con ${percent}% restante`;
+      case "fr":
+        return `Passer au suivant à ${percent} % restant`;
+      case "ja":
+        return `残り ${percent}% で次へ`;
+      case "ko":
+        return `${percent}% 남으면 다음으로`;
+      case "pt-BR":
+        return `Passar ao próximo com ${percent}% restante`;
+      case "zh-Hans":
+        return `剩余 ${percent}% 时切换`;
+      case "zh-Hant":
+        return `剩餘 ${percent}% 時切換`;
+      case "en-XA":
+        return `[Ṁöṽé öñ áţ ${percent}% ļéƒţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Move on at ‬${percent}‮% left‬`;
+    }
+    return `Move on at ${percent}% left`;
+  }
+  function settingsClaudePoolRuleLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة الاستخدام`;
+      case "de":
+        return `Nutzungsregel`;
+      case "es":
+        return `Regla de uso`;
+      case "fr":
+        return `Règle d'utilisation`;
+      case "ja":
+        return `使い方のルール`;
+      case "ko":
+        return `사용 규칙`;
+      case "pt-BR":
+        return `Regra de uso`;
+      case "zh-Hans":
+        return `使用规则`;
+      case "zh-Hant":
+        return `使用規則`;
+      case "en-XA":
+        return `[Ûšáĝé ŕûļé ~~~~]`;
+      case "ar-XB":
+        return `‮Usage rule‬`;
+    }
+    return `Usage rule`;
+  }
+  function settingsClaudePoolRuleMostLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأكثر رصيدًا أولًا`;
+      case "de":
+        return `Meiste übrig zuerst`;
+      case "es":
+        return `El que más tiene primero`;
+      case "fr":
+        return `Le plus de restant d'abord`;
+      case "ja":
+        return `残りが多い順`;
+      case "ko":
+        return `남은 사용량이 많은 순`;
+      case "pt-BR":
+        return `Mais sobra primeiro`;
+      case "zh-Hans":
+        return `剩余最多优先`;
+      case "zh-Hant":
+        return `剩餘最多優先`;
+      case "en-XA":
+        return `[Ṁöšţ ļéƒţ ƒîŕšţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Most left first‬`;
+    }
+    return `Most left first`;
+  }
+  function settingsClaudePoolRuleMostLeftHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم الرمز الأكثر رصيدًا متبقيًا.`;
+      case "de":
+        return `Das Token mit dem meisten Kontingent nutzen.`;
+      case "es":
+        return `Usa el token con más cuota disponible.`;
+      case "fr":
+        return `Utilise le jeton qui a le plus de quota restant.`;
+      case "ja":
+        return `残りの利用枠が最も多いトークンを使います。`;
+      case "ko":
+        return `남은 사용량이 가장 많은 토큰을 씁니다.`;
+      case "pt-BR":
+        return `Usa o token com mais franquia sobrando.`;
+      case "zh-Hans":
+        return `使用剩余额度最多的令牌。`;
+      case "zh-Hant":
+        return `使用剩餘額度最多的權杖。`;
+      case "en-XA":
+        return `[Ûšé ţĥé ţöķéñ ŵîţĥ ţĥé ɱöšţ áļļöŵáñçé ļéƒţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the token with the most allowance left.‬`;
+    }
+    return `Use the token with the most allowance left.`;
+  }
+  function settingsClaudePoolRuleOrder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بترتيبي`;
+      case "de":
+        return `In meiner Reihenfolge`;
+      case "es":
+        return `En mi orden`;
+      case "fr":
+        return `Dans mon ordre`;
+      case "ja":
+        return `自分の順番`;
+      case "ko":
+        return `내 순서대로`;
+      case "pt-BR":
+        return `Na minha ordem`;
+      case "zh-Hans":
+        return `按我的顺序`;
+      case "zh-Hant":
+        return `依我的順序`;
+      case "en-XA":
+        return `[Îñ ɱý öŕðéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮In my order‬`;
+    }
+    return `In my order`;
+  }
+  function settingsClaudePoolRuleOrderHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم الرمز الأول حتى يصل إلى الاحتياطي، ثم الذي يليه.`;
+      case "de":
+        return `Das erste Token nutzen, bis es die Reserve erreicht, dann das nächste.`;
+      case "es":
+        return `Usa el primer token hasta que llegue a la reserva y luego el siguiente.`;
+      case "fr":
+        return `Utilise le premier jeton jusqu'à sa réserve, puis le suivant.`;
+      case "ja":
+        return `先頭のトークンを予備枠まで使い、次のトークンに移ります。`;
+      case "ko":
+        return `첫 번째 토큰을 예비 한도까지 쓰고 다음 토큰으로 넘어갑니다.`;
+      case "pt-BR":
+        return `Usa o primeiro token até chegar à reserva e depois o seguinte.`;
+      case "zh-Hans":
+        return `先用第一个令牌，降到预留额度后再用下一个。`;
+      case "zh-Hant":
+        return `先用第一個權杖，降到預留額度後再用下一個。`;
+      case "en-XA":
+        return `[Ûšé ţĥé ƒîŕšţ ţöķéñ ûñţîļ îţ îš ðöŵñ ţö ţĥé ŕéšéŕṽé, ţĥéñ ţĥé ñéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the first token until it is down to the reserve, then the next.‬`;
+    }
+    return `Use the first token until it is down to the reserve, then the next.`;
+  }
+  function settingsClaudePoolSourceFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف لقطة`;
+      case "de":
+        return `Schnappschuss-Datei`;
+      case "es":
+        return `Archivo de instantánea`;
+      case "fr":
+        return `Fichier d'instantané`;
+      case "ja":
+        return `スナップショットのファイル`;
+      case "ko":
+        return `스냅샷 파일`;
+      case "pt-BR":
+        return `Arquivo de instantâneo`;
+      case "zh-Hans":
+        return `快照文件`;
+      case "zh-Hant":
+        return `快照檔案`;
+      case "en-XA":
+        return `[Šñáþšĥöţ ƒîļé ~~~~~]`;
+      case "ar-XB":
+        return `‮Snapshot file‬`;
+    }
+    return `Snapshot file`;
+  }
+  function settingsClaudePoolSourceFilePlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `/Users/you/allowance.json`;
+      case "de":
+        return `/Users/du/allowance.json`;
+      case "es":
+        return `/Users/tu/allowance.json`;
+      case "fr":
+        return `/Users/vous/allowance.json`;
+      case "ja":
+        return `/Users/you/allowance.json`;
+      case "ko":
+        return `/Users/you/allowance.json`;
+      case "pt-BR":
+        return `/Users/voce/allowance.json`;
+      case "zh-Hans":
+        return `/Users/you/allowance.json`;
+      case "zh-Hant":
+        return `/Users/you/allowance.json`;
+      case "en-XA":
+        return `[/Ûšéŕš/ýöû/áļļöŵáñçé.ĵšöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮/Users/you/allowance.json‬`;
+    }
+    return `/Users/you/allowance.json`;
+  }
+  function settingsClaudePoolSourceLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مصدر الرصيد`;
+      case "de":
+        return `Kontingentquelle`;
+      case "es":
+        return `Fuente de la cuota`;
+      case "fr":
+        return `Source du quota`;
+      case "ja":
+        return `利用枠の取得元`;
+      case "ko":
+        return `사용량 출처`;
+      case "pt-BR":
+        return `Fonte da franquia`;
+      case "zh-Hans":
+        return `额度来源`;
+      case "zh-Hant":
+        return `額度來源`;
+      case "en-XA":
+        return `[Åļļöŵáñçé šöûŕçé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowance source‬`;
+    }
+    return `Allowance source`;
+  }
+  function settingsClaudePoolSourceNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدون`;
+      case "de":
+        return `Keine`;
+      case "es":
+        return `Ninguna`;
+      case "fr":
+        return `Aucune`;
+      case "ja":
+        return `なし`;
+      case "ko":
+        return `없음`;
+      case "pt-BR":
+        return `Nenhuma`;
+      case "zh-Hans":
+        return `无`;
+      case "zh-Hant":
+        return `無`;
+      case "en-XA":
+        return `[Ñöñé ~~]`;
+      case "ar-XB":
+        return `‮None‬`;
+    }
+    return `None`;
+  }
+  function settingsClaudePoolSourceNoneHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من دون مصدر يُعدّ كل رمز غير مقيس، فيحسم الترتيب وحده.`;
+      case "de":
+        return `Ohne Quelle gilt jedes Token als unbemessen, also entscheidet allein die Reihenfolge.`;
+      case "es":
+        return `Sin fuente, cada token cuenta como sin medir, así que decide solo el orden.`;
+      case "fr":
+        return `Sans source, chaque jeton compte comme non mesuré : seul l'ordre décide.`;
+      case "ja":
+        return `取得元がない場合、各トークンは未計測として扱われ、順番だけで決まります。`;
+      case "ko":
+        return `출처가 없으면 모든 토큰이 측정되지 않은 것으로 보고 순서만으로 정합니다.`;
+      case "pt-BR":
+        return `Sem fonte, cada token conta como sem medição, então só a ordem decide.`;
+      case "zh-Hans":
+        return `没有来源时，每个令牌都视为未计量，只按顺序决定。`;
+      case "zh-Hant":
+        return `沒有來源時，每個權杖都視為未計量，只依順序決定。`;
+      case "en-XA":
+        return `[Ŵîţĥ ñö šöûŕçé éṽéŕý ţöķéñ çöûñţš áš ûñɱéţéŕéð, šö ţĥé öŕðéŕ áļöñé ðéçîðéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮With no source every token counts as unmetered, so the order alone decides.‬`;
+    }
+    return `With no source every token counts as unmetered, so the order alone decides.`;
+  }
+  function settingsClaudePoolSourcePlainHttp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بعنوان http عادي`;
+      case "de":
+        return `Eine einfache http-Adresse erlauben`;
+      case "es":
+        return `Permitir una dirección http simple`;
+      case "fr":
+        return `Autoriser une adresse http simple`;
+      case "ja":
+        return `暗号化されていない http アドレスを許可する`;
+      case "ko":
+        return `일반 http 주소 허용`;
+      case "pt-BR":
+        return `Permitir um endereço http simples`;
+      case "zh-Hans":
+        return `允许普通 http 地址`;
+      case "zh-Hant":
+        return `允許一般 http 位址`;
+      case "en-XA":
+        return `[Åļļöŵ á þļáîñ ĥţţþ áððŕéšš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow a plain http address‬`;
+    }
+    return `Allow a plain http address`;
+  }
+  function settingsClaudePoolSourceSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ المصدر`;
+      case "de":
+        return `Quelle speichern`;
+      case "es":
+        return `Guardar fuente`;
+      case "fr":
+        return `Enregistrer la source`;
+      case "ja":
+        return `取得元を保存`;
+      case "ko":
+        return `출처 저장`;
+      case "pt-BR":
+        return `Salvar fonte`;
+      case "zh-Hans":
+        return `保存来源`;
+      case "zh-Hant":
+        return `儲存來源`;
+      case "en-XA":
+        return `[Šáṽé šöûŕçé ~~~~]`;
+      case "ar-XB":
+        return `‮Save source‬`;
+    }
+    return `Save source`;
+  }
+  function settingsClaudePoolSourceUrl() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان لقطة`;
+      case "de":
+        return `Adresse eines Schnappschusses`;
+      case "es":
+        return `Dirección de una instantánea`;
+      case "fr":
+        return `Adresse d'un instantané`;
+      case "ja":
+        return `スナップショットのアドレス`;
+      case "ko":
+        return `스냅샷 주소`;
+      case "pt-BR":
+        return `Endereço de um instantâneo`;
+      case "zh-Hans":
+        return `快照地址`;
+      case "zh-Hant":
+        return `快照位址`;
+      case "en-XA":
+        return `[Šñáþšĥöţ áððŕéšš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Snapshot address‬`;
+    }
+    return `Snapshot address`;
+  }
+  function settingsClaudePoolSourceUrlPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `https://example.com/allowance.json`;
+      case "de":
+        return `https://example.com/allowance.json`;
+      case "es":
+        return `https://example.com/allowance.json`;
+      case "fr":
+        return `https://example.com/allowance.json`;
+      case "ja":
+        return `https://example.com/allowance.json`;
+      case "ko":
+        return `https://example.com/allowance.json`;
+      case "pt-BR":
+        return `https://example.com/allowance.json`;
+      case "zh-Hans":
+        return `https://example.com/allowance.json`;
+      case "zh-Hant":
+        return `https://example.com/allowance.json`;
+      case "en-XA":
+        return `[ĥţţþš://éẋáɱþļé.çöɱ/áļļöŵáñçé.ĵšöñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮https://example.com/allowance.json‬`;
+    }
+    return `https://example.com/allowance.json`;
+  }
+  function settingsClaudePoolSummaryCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} رمز`;
+          case "one":
+            return `${count} رمز`;
+          case "two":
+            return `${count} رمزان`;
+          case "few":
+            return `${count} رموز`;
+          case "many":
+            return `${count} رمزًا`;
+          default:
+            return `${count} رمز`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Token`;
+          default:
+            return `${count} Tokens`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} token`;
+          case "many":
+            return `${count} de tokens`;
+          default:
+            return `${count} tokens`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jeton`;
+          case "many":
+            return `${count} de jetons`;
+          default:
+            return `${count} jetons`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件のトークン`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `토큰 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} token`;
+          case "many":
+            return `${count} de tokens`;
+          default:
+            return `${count} tokens`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个令牌`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個權杖`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţöķéñ ~~]`;
+          default:
+            return `[${count} ţöķéñš ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ token‬`;
+          default:
+            return `${count}‮ tokens‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} token`;
+      default:
+        return `${count} tokens`;
+    }
+  }
+  function settingsClaudePoolSummaryNext(input2) {
+    const count = formatNumber(input2.count);
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} رمز · التالي على ${name}`;
+          case "one":
+            return `${count} رمز · التالي على ${name}`;
+          case "two":
+            return `${count} رمزان · التالي على ${name}`;
+          case "few":
+            return `${count} رموز · التالي على ${name}`;
+          case "many":
+            return `${count} رمزًا · التالي على ${name}`;
+          default:
+            return `${count} رمز · التالي على ${name}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Token · als Nächstes ${name}`;
+          default:
+            return `${count} Tokens · als Nächstes ${name}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} token · el siguiente usa ${name}`;
+          case "many":
+            return `${count} de tokens · el siguiente usa ${name}`;
+          default:
+            return `${count} tokens · el siguiente usa ${name}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} jeton · le prochain tour utilise ${name}`;
+          case "many":
+            return `${count} de jetons · le prochain tour utilise ${name}`;
+          default:
+            return `${count} jetons · le prochain tour utilise ${name}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件のトークン · 次は ${name}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `토큰 ${count}개 · 다음은 ${name}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} token · o próximo usa ${name}`;
+          case "many":
+            return `${count} de tokens · o próximo usa ${name}`;
+          default:
+            return `${count} tokens · o próximo usa ${name}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个令牌 · 下一轮用 ${name}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個權杖 · 下一輪用 ${name}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţöķéñ · ñéẋţ öñ ${name} ~~~~~~]`;
+          default:
+            return `[${count} ţöķéñš · ñéẋţ öñ ${name} ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ token · next on ‬${name}`;
+          default:
+            return `${count}‮ tokens · next on ‬${name}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} token · next on ${name}`;
+      default:
+        return `${count} tokens · next on ${name}`;
+    }
+  }
+  function settingsClaudePoolSummaryNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد رموز بعد`;
+      case "de":
+        return `Noch keine Tokens`;
+      case "es":
+        return `Aún no hay tokens`;
+      case "fr":
+        return `Aucun jeton pour l'instant`;
+      case "ja":
+        return `トークンはまだありません`;
+      case "ko":
+        return `아직 토큰이 없습니다`;
+      case "pt-BR":
+        return `Ainda não há tokens`;
+      case "zh-Hans":
+        return `还没有令牌`;
+      case "zh-Hant":
+        return `還沒有權杖`;
+      case "en-XA":
+        return `[Ñö ţöķéñš ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮No tokens yet‬`;
+    }
+    return `No tokens yet`;
+  }
+  function settingsClaudePoolTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموعة رموز Claude`;
+      case "de":
+        return `Claude-Token-Pool`;
+      case "es":
+        return `Grupo de tokens de Claude`;
+      case "fr":
+        return `Groupe de jetons Claude`;
+      case "ja":
+        return `Claude トークンプール`;
+      case "ko":
+        return `Claude 토큰 풀`;
+      case "pt-BR":
+        return `Grupo de tokens do Claude`;
+      case "zh-Hans":
+        return `Claude 令牌池`;
+      case "zh-Hant":
+        return `Claude 權杖池`;
+      case "en-XA":
+        return `[Çļáûðé ţöķéñ þööļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude token pool‬`;
+    }
+    return `Claude token pool`;
+  }
+  function settingsClaudePoolTokenDrag(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسحب ${name} لتغيير موضعه`;
+      case "de":
+        return `${name} ziehen, um die Reihenfolge zu ändern`;
+      case "es":
+        return `Arrastra ${name} para cambiar su lugar`;
+      case "fr":
+        return `Faites glisser ${name} pour changer sa place`;
+      case "ja":
+        return `${name} をドラッグして順番を変更`;
+      case "ko":
+        return `${name}을(를) 끌어 순서 바꾸기`;
+      case "pt-BR":
+        return `Arraste ${name} para mudar o lugar`;
+      case "zh-Hans":
+        return `拖动 ${name} 以调整位置`;
+      case "zh-Hant":
+        return `拖曳 ${name} 以調整位置`;
+      case "en-XA":
+        return `[Ðŕáĝ ${name} ţö çĥáñĝé îţš þļáçé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drag ‬${name}‮ to change its place‬`;
+    }
+    return `Drag ${name} to change its place`;
+  }
+  function settingsClaudePoolTokenFile(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف الرمز ${file}`;
+      case "de":
+        return `Token-Datei ${file}`;
+      case "es":
+        return `Archivo de token ${file}`;
+      case "fr":
+        return `Fichier de jeton ${file}`;
+      case "ja":
+        return `トークンファイル ${file}`;
+      case "ko":
+        return `토큰 파일 ${file}`;
+      case "pt-BR":
+        return `Arquivo de token ${file}`;
+      case "zh-Hans":
+        return `令牌文件 ${file}`;
+      case "zh-Hant":
+        return `權杖檔案 ${file}`;
+      case "en-XA":
+        return `[Ţöķéñ ƒîļé ${file} ~~~~]`;
+      case "ar-XB":
+        return `‮Token file ‬${file}`;
+    }
+    return `Token file ${file}`;
+  }
+  function settingsClaudePoolTokenHeld(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر حتى ${time2}`;
+      case "de":
+        return `Wartet bis ${time2}`;
+      case "es":
+        return `Espera hasta las ${time2}`;
+      case "fr":
+        return `Attend jusqu'à ${time2}`;
+      case "ja":
+        return `${time2} まで待機`;
+      case "ko":
+        return `${time2}까지 대기`;
+      case "pt-BR":
+        return `Espera até ${time2}`;
+      case "zh-Hans":
+        return `等待至 ${time2}`;
+      case "zh-Hant":
+        return `等待至 ${time2}`;
+      case "en-XA":
+        return `[Ŵáîţš ûñţîļ ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮Waits until ‬${time2}`;
+    }
+    return `Waits until ${time2}`;
+  }
+  function settingsClaudePoolTokenKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محفوظ في تخزين محمي`;
+      case "de":
+        return `In geschütztem Speicher aufbewahrt`;
+      case "es":
+        return `Guardado en almacenamiento protegido`;
+      case "fr":
+        return `Gardé dans le stockage protégé`;
+      case "ja":
+        return `保護されたストレージに保管`;
+      case "ko":
+        return `보호된 저장소에 보관됨`;
+      case "pt-BR":
+        return `Guardado em armazenamento protegido`;
+      case "zh-Hans":
+        return `保存在受保护的存储中`;
+      case "zh-Hant":
+        return `保存在受保護的儲存空間中`;
+      case "en-XA":
+        return `[Ķéþţ îñ þŕöţéçţéð šţöŕáĝé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept in protected storage‬`;
+    }
+    return `Kept in protected storage`;
+  }
+  function settingsClaudePoolTokenLeft(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المتبقي ${percent}%`;
+      case "de":
+        return `${percent} % übrig`;
+      case "es":
+        return `${percent}% restante`;
+      case "fr":
+        return `${percent} % restant`;
+      case "ja":
+        return `残り ${percent}%`;
+      case "ko":
+        return `${percent}% 남음`;
+      case "pt-BR":
+        return `${percent}% restante`;
+      case "zh-Hans":
+        return `剩余 ${percent}%`;
+      case "zh-Hant":
+        return `剩餘 ${percent}%`;
+      case "en-XA":
+        return `[${percent}% ļéƒţ ~~]`;
+      case "ar-XB":
+        return `${percent}‮% left‬`;
+    }
+    return `${percent}% left`;
+  }
+  function settingsClaudePoolTokenMenu(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراءات ${name}`;
+      case "de":
+        return `Aktionen für ${name}`;
+      case "es":
+        return `Acciones de ${name}`;
+      case "fr":
+        return `Actions pour ${name}`;
+      case "ja":
+        return `${name} の操作`;
+      case "ko":
+        return `${name} 작업`;
+      case "pt-BR":
+        return `Ações de ${name}`;
+      case "zh-Hans":
+        return `${name} 的操作`;
+      case "zh-Hant":
+        return `${name} 的操作`;
+      case "en-XA":
+        return `[${name} áçţîöñš ~~~]`;
+      case "ar-XB":
+        return `${name}‮ actions‬`;
+    }
+    return `${name} actions`;
+  }
+  function settingsClaudePoolTokenMoveDown(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل ${name} إلى الأسفل`;
+      case "de":
+        return `${name} nach unten`;
+      case "es":
+        return `Bajar ${name}`;
+      case "fr":
+        return `Descendre ${name}`;
+      case "ja":
+        return `${name} を下へ`;
+      case "ko":
+        return `${name} 아래로`;
+      case "pt-BR":
+        return `Descer ${name}`;
+      case "zh-Hans":
+        return `下移 ${name}`;
+      case "zh-Hant":
+        return `下移 ${name}`;
+      case "en-XA":
+        return `[Ṁöṽé ${name} ðöŵñ ~~~~]`;
+      case "ar-XB":
+        return `‮Move ‬${name}‮ down‬`;
+    }
+    return `Move ${name} down`;
+  }
+  function settingsClaudePoolTokenMoveUp(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل ${name} إلى الأعلى`;
+      case "de":
+        return `${name} nach oben`;
+      case "es":
+        return `Subir ${name}`;
+      case "fr":
+        return `Monter ${name}`;
+      case "ja":
+        return `${name} を上へ`;
+      case "ko":
+        return `${name} 위로`;
+      case "pt-BR":
+        return `Subir ${name}`;
+      case "zh-Hans":
+        return `上移 ${name}`;
+      case "zh-Hant":
+        return `上移 ${name}`;
+      case "en-XA":
+        return `[Ṁöṽé ${name} ûþ ~~~]`;
+      case "ar-XB":
+        return `‮Move ‬${name}‮ up‬`;
+    }
+    return `Move ${name} up`;
+  }
+  function settingsClaudePoolTokenNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي`;
+      case "de":
+        return `Als Nächstes`;
+      case "es":
+        return `Siguiente`;
+      case "fr":
+        return `Prochain`;
+      case "ja":
+        return `次`;
+      case "ko":
+        return `다음`;
+      case "pt-BR":
+        return `Próximo`;
+      case "zh-Hans":
+        return `下一个`;
+      case "zh-Hant":
+        return `下一個`;
+      case "en-XA":
+        return `[Ñéẋţ ~~]`;
+      case "ar-XB":
+        return `‮Next‬`;
+    }
+    return `Next`;
+  }
+  function settingsClaudePoolTokenPauseLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف ${name} مؤقتًا`;
+      case "de":
+        return `${name} pausieren`;
+      case "es":
+        return `Pausar ${name}`;
+      case "fr":
+        return `Mettre ${name} en pause`;
+      case "ja":
+        return `${name} を一時停止`;
+      case "ko":
+        return `${name} 일시 중지`;
+      case "pt-BR":
+        return `Pausar ${name}`;
+      case "zh-Hans":
+        return `暂停 ${name}`;
+      case "zh-Hant":
+        return `暫停 ${name}`;
+      case "en-XA":
+        return `[Þáûšé ${name} ~~]`;
+      case "ar-XB":
+        return `‮Pause ‬${name}`;
+    }
+    return `Pause ${name}`;
+  }
+  function settingsClaudePoolTokenPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا`;
+      case "de":
+        return `Pausiert`;
+      case "es":
+        return `En pausa`;
+      case "fr":
+        return `En pause`;
+      case "ja":
+        return `一時停止中`;
+      case "ko":
+        return `일시 중지됨`;
+      case "pt-BR":
+        return `Pausado`;
+      case "zh-Hans":
+        return `已暂停`;
+      case "zh-Hant":
+        return `已暫停`;
+      case "en-XA":
+        return `[Þáûšéð ~~]`;
+      case "ar-XB":
+        return `‮Paused‬`;
+    }
+    return `Paused`;
+  }
+  function settingsClaudePoolTokenPrint(input2) {
+    const fingerprint = input2.fingerprint;
+    switch (currentLanguage()) {
+      case "ar":
+        return `البصمة ${fingerprint}`;
+      case "de":
+        return `Fingerabdruck ${fingerprint}`;
+      case "es":
+        return `Huella ${fingerprint}`;
+      case "fr":
+        return `Empreinte ${fingerprint}`;
+      case "ja":
+        return `フィンガープリント ${fingerprint}`;
+      case "ko":
+        return `지문 ${fingerprint}`;
+      case "pt-BR":
+        return `Impressão digital ${fingerprint}`;
+      case "zh-Hans":
+        return `指纹 ${fingerprint}`;
+      case "zh-Hant":
+        return `指紋 ${fingerprint}`;
+      case "en-XA":
+        return `[Ƒîñĝéŕþŕîñţ ${fingerprint} ~~~~]`;
+      case "ar-XB":
+        return `‮Fingerprint ‬${fingerprint}`;
+    }
+    return `Fingerprint ${fingerprint}`;
+  }
+  function settingsClaudePoolTokenRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pt-BR":
+        return `Remover`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function settingsClaudePoolTokenRename() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة التسمية`;
+      case "de":
+        return `Umbenennen`;
+      case "es":
+        return `Cambiar nombre`;
+      case "fr":
+        return `Renommer`;
+      case "ja":
+        return `名前を変更`;
+      case "ko":
+        return `이름 바꾸기`;
+      case "pt-BR":
+        return `Renomear`;
+      case "zh-Hans":
+        return `重命名`;
+      case "zh-Hant":
+        return `重新命名`;
+      case "en-XA":
+        return `[Ŕéñáɱé ~~]`;
+      case "ar-XB":
+        return `‮Rename‬`;
+    }
+    return `Rename`;
+  }
+  function settingsClaudePoolTokenReplace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استبدال الرمز`;
+      case "de":
+        return `Token ersetzen`;
+      case "es":
+        return `Reemplazar token`;
+      case "fr":
+        return `Remplacer le jeton`;
+      case "ja":
+        return `トークンを置き換え`;
+      case "ko":
+        return `토큰 교체`;
+      case "pt-BR":
+        return `Substituir token`;
+      case "zh-Hans":
+        return `替换令牌`;
+      case "zh-Hant":
+        return `取代權杖`;
+      case "en-XA":
+        return `[Ŕéþļáçé ţöķéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Replace token‬`;
+    }
+    return `Replace token`;
+  }
+  function settingsClaudePoolTokensLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرموز، المستخدم أولًا في الأعلى`;
+      case "de":
+        return `Tokens, das zuerst genutzte oben`;
+      case "es":
+        return `Tokens, el que se usa primero arriba`;
+      case "fr":
+        return `Jetons, le premier utilisé en haut`;
+      case "ja":
+        return `トークン（上のものから使用）`;
+      case "ko":
+        return `토큰(위에서부터 사용)`;
+      case "pt-BR":
+        return `Tokens, o usado primeiro no topo`;
+      case "zh-Hans":
+        return `令牌，排在前面的先用`;
+      case "zh-Hant":
+        return `權杖，排在前面的先用`;
+      case "en-XA":
+        return `[Ţöķéñš, ƒîŕšţ ûšéð ƒîŕšţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tokens, first used first‬`;
+    }
+    return `Tokens, first used first`;
+  }
   function settingsClaudeTokenSecretLabel(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
@@ -144978,6 +147212,83 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationZoneNote,
     settingsAutomationZoneNoteThere,
     settingsAutomationZoneThisComputer,
+    settingsClaudePoolAdd,
+    settingsClaudePoolAddFileLabel,
+    settingsClaudePoolAddFileLink,
+    settingsClaudePoolAddFilePlaceholder,
+    settingsClaudePoolAddNameLabel,
+    settingsClaudePoolAddNamePlaceholder,
+    settingsClaudePoolAddPasteLink,
+    settingsClaudePoolAddSubmit,
+    settingsClaudePoolAddTokenHint,
+    settingsClaudePoolAddTokenLabel,
+    settingsClaudePoolCancel,
+    settingsClaudePoolKeep,
+    settingsClaudePoolMoved,
+    settingsClaudePoolNextAllPaused,
+    settingsClaudePoolNextEveryHeld,
+    settingsClaudePoolNextFirst,
+    settingsClaudePoolNextLabel,
+    settingsClaudePoolNextMostLeft,
+    settingsClaudePoolNextNone,
+    settingsClaudePoolNextPassedHeld,
+    settingsClaudePoolNextPassedReserve,
+    settingsClaudePoolNextPassedSpent,
+    settingsClaudePoolNextPassedUnreadable,
+    settingsClaudePoolOverridden,
+    settingsClaudePoolProblemAccount,
+    settingsClaudePoolProblemAllowance,
+    settingsClaudePoolProblemFailed,
+    settingsClaudePoolProblemFile,
+    settingsClaudePoolProblemMissing,
+    settingsClaudePoolProblemReserve,
+    settingsClaudePoolProblemSecretsLocked,
+    settingsClaudePoolProblemToken,
+    settingsClaudePoolProblemTwice,
+    settingsClaudePoolRemoveConfirm,
+    settingsClaudePoolRemoveWarning,
+    settingsClaudePoolRenameLabel,
+    settingsClaudePoolRenameSave,
+    settingsClaudePoolReplaceLabel,
+    settingsClaudePoolReplaceSave,
+    settingsClaudePoolReserveLess,
+    settingsClaudePoolReserveMore,
+    settingsClaudePoolReserveNeedsSource,
+    settingsClaudePoolReserveValue,
+    settingsClaudePoolRuleLabel,
+    settingsClaudePoolRuleMostLeft,
+    settingsClaudePoolRuleMostLeftHint,
+    settingsClaudePoolRuleOrder,
+    settingsClaudePoolRuleOrderHint,
+    settingsClaudePoolSourceFile,
+    settingsClaudePoolSourceFilePlaceholder,
+    settingsClaudePoolSourceLabel,
+    settingsClaudePoolSourceNone,
+    settingsClaudePoolSourceNoneHint,
+    settingsClaudePoolSourcePlainHttp,
+    settingsClaudePoolSourceSave,
+    settingsClaudePoolSourceUrl,
+    settingsClaudePoolSourceUrlPlaceholder,
+    settingsClaudePoolSummaryCount,
+    settingsClaudePoolSummaryNext,
+    settingsClaudePoolSummaryNone,
+    settingsClaudePoolTitle,
+    settingsClaudePoolTokenDrag,
+    settingsClaudePoolTokenFile,
+    settingsClaudePoolTokenHeld,
+    settingsClaudePoolTokenKept,
+    settingsClaudePoolTokenLeft,
+    settingsClaudePoolTokenMenu,
+    settingsClaudePoolTokenMoveDown,
+    settingsClaudePoolTokenMoveUp,
+    settingsClaudePoolTokenNext,
+    settingsClaudePoolTokenPauseLabel,
+    settingsClaudePoolTokenPaused,
+    settingsClaudePoolTokenPrint,
+    settingsClaudePoolTokenRemove,
+    settingsClaudePoolTokenRename,
+    settingsClaudePoolTokenReplace,
+    settingsClaudePoolTokensLabel,
     settingsClaudeTokenSecretLabel,
     settingsClaudeTokenUseOperation,
     settingsClaudeTokenUseReason,
@@ -149591,6 +151902,83 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationZoneNote": [],
     "settingsAutomationZoneNoteThere": ["where"],
     "settingsAutomationZoneThisComputer": ["zone"],
+    "settingsClaudePoolAdd": [],
+    "settingsClaudePoolAddFileLabel": [],
+    "settingsClaudePoolAddFileLink": [],
+    "settingsClaudePoolAddFilePlaceholder": [],
+    "settingsClaudePoolAddNameLabel": [],
+    "settingsClaudePoolAddNamePlaceholder": [],
+    "settingsClaudePoolAddPasteLink": [],
+    "settingsClaudePoolAddSubmit": [],
+    "settingsClaudePoolAddTokenHint": [],
+    "settingsClaudePoolAddTokenLabel": [],
+    "settingsClaudePoolCancel": [],
+    "settingsClaudePoolKeep": [],
+    "settingsClaudePoolMoved": ["name", "place"],
+    "settingsClaudePoolNextAllPaused": [],
+    "settingsClaudePoolNextEveryHeld": ["time"],
+    "settingsClaudePoolNextFirst": [],
+    "settingsClaudePoolNextLabel": [],
+    "settingsClaudePoolNextMostLeft": [],
+    "settingsClaudePoolNextNone": [],
+    "settingsClaudePoolNextPassedHeld": ["name"],
+    "settingsClaudePoolNextPassedReserve": ["name"],
+    "settingsClaudePoolNextPassedSpent": ["name"],
+    "settingsClaudePoolNextPassedUnreadable": ["name"],
+    "settingsClaudePoolOverridden": [],
+    "settingsClaudePoolProblemAccount": [],
+    "settingsClaudePoolProblemAllowance": [],
+    "settingsClaudePoolProblemFailed": [],
+    "settingsClaudePoolProblemFile": [],
+    "settingsClaudePoolProblemMissing": [],
+    "settingsClaudePoolProblemReserve": [],
+    "settingsClaudePoolProblemSecretsLocked": [],
+    "settingsClaudePoolProblemToken": [],
+    "settingsClaudePoolProblemTwice": [],
+    "settingsClaudePoolRemoveConfirm": [],
+    "settingsClaudePoolRemoveWarning": ["name"],
+    "settingsClaudePoolRenameLabel": ["name"],
+    "settingsClaudePoolRenameSave": [],
+    "settingsClaudePoolReplaceLabel": ["name"],
+    "settingsClaudePoolReplaceSave": [],
+    "settingsClaudePoolReserveLess": [],
+    "settingsClaudePoolReserveMore": [],
+    "settingsClaudePoolReserveNeedsSource": [],
+    "settingsClaudePoolReserveValue": ["percent"],
+    "settingsClaudePoolRuleLabel": [],
+    "settingsClaudePoolRuleMostLeft": [],
+    "settingsClaudePoolRuleMostLeftHint": [],
+    "settingsClaudePoolRuleOrder": [],
+    "settingsClaudePoolRuleOrderHint": [],
+    "settingsClaudePoolSourceFile": [],
+    "settingsClaudePoolSourceFilePlaceholder": [],
+    "settingsClaudePoolSourceLabel": [],
+    "settingsClaudePoolSourceNone": [],
+    "settingsClaudePoolSourceNoneHint": [],
+    "settingsClaudePoolSourcePlainHttp": [],
+    "settingsClaudePoolSourceSave": [],
+    "settingsClaudePoolSourceUrl": [],
+    "settingsClaudePoolSourceUrlPlaceholder": [],
+    "settingsClaudePoolSummaryCount": ["count"],
+    "settingsClaudePoolSummaryNext": ["count", "name"],
+    "settingsClaudePoolSummaryNone": [],
+    "settingsClaudePoolTitle": [],
+    "settingsClaudePoolTokenDrag": ["name"],
+    "settingsClaudePoolTokenFile": ["file"],
+    "settingsClaudePoolTokenHeld": ["time"],
+    "settingsClaudePoolTokenKept": [],
+    "settingsClaudePoolTokenLeft": ["percent"],
+    "settingsClaudePoolTokenMenu": ["name"],
+    "settingsClaudePoolTokenMoveDown": ["name"],
+    "settingsClaudePoolTokenMoveUp": ["name"],
+    "settingsClaudePoolTokenNext": [],
+    "settingsClaudePoolTokenPauseLabel": ["name"],
+    "settingsClaudePoolTokenPaused": [],
+    "settingsClaudePoolTokenPrint": ["fingerprint"],
+    "settingsClaudePoolTokenRemove": [],
+    "settingsClaudePoolTokenRename": [],
+    "settingsClaudePoolTokenReplace": [],
+    "settingsClaudePoolTokensLabel": [],
     "settingsClaudeTokenSecretLabel": ["account"],
     "settingsClaudeTokenUseOperation": ["account"],
     "settingsClaudeTokenUseReason": ["account"],

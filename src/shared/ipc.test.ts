@@ -702,6 +702,8 @@ describe("ipc contract", () => {
       "inf:retention:scope",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
+      "inf:settings:claude-pool:change",
+      "inf:settings:claude-pool:get",
       "inf:settings:cost-limit:get",
       "inf:settings:cost-limit:set",
       "inf:settings:crew-grouping:get",

@@ -3819,6 +3819,54 @@
       <string>في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل %1$ld دقيقة.</string>
     </dict>
   </dict>
+  <key>settingsClaudePoolSummaryCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld رمز</string>
+      <key>one</key>
+      <string>%1$ld رمز</string>
+      <key>two</key>
+      <string>%1$ld رمزان</string>
+      <key>few</key>
+      <string>%1$ld رموز</string>
+      <key>many</key>
+      <string>%1$ld رمزًا</string>
+      <key>other</key>
+      <string>%1$ld رمز</string>
+    </dict>
+  </dict>
+  <key>settingsClaudePoolSummaryNext</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld رمز · التالي على %2$@</string>
+      <key>one</key>
+      <string>%1$ld رمز · التالي على %2$@</string>
+      <key>two</key>
+      <string>%1$ld رمزان · التالي على %2$@</string>
+      <key>few</key>
+      <string>%1$ld رموز · التالي على %2$@</string>
+      <key>many</key>
+      <string>%1$ld رمزًا · التالي على %2$@</string>
+      <key>other</key>
+      <string>%1$ld رمز · التالي على %2$@</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

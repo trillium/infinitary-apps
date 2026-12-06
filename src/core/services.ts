@@ -31,7 +31,7 @@ import { claudeReportingDeps } from "./claude/claudeCostPolicy";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { readSetupToken } from "./claude/claudeSetupToken";
 import { adoptDefaultTokenFolder } from "./claude/claudeTokenFolder";
-import { keepClaudeTokenPool } from "./claude/claudeTokenPoolStore";
+import { keepClaudeTokenPoolRoutes } from "./claude/claudeTokenPoolChange";
 import { createClaudeSessionFactory } from "./claude/session";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import type { CoreServices } from "./coreServices";
@@ -845,7 +845,7 @@ export async function createServices(
       (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
   });
   // The Claude token pool the person keeps as a setting; a run's settings file, applied earlier, wins.
-  keepClaudeTokenPool(paths.userData, integrationKeys);
+  const claudeTokenPool = keepClaudeTokenPoolRoutes(paths.userData, integrationKeys);
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
   const {
     integrations,
@@ -1718,6 +1718,7 @@ export async function createServices(
     observe,
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
+    claudeTokenPool,
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

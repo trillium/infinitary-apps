@@ -79,6 +79,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     "Takes a kept job whose remove did not finish off the list on the captain's click in Settings, running nothing",
   ],
+  "inf:settings:claude-pool:change": [
+    "credential",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "The Claude token pool adds, replaces and forgets sign-in tokens pasted into Settings and kept in Secrets, and orders them; never a first mate operation, since no token may pass through an agent",
+  ],
   "inf:settings:usage-connection:save": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown

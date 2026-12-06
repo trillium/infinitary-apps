@@ -40,6 +40,7 @@ import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../d
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
 import { clockOf, offersKeepGoing, rowView } from "./accountRows";
+import { ClaudeTokenPoolBox } from "./ClaudeTokenPoolBox";
 import { CostLimitRow } from "./CostLimitRow";
 import { DeviceSignInGroups } from "./DeviceSignIns";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
@@ -1434,6 +1435,7 @@ export function SubscriptionsTab() {
         )}
       />
       <CustomApiAccountsSection />
+      <ClaudeTokenPoolBox />
       <IntelligenceBoard
         firstmateModel={
           <FirstmateModelRow

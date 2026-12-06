@@ -617,6 +617,8 @@ struct PhoneSettingsSheet: View {
                     .onKeyPress(.space) { readCardsAloud.toggle(); return .handled }
                     .overlay { if readFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-read-cards-aloud")
+                    // The switch's one writer stops a reading itself: a reply or thread message read with no card pane mounted has no pane to hear it go off.
+                    .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
             }
             .padding(.top, PhoneTheme.space3)
             Text(PhoneMessages.phoneReadSettingHint())

@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import { app, clipboard, dialog, Notification, shell } from "electron";
 import { hostDesktop, hostPlatform, hostPlatformProfile } from "../../core/platform";
-import { forwardCard } from "../forwardCard";
+import { forwardCard, windowForSentCard } from "../forwardCard";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
 import { packagedFlavor, readPackageJsonAt } from "../userDataDir";
 import { appWindows, frontWindows } from "../windows";
@@ -301,10 +301,9 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       show: showNotification,
       forward: ({ title, body, cardId }) =>
         void forwardCard({
-          inFront: () => appWindows().some((win) => win.isFocused()),
+          inFront: () => windowForSentCard(frontWindows()).inFront,
           window: () => {
-            const win =
-              appWindows().find((candidate) => candidate.isFocused()) ?? frontWindows()[0];
+            const { win } = windowForSentCard(frontWindows());
             return win ? { tell: () => win.webContents.send("inf:cards:notified", {}) } : undefined;
           },
           canNotify: () => Notification.isSupported() && !isolatedUserDataDir,

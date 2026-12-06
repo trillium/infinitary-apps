@@ -1,6 +1,6 @@
 // Intent: the captain's ask "a button to send this card to the forefront of the desktop app and vice versa" (INA-174); review finding F4: no window is opened for a send.
 import { describe, expect, it } from "vitest";
-import { announceSentForward, forwardCard } from "./forwardCard";
+import { announceSentForward, forwardCard, windowForSentCard } from "./forwardCard";
 
 function host(over: { inFront?: boolean; window?: boolean; canNotify?: boolean }) {
   const calls: string[] = [];
@@ -72,5 +72,20 @@ describe("announceSentForward", () => {
     const n = notifications();
     announceSentForward(n, { cardId: "card-1", to: "phone" }, words);
     expect(n.calls).toEqual([]);
+  });
+});
+
+describe("windowForSentCard", () => {
+  const win = (focused: boolean) => ({ isFocused: () => focused });
+  it("is not in front while only the card overlay (not a front window) has the focus", () => {
+    const front = [win(false), win(false)];
+    expect(windowForSentCard(front)).toEqual({ win: front[0], inFront: false });
+  });
+  it("targets the focused front window", () => {
+    const front = [win(false), win(true)];
+    expect(windowForSentCard(front)).toEqual({ win: front[1], inFront: true });
+  });
+  it("finds no window when none is open", () => {
+    expect(windowForSentCard([])).toEqual({ win: undefined, inFront: false });
   });
 });

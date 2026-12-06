@@ -176,7 +176,7 @@ export class PhonePushes {
    * not keep this push's notification (`pushedTo`).
    */
   /** Cards sent with Show on phone, each until its push may be withdrawn (`due`). */
-  private readonly sentCards = new Map<string, { armed: boolean }>();
+  private readonly sentCards = new Map<string, { armed: boolean; updateId: string | undefined }>();
   private readonly unanswered = new Map<string, { cardId: string; due: boolean }>();
   private readonly later: (run: () => void, ms: number) => void;
 
@@ -212,7 +212,10 @@ export class PhonePushes {
    * one that does not. Answers how many phones it went to.
    */
   sendForward(notice: CardNotice): number {
-    this.sentCards.set(notice.cardId, { armed: false });
+    this.sentCards.set(notice.cardId, {
+      armed: false,
+      updateId: this.lastCards?.get(notice.cardId)?.currentUpdateId,
+    });
     return this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
   }
 
@@ -336,7 +339,12 @@ export class PhonePushes {
       this.sentCards.delete(cardId);
       return true;
     }
-    if (card.currentUpdateSeen !== true) sent.armed = true;
+    // A newer update, unseen or with another id than the one sent, is what lets the next seen mark withdraw it.
+    if (
+      card.currentUpdateSeen !== true ||
+      (sent.updateId !== undefined && card.currentUpdateId !== sent.updateId)
+    )
+      sent.armed = true;
     if (!sent.armed || card.currentUpdateSeen !== true) return false;
     this.sentCards.delete(cardId);
     return true;

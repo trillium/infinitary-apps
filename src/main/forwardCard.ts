@@ -50,3 +50,15 @@ export function announceSentForward(
   if (notifications.forward) notifications.forward(notice);
   else notifications.show(notice);
 }
+
+/**
+ * The window a sent card goes to, from the app's front windows only: the card
+ * overlay is never one of them, so a focused overlay is not "in front" and the
+ * card is announced instead of silently noted.
+ */
+export function windowForSentCard<W extends { isFocused: () => boolean }>(
+  front: readonly W[],
+): { win: W | undefined; inFront: boolean } {
+  const focused = front.find((win) => win.isFocused());
+  return { win: focused ?? front[0], inFront: focused !== undefined };
+}

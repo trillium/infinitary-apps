@@ -285,14 +285,7 @@ function loopbackInHtml(body: string): RegExpExecArray | undefined {
   return hit ?? undefined;
 }
 
-/**
- * Words a person reads that are not HTML: the first loopback name in any
- * string of `value`, however deeply it sits, refused with the key path that
- * leads to it (`where` names the whole, such as "the story"). Keys that hold
- * a file, a commit or a hash, not words, are not read, and keys that hold
- * HTML (a story's free-form part and its sections' cards) are read as HTML,
- * so a script or comment in them is not copy.
- */
+/** Keys that hold a file, a commit or a hash, never words. */
 const NOT_WORDS_KEYS = new Set([
   "path",
   "poster",
@@ -306,6 +299,14 @@ const NOT_WORDS_KEYS = new Set([
 ]);
 const HTML_KEYS = new Set(["whatChangedPart", "card"]);
 
+/**
+ * Words a person reads that are not HTML: the first loopback name in any
+ * string of `value`, however deeply it sits, refused with the key path that
+ * leads to it (`where` names the whole, such as "the story"). Keys that hold
+ * a file, a commit or a hash, not words, are not read, and keys that hold
+ * HTML (a story's free-form part and its sections' cards) are read as HTML,
+ * so a script or comment in them is not copy.
+ */
 export function loopbackInValue(
   value: unknown,
   where: string,

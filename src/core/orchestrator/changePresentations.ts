@@ -357,10 +357,18 @@ export class ChangePresentations {
           // The merge card is refused later for a loopback name in the words
           // it draws, so the story and the validation record are refused now,
           // naming the field that holds it; the drawn card is the backstop.
-          const { destination: _where, ...storyWords } = story;
+          const { destination: _where, liveValidation, ...storyWords } = story;
           // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
           const loopback =
             loopbackInValue(storyWords, "the story", "story") ??
+            loopbackInValue(
+              liveValidation && {
+                reason: liveValidation.reason,
+                rows: liveValidation.rows.map((row) => ({ action: row.action, reason: row.reason })),
+              },
+              "the validation record",
+              "story",
+            ) ??
             loopbackInBody(cardBody, "the merge card", "story");
           if (loopback) throw new Error(loopback);
           // Before media for a surviving view stays the original comparison, never silently refreshed.

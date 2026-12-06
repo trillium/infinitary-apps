@@ -221,6 +221,61 @@ describe("what a crewmate reports", () => {
     expect(h.tasks.get(h.taskId)?.delivery?.liveValidation?.scenarios ?? []).toEqual([]);
   });
 
+  it("accepts a validation plan that quotes a loopback name only in words the merge card does not draw", async () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale
+    // short name; a plan about that rule has to quote the name it tests.
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    const answer = await h.report("Planned.", undefined, {
+      validation: {
+        kind: "plan",
+        previousRevision: 0,
+        reason: "The lint is driven through the card tool.",
+        scenarios: [
+          {
+            id: "lint-card",
+            source: "The captain: all localhost names in cards are replaced",
+            importance: "required",
+            action: "Emit a card that names a dev server",
+            expected: "A card naming http://localhost:5173/ is refused",
+            adverse: "A card naming 127.0.0.1 goes up",
+            environment: "The launched app on this Mac",
+            signal: "The tool's answer",
+            boundary: "The card tool",
+          },
+        ],
+      },
+    });
+    expect(answer).toMatch(/^Validation plan recorded at scenario revision 1/);
+  });
+
+  it("refuses a validation run whose observation words name a loopback address, naming the record", async () => {
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    h.tasks.delivery.recordLiveValidation(
+      h.taskId,
+      { kind: "plan", previousRevision: 0, reason: "The count is read in the app.", scenarios: [] },
+      { head: HEAD },
+    );
+    await expect(
+      h.report("Ran it.", undefined, {
+        validation: {
+          kind: "run",
+          id: "first-look",
+          head: HEAD,
+          scenarioRevision: 1,
+          completion: "complete",
+          verdict: "inconclusive",
+          reason: "The page at http://localhost:5173/ was read.",
+          observations: [],
+          evidence: [],
+        },
+      }),
+    ).rejects.toThrow(
+      /^Live validation refused: the validation record's reason names a loopback address \("localhost:5173"\)/,
+    );
+  });
+
   it("refuses an effect or gap request whose words name a loopback address", async () => {
     // The captain: all localhost names in cards are replaced by the Tailscale short name.
     const h = await builder();

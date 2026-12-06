@@ -193,11 +193,9 @@ function recordDrawing(
     };
   const section = drawn(replacement, data);
   const problem = replacementRefusal(section.card, section.title);
-  // A loopback name the replacement drew from the record's own words is the
-  // data's fault, refused where the story or the validation record is saved;
-  // the replacement is not blamed for it.
+  // A name in the data is the data's, not the replacement's fault.
   // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
-  if (problem?.includes(LOOPBACK_NAME_WORDS) && loopbackInValue(data, "the data") !== undefined)
+  if (loopbackInValue(data, "the data") !== undefined && problem?.includes(LOOPBACK_NAME_WORDS))
     return { section: own() };
   return problem
     ? { section: own(), fallback: { title: section.title, problem, what } }

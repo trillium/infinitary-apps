@@ -92,6 +92,24 @@ export type ReportIntakeHost = {
  * (`CrewTurns.relayNow`). The crew supervisor
  * composes it and its callers reach it as `CrewSupervisor.reportIntake`.
  */
+/** The words of a recorded validation input that the merge card draws; ids, digests and file names are not read. */
+function validationWordsOf(input: KeptValidationInput): unknown {
+  if (input.kind === "plan")
+    return { reason: input.reason, scenarios: input.scenarios.map((s) => ({ action: s.action })) };
+  if (input.kind === "run")
+    return {
+      reason: input.reason,
+      observations: input.observations.map((o) => ({
+        actual: o.actual,
+        reason: o.reason,
+        unproven: o.unproven,
+        standIns: o.standIns,
+      })),
+      evidence: input.evidence.map((e) => ({ description: e.description })),
+    };
+  return input;
+}
+
 export class ReportIntake {
   constructor(
     private readonly options: CrewSupervisorOptions,
@@ -337,10 +355,12 @@ export class ReportIntake {
       lead: "Live validation refused",
     });
     // The merge card draws a plan's and a run's words, and refuses a loopback
-    // name there; refuse it as it is recorded, naming the record.
+    // name there; refuse it as it is recorded, naming the record. Only the
+    // words the card draws are read, so a plan or run may quote one in the
+    // source it tested.
     if (input.kind === "plan" || input.kind === "run" || input.kind === "request") {
       // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
-      const loopback = loopbackInValue(input, "the validation record");
+      const loopback = loopbackInValue(validationWordsOf(input), "the validation record");
       // i18n-exempt: refusal served only to the crewmate
       if (loopback) throw new Error(`Live validation refused: ${loopback}`);
     }

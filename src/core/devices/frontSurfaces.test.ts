@@ -99,4 +99,17 @@ describe("FrontSurfaces", () => {
     expect(front.all()).toEqual([]);
     expect(front.change()).toBe(3);
   });
+
+  it("tells apart two windows on one shared connection and forgets both when it goes", () => {
+    const front = new FrontSurfaces({ now: () => 1 });
+    let gone: () => void = () => {};
+    const door: BrowserViewer = { show: () => {}, onGone: (listener) => (gone = listener) };
+    front.report(HOME_SURFACE, card("card-a", { source: "window-1" }), door);
+    front.report(HOME_SURFACE, card("card-b", { inFront: false, source: "window-2" }), door);
+    expect(front.all()[0]?.report.shows).toMatchObject({ cardId: "card-a" });
+    front.report(HOME_SURFACE, card("card-a", { inFront: false, source: "window-1" }), door);
+    expect(front.all()[0]?.report).toMatchObject({ inFront: false, source: "window-1" });
+    gone();
+    expect(front.all()).toEqual([]);
+  });
 });

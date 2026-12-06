@@ -325,6 +325,41 @@ describe("the window beside a command's first mate", () => {
       .toEqual([[true], [false], [true], [true]]);
   });
 
+  // The captain's "know which card is at the forefront of the web of the desktop application": a
+  // window beside a command reaches its first mate over the local door, one connection for every
+  // page, and a first mate that dropped forgot what each page showed, so each is told again.
+  it("tells a first mate that dropped what each page showed, and that a page which ended left", async () => {
+    const command = commandRun();
+    await command.open().settled();
+    const at = besideShell(command.doorDir);
+    await at.start();
+    const gone: (() => void)[] = [];
+    const page = { show: () => {}, onGone: (listener: () => void) => gone.push(listener) };
+    const report = (source: string, cardId: string) => ({
+      shows: { kind: "card", cardId },
+      inFront: true,
+      here: true,
+      touchedAt: null,
+      via: "window",
+      source,
+    });
+    await at.shell.dispatch("inf:view:front", [report("page-1", "card-a")] as never, page);
+    await at.shell.dispatch("inf:view:front", [report("page-2", "card-b")] as never);
+    await expect.poll(() => command.asked("inf:view:front")).toHaveLength(2);
+    await command.stop();
+    await command.open().settled();
+    await expect.poll(() => command.asked("inf:view:front").length, { timeout: 5_000 }).toBe(4);
+    expect(command.asked("inf:view:front").slice(2)).toEqual([
+      [report("page-1", "card-a")],
+      [report("page-2", "card-b")],
+    ]);
+    gone[0]?.();
+    await expect.poll(() => command.asked("inf:view:front").length).toBe(5);
+    expect(command.asked("inf:view:front")[4]).toEqual([
+      { ...report("page-1", "card-a"), inFront: false, shows: { kind: "nothing" } },
+    ]);
+  });
+
   // INF-7038's approved plan, Part 2, with the captain's answers: the phone stays quiet while
   // someone is at a computer showing the first mate, and acting on the phone counts as having
   // left it. This window's program reads its own computer and says so at each welcome and

@@ -1822,6 +1822,7 @@ The core keeps the newest report per surface in `FrontSurfaces` (`src/core/devic
 Each row has `since`, when what it shows, `inFront`, `here` or `via` last changed, and a change number: one counter for the computer that every kept change, and every dropped row, moves, so a reader can wait for the next change.
 A repeated report moves nothing.
 Each window's or connection's own report is kept with it and forgotten when it goes (`onGone`, as `SomeoneHere` does), so a window that dies without saying so holds no row.
+Windows of a program beside a first mate share the local door's one connection, so each window's report is kept by its `source`, and the program tells its first mate again what each page showed at every welcome after a redial, and that a page ended.
 A row goes when its surface's last window goes or its last connection goes (`onViewDevice`); this computer's own row is never dropped while a window of it lives, and a window that says it is not in front only sets `inFront: false`.
 
 Where it is sent:

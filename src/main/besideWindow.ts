@@ -183,6 +183,8 @@ export class BesideWindow {
   private dictation = false;
   /** Whether this window is in front, as it last said; said again at each welcome. */
   private inFront = false;
+  /** What each page of this program last told its first mate is in front, by its source, to tell again after a redial. */
+  private readonly fronts = new Map<string, { args: unknown[]; viewer?: BrowserViewer }>();
   /** Whether someone is at this computer, as this program last read it; said again at each welcome. */
   private someoneHere: boolean | null = null;
   /** The command this window joined, as its note names it; null when it opened between two. */
@@ -396,8 +398,28 @@ export class BesideWindow {
     rawArgs: unknown[],
     viewer?: BrowserViewer,
   ): Promise<InvokeResponse<C>> {
+    if (channel === "inf:view:front") this.keepFront(rawArgs, viewer);
     if (this.held) await this.held;
     return this.window.dispatch(channel, rawArgs, viewer);
+  }
+
+  /**
+   * A first mate that dropped forgot the front reports of every page, so each page's newest is kept and
+   * told again at the next welcome; a page that ends without saying it left says so here.
+   */
+  private keepFront(rawArgs: unknown[], viewer?: BrowserViewer): void {
+    const source = (rawArgs[0] as { source?: string } | undefined)?.source;
+    if (!source) return;
+    const first = !this.fronts.has(source);
+    this.fronts.set(source, { args: rawArgs, viewer });
+    if (!first || !viewer) return;
+    viewer.onGone(() => {
+      const kept = this.fronts.get(source);
+      if (!kept) return;
+      this.fronts.delete(source);
+      const left = { ...(kept.args[0] as object), inFront: false, shows: { kind: "nothing" } };
+      void this.window.dispatch("inf:view:front", [left] as never).catch(() => {});
+    });
   }
 
   /** The notice over the window, while no command runs. */
@@ -1117,6 +1139,8 @@ export class BesideWindow {
       await ask("inf:own-window:here");
       if (this.inFront) this.sayFront(true);
       if (this.someoneHere !== null) this.sayHere(this.someoneHere);
+      for (const { args } of this.fronts.values())
+        void this.window.dispatch("inf:view:front", args as never).catch(() => {});
       const [look, keys, presence, dictation] = await Promise.all([
         ask("inf:shell:preferences"),
         ask("inf:settings:keys:get"),

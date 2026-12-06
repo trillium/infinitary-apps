@@ -27,7 +27,10 @@ export type FrontRow = {
 export class FrontSurfaces {
   private readonly rows = new Map<string, FrontRow>();
   /** Each surface's live windows' newest words; the row is the one in front, else the newest. */
-  private readonly words = new Map<string, Map<unknown, { report: FrontReport; seq: number }>>();
+  private readonly words = new Map<
+    string,
+    Map<unknown, { report: FrontReport; seq: number; viewer?: BrowserViewer }>
+  >();
   private readonly heard = new Set<BrowserViewer>();
   private changes = 0;
   private seq = 0;
@@ -39,18 +42,25 @@ export class FrontSurfaces {
    * changed nothing. A repeated report moves no number, and a touch alone
    * moves the change number but not `since`. A window that is not the one in
    * front says it is not in front without taking the front from the window
-   * that is. Without a `viewer` the report's own `source` tells windows apart.
+   * that is. A report's own `source` tells windows apart, which windows sharing one connection need.
    */
   report(surface: string, report: FrontReport, viewer?: BrowserViewer): boolean {
     const mine = this.words.get(surface) ?? new Map();
     this.words.set(surface, mine);
     this.seq += 1;
-    mine.set(viewer ?? report.source ?? surface, { report, seq: this.seq });
+    // Windows on one connection (the local door's) share its viewer, so each is told apart by
+    // its own source; the viewer only says when they all go.
+    mine.set(report.source ?? viewer ?? surface, { report, seq: this.seq, viewer });
     if (viewer && !this.heard.has(viewer)) {
       this.heard.add(viewer);
       viewer.onGone(() => {
         this.heard.delete(viewer);
-        for (const [name, windows] of this.words) if (windows.delete(viewer)) this.settle(name);
+        for (const [name, windows] of this.words) {
+          let forgot = false;
+          for (const [key, word] of windows)
+            if (word.viewer === viewer) forgot = windows.delete(key) || forgot;
+          if (forgot) this.settle(name);
+        }
       });
     }
     return this.settle(surface);

@@ -1519,6 +1519,7 @@
   "settingsShareLinksCopied": "Kopiert",
   "settingsShareLinksCopy": "Link kopieren",
   "settingsShareLinksCopyLabel": "Link für {name} kopieren",
+  "settingsShareLinksCopyThere": "Diese Links öffnen sich nur auf {computer}. Kopiere einen dort unter Einstellungen → Allgemein → Teilen.",
   "settingsShareLinksCouldNotCopy": "Der Link konnte nicht kopiert werden.",
   "settingsShareLinksCouldNotRemove": "Der Link konnte nicht entfernt werden.",
   "settingsShareLinksEmpty": "Noch keine Links. „Dieses Projekt teilen“ oder „Diese Karte teilen“ in der Befehlssuche zeigt eine Karte, die einen erstellt.",

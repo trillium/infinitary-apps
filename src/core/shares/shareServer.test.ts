@@ -5,7 +5,7 @@ import { type ShareDepth, type ShareScope, shareLinkPath } from "@shared/shareLi
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { SharedMessage, SharedReport, SharedTask } from "./sharePage";
-import { type SharedCard, ShareServer } from "./shareServer";
+import { type SharedCard, type SharedCardHead, ShareServer } from "./shareServer";
 import { ShareStore } from "./shareStore";
 
 /**
@@ -103,20 +103,30 @@ function garden() {
     "task-beds": [{ at: START + 3 * HOUR, text: "Measured the fence at 4.1 m." }],
   };
   const pictures: Record<string, Buffer> = { [BEDS_PICTURE]: PNG, [SHED_PICTURE]: PNG };
+  const head = ({ body: _body, ...card }: SharedCard): SharedCardHead => card;
+  const bodiesRead: string[] = [];
   return {
     projects,
     tasks,
     cards,
+    bodiesRead,
     reads: {
       project: (id: string) => projects.find((project) => project.id === id),
       tasks: (projectId: string) => tasks.filter((task) => task.projectId === projectId),
       task: (id: string) => tasks.find((task) => task.id === id),
-      cardIds: (taskId: string) =>
+      cardHeads: (taskId: string) =>
         cards
           .filter((card) => card.taskId === taskId)
           .sort((a, b) => b.at - a.at)
-          .map((card) => card.id),
-      card: (id: string) => cards.find((card) => card.id === id),
+          .map(head),
+      cardHead: (id: string) => {
+        const card = cards.find((entry) => entry.id === id);
+        return card ? head(card) : undefined;
+      },
+      card: (id: string) => {
+        bodiesRead.push(id);
+        return cards.find((card) => card.id === id);
+      },
       thread: (id: string) => threads[id] ?? [],
       reports: (taskId: string) => reports[taskId] ?? [],
       picture: async (name: string) => pictures[name],
@@ -270,6 +280,26 @@ describe("a picked-cards link", () => {
     const task = await at.text(`${base}t/task-water`);
     expect(task.status).toBe(200);
     expect(task.body).toContain("Watering runs at 7 AM");
+  });
+});
+
+describe("a link's lists", () => {
+  // The share-links review: anyone holding a link may reload its pages at
+  // will, so a list reads row facts only and a body only for that card's page.
+  it("build the front page and a task's page without reading any card's body", async () => {
+    const at = await sharing();
+    const projectBase = shareLinkPath(at.link(project).key);
+    const pickedBase = shareLinkPath(at.link({ kind: "cards", cards: ["card-water-done"] }).key);
+    expect((await at.text(projectBase)).body).toContain("Three beds fit along the south fence");
+    expect((await at.text(`${projectBase}t/task-beds`)).body).toContain(
+      "Three beds fit along the south fence",
+    );
+    expect((await at.text(pickedBase)).body).toContain("Watering runs at 7 AM");
+    expect((await at.text(`${pickedBase}t/task-water`)).body).toContain("Watering runs at 7 AM");
+    expect((await at.get(`${projectBase}c/card-rent`)).status).toBe(404);
+    expect(at.bodiesRead).toEqual([]);
+    expect((await at.get(`${projectBase}c/card-beds-plan`)).status).toBe(200);
+    expect(at.bodiesRead).toEqual(["card-beds-plan"]);
   });
 });
 

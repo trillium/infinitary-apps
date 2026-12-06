@@ -4951,6 +4951,7 @@
 "settingsShareLinksCopied" = "已复制";
 "settingsShareLinksCopy" = "复制链接";
 "settingsShareLinksCopyLabel" = "复制 %1$@ 的链接";
+"settingsShareLinksCopyThere" = "这些链接只能在 %1$@ 上打开。请在 %1$@ 的“设置 → 通用 → 共享”中复制。";
 "settingsShareLinksCouldNotCopy" = "无法复制链接。";
 "settingsShareLinksCouldNotRemove" = "无法移除链接。";
 "settingsShareLinksEmpty" = "还没有链接。在命令搜索中选择“共享这个项目”或“共享这张卡片”，会出现一张用来创建链接的卡片。";

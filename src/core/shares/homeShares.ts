@@ -4,7 +4,7 @@ import { parseCardPictureFileName } from "@shared/cardPictures";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import type { CardStore } from "../storage/cardStore";
-import type { TaskRecord } from "../storage/taskRecordTypes";
+import type { TaskHead } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import { ShareLinks } from "./shareLinks";
 import type { SharedCard, ShareReads } from "./shareServer";
@@ -23,15 +23,17 @@ export function startShareLinks({
   port,
 }: {
   paths: AppPaths;
-  tasks: Pick<TaskService, "get" | "list" | "reportEntries" | "projects">;
-  cardStore: Pick<CardStore, "get" | "past" | "forTask">;
+  tasks: Pick<TaskService, "heads" | "reportEntries" | "projects">;
+  cardStore: Pick<CardStore, "get" | "past" | "head" | "headsForTask">;
   supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
   now: () => number;
   /** A test's own port; the app asks for `SHARE_LINKS_PORT`. */
   port?: number;
 }): ShareLinks {
   const card = (id: string): SharedCard | undefined => {
-    const past = cardStore.past(id);
+    const head = cardStore.head(id);
+    if (!head) return undefined;
+    const past = head.open ? undefined : cardStore.past(id);
     if (past) {
       return {
         id,
@@ -55,29 +57,19 @@ export function startShareLinks({
       ...(open.taskId ? { taskId: open.taskId } : {}),
     };
   };
-  const taskOf = (record: TaskRecord) => ({
-    id: record.id,
-    key: record.key,
-    title: record.title,
-    status: record.status,
-    projectId: record.projectId,
-  });
+  const taskOf = (head: TaskHead) => ({ ...head, projectId: head.projectId || null });
   const reads: ShareReads = {
     project: (projectId) => {
       const project = tasks.projects.get(projectId);
       return project ? { id: project.id, key: project.key, name: project.name } : undefined;
     },
-    tasks: (projectId) =>
-      tasks
-        .list()
-        .filter((record) => record.projectId === projectId)
-        .sort((a, b) => b.updatedAt - a.updatedAt)
-        .map(taskOf),
+    tasks: (projectId) => tasks.heads.headsInProject(projectId).map(taskOf),
     task: (taskId) => {
-      const record = tasks.get(taskId);
-      return record ? taskOf(record) : undefined;
+      const head = tasks.heads.head(taskId);
+      return head ? taskOf(head) : undefined;
     },
-    cardIds: (taskId) => cardStore.forTask(taskId).map((row) => row.id),
+    cardHeads: (taskId) => cardStore.headsForTask(taskId),
+    cardHead: (cardId) => cardStore.head(cardId),
     card,
     thread: (cardId) =>
       supervisor.cards.thread(cardId).messages.map((message) => ({

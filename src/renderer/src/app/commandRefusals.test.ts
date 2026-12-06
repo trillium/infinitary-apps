@@ -655,6 +655,18 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // The share-links review: Share this card on a closed app notice did nothing
+  // visible, because only the core refused it and the window logged that.
+  it("refuses Share this card on one of the app's own notices, open or closed", () => {
+    const shareable = m.refuseShowACardToShare();
+    expect(commandRefusal("share.card", HOME, CLEAR)).toBeNull();
+    const notice = { ...HOME, cards: [card("h", { author: "host" })] };
+    expect(commandRefusal("share.card", notice, CLEAR)).toBe(shareable);
+    const closed = { ...HOME, records: [{ pastCardId: "c9" }] };
+    expect(commandRefusal("share.card", closed, CLEAR)).toBeNull();
+    expect(commandRefusal("share.card", closed, { ...CLEAR, pastAppNotice: true })).toBe(shareable);
+  });
+
   it("keeps the cards' commands to the home screen, where the cards are", () => {
     const settings = { ...HOME, view: "settings" as const };
     expect(commandRefusal("cards.minimize", settings, CLEAR)).toBe("Settings is open");

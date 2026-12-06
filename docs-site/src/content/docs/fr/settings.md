@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "97c7780bc51f87b9"
+    "a76e8e3f49542f51"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -76,6 +76,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   **Politique de confidentialité** ouvre notre politique de confidentialité, rédigée en anglais, dans votre navigateur ; les Réglages du téléphone → **Général** l’ont aussi.
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
   En dessous, **Liens que vous avez partagés** liste les liens en lecture seule que vous avez créés pour des personnes extérieures, avec **Copier le lien** et **Retirer** pour chacun.
+  Sur un ordinateur qui pilote votre second depuis ailleurs, **Copier le lien** n’apparaît pas : un lien ne s’ouvre que sur l’ordinateur où vit votre second, copiez-le donc là-bas.
   Voir [Les pages que vous partagez](/fr/what-leaves-your-computer/#pages-you-share).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
   En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.

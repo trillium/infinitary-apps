@@ -1484,6 +1484,7 @@
   "settingsShareLinksCopied": "Đã sao chép",
   "settingsShareLinksCopy": "Sao chép liên kết",
   "settingsShareLinksCopyLabel": "Sao chép liên kết dành cho {name}",
+  "settingsShareLinksCopyThere": "Các liên kết này chỉ mở được trên {computer}. Hãy sao chép tại đó, trong Cài đặt → Chung → Chia sẻ.",
   "settingsShareLinksCouldNotCopy": "Không thể sao chép liên kết.",
   "settingsShareLinksCouldNotRemove": "Không thể gỡ bỏ liên kết.",
   "settingsShareLinksEmpty": "Chưa có liên kết nào. Lệnh Chia sẻ dự án này hoặc Chia sẻ thẻ này, trong tìm kiếm lệnh, sẽ hiện một thẻ để tạo liên kết.",

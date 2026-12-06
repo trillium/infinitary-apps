@@ -48,6 +48,7 @@ import type {
   TaskRetentionFields,
   TaskStartPolicy,
   TaskStatus,
+  TaskStore,
 } from "../storage/taskRecords";
 import {
   REFERENCE_SHAPE_FIELDS,
@@ -625,6 +626,11 @@ export class TaskService {
   /** Every row's id and status, without composing a record. */
   statuses(): Map<string, TaskStatus> {
     return this.writer.store.statuses();
+  }
+
+  /** Tasks' own row facts, read without composing a record (docs/share-links.md). */
+  get heads(): Pick<TaskStore, "head" | "headsInProject"> {
+    return this.writer.store;
   }
 
   /** Every row whose working copy the record still counts as present, live or closed, oldest first. */

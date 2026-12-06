@@ -26,23 +26,34 @@ import type { ShareLinkRecord, ShareStore } from "./shareStore";
  * the same 404, and nothing here logs a request, so a key never reaches a
  * log. It reads the cards and tasks as they stand on every request, so a
  * project link shows new cards as they come.
+ *
+ * Anyone holding a link can ask for its pages as often as they like, so the
+ * lists - the front page and a task's page - read only row facts, with no
+ * card body and no composed task record; a card's body is read only for its
+ * own page, its body and its pictures, after its row says it is in the link.
  */
 
-/** A card as a link may show it, open or closed. */
-export type SharedCard = SharedCardRow & {
+/** A card's own facts a link's lists show, with no body. */
+export type SharedCardHead = SharedCardRow & {
   taskId?: string;
   author: "crewmate" | "firstmate" | "host";
-  body: string;
 };
+
+/** A card as its own page shows it, with its body. */
+export type SharedCard = SharedCardHead & { body: string };
 
 /** The reads a link's pages are built from, each the store's own as it stands. */
 export type ShareReads = {
   project: (projectId: string) => { id: string; key: string; name: string } | undefined;
-  /** The project's tasks, most recently changed first. */
+  /** The project's tasks, most recently changed first, from their rows alone. */
   tasks: (projectId: string) => (SharedTask & { projectId: string | null })[];
+  /** One task, from its row alone. */
   task: (taskId: string) => (SharedTask & { projectId: string | null }) | undefined;
-  /** A task's card ids, newest first. */
-  cardIds: (taskId: string) => string[];
+  /** A task's cards, newest first, with no body. */
+  cardHeads: (taskId: string) => SharedCardHead[];
+  /** One card, with no body. */
+  cardHead: (cardId: string) => SharedCardHead | undefined;
+  /** One card with its body, as its newest version shows it. */
   card: (cardId: string) => SharedCard | undefined;
   thread: (cardId: string) => SharedMessage[];
   reports: (taskId: string) => SharedReport[];
@@ -185,18 +196,16 @@ export class ShareServer {
       return this.projectCards(taskId);
     }
     const picked = link.scope.cards
-      .map((id) => reads.card(id))
-      .filter((card): card is SharedCard => card?.taskId === taskId);
+      .map((id) => reads.cardHead(id))
+      .filter((card): card is SharedCardHead => card?.taskId === taskId);
     return picked.length > 0 ? picked.map(row) : undefined;
   }
 
   /** A project task's cards a link shows: the crew's and the first mate's, never the app's own notices. */
   private projectCards(taskId: string): SharedCardRow[] {
-    const { reads } = this.options;
-    return reads
-      .cardIds(taskId)
-      .map((id) => reads.card(id))
-      .filter((card): card is SharedCard => card !== undefined && card.author !== "host")
+    return this.options.reads
+      .cardHeads(taskId)
+      .filter((card) => card.author !== "host")
       .map(row);
   }
 
@@ -205,9 +214,10 @@ export class ShareServer {
     if (link.scope.kind === "cards") {
       return link.scope.cards.includes(cardId) ? reads.card(cardId) : undefined;
     }
-    const card = reads.card(cardId);
-    if (!card?.taskId || card.author === "host") return undefined;
-    return reads.task(card.taskId)?.projectId === link.scope.projectId ? card : undefined;
+    const head = reads.cardHead(cardId);
+    if (!head?.taskId || head.author === "host") return undefined;
+    if (reads.task(head.taskId)?.projectId !== link.scope.projectId) return undefined;
+    return reads.card(cardId);
   }
 
   private index(link: ShareLinkRecord): string {
@@ -226,8 +236,8 @@ export class ShareServer {
       });
     }
     const cards = link.scope.cards
-      .map((id) => reads.card(id))
-      .filter((card): card is SharedCard => card !== undefined);
+      .map((id) => reads.cardHead(id))
+      .filter((card): card is SharedCardHead => card !== undefined);
     const sections: SharedSection[] = [];
     for (const card of cards) {
       const task = card.taskId ? reads.task(card.taskId) : undefined;
@@ -258,7 +268,7 @@ export class ShareServer {
   }
 }
 
-function row(card: SharedCard): SharedCardRow {
+function row(card: SharedCardHead): SharedCardRow {
   return { id: card.id, title: card.title, open: card.open, at: card.at };
 }
 

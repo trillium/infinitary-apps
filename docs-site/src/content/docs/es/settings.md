@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "97c7780bc51f87b9"
+    "a76e8e3f49542f51"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -76,6 +76,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   **Política de privacidad** abre nuestra política de privacidad, que está en inglés, en tu navegador; la Configuración del teléfono → **General** también la tiene.
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
   Debajo de ellos, **Enlaces que compartiste** enumera los enlaces de solo lectura que creaste para personas de fuera, con **Copiar enlace** y **Quitar** en cada uno.
+  En una computadora que controla a tu primer oficial desde otro lugar, no aparece **Copiar enlace**: un enlace solo se abre en la computadora donde vive tu primer oficial, así que cópialo allí.
   Consulta [Las páginas que compartes](/es/what-leaves-your-computer/#pages-you-share).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
   Debajo, Infinitary dice si estás al día, con un botón como **Buscar actualizaciones**.

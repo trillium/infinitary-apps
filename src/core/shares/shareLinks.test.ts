@@ -76,7 +76,8 @@ function sharing() {
               projectId: garden.id,
             }
           : undefined,
-      cardIds: () => cards.map((card) => card.id),
+      cardHeads: (taskId) => cards.filter((card) => card.taskId === taskId),
+      cardHead: (id) => cards.find((card) => card.id === id),
       card: (id) => cards.find((card) => card.id === id),
       thread: () => [],
       reports: () => [],

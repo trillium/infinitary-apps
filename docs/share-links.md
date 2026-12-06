@@ -29,11 +29,13 @@ A view whose hello does not list the `share-links` contract change gets the card
 
 A link's scope is fixed when it is made: one project, or a list of card ids.
 What it shows of that scope is read from the task and card stores on every request, so a project link shows new tasks and cards as they come, and a picked card shows its newest words.
+Since anyone holding a link may reload it at will, a list (the front page and a task's page) reads only each task's and card's row facts: its title, author, state and time (`TaskStore.head`, `CardStore.headsForTask`).
+A card's body is read only for that card's own page, its body and its pictures, after its row says the link shows it.
 
 - A project link lists every task of the project, most recently changed first, with each task's state and its cards.
   A task moved to another project leaves the link.
 - A picked-cards link lists only those cards, grouped under their tasks; no other card of those tasks is shown.
-- The app's own notices (cards the host writes about this computer, its accounts and its settings) are never shown: a project link leaves them out and a proposal naming one is refused.
+- The app's own notices (cards the host writes about this computer, its accounts and its settings) are never shown: a project link leaves them out, a proposal naming one is refused, and Share this card refuses one shown in the window, open or closed.
 
 What each card shows is the link's depth, chosen on the share card:
 
@@ -76,6 +78,8 @@ The listener checks whether any kept link can still open when the app starts and
 
 Settings → General → Sharing lists every link, newest first (`src/renderer/src/settings/ShareLinksSection.tsx`): whom it is for, what it shows, its depth, when it ends, and how often its front page was opened and when last.
 Copy link asks the home for the address only when pressed (`inf:shares:link`) and writes it to the clipboard; the list itself never holds a key.
+A copy that fails, such as for a link removed elsewhere while Settings stayed open, says "Could not copy the link." and reads the list again.
+On a computer that controls the first mate's, the list draws no Copy link and says to copy the link on the first mate's computer, since the address opens only there ("Where it listens").
 Remove ends the link (`inf:shares:remove`).
 The first mate reads the same list as `share-remove`'s current value and can end a link by its id when the captain asks; no read it has carries a key.
 
@@ -94,9 +98,11 @@ A supplied key is matched by its digest against every kept link in constant time
 
 ## Tests
 
-- `src/core/shares/shareServer.test.ts`: scope, depth, the one 404, headers, pictures, ends and opens.
+- `src/core/shares/shareServer.test.ts`: scope, depth, the one 404, headers, pictures, ends and opens, and lists that read no card's body.
 - `src/core/shares/shareLinks.test.ts`: proposals, the share card and what Create link keeps.
 - `src/core/connection/taskAllow.test.ts`: older views get the share card without its buttons.
 - `src/core/orchestrator/cardActions.share.test.ts`: only the captain's Create link click in a window makes a link; the same click from the captain's command or a body, and Not now, make none.
 - `src/shared/plugins/containment.test.ts`: the page's and a body's policies load no script and nothing outside the link, and a body's sandbox has no token.
-- `tests/e2e/share-links.spec.ts`: the journey by keys: Share this project and Share this card, Create link and Not now, Copy link, the page in an outside browser with no script running and nothing loaded outside the link, new cards appearing, opens, and Remove.
+- `src/renderer/src/settings/ShareLinksSection.test.tsx`: a computer that controls the first mate's draws no Copy link and says where to copy it.
+- `src/renderer/src/app/commandRefusals.test.ts`: Share this card refuses one of the app's own notices, open or closed.
+- `tests/e2e/share-links.spec.ts`: the journey by keys: Share this project and Share this card, Create link and Not now, Copy link, the page in an outside browser with no script running and nothing loaded outside the link, new cards appearing, opens, Remove, a Copy link that fails, and Share this card refused on a closed notice.

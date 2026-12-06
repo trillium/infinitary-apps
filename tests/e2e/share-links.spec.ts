@@ -461,6 +461,7 @@ test("a project or a card is shared by a read-only link made, copied and removed
       expect(await statusOf(page, new URL(`c/${LATE_FERRY_CARD.id}`, projectLink).href)).toBe(404);
     });
 
+    let declinedShareCard: string | undefined;
     await test.step("create-by-card, adverse: Not now on a second share card makes no link", async () => {
       await pressWindowKey(app, "Escape");
       await expect(general).toHaveCount(0);
@@ -471,6 +472,7 @@ test("a project or a card is shared by a read-only link made, copied and removed
       await expect(cardBody(page, title).locator("[data-share-shows]")).toContainText(
         WATER_CARD.title,
       );
+      [declinedShareCard] = await openShareCards(page);
       await pressKey(
         shownEntry(page).locator("[data-card-actions] button", { hasText: m.shareCardNotNow() }),
         "Enter",
@@ -560,13 +562,46 @@ test("a project or a card is shared by a read-only link made, copied and removed
       expect(holding).toEqual([]);
     });
 
+    await test.step("remove-link: Copy link on a link removed elsewhere says so in the app's words and drops its row", async () => {
+      // The share-links review: Settings stayed open while the link went,
+      // and Copy link showed Electron's English invoke error.
+      const [kept] = (await links(page)).links;
+      expect(kept?.forWhom).toBe(FOR_CARD);
+      await page.evaluate((id) => window.infinitary.shares.remove(id), kept?.id as string);
+      await expect(rows).toHaveCount(1);
+      await pressKey(rowFor(FOR_CARD).locator("[data-share-link-copy]"), "Enter");
+      await expect(general.locator("[data-share-links-error]")).toHaveText(
+        m.settingsShareLinksCouldNotCopy(),
+      );
+      await expect(rows).toHaveCount(0);
+      await expect(general.locator("[data-share-links-empty]")).toBeVisible();
+    });
+
     await test.step("keyboard: Share this card with no card shown is refused, and nothing goes up", async () => {
       await pressWindowKey(app, "Escape");
       await expect(general).toHaveCount(0);
       await closeOpenCards(page);
       await refusedByName(app, page, "share.card", m.commandShareCard(), m.refuseNoCardIsShown());
       expect(await openShareCards(page)).toEqual([]);
-      expect((await links(page)).links).toHaveLength(1);
+      expect((await links(page)).links).toEqual([]);
+    });
+
+    await test.step("keyboard: Share this card on a closed app notice is refused, and nothing goes up", async () => {
+      // The share-links review: the core refused the notice and the window only logged it.
+      const notice = declinedShareCard as string;
+      await page.evaluate((id) => window.infinitary.cards.showPast(id), notice);
+      await expect(page.locator(`[data-past-card="${notice}"]`)).toHaveAttribute(
+        "data-past-card-author",
+        "host",
+      );
+      await refusedByName(
+        app,
+        page,
+        "share.card",
+        m.commandShareCard(),
+        m.refuseShowACardToShare(),
+      );
+      expect(await openShareCards(page)).toEqual([]);
     });
   } finally {
     await outside.close();

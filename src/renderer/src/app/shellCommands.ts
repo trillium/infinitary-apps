@@ -150,6 +150,10 @@ const browserPointAt = (entryId: string) =>
 const browserControlButton = (entryId: string) =>
   shownPart(entryId, "[data-browser-handoff] button:not(:disabled):not([aria-disabled=true])");
 
+/** The shown closed card, drawn as one of the app's own notices. */
+const pastAppNotice = (entryId: string) =>
+  shownPart(entryId, '[data-past-card][data-past-card-author="host"]');
+
 /** The shown task record's Move to a computer, while its task may move. */
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
@@ -787,6 +791,10 @@ function windowFacts(s: ShellState): WindowFacts {
     soundStrip: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
+    })(),
+    pastAppNotice: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && pastAppNotice(id) !== null;
     })(),
     taskMove: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

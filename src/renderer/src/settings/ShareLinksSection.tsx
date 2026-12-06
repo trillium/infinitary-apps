@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, focusWithRing } from "../design";
+import { isView } from "../devices/viewWords";
 import "./forges.css";
 import "./integrations.css";
 
@@ -19,7 +20,9 @@ import "./integrations.css";
  * often it was opened, Copy link and Remove. A link's key never reaches
  * this list; Copy link asks for the address only when pressed. Create
  * link lands here (`settingsItem` "share-links") with the newest link's
- * Copy link focused.
+ * Copy link focused. A computer controlling another draws no Copy link:
+ * the address answers only on the first mate's computer, which alone
+ * hands it out, so the list says to copy it there.
  */
 
 const DEPTH_WORDS: Record<ShareDepth, () => string> = {
@@ -56,6 +59,7 @@ export function ShareLinksSectionView({
   copied,
   error,
   arrived,
+  copyOn = null,
   onCopy,
   onRemove,
 }: {
@@ -67,6 +71,8 @@ export function ShareLinksSectionView({
   error: string | null;
   /** Bumped when Create link lands here, to bring the newest link into view. */
   arrived?: number;
+  /** The first mate's computer, on a computer that controls it: links are copied there. */
+  copyOn?: string | null;
   onCopy: (id: string) => void;
   onRemove: (id: string) => void;
 }) {
@@ -93,6 +99,11 @@ export function ShareLinksSectionView({
           {m.settingsShareLinksTitle()}
         </div>
         <p className="fm-integrations-door-lead">{m.settingsShareLinksLead()}</p>
+        {copyOn !== null && view.links.length > 0 && (
+          <p className="fm-integrations-door-lead" data-share-links-copy-there="">
+            {m.settingsShareLinksCopyThere({ computer: copyOn })}
+          </p>
+        )}
       </div>
       {view.links.length === 0 ? (
         <p className="fm-private-sites-empty" data-share-links-empty="">
@@ -121,7 +132,7 @@ export function ShareLinksSectionView({
                   </span>
                 </div>
                 <div className="fm-share-links-actions">
-                  {!link.ended && (
+                  {!link.ended && copyOn === null && (
                     <Button
                       variant="secondary"
                       size="sm"
@@ -169,6 +180,7 @@ export function ShareLinksSection() {
   const [copied, setCopied] = useState<{ id: string; outcome: "copied" | "failed" } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [arrived, setArrived] = useState(0);
+  const thisMac = useShellStore((s) => s.thisMac);
   const load = useCallback(async () => {
     setView(await window.infinitary.shares.list().catch(() => null));
   }, []);
@@ -193,13 +205,13 @@ export function ShareLinksSection() {
       await navigator.clipboard.writeText(address);
       setCopied({ id, outcome: "copied" });
       void load();
-    } catch (caught) {
+    } catch {
+      // The address is refused once the link was removed elsewhere or the
+      // listener cannot start: say so in the window's words and show the list
+      // as it now stands, never Electron's English invoke error.
       setCopied({ id, outcome: "failed" });
-      setError(
-        caught instanceof Error && caught.message
-          ? caught.message
-          : m.settingsShareLinksCouldNotCopy(),
-      );
+      setError(m.settingsShareLinksCouldNotCopy());
+      void load();
     }
   };
   const remove = async (id: string) => {
@@ -220,6 +232,7 @@ export function ShareLinksSection() {
       copied={copied}
       error={error}
       arrived={arrived}
+      copyOn={isView(thisMac) ? thisMac.name : null}
       onCopy={(id) => void copy(id)}
       onRemove={(id) => void remove(id)}
     />

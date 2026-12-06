@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "97c7780bc51f87b9"
+    "a76e8e3f49542f51"
   "#appearance":
     "ab2db7813aa64607"
   "#fonts":
@@ -76,6 +76,7 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
   **隱私權政策** 會在瀏覽器中打開我們的英文隱私權政策；手機的設定 → **一般** 裡也有。
   請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
   它們下方的 **你分享的連結** 會列出你為外部人士建立的唯讀連結，每個都附有 **複製連結** 和 **移除**。
+  在從別處控制大副的電腦上沒有 **複製連結**：連結只能在大副所在的電腦上開啟，請在那裡複製。
   請看 [你分享的頁面](/zh-hant/what-leaves-your-computer/#pages-you-share)。
 - **版本** 會寫出你執行的版本，並能再次打開你看過的每一份版本說明。
   在它底下，Infinitary 會說明你是否已經是最新版本，並附上像 **檢查更新** 這樣的按鈕。

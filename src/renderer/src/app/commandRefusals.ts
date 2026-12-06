@@ -112,6 +112,8 @@ export type WindowFacts = {
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
   soundStrip?: boolean;
+  /** The shown closed card is drawn as one of the app's own notices, which no share link shows. */
+  pastAppNotice?: boolean;
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
@@ -462,12 +464,14 @@ const REFUSALS: Readonly<
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
-  "share.card": (s) => {
+  "share.card": (s, facts) => {
     const refused = cardRefusal(s);
     if (refused) return refused;
     const entry = shownEntry(s);
-    // A closed card shares as itself; the core refuses one of the app's own notices.
-    if (entry?.pastCardId !== undefined) return null;
+    // A closed card shares as itself. Its author comes with its drawn read;
+    // until that read is drawn, the core still refuses an app notice.
+    if (entry?.pastCardId !== undefined)
+      return facts.pastAppNotice ? m.refuseShowACardToShare() : null;
     return !entry || isHeldEntry(entry) || entry.author === "host"
       ? m.refuseShowACardToShare()
       : null;

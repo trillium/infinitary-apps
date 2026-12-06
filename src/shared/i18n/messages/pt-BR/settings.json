@@ -1554,6 +1554,7 @@
   "settingsShareLinksCopied": "Copiado",
   "settingsShareLinksCopy": "Copiar link",
   "settingsShareLinksCopyLabel": "Copiar o link para {name}",
+  "settingsShareLinksCopyThere": "Estes links só abrem em {computer}. Copie um lá, em Ajustes → Geral → Compartilhamento.",
   "settingsShareLinksCouldNotCopy": "Não foi possível copiar o link.",
   "settingsShareLinksCouldNotRemove": "Não foi possível remover o link.",
   "settingsShareLinksEmpty": "Nenhum link ainda. “Compartilhar este projeto” ou “Compartilhar este cartão”, na busca de comandos, mostra um cartão que cria um.",

@@ -1659,6 +1659,7 @@
   "settingsShareLinksCopied": "نُسخ",
   "settingsShareLinksCopy": "نسخ الرابط",
   "settingsShareLinksCopyLabel": "نسخ الرابط المخصص لـ {name}",
+  "settingsShareLinksCopyThere": "لا تُفتح هذه الروابط إلا على {computer}. انسخ الرابط هناك، من الإعدادات ← عام ← المشاركة.",
   "settingsShareLinksCouldNotCopy": "تعذّر نسخ الرابط.",
   "settingsShareLinksCouldNotRemove": "تعذّرت إزالة الرابط.",
   "settingsShareLinksEmpty": "لا توجد روابط بعد. اختر «مشاركة هذا المشروع» أو «مشاركة هذه البطاقة» في البحث في الأوامر لتظهر بطاقة تُنشئ رابطًا.",

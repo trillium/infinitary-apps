@@ -1484,6 +1484,7 @@
   "settingsShareLinksCopied": "已複製",
   "settingsShareLinksCopy": "複製連結",
   "settingsShareLinksCopyLabel": "複製 {name} 的連結",
+  "settingsShareLinksCopyThere": "這些連結只能在 {computer} 上開啟。請在 {computer} 的「設定 → 一般 → 分享」中複製。",
   "settingsShareLinksCouldNotCopy": "無法複製連結。",
   "settingsShareLinksCouldNotRemove": "無法移除連結。",
   "settingsShareLinksEmpty": "還沒有連結。在指令搜尋中選擇「分享這個專案」或「分享這張卡片」，會出現一張用來建立連結的卡片。",

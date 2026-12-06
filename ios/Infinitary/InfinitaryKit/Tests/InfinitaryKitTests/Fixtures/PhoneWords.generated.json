@@ -4286,6 +4286,7 @@
   {"said":{"m":"settingsShareLinksCopied"},"words":"Copied"},
   {"said":{"m":"settingsShareLinksCopy"},"words":"Copy link"},
   {"said":{"m":"settingsShareLinksCopyLabel","a":{"name":"‹name›"}},"words":"Copy the link for ‹name›"},
+  {"said":{"m":"settingsShareLinksCopyThere","a":{"computer":"‹computer›"}},"words":"These links open only on ‹computer›. Copy one there, in Settings → General → Sharing."},
   {"said":{"m":"settingsShareLinksCouldNotCopy"},"words":"Could not copy the link."},
   {"said":{"m":"settingsShareLinksCouldNotRemove"},"words":"Could not remove the link."},
   {"said":{"m":"settingsShareLinksEmpty"},"words":"No links yet. Share this project or Share this card, in command search, puts up a card that makes one."},

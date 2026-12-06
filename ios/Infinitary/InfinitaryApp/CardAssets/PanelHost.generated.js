@@ -130513,6 +130513,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Copy the link for ${name}`;
   }
+  function settingsShareLinksCopyThere(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُفتح هذه الروابط إلا على ${computer}. انسخ الرابط هناك، من الإعدادات ← عام ← المشاركة.`;
+      case "de":
+        return `Diese Links öffnen sich nur auf ${computer}. Kopiere einen dort unter Einstellungen → Allgemein → Teilen.`;
+      case "es":
+        return `Estos enlaces solo se abren en ${computer}. Copia uno allí, en Configuración → General → Compartir.`;
+      case "fr":
+        return `Ces liens ne s’ouvrent que sur ${computer}. Copiez-en un là-bas, dans Réglages → Général → Partage.`;
+      case "ja":
+        return `これらのリンクは ${computer} でのみ開けます。${computer} の設定 → 一般 → 共有でコピーしてください。`;
+      case "ko":
+        return `이 링크는 ${computer}에서만 열려요. ${computer}의 설정 → 일반 → 공유에서 복사하세요.`;
+      case "pt-BR":
+        return `Estes links só abrem em ${computer}. Copie um lá, em Ajustes → Geral → Compartilhamento.`;
+      case "vi":
+        return `Các liên kết này chỉ mở được trên ${computer}. Hãy sao chép tại đó, trong Cài đặt → Chung → Chia sẻ.`;
+      case "zh-Hans":
+        return `这些链接只能在 ${computer} 上打开。请在 ${computer} 的“设置 → 通用 → 共享”中复制。`;
+      case "zh-Hant":
+        return `這些連結只能在 ${computer} 上開啟。請在 ${computer} 的「設定 → 一般 → 分享」中複製。`;
+      case "en-XA":
+        return `[Ţĥéšé ļîñķš öþéñ öñļý öñ ${computer}. Çöþý öñé ţĥéŕé, îñ Šéţţîñĝš → Ĝéñéŕáļ → Šĥáŕîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These links open only on ‬${computer}‮. Copy one there, in Settings → General → Sharing.‬`;
+    }
+    return `These links open only on ${computer}. Copy one there, in Settings → General → Sharing.`;
+  }
   function settingsShareLinksCouldNotCopy() {
     switch (currentLanguage()) {
       case "ar":
@@ -169621,6 +169651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsShareLinksCopied,
     settingsShareLinksCopy,
     settingsShareLinksCopyLabel,
+    settingsShareLinksCopyThere,
     settingsShareLinksCouldNotCopy,
     settingsShareLinksCouldNotRemove,
     settingsShareLinksEmpty,
@@ -174666,6 +174697,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsShareLinksCopied": [],
     "settingsShareLinksCopy": [],
     "settingsShareLinksCopyLabel": ["name"],
+    "settingsShareLinksCopyThere": ["computer"],
     "settingsShareLinksCouldNotCopy": [],
     "settingsShareLinksCouldNotRemove": [],
     "settingsShareLinksEmpty": [],

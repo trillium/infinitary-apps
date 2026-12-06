@@ -133,6 +133,32 @@ export type DuplicateResult =
 
 export type DuplicateCardRef = { id: string; title: string; resolved: boolean };
 
+/** A card's own row facts, with no body, offer, thread or observation (`CardStore.head`). */
+export type CardHead = {
+  id: string;
+  taskId?: string;
+  title: string;
+  author: Card["author"];
+  open: boolean;
+  /** When it went up, or when it closed. */
+  at: number;
+};
+
+// i18n-exempt: SQL, never shown to a person
+const HEAD_COLUMNS = "id, task_id, title, author, created_at, resolved_at";
+type HeadRow = Pick<Row, "id" | "task_id" | "title" | "author" | "created_at" | "resolved_at">;
+
+function headOf(row: HeadRow): CardHead {
+  return {
+    id: row.id,
+    ...(row.task_id ? { taskId: row.task_id } : {}),
+    title: row.title,
+    author: row.author,
+    open: row.resolved_at === null,
+    at: row.resolved_at ?? row.created_at,
+  };
+}
+
 /** One card's thread, counted, with its newest message (the context section). */
 export type ThreadSummary = { cardId: string; count: number; last: CardMessage };
 
@@ -859,6 +885,30 @@ export class CardStore {
     return rows
       .sort((a, b) => b.created - a.created || b.row.id.localeCompare(a.row.id))
       .map((x) => x.row);
+  }
+
+  /**
+   * A task's cards' own row facts, newest first, read through `cards_task_id`
+   * without parsing a body or reading an offer: a share link's lists read
+   * only these on every request (docs/share-links.md). Pure read.
+   */
+  headsForTask(taskId: string): CardHead[] {
+    // i18n-exempt: SQL, never shown to a person
+    return (
+      prepared(
+        this.db,
+        `SELECT ${HEAD_COLUMNS} FROM cards WHERE task_id = ? ORDER BY created_at DESC, id DESC`,
+      ).all(taskId) as HeadRow[]
+    ).map(headOf);
+  }
+
+  /** One card's own row facts, as `headsForTask` reads them. Pure read. */
+  head(cardId: string): CardHead | undefined {
+    // i18n-exempt: SQL, never shown to a person
+    const row = prepared(this.db, `SELECT ${HEAD_COLUMNS} FROM cards WHERE id = ?`).get(cardId) as
+      | HeadRow
+      | undefined;
+    return row ? headOf(row) : undefined;
   }
 
   /**

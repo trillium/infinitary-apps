@@ -90,10 +90,10 @@ export class ShareLinks {
       scope = { kind: "project", projectId: project.id };
     } else {
       const cards = [...new Set(proposal.cards ?? [])];
-      const missing = cards.filter((id) => !this.options.reads.card(id));
+      const missing = cards.filter((id) => !this.options.reads.cardHead(id));
       if (missing.length > 0) throw new Error(`No card has the id ${missing.join(", ")}.`);
       // The app's own notices speak to the captain about this computer, so no link shows one.
-      const notices = cards.filter((id) => this.options.reads.card(id)?.author === "host");
+      const notices = cards.filter((id) => this.options.reads.cardHead(id)?.author === "host");
       if (notices.length > 0)
         throw new Error(
           `${notices.join(", ")} is one of the app's own notices, which no link shows.`,
@@ -167,7 +167,7 @@ export class ShareLinks {
             kind: "cards",
             cards: link.scope.cards.map((id) => ({
               id,
-              title: this.options.reads.card(id)?.title ?? "",
+              title: this.options.reads.cardHead(id)?.title ?? "",
             })),
           };
     return {
@@ -198,7 +198,7 @@ export class ShareLinks {
       shows = saidMark(said("shareCardShowsProject", { name }), "p");
     } else {
       const titles = offer.scope.cards.map(
-        (cardId) => this.options.reads.card(cardId)?.title ?? cardId,
+        (cardId) => this.options.reads.cardHead(cardId)?.title ?? cardId,
       );
       titleSaid = said("shareCardTitleCards", { count: titles.length });
       const listed = titles

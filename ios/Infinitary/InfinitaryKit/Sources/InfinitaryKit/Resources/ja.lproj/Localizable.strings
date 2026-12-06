@@ -4951,6 +4951,7 @@
 "settingsShareLinksCopied" = "コピーしました";
 "settingsShareLinksCopy" = "リンクをコピー";
 "settingsShareLinksCopyLabel" = "%1$@ のリンクをコピー";
+"settingsShareLinksCopyThere" = "これらのリンクは %1$@ でのみ開けます。%1$@ の設定 → 一般 → 共有でコピーしてください。";
 "settingsShareLinksCouldNotCopy" = "リンクをコピーできませんでした。";
 "settingsShareLinksCouldNotRemove" = "リンクを削除できませんでした。";
 "settingsShareLinksEmpty" = "リンクはまだありません。コマンド検索で「このプロジェクトを共有」か「このカードを共有」を選ぶと、リンクを作成するカードが表示されます。";

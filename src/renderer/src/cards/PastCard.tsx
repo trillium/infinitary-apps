@@ -328,7 +328,7 @@ export function PastCardColumn({
           : undefined
       }
     >
-      <div data-past-card={past.id}>
+      <div data-past-card={past.id} data-past-card-author={past.author}>
         <HtmlCardBody
           body={past.body}
           {...afterMergeParts(past)}

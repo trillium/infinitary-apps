@@ -4951,6 +4951,7 @@
 "settingsShareLinksCopied" = "Copied";
 "settingsShareLinksCopy" = "Copy link";
 "settingsShareLinksCopyLabel" = "Copy the link for %1$@";
+"settingsShareLinksCopyThere" = "These links open only on %1$@. Copy one there, in Settings → General → Sharing.";
 "settingsShareLinksCouldNotCopy" = "Could not copy the link.";
 "settingsShareLinksCouldNotRemove" = "Could not remove the link.";
 "settingsShareLinksEmpty" = "No links yet. Share this project or Share this card, in command search, puts up a card that makes one.";

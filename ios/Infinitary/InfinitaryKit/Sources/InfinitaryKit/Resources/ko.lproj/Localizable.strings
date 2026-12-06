@@ -4953,6 +4953,7 @@
 "settingsShareLinksCopied" = "복사됨";
 "settingsShareLinksCopy" = "링크 복사";
 "settingsShareLinksCopyLabel" = "%1$@ 대상 링크 복사";
+"settingsShareLinksCopyThere" = "이 링크는 %1$@에서만 열려요. %1$@의 설정 → 일반 → 공유에서 복사하세요.";
 "settingsShareLinksCouldNotCopy" = "링크를 복사할 수 없어요.";
 "settingsShareLinksCouldNotRemove" = "링크를 제거할 수 없어요.";
 "settingsShareLinksEmpty" = "아직 링크가 없어요. 명령 검색에서 이 프로젝트 공유 또는 이 카드 공유를 고르면 링크를 만드는 카드가 나타나요.";

@@ -60,6 +60,7 @@ See [Your other computers](/your-other-computers/).
   **Privacy policy** opens our privacy policy, which is in English, in your browser; the phone's Settings → **General** has it too.
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
   Below them, **Links you shared** lists the read-only links you made for people outside, with **Copy link** and **Remove** for each.
+  On a computer that controls your first mate from elsewhere, it shows no **Copy link**: a link opens only on the computer where your first mate lives, so copy it there.
   See [Pages you share](/what-leaves-your-computer/#pages-you-share).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.

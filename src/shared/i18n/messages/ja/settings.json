@@ -1484,6 +1484,7 @@
   "settingsShareLinksCopied": "コピーしました",
   "settingsShareLinksCopy": "リンクをコピー",
   "settingsShareLinksCopyLabel": "{name} のリンクをコピー",
+  "settingsShareLinksCopyThere": "これらのリンクは {computer} でのみ開けます。{computer} の設定 → 一般 → 共有でコピーしてください。",
   "settingsShareLinksCouldNotCopy": "リンクをコピーできませんでした。",
   "settingsShareLinksCouldNotRemove": "リンクを削除できませんでした。",
   "settingsShareLinksEmpty": "リンクはまだありません。コマンド検索で「このプロジェクトを共有」か「このカードを共有」を選ぶと、リンクを作成するカードが表示されます。",

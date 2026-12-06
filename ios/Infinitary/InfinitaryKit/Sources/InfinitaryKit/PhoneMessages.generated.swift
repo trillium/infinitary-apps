@@ -5150,6 +5150,7 @@ public enum PhoneMessages {
     public static func `settingsShareLinksCopied`() -> String { PhoneWords.format("settingsShareLinksCopied", []) }
     public static func `settingsShareLinksCopy`() -> String { PhoneWords.format("settingsShareLinksCopy", []) }
     public static func `settingsShareLinksCopyLabel`(`name`: String) -> String { PhoneWords.format("settingsShareLinksCopyLabel", [`name`]) }
+    public static func `settingsShareLinksCopyThere`(`computer`: String) -> String { PhoneWords.format("settingsShareLinksCopyThere", [`computer`]) }
     public static func `settingsShareLinksCouldNotCopy`() -> String { PhoneWords.format("settingsShareLinksCouldNotCopy", []) }
     public static func `settingsShareLinksCouldNotRemove`() -> String { PhoneWords.format("settingsShareLinksCouldNotRemove", []) }
     public static func `settingsShareLinksEmpty`() -> String { PhoneWords.format("settingsShareLinksEmpty", []) }
@@ -11432,6 +11433,7 @@ extension PhoneWords {
         "settingsShareLinksCopied": [],
         "settingsShareLinksCopy": [],
         "settingsShareLinksCopyLabel": ["name"],
+        "settingsShareLinksCopyThere": ["computer"],
         "settingsShareLinksCouldNotCopy": [],
         "settingsShareLinksCouldNotRemove": [],
         "settingsShareLinksEmpty": [],

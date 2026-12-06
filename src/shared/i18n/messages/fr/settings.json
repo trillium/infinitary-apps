@@ -1554,6 +1554,7 @@
   "settingsShareLinksCopied": "Copié",
   "settingsShareLinksCopy": "Copier le lien",
   "settingsShareLinksCopyLabel": "Copier le lien pour {name}",
+  "settingsShareLinksCopyThere": "Ces liens ne s’ouvrent que sur {computer}. Copiez-en un là-bas, dans Réglages → Général → Partage.",
   "settingsShareLinksCouldNotCopy": "Impossible de copier le lien.",
   "settingsShareLinksCouldNotRemove": "Impossible de retirer le lien.",
   "settingsShareLinksEmpty": "Aucun lien pour l’instant. « Partager ce projet » ou « Partager cette carte », dans la recherche de commandes, affiche une carte qui en crée un.",

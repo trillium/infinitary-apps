@@ -154,6 +154,23 @@ export type TaskPatch = Partial<Pick<TaskRecord, PatchField>> & {
   pendingSettle?: PendingSettleIntent | null;
 };
 
+/** A task's own row facts, read without composing its record (`TaskStore.head`). */
+export type TaskHead = Pick<TaskRecord, "id" | "key" | "title" | "status" | "projectId">;
+
+// i18n-exempt: SQL, never shown to a person
+const HEAD_COLUMNS = "id, key, title, status, project_id";
+type HeadRow = Pick<Row, "id" | "key" | "title" | "status" | "project_id">;
+
+function headOf(row: HeadRow): TaskHead {
+  return {
+    id: row.id,
+    key: row.key ?? "",
+    title: row.title,
+    status: row.status,
+    projectId: row.project_id ?? "",
+  };
+}
+
 /** The patch fields that can move the change a task carries (INF-1868 piece 1). */
 const CHANGE_PATCH_FIELDS: readonly (keyof TaskPatch)[] = [
   "delivery",
@@ -1607,6 +1624,33 @@ export class TaskStore {
       `SELECT id, status FROM tasks WHERE ${EVERY_STATUS}`,
     ).all() as Pick<Row, "id" | "status">[];
     return new Map(rows.map((row) => [row.id, row.status]));
+  }
+
+  /**
+   * One task's own row facts, without composing its record: a share link's
+   * pages read only these on every request (docs/share-links.md).
+   */
+  head(id: string): TaskHead | undefined {
+    // i18n-exempt: SQL, never shown to a person
+    const row = prepared(
+      this.db,
+      `SELECT ${HEAD_COLUMNS} FROM tasks WHERE id = ? AND ${EVERY_STATUS}`,
+    ).get(id) as HeadRow | undefined;
+    return row ? headOf(row) : undefined;
+  }
+
+  /**
+   * A project's tasks' own row facts, most recently changed first, sought
+   * through `tasks_project_status` without composing a record: a project
+   * link's front page reads these on every request (docs/share-links.md).
+   */
+  headsInProject(projectId: string): TaskHead[] {
+    // i18n-exempt: SQL, never shown to a person
+    const rows = prepared(
+      this.db,
+      `SELECT ${HEAD_COLUMNS} FROM tasks WHERE project_id = ? AND ${EVERY_STATUS} ORDER BY COALESCE(updated_at, created_at) DESC, seq DESC`,
+    ).all(projectId) as HeadRow[];
+    return rows.map(headOf);
   }
 
   /**

@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "window-title-fields",
+      "kind": "feature",
+      "title": "Let voice control and automation read where you are from the window title",
+      "body": "Settings → Keyboard now has Name what's shown in the window title, off until you turn it on. While it is on, the window title names the card, task or panel in front of you and where your focus is, such as kind:decision choices:3 focus:reply typing:yes, so a voice control or automation program can turn its commands on and off to match. Window lists and screen sharing show the longer title too.",
+      "area": "settings",
+      "picture": {
+        "dark": "window-title-fields-dark.webp",
+        "light": "window-title-fields-light.webp",
+        "alt": "Keyboard settings with Name what's shown in the window title turned on, between the key hint switch and Show cards over other apps"
+      },
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

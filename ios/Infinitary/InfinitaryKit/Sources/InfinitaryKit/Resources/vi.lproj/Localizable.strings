@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "Không có trong phiên bản Infinitary này. Các phím của lệnh vẫn được giữ cho phiên bản có hỗ trợ, và sẽ không chạy gì tại đây.";
 "settingsKeyboardUnreadable" = "Không thể đọc các phím bạn đã lưu nên Infinitary đang dùng phím mặc định. Thay đổi bất kỳ phím nào sẽ lưu đè lên bản cũ.";
 "settingsKeyboardWhereLabel" = "Nơi phím %2$@ cho %1$@ hoạt động";
+"settingsKeyboardWindowTitle" = "Ghi nội dung đang hiện trong tiêu đề cửa sổ";
+"settingsKeyboardWindowTitleDescription" = "Tiêu đề cửa sổ ghi thẻ, tác vụ hoặc bảng đang hiện và vị trí đang được chọn, để tính năng điều khiển bằng giọng nói và chương trình tự động hóa đọc được. Danh sách cửa sổ và tính năng chia sẻ màn hình cũng hiện tiêu đề này.";
+"settingsKeyboardWindowTitleDisabled" = "đã tắt chi tiết trong tiêu đề cửa sổ";
+"settingsKeyboardWindowTitleEnabled" = "đã bật chi tiết trong tiêu đề cửa sổ";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.";

@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "Nicht in dieser Version von Infinitary. Seine Tasten bleiben für die Version gespeichert, die ihn kennt, und lösen hier nichts aus.";
 "settingsKeyboardUnreadable" = "Deine gespeicherten Tasten ließen sich nicht lesen, deshalb gelten die Tasten von Infinitary. Änderst du eine Taste, werden sie überschrieben.";
 "settingsKeyboardWhereLabel" = "Wo %2$@ für %1$@ wirkt";
+"settingsKeyboardWindowTitle" = "Im Fenstertitel nennen, was angezeigt wird";
+"settingsKeyboardWindowTitleDescription" = "Der Fenstertitel nennt die angezeigte Karte, Aufgabe oder das angezeigte Panel und wo der Fokus liegt, damit Sprachsteuerung und Automatisierungsprogramme ihn lesen können. Fensterlisten und Bildschirmfreigaben zeigen ihn auch.";
+"settingsKeyboardWindowTitleDisabled" = "Details im Fenstertitel deaktiviert";
+"settingsKeyboardWindowTitleEnabled" = "Details im Fenstertitel aktiviert";
 "settingsLanguage" = "Sprache";
 "settingsLanguageDefault" = "%1$@ (Standard)";
 "settingsLanguageDescription" = "Die Wörter, die Infinitary anzeigt, und die Sprache, in der dein erster Offizier und deine Crew dir schreiben.";

@@ -36,7 +36,7 @@ Você também pode pedir ao seu imediato para mudar um ajuste por você, como �
 | **Geral** | Abrir ao fazer login, avisos, ditado, seus painéis, por quanto tempo os arquivos de trabalho de uma tarefa fechada ficam, Compartilhamento e a versão que você usa | [Abaixo](#general) |
 | **Aparência** | Tamanho, cartões, tema, fontes, idioma e música ambiente | [Abaixo](#appearance) |
 | **Painéis** | Onde cada painel fica nas laterais da janela, quais aparecem, e remover os seus | [Painéis](/pt-br/panels/#arrange-your-panels) |
-| **Teclado** | Seu conjunto de teclas e as teclas de cada comando e **Mostrar a dica de tecla quando o campo de entrada estiver sem foco** | [Teclado](/pt-br/keyboard/) |
+| **Teclado** | Seu conjunto de teclas, as teclas de cada comando, **Mostrar a dica de tecla quando o campo de entrada estiver sem foco** e **Indicar no título da janela o que está sendo mostrado** | [Teclado](/pt-br/keyboard/) |
 | **Projetos** | Seus projetos e, para cada um, o cuidado, como ele mescla e onde ele roda | [Projetos](/pt-br/projects/) |
 | **Inteligência** | Suas assinaturas de IA, o modelo do seu imediato, os modelos que sua tripulação usa e um limite de gastos | [Assinaturas e franquia](/pt-br/subscriptions-and-quota/) |
 | **Manuais** | Orientações que seu imediato segue em cada tipo de trabalho, inclusive as suas | [Manuais](/pt-br/runbooks/) |

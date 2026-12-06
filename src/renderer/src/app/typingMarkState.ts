@@ -52,20 +52,24 @@ function inTypingControl(target: Node): boolean {
   return false;
 }
 
-function readFocus(): Focus {
+/**
+ * Whether the element holding the page's focus is a text field: inside a
+ * frame, as that frame last said, so undefined until it has said, and
+ * undefined with no element at all. The window title reads it too.
+ */
+export function focusTyping(): boolean | undefined {
   const active = document.activeElement;
   let target = active;
   while (target?.shadowRoot?.activeElement) target = target.shadowRoot.activeElement;
+  if (active instanceof HTMLIFrameElement)
+    return report?.frame === active ? report.typing : undefined;
+  return target === null ? undefined : inTypingControl(target);
+}
+
+function readFocus(): Focus {
   if (!document.hasFocus()) return "out";
   if (document.querySelector("[data-picture-viewer], [data-log-reader]")) return "blocked";
-  const typing =
-    active instanceof HTMLIFrameElement
-      ? report?.frame === active
-        ? report.typing
-        : undefined
-      : target === null
-        ? undefined
-        : inTypingControl(target);
+  const typing = focusTyping();
   return typing === undefined ? "unknown" : typing ? "typing" : "shortcuts";
 }
 
@@ -75,7 +79,8 @@ function focusChanged(): void {
   publish();
 }
 
-function followFocus(notify: () => void): () => void {
+/** Calls `notify` after each focus move and each frame's word on typing; returns its stop. */
+export function followFocus(notify: () => void): () => void {
   changes.addEventListener("change", notify);
   const schedule = () => queueMicrotask(focusChanged);
   // The active element is final after focus dispatch, including a move into a frame.

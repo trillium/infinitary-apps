@@ -316,6 +316,7 @@ export function KeyboardTab() {
       <div style={{ marginBottom: ROW_GAP }}>
         <KeyReminderRow />
         <TypingMarkRow />
+        <WindowTitleRow />
       </div>
       <CardOverlayRow
         recording={overlayRecording}
@@ -964,6 +965,26 @@ function TypingMarkRow() {
           aria-label={m.settingsKeyboardTypingMark()}
           onChange={(next) => {
             void setKeyReminders({ typingMark: next }).catch(() => {});
+          }}
+        />
+      }
+    />
+  );
+}
+
+function WindowTitleRow() {
+  const { windowTitle } = useKeyReminders();
+  return (
+    <SettingRow
+      id="keyboard-window-title"
+      title={m.settingsKeyboardWindowTitle()}
+      description={m.settingsKeyboardWindowTitleDescription()}
+      control={
+        <Switch
+          checked={windowTitle === true}
+          aria-label={m.settingsKeyboardWindowTitle()}
+          onChange={(next) => {
+            void setKeyReminders({ windowTitle: next }).catch(() => {});
           }}
         />
       }

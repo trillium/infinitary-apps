@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "Absente de cette version d’Infinitary. Ses raccourcis restent enregistrés pour la version qui la contient, et n’exécutent rien ici.";
 "settingsKeyboardUnreadable" = "Vos raccourcis enregistrés n’ont pas pu être lus, donc ceux d’Infinitary sont utilisés. Modifier un raccourci les remplace.";
 "settingsKeyboardWhereLabel" = "Où %2$@ fonctionne pour %1$@";
+"settingsKeyboardWindowTitle" = "Indiquer ce qui est affiché dans le titre de la fenêtre";
+"settingsKeyboardWindowTitleDescription" = "Le titre de la fenêtre indique la carte, la tâche ou le panneau affiché et l’endroit où se trouve le focus, pour que le contrôle vocal et les programmes d’automatisation le lisent. Les listes de fenêtres et le partage d’écran l’affichent aussi.";
+"settingsKeyboardWindowTitleDisabled" = "détails dans le titre de la fenêtre désactivés";
+"settingsKeyboardWindowTitleEnabled" = "détails dans le titre de la fenêtre activés";
 "settingsLanguage" = "Langue";
 "settingsLanguageDefault" = "%1$@ (par défaut)";
 "settingsLanguageDescription" = "Les mots affichés par Infinitary, et la langue dans laquelle votre second et l’équipage vous écrivent.";

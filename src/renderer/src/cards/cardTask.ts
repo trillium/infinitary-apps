@@ -15,11 +15,21 @@ import { taskKeyIndex } from "./taskLinks";
  */
 export type CardTaskFacts = Pick<Card, "id" | "taskId" | "author" | "actions">;
 
+/** The board's rows a card's task is found among: by task id, and by the decision a row waits on. */
+export type TaskRows<Row> = {
+  byId(id: string): Row | undefined;
+  waitingOn(cardId: string): Row | undefined;
+};
+
 /** The board's row for the task `card` is about, as last read, or undefined. */
-export function cardTaskOf(card: CardTaskFacts): TaskView | undefined {
-  if (card.taskId) return taskKeyIndex.byId(card.taskId);
-  if (card.author === "firstmate" && card.actions.length > 0)
-    return taskKeyIndex.waitingOn(card.id);
+export function cardTaskOf(card: CardTaskFacts): TaskView | undefined;
+export function cardTaskOf<Row>(card: CardTaskFacts, rows: TaskRows<Row>): Row | undefined;
+export function cardTaskOf(
+  card: CardTaskFacts,
+  rows: TaskRows<TaskView> = taskKeyIndex,
+): TaskView | undefined {
+  if (card.taskId) return rows.byId(card.taskId);
+  if (card.author === "firstmate" && card.actions.length > 0) return rows.waitingOn(card.id);
   return undefined;
 }
 

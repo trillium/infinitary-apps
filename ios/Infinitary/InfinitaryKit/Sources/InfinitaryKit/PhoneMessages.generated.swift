@@ -4609,6 +4609,10 @@ public enum PhoneMessages {
     public static func `settingsKeyboardUnknownCommand`() -> String { PhoneWords.format("settingsKeyboardUnknownCommand", []) }
     public static func `settingsKeyboardUnreadable`() -> String { PhoneWords.format("settingsKeyboardUnreadable", []) }
     public static func `settingsKeyboardWhereLabel`(`command`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWhereLabel", [`command`, `key`]) }
+    public static func `settingsKeyboardWindowTitle`() -> String { PhoneWords.format("settingsKeyboardWindowTitle", []) }
+    public static func `settingsKeyboardWindowTitleDescription`() -> String { PhoneWords.format("settingsKeyboardWindowTitleDescription", []) }
+    public static func `settingsKeyboardWindowTitleDisabled`() -> String { PhoneWords.format("settingsKeyboardWindowTitleDisabled", []) }
+    public static func `settingsKeyboardWindowTitleEnabled`() -> String { PhoneWords.format("settingsKeyboardWindowTitleEnabled", []) }
     public static func `settingsLanguage`() -> String { PhoneWords.format("settingsLanguage", []) }
     public static func `settingsLanguageDefault`(`language`: String) -> String { PhoneWords.format("settingsLanguageDefault", [`language`]) }
     public static func `settingsLanguageDescription`() -> String { PhoneWords.format("settingsLanguageDescription", []) }
@@ -10826,6 +10830,10 @@ extension PhoneWords {
         "settingsKeyboardUnknownCommand": [],
         "settingsKeyboardUnreadable": [],
         "settingsKeyboardWhereLabel": ["command", "key"],
+        "settingsKeyboardWindowTitle": [],
+        "settingsKeyboardWindowTitleDescription": [],
+        "settingsKeyboardWindowTitleDisabled": [],
+        "settingsKeyboardWindowTitleEnabled": [],
         "settingsLanguage": [],
         "settingsLanguageDefault": ["language"],
         "settingsLanguageDescription": [],

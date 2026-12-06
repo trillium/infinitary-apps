@@ -1105,6 +1105,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       layout?: Layout;
       reminders?: boolean;
       typingMark?: boolean;
+      windowTitle?: boolean;
       update?: UpdateStatus;
       /** The window's own Settings edit, made after the first mate read its look. */
       editsAfterRead?: (appearance: Appearance) => Appearance;
@@ -1133,17 +1134,19 @@ describe("the first mate's Settings actions, driven through the whole core", () 
             }
             if ((asked === "inf:update:check" || asked === "inf:update:status") && own.update)
               return own.update;
+            const reminders = () => ({
+              on: own.reminders ?? true,
+              pressed: {},
+              typingMark: own.typingMark,
+              windowTitle: own.windowTitle,
+            });
             return answerKeyReminders(
               {
-                current: () => ({
-                  on: own.reminders ?? true,
-                  pressed: {},
-                  typingMark: own.typingMark,
-                }),
+                current: reminders,
                 change: (next) => {
                   if (typeof next === "boolean") own.reminders = next;
-                  else own.typingMark = next.typingMark;
-                  return { on: own.reminders ?? true, pressed: {}, typingMark: own.typingMark };
+                  else Object.assign(own, next);
+                  return reminders();
                 },
               },
               asked,
@@ -1341,12 +1344,16 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const window = playWindow("local", { appearance: await appearance(), reminders: true });
     try {
       const switched = await asked("key-reminders", { on: false });
-      expect(switched.reply.current).toEqual({ on: false, typingMark: false });
+      expect(switched.reply.current).toEqual({ on: false, typingMark: false, windowTitle: false });
       expect(switched.lines).toEqual(["key reminders off on this computer"]);
       // The approved keyboard mark uses the same action without changing the other switch.
       const mark = await asked("key-reminders", { typingMark: true });
-      expect(mark.reply.current).toEqual({ on: false, typingMark: true });
+      expect(mark.reply.current).toEqual({ on: false, typingMark: true, windowTitle: false });
       expect(mark.lines).toEqual(["letter shortcut mark enabled on this computer"]);
+      // INA-313's approved plan: the crew, not the captain, turns the window title on.
+      const title = await asked("key-reminders", { windowTitle: true });
+      expect(title.reply.current).toEqual({ on: false, typingMark: true, windowTitle: true });
+      expect(title.lines).toEqual(["window title details enabled on this computer"]);
     } finally {
       window.mockRestore();
     }

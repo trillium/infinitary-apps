@@ -63,6 +63,29 @@ describe("KeyReminderStore", () => {
     }
   });
 
+  // INA-313's approved plan: the window title switch is this computer's own, off by default.
+  it("keeps the window title switch off on a new profile and on across a restart once turned on", () => {
+    const path = join(scratchDir("key-reminders"), "key-reminders.json");
+    const store = new KeyReminderStore(path);
+    expect(store.current().windowTitle).toBeUndefined();
+    const told: (boolean | undefined)[] = [];
+    store.subscribe((value) => told.push(value.windowTitle));
+    store.change({ windowTitle: false });
+    expect(told).toEqual([]);
+    store.change({ windowTitle: true });
+    expect(told).toEqual([true]);
+
+    const again = new KeyReminderStore(path);
+    expect(again.current()).toMatchObject({ on: true, windowTitle: true });
+    again.change({ typingMark: true });
+    again.setOn(false);
+    expect(new KeyReminderStore(path).current()).toMatchObject({
+      on: false,
+      typingMark: true,
+      windowTitle: true,
+    });
+  });
+
   it("reads a file it cannot understand as a new profile's, on", () => {
     const path = join(scratchDir("key-reminders"), "key-reminders.json");
     writeFileSync(path, "{ not json");

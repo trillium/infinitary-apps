@@ -11,16 +11,22 @@ import { type AnyCommandId, type Bindings, keysOf } from "./keyboard";
  *
  * What this computer keeps: whether reminders show, and for each command
  * whose key was pressed, its keys as they were then (`keysSaid`), so a
- * change of key or preset lets the reminder show again.
+ * change of key or preset lets the reminder show again. Beside them, two
+ * more switches of this computer's own keyboard: the key hint while input
+ * is out of focus (`typingMark`), and whether the window title names what
+ * is shown and focused for other programs (`windowTitle`, docs/keyboard.md,
+ * "The window title for other programs"), off until turned on.
  */
 export const keyRemindersSchema = z.object({
   on: z.boolean(),
   typingMark: z.boolean().optional(),
+  windowTitle: z.boolean().optional(),
   pressed: z.record(z.string().min(1).max(64), z.string().max(4096)),
 });
 export const keyReminderChangeSchema = z.union([
   z.boolean(),
   z.strictObject({ typingMark: z.boolean() }),
+  z.strictObject({ windowTitle: z.boolean() }),
 ]);
 export type KeyReminderChange = z.infer<typeof keyReminderChangeSchema>;
 

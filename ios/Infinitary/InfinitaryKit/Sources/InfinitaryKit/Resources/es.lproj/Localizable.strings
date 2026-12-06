@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "No está en esta versión de Infinitary. Sus teclas siguen guardadas para la versión que lo tiene y aquí no ejecutan nada.";
 "settingsKeyboardUnreadable" = "No se pudieron leer tus teclas guardadas, así que se usan las teclas propias de Infinitary. Cambiar una tecla las sobrescribe.";
 "settingsKeyboardWhereLabel" = "Dónde funciona %2$@ para %1$@";
+"settingsKeyboardWindowTitle" = "Indicar en el título de la ventana lo que se muestra";
+"settingsKeyboardWindowTitleDescription" = "El título de la ventana indica la tarjeta, la tarea o el panel que se muestra y dónde está el foco, para que el control por voz y los programas de automatización lo lean. Las listas de ventanas y la pantalla compartida también lo muestran.";
+"settingsKeyboardWindowTitleDisabled" = "detalles en el título de la ventana desactivados";
+"settingsKeyboardWindowTitleEnabled" = "detalles en el título de la ventana activados";
 "settingsLanguage" = "Idioma";
 "settingsLanguageDefault" = "%1$@ (predeterminado)";
 "settingsLanguageDescription" = "Las palabras que muestra Infinitary y el idioma en que te escriben tu primer oficial y tu tripulación.";

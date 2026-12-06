@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "このバージョンの Infinitary にはないコマンドです。キーは対応するバージョンのために保存されたままで、ここでは何も実行しません。";
 "settingsKeyboardUnreadable" = "保存したキーを読み取れなかったため、Infinitary 本来のキーを使っています。キーを変更すると、保存内容が上書きされます。";
 "settingsKeyboardWhereLabel" = "%1$@ の %2$@ が使える場所";
+"settingsKeyboardWindowTitle" = "表示中の内容をウインドウのタイトルに示す";
+"settingsKeyboardWindowTitleDescription" = "表示中のカード、タスク、パネルとフォーカスの位置をウインドウのタイトルに示し、音声コントロールや自動化プログラムが読み取れるようにします。ウインドウの一覧や画面共有にも表示されます。";
+"settingsKeyboardWindowTitleDisabled" = "ウインドウのタイトルの詳細をオフにしました";
+"settingsKeyboardWindowTitleEnabled" = "ウインドウのタイトルの詳細をオンにしました";
 "settingsLanguage" = "言語";
 "settingsLanguageDefault" = "%1$@（既定）";
 "settingsLanguageDescription" = "Infinitary に表示される言葉と、一等航海士と乗組員があなたに書く言語です。";

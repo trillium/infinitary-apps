@@ -36,6 +36,11 @@ export class KeyReminderStore {
 
   change(value: KeyReminderChange): KeyReminders {
     if (typeof value === "boolean") return this.setOn(value);
+    if ("windowTitle" in value) {
+      if ((this.value.windowTitle ?? false) !== value.windowTitle)
+        this.save({ ...this.value, windowTitle: value.windowTitle });
+      return this.value;
+    }
     if (this.value.typingMark !== value.typingMark) this.save({ ...this.value, ...value });
     return this.value;
   }

@@ -4425,6 +4425,10 @@
 "settingsKeyboardUnknownCommand" = "这个版本的 Infinitary 中没有此命令。它的按键会为有它的版本保留，在这里不会执行任何操作。";
 "settingsKeyboardUnreadable" = "无法读取你保存的按键，所以现在使用的是 Infinitary 自带的按键。更改任一按键都会覆盖它们。";
 "settingsKeyboardWhereLabel" = "%1$@ 的 %2$@ 在哪里生效";
+"settingsKeyboardWindowTitle" = "在窗口标题中写明当前显示的内容";
+"settingsKeyboardWindowTitleDescription" = "窗口标题会写明当前显示的卡片、任务或面板，以及焦点所在位置，供语音控制和自动化程序读取。窗口列表和屏幕共享中也会显示。";
+"settingsKeyboardWindowTitleDisabled" = "已关闭窗口标题详情";
+"settingsKeyboardWindowTitleEnabled" = "已开启窗口标题详情";
 "settingsLanguage" = "语言";
 "settingsLanguageDefault" = "%1$@（默认）";
 "settingsLanguageDescription" = "Infinitary 显示的文字，以及你的大副和船员给你写信时使用的语言。";

@@ -37,7 +37,7 @@ export function keyReminders(): KeyReminders {
   return current;
 }
 
-function subscribe(listener: () => void): () => void {
+export function followKeyReminders(listener: () => void): () => void {
   follow();
   listeners.add(listener);
   return () => {
@@ -46,7 +46,7 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useKeyReminders(): KeyReminders {
-  return useSyncExternalStore(subscribe, keyReminders, keyReminders);
+  return useSyncExternalStore(followKeyReminders, keyReminders, keyReminders);
 }
 
 export async function setKeyReminders(change: KeyReminderChange): Promise<void> {

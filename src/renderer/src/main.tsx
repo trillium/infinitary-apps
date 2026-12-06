@@ -9,6 +9,7 @@ import { hydratePreferences } from "./app/preferences";
 import { countPresses } from "./app/presses";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
+import { startWindowTitle } from "./app/windowTitle";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
 import { isCardOverlayPage } from "./overlay/overlayPage";
@@ -33,6 +34,9 @@ registerBuiltinPlugin(pluginHost);
 // (docs/card-overlay.md): no panel, no music, nothing else of the window's own.
 const overlay = isCardOverlayPage();
 if (!overlay) startWindow();
+// Both pages name what they show in their own window's title while Keyboard
+// settings' switch is on (docs/keyboard.md, "The window title for other programs").
+startWindowTitle();
 
 function startWindow(): void {
   // The core's snapshot mounts the captain's own panels and the ones he

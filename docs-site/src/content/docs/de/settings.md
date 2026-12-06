@@ -36,7 +36,7 @@ Du kannst deinen ersten Offizier auch bitten, eine Einstellung für dich zu änd
 | **Allgemein** | Start bei Anmeldung, Benachrichtigungen, Diktat, deine Panels, wie lange die Arbeitsdateien abgeschlossener Aufgaben bleiben, Teilen und die Version, die du nutzt | [Unten](#general) |
 | **Erscheinungsbild** | Größe, Karten, Design, Schriften, Sprache und Ambient-Musik | [Unten](#appearance) |
 | **Panels** | Wo jedes Panel an den Seiten des Fensters sitzt, welche angezeigt werden, und deine eigenen entfernen | [Panels](/de/panels/#arrange-your-panels) |
-| **Tastatur** | Deine Tastenbelegung und die Tasten für jeden Befehl und **Tastenhinweis anzeigen, wenn das Eingabefeld nicht im Fokus ist** | [Tastatur](/de/keyboard/) |
+| **Tastatur** | Deine Tastenbelegung, die Tasten für jeden Befehl, **Tastenhinweis anzeigen, wenn das Eingabefeld nicht im Fokus ist** und **Im Fenstertitel nennen, was angezeigt wird** | [Tastatur](/de/keyboard/) |
 | **Projekte** | Deine Projekte und für jedes seine Sorgfalt, wie es zusammenführt und wo es läuft | [Projekte](/de/projects/) |
 | **Intelligenz** | Deine KI-Abos, das Modell deines ersten Offiziers, die Modelle deiner Crew und ein Ausgabenlimit | [Abos und Kontingent](/de/subscriptions-and-quota/) |
 | **Leitfäden** | Anleitung, der dein erster Offizier bei bestimmten Arten von Arbeit folgt, auch deine eigene | [Leitfäden](/de/runbooks/) |

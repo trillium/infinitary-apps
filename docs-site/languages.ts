@@ -60,6 +60,8 @@ export const KEYBOARD_WORDS = [
   "keyboard.typingMark",
   "keyboard.overlay.heading",
   "keyboard.overlay",
+  "keyboard.windowTitle.heading",
+  "keyboard.windowTitle",
   "keyboard.every.heading",
   "keyboard.every",
   "keyboard.column.command",

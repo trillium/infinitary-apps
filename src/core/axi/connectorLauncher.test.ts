@@ -246,14 +246,17 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(braces.error?.message).toContain("too long");
 
-      // A string id longer than one 256-byte piece of the scan comes back whole.
-      const longId = `request-${"k".repeat(700)}`;
+      // A string id of 24 MB comes back whole in bounded time: a scan that copied the id so far
+      // on every 256-byte piece took over two minutes on it.
+      const longId = `request-${"k".repeat(24_000_000)}`;
+      const idStarted = Date.now();
       const named = await mcp.callStringIdLast(
         "tools/call",
         { name: "note", arguments: { text: "x".repeat(2048 * 1024) } },
         longId,
       );
       expect(named.error?.message).toContain("too long");
+      expect(Date.now() - idStarted).toBeLessThan(20_000);
 
       // A request past 1 MiB that is all short strings, empty arrays, escaped quotes or backslashes is
       // read in time that grows with its length: a scan that measured the whole line on every step

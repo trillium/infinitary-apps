@@ -121,6 +121,8 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     await setThemeViaSettings(page, "light", { close: false });
     await page.getByRole("tab", { name: "Intelligence" }).click();
     await openBox();
+    // The box is taller than the window now, and opening it keeps the Claude row in view.
+    await expect(row).toBeInViewport({ ratio: 1 });
     await regionShot(box, test.info().outputPath("pool-home-paused-light.png"));
 
     // Closing the box leaves the row saying which token is next.

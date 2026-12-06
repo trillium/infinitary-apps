@@ -3712,6 +3712,8 @@
 "settingsClaudePoolNextPassedReserve" = "%1$@ est descendu à sa réserve, donc ce jeton prend le relais.";
 "settingsClaudePoolNextPassedSpent" = "%1$@ est épuisé, donc ce jeton prend le relais.";
 "settingsClaudePoolNextPassedUnreadable" = "%1$@ n'a pas pu être lu, donc ce jeton prend le relais.";
+"settingsClaudePoolNextPausedReserve" = "%1$@ est en pause : c'est donc le premier jeton ouvert dans votre ordre. Il est descendu à la réserve, comme tous les autres jetons ouverts : l'ordre se poursuit.";
+"settingsClaudePoolNextPausedSpent" = "%1$@ est en pause : c'est donc le premier jeton ouvert dans votre ordre. Tous les jetons ouverts sont épuisés : l'ordre se poursuit.";
 "settingsClaudePoolOpen" = "Ouvrir";
 "settingsClaudePoolOverridden" = "Un fichier de réglages de cette exécution nomme les jetons : le groupe ci-dessous n'est pas utilisé avant sa fin.";
 "settingsClaudePoolProblemAccount" = "Donnez un nom au jeton.";

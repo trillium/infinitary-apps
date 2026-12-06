@@ -3712,6 +3712,8 @@
 "settingsClaudePoolNextPassedReserve" = "%1$@ 已降到预留额度，因此由这个令牌接手。";
 "settingsClaudePoolNextPassedSpent" = "%1$@ 已用完，因此由这个令牌接手。";
 "settingsClaudePoolNextPassedUnreadable" = "无法读取 %1$@，因此由这个令牌接手。";
+"settingsClaudePoolNextPausedReserve" = "%1$@ 已暂停，因此这是你的顺序中第一个可用的令牌。它已降到预留额度，但其他可用令牌也一样，因此按顺序继续。";
+"settingsClaudePoolNextPausedSpent" = "%1$@ 已暂停，因此这是你的顺序中第一个可用的令牌。所有可用令牌都已用完，因此按顺序继续。";
 "settingsClaudePoolOpen" = "打开";
 "settingsClaudePoolOverridden" = "本次运行的设置文件指定了令牌，因此在它结束前不会使用下面的令牌池。";
 "settingsClaudePoolProblemAccount" = "请给令牌起个名称。";

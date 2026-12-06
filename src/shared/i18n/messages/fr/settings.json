@@ -289,6 +289,8 @@
   "settingsClaudePoolNextPassedReserve": "{name} est descendu à sa réserve, donc ce jeton prend le relais.",
   "settingsClaudePoolNextPassedSpent": "{name} est épuisé, donc ce jeton prend le relais.",
   "settingsClaudePoolNextPassedUnreadable": "{name} n'a pas pu être lu, donc ce jeton prend le relais.",
+  "settingsClaudePoolNextPausedReserve": "{name} est en pause : c'est donc le premier jeton ouvert dans votre ordre. Il est descendu à la réserve, comme tous les autres jetons ouverts : l'ordre se poursuit.",
+  "settingsClaudePoolNextPausedSpent": "{name} est en pause : c'est donc le premier jeton ouvert dans votre ordre. Tous les jetons ouverts sont épuisés : l'ordre se poursuit.",
   "settingsClaudePoolOpen": "Ouvrir",
   "settingsClaudePoolOverridden": "Un fichier de réglages de cette exécution nomme les jetons : le groupe ci-dessous n'est pas utilisé avant sa fin.",
   "settingsClaudePoolProblemAccount": "Donnez un nom au jeton.",

@@ -3876,6 +3876,8 @@ public enum PhoneMessages {
     public static func `settingsClaudePoolNextPassedReserve`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedReserve", [`name`]) }
     public static func `settingsClaudePoolNextPassedSpent`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedSpent", [`name`]) }
     public static func `settingsClaudePoolNextPassedUnreadable`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedUnreadable", [`name`]) }
+    public static func `settingsClaudePoolNextPausedReserve`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPausedReserve", [`name`]) }
+    public static func `settingsClaudePoolNextPausedSpent`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPausedSpent", [`name`]) }
     public static func `settingsClaudePoolOpen`() -> String { PhoneWords.format("settingsClaudePoolOpen", []) }
     public static func `settingsClaudePoolOverridden`() -> String { PhoneWords.format("settingsClaudePoolOverridden", []) }
     public static func `settingsClaudePoolProblemAccount`() -> String { PhoneWords.format("settingsClaudePoolProblemAccount", []) }
@@ -9796,6 +9798,8 @@ extension PhoneWords {
         "settingsClaudePoolNextPassedReserve": ["name"],
         "settingsClaudePoolNextPassedSpent": ["name"],
         "settingsClaudePoolNextPassedUnreadable": ["name"],
+        "settingsClaudePoolNextPausedReserve": ["name"],
+        "settingsClaudePoolNextPausedSpent": ["name"],
         "settingsClaudePoolOpen": [],
         "settingsClaudePoolOverridden": [],
         "settingsClaudePoolProblemAccount": [],

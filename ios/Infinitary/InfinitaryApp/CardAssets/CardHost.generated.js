@@ -85530,6 +85530,62 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} could not be read, so this token takes over.`;
   }
+  function settingsClaudePoolNextPausedReserve(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} متوقف مؤقتًا، لذا هذا أول رمز مفتوح في ترتيبك. وصل إلى الاحتياطي، وكذلك كل رمز مفتوح آخر، لذا يستمر الترتيب.`;
+      case "de":
+        return `${name} ist pausiert, daher ist dies das erste offene Token in deiner Reihenfolge. Es ist bei der Reserve angelangt, ebenso wie jedes andere offene Token, daher läuft die Reihenfolge weiter.`;
+      case "es":
+        return `${name} está en pausa, así que este es el primer token abierto de tu orden. Llegó a la reserva, igual que todos los demás tokens abiertos, así que se sigue el orden.`;
+      case "fr":
+        return `${name} est en pause : c'est donc le premier jeton ouvert dans votre ordre. Il est descendu à la réserve, comme tous les autres jetons ouverts : l'ordre se poursuit.`;
+      case "ja":
+        return `${name} は一時停止中のため、これが順番で最初の使えるトークンです。予備枠まで減っていますが、ほかの使えるトークンも同じなので、順番どおりに進みます。`;
+      case "ko":
+        return `${name}은(는) 일시 중지되어 이 토큰이 순서에서 첫 번째로 쓸 수 있는 토큰입니다. 예비 한도까지 줄었지만 열려 있는 다른 토큰도 같아서 순서대로 진행합니다.`;
+      case "pt-BR":
+        return `${name} está pausado, então este é o primeiro token aberto na sua ordem. Chegou à reserva, assim como todos os outros tokens abertos, então a ordem segue.`;
+      case "zh-Hans":
+        return `${name} 已暂停，因此这是你的顺序中第一个可用的令牌。它已降到预留额度，但其他可用令牌也一样，因此按顺序继续。`;
+      case "zh-Hant":
+        return `${name} 已暫停，因此這是你的順序中第一個可用的權杖。它已降到預留額度，但其他可用權杖也一樣，因此依順序繼續。`;
+      case "en-XA":
+        return `[${name} îš þáûšéð, šö ţĥîš îš ţĥé ƒîŕšţ öþéñ ţöķéñ îñ ýöûŕ öŕðéŕ. Îţ îš ðöŵñ ţö ţĥé ŕéšéŕṽé, ƀûţ šö îš éṽéŕý öţĥéŕ öþéñ ţöķéñ, šö ţĥé öŕðéŕ ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is paused, so this is the first open token in your order. It is down to the reserve, but so is every other open token, so the order runs on.‬`;
+    }
+    return `${name} is paused, so this is the first open token in your order. It is down to the reserve, but so is every other open token, so the order runs on.`;
+  }
+  function settingsClaudePoolNextPausedSpent(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} متوقف مؤقتًا، لذا هذا أول رمز مفتوح في ترتيبك. استُنفدت كل الرموز المفتوحة، لذا يستمر الترتيب.`;
+      case "de":
+        return `${name} ist pausiert, daher ist dies das erste offene Token in deiner Reihenfolge. Alle offenen Tokens sind aufgebraucht, daher läuft die Reihenfolge weiter.`;
+      case "es":
+        return `${name} está en pausa, así que este es el primer token abierto de tu orden. Todos los tokens abiertos se agotaron, así que se sigue el orden.`;
+      case "fr":
+        return `${name} est en pause : c'est donc le premier jeton ouvert dans votre ordre. Tous les jetons ouverts sont épuisés : l'ordre se poursuit.`;
+      case "ja":
+        return `${name} は一時停止中のため、これが順番で最初の使えるトークンです。使えるトークンはすべて使い切ったので、順番どおりに進みます。`;
+      case "ko":
+        return `${name}은(는) 일시 중지되어 이 토큰이 순서에서 첫 번째로 쓸 수 있는 토큰입니다. 열려 있는 모든 토큰을 다 써서 순서대로 진행합니다.`;
+      case "pt-BR":
+        return `${name} está pausado, então este é o primeiro token aberto na sua ordem. Todos os tokens abertos se esgotaram, então a ordem segue.`;
+      case "zh-Hans":
+        return `${name} 已暂停，因此这是你的顺序中第一个可用的令牌。所有可用令牌都已用完，因此按顺序继续。`;
+      case "zh-Hant":
+        return `${name} 已暫停，因此這是你的順序中第一個可用的權杖。所有可用權杖都已用完，因此依順序繼續。`;
+      case "en-XA":
+        return `[${name} îš þáûšéð, šö ţĥîš îš ţĥé ƒîŕšţ öþéñ ţöķéñ îñ ýöûŕ öŕðéŕ. Éṽéŕý öþéñ ţöķéñ îš ûšéð ûþ, šö ţĥé öŕðéŕ ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is paused, so this is the first open token in your order. Every open token is used up, so the order runs on.‬`;
+    }
+    return `${name} is paused, so this is the first open token in your order. Every open token is used up, so the order runs on.`;
+  }
   function settingsClaudePoolOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -147270,6 +147326,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudePoolNextPassedReserve,
     settingsClaudePoolNextPassedSpent,
     settingsClaudePoolNextPassedUnreadable,
+    settingsClaudePoolNextPausedReserve,
+    settingsClaudePoolNextPausedSpent,
     settingsClaudePoolOpen,
     settingsClaudePoolOverridden,
     settingsClaudePoolProblemAccount,
@@ -151969,6 +152027,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudePoolNextPassedReserve": ["name"],
     "settingsClaudePoolNextPassedSpent": ["name"],
     "settingsClaudePoolNextPassedUnreadable": ["name"],
+    "settingsClaudePoolNextPausedReserve": ["name"],
+    "settingsClaudePoolNextPausedSpent": ["name"],
     "settingsClaudePoolOpen": [],
     "settingsClaudePoolOverridden": [],
     "settingsClaudePoolProblemAccount": [],

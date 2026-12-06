@@ -221,7 +221,7 @@ struct CardReadingStrip: View {
             HStack(spacing: PhoneTheme.space3) {
                 Text(PhoneMessages.phoneReadWord()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking)
                     .foregroundStyle(PhoneTheme.secondary).fixedSize()
-                Text(PhoneMessages.phoneReadLines(current: "\(reading.index + 1)", count: "\(reading.lines.count)"))
+                Text(PhoneMessages.phoneReadLines(count: "\(reading.lines.count)", current: "\(reading.index + 1)"))
                     .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
                     .accessibilityIdentifier("card-reading-count")
             }
@@ -266,6 +266,7 @@ struct CardReadingStrip: View {
 struct ReadAloudButton: View {
     let lines: [String]
     var card: String = CardReader.messageID
+    var identifier = "read-aloud-message"
     @AppStorage(CardReader.enabledKey) private var enabled = false
 
     var body: some View {
@@ -275,7 +276,7 @@ struct ReadAloudButton: View {
                     .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityLabel(PhoneMessages.phoneReadAloud())
-            .accessibilityIdentifier("read-aloud-message")
+            .accessibilityIdentifier(identifier)
         }
     }
 }

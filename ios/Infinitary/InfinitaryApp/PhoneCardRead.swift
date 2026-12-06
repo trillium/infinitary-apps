@@ -67,3 +67,31 @@ extension PhoneCardPane {
         }
     }
 }
+
+/// What stops a reading of this card, and what starts a waiting one: a modifier of its own, so the card's long chain of
+/// `onChange` handlers stays inside the compiler's type-checking time.
+struct PhoneCardReadingFollows: ViewModifier {
+    let card: PhoneCard
+    let shown: Bool
+    let host: CardWebHost
+    let readCardsAloud: Bool
+    let start: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onDisappear { CardReader.shared.handle(.closed(card: card.id)) }
+            // Reading stops as the sound does, and with the same reasons: another card in front, an answer, a revision, a clip.
+            .onChange(of: shown, initial: true) { _, shown in
+                if shown { CardReader.shared.setFront(card.id); start() }
+                else if CardReader.shared.front == card.id { CardReader.shared.setFront(nil) }
+            }
+            .onChange(of: card.isPast) { _, past in if past { CardReader.shared.handle(.answered(card: card.id)) } }
+            .onChange(of: card.currentUpdateID) { _, _ in CardReader.shared.handle(.revised(card: card.id)) }
+            // Only a demo recording makes sound; a picture or a log opening leaves a reading as it is.
+            .onChange(of: host.presentation?["type"].text == "demo") { _, open in if open { CardReader.shared.handle(.clipStarted) } }
+            // A Siri ask made while this card already shows and has drawn starts here; one made earlier starts as it draws.
+            .onChange(of: CardReader.shared.waiting?.card) { _, _ in start() }
+            .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
+            .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
+    }
+}

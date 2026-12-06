@@ -1012,7 +1012,7 @@ extension CardWebHost {
     func readLines() async -> [CardReadingPlan.BodyLine]? {
         guard drawn, failure == nil, let view, let frame = readFrame else { return nil }
         let result = try? await view.callAsyncJavaScript("return window.infRead ? window.infRead.lines() : null", arguments: [:],
-                                                         in: frame, contentWorld: CardReadScript.world)
+                                                         in: frame, in: CardReadScript.world)
         guard let value = try? PhoneJSON.read(result as Any) else { return nil }
         return value.list.compactMap(CardReadingPlan.BodyLine.init)
     }
@@ -1020,6 +1020,6 @@ extension CardWebHost {
     /// Tells the body's script whether a reading of this card is on, so a tap on a line names it.
     func readingOn(_ on: Bool) {
         guard let view, let frame = readFrame else { return }
-        view.callAsyncJavaScript("window.infRead?.reading(on)", arguments: ["on": on], in: frame, contentWorld: CardReadScript.world, completionHandler: nil)
+        view.callAsyncJavaScript("window.infRead?.reading(on)", arguments: ["on": on], in: frame, in: CardReadScript.world, completionHandler: nil)
     }
 }

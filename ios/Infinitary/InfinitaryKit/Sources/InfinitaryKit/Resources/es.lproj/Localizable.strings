@@ -3702,7 +3702,9 @@
 "settingsClaudePoolNextEveryHeld" = "Todos los tokens esperan un reinicio. Este vuelve primero, a las %1$@.";
 "settingsClaudePoolNextFirst" = "Es el primero de tu orden.";
 "settingsClaudePoolNextFirstPaused" = "%1$@ está en pausa, así que este es el primer token abierto de tu orden.";
+"settingsClaudePoolNextFirstReserve" = "Es el primero de tu orden. Llegó a la reserva, igual que todos los demás tokens abiertos, así que se sigue el orden.";
 "settingsClaudePoolNextFirstRoom" = "Es el primero de tu orden y todavía tiene margen.";
+"settingsClaudePoolNextFirstSpent" = "Es el primero de tu orden. Todos los tokens abiertos se agotaron, así que se sigue el orden.";
 "settingsClaudePoolNextLabel" = "El próximo turno usa";
 "settingsClaudePoolNextMostLeft" = "Es el que más cuota tiene disponible.";
 "settingsClaudePoolNextNone" = "Agrega un token para que los turnos de Claude tengan dónde ejecutarse.";
@@ -3710,6 +3712,7 @@
 "settingsClaudePoolNextPassedReserve" = "%1$@ llegó a su reserva, así que este token toma el relevo.";
 "settingsClaudePoolNextPassedSpent" = "%1$@ se agotó, así que este token toma el relevo.";
 "settingsClaudePoolNextPassedUnreadable" = "No se pudo leer %1$@, así que este token toma el relevo.";
+"settingsClaudePoolOpen" = "Abrir";
 "settingsClaudePoolOverridden" = "Un archivo de ajustes de esta ejecución nombra los tokens, así que el grupo de abajo no se usa hasta que termine.";
 "settingsClaudePoolProblemAccount" = "Ponle un nombre al token.";
 "settingsClaudePoolProblemAllowance" = "No se puede usar la fuente de cuota. Revisa la dirección o el archivo y deja {account} donde va el nombre del token.";

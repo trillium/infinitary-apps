@@ -180,3 +180,27 @@
   justify-content: space-between;
   gap: var(--space-3);
 }
+
+/* Under the Claude row the box sits inside the list's own frame, divided from the row by a line. */
+[data-subscriptions-list] .fm-pool {
+  margin-top: 0;
+}
+[data-subscriptions-list] .fm-pool .fm-pool-box {
+  border: 0;
+  border-top: 1px solid var(--line-1);
+  border-radius: 0;
+}
+.fm-pool:focus-visible {
+  outline: none;
+}
+.fm-pool-entry {
+  margin-top: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+}

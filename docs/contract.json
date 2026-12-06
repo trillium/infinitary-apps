@@ -84736,6 +84736,13 @@
               },
               "roomRead": {
                 "type": "boolean"
+              },
+              "low": {
+                "type": "string",
+                "enum": [
+                  "reserve",
+                  "spent"
+                ]
               }
             },
             "required": [
@@ -85077,6 +85084,13 @@
                       },
                       "roomRead": {
                         "type": "boolean"
+                      },
+                      "low": {
+                        "type": "string",
+                        "enum": [
+                          "reserve",
+                          "spent"
+                        ]
                       }
                     },
                     "required": [

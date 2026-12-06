@@ -95,6 +95,15 @@ describe("the box's words", () => {
     expect(poolNextReason(read)).toBe(m.settingsClaudePoolNextFirstRoom());
   });
 
+  it("says a top token at its reserve or used up hands nothing over, instead of claiming room", () => {
+    const low = (why: "reserve" | "spent") => ({
+      ...view,
+      next: { account: "Work", why: "first" as const, low: why },
+    });
+    expect(poolNextReason(low("reserve"))).toBe(m.settingsClaudePoolNextFirstReserve());
+    expect(poolNextReason(low("spent"))).toBe(m.settingsClaudePoolNextFirstSpent());
+  });
+
   it("names the paused token that sits above the next one", () => {
     const skipped = {
       ...view,

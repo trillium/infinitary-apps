@@ -3866,7 +3866,9 @@ public enum PhoneMessages {
     public static func `settingsClaudePoolNextEveryHeld`(`time`: String) -> String { PhoneWords.format("settingsClaudePoolNextEveryHeld", [`time`]) }
     public static func `settingsClaudePoolNextFirst`() -> String { PhoneWords.format("settingsClaudePoolNextFirst", []) }
     public static func `settingsClaudePoolNextFirstPaused`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextFirstPaused", [`name`]) }
+    public static func `settingsClaudePoolNextFirstReserve`() -> String { PhoneWords.format("settingsClaudePoolNextFirstReserve", []) }
     public static func `settingsClaudePoolNextFirstRoom`() -> String { PhoneWords.format("settingsClaudePoolNextFirstRoom", []) }
+    public static func `settingsClaudePoolNextFirstSpent`() -> String { PhoneWords.format("settingsClaudePoolNextFirstSpent", []) }
     public static func `settingsClaudePoolNextLabel`() -> String { PhoneWords.format("settingsClaudePoolNextLabel", []) }
     public static func `settingsClaudePoolNextMostLeft`() -> String { PhoneWords.format("settingsClaudePoolNextMostLeft", []) }
     public static func `settingsClaudePoolNextNone`() -> String { PhoneWords.format("settingsClaudePoolNextNone", []) }
@@ -3874,6 +3876,7 @@ public enum PhoneMessages {
     public static func `settingsClaudePoolNextPassedReserve`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedReserve", [`name`]) }
     public static func `settingsClaudePoolNextPassedSpent`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedSpent", [`name`]) }
     public static func `settingsClaudePoolNextPassedUnreadable`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextPassedUnreadable", [`name`]) }
+    public static func `settingsClaudePoolOpen`() -> String { PhoneWords.format("settingsClaudePoolOpen", []) }
     public static func `settingsClaudePoolOverridden`() -> String { PhoneWords.format("settingsClaudePoolOverridden", []) }
     public static func `settingsClaudePoolProblemAccount`() -> String { PhoneWords.format("settingsClaudePoolProblemAccount", []) }
     public static func `settingsClaudePoolProblemAllowance`() -> String { PhoneWords.format("settingsClaudePoolProblemAllowance", []) }
@@ -9783,7 +9786,9 @@ extension PhoneWords {
         "settingsClaudePoolNextEveryHeld": ["time"],
         "settingsClaudePoolNextFirst": [],
         "settingsClaudePoolNextFirstPaused": ["name"],
+        "settingsClaudePoolNextFirstReserve": [],
         "settingsClaudePoolNextFirstRoom": [],
+        "settingsClaudePoolNextFirstSpent": [],
         "settingsClaudePoolNextLabel": [],
         "settingsClaudePoolNextMostLeft": [],
         "settingsClaudePoolNextNone": [],
@@ -9791,6 +9796,7 @@ extension PhoneWords {
         "settingsClaudePoolNextPassedReserve": ["name"],
         "settingsClaudePoolNextPassedSpent": ["name"],
         "settingsClaudePoolNextPassedUnreadable": ["name"],
+        "settingsClaudePoolOpen": [],
         "settingsClaudePoolOverridden": [],
         "settingsClaudePoolProblemAccount": [],
         "settingsClaudePoolProblemAllowance": [],

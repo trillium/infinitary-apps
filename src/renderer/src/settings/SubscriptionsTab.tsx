@@ -39,6 +39,7 @@ import type { RowMenuItem } from "../design";
 import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
+import { focusWithRing } from "../design/focus";
 import { clockOf, offersKeepGoing, rowView } from "./accountRows";
 import { ClaudeTokenPoolBox, useClaudeTokenPool } from "./ClaudeTokenPoolBox";
 import { CostLimitRow } from "./CostLimitRow";
@@ -775,6 +776,19 @@ export function SubscriptionsTab() {
   const [modelsOpen, setModelsOpen] = useState(true);
   const pool = useClaudeTokenPool();
   const [poolOpen, setPoolOpen] = useState(false);
+  const poolBack = useRef<string | null>(null);
+  useEffect(() => {
+    if (poolOpen || poolBack.current === null) return;
+    const id = poolBack.current;
+    poolBack.current = null;
+    const opener =
+      id === ""
+        ? document.querySelector<HTMLElement>("[data-pool-entry] button")
+        : document.querySelector<HTMLElement>(
+            `[data-account-row="${CSS.escape(id)}"] .fm-subs-menu button`,
+          );
+    if (opener) focusWithRing(opener);
+  }, [poolOpen]);
   const [modelsFocus, setModelsFocus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
@@ -1164,6 +1178,11 @@ export function SubscriptionsTab() {
   );
   // The pool's row: the first Claude sign-in listed here.
   const poolAccountId = ordered.find((account) => account.providerId === CLAUDE_PROVIDER_ID)?.id;
+  // Closing the box puts focus back where it opened from: the Claude row's menu, or the entry.
+  const closePool = () => {
+    poolBack.current = poolAccountId ?? "";
+    setPoolOpen(false);
+  };
   const quotaRowFor = (account: AccountView): QuotaProviderView | undefined =>
     snapshot?.providers.find((row) => row.accountId === account.id);
   const seatProvider =
@@ -1351,6 +1370,9 @@ export function SubscriptionsTab() {
                     );
                   }}
                 />
+                {poolOpen && account.id === poolAccountId ? (
+                  <ClaudeTokenPoolBox pool={pool} onClose={closePool} />
+                ) : null}
                 {editedAccountId === account.id && accountsSave.error ? (
                   <div className="fm-connect-aside" data-account-error={account.id}>
                     <SettingError error={accountsSave.error} />
@@ -1459,12 +1481,19 @@ export function SubscriptionsTab() {
         )}
       />
       <CustomApiAccountsSection />
-      {poolOpen || poolAccountId === undefined ? (
-        <ClaudeTokenPoolBox
-          pool={pool}
-          {...(poolAccountId === undefined ? {} : { onClose: () => setPoolOpen(false) })}
-        />
-      ) : null}
+      {poolAccountId !== undefined ? null : poolOpen ? (
+        <ClaudeTokenPoolBox pool={pool} onClose={closePool} />
+      ) : (
+        <div className="fm-pool-entry" data-pool-entry="">
+          <span>
+            {m.settingsClaudePoolTitle()}
+            {pool.view ? ` · ${poolSummary(pool.view)}` : ""}
+          </span>
+          <Button variant="secondary" size="sm" onClick={() => setPoolOpen(true)}>
+            {m.settingsClaudePoolOpen()}
+          </Button>
+        </div>
+      )}
       <IntelligenceBoard
         firstmateModel={
           <FirstmateModelRow

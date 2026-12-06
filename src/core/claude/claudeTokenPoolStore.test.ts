@@ -393,6 +393,30 @@ describe("the Claude token pool a person keeps in Settings", () => {
     expect((await store.describe()).left).toEqual({ "mel@example.com": 10 });
   });
 
+  it("keeps the saved allowance source when a new one is refused", async () => {
+    const { store, dir } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    const place = join(dir, "{account}.json");
+    writeFileSync(
+      join(dir, "mel@example.com.json"),
+      JSON.stringify({ five_hour: { utilization: 30, resets_at: "2099-01-01T00:00:00Z" } }),
+    );
+    const base = { rule: "order" as const, reservePercent: 10, allowPlainHttp: false };
+    store.save({ ...base, source: "file", allowance: place });
+    expect((await store.describe()).left).toEqual({ "mel@example.com": 70 });
+    writeFileSync(
+      join(dir, "mel@example.com.json"),
+      JSON.stringify({ five_hour: { utilization: 90, resets_at: "2099-01-01T00:00:00Z" } }),
+    );
+    expect(store.save({ ...base, source: "file", allowance: join(dir, "no-slot.json") })).toEqual({
+      saved: false,
+      problem: "allowance",
+    });
+    store.pause("mel@example.com", false);
+    // The refused address did not replace the cached source, so its reading is still the first.
+    expect((await store.describe()).left).toEqual({ "mel@example.com": 70 });
+  });
+
   it("says when a run's settings file, not the saved pool, names the tokens", async () => {
     const { store, dir, file } = setup();
     await store.add({ account: "mel@example.com", value: MEL });

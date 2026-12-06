@@ -85256,6 +85256,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} is paused, so this is the first open token in your order.`;
   }
+  function settingsClaudePoolNextFirstReserve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هو الأول في ترتيبك. وصل إلى الاحتياطي، وكذلك كل رمز مفتوح آخر، لذا يستمر الترتيب.`;
+      case "de":
+        return `Es steht in deiner Reihenfolge ganz oben. Es ist bei der Reserve angelangt, ebenso wie jedes andere offene Token, daher läuft die Reihenfolge weiter.`;
+      case "es":
+        return `Es el primero de tu orden. Llegó a la reserva, igual que todos los demás tokens abiertos, así que se sigue el orden.`;
+      case "fr":
+        return `C'est le premier dans votre ordre. Il est descendu à la réserve, comme tous les autres jetons ouverts : l'ordre se poursuit.`;
+      case "ja":
+        return `順番の先頭です。予備枠まで減っていますが、ほかの使えるトークンも同じなので、順番どおりに進みます。`;
+      case "ko":
+        return `순서에서 첫 번째입니다. 예비 한도까지 줄었지만 열려 있는 다른 토큰도 같아서 순서대로 진행합니다.`;
+      case "pt-BR":
+        return `É o primeiro na sua ordem. Chegou à reserva, assim como todos os outros tokens abertos, então a ordem segue.`;
+      case "zh-Hans":
+        return `它排在你的顺序第一位。它已降到预留额度，但其他可用令牌也一样，因此按顺序继续。`;
+      case "zh-Hant":
+        return `它排在你的順序第一位。它已降到預留額度，但其他可用權杖也一樣，因此依順序繼續。`;
+      case "en-XA":
+        return `[Îţ îš ƒîŕšţ îñ ýöûŕ öŕðéŕ. Îţ îš ðöŵñ ţö ţĥé ŕéšéŕṽé, ƀûţ šö îš éṽéŕý öţĥéŕ öþéñ ţöķéñ, šö ţĥé öŕðéŕ ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is first in your order. It is down to the reserve, but so is every other open token, so the order runs on.‬`;
+    }
+    return `It is first in your order. It is down to the reserve, but so is every other open token, so the order runs on.`;
+  }
   function settingsClaudePoolNextFirstRoom() {
     switch (currentLanguage()) {
       case "ar":
@@ -85282,6 +85309,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It is first in your order and has room left.‬`;
     }
     return `It is first in your order and has room left.`;
+  }
+  function settingsClaudePoolNextFirstSpent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هو الأول في ترتيبك. استُنفدت كل الرموز المفتوحة، لذا يستمر الترتيب.`;
+      case "de":
+        return `Es steht in deiner Reihenfolge ganz oben. Alle offenen Tokens sind aufgebraucht, daher läuft die Reihenfolge weiter.`;
+      case "es":
+        return `Es el primero de tu orden. Todos los tokens abiertos se agotaron, así que se sigue el orden.`;
+      case "fr":
+        return `C'est le premier dans votre ordre. Tous les jetons ouverts sont épuisés : l'ordre se poursuit.`;
+      case "ja":
+        return `順番の先頭です。使えるトークンはすべて使い切ったので、順番どおりに進みます。`;
+      case "ko":
+        return `순서에서 첫 번째입니다. 열려 있는 모든 토큰을 다 써서 순서대로 진행합니다.`;
+      case "pt-BR":
+        return `É o primeiro na sua ordem. Todos os tokens abertos se esgotaram, então a ordem segue.`;
+      case "zh-Hans":
+        return `它排在你的顺序第一位。所有可用令牌都已用完，因此按顺序继续。`;
+      case "zh-Hant":
+        return `它排在你的順序第一位。所有可用權杖都已用完，因此依順序繼續。`;
+      case "en-XA":
+        return `[Îţ îš ƒîŕšţ îñ ýöûŕ öŕðéŕ. Éṽéŕý öþéñ ţöķéñ îš ûšéð ûþ, šö ţĥé öŕðéŕ ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is first in your order. Every open token is used up, so the order runs on.‬`;
+    }
+    return `It is first in your order. Every open token is used up, so the order runs on.`;
   }
   function settingsClaudePoolNextLabel() {
     switch (currentLanguage()) {
@@ -85475,6 +85529,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ could not be read, so this token takes over.‬`;
     }
     return `${name} could not be read, so this token takes over.`;
+  }
+  function settingsClaudePoolOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pt-BR":
+        return `Abrir`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
   }
   function settingsClaudePoolOverridden() {
     switch (currentLanguage()) {
@@ -147179,7 +147260,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudePoolNextEveryHeld,
     settingsClaudePoolNextFirst,
     settingsClaudePoolNextFirstPaused,
+    settingsClaudePoolNextFirstReserve,
     settingsClaudePoolNextFirstRoom,
+    settingsClaudePoolNextFirstSpent,
     settingsClaudePoolNextLabel,
     settingsClaudePoolNextMostLeft,
     settingsClaudePoolNextNone,
@@ -147187,6 +147270,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudePoolNextPassedReserve,
     settingsClaudePoolNextPassedSpent,
     settingsClaudePoolNextPassedUnreadable,
+    settingsClaudePoolOpen,
     settingsClaudePoolOverridden,
     settingsClaudePoolProblemAccount,
     settingsClaudePoolProblemAllowance,
@@ -151875,7 +151959,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudePoolNextEveryHeld": ["time"],
     "settingsClaudePoolNextFirst": [],
     "settingsClaudePoolNextFirstPaused": ["name"],
+    "settingsClaudePoolNextFirstReserve": [],
     "settingsClaudePoolNextFirstRoom": [],
+    "settingsClaudePoolNextFirstSpent": [],
     "settingsClaudePoolNextLabel": [],
     "settingsClaudePoolNextMostLeft": [],
     "settingsClaudePoolNextNone": [],
@@ -151883,6 +151969,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudePoolNextPassedReserve": ["name"],
     "settingsClaudePoolNextPassedSpent": ["name"],
     "settingsClaudePoolNextPassedUnreadable": ["name"],
+    "settingsClaudePoolOpen": [],
     "settingsClaudePoolOverridden": [],
     "settingsClaudePoolProblemAccount": [],
     "settingsClaudePoolProblemAllowance": [],

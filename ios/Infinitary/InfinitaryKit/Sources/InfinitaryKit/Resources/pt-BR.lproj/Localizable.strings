@@ -3702,7 +3702,9 @@
 "settingsClaudePoolNextEveryHeld" = "Todos os tokens esperam uma renovação. Este volta primeiro, às %1$@.";
 "settingsClaudePoolNextFirst" = "É o primeiro na sua ordem.";
 "settingsClaudePoolNextFirstPaused" = "%1$@ está pausado, então este é o primeiro token aberto na sua ordem.";
+"settingsClaudePoolNextFirstReserve" = "É o primeiro na sua ordem. Chegou à reserva, assim como todos os outros tokens abertos, então a ordem segue.";
 "settingsClaudePoolNextFirstRoom" = "É o primeiro na sua ordem e ainda tem folga.";
+"settingsClaudePoolNextFirstSpent" = "É o primeiro na sua ordem. Todos os tokens abertos se esgotaram, então a ordem segue.";
 "settingsClaudePoolNextLabel" = "O próximo turno usa";
 "settingsClaudePoolNextMostLeft" = "É o que tem mais franquia sobrando.";
 "settingsClaudePoolNextNone" = "Adicione um token para que os turnos do Claude tenham onde rodar.";
@@ -3710,6 +3712,7 @@
 "settingsClaudePoolNextPassedReserve" = "%1$@ chegou à reserva, então este token assume.";
 "settingsClaudePoolNextPassedSpent" = "%1$@ se esgotou, então este token assume.";
 "settingsClaudePoolNextPassedUnreadable" = "Não foi possível ler %1$@, então este token assume.";
+"settingsClaudePoolOpen" = "Abrir";
 "settingsClaudePoolOverridden" = "Um arquivo de ajustes desta execução nomeia os tokens, então o grupo abaixo não é usado até ela terminar.";
 "settingsClaudePoolProblemAccount" = "Dê um nome ao token.";
 "settingsClaudePoolProblemAllowance" = "Não foi possível usar a fonte de franquia. Confira o endereço ou o arquivo e mantenha {account} onde vai o nome do token.";

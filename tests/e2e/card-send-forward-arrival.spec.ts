@@ -8,6 +8,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { elsewhereWords } from "../../src/shared/projectFocus";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
@@ -231,6 +232,7 @@ test("a card of another project, held back by the project focus, comes to the fr
     await pressKey(pill, "Enter");
     await pressKey(page.locator('[data-project-focus-option="APP"]'), "Enter");
     await expect(pill).toHaveAttribute("data-pf-focused", "");
+    await expect(page.locator("[data-project-focus-elsewhere]")).toHaveText(elsewhereWords(1));
     await expect(shownCard(page, FOCUS_CARDS.held)).toHaveCount(0);
     expect(await sendToComputer(page, "pricing-review")).not.toHaveProperty("refusal");
     await expect(shownCard(page, FOCUS_CARDS.held)).toBeVisible();

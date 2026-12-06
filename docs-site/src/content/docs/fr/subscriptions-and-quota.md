@@ -111,6 +111,7 @@ Faites glisser un jeton, ou appuyez sur ses flèches, pour le déplacer.
 Chaque jeton a **En pause**, **Renommer**, **Remplacer le jeton** et **Retirer**.
 Pour en ajouter un, appuyez sur **Ajouter un jeton** et collez ce que `claude setup-token` affiche.
 Infinitary le garde dans le stockage protégé et n’en montre qu’une courte empreinte.
+Ou indiquez dans **Ajouter un jeton** le chemin d’un fichier de jeton que vous gardez vous-même : Infinitary affiche alors le chemin et jamais le jeton.
 **Dans mon ordre** utilise le premier jeton jusqu’à ce qu’il ne reste que votre réserve, puis passe au suivant.
 **Le plus de restant d’abord** utilise le jeton qui a le plus de quota restant.
 Pour lire le quota depuis une adresse web ou un fichier, mettez `{account}` à l'endroit où va le nom d'un jeton.

@@ -70,6 +70,7 @@ Drag a token, or press its arrows, to move it.
 Each token has **Paused**, **Rename**, **Replace token** and **Remove**.
 To add one, press **Add token** and paste what `claude setup-token` prints.
 Infinitary keeps it in protected storage and shows only a short fingerprint.
+Or give **Add token** the path of a token file you keep: Infinitary then shows the path and never reads out the token.
 **In my order** uses the first token until only your reserve is left, then moves to the next.
 **Most left first** uses the token with the most allowance left.
 To read allowance from a web address or a file, put `{account}` in it where a token's name goes.

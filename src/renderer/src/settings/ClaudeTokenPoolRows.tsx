@@ -34,6 +34,22 @@ export function ClaudeTokenPoolRows({
   send: PoolSend;
   announce: (words: string) => void;
 }) {
+  const list = useRef<HTMLOListElement>(null);
+  // A row that renames or is removed unmounts, so the menu to take focus is named before the
+  // request goes and found once the new view is drawn; "" means the Add token button.
+  const menuToFocus = useRef<string | null>(null);
+  useEffect(() => {
+    const account = menuToFocus.current;
+    if (account === null) return;
+    menuToFocus.current = null;
+    if (account !== "" && !view.tokens.some((token) => token.account === account)) return;
+    const rows = Array.from(list.current?.querySelectorAll<HTMLElement>("[data-pool-row]") ?? []);
+    const menu = rows
+      .find((row) => row.dataset.poolRow === account)
+      ?.querySelector<HTMLElement>("[data-pool-menu] button");
+    const target = account === "" ? document.querySelector<HTMLElement>("[data-pool-add]") : menu;
+    if (target) focusWithRing(target);
+  }, [view.tokens]);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ account: string; after: boolean } | null>(null);
   const move = (account: string, to: number) => {
@@ -54,13 +70,17 @@ export function ClaudeTokenPoolRows({
   };
   if (view.tokens.length === 0) return null;
   return (
-    <ol className="fm-pool-rows" data-pool-rows="">
+    <ol ref={list} className="fm-pool-rows" data-pool-rows="">
       {view.tokens.map((token, index) => (
         <ClaudeTokenPoolRow
           key={token.account}
           token={token}
           index={index}
           lastIndex={view.tokens.length - 1}
+          neighbour={view.tokens[index + 1]?.account ?? view.tokens[index - 1]?.account ?? ""}
+          onFocusMenu={(account) => {
+            menuToFocus.current = account;
+          }}
           next={!view.overridden && view.next?.account === token.account}
           left={view.left[token.account]}
           send={send}
@@ -84,6 +104,8 @@ function ClaudeTokenPoolRow({
   token,
   index,
   lastIndex,
+  neighbour,
+  onFocusMenu,
   next,
   left,
   send,
@@ -98,6 +120,8 @@ function ClaudeTokenPoolRow({
   token: Token;
   index: number;
   lastIndex: number;
+  neighbour: string;
+  onFocusMenu: (account: string | null) => void;
   next: boolean;
   left: number | undefined;
   send: PoolSend;
@@ -114,7 +138,8 @@ function ClaudeTokenPoolRow({
   const [busy, setBusy] = useState(false);
   const row = useRef<HTMLLIElement>(null);
   const name = token.account;
-  // A move to an end disables the arrow that was pressed, which would drop focus to the page.
+  // A move makes React reorder the row's node, which blurs the arrow that was pressed, and a move
+  // to an end also disables it, so focus goes back to the arrow that can press on or back.
   const refocus = useRef<{ to: number; arrow: string } | null>(null);
   useEffect(() => {
     const wanted = refocus.current;
@@ -124,8 +149,15 @@ function ClaudeTokenPoolRow({
     if (arrow) focusWithRing(arrow);
   }, [index]);
   const arrowTo = (to: number) => {
-    if (to === 0) refocus.current = { to, arrow: "[data-pool-down]" };
-    else if (to === lastIndex) refocus.current = { to, arrow: "[data-pool-up]" };
+    const arrow =
+      to === 0
+        ? "[data-pool-down]"
+        : to === lastIndex
+          ? "[data-pool-up]"
+          : to < index
+            ? "[data-pool-up]"
+            : "[data-pool-down]";
+    refocus.current = { to, arrow };
     onMove(to);
   };
   const close = () => {
@@ -134,12 +166,14 @@ function ClaudeTokenPoolRow({
     const menu = row.current?.querySelector<HTMLElement>("[data-pool-menu] button");
     if (menu) focusWithRing(menu);
   };
-  const run = async (change: ClaudeTokenPoolChange, then?: () => void) => {
+  const run = async (change: ClaudeTokenPoolChange, then?: () => void, focus?: string) => {
     setBusy(true);
+    if (focus !== undefined) onFocusMenu(focus);
     const refused = await send(change);
     setBusy(false);
     setProblem(refused);
     if (refused === null) then?.();
+    else if (focus !== undefined) onFocusMenu(null);
   };
   // A paused row is told by its switch, so the line beside it names only a hold or the share left.
   const state =
@@ -249,7 +283,9 @@ function ClaudeTokenPoolRow({
           busy={busy}
           problem={problem}
           onCancel={close}
-          onSave={(next) => run({ op: "rename", account: name, name: next }, close)}
+          onSave={(next) =>
+            run({ op: "rename", account: name, name: next }, () => setEdit(null), next.trim())
+          }
         />
       ) : null}
       {edit === "replace" ? (
@@ -275,7 +311,7 @@ function ClaudeTokenPoolRow({
               size="sm"
               data-pool-remove-confirm=""
               pending={busy}
-              onClick={() => void run({ op: "remove", account: name })}
+              onClick={() => void run({ op: "remove", account: name }, undefined, neighbour)}
             >
               {m.settingsClaudePoolRemoveConfirm()}
             </Button>

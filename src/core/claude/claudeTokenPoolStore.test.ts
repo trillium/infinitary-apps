@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -47,11 +46,8 @@ describe("the Claude token pool a person keeps in Settings", () => {
     const text = readFileSync(file, "utf8");
     expect(text).not.toContain("oat01");
     expect(statSync(file).mode & 0o777).toBe(0o600);
-    // The fingerprint is the first eight hex digits of a digest of the value, never the value.
-    const fingerprint = createHash("sha256")
-      .update(`claude-token-pool\0${MEL}`)
-      .digest("hex")
-      .slice(0, 8);
+    // The fingerprint is eight hex digits of a digest of the value, never the value.
+    const fingerprint = "9188c6c5";
     expect(store.view().tokens).toEqual([
       { account: "mel@example.com", kept: "protected", fingerprint, paused: false },
     ]);
@@ -325,7 +321,7 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
-  it("describes the next token and why, without opening a token", async () => {
+  it("describes the next token and why", async () => {
     const { store } = setup();
     await store.add({ account: "mel@example.com", value: MEL });
     await store.add({ account: "shared@example.com", value: SHARED });

@@ -1824,9 +1824,9 @@ Each row has `since`, when what it shows, `inFront`, `here` or `via` last change
 A repeated report moves nothing.
 Each window's or connection's own report is kept with it and forgotten when it goes (`onGone`, as `SomeoneHere` does), so a window that dies without saying so holds no row.
 The windows of this computer's program, and of a Mac that controls another, reach the first mate over one shared connection, so each window's report is kept by its `source` (`FrontKeeper`, `src/main/view/frontKeeper.ts`).
-A page that loads another document (a reload after a crash too), whose window is destroyed, or whose reporter stops (the app remounting under another language) has its last report sent again with `gone: true`, and the core forgets that source's entry; it is never a report that becomes the newest.
+A page that loads another document (a reload after a crash too), whose window is destroyed, or whose reporter stops (the app remounting under another language) is told to the first mate as a new report with `gone: true` (a stopped reporter sends one that shows nothing), and the core forgets that source's entry; it is never a report that becomes the newest.
 A window whose renderer crashed and has not loaded again keeps its last entry until it loads again or is destroyed, because the shell hears no end from a crashed page that stays.
-A panel that is mounted but not yet shown (the warm panel) reports nothing until the key shows it.
+A panel that is mounted but not yet shown (the warm panel) reports nothing until the key shows it, and one whose first reads failed never reports.
 At each welcome after a redial the program sends again the newest report of every page it still has, because a first mate that dropped forgot them.
 A row goes when no window of its surface has an entry left, or when that surface's last connection goes (`onViewDevice`); this computer's row has no entry only while no page of it is open.
 

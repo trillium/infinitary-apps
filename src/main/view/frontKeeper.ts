@@ -8,7 +8,8 @@ type Send = (args: unknown[]) => Promise<unknown>;
  * cannot tell a page that ended from the connection going. This keeps each
  * page's newest `inf:view:front` report by its source: it is told again at
  * every welcome, because a first mate that dropped forgot it, and a page
- * that goes (closed, destroyed, crashed) is told to the first mate as gone.
+ * that goes (its window destroyed, or its document replaced) is told to the first mate as
+ * gone; a page whose renderer crashed and stays is not heard to end.
  */
 export class FrontKeeper {
   private readonly pages = new Map<string, unknown[]>();

@@ -43,10 +43,12 @@ type Phase = "starting" | "cards" | "nothing";
  */
 export function CardOverlay() {
   const frontReport = useRef<FrontReporter | null>(null);
-  const [revealed, setRevealed] = useState(false);
-  // A warm panel is mounted before anyone sees it: it says what it shows once the key shows it.
+  // A warm panel is mounted before anyone sees it. `start` answers only once it is summoned, so
+  // the first ready of a page with cards is the panel shown; the page whose first reads failed
+  // only flashes without keys, and says nothing of what it shows.
+  const [framed, setFramed] = useState(false);
   useEffect(() => {
-    if (!revealed) return;
+    if (!framed) return;
     const reporter = startFrontReport({
       via: "panel",
       source: crypto.randomUUID(),
@@ -58,7 +60,7 @@ export function CardOverlay() {
       frontReport.current = null;
       reporter.stop();
     };
-  }, [revealed]);
+  }, [framed]);
   // A card that closes here takes focus with it: it lands on the next card, as in the window.
   useEffect(() => {
     const landing = focusLanding();
@@ -74,6 +76,7 @@ export function CardOverlay() {
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
   const [phase, setPhase] = useState<Phase>("starting");
+  const [revealed, setRevealed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     useShellStore.setState({ cardOverlayArriving: true });
@@ -157,7 +160,10 @@ export function CardOverlay() {
       observer.disconnect();
       clearTimeout(limit);
       shape.current?.now();
-      void window.infinitary.cardOverlay.ready(true).then(() => setRevealed(true));
+      void window.infinitary.cardOverlay.ready(true).then(() => {
+        setRevealed(true);
+        setFramed(true);
+      });
     };
     const check = () => {
       // With no card, the box alone is ready once drawn.

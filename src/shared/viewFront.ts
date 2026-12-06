@@ -44,7 +44,7 @@ export const frontReportSchema = z.strictObject({
    */
   source: z.string().min(1).max(64).optional(),
   /**
-   * The page of this `source` is gone (closed, destroyed or crashed): the core forgets its report,
+   * The page of this `source` is gone (its window destroyed, its document replaced, or its reporter stopped): the core forgets its report,
    * where a report that says it is not in front would still stand as the newest.
    */
   gone: z.literal(true).optional(),

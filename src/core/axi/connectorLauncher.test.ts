@@ -97,10 +97,18 @@ function client(service: string) {
       error?: { message: string };
     };
   };
+  const askStringId = async (method: string, params: unknown, name: string) => {
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method, params, id: name })}\n`);
+    await waitFor(() => lines.some((one) => one.includes(`"id":"${name}"`)), 90_000);
+    return JSON.parse(lines.find((one) => one.includes(`"id":"${name}"`)) ?? "null") as {
+      error?: { message: string };
+    };
+  };
   return {
     call: (method: string, params: unknown = {}) => ask(method, params),
     /** Starts a request and gives its answer later, so a second call can pass it. */
     send: (method: string, params: unknown = {}) => ask(method, params),
+    callStringIdLast: askStringId,
     callIdLast: (method: string, params: unknown = {}) => ask(method, params, true),
     close: () => child.kill(),
   };
@@ -237,6 +245,15 @@ describe("infinitary-axi mcp --as <name>", () => {
         arguments: { text: `{ \\"id\\": 1 ${"{".repeat(2048 * 1024)}` },
       });
       expect(braces.error?.message).toContain("too long");
+
+      // A string id longer than one 256-byte piece of the scan comes back whole.
+      const longId = `request-${"k".repeat(700)}`;
+      const named = await mcp.callStringIdLast(
+        "tools/call",
+        { name: "note", arguments: { text: "x".repeat(2048 * 1024) } },
+        longId,
+      );
+      expect(named.error?.message).toContain("too long");
 
       // A request past 1 MiB that is all short strings, empty arrays, escaped quotes or backslashes is
       // read in time that grows with its length: a scan that measured the whole line on every step

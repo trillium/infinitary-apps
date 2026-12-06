@@ -87,6 +87,13 @@ extension PhoneJourney {
         XCTAssertEqual(before["leaks"] as? Int, 0)
         let beforeCalls = try XCTUnwrap(before["calls"] as? [[String: Any]])
         XCTAssertTrue(beforeCalls.contains { $0["channel"] as? String == "inf:cards:seen-update" })
+        // The shown card is what the phone tells its computer is in front (docs/devices.md, "What is in front of the captain").
+        let front = beforeCalls.last { $0["channel"] as? String == "inf:view:front" }
+        let report = try XCTUnwrap((front?["args"] as? [[String: Any]])?.first)
+        let shows = try XCTUnwrap(report["shows"] as? [String: Any])
+        XCTAssertEqual(shows["kind"] as? String, "card")
+        XCTAssertNotNil(shows["cardId"] as? String)
+        XCTAssertEqual(report["inFront"] as? Bool, true)
         let leaveFrame = app.webViews.buttons["Try to leave the card"]
         reveal(leaveFrame); tapOnPhone(leaveFrame)
         // A loaded child cannot navigate away or contact the loopback endpoint; the form journey still works below.

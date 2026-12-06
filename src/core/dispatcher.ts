@@ -28,7 +28,7 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveWorkComputer } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import { asAView, askedFromAView } from "./askedFromAView";
+import { asAView, askedFromAView, askingView } from "./askedFromAView";
 import { batchesViewOf } from "./batches/viewSources";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { privateSiteChannels } from "./browser/privateSites";
@@ -831,6 +831,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:cards:seen": (cardId, offerId) => {
       services.supervisor.cards.seen(cardId, offerId);
+      return { ok: true as const };
+    },
+
+    "inf:view:front": (report) => {
+      services.frontSurfaces.reportAsker(report);
       return { ok: true as const };
     },
 

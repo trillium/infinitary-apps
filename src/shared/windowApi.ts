@@ -535,6 +535,10 @@ export type FirstmateApi = {
     /** The window: takes the kept words, once, or null when none are kept. */
     takeKept: () => Promise<import("./overlayDraft").MainDraft | null>;
   };
+  /** What this window or panel shows the captain now (docs/devices.md, "What is in front of the captain"). */
+  view: {
+    front: (report: import("./viewFront").FrontReport) => Promise<{ ok: true }>;
+  };
   /** Settings -> Devices (docs/devices.md): the captain's own, on this Mac's window. */
   devices: {
     /**

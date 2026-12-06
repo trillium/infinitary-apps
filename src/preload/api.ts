@@ -315,6 +315,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onKept: (listener) => subscribe("inf:composer:kept", () => listener()),
       takeKept: () => invoke("inf:composer:take-kept"),
     },
+    view: {
+      front: (report) => invoke("inf:view:front", report),
+    },
     devices: {
       shown: () => invoke("inf:devices:shown"),
       list: () => invoke("inf:devices:list"),

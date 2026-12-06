@@ -1744,6 +1744,7 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 
 | Channel | Reach | Catalog action |
 | --- | --- | --- |
+| `inf:view:front` | views | none: what a window, the card panel, a controlling Mac or the phone shows now ("What is in front of the captain") |
 | `inf:devices:list` | views | the current value of both actions below |
 | `inf:devices:invite` | views | `device-invite`, tier `hands` |
 | `inf:devices:remove` | views | `device-remove`, tier `hands`; a computer that runs work out of reach takes `when-back` or `now` |
@@ -1801,6 +1802,36 @@ A crewmate hears it in three places, and only while another computer or phone is
 The host names the places and decides one thing from them: input from a paired phone or iPad counts as the captain having left their computers, so the first mate tells each window's program (`inf:window:captain-on-phone`) and the phone hears the cards that come meanwhile (`docs/phone-push.md`, "When the computer sends").
 Whether a card needs the captain somewhere, and whether a wait can start, are the crewmate's (`docs/principles.md`, "Build the agent's reach, never its verdicts").
 A click from a script in a card's frame names no window.
+
+## What is in front of the captain
+
+Each surface tells the first mate's computer what it shows, so the computer knows which card is in front on the window here, on a Mac that controls it and on a phone, when more than one is open.
+A surface is each window of this computer and its card panel over other apps (both ask with no device, so they are one surface, `home`), each paired Mac that controls this one, and each paired phone or iPad, keyed by the device the connection proved (`askingView()`).
+
+A surface sends `inf:view:front` (`view-front.md`, `frontReportSchema` in `src/shared/viewFront.ts`) whenever one of these changes:
+
+- `shows`: a card with its card id, lifecycle and offer; a past card; a task with its tab (`info`, `cards`, `activity`, `browser` or `crewmate`); the conversation; a panel; or nothing, as in Settings or on a resting list.
+- `inFront`: the surface is the one in front now, a window visible and focused, a phone app active.
+  The phone sends `false` as it goes inactive or to the background.
+- `here`: someone is at the computer or phone, or `null` where it cannot tell.
+- `touchedAt` and `via` (`window` or `panel`): the captain's last touch, which a surface sends at most once in five seconds when it alone changed.
+- `source`: which of one device's windows reports.
+  A window that is not the one in front says `inFront: false` without taking the front from the window that said `true`.
+
+The core keeps the newest report per surface in `FrontSurfaces` (`src/core/devices/frontSurfaces.ts`), the one writer, in memory only and never saved.
+Each row has `since`, when what it shows, `inFront`, `here` or `via` last changed, and a change number: one counter for the computer that every kept change, and every dropped row, moves, so a reader can wait for the next change.
+A repeated report moves nothing.
+A row goes when its surface's last connection goes (`onViewDevice`); this computer's own row stays until its window reports it is not in front.
+
+Where it is sent:
+
+- The desktop window and the card panel (`startFrontReport`, `src/renderer/src/app/frontReport.ts`) send only to a home whose healthcheck lists `view-front`, and a Mac that controls another sends only while that Mac is in reach, again at each reconnect.
+  A window sends `inFront: false` as its page goes.
+- The phone (`PhoneFrontOutbox`, `PhoneWorkspace`) sends only to a computer whose welcome lists `view-front`, only while it may change things, and again at each connection.
+- A home without the change refuses the request, and a view never sends it there.
+
+"In front" means what the surface shows, not where the captain's eyes are, and a phone's row goes soon after iOS stops the app in the background.
+Nothing reads the rows yet: a later change serves them to a connector's `front` tool.
 
 ## Settings -> Devices
 

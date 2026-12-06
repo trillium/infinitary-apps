@@ -117,6 +117,16 @@ const windowTouches: Touches = {
   },
 };
 
+/** When this window last heard a key or the pointer; null before any. */
+export function lastWindowTouchAt(): number | null {
+  return Number.isFinite(lastWindowTouch) ? lastWindowTouch : null;
+}
+
+/** Calls `listener` at each key or pointer move in this window; returns its stop. */
+export function onWindowTouched(listener: () => void): () => void {
+  return windowTouches.onWindowTouch(listener);
+}
+
 /** Choose only a request the home advertised; legacy reports keep their two arguments. */
 export async function reportDrawnUpdate(
   card: Pick<Card, "id" | "offerId" | "lifecycleId" | "currentUpdateId">,

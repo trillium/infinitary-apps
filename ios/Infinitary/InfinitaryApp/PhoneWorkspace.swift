@@ -135,6 +135,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     let tasks: Tasks?
     let composer: Composer?
     @Environment(\.scenePhase) private var scenePhase
+    @State private var front = PhoneFrontOutbox()
     @State private var panelKeySelected = false
     @Environment(\.horizontalSizeClass) private var horizontalSize
     @Environment(\.verticalSizeClass) private var verticalSize
@@ -245,6 +246,37 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private enum Rail: Hashable { case tasks, activity, panels }
     /// The wide layout (an iPad on its side, an open Duo) always shows the stage with its sidebar, without losing the compact tab selection.
     private var shown: PhoneTab { wideBar || homeAhead ? .home : selection }
+
+    /// Sends what this phone shows to a computer that keeps it, once per change (`PhoneFrontOutbox`).
+    private func tellFront() {
+        guard session.homeHearsFront, session.canChange, let argument = front.take(frontReport, now: Date()) else { return }
+        Task {
+            do { _ = try await session.request(.viewFront, args: [argument], as: PhoneJSON.self) }
+            catch { front.failed() }
+        }
+    }
+
+    /// What this phone shows the captain, for the computer's rows of what is in front (docs/devices.md, "What is in
+    /// front of the captain"): the entry on screen, whether the app is active, and the last touch.
+    private var frontReport: PhoneFrontReport {
+        let active = scenePhase == .active
+        let shows: PhoneFrontReport.Shows
+        if let task = messageContext.taskID {
+            shows = .task(id: task, tab: "info")
+        } else if shown == .home, messageContext.cardsVisible {
+            switch messageContext.card {
+            case .current(let id):
+                let card = session.cards.first { $0.id == id }
+                shows = .card(id: id, lifecycle: card?.lifecycleID, offer: card?.offerID)
+            case .past(let id): shows = .pastCard(id: id)
+            case nil: shows = .nothing
+            }
+        } else {
+            shows = .nothing
+        }
+        let touched = messageContext.lastTouch.map { Int($0.at.timeIntervalSince1970 * 1000) }
+        return PhoneFrontReport(shows: shows, inFront: active, here: active ? true : nil, touchedAt: touched)
+    }
     private var tabs: [PhoneTab] {
         PhoneTab.allCases.filter { ($0 != .tasks || tasks != nil) && ($0 != .panels || panels.available) }
     }
@@ -337,6 +369,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
+        .onChange(of: frontReport, initial: true) { _, _ in tellFront() }
+        // A connection that came back, or a phone that may change things now, finds no row of this phone there.
+        .onChange(of: session.contact) { _, _ in front = PhoneFrontOutbox(); tellFront() }
+        .onChange(of: session.canChange) { _, _ in front = PhoneFrontOutbox(); tellFront() }
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
         .onChange(of: shown) { _, tab in if tab != .home { dismissPhoneKeyboard() } }

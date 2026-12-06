@@ -36,6 +36,7 @@ import type { CardAdds } from "./devices/cardAdds";
 import type { Computers } from "./devices/computers";
 import type { DeviceSignIns } from "./devices/deviceSignIns";
 import type { FarBuild } from "./devices/farBuilds";
+import type { FrontSurfaces } from "./devices/frontSurfaces";
 import type { NearbyMacs } from "./devices/nearby";
 import type { DevicePairing } from "./devices/pairing";
 import type { PhoneDoor } from "./devices/phoneDoor";
@@ -130,6 +131,8 @@ export type CoreServices = {
   cardDrafts: CardDrafts;
   /** Where the captain's input comes from: the computer or phone whose window sent it (docs/devices.md). */
   captainPlaces: CaptainPlaces;
+  /** What each view shows the captain now (docs/devices.md, "What is in front of the captain"). */
+  frontSurfaces: FrontSurfaces;
   /** Whether someone is at a computer that shows this first mate, which holds a phone's pushes (docs/phone-push.md). */
   someoneHere: SomeoneHere;
   auth: PiAuthService;

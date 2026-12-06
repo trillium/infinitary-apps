@@ -66,12 +66,22 @@ import {
   standbyReadySchema,
   standbyViewsSchema,
 } from "../standby";
+import { frontReportSchema } from "../viewFront";
 import { windowAnswerSchema, windowAskSchema } from "../windowAsks";
 import { workSetupReportSchema } from "../workSetup";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** Your computers and phones: who is in reach, pairing, their sign-ins and joining another Mac. */
 export const deviceChannels = {
+  // What each view shows now (`view-front`, docs/devices.md, "What is in
+  // front of the captain"); the core keeps the newest report per surface.
+  "inf:view:front": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([frontReportSchema]),
+    response: okSchema,
+  },
   // Shared live observations carry no sign-in or device-management authority.
   "inf:computers:presence": {
     effect: "read",

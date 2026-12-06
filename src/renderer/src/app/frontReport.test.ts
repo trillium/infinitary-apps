@@ -1,0 +1,165 @@
+/**
+ * What a window tells the home it shows (docs/devices.md, "What is in front
+ * of the captain"): `inf:view:front` goes whenever the shown entry, being in
+ * front, someone being there or a touch changes, and only to a home that
+ * lists `view-front`.
+ */
+import type { Card } from "@shared/cards";
+import type { FrontReport } from "@shared/viewFront";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePresence } from "../ambient/presence";
+import { type FrontPage, frontShows, startFrontReport, TOUCH_REPORT_EVERY_MS } from "./frontReport";
+import { useShellStore } from "./store";
+
+const card = (id: string): Card =>
+  ({ id, lifecycleId: "life-1", offerId: "offer-1", title: id, actions: [] }) as unknown as Card;
+
+function shell(over: Record<string, unknown>) {
+  useShellStore.setState({
+    view: "home",
+    cardView: "stack",
+    cardIndex: 0,
+    heldBackCardIds: [],
+    records: [],
+    cards: [],
+    ...over,
+  } as never);
+}
+
+describe("frontShows", () => {
+  afterEach(() => useShellStore.setState(useShellStore.getInitialState()));
+
+  it("tells apart a card, a past card, a task's tab, the conversation, a panel and nothing", () => {
+    const read = () => frontShows(useShellStore.getState());
+    shell({});
+    expect(read()).toEqual({ kind: "nothing" });
+    shell({ cards: [card("card-a")] });
+    expect(read()).toEqual({
+      kind: "card",
+      cardId: "card-a",
+      lifecycleId: "life-1",
+      offerId: "offer-1",
+    });
+    shell({ records: [{ pastCardId: "card-old" }] });
+    expect(read()).toEqual({ kind: "past-card", cardId: "card-old" });
+    shell({ records: [{ taskId: "INF-1", view: "activity" }] });
+    expect(read()).toEqual({ kind: "task", taskId: "INF-1", tab: "activity" });
+    shell({ records: [{ taskId: "INF-1" }] });
+    expect(read()).toEqual({ kind: "task", taskId: "INF-1", tab: "info" });
+    shell({ records: [{ browserTaskId: "INF-2" }] });
+    expect(read()).toEqual({ kind: "task", taskId: "INF-2", tab: "browser" });
+    shell({ records: [{ crewmateTaskId: "INF-3" }] });
+    expect(read()).toEqual({ kind: "task", taskId: "INF-3", tab: "crewmate" });
+    shell({ records: [{ conversation: { text: "hi" } }] });
+    expect(read()).toEqual({ kind: "conversation" });
+    shell({ cards: [card("card-a")], view: "settings" });
+    expect(read()).toEqual({ kind: "nothing" });
+  });
+});
+
+describe("startFrontReport", () => {
+  let clock = 1_000;
+  let front = true;
+  let touched: number | null = null;
+  let changed: () => void = () => {};
+  let left: () => void = () => {};
+  const page: FrontPage = {
+    inFront: () => front,
+    here: () => true,
+    touchedAt: () => touched,
+    follow: (onChange, onLeave) => {
+      changed = onChange;
+      left = onLeave;
+      return () => {};
+    },
+  };
+  const sent: FrontReport[] = [];
+
+  const start = (changes: string[]) =>
+    startFrontReport({
+      via: "window",
+      source: "window-1",
+      send: async (report) => {
+        sent.push(report);
+        return { ok: true };
+      },
+      home: async () => ({ changes }),
+      page,
+      now: () => clock,
+    });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    clock = 1_000;
+    front = true;
+    touched = null;
+    sent.length = 0;
+    shell({ cards: [card("card-a")] });
+    usePresence.setState({ away: false, watched: true, read: true });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    useShellStore.setState(useShellStore.getInitialState());
+  });
+
+  it("sends the shown card, then each change, and never the same report twice", async () => {
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toEqual({
+      shows: { kind: "card", cardId: "card-a", lifecycleId: "life-1", offerId: "offer-1" },
+      inFront: true,
+      here: true,
+      touchedAt: null,
+      via: "window",
+      source: "window-1",
+    });
+
+    changed();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toHaveLength(1);
+
+    front = false;
+    changed();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent.map((report) => report.inFront)).toEqual([true, false]);
+
+    shell({ cards: [card("card-b")] });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent[2]?.shows).toMatchObject({ kind: "card", cardId: "card-b" });
+    reporter.stop();
+  });
+
+  it("sends a touch alone at most once in the touch interval", async () => {
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    touched = 1_100;
+    clock += 100;
+    changed();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toHaveLength(1);
+    clock += TOUCH_REPORT_EVERY_MS;
+    await vi.advanceTimersByTimeAsync(TOUCH_REPORT_EVERY_MS);
+    expect(sent.map((report) => report.touchedAt)).toEqual([null, 1_100]);
+    reporter.stop();
+  });
+
+  it("says it is not in front as the page goes", async () => {
+    const reporter = start(["view-front"]);
+    await vi.advanceTimersByTimeAsync(100);
+    left();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sent.map((report) => report.inFront)).toEqual([true, false]);
+    reporter.stop();
+  });
+
+  it("sends nothing to a home that does not list view-front", async () => {
+    const reporter = start(["card-current-update-seen"]);
+    await vi.advanceTimersByTimeAsync(100);
+    front = false;
+    changed();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(sent).toEqual([]);
+    reporter.stop();
+  });
+});

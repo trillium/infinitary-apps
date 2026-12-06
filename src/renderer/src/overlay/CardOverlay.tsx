@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
+import { startFrontReport } from "../app/frontReport";
 import { guardHeldPresses } from "../app/heldKeys";
 import { mainDraftOf } from "../app/lendDraft";
 import { followNotTypingKeys } from "../app/notTypingKeys";
@@ -41,6 +42,16 @@ type Phase = "starting" | "cards" | "nothing";
  * and the window's message, back before it goes.
  */
 export function CardOverlay() {
+  useEffect(
+    () =>
+      startFrontReport({
+        via: "panel",
+        source: crypto.randomUUID(),
+        send: (report) => window.infinitary.view.front(report),
+        home: () => window.infinitary.app.healthcheck(),
+      }).stop,
+    [],
+  );
   // A card that closes here takes focus with it: it lands on the next card, as in the window.
   useEffect(() => {
     const landing = focusLanding();

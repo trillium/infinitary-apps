@@ -350,6 +350,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:cards:seen": ["not-a-setting", "View stamp"],
   "inf:cards:seen-update": ["not-a-setting", "View stamp"],
+  "inf:view:front": ["not-a-setting", "View stamp"],
   "inf:settings:sharing:viewed": ["not-a-setting", "View stamp"],
   "inf:settings:own-list:remove": [
     "window",

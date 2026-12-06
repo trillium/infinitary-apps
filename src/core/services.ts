@@ -24,6 +24,7 @@ import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
+import { FrontSurfaces } from "./devices/frontSurfaces";
 import { startHomeDevices } from "./devices/homeDevices";
 import { saveThereFor } from "./devices/saveThere";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
@@ -853,6 +854,12 @@ export async function createServices(
     now: ticker.now,
     onPhone: () => emit("inf:window:captain-on-phone", {}),
   });
+  // What each view shows the captain now, in memory only; a surface's row
+  // goes with its last connection (docs/devices.md, "What is in front of the captain").
+  const frontSurfaces = new FrontSurfaces({ now: ticker.now });
+  workDevices.onViewDevice((contact) => {
+    if (contact.contact === "gone") frontSurfaces.drop(contact.deviceId);
+  });
   // What a /feedback report's command reads and keeps (docs/feedback.md).
   const feedbackHost = startHomeFeedback({
     host,
@@ -1535,6 +1542,7 @@ export async function createServices(
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
     cardDrafts,
     captainPlaces,
+    frontSurfaces,
     timeline,
     auth,
     vault,

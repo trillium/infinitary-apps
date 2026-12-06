@@ -18,6 +18,7 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
+import { startFrontReport } from "./frontReport";
 import { HomeMate } from "./HomeMate";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
@@ -39,6 +40,16 @@ import { TopBar } from "./TopBar";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
+  useEffect(
+    () =>
+      startFrontReport({
+        via: "window",
+        source: crypto.randomUUID(),
+        send: (report) => window.infinitary.view.front(report),
+        home: () => window.infinitary.app.healthcheck(),
+      }).stop,
+    [],
+  );
   useEffect(() => {
     const landing = focusLanding();
     const stopGuard = guardLostFocus(giveHandedFocusBack, landing);

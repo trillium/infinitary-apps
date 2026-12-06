@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "view-front",
+      "reason": "Windows, the card panel, controlling Macs and the phone report which card is in front to the first mate's computer, which only keeps it in memory; nothing reads it yet, so a person notices nothing."
+    }
+  ]
+}

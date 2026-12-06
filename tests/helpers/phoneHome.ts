@@ -129,8 +129,7 @@ const MERGE_SINCE_SEEN_SUMMARY =
 // within about 8 seconds of the stall and a choice waits 4 seconds for its answer; a stall that outlasts both still
 // leaves the card failed and the choice unsent, and frees the page for the next read.
 const STALL_SCRIPT = "const stallEnds = Date.now() + 15000; while (Date.now() < stallEnds) {}";
-// The captain's message the asked card is about (INF-1610): long and in paragraphs,
-// as a real message can be, so the phone shows its start and opens the rest on request.
+// The captain's message the asked card is about (INF-1610): long, so the phone shows its start and opens the rest.
 const PHONE_ASKED_MESSAGE = [
   "did something change about how we order the cards in the stack? this morning a card I had replied under jumped behind two newer notes, and then the merge card for the footer fix showed up first.",
   "could you check what changed in the last few days, and whether the order is still the one we agreed on?",
@@ -629,7 +628,8 @@ export async function startPhoneHome(
             "inf:cards:seen-update",
             "inf:cards:media",
             "inf:cards:minimize",
-          ].includes(channel)
+          ].includes(channel) ||
+          channel === "inf:view:front"
         )
           cardRequests.push({ channel, args });
         newCards.refuse(channel, args);

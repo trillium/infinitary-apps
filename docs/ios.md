@@ -734,6 +734,12 @@ An item opens an automation's own page in Automation or a project's in Projects;
 A section opened this way before Settings has read the computer's pages waits for its answer instead of falling back to the list.
 Task moves (`moves`) are not offered to a panel on the phone yet, so its page refuses them as actions it was not given.
 
+## What the phone shows the computer
+
+The phone tells a computer whose welcome lists `view-front` what it shows, so the computer knows which card is in front on the phone and in a window (`docs/devices.md`, "What is in front of the captain").
+`PhoneWorkspace.frontReport` is the entry on screen (a card with its lifecycle and offer, a past card, or a task), whether the app is active, and the last touch; `PhoneFrontOutbox` (`PhoneFront.swift`, `PhoneFrontTests`) sends it once per change and a touch alone at most once in five seconds.
+It sends `inFront: false` as the app goes inactive or to the background, again after each reconnect, and nothing while the phone only reads.
+
 ## Talk and tasks
 
 The message box keeps the conversation's last two rounds above its native multiline field, by the Mac's rules and in its Chat layout (`docs/composer.md`, "The last turn" and "The conversation"; INF-1517, INF-1771, INF-6337): the captain's words in a grey bubble on the right, each reply beside the first mate's mark on the left, the older round at half strength and only the newest while a card is up or the box stands at the top for Apple Pencil.

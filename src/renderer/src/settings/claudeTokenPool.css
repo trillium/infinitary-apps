@@ -1,4 +1,5 @@
 .fm-pool {
+  position: relative;
   margin-top: var(--space-6);
   display: grid;
   gap: var(--space-4);
@@ -197,9 +198,16 @@
   border-top: 1px solid var(--line-1);
   border-radius: 0;
 }
+/* The box's opaque panels paint over the section's own shadow, so the ring draws above them. */
 [data-subscriptions-list] .fm-pool:focus-visible {
   outline: none;
+}
+[data-subscriptions-list] .fm-pool:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   box-shadow: var(--focus-ring-inset);
+  pointer-events: none;
 }
 /* The row above an open box keeps clear of the window header when the box scrolls it into view. */
 [data-subscriptions-list] > :has(+ .fm-pool) {

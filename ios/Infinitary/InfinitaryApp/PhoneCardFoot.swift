@@ -239,6 +239,9 @@ extension PhoneCardPane {
                 TextField(PhoneCardWords.replyHint, text: $reply, axis: .vertical).lineLimit(messageContext.pencilRoom ? 4...5 : 1...5)
                     .padding(.vertical, PhoneTheme.space2).frame(minHeight: 44)
                     .focused($replyFocus, equals: side).accessibilityIdentifier("card-reply")
+                    .phonePastesPictures(into: $photos, problem: $problem, sets: session.homeTakesPictureSets,
+                                         failed: PhoneMessages.phoneCardsPhotoNotAdded(),
+                                         enabled: PhonePictureBudget.hasRoom(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) && !host.changing)
                     .onAppear { if pendingFocus == side { replyFocus = side; pendingFocus = nil } }
                 // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {

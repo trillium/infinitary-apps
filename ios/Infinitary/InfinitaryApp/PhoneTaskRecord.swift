@@ -704,6 +704,10 @@ struct PhoneTaskRecord: View {
                     .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.crewField).accessibilityIdentifier("steer-box")
                     // The captain: steering from a record in the panel's place brings the panel above the fold.
                     .focused($steerFocused).phonePanelField(steerFocused)
+                    .phonePastesPictures(into: $steerPhotos, problem: $problem, sets: session.homeTakesPictureSets,
+                                         failed: PhoneMessages.phoneComposerPhotoFailed(),
+                                         enabled: photosOffered && !steerLoading && !busy && session.canChange
+                                            && PhonePictureBudget.hasRoom(held: sizes, sets: session.homeTakesPictureSets))
                 Button { steer(photosOffered: photosOffered) } label: {
                     Label(PhoneMessages.phoneRecordSteer(), systemImage: "arrow.up.circle.fill").labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())

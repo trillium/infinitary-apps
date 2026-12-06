@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "phone-paste-pictures",
+      "kind": "improvement",
+      "title": "Paste pictures into the message box on iPhone and iPad",
+      "body": "Copy a picture, then Paste, or press Command-V on a keyboard, in the message box, a card's reply field or a task's steer box on your iPhone or iPad, and it joins the pictures you are sending, the same as one you chose from Photos. Words you paste still paste as words.",
+      "area": "message-box",
+      "noPicture": "The pasted picture shows as the same small chip the Photos picker already makes, so no new view appears.",
+      "noDocsSite": "The docs site does not describe how the phone's message box takes pictures, so no page needs to change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -116,6 +116,9 @@ struct MessageComposer: View {
                         .padding(.vertical, PhoneTheme.space3).frame(minHeight: 48)
                         .padding(.leading, 3)
                         .accessibilityIdentifier("message-box")
+                        .phonePastesPictures(into: $photos, problem: $problem, sets: session.homeTakesPictureSets,
+                                             failed: PhoneMessages.phoneComposerPhotoFailed(),
+                                             enabled: !loading && PhonePictureBudget.hasRoom(held: photoSizes, sets: session.homeTakesPictureSets) && !session.messagesWhileReading)
                         .simultaneousGesture(TapGesture().onEnded { messageContext.replyTucked = false })
                     Button { send() } label: {
                         Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))

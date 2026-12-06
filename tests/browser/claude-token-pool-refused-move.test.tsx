@@ -3,9 +3,11 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 import { ClaudeTokenPoolRows } from "../../src/renderer/src/settings/ClaudeTokenPoolRows";
+import * as m from "../../src/shared/i18n/messages.generated";
 
 // SCR-120's token pool box, review INA-281 R2: a move the store refuses says why in the
-// box's live line, and the arrow that asked for it does not pull focus on a later move.
+// box's live line and in a visible alert line, and the arrow that asked for it does not pull
+// focus on a later move. A refused pause shows the same alert line, and a new view clears it.
 
 const REFUSAL = "The pool could not be saved.";
 
@@ -51,13 +53,24 @@ test("a refused arrow move announces the refusal and leaves focus where the pers
       mount.querySelector<HTMLElement>(`[data-pool-row="${name}"] [data-pool-${which}]`);
     arrow("Work", "down")?.click();
     await expect.poll(() => said).toEqual([REFUSAL]);
+    const refusal = () => mount.querySelector("[data-pool-refusal]")?.textContent;
+    await expect.poll(refusal).toBe(REFUSAL);
 
     // A later change moves Work to the place the refused press asked for; focus is elsewhere.
     const elsewhere = mount.querySelector<HTMLElement>("[data-elsewhere]");
     elsewhere?.focus();
     draw(["Home", "Work", "Side"]);
+    expect(refusal()).toBeUndefined();
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(document.activeElement).toBe(elsewhere);
+
+    // A refused pause shows the same line.
+    mount
+      .querySelector<HTMLElement>(
+        `[data-pool-row="Home"] [aria-label="${m.settingsClaudePoolTokenPauseLabel({ name: "Home" })}"]`,
+      )
+      ?.click();
+    await expect.poll(refusal).toBe(REFUSAL);
   } finally {
     root.unmount();
     mount.remove();

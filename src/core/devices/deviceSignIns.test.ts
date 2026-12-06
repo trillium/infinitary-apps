@@ -373,11 +373,15 @@ describe("a computer's sign-ins view", () => {
           }
         : { ok: true },
     );
+    let contactOf: ((contact: WorkDeviceContact) => void) | undefined;
     const signIns = new DeviceSignIns({
       devices: () => [MINI],
       work: {
         ask,
-        onWorkDevice: () => () => {},
+        onWorkDevice: (listener) => {
+          contactOf = listener;
+          return () => {};
+        },
         inReach: () => true,
         version: () => ({
           contract: PROTOCOL_VERSION,
@@ -413,6 +417,10 @@ describe("a computer's sign-ins view", () => {
       expect(pushes()).toHaveLength(1);
       signIns.pushHomeAllowance(snapshot(90));
       expect(pushes()).toHaveLength(2);
+      // A computer that reconnected restarted and holds nothing the home sent before.
+      contactOf?.({ deviceId: MINI.id, contact: "in-reach" });
+      signIns.pushHomeAllowance(snapshot(90));
+      expect(pushes()).toHaveLength(3);
     } finally {
       signIns.dispose();
     }

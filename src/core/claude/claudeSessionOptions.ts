@@ -10,7 +10,11 @@ import type { BoundTool } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { claudeEnvFor } from "./claudeCli";
-import { type ClaudeClientExit, claudeClientSpawn } from "./claudeClientProcess";
+import {
+  CLIENT_TOKEN_DESCRIPTOR,
+  type ClaudeClientExit,
+  claudeClientSpawn,
+} from "./claudeClientProcess";
 import { CLAUDE_FENCED_TOOLS, claudeFenceHook } from "./claudeFence";
 import {
   type ClaudeProjectResources,
@@ -247,12 +251,17 @@ function sessionHooks(
  */
 function credentialOf(input: ClaudeSessionOptionsInput): {
   env: NodeJS.ProcessEnv;
+  token?: string;
   stderr: (data: string) => void;
 } {
   if (!input.setupToken) return { env: {}, stderr: input.stderr };
   const token = input.setupToken;
+  // The client reads the token from an inherited pipe (descriptor 3, written
+  // by `claudeClientSpawn`), so it never sits in an environment that the
+  // client's own tools and shells inherit.
   return {
-    env: { CLAUDE_CODE_OAUTH_TOKEN: token },
+    env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
+    token,
     stderr: (data) => input.stderr(redactSetupToken(data, token)),
   };
 }
@@ -296,6 +305,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // Linux.
       spawnClaudeCodeProcess: claudeClientSpawn({
         stderr: credential.stderr,
+        ...(credential.token ? { token: credential.token } : {}),
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
@@ -425,6 +435,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
     // The app spawns the client, so the session knows when it has exited.
     spawnClaudeCodeProcess: claudeClientSpawn({
       stderr: credential.stderr,
+      ...(credential.token ? { token: credential.token } : {}),
       ...(input.exit ? { exit: input.exit } : {}),
     }),
     // The account's own login and nothing ambient, none of the person's

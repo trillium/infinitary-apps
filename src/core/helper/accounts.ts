@@ -134,7 +134,7 @@ export type ComputerAccountsOptions = {
   keychain?: HostKeychain;
   /** Starts the clock; tests drive `readAllowance` themselves. */
   clock?: boolean;
-  /** The setup-token folder. Production is `~/.config/claude-tokens`; tests pass a scratch folder. */
+  /** The setup-token folder. A packaged app reads `~/.config/claude-tokens`; anything else reads none unless a test passes a scratch folder. */
   tokenDir?: string;
   /** A runtime's model list settled: the home should hear which models this computer serves. */
   onModels?: () => void;
@@ -160,13 +160,14 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
-  const tokenDir = options.tokenDir ?? SETUP_TOKEN_DIR;
+  // Only an installed app reads the person's own token folder; a dev or test run never adopts the files of the Mac it runs on.
+  const tokenDir = options.tokenDir ?? (options.packaged ? SETUP_TOKEN_DIR : undefined);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,
     ...options.claude,
     pasteCode: true,
-    setupTokenDir: tokenDir,
+    ...(tokenDir ? { setupTokenDir: tokenDir } : {}),
   });
   const claudeDir = options.claude?.configDir ?? (() => defaultClaudeConfigDir());
   const pi = new PiAccountBackend({
@@ -323,7 +324,7 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
-  vault.setupTokens.adopt(tokenDir);
+  if (tokenDir) vault.setupTokens.adopt(tokenDir);
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
   const applyHomeAllowance = (readings: readonly QuotaProviderView[]): boolean => {

@@ -46,8 +46,12 @@ export class ClaudeClientExit {
  * is that task's process root until it exits (docs/helper.md, "Running
  * tasks' resource use").
  */
+export const CLIENT_TOKEN_DESCRIPTOR = 3;
+
 export function claudeClientSpawn(input: {
   stderr?: (data: string) => void;
+  /** A setup token handed to the client on its descriptor `CLIENT_TOKEN_DESCRIPTOR`, never in its environment. */
+  token?: string;
   owner?: string;
   exit?: ClaudeClientExit;
 }): NonNullable<Options["spawnClaudeCodeProcess"]> {
@@ -58,8 +62,14 @@ export function claudeClientSpawn(input: {
       env: options.env,
       signal: options.signal,
       windowsHide: true,
-      stdio: ["pipe", "pipe", "pipe"],
+      stdio: input.token ? ["pipe", "pipe", "pipe", "pipe"] : ["pipe", "pipe", "pipe"],
     });
+    if (input.token) {
+      const pipe = child.stdio[CLIENT_TOKEN_DESCRIPTOR];
+      // A client that exits before reading closes the pipe; that is its own failure to report.
+      pipe?.on("error", () => {});
+      (pipe as NodeJS.WritableStream | null | undefined)?.end(input.token);
+    }
     input.exit?.watch(child);
     if (input.owner !== undefined && child.pid) {
       const release = processRoots.add(child.pid, input.owner, true);

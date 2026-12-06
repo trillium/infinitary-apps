@@ -466,7 +466,7 @@ Infinitary never runs the command and never sees what it prints: the client does
 
 A computer that runs work can also serve Claude from a setup-token file already in `~/.config/claude-tokens`, named for the account's email.
 The file is not copied from the home.
-The session lays that file's token into the client environment after the ambient credential strip, and a missing file refuses the open.
+The session hands that file's token to the client on an inherited pipe (descriptor 3, named by `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`), never in an environment the client's shells inherit, and a missing file refuses the open.
 The home's allowance readings choose which of those accounts a turn uses.
 This computer does not ask Anthropic for their allowance.
 

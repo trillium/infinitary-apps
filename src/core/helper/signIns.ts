@@ -432,7 +432,8 @@ export class SignInHost {
         return { ok: true };
       case "inf:sign-ins:home-allowance": {
         const [readings] = request as SignInOrderRequest<"inf:sign-ins:home-allowance">;
-        if (this.options.accounts.applyHomeAllowance(readings)) await this.report();
+        // Applying changed readings reports through the accounts' own allowance change; reporting here too would tell the home twice.
+        this.options.accounts.applyHomeAllowance(readings);
         return { ok: true };
       }
       default:

@@ -1209,6 +1209,7 @@ export class DeviceSignIns {
   private contact(contact: WorkDeviceContact): void {
     // A computer that restarted holds nothing the home sent before; it is sent again once its sign-ins are read.
     this.customSent.delete(contact.deviceId);
+    this.homeSent.delete(contact.deviceId);
     // Quick redial can keep the computer in reach without running its dropped
     // cleanup. End the old view here and cancel its work through the new link.
     for (const [signInId, running] of [...this.running]) {

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaProviderView } from "@shared/quota";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { choiceOver } from "../../../tests/helpers/accountSelectors";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
@@ -12,6 +12,7 @@ import {
 } from "../../../tests/helpers/scriptedClaudeQuery";
 import { signInsReport } from "../computers/signInsReport";
 import { type ComputerAccounts, startComputerAccounts } from "../helper/accounts";
+import { startSignIns } from "../helper/signIns";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { memoryUsedBytes } from "../placed/memoryUsed";
 import { CLAUDE_USAGE_URL } from "../quota/providers/claude";
@@ -185,9 +186,12 @@ describe("setup-token files on a work computer", () => {
     const session = await factorySessions.open(spec);
     await session.prompt("Go.");
     const options = harness().options;
-    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBe(FILE_TOKEN);
+    // The token rides a pipe to the client, so no environment the client's shells inherit holds it.
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe("3");
+    expect(JSON.stringify(options.env)).not.toContain(FILE_TOKEN);
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
-    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).not.toBe("ambient-oauth");
+    expect(options.spawnClaudeCodeProcess).toBeDefined();
     options.stderr?.(`${FILE_TOKEN} leaked`);
     expect(logs.join("\n")).toContain("[setup token]");
     expect(logs.join("\n")).not.toContain(FILE_TOKEN);
@@ -286,6 +290,52 @@ describe("setup-token files on a work computer", () => {
       state: "healthy",
     });
     expect(accounts.vault.cutOff(id)).toBeUndefined();
+  });
+
+  it("tells the home once when the home's readings change this computer's allowance", async () => {
+    const root = scratch();
+    const tokenDir = join(root, "tokens");
+    writeToken(tokenDir, ROOM, FILE_TOKEN);
+    const told: string[] = [];
+    const held = await startSignIns({
+      dataDir: join(root, "data"),
+      packaged: false,
+      tell: async (channel) => {
+        told.push(channel);
+        return undefined;
+      },
+      log: () => {},
+      accounts: (options) =>
+        startComputerAccounts({
+          ...options,
+          tokenDir,
+          clock: false,
+          claude: { available: () => true, usageRead: async () => {} },
+        }),
+    });
+    try {
+      const readings = homeAllowanceReadings({
+        generatedAt: new Date(NOW).toISOString(),
+        fetchedAt: NOW,
+        providers: [reading(ROOM, [windowOf("five_hour", "5-hour", 60)])],
+      });
+      const reports = () => told.filter((channel) => channel === "inf:work:sign-ins").length;
+      // Starting up reports on its own; the count that matters is what the order adds.
+      await held.host.report();
+      await vi.waitFor(() => expect(reports()).toBeGreaterThan(0));
+      await held.host.report();
+      const before = reports();
+      await held.host.answer("inf:sign-ins:home-allowance", [readings]);
+      await vi.waitFor(() => expect(reports()).toBeGreaterThan(before));
+      // Reports run one after another, so one more asked for now ends behind any other in flight.
+      await held.host.report();
+      expect(reports() - before).toBe(2);
+      await held.host.answer("inf:sign-ins:home-allowance", [readings]);
+      await held.host.report();
+      expect(reports() - before).toBe(3);
+    } finally {
+      await held.close();
+    }
   });
 
   it("treats four computers that report the adopted accounts as able to run the named model", async () => {

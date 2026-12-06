@@ -16,6 +16,7 @@ import {
   taskPolicyEditsSchema,
 } from "@shared/taskPolicies";
 import { RIGOR_WORDS } from "@shared/vocabulary";
+import { refuseLoopbackName } from "../pi/cardLint";
 import { resolveFirstmateCardId } from "../pi/cardTool";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
@@ -1081,6 +1082,8 @@ export class CrewSupervisor {
     actor: { kind: "firstmate" } | { kind: "crewmate"; taskId: string },
     reason?: string,
   ): string {
+    // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+    refuseLoopbackName(reason, "your close reason");
     // A decision its crewmate withdraws ends with none of its actions
     // chosen; the turn's report wake names it (INF-2828). close throws on
     // every refusal, so a returned close withdrew this card.

@@ -685,6 +685,22 @@ describe("new work", () => {
     expect(h.tasks.get(carded.id)).toMatchObject({ status: "done", closedReason: "finished" });
   });
 
+  it("refuses a close reason that names a loopback address and keeps the card open", async () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const h = await withProject();
+    const cardId = h.supervisor.addFirstmateCard({
+      title: "Which meter?",
+      body: "<p>Which meter does this rework?</p>",
+      actions: [],
+    });
+    expect(() =>
+      h.supervisor.closeCard(cardId, { kind: "firstmate" }, "Moved to localhost:5173."),
+    ).toThrow(/^your close reason names a loopback address \("localhost:5173"\)/);
+    expect(h.supervisor.cards.snapshot().map((card) => card.id)).toContain(cardId);
+    h.supervisor.closeCard(cardId, { kind: "firstmate" }, "Moved to studio:5173.");
+    expect(h.supervisor.cards.snapshot().map((card) => card.id)).not.toContain(cardId);
+  });
+
   it("refuses a program on a plan this app cannot run, one that branches, or one whose script cannot be filed", async () => {
     const without = await withProject();
     const plan =

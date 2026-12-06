@@ -95,6 +95,7 @@ import { projectPageFile } from "./workspace/projectPage";
  * pairing its socket proved.
  */
 export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
+
 /** What a task browser command answers on a core that keeps none (an installed build). */
 const NO_TASK_BROWSERS = `${HERE.This} keeps no task browsers.`;
 

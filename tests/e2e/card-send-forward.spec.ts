@@ -16,9 +16,12 @@ const evidence = process.env.SEND_FORWARD_EVIDENCE;
 
 /**
  * INA-174's ask - "a button to send this card to the forefront of the
- * desktop app and vice versa" - on the computer half: Show on phone appears
- * once a phone is paired, a press shows the check and reaches the phones,
- * and a card sent to the computer comes to the front.
+ * desktop app and vice versa" - on the computer's sending half: Show on
+ * phone is absent with no phone paired and appears once one is; a press
+ * turns it into a check for two seconds; the send request answers a refusal
+ * for no phone and for a card that is not open. Delivery to a phone is not
+ * observed here (the phone joins as a stand-in); the arrival half is in
+ * card-send-forward-arrival.spec.ts.
  */
 test("Show on phone appears once a phone is paired and a press sends the card", async () => {
   test.setTimeout(150_000);

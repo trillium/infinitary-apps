@@ -6,17 +6,18 @@
  * (src/shared/plugins/frameLinkScript.ts), and the phone links a reply's
  * (PhoneLinkedWords.swift in the phone's kit). Only the data below is spliced
  * into the bridge's text and generated into the phone's contract; each keeps
- * its own twins of the trimming and opener logic (the bridge's `addressIn`,
- * `unmatched` and `opens`; the phone's `PhoneLinkedWords`), which a change to
- * `trimTrailingUrlPunctuation` or `isSafeCardHref` must mirror. The phone's
- * kit tests read this file's own split of the same replies.
+ * its own twins of the trimming, finding and opener logic (the bridge's
+ * `addressIn`, `unmatched`, `opens` and `addressesFound`; the phone's
+ * `PhoneLinkedWords`), which a change to `trimTrailingUrlPunctuation`,
+ * `addressesIn` or `isSafeCardHref` must mirror. The phone's kit tests read
+ * this file's own split of the same replies.
  *
  * A computer's short name and port written as words, such as `macbook:8300`,
  * is an address too, but only for a name of the person's own computers
  * (`computerLinkNames`), which the window reads from the device list and
  * hands the split, the bridge and the opener; plain http opens only to those
  * names besides this computer. The phone reads no device list, so its words
- * link none (docs/card-authoring.md, "Links").
+ * link none (docs/card-authoring.md, "Style").
  */
 
 /**

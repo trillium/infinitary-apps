@@ -144,8 +144,12 @@ if [ -n "$person" ]; then
                   exit
                 }
               }
-              piece = $0
-              d += gsub(/[[{]/, "", piece) - gsub(/[]}]/, "", piece)
+              # Counted in short slices: gsub on a long piece with many
+              # matches slows with the square of the matches.
+              for (at = 1; at <= length($0); at += 256) {
+                slice = substr($0, at, 256)
+                d += gsub(/[[{]/, "", slice) - gsub(/[]}]/, "", slice)
+              }
             }' | sed -e "s/$(printf '\002')/\\\\\"/g" -e "s/$(printf '\001')/\\\\\\\\/g")
           case $first in *'"id"'*) ;; *'"method"'*) rm -f "$file"; return ;; esac
           out=$(printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32603,"message":"%s"}}' "${id:-null}" "$message")

@@ -242,6 +242,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       // in linear time: the old whole-line gsub scan took over a minute on macOS, past the SDK's 60 s.
       for (const arguments_ of [
         { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
+        { text: "x", more: Array.from({ length: 700_000 }, () => []) },
         { text: '"'.repeat(1_500_000) },
         { text: "\\".repeat(1_500_000) },
       ]) {

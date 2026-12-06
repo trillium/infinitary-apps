@@ -24,6 +24,7 @@ import { taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { crewmateCardPicturesDir } from "../paths";
+import { loopbackInValue } from "../pi/cardLint";
 import {
   verifyKeptValidationEvidence,
   verifyKeptValidationEvidenceSync,
@@ -335,6 +336,14 @@ export class ReportIntake {
       // i18n-exempt: refusal served only to the crewmate
       lead: "Live validation refused",
     });
+    // The merge card draws a plan's and a run's words, and refuses a loopback
+    // name there; refuse it as it is recorded, naming the record.
+    if (input.kind === "plan" || input.kind === "run") {
+      // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+      const loopback = loopbackInValue(input, "the validation record");
+      // i18n-exempt: refusal served only to the crewmate
+      if (loopback) throw new Error(`Live validation refused: ${loopback}`);
+    }
     const record = this.options.tasks.get(task.id);
     if (!record) throw new Error("The task no longer exists.");
     const builder = this.host.reviewBuilderOf(record);

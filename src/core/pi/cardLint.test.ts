@@ -15,9 +15,11 @@ import {
   lintCardShape,
   lintCrewmateCard,
   lintFirstmateCard,
+  loopbackInValue,
   NOTE_NAMES_TASK_REFUSAL,
   PASSWORD_FIELD_REFUSAL,
   recommendedAnswers,
+  type ShapedCard,
   steerNotAnswerRefusal,
   UNMARKED_SKIP_WORDS,
   unknownRelatedRefusal,
@@ -299,6 +301,72 @@ describe("lintCardShape (both boundaries)", () => {
     ]) {
       expect(lintCardShape(note({ body })) ?? "", body).not.toContain(LOOPBACK_NAME_WORDS);
     }
+  });
+
+  it("refuses a loopback name in each other field a captain reads, naming the field", () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const named = "Open localhost:5173";
+    const fields: [string, Partial<ShapedCard>][] = [
+      ["sinceSeen", { sinceSeen: named }],
+      [
+        "requiredActions title",
+        {
+          requiredActions: [
+            {
+              id: "a",
+              target: "x",
+              title: named,
+              consequence: "c",
+              whyOnlyYou: "w",
+              instructions: ["i"],
+              criterion: "k",
+              prerequisites: [],
+              completion: { kind: "manual", label: "Done" },
+            },
+          ],
+        },
+      ],
+      [
+        "requiredActions instructions",
+        {
+          requiredActions: [
+            {
+              id: "a",
+              target: "x",
+              title: "t",
+              consequence: "c",
+              whyOnlyYou: "w",
+              instructions: [named],
+              criterion: "k",
+              prerequisites: [],
+              completion: { kind: "manual", label: "Done" },
+            },
+          ],
+        },
+      ],
+      [
+        "riskDeclaration blast why",
+        {
+          riskDeclaration: {
+            blast: { level: "low", why: named },
+          } as ShapedCard["riskDeclaration"],
+        },
+      ],
+      ["planParts title", { planParts: [{ id: "p", title: named, goal: "g", needs: [] }] }],
+      ["planParts goal", { planParts: [{ id: "p", title: "t", goal: named, needs: [] }] }],
+      ["browserHandoff reason", { browserHandoff: { site: "s", reason: named, after: "a" } }],
+      ["browserHandoff after", { browserHandoff: { site: "s", reason: "r", after: named } }],
+      ["allows covers", { allows: { action: "yes", covers: named } }],
+      ["standing covers", { standing: { covers: named } }],
+      ["reply", { reply: named }],
+    ];
+    for (const [field, extra] of fields) {
+      const refusal = lintCardShape({ ...note(), ...extra });
+      expect(refusal, field).toContain(LOOPBACK_NAME_WORDS);
+      expect(refusal, field).toContain(`the card's ${field.split(" ")[0]}`);
+      expect(refusal, field).toContain("(name:5173)");
+    }
+    expect(lintCardShape({ ...note(), reply: "Open studio:5173" })).toBeUndefined();
   });
 
   it("refuses an agent's own password field and points to the ask to keep a secret (INF-4239)", () => {
@@ -883,6 +951,20 @@ describe("lintCardShape (both boundaries)", () => {
         expect(lintCardShape(asking(around(SETTINGS)))).toBeUndefined();
       });
     }
+  });
+});
+
+describe("loopbackInValue", () => {
+  it("names the key path to the words, and skips keys that hold files and hashes", () => {
+    expect(
+      loopbackInValue({ verification: ["fine", "Opened localhost:5173"] }, "the story"),
+    ).toContain("the story's verification names a loopback address");
+    expect(
+      loopbackInValue({ views: [{ caption: "http://127.0.0.1:80/" }] }, "the story"),
+    ).toContain("the story's views caption");
+    expect(
+      loopbackInValue({ views: [{ after: [{ path: "/evidence/localhost.png" }] }] }, "the story"),
+    ).toBeUndefined();
   });
 });
 

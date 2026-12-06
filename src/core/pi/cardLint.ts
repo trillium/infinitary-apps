@@ -146,7 +146,20 @@ function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined
     : `${given}; keep the ${DECISION_ACTIONS_MIN} or ${DECISION_ACTIONS_MAX} choices that matter, and ask anything finer as a question in the body.`;
 }
 
-export type ShapedCard = Pick<EmittedCard, "title" | "body" | "actions">;
+export type ShapedCard = Pick<EmittedCard, "title" | "body" | "actions"> &
+  Partial<
+    Pick<
+      EmittedCard,
+      | "sinceSeen"
+      | "requiredActions"
+      | "riskDeclaration"
+      | "planParts"
+      | "browserHandoff"
+      | "allows"
+      | "standing"
+      | "reply"
+    >
+  >;
 
 /**
  * A typed fact: the refusal for a body that arrived entity-escaped, whose
@@ -221,15 +234,78 @@ const LOOPBACK_ATTRIBUTES = [
 ];
 
 /**
+ * The refusal for a loopback name found in `where`, naming the place so its
+ * author knows which words to repair. The repair is the private network name
+ * of the computer that serves it, such as its Tailscale short name, with the
+ * card's own port.
+ */
+function loopbackRefusalFor(hit: RegExpExecArray, where: string): string {
+  // i18n-exempt: served to the agent that wrote the card, never shown to a person
+  const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
+  // i18n-exempt: served to the agent that wrote the card, never shown to a person
+  return `${where} ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
+}
+
+/**
+ * Words a person reads that are not HTML: the first loopback name in any
+ * string of `value`, however deeply it sits, refused with the key path that
+ * leads to it (`where` names the whole, such as "the story"). Keys that hold
+ * a file, a commit or a hash, not words, are not read.
+ */
+const NOT_WORDS_KEYS = new Set([
+  "path",
+  "poster",
+  "madeFrom",
+  "head",
+  "base",
+  "captureHead",
+  "asset",
+  "uploadSha256",
+  "sha256",
+]);
+
+export function loopbackInValue(value: unknown, where: string): string | undefined {
+  const walk = (node: unknown, trail: string): string | undefined => {
+    if (typeof node === "string") {
+      const hit = LOOPBACK_NAME.exec(node);
+      return hit ? loopbackRefusalFor(hit, trail ? `${where}'s ${trail}` : where) : undefined;
+    }
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        const found = walk(item, trail);
+        if (found) return found;
+      }
+      return undefined;
+    }
+    if (node && typeof node === "object") {
+      for (const [key, item] of Object.entries(node)) {
+        if (NOT_WORDS_KEYS.has(key)) continue;
+        const found = walk(item, trail ? `${trail} ${key}` : key);
+        if (found) return found;
+      }
+    }
+    return undefined;
+  };
+  return walk(value, "");
+}
+
+/** A merge card's HTML body, drawn from a story and its records: the loopback name in it, if any. */
+export function loopbackInBody(body: string, where: string): string | undefined {
+  return loopbackNameRefusal({ title: "", body, actions: [] }, where);
+}
+
+// i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+const CARD_PLACE = "the card";
+
+/**
  * A product fact: a card is read on the captain's computer, where
  * `localhost` names that computer and nothing else, so a loopback name in a
- * card's words points at the wrong machine. The refusal names the repair:
- * the private network name of the computer that serves it, such as its
- * Tailscale short name, with the card's own port. Only the name's typed forms
- * are read, never a judgment of what the sentence means; the title, each
- * action's label and the copy are read, and script and style are not copy.
+ * card's words points at the wrong machine. The title, each action's label,
+ * the copy and the card's other shown words (`sinceSeen`, `requiredActions`,
+ * `riskDeclaration`, `planParts`, `browserHandoff`, `allows`, `standing` and
+ * `reply`) are read, and script and style are not copy.
  */
-function loopbackNameRefusal(card: ShapedCard): string | undefined {
+function loopbackNameRefusal(card: ShapedCard, where = CARD_PLACE): string | undefined {
   const found = (text: string) => LOOPBACK_NAME.exec(text);
   let hit = found(card.title);
   for (const action of card.actions) {
@@ -251,11 +327,20 @@ function loopbackNameRefusal(card: ShapedCard): string | undefined {
     }
   };
   walk(parseDocument(card.body, { decodeEntities: true }).children as DomNode[]);
-  if (!hit) return undefined;
-  // i18n-exempt: served to the agent that wrote the card, never shown to a person
-  const port = hit[1] ? ` with the same port (name${hit[1]})` : "";
-  // i18n-exempt: served to the agent that wrote the card, never shown to a person
-  return `the card ${LOOPBACK_NAME_WORDS} ("${hit[0]}"), which means the captain's own computer, not the one that serves it; write the private network name of the computer that serves it, such as its Tailscale short name${port}, instead.`;
+  if (hit) return loopbackRefusalFor(hit, where);
+  return loopbackInValue(
+    {
+      sinceSeen: card.sinceSeen,
+      requiredActions: card.requiredActions,
+      riskDeclaration: card.riskDeclaration,
+      planParts: card.planParts,
+      browserHandoff: card.browserHandoff,
+      allows: card.allows,
+      standing: card.standing,
+      reply: card.reply,
+    },
+    where,
+  );
 }
 
 /** A product fact: the usual card's figure column, a 560 px card less its

@@ -65,6 +65,7 @@ import {
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
 import { restoreKeptCopy } from "../pi/cardImages";
+import { loopbackInBody, loopbackInValue } from "../pi/cardLint";
 import type { StagedChangePresentation } from "../pi/changePresentation";
 import { noteStep } from "../session/requestLimit";
 import { storyLedgers } from "../storage/changeProjection";
@@ -341,20 +342,26 @@ export class ChangePresentations {
           await this.checkRetained(story);
           // Its merge card is measured now, with the log lines showing it adds,
           // so a story too large to open is refused before it is saved.
-          const tooLarge = cardSizeRefusal(
-            presentationCardBody(
-              withKeptEvidence(
-                story,
-                validationSummaryOf(this.options.tasks.get(taskId)?.delivery, story.head),
-              ),
-              story.views.some((view) => view.map !== undefined)
-                ? await this.options.mapPart?.()
-                : undefined,
-              this.records(taskId),
+          const cardBody = presentationCardBody(
+            withKeptEvidence(
+              story,
+              validationSummaryOf(this.options.tasks.get(taskId)?.delivery, story.head),
             ),
-            STORY_SHRINK,
+            story.views.some((view) => view.map !== undefined)
+              ? await this.options.mapPart?.()
+              : undefined,
+            this.records(taskId),
           );
+          const tooLarge = cardSizeRefusal(cardBody, STORY_SHRINK);
           if (tooLarge) throw new Error(tooLarge);
+          // The merge card is refused later for a loopback name in the words
+          // it draws, so the story and the validation record are refused now,
+          // naming the field that holds it; the drawn card is the backstop.
+          const { destination: _where, ...storyWords } = story;
+          // i18n-exempt: names the place in a refusal served to the agent, never shown to a person
+          const loopback =
+            loopbackInValue(storyWords, "the story") ?? loopbackInBody(cardBody, "the merge card");
+          if (loopback) throw new Error(loopback);
           // Before media for a surviving view stays the original comparison, never silently refreshed.
           for (const view of prior?.views ?? []) {
             const next = story.views.find((candidate) => candidate.id === view.id);

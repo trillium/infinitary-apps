@@ -189,6 +189,38 @@ describe("what a crewmate reports", () => {
     ).toEqual(["count-press"]);
   });
 
+  it("refuses a validation plan whose words name a loopback address, naming the record, and keeps none", async () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale
+    // short name; the merge card draws the record's words.
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    await expect(
+      h.report("Planned.", undefined, {
+        validation: {
+          kind: "plan",
+          previousRevision: 0,
+          reason: "The page is read in the launched app.",
+          scenarios: [
+            {
+              id: "open-page",
+              source: "the captain's words",
+              importance: "required",
+              action: "Open http://localhost:5173/ and read the page",
+              expected: "The page shows",
+              adverse: "A blank page",
+              environment: "The launched app on this Mac",
+              signal: "The page's text",
+              boundary: "A disposable app home",
+            },
+          ],
+        },
+      }),
+    ).rejects.toThrow(
+      /^Live validation refused: the validation record's scenarios action names a loopback address \("localhost:5173"\)/,
+    );
+    expect(h.tasks.get(h.taskId)?.delivery?.liveValidation?.scenarios ?? []).toEqual([]);
+  });
+
   it("refuses a validation decision by report, and an effect before review on a changed branch", async () => {
     const h = await builder();
     vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);

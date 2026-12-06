@@ -205,6 +205,23 @@ describe("the Checked facts and How it was checked sections", () => {
     );
   });
 
+  it("blames the record's words, not the replacement, when they name a loopback address", () => {
+    const named = {
+      ...STORY,
+      checked: [{ check: "Settings page", result: "Opened localhost:5173/settings" }],
+    };
+    // The data is refused where the story is saved; the runbook is not told its files need a fix.
+    expect(recordFallbackWords(named, checksLookup(writeChecksTableRunbook()))).toBeUndefined();
+    // A replacement that fails for its own reason is still blamed.
+    const button = writeChecksTableRunbook({
+      "sections/checks.card.html":
+        "<table>{{#facts}}<tr><td>{{check}}</td><td><button>Run again</button></td></tr>{{/facts}}</table>\n",
+    });
+    expect(recordFallbackWords(named, checksLookup(button))).toContain(
+      "no question, field or button",
+    );
+  });
+
   it("draws the app's own checked facts when the replacement's card holds a button, and says why", () => {
     const button = writeChecksTableRunbook({
       "sections/checks.card.html":

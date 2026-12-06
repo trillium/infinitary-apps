@@ -1133,3 +1133,54 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
     expect(h.own()).toEqual([]);
   });
 });
+
+// The captain: all localhost names in cards are replaced by the Tailscale
+// short name. A crewmate's card is refused at its own emit_card, whichever
+// shown field carries the name, and the same card naming the serving
+// computer is shown.
+describe("a loopback name on a crewmate's card", () => {
+  const OPEN = {
+    title: "The page is ready",
+    body: "<p>Open studio:5173 to look.</p>",
+    actions: [],
+  };
+
+  it("refuses the title, the copy, a link, a label, since_seen and a hand-off's words, and shows the card naming the computer", async () => {
+    const h = await crewmateOn({ browsers: taskBrowser() });
+    const refused = [
+      { ...OPEN, title: "Open localhost:5173" },
+      { ...OPEN, body: "<p>Open localhost:5173 to look.</p>" },
+      { ...OPEN, body: '<p><a href="http://127.0.0.1:5173/">the page</a></p>' },
+      {
+        ...OPEN,
+        actions: [
+          { id: "open", label: "Open localhost:5173", default: true },
+          { id: "wait", label: "Wait" },
+        ],
+      },
+      { ...OPEN, since_seen: "Now served at localhost:5173." },
+    ];
+    for (const card of refused)
+      await expect(h.emitCard.run(card), JSON.stringify(card)).rejects.toThrow(
+        /^Card refused: .*names a loopback address .*Tailscale short name/,
+      );
+    await expect(
+      h.emitCard.run({
+        ...SIGN_IN,
+        browser_handoff: { ...HANDOFF, after: "open localhost:5173" },
+      }),
+    ).rejects.toThrow(/browserHandoff after names a loopback address/);
+    expect(h.own()).toEqual([]);
+    await h.emitCard.run(OPEN);
+    expect(h.own()).toHaveLength(1);
+  });
+
+  it("passes look-alikes and a script's own text", async () => {
+    const h = await crewmateOn();
+    await h.emitCard.run({
+      ...OPEN,
+      body: "<p>Open mylocalhost:5173 or localhost.example.com.</p><figure><script>const u = 'http://localhost:5173';</script></figure>",
+    });
+    expect(h.own()).toHaveLength(1);
+  });
+});

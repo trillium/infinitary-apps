@@ -1,6 +1,6 @@
 import type { ClaudeTokenPoolChange, ClaudeTokenPoolView } from "@shared/claudeTokenPool";
 import * as m from "@shared/i18n/messages.generated";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Button,
   IconButton,
@@ -60,7 +60,7 @@ export function ClaudeTokenPoolRows({
           key={token.account}
           token={token}
           index={index}
-          last={index === view.tokens.length - 1}
+          lastIndex={view.tokens.length - 1}
           next={!view.overridden && view.next?.account === token.account}
           left={view.left[token.account]}
           send={send}
@@ -83,7 +83,7 @@ export function ClaudeTokenPoolRows({
 function ClaudeTokenPoolRow({
   token,
   index,
-  last,
+  lastIndex,
   next,
   left,
   send,
@@ -97,7 +97,7 @@ function ClaudeTokenPoolRow({
 }: {
   token: Token;
   index: number;
-  last: boolean;
+  lastIndex: number;
   next: boolean;
   left: number | undefined;
   send: PoolSend;
@@ -114,6 +114,20 @@ function ClaudeTokenPoolRow({
   const [busy, setBusy] = useState(false);
   const row = useRef<HTMLLIElement>(null);
   const name = token.account;
+  // A move to an end disables the arrow that was pressed, which would drop focus to the page.
+  const refocus = useRef<{ to: number; arrow: string } | null>(null);
+  useEffect(() => {
+    const wanted = refocus.current;
+    if (!wanted || wanted.to !== index) return;
+    refocus.current = null;
+    const arrow = row.current?.querySelector<HTMLElement>(wanted.arrow);
+    if (arrow) focusWithRing(arrow);
+  }, [index]);
+  const arrowTo = (to: number) => {
+    if (to === 0) refocus.current = { to, arrow: "[data-pool-down]" };
+    else if (to === lastIndex) refocus.current = { to, arrow: "[data-pool-up]" };
+    onMove(to);
+  };
   const close = () => {
     setEdit(null);
     setProblem(null);
@@ -186,16 +200,16 @@ function ClaudeTokenPoolRow({
         size={28}
         disabled={index === 0}
         data-pool-up=""
-        onClick={() => onMove(index - 1)}
+        onClick={() => arrowTo(index - 1)}
       >
         ↑
       </IconButton>
       <IconButton
         label={m.settingsClaudePoolTokenMoveDown({ name })}
         size={28}
-        disabled={last}
+        disabled={index === lastIndex}
         data-pool-down=""
-        onClick={() => onMove(index + 1)}
+        onClick={() => arrowTo(index + 1)}
       >
         ↓
       </IconButton>

@@ -173,3 +173,10 @@
   color: var(--danger);
   font-size: var(--text-sm);
 }
+
+.fm-pool-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

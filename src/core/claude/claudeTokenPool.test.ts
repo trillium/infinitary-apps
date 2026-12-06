@@ -666,7 +666,26 @@ describe("which token the next turn runs on, and why", () => {
       "mel@example.com": left(40),
       "shared@example.com": left(95),
     });
-    expect(await poolNextOn(configured)).toEqual({ account: "mel@example.com", why: "first" });
+    expect(await poolNextOn(configured)).toEqual({
+      account: "mel@example.com",
+      why: "first",
+      roomRead: true,
+    });
+  });
+
+  it("names a paused token above the first open one, and claims no room read without a reading", async () => {
+    const files = tokenFiles();
+    const bare = {
+      tokens: [
+        { account: "shared@example.com", file: files.shared, paused: true },
+        { account: "mel@example.com", file: files.mel },
+      ],
+    };
+    expect(await poolNextOn(bare)).toEqual({
+      account: "mel@example.com",
+      why: "first",
+      pausedAbove: "shared@example.com",
+    });
   });
 
   it("is the top of the order when no allowance source is named", async () => {

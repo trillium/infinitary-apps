@@ -27,10 +27,15 @@ export function poolNextReason(view: ClaudeTokenPoolView): string {
   if (view.overridden) return m.settingsClaudePoolOverridden();
   const next = view.next;
   if (view.tokens.length === 0) return m.settingsClaudePoolNextNone();
-  if (!next) return m.settingsClaudePoolNextAllPaused();
+  if (!next)
+    return view.blocked === "unreadable"
+      ? m.settingsClaudePoolNextAllUnreadable()
+      : m.settingsClaudePoolNextAllPaused();
   switch (next.why) {
     case "first":
-      return m.settingsClaudePoolNextFirst();
+      if (next.pausedAbove !== undefined)
+        return m.settingsClaudePoolNextFirstPaused({ name: next.pausedAbove });
+      return next.roomRead ? m.settingsClaudePoolNextFirstRoom() : m.settingsClaudePoolNextFirst();
     case "most-left":
       return m.settingsClaudePoolNextMostLeft();
     case "every-held":

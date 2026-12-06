@@ -17,10 +17,11 @@ const REFRESH_MS = 30_000;
  * from, the tokens in their order and Add token. A home without the pool's
  * requests answers nothing and the box stays hidden.
  */
-export function ClaudeTokenPoolBox() {
+export function useClaudeTokenPool(): {
+  view: ClaudeTokenPoolView | undefined;
+  setView: (view: ClaudeTokenPoolView) => void;
+} {
   const [view, setView] = useState<ClaudeTokenPoolView | undefined>();
-  const [problem, setProblem] = useState<string | null>(null);
-  const [said, setSaid] = useState("");
   const refresh = useCallback(() => {
     void window.infinitary.settings
       .getClaudeTokenPool()
@@ -32,19 +33,35 @@ export function ClaudeTokenPoolBox() {
     const timer = setInterval(refresh, REFRESH_MS);
     return () => clearInterval(timer);
   }, [refresh]);
-  const send: PoolSend = useCallback(async (change) => {
-    try {
-      const answer = await window.infinitary.settings.changeClaudeTokenPool(change);
-      if (answer.saved) {
-        setView(answer.view);
-        setProblem(null);
-        return null;
+  return { view, setView };
+}
+
+export function ClaudeTokenPoolBox({
+  pool,
+  onClose,
+}: {
+  pool: ReturnType<typeof useClaudeTokenPool>;
+  onClose?: () => void;
+}) {
+  const { view, setView } = pool;
+  const [problem, setProblem] = useState<string | null>(null);
+  const [said, setSaid] = useState("");
+  const send: PoolSend = useCallback(
+    async (change) => {
+      try {
+        const answer = await window.infinitary.settings.changeClaudeTokenPool(change);
+        if (answer.saved) {
+          setView(answer.view);
+          setProblem(null);
+          return null;
+        }
+        return POOL_PROBLEM_WORDS[answer.problem]();
+      } catch {
+        return m.settingsClaudePoolProblemFailed();
       }
-      return POOL_PROBLEM_WORDS[answer.problem]();
-    } catch {
-      return m.settingsClaudePoolProblemFailed();
-    }
-  }, []);
+    },
+    [setView],
+  );
   if (view === undefined) return null;
   const save = (patch: Partial<Extract<ClaudeTokenPoolChange, { op: "save" }>>) =>
     send({
@@ -62,13 +79,20 @@ export function ClaudeTokenPoolBox() {
   return (
     <section className="fm-pool" data-claude-token-pool="" aria-labelledby="fm-pool-title">
       <div className="fm-pool-box">
-        <div>
-          <div className="fm-pool-title" id="fm-pool-title">
-            {m.settingsClaudePoolTitle()}
+        <div className="fm-pool-head">
+          <div>
+            <div className="fm-pool-title" id="fm-pool-title">
+              {m.settingsClaudePoolTitle()}
+            </div>
+            <div className="fm-pool-sub" data-pool-summary="">
+              {poolSummary(view)}
+            </div>
           </div>
-          <div className="fm-pool-sub" data-pool-summary="">
-            {poolSummary(view)}
-          </div>
+          {onClose ? (
+            <Button variant="secondary" size="sm" data-pool-close="" onClick={onClose}>
+              {m.settingsClaudePoolClose()}
+            </Button>
+          ) : null}
         </div>
         <div className="fm-pool-next" data-pool-next="">
           <span className="fm-pool-label">{m.settingsClaudePoolNextLabel()}</span>

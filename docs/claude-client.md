@@ -571,11 +571,14 @@ A token pasted in is a hidden Secrets entry the file names by reference, tagged 
   Holds are written to the saved file, so a restart keeps them; a write that fails leaves the hold in memory for this run and the turn still steps to the next token.
   The token is the client's `CLAUDE_CODE_OAUTH_TOKEN`, so the client's own shell commands inherit it as they do any setup token; the app does not scrub it.
 - **The box in Settings.**
-  Settings → Intelligence → Subscriptions holds the pool's box (`ClaudeTokenPoolBox`, beside the Custom API accounts): the token the next turn runs on and why, the rule, the reserve, the allowance source and the tokens in order.
+  Settings → Intelligence → Subscriptions holds the pool's box (`ClaudeTokenPoolBox`): the first Claude account's row reads "token pool · N tokens · next on X", its ⋯ menu has Token pool, and that opens the box, which closes again; with no Claude account listed the box stays open under the accounts.
+  The box shows the token the next turn runs on and why, the rule, the reserve, the allowance source and the tokens in order.
   The window reads and changes the pool through two channels, `inf:settings:claude-pool:get` and `inf:settings:claude-pool:change` (`claudeTokenPoolRoutes`, `src/core/claude/claudeTokenPoolChange.ts`); a change is one of save, add, replace, rename, move, pause or remove, answers the view it leaves or a named problem, and the store stays the file's one writer.
   A view names a pasted token only by a fingerprint, eight hex digits of a one-way hash of its value, and a token file by its path; it never carries a value.
   The next token comes from the same pick a turn makes (`poolNextOn`) without opening any token, and the box says why it is first, is the most left, or took its place when the token above it was held, spent, at its reserve or unreadable.
-  Rows move by drag and by arrows, with a spoken line for the new place; each row has Paused, Rename, Replace token and Remove.
+  The allowance address is read once a token name goes in, so it holds `{account}` where the name goes (`QUOTA_SOURCE_ACCOUNT_SLOT`); a save without it is refused, and the box's placeholders show it.
+  One cached source (`cachedQuotaSource`) serves the box and the pick, rebuilt only when the saved source changes.
+  Rows move by drag and by arrows, with a spoken line for the new place; a move to either end puts focus on the row's other arrow; each row has Paused, Rename, Replace token and Remove.
   Renaming moves a token's hold with it, and a replaced token keeps its place and its paused state.
   A run's settings file that names a token source leaves the box showing the saved pool with a line saying the run's own source wins.
 

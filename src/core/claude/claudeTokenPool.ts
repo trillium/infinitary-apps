@@ -336,6 +336,10 @@ export type PoolNext = {
   passed?: { account: string; because: "held" | "spent" | "reserve" | "unreadable" };
   /** With `every-held`: the earliest reset among the held tokens, epoch ms. */
   resetsAt?: number;
+  /** With `first`: a paused token listed above it, so it is first among the open ones only. */
+  pausedAbove?: string;
+  /** With `first`: an allowance source read this token's share, so "room left" is something read. */
+  roomRead?: boolean;
 };
 
 export async function poolNextOn(
@@ -362,11 +366,17 @@ export async function poolNextOn(
       resetsAt: held.get(soonest.entry.account) ?? 0,
     };
   }
-  if (chosen.entry.account === top.entry.account)
+  if (chosen.entry.account === top.entry.account) {
+    if (pool.rule === "most-left" && pool.quota)
+      return { account: chosen.entry.account, why: "most-left" };
+    const pausedAbove = pool.tokens.slice(0, top.index).find((token) => token.paused)?.account;
     return {
       account: chosen.entry.account,
-      why: pool.rule === "most-left" && pool.quota ? "most-left" : "first",
+      why: "first",
+      ...(pausedAbove === undefined ? {} : { pausedAbove }),
+      ...(chosen.headroom === undefined ? {} : { roomRead: true }),
     };
+  }
   if (pool.rule !== "order" && pool.quota)
     return { account: chosen.entry.account, why: "most-left" };
   const reserve = pool.reservePercent ?? DEFAULT_RESERVE_PERCENT;

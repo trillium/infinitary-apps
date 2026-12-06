@@ -105,13 +105,15 @@ Les conditions d’Anthropic n’autorisent pas le partage d’une connexion, et
 ### Plusieurs jetons Claude {#several-claude-tokens}
 
 Si vous avez plusieurs abonnements Claude, vous pouvez donner à votre équipage un jeton de configuration pour chacun et choisir celui sur lequel un tour s’exécute.
-Sous les comptes de **Abonnements d’IA**, le cadre **Groupe de jetons Claude** liste vos jetons dans l’ordre où un tour les essaie.
+La ligne de votre compte Claude dans **Abonnements d’IA** indique combien de jetons contient le groupe et lequel sert ensuite.
+Choisissez **Groupe de jetons** dans son menu ⋯ pour ouvrir la zone **Groupe de jetons Claude**, qui liste vos jetons dans l'ordre où un tour les essaie.
 Faites glisser un jeton, ou appuyez sur ses flèches, pour le déplacer.
 Chaque jeton a **En pause**, **Renommer**, **Remplacer le jeton** et **Retirer**.
 Pour en ajouter un, appuyez sur **Ajouter un jeton** et collez ce que `claude setup-token` affiche.
 Infinitary le garde dans le stockage protégé et n’en montre qu’une courte empreinte.
 **Dans mon ordre** utilise le premier jeton jusqu’à ce qu’il ne reste que votre réserve, puis passe au suivant.
 **Le plus de restant d’abord** utilise le jeton qui a le plus de quota restant.
+Pour lire le quota depuis une adresse web ou un fichier, mettez `{account}` à l'endroit où va le nom d'un jeton.
 Le cadre indique toujours sur quel jeton s’exécute le prochain tour, et pourquoi.
 
 ## Votre forfait Google AI via Antigravity {#your-google-ai-plan-through-antigravity}

@@ -27,13 +27,35 @@ export const THREAD_WORDS = {
   threadAddress: THREAD_ADDRESS,
 };
 
-/** The answer on the chart's thread once it also names a card the home keeps by its id, and one it does not. */
-export function threadWordsFor(cardId: string) {
+/**
+ * The answer on the chart's thread once it also names two cards the home keeps by their ids, one on the stage and one
+ * ended, and a card id no card has.
+ */
+export function threadWordsFor(cardId: string, core: Core) {
+  const endedId = endedCardFor(core);
   return {
     ...THREAD_WORDS,
-    threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardId}, and card-in-front is no card.`,
+    threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardId}, the old berth question is card ${endedId}, and card-in-front is no card.`,
     threadCard: cardId,
+    threadEnded: endedId,
   };
+}
+
+/** A first mate card the captain already answered, so the home keeps it as an ended card. */
+function endedCardFor(core: Core) {
+  const { supervisor } = core.services;
+  const id = supervisor.addFirstmateCard({
+    id: "phone-thread-ended",
+    title: "The old berth question",
+    body: "<p>Berth four stays with the ferry.</p>",
+    actions: [{ id: "go", label: "Go", default: true }],
+  });
+  supervisor.cards.resolve(
+    supervisor.cards.get(id) as Parameters<typeof supervisor.cards.resolve>[0],
+    "go",
+    "go",
+  );
+  return id;
 }
 
 /** Real saved-round shapes through the task owner, not a replacement reply store or renderer hook. */

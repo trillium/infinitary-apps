@@ -2586,15 +2586,15 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing words before it left that reply open.
-          const { cards } = core.services.supervisor;
+          const { cards } = core.services.supervisor,
+            words = threadWordsFor(cardIDs.note, core);
           const harbourReply = cards
             .thread(cardIDs.conversation)
             .messages.findLast((line) => line.who === "captain")?.id;
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            threadWordsFor(cardIDs.note).threadAnswer,
+            words.threadAnswer,
             undefined,
             undefined,
             undefined,
@@ -2602,7 +2602,7 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...threadWordsFor(cardIDs.note) };
+          result = { ok: true, ...words };
           break;
         }
         case "POST show-past":

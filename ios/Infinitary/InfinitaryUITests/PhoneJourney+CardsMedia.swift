@@ -307,6 +307,18 @@ extension PhoneJourney {
         showCard("Read the harbour chart")
         if !back.exists { tapOnPhone(app.buttons["thread-cue"]) }
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        // The answer also names an ended card. A tap on its id opens it as a past card, and closing it returns to the
+        // chart card with its thread, with no pick from the pager.
+        let endedID = try XCTUnwrap(answered["threadEnded"] as? String)
+        let endedLink = back.links[endedID]
+        XCTAssertTrue(endedLink.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(endedLink)
+        XCTAssertTrue(app.staticTexts["Past"].waitForPresence(timeout: 10), "A tap on an ended card's id opens it as a past card: \(app.debugDescription)")
+        XCTAssertTrue(cardHeading("The old berth question").waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(app.buttons["put-aside-card"])
+        XCTAssertTrue(app.staticTexts["Past"].waitForAbsence(timeout: 10), "Closing the past card leaves it: \(app.debugDescription)")
+        XCTAssertTrue(cardHeading("Read the harbour chart").waitForPresence(timeout: 10), "The chart card returns: \(app.debugDescription)")
+        XCTAssertTrue(back.waitForPresence(timeout: 10), "Its thread shows again: \(app.debugDescription)")
         _ = try await home("capture-stop")
         // Command-backslash turns it back, as on the Mac; the line is read now.
         try await pressPhoneKey("\\", modifiers: .command, in: app)

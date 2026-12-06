@@ -21,6 +21,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
 const HOME = "sk-ant-oat01-e2e-box-home-not-a-real-token-2222222222";
 const SPARE = "sk-ant-oat01-e2e-box-spare-not-a-real-token-3333333333";
+const WORK_NEW = "sk-ant-oat01-e2e-box-work-new-not-a-real-token-4444444444";
 
 /** Adds one pasted token with the keyboard, as a person does. */
 async function addToken(page: Page, name: string, token: string): Promise<void> {
@@ -250,6 +251,71 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     await pressKey(box.locator("[data-pool-remove-confirm]"), "Enter");
     await expect(box.locator('[data-pool-row="Disk"]')).toHaveCount(0);
 
+    // A drag moves a token and the box says where it went; the second drag puts it back.
+    const live = box.getByRole("status");
+    await box
+      .locator('[data-pool-row="Home"]')
+      .dragTo(box.locator('[data-pool-row="Work"]'), { targetPosition: { x: 40, y: 2 } });
+    await expect(names.first()).toHaveAttribute("data-pool-row", "Home");
+    await expect(live).toHaveText(m.settingsClaudePoolMoved({ name: "Home", place: "1" }));
+    await box
+      .locator('[data-pool-row="Work"]')
+      .dragTo(box.locator('[data-pool-row="Home"]'), { targetPosition: { x: 40, y: 2 } });
+    await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
+    await expect(live).toHaveText(m.settingsClaudePoolMoved({ name: "Work", place: "1" }));
+
+    // Replace token keeps the token's place and changes its fingerprint, and a taken name is
+    // refused by Rename.
+    const printOfWork = box.locator('[data-pool-row="Work"] [data-pool-print]');
+    const printBefore = await printOfWork.textContent();
+    await pressKey(menuOf("Work"), "Enter");
+    await pressKey(
+      page.getByRole("menuitem", { name: m.settingsClaudePoolTokenReplace() }),
+      "Enter",
+    );
+    const replaceField = box.getByLabel(m.settingsClaudePoolReplaceLabel({ name: "Work" }), {
+      exact: true,
+    });
+    await focusOn(replaceField);
+    await typeInto(replaceField, WORK_NEW);
+    await pressKey(
+      box.getByRole("button", { name: m.settingsClaudePoolReplaceSave(), exact: true }),
+      "Enter",
+    );
+    await expect(printOfWork).not.toHaveText(printBefore ?? "");
+    await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
+    await pressKey(menuOf("Work"), "Enter");
+    await pressKey(
+      page.getByRole("menuitem", { name: m.settingsClaudePoolTokenRename() }),
+      "Enter",
+    );
+    const taken = box.getByLabel(m.settingsClaudePoolRenameLabel({ name: "Work" }));
+    await focusOn(taken);
+    await taken.fill("Home");
+    await pressKey(
+      box.getByRole("button", { name: m.settingsClaudePoolRenameSave(), exact: true }),
+      "Enter",
+    );
+    await expect(box.locator("[data-pool-rename] [role='alert']")).toBeVisible();
+    await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
+    await pressKey(taken, "Escape");
+
+    // The reserve moves in steps, and an allowance address without {account} is refused.
+    await pressKey(box.locator("[data-pool-reserve-more]"), "Enter");
+    await expect(box.locator("[data-pool-reserve]")).toContainText(
+      m.settingsClaudePoolReserveValue({ percent: "15" }),
+    );
+    await box.locator("[data-pool-rule] input[type='radio']").nth(1).check();
+    await expect(box.locator("[data-pool-rule] input[type='radio']").nth(1)).toBeChecked();
+    const source = box.locator("[data-pool-source]");
+    await source.locator("select").selectOption("file");
+    const where = source.getByLabel(m.settingsClaudePoolSourceFile());
+    await focusOn(where);
+    await typeInto(where, join(userDataDir, "allowance.json"));
+    await pressKey(source.getByRole("button", { name: m.settingsClaudePoolSourceSave() }), "Enter");
+    await expect(box.locator("[data-pool-error]")).toBeVisible();
+    await box.locator("[data-pool-rule] input[type='radio']").nth(0).check();
+
     // Closing the box leaves the row saying which token is next.
     await pressKey(box.locator("[data-pool-close]"), "Enter");
     await expect(box).toHaveCount(0);
@@ -265,6 +331,7 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     const saved = readFileSync(join(userDataDir, "claude-token-pool.json"), "utf8");
     expect(saved).not.toContain(WORK);
     expect(saved).not.toContain(HOME);
+    expect(saved).not.toContain(WORK_NEW);
     const file = JSON.parse(saved) as { tokens: { account: string; paused?: boolean }[] };
     expect(file.tokens.map((token) => token.account)).toEqual(["Work", "Home"]);
     expect(file.tokens[1]?.paused).toBe(true);

@@ -3857,11 +3857,16 @@ public enum PhoneMessages {
     public static func `settingsClaudePoolAddTokenHint`() -> String { PhoneWords.format("settingsClaudePoolAddTokenHint", []) }
     public static func `settingsClaudePoolAddTokenLabel`() -> String { PhoneWords.format("settingsClaudePoolAddTokenLabel", []) }
     public static func `settingsClaudePoolCancel`() -> String { PhoneWords.format("settingsClaudePoolCancel", []) }
+    public static func `settingsClaudePoolClose`() -> String { PhoneWords.format("settingsClaudePoolClose", []) }
     public static func `settingsClaudePoolKeep`() -> String { PhoneWords.format("settingsClaudePoolKeep", []) }
+    public static func `settingsClaudePoolMenu`() -> String { PhoneWords.format("settingsClaudePoolMenu", []) }
     public static func `settingsClaudePoolMoved`(`name`: String, `place`: String) -> String { PhoneWords.format("settingsClaudePoolMoved", [`name`, `place`]) }
     public static func `settingsClaudePoolNextAllPaused`() -> String { PhoneWords.format("settingsClaudePoolNextAllPaused", []) }
+    public static func `settingsClaudePoolNextAllUnreadable`() -> String { PhoneWords.format("settingsClaudePoolNextAllUnreadable", []) }
     public static func `settingsClaudePoolNextEveryHeld`(`time`: String) -> String { PhoneWords.format("settingsClaudePoolNextEveryHeld", [`time`]) }
     public static func `settingsClaudePoolNextFirst`() -> String { PhoneWords.format("settingsClaudePoolNextFirst", []) }
+    public static func `settingsClaudePoolNextFirstPaused`(`name`: String) -> String { PhoneWords.format("settingsClaudePoolNextFirstPaused", [`name`]) }
+    public static func `settingsClaudePoolNextFirstRoom`() -> String { PhoneWords.format("settingsClaudePoolNextFirstRoom", []) }
     public static func `settingsClaudePoolNextLabel`() -> String { PhoneWords.format("settingsClaudePoolNextLabel", []) }
     public static func `settingsClaudePoolNextMostLeft`() -> String { PhoneWords.format("settingsClaudePoolNextMostLeft", []) }
     public static func `settingsClaudePoolNextNone`() -> String { PhoneWords.format("settingsClaudePoolNextNone", []) }
@@ -3889,6 +3894,7 @@ public enum PhoneMessages {
     public static func `settingsClaudePoolReserveMore`() -> String { PhoneWords.format("settingsClaudePoolReserveMore", []) }
     public static func `settingsClaudePoolReserveNeedsSource`() -> String { PhoneWords.format("settingsClaudePoolReserveNeedsSource", []) }
     public static func `settingsClaudePoolReserveValue`(`percent`: String) -> String { PhoneWords.format("settingsClaudePoolReserveValue", [`percent`]) }
+    public static func `settingsClaudePoolRowName`() -> String { PhoneWords.format("settingsClaudePoolRowName", []) }
     public static func `settingsClaudePoolRuleLabel`() -> String { PhoneWords.format("settingsClaudePoolRuleLabel", []) }
     public static func `settingsClaudePoolRuleMostLeft`() -> String { PhoneWords.format("settingsClaudePoolRuleMostLeft", []) }
     public static func `settingsClaudePoolRuleMostLeftHint`() -> String { PhoneWords.format("settingsClaudePoolRuleMostLeftHint", []) }
@@ -9768,11 +9774,16 @@ extension PhoneWords {
         "settingsClaudePoolAddTokenHint": [],
         "settingsClaudePoolAddTokenLabel": [],
         "settingsClaudePoolCancel": [],
+        "settingsClaudePoolClose": [],
         "settingsClaudePoolKeep": [],
+        "settingsClaudePoolMenu": [],
         "settingsClaudePoolMoved": ["name", "place"],
         "settingsClaudePoolNextAllPaused": [],
+        "settingsClaudePoolNextAllUnreadable": [],
         "settingsClaudePoolNextEveryHeld": ["time"],
         "settingsClaudePoolNextFirst": [],
+        "settingsClaudePoolNextFirstPaused": ["name"],
+        "settingsClaudePoolNextFirstRoom": [],
         "settingsClaudePoolNextLabel": [],
         "settingsClaudePoolNextMostLeft": [],
         "settingsClaudePoolNextNone": [],
@@ -9800,6 +9811,7 @@ extension PhoneWords {
         "settingsClaudePoolReserveMore": [],
         "settingsClaudePoolReserveNeedsSource": [],
         "settingsClaudePoolReserveValue": ["percent"],
+        "settingsClaudePoolRowName": [],
         "settingsClaudePoolRuleLabel": [],
         "settingsClaudePoolRuleMostLeft": [],
         "settingsClaudePoolRuleMostLeftHint": [],

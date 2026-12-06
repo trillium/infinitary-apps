@@ -3,15 +3,19 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { regionShot } from "./pictures";
 import { launchSecrets } from "./secretsHarness";
 import { setThemeViaSettings } from "./theme";
+import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
  * SCR-120's approved plan, part pool-settings-ui: the person adds Claude setup
  * tokens in Settings → Intelligence → Subscriptions, puts them in the order a
  * turn tries them and reads which one the next turn runs on. A pasted token
  * appears only as a fingerprint and the saved file never holds its value.
+ * The box opens from the Claude row's ⋯ menu, and the journey adds, moves and
+ * pauses by keys alone (docs/keyboard.md, "A new feature").
  */
 
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
@@ -19,26 +23,59 @@ const HOME = "sk-ant-oat01-e2e-box-home-not-a-real-token-2222222222";
 
 test("a person adds two tokens, moves one up and pauses it, and sees which token runs next", async () => {
   const userDataDir = scratchDir("infinitary-e2e-");
+  seedAccountStore(userDataDir, "anthropic-claude", "acct_claude_pool");
+  seedAccountRegistry(userDataDir, [
+    {
+      id: "acct_claude_pool",
+      providerId: "anthropic-claude",
+      kind: "subscription_oauth",
+      label: "Personal",
+      enabled: true,
+      createdAt: Date.parse("2026-08-02T00:00:00Z"),
+    },
+  ]);
   const app = await launchSecrets({ userDataDir });
   try {
     const { page } = app;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
     const box = page.locator("[data-claude-token-pool]");
-    await expect(box).toBeVisible();
+    const row = page.locator('[data-account-row="acct_claude_pool"]');
+    await expect(row).toBeVisible();
+    // The box is folded; the Claude row says what the pool holds.
+    await expect(box).toHaveCount(0);
+    await expect(row).toContainText(
+      `${m.settingsClaudePoolRowName()} · ${m.settingsClaudePoolSummaryNone()}`,
+    );
+
+    // The row's ⋯ menu opens the box.
+    const openBox = async () => {
+      const menu = row.getByRole("button", {
+        name: m.settingsSubscriptionsRowActions({ account: "Personal" }),
+      });
+      await pressKey(menu, "Enter");
+      await pressKey(page.getByRole("menuitem", { name: m.settingsClaudePoolMenu() }), "Enter");
+      await expect(box).toBeVisible();
+    };
+    await openBox();
     await expect(box.locator("[data-pool-summary]")).toHaveText(m.settingsClaudePoolSummaryNone());
 
     for (const [name, token] of [
       ["Work", WORK],
       ["Home", HOME],
     ] as const) {
-      await box.locator("[data-pool-add]").click();
+      await pressKey(box.locator("[data-pool-add]"), "Enter");
       const form = box.locator("[data-pool-add-form]");
-      await form.getByLabel(m.settingsClaudePoolAddNameLabel()).fill(name);
-      await form.getByLabel(m.settingsClaudePoolAddTokenLabel(), { exact: true }).fill(token);
-      await form
-        .getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true })
-        .click();
+      const nameField = form.getByLabel(m.settingsClaudePoolAddNameLabel());
+      await focusOn(nameField);
+      await typeInto(nameField, name);
+      const tokenField = form.getByLabel(m.settingsClaudePoolAddTokenLabel(), { exact: true });
+      await focusOn(tokenField);
+      await typeInto(tokenField, token);
+      await pressKey(
+        form.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
+        "Enter",
+      );
       await expect(box.locator(`[data-pool-row="${name}"]`)).toBeVisible();
     }
 
@@ -55,22 +92,35 @@ test("a person adds two tokens, moves one up and pauses it, and sees which token
     await regionShot(box, test.info().outputPath("pool-two-tokens.png"));
 
     // The arrow moves Home above Work, and the next token follows the order.
-    await box.locator('[data-pool-row="Home"] [data-pool-up]').click();
+    await pressKey(box.locator('[data-pool-row="Home"] [data-pool-up]'), "Enter");
     await expect(names.first()).toHaveAttribute("data-pool-row", "Home");
     await expect(box.locator("[data-pool-next]")).toContainText("Home");
+    // At the top its up arrow is off, so focus stays on the row at its other arrow.
+    await expect(box.locator('[data-pool-row="Home"] [data-pool-down]')).toBeFocused();
 
-    // Pausing Home hands the turn back to Work.
-    await box
-      .getByRole("switch", { name: m.settingsClaudePoolTokenPauseLabel({ name: "Home" }) })
-      .click();
+    // Pausing Home hands the turn back to Work, and the box names the paused token.
+    await pressKey(
+      box.getByRole("switch", { name: m.settingsClaudePoolTokenPauseLabel({ name: "Home" }) }),
+      "Space",
+    );
     await expect(box.locator("[data-pool-next]")).toContainText("Work");
-    await expect(box.locator("[data-pool-why]")).toHaveText(m.settingsClaudePoolNextFirst());
+    await expect(box.locator("[data-pool-why]")).toHaveText(
+      m.settingsClaudePoolNextFirstPaused({ name: "Home" }),
+    );
 
     await regionShot(box, test.info().outputPath("pool-home-paused.png"));
 
     await setThemeViaSettings(page, "light", { close: false });
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openBox();
     await regionShot(box, test.info().outputPath("pool-home-paused-light.png"));
+
+    // Closing the box leaves the row saying which token is next.
+    await pressKey(box.locator("[data-pool-close]"), "Enter");
+    await expect(box).toHaveCount(0);
+    await expect(row).toContainText(
+      `${m.settingsClaudePoolRowName()} · ${m.settingsClaudePoolSummaryNext({ count: 2, name: "Work" })}`,
+    );
 
     const saved = readFileSync(join(userDataDir, "claude-token-pool.json"), "utf8");
     expect(saved).not.toContain(WORK);

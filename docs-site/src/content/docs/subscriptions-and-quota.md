@@ -61,13 +61,15 @@ Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordi
 ### Several Claude tokens
 
 If you have several Claude subscriptions, you can give your crew a setup token for each and choose which one a turn runs on.
-Under the accounts in **AI subscriptions**, the **Claude token pool** box lists your tokens in the order a turn tries them.
+Your Claude account's row in **AI subscriptions** says how many tokens the pool holds and which one runs next.
+Choose **Token pool** in its ⋯ menu to open the **Claude token pool** box, which lists your tokens in the order a turn tries them.
 Drag a token, or press its arrows, to move it.
 Each token has **Paused**, **Rename**, **Replace token** and **Remove**.
 To add one, press **Add token** and paste what `claude setup-token` prints.
 Infinitary keeps it in protected storage and shows only a short fingerprint.
 **In my order** uses the first token until only your reserve is left, then moves to the next.
 **Most left first** uses the token with the most allowance left.
+To read allowance from a web address or a file, put `{account}` in it where a token's name goes.
 The box always says which token the next turn runs on, and why.
 
 ## Your Google AI plan through Antigravity

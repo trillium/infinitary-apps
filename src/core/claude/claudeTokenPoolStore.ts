@@ -190,9 +190,19 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
     return used.state === "completed" && typeof used.result === "string" ? used.result : undefined;
   };
 
+  /** The one cached allowance source, rebuilt only when the saved source changes, so a view or a change never reads the place again for nothing. */
+  let kept: { key: string; source: ReturnType<typeof cachedQuotaSource> | undefined } | undefined;
+  const sourceOf = (from: Saved): ReturnType<typeof cachedQuotaSource> | undefined => {
+    const key = JSON.stringify([from.source, from.allowance, from.allowPlainHttp]);
+    if (kept?.key === key) return kept.source;
+    const place = allowanceOf(from);
+    kept = { key, source: place ? cachedQuotaSource(quotaSourceFromSettings(place)) : undefined };
+    return kept.source;
+  };
+
   const poolOf = (): TokenPool | undefined => {
     if (saved.tokens.length === 0) return undefined;
-    const place = allowanceOf(saved);
+    const quota = sourceOf(saved);
     return {
       tokens: saved.tokens.map((token) =>
         "file" in token
@@ -202,7 +212,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       rule: saved.rule,
       reservePercent: saved.reservePercent,
       secret: readSecret,
-      ...(place ? { quota: cachedQuotaSource(quotaSourceFromSettings(place)) } : {}),
+      ...(quota ? { quota } : {}),
       holds: {
         read: () => saved.holds,
         write: (holds) => write({ ...saved, holds: { ...holds } }),
@@ -227,7 +237,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
       return {
         ...viewOf(saved, now),
         overridden: pool !== undefined && !applied,
-        ...(pool && applied ? await describeNext(pool, now) : {}),
+        ...(pool && applied ? await describeNext(pool, now, saved) : {}),
         left: pool ? await poolLeftOn(pool) : {},
       };
     },
@@ -250,7 +260,7 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
           : { allowance: settings.allowance }),
       };
       if (settings.source === "none" || !settings.allowance) delete next.allowance;
-      if (settings.source !== "none" && !allowanceOf(next))
+      if (settings.source !== "none" && !sourceOf(next))
         return { saved: false, problem: "allowance" };
       write(next);
       apply();
@@ -378,9 +388,16 @@ export function keepClaudeTokenPool(userData: string, keys: IntegrationKeys): Cl
   return store;
 }
 
-async function describeNext(pool: TokenPool, now: number): Promise<{ next?: PoolNext }> {
+async function describeNext(
+  pool: TokenPool,
+  now: number,
+  saved: Saved,
+): Promise<{ next?: PoolNext; blocked?: "paused" | "unreadable" }> {
   const next = await poolNextOn(pool, now);
-  return next ? { next } : {};
+  if (next) return { next };
+  return {
+    blocked: saved.tokens.every((token) => token.paused === true) ? "paused" : "unreadable",
+  };
 }
 
 /** Eight hex digits that tell one token from another and say nothing of its text. */

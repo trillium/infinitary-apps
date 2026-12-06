@@ -1,5 +1,5 @@
 ---
-source: da0334c7266ad8a5
+source: d45d3b3248d4a682
 title: Abos und Kontingent
 description: Wie du deine KI-Abos hinzufügst, das Kontingent deines Tarifs ablesen kannst und was deine Crew tut, wenn es aufgebraucht ist.
 ---
@@ -62,13 +62,15 @@ Die Bedingungen von Anthropic erlauben nicht, eine Anmeldung zu teilen, und sein
 ### Mehrere Claude-Tokens {#several-claude-tokens}
 
 Wenn du mehrere Claude-Abos hast, kannst du deiner Crew für jedes ein Setup-Token geben und wählen, mit welchem ein Zug läuft.
-Unter den Konten in **KI-Abos** listet das Feld **Claude-Token-Pool** deine Tokens in der Reihenfolge auf, in der ein Zug sie probiert.
+Die Zeile deines Claude-Kontos in **KI-Abos** sagt, wie viele Tokens der Pool enthält und welches als Nächstes läuft.
+Wähle **Token-Pool** in ihrem ⋯-Menü, um das Feld **Claude-Token-Pool** zu öffnen. Es listet deine Tokens in der Reihenfolge auf, in der ein Zug sie probiert.
 Zieh ein Token oder drück seine Pfeile, um es zu verschieben.
 Jedes Token hat **Pausiert**, **Umbenennen**, **Token ersetzen** und **Entfernen**.
 Zum Hinzufügen drückst du **Token hinzufügen** und fügst ein, was `claude setup-token` ausgibt.
 Infinitary bewahrt es in geschütztem Speicher auf und zeigt nur einen kurzen Fingerabdruck.
 **In meiner Reihenfolge** nutzt das erste Token, bis nur noch deine Reserve übrig ist, und wechselt dann zum nächsten.
 **Meiste übrig zuerst** nutzt das Token mit dem meisten Kontingent.
+Um das Kontingent von einer Webadresse oder aus einer Datei zu lesen, setze `{account}` dorthin, wo der Name eines Tokens stehen soll.
 Das Feld nennt immer das Token, mit dem der nächste Zug läuft, und warum.
 
 ## Dein Google-AI-Tarif über Antigravity {#your-google-ai-plan-through-antigravity}

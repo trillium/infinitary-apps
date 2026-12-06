@@ -84730,11 +84730,24 @@
               },
               "resetsAt": {
                 "type": "number"
+              },
+              "pausedAbove": {
+                "type": "string"
+              },
+              "roomRead": {
+                "type": "boolean"
               }
             },
             "required": [
               "account",
               "why"
+            ]
+          },
+          "blocked": {
+            "type": "string",
+            "enum": [
+              "paused",
+              "unreadable"
             ]
           },
           "left": {
@@ -85058,11 +85071,24 @@
                       },
                       "resetsAt": {
                         "type": "number"
+                      },
+                      "pausedAbove": {
+                        "type": "string"
+                      },
+                      "roomRead": {
+                        "type": "boolean"
                       }
                     },
                     "required": [
                       "account",
                       "why"
+                    ]
+                  },
+                  "blocked": {
+                    "type": "string",
+                    "enum": [
+                      "paused",
+                      "unreadable"
                     ]
                   },
                   "left": {

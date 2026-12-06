@@ -40,8 +40,9 @@ import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot, Switch } from "../d
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
 import { clockOf, offersKeepGoing, rowView } from "./accountRows";
-import { ClaudeTokenPoolBox } from "./ClaudeTokenPoolBox";
+import { ClaudeTokenPoolBox, useClaudeTokenPool } from "./ClaudeTokenPoolBox";
 import { CostLimitRow } from "./CostLimitRow";
+import { poolSummary } from "./claudeTokenPoolWords";
 import { DeviceSignInGroups } from "./DeviceSignIns";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ModelsSection } from "./ModelsSection";
@@ -390,6 +391,7 @@ export function AccountRow({
   onResetSlots,
   menu,
   place,
+  poolRow,
 }: {
   account: AccountView;
   providerName: string;
@@ -438,6 +440,8 @@ export function AccountRow({
    * this computer where it lives, its name on a computer that controls it.
    */
   place?: string;
+  /** The Claude token pool, told by this row: its summary beside the row's state and a menu line that opens the box. */
+  poolRow?: { summary: string; onOpen: () => void };
 }) {
   const [renameValue, setRenameValue] = useState(account.label);
   const [resetArmed, setResetArmed] = useState(false);
@@ -467,6 +471,7 @@ export function AccountRow({
       .filter(Boolean)
       .join(" · ");
   }
+  if (poolRow) view.sub = [view.sub, poolRow.summary].filter(Boolean).join(" · ");
   const repeated =
     view.dotLabel === m.settingsSubscriptionsPaused() &&
     view.verdict?.text === m.settingsSubscriptionsPaused()
@@ -497,6 +502,13 @@ export function AccountRow({
             }
           : null,
         own.rename,
+        poolRow
+          ? {
+              id: "token-pool",
+              label: m.settingsClaudePoolMenu(),
+              onSelect: poolRow.onOpen,
+            }
+          : null,
         ...(hasModels
           ? [
               {
@@ -761,6 +773,8 @@ export function SubscriptionsTab() {
   const [notices, setNotices] = useState<Record<string, AuthNotice>>({});
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [modelsOpen, setModelsOpen] = useState(true);
+  const pool = useClaudeTokenPool();
+  const [poolOpen, setPoolOpen] = useState(false);
   const [modelsFocus, setModelsFocus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
@@ -1148,6 +1162,8 @@ export function SubscriptionsTab() {
       (providerOrder.get(a.providerId) ?? Number.MAX_SAFE_INTEGER) -
         (providerOrder.get(b.providerId) ?? Number.MAX_SAFE_INTEGER) || a.createdAt - b.createdAt,
   );
+  // The pool's row: the first Claude sign-in listed here.
+  const poolAccountId = ordered.find((account) => account.providerId === CLAUDE_PROVIDER_ID)?.id;
   const quotaRowFor = (account: AccountView): QuotaProviderView | undefined =>
     snapshot?.providers.find((row) => row.accountId === account.id);
   const seatProvider =
@@ -1293,6 +1309,14 @@ export function SubscriptionsTab() {
             return (
               <div key={account.id}>
                 <AccountRow
+                  {...(account.id === poolAccountId && pool.view
+                    ? {
+                        poolRow: {
+                          summary: `${m.settingsClaudePoolRowName()} · ${poolSummary(pool.view)}`,
+                          onOpen: () => setPoolOpen(true),
+                        },
+                      }
+                    : {})}
                   account={account}
                   providerName={providerName(account.providerId)}
                   {...(row ? { quotaRow: row } : {})}
@@ -1435,7 +1459,12 @@ export function SubscriptionsTab() {
         )}
       />
       <CustomApiAccountsSection />
-      <ClaudeTokenPoolBox />
+      {poolOpen || poolAccountId === undefined ? (
+        <ClaudeTokenPoolBox
+          pool={pool}
+          {...(poolAccountId === undefined ? {} : { onClose: () => setPoolOpen(false) })}
+        />
+      ) : null}
       <IntelligenceBoard
         firstmateModel={
           <FirstmateModelRow

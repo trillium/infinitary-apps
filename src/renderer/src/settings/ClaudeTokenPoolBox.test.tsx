@@ -88,4 +88,28 @@ describe("the box's words", () => {
     };
     expect(poolNextReason(passed)).toBe(m.settingsClaudePoolNextPassedReserve({ name: "Work" }));
   });
+
+  it("claims room left only when an allowance source read one", () => {
+    expect(poolNextReason(view)).toBe(m.settingsClaudePoolNextFirst());
+    const read = { ...view, next: { account: "Work", why: "first" as const, roomRead: true } };
+    expect(poolNextReason(read)).toBe(m.settingsClaudePoolNextFirstRoom());
+  });
+
+  it("names the paused token that sits above the next one", () => {
+    const skipped = {
+      ...view,
+      next: { account: "Side", why: "first" as const, pausedAbove: "Home" },
+    };
+    expect(poolNextReason(skipped)).toBe(m.settingsClaudePoolNextFirstPaused({ name: "Home" }));
+  });
+
+  it("tells every token paused from every open token unreadable", () => {
+    const { next: _next, ...none } = view;
+    expect(poolNextReason({ ...none, blocked: "paused" })).toBe(
+      m.settingsClaudePoolNextAllPaused(),
+    );
+    expect(poolNextReason({ ...none, blocked: "unreadable" })).toBe(
+      m.settingsClaudePoolNextAllUnreadable(),
+    );
+  });
 });

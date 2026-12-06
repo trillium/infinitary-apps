@@ -85225,6 +85225,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cancel`;
   }
+  function settingsClaudePoolClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pt-BR":
+        return `Fechar`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
   function settingsClaudePoolKeep() {
     switch (currentLanguage()) {
       case "ar":
@@ -85251,6 +85278,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Keep it‬`;
     }
     return `Keep it`;
+  }
+  function settingsClaudePoolMenu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموعة الرموز`;
+      case "de":
+        return `Token-Pool`;
+      case "es":
+        return `Grupo de tokens`;
+      case "fr":
+        return `Groupe de jetons`;
+      case "ja":
+        return `トークンプール`;
+      case "ko":
+        return `토큰 풀`;
+      case "pt-BR":
+        return `Grupo de tokens`;
+      case "zh-Hans":
+        return `令牌池`;
+      case "zh-Hant":
+        return `權杖池`;
+      case "en-XA":
+        return `[Ţöķéñ þööļ ~~~~]`;
+      case "ar-XB":
+        return `‮Token pool‬`;
+    }
+    return `Token pool`;
   }
   function settingsClaudePoolMoved(input2) {
     const name = input2.name;
@@ -85308,6 +85362,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Every token is paused, so no turn can run on the pool.`;
   }
+  function settingsClaudePoolNextAllUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة أي رمز مفتوح، فلا يمكن لأي دورة أن تعمل على المجموعة بعد.`;
+      case "de":
+        return `Kein offenes Token ließ sich lesen, daher kann noch kein Durchgang auf dem Pool laufen.`;
+      case "es":
+        return `No se pudo leer ningún token abierto, así que aún no puede ejecutarse ningún turno en el grupo.`;
+      case "fr":
+        return `Aucun jeton ouvert n'a pu être lu : aucun tour ne peut encore s'exécuter sur le groupe.`;
+      case "ja":
+        return `使えるトークンをどれも読み取れなかったため、プールではまだターンを実行できません。`;
+      case "ko":
+        return `열려 있는 토큰을 하나도 읽을 수 없어 아직 풀에서 턴을 실행할 수 없습니다.`;
+      case "pt-BR":
+        return `Nenhum token aberto pôde ser lido, então ainda nenhum turno pode rodar no grupo.`;
+      case "zh-Hans":
+        return `没有一个可用的令牌能被读取，令牌池暂时无法运行任何对话轮次。`;
+      case "zh-Hant":
+        return `沒有任何可用的權杖能被讀取，權杖池暫時無法執行任何對話輪次。`;
+      case "en-XA":
+        return `[Ñö öþéñ ţöķéñ çöûļð ƀé ŕéáð, šö ñö ţûŕñ çáñ ŕûñ öñ ţĥé þööļ ýéţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No open token could be read, so no turn can run on the pool yet.‬`;
+    }
+    return `No open token could be read, so no turn can run on the pool yet.`;
+  }
   function settingsClaudePoolNextEveryHeld(input2) {
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -85337,6 +85418,61 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Every token waits for a reset. This one comes back first, at ${time2}.`;
   }
   function settingsClaudePoolNextFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هو الأول في ترتيبك.`;
+      case "de":
+        return `Es steht in deiner Reihenfolge ganz oben.`;
+      case "es":
+        return `Es el primero de tu orden.`;
+      case "fr":
+        return `C'est le premier dans votre ordre.`;
+      case "ja":
+        return `順番の先頭です。`;
+      case "ko":
+        return `순서에서 첫 번째입니다.`;
+      case "pt-BR":
+        return `É o primeiro na sua ordem.`;
+      case "zh-Hans":
+        return `它排在你的顺序第一位。`;
+      case "zh-Hant":
+        return `它排在你的順序第一位。`;
+      case "en-XA":
+        return `[Îţ îš ƒîŕšţ îñ ýöûŕ öŕðéŕ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is first in your order.‬`;
+    }
+    return `It is first in your order.`;
+  }
+  function settingsClaudePoolNextFirstPaused(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} متوقف مؤقتًا، لذا هذا أول رمز مفتوح في ترتيبك.`;
+      case "de":
+        return `${name} ist pausiert, daher ist dies das erste offene Token in deiner Reihenfolge.`;
+      case "es":
+        return `${name} está en pausa, así que este es el primer token abierto de tu orden.`;
+      case "fr":
+        return `${name} est en pause : c'est donc le premier jeton ouvert dans votre ordre.`;
+      case "ja":
+        return `${name} は一時停止中のため、これが順番で最初の使えるトークンです。`;
+      case "ko":
+        return `${name}은(는) 일시 중지되어 이 토큰이 순서에서 첫 번째로 쓸 수 있는 토큰입니다.`;
+      case "pt-BR":
+        return `${name} está pausado, então este é o primeiro token aberto na sua ordem.`;
+      case "zh-Hans":
+        return `${name} 已暂停，因此这是你的顺序中第一个可用的令牌。`;
+      case "zh-Hant":
+        return `${name} 已暫停，因此這是你的順序中第一個可用的權杖。`;
+      case "en-XA":
+        return `[${name} îš þáûšéð, šö ţĥîš îš ţĥé ƒîŕšţ öþéñ ţöķéñ îñ ýöûŕ öŕðéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is paused, so this is the first open token in your order.‬`;
+    }
+    return `${name} is paused, so this is the first open token in your order.`;
+  }
+  function settingsClaudePoolNextFirstRoom() {
     switch (currentLanguage()) {
       case "ar":
         return `هو الأول في ترتيبك ولا يزال لديه متسع.`;
@@ -85613,29 +85749,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudePoolProblemAllowance() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يمكن استخدام مصدر الرصيد. تحقق من العنوان أو الملف.`;
+        return `لا يمكن استخدام مصدر الحصة. تحقق من العنوان أو الملف، وأبقِ {account} حيث يوضع اسم الرمز.`;
       case "de":
-        return `Die Kontingentquelle ist nicht nutzbar. Prüfe Adresse oder Datei.`;
+        return `Die Kontingentquelle kann nicht verwendet werden. Prüfe Adresse oder Datei und lass {account} dort stehen, wo der Name des Tokens hingehört.`;
       case "es":
-        return `No se puede usar la fuente de la cuota. Revisa la dirección o el archivo.`;
+        return `No se puede usar la fuente de cuota. Revisa la dirección o el archivo y deja {account} donde va el nombre del token.`;
       case "fr":
-        return `La source du quota est inutilisable. Vérifiez l'adresse ou le fichier.`;
+        return `La source de quota est inutilisable. Vérifiez l'adresse ou le fichier et gardez {account} à l'endroit du nom du jeton.`;
       case "ja":
-        return `利用枠の取得元を使えません。アドレスまたはファイルを確認してください。`;
+        return `利用枠の取得元を使えません。アドレスまたはファイルを確認し、トークン名が入る場所に {account} を残してください。`;
       case "ko":
-        return `사용량 출처를 쓸 수 없습니다. 주소나 파일을 확인하세요.`;
+        return `사용량 출처를 쓸 수 없습니다. 주소나 파일을 확인하고, 토큰 이름이 들어갈 자리에 {account}를 두세요.`;
       case "pt-BR":
-        return `A fonte da franquia não pode ser usada. Confira o endereço ou o arquivo.`;
+        return `Não foi possível usar a fonte de franquia. Confira o endereço ou o arquivo e mantenha {account} onde vai o nome do token.`;
       case "zh-Hans":
-        return `无法使用该额度来源。请检查地址或文件。`;
+        return `无法使用额度来源。请检查地址或文件，并在令牌名称的位置保留 {account}。`;
       case "zh-Hant":
-        return `無法使用該額度來源。請檢查位址或檔案。`;
+        return `無法使用額度來源。請檢查位址或檔案，並在權杖名稱的位置保留 {account}。`;
       case "en-XA":
-        return `[Ţĥé áļļöŵáñçé šöûŕçé çáññöţ ƀé ûšéð. Çĥéçķ ţĥé áððŕéšš öŕ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áļļöŵáñçé šöûŕçé çáññöţ ƀé ûšéð. Çĥéçķ ţĥé áððŕéšš öŕ ƒîļé, áñð ķééþ {áççöûñţ} îñ îţ ŵĥéŕé ţĥé ţöķéñ'š ñáɱé ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The allowance source cannot be used. Check the address or file.‬`;
+        return `‮The allowance source cannot be used. Check the address or file, and keep {account} in it where the token's name goes.‬`;
     }
-    return `The allowance source cannot be used. Check the address or file.`;
+    return `The allowance source cannot be used. Check the address or file, and keep {account} in it where the token's name goes.`;
   }
   function settingsClaudePoolProblemFailed() {
     switch (currentLanguage()) {
@@ -86100,6 +86236,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Move on at ${percent}% left`;
   }
+  function settingsClaudePoolRowName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموعة الرموز`;
+      case "de":
+        return `Token-Pool`;
+      case "es":
+        return `grupo de tokens`;
+      case "fr":
+        return `groupe de jetons`;
+      case "ja":
+        return `トークンプール`;
+      case "ko":
+        return `토큰 풀`;
+      case "pt-BR":
+        return `grupo de tokens`;
+      case "zh-Hans":
+        return `令牌池`;
+      case "zh-Hant":
+        return `權杖池`;
+      case "en-XA":
+        return `[ţöķéñ þööļ ~~~~]`;
+      case "ar-XB":
+        return `‮token pool‬`;
+    }
+    return `token pool`;
+  }
   function settingsClaudePoolRuleLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -86265,29 +86428,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudePoolSourceFilePlaceholder() {
     switch (currentLanguage()) {
       case "ar":
-        return `/Users/you/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "de":
-        return `/Users/du/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "es":
-        return `/Users/tu/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "fr":
-        return `/Users/vous/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "ja":
-        return `/Users/you/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "ko":
-        return `/Users/you/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "pt-BR":
-        return `/Users/voce/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "zh-Hans":
-        return `/Users/you/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "zh-Hant":
-        return `/Users/you/allowance.json`;
+        return `/Users/you/allowance/{account}.json`;
       case "en-XA":
-        return `[/Ûšéŕš/ýöû/áļļöŵáñçé.ĵšöñ ~~~~~~~~~]`;
+        return `[/Ûšéŕš/ýöû/áļļöŵáñçé/{áççöûñţ}.ĵšöñ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮/Users/you/allowance.json‬`;
+        return `‮/Users/you/allowance/{account}.json‬`;
     }
-    return `/Users/you/allowance.json`;
+    return `/Users/you/allowance/{account}.json`;
   }
   function settingsClaudePoolSourceLabel() {
     switch (currentLanguage()) {
@@ -86454,29 +86617,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudePoolSourceUrlPlaceholder() {
     switch (currentLanguage()) {
       case "ar":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "de":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "es":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "fr":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "ja":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "ko":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "pt-BR":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "zh-Hans":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "zh-Hant":
-        return `https://example.com/allowance.json`;
+        return `https://example.com/allowance/{account}.json`;
       case "en-XA":
-        return `[ĥţţþš://éẋáɱþļé.çöɱ/áļļöŵáñçé.ĵšöñ ~~~~~~~~~~~~]`;
+        return `[ĥţţþš://éẋáɱþļé.çöɱ/áļļöŵáñçé/{áççöûñţ}.ĵšöñ ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮https://example.com/allowance.json‬`;
+        return `‮https://example.com/allowance/{account}.json‬`;
     }
-    return `https://example.com/allowance.json`;
+    return `https://example.com/allowance/{account}.json`;
   }
   function settingsClaudePoolSummaryCount(input2) {
     const count = formatNumber(input2.count);
@@ -147223,11 +147386,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudePoolAddTokenHint,
     settingsClaudePoolAddTokenLabel,
     settingsClaudePoolCancel,
+    settingsClaudePoolClose,
     settingsClaudePoolKeep,
+    settingsClaudePoolMenu,
     settingsClaudePoolMoved,
     settingsClaudePoolNextAllPaused,
+    settingsClaudePoolNextAllUnreadable,
     settingsClaudePoolNextEveryHeld,
     settingsClaudePoolNextFirst,
+    settingsClaudePoolNextFirstPaused,
+    settingsClaudePoolNextFirstRoom,
     settingsClaudePoolNextLabel,
     settingsClaudePoolNextMostLeft,
     settingsClaudePoolNextNone,
@@ -147255,6 +147423,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudePoolReserveMore,
     settingsClaudePoolReserveNeedsSource,
     settingsClaudePoolReserveValue,
+    settingsClaudePoolRowName,
     settingsClaudePoolRuleLabel,
     settingsClaudePoolRuleMostLeft,
     settingsClaudePoolRuleMostLeftHint,
@@ -151913,11 +152082,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudePoolAddTokenHint": [],
     "settingsClaudePoolAddTokenLabel": [],
     "settingsClaudePoolCancel": [],
+    "settingsClaudePoolClose": [],
     "settingsClaudePoolKeep": [],
+    "settingsClaudePoolMenu": [],
     "settingsClaudePoolMoved": ["name", "place"],
     "settingsClaudePoolNextAllPaused": [],
+    "settingsClaudePoolNextAllUnreadable": [],
     "settingsClaudePoolNextEveryHeld": ["time"],
     "settingsClaudePoolNextFirst": [],
+    "settingsClaudePoolNextFirstPaused": ["name"],
+    "settingsClaudePoolNextFirstRoom": [],
     "settingsClaudePoolNextLabel": [],
     "settingsClaudePoolNextMostLeft": [],
     "settingsClaudePoolNextNone": [],
@@ -151945,6 +152119,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudePoolReserveMore": [],
     "settingsClaudePoolReserveNeedsSource": [],
     "settingsClaudePoolReserveValue": ["percent"],
+    "settingsClaudePoolRowName": [],
     "settingsClaudePoolRuleLabel": [],
     "settingsClaudePoolRuleMostLeft": [],
     "settingsClaudePoolRuleMostLeftHint": [],

@@ -1005,9 +1005,9 @@ export type FirstmateApi = {
     /** The app's own cost limit for each task (docs/usage.md, "The cost limit"). */
     getCostLimit: () => Promise<AppCostLimitView>;
     setCostLimit: (limit: CostLimit) => Promise<AppCostLimitView>;
-    /** The reporting connection the person adds (docs/usage-report.md). */
     getClaudeTokenPool: () => Promise<ClaudeTokenPoolView>;
     changeClaudeTokenPool: (change: ClaudeTokenPoolChange) => Promise<ClaudeTokenPoolChanged>;
+    /** The reporting connection the person adds (docs/usage-report.md). */
     getUsageConnection: () => Promise<UsageConnectionView>;
     saveUsageConnection: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
     removeUsageConnection: () => Promise<UsageConnectionView>;

@@ -337,6 +337,62 @@ describe("the Claude token pool a person keeps in Settings", () => {
     });
   });
 
+  it("tells a pool with every token paused from one whose open tokens cannot be read", async () => {
+    const { store, dir } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    store.pause("mel@example.com", true);
+    expect(await store.describe()).toMatchObject({ blocked: "paused" });
+    store.pause("mel@example.com", false);
+    await store.remove("mel@example.com");
+    await store.add({ account: "file@example.com", file: join(dir, "gone.token") });
+    // A turn that finds the token's file gone passes it over, which is what the box reads.
+    expect(await pickPoolToken()).toBeUndefined();
+    expect(await store.describe()).toMatchObject({ blocked: "unreadable" });
+  });
+
+  it("reads the allowance source once for each source it is saved with, not once for each view or change", async () => {
+    const { store, dir } = setup();
+    await store.add({ account: "mel@example.com", value: MEL });
+    const place = (name: string) => join(dir, name);
+    const write = (name: string, utilization: number) =>
+      writeFileSync(
+        place(name),
+        JSON.stringify({ five_hour: { utilization, resets_at: "2099-01-01T00:00:00Z" } }),
+      );
+    write("mel@example.com.json", 30);
+    store.save({
+      rule: "order",
+      reservePercent: 10,
+      source: "file",
+      allowance: place("{account}.json"),
+      allowPlainHttp: false,
+    });
+    expect((await store.describe()).left).toEqual({ "mel@example.com": 70 });
+    write("mel@example.com.json", 90);
+    store.pause("mel@example.com", false);
+    store.save({
+      rule: "most-left",
+      reservePercent: 20,
+      source: "file",
+      allowance: place("{account}.json"),
+      allowPlainHttp: false,
+    });
+    expect((await store.describe()).left).toEqual({ "mel@example.com": 70 });
+    write("other.json", 50);
+    writeFileSync(
+      place("other-mel@example.com.json"),
+      JSON.stringify({ five_hour: { utilization: 90, resets_at: "2099-01-01T00:00:00Z" } }),
+    );
+    store.save({
+      rule: "most-left",
+      reservePercent: 20,
+      source: "file",
+      allowance: place("other-{account}.json"),
+      allowPlainHttp: false,
+    });
+    expect((await store.describe()).left).toEqual({ "mel@example.com": 10 });
+  });
+
   it("says when a run's settings file, not the saved pool, names the tokens", async () => {
     const { store, dir, file } = setup();
     await store.add({ account: "mel@example.com", value: MEL });

@@ -30,6 +30,10 @@ export const claudeTokenPoolNextSchema = z.object({
     })
     .optional(),
   resetsAt: z.number().optional(),
+  /** With `first`: a paused token listed above it. */
+  pausedAbove: z.string().optional(),
+  /** With `first`: an allowance source read this token's share. */
+  roomRead: z.boolean().optional(),
 });
 export type ClaudeTokenPoolNext = z.infer<typeof claudeTokenPoolNextSchema>;
 
@@ -52,6 +56,8 @@ export const claudeTokenPoolViewSchema = z.object({
   /** A run's settings file named where tokens come from, so these are not what a turn uses. */
   overridden: z.boolean(),
   next: claudeTokenPoolNextSchema.optional(),
+  /** With no `next` and tokens kept: every token is paused, or every open one could not be read. */
+  blocked: z.enum(["paused", "unreadable"]).optional(),
   /** The share left by token name, in whole percent, where the allowance source read one. */
   left: z.record(z.string(), z.number()),
 });

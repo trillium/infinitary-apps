@@ -27,10 +27,15 @@
   "uiCardListWorking": "船员正在工作",
   "uiCardMaximize": "最大化卡片",
   "uiCardNextQuestion": "下一个问题",
+  "uiCardOnYourPhone": "已在你的手机上",
   "uiCardPreviousQuestion": "上一个问题",
   "uiCardPutEveryCardAside": "把所有卡片放到一边",
   "uiCardPutEveryCardAsideRest": "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来",
   "uiCardRestore": "还原卡片",
+  "uiCardSendFailed": "无法发送卡片",
+  "uiCardSendNoPhone": "没有配对的手机或 iPad",
+  "uiCardSendNotOpen": "这张卡片已不再打开",
+  "uiCardShowOnPhone": "在手机上显示",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count} 张新卡片"

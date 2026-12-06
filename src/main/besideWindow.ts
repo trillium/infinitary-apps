@@ -779,6 +779,9 @@ export class BesideWindow {
       case "inf:cards":
         this.notices.observe(payload);
         break;
+      case "inf:cards:sent-forward":
+        this.notices.sentForward(payload, replayed);
+        break;
       default:
     }
     if (!replayedPointing(channel, payload, replayed)) this.options.broadcast(channel, payload);

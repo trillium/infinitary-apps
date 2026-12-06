@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ iPhone 或 iPad 上的设置 → 外观 → “**主题**”只属于这台设�
 在横屏的 iPad 上，侧栏会一直保留，除非卡片需要更多空间。
 当你把卡片放到一边时，如果下一张卡片放得下，或者没有打开的卡片，侧栏就会回来。
 窗口变得足够宽时，它也会回来。
+
+## 在电脑上显示卡片 {#show-a-card-on-your-computer}
+
+**主页**上的每张卡片顶栏都有一个电脑按钮,**在电脑上显示**,位于大小控件之前。
+它会把这张卡片带到电脑窗口的最前面,并短暂显示**已在你的电脑上**。
+电脑不在范围内时它会变暗,而且只有具备此功能的电脑才会显示。
+在电脑上,**在手机上显示**以同样的方式把卡片发到这里。
 
 ## 与大副交谈 {#talk-to-your-first-mate}
 

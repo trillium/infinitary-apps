@@ -1,0 +1,38 @@
+import type { SendForwardAnswer, SendForwardTarget, SentForward } from "@shared/cardSendForward";
+import type { Card } from "@shared/cards";
+
+/**
+ * Sends an open card to the front of the other device (INA-174's plan;
+ * docs/view.md, "Showing a card on the other device"). Stateless: it reads
+ * the stage and the paired phones through `deps`, restores the card when
+ * the captain put it aside, tells every surface, and for a phone also seals
+ * a push at once, past the hold for someone at a computer, since the press
+ * is the captain asking.
+ */
+export type SendForwardDeps = {
+  cards: {
+    shown: (id: string) => Card | undefined;
+    showOpenCard: (id: string) => void;
+  };
+  /** How many phones or iPads are paired, whether or not they asked for pushes. */
+  pairedPhones: () => number;
+  /** Seals and posts the card to each phone that asked for pushes; answers how many. */
+  pushToPhones: (card: Card) => number;
+  /** Tells every surface (`inf:cards:sent-forward`). */
+  tell: (sent: SentForward) => void;
+};
+
+export function sendForward(
+  deps: SendForwardDeps,
+  cardId: string,
+  to: SendForwardTarget,
+): SendForwardAnswer {
+  const open = deps.cards.shown(cardId);
+  if (!open || open.ended !== undefined) return { refusal: "not-open" };
+  if (to === "phone" && deps.pairedPhones() === 0) return { refusal: "no-phone" };
+  // Put aside is the captain's own tidying: sending the card says they want it, so it comes back first.
+  deps.cards.showOpenCard(cardId);
+  deps.tell({ cardId, to, from: to === "phone" ? "computer" : "phone" });
+  const card = deps.cards.shown(cardId) ?? open;
+  return { phones: to === "phone" ? deps.pushToPhones(card) : 0 };
+}

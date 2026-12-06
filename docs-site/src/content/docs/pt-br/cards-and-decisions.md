@@ -18,6 +18,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "0f0199e57c015636"
+  "#showing-a-card-on-your-phone":
+    "14e86b52885df40e"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -161,6 +163,14 @@ O cartão espera em Aguardando você, em Tarefas, e volta quando o autor o muda.
 - **Deixar todos os cartões de lado ou trazê-los de volta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows).
 
 Para trazer um cartão de volta, clique na tarefa dele em Tarefas.
+
+## Mostrar um cartão no telefone {#showing-a-card-on-your-phone}
+
+Cada cartão aberto tem um botão de telefone no canto, **Mostrar no telefone**, depois que um iPhone ou iPad está pareado.
+Ele leva esse cartão para a frente no telefone, com uma notificação discreta lá, e uma marca diz **No seu telefone** por um instante.
+O comando é **Mostrar cartão no telefone**; ele não tem tecla até você dar uma nas configurações de teclado.
+No telefone, **Mostrar no computador** faz o mesmo no sentido contrário: o cartão vai para a frente na janela do seu computador, que fica onde está.
+Se a janela estiver em segundo plano ou fechada, você recebe uma notificação discreta.
 
 ## Buscar palavras em um cartão {#finding-words-in-a-card}
 

@@ -250,6 +250,8 @@ import Observation
     public private(set) var homeTakesPushes = false
     /// The computer's welcome lists `phone-push-withdraw` (docs/phone-push.md, "Withdrawals").
     public private(set) var homeTakesWithdrawals = false
+    /// The computer lists `card-send-forward`: it answers Show on computer and pushes the cards sent here.
+    public private(set) var homeTakesSentCards = false
     /// Each time a connection's welcome turns In reach, where the phone hands its computer what it holds.
     @ObservationIgnored public var onReached: (() -> Void)?
     /// A card a notification's tap opened before this connection read the computer's cards, shown once it is in reach.
@@ -1422,6 +1424,7 @@ import Observation
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesWithdrawals = homeChanges.contains(PhoneContract.phonePushWithdraw)
+            homeTakesSentCards = homeChanges.contains(PhoneContract.cardSendForward)
             servesPanels = folded || homeChanges.contains(PhonePanelRequest.change)
             servesAppPanels = servesPanels && homeChanges.contains(PhonePanelRequest.appPanelsChange)
             if catchUp == "reload" { onPanelResync?(); for page in readPages.values { page.resync() } }
@@ -1571,6 +1574,12 @@ import Observation
                     syncedThreads[id] = thread
                     saw(.thread(card: id, thread), replayed: replayed, show: !holding)
                 }
+            }
+            // A card sent here from a computer opens on Home; a replayed push is old news.
+            if frame["channel"] as? String == "inf:cards:sent-forward", !replayed,
+               let sent = frame["payload"] as? [String: Any], sent["to"] as? String == "phone",
+               let id = sent["cardId"] as? String {
+                openCard(id)
             }
             if frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any],
                let id = event["cardId"] as? String {

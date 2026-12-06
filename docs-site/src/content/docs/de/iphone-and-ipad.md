@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ Berühre die Karte, um die letzte Antwort wegzustecken, oder tipp auf das Nachri
 Auf einem iPad im Querformat bleibt die Seitenleiste, es sei denn, die Karte braucht mehr Platz.
 Wenn du die Karte beiseitelegst, kehrt die Seitenleiste zurück, falls die nächste Karte passt oder keine Karte offen ist.
 Sie kehrt auch zurück, wenn das Fenster breit genug wird.
+
+## Eine Karte auf dem Computer zeigen {#show-a-card-on-your-computer}
+
+Jede Karte auf **Home** hat in ihrer oberen Leiste eine Computer-Schaltfläche, **Auf dem Computer zeigen**, vor der Größenschaltfläche.
+Sie bringt diese Karte im Fenster deines Computers nach vorn und zeigt kurz **Auf deinem Computer** an.
+Sie ist abgeblendet, wenn dein Computer außer Reichweite ist, und erscheint nur bei einem Computer mit dieser Funktion.
+Am Computer schickt **Auf dem Telefon zeigen** eine Karte genauso hierher.
 
 ## Mit deinem ersten Offizier sprechen {#talk-to-your-first-mate}
 

@@ -18,6 +18,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "0f0199e57c015636"
+  "#showing-a-card-on-your-phone":
+    "14e86b52885df40e"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -161,6 +163,14 @@ description: 你的大副和船员们如何以卡片的形式给你带来回答�
 - **把所有卡片放到一边或拿回来**：⌥⇧⌘M（Linux 和 Windows 上为 Ctrl+Alt+Shift+M）。
 
 要把卡片拿回来，请在“任务”中点击它的任务。
+
+## 在手机上显示卡片 {#showing-a-card-on-your-phone}
+
+配对 iPhone 或 iPad 后,每张打开的卡片角落都有一个手机按钮,**在手机上显示**。
+它会把这张卡片带到手机最前面,手机上有一条安静的通知,并短暂显示对勾,写着**已在你的手机上**。
+命令是**在手机上显示卡片**;在键盘设置里给它指定按键之前,它没有按键。
+在手机上,**在电脑上显示**反方向做同样的事:卡片会出现在电脑窗口的最前面,窗口位置不变。
+窗口在后台或已关闭时,你会收到一条安静的通知。
 
 ## 在卡片中查找文字 {#finding-words-in-a-card}
 

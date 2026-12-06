@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardOverlaySchema } from "./cardOverlay";
+import { sentForwardSchema } from "./cardSendForward";
 import { cardsSnapshotSchema, cardThreadSchema } from "./cards";
 import { activityChannels } from "./channels/activity";
 import { cardChannels } from "./channels/cards";
@@ -358,6 +359,9 @@ export const pushContract = {
   // The captain clicked a card's notification: the window takes which card
   // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
   "inf:cards:notified": { payload: z.object({}), surface: "host" },
+  // A card was sent to the front of the other device (`inf:cards:send-forward`):
+  // each computer's window and each phone on `to` shows it (docs/view.md).
+  "inf:cards:sent-forward": { payload: sentForwardSchema, surface: "core" },
   "inf:auth:prompt": { payload: authPromptSchema, surface: "core" },
   "inf:auth:notice": { payload: authNoticeSchema, surface: "core" },
   "inf:quota": { payload: quotaSnapshotViewSchema, surface: "core" },

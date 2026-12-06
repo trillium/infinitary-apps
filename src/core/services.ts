@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { isPhone } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { saidLine } from "@shared/i18n/said";
@@ -12,6 +13,7 @@ import { providerViewsOf } from "./accounts/providerViews";
 import { initAttachmentsDir } from "./attachments";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { openTaskChannel, startTaskBrowsers } from "./browser/homeTaskBrowsers";
+import { sendForward } from "./cards/sendForward";
 import { ClaudeAuthBackend } from "./claude/claudeAuth";
 import { primeClaudeExecutable } from "./claude/claudeCli";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
@@ -1640,6 +1642,17 @@ export async function createServices(
     checkModels: (accountId) => antigravity.checkModels(accountId, checkAccount),
     settings,
     notificationsSwitched: () => notifier.switched(),
+    sendForward: (cardId, to) =>
+      sendForward(
+        {
+          cards: supervisor.cards,
+          pairedPhones: () => devices.list().filter((device) => isPhone(device)).length,
+          pushToPhones: (card) => notifier.sendForward(card),
+          tell: (sent) => emit("inf:cards:sent-forward", sent),
+        },
+        cardId,
+        to,
+      ),
     runbooks,
     preferences,
     sharing,

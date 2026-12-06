@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 在橫向的 iPad 上，側欄會保留，除非卡片需要更多空間。
 當你把卡片擱到一旁時，如果下一張卡片放得下或沒有打開任何卡片，側欄就會回來。
 視窗變得夠寬時，它也會回來。
+
+## 在電腦上顯示卡片 {#show-a-card-on-your-computer}
+
+**首頁**上的每張卡片頂列都有一個電腦按鈕,**在電腦上顯示**,位於大小控制之前。
+它會把這張卡片帶到電腦視窗的最前面,並短暫顯示**已在你的電腦上**。
+電腦不在範圍內時它會變暗,而且只有具備此功能的電腦才會顯示。
+在電腦上,**在手機上顯示**以同樣的方式把卡片傳到這裡。
 
 ## 和大副說話 {#talk-to-your-first-mate}
 

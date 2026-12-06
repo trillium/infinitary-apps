@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ Touchez la carte pour ranger la dernière réponse, ou touchez la zone de messag
 Sur un iPad en paysage, la barre latérale reste, sauf si la carte a besoin de plus de place.
 Quand vous mettez la carte de côté, la barre latérale revient si la carte suivante tient ou si aucune carte n’est ouverte.
 Elle revient aussi quand la fenêtre s’élargit suffisamment.
+
+## Afficher une carte sur l'ordinateur {#show-a-card-on-your-computer}
+
+Chaque carte d'**Accueil** a un bouton ordinateur dans sa barre supérieure, **Afficher sur l'ordinateur**, avant le contrôle de taille.
+Il met cette carte au premier plan dans la fenêtre de votre ordinateur et indique **Sur votre ordinateur** un instant.
+Il est atténué quand votre ordinateur est hors de portée et n'apparaît que pour un ordinateur qui offre cette fonction.
+Sur l'ordinateur, **Afficher sur le téléphone** envoie une carte ici de la même façon.
 
 ## Parler à votre second {#talk-to-your-first-mate}
 

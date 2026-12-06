@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "show-card-on-other-device",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Send an open card to your phone or your computer",
+      "body": "Every open card has a Show on phone button in its corner once an iPhone or iPad is paired, and every card on the phone has a Show on computer button. A card sent this way comes to the front of the other device, where a quiet notification tells you when the window is in the background or closed. The computer's window stays where it is.",
+      "docsSite": [
+        "cards-and-decisions",
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

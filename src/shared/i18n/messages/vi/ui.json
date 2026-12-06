@@ -27,10 +27,15 @@
   "uiCardListWorking": "Thủy thủ đang làm việc",
   "uiCardMaximize": "Phóng to thẻ",
   "uiCardNextQuestion": "Câu hỏi tiếp theo",
+  "uiCardOnYourPhone": "Trên điện thoại của bạn",
   "uiCardPreviousQuestion": "Câu hỏi trước",
   "uiCardPutEveryCardAside": "Gác tất cả thẻ sang một bên",
   "uiCardPutEveryCardAsideRest": "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi",
   "uiCardRestore": "Khôi phục kích thước thẻ",
+  "uiCardSendFailed": "Không gửi được thẻ",
+  "uiCardSendNoPhone": "Chưa ghép nối điện thoại hoặc iPad nào",
+  "uiCardSendNotOpen": "Thẻ này không còn mở",
+  "uiCardShowOnPhone": "Hiển thị trên điện thoại",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count} mới"

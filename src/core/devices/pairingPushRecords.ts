@@ -124,6 +124,13 @@ export class PairingPushRecords {
   private withdrawals = new Map<string, number>();
   /** That could not be read this run: it is never written over, and no withdrawal is sent. */
   private withdrawalsUnreadable = false;
+  /**
+   * The phones whose newest registration said `sent: true`, and when it was
+   * handed. Memory only: a phone hands its registration at each welcome, and
+   * until it does after a restart its cards go as kind `card`, which every
+   * phone opens.
+   */
+  private readonly sentKinds = new Map<string, number>();
   /** Memory holds a phone that stopped taking withdrawals that the file does not yet. */
   private withdrawalsUnsaved = false;
   /** The newest stamp a registration was handed with, saved or not: the next one is later. */
@@ -235,17 +242,20 @@ export class PairingPushRecords {
       if (this.pushes.delete(deviceId)) this.savePushes();
       this.setWithdrawals(deviceId, undefined);
       this.setHome(deviceId, undefined);
+      this.sentKinds.delete(deviceId);
       this.dropKeptKey(deviceId, before, undefined);
       return { kept: false };
     }
     if (this.refusedGrants.get(deviceId) === registration.grant) return { kept: false };
-    const { withdrawals, ...where } = registration;
+    const { withdrawals, sent, ...where } = registration;
     const at = Math.max(this.now(), this.lastStamp + 1);
     this.lastStamp = at;
     this.pushes.set(deviceId, { ...where, at });
     this.savePushes();
     this.setWithdrawals(deviceId, withdrawals === true ? at : undefined);
     this.setHome(deviceId, this.here());
+    if (sent === true) this.sentKinds.set(deviceId, at);
+    else this.sentKinds.delete(deviceId);
     this.dropKeptKey(deviceId, before, where.key);
     return { kept: true };
   }
@@ -268,6 +278,7 @@ export class PairingPushRecords {
                 grant: kept.grant,
                 key: kept.key,
                 ...(withdrawals ? { withdrawals: true as const } : {}),
+                ...(this.sentKinds.get(entry.id) === kept.at ? { sent: true as const } : {}),
               },
             },
           ]
@@ -374,6 +385,7 @@ export class PairingPushRecords {
       if (kept && this.pushes.delete(deviceId)) this.savePushesOrSay();
       this.setWithdrawals(deviceId, undefined);
       this.setHome(deviceId, undefined);
+      this.sentKinds.delete(deviceId);
       this.setLetters(deviceId, { at: letter.at });
       return "stopped";
     }
@@ -389,6 +401,7 @@ export class PairingPushRecords {
     this.pushes.set(deviceId, { token, environment, grant, key, at });
     this.savePushesOrSay();
     this.setWithdrawals(deviceId, withdrawals ? at : undefined);
+    if (kept && this.sentKinds.get(deviceId) === kept.at) this.sentKinds.set(deviceId, at);
     this.setLetters(deviceId, {
       ...(state.read !== undefined ? { read: state.read } : {}),
       at: letter.at,

@@ -23,3 +23,45 @@ struct PhoneCardSizeButton: View {
         }
     }
 }
+
+/// Show on computer: the card comes to the front of the computer's window. It shows only while the computer offers it
+/// (`card-send-forward`), dims out of reach, reads "On your computer" with a check for two seconds after a press and
+/// keeps a refusal beside it until the next press.
+struct PhoneCardShowOnComputerButton: View {
+    let session: ReadOnlySession
+    let cardID: String
+    @State private var sentAt: Date?
+    @State private var refusal: String?
+
+    var body: some View {
+        if session.homeTakesSentCards {
+            HStack(spacing: 0) {
+                if let refusal {
+                    Text(refusal).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).lineLimit(1)
+                        .accessibilityIdentifier("card-send-refusal")
+                }
+                Button { send() } label: {
+                    Label(sentAt == nil ? PhoneMessages.phoneCardShowOnComputer() : PhoneMessages.phoneCardOnYourComputer(),
+                          systemImage: sentAt == nil ? "desktopcomputer" : "checkmark")
+                        .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+                .disabled(!session.canChange)
+                .accessibilityIdentifier("card-show-on-computer")
+            }
+        }
+    }
+
+    private func send() {
+        refusal = nil
+        Task {
+            do {
+                try await session.sendToComputer(cardID)
+                sentAt = Date()
+                try? await Task.sleep(for: .seconds(2))
+                sentAt = nil
+            } catch {
+                refusal = (error as? PhoneRequestError)?.words ?? PhoneMessages.uiCardSendFailed()
+            }
+        }
+    }
+}

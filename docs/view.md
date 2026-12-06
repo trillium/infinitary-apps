@@ -423,6 +423,15 @@ The press holds for that catching up and the version it got while that waits, so
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
 A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, and its update with `INFINITARY_MAC_UPDATE_STAND_IN` (`tests/e2e/app-follows-home.spec.ts`).
 
+## Showing a card on the other device
+
+`inf:cards:send-forward` (`[cardId, "computer" | "phone"]`, minor change `card-send-forward`) brings an open card to the front of the other device (`src/core/cards/sendForward.ts`, stateless).
+It answers `{ phones }` or `{ refusal: "not-open" | "no-phone" }`; a card that is not shown or has ended is `not-open`, and `phone` with no paired phone is `no-phone`.
+A put-aside card is brought back first (`showOpenCard`), then the core pushes `inf:cards:sent-forward` (`{ cardId, to, from }`).
+To the phone it also sends a sealed push of kind `sent` past the hold that normally keeps pushes back while someone is at a computer; a phone sends `sent: true` in its registration only to a computer that lists `card-send-forward`, and the computer keeps that flag in memory, so a restart falls back to kind `card`.
+The computer takes the push in the home shell, the beside window and each view window: with its window focused the card comes to the front; with a background window or none, one quiet notification (`HostNotifications.forward`) opens the card on a click.
+The window never moves forward by itself.
+
 ## Notifications
 
 A view posts the other Mac's card-worthy moments to this Mac's Notification Center as that Mac posts them to its own.

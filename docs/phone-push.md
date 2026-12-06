@@ -74,6 +74,9 @@ A body revision, an ended card and the cards found at start are not news.
 
 The phone shows nothing for a push while Infinitary is open, in front and in reach of its computer, and its in-app notice shows the card instead; away from its computer the push shows, and a computer the phone forgot may still show notifications while Infinitary is closed, reading only "A card is ready" (`docs/ios.md`, "Card pushes").
 
+The push's kind is `card`, `reply` or `sent`.
+`sent` is a card sent from the computer's **Show on phone**: it goes past the hold that keeps pushes back while someone is at a computer, and only to a phone whose registration says `sent: true`, which a phone sends only to a computer that lists `card-send-forward`; otherwise the card goes as kind `card` (`docs/view.md`, "Showing a card on the other device").
+
 ## What is sealed
 
 The sealed text is the JSON `{ "v": 1, "kind": "card" | "reply", "cardId", "title", "body", "push", "glance" }` (`phonePushCardSchema`; `glance` is "What the widget is told" below), holding the same words the Mac's own notification shows, which `CardNotifier` writes in three parts (INF-5030's plan, arrangement A; the design skill's vocabulary page, "A notification's words"):

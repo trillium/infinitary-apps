@@ -1,5 +1,6 @@
 {
   "noticeAskInProject": "{ask} · {project}",
+  "noticeCardSentFromPhone": "휴대폰에서 보낸 카드",
   "noticeReadyToMerge": "병합 준비 완료",
   "noticeReply": "답장"
 }

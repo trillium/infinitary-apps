@@ -30,6 +30,7 @@ import { recognizerPlace } from "../voice/whisperClient";
 import { type AppearanceSlice, appearanceSlice } from "./appearance";
 import { type CardSlice, cardSlice } from "./cardActions";
 import { startCardDrafts } from "./cardDrafts";
+import { startCardSend } from "./cardSend";
 import { type ComposerSlice, composerSlice, mainInputHeld } from "./composer";
 import { followOverlayLending } from "./lendDraft";
 import { projectFocus } from "./projectFocus";
@@ -441,6 +442,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // A click on a card's notification brings that card to the front, here or
     // in the window the click opened (src/main/notifiedCard.ts).
     window.infinitary.cards.onNotified(() => void openNotifiedCard(get).catch(() => {}));
+    startCardSend();
     window.infinitary.events.on((event) => get().applyEvent(event));
     // Unanswered (a Mac this one controls is out of reach): the stage stays
     // as it is, and reads again when that Mac is back (resync).

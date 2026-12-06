@@ -564,7 +564,8 @@ struct AddressJoin: Equatable {
                 // INF-5265: a switch while this waited hands nothing to, and clears nothing for, the computer left.
                 guard self.connection === session else { return }
                 await pushes.reached(computer: session.mac.pin, takesPushes: session.homeTakesPushes,
-                                     takesWithdrawals: session.homeTakesWithdrawals) { registration in
+                                     takesWithdrawals: session.homeTakesWithdrawals,
+                                     takesSent: session.homeTakesSentCards) { registration in
                     try await session.request(.devicesPush, args: [registration?.argument ?? NSNull()], as: PhonePushAnswer.self).kept
                 }
                 guard self.connection === session else { return }

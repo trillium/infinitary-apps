@@ -938,6 +938,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const cardSize: CardSize | null = cardId
     ? {
         maximized,
+        ...(isHeldEntry(card) ? {} : { sendForward: { cardId } }),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
           : (card.corner ?? cardCornerOf("decision")),

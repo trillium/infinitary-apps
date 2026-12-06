@@ -27,10 +27,15 @@
   "uiCardListWorking": "乗組員が作業中",
   "uiCardMaximize": "カードを最大化",
   "uiCardNextQuestion": "次の質問",
+  "uiCardOnYourPhone": "iPhone に表示しました",
   "uiCardPreviousQuestion": "前の質問",
   "uiCardPutEveryCardAside": "すべてのカードを脇に置く",
   "uiCardPutEveryCardAsideRest": "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります",
   "uiCardRestore": "カードを元に戻す",
+  "uiCardSendFailed": "カードを送れませんでした",
+  "uiCardSendNoPhone": "ペアリングされた iPhone や iPad がありません",
+  "uiCardSendNotOpen": "このカードはもう開いていません",
+  "uiCardShowOnPhone": "iPhone に表示",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count}件の新着"

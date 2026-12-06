@@ -191,6 +191,41 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     setAsideProcessPath,
     openWindow,
   } = options;
+  const showNotification = ({
+    title,
+    body,
+    cardId,
+  }: {
+    title: string;
+    body: string;
+    cardId?: string;
+  }): void => {
+    const notification = new Notification({ title, body, silent: true });
+    if (cardId) noteNoticedCard(cardId);
+    // Held until it goes, the newest for each card: a notification the
+    // collector took hears no click (Windows' among them).
+    const held = cardId ?? title;
+    shownNotifications.set(held, notification);
+    const letGo = () => {
+      if (shownNotifications.get(held) === notification) shownNotifications.delete(held);
+    };
+    notification.on("close", letGo);
+    notification.on("click", () => {
+      letGo();
+      // The window takes the card when told, or when the click opened it.
+      if (cardId) noteNotifiedCard(cardId);
+      const win = frontWindows()[0];
+      if (win) {
+        if (win.isMinimized()) win.restore();
+        win.show();
+        win.focus();
+        if (cardId) win.webContents.send("inf:cards:notified", {});
+      } else {
+        openWindow?.();
+      }
+    });
+    notification.show();
+  };
   const startAtLogin = startAtLoginFor(options.autostartName ?? ownAutostartName());
   const secretClipboard = options.secrets
     ? (options.secrets.clipboard ?? (!isolatedUserDataDir ? platformSecretClipboard() : undefined))
@@ -262,32 +297,18 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     notifications: {
       supported: () => !isolatedUserDataDir && Notification.isSupported(),
       focused: () => appWindows().some((win) => win.isFocused()),
-      show: ({ title, body, cardId }) => {
-        const notification = new Notification({ title, body, silent: true });
-        if (cardId) noteNoticedCard(cardId);
-        // Held until it goes, the newest for each card: a notification the
-        // collector took hears no click (Windows' among them).
-        const held = cardId ?? title;
-        shownNotifications.set(held, notification);
-        const letGo = () => {
-          if (shownNotifications.get(held) === notification) shownNotifications.delete(held);
-        };
-        notification.on("close", letGo);
-        notification.on("click", () => {
-          letGo();
-          // The window takes the card when told, or when the click opened it.
-          if (cardId) noteNotifiedCard(cardId);
-          const win = frontWindows()[0];
-          if (win) {
-            if (win.isMinimized()) win.restore();
-            win.show();
-            win.focus();
-            if (cardId) win.webContents.send("inf:cards:notified", {});
-          } else {
-            openWindow?.();
-          }
-        });
-        notification.show();
+      show: showNotification,
+      forward: ({ title, body, cardId }) => {
+        const inFront = appWindows().some((win) => win.isFocused());
+        const win = frontWindows()[0];
+        if (inFront || !win || !Notification.isSupported() || isolatedUserDataDir) {
+          // The window takes the card where it stands: it is in front, or nothing can announce it.
+          noteNotifiedCard(cardId);
+          if (win) win.webContents.send("inf:cards:notified", {});
+          else openWindow?.();
+          return;
+        }
+        showNotification({ title, body, cardId });
       },
     },
     presence: {

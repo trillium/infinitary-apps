@@ -129,6 +129,32 @@ describe("PhonePushes", () => {
     expect(forgotten).toEqual([]);
   });
 
+  // INA-174: Show on phone pushes kind "sent" only to a phone that asked for it; an older phone gets the card's own kind.
+  it("sends a card sent from the computer as kind sent to a phone that takes it, and as a card to one that does not", async () => {
+    const takes = { ...registration(), sent: true as const };
+    const older = registration();
+    const relay = relayStandIn();
+    const pushes = new PhonePushes({
+      targets: () => [
+        { deviceId: PHONE, registration: takes },
+        { deviceId: "older", registration: older },
+      ],
+      forget: () => {},
+      relay: "https://relay.test/v1/push",
+      fetch: relay.fetch,
+      onProblem: (text) => {
+        throw new Error(text);
+      },
+    });
+    expect(pushes.sendForward(NOTICE)).toBe(2);
+    await pushes.settled();
+    const sealed = relay.posts.map(
+      (post) => phonePushRelayRequestSchema.parse(JSON.parse(post.body)).sealed,
+    );
+    expect(openAsThePhone(takes.key, sealed[0] ?? "").kind).toBe("sent");
+    expect(openAsThePhone(older.key, sealed[1] ?? "").kind).toBe("card");
+  });
+
   it("cuts a long title so a push stays inside Apple's payload, and keeps a reply a reply", async () => {
     const phone = registration();
     const relay = relayStandIn();

@@ -160,7 +160,7 @@ public enum PhonePushSeal {
     public static func open(_ sealed: String, key: String) -> PhonePushCard? {
         guard let opened = openBytes(sealed, key: key),
               let card = try? JSONDecoder().decode(PhonePushCard.self, from: opened),
-              card.v == 1, ["card", "reply"].contains(card.kind), !card.cardId.isEmpty else { return nil }
+              card.v == 1, ["card", "reply", "sent"].contains(card.kind), !card.cardId.isEmpty else { return nil }
         return card
     }
 

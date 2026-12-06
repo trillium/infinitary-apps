@@ -1,5 +1,6 @@
 {
   "noticeAskInProject": "{ask} · {project}",
+  "noticeCardSentFromPhone": "iPhone から送られたカード",
   "noticeReadyToMerge": "マージの準備完了",
   "noticeReply": "返信"
 }

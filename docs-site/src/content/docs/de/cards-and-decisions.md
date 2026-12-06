@@ -18,6 +18,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "0f0199e57c015636"
+  "#showing-a-card-on-your-phone":
+    "14e86b52885df40e"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -161,6 +163,14 @@ Die Karte wartet in „Aufgaben“ unter „Wartet auf dich“ und kommt zurück
 - **Alle Karten beiseitelegen oder zurückholen**: ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows).
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
+
+## Eine Karte auf dem Telefon zeigen {#showing-a-card-on-your-phone}
+
+Jede offene Karte hat in ihrer Ecke eine Telefon-Schaltfläche, **Auf dem Telefon zeigen**, sobald ein iPhone oder iPad gekoppelt ist.
+Sie bringt diese Karte auf dem Telefon nach vorn, mit einer leisen Benachrichtigung dort, und ein Häkchen zeigt kurz **Auf deinem Telefon** an.
+Der Befehl heißt **Karte auf dem Telefon zeigen**; er hat keine Taste, bis du ihm in den Tastatureinstellungen eine gibst.
+Auf dem Telefon macht **Auf dem Computer zeigen** dasselbe in die andere Richtung: Die Karte kommt im Fenster deines Computers nach vorn, das an seinem Platz bleibt.
+Ist das Fenster im Hintergrund oder geschlossen, bekommst du stattdessen eine leise Benachrichtigung.
 
 ## Worte in einer Karte suchen {#finding-words-in-a-card}
 

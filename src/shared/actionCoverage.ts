@@ -111,6 +111,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:cards:act": CARD_CLICKS,
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
+  "inf:cards:send-forward": [
+    "window",
+    "The captain's own Show on phone and Show on computer buttons, which hand the card to a screen the captain is at",
+  ],
   "inf:cards:minimize": [
     "window",
     "Captain-only saved card presentation; the first mate may restore through show-card, never minimize",

@@ -133,6 +133,14 @@ The card waits under Waiting on you in Tasks, and comes back when its author cha
 
 To bring a card back, click its task in Tasks.
 
+## Showing a card on your phone
+
+Each open card has a phone button in its corner, **Show on phone**, once an iPhone or iPad is paired.
+It brings that card to the front of the phone, with a quiet notification there, and a check reads **On your phone** for a moment.
+The command is **Show card on phone**; it has no key until you give it one in Keyboard settings.
+On the phone, **Show on computer** does the same the other way: the card comes to the front of your computer's window, which stays where it is.
+When the window is in the background, or closed, you get one quiet notification instead.
+
 ## Finding words in a card
 
 Press ⌘F (Ctrl+F on Linux and Windows), or the magnifying glass at the card's top, to find words in the card on screen.

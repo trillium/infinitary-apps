@@ -43,7 +43,7 @@ export type CardNotifierOptions = {
    * (`NoticeFacts`); absent where nothing is known, as in a view of another
    * Mac, which then shows the card's own title and no project.
    */
-  facts?: (card: Card, kind: CardNotice["kind"]) => NoticeFacts;
+  facts?: (card: Card, kind: Exclude<CardNotice["kind"], "sent">) => NoticeFacts;
 };
 
 /**
@@ -64,7 +64,8 @@ export type NoticeFacts = {
  * project; the body is the work's name, a line break, then what it does.
  */
 export type CardNotice = {
-  kind: "card" | "reply";
+  /** `sent` is a card the captain sent to the phone (`sendForward`), never a notifier's own moment. */
+  kind: "card" | "reply" | "sent";
   title: string;
   body: string;
   cardId: string;
@@ -166,7 +167,8 @@ function noticeWords(
   kind: CardNotice["kind"],
   factsOf: CardNotifierOptions["facts"],
 ): Pick<CardNotice, "title" | "body"> {
-  const facts = factsOf?.(card, kind) ?? {};
+  // A card sent to the phone is worded as a new card: its facts have no answer to read.
+  const facts = factsOf?.(card, kind === "sent" ? "card" : kind) ?? {};
   const ask = askWord(card, kind);
   const title = facts.project ? m.noticeAskInProject({ ask, project: facts.project }) : ask;
   const name = oneLine(facts.storyName || card.title);

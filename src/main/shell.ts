@@ -26,7 +26,8 @@ import {
   type ThisMac,
 } from "@shared/devices";
 import { replayedPointing } from "@shared/events";
-import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc";
+import * as m from "@shared/i18n/messages.generated";
+import type { CoreInvokeChannel, InvokeResponse, PushChannel, PushPayload } from "@shared/ipc";
 import type { JoinAtAnswer, JoinAtOptions } from "@shared/joinByAddress";
 import { DEFAULT_SAVED_KEYMAP, type SavedKeymap, type SavedKeymapRead } from "@shared/keymap";
 import type { PanelFiles, PanelFilesRequest, PanelLibrary } from "@shared/personal/panelFiles";
@@ -899,6 +900,20 @@ export class Shell {
           if (channel === "inf:window:captain-on-phone") this.attendance?.phoneActed();
         })
       : () => {};
+    // A card the captain sent here from a phone comes to the front, or is announced once.
+    const stopHearingSent = core.events.subscribe((channel, payload) => {
+      if (channel !== "inf:cards:sent-forward") return;
+      const sent = payload as PushPayload<"inf:cards:sent-forward">;
+      if (sent.to !== "computer") return;
+      const notice = {
+        title: m.noticeCardSentFromPhone(),
+        body: core.services.supervisor.cards.shown(sent.cardId)?.title ?? "",
+        cardId: sent.cardId,
+      };
+      const { notifications } = this.options;
+      if (notifications.forward) notifications.forward(notice);
+      else notifications.show(notice);
+    });
     this.mode = {
       kind: "home",
       core,
@@ -907,6 +922,7 @@ export class Shell {
       stopSsh,
       detach: () => {
         stopHearingPhone();
+        stopHearingSent();
         unfollow();
         unreach();
         detach();

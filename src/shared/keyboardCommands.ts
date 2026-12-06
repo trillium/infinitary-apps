@@ -596,6 +596,19 @@ export const KEYBOARD_COMMANDS = {
     risk: "close",
     keys: [],
   },
+  "cards.show-on-phone": {
+    get label() {
+      return m.commandCardsShowOnPhone();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCardsShowOnPhoneWords());
+    },
+  },
   "cards.maximize": {
     get label() {
       return m.commandCardsMaximize();

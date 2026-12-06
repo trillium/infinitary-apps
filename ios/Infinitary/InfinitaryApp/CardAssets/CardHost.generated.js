@@ -35921,6 +35921,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `task, record, tab, open`;
   }
+  function commandCardsShowOnPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض البطاقة على الهاتف`;
+      case "de":
+        return `Karte auf dem Telefon anzeigen`;
+      case "es":
+        return `Mostrar la tarjeta en el teléfono`;
+      case "fr":
+        return `Afficher la carte sur le téléphone`;
+      case "ja":
+        return `カードを iPhone に表示`;
+      case "ko":
+        return `카드를 휴대폰에 표시`;
+      case "pt-BR":
+        return `Mostrar o cartão no celular`;
+      case "vi":
+        return `Hiển thị thẻ trên điện thoại`;
+      case "zh-Hans":
+        return `在手机上显示卡片`;
+      case "zh-Hant":
+        return `在手機上顯示卡片`;
+      case "en-XA":
+        return `[Šĥöŵ çáŕð öñ þĥöñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show card on phone‬`;
+    }
+    return `Show card on phone`;
+  }
+  function commandCardsShowOnPhoneWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هاتف, iPad, إرسال, تسليم, متابعة`;
+      case "de":
+        return `Telefon, iPad, senden, übergeben, fortsetzen`;
+      case "es":
+        return `teléfono, iPad, enviar, pasar, continuar`;
+      case "fr":
+        return `téléphone, iPad, envoyer, transférer, continuer`;
+      case "ja":
+        return `電話, iPad, 送る, 引き継ぐ, 続ける`;
+      case "ko":
+        return `휴대폰, iPad, 보내기, 넘기기, 이어서`;
+      case "pt-BR":
+        return `celular, iPad, enviar, passar, continuar`;
+      case "vi":
+        return `điện thoại, iPad, gửi, chuyển, tiếp tục`;
+      case "zh-Hans":
+        return `手机, iPad, 发送, 交接, 继续`;
+      case "zh-Hant":
+        return `手機, iPad, 傳送, 交接, 繼續`;
+      case "en-XA":
+        return `[þĥöñé, îÞáð, šéñð, ĥáñð öƒƒ, çöñţîñûé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮phone, iPad, send, hand off, continue‬`;
+    }
+    return `phone, iPad, send, hand off, continue`;
+  }
   function commandCardsSound() {
     switch (currentLanguage()) {
       case "ar":
@@ -65398,6 +65456,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${ask} · ${project}`;
   }
+  function noticeCardSentFromPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة مرسلة من هاتفك`;
+      case "de":
+        return `Karte von deinem Telefon gesendet`;
+      case "es":
+        return `Tarjeta enviada desde tu teléfono`;
+      case "fr":
+        return `Carte envoyée depuis votre téléphone`;
+      case "ja":
+        return `iPhone から送られたカード`;
+      case "ko":
+        return `휴대폰에서 보낸 카드`;
+      case "pt-BR":
+        return `Cartão enviado do seu celular`;
+      case "vi":
+        return `Thẻ được gửi từ điện thoại của bạn`;
+      case "zh-Hans":
+        return `来自你手机的卡片`;
+      case "zh-Hant":
+        return `來自你手機的卡片`;
+      case "en-XA":
+        return `[Çáŕð šéñţ ƒŕöɱ ýöûŕ þĥöñé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Card sent from your phone‬`;
+    }
+    return `Card sent from your phone`;
+  }
   function noticeReadyToMerge() {
     switch (currentLanguage()) {
       case "ar":
@@ -80049,6 +80136,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No page is shown to point at`;
   }
+  function refuseNoPhoneIsPaired() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد هاتف أو iPad مقترن لعرض البطاقات`;
+      case "de":
+        return `Kein Telefon und kein iPad ist gekoppelt, um Karten anzuzeigen`;
+      case "es":
+        return `No hay ningún teléfono ni iPad vinculado para mostrar tarjetas`;
+      case "fr":
+        return `Aucun téléphone ni iPad n’est associé pour afficher des cartes`;
+      case "ja":
+        return `カードを表示できる iPhone や iPad がペアリングされていません`;
+      case "ko":
+        return `카드를 표시할 페어링된 휴대폰이나 iPad가 없습니다`;
+      case "pt-BR":
+        return `Nenhum celular ou iPad está pareado para mostrar cartões`;
+      case "vi":
+        return `Chưa ghép nối điện thoại hoặc iPad nào để hiển thị thẻ`;
+      case "zh-Hans":
+        return `没有配对的手机或 iPad 可以显示卡片`;
+      case "zh-Hant":
+        return `沒有配對的手機或 iPad 可以顯示卡片`;
+      case "en-XA":
+        return `[Ñö þĥöñé öŕ îÞáð îš þáîŕéð ţö šĥöŵ çáŕðš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No phone or iPad is paired to show cards‬`;
+    }
+    return `No phone or iPad is paired to show cards`;
+  }
   function refuseNoPictureIsOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -80892,6 +81008,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Words are found in a card, a past card or a task's record‬`;
     }
     return `Words are found in a card, a past card or a task's record`;
+  }
+  function refuseThisCardCannotBeSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن عرض البطاقة المفتوحة فقط على الهاتف`;
+      case "de":
+        return `Nur eine offene Karte lässt sich auf dem Telefon anzeigen`;
+      case "es":
+        return `Solo se puede mostrar en el teléfono una tarjeta abierta`;
+      case "fr":
+        return `Seule une carte ouverte peut s’afficher sur le téléphone`;
+      case "ja":
+        return `開いているカードだけを iPhone に表示できます`;
+      case "ko":
+        return `열려 있는 카드만 휴대폰에 표시할 수 있습니다`;
+      case "pt-BR":
+        return `Só um cartão aberto pode ser mostrado no celular`;
+      case "vi":
+        return `Chỉ thẻ đang mở mới hiển thị được trên điện thoại`;
+      case "zh-Hans":
+        return `只有打开的卡片才能在手机上显示`;
+      case "zh-Hant":
+        return `只有開啟的卡片才能在手機上顯示`;
+      case "en-XA":
+        return `[Öñļý áñ öþéñ çáŕð çáñ ƀé šĥöŵñ öñ á þĥöñé ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only an open card can be shown on a phone‬`;
+    }
+    return `Only an open card can be shown on a phone`;
   }
   function refuseThisCardHasNoBodyToSelect() {
     switch (currentLanguage()) {
@@ -154584,6 +154729,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Next question`;
   }
+  function uiCardOnYourPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على هاتفك`;
+      case "de":
+        return `Auf deinem Telefon`;
+      case "es":
+        return `En tu teléfono`;
+      case "fr":
+        return `Sur votre téléphone`;
+      case "ja":
+        return `iPhone に表示しました`;
+      case "ko":
+        return `휴대폰에 표시됨`;
+      case "pt-BR":
+        return `No seu celular`;
+      case "vi":
+        return `Trên điện thoại của bạn`;
+      case "zh-Hans":
+        return `已在你的手机上`;
+      case "zh-Hant":
+        return `已在你的手機上`;
+      case "en-XA":
+        return `[Öñ ýöûŕ þĥöñé ~~~~~]`;
+      case "ar-XB":
+        return `‮On your phone‬`;
+    }
+    return `On your phone`;
+  }
   function uiCardPreviousQuestion() {
     switch (currentLanguage()) {
       case "ar":
@@ -154699,6 +154873,122 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Restore card‬`;
     }
     return `Restore card`;
+  }
+  function uiCardSendFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إرسال البطاقة`;
+      case "de":
+        return `Die Karte konnte nicht gesendet werden`;
+      case "es":
+        return `No se pudo enviar la tarjeta`;
+      case "fr":
+        return `Impossible d’envoyer la carte`;
+      case "ja":
+        return `カードを送れませんでした`;
+      case "ko":
+        return `카드를 보내지 못했습니다`;
+      case "pt-BR":
+        return `Não foi possível enviar o cartão`;
+      case "vi":
+        return `Không gửi được thẻ`;
+      case "zh-Hans":
+        return `无法发送卡片`;
+      case "zh-Hant":
+        return `無法傳送卡片`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šéñð ţĥé çáŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not send the card‬`;
+    }
+    return `Could not send the card`;
+  }
+  function uiCardSendNoPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد هاتف أو iPad مقترن`;
+      case "de":
+        return `Kein Telefon und kein iPad ist gekoppelt`;
+      case "es":
+        return `No hay ningún teléfono ni iPad vinculado`;
+      case "fr":
+        return `Aucun téléphone ni iPad n’est associé`;
+      case "ja":
+        return `ペアリングされた iPhone や iPad がありません`;
+      case "ko":
+        return `페어링된 휴대폰이나 iPad가 없습니다`;
+      case "pt-BR":
+        return `Nenhum celular ou iPad está pareado`;
+      case "vi":
+        return `Chưa ghép nối điện thoại hoặc iPad nào`;
+      case "zh-Hans":
+        return `没有配对的手机或 iPad`;
+      case "zh-Hant":
+        return `沒有配對的手機或 iPad`;
+      case "en-XA":
+        return `[Ñö þĥöñé öŕ îÞáð îš þáîŕéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No phone or iPad is paired‬`;
+    }
+    return `No phone or iPad is paired`;
+  }
+  function uiCardSendNotOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه البطاقة مفتوحة`;
+      case "de":
+        return `Diese Karte ist nicht mehr offen`;
+      case "es":
+        return `Esta tarjeta ya no está abierta`;
+      case "fr":
+        return `Cette carte n’est plus ouverte`;
+      case "ja":
+        return `このカードはもう開いていません`;
+      case "ko":
+        return `이 카드는 더 이상 열려 있지 않습니다`;
+      case "pt-BR":
+        return `Este cartão não está mais aberto`;
+      case "vi":
+        return `Thẻ này không còn mở`;
+      case "zh-Hans":
+        return `这张卡片已不再打开`;
+      case "zh-Hant":
+        return `這張卡片已不再開啟`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð îš ñö ļöñĝéŕ öþéñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card is no longer open‬`;
+    }
+    return `This card is no longer open`;
+  }
+  function uiCardShowOnPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض على الهاتف`;
+      case "de":
+        return `Auf dem Telefon anzeigen`;
+      case "es":
+        return `Mostrar en el teléfono`;
+      case "fr":
+        return `Afficher sur le téléphone`;
+      case "ja":
+        return `iPhone に表示`;
+      case "ko":
+        return `휴대폰에 표시`;
+      case "pt-BR":
+        return `Mostrar no celular`;
+      case "vi":
+        return `Hiển thị trên điện thoại`;
+      case "zh-Hans":
+        return `在手机上显示`;
+      case "zh-Hant":
+        return `在手機上顯示`;
+      case "en-XA":
+        return `[Šĥöŵ öñ þĥöñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Show on phone‬`;
+    }
+    return `Show on phone`;
   }
   function uiCardStackNew(input2) {
     const count = formatNumber(input2.count);
@@ -163430,6 +163720,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsShowCrewmateWords,
     commandCardsShowInfo,
     commandCardsShowInfoWords,
+    commandCardsShowOnPhone,
+    commandCardsShowOnPhoneWords,
     commandCardsSound,
     commandCardsSoundWords,
     commandCardsThread,
@@ -164385,6 +164677,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     modelReasonReviewKept,
     modelReasonReviewKeptUnnamed,
     noticeAskInProject,
+    noticeCardSentFromPhone,
     noticeReadyToMerge,
     noticeReply,
     panelBackgroundExited,
@@ -164819,6 +165112,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
+    refuseNoPhoneIsPaired,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
     refuseNoUpdateIsAvailable,
@@ -164848,6 +165142,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseTheseAreTheLastProjects,
     refuseThisCardAsksNoQuestions,
     refuseThisCardCannotBeFound,
+    refuseThisCardCannotBeSent,
     refuseThisCardHasNoBodyToSelect,
     refuseThisCardHasNoButtons,
     refuseThisCardHasNoChangeLinks,
@@ -167230,10 +167525,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardListWorking,
     uiCardMaximize,
     uiCardNextQuestion,
+    uiCardOnYourPhone,
     uiCardPreviousQuestion,
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
     uiCardRestore,
+    uiCardSendFailed,
+    uiCardSendNoPhone,
+    uiCardSendNotOpen,
+    uiCardShowOnPhone,
     uiCardStackNew,
     uiCardStackNext,
     uiCardStackPrevious,
@@ -168388,6 +168688,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsShowCrewmateWords": [],
     "commandCardsShowInfo": [],
     "commandCardsShowInfoWords": [],
+    "commandCardsShowOnPhone": [],
+    "commandCardsShowOnPhoneWords": [],
     "commandCardsSound": [],
     "commandCardsSoundWords": [],
     "commandCardsThread": [],
@@ -169343,6 +169645,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "modelReasonReviewKept": ["task"],
     "modelReasonReviewKeptUnnamed": [],
     "noticeAskInProject": ["ask", "project"],
+    "noticeCardSentFromPhone": [],
     "noticeReadyToMerge": [],
     "noticeReply": [],
     "panelBackgroundExited": [],
@@ -169777,6 +170080,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
+    "refuseNoPhoneIsPaired": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
     "refuseNoUpdateIsAvailable": [],
@@ -169806,6 +170110,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseTheseAreTheLastProjects": [],
     "refuseThisCardAsksNoQuestions": [],
     "refuseThisCardCannotBeFound": [],
+    "refuseThisCardCannotBeSent": [],
     "refuseThisCardHasNoBodyToSelect": [],
     "refuseThisCardHasNoButtons": [],
     "refuseThisCardHasNoChangeLinks": [],
@@ -172188,10 +172493,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardListWorking": [],
     "uiCardMaximize": [],
     "uiCardNextQuestion": [],
+    "uiCardOnYourPhone": [],
     "uiCardPreviousQuestion": [],
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
     "uiCardRestore": [],
+    "uiCardSendFailed": [],
+    "uiCardSendNoPhone": [],
+    "uiCardSendNotOpen": [],
+    "uiCardShowOnPhone": [],
     "uiCardStackNew": ["count"],
     "uiCardStackNext": [],
     "uiCardStackPrevious": [],
@@ -179205,6 +179515,19 @@ ${FRAME_KEYBOARD_SCRIPT}
       repeat: false,
       risk: "close",
       keys: []
+    },
+    "cards.show-on-phone": {
+      get label() {
+        return commandCardsShowOnPhone();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCardsShowOnPhoneWords());
+      }
     },
     "cards.maximize": {
       get label() {

@@ -1,6 +1,8 @@
 import type { HostNotifications } from "@core/host";
 import { CardNotifier } from "@core/notifications";
+import { sentForwardSchema } from "@shared/cardSendForward";
 import { cardsSnapshotSchema } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { readKeepingUnknown } from "@shared/openLists";
 
@@ -17,6 +19,8 @@ import { readKeepingUnknown } from "@shared/openLists";
 export class ViewNotices {
   private readonly notifier: CardNotifier;
   private stopped = false;
+  /** The newest cards' titles by id: a card sent here is announced by its own title. */
+  private titles = new Map<string, string>();
 
   constructor(
     private readonly notifications: HostNotifications,
@@ -32,7 +36,27 @@ export class ViewNotices {
   /** One `inf:cards` push. */
   observe(payload: unknown): void {
     const cards = readKeepingUnknown(cardsSnapshotSchema, payload);
-    if (cards.success) this.notifier.observe(cards.data);
+    if (!cards.success) return;
+    this.titles = new Map(cards.data.map((card) => [card.id, card.title]));
+    this.notifier.observe(cards.data);
+  }
+
+  /**
+   * One `inf:cards:sent-forward` push: a card sent from a phone comes to the
+   * front of this window, or is announced once while the window is behind
+   * (docs/view.md, "Showing a card on the other device"). A replay is old news.
+   */
+  sentForward(payload: unknown, replayed: boolean): void {
+    const sent = sentForwardSchema.safeParse(payload);
+    if (!sent.success || replayed || sent.data.to !== "computer" || this.stopped) return;
+    const { cardId } = sent.data;
+    const notice = {
+      title: m.noticeCardSentFromPhone(),
+      body: this.titles.get(cardId) ?? "",
+      cardId,
+    };
+    if (this.notifications.forward) this.notifications.forward(notice);
+    else this.notifications.show(notice);
   }
 
   /** What the first mate shows now, so the next card it gains is news here. */

@@ -49,6 +49,14 @@ export const phonePushRegistrationSchema = z.strictObject({
    * that change, since an older computer's registration refuses it.
    */
   withdrawals: z.literal(true).optional(),
+  /**
+   * The phone opens a push of kind `sent` (contract change
+   * `card-send-forward`): a card the captain sent to it from a computer. A
+   * phone sends it only to a computer that lists that change, and a computer
+   * keeps it for this run only, since the phone hands its registration again
+   * at each welcome; one that lacks it gets the card's own kind, `card`.
+   */
+  sent: z.literal(true).optional(),
 });
 export type PhonePushRegistration = z.infer<typeof phonePushRegistrationSchema>;
 
@@ -110,13 +118,13 @@ export const phonePushGlanceSchema = z.strictObject({
 export type PhonePushGlance = z.infer<typeof phonePushGlanceSchema>;
 
 /**
- * What one sealed push says once the phone opens it: a new card or an
- * answered reply, the card to open on a tap, and the words the Mac's own
- * notification shows.
+ * What one sealed push says once the phone opens it: a new card, an
+ * answered reply or a card the captain sent to the phone (`sent`), the card
+ * to open on a tap, and the words the Mac's own notification shows.
  */
 export const phonePushCardSchema = z.strictObject({
   v: z.literal(1),
-  kind: z.enum(["card", "reply"]),
+  kind: z.enum(["card", "reply", "sent"]),
   cardId: z.string(),
   title: z.string(),
   body: z.string(),

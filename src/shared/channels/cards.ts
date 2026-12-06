@@ -16,6 +16,7 @@ import {
   CARD_MEDIA_TYPES,
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
+import { sendForwardAnswerSchema, sendForwardTargetSchema } from "../cardSendForward";
 import {
   CARD_REPLY_MAX_CHARS,
   cardActionSourceSchema,
@@ -63,6 +64,17 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string(), z.boolean()]),
     response: okSchema,
+  },
+  // Sends an open card to the front of the other device: a computer's
+  // windows or a paired phone (docs/view.md, "Showing a card on the other
+  // device"). It is no captain input, so a press never moves
+  // `CaptainPlaces`.
+  "inf:cards:send-forward": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(256), sendForwardTargetSchema]),
+    response: sendForwardAnswerSchema,
   },
   "inf:cards:show": {
     effect: "change",

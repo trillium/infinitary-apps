@@ -15967,6 +15967,10 @@
                   "withdrawals": {
                     "type": "boolean",
                     "const": true
+                  },
+                  "sent": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -26552,6 +26556,62 @@
         },
         "required": [
           "ok"
+        ]
+      }
+    },
+    "inf:cards:send-forward": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          {
+            "type": "string",
+            "enum": [
+              "computer",
+              "phone"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "phones": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "phones"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "not-open",
+                  "no-phone"
+                ]
+              }
+            },
+            "required": [
+              "refusal"
+            ]
+          }
         ]
       }
     },
@@ -137709,6 +137769,37 @@
           "answers",
           "words",
           "notes"
+        ]
+      }
+    },
+    "inf:cards:sent-forward": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "cardId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "to": {
+            "type": "string",
+            "enum": [
+              "computer",
+              "phone"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "enum": [
+              "computer",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "cardId",
+          "to",
+          "from"
         ]
       }
     },

@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ Toque no cartão para esconder a última resposta, ou toque na caixa de mensagem
 Em um iPad na horizontal, a barra lateral fica, a não ser que o cartão precise de mais espaço.
 Quando você deixa o cartão de lado, a barra lateral volta se o próximo cartão couber ou se nenhum cartão estiver aberto.
 Ela também volta quando a janela fica larga o suficiente.
+
+## Mostrar um cartão no computador {#show-a-card-on-your-computer}
+
+Cada cartão do **Início** tem um botão de computador na barra superior, **Mostrar no computador**, antes do controle de tamanho.
+Ele leva esse cartão para a frente na janela do seu computador e mostra **No seu computador** por um instante.
+Fica esmaecido quando o computador está fora de alcance e só aparece para um computador que tenha este recurso.
+No computador, **Mostrar no telefone** envia um cartão para cá da mesma forma.
 
 ## Falar com seu imediato {#talk-to-your-first-mate}
 

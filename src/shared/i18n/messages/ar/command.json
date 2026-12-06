@@ -72,6 +72,8 @@
   "commandCardsShowCrewmateWords": "مهمة, محادثة, ملاحظات, علامة تبويب",
   "commandCardsShowInfo": "عرض المعلومات",
   "commandCardsShowInfoWords": "مهمة, سجل, علامة تبويب, فتح",
+  "commandCardsShowOnPhone": "عرض البطاقة على الهاتف",
+  "commandCardsShowOnPhoneWords": "هاتف, iPad, إرسال, تسليم, متابعة",
   "commandCardsSound": "تشغيل صوت البطاقة أو إيقافه مؤقتًا",
   "commandCardsSoundWords": "بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد",
   "commandCardsThread": "إظهار سلسلة البطاقة أو إخفاؤها",

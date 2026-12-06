@@ -40,6 +40,7 @@ import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
 import { askWrapped } from "../settings/wrappedAsk";
+import { canShowOnPhone, cardSendState, showOnPhone } from "./cardSend";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { mainMessageRefusal } from "./composer";
@@ -450,6 +451,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
+  "cards.show-on-phone": () => {
+    const entry = shownEntry(useShellStore.getState());
+    if (entry && !isHeldEntry(entry) && canShowOnPhone(cardSendState())) void showOnPhone(entry.id);
+  },
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),
@@ -768,6 +773,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (editTagsButton(id) !== null || shownTaskTaggable());
     })(),
+    cardSend: { phonePaired: cardSendState().phonePaired, homeLists: cardSendState().homeLists },
     updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
     checksUpdates: checksUpdates(useUpdateState.getState().status),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),

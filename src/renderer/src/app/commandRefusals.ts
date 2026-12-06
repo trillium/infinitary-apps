@@ -122,6 +122,8 @@ export type WindowFacts = {
    */
   taskEditTags?: boolean;
   answerDoneReady?: boolean;
+  /** A phone is paired and the first mate sends a card to it (`canShowOnPhone`). */
+  cardSend?: { phonePaired: boolean; homeLists: boolean };
   /** The shown decision offers a way to say no (INF-3108). */
   declineReady?: boolean;
   /** The crew's pages; byProject while the crew animation is grouped by project. */
@@ -397,6 +399,13 @@ const REFUSALS: Readonly<
   "cards.decline": (s, facts) =>
     cardRefusal(s) ?? (facts.declineReady ? null : m.refuseThisCardHasNoWayToSay()),
   "cards.maximize": cardRefusal,
+  "cards.show-on-phone": (s, facts) => {
+    const refused = cardRefusal(s);
+    if (refused) return refused;
+    if (!facts.cardSend?.phonePaired) return m.refuseNoPhoneIsPaired();
+    const entry = shownEntry(s);
+    return entry && !isHeldEntry(entry) ? null : m.refuseThisCardCannotBeSent();
+  },
   "cards.find": findRefusal,
   "cards.find-next": (s, facts) => findStepRefusal(s, facts),
   "cards.find-previous": (s, facts) => findStepRefusal(s, facts),

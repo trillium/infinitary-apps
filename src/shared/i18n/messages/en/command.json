@@ -72,6 +72,8 @@
   "commandCardsShowCrewmateWords": "task, session, transcript, tab",
   "commandCardsShowInfo": "Show Info",
   "commandCardsShowInfoWords": "task, record, tab, open",
+  "commandCardsShowOnPhone": "Show card on phone",
+  "commandCardsShowOnPhoneWords": "phone, iPad, send, hand off, continue",
   "commandCardsSound": "Play or pause the card's sound",
   "commandCardsSoundWords": "card, sound, audio, listen, play, pause, narration",
   "commandCardsThread": "Show or hide the card's thread",

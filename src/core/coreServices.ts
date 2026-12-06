@@ -1,3 +1,4 @@
+import type { SendForwardAnswer, SendForwardTarget } from "@shared/cardSendForward";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
 import type { DeviceChip, DeviceInvite, DeviceInviteRequest, DeviceSystem } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
@@ -128,6 +129,8 @@ export type CoreServices = {
   cardFiles: CardFileReads;
   /** Each open card's unsent draft, which every window follows (docs/card-authoring.md, "Unsent picks follow you"). */
   cardDrafts: CardDrafts;
+  /** Sends an open card to the front of the other device (`inf:cards:send-forward`). */
+  sendForward: (cardId: string, to: SendForwardTarget) => SendForwardAnswer;
   /** Where the captain's input comes from: the computer or phone whose window sent it (docs/devices.md). */
   captainPlaces: CaptainPlaces;
   /** Whether someone is at a computer that shows this first mate, which holds a phone's pushes (docs/phone-push.md). */

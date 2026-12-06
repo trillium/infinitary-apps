@@ -72,6 +72,8 @@
   "commandCardsShowCrewmateWords": "タスク, 会話, ノート, タブ",
   "commandCardsShowInfo": "情報を表示",
   "commandCardsShowInfoWords": "タスク, 記録, タブ, 開く",
+  "commandCardsShowOnPhone": "カードを iPhone に表示",
+  "commandCardsShowOnPhoneWords": "電話, iPad, 送る, 引き継ぐ, 続ける",
   "commandCardsSound": "カードのサウンドを再生または一時停止",
   "commandCardsSoundWords": "カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション",
   "commandCardsThread": "カードのスレッドを表示/非表示",

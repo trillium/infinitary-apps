@@ -421,6 +421,11 @@ The one exception is a card's file the captain opens, whose copy waits on disk o
 An out-of-reach session refuses changes, except a card's draft, which waits in memory and goes on return ("Unsent picks on the phone" below); a lost reply has an unknown result and is never retried or queued across reconnection.
 The phone containment review is in `docs/live-prototype-security.md`, “Phone cards”.
 
+### Show on computer
+
+A card's top bar on Home has a computer button before the size control, **Show on computer**, while the computer lists `card-send-forward`; it is dimmed out of reach, reads **On your computer** with a check for two seconds after a press, and a refusal stays beside it (`PhoneCardShowOnComputerButton`, `ReadOnlySession.sendToComputer`).
+A card the computer sends with **Show on phone** arrives as a push of kind `sent`, and its tap opens that card, as a card push does (`docs/view.md`, "Showing a card on the other device").
+
 ### Files on a card
 
 A card — open or past — draws its latest version's files for the captain (`docs/card-authoring.md`, "Files for the captain") as the desktop's rows with Open in place of Save (`PhoneCardFileRows`; INF-7850 part 2, past cards in INF-9315 part 1): the micro label, the name in mono and its size, folding at five files into three rows and a counting row with Show all and Show fewer, and no Save all.

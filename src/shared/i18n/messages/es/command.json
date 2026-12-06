@@ -72,6 +72,8 @@
   "commandCardsShowCrewmateWords": "tarea, conversación, notas, pestaña",
   "commandCardsShowInfo": "Mostrar información",
   "commandCardsShowInfoWords": "tarea, registro, pestaña, abrir",
+  "commandCardsShowOnPhone": "Mostrar la tarjeta en el teléfono",
+  "commandCardsShowOnPhoneWords": "teléfono, iPad, enviar, pasar, continuar",
   "commandCardsSound": "Reproducir o pausar el sonido de la tarjeta",
   "commandCardsSoundWords": "tarjeta, sonido, audio, escuchar, reproducir, pausar, narración",
   "commandCardsThread": "Mostrar u ocultar el hilo de la tarjeta",

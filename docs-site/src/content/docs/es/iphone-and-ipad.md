@@ -18,6 +18,8 @@ source:
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
+  "#show-a-card-on-your-computer":
+    "6fa90b3ce2cbb267"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
@@ -128,6 +130,13 @@ Toca la tarjeta para guardar la última respuesta, o toca el cuadro de mensaje p
 En un iPad en horizontal, la barra lateral se queda a menos que la tarjeta necesite más espacio.
 Cuando apartas la tarjeta, la barra lateral vuelve si la siguiente tarjeta cabe o si no hay ninguna tarjeta abierta.
 También vuelve cuando la ventana se ensancha lo suficiente.
+
+## Mostrar una tarjeta en el ordenador {#show-a-card-on-your-computer}
+
+Cada tarjeta de **Inicio** tiene un botón de ordenador en su barra superior, **Mostrar en el ordenador**, antes del control de tamaño.
+Lleva esa tarjeta al frente de la ventana de tu ordenador y muestra **En tu ordenador** un momento.
+Se atenúa cuando tu ordenador está fuera de alcance y solo aparece con un ordenador que tenga esta función.
+En el ordenador, **Mostrar en el teléfono** envía una tarjeta aquí de la misma manera.
 
 ## Hablar con tu primer oficial {#talk-to-your-first-mate}
 

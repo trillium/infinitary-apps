@@ -1285,6 +1285,39 @@ describe("device pairing", () => {
     expect(problems).toEqual([]);
   });
 
+  // INA-174: Show on phone sends kind "sent" only to a phone whose newest registration said it takes it.
+  it("keeps whether a phone takes sent cards for its newest registration only, in memory, and never in pushes.json", () => {
+    const { pairing, dir, clock } = pairingAt();
+    const phone = pairing.claim(
+      {
+        code: parsePairingLink(pairing.invite({ kind: "mac" }).link).code,
+        kind: "mac",
+        name: "Kun's iPhone",
+        system: "ios",
+      },
+      shown(createKeyIdentity("Phone")),
+    );
+    if (!phone.ok) throw new Error("the phone joins");
+    const id = phone.grant.deviceId;
+    const registration = {
+      token: "5f3c8e1a9b2d4c6e8f0a1b3c5d7e9f1a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e",
+      environment: "production" as const,
+      grant: `1797811200.${randomBytes(32).toString("base64url")}`,
+      key: randomBytes(32).toString("base64url"),
+    };
+    pairing.setPush(id, { ...registration, sent: true });
+    expect(pairing.pushTargets()[0]?.registration).toEqual({ ...registration, sent: true });
+    expect(
+      JSON.parse(readFileSync(join(dir, "pushes.json"), "utf8")).devices[id],
+    ).not.toHaveProperty("sent");
+    // A restart forgets it, so the phone's cards go as kind card until it registers again.
+    clock.advance(60_000);
+    expect(pairingAt(dir, clock).pairing.pushTargets()[0]?.registration).toEqual(registration);
+    // A newer registration without it drops it.
+    pairing.setPush(id, registration);
+    expect(pairing.pushTargets()[0]?.registration).toEqual(registration);
+  });
+
   it("finishes a registration and a removal when which phones take withdrawals cannot be written, and tries again", () => {
     const { pairing, dir, problems } = pairingAt();
     const phone = pairing.claim(

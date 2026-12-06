@@ -509,6 +509,7 @@ export class ViewBackend {
         // A use or the captain's switch for this Mac changed there.
         if (channel === "inf:secrets:changed") void this.approver.refresh();
         if (channel === "inf:cards") this.notices.observe(payload);
+        if (channel === "inf:cards:sent-forward") this.notices.sentForward(payload, replayed);
         if (channel === "inf:app:open-page") this.openPage(payload, replayed);
         if (channel === "inf:window:captain-on-phone" && !replayed) options.phoneActed?.();
         if (channel === "inf:app:sign-in-page") void this.openSignInPage(payload, replayed);

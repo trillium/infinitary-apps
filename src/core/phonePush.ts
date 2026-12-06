@@ -199,37 +199,55 @@ export class PhonePushes {
    * stage for when the phone opens.
    */
   send(notice: CardNotice): void {
+    this.deliver(notice, () => notice.kind);
+  }
+
+  /**
+   * Sends a card the captain asked to see on the phone, at once, to every
+   * phone that asked for pushes; the hold for someone at a computer never
+   * sees it, since the press is the captain asking. It goes as kind `sent`
+   * to a phone whose registration lists it and as the card's own kind to
+   * one that does not. Answers how many phones it went to.
+   */
+  sendForward(notice: CardNotice): number {
+    return this.deliver(notice, (target) => (target.registration.sent ? "sent" : "card"));
+  }
+
+  private deliver(
+    notice: CardNotice,
+    kindFor: (target: PhonePushTarget) => PhonePushCard["kind"],
+  ): number {
     const now = this.now();
-    if (now < this.relayWaitsUntil) return;
+    if (now < this.relayWaitsUntil) return 0;
     const push = randomBytes(PUSH_NAME_BYTES).toString("base64url");
-    const words: PhonePushCard = {
-      v: 1,
-      kind: notice.kind,
-      cardId: notice.cardId,
-      title: cutText(notice.title, TITLE_CUT),
-      body: notice.body,
-      push,
-    };
-    // The card's own words come first; the widget's facts take what room is left.
-    const glance = fittedGlance(
-      this.options.glance?.(),
-      plainRoom(CARD_PAYLOAD_BYTES) - Buffer.byteLength(JSON.stringify(words)),
-    );
-    const card: PhonePushCard = glance ? { ...words, glance } : words;
     const posts: Promise<void>[] = [];
     for (const target of this.options.targets()) {
       const { deviceId } = target;
       if (now < (this.waiting.get(deviceId) ?? 0)) continue;
       this.waiting.delete(deviceId);
-      posts.push(this.pushCard(target, card, true));
+      const words: PhonePushCard = {
+        v: 1,
+        kind: kindFor(target),
+        cardId: notice.cardId,
+        title: cutText(notice.title, TITLE_CUT),
+        body: notice.body,
+        push,
+      };
+      // The card's own words come first; the widget's facts take what room is left.
+      const glance = fittedGlance(
+        this.options.glance?.(),
+        plainRoom(CARD_PAYLOAD_BYTES) - Buffer.byteLength(JSON.stringify(words)),
+      );
+      posts.push(this.pushCard(target, glance ? { ...words, glance } : words, true));
     }
-    if (posts.length === 0) return;
+    if (posts.length === 0) return 0;
     this.unanswered.set(push, { cardId: notice.cardId, due: false });
     this.track(
       Promise.all(posts)
         .finally(() => this.unanswered.delete(push))
         .then(() => undefined),
     );
+    return posts.length;
   }
 
   /**
@@ -535,6 +553,12 @@ export function cardNotifiers(options: {
 }): {
   observe: (cards: Card[]) => void;
   switched: () => void;
+  /**
+   * Seals a card the captain asked to see on the phone and posts it at once,
+   * past the hold for someone at a computer; answers how many phones it went to
+   * (`PhonePushes.sendForward`).
+   */
+  sendForward: (card: Card) => number;
   /** Starts reading each phone's box: once now, then from the hourly pass. */
   start: () => void;
   stop: () => void;
@@ -615,6 +639,7 @@ export function cardNotifiers(options: {
       hold.switched();
       if (switchedOn()) pushes.switched();
     },
+    sendForward: (card) => pushes.sendForward(noticeFor(card, "sent", facts)),
     // A home paused mid-move starts no pass, so nothing writes the record it hands on.
     start: () => {
       if (stopReading) return;

@@ -72,6 +72,8 @@
   "commandCardsShowCrewmateWords": "Aufgabe, Unterhaltung, Notizen, Tab",
   "commandCardsShowInfo": "Info anzeigen",
   "commandCardsShowInfoWords": "Aufgabe, Protokoll, Tab, öffnen",
+  "commandCardsShowOnPhone": "Karte auf dem Telefon anzeigen",
+  "commandCardsShowOnPhoneWords": "Telefon, iPad, senden, übergeben, fortsetzen",
   "commandCardsSound": "Ton der Karte abspielen oder anhalten",
   "commandCardsSoundWords": "Karte, Ton, Audio, anhören, abspielen, anhalten, Sprecher",
   "commandCardsThread": "Verlauf der Karte ein- oder ausblenden",

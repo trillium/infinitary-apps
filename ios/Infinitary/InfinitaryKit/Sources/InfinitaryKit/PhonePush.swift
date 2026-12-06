@@ -17,10 +17,14 @@ public struct PhonePushRegistration: Equatable, Sendable {
     /// The phone removes the notifications a withdrawal names; set only toward a computer that lists
     /// `phone-push-withdraw`, since an older computer's registration refuses any field it does not know.
     public var withdrawals = false
+    /// The phone opens a push of kind `sent`, a card its person sent here from a computer; set only toward a computer
+    /// that lists `card-send-forward`, for the same reason as `withdrawals`.
+    public var sent = false
 
     public var argument: [String: Any] {
         var argument: [String: Any] = ["token": token, "environment": environment.rawValue, "grant": grant, "key": key]
         if withdrawals { argument["withdrawals"] = true }
+        if sent { argument["sent"] = true }
         return argument
     }
 }
@@ -261,6 +265,8 @@ public struct PhonePushEffects {
     public private(set) var homeTakesPushes = false
     /// The computer's welcome lists `phone-push-withdraw`, so the registration says this phone takes withdrawals.
     @ObservationIgnored private var homeTakesWithdrawals = false
+    /// The computer's welcome lists `card-send-forward`, so the registration says this phone opens a sent card's push.
+    @ObservationIgnored private var homeTakesSent = false
     /// The one-sentence ask before iOS's own question shows now.
     public private(set) var asking = false
 
@@ -340,10 +346,11 @@ public struct PhonePushEffects {
 
     /// The computer's welcome reached In reach: `hand` asks `inf:devices:push` on this connection, and hands the key
     /// kept for `computer`.
-    public func reached(computer: String? = nil, takesPushes: Bool, takesWithdrawals: Bool = false,
+    public func reached(computer: String? = nil, takesPushes: Bool, takesWithdrawals: Bool = false, takesSent: Bool = false,
                         hand: @escaping (PhonePushRegistration?) async throws -> Bool) async {
         homeTakesPushes = takesPushes
         homeTakesWithdrawals = takesWithdrawals
+        homeTakesSent = takesSent
         reaching = computer
         self.hand = takesPushes ? hand : nil
         if permission == nil { permission = await effects.permission() }
@@ -647,6 +654,7 @@ public struct PhonePushEffects {
                   var registration = PhonePush.registration(held, token: token, environment: environment, now: effects.now(),
                                                             computer: reaching) else { return }
             registration.withdrawals = homeTakesWithdrawals
+            registration.sent = homeTakesSent
             guard let kept = try? await hand(registration), !kept else { return }
             // The computer did not keep the grant: the relay refused it this run, so the phone asks for a new one. The
             // record is read again after the wait, and only that grant goes, so a key kept or forgotten meanwhile stays.

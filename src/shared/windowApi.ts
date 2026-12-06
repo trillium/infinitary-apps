@@ -19,6 +19,7 @@ import type {
   SavedCardFiles,
 } from "./cardFiles";
 import type { CardNote } from "./cardNotes";
+import type { SendForwardAnswer, SendForwardTarget } from "./cardSendForward";
 import type {
   Card,
   CardActionSource,
@@ -719,6 +720,8 @@ export type FirstmateApi = {
       submission?: CardSubmission,
     ) => Promise<InvokeResponse<"inf:cards:act">>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
+    /** Sends an open card to the front of the other device (`inf:cards:send-forward`). */
+    sendForward: (cardId: string, to: SendForwardTarget) => Promise<SendForwardAnswer>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**
      * A live note's own button: Done or Got it (INF-2794), with the words

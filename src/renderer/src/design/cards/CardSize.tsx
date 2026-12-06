@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { AnyCommandId } from "@shared/keyboard";
 import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { canShowOnPhone, showOnPhone, useCardSend } from "../../app/cardSend";
 import { fixedKeys } from "../core/fixedKeys";
 import { IconButton } from "../core/IconButton";
 import { CardFindButton } from "./CardFind";
@@ -16,6 +17,12 @@ import { CardFindButton } from "./CardFind";
  */
 export type CardSize = {
   maximized: boolean;
+  /**
+   * The open card this corner belongs to, which Show on phone sends; absent
+   * for a past card, a record, a panel and a browser, which are not cards
+   * a phone can show.
+   */
+  sendForward?: { cardId: string };
   corner?: CardCornerWords;
   minimize?: {
     run: () => void;
@@ -105,6 +112,52 @@ export function CardSizeToggle() {
 }
 
 /**
+ * Show on phone: hands the open card to the paired phones (docs/view.md,
+ * "Showing a card on the other device"). It shows only while a phone is
+ * paired and the first mate answers it; a press turns it into a check
+ * labelled On your phone for two seconds, and a refusal stays beside it.
+ */
+function CardSendButton() {
+  const size = useContext(CardSizeContext);
+  const send = useCardSend();
+  const cardId = size?.sendForward?.cardId;
+  if (!cardId || !canShowOnPhone(send)) return null;
+  const sent = send.sent === cardId;
+  const refused = send.refused?.cardId === cardId ? send.refused.words : null;
+  return (
+    <>
+      {refused && (
+        <span
+          role="status"
+          data-card-send-refusal=""
+          style={{ fontSize: "var(--text-xs)", color: "var(--danger)" }}
+        >
+          {refused}
+        </span>
+      )}
+      <IconButton
+        data-card-send-forward={sent ? "sent" : ""}
+        label={sent ? m.uiCardOnYourPhone() : m.uiCardShowOnPhone()}
+        data-key-command="cards.show-on-phone"
+        tone={sent ? "accent" : "neutral"}
+        onClick={() => void showOnPhone(cardId)}
+      >
+        {sent ? (
+          <svg {...icon} aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        ) : (
+          <svg {...icon} aria-hidden="true">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+            <path d="M12 18h.01" />
+          </svg>
+        )}
+      </IconButton>
+    </>
+  );
+}
+
+/**
  * Whether ⌥ (Alt) is held now, read from the window's keys and from the
  * pointer's own events, which carry it even while a card's frame has the
  * keyboard; a window that loses focus lets it go.
@@ -128,9 +181,9 @@ function useOptionHeld(): [boolean, (event: { altKey: boolean }) => void] {
 
 /**
  * The only card corner: Point at on a card whose field shows (`lead`), the
- * magnifying glass where the stage lends finding, maximize, then a minus that
- * never ends work. With ⌥ held the minus puts every card aside, and its label
- * says so (INF-4002).
+ * magnifying glass where the stage lends finding, Show on phone while a phone
+ * is paired, maximize, then a minus that never ends work. With ⌥ held the
+ * minus puts every card aside, and its label says so (INF-4002).
  */
 export function CardCorner({
   buttonRef,
@@ -162,6 +215,7 @@ export function CardCorner({
     >
       {lead}
       <CardFindButton />
+      <CardSendButton />
       <CardSizeToggle />
       <IconButton
         ref={buttonRef}

@@ -98,6 +98,13 @@ On a landscape iPad, the sidebar stays unless the card needs more room.
 When you put the card aside, the sidebar returns if the next card fits or no card is open.
 It also returns when the window widens enough.
 
+## Show a card on your computer
+
+Each card on **Home** has a computer button in its top bar, **Show on computer**, before the size control.
+It brings that card to the front of your computer's window and shows **On your computer** for a moment.
+It is dimmed when your computer is out of reach, and it shows only for a computer that has this feature.
+On the computer, **Show on phone** sends a card here the same way.
+
 ## Talk to your first mate
 
 The message box sits at the foot of **Home**.

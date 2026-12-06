@@ -69,6 +69,15 @@ export type HostNotifications = {
   focused: () => boolean;
   /** Shows one; a click opens the window with `cardId`'s card in front. */
   show: (notification: { title: string; body: string; cardId?: string }) => void;
+  /**
+   * A card sent to this computer from a phone (`inf:cards:sent-forward`):
+   * shown at the front of the window when it is in front, else announced by
+   * one quiet notification whose click raises the window with the card
+   * (docs/view.md, "Showing a card on the other device"). A host that
+   * cannot post notifications still shows the card in its window, which
+   * stays where it is.
+   */
+  forward?: (notification: { title: string; body: string; cardId: string }) => void;
 };
 
 /** Login item and dock: presence the shell owns and the core only toggles. */

@@ -18,6 +18,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "0f0199e57c015636"
+  "#showing-a-card-on-your-phone":
+    "14e86b52885df40e"
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
@@ -161,6 +163,14 @@ La carte attend sous En attente de vous dans Tâches, et revient quand son auteu
 - **Mettre toutes les cartes de côté ou les ramener** : ⌥⇧⌘M (Ctrl+Alt+Shift+M sous Linux et Windows).
 
 Pour ramener une carte, cliquez sur sa tâche dans Tâches.
+
+## Afficher une carte sur le téléphone {#showing-a-card-on-your-phone}
+
+Chaque carte ouverte a un bouton téléphone dans son coin, **Afficher sur le téléphone**, dès qu'un iPhone ou un iPad est jumelé.
+Il met cette carte au premier plan sur le téléphone, avec une notification discrète, et une coche indique **Sur votre téléphone** un instant.
+La commande est **Afficher la carte sur le téléphone** ; elle n'a pas de touche tant que vous ne lui en donnez pas une dans les réglages du clavier.
+Sur le téléphone, **Afficher sur l'ordinateur** fait de même dans l'autre sens : la carte passe au premier plan dans la fenêtre de votre ordinateur, qui reste où elle est.
+Si la fenêtre est en arrière-plan ou fermée, vous recevez à la place une notification discrète.
 
 ## Rechercher des mots dans une carte {#finding-words-in-a-card}
 

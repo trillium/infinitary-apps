@@ -1285,6 +1285,7 @@ struct PhoneCardPane: View {
                     .layoutPriority(-1).accessibilityIdentifier("card-place")
             }
             Spacer(minLength: 0)
+            if !card.isPast { PhoneCardShowOnComputerButton(session: session, cardID: card.id) }
             PhoneCardSizeButton()
             putAsideButton(.face)
         }

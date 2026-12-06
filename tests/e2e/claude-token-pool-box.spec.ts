@@ -174,9 +174,9 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     // A third token lets a move land mid-list, and a rename and a remove each drop the row that
     // had focus: focus must follow the person's keys through all three.
     await addToken(page, "Spare", SPARE);
-    await pressKey(box.locator('[data-pool-row="Spare"] [data-pool-up]'), "Enter");
-    await expect(names.nth(1)).toHaveAttribute("data-pool-row", "Spare");
-    await expect(box.locator('[data-pool-row="Spare"] [data-pool-up]')).toBeFocused();
+    await pressKey(box.locator('[data-pool-row="Home"] [data-pool-down]'), "Enter");
+    await expect(names.nth(1)).toHaveAttribute("data-pool-row", "Home");
+    await expect(box.locator('[data-pool-row="Home"] [data-pool-down]')).toBeFocused();
     const menuOf = (name: string) =>
       box.locator(`[data-pool-row="${name}"]`).getByRole("button", {
         name: m.settingsClaudePoolTokenMenu({ name }),
@@ -202,7 +202,7 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     );
     await pressKey(box.locator("[data-pool-remove-confirm]"), "Enter");
     await expect(box.locator('[data-pool-row="Cold"]')).toHaveCount(0);
-    await expect(menuOf("Work")).toBeFocused();
+    await expect(menuOf("Home")).toBeFocused();
 
     // A token the person keeps in a file of their own is named by its path, and a relative path is
     // refused; the saved file holds the path and no value.
@@ -266,8 +266,8 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     expect(saved).not.toContain(WORK);
     expect(saved).not.toContain(HOME);
     const file = JSON.parse(saved) as { tokens: { account: string; paused?: boolean }[] };
-    expect(file.tokens.map((token) => token.account)).toEqual(["Home", "Work"]);
-    expect(file.tokens[0]?.paused).toBe(true);
+    expect(file.tokens.map((token) => token.account)).toEqual(["Work", "Home"]);
+    expect(file.tokens[1]?.paused).toBe(true);
   } finally {
     await app.close();
   }

@@ -100,6 +100,27 @@ describe("the view of the folder", () => {
     expect(view.tokens.some((t) => t.inUse)).toBe(false);
   });
 
+  it("says the pool saved in Settings comes first, and a run's own pool is run settings", async () => {
+    const { data } = setup({ "mel.token": { text: MEL } });
+    const pool = { tokens: [{ account: "work", file: join(data, "work.token") }] };
+    configureClaudeTokenPool(pool, "saved");
+    const saved = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    expect(saved.route).toBe("pool");
+    expect(saved.tokens.some((t) => t.inUse)).toBe(false);
+    configureClaudeTokenPool(pool);
+    expect((await claudeTokenFoldersFor({ dir: data, env: {} }).view()).route).toBe("run-settings");
+  });
+
+  it("does not show the run-settings message for a pool saved in Settings with no run settings", async () => {
+    const { data } = setup({ "mel.token": { text: MEL } });
+    configureClaudeTokenPool(
+      { tokens: [{ account: "work", file: join(data, "work.token") }] },
+      "saved",
+    );
+    const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    expect(view.route).not.toBe("run-settings");
+  });
+
   it("reads a folder that is not there as empty", async () => {
     const data = scratchDir("token-folders-data");
     configureClaudeTokenFolder(join(scratchDir("gone"), "missing"));

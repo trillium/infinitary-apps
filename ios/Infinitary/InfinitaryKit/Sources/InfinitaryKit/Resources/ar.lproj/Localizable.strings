@@ -3974,6 +3974,7 @@
 "settingsClaudeTokensProblemWrite" = "تعذّر حفظ الرمز في المجلد.";
 "settingsClaudeTokensRefused" = "لم يُطبَّق التغيير: الملف أو الحساب لم يعد موجودًا.";
 "settingsClaudeTokensReplace" = "استبدال الرمز الموجود";
+"settingsClaudeTokensRoutePool" = "مجموعة الرموز التي حفظتها في الإعدادات لها الأولوية، لذا لا يُستخدم هذا المجلد.";
 "settingsClaudeTokensRouteRunSettings" = "لبرنامج الرموز أو مجموعتها في إعدادات التشغيل الأولوية، لذا لا يُستخدم هذا المجلد.";
 "settingsClaudeTokensRouteSignIn" = "لا يوجد هنا رمز صالح للاستخدام، لذا سيستخدم التشغيل التالي تسجيل الدخول عبر متصفح Claude نفسه. أضف رمزًا لاستخدام المجلد بدلًا من ذلك.";
 "settingsClaudeTokensSendCode" = "إرسال الرمز";

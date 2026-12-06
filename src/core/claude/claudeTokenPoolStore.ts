@@ -11,7 +11,7 @@ import { type QuotaSourceSettings, quotaSourceFromSettings } from "../quota/quot
 import type { SecretBroker } from "../secrets/brokers";
 import { canonical, sha256 } from "../secrets/custody";
 import { parseSetupToken, setupTokenConfigured } from "./claudeSetupToken";
-import { claudeTokenFolderIsExplicit } from "./claudeTokenFolder";
+import { claudeTokenFolderIsNamed } from "./claudeTokenFolder";
 import {
   configureClaudeTokenPool,
   DEFAULT_RESERVE_PERCENT,
@@ -223,9 +223,9 @@ export function claudeTokenPoolStore(deps: ClaudeTokenPoolStoreDeps): ClaudeToke
   const apply = (): void => {
     // A run's settings file names where tokens come from (a program, a pool or
     // a folder) and wins for its run.
-    if (!applied && (setupTokenConfigured() || claudeTokenFolderIsExplicit())) return;
+    if (!applied && (setupTokenConfigured() || claudeTokenFolderIsNamed())) return;
     const pool = poolOf();
-    configureClaudeTokenPool(pool);
+    configureClaudeTokenPool(pool, "saved");
     applied = pool !== undefined;
   };
 

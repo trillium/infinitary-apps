@@ -4145,6 +4145,7 @@ public enum PhoneMessages {
     public static func `settingsClaudeTokensProblemWrite`() -> String { PhoneWords.format("settingsClaudeTokensProblemWrite", []) }
     public static func `settingsClaudeTokensRefused`() -> String { PhoneWords.format("settingsClaudeTokensRefused", []) }
     public static func `settingsClaudeTokensReplace`() -> String { PhoneWords.format("settingsClaudeTokensReplace", []) }
+    public static func `settingsClaudeTokensRoutePool`() -> String { PhoneWords.format("settingsClaudeTokensRoutePool", []) }
     public static func `settingsClaudeTokensRouteRunSettings`() -> String { PhoneWords.format("settingsClaudeTokensRouteRunSettings", []) }
     public static func `settingsClaudeTokensRouteSignIn`() -> String { PhoneWords.format("settingsClaudeTokensRouteSignIn", []) }
     public static func `settingsClaudeTokensSendCode`() -> String { PhoneWords.format("settingsClaudeTokensSendCode", []) }
@@ -10522,6 +10523,7 @@ extension PhoneWords {
         "settingsClaudeTokensProblemWrite": [],
         "settingsClaudeTokensRefused": [],
         "settingsClaudeTokensReplace": [],
+        "settingsClaudeTokensRoutePool": [],
         "settingsClaudeTokensRouteRunSettings": [],
         "settingsClaudeTokensRouteSignIn": [],
         "settingsClaudeTokensSendCode": [],

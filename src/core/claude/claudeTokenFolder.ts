@@ -13,7 +13,7 @@ import {
   setupTokenDigest,
   setupTokenRoute,
 } from "./claudeSetupToken";
-import { type PoolToken, pickPoolToken } from "./claudeTokenPool";
+import { claudeTokenPoolIsSaved, type PoolToken, pickPoolToken } from "./claudeTokenPool";
 
 /**
  * Claude setup tokens a person already keeps in one folder on this Mac
@@ -142,11 +142,6 @@ function start(deps: FolderDeps): void {
   registerFolderSetupTokens(configured ? { read: () => pickFromFolder(deps) } : undefined);
 }
 
-/** Whether a run's settings file named the folder, as opposed to the default one every Mac has. */
-export function claudeTokenFolderIsExplicit(): boolean {
-  return configured?.explicit === true;
-}
-
 /** The folder in use, for a line that says where tokens come from. */
 export function claudeTokenFolder(): string | undefined {
   return configured?.folder;
@@ -265,11 +260,13 @@ export async function describeTokenFolder(
   const first = read.find((entry) => entry.token !== undefined)?.account;
   const named = setupTokenRoute();
   const route: ClaudeTokenRoute =
-    named === "program" || named === "pool"
-      ? "run-settings"
-      : first !== undefined
-        ? "folder"
-        : "sign-in";
+    named === "pool" && claudeTokenPoolIsSaved()
+      ? "pool"
+      : named === "program" || named === "pool"
+        ? "run-settings"
+        : first !== undefined
+          ? "folder"
+          : "sign-in";
   const tokens = read
     .map((entry) => ({
       account: entry.account,

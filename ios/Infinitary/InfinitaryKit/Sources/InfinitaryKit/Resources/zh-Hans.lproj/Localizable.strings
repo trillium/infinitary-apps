@@ -3974,6 +3974,7 @@
 "settingsClaudeTokensProblemWrite" = "无法把令牌保存到文件夹。";
 "settingsClaudeTokensRefused" = "更改未生效：文件或账户已不存在。";
 "settingsClaudeTokensReplace" = "替换现有令牌";
+"settingsClaudeTokensRoutePool" = "你在设置中保存的令牌池优先，所以不使用此文件夹。";
 "settingsClaudeTokensRouteRunSettings" = "你的运行设置中的令牌程序或令牌池优先，所以不使用此文件夹。";
 "settingsClaudeTokensRouteSignIn" = "这里没有可用的令牌，所以下次启动会使用 Claude 自带的浏览器登录。添加令牌即可改用此文件夹。";
 "settingsClaudeTokensSendCode" = "发送代码";

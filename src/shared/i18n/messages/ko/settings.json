@@ -390,6 +390,7 @@
   "settingsClaudeTokensProblemWrite": "토큰을 폴더에 저장할 수 없습니다.",
   "settingsClaudeTokensRefused": "변경이 적용되지 않았습니다. 파일이나 계정이 더 이상 없습니다.",
   "settingsClaudeTokensReplace": "기존 토큰 바꾸기",
+  "settingsClaudeTokensRoutePool": "설정에 저장한 토큰 풀이 먼저이므로 이 폴더는 사용되지 않습니다.",
   "settingsClaudeTokensRouteRunSettings": "실행 설정의 토큰 프로그램이나 풀이 먼저이므로 이 폴더는 사용되지 않습니다.",
   "settingsClaudeTokensRouteSignIn": "여기에는 사용할 수 있는 토큰이 없어 다음 실행에서는 Claude 자체의 브라우저 로그인을 사용합니다. 폴더를 쓰려면 토큰을 추가하세요.",
   "settingsClaudeTokensSendCode": "코드 보내기",

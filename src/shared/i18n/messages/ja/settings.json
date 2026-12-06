@@ -390,6 +390,7 @@
   "settingsClaudeTokensProblemWrite": "トークンをフォルダに保存できませんでした。",
   "settingsClaudeTokensRefused": "変更は適用されませんでした。ファイルまたはアカウントがなくなっています。",
   "settingsClaudeTokensReplace": "既存のトークンを置き換える",
+  "settingsClaudeTokensRoutePool": "設定に保存したトークンプールが優先されるため、このフォルダは使われません。",
   "settingsClaudeTokensRouteRunSettings": "実行設定のトークンプログラムまたはプールが優先されるため、このフォルダは使われません。",
   "settingsClaudeTokensRouteSignIn": "ここに使えるトークンがないため、次回の起動では Claude 自身のブラウザサインインを使います。フォルダを使うにはトークンを追加してください。",
   "settingsClaudeTokensSendCode": "コードを送信",

@@ -619,6 +619,7 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
 - **What it says.**
   When no token is usable the next launch uses Claude's browser sign-in, and the section says so and to add a token.
   When a run's token program or pool comes first, it says the folder is not used.
+  When the pool saved in Settings is in use, it says that pool comes first and the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
   When the pinned account has no usable token, it says another account serves.
 - **Pinning.**

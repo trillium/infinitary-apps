@@ -397,6 +397,7 @@
   "settingsClaudeTokensProblemWrite": "Das Token konnte nicht im Ordner gespeichert werden.",
   "settingsClaudeTokensRefused": "Die Änderung wurde nicht angewendet: Die Datei oder das Konto ist nicht mehr da.",
   "settingsClaudeTokensReplace": "Vorhandenes Token ersetzen",
+  "settingsClaudeTokensRoutePool": "Der in den Einstellungen gespeicherte Token-Pool hat Vorrang, daher wird dieser Ordner nicht verwendet.",
   "settingsClaudeTokensRouteRunSettings": "Ein Token-Programm oder -Pool in deinen Ausführungseinstellungen hat Vorrang, daher wird dieser Ordner nicht verwendet.",
   "settingsClaudeTokensRouteSignIn": "Hier ist kein Token nutzbar, daher verwendet der nächste Start die eigene Browser-Anmeldung von Claude. Füge ein Token hinzu, um stattdessen den Ordner zu nutzen.",
   "settingsClaudeTokensSendCode": "Code senden",

@@ -47,6 +47,7 @@ export function routeWarnings(view: ClaudeTokenFolderView): string[] {
   const lines: string[] = [];
   if (view.route === "sign-in") lines.push(m.settingsClaudeTokensRouteSignIn());
   if (view.route === "run-settings") lines.push(m.settingsClaudeTokensRouteRunSettings());
+  if (view.route === "pool") lines.push(m.settingsClaudeTokensRoutePool());
   if (view.terminalTokenSet) lines.push(m.settingsClaudeTokensTerminal());
   if (view.pinned !== undefined && view.pinnedUnusable) {
     lines.push(m.settingsClaudeTokensPinnedUnusable({ account: view.pinned }));

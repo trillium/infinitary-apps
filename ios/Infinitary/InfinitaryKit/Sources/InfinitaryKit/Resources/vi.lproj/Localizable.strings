@@ -3974,6 +3974,7 @@
 "settingsClaudeTokensProblemWrite" = "Không thể lưu mã vào thư mục.";
 "settingsClaudeTokensRefused" = "Thay đổi đó không được áp dụng: tệp hoặc tài khoản không còn nữa.";
 "settingsClaudeTokensReplace" = "Thay mã hiện có";
+"settingsClaudeTokensRoutePool" = "Nhóm mã bạn đã lưu trong Cài đặt được ưu tiên, nên thư mục này không được dùng.";
 "settingsClaudeTokensRouteRunSettings" = "Một chương trình hoặc nhóm mã trong cài đặt chạy của bạn được ưu tiên, nên thư mục này không được dùng.";
 "settingsClaudeTokensRouteSignIn" = "Không có mã nào ở đây dùng được, nên lần khởi chạy tiếp theo dùng đăng nhập trình duyệt riêng của Claude. Hãy thêm mã để dùng thư mục này.";
 "settingsClaudeTokensSendCode" = "Gửi mã";

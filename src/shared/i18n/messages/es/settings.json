@@ -404,6 +404,7 @@
   "settingsClaudeTokensProblemWrite": "No se pudo guardar el token en la carpeta.",
   "settingsClaudeTokensRefused": "El cambio no se aplicó: el archivo o la cuenta ya no existe.",
   "settingsClaudeTokensReplace": "Reemplazar el token existente",
+  "settingsClaudeTokensRoutePool": "El grupo de tokens que guardaste en Ajustes tiene prioridad, así que esta carpeta no se usa.",
   "settingsClaudeTokensRouteRunSettings": "Un programa o grupo de tokens de tus ajustes de ejecución tiene prioridad, así que esta carpeta no se usa.",
   "settingsClaudeTokensRouteSignIn": "Ningún token de aquí es utilizable, así que el próximo inicio usa el inicio de sesión del navegador de Claude. Añade un token para usar la carpeta.",
   "settingsClaudeTokensSendCode": "Enviar código",

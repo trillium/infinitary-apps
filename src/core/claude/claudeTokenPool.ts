@@ -90,6 +90,13 @@ let unreadable = new Set<string>();
 /** The accounts of the tokens a pick has read, by digest, for a refusal to match against; only the tokens a turn ran on are ever read. */
 let known = new Map<string, string>();
 let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
+/** Where the registered pool came from, so Settings can tell a run's pool from the one the person saved. */
+let poolSource: "run" | "saved" | undefined;
+
+/** Whether the pool in use is the one saved in Settings rather than a run's own. */
+export function claudeTokenPoolIsSaved(): boolean {
+  return poolSource === "saved";
+}
 
 /**
  * Names the pool every launch picks from, or clears it with undefined: a run's
@@ -97,7 +104,11 @@ let kept: { at: number; pick: Promise<PoolPick | undefined> } | undefined;
  * (`claudeTokenPoolStore.ts`). It stands in for the one program that prints a
  * token (`claudeSetupTokenCommand`).
  */
-export function configureClaudeTokenPool(pool: TokenPool | undefined): void {
+export function configureClaudeTokenPool(
+  pool: TokenPool | undefined,
+  source: "run" | "saved" = "run",
+): void {
+  poolSource = pool && pool.tokens.length > 0 ? source : undefined;
   const before = new Map((configured?.tokens ?? []).map((t) => [t.account, t.file ?? t.ref]));
   configured = pool && pool.tokens.length > 0 ? pool : undefined;
   kept = undefined;

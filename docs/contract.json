@@ -101495,6 +101495,7 @@
             "enum": [
               "folder",
               "run-settings",
+              "pool",
               "sign-in"
             ]
           },
@@ -101664,6 +101665,7 @@
                 "enum": [
                   "folder",
                   "run-settings",
+                  "pool",
                   "sign-in"
                 ]
               },
@@ -101922,6 +101924,7 @@
                 "enum": [
                   "folder",
                   "run-settings",
+                  "pool",
                   "sign-in"
                 ]
               },

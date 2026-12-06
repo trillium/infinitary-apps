@@ -40,10 +40,11 @@ export type ClaudePassedFile = z.infer<typeof claudePassedFileSchema>;
 /**
  * What the next launch signs in with:
  * `folder` a token from this folder; `run-settings` the token program or
- * pool a run's settings file names, which comes first; `sign-in` Claude
+ * pool a run's settings file names, which comes first; `pool` the pool
+ * saved in Settings; `sign-in` Claude
  * Code's own browser sign-in, because no token above could be used.
  */
-export const CLAUDE_TOKEN_ROUTES = ["folder", "run-settings", "sign-in"] as const;
+export const CLAUDE_TOKEN_ROUTES = ["folder", "run-settings", "pool", "sign-in"] as const;
 export const claudeTokenRouteSchema = z.enum(CLAUDE_TOKEN_ROUTES);
 export type ClaudeTokenRoute = z.infer<typeof claudeTokenRouteSchema>;
 

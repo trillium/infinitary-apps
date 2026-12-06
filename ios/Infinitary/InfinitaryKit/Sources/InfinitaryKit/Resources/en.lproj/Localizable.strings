@@ -3974,6 +3974,7 @@
 "settingsClaudeTokensProblemWrite" = "The token could not be saved to the folder.";
 "settingsClaudeTokensRefused" = "That change did not apply: the file or account is gone.";
 "settingsClaudeTokensReplace" = "Replace the existing token";
+"settingsClaudeTokensRoutePool" = "The token pool you saved in Settings comes first, so this folder is not used.";
 "settingsClaudeTokensRouteRunSettings" = "A token program or pool in your run settings comes first, so this folder is not used.";
 "settingsClaudeTokensRouteSignIn" = "No token here is usable, so the next launch uses Claude’s own browser sign-in. Add a token to use the folder instead.";
 "settingsClaudeTokensSendCode" = "Send code";

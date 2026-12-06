@@ -404,6 +404,7 @@
   "settingsClaudeTokensProblemWrite": "Não foi possível salvar o token na pasta.",
   "settingsClaudeTokensRefused": "A alteração não foi aplicada: o arquivo ou a conta não existe mais.",
   "settingsClaudeTokensReplace": "Substituir o token existente",
+  "settingsClaudeTokensRoutePool": "O conjunto de tokens salvo nas configurações vem primeiro, então esta pasta não é usada.",
   "settingsClaudeTokensRouteRunSettings": "Um programa ou conjunto de tokens nas suas configurações de execução vem primeiro, então esta pasta não é usada.",
   "settingsClaudeTokensRouteSignIn": "Nenhum token aqui é utilizável, então a próxima execução usa o login pelo navegador do próprio Claude. Adicione um token para usar a pasta.",
   "settingsClaudeTokensSendCode": "Enviar código",

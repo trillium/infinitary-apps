@@ -390,6 +390,7 @@
   "settingsClaudeTokensProblemWrite": "無法將權杖儲存到資料夾。",
   "settingsClaudeTokensRefused": "變更未生效：檔案或帳號已不存在。",
   "settingsClaudeTokensReplace": "取代現有權杖",
+  "settingsClaudeTokensRoutePool": "你在設定中儲存的權杖池優先，所以不使用此資料夾。",
   "settingsClaudeTokensRouteRunSettings": "你的執行設定中的權杖程式或權杖池優先，所以不使用此資料夾。",
   "settingsClaudeTokensRouteSignIn": "這裡沒有可用的權杖，所以下次啟動會使用 Claude 本身的瀏覽器登入。新增權杖即可改用此資料夾。",
   "settingsClaudeTokensSendCode": "傳送代碼",

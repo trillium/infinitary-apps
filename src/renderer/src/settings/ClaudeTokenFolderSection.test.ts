@@ -33,6 +33,7 @@ describe("what the Claude token section says", () => {
     expect(routeWarnings({ ...view, route: "run-settings" })).toEqual([
       m.settingsClaudeTokensRouteRunSettings(),
     ]);
+    expect(routeWarnings({ ...view, route: "pool" })).toEqual([m.settingsClaudeTokensRoutePool()]);
   });
 
   it("says a terminal token is ignored and a pinned account that cannot serve", () => {

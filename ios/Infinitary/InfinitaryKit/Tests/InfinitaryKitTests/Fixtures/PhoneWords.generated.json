@@ -3197,6 +3197,7 @@
   {"said":{"m":"settingsClaudeTokensProblemWrite"},"words":"The token could not be saved to the folder."},
   {"said":{"m":"settingsClaudeTokensRefused"},"words":"That change did not apply: the file or account is gone."},
   {"said":{"m":"settingsClaudeTokensReplace"},"words":"Replace the existing token"},
+  {"said":{"m":"settingsClaudeTokensRoutePool"},"words":"The token pool you saved in Settings comes first, so this folder is not used."},
   {"said":{"m":"settingsClaudeTokensRouteRunSettings"},"words":"A token program or pool in your run settings comes first, so this folder is not used."},
   {"said":{"m":"settingsClaudeTokensRouteSignIn"},"words":"No token here is usable, so the next launch uses Claude’s own browser sign-in. Add a token to use the folder instead."},
   {"said":{"m":"settingsClaudeTokensSendCode"},"words":"Send code"},

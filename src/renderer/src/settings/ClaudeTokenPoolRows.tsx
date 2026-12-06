@@ -52,11 +52,11 @@ export function ClaudeTokenPoolRows({
   }, [view.tokens]);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<{ account: string; after: boolean } | null>(null);
-  const move = (account: string, to: number) => {
-    const name = account;
-    void send({ op: "move", account, to }).then(() =>
-      announce(m.settingsClaudePoolMoved({ name, place: String(to + 1) })),
-    );
+  /** Says where the token went, or why it did not, and returns the refusal for the row to act on. */
+  const move = async (account: string, to: number): Promise<string | null> => {
+    const refused = await send({ op: "move", account, to });
+    announce(refused ?? m.settingsClaudePoolMoved({ name: account, place: String(to + 1) }));
+    return refused;
   };
   const drop = (target: string, after: boolean) => {
     const from = view.tokens.findIndex((token) => token.account === dragging);
@@ -66,7 +66,7 @@ export function ClaudeTokenPoolRows({
     if (from < 0 || at < 0 || !dragging || dragging === target) return;
     // The dragged row leaves its place first, so a place after it counts one less.
     const place = at + (after ? 1 : 0) - (from < at ? 1 : 0);
-    if (place !== from) move(dragging, place);
+    if (place !== from) void move(dragging, place);
   };
   if (view.tokens.length === 0) return null;
   return (
@@ -125,7 +125,7 @@ function ClaudeTokenPoolRow({
   next: boolean;
   left: number | undefined;
   send: PoolSend;
-  onMove: (to: number) => void;
+  onMove: (to: number) => Promise<string | null>;
   dragging: boolean;
   drop: "before" | "after" | null;
   onDragStart: () => void;
@@ -158,7 +158,9 @@ function ClaudeTokenPoolRow({
             ? "[data-pool-up]"
             : "[data-pool-down]";
     refocus.current = { to, arrow };
-    onMove(to);
+    void onMove(to).then((refused) => {
+      if (refused !== null) refocus.current = null;
+    });
   };
   const close = () => {
     setEdit(null);

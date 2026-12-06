@@ -288,7 +288,7 @@ describe("what a crewmate reports", () => {
   });
 
   it("refuses a no-surface review record whose reason names a loopback address, before it asks who the reviewer is", async () => {
-    // The merge card draws a review's reason as the accepted words.
+    // The merge card draws a no-surface review's reason as the accepted words.
     const h = await builder();
     vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
     await expect(
@@ -308,6 +308,37 @@ describe("what a crewmate reports", () => {
       }),
     ).rejects.toThrow(
       /^Live validation refused: the validation record's reason names a loopback address \("localhost:5173"\)/,
+    );
+  });
+
+  it("reads a go review's risk but not its reason, which no card draws", async () => {
+    const h = await builder();
+    vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
+    const review = {
+      kind: "review" as const,
+      head: HEAD,
+      revision: 1,
+      code: "clear" as const,
+      coverage: "complete" as const,
+      coverageReason: "The scenario covers the captain's words.",
+      effects: [],
+      omitted: [],
+      verdict: "go" as const,
+      reason: "The transcript shows the page served at localhost:5173.",
+    };
+    // Intake accepts the reason and goes on to ask who the reviewer is.
+    await expect(h.report("Reviewed.", undefined, { validation: review })).rejects.toThrow(
+      /^Live validation refused: Only the independently assigned reviewer/,
+    );
+    await expect(
+      h.report("Reviewed.", undefined, {
+        validation: {
+          ...review,
+          risk: { level: "low", why: "Only the dev server at localhost:5173 is touched." },
+        },
+      }),
+    ).rejects.toThrow(
+      /^Live validation refused: the validation record's risk names a loopback address/,
     );
   });
 

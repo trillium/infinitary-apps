@@ -98,8 +98,10 @@ function validationWordsOf(input: KeptValidationInput): unknown {
     };
   if (input.kind === "review")
     return {
-      // The card draws a review's reason only as a no-surface run's accepted reason.
+      // The card draws a review's reason only as a no-surface run's accepted
+      // reason; the risk's why is the Review hover title on every card.
       reason: input.verdict === "no-surface" ? input.reason : undefined,
+      risk: input.risk?.why,
     };
   return input;
 }

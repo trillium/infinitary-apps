@@ -113616,6 +113616,122 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Where ${key} for ${command} works`;
   }
+  function settingsKeyboardWindowTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذكر المعروض في عنوان النافذة`;
+      case "de":
+        return `Im Fenstertitel nennen, was angezeigt wird`;
+      case "es":
+        return `Indicar en el título de la ventana lo que se muestra`;
+      case "fr":
+        return `Indiquer ce qui est affiché dans le titre de la fenêtre`;
+      case "ja":
+        return `表示中の内容をウインドウのタイトルに示す`;
+      case "ko":
+        return `창 제목에 표시 중인 항목 나타내기`;
+      case "pt-BR":
+        return `Indicar no título da janela o que está sendo mostrado`;
+      case "vi":
+        return `Ghi nội dung đang hiện trong tiêu đề cửa sổ`;
+      case "zh-Hans":
+        return `在窗口标题中写明当前显示的内容`;
+      case "zh-Hant":
+        return `在視窗標題中寫明目前顯示的內容`;
+      case "en-XA":
+        return `[Ñáɱé ŵĥáţ'š šĥöŵñ îñ ţĥé ŵîñðöŵ ţîţļé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Name what's shown in the window title‬`;
+    }
+    return `Name what's shown in the window title`;
+  }
+  function settingsKeyboardWindowTitleDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذكر عنوان النافذة البطاقة أو المهمة أو اللوحة المعروضة وموضع التركيز، لتقرأه برامج التحكم الصوتي والأتمتة. ويظهر أيضًا في قوائم النوافذ ومشاركة الشاشة.`;
+      case "de":
+        return `Der Fenstertitel nennt die angezeigte Karte, Aufgabe oder das angezeigte Panel und wo der Fokus liegt, damit Sprachsteuerung und Automatisierungsprogramme ihn lesen können. Fensterlisten und Bildschirmfreigaben zeigen ihn auch.`;
+      case "es":
+        return `El título de la ventana indica la tarjeta, la tarea o el panel que se muestra y dónde está el foco, para que el control por voz y los programas de automatización lo lean. Las listas de ventanas y la pantalla compartida también lo muestran.`;
+      case "fr":
+        return `Le titre de la fenêtre indique la carte, la tâche ou le panneau affiché et l’endroit où se trouve le focus, pour que le contrôle vocal et les programmes d’automatisation le lisent. Les listes de fenêtres et le partage d’écran l’affichent aussi.`;
+      case "ja":
+        return `表示中のカード、タスク、パネルとフォーカスの位置をウインドウのタイトルに示し、音声コントロールや自動化プログラムが読み取れるようにします。ウインドウの一覧や画面共有にも表示されます。`;
+      case "ko":
+        return `창 제목에 표시 중인 카드, 작업 또는 패널과 포커스 위치를 나타내어 음성 제어와 자동화 프로그램이 읽을 수 있게 합니다. 창 목록과 화면 공유에도 표시됩니다.`;
+      case "pt-BR":
+        return `O título da janela indica o cartão, a tarefa ou o painel mostrado e onde está o foco, para que o controle por voz e programas de automação o leiam. Listas de janelas e o compartilhamento de tela também o mostram.`;
+      case "vi":
+        return `Tiêu đề cửa sổ ghi thẻ, tác vụ hoặc bảng đang hiện và vị trí đang được chọn, để tính năng điều khiển bằng giọng nói và chương trình tự động hóa đọc được. Danh sách cửa sổ và tính năng chia sẻ màn hình cũng hiện tiêu đề này.`;
+      case "zh-Hans":
+        return `窗口标题会写明当前显示的卡片、任务或面板，以及焦点所在位置，供语音控制和自动化程序读取。窗口列表和屏幕共享中也会显示。`;
+      case "zh-Hant":
+        return `視窗標題會寫明目前顯示的卡片、任務或面板，以及焦點所在位置，供語音控制和自動化程式讀取。視窗列表和螢幕分享中也會顯示。`;
+      case "en-XA":
+        return `[Ţĥé ŵîñðöŵ ţîţļé ñáɱéš ţĥé šĥöŵñ çáŕð, ţášķ öŕ þáñéļ áñð ŵĥéŕé ƒöçûš îš, ƒöŕ ṽöîçé çöñţŕöļ áñð áûţöɱáţîöñ þŕöĝŕáɱš ţö ŕéáð. Ŵîñðöŵ ļîšţš áñð šçŕééñ šĥáŕîñĝ šĥöŵ îţ ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The window title names the shown card, task or panel and where focus is, for voice control and automation programs to read. Window lists and screen sharing show it too.‬`;
+    }
+    return `The window title names the shown card, task or panel and where focus is, for voice control and automation programs to read. Window lists and screen sharing show it too.`;
+  }
+  function settingsKeyboardWindowTitleDisabled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم إيقاف تفاصيل عنوان النافذة`;
+      case "de":
+        return `Details im Fenstertitel deaktiviert`;
+      case "es":
+        return `detalles en el título de la ventana desactivados`;
+      case "fr":
+        return `détails dans le titre de la fenêtre désactivés`;
+      case "ja":
+        return `ウインドウのタイトルの詳細をオフにしました`;
+      case "ko":
+        return `창 제목 세부 정보 꺼짐`;
+      case "pt-BR":
+        return `detalhes no título da janela desativados`;
+      case "vi":
+        return `đã tắt chi tiết trong tiêu đề cửa sổ`;
+      case "zh-Hans":
+        return `已关闭窗口标题详情`;
+      case "zh-Hant":
+        return `已關閉視窗標題詳細資訊`;
+      case "en-XA":
+        return `[ŵîñðöŵ ţîţļé ðéţáîļš ðîšáƀļéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮window title details disabled‬`;
+    }
+    return `window title details disabled`;
+  }
+  function settingsKeyboardWindowTitleEnabled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تفعيل تفاصيل عنوان النافذة`;
+      case "de":
+        return `Details im Fenstertitel aktiviert`;
+      case "es":
+        return `detalles en el título de la ventana activados`;
+      case "fr":
+        return `détails dans le titre de la fenêtre activés`;
+      case "ja":
+        return `ウインドウのタイトルの詳細をオンにしました`;
+      case "ko":
+        return `창 제목 세부 정보 켜짐`;
+      case "pt-BR":
+        return `detalhes no título da janela ativados`;
+      case "vi":
+        return `đã bật chi tiết trong tiêu đề cửa sổ`;
+      case "zh-Hans":
+        return `已开启窗口标题详情`;
+      case "zh-Hant":
+        return `已開啟視窗標題詳細資訊`;
+      case "en-XA":
+        return `[ŵîñðöŵ ţîţļé ðéţáîļš éñáƀļéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮window title details enabled‬`;
+    }
+    return `window title details enabled`;
+  }
   function settingsLanguage() {
     switch (currentLanguage()) {
       case "ar":
@@ -166830,6 +166946,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardUnknownCommand,
     settingsKeyboardUnreadable,
     settingsKeyboardWhereLabel,
+    settingsKeyboardWindowTitle,
+    settingsKeyboardWindowTitleDescription,
+    settingsKeyboardWindowTitleDisabled,
+    settingsKeyboardWindowTitleEnabled,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -171810,6 +171930,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardUnknownCommand": [],
     "settingsKeyboardUnreadable": [],
     "settingsKeyboardWhereLabel": ["command", "key"],
+    "settingsKeyboardWindowTitle": [],
+    "settingsKeyboardWindowTitleDescription": [],
+    "settingsKeyboardWindowTitleDisabled": [],
+    "settingsKeyboardWindowTitleEnabled": [],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],

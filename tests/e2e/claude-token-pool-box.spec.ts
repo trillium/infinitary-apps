@@ -15,7 +15,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
  * turn tries them and reads which one the next turn runs on. A pasted token
  * appears only as a fingerprint and the saved file never holds its value.
  * The box opens from the Claude row's ⋯ menu, and the journey adds, moves and
- * pauses by keys alone (docs/keyboard.md, "A new feature").
+ * pauses by keys alone, apart from one pointer drag (docs/keyboard.md, "A new feature").
  */
 
 const WORK = "sk-ant-oat01-e2e-box-work-not-a-real-token-1111111111";
@@ -263,6 +263,7 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
       .dragTo(box.locator('[data-pool-row="Home"]'), { targetPosition: { x: 40, y: 2 } });
     await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
     await expect(live).toHaveText(m.settingsClaudePoolMoved({ name: "Work", place: "1" }));
+    await expect(box.locator('[data-pool-row="Work"] [data-pool-up]')).toBeDisabled();
 
     // Replace token keeps the token's place and changes its fingerprint, and a taken name is
     // refused by Rename.
@@ -298,6 +299,14 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     );
     await expect(box.locator("[data-pool-rename] [role='alert']")).toBeVisible();
     await expect(names.first()).toHaveAttribute("data-pool-row", "Work");
+    await taken.fill("");
+    await pressKey(
+      box.getByRole("button", { name: m.settingsClaudePoolRenameSave(), exact: true }),
+      "Enter",
+    );
+    await expect(box.locator("[data-pool-rename] [role='alert']")).toHaveText(
+      m.settingsClaudePoolProblemAccount(),
+    );
     await pressKey(taken, "Escape");
 
     // The reserve moves in steps, and an allowance address without {account} is refused.
@@ -305,16 +314,36 @@ test("a person adds tokens, moves one up and pauses it, and sees which token run
     await expect(box.locator("[data-pool-reserve]")).toContainText(
       m.settingsClaudePoolReserveValue({ percent: "15" }),
     );
-    await box.locator("[data-pool-rule] input[type='radio']").nth(1).check();
-    await expect(box.locator("[data-pool-rule] input[type='radio']").nth(1)).toBeChecked();
+    const radios = box.locator("[data-pool-rule] input[type='radio']");
+    await pressKey(radios.nth(1), "Space");
+    await expect(radios.nth(1)).toBeChecked();
     const source = box.locator("[data-pool-source]");
     await source.locator("select").selectOption("file");
     const where = source.getByLabel(m.settingsClaudePoolSourceFile());
     await focusOn(where);
     await typeInto(where, join(userDataDir, "allowance.json"));
     await pressKey(source.getByRole("button", { name: m.settingsClaudePoolSourceSave() }), "Enter");
-    await expect(box.locator("[data-pool-error]")).toBeVisible();
-    await box.locator("[data-pool-rule] input[type='radio']").nth(0).check();
+    await expect(box.locator("[data-pool-error]")).toHaveText(
+      m.settingsClaudePoolProblemAllowance(),
+    );
+    await pressKey(radios.nth(0), "Space");
+    await expect(radios.nth(0)).toBeChecked();
+
+    // A pasted value that is not a setup token is refused and adds no row.
+    await pressKey(box.locator("[data-pool-add]"), "Enter");
+    const bad = box.locator("[data-pool-add-form]");
+    const badName = bad.getByLabel(m.settingsClaudePoolAddNameLabel());
+    await focusOn(badName);
+    await typeInto(badName, "Bad");
+    const badToken = bad.getByLabel(m.settingsClaudePoolAddTokenLabel(), { exact: true });
+    await focusOn(badToken);
+    await typeInto(badToken, "not-a-token");
+    await pressKey(
+      bad.getByRole("button", { name: m.settingsClaudePoolAddSubmit(), exact: true }),
+      "Enter",
+    );
+    await expect(bad.getByText(m.settingsClaudePoolProblemToken())).toBeVisible();
+    await expect(box.locator('[data-pool-row="Bad"]')).toHaveCount(0);
 
     // Closing the box leaves the row saying which token is next.
     await pressKey(box.locator("[data-pool-close]"), "Enter");

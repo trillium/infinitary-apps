@@ -243,12 +243,7 @@ function sessionHooks(
   return Object.keys(hooks).length > 0 ? { hooks } : {};
 }
 
-/**
- * The exact options a session's query hands the SDK, from its spec (and, for
- * a rolling session, its attachment) alone. Its call shape is the backend's
- * one Claude touchpoint, pinned by the seat's and the question's tests;
- * change them together.
- */
+/** The client's credential: a setup token rides a pipe and never the environment. */
 function credentialOf(input: ClaudeSessionOptionsInput): {
   env: NodeJS.ProcessEnv;
   token?: string;
@@ -266,6 +261,12 @@ function credentialOf(input: ClaudeSessionOptionsInput): {
   };
 }
 
+/**
+ * The exact options a session's query hands the SDK, from its spec (and, for
+ * a rolling session, its attachment) alone. Its call shape is the backend's
+ * one Claude touchpoint, pinned by the seat's and the question's tests;
+ * change them together.
+ */
 export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options {
   const { spec } = input;
   const credential = credentialOf(input);

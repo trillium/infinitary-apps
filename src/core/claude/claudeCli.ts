@@ -432,6 +432,8 @@ export function claudeEnvFor(
   delete env.ANTHROPIC_API_KEY;
   delete env.ANTHROPIC_AUTH_TOKEN;
   delete env.CLAUDE_CODE_OAUTH_TOKEN;
+  // A descriptor the session names for its own token, never one inherited.
+  delete env.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR;
   delete env.CLAUDE_CODE_OAUTH_REFRESH_TOKEN;
   delete env.ANTHROPIC_BASE_URL;
   return env;

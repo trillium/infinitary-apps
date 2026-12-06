@@ -11,7 +11,9 @@ import { contractChange } from "../connection/contractChanges";
 export const SETUP_TOKENS = contractChange("setup-tokens-on-work");
 
 /** The folder each work Mac already keeps its setup-token files in. */
-export const SETUP_TOKEN_DIR = join(homedir(), ".config", "claude-tokens");
+export function setupTokenDir(): string {
+  return join(homedir(), ".config", "claude-tokens");
+}
 
 /** The marker in an account's store: the file name only, never the token. */
 export const SETUP_TOKEN_FILE = "setup-token.json";

@@ -337,6 +337,7 @@ describe("claudeEnvFor", () => {
       ANTHROPIC_API_KEY: "ambient",
       ANTHROPIC_AUTH_TOKEN: "ambient",
       CLAUDE_CODE_OAUTH_TOKEN: "ambient",
+      CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: "9",
       CLAUDE_CODE_OAUTH_REFRESH_TOKEN: "ambient",
       ANTHROPIC_BASE_URL: "https://elsewhere",
       CLAUDE_CONFIG_DIR: "/some/other/account",
@@ -348,6 +349,7 @@ describe("claudeEnvFor", () => {
       "ANTHROPIC_API_KEY",
       "ANTHROPIC_AUTH_TOKEN",
       "CLAUDE_CODE_OAUTH_TOKEN",
+      "CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR",
       "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
       "ANTHROPIC_BASE_URL",
     ]) {

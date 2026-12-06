@@ -11,7 +11,7 @@ import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
-import { overlaySetupTokenAllowance, SETUP_TOKEN_DIR } from "../claude/setupTokens";
+import { overlaySetupTokenAllowance, setupTokenDir } from "../claude/setupTokens";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -160,8 +160,10 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
-  // Only an installed app reads the person's own token folder; a dev or test run never adopts the files of the Mac it runs on.
-  const tokenDir = options.tokenDir ?? (options.packaged ? SETUP_TOKEN_DIR : undefined);
+  // Only an installed app reads the person's own token folder; a run from source never adopts the files of the Mac it runs on.
+  // Windows adopts none: the client reads the token from /dev/fd/<n>, which Windows has no path for.
+  const tokenDir =
+    options.tokenDir ?? (options.packaged && process.platform !== "win32" ? setupTokenDir() : undefined);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,

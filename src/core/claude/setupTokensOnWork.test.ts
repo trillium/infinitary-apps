@@ -191,7 +191,22 @@ describe("setup-token files on a work computer", () => {
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe("3");
     expect(JSON.stringify(options.env)).not.toContain(FILE_TOKEN);
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
-    expect(options.spawnClaudeCodeProcess).toBeDefined();
+    // What the SDK would spawn: the child's descriptor 3 holds the token.
+    const spawnClient = options.spawnClaudeCodeProcess;
+    if (!spawnClient) throw new Error("The session names no client spawn.");
+    const child = spawnClient({
+      command: process.execPath,
+      args: ["-e", 'process.stdout.write(require("fs").readFileSync(3, "utf8"))'],
+      env: { PATH: process.env.PATH },
+      signal: new AbortController().signal,
+    });
+    let onDescriptor = "";
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk: string) => {
+      onDescriptor += chunk;
+    });
+    await new Promise<void>((resolve) => child.on("exit", () => resolve()));
+    expect(onDescriptor).toBe(FILE_TOKEN);
     options.stderr?.(`${FILE_TOKEN} leaked`);
     expect(logs.join("\n")).toContain("[setup token]");
     expect(logs.join("\n")).not.toContain(FILE_TOKEN);
@@ -327,7 +342,7 @@ describe("setup-token files on a work computer", () => {
       const before = reports();
       await held.host.answer("inf:sign-ins:home-allowance", [readings]);
       await vi.waitFor(() => expect(reports()).toBeGreaterThan(before));
-      // Reports run one after another, so one more asked for now ends behind any other in flight.
+      // A report asked for now answers after the home hears it, and the order's own report was asked first.
       await held.host.report();
       expect(reports() - before).toBe(2);
       await held.host.answer("inf:sign-ins:home-allowance", [readings]);
@@ -335,6 +350,40 @@ describe("setup-token files on a work computer", () => {
       expect(reports() - before).toBe(3);
     } finally {
       await held.close();
+    }
+  });
+
+  it("adopts no token folder from a run from source, or on Windows, and its own folder when installed", async () => {
+    const home = scratch();
+    writeToken(join(home, ".config", "claude-tokens"), ROOM, FILE_TOKEN);
+    vi.stubEnv("HOME", home);
+    try {
+      const adopted = async (packaged: boolean) => {
+        const root = scratch();
+        const accounts = await startComputerAccounts({
+          dataDir: join(root, "data"),
+          packaged,
+          clock: false,
+          now: () => NOW,
+          onAllowance: () => {},
+          claude: { available: () => true, usageRead: async () => {} },
+        });
+        started.push(accounts);
+        return (await accounts.vault.views()).filter(
+          (account) => account.providerId === CLAUDE_PROVIDER_ID,
+        );
+      };
+      expect(await adopted(false)).toEqual([]);
+      expect((await adopted(true)).map((account) => account.label)).toEqual([ROOM]);
+      const platform = Object.getOwnPropertyDescriptor(process, "platform");
+      Object.defineProperty(process, "platform", { value: "win32" });
+      try {
+        expect(await adopted(true)).toEqual([]);
+      } finally {
+        if (platform) Object.defineProperty(process, "platform", platform);
+      }
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 

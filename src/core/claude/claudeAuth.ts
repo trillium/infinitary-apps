@@ -836,6 +836,8 @@ export class ClaudeAuthBackend implements AccountBackend {
     // The client runs the token command again itself after a refusal; the
     // app has nothing of its own to renew.
     if (await this.access()) return { outcome: "unsupported" };
+    // A setup token has no saved sign-in for an idle client to refresh: a new file is its renewal.
+    if (readSetupTokenMarker(account.dir)) return { outcome: "unsupported" };
     const dir = this.folderOf(account);
     const claimed = await tryExclusiveStoreTask(
       dir,

@@ -315,6 +315,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/files/fileReachLocks.integration.test.ts` | the forked process a file is set aside in and a Node process holding a database open, both bundled with vite, and a fresh Node reader | 5 s default (Mac fastest per case 0.43 s; 60 s on the bundling `beforeAll`) |
 | `src/core/program/programRunner.test.ts` | a forked program process per program, the entry as it stands | 5 s default |
 | `src/core/program/programRunner.crew.test.ts` | a forked program process per program under a crew supervisor, real git for its project | 5 s default (Mac slowest case 0.9 s) |
+| `src/core/claude/claudeSetupTokenClient.integration.test.ts` | the installed Claude client, started through `claudeClientSpawn` with a setup token on descriptor 3, against a local stub API; it needs that client on the machine | 30 s (two client starts) |
 | `src/core/claude/claudeToolSurface.test.ts` | the Claude client, through the SDK, and boxed on the seat's harness against a local stub API | 180 s on each client run |
 | `src/core/claude/claudeFirstmateSession.integration.test.ts` | the SDK's own client, boxed, against a per-case local stub API | 15 s |
 | `src/core/claude/claudeFolderMove.integration.test.ts` | the SDK's own client, boxed, resuming a first mate's and a crewmate's conversation after its account's folder moved, against a per-case local stub API | 15 s (Mac slowest case 0.91 s) |

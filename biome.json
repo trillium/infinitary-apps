@@ -314,6 +314,7 @@
         "!src/core/pi/customApiToken.integration.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.test.ts",
         "!src/core/claude/claudeAccess.integration.test.ts",
+        "!src/core/claude/claudeSetupTokenClient.integration.test.ts",
         "!src/core/claude/claudeCostReports.integration.test.ts",
         "!src/core/claude/claudeReporting.integration.test.ts",
         "!src/core/usageReport/usageConnection.integration.test.ts",

@@ -62,9 +62,10 @@ export function claudeClientSpawn(input: {
       env: options.env,
       signal: options.signal,
       windowsHide: true,
-      stdio: input.token ? ["pipe", "pipe", "pipe", "pipe"] : ["pipe", "pipe", "pipe"],
+      stdio:
+        input.token !== undefined ? ["pipe", "pipe", "pipe", "pipe"] : ["pipe", "pipe", "pipe"],
     });
-    if (input.token) {
+    if (input.token !== undefined) {
       const pipe = child.stdio[CLIENT_TOKEN_DESCRIPTOR];
       // A client that exits before reading closes the pipe; that is its own failure to report.
       pipe?.on("error", () => {});

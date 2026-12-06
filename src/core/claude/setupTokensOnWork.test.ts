@@ -23,6 +23,7 @@ import {
   resolvePlacementRequirements,
 } from "../routing/placementEngine";
 import { questionSessionSpec } from "../session/questionSession";
+import { ClaudeAuthBackend } from "./claudeAuth";
 import { claudeAvailableModels } from "./claudeModels";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
@@ -385,6 +386,28 @@ describe("setup-token files on a work computer", () => {
     } finally {
       vi.unstubAllEnvs();
     }
+  });
+
+  it("starts no idle client to renew a setup-token account after a refusal", async () => {
+    const root = scratch();
+    const tokenDir = join(root, "tokens");
+    writeToken(tokenDir, ROOM, FILE_TOKEN);
+    const { accounts } = await startWork(tokenDir);
+    await accounts.vault.views();
+    const id = setupTokenAccountId(ROOM);
+    const dir = join(root, "data", "accounts", CLAUDE_PROVIDER_ID, id);
+    let idleClients = 0;
+    const backend = new ClaudeAuthBackend({
+      available: () => true,
+      usageRead: async () => {
+        idleClients += 1;
+      },
+      setupTokenDir: tokenDir,
+    });
+    await expect(
+      backend.renew({ providerId: CLAUDE_PROVIDER_ID, accountId: id, dir }, "vendor_rejected"),
+    ).resolves.toEqual({ outcome: "unsupported" });
+    expect(idleClients).toBe(0);
   });
 
   it("treats four computers that report the adopted accounts as able to run the named model", async () => {

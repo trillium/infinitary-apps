@@ -467,7 +467,8 @@ Infinitary never runs the command and never sees what it prints: the client does
 A computer that runs work can also serve Claude from a setup-token file already in `~/.config/claude-tokens`, named for the account's email.
 The file is not copied from the home.
 The session hands that file's token to the client on an inherited pipe (descriptor 3, named by `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`), never in an environment the client's shells inherit, and a missing file refuses the open.
-The client reads only `/dev/fd/<n>`, so a Windows computer adopts no token files, and a run from source reads none from the Mac it runs on.
+On macOS the client is observed to read the token from `/dev/fd/<n>`; whether it can on Windows is not verified, so a Windows computer adopts no token files, and a run from source reads none from the Mac it runs on.
+No idle client runs for these accounts: their allowance and model list are not read through one, and a refusal starts no renewal, because a new token file is the renewal.
 The home's allowance readings choose which of those accounts a turn uses.
 This computer does not ask Anthropic for their allowance.
 

@@ -67,6 +67,8 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   "continue-task": "ordinary",
   "backlog-task": "ordinary",
   "move-task": "window",
+  // Stay decides what the app spends, so only the captain's window presses it.
+  "decline-move-back": "window",
   "switch-claude-account": "window",
   "spent-start-answer": "window",
   "stop-task": "window",

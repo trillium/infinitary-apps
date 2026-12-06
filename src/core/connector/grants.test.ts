@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { consentKindsOf } from "./grants";
+import { consentKindsOf, isWindowOnlyButton } from "./grants";
 
 /** docs/connector.md, "Consents": each consent kind is read from the button's typed effect and flags. */
 const none = { allowsMarked: false, validationRow: false, stepCard: false };
@@ -39,5 +39,13 @@ describe("which consent a button asks for", () => {
 
   it("reads every press on a required-action step card as that kind, a Decline included", () => {
     expect(consentKindsOf({}, { ...none, stepCard: true })).toEqual(["required_action"]);
+  });
+});
+
+describe("the move-back card's Stay", () => {
+  it("is a button only the window presses, since it decides what the app spends", () => {
+    expect(
+      isWindowOnlyButton({ effect: { kind: "host", op: "decline-move-back" } } as never),
+    ).toBe(true);
   });
 });

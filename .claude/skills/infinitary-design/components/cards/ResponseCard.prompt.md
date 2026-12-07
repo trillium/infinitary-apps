@@ -42,11 +42,10 @@ The app sets it from the task's recorded shape, never the author and never the c
 ### The You asked line
 
 A card about one of the captain's messages carries the "You asked" line under its title and the revised line, `--space-1` below them, so every card about that message, from a plan to a merge, names what the captain asked (INF-1610).
-It reads "You asked · 9:10 AM" in the meta line's voice (`--font-mono` `--text-xs` `--fg-3`), then the captain's words without added quotation marks in regular-weight `--font-ui` `--text-sm` `--fg-2` (INF-1958, D Bubble).
-The words sit in the soft grey bubble used above the input: `--fg-1` at 8%, padding 3 px vertically and 10 px horizontally, corners 4/11/11/11 px clockwise from the top left.
-On desktop the label and the bubble share one row, the bubble `--space-2` after the label on its baseline; the bubble moves under the label, `--space-1` below it, only when less than 240 px is left beside it, such as after a long "You chose on" label (#627).
-The bubble fits its words up to the room it has; a message that was only pictures reads "A picture".
-The iPhone and iPad use the same label, unquoted regular-weight words and bubble treatment, with the bubble on its own line under the label: their cards scroll as one page.
+It reads "You asked · 9:10 AM" in the meta line's voice, on one line with the captain's words, (`--font-mono` `--text-xs` `--fg-3`), then the captain's words without added quotation marks in regular-weight `--font-ui` `--text-sm` `--fg-2` (INF-1958, D Bubble).
+The words sit in the soft grey bubble used above the input: `--fg-1` at 8%, padding 3 px vertically and 10 px horizontally, corners 4/11/11/11 px clockwise from the top left, with `--space-2` between label and bubble.
+The bubble fits its words up to the available width; a message that was only pictures reads "A picture".
+The iPhone and iPad use the same label, unquoted regular-weight words and bubble treatment.
 The time has no leading zero (1:03 PM, not 01:03 PM), on this line and the revised line.
 It is the captain's local time of day, with the date in front when it was not today, as the revised line writes it.
 The app draws the line from the saved message the card's task leads to, never from the card's words, and work handed over to another task keeps the first message.

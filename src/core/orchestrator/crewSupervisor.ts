@@ -41,11 +41,12 @@ import type { CrewCore } from "./crewCore";
 import { CrewFacts, serveabilityOf } from "./crewFacts";
 import { CrewmateCards } from "./crewmateCards";
 import { QUIT_SETTLE_MS, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { crewSignInCardId } from "./crewServing";
 import { CrewSessions } from "./crewSessions";
 import { CrewSteer } from "./crewSteer";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import { CrewToolHooks } from "./crewToolHooks";
-import { CrewTurns, crewSignInCardId } from "./crewTurns";
+import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { mergeCardBehindWake } from "./deliveryWakes";
@@ -1469,6 +1470,15 @@ export class CrewSupervisor {
       );
       await this.starts.dispatchQueuedTask(record.id);
     }
+  }
+
+  /** Wake the first mate once if a first-mate card's open-effect sign-in for `host` completed. */
+  finishCardForgeSignIn(
+    host: string,
+    name?: string,
+    options?: { suppressWake?: boolean },
+  ): boolean {
+    return this.cardActions.finishForgeSignIn(host, name, options);
   }
 
   /**

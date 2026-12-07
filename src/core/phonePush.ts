@@ -379,11 +379,10 @@ export class PhonePushes {
   /**
    * The relay took a card push for a phone that takes withdrawals: the card
    * is withdrawn once due, at once when the newest broadcast already shows it
-   * due. A push whose card came due while the
-   * relay had not answered is withdrawn alone, even if a newer update of the
-   * card now waits unread. Only while the phone's push address and key are
-   * still the ones the push went to: a phone that handed the same ones again
-   * still shows it.
+   * due. A push whose card came due while the relay had not answered is
+   * withdrawn alone, even if a newer update of the card now waits unread.
+   * Only while the phone's push address and key are still the ones the push
+   * went to: a phone that handed the same ones again still shows it.
    */
   private pushedTo(sentTo: PhonePushTarget, cardId: string, push: string): void {
     const { deviceId } = sentTo;

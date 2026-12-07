@@ -104,7 +104,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
 | `cards.minimize-all`, Put every card aside or bring them back | window, run by the shell page | ⌥⇧⌘M |
 | `cards.done`, Press the note's Done or Got it | window, run by the shell page | none: chosen by name |
-| `cards.decline`, Decline every choice on the card | window, run by the shell page | none: chosen by name (no, not now, none and reject find it too) |
+| `cards.decline`, End the card with none of its choices | window, run by the shell page | none: chosen by name (decline, no, not now, none, reject, dismiss, close, settled and no longer needed find it too) |
 | `cards.maximize`, Maximize or restore card | window, run by the shell page | none: chosen by name (full, screen, enlarge, expand and bigger find it too) |
 | `cards.show-on-phone`, Show card on phone | window, run by the shell page | none: chosen by name (phone, iPad, send, hand off and continue find it too); needs a paired phone and a computer that lists `card-send-forward` |
 | `cards.find`, Find in this card | window, run by the shell page | ⌘F (Ctrl+F on Linux and Windows; search, look for, words, text, match and highlight find it too); "Finding in the shown card" |
@@ -343,7 +343,7 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses while Settings is open, in a view with changes off, and when no card is shown or put aside.
   A ⌥-click on a card's minus or a click on the resting list title bar's minus puts every card aside too, and the minus's label says so.
 - `cards.done`, Press the note's Done or Got it, presses the shown note's footer button, or the host’s Done in an answer's record, and refuses when the card has neither.
-- `cards.decline`, Decline every choice on the card, presses the shown decision's way to say no: its author's own marked choice or the app's Decline (INF-3108, `docs/card-authoring.md`); it refuses when the card has neither.
+- `cards.decline`, End the card with none of its choices, presses the shown decision's way to say no: its author's own marked choice or the app's Decline (INF-3108, `docs/card-authoring.md`); it refuses when the card has neither.
 - `cards.maximize`, Maximize or restore card, is the card's size control (the design skill's `components/cards/ResponseCard.prompt.md`, "Maximize"), with focus on that control after it.
   The card layer lends these to the commands (`cardStage.ts`) and says which entry it shows; a command acts only while the store still shows that entry.
   They work on the home screen only, and an arrow refuses at the stack's end.
@@ -680,7 +680,7 @@ The phone has no find field.
 
 A Vim-style cursor (normal mode) and visual word selection work in the shown card's body, so a person moves through prose, answers decisions, and picks words to copy or annotate without the pointer (INF-9001 and INF-9440's approved plans).
 Move a cursor in the card (`cards.cursor`) and Select words in the card (`cards.select-words`) sit in command search under every preset and are refused wherever Find in this card is refused or where the shown entry draws no body.
-Under a saved Vim or tmux preset (changed keys included), the cursor is the default at rest: it waits unseen at the top of the view or where a pointer click left it, and the first move key (`h j k l`, `w b e`, `0 $`, `g g`, `⇧G`, `← →`) shows and moves it while focus stays on the card or its body; `↓ ↑`, Space and the page keys keep scrolling and carry the cursor at the view's edge. tmux's prefix then `[` goes to `cards.cursor`, while `g c` keeps `focus.card-body`; Emacs, VS Code and Legacy get no default key for `cards.cursor`.
+Under a saved Vim or tmux preset (changed keys included), the cursor is the default at rest: it waits unseen at the first character in view, in reading order (a left column before a right one), or where a pointer click left it, and the first move key (`h j k l`, `w b e`, `0 $`, `g g`, `⇧G`, `← →`) shows and moves it while focus stays on the card or its body; `↓ ↑`, Space and the page keys keep scrolling and carry the cursor at the view's edge. tmux's prefix then `[` goes to `cards.cursor`, while `g c` keeps `focus.card-body`; Emacs, VS Code and Legacy get no default key for `cards.cursor`.
 
 - The cursor is a solid `--accent` block with its character in `--bg-0` (`aria-hidden="true"`), drawn by the body's bridge (`frameVisualScript.ts`); visual selection keeps the 2 px `--accent` bar and puts focus in the frame.
 - Both modes share visual mode's moves: arrows and `h j k l` step by letter and line (with `j` and `k` preserving a goal column across shorter lines), `Home`/`End` (`g g`, `⇧G`) and page keys (`⌃D`, `⌃U`) go further, and Vim/tmux add `w b e` (`Intl.Segmenter`), `0 $`, `{ }` (questions in cursor mode, parts in visual mode) and `o` in visual mode.

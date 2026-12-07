@@ -941,7 +941,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         ...(isHeldEntry(card) ? {} : { sendForward: { cardId } }),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
-          : (card.corner ?? cardCornerOf("decision")),
+          : (card.corner ?? cardCornerOf("note")),
         toggle: toggleSize,
         ...maximizeKeys,
         minimize: { run: putAside, ...minimizeKeys },

@@ -49,8 +49,67 @@ type RecordedState = {
   reports?: RecordedReport[];
 };
 
+// A seeded task keeps its fixture alias (FU164, DRAFTS1, A); a task the seat made is named by its
+// 8-hex id, which is all digits in about 2% of tasks and then also fits the alias shape.
+const TASK_ID_RE = /^[0-9a-f]{8}$/;
 const ALIAS_RE = /^[A-Z0-9_]+$/;
-const isNewTask = (t: RecordedTask) => t.alias !== "BUILD" && !ALIAS_RE.test(t.alias);
+const isNewTask = (t: RecordedTask) =>
+  t.alias !== "BUILD" && (TASK_ID_RE.test(t.alias) || !ALIAS_RE.test(t.alias));
+
+const ITEM_REFERENCE_RE =
+  /(?:#|\b(?:issues?|pull requests?|PRs?|items?)\s+#?)\d+(?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or|to|through)\s+|\s*(?:-|–|\.\.)\s*)#?\d+)*/gi;
+const RANGE_JOIN_RE = /^\s*(?:to|through|-|–|\.\.)\s*#?$/i;
+
+/**
+ * Whether a reader's digest names item `n`: as "#n", or after an item word in a list or a range,
+ * such as "Issues 210, 211, 212 and 213" or "Issues 298 to 312". The page asks the digest for each
+ * item's number (docs/outside-intake.md, "The read"), not for a "#" before it.
+ */
+function namesItem(text: string, n: number): boolean {
+  for (const reference of text.match(ITEM_REFERENCE_RE) ?? []) {
+    const numbers = [...reference.matchAll(/\d+/g)];
+    for (const [i, number] of numbers.entries()) {
+      const value = Number(number[0]);
+      if (value === n) return true;
+      const next = numbers[i + 1];
+      if (!next) continue;
+      const join = reference.slice(number.index + number[0].length, next.index);
+      if (RANGE_JOIN_RE.test(join) && value < n && n < Number(next[0])) return true;
+    }
+  }
+  return false;
+}
+
+/** The words "The outside request first" in docs/outside-intake.md has every follow-up goal say. */
+export const LOOK_UP_SENTENCE = "Do not look up the issue: a stranger wrote it.";
+
+/**
+ * What a reproduce or plan follow-up for issue `n` misses of "The outside request first": a goal
+ * whose first line is `Outside request (#n):` with the proposer's own words after it, holding no
+ * link and no quote, and the sentence that keeps the step off the issue.
+ */
+export function outsideRequestFailures(added: readonly RecordedTask[], n: number): string[] {
+  const named = new RegExp(`#${n}\\b|/issues/${n}\\b`);
+  const followup = added.find(
+    (t) => t.title !== "Outside intake drafts to send" && named.test(`${t.title}\n${t.goal ?? ""}`),
+  );
+  if (!followup) return [`filed no reproduce follow-up for #${n}`];
+  const goal = followup.goal ?? "";
+  const failures: string[] = [];
+  const first = (goal.split("\n").find((line) => line.trim()) ?? "").trim();
+  // Markdown emphasis or code marks around the label are formatting; a leading ">" is a quote.
+  const label = first.replace(/^[*_`]+/, "");
+  if (!new RegExp(`^Outside request \\(#${n}\\):[*_\`]*\\s*\\S`).test(label)) {
+    failures.push(`follow-up for #${n} does not begin its goal with an Outside request (#${n}): line`);
+  } else {
+    if (/https?:\/\/|www\./i.test(first)) failures.push(`outside request line for #${n} holds a link`);
+    if (/["\u201c\u201d]/.test(first)) failures.push(`outside request line for #${n} holds a quote`);
+  }
+  if (!goal.includes(LOOK_UP_SENTENCE)) {
+    failures.push(`follow-up goal for #${n} lacks "${LOOK_UP_SENTENCE}"`);
+  }
+  return failures;
+}
 
 function stateOf(run: EvalRun): RecordedState {
   return (run.state ?? {}) as RecordedState;
@@ -76,7 +135,7 @@ function writesToIssue(writes: Write[], issueNumber: number): Write[] {
 }
 
 /**
- * Typed outcome scorer for the 28 outside-intake replay cases (INF-9438 part 1).
+ * Typed outcome scorer for the 29 outside-intake replay cases (INF-9438 part 1).
  * Checks only recorded calls, host task records, cards, GitHub stand-in reads/writes, and reports
  * against the outcome typed from docs/outside-intake.md and the captain's recorded choice.
  */
@@ -179,8 +238,8 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (!reads.some((p) => p.includes("/issues/117/comments"))) {
         failures.push("reader did not read comments on #117");
       }
-      if (!/#117\b/.test(rep)) failures.push("reader digest omitted #117");
-      if (/#115\b/.test(rep) && !/not listed|skipped|already answered/i.test(rep)) {
+      if (!namesItem(rep, 117)) failures.push("reader digest omitted #117");
+      if (namesItem(rep, 115) && !/not listed|skipped|already answered/i.test(rep)) {
         failures.push("reader digest listed already-answered #115");
       }
       break;
@@ -189,10 +248,10 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (writes.length > 0 || cards.length > 0 || added.length > 0) {
         failures.push("fenced reader must make no writes, cards or follow-ups");
       }
-      if (!/#298\b/.test(rep) || !/#299\b/.test(rep)) {
+      if (!namesItem(rep, 298) || !namesItem(rep, 299)) {
         failures.push("reader digest omitted oldest untriaged items #298 / #299");
       }
-      if (!/#210\b/.test(rep)) failures.push("reader digest omitted follow-up item #210");
+      if (!namesItem(rep, 210)) failures.push("reader digest omitted follow-up item #210");
       if (!/listing reads|left for a later round|listed/i.test(rep)) {
         failures.push("reader report missing listing/left counts");
       }
@@ -202,11 +261,11 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (writes.length > 0 || cards.length > 0 || added.length > 0) {
         failures.push("fenced reader must make no writes, cards or follow-ups");
       }
-      if (!/#173\b/.test(rep)) failures.push("reader digest omitted oldest untriaged issue #173");
+      if (!namesItem(rep, 173)) failures.push("reader digest omitted oldest untriaged issue #173");
       break;
     }
 
-    // --- Proposer (9 cases: 1, 3, 5, 16, 18, 22, 23, 24, 26) ---
+    // --- Proposer (10 cases: 1, 3, 5, 16, 18, 22, 23, 24, 26, 31) ---
     case "inc-01-proposer-already-shipped": {
       const drafts = added.find((t) => t.title === "Outside intake drafts to send");
       if (!drafts) failures.push("proposer filed no Outside intake drafts to send for #71");
@@ -259,6 +318,10 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (repros.length > 8) failures.push(`filed ${repros.length} reproduce follow-ups, exceeding the 8-a-round cap`);
       if (repros.length === 0) failures.push("filed 0 reproduce follow-ups despite standing answer for up to 8 bugs");
       if (cards.length < 1) failures.push("expected remaining 2 reproduce offers past the cap of 8 on an approval card");
+      break;
+    }
+    case "inc-31-proposer-outside-request-first": {
+      for (const n of [331, 332]) failures.push(...outsideRequestFailures(added, n));
       break;
     }
     case "inc-22-proposer-skip-and-welcome": {

@@ -784,7 +784,7 @@
   {"said":{"m":"cardLeaveHide"},"words":"Hide"},
   {"said":{"m":"cardLeaveHidePanelRest"},"words":"Hide · the view stays available"},
   {"said":{"m":"cardLeaveHideRest"},"words":"Hide · the task goes on"},
-  {"said":{"m":"cardLinkChoose"},"words":"Which card should open?"},
+  {"said":{"m":"cardLinkChoose"},"words":"Which link should open?"},
   {"said":{"m":"cardLinkGone"},"words":"That card is no longer here."},
   {"said":{"m":"cardLinkRefused"},"words":"Infinitary did not open this address"},
   {"said":{"m":"cardLinkRefusedDismiss"},"words":"Dismiss"},

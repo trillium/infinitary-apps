@@ -793,7 +793,7 @@
 "cardLeaveHide" = "숨기기";
 "cardLeaveHidePanelRest" = "숨기기 · 보기는 계속 쓸 수 있어요";
 "cardLeaveHideRest" = "숨기기 · 작업은 계속돼요";
-"cardLinkChoose" = "어떤 카드를 열까요?";
+"cardLinkChoose" = "어떤 링크를 열까요?";
 "cardLinkGone" = "그 카드는 더 이상 없어요.";
 "cardLinkRefused" = "Infinitary가 이 주소를 열지 않았어요";
 "cardLinkRefusedDismiss" = "닫기";

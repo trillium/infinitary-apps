@@ -14,6 +14,9 @@ Changing it here moves every key that starts with it." and at its end the prefix
 Record opens a recorder under the row's words, drawn as a row's recorder is: the key pressed so far, then "Press the key you want to start every Tmux key.", "Every Tmux key will start with it." at `--fg-2`, or why it cannot be the prefix at `--warn` ("A prefix holds ⌘ or ⌃, so typing never presses it"); "Enter saves · Esc cancels"; a primary "Save" and a ghost "Cancel".
 Under "Show an action’s key after I click it", a `SettingRow` with a `Switch` reads "Show key hint when input is out of focus".
 It controls the [Continue writing hint](./TypingMark.prompt.md) on this computer and turns on after the first single-letter shortcut unless the person already chose a setting.
+Under it a `SettingRow` with a `Switch` reads "Name what's shown in the window title", with "The window title names the shown card, task or panel and where focus is, for voice control and automation programs to read.
+Window lists and screen sharing show it too."
+It is this computer's own, off for a new profile, and the card overlay's row follows it; it changes only the windows' titles, never what the window draws.
 Under it one line: an `Input` "Search keys" taking the room, and at its end a ghost `Button` sm "Reset all keys", disabled while nothing is changed in the chosen preset, which puts every key back to that preset's.
 A first click arms it as a danger `Button` reading "Confirm reset"; the second resets, and leaving it disarms it.
 When saved keys could not be read, one line at `--text-sm` / `--warn` says so above the list.

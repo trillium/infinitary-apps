@@ -275,8 +275,8 @@ export const RAIL_WIDTH_STEP_LARGE = 64;
  * (docs/saved-data-compatibility.md).
  */
 export const railWidthsSchema = z.strictObject({
-  left: z.number().int().min(RAIL_NARROWEST).max(4000).optional(),
-  right: z.number().int().min(RAIL_NARROWEST).max(4000).optional(),
+  left: z.number().int().min(RAIL_NARROWEST).optional(),
+  right: z.number().int().min(RAIL_NARROWEST).optional(),
 });
 export type RailWidths = z.infer<typeof railWidthsSchema>;
 

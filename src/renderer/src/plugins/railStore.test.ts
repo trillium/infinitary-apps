@@ -199,7 +199,7 @@ describe("railStore rail widths", () => {
     expect(railStore.railWidth("right")).toBe(260);
   });
 
-  it("gives a rail the default width back by clearing only its own side", () => {
+  it("gives a rail the default width back by clearing only its own side", async () => {
     railStore.setRailWidth("left", 400);
     railStore.setRailWidth("right", 260);
     railStore.setRailWidth("left", null);
@@ -209,7 +209,39 @@ describe("railStore rail widths", () => {
     // The core keeps saved widths when a save omits them, so clearing the last one says so.
     expect(core.layout.railWidths).toEqual({});
     expect(railStore.railWidth("right")).toBeUndefined();
+    // Once the save has resolved, a later one says nothing about widths.
+    await Promise.resolve();
+    await Promise.resolve();
     railStore.toggleCollapsed("activity");
     expect(core.layout.railWidths).toBeUndefined();
+  });
+
+  it("keeps saying the last width went back to the default until a save of it resolves", async () => {
+    railStore.hydrate({ ...DEFAULT_LAYOUT, railWidths: { left: 420 } });
+    const sent: Layout[] = [];
+    let fail = true;
+    vi.stubGlobal("window", {
+      infinitary: {
+        settings: {
+          setLayout: (layout: Layout) => {
+            sent.push(layout);
+            return fail ? Promise.reject(new Error("refused")) : Promise.resolve(layout);
+          },
+        },
+      },
+    });
+    railStore.setRailWidth("left", null);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sent[0]?.railWidths).toEqual({});
+    // The first save failed, so the next one, whatever it changes, names the empty set again.
+    fail = false;
+    railStore.toggleCollapsed("activity");
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sent[1]?.railWidths).toEqual({});
+    // That one resolved, so a later save says nothing about widths.
+    railStore.toggleCollapsed("activity");
+    expect(sent[2]?.railWidths).toBeUndefined();
   });
 });

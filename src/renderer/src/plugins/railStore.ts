@@ -66,6 +66,8 @@ const listeners = new Set<() => void>();
  * the empty set.
  */
 let widthsCleared = false;
+/** Counts each time the flag is raised, so a save's answer clears only the raise it carried. */
+let clearedRaise = 0;
 
 function notify(): void {
   for (const listener of listeners) listener();
@@ -84,10 +86,16 @@ function persist(next: Layout, moved?: string): void {
   // Activity line names the panel the captain moved.
   const sent =
     widthsCleared && !next.railWidths ? { ...copyLayout(next), railWidths: {} } : copyLayout(next);
-  widthsCleared = false;
-  void settings.setLayout(sent, moved ? { moved } : undefined).catch(() => {
-    // The in-memory record still serves this session.
-  });
+  const carried = clearedRaise;
+  // Cleared only once the core has the empty set: a save that fails leaves the next one to say it.
+  void settings
+    .setLayout(sent, moved ? { moved } : undefined)
+    .then(() => {
+      if (clearedRaise === carried && !next.railWidths) widthsCleared = false;
+    })
+    .catch(() => {
+      // The in-memory record still serves this session.
+    });
 }
 
 function copyArrangement(arrangement: PanelArrangement): PanelArrangement {
@@ -294,8 +302,10 @@ export const railStore = {
     const { [side]: _was, ...others } = railWidths ?? {};
     const widths: RailWidths = width === null ? others : { ...others, [side]: Math.round(width) };
     const kept = Object.keys(widths).length > 0;
-    if (!kept && railWidths && Object.keys(railWidths).length > 0) widthsCleared = true;
-    else if (kept) widthsCleared = false;
+    if (!kept && railWidths && Object.keys(railWidths).length > 0) {
+      widthsCleared = true;
+      clearedRaise += 1;
+    } else if (kept) widthsCleared = false;
     layout = kept ? { ...rest, railWidths: widths } : rest;
     if (save) persist(layout);
     notify();
@@ -308,6 +318,7 @@ export const railStore = {
   reset(): void {
     layout = null;
     widthsCleared = false;
+    clearedRaise = 0;
     notify();
   },
 };

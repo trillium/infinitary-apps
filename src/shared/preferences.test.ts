@@ -93,6 +93,15 @@ describe("a rail's dragged width (the captain's scope: drag the inner edge, save
     );
   });
 
+  it("accepts the widest drag of a 12000 px window, which a fixed ceiling would refuse", () => {
+    const widest = clampRailWidth(100000, 12000);
+    // 40% of the window: 4800, past the 4000 the schema once capped each side at.
+    expect(widest).toBe(Math.floor(12000 * 0.4));
+    expect(
+      layoutSchema.safeParse({ collapsedPanels: {}, railWidths: { left: widest } }).success,
+    ).toBe(true);
+  });
+
   it("clamps to 240 px and to the widest the window allows", () => {
     expect(clampRailWidth(100, 1440)).toBe(240);
     expect(clampRailWidth(420, 1440)).toBe(420);

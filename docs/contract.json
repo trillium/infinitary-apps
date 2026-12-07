@@ -96801,12 +96801,12 @@
               "left": {
                 "type": "integer",
                 "minimum": 240,
-                "maximum": 4000
+                "maximum": 9007199254740991
               },
               "right": {
                 "type": "integer",
                 "minimum": 240,
-                "maximum": 4000
+                "maximum": 9007199254740991
               }
             }
           }
@@ -96969,12 +96969,12 @@
                   "left": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   },
                   "right": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   }
                 },
                 "additionalProperties": false
@@ -97145,12 +97145,12 @@
               "left": {
                 "type": "integer",
                 "minimum": 240,
-                "maximum": 4000
+                "maximum": 9007199254740991
               },
               "right": {
                 "type": "integer",
                 "minimum": 240,
-                "maximum": 4000
+                "maximum": 9007199254740991
               }
             }
           }
@@ -99299,12 +99299,12 @@
                   "left": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   },
                   "right": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   }
                 }
               }
@@ -148644,12 +148644,12 @@
                   "left": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   },
                   "right": {
                     "type": "integer",
                     "minimum": 240,
-                    "maximum": 4000
+                    "maximum": 9007199254740991
                   }
                 }
               }

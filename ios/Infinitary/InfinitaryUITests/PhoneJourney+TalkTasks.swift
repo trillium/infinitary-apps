@@ -359,7 +359,7 @@ extension PhoneJourney {
         let steerArgs = try XCTUnwrap(steerWrite["args"] as? [Any])
         XCTAssertEqual(steerArgs[1] as? String, steer)
         let steerImages = try XCTUnwrap((steerArgs.last as? [String: Any])?["images"] as? [[String: Any]])
-        XCTAssertEqual(steerImages.count, 1, "The steer carries the photo added to its box")
+        XCTAssertEqual(steerImages.count, 2, "The steer carries the library photo and the pasted one added to its box")
         XCTAssertEqual(steerImages.first?["mimeType"] as? String, "image/jpeg")
         XCTAssertGreaterThan(try XCTUnwrap(steerImages.first?["bytes"] as? Int), 0)
         picture("crewmate-steered")

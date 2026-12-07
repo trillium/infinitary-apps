@@ -246,17 +246,22 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       expect(braces.error?.message).toContain("too long");
 
-      // A string id of 24 MB comes back whole in bounded time: a scan that copied the id so far
-      // on every 256-byte piece took over two minutes on it.
-      const longId = `request-${"k".repeat(24_000_000)}`;
-      const idStarted = Date.now();
-      const named = await mcp.callStringIdLast(
-        "tools/call",
-        { name: "note", arguments: { text: "x".repeat(2048 * 1024) } },
-        longId,
-      );
-      expect(named.error?.message).toContain("too long");
-      expect(Date.now() - idStarted).toBeLessThan(20_000);
+      // A string id of 24 MB comes back whole, and in time that grows with its length: a scan that
+      // copied the id so far on every 256-byte piece took 256 times as long as on 1.5 MB, a linear one
+      // 16 times. The bound is that ratio, not seconds, so machine load does not decide it.
+      const timeIdOf = async (size: number) => {
+        const started = Date.now();
+        const named = await mcp.callStringIdLast(
+          "tools/call",
+          { name: "note", arguments: { text: "x".repeat(2048 * 1024) } },
+          `request-${"k".repeat(size)}`,
+        );
+        expect(named.error?.message).toContain("too long");
+        return Date.now() - started;
+      };
+      const small = await timeIdOf(1_500_000);
+      const large = await timeIdOf(24_000_000);
+      expect(large).toBeLessThan(60 * Math.max(small, 500));
 
       // A request past 1 MiB that is all short strings, empty arrays, escaped quotes or backslashes is
       // read in time that grows with its length: a scan that measured the whole line on every step

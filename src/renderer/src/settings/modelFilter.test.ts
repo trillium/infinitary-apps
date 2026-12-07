@@ -8,12 +8,11 @@ import {
 } from "./modelFilter";
 
 /**
- * The captain's ask for the Models board, "this feature set needs the
- * ability to filter it down", and its approved plan (INA-114): every typed
+ * The Models board's filter row narrows a long board down: every typed
  * word must appear in the provider, label or id; none picked means every
- * provider; New keeps only the newly arrived. The rows are the Not in use
- * lane from the captain's own picture, in its order: Antigravity 1,
- * Copilot 5, OpenCode Go 26, six of them marked new.
+ * provider; New keeps only the newly arrived. The rows are a real board's
+ * Not in use lane, in its order: Antigravity 1, Copilot 5, OpenCode Go 26,
+ * six of them marked new.
  */
 
 type Row = { provider: string; providerLabel: string; id: string; label: string; isNew?: true };

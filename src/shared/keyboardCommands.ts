@@ -1461,7 +1461,7 @@ export const KEYBOARD_COMMANDS = {
     scope: "window",
     runs: "shell",
     repeat: false,
-    risk: "view",
+    risk: "navigate",
     keys: [],
     get searchWords() {
       return searchWords(m.commandModelsFilterWords());

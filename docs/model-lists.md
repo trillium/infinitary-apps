@@ -306,7 +306,7 @@ Otherwise, as when the waiting name is itself a model's key, two models fit it e
 - `servedStarters.test.ts`: a served list seeds first-seen models and reset, leaves saved levels alone, survives a start with no network, and a 404 withdraws it.
 - `modelRuntime.test.ts`: the create never waits on pi.dev.
 - `modelFilter.test.ts`: the filter's words, providers and New over the Not in use lane of a real board.
-- `tests/e2e/model-lists.spec.ts`: a read that never answers, a successful read, a departure across a relaunch, a failed read, a model gained while the app is open showing in Add model after Settings opens, with no turn, and the board's filter row narrowing every lane from the keyboard - all end to end, over a Claude account whose stand-in client answers the SDK's model list.
+- `tests/e2e/model-lists.spec.ts`: a read that never answers, a successful read, a departure across a relaunch, a failed read, and a model gained while the app is open showing in Add model after Settings opens, with no turn - all end to end, over a Claude account whose stand-in client answers the SDK's model list - and the board's filter row narrowing every lane from the keyboard, over seeded API-key accounts.
 
 ## Notes moved from AGENTS.md
 

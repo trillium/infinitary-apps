@@ -6,8 +6,12 @@
       "title": "Let a program on this computer use Infinitary through MCP",
       "body": "Add infinitary-axi mcp --as followed by a name to a program's MCP settings. Its first call raises a card asking whether to allow it, with what it may do and which consents it may press, each one ticked or cleared. Once allowed, it can read and answer your cards, talk to your first mate, steer your crew and run tasks, and relay a chat that has no threads by short tags such as C4. What it changes reads From its name. Settings, Integrations, lists each connected service with what it may press and when it last asked, and lets you pause or remove it.",
       "area": "settings",
-      "noPicture": "The Settings box and the card appear only after a program connects, and the picture pair could not be captured from a crewmate's isolated run.",
-      "noDocsSite": "No docs site page covers the infinitary-axi command, so there is no page for this change to update.",
+      "picture": {
+        "dark": "mcp-connector-dark.webp",
+        "light": "mcp-connector-light.webp",
+        "alt": "Settings, Integrations, with a Connected services box listing the program proof-app, its abilities, and its Pause and Remove buttons"
+      },
+      "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
   ]

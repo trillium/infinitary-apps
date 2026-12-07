@@ -650,19 +650,24 @@ export class ConnectorTools {
           card: string;
           version: string;
           words?: string;
-          files?: unknown;
-          images?: unknown;
+          files?: { name: string; text: string }[];
+          images?: { mimeType: string; data: string; name?: string }[];
         }) => {
           const open = await this.openCard(input.card);
           if (versionOf(open) !== input.version)
             throw new ToolRefused(`Card ${open.id} was redrawn since you read it; read it again`);
-          const chrome = input.words
-            ? {
-                answers: [
-                  { name: "anything_else", values: [], changed: true, written: input.words },
-                ],
-              }
-            : undefined;
+          const answers = input.words
+            ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
+            : [];
+          // The note's own button carries the field's files and pictures as a choice does.
+          const chrome =
+            answers.length > 0 || input.files?.length || input.images?.length
+              ? {
+                  answers,
+                  ...(input.files?.length ? { files: input.files } : {}),
+                  ...(input.images?.length ? { images: input.images } : {}),
+                }
+              : undefined;
           await this.host.dispatch("inf:cards:note-done", [
             open.id,
             { id: `connector-${randomUUID()}`, ...readVersion(input.version) },

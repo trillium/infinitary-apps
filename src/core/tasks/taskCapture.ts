@@ -739,7 +739,7 @@ export class TaskCapture {
       acceptedAt: null,
       answeredAt: null,
       crewmateAskedAt: null,
-      // A message the captain's own command sent says so (INF-3898 piece 2).
+      // A message the captain's own command or a connected service sent says so (INF-3898 piece 2).
       ...(throughNow() ? { through: throughNow() } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),

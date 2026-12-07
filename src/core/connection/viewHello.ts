@@ -26,6 +26,7 @@ import {
   WORK_UPDATE_SAVING,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
+import { readsConnector } from "./taskAllow";
 
 /**
  * The additions major 16 folded in that a home and a view still check of
@@ -128,5 +129,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
+    // The connected services list, which an older view's strict integrations view cannot read.
+    ...(readsConnector(hello.changes) ? [] : ["connectors"]),
   ];
 }

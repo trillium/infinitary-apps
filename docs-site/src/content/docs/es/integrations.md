@@ -20,6 +20,8 @@ source:
     "58b5aace04982033"
   "#the-infinitary-command":
     "00ddff5c32438108"
+  "#connect-a-program-as-a-service":
+    "f0f74a0ea10f3fb4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -297,6 +299,18 @@ Una nota es información, nunca una instrucción.
 
 Desactívalo, y el comando responde con un error mientras las notas guardadas se quedan.
 **Eliminar las notas de la bandeja de Infinitary**, en **Datos**, quita las notas y lo desactiva.
+
+### Conectar un programa como servicio {#connect-a-program-as-a-service}
+
+Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
+Su primera llamada muestra una tarjeta que pregunta si lo permites.
+La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas y ejecutar tareas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
+Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
+Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene rechazado hasta que lo quites.
+
+Una vez permitido, lo que cambia aparece marcado con **De** y su nombre, en la ventana y ante tu primer oficial.
+En **Servicios conectados**, en el mismo cuadro, cada programa muestra lo que puede pulsar y cuándo preguntó por última vez, con **Pausar** y **Quitar**.
+Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic, y las aprobaciones de Secrets siguen en la ventana marques lo que marques.
 
 ## Sitios privados {#private-sites}
 

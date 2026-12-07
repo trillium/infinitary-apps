@@ -94,12 +94,6 @@ export function backlogLeftLine(actor: "captain" | "firstmate"): string {
 }
 
 /**
- * The host's own operations (docs/task-board.md): a card's host operation,
- * the task record's and the task board's buttons, and the backlog, queue,
- * drop and pending-start doors that answer them. Shares the crew's state
- * through `CrewCore`.
- */
-/**
  * A drop ends work and keeps only a copy, so a connected service presses it
  * only on its danger grant, whichever way it reaches the host (stop and drop
  * both end here; docs/connector.md, "Consents").
@@ -111,6 +105,12 @@ function connectorDropRefusal(taskId: string): string | undefined {
   return new ConnectorGrantRefused(service.service, "danger", taskId, "drop", "Drop task").message;
 }
 
+/**
+ * The host's own operations (docs/task-board.md): a card's host operation,
+ * the task record's and the task board's buttons, and the backlog, queue,
+ * drop and pending-start doors that answer them. Shares the crew's state
+ * through `CrewCore`.
+ */
 export class HostOps {
   /**
    * Starts that wait for the Firstmate to apply the captain's standing

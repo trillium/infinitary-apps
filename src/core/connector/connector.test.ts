@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
+import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
 import { Connector } from "./connector";
@@ -43,6 +43,8 @@ type Turn = {
 };
 let lastTurn: Turn | null;
 let takenBack: unknown[];
+let takeBackAnswer: unknown;
+let noted: unknown[][];
 let sends: number;
 
 function open(): Connector {
@@ -88,7 +90,10 @@ function open(): Connector {
         return lastTurn;
       case "inf:conversation:take-back":
         takenBack.push(args[0]);
-        return { outcome: "taken-back" };
+        return takeBackAnswer;
+      case "inf:cards:note-done":
+        noted.push(args);
+        return {};
       case "inf:tasks:board":
         return { tasks: [] };
       default:
@@ -116,6 +121,8 @@ beforeEach(() => {
   said = [];
   lastTurn = null;
   takenBack = [];
+  takeBackAnswer = { outcome: "taken-back" };
+  noted = [];
   sends = 0;
   cards = [
     {
@@ -270,7 +277,8 @@ describe("pressing a card", () => {
       button: "go",
     });
     expect(result.isError).toBe(true);
-    expect(CONSENT_KINDS).toContain("merge");
+    expect(result.content[0].text).toContain("was not allowed to answer");
+    expect(pressed).toEqual([]);
   });
 });
 
@@ -396,6 +404,18 @@ describe("chat channels without threads", () => {
     expect(talker.store.updates("quiet", "room", 0, 10).items).toEqual([]);
   });
 
+  it("lists the first mate's reply as an F item, and a reply by tag goes to the first mate's line", async () => {
+    const connector = await chat();
+    await call(connector, "chatbot", "chat_updates", { channel: "room" });
+    connector.heard({ type: "firstmate_reply", text: "Shipped.", words: "Shipped." });
+    const second = JSON.parse(
+      text(await call(connector, "chatbot", "chat_updates", { channel: "room", after: 1 })),
+    );
+    expect(second.items).toMatchObject([{ tag: "F2", text: expect.stringContaining("Shipped.") }]);
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "F2 great, thanks" });
+    expect(said).toMatchObject([{ text: expect.stringContaining("great, thanks") }]);
+  });
+
   it("keeps an unread item across a restart and never reuses a tag", async () => {
     const connector = await chat();
     await call(connector, "chatbot", "chat_updates", { channel: "room" });
@@ -440,6 +460,14 @@ describe("talking to the first mate", () => {
     expect(takenBack).toEqual([{ askId: "ask-1" }]);
   });
 
+  it("passes the host's refusal of a message it can no longer take back, whole", async () => {
+    const connector = await talker();
+    takeBackAnswer = { outcome: "refused", reason: "past-window" };
+    const result = text(await call(connector, "talker", "take_back", { message: "ask-9" }));
+    expect(takenBack).toEqual([{ askId: "ask-9" }]);
+    expect(result).toEqual({ outcome: "refused", reason: "past-window" });
+  });
+
   it("finds the reply to words sent with a file, whose round shows the words plus the attached line", async () => {
     const connector = await talker();
     const sent = text(
@@ -471,6 +499,38 @@ describe("talking to the first mate", () => {
     );
     expect(sent.reply).toBe("none yet after 0 s");
     expect(sent.message).toBeUndefined();
+  });
+});
+
+describe("a note's Done with files and pictures", () => {
+  it("hands the note's own button the field's words, files and pictures", async () => {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    const file = { name: "notes.txt", text: "kept" };
+    const image = { mimeType: "image/png", data: "iVBORw0KGgo=", name: "shot.png" };
+    const result = await call(connector, "chatbot", "done", {
+      card: "card-ship",
+      version: "o1/l1",
+      words: "thanks",
+      files: [file],
+      images: [image],
+    });
+    expect(result.isError).toBeUndefined();
+    expect(noted).toEqual([
+      [
+        "card-ship",
+        expect.objectContaining({ offerId: "o1", lifecycleId: "l1" }),
+        {
+          answers: [{ name: "anything_else", values: [], changed: true, written: "thanks" }],
+          files: [file],
+          images: [image],
+        },
+      ],
+    ]);
   });
 });
 

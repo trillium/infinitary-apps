@@ -6,7 +6,9 @@ Through 21 tools a service does what the captain does in the window: decides car
 
 ## How a line travels
 
-The launcher (`resources/axi-bin/infinitary-axi`) reads one JSON-RPC line at a time from stdin, runs itself as the hidden `mcp-call <service> <line>`, and prints the one line it answers.
+The launcher (`resources/axi-bin/infinitary-axi`) reads one JSON-RPC line at a time from stdin and answers each in the background, so a long wait for the first mate never holds the calls behind it.
+It writes the line to a file and runs itself as the hidden `mcp-call <service> -` reading that file, then prints the one line it answers, one at a time under a lock.
+A line over 1 MiB is answered by the launcher itself with an error naming its id, because the door takes at most that.
 `mcp-call` posts to the local door like every other verb of the command, as the `captain.connector` operation, and `CommandDoor` hands it to `Connector.handle`.
 Nothing is held between lines, so a service may start and stop at will; what lasts is in `connector.json`.
 The door's checks stand: a program Infinitary started is refused, and the inbox switch in Settings, Integrations, turns the connector off with the rest of the command.
@@ -79,4 +81,4 @@ Settings, Integrations lists each service with Pause and Remove through `inf:con
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the five abilities and in the table above.
-A new consent kind goes in `CONSENT_KINDS`, `consentKindOf`, the catalog words in every language and this page.
+A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page.

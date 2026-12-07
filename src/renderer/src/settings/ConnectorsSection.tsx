@@ -25,7 +25,7 @@ export function ConnectorsSection({
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">
             <code>{service.name}</code>
-            <span>
+            <span className="fm-integrations-door-buttons">
               {service.state === "connected" && (
                 <Button
                   variant="secondary"

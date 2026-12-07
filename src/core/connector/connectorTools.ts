@@ -512,7 +512,7 @@ export class ConnectorTools {
           if (!open) {
             const past = await this.host.dispatch("inf:cards:past", [input.card]);
             if (!past) throw new ToolRefused(`No card ${input.card}`);
-            const media = mediaNamesOf(past.body);
+            const media = mediaNamesOf((past as { body: string }).body);
             return {
               past: true,
               card: past,

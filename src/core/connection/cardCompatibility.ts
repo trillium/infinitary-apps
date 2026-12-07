@@ -93,6 +93,9 @@ const DEVICE_FIELDS = [
   "ownName",
 ];
 
+/** Each side rail's dragged width in the layout (`rail-widths.md`). */
+export const RAIL_WIDTHS = contractChange("rail-widths");
+
 /** A skipped question's answer marked as a skip (`card-answer-skipped.md`). */
 export const CARD_ANSWER_SKIPPED = contractChange("card-answer-skipped");
 
@@ -289,7 +292,12 @@ export function threadLinesFor(
  */
 export function lookFor(channel: string, value: unknown, unread: readonly string[]): unknown {
   if (unread.length === 0 || !value || typeof value !== "object") return value;
-  if (channel === "inf:settings:appearance:get" || ADDRESS_CHANNELS.has(channel))
+  if (
+    channel === "inf:settings:appearance:get" ||
+    channel === "inf:settings:layout:get" ||
+    channel === "inf:settings:layout:set" ||
+    ADDRESS_CHANNELS.has(channel)
+  )
     return without(value, unread);
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
@@ -328,7 +336,11 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   }
   if (channel !== "inf:shell:preferences") return value;
   const look = value as Record<string, unknown>;
-  return { ...look, appearance: without(look.appearance, unread) };
+  return {
+    ...look,
+    appearance: without(look.appearance, unread),
+    ...(look.layout ? { layout: without(look.layout, unread) } : {}),
+  };
 }
 
 function panelsWithoutSettingsRead(value: object): unknown {
@@ -354,6 +366,19 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") || unread.includes("signInAttempt"))
   );
+}
+
+/**
+ * A layout save asked of a window as that window can read it: a window that
+ * does not list `rail-widths` reads the layout strictly and would refuse one
+ * carrying `railWidths`, which would also lose the panel change it carries.
+ */
+export function windowAskFor(ask: unknown, unread: readonly string[]): unknown {
+  if (!unread.includes("railWidths") || !ask || typeof ask !== "object") return ask;
+  const asked = ask as { channel?: unknown; args?: unknown };
+  if (asked.channel !== "inf:settings:layout:set" || !Array.isArray(asked.args)) return ask;
+  const [layout, ...rest] = asked.args;
+  return { ...asked, args: [without(layout, ["railWidths"]), ...rest] };
 }
 
 function without(appearance: unknown, unread: readonly string[]): unknown {

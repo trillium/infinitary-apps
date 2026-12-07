@@ -6,6 +6,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp, shippedChromiumEntry } from "./launch";
+import { resizeWindow } from "./layout";
 import { promptInput } from "./prompt";
 import { expectNoCard, shownCard } from "./stack";
 import { pressWindowKey, regionAfter } from "./windowKeys";
@@ -233,6 +234,45 @@ test("a row that shifts under the stationary pointer shows its hover buttons imm
     await expect(rows(page)).toHaveCount(3);
     await expect(quick("list-2")).toHaveCSS("opacity", "1");
     await expect(time("list-2")).toHaveCSS("opacity", "0");
+  } finally {
+    await launched.close();
+  }
+});
+
+// A rail's resize strip lies where the card list reaches under the rails, and must
+// leave a row there its press.
+// biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
+test("the rails' resize strips leave a card list row its clicks", async ({}) => {
+  const userDataDir = scratchDir("infinitary-card-list-strip-");
+  seed(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await resizeWindow(app, page, { width: 1200, height: 800 });
+    await viewSwitch(page, "list").click();
+    await expect(rows(page)).toHaveCount(5);
+    const row = await rows(page).nth(1).boundingBox();
+    if (!row) throw new Error("the second row has no box");
+    for (const side of ["left", "right"] as const) {
+      const strip = await page.locator(`[data-rail-resize="${side}"]`).boundingBox();
+      if (!strip) throw new Error(`the ${side} rail's edge has no box`);
+      const x = strip.x + strip.width / 2;
+      // The strip must lie under the row here, or this proves nothing.
+      expect(x).toBeGreaterThan(row.x);
+      expect(x).toBeLessThan(row.x + row.width);
+      const y = row.y + row.height / 2;
+      const hit = await page.evaluate(
+        ({ px, py }) => {
+          const at = document.elementFromPoint(px, py);
+          return {
+            strip: at?.closest("[data-rail-resize]") !== null,
+            row: !!at?.closest('[role="option"]'),
+          };
+        },
+        { px: x, py: y },
+      );
+      expect(hit).toEqual({ strip: false, row: true });
+    }
   } finally {
     await launched.close();
   }

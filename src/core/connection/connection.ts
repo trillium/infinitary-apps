@@ -84,6 +84,7 @@ import {
   SENT_FILES,
   SENT_PICTURES,
   threadAnswerFor,
+  windowAskFor,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
 import type { Client, Run } from "./connectionState";
@@ -1721,7 +1722,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       const windows = windowAsked.sendTo(run?.clients, args);
       for (const client of windows)
         client.out.send(
-          JSON.stringify({ t: "live", channel: channelIn(channel, client.spelling), payload }),
+          JSON.stringify({
+            t: "live",
+            channel: channelIn(channel, client.spelling),
+            payload: windowAskFor(payload, client.unreadLook),
+          }),
         );
       return windows.length > 0;
     },

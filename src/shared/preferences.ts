@@ -252,6 +252,51 @@ export const panelArrangementSchema = z.strictObject({
 });
 export type PanelArrangement = z.infer<typeof panelArrangementSchema>;
 
+/** The narrowest a rail can be dragged or stepped to, in px. */
+export const RAIL_NARROWEST = 240;
+/** A rail never takes more than this share of the window, so the stage keeps its room. */
+export const RAIL_WIDEST_SHARE = 0.4;
+/**
+ * The window width the message box keeps between the rails: its narrowest
+ * width plus its air from them (`PROMPT_MIN_WIDTH` + `PROMPT_RAIL_MARGIN`,
+ * src/renderer/src/app/promptGeometry.ts). The box is centred in the window,
+ * so each rail may take half of what the window has beyond this, or the
+ * wider rail covers the box's edge.
+ */
+export const RAIL_STAGE_KEPT = 360;
+/** One keyboard step of a rail's width, and the larger step with Shift. */
+export const RAIL_WIDTH_STEP = 16;
+export const RAIL_WIDTH_STEP_LARGE = 64;
+
+/**
+ * The width each rail was dragged to, in px; a side with no entry has the
+ * default (`--rail-width`). Saved in a row of its own, like the arrangement,
+ * so an older build that reads `layout` strictly still parses the row
+ * (docs/saved-data-compatibility.md).
+ */
+export const railWidthsSchema = z.strictObject({
+  left: z.number().int().min(RAIL_NARROWEST).optional(),
+  right: z.number().int().min(RAIL_NARROWEST).optional(),
+});
+export type RailWidths = z.infer<typeof railWidthsSchema>;
+
+/** The widest a rail may be in a window of this width, never below `RAIL_NARROWEST`. */
+export function widestRail(windowWidth: number): number {
+  return Math.max(
+    RAIL_NARROWEST,
+    Math.min(
+      Math.floor(windowWidth * RAIL_WIDEST_SHARE),
+      Math.floor((windowWidth - RAIL_STAGE_KEPT) / 2),
+    ),
+  );
+}
+
+/** What a window of this width allows a rail: never below the minimum, never past `widestRail`. */
+export function clampRailWidth(width: number, windowWidth: number): number {
+  const most = widestRail(windowWidth);
+  return Math.round(Math.min(most, Math.max(RAIL_NARROWEST, width)));
+}
+
 /**
  * How the app is arranged. The per-panel records are keyed by side-panel
  * contribution id and hold only a DEVIATION from that panel's own default:
@@ -270,6 +315,7 @@ export type PanelArrangement = z.infer<typeof panelArrangementSchema>;
  *   before the arrangement existed. Nothing writes them any more; they
  *   place only a panel the arrangement does not list yet, and an older
  *   build still reads them (docs/saved-data-compatibility.md).
+ * - `railWidths`: the width each rail was dragged to (`RailWidths`).
  * - `focusedProjectId`: the project the window is focused on (the top bar's
  *   project pill, docs/project-focus.md); absent means All projects. It is
  *   presentation only: no task is written to for it.
@@ -277,8 +323,8 @@ export type PanelArrangement = z.infer<typeof panelArrangementSchema>;
  * The records added after the first default to empty or are optional so a
  * `layout` row written before them still parses (a strict object would
  * otherwise refuse it and lose the collapse choices with it). The core keeps
- * `arrangement` and `morePick` in a row of their own, so an older build,
- * which reads the `layout` row strictly, never meets them.
+ * `arrangement`, `morePick` and `railWidths` in rows of their own, so an
+ * older build, which reads the `layout` row strictly, never meets them.
  */
 export const layoutSchema = z.strictObject({
   collapsedPanels: z.record(panelIdSchema, z.boolean()),
@@ -292,6 +338,8 @@ export const layoutSchema = z.strictObject({
   morePick: panelIdSchema.optional(),
   /** The focused project's id; absent is All projects. */
   focusedProjectId: z.string().min(1).max(64).optional(),
+  /** The width each rail was dragged to; absent is the default width. */
+  railWidths: railWidthsSchema.optional(),
 });
 export type Layout = z.infer<typeof layoutSchema>;
 

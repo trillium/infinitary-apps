@@ -169,3 +169,79 @@ describe("railStore visibility and placement (talk-to-personalize Step 1)", () =
     expect(core.layout.hiddenPanels).toEqual({});
   });
 });
+
+describe("railStore rail widths", () => {
+  let core: { layout: Layout };
+  beforeEach(() => {
+    core = installCore();
+    railStore.reset();
+  });
+  afterEach(() => {
+    railStore.reset();
+    vi.unstubAllGlobals();
+  });
+
+  it("follows a drag without saving, then saves what the drag left", () => {
+    railStore.setRailWidth("left", 333, false);
+    railStore.setRailWidth("left", 351, false);
+    expect(railStore.railWidth("left")).toBe(351);
+    expect(core.layout.railWidths).toBeUndefined();
+    railStore.saveRailWidths();
+    expect(core.layout.railWidths).toEqual({ left: 351 });
+  });
+
+  it("keeps each side apart and survives a relaunch", () => {
+    railStore.setRailWidth("left", 400);
+    railStore.setRailWidth("right", 260);
+    railStore.reset();
+    railStore.hydrate(core.layout);
+    expect(railStore.railWidth("left")).toBe(400);
+    expect(railStore.railWidth("right")).toBe(260);
+  });
+
+  it("gives a rail the default width back by clearing only its own side", async () => {
+    railStore.setRailWidth("left", 400);
+    railStore.setRailWidth("right", 260);
+    railStore.setRailWidth("left", null);
+    expect(railStore.railWidth("left")).toBeUndefined();
+    expect(core.layout.railWidths).toEqual({ right: 260 });
+    railStore.setRailWidth("right", null);
+    // The core keeps saved widths when a save omits them, so clearing the last one says so.
+    expect(core.layout.railWidths).toEqual({});
+    expect(railStore.railWidth("right")).toBeUndefined();
+    // Once the save has resolved, a later one says nothing about widths.
+    await Promise.resolve();
+    await Promise.resolve();
+    railStore.toggleCollapsed("activity");
+    expect(core.layout.railWidths).toBeUndefined();
+  });
+
+  it("keeps saying the last width went back to the default until a save of it resolves", async () => {
+    railStore.hydrate({ ...DEFAULT_LAYOUT, railWidths: { left: 420 } });
+    const sent: Layout[] = [];
+    let fail = true;
+    vi.stubGlobal("window", {
+      infinitary: {
+        settings: {
+          setLayout: (layout: Layout) => {
+            sent.push(layout);
+            return fail ? Promise.reject(new Error("refused")) : Promise.resolve(layout);
+          },
+        },
+      },
+    });
+    railStore.setRailWidth("left", null);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sent[0]?.railWidths).toEqual({});
+    // The first save failed, so the next one, whatever it changes, names the empty set again.
+    fail = false;
+    railStore.toggleCollapsed("activity");
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sent[1]?.railWidths).toEqual({});
+    // That one resolved, so a later save says nothing about widths.
+    railStore.toggleCollapsed("activity");
+    expect(sent[2]?.railWidths).toBeUndefined();
+  });
+});

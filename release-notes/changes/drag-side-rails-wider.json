@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "drag-side-rails-wider",
+      "kind": "feature",
+      "area": "other",
+      "title": "Drag a side rail wider or narrower",
+      "body": "Drag the inner edge of the left or right rail to set its width, up to what the window leaves room for beside the message box. Each rail keeps its width the next time you open the app. With the keyboard, Tab to the edge and press the arrow keys, or press Enter to go back to the usual width.",
+      "picture": {"dark": "drag-side-rails-wider-dark.webp", "light": "drag-side-rails-wider-light.webp", "alt": "The left rail widened by dragging its inner edge, the stage narrowed beside it"},
+      "provenance": { "origin": "change" },
+      "docsSite": ["panels"]
+    }
+  ],
+  "exclusions": []
+}

@@ -6,6 +6,8 @@ source:
     "34f3e368de2569f9"
   "#arrange-your-panels":
     "03bec221a1bf3117"
+  "#resize-a-rail":
+    "0c380346863a6133"
   "#remove-a-panel":
     "2ff4bf3ec6a9225b"
   "#use-the-keyboard":
@@ -64,6 +66,13 @@ Un panel que ocultas se queda en la lista de **Configuración**, para que puedas
 Cuando una barra se queda sin espacio, los paneles más cercanos a su centro se pliegan primero.
 Si ni siquiera caben sus encabezados, una fila como **2 más** enumera el resto.
 Elige uno ahí para devolverlo a la barra.
+
+## Cambiar el ancho de una barra {#resize-a-rail}
+
+Arrastra el borde interior de una barra, el que mira a tu conversación, para hacerla más ancha o más estrecha.
+Cada barra conserva el ancho que le des la próxima vez que abras la app.
+Con el teclado, pulsa Tab para llegar al borde y usa las teclas de flecha para moverlo. Inicio y Fin van al ancho más estrecho y al más ancho, e Intro restablece el ancho habitual.
+Haz doble clic en el borde para restablecer el ancho habitual con el puntero.
 
 ## Quitar un panel {#remove-a-panel}
 

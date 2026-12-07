@@ -6,6 +6,8 @@ source:
     "34f3e368de2569f9"
   "#arrange-your-panels":
     "03bec221a1bf3117"
+  "#resize-a-rail":
+    "0c380346863a6133"
   "#remove-a-panel":
     "2ff4bf3ec6a9225b"
   "#use-the-keyboard":
@@ -64,6 +66,13 @@ Ein Panel, das du ausblendest, bleibt in der Liste unter **Einstellungen**, soda
 Wenn einer Leiste der Platz ausgeht, klappen zuerst die Panels in ihrer Mitte zusammen.
 Passen auch deren Kopfzeilen nicht mehr, listet eine Zeile wie **2 weitere** den Rest auf.
 Wähl dort eines aus, um es zurück auf die Leiste zu holen.
+
+## Die Breite einer Leiste ändern {#resize-a-rail}
+
+Ziehe die Innenkante einer Leiste, also die Kante zu deinem Gespräch hin, um sie breiter oder schmaler zu machen.
+Jede Leiste behält die Breite, die du ihr gibst, beim nächsten Öffnen der App.
+Mit der Tastatur erreichst du die Kante mit Tab und bewegst sie mit den Pfeiltasten. Pos1 und Ende gehen zur schmalsten und zur breitesten Breite, und die Eingabetaste stellt die übliche Breite wieder her.
+Mit einem Doppelklick auf die Kante stellst du die übliche Breite per Zeiger wieder her.
 
 ## Ein Panel entfernen {#remove-a-panel}
 

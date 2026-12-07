@@ -15,6 +15,7 @@ import {
   isPanelHidden,
   type Layout,
   type PanelArrangement,
+  type RailWidths,
 } from "@shared/preferences";
 import { useSyncExternalStore } from "react";
 
@@ -58,6 +59,15 @@ let layout: Layout | null = null;
 /** How many times each panel was asked to put focus in its body (`askBodyFocus`). */
 const bodyFocusAsks = new Map<string, number>();
 const listeners = new Set<() => void>();
+/**
+ * The last dragged width went back to the default and no save has said so
+ * yet. The core keeps the saved widths when a save omits them (so a save from
+ * a window that never read them cannot erase them), so the next save names
+ * the empty set.
+ */
+let widthsCleared = false;
+/** Counts each time the flag is raised, so a save's answer clears only the raise it carried. */
+let clearedRaise = 0;
 
 function notify(): void {
   for (const listener of listeners) listener();
@@ -74,9 +84,18 @@ function persist(next: Layout, moved?: string): void {
   // before the arrangement refuses such a write, and the record here still
   // serves this session. A write that moved one panel names it, so the
   // Activity line names the panel the captain moved.
-  void settings.setLayout(copyLayout(next), moved ? { moved } : undefined).catch(() => {
-    // The in-memory record still serves this session.
-  });
+  const sent =
+    widthsCleared && !next.railWidths ? { ...copyLayout(next), railWidths: {} } : copyLayout(next);
+  const carried = clearedRaise;
+  // Cleared only once the core has the empty set: a save that fails leaves the next one to say it.
+  void settings
+    .setLayout(sent, moved ? { moved } : undefined)
+    .then(() => {
+      if (clearedRaise === carried && !next.railWidths) widthsCleared = false;
+    })
+    .catch(() => {
+      // The in-memory record still serves this session.
+    });
 }
 
 function copyArrangement(arrangement: PanelArrangement): PanelArrangement {
@@ -95,6 +114,7 @@ function copyLayout(next: Layout): Layout {
     ...(next.arrangement ? { arrangement: copyArrangement(next.arrangement) } : {}),
     ...(next.morePick ? { morePick: next.morePick } : {}),
     ...(next.focusedProjectId ? { focusedProjectId: next.focusedProjectId } : {}),
+    ...(next.railWidths ? { railWidths: { ...next.railWidths } } : {}),
   };
 }
 
@@ -268,15 +288,49 @@ export const railStore = {
     persist(layout);
     notify();
   },
+  /** The width px the person dragged a rail to; undefined is the default width. */
+  railWidth(side: RailSide): number | undefined {
+    return current().railWidths?.[side];
+  },
+  /**
+   * A rail's width, in px, or null for the default. A drag keeps `save`
+   * false while the pointer moves, so the page follows it without a write
+   * per pixel, and saves once when it lets go.
+   */
+  setRailWidth(side: RailSide, width: number | null, save = true): void {
+    const { railWidths, ...rest } = current();
+    const { [side]: _was, ...others } = railWidths ?? {};
+    const widths: RailWidths = width === null ? others : { ...others, [side]: Math.round(width) };
+    const kept = Object.keys(widths).length > 0;
+    if (!kept && railWidths && Object.keys(railWidths).length > 0) {
+      widthsCleared = true;
+      clearedRaise += 1;
+    } else if (kept) widthsCleared = false;
+    layout = kept ? { ...rest, railWidths: widths } : rest;
+    if (save) persist(layout);
+    notify();
+  },
+  /** Saves what a drag left, once it lets go. */
+  saveRailWidths(): void {
+    persist(current());
+  },
   /** Tests only: forget every choice so defaults apply. */
   reset(): void {
     layout = null;
+    widthsCleared = false;
+    clearedRaise = 0;
     notify();
   },
 };
 
 export function useBodyFocusAsk(panelId: string): number {
   const read = () => railStore.bodyFocusAsk(panelId);
+  return useSyncExternalStore(railStore.subscribe, read, read);
+}
+
+/** One rail's saved width in px, read as it changes; undefined is the default. */
+export function useRailWidth(side: RailSide): number | undefined {
+  const read = () => railStore.railWidth(side);
   return useSyncExternalStore(railStore.subscribe, read, read);
 }
 

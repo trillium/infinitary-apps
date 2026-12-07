@@ -487,11 +487,12 @@ const modelCount = (pills: readonly Pill[]) => new Set(pills.map((pill) => pill.
 const holds = (word: string) => (pill: Pill) =>
   `${pill.words} ${pill.key}`.toLowerCase().includes(word);
 
-// INA-114's approved plan, for the captain's "this feature set needs the
-// ability to filter it down": one filter row above every lane narrows them
-// all, from the keyboard. Command search opens it on a folded board, words
-// and a provider narrow it, Clear filter and Escape bring the board back,
-// a row's Model slots opens it on that row's provider, and folding forgets.
+// The Models board's filter row narrows a long board down: one row above
+// every lane narrows them all, from the keyboard. Command search opens it
+// on a folded board, words and a provider narrow it, Clear filter and
+// Escape bring the board back, a row's Model slots opens it on that row's
+// provider, folding forgets, and command search opens it from the main
+// window with Settings closed.
 test("the Models board's filter narrows every lane, from the keyboard", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("infinitary-e2e-");
@@ -596,6 +597,20 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expect(field).toHaveValue("");
     await expect(providerFilter(models, GO)).not.toBeChecked();
     await expectShown(() => true);
+
+    // Escape in an empty field goes on as before: it leaves Settings.
+    const intelligence = page.getByRole("tab", { name: "Intelligence" });
+    await focusOn(field);
+    await pressKey(field, "Escape");
+    await expect(intelligence).toHaveCount(0);
+
+    // From the main window, command search opens Settings on the unfolded
+    // board with focus in the field, once the board has drawn.
+    await runFromSearch(app.app, page, "models.filter");
+    await expect(intelligence).toHaveAttribute("aria-selected", "true");
+    await expect(head).toHaveAttribute("aria-expanded", "true");
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue("");
   } finally {
     await app.close();
   }

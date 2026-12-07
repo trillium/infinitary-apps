@@ -31,8 +31,11 @@ export function useFooterLift(card: RefObject<HTMLElement | null>, enabled: bool
   // Every render: a lift moves the groups, and the elements watched move with them.
   useLayoutEffect(() => {
     const section = card.current?.closest<HTMLElement>("[data-response-card]");
-    const actions = section?.querySelector<HTMLElement>(":scope > [data-card-actions]");
-    const comment = section?.querySelector<HTMLElement>(":scope > [data-card-comment-row]");
+    // The reply row, when the field and the buttons share one, holds both.
+    const replyRow = section?.querySelector<HTMLElement>(":scope > [data-card-reply-row]");
+    const actions = replyRow ?? section?.querySelector<HTMLElement>(":scope > [data-card-actions]");
+    const comment =
+      replyRow ?? section?.querySelector<HTMLElement>(":scope > [data-card-comment-row]");
     if (!enabled || !section || !actions || !comment) {
       setLifted(false);
       return;

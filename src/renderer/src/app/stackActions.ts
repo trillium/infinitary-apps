@@ -462,8 +462,13 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   const records = s.records.filter((record) => !closing.includes(record));
   const shown = stackOf({ ...s, records });
   // A tab a card opened returns to that card while it is up.
+  // A past card opened from another past card's thread names it by its card id, while its stack entry is the
+  // held `past:` id.
+  const from = "from" in first ? first.from?.cardId : undefined;
   const opener =
-    "from" in first && first.from ? shown.findIndex((card) => card.id === first.from?.cardId) : -1;
+    from === undefined
+      ? -1
+      : shown.findIndex((card) => card.id === from || card.id === heldEntryId({ pastCardId: from }));
   const cardIndex =
     entry !== undefined && closingIds.has(entry.id)
       ? opener >= 0

@@ -66,4 +66,13 @@ struct PhoneLinkedWordsTests {
         await session.nameCards(["card-fm-165-fe1b84"])
         #expect(session.namedCards.isEmpty)
     }
+
+    /// Return on an iPad lists what a line links: a kept id written twice and one https address give two items, the
+    /// id then the address, so the chooser never shows the same link twice.
+    @Test func offersEachLinkOnceInTheOrderTheLineWritesThem() {
+        let line = "See card-fm-165-fe1b84, then https://www.charts.noaa.gov/ChartCatalog/ and card-fm-165-fe1b84 again."
+        #expect(PhoneLinkedWords.targets(line, cards: ["card-fm-165-fe1b84"])
+            == ["card-fm-165-fe1b84", "https://www.charts.noaa.gov/ChartCatalog/"])
+        #expect(PhoneLinkedWords.targets(line, cards: []) == ["https://www.charts.noaa.gov/ChartCatalog/"])
+    }
 }

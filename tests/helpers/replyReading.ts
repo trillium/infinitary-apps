@@ -29,7 +29,8 @@ export const THREAD_WORDS = {
 
 /**
  * The answer on the chart's thread once it also names two cards the home keeps by their ids, one on the stage and one
- * ended, and a card id no card has.
+ * ended, and a card id no card has. The home's thread-answer command posts it as the answer to the captain's reply, and
+ * the first mate's closing words before it left that reply open.
  */
 export function threadWordsFor(cardId: string, core: Core) {
   const endedId = endedCardFor(core);

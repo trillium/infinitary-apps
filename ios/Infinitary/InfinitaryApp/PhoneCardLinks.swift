@@ -84,13 +84,7 @@ struct PhoneLinkedLine: View {
     var body: some View {
         let ids = PhoneLinkedWords.cardIds(in: text)
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
-        // What Return can open from this line: each kept card, then each address the line links.
-        let items: [String] = PhoneLinkedWords.parts(text, cards: named).compactMap {
-            switch $0 {
-            case .card(let id), .address(let id): id
-            case .text: nil
-            }
-        }
+        let items = PhoneLinkedWords.targets(text, cards: named)
         Text(PhoneCardLinkWords.attributed(text, named: named))
             .environment(\.openURL, OpenURLAction { url in
                 guard url.scheme == PhoneCardLinkWords.scheme, let id = url.host(percentEncoded: false) else { return .systemAction }

@@ -84,10 +84,9 @@ export type ReportIntakeHost = {
 /** The words of a recorded validation input that a person reads on a card or on the task's record; ids, digests and file names are not read. */
 function validationWordsOf(input: KeptValidationInput): unknown {
   if (input.kind === "plan")
-    return { reason: input.reason, scenarios: input.scenarios.map((s) => ({ action: s.action })) };
+    return { scenarios: input.scenarios.map((s) => ({ action: s.action })) };
   if (input.kind === "run")
     return {
-      reason: input.reason,
       observations: input.observations.map((o) => ({
         actual: o.actual,
         reason: o.reason,

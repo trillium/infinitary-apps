@@ -230,7 +230,7 @@ describe("what a crewmate reports", () => {
       validation: {
         kind: "plan",
         previousRevision: 0,
-        reason: "The lint is driven through the card tool.",
+        reason: "The lint is driven through the card tool, not at localhost:5173.",
         scenarios: [
           {
             id: "lint-card",

@@ -193,7 +193,6 @@ function recordDrawing(
     };
   const section = drawn(replacement, data);
   const problem = replacementRefusal(section.card, section.title);
-  // A name in the data is the data's, not the replacement's fault.
   if (holdsLoopbackName(data) && problem?.includes(LOOPBACK_NAME_WORDS)) return { section: own() };
   return problem
     ? { section: own(), fallback: { title: section.title, problem, what } }

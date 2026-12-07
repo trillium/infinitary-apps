@@ -496,8 +496,16 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
     meta: "firstmate",
     body: "<p>Allow it?</p>",
     actions: [
-      { id: "allow", label: "Allow", effect: { kind: "host", op: "connector-allow", arg: "chatbot" } },
-      { id: "not-now", label: "Not now", effect: { kind: "host", op: "connector-decline", arg: "chatbot" } },
+      {
+        id: "allow",
+        label: "Allow",
+        effect: { kind: "host", op: "connector-allow", arg: "chatbot" },
+      },
+      {
+        id: "not-now",
+        label: "Not now",
+        effect: { kind: "host", op: "connector-decline", arg: "chatbot" },
+      },
       { id: "later", label: "Later" },
     ],
     status: "ready",
@@ -510,7 +518,14 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
     integrations: [],
     addable: [],
     connectors: [
-      { name: "chatbot", state: "connected", paused: false, abilities: ["read"], grants: [], picks: [] },
+      {
+        name: "chatbot",
+        state: "connected",
+        paused: false,
+        abilities: ["read"],
+        grants: [],
+        picks: [],
+      },
     ],
   };
   const at = await home({
@@ -528,7 +543,11 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
     changes: ["connector-services"],
   });
   expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["later"]);
-  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual(["allow", "not-now", "later"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "allow",
+    "not-now",
+    "later",
+  ]);
   expect(await old.invoke("inf:conversation:last-turn", [])).toEqual({ you: "hello", reply: null });
   expect(await current.invoke("inf:conversation:last-turn", [])).toEqual(turn);
   expect(await old.invoke("inf:integrations:list", [])).toEqual({ integrations: [], addable: [] });

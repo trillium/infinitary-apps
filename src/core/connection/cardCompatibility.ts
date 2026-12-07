@@ -19,7 +19,11 @@ import { secretKeepFields } from "@shared/secrets";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
-import { type ActionReads, frameWithoutConnectorMarks, frameWithoutUnreadActions } from "./taskAllow";
+import {
+  type ActionReads,
+  frameWithoutConnectorMarks,
+  frameWithoutUnreadActions,
+} from "./taskAllow";
 
 /** The ambient music's switch and volume in the look (`ambient-music.md`). */
 export const AMBIENT_MUSIC = contractChange("ambient-music");
@@ -319,7 +323,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
             integrations: listed.integrations.map((row) => without(row, ["runsRevision"])),
           }
         : listed;
-      const named = unread.includes("connectors") ? (without(rows, ["connectors"]) as Listed) : rows;
+      const named = unread.includes("connectors")
+        ? (without(rows, ["connectors"]) as Listed)
+        : rows;
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...named, signingIn: without(listed.signingIn, ["attempt"]) }
         : named;

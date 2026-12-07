@@ -5,7 +5,18 @@ import { page } from "vitest/browser";
 import { CARD_FILE_WORDS, cardFilesAllWords } from "../../src/renderer/src/cards/cardFileWords";
 import { FIELD_KEEPS } from "../../src/renderer/src/cards/footerLift";
 import { fakeBridge } from "./bridge";
-import { ACTIONS, BODY, box, FILES, frames, part, shown, TASK_TITLE, TITLE } from "./cardBodyRoom";
+import {
+  ACTIONS,
+  BODY,
+  box,
+  card,
+  FILES,
+  frames,
+  part,
+  shown,
+  TASK_TITLE,
+  TITLE,
+} from "./cardBodyRoom";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack, bodyDrawn, inCardBody, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openWindow } from "./window";
@@ -30,7 +41,7 @@ const LINES_AT = [
   { width: 1200, height: 640, lines: 5 },
 ];
 /** The air between the line above the body and its words (ResponseCard's body). */
-const BODY_AIR = 12;
+const BODY_AIR = 6;
 
 /** Lines of the body's words in sight, at their own line height: the frame as the body's scroller and the middle clip it. */
 function bodyLines(lineHeight: number): number {
@@ -44,8 +55,9 @@ function bodyLines(lineHeight: number): number {
 
 /** Where the footer's count and Decline stand, and how many rows the buttons' row takes. */
 function footer() {
-  const comment = part("[data-card-comment-row]") as HTMLElement;
-  const actions = part("[data-card-actions]") as HTMLElement;
+  // The packed layout nests the field and the buttons in one reply row, so they are not the card's direct children.
+  const comment = card().querySelector("[data-card-comment-row]") as HTMLElement;
+  const actions = card().querySelector("[data-card-actions]") as HTMLElement;
   const tops = new Set([...actions.querySelectorAll("button")].map((b) => Math.round(box(b).top)));
   const field = comment.querySelector("[data-card-reply]") as HTMLElement;
   return {
@@ -111,7 +123,7 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   expect(box(bubble).top).toBeLessThan(box(label).bottom);
   expect(box(bubble).left).toBeGreaterThan(box(label).right);
 
-  // Section: the body's words stop 12 px under the asked line, and its top edge fades only while scrolled.
+  // Section: the body's words stop 6 px under the asked line, and its top edge fades only while scrolled.
   const body = shown("[data-card-body]") as HTMLElement;
   const asked = shown("[data-card-asked-row]") as HTMLElement;
   expect(box(body).top - box(asked).bottom).toBeCloseTo(BODY_AIR, 0);
@@ -146,7 +158,7 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
   await page.viewport(1200, 640);
   await stageAtRest();
   expect(getComputedStyle(middle).maskImage).toBe("none");
-  await page.viewport(1200, 520);
+  await page.viewport(1200, 420);
   await stageAtRest();
   await expect.poll(() => getComputedStyle(middle).maskImage).not.toBe("none");
   await page.viewport(1200, 800);

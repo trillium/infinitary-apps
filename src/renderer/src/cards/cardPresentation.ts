@@ -315,8 +315,7 @@ export function useCardPresentation(
     const observer = new ResizeObserver(() => {
       scheduleRef.current();
     });
-    watch.current = () => {
-      observer.disconnect();
+    const observeParts = () => {
       const envelope = shell.closest("[data-card-envelope]");
       if (envelope) observer.observe(envelope);
       // Do not observe the animated wrapper, body scroller, or flex thread
@@ -335,7 +334,20 @@ export function useCardPresentation(
       ))
         observer.observe(message);
     };
+    watch.current = () => {
+      observer.disconnect();
+      observeParts();
+    };
+    // A body's content that mounts after the card shows (its frame drawing
+    // in place of a pending one) is a new input to watch: without it the
+    // card stops growing at the first height it measured. observe is a no-op
+    // on an element already watched.
     const mutations = new MutationObserver(() => {
+      // After a page change the shown entry is another one: the previous
+      // entry's parts are dropped first, so watched is never moved ahead of
+      // the observer's own targets.
+      if (shownEntry(shell) !== watched.current) watch.current();
+      else observeParts();
       scheduleRef.current();
     });
     mutations.observe(shell, { childList: true, subtree: true });

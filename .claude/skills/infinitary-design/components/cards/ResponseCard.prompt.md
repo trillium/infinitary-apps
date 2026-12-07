@@ -7,7 +7,7 @@ Its foot keeps only the reference of its builder's task beside the buttons - the
 A working preview is a decision whose body is interactive, not a kind of its own.
 An ended card (chip "Ended", neutral) is a card its author ended after the user had seen it: it keeps its place, its body as last seen and its field, and its choices give way to one primary Close on ⌘1, where a note's button sits; the corner minus reads Close too, and its thread ends with the app's line saying who ended it and why (`CardThread.prompt.md`, "An ended card's line").
 Every agent card is the head of a thread with its author and carries one field above its buttons, with Chat after them (but the welcome, which takes none, `CardThread.prompt.md`); the thread's own rules are `CardThread.prompt.md`, and a card with a thread open is one column of a single container rather than a surface of its own.
-A card whose author ran on a model names it as the model chip (`ModelChip`, `../core/Badge.prompt.md`) right after the meta line: the meta line and the chip share the room between the kind chip and close, and the meta line is the one that gives way (ellipsis); the chip keeps its whole name, never cut and never pushed past close, wrapping inside itself only when the name is longer than all the room there is.
+A card whose author ran on a model names it as the model chip (`ModelChip`, `../core/Badge.prompt.md`) right after the meta line: the meta line and the chip share the room between the kind chip and close, and the meta line is the one that gives way (ellipsis) down to a floor of 12 characters, below which the chip moves under the meta line instead of cutting it further; the chip keeps its whole name, never cut and never pushed past close, wrapping inside itself only when the name is longer than all the room there is.
 In a narrow card, where the kind chips leave too little room for the key and the whole chip, the meta line moves under the chips as one line that starts at their left edge, while close and the other corner buttons keep the top right, level with the chips.
 On that line of its own, a chip that still does not fit after the key and the place moves under them, so the chip never breaks its name letter by letter and nothing in the head is drawn over anything else.
 The model rides as its own field, never inside the meta text.
@@ -41,7 +41,7 @@ The app sets it from the task's recorded shape, never the author and never the c
 
 ### The You asked line
 
-A card about one of the captain's messages carries the "You asked" line under its title and the revised line, `--space-2` below them, so every card about that message, from a plan to a merge, names what the captain asked (INF-1610).
+A card about one of the captain's messages carries the "You asked" line under its title and the revised line, `--space-1` below them, so every card about that message, from a plan to a merge, names what the captain asked (INF-1610).
 It reads "You asked · 9:10 AM" in the meta line's voice (`--font-mono` `--text-xs` `--fg-3`), then the captain's words without added quotation marks in regular-weight `--font-ui` `--text-sm` `--fg-2` (INF-1958, D Bubble).
 The words sit in the soft grey bubble used above the input: `--fg-1` at 8%, padding 3 px vertically and 10 px horizontally, corners 4/11/11/11 px clockwise from the top left.
 On desktop the label and the bubble share one row, the bubble `--space-2` after the label on its baseline; the bubble moves under the label, `--space-1` below it, only when less than 240 px is left beside it, such as after a long "You chose on" label (#627).
@@ -277,19 +277,20 @@ The prompt remains 560 px.
 The captain drags either edge, 480 to full, and the card grows from its centre by twice the pointer's travel; the drag holds while the card is up and through its revisions, and a double click returns the decided width.
 Each edge is a 12 px `role="separator"` strip ("Resize card", arrow keys move 16 px, Home and End to the ends, Enter returns the decided width) whose grip - a 4 x 32 `--accent` pill, `--radius-pill` - shows only while the edge is hovered, held or focused.
 A lone card stays centred on the window, reserving equal clearance on both sides from the larger expanded rail.
-Collapsed panel headers reserve no card width; one the input would stand on steps aside while a card is up (`../voice/VoiceInput.prompt.md`, "Short windows").
+Collapsed panel headers reserve no card width; one the input would stand on steps aside while a card is up (`../voice/VoiceInput.prompt.md`, its paragraph on a collapsed side panel's header).
 When the docked stage cannot give a content-required or dragged card wider than regular 720 px (or what it asks, if less) and a dock is occupied, the docks fold as they do for a thread and unfold when the card leaves.
 A lone card offers the Show panels edge tabs only when returning the card to regular would unfold the docks; otherwise it keeps its width without offering a dead action.
 A tab click returns the lone card to regular.
 Replacement width and rail folding resolve immediately before the body is born; width is never tweened.
 A drag follows the pointer, and a resized window or dock is followed at once.
 Only the presentation shell height interpolates on replacement after initialized first draw; its intrinsic iframe height stays immediate and independent.
-Height: a card is at most the stage's room for it, and only its reading space gives way to a short window.
+Height: a card is at most the stage's room for it, which this fork's packed layout runs from 4 px under the top bar to its message box 12 px above the window's bottom, and only its reading space gives way to a short window.
 Before the body scrolls, the chrome takes its compact form: two or more files fold to one named row, and the count and Decline sit beside the field when the buttons would need two rows (#627).
+The card is packed: its top row has 8 px above it, the title 4 px, the asked row 4 px and the body 6 px above and 8 px below; the reply field and the buttons share one row (the field's basis 240 px) that stacks, field over buttons, only when the field and the buttons at their natural width cannot share it, the stacked row scrolling from its foot so a short row hides the field's top rather than a button; and a short card ends at its words, with no floor of its own.
 The body shrinks and scrolls first; when even the title and the body's box no longer fit together, the title scrolls up out of the body's way, so the head with close, the attachment, the action row and the reply row are never cut.
-The body's 12 px of air above its words sits outside its scroller, so a scrolled line stops 12 px under the line above it (the title, the revised line, the You asked line) and is never cut flush against it; while the body is scrolled from its top, its top 12 px fade from transparent, and while the title has scrolled up under the head, the card's reading area fades its top 12 px the same way.
+The body's 6 px of air above its words sits outside its scroller, so a scrolled line stops 6 px under the line above it (the title, the revised line, the You asked line) and is never cut flush against it; while the body is scrolled from its top, its top 12 px fade from transparent, and while the title has scrolled up under the head, the card's reading area fades its top 12 px the same way.
 The focused body drops the fade so its inset ring draws whole.
-The body keeps 12 px of air under its last line.
+The body keeps 8 px of air under its last line.
 A card too short even for those scrolls as a whole rather than cutting them.
 Inside the body, prose (paragraphs, lists, headings, captions, summaries) keeps a 66-character measure in any width while tables, code, picture groups and figures take the room, and a `width="100%"` drawing is capped at its own viewBox units, so a 750-unit figure draws 1:1 in a wide card rather than growing with it.
 The body's document carries `data-width` (`regular`, `wide`, `full`) for the size it is shown at.
@@ -314,9 +315,9 @@ One Escape, or Close, closes the field back into the magnifying glass, clears th
 **Maximize.**
 Every card on the stage - a decision, a note, an attention card, a task's record, a past card, a panel's card such as the task board, and a task's browser where the build offers it - carries one size control immediately before its minimize minus, after the magnifying glass where there is one: an `IconButton` with outward diagonal arrows (Lucide `maximize-2`), labelled `Maximize card`.
 While the card is maximized the same control reads `Restore card`, with inward arrows (Lucide `minimize-2`); the minus keeps its presentation-only meaning.
-Maximized, the card nearly fills the app's window: the window's width less 16 px at each side, with no width of its own and no drag, from 16 px under the top bar to 16 px above the window's bottom, less a 40 px lane for the pager when there is one.
+Maximized, the card nearly fills the app's window: the window's width less 16 px at each side, with no width of its own and no drag, from 16 px under the top bar to 16 px above the window's bottom; the pager stands in its top row.
 Its surface fills that room however short its body; the window and its top bar do not change.
-The side panels and the main message step aside, hidden and out of the keyboard's reach, with their panels running and their words kept; the stack's peeks and the edge grips go too, and the pager stays in its lane.
+The side panels and the main message step aside, hidden and out of the keyboard's reach, with their panels running and their words kept; the stack's peeks and the edge grips go too, and the pager stays in the card's top row.
 The head, title, body, attachment, facts strip, action row and reply keep their places, and the body scrolls inside as ever; prose keeps its 66-character measure while tables, code and wide drawings take the room.
 A thread already open beside the card stays its right column at its own width and the card takes the rest (`CardThread.prompt.md`); maximizing opens no thread.
 It is the same card, never a copy: its page, answers, open details, script and reply stay as they were through any number of changes of size, and the reading place in its body holds.
@@ -381,7 +382,7 @@ The author writes the link - `<a class="inf-mono" href="its page">PR #N</a>` - w
 Every card whose author can read a reply - a crewmate's card about its task and the first mate's, merge cards, previews and notes included - carries the app's own field, pinned between the body (and any live attachment) and the action row, so it stays in view however long the body is.
 It is host chrome, never the author's: a `--line-1` hairline above it, `--space-3` above, 16 px at its sides like the action row; it is the reply pill (`CardThread.prompt.md`) reading `anything to add?`, with the clip beside it, no send arrow and nothing else on its row: Point at sits in the head ("Point at").
 The action row ends with **Chat** at its right edge, after the default: the design rule is that the default is the right-most closing choice, and Chat, which closes nothing, sits after the choices.
-In a card too short for the body and the field, the field gives way first: the middle keeps `--space-4` of room, so the body stays in sight, and the field's row shrinks and scrolls.
+In a card too short for the body and the field, the field gives way first: the middle keeps `--space-4` of room, so the body stays in sight, and the reply row shrinks and scrolls: a stacked row from its foot, so the buttons stay whole and the field's top is one scroll up, a side-by-side row from its top.
 Enter or Chat sends its words as a reply; any other button carries them with the captain's choice, and the footer's picked count never counts them.
 While a file, picture or queued note waits, every choice and a note's own Done, Got it or Close stay lit, and one line at the row's left in `--text-xs` `--fg-3` names what goes with the press, `1 picture and 2 notes go with your choice`; the press sends them all with the choice (INF-5608), and the press that closes an open note editor only queues that note.
 The app's own cards, the welcome, a task's record and a panel card draw no field; a past card draws what went with its choice under its dimmed buttons: the words as one quiet `--text-sm` `--fg-3` line, "Sent with your choice: …", then the notes as a sent reply draws them, each picture as a thumbnail that opens in the picture viewer and each text file as a row with its name and size (`SentRows`, docs/composer.md "Pictures you sent"), and nothing when none went; a past card whose home kept no link to its pictures names them in the same tone.

@@ -11,7 +11,7 @@ import { useCommandKeys } from "./keyHints";
 /**
  * The next-keys hint (design skill `components/core/NextKeysHint.prompt.md`,
  * docs/keyboard.md "Two-key shortcuts"): while the window waits for a
- * two-key shortcut's second key, a quiet strip at the bottom of the window
+ * two-key shortcut's second key, a quiet strip just above the message box
  * lists each key that may follow and what the pair does. The main process
  * says which pairs; the strip only draws them, and takes no pointer.
  */
@@ -146,7 +146,7 @@ function VisualStrip() {
   );
 }
 
-/** A quiet strip at the bottom of the window that takes no pointer. */
+/** A quiet strip just above the message box that takes no pointer. */
 function Strip({
   label,
   children,
@@ -161,7 +161,8 @@ function Strip({
         position: "absolute",
         left: "var(--space-4)",
         right: "var(--space-4)",
-        bottom: "var(--space-3)",
+        bottom:
+          "calc(var(--prompt-floor) + var(--prompt-height) + var(--prompt-growth) + var(--space-2))",
         display: "flex",
         alignItems: "baseline",
         flexWrap: "wrap",

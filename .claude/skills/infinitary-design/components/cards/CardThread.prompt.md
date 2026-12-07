@@ -46,12 +46,12 @@ The card's minus puts the card and its thread away together without answering th
 The pair is ONE container, not two (the captain's tweak: "the card and chat should feel like just one single container with a border in between, not two disconnected containers").
 One opaque `--bg-2` (`--acrylic-bg`) with no blur (`--acrylic-blur`), one `--line-1` (`--acrylic-border`), one `--radius-l`, one `--acrylic-shadow`, and a single `--line-2` hairline dividing the two columns.
 There is no gap between them and no second shadow.
-The pair is centred on the window as one object, and it carries the card stack's pager under it exactly as a lone card does.
+The pair is centred on the window as one object, and the card stack's pager stands in its card's top row exactly as a lone card's does.
 
 For card and thread sizing, stage width is the window minus twice the larger expanded rail, so one-sided panels never shift the pair.
 Widths: thread `clamp(0.4 × stage, 288px, 360px)`, card `min(requested card width, stage − 32px − thread)` (normally 800px, or 560px for short plain notes).
 When that card would fall under 400px the docked panels **fold** - the rails give their width back, the stage becomes the whole window, and the pair is placed again; a 4px `--accent` edge tab at each folded side says the panels are one click away, and clicking one collapses the thread so they return.
-Collapsed panel headers stay visible but reserve no card clearance, except one the input would stand on, which steps aside while a card is up (`../voice/VoiceInput.prompt.md`, "Short windows").
+Collapsed panel headers stay visible but reserve no card clearance, except one the input would stand on, which steps aside while a card is up (`../voice/VoiceInput.prompt.md`, its paragraph on a collapsed side panel's header).
 The create-your-own-panel slot reserves it as an expanded panel does, so a wide card never covers it.
 A maximized card (`ResponseCard.prompt.md`, "Maximize") keeps its open thread as the right column at the same width rule, on a stage that is the whole window, and the card takes the rest; there are no edge tabs while it is maximized.
 Only if the pair still does not fit does the thread go **in place** - a segmented control in the card's head (`card` · `thread · N`) swaps the body for the message list - which needs a stage under 720px: out of reach at the window's 960px minimum, and the case in the card overlay's panel on a narrow display or at a large Size.

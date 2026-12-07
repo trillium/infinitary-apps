@@ -11,7 +11,15 @@ import { waitForFirstmateIdle } from "./crew";
 import { HAS_APP_MENU } from "./desktop";
 import { cardBody, cardBodyElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-import { intersects, minimumWindowSize, type Rect, resizeWindow, settled, within } from "./layout";
+import {
+  intersects,
+  minimumWindowSize,
+  type Rect,
+  resizeWindow,
+  settled,
+  tokenPx,
+  within,
+} from "./layout";
 import { readInMain } from "./mainProcess";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { pastePictures, promptInput } from "./prompt";
@@ -28,6 +36,7 @@ import {
   MOCK_CHOICE_CARD_TITLE,
   MOCK_CHOICE_DEFAULT_LABEL,
   MOCK_LONG_ACTION_LABEL,
+  MOCK_PREVIEW_CARD_TITLE,
 } from "./scenarios/everyCardKind";
 import { cardLeave, cardReply, cardSurface, pager, showCard, shownEntry } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
@@ -315,25 +324,35 @@ const DECISION_TITLE = MOCK_CHOICE_CARD_TITLE;
 
 /**
  * The shown card's controls, each whole inside the card, inside the window
- * and under nothing else (a trial click lands on it), with the card itself
- * clear of the top bar above it and the input below it.
+ * and under nothing else (a trial click lands on it), read once it is reached:
+ * a control in a row that scrolls is measured after the click that scrolls
+ * to it, so a short row may hide it at rest. The card itself stays clear of
+ * the top bar above it and the input below it.
  */
 async function expectControlsWhole(page: Page, controls: Locator[]) {
   const card = cardSurface(page);
-  for (const control of controls) await control.click({ trial: true });
+  for (const [i, control] of controls.entries()) {
+    await control.click({ trial: true });
+    const reached = await settled(page, async () => ({
+      card: await card.boundingBox(),
+      window: await page.evaluate(() => ({ x: 0, y: 0, width: innerWidth, height: innerHeight })),
+      control: await control.boundingBox(),
+    }));
+    if (!reached.card || !reached.control) throw new Error(`${controls[i]} has no box`);
+    expect(within(reached.control, reached.card), `${controls[i]} is cut off by the card`).toEqual(
+      [],
+    );
+    expect(
+      within(reached.control, reached.window as Rect),
+      `${controls[i]} is out of the window`,
+    ).toEqual([]);
+  }
   const boxes = await settled(page, async () => ({
     card: await card.boundingBox(),
     topbar: await page.locator("[data-topbar]").boundingBox(),
     input: await page.locator("[data-prompt-dock]").boundingBox(),
-    window: await page.evaluate(() => ({ x: 0, y: 0, width: innerWidth, height: innerHeight })),
-    controls: await Promise.all(controls.map((control) => control.boundingBox())),
   }));
   if (!boxes.card || !boxes.topbar || !boxes.input) throw new Error("The stage is not laid out");
-  for (const [i, box] of boxes.controls.entries()) {
-    if (!box) throw new Error(`${controls[i]} has no box`);
-    expect(within(box, boxes.card), `${controls[i]} is cut off by the card`).toEqual([]);
-    expect(within(box, boxes.window as Rect), `${controls[i]} is out of the window`).toEqual([]);
-  }
   expect(boxes.card.y).toBeGreaterThanOrEqual(boxes.topbar.y + boxes.topbar.height);
   expect(boxes.card.y + boxes.card.height).toBeLessThanOrEqual(boxes.input.y);
 }
@@ -381,6 +400,10 @@ test("a card in a short window keeps its reading room and every control", async 
       await expect(bodyFrame).toHaveAttribute("data-frame-drawn", "");
       const room = await cardRoom(page);
       await expectControlsWhole(page, controls);
+      // The packed layout puts the message box 12px from the bottom at every height.
+      expect(await tokenPx(page, "--prompt-floor"), "the message box's foot").toBe(
+        await tokenPx(page, "--space-3"),
+      );
       return { room, page: await pageHeight(page) };
     };
 
@@ -397,25 +420,121 @@ test("a card in a short window keeps its reading room and every control", async 
     await showCard(page, DECISION_TITLE);
     await expect(bodyFrame).toHaveAttribute("data-frame-drawn", "");
     await expectControlsWhole(page, controls);
+    // A grown reply field is taller than the room the row has left here: the
+    // field scrolls inside its own box above the buttons, which stay whole,
+    // and a click still lands on it.
+    await cardReply(page).field.fill("one\ntwo\nthree\nfour");
+    await cardReply(page).field.click({ trial: true });
+    // A focused field keeps its caret in view and scrolls the row after the
+    // test has; blurred, nothing but the test moves it.
+    await cardReply(page).field.blur();
+    // A reversed column scrolls from zero upward into negative values, so a
+    // far value either way lands on the end asked for. Scrolled to its top,
+    // the row shows the field's box whole, and in it the field's first half
+    // line and its last line, each inside both the row that clips the box and
+    // the box itself. Scrolled to its foot, the row shows every button whole.
+    // Hold the row a third shorter than it asks for, so its field has to be
+    // scrolled to whatever the machine's fonts make of the room.
+    await card.locator("[data-card-reply-row]").evaluate((row) => {
+      (row as HTMLElement).style.maxHeight = `${(row.scrollHeight * 2) / 3}px`;
+    });
+    const scrollReplyRow = (to: "top" | "foot") =>
+      card.locator("[data-card-reply-row]").evaluate((row, end) => {
+        const cell = row.querySelector("[data-card-comment-row]");
+        row.scrollTop = end === "top" ? -1e6 : 1e6;
+        if (cell) cell.scrollTop = end === "top" ? -1e6 : 1e6;
+      }, to);
+    const fieldLine = (which: "first" | "last") =>
+      // The field grows and the row re-measures after a fill, moving the
+      // scroll the test set; each pass sets it again until the layout holds.
+      expect(async () => {
+        // The box scrolls to the line it shows: its first half line at its top, its last line at its end.
+        await card.locator("[data-card-comment-row]").evaluate((cell, at) => {
+          cell.scrollTop = at === "first" ? -1e6 : 1e6;
+          if (cell.parentElement) cell.parentElement.scrollTop = -1e6;
+        }, which);
+        const [row, cell, field] = await Promise.all([
+          card.locator("[data-card-reply-row]").boundingBox(),
+          card.locator("[data-card-comment-row]").boundingBox(),
+          cardReply(page).field.boundingBox(),
+        ]);
+        if (!row || !cell || !field) throw new Error("The reply row is not laid out");
+        const line = field.height / 4;
+        const seen =
+          which === "first"
+            ? { ...field, height: line / 2 }
+            : { ...field, y: field.y + field.height - line, height: line };
+        expect(cell.height, "the field's box has room").toBeGreaterThan(0);
+        expect(within(seen, cell), `the field's ${which} line is cut off by its box`).toEqual([]);
+        expect(within(seen, row), `the field's ${which} line is cut off by the reply row`).toEqual(
+          [],
+        );
+      }).toPass({ timeout: 5_000 });
+    await scrollReplyRow("top");
+    await fieldLine("first");
+    await fieldLine("last");
+    await scrollReplyRow("foot");
+    const rowAtFoot = await card.locator("[data-card-reply-row]").boundingBox();
+    if (!rowAtFoot) throw new Error("The reply row is not laid out");
+    for (const button of controls.slice(1, 3)) {
+      const box = await button?.boundingBox();
+      if (!box) throw new Error("A button has no box");
+      expect(within(box, rowAtFoot), "a button is cut off by the reply row").toEqual([]);
+    }
+    // With the row held short, a click reaches the field and puts the caret
+    // in it; the field is blurred first, so the focus is the click's own.
+    await cardReply(page).field.blur();
+    await expect(cardReply(page).field).not.toBeFocused();
+    await cardReply(page).field.click();
+    await expect(cardReply(page).field).toBeFocused();
     await capture(launched, "smallest-150.png");
 
     // A 1280 by 720 screen, common on small laptops and remote desktops: the
-    // stage's air gives way as the window comes down from 864 tall, so a 720
-    // tall window keeps the card the room it has at 864. Settings
+    // stage's air is all spent at every height, so the card gives way only as
+    // much as the page does from 864 tall down to 720. Settings
     // takes the home screen away, so the card's body draws again on the way
     // back, and its room is measured only once it has.
     await chooseSize(page, 100);
     const tall = await roomAt({ width: 1280, height: 864 });
     const laptop = await roomAt({ width: 1280, height: 720 });
-    expect(laptop.room).toBeGreaterThanOrEqual(tall.room - 1);
+    expect(laptop.room).toBeGreaterThanOrEqual(tall.room - (tall.page - laptop.page) - 1);
     await capture(launched, "laptop-100.png");
 
-    // What that screen leaves the window, about 650 tall: once the air is
-    // spent the card gives way only as much as the page does, and its title
-    // stays whole.
+    // What that screen leaves the window, about 650 tall: the card gives way
+    // only as much as the page does, and its title stays whole.
     const screen = await roomAt({ width: 1280, height: 650 });
     expect(screen.room).toBeGreaterThanOrEqual(laptop.room - (laptop.page - screen.page) - 1);
     await expectTitleWhole(page);
+    // Side by side, the row held to 60% of its height still shows the field's
+    // first half line at its top, and a click reaches the field.
+    // The decision card's long action label stacks its row; the preview
+    // card's short buttons share the row with the field.
+    await showCard(page, MOCK_PREVIEW_CARD_TITLE);
+    const sideRow = card.locator("[data-card-reply-row]");
+    await expect(sideRow).toHaveCSS("flex-direction", "row");
+    await sideRow.evaluate((row) => {
+      (row as HTMLElement).style.boxSizing = "border-box";
+      (row as HTMLElement).style.maxHeight = `${row.clientHeight * 0.6}px`;
+      row.scrollTop = -1e6;
+    });
+    const [sideBox, sideField] = await Promise.all([
+      sideRow.boundingBox(),
+      cardReply(page).field.boundingBox(),
+    ]);
+    if (!sideBox || !sideField) throw new Error("The reply row is not laid out");
+    expect(
+      within({ ...sideField, height: sideField.height / 2 }, sideBox),
+      "the field's top is cut off by a side-by-side row",
+    ).toEqual([]);
+    await cardReply(page).field.blur();
+    await expect(cardReply(page).field).not.toBeFocused();
+    await cardReply(page).field.click();
+    await expect(cardReply(page).field).toBeFocused();
+    await sideRow.evaluate((row) => {
+      (row as HTMLElement).style.maxHeight = "";
+      (row as HTMLElement).style.boxSizing = "";
+    });
+    await showCard(page, DECISION_TITLE);
     await capture(launched, "screen-100.png");
 
     // At 150% a 1200 × 800 window is shorter still to the page; the card

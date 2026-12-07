@@ -45,6 +45,13 @@ export function providerFilter(models: Locator, provider: string): Locator {
     .getByRole("checkbox", { name: provider, exact: true });
 }
 
+/** The filter row's New pill: a checkbox in its own group, shown while some model is new. */
+export function newFilter(models: Locator): Locator {
+  return models
+    .getByRole("group", { name: m.settingsLevelsFilterNewGroup(), exact: true })
+    .getByRole("checkbox", { name: m.settingsLevelsFilterNew(), exact: true });
+}
+
 /** The filter row's count of the models shown. */
 export function filterCount(models: Locator): Locator {
   return models.locator("[data-models-filter-count]");

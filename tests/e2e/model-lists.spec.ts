@@ -8,6 +8,7 @@ import {
   modelGoneLead,
   modelGoneNote,
 } from "../../src/core/routing/modelNews";
+import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { levelList } from "../../src/shared/levelWords";
 import { CLAUDE_PROVIDER_ID, catalogEntry } from "../../src/shared/providers";
@@ -25,6 +26,7 @@ import {
   levelLane,
   modelsFilterField,
   modelsSection,
+  newFilter,
   providerFilter,
   shownPills,
 } from "./modelsBoard";
@@ -475,6 +477,28 @@ function seedTwoKeys(userDataDir: string): void {
   ]);
 }
 
+/**
+ * The OpenCode Go models the install had already met, at their starter
+ * levels: as if the provider served only these three when the install
+ * first read it. Every other OpenCode Go model it serves now arrived
+ * since, so it carries the board's new mark. The Grok key's provider,
+ * xai, is met for the first time, so none of its models do.
+ */
+const GO_MET = {
+  "opencode-go/grok-4.7": ["medium"],
+  "opencode-go/gpt-6-luna": ["low"],
+  "opencode-go/claude-haiku-5-5": ["low"],
+};
+
+/** The install's saved model levels, holding only the OpenCode Go models it had met. */
+function seedGoMet(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  db.prepare("INSERT INTO settings (key, value) VALUES ('model-slots', ?)").run(
+    JSON.stringify({ version: 1, assignments: GO_MET, seen: Object.keys(GO_MET) }),
+  );
+  db.close();
+}
+
 type Pill = Awaited<ReturnType<typeof shownPills>>[number];
 
 /** A pill's lane and key, so the same model in two levels counts in each. */
@@ -490,13 +514,15 @@ const holds = (word: string) => (pill: Pill) =>
 // The Models board's filter row narrows a long board down: one row above
 // every lane narrows them all, from the keyboard. Command search opens it
 // on a folded board, words and a provider narrow it, Clear filter and
-// Escape bring the board back, a row's Model slots opens it on that row's
-// provider, folding forgets, and command search opens it from the main
+// Escape bring the board back, the New pill keeps the models that arrived
+// since, a row's Model slots opens it on that row's provider, folding and
+// closing Settings forget it, and command search opens it from the main
 // window with Settings closed.
 test("the Models board's filter narrows every lane, from the keyboard", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("infinitary-e2e-");
   seedTwoKeys(userDataDir);
+  seedGoMet(userDataDir);
   const app = await launchApp({ userDataDir });
   try {
     const { page } = app;
@@ -575,6 +601,18 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expectShown(() => true);
     await expect(page.getByRole("tab", { name: "Intelligence" })).toBeVisible();
 
+    // The New pill keeps exactly the models that arrived since the install
+    // met their provider, in a level and in Not in use alike.
+    const arrived = (pill: Pill) => pill.key.startsWith("opencode-go/") && !(pill.key in GO_MET);
+    expect(new Set(all.filter(arrived).map((pill) => pill.lane))).toEqual(new Set(["high", "off"]));
+    const newOnly = newFilter(models);
+    await pressKey(newOnly, "Space");
+    await expect(newOnly).toBeChecked();
+    await expectShown(arrived);
+    await pressKey(newOnly, "Space");
+    await expect(newOnly).not.toBeChecked();
+    await expectShown(() => true);
+
     // A row's Model slots opens the board on that row's provider alone.
     const kebab = page
       .locator(`[data-account-row="${GO_ACCOUNT}"]`)
@@ -598,19 +636,28 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expect(providerFilter(models, GO)).not.toBeChecked();
     await expectShown(() => true);
 
-    // Escape in an empty field goes on as before: it leaves Settings.
+    // A provider picked with the field empty: Escape in the empty field
+    // goes on as before and leaves Settings.
+    const goPill = providerFilter(models, GO);
+    await pressKey(goPill, "Space");
+    await expect(goPill).toBeChecked();
+    await expectShown((pill) => pill.key.startsWith("opencode-go/"));
     const intelligence = page.getByRole("tab", { name: "Intelligence" });
     await focusOn(field);
+    await expect(field).toHaveValue("");
     await pressKey(field, "Escape");
     await expect(intelligence).toHaveCount(0);
 
     // From the main window, command search opens Settings on the unfolded
-    // board with focus in the field, once the board has drawn.
+    // board with focus in the field, once the board has drawn, and closing
+    // Settings forgot the provider: every model shows.
     await runFromSearch(app.app, page, "models.filter");
     await expect(intelligence).toHaveAttribute("aria-selected", "true");
     await expect(head).toHaveAttribute("aria-expanded", "true");
     await expect(field).toBeFocused();
     await expect(field).toHaveValue("");
+    await expect(goPill).not.toBeChecked();
+    await expectShown(() => true);
   } finally {
     await app.close();
   }

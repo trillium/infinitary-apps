@@ -15,7 +15,14 @@
  */
 
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
 import { LIVE_ATTACHMENT_LABEL_MAX, MERGE_NOT_NOW_ID } from "@shared/cards";
@@ -24,7 +31,11 @@ import type { LiveValidation } from "@shared/liveValidation";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { presentationValidation } from "@shared/presentationValidation";
 import { PROJECT_PAGE_RULE } from "@shared/projectPage";
-import { MERGE_NOT_NOW_WORDS, sendWriteWords, submitFeedbackWords } from "@shared/vocabulary";
+import {
+  MERGE_NOT_NOW_WORDS,
+  sendWriteWords,
+  submitFeedbackWords,
+} from "@shared/vocabulary";
 import type { ForgeWriteAsk, IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it, vi } from "vitest";
 import { DEMO_POSTER, DEMO_RECORDING } from "../../../tests/e2e/demoFixtures";
@@ -42,7 +53,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { presentationCardBody } from "../forge";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
-import { keepValidationEvidence, readKeptValidationEvidence } from "../pi/validationEvidence";
+import {
+  keepValidationEvidence,
+  readKeptValidationEvidence,
+} from "../pi/validationEvidence";
 import type { CrewMachines } from "../placed/crewMachines";
 import { bindTool } from "../session/tools";
 import { recordValidation } from "../tasks/liveValidation";
@@ -56,7 +70,9 @@ fakeCrewTimersEachTest();
 
 type Browsers = NonNullable<CrewSupervisorOptions["browsers"]>;
 
-function taskBrowser(answers: { state?: "open" | "stopped"; helps?: boolean } = {}) {
+function taskBrowser(
+  answers: { state?: "open" | "stopped"; helps?: boolean } = {},
+) {
   const browsers = {
     forTask: () => ({
       navigate: vi.fn(async () => ({ text: "opened" })),
@@ -66,7 +82,11 @@ function taskBrowser(answers: { state?: "open" | "stopped"; helps?: boolean } = 
       close: vi.fn(async () => ({ text: "stopped" })),
       pages: vi.fn(async () => ({ text: "one page" })),
     }),
-    fact: () => ({ state: answers.state ?? "open", session: "run-1", generation: 2 }),
+    fact: () => ({
+      state: answers.state ?? "open",
+      session: "run-1",
+      generation: 2,
+    }),
     withCaptain: () => false,
     // A browser the host cannot reach answers nothing.
     requestHelp: vi.fn(async () =>
@@ -79,7 +99,9 @@ function taskBrowser(answers: { state?: "open" | "stopped"; helps?: boolean } = 
     markSavedSignInFailed: vi.fn(() => false),
     grantSavedSignIn: vi.fn(async () => ({ ok: true as const })),
   };
-  return browsers as unknown as Browsers & { requestHelp: typeof browsers.requestHelp };
+  return browsers as unknown as Browsers & {
+    requestHelp: typeof browsers.requestHelp;
+  };
 }
 
 /** A crewmate in its first turn, with its own emit_card bound as Pi and Claude bind it. */
@@ -89,7 +111,9 @@ async function crewmateOn(
 ) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, extras);
-  const repo = options.project ? h.repos.ensurePersonal(options.project) : undefined;
+  const repo = options.project
+    ? h.repos.ensurePersonal(options.project)
+    : undefined;
   const { taskId } = await h.supervisor.intake.commission({
     title: "Build a small game",
     intent: intentOf("build a small game I can play"),
@@ -97,14 +121,18 @@ async function crewmateOn(
   });
   await tick();
   const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
-  const own = () => h.supervisor.cards.snapshot().filter((card) => card.taskId === taskId);
+  const own = () =>
+    h.supervisor.cards.snapshot().filter((card) => card.taskId === taskId);
   return { ...h, crewmate, taskId, emitCard, own };
 }
 
 function projectWithPage(): string {
   const folder = scratchDir("infinitary-page-project-");
   mkdirSync(join(folder, "game"));
-  writeFileSync(join(folder, "game", "index.html"), "<!doctype html><title>Game</title>");
+  writeFileSync(
+    join(folder, "game", "index.html"),
+    "<!doctype html><title>Game</title>",
+  );
   return folder;
 }
 
@@ -171,7 +199,9 @@ function heldCall(id: string, by?: IntegrationAsk["by"]): IntegrationAsk {
     id,
     kind: "integration",
     ...(by ? { by } : {}),
-    ...(by === "panel" ? { panel: { key: "notes-panel", title: "Notes panel" } } : {}),
+    ...(by === "panel"
+      ? { panel: { key: "notes-panel", title: "Notes panel" } }
+      : {}),
     integration: "mcp-notes",
     connection: "mcp-notes#1",
     place: "Notes",
@@ -187,9 +217,38 @@ function heldCall(id: string, by?: IntegrationAsk["by"]): IntegrationAsk {
 }
 
 describe("a page from the project on a crewmate's card", () => {
+  it("refuses a browser button whose label names a loopback address, and shows the card with a clean label", async () => {
+    // The captain: all localhost names in cards are replaced by the Tailscale short name.
+    const h = await crewmateOn(
+      { browsers: taskBrowser() },
+      { project: projectWithPage() },
+    );
+    await expect(
+      h.emitCard.run({
+        ...PLAY,
+        browser_button: "Open localhost:8300",
+        browser_page: "game/index.html",
+      }),
+    ).rejects.toThrow(/names a loopback address \("localhost:8300"\)/);
+    expect(h.own()).toHaveLength(0);
+    await h.emitCard.run({
+      ...PLAY,
+      browser_button: "Play",
+      browser_page: "game/index.html",
+    });
+    expect(h.own()).toHaveLength(1);
+  });
+
   it("puts the page on the card's button once the file is in the project folder, its label and path trimmed", async () => {
-    const h = await crewmateOn({ browsers: taskBrowser() }, { project: projectWithPage() });
-    await h.emitCard.run({ ...PLAY, browser_button: " Play ", browser_page: " game/index.html " });
+    const h = await crewmateOn(
+      { browsers: taskBrowser() },
+      { project: projectWithPage() },
+    );
+    await h.emitCard.run({
+      ...PLAY,
+      browser_button: " Play ",
+      browser_page: " game/index.html ",
+    });
     expect(h.own()).toHaveLength(1);
     expect(h.own()[0]?.attachment).toEqual({
       kind: "page",
@@ -202,7 +261,9 @@ describe("a page from the project on a crewmate's card", () => {
   it("refuses a page with no button label, a path that is not a page, a page not there yet, a page beside a hand-off, and a page of a task on another computer", async () => {
     const browsers = taskBrowser();
     const h = await crewmateOn({ browsers }, { project: projectWithPage() });
-    await expect(h.emitCard.run({ ...PLAY, browser_page: "game/index.html" })).rejects.toThrow(
+    await expect(
+      h.emitCard.run({ ...PLAY, browser_page: "game/index.html" }),
+    ).rejects.toThrow(
       `Card refused: browser_page needs browser_button, the label of its button, at most ${LIVE_ATTACHMENT_LABEL_MAX} characters, such as Play.`,
     );
     await expect(
@@ -215,22 +276,40 @@ describe("a page from the project on a crewmate's card", () => {
     for (const path of ["../game/index.html", "game/notes.txt"])
       await expect(
         h.emitCard.run({ ...PLAY, browser_button: "Play", browser_page: path }),
-      ).rejects.toThrow(`Card refused: browser_page must name ${PROJECT_PAGE_RULE}.`);
-    const missing = h.emitCard.run({ ...PLAY, browser_button: "Play", browser_page: "play.html" });
-    await expect(missing).rejects.toThrow("Card refused: browser_page found no page to open.");
-    await expect(missing).rejects.toThrow("There is no play.html in the project folder yet.");
+      ).rejects.toThrow(
+        `Card refused: browser_page must name ${PROJECT_PAGE_RULE}.`,
+      );
+    const missing = h.emitCard.run({
+      ...PLAY,
+      browser_button: "Play",
+      browser_page: "play.html",
+    });
+    await expect(missing).rejects.toThrow(
+      "Card refused: browser_page found no page to open.",
+    );
+    await expect(missing).rejects.toThrow(
+      "There is no play.html in the project folder yet.",
+    );
     await expect(missing).rejects.toThrow(
       "Name the HTML file you built, relative to your working copy.",
     );
     await expect(
-      h.emitCard.run({ ...SIGN_IN, browser_button: "Play", browser_page: "game/index.html" }),
+      h.emitCard.run({
+        ...SIGN_IN,
+        browser_button: "Play",
+        browser_page: "game/index.html",
+      }),
     ).rejects.toThrow(
       "Card refused: browser_page opens a page for the captain to use, and browser_handoff asks for their help in the browser as it is: give one, on a card of its own.",
     );
     expect(browsers.requestHelp).not.toHaveBeenCalled();
     h.tasks.placement.setDevice(h.taskId, "mini");
     await expect(
-      h.emitCard.run({ ...PLAY, browser_button: "Play", browser_page: "game/index.html" }),
+      h.emitCard.run({
+        ...PLAY,
+        browser_button: "Play",
+        browser_page: "game/index.html",
+      }),
     ).rejects.toThrow(
       "and this task runs on another computer. Emit the card without browser_page.",
     );
@@ -240,7 +319,11 @@ describe("a page from the project on a crewmate's card", () => {
   it("refuses a page on a task with no project", async () => {
     const h = await crewmateOn({ browsers: taskBrowser() });
     await expect(
-      h.emitCard.run({ ...PLAY, browser_button: "Play", browser_page: "game/index.html" }),
+      h.emitCard.run({
+        ...PLAY,
+        browser_button: "Play",
+        browser_page: "game/index.html",
+      }),
     ).rejects.toThrow(
       "Card refused: browser_page opens a page from your task's project, and this task has no project. Emit the card without browser_page.",
     );
@@ -324,7 +407,9 @@ describe("a crewmate's card that asks to send a kept write", () => {
       "The app already presents integration approval cards. Wait for its answer; do not emit another card.",
     );
     h.tasks.delivery.keepWriteAsk(h.taskId, keptWrite("wa000000000002"));
-    expect(h.tasks.delivery.takeWriteAsk(h.taskId, "wa000000000002")).toMatchObject({
+    expect(
+      h.tasks.delivery.takeWriteAsk(h.taskId, "wa000000000002"),
+    ).toMatchObject({
       ask: { sentAt: expect.any(Number) },
     });
     await expect(h.emitCard.run(sendCard("wa000000000002"))).rejects.toThrow(
@@ -332,7 +417,9 @@ describe("a crewmate's card that asks to send a kept write", () => {
     );
     h.tasks.delivery.keepWriteAsk(h.taskId, keptWrite("wa000000000003"));
     h.tasks.delivery.keepWriteAsk(h.taskId, keptWrite("wa000000000004"));
-    await expect(h.emitCard.run(sendCard("wa000000000003", "wa000000000004"))).rejects.toThrow(
+    await expect(
+      h.emitCard.run(sendCard("wa000000000003", "wa000000000004")),
+    ).rejects.toThrow(
       "Card refused: a card that asks to send a write asks for exactly one, and carries no merge or discard.",
     );
     expect(h.own()).toEqual([]);
@@ -398,7 +485,11 @@ describe("a crewmate's write on a card", () => {
       computers: () => ["mini"],
       ready: () => true,
       nameOf: () => "Mac mini",
-      placeOf: () => ({ label: "Mac mini", where: "on Mac mini", who: "Mac mini" }),
+      placeOf: () => ({
+        label: "Mac mini",
+        where: "on Mac mini",
+        who: "Mac mini",
+      }),
       takesSharedCards: () => false,
       signInWait: () => undefined,
       signInsOf: async () => undefined,
@@ -416,7 +507,12 @@ describe("a crewmate's write on a card", () => {
     const before = h.supervisor.cards.cardRead(theirs);
     h.tasks.placement.setDevice(h.taskId, "mini");
     await expect(
-      h.emitCard.run({ id: theirs, title: "Which level", body: "<p>The sea.</p>", actions: [] }),
+      h.emitCard.run({
+        id: theirs,
+        title: "Which level",
+        body: "<p>The sea.</p>",
+        actions: [],
+      }),
     ).rejects.toThrow(
       `Card refused: card ${theirs} is not this task's, and Mac mini runs an older Infinitary that cannot write on someone else's card. Nothing was written; reply on it or report the gap to the first mate.`,
     );
@@ -444,33 +540,40 @@ describe("a crewmate's write on a card", () => {
           actor: "host",
         }),
     ],
-  ])("shows its held revision of another task's card once its task %s", async (_how, end) => {
-    // INF-3307's audit, row 2: the writer's turn ended with no close-out,
-    // so the stage kept the old version until a restart.
-    const h = await crewmateOn();
-    seedTask(h.tasks, { id: "author", title: "Inspect the level", status: "idle" });
-    const cards = h.supervisor.cards;
-    const id = cards.emitCrewmateCard(
-      "author",
-      { title: "The level", body: "<p>The forest.</p>", actions: [] },
-      "m",
-    );
-    cards.closeOut({ kind: "crewmate", taskId: "author" }, "idle");
-    await h.emitCard.run({
-      id,
-      expected_revision: cards.cardRead(id)?.revision,
-      contribution_reason: "The cave is built too.",
-      title: "The level",
-      body: "<p>The forest and the cave.</p>",
-      actions: [],
-    });
-    expect(cards.shown(id)?.body).toBe("<p>The forest.</p>");
+  ])(
+    "shows its held revision of another task's card once its task %s",
+    async (_how, end) => {
+      // INF-3307's audit, row 2: the writer's turn ended with no close-out,
+      // so the stage kept the old version until a restart.
+      const h = await crewmateOn();
+      seedTask(h.tasks, {
+        id: "author",
+        title: "Inspect the level",
+        status: "idle",
+      });
+      const cards = h.supervisor.cards;
+      const id = cards.emitCrewmateCard(
+        "author",
+        { title: "The level", body: "<p>The forest.</p>", actions: [] },
+        "m",
+      );
+      cards.closeOut({ kind: "crewmate", taskId: "author" }, "idle");
+      await h.emitCard.run({
+        id,
+        expected_revision: cards.cardRead(id)?.revision,
+        contribution_reason: "The cave is built too.",
+        title: "The level",
+        body: "<p>The forest and the cave.</p>",
+        actions: [],
+      });
+      expect(cards.shown(id)?.body).toBe("<p>The forest.</p>");
 
-    await end(h);
-    await tick();
-    expect(h.tasks.get(h.taskId)?.status).toBe("dropped");
-    expect(cards.shown(id)?.body).toBe("<p>The forest and the cave.</p>");
-  });
+      await end(h);
+      await tick();
+      expect(h.tasks.get(h.taskId)?.status).toBe("dropped");
+      expect(cards.shown(id)?.body).toBe("<p>The forest and the cave.</p>");
+    },
+  );
 
   it("reads a card as it stands, and names an unknown id in words", async () => {
     const h = await crewmateOn();
@@ -479,7 +582,9 @@ describe("a crewmate's write on a card", () => {
       body: "<p>The forest or the cave.</p>",
       actions: [],
     });
-    expect(JSON.parse(h.supervisor.crewmateCards.readCard(` ${id} `))).toMatchObject({
+    expect(
+      JSON.parse(h.supervisor.crewmateCards.readCard(` ${id} `)),
+    ).toMatchObject({
       id,
       title: "Which level comes first",
       author: "firstmate",
@@ -504,13 +609,18 @@ describe("a crewmate's merge cards and refusals", () => {
       {
         id: "",
         label: "",
-        effect: { kind: "merge" as const, review: "mr-1", after: "continue" as const },
+        effect: {
+          kind: "merge" as const,
+          review: "mr-1",
+          after: "continue" as const,
+        },
       },
     ],
   };
 
   it("holds a merge card naming a review on the review gate's refusal, and puts it up with the host's buttons when the gate passes it (INF-2744)", async () => {
-    let refusal: string | undefined = "Card refused: pull request #7 moved after its review.";
+    let refusal: string | undefined =
+      "Card refused: pull request #7 moved after its review.";
     const reviewGate = vi.fn(async () => refusal);
     const h = await crewmateOn({ reviewGate });
     await expect(h.emitCard.run(MERGE_REQUEST)).rejects.toThrow(
@@ -521,7 +631,10 @@ describe("a crewmate's merge cards and refusals", () => {
     refusal = undefined;
     await h.emitCard.run(MERGE_REQUEST);
     expect(h.own()[0]?.actions).toEqual([
-      expect.objectContaining({ id: MERGE_NOT_NOW_ID, label: MERGE_NOT_NOW_WORDS }),
+      expect.objectContaining({
+        id: MERGE_NOT_NOW_ID,
+        label: MERGE_NOT_NOW_WORDS,
+      }),
       expect.objectContaining({
         id: "merge",
         default: true,
@@ -552,9 +665,9 @@ describe("a crewmate's merge cards and refusals", () => {
     };
     seedDelivery(h.tasks, h.taskId, { mergeReviews: [batched] });
     await h.emitCard.run(MERGE_REQUEST);
-    expect(h.own()[0]?.actions.find((action) => action.id === "merge")?.label).toBe(
-      "Merge in the next batch",
-    );
+    expect(
+      h.own()[0]?.actions.find((action) => action.id === "merge")?.label,
+    ).toBe("Merge in the next batch");
   });
 
   it("keeps a refused completion card on a task that owes one, and nothing on a task that ships no change", async () => {
@@ -564,10 +677,16 @@ describe("a crewmate's merge cards and refusals", () => {
       body: "<p>The game works.</p>",
       risk: METER_RISK,
       actions: [
-        { id: "merge", label: "", effect: { kind: "merge" as const, after: "close" as const } },
+        {
+          id: "merge",
+          label: "",
+          effect: { kind: "merge" as const, after: "close" as const },
+        },
       ],
     };
-    await expect(h.emitCard.run(merge)).rejects.toThrow("Card refused: declare required_actions");
+    await expect(h.emitCard.run(merge)).rejects.toThrow(
+      "Card refused: declare required_actions",
+    );
     expect(h.tasks.get(h.taskId)?.delivery?.cardRefusal).toMatchObject({
       title: "The game is ready",
       reason: "shape",
@@ -583,30 +702,52 @@ describe("a crewmate's merge cards and refusals", () => {
       },
     });
     await tick();
-    expect(answer.tasks.get(answerTask.taskId)?.shape).toMatchObject({ deliverable: "answer" });
-    const emitAnswer = bindTool(EMIT_CARD_TOOL, answer.specs.at(-1) as CrewmateSpec);
+    expect(answer.tasks.get(answerTask.taskId)?.shape).toMatchObject({
+      deliverable: "answer",
+    });
+    const emitAnswer = bindTool(
+      EMIT_CARD_TOOL,
+      answer.specs.at(-1) as CrewmateSpec,
+    );
     await expect(emitAnswer.run(merge)).rejects.toThrow(
       "Card refused: this task's deliverable is an answer",
     );
-    expect(answer.tasks.get(answerTask.taskId)?.delivery?.cardRefusal).toBeUndefined();
+    expect(
+      answer.tasks.get(answerTask.taskId)?.delivery?.cardRefusal,
+    ).toBeUndefined();
   });
 
   // That a live change task owes its card until one is up, and an unknown task
   // none, is crewmateCards.completion.test.ts's fact; this case owns the shapes.
   it("says a task's crewmate owes no completion card on review, in-place, answer or queued work", async () => {
     const h = await crewmateOn();
-    const seeded = (id: string, shape: Parameters<typeof seedTask>[1]["shape"]) => {
+    const seeded = (
+      id: string,
+      shape: Parameters<typeof seedTask>[1]["shape"],
+    ) => {
       seedTask(h.tasks, { id, title: id, status: "running", shape });
       return h.supervisor.crewmateCards.crewmateOwesCompletion(id);
     };
-    expect(seeded("t-change", { kind: "unclear", deliverable: "change" })).toBe(true);
-    expect(seeded("t-review", { kind: "review", deliverable: "change" })).toBe(false);
+    expect(seeded("t-change", { kind: "unclear", deliverable: "change" })).toBe(
+      true,
+    );
+    expect(seeded("t-review", { kind: "review", deliverable: "change" })).toBe(
+      false,
+    );
     expect(
-      seeded("t-in-place", { kind: "unclear", deliverable: "change", in_place: { folder: true } }),
+      seeded("t-in-place", {
+        kind: "unclear",
+        deliverable: "change",
+        in_place: { folder: true },
+      }),
     ).toBe(false);
-    expect(seeded("t-answer", { kind: "unclear", deliverable: "answer" })).toBe(false);
+    expect(seeded("t-answer", { kind: "unclear", deliverable: "answer" })).toBe(
+      false,
+    );
     seedTask(h.tasks, { id: "t-queued", title: "t-queued", status: "queued" });
-    expect(h.supervisor.crewmateCards.crewmateOwesCompletion("t-queued")).toBe(false);
+    expect(h.supervisor.crewmateCards.crewmateOwesCompletion("t-queued")).toBe(
+      false,
+    );
   });
 });
 
@@ -634,7 +775,11 @@ async function reviewedWithProof() {
     minted.push(`${id}.png`);
     const shown: ChangePresentation = {
       ...story,
-      assets: story.assets.map((asset) => ({ ...asset, id, file: `${id}.png` })),
+      assets: story.assets.map((asset) => ({
+        ...asset,
+        id,
+        file: `${id}.png`,
+      })),
       views: story.views.map((view) => ({
         ...view,
         after: view.after.map((entry) => ({ ...entry, asset: id })),
@@ -667,7 +812,10 @@ async function reviewedWithProof() {
       requiredActions: shown.requiredActions,
     };
   });
-  const h = await crewmateOn({ completionPresentation, checkCi: async () => "green" });
+  const h = await crewmateOn({
+    completionPresentation,
+    checkCi: async () => "green",
+  });
   vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
   vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(false);
   vi.mocked(h.workspace.branchHead).mockResolvedValue(head);
@@ -706,7 +854,12 @@ async function reviewedWithProof() {
         },
       ],
     },
-    { taskId: h.taskId, worktree: scratchDir("infinitary-proof-work-"), dir: cards, evidenceDir },
+    {
+      taskId: h.taskId,
+      worktree: scratchDir("infinitary-proof-work-"),
+      dir: cards,
+      evidenceDir,
+    },
   );
   if (run.kind !== "run") throw new Error("Expected a kept run");
   let proof = recordValidation(
@@ -752,7 +905,12 @@ async function reviewedWithProof() {
       deviceId: null,
       at: 3,
       reviewer: "reviewer",
-      assignment: { head, revision, scenarioRevision: proof.scenarioRevision, effects: [] },
+      assignment: {
+        head,
+        revision,
+        scenarioRevision: proof.scenarioRevision,
+        effects: [],
+      },
     },
   );
   record = proof;
@@ -788,7 +946,9 @@ async function reviewedWithProof() {
     base: head,
     head,
     why: ["Notes on a card's parts reached only the Mac."],
-    whatChanged: ["The phone's cards take notes on a part or on selected words."],
+    whatChanged: [
+      "The phone's cards take notes on a part or on selected words.",
+    ],
     before: ["The phone could only reply to a card."],
     after: ["The phone queues notes and sends them with one reply."],
     views: [
@@ -798,7 +958,11 @@ async function reviewedWithProof() {
         kind: "new",
         before: [],
         after: [
-          { asset: assetId, alt: "The lit paragraph and its note popover", captureHead: head },
+          {
+            asset: assetId,
+            alt: "The lit paragraph and its note popover",
+            captureHead: head,
+          },
         ],
       },
     ],
@@ -847,7 +1011,14 @@ async function reviewedWithProof() {
     publication: published,
     published,
   }));
-  return { ...h, cards, minted, proof: run.evidence[0]!.file, poster, story: `${assetId}.png` };
+  return {
+    ...h,
+    cards,
+    minted,
+    proof: run.evidence[0]!.file,
+    poster,
+    story: `${assetId}.png`,
+  };
 }
 
 describe("a refused saved-story merge card", () => {
@@ -855,7 +1026,11 @@ describe("a refused saved-story merge card", () => {
     title: "feat: annotate card parts on the phone",
     presentation: 1,
     actions: [
-      { id: "merge", default: true, effect: { kind: "merge" as const, after: "close" as const } },
+      {
+        id: "merge",
+        default: true,
+        effect: { kind: "merge" as const, after: "close" as const },
+      },
     ],
   };
 
@@ -867,7 +1042,8 @@ describe("a refused saved-story merge card", () => {
       let dir = "";
       const pictureId = () => `${taskId}-${"a".repeat(32)}`;
       const recordingId = () => `${taskId}-${"b".repeat(32)}`;
-      const sha256 = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
+      const sha256 = (bytes: Buffer) =>
+        createHash("sha256").update(bytes).digest("hex");
       // The story service's answer: the body it drew, and the copies it minted for this card.
       const completionPresentation = vi.fn(async () => {
         if (!DEMO_POSTER.bytes) throw new Error("Missing poster fixture");
@@ -941,7 +1117,12 @@ describe("a refused saved-story merge card", () => {
           presentationRevision: 1,
           actions: [{ id: "merge", effect: SETTLE_MERGE }],
           ...(refusal === "a differing risk copy"
-            ? { riskDeclaration: { ...METER_RISK, blast: { level: "high", why: "Every file" } } }
+            ? {
+                riskDeclaration: {
+                  ...METER_RISK,
+                  blast: { level: "high", why: "Every file" },
+                },
+              }
             : {}),
         }),
       ).rejects.toThrow(
@@ -980,7 +1161,9 @@ describe("a refused saved-story merge card", () => {
     expect(shown?.title).toBe(MERGE.title);
     expect(shown?.body).toContain(`app-frame://images/${h.proof}`);
     expect(shown?.body).toContain(`app-frame://images/${h.minted[1]}`);
-    expect(readdirSync(h.cards).sort()).toEqual([h.proof, h.story, h.minted[1]].sort());
+    expect(readdirSync(h.cards).sort()).toEqual(
+      [h.proof, h.story, h.minted[1]].sort(),
+    );
   });
 
   // INF-3672: INF-1894's merge card kept failing with "ENOENT ... lstat" on
@@ -1007,29 +1190,54 @@ describe("integration calls held for the captain", () => {
     h.tasks.delivery.keepWriteAsk(h.taskId, held);
     h.supervisor.integrationAsks.askIntegration(h.taskId, held);
     expect(h.own()).toEqual([
-      expect.objectContaining({ author: "host", title: "Allow Add a note on Notes?" }),
+      expect.objectContaining({
+        author: "host",
+        title: "Allow Add a note on Notes?",
+      }),
     ]);
-    seedTask(h.tasks, { id: "t-closed", title: "Old notes", status: "running" });
-    h.tasks.close("t-closed", { status: "dropped", reason: "cancelled", actor: "host" });
-    h.supervisor.integrationAsks.askIntegration("t-closed", heldCall("ia000000000011"));
-    expect(h.supervisor.cards.snapshot().filter((card) => card.taskId === "t-closed")).toEqual([]);
+    seedTask(h.tasks, {
+      id: "t-closed",
+      title: "Old notes",
+      status: "running",
+    });
+    h.tasks.close("t-closed", {
+      status: "dropped",
+      reason: "cancelled",
+      actor: "host",
+    });
+    h.supervisor.integrationAsks.askIntegration(
+      "t-closed",
+      heldCall("ia000000000011"),
+    );
+    expect(
+      h.supervisor.cards
+        .snapshot()
+        .filter((card) => card.taskId === "t-closed"),
+    ).toEqual([]);
   });
 
   it("keeps a panel's call on its card's own row, and tells the panel the choice, never the first mate", async () => {
     const panelAskAnswered = vi.fn();
-    const sendTakenIntegrationAsk = vi.fn(async (_rowId: string, taken, _choice) => ({
-      ok: true,
-      ...("ask" in taken ? { ask: taken.ask } : {}),
-      call: "add_note",
-      place: "Notes",
-      outcome: { kind: "ran" as const },
-      answer: "1. Return the library books by Friday",
-    })) as NonNullable<CrewSupervisorOptions["sendTakenIntegrationAsk"]>;
-    const h = setup(fakeCrewmate(), { sendTakenIntegrationAsk, panelAskAnswered });
+    const sendTakenIntegrationAsk = vi.fn(
+      async (_rowId: string, taken, _choice) => ({
+        ok: true,
+        ...("ask" in taken ? { ask: taken.ask } : {}),
+        call: "add_note",
+        place: "Notes",
+        outcome: { kind: "ran" as const },
+        answer: "1. Return the library books by Friday",
+      }),
+    ) as NonNullable<CrewSupervisorOptions["sendTakenIntegrationAsk"]>;
+    const h = setup(fakeCrewmate(), {
+      sendTakenIntegrationAsk,
+      panelAskAnswered,
+    });
     const ask = heldCall("ia000000000020", "panel");
     const cardId = h.supervisor.integrationAsks.askIntegrationForPanel(ask);
     const row = h.tasks.capture.openCardTaskFor(cardId);
-    expect(row?.delivery?.writeAsks).toEqual([expect.objectContaining({ id: ask.id })]);
+    expect(row?.delivery?.writeAsks).toEqual([
+      expect.objectContaining({ id: ask.id }),
+    ]);
     expect(
       h.supervisor.cards.snapshot().find((card) => card.id === cardId)?.taskId,
     ).toBeUndefined();
@@ -1052,7 +1260,9 @@ describe("integration calls held for the captain", () => {
     h.supervisor.cardActions.act(cardId, "once");
     await tick();
     expect(sendTakenIntegrationAsk).toHaveBeenCalledTimes(1);
-    expect(h.tasks.get(row?.id ?? "")?.delivery?.writeAsks?.[0]?.outcome).toEqual({
+    expect(
+      h.tasks.get(row?.id ?? "")?.delivery?.writeAsks?.[0]?.outcome,
+    ).toEqual({
       kind: "unknown",
       why: "the Notes connection dropped mid-call",
     });
@@ -1063,7 +1273,9 @@ describe("integration calls held for the captain", () => {
 });
 
 describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes that still stands")', () => {
-  const STANDING = { covers: "Post replies to reporters on this project's issues" };
+  const STANDING = {
+    covers: "Post replies to reporters on this project's issues",
+  };
 
   /** A crewmate on a task in a GitHub project, its emit_card bound, a reply kept on the project. */
   async function onProject(shape?: { unsafe_data_reader: true }) {
@@ -1079,7 +1291,10 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
     const { taskId } = await h.supervisor.intake.commission({
       title: "Answer the reporter on issue 141",
       intent: shape
-        ? { ...intentOf("answer the reporter on issue 141"), constraints: [{ kind: "read-only" }] }
+        ? {
+            ...intentOf("answer the reporter on issue 141"),
+            constraints: [{ kind: "read-only" }],
+          }
         : intentOf("answer the reporter on issue 141"),
       repoId: "meter",
       ...(shape ? { shape: { kind: "research", ...shape } } : {}),
@@ -1090,20 +1305,29 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
       via: "project",
       own: true,
       path: "/repos/meter-co/meter/issues/141/comments",
-      body: JSON.stringify({ body: "Thanks for the report. The fix is in the next alpha." }),
+      body: JSON.stringify({
+        body: "Thanks for the report. The fix is in the next alpha.",
+      }),
     };
     h.tasks.delivery.keepWriteAsk(taskId, ask);
     const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
-    const own = () => h.supervisor.cards.snapshot().filter((card) => card.taskId === taskId);
+    const own = () =>
+      h.supervisor.cards.snapshot().filter((card) => card.taskId === taskId);
     return { ...h, taskId, ask, emitCard, own };
   }
 
   it("refuses it on a task with no project, where no project direction could cover the write", async () => {
     const h = await crewmateOn();
     // Marked as its own repository's write, so only the missing project refuses it.
-    const ask: ForgeWriteAsk = { ...keptWrite("wa000000000140"), via: "project", own: true };
+    const ask: ForgeWriteAsk = {
+      ...keptWrite("wa000000000140"),
+      via: "project",
+      own: true,
+    };
     h.tasks.delivery.keepWriteAsk(h.taskId, ask);
-    await expect(h.emitCard.run({ ...sendCard(ask.id), standing: STANDING })).rejects.toThrow(
+    await expect(
+      h.emitCard.run({ ...sendCard(ask.id), standing: STANDING }),
+    ).rejects.toThrow(
       "Card refused: standing rides only a write on your task's own repository; a project direction cannot cover another place.",
     );
     expect(h.own()).toEqual([]);
@@ -1111,7 +1335,9 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
 
   it("refuses it from an unsafe data reader, whose writes always wait for the captain's tick", async () => {
     const h = await onProject({ unsafe_data_reader: true });
-    await expect(h.emitCard.run({ ...sendCard(h.ask.id), standing: STANDING })).rejects.toThrow(
+    await expect(
+      h.emitCard.run({ ...sendCard(h.ask.id), standing: STANDING }),
+    ).rejects.toThrow(
       "Card refused: an unsafe data reader's writes always wait for the captain's tick; leave standing out.",
     );
     expect(h.own()).toEqual([]);
@@ -1123,10 +1349,15 @@ describe('a crewmate\'s standing yes beside a kept write (docs/forge.md, "A yes 
     await expect(
       h.emitCard.run({
         ...crowded,
-        actions: [...crowded.actions, { id: "edit", label: "Change the reply" }],
+        actions: [
+          ...crowded.actions,
+          { id: "edit", label: "Change the reply" },
+        ],
         standing: STANDING,
       }),
-    ).rejects.toThrow("so the card declares at most its send and one other action.");
+    ).rejects.toThrow(
+      "so the card declares at most its send and one other action.",
+    );
     await expect(
       h.emitCard.run({ ...sendCard(h.ask.id), standing: { covers: "  " } }),
     ).rejects.toThrow("Card refused: standing needs covers");

@@ -33,7 +33,11 @@ const SUMMARY: LiveValidationSummary = {
   verdict: "go",
   head: "5ca2d466ee21f9733827383f23df81f3874e0d10",
   approvals: [
-    { scenario: "Sign in with the test account", source: "Card “Use the test account”", runs: 3 },
+    {
+      scenario: "Sign in with the test account",
+      source: "Card “Use the test account”",
+      runs: 3,
+    },
   ],
   rows: [
     {
@@ -77,8 +81,14 @@ describe("the Live validation section", () => {
   });
 
   it("draws a runbook's replacement in place of the app's own, on the card and in the pull request", () => {
-    const section = liveValidationSection(SUMMARY, lookupOf(writeShortValidationRunbook()));
-    expect(section).toMatchObject({ id: "live-validation", title: "Scenarios run live" });
+    const section = liveValidationSection(
+      SUMMARY,
+      lookupOf(writeShortValidationRunbook()),
+    );
+    expect(section).toMatchObject({
+      id: "live-validation",
+      title: "Scenarios run live",
+    });
     expect(section.card).toBe(
       "<section data-short-validation><p><strong>Scenarios run live</strong> · Demonstrated for this version</p><ul><li>Sign in with the test account: Passed live</li><li>Sign out from the account menu: Not run</li></ul><ul><li>Approved: Card “Use the test account”</li></ul></section>",
     );
@@ -130,7 +140,9 @@ describe("the Live validation section", () => {
       "sections/validation.card.html":
         '<section><p>{{label}}</p><input name="again" value="Run again"></section>\n',
     });
-    expect(recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(field))).toBe(
+    expect(
+      recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(field)),
+    ).toBe(
       "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the first mate; the runbook's files need the fix.",
     );
     const refusing = writeShortValidationRunbook({
@@ -140,11 +152,16 @@ describe("the Live validation section", () => {
         properties: { score: { type: "integer" } },
       }),
     });
-    expect(recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(refusing))).toBe(
+    expect(
+      recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(refusing)),
+    ).toBe(
       "The runbook's Scenarios run live section cannot draw this change's record, so its merge card and pull request show the app's own: the Scenarios run live section's data does not match sections/validation.schema.json: score is required (a number). Report this to the first mate; the runbook's files need the fix.",
     );
     expect(
-      recordFallbackWords({ liveValidation: SUMMARY }, lookupOf(writeShortValidationRunbook())),
+      recordFallbackWords(
+        { liveValidation: SUMMARY },
+        lookupOf(writeShortValidationRunbook()),
+      ),
     ).toBeUndefined();
   });
 });
@@ -162,7 +179,10 @@ describe("the Checked facts and How it was checked sections", () => {
       { check: "Unit tests", result: "412 passed" },
       { check: "Settings page", result: "Opens with the new <Save> button" },
     ],
-    verification: ["pnpm vitest run src/core/forge", "Opened Settings & saved twice"],
+    verification: [
+      "pnpm vitest run src/core/forge",
+      "Opened Settings & saved twice",
+    ],
   };
 
   function checksLookup(root: string): RecordSectionLookup {
@@ -173,15 +193,24 @@ describe("the Checked facts and How it was checked sections", () => {
   it("gives each app default its own schema's data, at the place and order the docs name", () => {
     const checked = appCardSection("checked");
     const verification = appCardSection("verification");
-    expect(sectionDataRefusal(checked, checkedData(STORY).card)).toBeUndefined();
+    expect(
+      sectionDataRefusal(checked, checkedData(STORY).card),
+    ).toBeUndefined();
     expect(sectionDataRefusal(checked, checkedData({}).card)).toBeUndefined();
-    expect(sectionDataRefusal(verification, verificationData(STORY).card)).toBeUndefined();
+    expect(
+      sectionDataRefusal(verification, verificationData(STORY).card),
+    ).toBeUndefined();
     expect(checked.declaration).toMatchObject({ place: "checked", order: 30 });
-    expect(verification.declaration).toMatchObject({ place: "how-it-was-checked", order: 50 });
+    expect(verification.declaration).toMatchObject({
+      place: "how-it-was-checked",
+      order: 50,
+    });
   });
 
   it("draws one How it was checked paragraph per line, and nothing for a story with none", () => {
-    const lines = recordSections(STORY).find((section) => section.id === "verification");
+    const lines = recordSections(STORY).find(
+      (section) => section.id === "verification",
+    );
     expect(lines?.card).toBe(
       "<p>pnpm vitest run src/core/forge</p>\n<p>Opened Settings &amp; saved twice</p>",
     );
@@ -195,8 +224,15 @@ describe("the Checked facts and How it was checked sections", () => {
   });
 
   it("draws a runbook's replacement for the checked facts, still from the story's checked", () => {
-    const [checked] = recordSections(STORY, checksLookup(writeChecksTableRunbook()));
-    expect(checked).toMatchObject({ id: "checked", title: "Checks run", place: "checked" });
+    const [checked] = recordSections(
+      STORY,
+      checksLookup(writeChecksTableRunbook()),
+    );
+    expect(checked).toMatchObject({
+      id: "checked",
+      title: "Checks run",
+      place: "checked",
+    });
     expect(checked?.card).toBe(
       "<table data-checks-table><thead><tr><th>Checks run</th><th>Result</th></tr></thead><tbody><tr><td>Unit tests</td><td>412 passed</td></tr><tr><td>Settings page</td><td>Opens with the new &lt;Save&gt; button</td></tr></tbody></table>",
     );
@@ -208,10 +244,14 @@ describe("the Checked facts and How it was checked sections", () => {
   it("blames the record's words, not the replacement, when they name a loopback address", () => {
     const named = {
       ...STORY,
-      checked: [{ check: "Settings page", result: "Opened localhost:5173/settings" }],
+      checked: [
+        { check: "Settings page", result: "Opened localhost:5173/settings" },
+      ],
     };
     // The data is refused where the story is saved; the runbook is not told its files need a fix.
-    expect(recordFallbackWords(named, checksLookup(writeChecksTableRunbook()))).toBeUndefined();
+    expect(
+      recordFallbackWords(named, checksLookup(writeChecksTableRunbook())),
+    ).toBeUndefined();
     // A replacement that fails for its own reason is still blamed.
     const button = writeChecksTableRunbook({
       "sections/checks.card.html":
@@ -222,12 +262,30 @@ describe("the Checked facts and How it was checked sections", () => {
     );
   });
 
+  it("still blames a replacement that writes a loopback name of its own when the data holds another", () => {
+    const named = {
+      ...STORY,
+      checked: [
+        { check: "Settings page", result: "Opened localhost:5173/settings" },
+      ],
+    };
+    const own = writeChecksTableRunbook({
+      "sections/checks.card.html":
+        "<table>{{#facts}}<tr><td>{{check}} at 127.0.0.1:9000</td><td>{{result}}</td></tr>{{/facts}}</table>\n",
+    });
+    expect(recordFallbackWords(named, checksLookup(own))).toContain(
+      "127.0.0.1:9000",
+    );
+  });
+
   it("draws the app's own checked facts when the replacement's card holds a button, and says why", () => {
     const button = writeChecksTableRunbook({
       "sections/checks.card.html":
         "<table>{{#facts}}<tr><td>{{check}}</td><td><button>Run again</button></td></tr>{{/facts}}</table>\n",
     });
-    expect(recordSections(STORY, checksLookup(button))).toEqual(recordSections(STORY));
+    expect(recordSections(STORY, checksLookup(button))).toEqual(
+      recordSections(STORY),
+    );
     expect(recordFallbackWords(STORY, checksLookup(button))).toBe(
       "The runbook's Checks run section cannot draw this change's checked facts, so its merge card and pull request show the app's own: the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action. Report this to the first mate; the runbook's files need the fix.",
     );

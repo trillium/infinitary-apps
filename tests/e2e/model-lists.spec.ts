@@ -627,7 +627,13 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expect(providerFilter(models, GO)).toBeChecked();
     expect(await expectShown((pill) => pill.key.startsWith("opencode-go/"))).toBeLessThan(total);
 
-    // Folding the board forgets the filter: it unfolds whole.
+    // Folding the board forgets the filter, words and provider alike: it
+    // unfolds whole.
+    await focusOn(field);
+    await typeInto(field, "flash");
+    expect(
+      await expectShown((pill) => holds("flash")(pill) && pill.key.startsWith("opencode-go/")),
+    ).toBeGreaterThan(0);
     await pressKey(head, "Enter");
     await expect(head).toHaveAttribute("aria-expanded", "false");
     await pressKey(head, "Enter");
@@ -636,21 +642,24 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expect(providerFilter(models, GO)).not.toBeChecked();
     await expectShown(() => true);
 
-    // A provider picked with the field empty: Escape in the empty field
-    // goes on as before and leaves Settings.
+    // Words typed and a provider picked: Escape from the provider's pill
+    // leaves Settings with both on.
     const goPill = providerFilter(models, GO);
+    await focusOn(field);
+    await typeInto(field, "kimi");
     await pressKey(goPill, "Space");
     await expect(goPill).toBeChecked();
-    await expectShown((pill) => pill.key.startsWith("opencode-go/"));
+    expect(
+      await expectShown((pill) => holds("kimi")(pill) && pill.key.startsWith("opencode-go/")),
+    ).toBeGreaterThan(0);
+    await expect(field).toHaveValue("kimi");
     const intelligence = page.getByRole("tab", { name: "Intelligence" });
-    await focusOn(field);
-    await expect(field).toHaveValue("");
-    await pressKey(field, "Escape");
+    await pressKey(goPill, "Escape");
     await expect(intelligence).toHaveCount(0);
 
     // From the main window, command search opens Settings on the unfolded
     // board with focus in the field, once the board has drawn, and closing
-    // Settings forgot the provider: every model shows.
+    // Settings forgot the words and the provider: every model shows.
     await runFromSearch(app.app, page, "models.filter");
     await expect(intelligence).toHaveAttribute("aria-selected", "true");
     await expect(head).toHaveAttribute("aria-expanded", "true");
@@ -658,6 +667,10 @@ test("the Models board's filter narrows every lane, from the keyboard", async ()
     await expect(field).toHaveValue("");
     await expect(goPill).not.toBeChecked();
     await expectShown(() => true);
+
+    // Escape in an empty field goes on as before: it leaves Settings.
+    await pressKey(field, "Escape");
+    await expect(intelligence).toHaveCount(0);
   } finally {
     await app.close();
   }

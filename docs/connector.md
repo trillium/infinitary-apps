@@ -43,7 +43,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
 The connect card's own buttons (`connector-allow`, `connector-decline`) set the grants, so no grant covers them: `CardActions.act` refuses them to every service (`ConnectorWindowOnly`) and only the captain's window presses them.
-Secrets' approvals are not among them: `secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced).
+The connector never presses a Secrets approval, and no grant opens it: the captain chose that a secret is only ever allowed by their own click in the window, and kept it so rather than adding a `secrets-decision` grant. `secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced).
 Also window-only: `stop-task` and `spent-start-answer`, a standing write (Yes, and make it standing) and every button that opens a window screen except the browser's.
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.

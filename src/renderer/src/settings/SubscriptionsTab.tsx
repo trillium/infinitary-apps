@@ -37,6 +37,7 @@ import { ComputerAccountGroups } from "./DeviceSignIns";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
+import { MODELS_FILTER_ITEM } from "./modelFilter";
 import { SummaryPointRow } from "./SummaryPointRow";
 import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
@@ -231,7 +232,9 @@ export function SubscriptionsTab() {
   // A new account to rename at once, unless its sign-in named it.
   const [inviteRename, setInviteRename] = useState<string | null>(null);
   const [modelsOpen, setModelsOpen] = useState(true);
-  const [modelsFocus, setModelsFocus] = useState<string | null>(null);
+  const [modelsFocus, setModelsFocus] = useState<{ accountId: string; provider: string } | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
   // that expired, beside the step it belongs to - the row signing in again,
@@ -512,6 +515,18 @@ export function SubscriptionsTab() {
     if (useReaderSheet.getState().open !== readerArrival) openReaderSheet(readerArrival);
   }, [readerArrival]);
 
+  // "Filter models" in command search: the Models board unfolds, so its
+  // filter field is there for focus to land in.
+  const filterArrival = useShellStore(
+    (s) =>
+      s.settingsItem?.section === "subscriptions" && s.settingsItem.item === MODELS_FILTER_ITEM,
+  );
+  useEffect(() => {
+    if (!filterArrival) return;
+    useShellStore.getState().clearSettingsItem();
+    setModelsOpen(true);
+  }, [filterArrival]);
+
   /**
    * One edit of an account, then the list as saved: the row shows what is
    * saved, and a refused edit rejects with its words, which the group says
@@ -729,7 +744,7 @@ export function SubscriptionsTab() {
           onRetry: refreshQuota,
           onShowModels: () => {
             setModelsOpen(true);
-            setModelsFocus(account.id);
+            setModelsFocus({ accountId: account.id, provider: account.providerId });
           },
           onResetSlots: () => {
             void slotSave.save(() => window.infinitary.models.resetSlots(account.providerId));
@@ -775,7 +790,8 @@ export function SubscriptionsTab() {
               decisions={decisions}
               open={modelsOpen}
               onToggle={() => setModelsOpen((open) => !open)}
-              focusAccountId={modelsFocus}
+              focusAccountId={modelsFocus?.accountId ?? null}
+              focusProvider={modelsFocus?.provider ?? null}
               onFocused={() => setModelsFocus(null)}
               onSaveRouting={saveRouting}
               routingError={routingSave.error}

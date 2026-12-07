@@ -37740,6 +37740,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `models, refresh, new, list, subscription, account`;
   }
+  function commandModelsFilter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية النماذج`;
+      case "de":
+        return `Modelle filtern`;
+      case "es":
+        return `Filtrar modelos`;
+      case "fr":
+        return `Filtrer les modèles`;
+      case "ja":
+        return `モデルを絞り込む`;
+      case "ko":
+        return `모델 필터`;
+      case "pt-BR":
+        return `Filtrar modelos`;
+      case "vi":
+        return `Lọc mô hình`;
+      case "zh-Hans":
+        return `筛选模型`;
+      case "zh-Hant":
+        return `篩選模型`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ɱöðéļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Filter models‬`;
+    }
+    return `Filter models`;
+  }
+  function commandModelsFilterWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نماذج, تصفية, بحث, عثور, مزوّد, جديد, مستوى, غير مستخدمة`;
+      case "de":
+        return `Modelle, filtern, finden, suchen, Anbieter, neu, Stufe, nicht in Gebrauch`;
+      case "es":
+        return `modelos, filtrar, encontrar, buscar, proveedor, nuevo, nivel, sin usar`;
+      case "fr":
+        return `modèles, filtrer, trouver, rechercher, fournisseur, nouveau, niveau, inutilisés`;
+      case "ja":
+        return `モデル, 絞り込み, 探す, 検索, プロバイダー, 新規, レベル, 未使用`;
+      case "ko":
+        return `모델, 필터, 찾기, 검색, 제공자, 새, 수준, 사용 안 함`;
+      case "pt-BR":
+        return `modelos, filtrar, encontrar, buscar, provedor, novo, nível, sem uso`;
+      case "vi":
+        return `mô hình, lọc, tìm, tìm kiếm, nhà cung cấp, mới, mức, không dùng`;
+      case "zh-Hans":
+        return `模型, 筛选, 查找, 搜索, 服务商, 新, 级别, 未使用`;
+      case "zh-Hant":
+        return `模型, 篩選, 尋找, 搜尋, 供應商, 新, 等級, 未使用`;
+      case "en-XA":
+        return `[ɱöðéļš, ƒîļţéŕ, ƒîñð, šéáŕçĥ, þŕöṽîðéŕ, ñéŵ, ļéṽéļ, ñöţ îñ ûšé ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮models, filter, find, search, provider, new, level, not in use‬`;
+    }
+    return `models, filter, find, search, provider, new, level, not in use`;
+  }
   function commandMoveDown() {
     switch (currentLanguage()) {
       case "ar":
@@ -116111,6 +116169,368 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Empty. Simple tasks run on your models for normal tasks.`;
   }
+  function settingsLevelsFilterClear() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسح التصفية`;
+      case "de":
+        return `Filter löschen`;
+      case "es":
+        return `Borrar filtro`;
+      case "fr":
+        return `Effacer le filtre`;
+      case "ja":
+        return `絞り込みを解除`;
+      case "ko":
+        return `필터 지우기`;
+      case "pt-BR":
+        return `Limpar filtro`;
+      case "vi":
+        return `Xóa bộ lọc`;
+      case "zh-Hans":
+        return `清除筛选`;
+      case "zh-Hant":
+        return `清除篩選`;
+      case "en-XA":
+        return `[Çļéáŕ ƒîļţéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Clear filter‬`;
+    }
+    return `Clear filter`;
+  }
+  function settingsLevelsFilterLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية النماذج في جدول النماذج`;
+      case "de":
+        return `Modelle auf der Modelltafel filtern`;
+      case "es":
+        return `Filtrar los modelos mostrados`;
+      case "fr":
+        return `Filtrer les modèles affichés`;
+      case "ja":
+        return `表示中のモデルを絞り込む`;
+      case "ko":
+        return `모델 보드의 모델 필터`;
+      case "pt-BR":
+        return `Filtrar os modelos mostrados`;
+      case "vi":
+        return `Lọc các mô hình đang hiển thị`;
+      case "zh-Hans":
+        return `筛选显示的模型`;
+      case "zh-Hant":
+        return `篩選顯示的模型`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ţĥé ɱöðéļš öñ ţĥé ƀöáŕð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filter the models on the board‬`;
+    }
+    return `Filter the models on the board`;
+  }
+  function settingsLevelsFilterNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جديد`;
+      case "de":
+        return `Neu`;
+      case "es":
+        return `Nuevo`;
+      case "fr":
+        return `Nouveau`;
+      case "ja":
+        return `新規`;
+      case "ko":
+        return `새로 추가됨`;
+      case "pt-BR":
+        return `Novo`;
+      case "vi":
+        return `Mới`;
+      case "zh-Hans":
+        return `新`;
+      case "zh-Hant":
+        return `新`;
+      case "en-XA":
+        return `[Ñéŵ ~]`;
+      case "ar-XB":
+        return `‮New‬`;
+    }
+    return `New`;
+  }
+  function settingsLevelsFilterNewGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار النماذج الجديدة فقط`;
+      case "de":
+        return `Nur neue Modelle zeigen`;
+      case "es":
+        return `Mostrar solo modelos nuevos`;
+      case "fr":
+        return `Afficher seulement les nouveaux modèles`;
+      case "ja":
+        return `新規モデルだけを表示`;
+      case "ko":
+        return `새 모델만 표시`;
+      case "pt-BR":
+        return `Mostrar só modelos novos`;
+      case "vi":
+        return `Chỉ hiện mô hình mới`;
+      case "zh-Hans":
+        return `只显示新模型`;
+      case "zh-Hant":
+        return `只顯示新模型`;
+      case "en-XA":
+        return `[Šĥöŵ ñéŵ ɱöðéļš öñļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show new models only‬`;
+    }
+    return `Show new models only`;
+  }
+  function settingsLevelsFilterNoMatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يطابق أي نموذج هنا التصفية.`;
+      case "de":
+        return `Kein Modell hier passt zum Filter.`;
+      case "es":
+        return `Ningún modelo de aquí coincide con el filtro.`;
+      case "fr":
+        return `Aucun modèle ici ne correspond au filtre.`;
+      case "ja":
+        return `ここには絞り込みに一致するモデルがありません。`;
+      case "ko":
+        return `여기에는 필터와 맞는 모델이 없어요.`;
+      case "pt-BR":
+        return `Nenhum modelo aqui corresponde ao filtro.`;
+      case "vi":
+        return `Không có mô hình nào ở đây khớp với bộ lọc.`;
+      case "zh-Hans":
+        return `这里没有符合筛选条件的模型。`;
+      case "zh-Hant":
+        return `這裡沒有符合篩選條件的模型。`;
+      case "en-XA":
+        return `[Ñö ɱöðéļ ĥéŕé ɱáţçĥéš ţĥé ƒîļţéŕ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No model here matches the filter.‬`;
+    }
+    return `No model here matches the filter.`;
+  }
+  function settingsLevelsFilterPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية النماذج`;
+      case "de":
+        return `Modelle filtern`;
+      case "es":
+        return `Filtrar modelos`;
+      case "fr":
+        return `Filtrer les modèles`;
+      case "ja":
+        return `モデルを絞り込む`;
+      case "ko":
+        return `모델 필터`;
+      case "pt-BR":
+        return `Filtrar modelos`;
+      case "vi":
+        return `Lọc mô hình`;
+      case "zh-Hans":
+        return `筛选模型`;
+      case "zh-Hant":
+        return `篩選模型`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ɱöðéļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Filter models‬`;
+    }
+    return `Filter models`;
+  }
+  function settingsLevelsFilterProviders() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار المزوّدين`;
+      case "de":
+        return `Anbieter zeigen`;
+      case "es":
+        return `Mostrar proveedores`;
+      case "fr":
+        return `Afficher les fournisseurs`;
+      case "ja":
+        return `表示するプロバイダー`;
+      case "ko":
+        return `표시할 제공자`;
+      case "pt-BR":
+        return `Mostrar provedores`;
+      case "vi":
+        return `Hiện nhà cung cấp`;
+      case "zh-Hans":
+        return `显示的服务商`;
+      case "zh-Hant":
+        return `顯示的供應商`;
+      case "en-XA":
+        return `[Šĥöŵ þŕöṽîðéŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Show providers‬`;
+    }
+    return `Show providers`;
+  }
+  function settingsLevelsFilterShown(input2) {
+    const shown = input2.shown;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${shown} من ${total} معروضة`;
+      case "de":
+        return `${shown} von ${total} angezeigt`;
+      case "es":
+        return `${shown} de ${total} mostrados`;
+      case "fr":
+        return `${shown} sur ${total} affichés`;
+      case "ja":
+        return `${total}件中${shown}件を表示`;
+      case "ko":
+        return `${total}개 중 ${shown}개 표시`;
+      case "pt-BR":
+        return `${shown} de ${total} mostrados`;
+      case "vi":
+        return `Đang hiện ${shown} trên ${total}`;
+      case "zh-Hans":
+        return `显示 ${shown} / ${total} 个`;
+      case "zh-Hant":
+        return `顯示 ${shown} / ${total} 個`;
+      case "en-XA":
+        return `[${shown} öƒ ${total} šĥöŵñ ~~~~]`;
+      case "ar-XB":
+        return `${shown}‮ of ‬${total}‮ shown‬`;
+    }
+    return `${shown} of ${total} shown`;
+  }
+  function settingsLevelsFilterTotal(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} نموذج`;
+          case "one":
+            return `${count} نموذج`;
+          case "two":
+            return `${count} نموذجان`;
+          case "few":
+            return `${count} نماذج`;
+          case "many":
+            return `${count} نموذجًا`;
+          default:
+            return `${count} نموذج`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Modell`;
+          default:
+            return `${count} Modelle`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modelo`;
+          case "many":
+            return `${count} de modelos`;
+          default:
+            return `${count} modelos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modèle`;
+          case "many":
+            return `${count} modèles`;
+          default:
+            return `${count} modèles`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件のモデル`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `모델 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modelo`;
+          case "many":
+            return `${count} de modelos`;
+          default:
+            return `${count} modelos`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} mô hình`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个模型`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個模型`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ɱöðéļ ~~]`;
+          default:
+            return `[${count} ɱöðéļš ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ model‬`;
+          default:
+            return `${count}‮ models‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} model`;
+      default:
+        return `${count} models`;
+    }
+  }
+  function settingsLevelsFilterUnlisted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابحث عن المزيد من اشتراكاتك بالاسم تحت «إضافة نموذج».`;
+      case "de":
+        return `Weitere aus deinen Abos findest du unter „Modell hinzufügen“ nach Namen.`;
+      case "es":
+        return `Busca más de tus suscripciones por nombre en Agregar modelo.`;
+      case "fr":
+        return `Trouvez-en d’autres dans vos abonnements par leur nom sous Ajouter un modèle.`;
+      case "ja":
+        return `サブスクリプションのほかのモデルは「モデルを追加」から名前で探せます。`;
+      case "ko":
+        return `구독의 다른 모델은 모델 추가에서 이름으로 찾으세요.`;
+      case "pt-BR":
+        return `Encontre mais nas suas assinaturas pelo nome em Adicionar modelo.`;
+      case "vi":
+        return `Tìm thêm theo tên từ các gói đăng ký của bạn trong Thêm mô hình.`;
+      case "zh-Hans":
+        return `可在“添加模型”下按名称查找你订阅中的更多模型。`;
+      case "zh-Hant":
+        return `可在「新增模型」下依名稱尋找你訂閱方案中的更多模型。`;
+      case "en-XA":
+        return `[Ƒîñð ɱöŕé ƒŕöɱ ýöûŕ šûƀšçŕîþţîöñš ƀý ñáɱé ûñðéŕ Åðð ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Find more from your subscriptions by name under Add model.‬`;
+    }
+    return `Find more from your subscriptions by name under Add model.`;
+  }
   function settingsLevelsHintHigh() {
     switch (currentLanguage()) {
       case "ar":
@@ -166382,6 +166802,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandMessageTakeBackWords,
     commandModelsCheck,
     commandModelsCheckWords,
+    commandModelsFilter,
+    commandModelsFilterWords,
     commandMoveDown,
     commandMoveDownWords,
     commandMoveFirst,
@@ -168875,6 +169297,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLevelsEmptyRunsOnHigh,
     settingsLevelsEmptyRunsOnMedium,
     settingsLevelsEmptySimple,
+    settingsLevelsFilterClear,
+    settingsLevelsFilterLabel,
+    settingsLevelsFilterNew,
+    settingsLevelsFilterNewGroup,
+    settingsLevelsFilterNoMatch,
+    settingsLevelsFilterPlaceholder,
+    settingsLevelsFilterProviders,
+    settingsLevelsFilterShown,
+    settingsLevelsFilterTotal,
+    settingsLevelsFilterUnlisted,
     settingsLevelsHintHigh,
     settingsLevelsHintLow,
     settingsLevelsHintMedium,
@@ -171429,6 +171861,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandMessageTakeBackWords": [],
     "commandModelsCheck": [],
     "commandModelsCheckWords": [],
+    "commandModelsFilter": [],
+    "commandModelsFilterWords": [],
     "commandMoveDown": [],
     "commandMoveDownWords": [],
     "commandMoveFirst": [],
@@ -173922,6 +174356,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLevelsEmptyRunsOnHigh": [],
     "settingsLevelsEmptyRunsOnMedium": [],
     "settingsLevelsEmptySimple": [],
+    "settingsLevelsFilterClear": [],
+    "settingsLevelsFilterLabel": [],
+    "settingsLevelsFilterNew": [],
+    "settingsLevelsFilterNewGroup": [],
+    "settingsLevelsFilterNoMatch": [],
+    "settingsLevelsFilterPlaceholder": [],
+    "settingsLevelsFilterProviders": [],
+    "settingsLevelsFilterShown": ["shown", "total"],
+    "settingsLevelsFilterTotal": ["count"],
+    "settingsLevelsFilterUnlisted": [],
     "settingsLevelsHintHigh": [],
     "settingsLevelsHintLow": [],
     "settingsLevelsHintMedium": [],
@@ -176858,6 +177302,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandModelsCheckWords());
+      }
+    },
+    // Settings → Intelligence with the Models board unfolded and focus in its
+    // filter field, chosen by name in command search (docs/model-lists.md,
+    // "Filtering the board"). No default key.
+    "models.filter": {
+      get label() {
+        return commandModelsFilter();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandModelsFilterWords());
       }
     },
     // Devices, with the first computer whose update's save passed its limit and

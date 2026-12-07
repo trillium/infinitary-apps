@@ -20,6 +20,8 @@ source:
     "8049cabb52c45143"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#filter-the-models":
+    "d57c585116eb0cb3"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -200,6 +202,17 @@ Une vérification n’envoie aucun prompt, elle ne consomme donc rien de votre a
 Les connexions Amazon Bedrock et d’API personnalisée ne sont pas vérifiées ainsi.
 Pour vérifier un compte tout de suite, ouvrez son menu **⋯** et choisissez **Rechercher de nouveaux modèles**.
 Cela n’utilise pas l’allocation, et la ligne indique ensuite **Vérifié à l’instant** ou pourquoi la vérification n’a pas pu se faire.
+
+## Filtrer les modèles {#filter-the-models}
+
+Quand **Modèles** affiche plus que ce que vous voulez parcourir, tapez dans **Filtrer les modèles**, en haut.
+Chaque mot tapé doit figurer dans le fournisseur, le nom ou l’identifiant d’un modèle : `flash` affiche chaque modèle Flash, et `copilot claude` les modèles Claude de Copilot.
+Choisissez un fournisseur pour ne voir que ses modèles, ou **Nouveau** pour ne voir que les modèles tout juste arrivés.
+Chaque niveau et **Inutilisés** se réduisent ensemble, et un nombre à côté du filtre indique combien de modèles s’affichent.
+Un modèle que vos abonnements proposent et qui n’est pas dans **Modèles** se trouve par son nom sous **Ajouter un modèle** dans un niveau.
+**Effacer le filtre** fait revenir chaque modèle, et Infinitary n’enregistre jamais un filtre : replier **Modèles** ou fermer les Réglages l’efface.
+**Niveaux des modèles**, dans le menu **⋯** d’un compte, ouvre **Modèles** en n’affichant que le fournisseur de ce compte.
+Au clavier, choisissez **Filtrer les modèles** dans la recherche de commandes.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

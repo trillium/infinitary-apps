@@ -47,6 +47,7 @@ import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet"
 import { startFirstmateMove } from "../settings/firstmateMove";
 import { HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
+import { MODELS_FILTER_FIELD, MODELS_FILTER_ITEM } from "../settings/modelFilter";
 import { startSecretsMove } from "../settings/secretsMove";
 import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
 import { askWrapped } from "../settings/wrappedAsk";
@@ -606,6 +607,14 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       },
       () => {},
     );
+  },
+  // The Models board unfolds (SubscriptionsTab reads the item) and focus
+  // lands in its filter field.
+  "models.filter": () => {
+    useShellStore.setState({
+      settingsItem: { section: "subscriptions", item: MODELS_FILTER_ITEM },
+    });
+    openSettingsAt("subscriptions", MODELS_FILTER_FIELD);
   },
   // Settings → Devices with the first let-go computer chosen and focus on its
   // Update now: the person's own press updates that one computer with no wait.

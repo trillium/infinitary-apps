@@ -1041,6 +1041,8 @@
 "commandMessageTakeBackWords" = "되돌리기, 취소, 보내기 취소, 메시지";
 "commandModelsCheck" = "새 모델 확인";
 "commandModelsCheckWords" = "모델, 새로고침, 새, 목록, 구독, 계정";
+"commandModelsFilter" = "모델 필터";
+"commandModelsFilterWords" = "모델, 필터, 찾기, 검색, 제공자, 새, 수준, 사용 안 함";
 "commandMoveDown" = "아래로 이동";
 "commandMoveDownWords" = "화살표, 아래, 다음";
 "commandMoveFirst" = "처음으로 이동";
@@ -4510,6 +4512,15 @@
 "settingsLevelsEmptyRunsOnHigh" = "비어 있음. 일반 작업은 어려운 작업용 모델에서 실행됩니다.";
 "settingsLevelsEmptyRunsOnMedium" = "비어 있음. 어려운 작업은 일반 작업용 모델에서 실행됩니다.";
 "settingsLevelsEmptySimple" = "비어 있음. 간단한 작업은 일반 작업용 모델에서 실행됩니다.";
+"settingsLevelsFilterClear" = "필터 지우기";
+"settingsLevelsFilterLabel" = "모델 보드의 모델 필터";
+"settingsLevelsFilterNew" = "새로 추가됨";
+"settingsLevelsFilterNewGroup" = "새 모델만 표시";
+"settingsLevelsFilterNoMatch" = "여기에는 필터와 맞는 모델이 없어요.";
+"settingsLevelsFilterPlaceholder" = "모델 필터";
+"settingsLevelsFilterProviders" = "표시할 제공자";
+"settingsLevelsFilterShown" = "%2$@개 중 %1$@개 표시";
+"settingsLevelsFilterUnlisted" = "구독의 다른 모델은 모델 추가에서 이름으로 찾으세요.";
 "settingsLevelsHintHigh" = "계획, 조사, 재현, 그리고 확인된 근거 없이 하는 작업";
 "settingsLevelsHintLow" = "설정, 문서, 겉모습 다듬기";
 "settingsLevelsHintMedium" = "확인된 계획, 명세, 재현을 바탕으로 만들거나 고치는 작업";

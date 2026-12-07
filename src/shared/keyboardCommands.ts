@@ -1451,6 +1451,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandModelsCheckWords());
     },
   },
+  // Settings → Intelligence with the Models board unfolded and focus in its
+  // filter field, chosen by name in command search (docs/model-lists.md,
+  // "Filtering the board"). No default key.
+  "models.filter": {
+    get label() {
+      return m.commandModelsFilter();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandModelsFilterWords());
+    },
+  },
   // Devices, with the first computer whose update's save passed its limit and
   // let it go chosen and focus on its Update now (docs/devices.md, "Saving work before an
   // update"); chosen by name, and only where Devices shows.

@@ -20,6 +20,8 @@ source:
     "8049cabb52c45143"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#filter-the-models":
+    "d57c585116eb0cb3"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -200,6 +202,17 @@ Una revisión no envía ningún prompt, así que no gasta nada de tu asignación
 Las conexiones de Amazon Bedrock y de API personalizada no se revisan así.
 Para comprobar una cuenta al momento, abre su menú **⋯** y elige **Buscar modelos nuevos**.
 No usa asignación, y la fila dice después **Comprobado ahora mismo** o por qué no se pudo comprobar.
+
+## Filtrar los modelos {#filter-the-models}
+
+Cuando **Modelos** muestra más de lo que quieres revisar, escribe en **Filtrar modelos**, arriba.
+Cada palabra que escribes debe aparecer en el proveedor, el nombre o el id de un modelo: `flash` muestra cada modelo Flash, y `copilot claude` los modelos Claude de Copilot.
+Elige un proveedor para ver solo sus modelos, o **Nuevo** para ver solo los modelos recién llegados.
+Cada nivel y **Sin usar** se reducen juntos, y un número junto al filtro dice cuántos modelos se muestran.
+Un modelo que ofrecen tus suscripciones y que no está en **Modelos** se encuentra por su nombre en **Agregar modelo** dentro de un nivel.
+**Borrar filtro** vuelve a mostrar cada modelo, e Infinitary nunca guarda un filtro: plegar **Modelos** o cerrar la Configuración lo borra.
+**Niveles de modelos**, en el menú **⋯** de una cuenta, abre **Modelos** mostrando solo el proveedor de esa cuenta.
+Desde el teclado, elige **Filtrar modelos** en la búsqueda de comandos.
 
 ## Cuando se agota una asignación {#when-an-allowance-runs-out}
 

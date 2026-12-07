@@ -131,6 +131,7 @@ describe("the command catalog", () => {
       "allowance.recheck",
       "allowance.reader",
       "models.check",
+      "models.filter", // Filter models opens the Models board's filter row, chosen by name.
       "devices.update-now", // INF-7992: Update now on Devices is chosen by name.
       "devices.try-again",
       "cards.go-to",
@@ -258,6 +259,7 @@ describe("the command catalog", () => {
       "allowance.recheck",
       "allowance.reader",
       "models.check",
+      "models.filter",
       "devices.update-now",
       "devices.try-again",
       "cards.go-to",

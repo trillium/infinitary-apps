@@ -33,6 +33,43 @@ export function levelLane(models: Locator, level: Level | "off"): Locator {
   return models.locator(`[data-slot-group="${level}"]`);
 }
 
+/** The filter row's field, above every lane. */
+export function modelsFilterField(models: Locator): Locator {
+  return models.getByRole("textbox", { name: m.settingsLevelsFilterLabel(), exact: true });
+}
+
+/** A provider's pill in the filter row: a checkbox named by the provider. */
+export function providerFilter(models: Locator, provider: string): Locator {
+  return models
+    .getByRole("group", { name: m.settingsLevelsFilterProviders(), exact: true })
+    .getByRole("checkbox", { name: provider, exact: true });
+}
+
+/** The filter row's New pill: a checkbox in its own group, shown while some model is new. */
+export function newFilter(models: Locator): Locator {
+  return models
+    .getByRole("group", { name: m.settingsLevelsFilterNewGroup(), exact: true })
+    .getByRole("checkbox", { name: m.settingsLevelsFilterNew(), exact: true });
+}
+
+/** The filter row's count of the models shown. */
+export function filterCount(models: Locator): Locator {
+  return models.locator("[data-models-filter-count]");
+}
+
+/** Each pill the lanes show: its lane, its offering key and the words on it. */
+export async function shownPills(
+  models: Locator,
+): Promise<{ lane: string; key: string; words: string }[]> {
+  return models.locator("[data-slot-group] [data-model-row]").evaluateAll((pills) =>
+    pills.map((pill) => ({
+      lane: pill.closest("[data-slot-group]")?.getAttribute("data-slot-group") ?? "",
+      key: pill.getAttribute("data-model-row") ?? "",
+      words: pill.textContent ?? "",
+    })),
+  );
+}
+
 /** A model's pill inside one lane, by offering key. */
 export function modelPill(models: Locator, level: Level | "off", key: string): Locator {
   return levelLane(models, level).locator(`[data-model-row="${key}"]`);

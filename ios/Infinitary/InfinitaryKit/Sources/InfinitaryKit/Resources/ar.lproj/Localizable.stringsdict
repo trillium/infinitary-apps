@@ -4299,6 +4299,30 @@
       <string>%1$ld إجراء</string>
     </dict>
   </dict>
+  <key>settingsLevelsFilterTotal</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld نموذج</string>
+      <key>one</key>
+      <string>%1$ld نموذج</string>
+      <key>two</key>
+      <string>%1$ld نموذجان</string>
+      <key>few</key>
+      <string>%1$ld نماذج</string>
+      <key>many</key>
+      <string>%1$ld نموذجًا</string>
+      <key>other</key>
+      <string>%1$ld نموذج</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

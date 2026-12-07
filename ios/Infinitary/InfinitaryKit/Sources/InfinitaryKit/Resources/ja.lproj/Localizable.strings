@@ -1041,6 +1041,8 @@
 "commandMessageTakeBackWords" = "取り消し, 元に戻す, 送信取消, メッセージ";
 "commandModelsCheck" = "新しいモデルを確認";
 "commandModelsCheckWords" = "モデル, 更新, 新しい, 一覧, サブスクリプション, アカウント";
+"commandModelsFilter" = "モデルを絞り込む";
+"commandModelsFilterWords" = "モデル, 絞り込み, 探す, 検索, プロバイダー, 新規, レベル, 未使用";
 "commandMoveDown" = "下へ移動";
 "commandMoveDownWords" = "矢印, 下, 次";
 "commandMoveFirst" = "先頭へ移動";
@@ -4510,6 +4512,15 @@
 "settingsLevelsEmptyRunsOnHigh" = "空です。通常のタスクは難しいタスク用モデルで実行されます。";
 "settingsLevelsEmptyRunsOnMedium" = "空です。難しいタスクは通常のタスク用モデルで実行されます。";
 "settingsLevelsEmptySimple" = "空です。簡単なタスクは通常のタスク用モデルで実行されます。";
+"settingsLevelsFilterClear" = "絞り込みを解除";
+"settingsLevelsFilterLabel" = "表示中のモデルを絞り込む";
+"settingsLevelsFilterNew" = "新規";
+"settingsLevelsFilterNewGroup" = "新規モデルだけを表示";
+"settingsLevelsFilterNoMatch" = "ここには絞り込みに一致するモデルがありません。";
+"settingsLevelsFilterPlaceholder" = "モデルを絞り込む";
+"settingsLevelsFilterProviders" = "表示するプロバイダー";
+"settingsLevelsFilterShown" = "%2$@件中%1$@件を表示";
+"settingsLevelsFilterUnlisted" = "サブスクリプションのほかのモデルは「モデルを追加」から名前で探せます。";
 "settingsLevelsHintHigh" = "計画、調査、再現、検証済みの根拠がない作業";
 "settingsLevelsHintLow" = "設定、ドキュメント、見た目の細かな作業";
 "settingsLevelsHintMedium" = "検証済みの計画、仕様、再現にもとづく作成や修正";

@@ -1041,6 +1041,8 @@
 "commandMessageTakeBackWords" = "zurücknehmen, rückgängig, widerrufen, Nachricht";
 "commandModelsCheck" = "Nach neuen Modellen suchen";
 "commandModelsCheckWords" = "Modelle, aktualisieren, neu, Liste, Abo, Konto";
+"commandModelsFilter" = "Modelle filtern";
+"commandModelsFilterWords" = "Modelle, filtern, finden, suchen, Anbieter, neu, Stufe, nicht in Gebrauch";
 "commandMoveDown" = "Nach unten";
 "commandMoveDownWords" = "Pfeil, unten, runter, nächste";
 "commandMoveFirst" = "Zum Anfang";
@@ -4510,6 +4512,15 @@
 "settingsLevelsEmptyRunsOnHigh" = "Leer. Normale Aufgaben laufen auf deinen Modellen für schwierige Aufgaben.";
 "settingsLevelsEmptyRunsOnMedium" = "Leer. Schwierige Aufgaben laufen auf deinen Modellen für normale Aufgaben.";
 "settingsLevelsEmptySimple" = "Leer. Einfache Aufgaben laufen auf deinen Modellen für normale Aufgaben.";
+"settingsLevelsFilterClear" = "Filter löschen";
+"settingsLevelsFilterLabel" = "Modelle auf der Modelltafel filtern";
+"settingsLevelsFilterNew" = "Neu";
+"settingsLevelsFilterNewGroup" = "Nur neue Modelle zeigen";
+"settingsLevelsFilterNoMatch" = "Kein Modell hier passt zum Filter.";
+"settingsLevelsFilterPlaceholder" = "Modelle filtern";
+"settingsLevelsFilterProviders" = "Anbieter zeigen";
+"settingsLevelsFilterShown" = "%1$@ von %2$@ angezeigt";
+"settingsLevelsFilterUnlisted" = "Weitere aus deinen Abos findest du unter „Modell hinzufügen“ nach Namen.";
 "settingsLevelsHintHigh" = "Pläne, Recherche, Nachstellen und Arbeit ohne geprüfte Grundlage";
 "settingsLevelsHintLow" = "Konfiguration, Dokumentation, optische Kleinigkeiten";
 "settingsLevelsHintMedium" = "Bauen oder Korrigieren nach einem geprüften Plan, einer Spezifikation oder einer Nachstellung";

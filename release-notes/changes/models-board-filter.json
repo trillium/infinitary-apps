@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "models-board-filter",
+      "kind": "feature",
+      "title": "Filter the Models board",
+      "body": "A filter row at the top of Settings, Intelligence, Models narrows every level and Not in use at once: type words from a model's name, pick providers, or show only new models. Clear filter or folding the board brings every model back. Model slots in an account's menu opens the board on that account's provider, and Filter models in command search puts you in the field.",
+      "area": "subscriptions",
+      "picture": {
+        "dark": "models-board-filter-dark.webp",
+        "light": "models-board-filter-light.webp",
+        "alt": "The Models board filtered by the word kimi and the OpenCode Go provider: 2 of 28 shown, with Kimi K3 in the hard level"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

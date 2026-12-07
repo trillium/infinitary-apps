@@ -148,6 +148,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
   ],
   "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
+  "inf:connector:pause": [
+    "consent",
+    "The captain stops a connected service in Settings; a service never pauses or resumes itself, and the first mate has no tool for it",
+  ],
+  "inf:connector:remove": [
+    "consent",
+    "The captain removes a connected service and its grants in Settings; never a first mate operation",
+  ],
   "inf:integrations:forget-place": [
     "consent",
     "The captain's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",

@@ -298,8 +298,8 @@ export function frameWithoutTaskAllow(text: string): string {
 
 /**
  * A value on any channel without a connected service's mark, for a view that
- * does not read it: its `through` reads as the command's name alone, so a
- * service's line is shown as it is for the window, with no mark.
+ * does not read it: its `through` key is dropped, so a service's line is
+ * shown as the window's own, with no mark and no name.
  */
 export function withoutConnectorMarks(value: unknown, reads: ActionReads): unknown {
   if (reads.connector !== false) return value;

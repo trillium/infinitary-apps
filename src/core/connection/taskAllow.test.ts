@@ -1,4 +1,4 @@
-import { cardSchema } from "@shared/cards";
+import { cardSchema, cardThreadSchema } from "@shared/cards";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import type { IntegrationAsk } from "@shared/writeAsk";
@@ -556,5 +556,56 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
   expect(
     ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
   ).toEqual(["later"]);
+  for (const one of [old, current]) await one.close();
+});
+
+// Intent: review of the connector change (`connector-services.md`) - the strip of a
+// service's mark covers what the home pushes, not only what a view asks: a
+// card thread line and a captain turn arrive with `through` for a view that lists
+// `connector-services` and without it for one that does not.
+it("drops a service's mark from a thread push and a captain-turn push for a view that cannot read it", async () => {
+  const thread = cardThreadSchema.parse({
+    cardId: "card-ask",
+    messages: [
+      {
+        id: 1,
+        cardId: "card-ask",
+        who: "captain",
+        text: "Ship it.",
+        at: 1,
+        through: "connector:chatbot",
+      },
+    ],
+  });
+  const turn = {
+    type: "user_turn",
+    text: "Status?",
+    through: "connector:chatbot",
+    askId: "ask-1",
+  } as const;
+  const at = await home({ dispatch: (async () => thread) as CoreDispatch });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["connector-services"],
+  });
+  at.events.emit("inf:cards:thread", thread);
+  at.events.emit("inf:event", turn);
+  const threadOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:cards:thread")).payload as {
+      messages: { text: string; through?: string }[];
+    };
+  const turnOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:event")).payload as {
+      text: string;
+      through?: string;
+    };
+  expect((await threadOf(old)).messages[0]).toEqual(expect.objectContaining({ text: "Ship it." }));
+  expect((await threadOf(old)).messages[0]?.through).toBeUndefined();
+  expect((await threadOf(current)).messages[0]?.through).toBe("connector:chatbot");
+  expect((await turnOf(old)).through).toBeUndefined();
+  expect((await turnOf(old)).text).toBe("Status?");
+  expect((await turnOf(current)).through).toBe("connector:chatbot");
   for (const one of [old, current]) await one.close();
 });

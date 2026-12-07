@@ -46,6 +46,7 @@ let takenBack: unknown[];
 let takeBackAnswer: unknown;
 let noted: unknown[][];
 let sends: number;
+let pastCards: { id: string; body: string; files?: unknown[] }[] = [];
 
 function open(): Connector {
   const connector = new Connector({
@@ -91,6 +92,8 @@ function open(): Connector {
       case "inf:conversation:take-back":
         takenBack.push(args[0]);
         return takeBackAnswer;
+      case "inf:cards:past":
+        return pastCards.find((one) => one.id === args[0]) ?? null;
       case "inf:cards:note-done":
         noted.push(args);
         return {};
@@ -116,6 +119,7 @@ async function call(connector: Connector, service: string, name: string, args: u
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
+  pastCards = [];
   pressed = [];
   replies = [];
   said = [];
@@ -535,6 +539,29 @@ describe("a note's Done with files and pictures", () => {
 });
 
 describe("the card tool's media and the channel cap", () => {
+  it("lists a past card's pictures and demos by the names card_media reads, as it does a live card's", async () => {
+    const connector = open();
+    await connector.handle("seer", rpc(1, "tools/list"));
+    connector.allow("seer", [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    const picture = `task1-${"c".repeat(32)}.png`;
+    const demo = `task1-${"d".repeat(32)}.mp4`;
+    pastCards = [
+      {
+        id: "card-ended",
+        body: `<p>Done</p><img src="app://images/${picture}"><figure data-inf-demo="app://media/${demo}"></figure>`,
+      },
+    ];
+    const read = JSON.parse(
+      (await call(connector, "seer", "card", { card: "card-ended" })).content[0].text,
+    );
+    expect(read.past).toBe(true);
+    expect(read.pictures).toEqual([picture]);
+    expect(read.demos).toEqual([demo]);
+  });
+
   it("lists the pictures, demos and files a card carries by the names card_media reads", async () => {
     const connector = open();
     await connector.handle("seer", rpc(1, "tools/list"));

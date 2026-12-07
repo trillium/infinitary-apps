@@ -36,7 +36,7 @@ Every tool calls the published contract's own requests as the captain's command 
 `choose` names the card version the service read and is refused when the card was redrawn since; it carries every answer, the card's field as words, files and pictures.
 A Not until is a button of the card like any other.
 `talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
-`card` lists the pictures, demos and files a card carries by the names `card_media` reads; the pictures a window attaches to a choice are not served there.
+`card` lists the pictures, demos and files a card carries by the names `card_media` reads, for a live card and for a past one; the pictures a window attaches to a choice are not served there.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents

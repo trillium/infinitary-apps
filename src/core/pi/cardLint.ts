@@ -109,15 +109,12 @@ const ESCAPED_TAG = /&lt;\/?[a-z][a-z0-9-]*(?:\s[^&]*?)?\s*\/?&gt;/i;
 const SETTLE_CLAIM_ID = /^(merge[-_ ]?pr|merge|land)([-_ ][a-z0-9]+|\d+)?$/i;
 const SETTLE_CLAIM_LABEL = /^(merge|land)\b/i;
 
-function fakeSettleRefusal(
-  actions: EmittedCard["actions"],
-): string | undefined {
+function fakeSettleRefusal(actions: EmittedCard["actions"]): string | undefined {
   const fake = actions.find(
     (action) =>
       !mergeEffectOf(action) &&
       !settleEffectOf(action) &&
-      (SETTLE_CLAIM_ID.test(action.id) ||
-        SETTLE_CLAIM_LABEL.test(action.label)),
+      (SETTLE_CLAIM_ID.test(action.id) || SETTLE_CLAIM_LABEL.test(action.label)),
   );
   if (!fake) return undefined;
   return `action "${fake.id}" ("${fake.label}") reads like a merge but carries no merge effect, so the host would run nothing when it is clicked; declare effect { kind: "merge", after: "close" or "continue" } - the host merges the PR or merges locally by the task's posture - or name the action for what it does.`;
@@ -135,15 +132,12 @@ function fakeSettleRefusal(
 const DECISION_ACTIONS_MIN = 2;
 const DECISION_ACTIONS_MAX = 3;
 
-function decisionActionsRefusal(
-  all: EmittedCard["actions"],
-): string | undefined {
+function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined {
   // The host's Review carefully rides beside its merge and discard
   // (INF-562): it is the app's offer, never a choice the author counts.
   const actions = all.filter((action) => !action.care);
   const count = actions.length;
-  if (count >= DECISION_ACTIONS_MIN && count <= DECISION_ACTIONS_MAX)
-    return undefined;
+  if (count >= DECISION_ACTIONS_MIN && count <= DECISION_ACTIONS_MAX) return undefined;
   const given = `a decision gives ${DECISION_ACTIONS_MIN} or ${DECISION_ACTIONS_MAX} actions, and this one gives ${count} (${actions
     .map((action) => action.id)
     .join(", ")})`;
@@ -181,9 +175,9 @@ export const ESCAPED_BODY_REFUSAL =
 
 function escapedBodyRefusal(body: string): string | undefined {
   if (!ESCAPED_TAG.test(body)) return undefined;
-  const hasElement = parseDocument(body, {
-    decodeEntities: true,
-  }).children.some((node) => ELEMENT_TYPES.has(node.type));
+  const hasElement = parseDocument(body, { decodeEntities: true }).children.some((node) =>
+    ELEMENT_TYPES.has(node.type),
+  );
   return hasElement ? undefined : ESCAPED_BODY_REFUSAL;
 }
 
@@ -209,20 +203,13 @@ function passwordFieldRefusal(body: string): string | undefined {
       // A script that makes the field is read as its script text alone; words
       // quoting the markup, as in <code> or <pre>, make no field.
       if (node.name?.toLowerCase() === "script")
-        return (node.children ?? []).some((child) =>
-          SCRIPTED_PASSWORD.test(child.data ?? ""),
-        );
+        return (node.children ?? []).some((child) => SCRIPTED_PASSWORD.test(child.data ?? ""));
       const attrs = (node as FigureNode).attribs ?? {};
-      if (
-        node.name?.toLowerCase() === "input" &&
-        attrs.type?.trim().toLowerCase() === "password"
-      )
+      if (node.name?.toLowerCase() === "input" && attrs.type?.trim().toLowerCase() === "password")
         return true;
       return walk(node.children ?? []);
     });
-  return walk(parseDocument(body).children as DomNode[])
-    ? PASSWORD_FIELD_REFUSAL
-    : undefined;
+  return walk(parseDocument(body).children as DomNode[]) ? PASSWORD_FIELD_REFUSAL : undefined;
 }
 
 // i18n-exempt: served to the agent that wrote the card, never shown to a person
@@ -289,11 +276,7 @@ function loopbackInHtml(body: string): RegExpExecArray | undefined {
         hit = LOOPBACK_NAME.exec(node.data ?? "");
         continue;
       }
-      if (
-        !ELEMENT_TYPES.has(node.type) ||
-        NON_COPY.has(node.name?.toLowerCase() ?? "")
-      )
-        continue;
+      if (!ELEMENT_TYPES.has(node.type) || NON_COPY.has(node.name?.toLowerCase() ?? "")) continue;
       const attrs = (node as FigureNode).attribs ?? {};
       for (const name of LOOPBACK_ATTRIBUTES) {
         if (!hit && attrs[name]) hit = LOOPBACK_NAME.exec(attrs[name]);
@@ -332,11 +315,7 @@ export function loopbackInValue(
   where: string,
   repair: LoopbackRepair = "card",
 ): string | undefined {
-  const walk = (
-    node: unknown,
-    trail: string,
-    html: boolean,
-  ): string | undefined => {
+  const walk = (node: unknown, trail: string, html: boolean): string | undefined => {
     if (typeof node === "string") {
       const hit = html ? loopbackInHtml(node) : LOOPBACK_NAME.exec(node);
       return hit
@@ -353,11 +332,7 @@ export function loopbackInValue(
     if (node && typeof node === "object") {
       for (const [key, item] of Object.entries(node)) {
         if (NOT_WORDS_KEYS.has(key)) continue;
-        const found = walk(
-          item,
-          trail ? `${trail} ${key}` : key,
-          HTML_KEYS.has(key),
-        );
+        const found = walk(item, trail ? `${trail} ${key}` : key, HTML_KEYS.has(key));
         if (found) return found;
       }
     }
@@ -399,10 +374,7 @@ const CARD_PLACE = "the card";
  * are not copy. A hand-off's site names the page the captain is asked to
  * help on, and the browser requires it to be that page's own address.
  */
-export function loopbackNameRefusal(
-  card: ShapedCard,
-  where = CARD_PLACE,
-): string | undefined {
+export function loopbackNameRefusal(card: ShapedCard, where = CARD_PLACE): string | undefined {
   const titled = LOOPBACK_NAME.exec(card.title);
   if (titled) return loopbackRefusalFor(titled, where);
   for (const action of card.actions) {
@@ -418,10 +390,7 @@ export function loopbackNameRefusal(
       riskDeclaration: card.riskDeclaration,
       planParts: card.planParts,
       browserHandoff: card.browserHandoff
-        ? {
-            reason: card.browserHandoff.reason,
-            after: card.browserHandoff.after,
-          }
+        ? { reason: card.browserHandoff.reason, after: card.browserHandoff.after }
         : undefined,
       allows: card.allows,
       standing: card.standing,
@@ -444,9 +413,7 @@ type FigureNode = DomNode & { attribs?: Record<string, string> };
 
 function declaredSize(node: FigureNode, inherited: number): number {
   const attrs = node.attribs ?? {};
-  const style = attrs.style
-    ?.match(/(?:^|;)\s*font-size\s*:\s*([^;]+)/i)?.[1]
-    ?.trim();
+  const style = attrs.style?.match(/(?:^|;)\s*font-size\s*:\s*([^;]+)/i)?.[1]?.trim();
   const value = style ?? attrs["font-size"];
   if (!value) return inherited;
   const px = /^(\d+(?:\.\d+)?)\s*(?:px)?$/i.exec(value);
@@ -478,19 +445,14 @@ function figureTypeRefusal(body: string): string | undefined {
         .map(Number);
       const width = units?.length === 4 ? units[2] : undefined;
       const declaredWidth = node.attribs?.width;
-      const fixed =
-        declaredWidth && /^(\d+(?:\.\d+)?)\s*(?:px)?$/.exec(declaredWidth);
-      const percent =
-        declaredWidth && /^(\d+(?:\.\d+)?)\s*%$/.exec(declaredWidth);
+      const fixed = declaredWidth && /^(\d+(?:\.\d+)?)\s*(?:px)?$/.exec(declaredWidth);
+      const percent = declaredWidth && /^(\d+(?:\.\d+)?)\s*%$/.exec(declaredWidth);
       const available = percent
         ? (USUAL_FIGURE_WIDTH * Number(percent[1])) / 100
         : fixed
           ? Number(fixed[1])
           : USUAL_FIGURE_WIDTH;
-      scale =
-        width && width > 0
-          ? Math.min(USUAL_FIGURE_WIDTH, available) / width
-          : undefined;
+      scale = width && width > 0 ? Math.min(USUAL_FIGURE_WIDTH, available) / width : undefined;
     }
     const fontSize = declaredSize(node, size);
     // Check only a text element or a flowing element's own text, not the
@@ -550,24 +512,12 @@ export type PreansweredQuestion = {
  * its whole question required. Text fields keep their prefilled text.
  */
 export function preansweredQuestions(body: string): PreansweredQuestion[] {
-  const document = parseDocument(body, {
-    decodeEntities: true,
-    withStartIndices: true,
-  });
-  const questions = new Map<
-    string,
-    PreansweredQuestion & { required: boolean }
-  >();
+  const document = parseDocument(body, { decodeEntities: true, withStartIndices: true });
+  const questions = new Map<string, PreansweredQuestion & { required: boolean }>();
   const question = (name: string) => {
     const known = questions.get(name);
     if (known) return known;
-    const fresh = {
-      name,
-      answered: "",
-      picks: [],
-      chooseAt: [],
-      required: false,
-    };
+    const fresh = { name, answered: "", picks: [], chooseAt: [], required: false };
     questions.set(name, fresh);
     return fresh;
   };
@@ -594,9 +544,7 @@ export function preansweredQuestions(body: string): PreansweredQuestion[] {
         const entry = question(name);
         if (attrs.required !== undefined) entry.required = true;
         const opening = openingOptions(node);
-        const valued = opening.options.filter(
-          (option) => optionValue(option) !== "",
-        );
+        const valued = opening.options.filter((option) => optionValue(option) !== "");
         if (valued.length === 0) continue;
         entry.answered ||= `"${optionValue(valued[0] as ControlNode)}" is selected`;
         for (const option of valued) {
@@ -625,11 +573,7 @@ export function preansweredQuestions(body: string): PreansweredQuestion[] {
  * (`data-inf-write-in`) and a select's empty Choose option are no options:
  * one card can end a question with the row and another mark it options-only.
  */
-export type CardChoiceQuestion = {
-  name: string;
-  legend: string;
-  values: string[];
-};
+export type CardChoiceQuestion = { name: string; legend: string; values: string[] };
 
 /** Every choice question in a body, by name, its values sorted and distinct. */
 export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
@@ -643,8 +587,7 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
   };
   const legendOf = (fieldset: ControlNode): string => {
     const legend = (fieldset.children as ControlNode[] | undefined)?.find(
-      (child) =>
-        ELEMENT_TYPES.has(child.type) && child.name?.toLowerCase() === "legend",
+      (child) => ELEMENT_TYPES.has(child.type) && child.name?.toLowerCase() === "legend",
     );
     return legend ? textOf(legend).replace(/\s+/g, " ").trim() : "";
   };
@@ -661,9 +604,7 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
         add(
           name,
           legend,
-          attrs["data-inf-write-in"] === undefined
-            ? (attrs.value ?? "on")
-            : undefined,
+          attrs["data-inf-write-in"] === undefined ? (attrs.value ?? "on") : undefined,
         );
         continue;
       }
@@ -674,10 +615,7 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
             add(name, legend, optionValue(option));
         continue;
       }
-      walk(
-        node.children ?? [],
-        tag === "fieldset" ? legendOf(node) || legend : legend,
-      );
+      walk(node.children ?? [], tag === "fieldset" ? legendOf(node) || legend : legend);
     }
   };
   walk(document.children as unknown as DomNode[], "");
@@ -730,12 +668,7 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
   const question = (name: string): Entry => {
     const known = questions.get(name);
     if (known) return known;
-    const fresh: Entry = {
-      required: false,
-      values: [],
-      labels: [],
-      marked: [],
-    };
+    const fresh: Entry = { required: false, values: [], labels: [], marked: [] };
     questions.set(name, fresh);
     return fresh;
   };
@@ -749,10 +682,8 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
       if (tag === "fieldset" && attrs.disabled !== undefined) continue;
       if ((tag === "input" || tag === "select" || tag === "textarea") && name) {
         if (attrs.disabled !== undefined) continue;
-        const type =
-          tag === "input" ? (attrs.type ?? "text").toLowerCase() : tag;
-        if (["submit", "button", "reset", "image", "file"].includes(type))
-          continue;
+        const type = tag === "input" ? (attrs.type ?? "text").toLowerCase() : tag;
+        if (["submit", "button", "reset", "image", "file"].includes(type)) continue;
         const entry = question(name);
         if (attrs.required !== undefined) entry.required = true;
         if (type === "radio" || type === "checkbox") {
@@ -760,8 +691,7 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
           const value = attrs.value ?? "on";
           if (value === "") continue;
           const label = labelOf(node) || value;
-          if (hasHook(attrs, "recommended"))
-            entry.marked.push({ value, label });
+          if (hasHook(attrs, "recommended")) entry.marked.push({ value, label });
           else if (attrs.checked !== undefined) {
             entry.values.push(value);
             entry.labels.push(label);
@@ -770,8 +700,7 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
         }
         if (type === "select") {
           const options = selectOptions(node).filter(
-            ({ option, disabled }) =>
-              !disabled && !hasHook(option.attribs, "write-in"),
+            ({ option, disabled }) => !disabled && !hasHook(option.attribs, "write-in"),
           );
           for (const { option } of options) {
             const value = optionValue(option);
@@ -786,10 +715,7 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
           }
           continue;
         }
-        const value =
-          type === "textarea"
-            ? textOf(node).trim()
-            : (attrs.value ?? "").trim();
+        const value = type === "textarea" ? textOf(node).trim() : (attrs.value ?? "").trim();
         if (value) {
           entry.values.push(value);
           entry.labels.push("");
@@ -803,12 +729,8 @@ export function recommendedAnswers(body: string): CardAnswer[] | undefined {
   const answers: CardAnswer[] = [];
   for (const [name, entry] of questions) {
     // A marked recommendation outranks what the body wrote picked, as the bridge reads it.
-    const values = entry.marked.length
-      ? entry.marked.map((item) => item.value)
-      : entry.values;
-    const labels = entry.marked.length
-      ? entry.marked.map((item) => item.label)
-      : entry.labels;
+    const values = entry.marked.length ? entry.marked.map((item) => item.value) : entry.values;
+    const labels = entry.marked.length ? entry.marked.map((item) => item.label) : entry.labels;
     if (values.length === 0) {
       if (entry.required) return undefined;
       continue;
@@ -847,10 +769,7 @@ export type UnmarkedSkippable = { name: string; at: number };
 
 export function unmarkedSkippableQuestions(body: string): UnmarkedSkippable[] {
   return [...cardQuestions(body).entries()]
-    .filter(
-      ([, entry]) =>
-        entry.offered && !entry.required && !entry.marked && !entry.answered,
-    )
+    .filter(([, entry]) => entry.offered && !entry.required && !entry.marked && !entry.answered)
     .map(([name, entry]) => ({ name, at: entry.at }));
 }
 
@@ -881,11 +800,7 @@ const OPTIONS_ONLY_MARK = "data-inf-options-only";
  * checkbox, or its select's last option - where a row would go; -1 when the
  * markup gives none.
  */
-export type WriteInGap = {
-  name: string;
-  control: "radio" | "checkbox" | "select";
-  at: number;
-};
+export type WriteInGap = { name: string; control: "radio" | "checkbox" | "select"; at: number };
 
 /**
  * Every choice question in a body that offers options with no Something
@@ -901,23 +816,12 @@ export function writeInGaps(body: string): WriteInGap[] {
     withStartIndices: true,
     withEndIndices: true,
   });
-  type Entry = WriteInGap & {
-    offered: number;
-    writeIn: boolean;
-    optionsOnly: boolean;
-  };
+  type Entry = WriteInGap & { offered: number; writeIn: boolean; optionsOnly: boolean };
   const questions = new Map<string, Entry>();
   const question = (name: string, control: WriteInGap["control"]): Entry => {
     const known = questions.get(name);
     if (known) return known;
-    const fresh = {
-      name,
-      control,
-      at: -1,
-      offered: 0,
-      writeIn: false,
-      optionsOnly: false,
-    };
+    const fresh = { name, control, at: -1, offered: 0, writeIn: false, optionsOnly: false };
     questions.set(name, fresh);
     return fresh;
   };
@@ -937,9 +841,7 @@ export function writeInGaps(body: string): WriteInGap[] {
         if (hasHook(attrs, "write-in")) entry.writeIn = true;
         else if ((attrs.value ?? "on") !== "") entry.offered += 1;
         if (optionsOnly) entry.optionsOnly = true;
-        entry.at = past(
-          node.parent?.name?.toLowerCase() === "label" ? node.parent : node,
-        );
+        entry.at = past(node.parent?.name?.toLowerCase() === "label" ? node.parent : node);
         continue;
       }
       if (tag === "select" && name && attrs.disabled === undefined) {
@@ -949,8 +851,7 @@ export function writeInGaps(body: string): WriteInGap[] {
           else if (optionValue(option) !== "") entry.offered += 1;
           entry.at = past(option);
         }
-        if (optionsOnly || hasHook(attrs, "options-only"))
-          entry.optionsOnly = true;
+        if (optionsOnly || hasHook(attrs, "options-only")) entry.optionsOnly = true;
         continue;
       }
       if (tag === "fieldset" && attrs.disabled !== undefined) continue;
@@ -1006,9 +907,7 @@ function anythingElseRefusal(body: string): string | undefined {
     }
   };
   walk(document.children as unknown as DomNode[]);
-  const staged = new RegExp(
-    `inf\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`,
-  ).test(body);
+  const staged = new RegExp(`inf\\.stage\\(\\s*["'\`]${ANYTHING_ELSE_ANSWER}["'\`]`).test(body);
   if (!named && !staged) return undefined;
   return `the name "${ANYTHING_ELSE_ANSWER}" ${ANYTHING_ELSE_TAKEN_WORDS}, which the app draws above the buttons and sends with the button the captain clicks; rename your control or setting, or drop it if it only asked for further comments.`;
 }
@@ -1020,9 +919,7 @@ function anythingElseRefusal(body: string): string | undefined {
 export function lintCardShape(card: ShapedCard): string | undefined {
   // Consent: the host's own effect is the agent-down cards' and no agent's:
   // an agent that wants the captain in Settings declares open.
-  const hostEffect = card.actions.find(
-    (action) => action.effect?.kind === "host",
-  );
+  const hostEffect = card.actions.find((action) => action.effect?.kind === "host");
   if (hostEffect) {
     return `action "${hostEffect.id}" carries a host effect, which only the app's own cards may; declare settle or open, or no effect for a choice that returns to you.`;
   }
@@ -1111,9 +1008,7 @@ export type CardLintContext = {
    * The task's newest open card its crewmate emitted (WI-12). Absent = the
    * boundary cannot see the stack.
    */
-  openCrewmateCard?: (
-    taskId: string,
-  ) => { id: string; title: string } | undefined;
+  openCrewmateCard?: (taskId: string) => { id: string; title: string } | undefined;
   /** Whether a resolved card id is an open Firstmate card on the task (a revision). */
   isOpenFirstmateCard?: (cardId: string, taskId: string) => boolean;
   /**
@@ -1162,9 +1057,7 @@ export function closedTaskChoiceRefusal(taskId: string): string {
 export function settleNeedsTaskRefusal(
   card: Pick<EmittedCard, "actions" | "taskId">,
 ): string | undefined {
-  const settle = card.actions.find(
-    (action) => settleEffectOf(action) || mergeEffectOf(action),
-  );
+  const settle = card.actions.find((action) => settleEffectOf(action) || mergeEffectOf(action));
   if (settle && !card.taskId) {
     return `action "${settle.id}" carries a merge or discard effect, so the card must pass task_id; without it the host cannot tell which task to merge or discard and the button does nothing.`;
   }
@@ -1218,10 +1111,7 @@ export function steerNotAnswerRefusal(
  * settle-needs-a-task check (the decision-integrity rules), then the shared
  * shape rules.
  */
-export function lintFirstmateCard(
-  card: EmittedCard,
-  context: CardLintContext,
-): string | undefined {
+export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): string | undefined {
   // Attach first (task-system P1): a task_id must name a record. A note is
   // the first mate's own card and names no task, apart from a review relay
   // (INF-2714); its tasks ride `related`, each of which must name a record.
@@ -1232,10 +1122,7 @@ export function lintFirstmateCard(
     card.actions.length === 0 &&
     card.taskId &&
     !card.reviewTaskId &&
-    !(
-      card.id &&
-      context.openCardOnTask?.(context.resolveCardId(card.id), card.taskId)
-    )
+    !(card.id && context.openCardOnTask?.(context.resolveCardId(card.id), card.taskId))
   ) {
     return NOTE_NAMES_TASK_REFUSAL;
   }
@@ -1243,18 +1130,13 @@ export function lintFirstmateCard(
     ? card.relatedTaskIds?.find((ref) => !context.taskResolves?.(ref))
     : undefined;
   if (unknownRelated) return unknownRelatedRefusal(unknownRelated);
-  if (
-    card.taskId &&
-    card.actions.length > 0 &&
-    context.taskClosed?.(card.taskId)
-  ) {
+  if (card.taskId && card.actions.length > 0 && context.taskClosed?.(card.taskId)) {
     return closedTaskChoiceRefusal(card.taskId);
   }
   // Consent: opening a task's browser with the captain in control is its
   // crewmate's request alone (docs/task-browser.md, "Asking for help").
   const browserOpen = card.actions.find(
-    (action) =>
-      action.effect?.kind === "open" && action.effect.target === "browser",
+    (action) => action.effect?.kind === "open" && action.effect.target === "browser",
   );
   if (browserOpen) {
     return `action "${browserOpen.id}" opens a task's browser, which only that task's crewmate may ask the captain to take over; declare open on settings, subscriptions or projects, or no effect.`;
@@ -1271,19 +1153,16 @@ export function lintFirstmateCard(
   // that message, so it passes (INF-8950 finding 5).
   const typed = context.readTypedMessage?.() === true;
   const answersTyped = typed && card.answering === true;
-  const spokenOf = [
-    ...new Set([card.taskId, ...(card.relatedTaskIds ?? [])]),
-  ].filter((taskId): taskId is string => Boolean(taskId));
+  const spokenOf = [...new Set([card.taskId, ...(card.relatedTaskIds ?? [])])].filter(
+    (taskId): taskId is string => Boolean(taskId),
+  );
   for (const taskId of context.openCrewmateCard ? spokenOf : []) {
     const crewCard = context.openCrewmateCard?.(taskId);
     // A revision is read against the card's own task when it has one, so a
     // card on A that names B stays revisable once B's crewmate carded it.
     const revising =
       card.id !== undefined &&
-      context.isOpenFirstmateCard?.(
-        context.resolveCardId(card.id),
-        card.taskId ?? taskId,
-      ) === true;
+      context.isOpenFirstmateCard?.(context.resolveCardId(card.id), card.taskId ?? taskId) === true;
     if (crewCard && !revising && !answersTyped)
       return steerNotAnswerRefusal(taskId, crewCard, typed);
   }
@@ -1353,16 +1232,7 @@ export const COMPLETION_PICTURES_REFUSAL =
  * stylesheet draws it as `[data-inf-new]::before`, and these generate no
  * `::before` box in the app's Chromium (measured in the card frame, FI3-770).
  */
-const NO_NEW_TAG = new Set([
-  "img",
-  "svg",
-  "video",
-  "canvas",
-  "iframe",
-  "object",
-  "embed",
-  "input",
-]);
+const NO_NEW_TAG = new Set(["img", "svg", "video", "canvas", "iframe", "object", "embed", "input"]);
 
 function untaggedNewMark(body: string): string | undefined {
   const find = (nodes: DomNode[]): string | undefined => {
@@ -1377,10 +1247,7 @@ function untaggedNewMark(body: string): string | undefined {
     }
     return undefined;
   };
-  return find(
-    parseDocument(body, { decodeEntities: true })
-      .children as unknown as DomNode[],
-  );
+  return find(parseDocument(body, { decodeEntities: true }).children as unknown as DomNode[]);
 }
 
 export function untaggedNewMarkRefusal(element: string): string {
@@ -1422,19 +1289,13 @@ export function lintCrewmateCard(
   ) {
     return undefined;
   }
-  const headings = bodyHeadings(card.body).map((heading) =>
-    heading.toLowerCase(),
-  );
+  const headings = bodyHeadings(card.body).map((heading) => heading.toLowerCase());
   let cursor = 0;
-  const outline = options.tieredStory
-    ? TIERED_STORY_HEADINGS
-    : COMPLETION_CARD_HEADINGS;
+  const outline = options.tieredStory ? TIERED_STORY_HEADINGS : COMPLETION_CARD_HEADINGS;
   // The host writes a saved story's outline itself, in English; a free-form
   // merge card may head its sections in the captain's language instead
   // (INF-3674), as the catalog words them for the language the app speaks.
-  const inLanguage = options.tieredStory
-    ? undefined
-    : languageCompletionHeadings();
+  const inLanguage = options.tieredStory ? undefined : languageCompletionHeadings();
   for (const [index, heading] of outline.entries()) {
     const translated = inLanguage?.[index];
     const at = Math.min(
@@ -1459,9 +1320,7 @@ export function lintCrewmateCard(
   if (noPictureSentence) return undefined;
   const section = (english: string, translated: string | undefined) =>
     sections.get(english.toLowerCase()) ??
-    (translated === undefined
-      ? undefined
-      : sections.get(translated.toLowerCase()));
+    (translated === undefined ? undefined : sections.get(translated.toLowerCase()));
   const before = section(COMPLETION_CARD_HEADINGS[2], inLanguage?.[2]);
   const after = section(COMPLETION_CARD_HEADINGS[3], inLanguage?.[3]);
   if (!after || after.pictures === 0) return COMPLETION_PICTURES_REFUSAL;

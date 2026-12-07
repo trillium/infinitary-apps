@@ -33,12 +33,7 @@ import { storyPartRefusal } from "./changePresentation";
 
 /** The one settle effect a merge offer carries (cards/tasks/agents P1): the host resolves the posture. */
 const MERGE = { kind: "merge", after: "close" } as const;
-const MERGE_ACTION = {
-  id: "merge",
-  label: "Merge PR",
-  default: true,
-  effect: MERGE,
-} as const;
+const MERGE_ACTION = { id: "merge", label: "Merge PR", default: true, effect: MERGE } as const;
 /**
  * A completion decision as the crewmate lint reads it: the crewmate declares
  * the merge and the host writes the merge and discard pair before the lint
@@ -46,12 +41,7 @@ const MERGE_ACTION = {
  */
 const COMPLETION_PAIR = [
   MERGE_ACTION,
-  {
-    id: "discard",
-    label: "Discard",
-    danger: true,
-    effect: { kind: "settle", mode: "discard" },
-  },
+  { id: "discard", label: "Discard", danger: true, effect: { kind: "settle", mode: "discard" } },
 ] as const;
 
 /**
@@ -247,22 +237,14 @@ describe("lintCardShape (both boundaries)", () => {
       '<p>Ship it?</p><input type="text" name="anything_else">',
       '<div data-inf-preview><script>inf.stage("anything_else", "{}")</script></div>',
     ]) {
-      expect(lintCardShape(decision({ body })), body).toContain(
-        ANYTHING_ELSE_TAKEN_WORDS,
-      );
+      expect(lintCardShape(decision({ body })), body).toContain(ANYTHING_ELSE_TAKEN_WORDS);
     }
     // Another name, or a note with no buttons to send it, is the author's own.
     expect(
-      lintCardShape(
-        decision({ body: '<p>Ship it?</p><textarea name="notes"></textarea>' }),
-      ),
+      lintCardShape(decision({ body: '<p>Ship it?</p><textarea name="notes"></textarea>' })),
     ).toBeUndefined();
     expect(
-      lintCardShape(
-        note({
-          body: '<p>Shipped.</p><textarea name="anything_else"></textarea>',
-        }),
-      ),
+      lintCardShape(note({ body: '<p>Shipped.</p><textarea name="anything_else"></textarea>' })),
     ).toBeUndefined();
   });
 
@@ -275,32 +257,14 @@ describe("lintCardShape (both boundaries)", () => {
       ["<p>Serving on 127.0.0.1:3000 now.</p>", "127.0.0.1:3000"],
       ["<p>Bound to [::1]:9000.</p>", "[::1]:9000"],
       ["<p>Listening on 0.0.0.0:8300.</p>", "0.0.0.0:8300"],
-      [
-        '<p>See <a href="http://localhost:4000/x">the page</a>.</p>',
-        "localhost:4000",
-      ],
-      [
-        '<p>Shown:</p><img src="x.png" alt="the app at localhost:8300">',
-        "localhost:8300",
-      ],
-      [
-        '<p>Open it.</p><input name="u" value="http://localhost:8300/">',
-        "localhost:8300",
-      ],
-      [
-        '<p>Open it.</p><input name="u" placeholder="localhost:3000">',
-        "localhost:3000",
-      ],
-      [
-        '<p>Ask:</p><button data-inf-draft="Is localhost:8300 up?">Ask</button>',
-        "localhost:8300",
-      ],
+      ['<p>See <a href="http://localhost:4000/x">the page</a>.</p>', "localhost:4000"],
+      ['<p>Shown:</p><img src="x.png" alt="the app at localhost:8300">', "localhost:8300"],
+      ['<p>Open it.</p><input name="u" value="http://localhost:8300/">', "localhost:8300"],
+      ['<p>Open it.</p><input name="u" placeholder="localhost:3000">', "localhost:3000"],
+      ['<p>Ask:</p><button data-inf-draft="Is localhost:8300 up?">Ask</button>', "localhost:8300"],
       ["<p>Open app.localhost:1355 now.</p>", "app.localhost:1355"],
       ["<p>Open a.b.localhost:1355 now.</p>", "a.b.localhost:1355"],
-      [
-        "<p>Open localhost.localdomain:8300 now.</p>",
-        "localhost.localdomain:8300",
-      ],
+      ["<p>Open localhost.localdomain:8300 now.</p>", "localhost.localdomain:8300"],
       ["<p>Bound to [0:0:0:0:0:0:0:1]:9000.</p>", "[0:0:0:0:0:0:0:1]:9000"],
     ];
     for (const [body, name] of hits) {
@@ -309,12 +273,11 @@ describe("lintCardShape (both boundaries)", () => {
       expect(refusal, body).toContain(`"${name}"`);
     }
     // The repair keeps the card's own port.
-    expect(
-      lintCardShape(note({ body: "<p>Open localhost:5173.</p>" })),
-    ).toContain("with the same port (name:5173)");
+    expect(lintCardShape(note({ body: "<p>Open localhost:5173.</p>" }))).toContain(
+      "with the same port (name:5173)",
+    );
     // A card that gave no port gets no invented one, and no real computer's name.
-    const noPort =
-      lintCardShape(note({ body: "<p>Open localhost to look.</p>" })) ?? "";
+    const noPort = lintCardShape(note({ body: "<p>Open localhost to look.</p>" })) ?? "";
     expect(noPort).toContain(LOOPBACK_NAME_WORDS);
     expect(noPort).not.toMatch(/port|macbook|8300/);
     // The browser button's label travels in the card's attachment and is read.
@@ -325,15 +288,12 @@ describe("lintCardShape (both boundaries)", () => {
       }),
     ).toContain(LOOPBACK_NAME_WORDS);
     expect(
-      lintCardShape({
-        ...note({ body: "<p>Ready.</p>" }),
-        attachment: { label: "View booking" },
-      }),
+      lintCardShape({ ...note({ body: "<p>Ready.</p>" }), attachment: { label: "View booking" } }),
     ).toBeUndefined();
     // A decision's title is card text too.
-    expect(
-      lintCardShape(decision({ title: "Is localhost:8300 right?" })),
-    ).toContain(LOOPBACK_NAME_WORDS);
+    expect(lintCardShape(decision({ title: "Is localhost:8300 right?" }))).toContain(
+      LOOPBACK_NAME_WORDS,
+    );
     // An action's label is card text too.
     expect(
       lintCardShape(
@@ -351,9 +311,7 @@ describe("lintCardShape (both boundaries)", () => {
       "<p>Open 1127.0.0.1 or 127.0.0.1.5 or mylocalhost or localhost.example.com or app.localhost.example.com.</p>",
       "<p>Done.</p><figure><script>const u = 'http://localhost:8300';</script></figure>",
     ]) {
-      expect(lintCardShape(note({ body })) ?? "", body).not.toContain(
-        LOOPBACK_NAME_WORDS,
-      );
+      expect(lintCardShape(note({ body })) ?? "", body).not.toContain(LOOPBACK_NAME_WORDS);
     }
   });
 
@@ -406,22 +364,10 @@ describe("lintCardShape (both boundaries)", () => {
           } as ShapedCard["riskDeclaration"],
         },
       ],
-      [
-        "planParts title",
-        { planParts: [{ id: "p", title: named, goal: "g", needs: [] }] },
-      ],
-      [
-        "planParts goal",
-        { planParts: [{ id: "p", title: "t", goal: named, needs: [] }] },
-      ],
-      [
-        "browserHandoff reason",
-        { browserHandoff: { site: "s", reason: named, after: "a" } },
-      ],
-      [
-        "browserHandoff after",
-        { browserHandoff: { site: "s", reason: "r", after: named } },
-      ],
+      ["planParts title", { planParts: [{ id: "p", title: named, goal: "g", needs: [] }] }],
+      ["planParts goal", { planParts: [{ id: "p", title: "t", goal: named, needs: [] }] }],
+      ["browserHandoff reason", { browserHandoff: { site: "s", reason: named, after: "a" } }],
+      ["browserHandoff after", { browserHandoff: { site: "s", reason: "r", after: named } }],
       ["allows covers", { allows: { action: "yes", covers: named } }],
       ["standing covers", { standing: { covers: named } }],
       ["reply", { reply: named }],
@@ -432,18 +378,12 @@ describe("lintCardShape (both boundaries)", () => {
       expect(refusal, field).toContain(`the card's ${field.split(" ")[0]}`);
       expect(refusal, field).toContain("(name:5173)");
     }
-    expect(
-      lintCardShape({ ...note(), reply: "Open studio:5173" }),
-    ).toBeUndefined();
+    expect(lintCardShape({ ...note(), reply: "Open studio:5173" })).toBeUndefined();
     // A hand-off's site is the page's own address, which a served page makes a loopback one.
     expect(
       lintCardShape({
         ...note(),
-        browserHandoff: {
-          site: "localhost:5173",
-          reason: "Sign in",
-          after: "I fill the form",
-        },
+        browserHandoff: { site: "localhost:5173", reason: "Sign in", after: "I fill the form" },
       }),
     ).toBeUndefined();
   });
@@ -456,23 +396,17 @@ describe("lintCardShape (both boundaries)", () => {
       "<p>Paste the key.</p><INPUT TYPE='Password' name='key'>",
       '<p>Paste the key.</p><figure><script>const i=document.createElement("input");i.setAttribute("type","password");</script></figure>',
     ]) {
-      expect(lintCardShape(decision({ body })), body).toBe(
-        PASSWORD_FIELD_REFUSAL,
-      );
+      expect(lintCardShape(decision({ body })), body).toBe(PASSWORD_FIELD_REFUSAL);
     }
     for (const body of [
       '<p>The form reads:</p><pre><code>&lt;input type="password" name="key"&gt;</code></pre>',
       "<p>Set <code>type='password'</code> on the field.</p>",
     ]) {
-      expect(lintCardShape(decision({ body })), body).not.toBe(
-        PASSWORD_FIELD_REFUSAL,
-      );
+      expect(lintCardShape(decision({ body })), body).not.toBe(PASSWORD_FIELD_REFUSAL);
     }
     expect(
       lintCardShape(
-        decision({
-          body: '<p>Which password manager?</p><input type="text" name="manager">',
-        }),
+        decision({ body: '<p>Which password manager?</p><input type="text" name="manager">' }),
       ),
     ).not.toBe(PASSWORD_FIELD_REFUSAL);
   });
@@ -482,35 +416,25 @@ describe("lintCardShape (both boundaries)", () => {
     // decision's first paragraph has 3 sentences" four times running.
     const escaped =
       "&lt;p&gt;PR #140 fixes Observe's streaming transcript to auto-scroll.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;CI green.&lt;/li&gt;&lt;/ul&gt;";
-    expect(lintCardShape(decision({ body: escaped }))).toBe(
+    expect(lintCardShape(decision({ body: escaped }))).toBe(ESCAPED_BODY_REFUSAL);
+    expect(lintCardShape(note({ body: escaped }))).toBe(ESCAPED_BODY_REFUSAL);
+    expect(lintCardShape(decision({ body: "&lt;p&gt;Merge it.&lt;/p&gt;" }))).toBe(
       ESCAPED_BODY_REFUSAL,
     );
-    expect(lintCardShape(note({ body: escaped }))).toBe(ESCAPED_BODY_REFUSAL);
-    expect(
-      lintCardShape(decision({ body: "&lt;p&gt;Merge it.&lt;/p&gt;" })),
-    ).toBe(ESCAPED_BODY_REFUSAL);
     // A literal tag inside real markup is a code sample, and renders as one.
     expect(
       lintCardShape(
-        decision({
-          body: "<p>Use &lt;details&gt; for the rest.</p><ul><li>x</li></ul>",
-        }),
+        decision({ body: "<p>Use &lt;details&gt; for the rest.</p><ul><li>x</li></ul>" }),
       ),
     ).toBeUndefined();
-    expect(
-      lintCardShape(note({ body: "Codex has 62% left; 3 &lt; 4." })),
-    ).toBeUndefined();
+    expect(lintCardShape(note({ body: "Codex has 62% left; 3 &lt; 4." }))).toBeUndefined();
   });
 
   it("a card with an action is a decision, whatever it was meant as: it marks its default", () => {
     // One card shape (cards/tasks/agents P1): nothing declares "note", so a
     // fact that carries a next step is held to the decision rules.
     const leave = { id: "leave-it", label: "Leave it" };
-    expect(
-      lintCardShape(
-        note({ actions: [{ id: "file-it", label: "File it" }, leave] }),
-      ),
-    ).toMatch(
+    expect(lintCardShape(note({ actions: [{ id: "file-it", label: "File it" }, leave] }))).toMatch(
       /a decision marks the step you would take: set default true on exactly one action/,
     );
     expect(
@@ -542,9 +466,7 @@ describe("lintCardShape (both boundaries)", () => {
       const refusal = lintCardShape(
         decision({
           body: '<p>Reduced motion needs one answer.</p><fieldset><legend>When motion is reduced</legend><label><input type="radio" name="motion" value="instant" required data-inf-recommended> Instant reveal</label><label><input type="radio" name="motion" value="fade" required> Short fade</label></fieldset>',
-          actions: [
-            { id: "save-answer", label: "Save this answer", default: true },
-          ],
+          actions: [{ id: "save-answer", label: "Save this answer", default: true }],
         }),
       );
       expect(refusal).toContain(
@@ -560,34 +482,27 @@ describe("lintCardShape (both boundaries)", () => {
         "a decision gives 2 or 3 actions, and this one gives 4 (choice-1, choice-2, choice-3, choice-4)",
       );
       expect(refusal).toContain("ask anything finer as a question in the body");
-      expect(lintCardShape(decision({ actions: actions(6) }))).toContain(
-        "this one gives 6",
-      );
+      expect(lintCardShape(decision({ actions: actions(6) }))).toContain("this one gives 6");
     });
 
     it("counts before the default, so one fix answers both", () => {
-      expect(
-        lintCardShape(
-          decision({ actions: [{ id: "file-it", label: "File it" }] }),
-        ),
-      ).toContain("this one gives 1");
+      expect(lintCardShape(decision({ actions: [{ id: "file-it", label: "File it" }] }))).toContain(
+        "this one gives 1",
+      );
     });
 
     it("holds a preview that offers a choice to it too", () => {
-      const preview =
-        "<style>.x{}</style><button data-inf-action='choice-1'>Pick</button>";
-      expect(
-        lintCardShape(decision({ body: preview, actions: actions(1) })),
-      ).toContain("this one gives 1");
-      expect(
-        lintCardShape(decision({ body: preview, actions: actions(2) })),
-      ).toBeUndefined();
+      const preview = "<style>.x{}</style><button data-inf-action='choice-1'>Pick</button>";
+      expect(lintCardShape(decision({ body: preview, actions: actions(1) }))).toContain(
+        "this one gives 1",
+      );
+      expect(lintCardShape(decision({ body: preview, actions: actions(2) }))).toBeUndefined();
     });
 
     it("applies at both boundaries, and a crewmate completion decision passes with the host's pair", () => {
-      expect(
-        lintFirstmateCard(decision({ actions: actions(1) }), context()),
-      ).toContain("a decision gives 2 or 3 actions");
+      expect(lintFirstmateCard(decision({ actions: actions(1) }), context())).toContain(
+        "a decision gives 2 or 3 actions",
+      );
       expect(lintCrewmateCard(decision({ actions: actions(4) }))).toContain(
         "a decision gives 2 or 3 actions",
       );
@@ -596,9 +511,7 @@ describe("lintCardShape (both boundaries)", () => {
           `<h3>${heading}</h3><p>Tests pass.</p>${heading === "Before" || heading === "After" ? PICTURE : ""}`,
       ).join("");
       expect(
-        lintCrewmateCard(
-          decision({ body: outline, actions: [...COMPLETION_PAIR] }),
-        ),
+        lintCrewmateCard(decision({ body: outline, actions: [...COMPLETION_PAIR] })),
       ).toBeUndefined();
       const own = actions(3).map(({ default: _default, ...action }) => action);
       expect(
@@ -613,11 +526,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCrewmateCard(
           decision({
             body: outline,
-            actions: [
-              own[0],
-              own[1],
-              ...COMPLETION_PAIR,
-            ] as EmittedCard["actions"],
+            actions: [own[0], own[1], ...COMPLETION_PAIR] as EmittedCard["actions"],
           }),
         ),
       ).toContain("this one gives 4 (choice-1, choice-2, merge, discard)");
@@ -632,11 +541,7 @@ describe("lintCardShape (both boundaries)", () => {
         lintCrewmateCard(
           decision({
             body: outline,
-            actions: [
-              own[0],
-              ...COMPLETION_PAIR,
-              careful,
-            ] as EmittedCard["actions"],
+            actions: [own[0], ...COMPLETION_PAIR, careful] as EmittedCard["actions"],
           }),
         ),
       ).toBeUndefined();
@@ -645,9 +550,7 @@ describe("lintCardShape (both boundaries)", () => {
 
   it("shows the 3,885-character delivered note without headings: its length is its author's (INF-484 move 5)", () => {
     expect(
-      lintCardShape(
-        note({ title: "What delivered means", body: DELIVERED_NOTE }),
-      ),
+      lintCardShape(note({ title: "What delivered means", body: DELIVERED_NOTE })),
     ).toBeUndefined();
   });
 
@@ -696,28 +599,24 @@ describe("lintCardShape (both boundaries)", () => {
     // A named control is a question on a preview too (INF-8777's approved plan).
     const picked =
       '<fieldset><legend>Course</legend><label><input type="radio" name="course" value="north" required checked> North</label></fieldset>';
-    expect(
-      lintCardShape({ ...prototype, body: `${prototype.body}${picked}` }),
-    ).toContain('the required question "course" arrives already answered');
+    expect(lintCardShape({ ...prototype, body: `${prototype.body}${picked}` })).toContain(
+      'the required question "course" arrives already answered',
+    );
     // Its own settings stay out of the question rules: a hidden field and a staged value.
     const settings =
       '<input type="hidden" name="course" value="north"><script>inf.stage("speed", { knots: 12 });</script>';
-    expect(
-      lintCardShape({ ...prototype, body: `${prototype.body}${settings}` }),
-    ).toBeUndefined();
+    expect(lintCardShape({ ...prototype, body: `${prototype.body}${settings}` })).toBeUndefined();
     // The decision rules still do - a preview that offers a choice marks one.
     expect(
       lintCardShape({
         ...prototype,
-        actions: prototype.actions.map(
-          ({ default: _default, ...action }) => action,
-        ),
+        actions: prototype.actions.map(({ default: _default, ...action }) => action),
       }),
     ).toMatch(/default true/);
     // A body of prose with the same question is still held to them.
-    expect(
-      lintCardShape({ ...prototype, body: `<p>Hold the course.</p>${picked}` }),
-    ).toContain('the required question "course" arrives already answered');
+    expect(lintCardShape({ ...prototype, body: `<p>Hold the course.</p>${picked}` })).toContain(
+      'the required question "course" arrives already answered',
+    );
     // So is one that only brings a style sheet: it runs no controls of its
     // own, so its questions are questions (INF-5452).
     expect(
@@ -745,9 +644,9 @@ describe("lintCardShape (both boundaries)", () => {
     expect(lintCardShape(moving)).toBeUndefined();
     const answered =
       '<fieldset><legend>Ship it?</legend><label><input type="radio" name="ship" value="yes" required checked> Yes</label></fieldset>';
-    expect(
-      lintCardShape({ ...moving, body: `${moving.body}${answered}` }),
-    ).toContain('the required question "ship" arrives already answered');
+    expect(lintCardShape({ ...moving, body: `${moving.body}${answered}` })).toContain(
+      'the required question "ship" arrives already answered',
+    );
     // The same script outside its figure makes the body a preview, which asks
     // its named questions all the same (INF-8777's approved plan).
     expect(
@@ -784,26 +683,14 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required radio or checkbox written checked, naming the question and the fix", () => {
       const radio = lintCardShape(
-        asking(
-          UNPICKED.replace(
-            'value="project" data-inf-recommended',
-            'value="project" checked',
-          ),
-        ),
+        asking(UNPICKED.replace('value="project" data-inf-recommended', 'value="project" checked')),
       );
-      expect(radio).toContain(
-        'the required question "audience" arrives already answered',
-      );
+      expect(radio).toContain('the required question "audience" arrives already answered');
       expect(radio).toContain('"project" is checked');
       expect(radio).toContain("data-inf-recommended");
       expect(
         lintCardShape(
-          asking(
-            UNPICKED.replace(
-              'value="summary" required',
-              'value="summary" required checked',
-            ),
-          ),
+          asking(UNPICKED.replace('value="summary" required', 'value="summary" required checked')),
         ),
       ).toContain(
         'the required question "include" arrives already answered ("summary" is checked)',
@@ -812,12 +699,7 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses a required select that opens on a value, marked or by default", () => {
       const marked = lintCardShape(
-        asking(
-          UNPICKED.replace(
-            'value="weekly" data-inf-recommended',
-            'value="weekly" selected',
-          ),
-        ),
+        asking(UNPICKED.replace('value="weekly" data-inf-recommended', 'value="weekly" selected')),
       );
       expect(marked).toContain(
         'the required question "often" arrives already answered ("weekly" is selected)',
@@ -857,18 +739,14 @@ describe("lintCardShape (both boundaries)", () => {
       const disabled = `<label><input type="radio" name="locked" value="a" checked disabled required> Locked</label>`;
       const blank = `<label><input type="radio" name="none" value="" checked required> No answer</label>`;
       expect(
-        lintCardShape(
-          asking(`${UNPICKED}${optional}${text}${disabled}${blank}`),
-        ),
+        lintCardShape(asking(`${UNPICKED}${optional}${text}${disabled}${blank}`)),
       ).toBeUndefined();
       const preanswered = UNPICKED.replace(
         'value="project" data-inf-recommended',
         'value="project" checked',
       );
       // A note sends nothing, so nothing it shows can be sent unread.
-      expect(
-        lintCardShape(note({ body: `${LEAD}${preanswered}` })),
-      ).toBeUndefined();
+      expect(lintCardShape(note({ body: `${LEAD}${preanswered}` }))).toBeUndefined();
       // A name only one required control carries still makes the question required.
       expect(
         lintCardShape(
@@ -898,16 +776,11 @@ describe("lintCardShape (both boundaries)", () => {
         { id: "answer", label: "Send", default: true },
       ],
     });
-    expect(lintCardShape(card)).toContain(
-      "has no row for what the code does now",
-    );
+    expect(lintCardShape(card)).toContain("has no row for what the code does now");
     const asBuilt =
       '<tr data-inf-option="as-built"><th>Keep every page</th><td data-inf-level="low">later tasks open your mail</td><td data-inf-level="high">ready now</td></tr>';
     expect(
-      lintCardShape({
-        ...card,
-        body: body.replace("</table>", `${asBuilt}</table>`),
-      }),
+      lintCardShape({ ...card, body: body.replace("</table>", `${asBuilt}</table>`) }),
     ).toBeUndefined();
   });
 
@@ -924,8 +797,7 @@ describe("lintCardShape (both boundaries)", () => {
       });
     const ROW = (type: string, name: string) =>
       `<label><input type="${type}" name="${name}" value="other" data-inf-write-in> Something else</label>`;
-    const OPTION =
-      '<option value="other" data-inf-write-in>Something else</option>';
+    const OPTION = '<option value="other" data-inf-write-in>Something else</option>';
     const radio = (row: string) =>
       [
         '<fieldset><legend>Which tasks can write?</legend><label><input type="radio" name="writes" value="shipping" data-inf-recommended> Tasks that ship a change</label>',
@@ -948,22 +820,14 @@ describe("lintCardShape (both boundaries)", () => {
 
     it("refuses each kind of question without one, naming the question and the row to add", () => {
       const refusal = lintCardShape(asking(radio("")));
-      expect(refusal).toContain(
-        'the question "writes" offers options with no Something else row',
-      );
+      expect(refusal).toContain('the question "writes" offers options with no Something else row');
       expect(refusal).toContain(ROW("radio", "writes"));
       expect(refusal).toContain("data-inf-options-only");
       const dropdown = lintCardShape(asking(select("")));
-      expect(dropdown).toContain(
-        'the question "often" offers options with no Something else row',
-      );
+      expect(dropdown).toContain('the question "often" offers options with no Something else row');
       expect(dropdown).toContain(OPTION);
-      expect(lintCardShape(asking(checkboxes("")))).toContain(
-        ROW("checkbox", "include"),
-      );
-      expect(
-        writeInGaps(`${radio("")}${select("")}${checkboxes("")}`),
-      ).toMatchObject([
+      expect(lintCardShape(asking(checkboxes("")))).toContain(ROW("checkbox", "include"));
+      expect(writeInGaps(`${radio("")}${select("")}${checkboxes("")}`)).toMatchObject([
         { name: "writes", control: "radio" },
         { name: "often", control: "select" },
         { name: "include", control: "checkbox" },
@@ -971,28 +835,19 @@ describe("lintCardShape (both boundaries)", () => {
     });
 
     it("passes a question its author marks as options only, on its fieldset or its select", () => {
-      const marked = radio("").replace(
-        "<fieldset>",
-        "<fieldset data-inf-options-only>",
-      );
-      const dropdown = select("").replace(
-        "<select ",
-        "<select data-inf-options-only ",
-      );
+      const marked = radio("").replace("<fieldset>", "<fieldset data-inf-options-only>");
+      const dropdown = select("").replace("<select ", "<select data-inf-options-only ");
       expect(lintCardShape(asking(`${marked}${dropdown}`))).toBeUndefined();
       // The mark belongs to the question: on another element it opts nothing out.
-      expect(
-        writeInGaps(`<p data-inf-options-only>Pick one.</p>${radio("")}`),
-      ).toMatchObject([{ name: "writes", control: "radio" }]);
+      expect(writeInGaps(`<p data-inf-options-only>Pick one.</p>${radio("")}`)).toMatchObject([
+        { name: "writes", control: "radio" },
+      ]);
     });
 
     it("reads the marks in Firstmate 3000's spelling too, as a crewmate told them before the rename writes them", () => {
       const older = (body: string) => body.replaceAll("data-inf-", "data-fm-");
       expect(writeInGaps(older(ASKED))).toEqual([]);
-      const marked = radio("").replace(
-        "<fieldset>",
-        "<fieldset data-fm-options-only>",
-      );
+      const marked = radio("").replace("<fieldset>", "<fieldset data-fm-options-only>");
       expect(lintCardShape(asking(marked))).toBeUndefined();
     });
 
@@ -1003,13 +858,9 @@ describe("lintCardShape (both boundaries)", () => {
         '<label>Title <input name="title" value="Weekly report"></label><label>Notes <textarea name="notes"></textarea></label>';
       const disabled =
         '<fieldset disabled><legend>Locked</legend><label><input type="radio" name="locked" value="a"> A</label></fieldset><label><input type="radio" name="off" value="b" disabled> B</label>';
-      expect(
-        lintCardShape(asking(`${lone}${text}${disabled}`)),
-      ).toBeUndefined();
+      expect(lintCardShape(asking(`${lone}${text}${disabled}`))).toBeUndefined();
       // A note sends nothing.
-      expect(
-        lintCardShape(note({ body: `${LEAD}${radio("")}` })),
-      ).toBeUndefined();
+      expect(lintCardShape(note({ body: `${LEAD}${radio("")}` }))).toBeUndefined();
     });
   });
 
@@ -1050,21 +901,12 @@ describe("lintCardShape (both boundaries)", () => {
     it("passes a required question, one that arrives answered, checkboxes and notes", () => {
       const required = width("", " required");
       const answered = width(" checked");
-      const opensOnAnOption = send("").replace(
-        '<option value="">Choose</option>',
-        "",
-      );
+      const opensOnAnOption = send("").replace('<option value="">Choose</option>', "");
       const checkboxes =
         '<fieldset data-inf-options-only><legend>What goes in?</legend><label><input type="checkbox" name="include" value="summary"> Summary</label><label><input type="checkbox" name="include" value="charts"> Charts</label></fieldset>';
-      expect(
-        unmarkedSkippableQuestions(
-          `${required}${opensOnAnOption}${checkboxes}`,
-        ),
-      ).toEqual([]);
+      expect(unmarkedSkippableQuestions(`${required}${opensOnAnOption}${checkboxes}`)).toEqual([]);
       expect(unmarkedSkippableQuestions(answered)).toEqual([]);
-      expect(
-        lintCardShape(note({ body: `${LEAD}${width("")}` })),
-      ).toBeUndefined();
+      expect(lintCardShape(note({ body: `${LEAD}${width("")}` }))).toBeUndefined();
     });
   });
 
@@ -1074,14 +916,10 @@ describe("lintCardShape (both boundaries)", () => {
   describe("the question rules read every body shape (INF-8777)", () => {
     const LEAD = "<p>Settle how the plugin list shows.</p>";
     const SCRIPT = '<script>document.body.dataset.ready = "1";</script>';
-    const DRAWING =
-      '<figure aria-label="The plugin list"><button type="button">Zoom</button>';
+    const DRAWING = '<figure aria-label="The plugin list"><button type="button">Zoom</button>';
     const SHAPES = [
       { shape: "plain", around: (body: string) => body },
-      {
-        shape: "style sheet",
-        around: (body: string) => `<style>.x{color:red}</style>${body}`,
-      },
+      { shape: "style sheet", around: (body: string) => `<style>.x{color:red}</style>${body}` },
       {
         shape: "script outside a figure",
         around: (body: string) => `${DRAWING}</figure>${body}${SCRIPT}`,
@@ -1120,16 +958,14 @@ describe("lintCardShape (both boundaries)", () => {
     for (const { shape, around } of SHAPES) {
       it(`holds a body with ${shape} to the question rules`, () => {
         expect(lintCardShape(asking(around(layout(""))))).toBeUndefined();
-        expect(
-          lintCardShape(asking(around(layout(" required checked")))),
-        ).toContain('the required question "layout" arrives already answered');
+        expect(lintCardShape(asking(around(layout(" required checked"))))).toContain(
+          'the required question "layout" arrives already answered',
+        );
         expect(lintCardShape(asking(around(layout("", false))))).toContain(
           `the question "layout" ${WRITE_IN_GAP_WORDS}`,
         );
         expect(
-          lintCardShape(
-            asking(around(layout("").replaceAll(" data-inf-recommended", ""))),
-          ),
+          lintCardShape(asking(around(layout("").replaceAll(" data-inf-recommended", "")))),
         ).toContain(`the question "layout" ${UNMARKED_SKIP_WORDS}`);
         expect(lintCardShape(asking(around(SETTINGS)))).toBeUndefined();
       });
@@ -1140,22 +976,13 @@ describe("lintCardShape (both boundaries)", () => {
 describe("loopbackInValue", () => {
   it("names the key path to the words, and skips keys that hold files and hashes", () => {
     expect(
-      loopbackInValue(
-        { verification: ["fine", "Opened localhost:5173"] },
-        "the story",
-      ),
+      loopbackInValue({ verification: ["fine", "Opened localhost:5173"] }, "the story"),
     ).toContain("the story's verification names a loopback address");
     expect(
-      loopbackInValue(
-        { views: [{ caption: "http://127.0.0.1:80/" }] },
-        "the story",
-      ),
+      loopbackInValue({ views: [{ caption: "http://127.0.0.1:80/" }] }, "the story"),
     ).toContain("the story's views caption");
     expect(
-      loopbackInValue(
-        { views: [{ after: [{ path: "/evidence/localhost.png" }] }] },
-        "the story",
-      ),
+      loopbackInValue({ views: [{ after: [{ path: "/evidence/localhost.png" }] }] }, "the story"),
     ).toBeUndefined();
   });
 });
@@ -1165,11 +992,7 @@ describe("a loopback name in a story's HTML", () => {
     const where = "the story";
     expect(
       loopbackInValue(
-        {
-          cardSections: [
-            { card: "<p>Open <a href='http://localhost:5173/'>it</a>.</p>" },
-          ],
-        },
+        { cardSections: [{ card: "<p>Open <a href='http://localhost:5173/'>it</a>.</p>" }] },
         where,
         "story",
       ),
@@ -1187,29 +1010,21 @@ describe("a loopback name in a story's HTML", () => {
   });
 
   it("repairs a story by the server's kind and port, never a computer's name", () => {
-    expect(
-      loopbackInValue(
-        { why: ["Served at localhost:5173"] },
-        "the story",
-        "story",
-      ),
-    ).toMatch(
+    expect(loopbackInValue({ why: ["Served at localhost:5173"] }, "the story", "story")).toMatch(
       /published where the project lives.*"the dev server on port 5173"/,
     );
-    expect(
-      loopbackInValue({ why: ["Served at localhost"] }, "the story", "story"),
-    ).toContain('such as "the dev server"');
+    expect(loopbackInValue({ why: ["Served at localhost"] }, "the story", "story")).toContain(
+      'such as "the dev server"',
+    );
   });
 });
 
 describe("a story part at prepare_change", () => {
   it("refuses a loopback name in a part and passes one that names the serving computer", () => {
-    expect(
-      storyPartRefusal("<p>Served at localhost:5173.</p>", "Show the page"),
-    ).toContain("with the same port (name:5173)");
-    expect(
-      storyPartRefusal("<p>Served at studio:5173.</p>", "Show the page"),
-    ).toBeUndefined();
+    expect(storyPartRefusal("<p>Served at localhost:5173.</p>", "Show the page")).toContain(
+      "with the same port (name:5173)",
+    );
+    expect(storyPartRefusal("<p>Served at studio:5173.</p>", "Show the page")).toBeUndefined();
   });
 });
 
@@ -1218,15 +1033,11 @@ describe("lintCrewmateCard", () => {
     expect(lintCrewmateCard(note({ title: "Try localhost:8300" }))).toContain(
       "with the same port (name:8300)",
     );
+    expect(lintCrewmateCard(note({ body: "<p>Open 127.0.0.1:8300.</p>" }))).toContain(
+      LOOPBACK_NAME_WORDS,
+    );
     expect(
-      lintCrewmateCard(note({ body: "<p>Open 127.0.0.1:8300.</p>" })),
-    ).toContain(LOOPBACK_NAME_WORDS);
-    expect(
-      lintCrewmateCard(
-        note({
-          body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>",
-        }),
-      ),
+      lintCrewmateCard(note({ body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>" })),
     ).toBeUndefined();
   });
 
@@ -1254,8 +1065,7 @@ describe("lintCrewmateCard", () => {
     const section = (heading: string) =>
       `<h3>${heading}</h3><p>Task-specific content.</p>${heading === "Before" || heading === "After" ? PICTURE : ""}`;
     const outline = COMPLETION_CARD_HEADINGS.map(section).join("");
-    const completion = (body: string) =>
-      decision({ body, actions: [...COMPLETION_PAIR] });
+    const completion = (body: string) => decision({ body, actions: [...COMPLETION_PAIR] });
 
     it("accepts four sections opening at Why, without an answer paragraph before them", () => {
       expect(lintCrewmateCard(completion(outline))).toBeUndefined();
@@ -1267,28 +1077,19 @@ describe("lintCrewmateCard", () => {
           ),
         ),
       ).toBeUndefined();
-      expect(
-        lintCrewmateCard(completion(outline.replace("Why", "<em>why</em>"))),
-      ).toBeUndefined();
+      expect(lintCrewmateCard(completion(outline.replace("Why", "<em>why</em>")))).toBeUndefined();
     });
 
     it("shows a saved story's conventional breaking marker (INF-470, INF-484 move 5)", () => {
-      for (const title of [
-        "fix!: correct the story",
-        "fix(cards)!: correct the story",
-      ]) {
-        expect(
-          lintCrewmateCard({ ...completion(outline), title }),
-        ).toBeUndefined();
+      for (const title of ["fix!: correct the story", "fix(cards)!: correct the story"]) {
+        expect(lintCrewmateCard({ ...completion(outline), title })).toBeUndefined();
       }
     });
 
     it.each(COMPLETION_CARD_HEADINGS)(
       "names the first missing heading, %s, and the repair",
       (heading) => {
-        const refusal = lintCrewmateCard(
-          completion(outline.replace(section(heading), "")),
-        );
+        const refusal = lintCrewmateCard(completion(outline.replace(section(heading), "")));
         expect(refusal).toContain(`"${heading}"`);
         expect(refusal).toContain(COMPLETION_CARD_HEADINGS.join(", "));
       },
@@ -1305,17 +1106,11 @@ describe("lintCrewmateCard", () => {
         expect(translated).not.toEqual([...COMPLETION_CARD_HEADINGS]);
         const local = (heading: string, index: number) =>
           `<h3>${heading}</h3><p>Task-specific content.</p>${index >= 2 ? PICTURE : ""}`;
-        expect(
-          lintCrewmateCard(completion(translated.map(local).join(""))),
-        ).toBeUndefined();
+        expect(lintCrewmateCard(completion(translated.map(local).join("")))).toBeUndefined();
         expect(lintCrewmateCard(completion(outline))).toBeUndefined();
         // The picture rule reads the translated Before and After sections.
-        const pictureless = translated
-          .map((heading) => `<h3>${heading}</h3><p>Text.</p>`)
-          .join("");
-        expect(lintCrewmateCard(completion(pictureless))).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
+        const pictureless = translated.map((heading) => `<h3>${heading}</h3><p>Text.</p>`).join("");
+        expect(lintCrewmateCard(completion(pictureless))).toBe(COMPLETION_PICTURES_REFUSAL);
         const refusal = lintCrewmateCard(
           completion(
             translated
@@ -1334,24 +1129,16 @@ describe("lintCrewmateCard", () => {
     it("refuses out-of-order headings and does not mistake prose or scripted headings for sections", () => {
       expect(
         lintCrewmateCard(
-          completion(
-            ["Why", "Before", "What changed", "After"].map(section).join(""),
-          ),
+          completion(["Why", "Before", "What changed", "After"].map(section).join("")),
         ),
       ).toContain('"Before"');
       expect(
-        lintCrewmateCard(
-          completion(
-            "<p>Why, What changed, Before, After.</p><p>All done.</p>",
-          ),
-        ),
+        lintCrewmateCard(completion("<p>Why, What changed, Before, After.</p><p>All done.</p>")),
       ).toContain('"Why"');
       for (const tag of ["script", "style", "template"]) {
         expect(
           lintCrewmateCard(
-            completion(
-              `<${tag}>${outline}</${tag}><p>All done.</p><p>Checked.</p>`,
-            ),
+            completion(`<${tag}>${outline}</${tag}><p>All done.</p><p>Checked.</p>`),
           ),
         ).toContain('"Why"');
       }
@@ -1399,27 +1186,19 @@ describe("lintCrewmateCard", () => {
           }),
         ),
       ).toBeUndefined();
+      expect(lintFirstmateCard({ ...completion(body), taskId: "t91" }, context())).toBeUndefined();
       expect(
-        lintFirstmateCard({ ...completion(body), taskId: "t91" }, context()),
-      ).toBeUndefined();
-      expect(
-        lintCrewmateCard(
-          completion(`${outline}<style>p { margin: 0; }</style>`),
-        ),
+        lintCrewmateCard(completion(`${outline}<style>p { margin: 0; }</style>`)),
       ).toBeUndefined();
     });
 
     it("accepts INF-467's new outline only for a host-validated saved story", () => {
       const body =
         "<h3>Why</h3><p>Six cards drew the recommended button first.</p><h3>What changed</h3><ul><li>The default is at the right edge.</li></ul><h3>Before and after</h3><p>Before: the default was first. After: it is last.</p><h3>Checked</h3><ul><li>The six card pictures show the default at the right edge.</li></ul>";
-      expect(
-        lintCrewmateCard(completion(body), { tieredStory: true }),
-      ).toBeUndefined();
+      expect(lintCrewmateCard(completion(body), { tieredStory: true })).toBeUndefined();
       expect(lintCrewmateCard(completion(body))).toContain('"Before" heading');
       expect(
-        lintCrewmateCard(completion(body.replace("<h3>Checked</h3>", "")), {
-          tieredStory: true,
-        }),
+        lintCrewmateCard(completion(body.replace("<h3>Checked</h3>", "")), { tieredStory: true }),
       ).toContain('"Checked" heading');
     });
 
@@ -1435,9 +1214,7 @@ describe("lintCrewmateCard", () => {
       const MARKED = `<figure data-inf-new>${PICTURE}</figure>`;
 
       it("passes pictures in both sections, one or several in each", () => {
-        expect(
-          lintCrewmateCard(completion(body(PICTURE, PICTURE))),
-        ).toBeUndefined();
+        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE)))).toBeUndefined();
         expect(
           lintCrewmateCard(
             completion(
@@ -1452,21 +1229,14 @@ describe("lintCrewmateCard", () => {
 
       it("passes new views with no Before picture, alone or mixed with changed ones", () => {
         expect(lintCrewmateCard(completion(body("", MARKED)))).toBeUndefined();
-        expect(
-          lintCrewmateCard(completion(body("", MARKED + MARKED))),
-        ).toBeUndefined();
-        expect(
-          lintCrewmateCard(completion(body(PICTURE, PICTURE + MARKED))),
-        ).toBeUndefined();
+        expect(lintCrewmateCard(completion(body("", MARKED + MARKED)))).toBeUndefined();
+        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + MARKED)))).toBeUndefined();
       });
 
       it("passes the mark on any element that holds the picture and can draw the New tag", () => {
         for (const holder of ["picture", "div", "p", "a"]) {
           const marked = `<${holder} data-inf-new>${PICTURE}</${holder}>`;
-          expect(
-            lintCrewmateCard(completion(body("", marked))),
-            holder,
-          ).toBeUndefined();
+          expect(lintCrewmateCard(completion(body("", marked))), holder).toBeUndefined();
         }
         const group = `<figure class="fm-pictures" data-inf-new>${PICTURE}${PICTURE}</figure>`;
         expect(lintCrewmateCard(completion(body("", group)))).toBeUndefined();
@@ -1478,50 +1248,39 @@ describe("lintCrewmateCard", () => {
           untaggedNewMarkRefusal("img"),
         );
         // Before pictures of other views do not let it through.
-        expect(
-          lintCrewmateCard(completion(body(PICTURE, PICTURE + onPicture))),
-        ).toBe(untaggedNewMarkRefusal("img"));
+        expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + onPicture)))).toBe(
+          untaggedNewMarkRefusal("img"),
+        );
         expect(untaggedNewMarkRefusal("img")).toContain("<figure>");
         for (const element of ["svg", "video", "canvas"]) {
           const drawing = `<figure><${element} data-inf-new width="100" height="40"></${element}></figure>`;
-          expect(
-            lintCrewmateCard(completion(body(PICTURE, PICTURE + drawing))),
-            element,
-          ).toBe(untaggedNewMarkRefusal(element));
+          expect(lintCrewmateCard(completion(body(PICTURE, PICTURE + drawing))), element).toBe(
+            untaggedNewMarkRefusal(element),
+          );
         }
       });
 
       it("refuses the mark on the picture itself on every crewmate card, at every rigor level", () => {
         const misplaced = body("", `<img data-inf-new src="x.png" alt="new">`);
-        expect(
-          lintCrewmateCard(completion(misplaced), { rigor: "quick" }),
-        ).toBe(untaggedNewMarkRefusal("img"));
-        expect(lintCrewmateCard(note({ body: misplaced }))).toBe(
+        expect(lintCrewmateCard(completion(misplaced), { rigor: "quick" })).toBe(
           untaggedNewMarkRefusal("img"),
         );
+        expect(lintCrewmateCard(note({ body: misplaced }))).toBe(untaggedNewMarkRefusal("img"));
         expect(
-          lintCrewmateCard(
-            note({ body: body("", `<template><img data-inf-new></template>`) }),
-          ),
+          lintCrewmateCard(note({ body: body("", `<template><img data-inf-new></template>`) })),
         ).toBeUndefined();
       });
 
       it("refuses an unmarked After picture with no Before picture", () => {
-        expect(lintCrewmateCard(completion(body("", PICTURE)))).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
+        expect(lintCrewmateCard(completion(body("", PICTURE)))).toBe(COMPLETION_PICTURES_REFUSAL);
         expect(lintCrewmateCard(completion(body("", PICTURE + MARKED)))).toBe(
           COMPLETION_PICTURES_REFUSAL,
         );
       });
 
       it("refuses a card with no After picture, even with a Before picture", () => {
-        expect(lintCrewmateCard(completion(body("", "")))).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
-        expect(lintCrewmateCard(completion(body(PICTURE, "")))).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
+        expect(lintCrewmateCard(completion(body("", "")))).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintCrewmateCard(completion(body(PICTURE, "")))).toBe(COMPLETION_PICTURES_REFUSAL);
       });
 
       it("counts a picture under the heading it follows, not elsewhere on the card", () => {
@@ -1534,14 +1293,11 @@ describe("lintCrewmateCard", () => {
       });
 
       it("takes one sentence with words in an element marked data-inf-no-picture", () => {
-        const reason =
-          "<p data-inf-no-picture>Only a macOS notification changed.</p>";
+        const reason = "<p data-inf-no-picture>Only a macOS notification changed.</p>";
         expect(lintCrewmateCard(completion(body("", reason)))).toBeUndefined();
-        expect(
-          lintCrewmateCard(
-            completion(body("", "<p data-inf-no-picture> </p>")),
-          ),
-        ).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintCrewmateCard(completion(body("", "<p data-inf-no-picture> </p>")))).toBe(
+          COMPLETION_PICTURES_REFUSAL,
+        );
       });
 
       it("names all three ways in the one refusal", () => {
@@ -1553,12 +1309,8 @@ describe("lintCrewmateCard", () => {
       it("does not run for a Quick task, and does run for the other tiers or an unstamped task", () => {
         const bare = completion(body("", ""));
         expect(lintCrewmateCard(bare, { rigor: "quick" })).toBeUndefined();
-        expect(lintCrewmateCard(bare, { rigor: "standard" })).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
-        expect(lintCrewmateCard(bare, { rigor: "reviewed" })).toBe(
-          COMPLETION_PICTURES_REFUSAL,
-        );
+        expect(lintCrewmateCard(bare, { rigor: "standard" })).toBe(COMPLETION_PICTURES_REFUSAL);
+        expect(lintCrewmateCard(bare, { rigor: "reviewed" })).toBe(COMPLETION_PICTURES_REFUSAL);
         expect(lintCrewmateCard(bare, {})).toBe(COMPLETION_PICTURES_REFUSAL);
       });
 
@@ -1569,9 +1321,7 @@ describe("lintCrewmateCard", () => {
 
     it("still names malformed markup and decision defects before the outline", () => {
       expect(
-        lintCrewmateCard(
-          completion(outline.replace(/</g, "&lt;").replace(/>/g, "&gt;")),
-        ),
+        lintCrewmateCard(completion(outline.replace(/</g, "&lt;").replace(/>/g, "&gt;"))),
       ).toBe(ESCAPED_BODY_REFUSAL);
       expect(
         lintCrewmateCard(
@@ -1588,14 +1338,12 @@ describe("lintCrewmateCard", () => {
 describe("lintFirstmateCard", () => {
   it("refuses a loopback name at the first mate's boundary and passes look-alikes", () => {
     const known = context();
-    expect(
-      lintFirstmateCard(note({ body: "<p>Open localhost:8300.</p>" }), known),
-    ).toContain("with the same port (name:8300)");
+    expect(lintFirstmateCard(note({ body: "<p>Open localhost:8300.</p>" }), known)).toContain(
+      "with the same port (name:8300)",
+    );
     expect(
       lintFirstmateCard(
-        note({
-          body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>",
-        }),
+        note({ body: "<p>Open mylocalhost:8300 or localhost.example.com.</p>" }),
         known,
       ),
     ).toBeUndefined();
@@ -1612,40 +1360,26 @@ describe("lintFirstmateCard", () => {
   it("INF-2714: a note is the first mate's own card, naming its tasks only in related, apart from a review relay", () => {
     // The captain's direction A: an answer that names a task as its own
     // took that task's head, origin line and question life (card-fm-12).
-    const known = context({
-      taskExists: (id) => id === "ab12cd34",
-      taskResolves: () => true,
-    });
+    const known = context({ taskExists: (id) => id === "ab12cd34", taskResolves: () => true });
     expect(lintFirstmateCard(note(), known)).toBeUndefined();
-    expect(
-      lintFirstmateCard(
-        note({ relatedTaskIds: ["ab12cd34", "INF-2711"] }),
-        known,
-      ),
-    ).toBe(undefined);
-    expect(lintFirstmateCard(note({ taskId: "ab12cd34" }), known)).toBe(
-      NOTE_NAMES_TASK_REFUSAL,
+    expect(lintFirstmateCard(note({ relatedTaskIds: ["ab12cd34", "INF-2711"] }), known)).toBe(
+      undefined,
     );
+    expect(lintFirstmateCard(note({ taskId: "ab12cd34" }), known)).toBe(NOTE_NAMES_TASK_REFUSAL);
     // Revising a card already on the task, such as the app's required-action
     // card, keeps its task; adding a task to another card does not.
     const onTask = context({
       taskExists: () => true,
-      openCardOnTask: (cardId, taskId) =>
-        cardId === "card-fm-required" && taskId === "ab12cd34",
+      openCardOnTask: (cardId, taskId) => cardId === "card-fm-required" && taskId === "ab12cd34",
     });
-    expect(
-      lintFirstmateCard(note({ id: "required", taskId: "ab12cd34" }), onTask),
-    ).toBe(undefined);
-    expect(
-      lintFirstmateCard(note({ id: "other", taskId: "ab12cd34" }), onTask),
-    ).toBe(NOTE_NAMES_TASK_REFUSAL);
+    expect(lintFirstmateCard(note({ id: "required", taskId: "ab12cd34" }), onTask)).toBe(undefined);
+    expect(lintFirstmateCard(note({ id: "other", taskId: "ab12cd34" }), onTask)).toBe(
+      NOTE_NAMES_TASK_REFUSAL,
+    );
     // A review's findings stay on the builder's task.
-    expect(
-      lintFirstmateCard(
-        note({ taskId: "ab12cd34", reviewTaskId: "rv01" }),
-        known,
-      ),
-    ).toBe(undefined);
+    expect(lintFirstmateCard(note({ taskId: "ab12cd34", reviewTaskId: "rv01" }), known)).toBe(
+      undefined,
+    );
     expect(
       lintFirstmateCard(
         note({ relatedTaskIds: ["INF-9999"] }),
@@ -1667,18 +1401,15 @@ describe("lintFirstmateCard", () => {
 
   it("attach first: a task_id must name a record when the boundary can check", () => {
     const card = decision({ taskId: "nope" });
-    expect(
-      lintFirstmateCard(card, context({ taskExists: () => false })),
-    ).toMatch(/unknown task_id "nope"/);
+    expect(lintFirstmateCard(card, context({ taskExists: () => false }))).toMatch(
+      /unknown task_id "nope"/,
+    );
     // No record to check against (a boundary without a task store) trusts the id.
     expect(lintFirstmateCard(card, context())).toBeUndefined();
   });
 
   it("a closed task takes a note but no choice, because the click would refuse it", () => {
-    const closed = context({
-      taskExists: () => true,
-      taskClosed: (id) => id === "36410f14",
-    });
+    const closed = context({ taskExists: () => true, taskClosed: (id) => id === "36410f14" });
     const build = decision({
       taskId: "36410f14",
       actions: [
@@ -1686,22 +1417,15 @@ describe("lintFirstmateCard", () => {
         { id: "leave-it", label: "Leave it" },
       ],
     });
-    expect(lintFirstmateCard(build, closed)).toBe(
-      closedTaskChoiceRefusal("36410f14"),
-    );
+    expect(lintFirstmateCard(build, closed)).toBe(closedTaskChoiceRefusal("36410f14"));
     expect(closedTaskChoiceRefusal("36410f14")).toMatch(
       /create_task, with basis 36410f14.*without task_id.*basis 36410f14/,
     );
     expect(
-      lintFirstmateCard(
-        note({ taskId: "36410f14", reviewTaskId: "rv01" }),
-        closed,
-      ),
+      lintFirstmateCard(note({ taskId: "36410f14", reviewTaskId: "rv01" }), closed),
     ).toBeUndefined();
     // An open task still takes the same decision.
-    expect(
-      lintFirstmateCard({ ...build, taskId: "ab12cd34" }, closed),
-    ).toBeUndefined();
+    expect(lintFirstmateCard({ ...build, taskId: "ab12cd34" }, closed)).toBeUndefined();
   });
 
   it("runs the shape rules after the gates", () => {
@@ -1733,9 +1457,7 @@ describe("lintFirstmateCard", () => {
       { id: "wait", label: "Wait" },
     ];
     expect(lintFirstmateCard(base, context())).toBeUndefined();
-    expect(
-      lintFirstmateCard({ ...base, actions: land }, context()),
-    ).toBeUndefined();
+    expect(lintFirstmateCard({ ...base, actions: land }, context())).toBeUndefined();
     expect(
       lintFirstmateCard(
         {
@@ -1758,27 +1480,16 @@ describe("lintFirstmateCard", () => {
     // declares none is a button that would run nothing.
     const base = decision({ taskId: "ab12cd34" });
     const ctx = context();
-    for (const id of [
-      "merge-pr55",
-      "merge_pr",
-      "mergepr55",
-      "land-it",
-      "land2",
-    ]) {
+    for (const id of ["merge-pr55", "merge_pr", "mergepr55", "land-it", "land2"]) {
       const refusal = lintFirstmateCard(
         { ...base, actions: [{ id, label: "Merge PR 55", default: true }] },
         ctx,
       );
-      expect(refusal, id).toMatch(
-        /reads like a merge but carries no merge effect/,
-      );
+      expect(refusal, id).toMatch(/reads like a merge but carries no merge effect/);
     }
     expect(
       lintFirstmateCard(
-        {
-          ...base,
-          actions: [{ id: "ship", label: "Merge it now", default: true }],
-        },
+        { ...base, actions: [{ id: "ship", label: "Merge it now", default: true }] },
         ctx,
       ),
     ).toMatch(/reads like a merge but carries no merge effect/);
@@ -1789,12 +1500,7 @@ describe("lintFirstmateCard", () => {
         {
           ...base,
           actions: [
-            {
-              id: "merge-pr55",
-              label: "Merge PR 55",
-              default: true,
-              effect: MERGE,
-            },
+            { id: "merge-pr55", label: "Merge PR 55", default: true, effect: MERGE },
             { id: "leave-pr55", label: "Leave it open" },
             { id: "landing-page", label: "Open the landing page" },
           ],
@@ -1809,9 +1515,7 @@ describe("lintFirstmateCard", () => {
     // act() cannot resolve a task, so the button does nothing.
     for (const id of ["merge-pr", "land"]) {
       const refusal = lintFirstmateCard(
-        decision({
-          actions: [{ id, label: "Merge PR", default: true, effect: MERGE }],
-        }),
+        decision({ actions: [{ id, label: "Merge PR", default: true, effect: MERGE }] }),
         context(),
       );
       expect(refusal, id).toMatch(/must pass task_id/);
@@ -1873,37 +1577,23 @@ describe("lintFirstmateCard", () => {
       { id: "retry", label: "Retry", default: true },
       { id: "drop", label: "Drop" },
     ];
+    expect(lintFirstmateCard(decision({ relatedTaskIds: ["t58"], actions: choice }), ctx)).toBe(
+      steerNotAnswerRefusal("t58", crew),
+    );
     expect(
-      lintFirstmateCard(
-        decision({ relatedTaskIds: ["t58"], actions: choice }),
-        ctx,
-      ),
+      lintFirstmateCard(decision({ taskId: "t77", relatedTaskIds: ["t58"], actions: choice }), ctx),
     ).toBe(steerNotAnswerRefusal("t58", crew));
+    expect(lintFirstmateCard({ ...answer, relatedTaskIds: ["t77"] }, ctx)).toBeUndefined();
     expect(
-      lintFirstmateCard(
-        decision({ taskId: "t77", relatedTaskIds: ["t58"], actions: choice }),
-        ctx,
-      ),
-    ).toBe(steerNotAnswerRefusal("t58", crew));
-    expect(
-      lintFirstmateCard({ ...answer, relatedTaskIds: ["t77"] }, ctx),
-    ).toBeUndefined();
-    expect(
-      lintFirstmateCard(
-        decision({ relatedTaskIds: ["t77"], actions: choice }),
-        ctx,
-      ),
+      lintFirstmateCard(decision({ relatedTaskIds: ["t77"], actions: choice }), ctx),
     ).toBeUndefined();
     // Revising the Firstmate's own open card on that task is not a second answer.
-    expect(
-      lintFirstmateCard({ ...answer, id: "card-fm-7-abc123" }, ctx),
-    ).toBeUndefined();
+    expect(lintFirstmateCard({ ...answer, id: "card-fm-7-abc123" }, ctx)).toBeUndefined();
     // A revision of its own card on another task that names the carded task
     // is read against the card's own task (review INF-2881).
     const onTask = context({
       openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
-      isOpenFirstmateCard: (cardId, taskId) =>
-        cardId === "card-fm-8-def456" && taskId === "t77",
+      isOpenFirstmateCard: (cardId, taskId) => cardId === "card-fm-8-def456" && taskId === "t77",
     });
     const revisedChoice = decision({
       id: "card-fm-8-def456",
@@ -1912,9 +1602,9 @@ describe("lintFirstmateCard", () => {
       actions: choice,
     });
     expect(lintFirstmateCard(revisedChoice, onTask)).toBeUndefined();
-    expect(
-      lintFirstmateCard({ ...revisedChoice, id: "card-fm-9-aaa111" }, onTask),
-    ).toBe(steerNotAnswerRefusal("t58", crew));
+    expect(lintFirstmateCard({ ...revisedChoice, id: "card-fm-9-aaa111" }, onTask)).toBe(
+      steerNotAnswerRefusal("t58", crew),
+    );
   });
 
   // INF-8950 finding 5: an answer to a message the captain typed to the first
@@ -1930,15 +1620,9 @@ describe("lintFirstmateCard", () => {
       title: "PR 58 waits",
       body: "<p>It waits.</p>",
     });
-    expect(
-      lintFirstmateCard({ ...answer, answering: true }, typedTurn),
-    ).toBeUndefined();
-    expect(lintFirstmateCard(answer, typedTurn)).toBe(
-      steerNotAnswerRefusal("t58", crew, true),
-    );
-    expect(steerNotAnswerRefusal("t58", crew, true)).toContain(
-      "answering true",
-    );
+    expect(lintFirstmateCard({ ...answer, answering: true }, typedTurn)).toBeUndefined();
+    expect(lintFirstmateCard(answer, typedTurn)).toBe(steerNotAnswerRefusal("t58", crew, true));
+    expect(steerNotAnswerRefusal("t58", crew, true)).toContain("answering true");
     const quietTurn = context({
       openCrewmateCard: (taskId) => (taskId === "t58" ? crew : undefined),
       readTypedMessage: () => false,
@@ -1955,15 +1639,11 @@ describe("lintFirstmateCard", () => {
     // emitted its own merge card in the same turn, so the captain got two
     // merge cards per task. WI-12 did not catch it - the crewmate's card was
     // not on screen yet, because the Firstmate got there first.
-    const ctx = context({
-      crewmateOwesCompletion: (taskId) => taskId === "t91",
-    });
+    const ctx = context({ crewmateOwesCompletion: (taskId) => taskId === "t91" });
     const merge = decision({ taskId: "t91", actions: [...COMPLETION_PAIR] });
     // INF-2744: the words are the refusal's own owner's; the merge card is
     // still the crewmate's to emit.
-    expect(lintFirstmateCard(merge, ctx)).toBe(
-      crewmateOwesCompletionRefusal("t91"),
-    );
+    expect(lintFirstmateCard(merge, ctx)).toBe(crewmateOwesCompletionRefusal("t91"));
     expect(crewmateOwesCompletionRefusal("t91")).toContain("steer_crewmate");
     // Once the crewmate has emitted it, a settle refusal's ways out are a
     // legitimate Firstmate card on the same task.
@@ -2018,12 +1698,7 @@ describe("recommendedAnswers", () => {
 <option value="now">Now</option><option value="later" data-inf-recommended>Later</option></select>
 <label>Branch name <input type="text" name="branch" value="inf/store-readings"></label>`;
     expect(recommendedAnswers(body)).toEqual([
-      {
-        name: "store",
-        values: ["sqlite"],
-        labels: ["SQLite file"],
-        changed: false,
-      },
+      { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
       { name: "when", values: ["later"], labels: ["Later"], changed: false },
       { name: "branch", values: ["inf/store-readings"], changed: false },
     ]);

@@ -2,10 +2,7 @@ import { fileSizeWords } from "@shared/attachments";
 import { cardLogUrl, parseCardLogFileName } from "@shared/cardPictures";
 import type { CardSectionRecord, SavedCardSection } from "@shared/cardSections";
 import type { ChangePresentation } from "@shared/changePresentation";
-import {
-  type LiveValidationSummary,
-  liveValidationLine,
-} from "@shared/liveValidationSummary";
+import { type LiveValidationSummary, liveValidationLine } from "@shared/liveValidationSummary";
 import { runbookManifestSchema } from "@shared/runbooks";
 import { holdsLoopbackName, LOOPBACK_NAME_WORDS } from "../pi/cardLint";
 import { storyPartRefusal } from "../pi/changePresentation";
@@ -22,9 +19,7 @@ import appCardSections from "./appCardSections.generated.json" with { type: "jso
  * section from, when one replaces the app's default (docs/forge.md, "A
  * section").
  */
-export type RecordSectionLookup = (
-  id: CardSectionRecord,
-) => CardSectionDefinition | undefined;
+export type RecordSectionLookup = (id: CardSectionRecord) => CardSectionDefinition | undefined;
 
 let defaults: ReadonlyMap<string, CardSectionDefinition> | undefined;
 
@@ -33,9 +28,7 @@ export function appCardSection(id: CardSectionRecord): CardSectionDefinition {
   defaults ??= new Map(
     readKeptCardSections(
       appCardSections.files,
-      runbookManifestSchema
-        .pick({ cardSections: true })
-        .parse(appCardSections.manifest),
+      runbookManifestSchema.pick({ cardSections: true }).parse(appCardSections.manifest),
     ).map((definition) => [definition.declaration.id, definition]),
   );
   const found = defaults.get(id);
@@ -44,10 +37,7 @@ export function appCardSection(id: CardSectionRecord): CardSectionDefinition {
 }
 
 /** Data for a section the host draws, one for the card and one for the pull request. */
-type RecordData = {
-  card: Record<string, unknown>;
-  markdown: Record<string, unknown>;
-};
+type RecordData = { card: Record<string, unknown>; markdown: Record<string, unknown> };
 
 type Row = LiveValidationSummary["rows"][number];
 type Evidence = Row["evidence"][number];
@@ -115,17 +105,12 @@ export function liveValidationData(summary: LiveValidationSummary): RecordData {
   };
   return {
     card,
-    markdown: {
-      ...card,
-      rows: card.rows.map((row) => ({ ...row, evidence: [] })),
-      approvals: [],
-    },
+    markdown: { ...card, rows: card.rows.map((row) => ({ ...row, evidence: [] })), approvals: [] },
   };
 }
 
 /** The log reader's own buttons, which a record section may draw (`evidence.card.html`). */
-const LOG_BUTTON =
-  /<button type="button" data-inf-log="[^"<>]*"(?: data-inf-log-bytes="\d+")?>/g;
+const LOG_BUTTON = /<button type="button" data-inf-log="[^"<>]*"(?: data-inf-log-bytes="\d+")?>/g;
 
 /**
  * What a runbook's replacement draws that a merge card cannot hold, by the
@@ -143,30 +128,18 @@ function replacementRefusal(card: string, title: string): string | undefined {
  * any draws an empty list, which the card shows as an empty list and the
  * pull request leaves out.
  */
-export function checkedData(
-  story: Pick<ChangePresentation, "checked">,
-): RecordData {
-  const data = {
-    facts: (story.checked ?? []).map(({ check, result }) => ({
-      check,
-      result,
-    })),
-  };
+export function checkedData(story: Pick<ChangePresentation, "checked">): RecordData {
+  const data = { facts: (story.checked ?? []).map(({ check, result }) => ({ check, result })) };
   return { card: data, markdown: data };
 }
 
 /** The How it was checked section's data, from the story's own `verification` lines. */
-export function verificationData(
-  story: Pick<ChangePresentation, "verification">,
-): RecordData {
+export function verificationData(story: Pick<ChangePresentation, "verification">): RecordData {
   const data = { lines: [...story.verification] };
   return { card: data, markdown: data };
 }
 
-function drawn(
-  definition: CardSectionDefinition,
-  data: RecordData,
-): SavedCardSection {
+function drawn(definition: CardSectionDefinition, data: RecordData): SavedCardSection {
   const { card, markdown, foot } = fillRecordSection(definition, data);
   const { declaration } = definition;
   return {
@@ -211,17 +184,12 @@ function recordDrawing(
   const own = () => drawn(appCardSection(id), data);
   if (!replacement) return { section: own() };
   const refusal =
-    sectionDataRefusal(replacement, data.card) ??
-    sectionDataRefusal(replacement, data.markdown);
+    sectionDataRefusal(replacement, data.card) ?? sectionDataRefusal(replacement, data.markdown);
   const what = DRAWN_FROM[id];
   if (refusal)
     return {
       section: own(),
-      fallback: {
-        title: replacement.declaration.title,
-        problem: refusal,
-        what,
-      },
+      fallback: { title: replacement.declaration.title, problem: refusal, what },
     };
   const section = drawn(replacement, data);
   const problem = replacementRefusal(section.card, section.title);
@@ -271,12 +239,8 @@ type DrawnStory = Pick<ChangePresentation, "liveValidation"> &
  */
 function drawings(story: DrawnStory, lookup?: RecordSectionLookup): Drawing[] {
   return [
-    ...(story.liveValidation
-      ? [liveValidationDrawing(story.liveValidation, lookup)]
-      : []),
-    ...(story.version === undefined ||
-    story.version === 1 ||
-    !story.verification
+    ...(story.liveValidation ? [liveValidationDrawing(story.liveValidation, lookup)] : []),
+    ...(story.version === undefined || story.version === 1 || !story.verification
       ? []
       : [
           recordDrawing("checked", checkedData(story), lookup),

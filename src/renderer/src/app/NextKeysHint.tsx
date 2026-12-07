@@ -146,7 +146,7 @@ function VisualStrip() {
   );
 }
 
-/** A quiet strip at the bottom of the window that takes no pointer. */
+/** A quiet strip just above the message box that takes no pointer. */
 function Strip({
   label,
   children,

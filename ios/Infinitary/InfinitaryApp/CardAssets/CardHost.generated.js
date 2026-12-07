@@ -37534,6 +37534,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `모델 필터`;
       case "pt-BR":
         return `Filtrar modelos`;
+      case "vi":
+        return `Lọc mô hình`;
       case "zh-Hans":
         return `筛选模型`;
       case "zh-Hant":
@@ -37561,6 +37563,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `모델, 필터, 찾기, 검색, 제공자, 새, 수준, 사용 안 함`;
       case "pt-BR":
         return `modelos, filtrar, encontrar, buscar, provedor, novo, nível, sem uso`;
+      case "vi":
+        return `mô hình, lọc, tìm, tìm kiếm, nhà cung cấp, mới, mức, không dùng`;
       case "zh-Hans":
         return `模型, 筛选, 查找, 搜索, 服务商, 新, 级别, 未使用`;
       case "zh-Hant":
@@ -115959,6 +115963,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `필터 지우기`;
       case "pt-BR":
         return `Limpar filtro`;
+      case "vi":
+        return `Xóa bộ lọc`;
       case "zh-Hans":
         return `清除筛选`;
       case "zh-Hant":
@@ -115986,6 +115992,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `모델 보드의 모델 필터`;
       case "pt-BR":
         return `Filtrar os modelos mostrados`;
+      case "vi":
+        return `Lọc các mô hình đang hiển thị`;
       case "zh-Hans":
         return `筛选显示的模型`;
       case "zh-Hant":
@@ -116013,6 +116021,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `새로 추가됨`;
       case "pt-BR":
         return `Novo`;
+      case "vi":
+        return `Mới`;
       case "zh-Hans":
         return `新`;
       case "zh-Hant":
@@ -116040,6 +116050,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `새 모델만 표시`;
       case "pt-BR":
         return `Mostrar só modelos novos`;
+      case "vi":
+        return `Chỉ hiện mô hình mới`;
       case "zh-Hans":
         return `只显示新模型`;
       case "zh-Hant":
@@ -116067,6 +116079,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `여기에는 필터와 맞는 모델이 없어요.`;
       case "pt-BR":
         return `Nenhum modelo aqui corresponde ao filtro.`;
+      case "vi":
+        return `Không có mô hình nào ở đây khớp với bộ lọc.`;
       case "zh-Hans":
         return `这里没有符合筛选条件的模型。`;
       case "zh-Hant":
@@ -116094,6 +116108,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `모델 필터`;
       case "pt-BR":
         return `Filtrar modelos`;
+      case "vi":
+        return `Lọc mô hình`;
       case "zh-Hans":
         return `筛选模型`;
       case "zh-Hant":
@@ -116121,6 +116137,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `표시할 제공자`;
       case "pt-BR":
         return `Mostrar provedores`;
+      case "vi":
+        return `Hiện nhà cung cấp`;
       case "zh-Hans":
         return `显示的服务商`;
       case "zh-Hant":
@@ -116150,6 +116168,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${total}개 중 ${shown}개 표시`;
       case "pt-BR":
         return `${shown} de ${total} mostrados`;
+      case "vi":
+        return `Đang hiện ${shown} trên ${total}`;
       case "zh-Hans":
         return `显示 ${shown} / ${total} 个`;
       case "zh-Hant":
@@ -116223,6 +116243,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           default:
             return `${count} modelos`;
         }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} mô hình`;
+        }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
@@ -116271,6 +116296,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `구독의 다른 모델은 모델 추가에서 이름으로 찾으세요.`;
       case "pt-BR":
         return `Encontre mais nas suas assinaturas pelo nome em Adicionar modelo.`;
+      case "vi":
+        return `Tìm thêm theo tên từ các gói đăng ký của bạn trong Thêm mô hình.`;
       case "zh-Hans":
         return `可在“添加模型”下按名称查找你订阅中的更多模型。`;
       case "zh-Hant":
@@ -183342,7 +183369,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       scope: "window",
       runs: "shell",
       repeat: false,
-      risk: "view",
+      risk: "navigate",
       keys: [],
       get searchWords() {
         return searchWords(commandModelsFilterWords());

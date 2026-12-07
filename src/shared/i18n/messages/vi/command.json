@@ -115,6 +115,8 @@
   "commandMessageTakeBackWords": "hoàn tác, thu hồi, rút lại, tin nhắn",
   "commandModelsCheck": "Kiểm tra mô hình mới",
   "commandModelsCheckWords": "mô hình, làm mới, mới, danh sách, gói đăng ký, tài khoản",
+  "commandModelsFilter": "Lọc mô hình",
+  "commandModelsFilterWords": "mô hình, lọc, tìm, tìm kiếm, nhà cung cấp, mới, mức, không dùng",
   "commandMoveDown": "Di chuyển xuống",
   "commandMoveDownWords": "mũi tên, xuống, tiếp theo",
   "commandMoveFirst": "Di chuyển lên đầu",

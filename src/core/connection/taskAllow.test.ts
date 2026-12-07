@@ -559,10 +559,6 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
   for (const one of [old, current]) await one.close();
 });
 
-// Intent: review of the connector change (`connector-services.md`) - the strip of a
-// service's mark covers what the home pushes, not only what a view asks: a
-// card thread line and a captain turn arrive with `through` for a view that lists
-// `connector-services` and without it for one that does not.
 it("drops a service's mark from a thread push and a captain-turn push for a view that cannot read it", async () => {
   const thread = cardThreadSchema.parse({
     cardId: "card-ask",

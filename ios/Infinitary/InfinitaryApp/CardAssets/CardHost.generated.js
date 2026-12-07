@@ -30729,31 +30729,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardLinkChoose() {
     switch (currentLanguage()) {
       case "ar":
-        return `أي بطاقة تريد فتحها؟`;
+        return `أي رابط تريد فتحه؟`;
       case "de":
-        return `Welche Karte soll sich öffnen?`;
+        return `Welchen Link soll ich öffnen?`;
       case "es":
-        return `¿Qué tarjeta quieres abrir?`;
+        return `¿Qué enlace quieres abrir?`;
       case "fr":
-        return `Quelle carte ouvrir ?`;
+        return `Quel lien ouvrir ?`;
       case "ja":
-        return `どのカードを開きますか？`;
+        return `どのリンクを開きますか？`;
       case "ko":
-        return `어떤 카드를 열까요?`;
+        return `어떤 링크를 열까요?`;
       case "pt-BR":
-        return `Qual cartão abrir?`;
+        return `Qual link abrir?`;
       case "vi":
-        return `Mở thẻ nào?`;
+        return `Mở liên kết nào?`;
       case "zh-Hans":
-        return `要打开哪张卡片？`;
+        return `要打开哪个链接？`;
       case "zh-Hant":
-        return `要打開哪張卡片？`;
+        return `要打開哪個連結？`;
       case "en-XA":
-        return `[Ŵĥîçĥ çáŕð šĥöûļð öþéñ? ~~~~~~~~]`;
+        return `[Ŵĥîçĥ ļîñķ šĥöûļð öþéñ? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Which card should open?‬`;
+        return `‮Which link should open?‬`;
     }
-    return `Which card should open?`;
+    return `Which link should open?`;
   }
   function cardLinkGone() {
     switch (currentLanguage()) {

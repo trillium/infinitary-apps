@@ -553,6 +553,7 @@
         "!src/core/axi/windowsLauncher.integration.test.ts",
         "!src/core/axi/secretTaskFolder.test.ts",
         "!src/core/axi/captainCommands.test.ts",
+        "!src/core/axi/connectorLauncher.test.ts",
         "!src/core/integrations/providers/inbox.test.ts",
         "!src/core/secrets/protected.test.ts",
         "!src/core/secrets/signedRemovals.test.ts",

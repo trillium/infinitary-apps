@@ -24,6 +24,8 @@ const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
 
 /** The move-back offer's Stay button (`move-back-stay.md`). */
 const MOVE_BACK_STAY = contractChange("move-back-stay");
+/** The connect card's host operations and the connector mark (`connector-services.md`). */
+export const CONNECTOR_SERVICES = contractChange("connector-services");
 
 /** Declining an app-raised offer (`offer-answers.md`). */
 const OFFER_ANSWERS = contractChange("offer-answers");
@@ -131,6 +133,16 @@ export function readsOfferAnswers(changes?: readonly string[], system?: string):
   return system === "ios" || listsChange(changes, OFFER_ANSWERS);
 }
 
+/**
+ * Whether a view reads a connected service's connect card and its mark
+ * (`connector-services.md`): a view that lists the change. One without it
+ * reads a host operation and a record's `through` as closed sets, so it gets
+ * the card without Allow and Not now and the record without a service's mark.
+ */
+export function readsConnector(changes?: readonly string[]): boolean {
+  return listsChange(changes, CONNECTOR_SERVICES);
+}
+
 /** Which card buttons an older view reads strictly, and so must not be sent. */
 export interface ActionReads {
   /** Allow for the rest of this task (`readsTaskAllow`). */
@@ -155,6 +167,8 @@ export interface ActionReads {
   moveBackStay?: boolean;
   /** Declining an app-raised offer (`readsOfferAnswers`); absent reads as true. */
   offerAnswers?: boolean;
+  /** The connect card's buttons and a service's mark (`readsConnector`); absent reads as true. */
+  connector?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -175,6 +189,7 @@ export function actionReadsFor(hello: {
     openWrapped: readsOpenWrapped(hello.changes),
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
     offerAnswers: readsOfferAnswers(hello.changes, hello.system),
+    connector: readsConnector(hello.changes),
   };
 }
 
@@ -190,6 +205,10 @@ const RUN_CARD_MARK = '"op":"answer-run-card"';
 const OPEN_WRAPPED_MARK = '"target":"wrapped"';
 const MOVE_BACK_STAY_MARK = '"op":"decline-move-back"';
 const OFFER_ANSWERS_MARK = '"op":"decline-offer"';
+const CONNECTOR_ALLOW_MARK = '"op":"connector-allow"';
+const CONNECTOR_DECLINE_MARK = '"op":"connector-decline"';
+const CONNECTOR_THROUGH_MARK = '"through":"connector:';
+const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
 
 function effectOf(action: unknown): {
   kind?: unknown;
@@ -220,6 +239,13 @@ function unread(action: unknown, reads: ActionReads): boolean {
     return true;
   if (reads.moveBackStay === false && effect.kind === "host" && effect.op === "decline-move-back")
     return true;
+  if (
+    reads.connector === false &&
+    effect.kind === "host" &&
+    typeof effect.op === "string" &&
+    CONNECTOR_OPS.has(effect.op)
+  )
+    return true;
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
 }
 
@@ -245,7 +271,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.runCard !== false &&
     reads.openWrapped !== false &&
     reads.moveBackStay !== false &&
-    reads.offerAnswers !== false
+    reads.offerAnswers !== false &&
+    reads.connector !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -284,7 +311,9 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.runCard === false && text.includes(RUN_CARD_MARK)) ||
     (reads.openWrapped === false && text.includes(OPEN_WRAPPED_MARK)) ||
     (reads.moveBackStay === false && text.includes(MOVE_BACK_STAY_MARK)) ||
-    (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK));
+    (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK)) ||
+    (reads.connector === false &&
+      (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK)));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 
@@ -294,4 +323,28 @@ export function withoutTaskAllow(value: unknown): unknown {
 
 export function frameWithoutTaskAllow(text: string): string {
   return frameWithoutUnreadActions(text, { taskAllow: false, keepGoing: true });
+}
+
+/**
+ * A value on any channel without a connected service's mark, for a view that
+ * does not read it: its `through` key is dropped, so a service's line is
+ * shown as the window's own, with no mark and no name.
+ */
+export function withoutConnectorMarks(value: unknown, reads: ActionReads): unknown {
+  if (reads.connector !== false) return value;
+  if (Array.isArray(value)) return value.map((entry) => withoutConnectorMarks(entry, reads));
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) =>
+      key === "through" && typeof entry === "string" && entry.startsWith("connector:")
+        ? []
+        : [[key, withoutConnectorMarks(entry, reads)]],
+    ),
+  );
+}
+
+export function frameWithoutConnectorMarks(text: string, reads: ActionReads): string {
+  return reads.connector === false && text.includes(CONNECTOR_THROUGH_MARK)
+    ? JSON.stringify(withoutConnectorMarks(JSON.parse(text), reads))
+    : text;
 }

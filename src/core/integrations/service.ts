@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import type { ConnectorServiceView } from "@shared/connector";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -151,11 +152,20 @@ export class IntegrationsService {
     );
   }
 
+  private connectorRows: () => ConnectorServiceView[] = () => [];
+
+  /** The connected services Settings lists beside the integrations (docs/connector.md). */
+  connectorsThrough(read: () => ConnectorServiceView[]): void {
+    this.connectorRows = read;
+  }
+
   view(): IntegrationsView {
     const rows = this.rows();
+    const connectors = this.connectorRows();
     const connected = new Set(rows.map((row) => row.binding.kind));
     return {
       integrations: rows.map((row) => this.viewOf(row)),
+      ...(connectors.length > 0 ? { connectors } : {}),
       addable: this.options.bindings
         .filter((binding) => binding.many || !connected.has(binding.kind))
         .map((binding) => ({

@@ -10,6 +10,7 @@ import { zodRefusal } from "@shared/zodRefusal";
 import { z } from "zod";
 import { asTheCommand } from "../askedFromTheCommand";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
+import type { Connector } from "../connector/connector";
 import { type CoreDispatch, VIEWER_CHANNELS } from "../dispatcher";
 import type { CoreEventBus } from "../events";
 import { INFINITARY_COMMAND, type Inbox } from "../integrations";
@@ -185,6 +186,8 @@ export type CommandDoorOptions = {
    * crew's and refused. This process unless named.
    */
   appPid?: number;
+  /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
+  connector?: Pick<Connector, "handle" | "heard">;
   /** The crewmate shell that started a process group, while its task is open (`ShellGroups`). */
   crewShell?: (group: number) => ShellGroup | undefined;
   now?: () => number;
@@ -210,6 +213,7 @@ export class CommandDoor {
       if (channel === "inf:integrations") this.on = options.inbox.on;
       // Off, a push is numbered and nothing is kept, so a cursor from before reloads.
       const { on } = this;
+      if (channel === "inf:event") options.connector?.heard(payload);
       this.journal.record(
         () => (on ? JSON.stringify({ at: this.now(), payload } satisfies Kept) : ""),
         channel,
@@ -275,6 +279,7 @@ export class CommandDoor {
     "captain.request": (input) => this.request(input),
     "captain.channels": async (input) => this.channels(input),
     "captain.watch": (input) => this.watch(input),
+    "captain.connector": async (input) => this.connect(input),
   };
 
   private async request(
@@ -301,6 +306,14 @@ export class CommandDoor {
       this.options.dispatch(channel, parsed.data, { kind: "captain" }),
     );
     return { value: value as unknown };
+  }
+
+  private async connect(
+    input: CaptainOpInput["captain.connector"],
+  ): Promise<Record<string, unknown>> {
+    const { connector } = this.options;
+    if (!connector) throw new Error("Services cannot connect to this Infinitary.");
+    return { line: await connector.handle(input.service, input.line) };
   }
 
   private channels(input: CaptainOpInput["captain.channels"]): Record<string, unknown> {
@@ -408,14 +421,20 @@ export function openCommandDoor(
       taskCommands?: Pick<AxiChannel, "person">;
       integrationInbox: Pick<Inbox, "on" | "kept" | "door">;
       shellGroups?: Pick<ShellGroups, "of">;
+      connector?: Connector;
     };
   },
   options: Pick<CommandDoorOptions, "appPid"> = {},
 ): CommandDoor | undefined {
   const channel = core.services.taskCommands;
   const groups = core.services.shellGroups;
+  const connector = core.services.connector;
+  connector?.bind((name, args) =>
+    core.dispatch(name as CoreInvokeChannel, args as never, { kind: "captain" }),
+  );
   return channel
     ? new CommandDoor({
+        ...(connector ? { connector } : {}),
         channel,
         dispatch: core.dispatch,
         events: core.events,

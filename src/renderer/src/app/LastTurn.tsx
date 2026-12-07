@@ -2,7 +2,7 @@ import type { ConversationCard, StripRound } from "@shared/conversation";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboard";
 import type { LastRound } from "@shared/lastTurn";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { throughName } from "@shared/through";
 import {
   type MouseEvent,
   useCallback,
@@ -483,7 +483,7 @@ export function LastTurnRound({
         ) : null}
         {round.through ? (
           <span className="through" data-last-turn-through="">
-            {m.shellLastTurnFromCommand({ command: CAPTAIN_COMMAND })}
+            {m.shellLastTurnFromCommand({ command: throughName(round.through) })}
           </span>
         ) : null}
         {card ? (

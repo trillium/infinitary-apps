@@ -21,7 +21,11 @@ import { WINDOW_RUN_WORDS, type WindowCommands, type WindowRunResult } from "@sh
 import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
+import { plainWords, type Question, questionFormsOf, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
+
+export { plainWords, questionsOf };
+
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 
 /**
@@ -101,57 +105,6 @@ function words(text: string | null | undefined, full: boolean): Record<string, u
     text: `${cutText(all, CUT)}... (${all.length - CUT} more characters)`,
     chars: all.length,
   };
-}
-
-export function plainWords(html: string): string {
-  return html
-    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<(br|\/p|\/li|\/h\d|\/tr|\/div|\/summary|\/legend|\/figcaption)\b[^>]*>/gi, "\n")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n[\s]*/g, "\n")
-    .trim();
-}
-
-/** One question a card body asks: its control's kind, its options, and whether it has a Something else row. */
-type Question = { name: string; kind: string; options: string[]; writeIn: boolean };
-
-function questionFormsOf(html: string): Question[] {
-  const found = new Map<string, Question>();
-  for (const match of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
-    const [, tag = "", attributes = ""] = match;
-    const name = /\bname="([^"]*)"/i.exec(attributes)?.[1];
-    if (!name) continue;
-    const type = /\btype="([^"]*)"/i.exec(attributes)?.[1]?.toLowerCase();
-    if (type === "hidden" || type === "submit" || type === "button") continue;
-    const kind = tag.toLowerCase() === "input" ? (type ?? "text") : tag.toLowerCase();
-    const entry = found.get(name) ?? { name, kind, options: [], writeIn: false };
-    const value = /\bvalue="([^"]*)"/i.exec(attributes)?.[1];
-    if ((kind === "radio" || kind === "checkbox") && value !== undefined) entry.options.push(value);
-    if (/\bdata-inf-write-in\b/i.test(attributes)) entry.writeIn = true;
-    found.set(name, entry);
-  }
-  for (const match of html.matchAll(/<select\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/select>/gi)) {
-    const entry = found.get(match[1] ?? "");
-    if (!entry) continue;
-    for (const option of (match[2] ?? "").matchAll(/<option\b[^>]*\bvalue="([^"]+)"/gi))
-      entry.options.push(option[1] ?? "");
-  }
-  return [...found.values()];
-}
-
-export function questionsOf(html: string): { name: string; kind: string; options: string }[] {
-  return questionFormsOf(html).map(({ name, kind, options }) => ({
-    name,
-    kind,
-    options: options.join("|"),
-  }));
 }
 
 function listed(
@@ -1517,6 +1470,36 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.",
       flags: { "--request-id": "value", "--source": "value", "--json": "switch" },
       run: note,
+    },
+    mcp: {
+      // i18n-exempt: the command answers in English, as its usage line does
+      usage: "mcp --as <name>",
+      // i18n-exempt: the command answers in English, as its usage line does
+      description:
+        "An MCP server on stdio for a program of yours, as the service you name (docs/connector.md). Put this command in the program's MCP configuration; its first call raises a card where you allow it.",
+      flags: { "--as": "value" },
+      run: () => {
+        throw new AxiError(
+          `${C} mcp serves a program over stdio; set it as that program's MCP command`,
+          "VALIDATION_ERROR",
+          // i18n-exempt: the command answers in English, as its usage line does
+          [`${C} mcp --as <name>`],
+        );
+      },
+    },
+    "mcp-call": {
+      // i18n-exempt: the command answers in English, as its usage line does
+      usage: "mcp-call <service> <json-rpc line>",
+      // i18n-exempt: the command answers in English, as its usage line does
+      description: "One line of an MCP client, answered with one line; run by `mcp`.",
+      flags: {},
+      run: async (args, connection) => {
+        const [service, line] = args.positional;
+        if (!service || line === undefined) invalid("mcp-call takes a service and one line");
+        return String(
+          answerOf(await connection.call("mcp", "captain.connector", { service, line })).line ?? "",
+        );
+      },
     },
     receipts: {
       usage: RECEIPTS_USAGE,

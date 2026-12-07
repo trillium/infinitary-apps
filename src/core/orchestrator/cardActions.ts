@@ -40,9 +40,15 @@ import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
-import { THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
+import { connectorNow, throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
+import {
+  ConnectorGrantRefused,
+  ConnectorWindowOnly,
+  consentKindsOf,
+  isWindowOnlyButton,
+} from "../connector/grants";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -497,6 +503,31 @@ export class CardActions {
         : undefined;
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
       throw new CardChoiceUnavailableError("undeclared");
+    }
+    // A connected service presses a consent only on its named grant (docs/connector.md).
+    const service = connectorNow();
+    if (service && isWindowOnlyButton(chosen))
+      throw new ConnectorWindowOnly(service.service, card.id);
+    if (service && source === "chrome") {
+      const validation = associated?.delivery?.liveValidation?.permissions.some(
+        (item) => item.state === "requested" && item.decision?.card === card.id,
+      );
+      const kinds = consentKindsOf(chosen, {
+        allowsMarked:
+          card.taskId !== undefined &&
+          card.author === "crewmate" &&
+          this.core.options.tasks.delivery.allowanceOffer(
+            card.taskId,
+            card.id,
+            card.offerId,
+            actionId,
+          ) !== undefined,
+        validationRow: validation === true,
+        stepCard: Boolean(card.taskId && associated?.delivery?.captainAction),
+      });
+      const missing = kinds.find((kind) => !service.holds(kind));
+      if (missing)
+        throw new ConnectorGrantRefused(service.service, missing, card.id, actionId, chosen.label);
     }
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
@@ -1225,7 +1256,7 @@ export class CardActions {
             ? { declinedStep: { waiting: this.waitingSteps(card.taskId) } }
             : {}),
           // A choice the captain's own command made says so (INF-3898 piece 2).
-          ...(source === "chrome" && throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+          ...(source === "chrome" && throughNow() ? { through: throughNow() } : {}),
           ...(source === "chrome" ? this.captainPlace() : {}),
         },
       };
@@ -1387,7 +1418,7 @@ export class CardActions {
         card: { id: card.id, title: card.title, ...(taskId ? { taskId } : {}) },
         choice,
         carriedOut: true,
-        ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+        ...(throughNow() ? { through: throughNow() } : {}),
         ...this.captainPlace(),
       },
     };
@@ -1423,7 +1454,7 @@ export class CardActions {
         choice,
         carriedOut: true,
         standing: { covers, project: { id: repoId, name }, sent: sent.outcome },
-        ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+        ...(throughNow() ? { through: throughNow() } : {}),
         ...this.captainPlace(),
       },
     };

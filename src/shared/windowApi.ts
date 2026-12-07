@@ -1318,6 +1318,8 @@ export type FirstmateApi = {
     signInReturn: (id: string, address: string) => Promise<{ status: number; page: string }>;
     /** Link the inbox's command into /usr/local/bin, where that is free and writable. */
     linkInbox: () => Promise<IntegrationsView>;
+    pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
+    removeConnector: (name: string) => Promise<IntegrationsView>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

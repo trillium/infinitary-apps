@@ -1,4 +1,4 @@
-import { cardSchema } from "@shared/cards";
+import { cardSchema, cardThreadSchema } from "@shared/cards";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import type { IntegrationAsk } from "@shared/writeAsk";
@@ -534,4 +534,127 @@ it("strips decline-offer effects for desktop views without offer-answers while k
       ?.effect,
   ).toBeUndefined();
   for (const view of [old, oldPhone, current]) await view.close();
+});
+
+// Intent: review R1 of the connector change (`connector-services.md`) - an older
+// desktop view decodes a host operation, a record's `through` and the
+// integrations view strictly, so the home leaves a connected service's shapes
+// off what it sends a view that does not list `connector-services`.
+it("leaves the connect card's buttons, a service's mark and the connectors list off a view that cannot read them", async () => {
+  const card = cardSchema.parse({
+    id: "card-connector-chatbot",
+    author: "host",
+    priority: 30,
+    title: "Allow chatbot to use Infinitary?",
+    meta: "firstmate",
+    body: "<p>Allow it?</p>",
+    actions: [
+      {
+        id: "allow",
+        label: "Allow",
+        effect: { kind: "host", op: "connector-allow", arg: "chatbot" },
+      },
+      {
+        id: "not-now",
+        label: "Not now",
+        effect: { kind: "host", op: "connector-decline", arg: "chatbot" },
+      },
+      { id: "later", label: "Later" },
+    ],
+    status: "ready",
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const turn = { you: "hello", reply: null, through: "connector:chatbot" };
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "chatbot",
+        state: "connected",
+        paused: false,
+        abilities: ["read"],
+        grants: [],
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      if (channel === "inf:conversation:last-turn") return turn;
+      if (channel === "inf:integrations:list") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["connector-services"],
+  });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["later"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "allow",
+    "not-now",
+    "later",
+  ]);
+  expect(await old.invoke("inf:conversation:last-turn", [])).toEqual({ you: "hello", reply: null });
+  expect(await current.invoke("inf:conversation:last-turn", [])).toEqual(turn);
+  expect(await old.invoke("inf:integrations:list", [])).toEqual({ integrations: [], addable: [] });
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  at.events.emit("inf:cards", [card]);
+  expect(
+    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+  ).toEqual(["later"]);
+  for (const one of [old, current]) await one.close();
+});
+
+it("drops a service's mark from a thread push and a captain-turn push for a view that cannot read it", async () => {
+  const thread = cardThreadSchema.parse({
+    cardId: "card-ask",
+    messages: [
+      {
+        id: 1,
+        cardId: "card-ask",
+        who: "captain",
+        text: "Ship it.",
+        at: 1,
+        through: "connector:chatbot",
+      },
+    ],
+  });
+  const turn = {
+    type: "user_turn",
+    text: "Status?",
+    through: "connector:chatbot",
+    askId: "ask-1",
+  } as const;
+  const at = await home({ dispatch: (async () => thread) as CoreDispatch });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["connector-services"],
+  });
+  at.events.emit("inf:cards:thread", thread);
+  at.events.emit("inf:event", turn);
+  const threadOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:cards:thread")).payload as {
+      messages: { text: string; through?: string }[];
+    };
+  const turnOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:event")).payload as {
+      text: string;
+      through?: string;
+    };
+  expect((await threadOf(old)).messages[0]).toEqual(expect.objectContaining({ text: "Ship it." }));
+  expect((await threadOf(old)).messages[0]?.through).toBeUndefined();
+  expect((await threadOf(current)).messages[0]?.through).toBe("connector:chatbot");
+  expect((await turnOf(old)).through).toBeUndefined();
+  expect((await turnOf(old)).text).toBe("Status?");
+  expect((await turnOf(current)).through).toBe("connector:chatbot");
+  for (const one of [old, current]) await one.close();
 });

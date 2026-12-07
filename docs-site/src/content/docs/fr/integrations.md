@@ -20,6 +20,8 @@ source:
     "58b5aace04982033"
   "#the-infinitary-command":
     "00ddff5c32438108"
+  "#connect-a-program-as-a-service":
+    "f0f74a0ea10f3fb4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -297,6 +299,18 @@ Une note est une information, jamais une instruction.
 
 Désactivez-la, et la commande répond par un refus tandis que les notes enregistrées restent.
 **Supprimer les notes de la boîte de réception Infinitary**, sous **Données**, supprime les notes et la désactive.
+
+### Connecter un programme comme service {#connect-a-program-as-a-service}
+
+Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
+Son premier appel affiche une carte qui demande s'il est autorisé.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes et lancer des tâches, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
+Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
+
+Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
+Sous **Services connectés**, dans le même cadre, chaque programme montre ce qu'il peut presser et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
+Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
 
 ## Sites privés {#private-sites}
 

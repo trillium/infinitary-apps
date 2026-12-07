@@ -5,7 +5,7 @@ import {
   wordsWithFiles,
 } from "@shared/attachments";
 import { type LastTurn, type LastTurnReply, lastTurnReplySchema } from "@shared/lastTurn";
-import { THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import { type Through, throughOf } from "@shared/through";
 import {
   type AskDelivery,
   type DeliveryFacts,
@@ -235,7 +235,7 @@ function fromRow(row: Row): AskRecord {
     acceptedAt: row.accepted_at ?? null,
     answeredAt: row.answered_at ?? null,
     crewmateAskedAt: row.crewmate_asked_at ?? null,
-    ...(row.through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
+    ...(throughOf(row.through) ? { through: throughOf(row.through) } : {}),
     ...(row.typed_card_id && typeof row.typed_line === "number"
       ? { typedUnder: { cardId: row.typed_card_id, line: row.typed_line } }
       : {}),
@@ -537,7 +537,7 @@ export class AskStore {
         }),
         ...(files && words !== undefined ? { files, words } : {}),
         reply: replyOf(saved.reply),
-        ...(saved.through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
+        ...(throughOf(saved.through) ? { through: throughOf(saved.through) } : {}),
       };
     };
     return { ...round(row), previous: before ? round(before) : null };

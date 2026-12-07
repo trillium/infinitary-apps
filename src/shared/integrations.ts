@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { connectorServiceViewSchema } from "./connector";
 import {
   hostOfServerIntegration,
   isServerIntegration,
@@ -443,6 +444,8 @@ export const integrationsViewSchema = z
       })
       .strict()
       .optional(),
+    /** The outside services the captain connected through `infinitary-axi mcp` (docs/connector.md). */
+    connectors: z.array(connectorServiceViewSchema).max(64).optional(),
   })
   .strict();
 export type IntegrationsView = z.infer<typeof integrationsViewSchema>;

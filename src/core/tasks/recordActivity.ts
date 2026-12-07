@@ -12,8 +12,7 @@ import {
   type TaskEventKind,
   type TaskEventView,
 } from "@shared/tasks";
-import { THROUGH_THE_COMMAND } from "../askedFromTheCommand";
-import { INFINITARY_COMMAND } from "../integrations/commandWords";
+import { type Through, throughName, throughOf } from "@shared/through";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
 import { savedSaid } from "./taskFeed";
 
@@ -186,8 +185,8 @@ export function condenseActivity(
       const text =
         typeof data.panel === "string"
           ? `${words} From the ${data.panel} panel.`
-          : data.through === THROUGH_THE_COMMAND
-            ? `${words}${/[.!?]$/.test(words) ? "" : "."} From ${INFINITARY_COMMAND}.`
+          : throughOf(data.through)
+            ? `${words}${/[.!?]$/.test(words) ? "" : "."} From ${throughName(throughOf(data.through) as Through)}.`
             : words;
       const span = changeSpan(text, change, changeUrl);
       return {

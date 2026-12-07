@@ -25,7 +25,7 @@ import {
 import { QUEUE_POLICY } from "@shared/taskQueue";
 import type { DropEffects } from "@shared/tasks";
 import { savedTaskTitle } from "@shared/taskTitle";
-import { THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import { type Through, throughOf } from "@shared/through";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
@@ -895,7 +895,7 @@ export class TaskService {
       .flatMap((event): TaskCardClick[] => {
         const op = taskCardOp(event);
         const panel = typeof event.data?.panel === "string" ? event.data.panel : undefined;
-        const through = event.data?.through === THROUGH_THE_COMMAND;
+        const through = throughOf(event.data?.through);
         return op
           ? [
               {
@@ -903,7 +903,7 @@ export class TaskService {
                 at: event.at,
                 op,
                 ...(panel ? { panel } : {}),
-                ...(through ? { through: THROUGH_THE_COMMAND } : {}),
+                ...(through ? { through } : {}),
               },
             ]
           : [];

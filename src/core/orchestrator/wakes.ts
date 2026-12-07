@@ -31,7 +31,7 @@ import { ridingAndMore } from "@shared/pictureSets";
 import type { ServedOrigin } from "@shared/servedFrame";
 import type { Through } from "@shared/through";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
-import { FROM_THE_COMMAND } from "../integrations/commandWords";
+import { FROM_THE_COMMAND, fromThrough } from "../integrations/commandWords";
 import type { InboxRow, WAKE_ENVELOPE_VERSION } from "../storage/inboxStore";
 import {
   CAPTAIN_WORDS,
@@ -74,6 +74,12 @@ export const GUIDANCE_MARK_WORDS = "check_change captainGuidance with mark";
 
 /** The line under the captain's words his own command sent (INF-3898 piece 2). */
 export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
+
+/** The same line for a mark, naming a connected service as it names the command. */
+export function captainWordsFrom(through: Through): string {
+  // i18n-exempt: a line in the first mate's turn, which reads English
+  return `Sent ${fromThrough(through)}.`;
+}
 
 /**
  * The line under the captain's words when their first word is `/feedback`
@@ -336,7 +342,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
     `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways })}\n\nResponse requested: ${facts.requestId}. In report.responses name request_id, a stable response_id, and status answered or not-yet-answered. The report text is your exact response. Submission saves it and queues the first mate immediately, even while work continues. Ordinary reports do not answer this request. When the answer belongs in your card's thread, write it there with reply and response instead: that line is your response and the captain's answer, which the first mate does not repeat; an interim line is neither.`,
   "captain-turn": (facts) =>
     `[user]\n${facts.words}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
-      facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
+      facts.through ? `\n\n(${captainWordsFrom(facts.through)})` : ""
     }${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${

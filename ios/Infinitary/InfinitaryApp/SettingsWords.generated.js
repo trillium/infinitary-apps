@@ -20804,7 +20804,12 @@ ${events}` : prompt;
     return length > EMOTE_WORDS_MAX ? { kind: "too-long", length } : { kind: "words", text };
   }
   const THROUGH_THE_COMMAND = "command";
-  const throughSchema = literal(THROUGH_THE_COMMAND);
+  const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
+  const CONNECTOR_PREFIX = "connector:";
+  const throughSchema = union([
+    literal(THROUGH_THE_COMMAND),
+    string().startsWith(CONNECTOR_PREFIX).refine((value) => CONNECTOR_NAME.test(value.slice(CONNECTOR_PREFIX.length)))
+  ]);
   const lastTurnEligibilitySchema = _enum(["completed", "queued"]);
   const lastTurnReplySchema = object({
     text: string(),
@@ -20842,7 +20847,7 @@ ${events}` : prompt;
     words: string().optional(),
     /** The Firstmate's reply line, or null while none has been given. */
     reply: lastTurnReplySchema.nullable(),
-    /** The message came from the captain's own command, `infinitary-axi`, not the window. */
+    /** The message came from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
     through: throughSchema.optional(),
     /** The message's id, which a take back names; absent from an older core. */
     askId: string().optional(),
@@ -21604,7 +21609,7 @@ ${events}` : prompt;
     object({
       type: literal("user_turn"),
       text: string(),
-      /** Sent from the captain's own command, `infinitary-axi`, not the window. */
+      /** Sent from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
       through: throughSchema.optional(),
       /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
       askId: string().optional(),

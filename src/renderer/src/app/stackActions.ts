@@ -468,7 +468,9 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   const opener =
     from === undefined
       ? -1
-      : shown.findIndex((card) => card.id === from || card.id === heldEntryId({ pastCardId: from }));
+      : shown.findIndex(
+          (card) => card.id === from || card.id === heldEntryId({ pastCardId: from }),
+        );
   const cardIndex =
     entry !== undefined && closingIds.has(entry.id)
       ? opener >= 0

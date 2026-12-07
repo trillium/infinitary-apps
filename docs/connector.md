@@ -25,13 +25,17 @@ Until the captain answers, every call is refused naming the card.
 | read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge` |
 | answer | `choose`, `done`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button`, `note` |
+| run | `task_button` |
+| notes | `note` |
 
 A tool is served only when its ability is ticked.
+A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn since; it carries every answer, the card's field as words, files and pictures.
 A Not until is a button of the card like any other.
-`talk_to_first_mate` waits up to 45 seconds for the reply line and any new card.
+`talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
+`card` lists the pictures, demos and files a card carries by the names `card_media` reads; the pictures a window attaches to a choice are not served there.
+A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents
 

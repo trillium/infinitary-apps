@@ -29,11 +29,21 @@ let cards: {
     danger?: boolean;
     effect?: { kind: string; after?: string };
   }[];
+  files?: { id: string; name: string; bytes: number }[];
 }[];
 let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
 let raised: { id: string }[];
+type Turn = {
+  you: string;
+  words?: string;
+  askId?: string;
+  reply: { text: string; words?: string } | null;
+};
+let lastTurn: Turn | null;
+let takenBack: unknown[];
+let sends: number;
 
 function open(): Connector {
   const connector = new Connector({
@@ -58,9 +68,27 @@ function open(): Connector {
       case "inf:cards:reply":
         replies.push(args);
         return {};
-      case "inf:converse":
-        said.push(args[0]);
-        return {};
+      case "inf:converse": {
+        const turn = args[0] as { text: string; files?: { name: string }[] };
+        said.push(turn);
+        sends += 1;
+        // inf:converse answers only ok; the round it makes shows in last-turn, as in the core.
+        // With files, `you` is the words plus an [attached ...] line and `words` is what was typed.
+        lastTurn = {
+          you: turn.files?.length
+            ? `${turn.text}\n[attached ${turn.files.map((one) => one.name).join(", ")}]`
+            : turn.text,
+          ...(turn.files?.length ? { words: turn.text } : {}),
+          askId: `ask-${sends}`,
+          reply: { text: "ok", words: "Sounds good." },
+        };
+        return { ok: true };
+      }
+      case "inf:conversation:last-turn":
+        return lastTurn;
+      case "inf:conversation:take-back":
+        takenBack.push(args[0]);
+        return { outcome: "taken-back" };
       case "inf:tasks:board":
         return { tasks: [] };
       default:
@@ -86,6 +114,9 @@ beforeEach(() => {
   pressed = [];
   replies = [];
   said = [];
+  lastTurn = null;
+  takenBack = [];
+  sends = 0;
   cards = [
     {
       id: "card-ship",
@@ -383,6 +414,122 @@ describe("chat channels without threads", () => {
       ),
     );
     expect(next.items[0].tag).toBe("F3");
+  });
+});
+
+describe("talking to the first mate", () => {
+  async function talker() {
+    const connector = open();
+    await connector.handle("talker", rpc(1, "tools/list"));
+    connector.allow("talker", [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    return connector;
+  }
+  const text = (result: { content: { text: string }[] }) =>
+    JSON.parse(result.content[0]?.text ?? "null");
+
+  it("gives the id of the message it sent, and take_back names that id", async () => {
+    const connector = await talker();
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", { words: "hello", wait_seconds: 0 }),
+    );
+    expect(sent.message).toBe("ask-1");
+    await call(connector, "talker", "take_back", { message: sent.message });
+    expect(takenBack).toEqual([{ askId: "ask-1" }]);
+  });
+
+  it("finds the reply to words sent with a file, whose round shows the words plus the attached line", async () => {
+    const connector = await talker();
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", {
+        words: "look at this",
+        files: [{ name: "notes.txt", text: "hello" }],
+        wait_seconds: 0,
+      }),
+    );
+    expect(sent.reply).toBe("Sounds good.");
+    expect(sent.message).toBe("ask-1");
+  });
+
+  it("does not take an earlier round with the same words for its own", async () => {
+    const connector = await talker();
+    lastTurn = { you: "hello", askId: "ask-0", reply: { text: "old", words: "An old answer." } };
+    // The stub's converse would replace the round, so the send is stood in by one that leaves it.
+    const keep = lastTurn;
+    const dispatch = (connector as unknown as { tools: { host: { dispatch: unknown } } }).tools
+      .host;
+    const before = dispatch.dispatch as (channel: string, args: unknown[]) => Promise<unknown>;
+    dispatch.dispatch = async (channel: string, args: unknown[]) => {
+      const out = await before(channel, args);
+      if (channel === "inf:converse") lastTurn = keep;
+      return out;
+    };
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", { words: "hello", wait_seconds: 0 }),
+    );
+    expect(sent.reply).toBe("none yet after 0 s");
+    expect(sent.message).toBeUndefined();
+  });
+});
+
+describe("the card tool's media and the channel cap", () => {
+  it("lists the pictures, demos and files a card carries by the names card_media reads", async () => {
+    const connector = open();
+    await connector.handle("seer", rpc(1, "tools/list"));
+    connector.allow("seer", [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    const picture = `task1-${"a".repeat(32)}.png`;
+    const demo = `task1-${"b".repeat(32)}.mp4`;
+    cards.push({
+      id: "card-media",
+      title: "Look",
+      body: `<p>See</p><img src="app://images/${picture}"><figure data-inf-demo="app://media/${demo}"></figure>`,
+      offerId: "o2",
+      lifecycleId: "l2",
+      status: "ready",
+      actions: [],
+      files: [{ id: "f".repeat(32), name: "report.txt", bytes: 12 }],
+    } as never);
+    const read = JSON.parse(
+      (await call(connector, "seer", "card", { card: "card-media" })).content[0].text,
+    );
+    expect(read.pictures).toEqual([picture]);
+    expect(read.demos).toEqual([demo]);
+    expect(read.files).toEqual([{ id: "f".repeat(32), name: "report.txt", bytes: 12 }]);
+  });
+
+  it("keeps 32 channels a service, dropping the one read least recently and saying so", async () => {
+    const connector = open();
+    await connector.handle("many", rpc(1, "tools/list"));
+    connector.allow("many", [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    for (let n = 1; n <= 33; n++)
+      await call(connector, "many", "chat_updates", { channel: `room-${n}` });
+    expect(connector.store.channelNames("many")).toHaveLength(32);
+    expect(connector.store.channelNames("many")).not.toContain("room-1");
+    const newest = JSON.parse(
+      (await call(connector, "many", "chat_updates", { channel: "room-33" })).content[0].text,
+    );
+    expect(newest.items[0].text).toContain("room-1 was dropped");
+  });
+});
+
+describe("what initialize and ping do", () => {
+  it("answer without raising the connect card, which waits for tools/list or tools/call", async () => {
+    const connector = open();
+    const init = JSON.parse(await connector.handle("quiet", rpc(1, "initialize")));
+    const pong = JSON.parse(await connector.handle("quiet", rpc(2, "ping")));
+    expect(init.result.serverInfo).toBeDefined();
+    expect(pong.result).toEqual({});
+    expect(raised).toEqual([]);
+    await connector.handle("quiet", rpc(3, "tools/list"));
+    expect(raised.map((card) => card.id)).toEqual(["card-connector-quiet"]);
   });
 });
 

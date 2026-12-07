@@ -69,7 +69,7 @@ export class Connector {
     this.dispatcher = dispatch;
   }
 
-  /** The abilities and grants a service names in its client's configuration: all asked unless `--ask` narrows them. */
+  /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
   asked(): { abilities: ConnectorAbility[]; grants: ConsentKind[] } {
     return { abilities: [...CONNECTOR_ABILITIES], grants: [] };
   }
@@ -161,7 +161,6 @@ export class Connector {
     }
     const { id, method = "", params = {} } = message;
     if (id === undefined) return "";
-    const unavailable = this.unavailable(service);
     try {
       switch (method) {
         case "initialize":
@@ -170,7 +169,8 @@ export class Connector {
           });
         case "ping":
           return reply(id, { result: {} });
-        case "tools/list":
+        case "tools/list": {
+          const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           return reply(id, {
             result: {
@@ -183,8 +183,10 @@ export class Connector {
                 })),
             },
           });
+        }
         case "tools/call": {
           const name = String(params.name ?? "");
+          const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           try {
             const value = await this.tools.call(service, name, params.arguments);

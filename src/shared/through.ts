@@ -1,5 +1,17 @@
 import { z } from "zod";
 
+/** The captain's own command's name, which the window and the first mate show beside its mark. */
+export const CAPTAIN_COMMAND = "infinitary-axi";
+
+export const THROUGH_THE_COMMAND = "command" as const;
+
+/**
+ * A connected service's name: one short word of safe characters.
+ * `infinitary-axi` is refused: the command's own through mark reads "From infinitary-axi", and a service must not borrow it.
+ */
+export const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
+const CONNECTOR_PREFIX = "connector:";
+
 /**
  * How the captain's words or choice reached the app when not from the
  * window (docs/axi-commands.md, "Infinitary from your terminal";
@@ -9,16 +21,6 @@ import { z } from "zod";
  * captain connected, named as it connected. Absent is the window, or a
  * record saved before the mark.
  */
-/** The captain's own command's name, which the window and the first mate show beside its mark. */
-export const CAPTAIN_COMMAND = "infinitary-axi";
-
-export const THROUGH_THE_COMMAND = "command" as const;
-
-/** A connected service's name: one short word of safe characters. */
-/** `infinitary-axi` is refused: the command's own through mark reads "From infinitary-axi", and a service must not borrow it. */
-export const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
-const CONNECTOR_PREFIX = "connector:";
-
 export type Through = typeof THROUGH_THE_COMMAND | `connector:${string}`;
 
 export const throughSchema = z.union([

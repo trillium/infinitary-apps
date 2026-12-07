@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { CHAT_TAG_KINDS, type ChatTagKind, type ConnectorAbility } from "@shared/connector";
+import { type ChatTagKind, type ConnectorAbility } from "@shared/connector";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
@@ -34,6 +34,7 @@ type Card = {
   lifecycleId?: string;
   status?: string;
   ended?: unknown;
+  files?: { id: string; name: string; bytes: number }[];
   actions?: {
     id: string;
     label: string;
@@ -111,11 +112,26 @@ function cardSummary(card: Card): Record<string, unknown> {
   };
 }
 
+/** The minted names a body points at: plainWords strips them, and card_media reads by them. */
+function mediaNamesOf(body: string): { pictures: string[]; recordings: string[] } {
+  const names = (pattern: RegExp) => [...new Set([...body.matchAll(pattern)].map((one) => one[0]))];
+  return {
+    pictures: names(/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\.(?:png|jpg|webp)/g),
+    recordings: names(/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\.(?:mp4|gif|m4a|mp3|wav)/g),
+  };
+}
+
 function cardDetail(card: Card, full: boolean): Record<string, unknown> {
   const words = plainWords(card.body);
+  const media = mediaNamesOf(card.body);
   return {
     ...cardSummary(card),
     words: full ? words : cutText(words, WORDS_CUT),
+    ...(media.pictures.length ? { pictures: media.pictures } : {}),
+    ...(media.recordings.length ? { demos: media.recordings } : {}),
+    ...(card.files?.length
+      ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
+      : {}),
     actions: (card.actions ?? []).map((one) => ({
       id: one.id,
       label: one.label,
@@ -242,7 +258,7 @@ export class ConnectorTools {
   private async say(
     words: string,
     hints: { card?: string; task?: string; project?: string; files?: unknown; images?: unknown },
-  ): Promise<{ askId?: string }> {
+  ): Promise<void> {
     const taskId = hints.task ? await this.taskId(hints.task) : undefined;
     let projectId: string | undefined;
     if (hints.project) {
@@ -255,7 +271,7 @@ export class ConnectorTools {
       )?.id;
       if (!projectId) throw new ToolRefused(`No project ${hints.project}`);
     }
-    const sent = (await this.host.dispatch("inf:converse", [
+    await this.host.dispatch("inf:converse", [
       {
         text: words,
         ...(hints.files ? { files: hints.files } : {}),
@@ -264,27 +280,30 @@ export class ConnectorTools {
         ...(taskId ? { taskId } : {}),
         ...(projectId ? { focusedProjectId: projectId } : {}),
       },
-    ])) as { askId?: string } | null | undefined;
-    return sent && typeof sent === "object" ? sent : {};
+    ]);
   }
 
   /** A card seen for the first time or redrawn since its tag was sent, as one waiting item. */
   async sync(service: string, channel: string): Promise<void> {
-    this.store.openChannel(service, channel);
-    for (const card of await this.cards()) {
-      if (card.status !== undefined && card.status !== "ready") continue;
-      const tag = this.store.tagForCard(service, channel, card.id);
-      const version = versionOf(card);
-      if (tag?.version === version) continue;
-      const made = tag ?? this.store.newTag(service, channel, "C", { card: card.id });
-      this.store.versionSent(service, channel, made.tag, version);
-      this.store.push(service, channel, {
-        tag: made.tag,
-        kind: "C",
-        text: cardLine(made.tag, card),
-        card: card.id,
-      });
-    }
+    const open = await this.cards();
+    // One write for the whole pass: each new or redrawn card would otherwise rewrite the file three times.
+    this.store.batch(() => {
+      this.store.openChannel(service, channel);
+      for (const card of open) {
+        if (card.status !== undefined && card.status !== "ready") continue;
+        const tag = this.store.tagForCard(service, channel, card.id);
+        const version = versionOf(card);
+        if (tag?.version === version) continue;
+        const made = tag ?? this.store.newTag(service, channel, "C", { card: card.id });
+        this.store.versionSent(service, channel, made.tag, version);
+        this.store.push(service, channel, {
+          tag: made.tag,
+          kind: "C",
+          text: cardLine(made.tag, card),
+          card: card.id,
+        });
+      }
+    });
   }
 
   /** What a pushed first mate reply or crewmate report becomes on every channel of every connected service. */
@@ -469,7 +488,8 @@ export class ConnectorTools {
       t({
         name: "cards",
         ability: "read",
-        description: "Open cards with their version, or past ones with past: true.",
+        description:
+          "Open cards with their version. A card that has ended is read by its id with card.",
         input: z.strictObject({ past: z.boolean().optional() }),
         run: async (input: { past?: boolean }) => {
           const cards = await this.cards();
@@ -505,7 +525,8 @@ export class ConnectorTools {
       t({
         name: "card_media",
         ability: "read",
-        description: "A card's picture by id, a demo's first piece, or a file's first piece.",
+        description:
+          "A card's media, read by what the card tool lists: kind picture with a name from pictures as id, media with a name from demos as id, file with the card's id as id and a file's id from files as name. The pictures a window attaches to a choice are not served here.",
         input: z.strictObject({
           kind: z.enum(["picture", "media", "file"]),
           id: text(256),
@@ -671,7 +692,7 @@ export class ConnectorTools {
         name: "talk_to_first_mate",
         ability: "talk",
         description:
-          "Say something to the first mate and wait up to 45 seconds for its reply line and any new card.",
+          "Say something to the first mate and wait up to 50 seconds for its reply line and any new card.",
         input: z.strictObject({
           words: text(),
           card: text(128).optional(),
@@ -689,27 +710,40 @@ export class ConnectorTools {
           wait_seconds?: number;
         }) => {
           const before = new Map((await this.cards()).map((one) => [one.id, one.offerId]));
-          const sent = await this.say(input.words, input);
-          const seconds = input.wait_seconds ?? FIRSTMATE_WAIT_SECONDS;
-          const deadline = this.now() + seconds * 1000;
           type Turn = {
             you: string;
+            words?: string;
+            askId?: string;
             reply: { text: string; words?: string; problem?: boolean } | null;
           } | null;
+          const lastTurn = async () =>
+            (await this.host.dispatch("inf:conversation:last-turn", [])) as Turn;
+          // inf:converse answers only ok, so the message's id is the newest round's askId once the
+          // round carrying these words appears; the round before this send is the one to tell apart.
+          const prior = (await lastTurn())?.askId;
+          await this.say(input.words, input);
+          const seconds = input.wait_seconds ?? FIRSTMATE_WAIT_SECONDS;
+          const deadline = this.now() + seconds * 1000;
+          // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
+          const mine = (turn: Turn) =>
+            turn !== null &&
+            turn.askId !== undefined &&
+            turn.askId !== prior &&
+            (turn.words ?? turn.you).trim() === input.words.trim();
           let last: Turn = null;
           for (;;) {
-            last = (await this.host.dispatch("inf:conversation:last-turn", [])) as Turn;
-            if ((last?.you.trim() === input.words.trim() && last.reply) || this.now() >= deadline)
-              break;
+            last = await lastTurn();
+            if ((mine(last) && last?.reply) || this.now() >= deadline) break;
             await new Promise((resolve) => setTimeout(resolve, 500));
           }
-          const reply = last?.you.trim() === input.words.trim() ? last.reply : null;
+          const reply = mine(last) ? (last?.reply ?? null) : null;
+          const messageId = mine(last) ? last?.askId : undefined;
           const shown = (await this.cards()).filter(
             (one) => one.author === "firstmate" && before.get(one.id) !== one.offerId,
           );
           return {
             sent: "yes",
-            ...(sent.askId ? { message: sent.askId } : {}),
+            ...(messageId ? { message: messageId } : {}),
             reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
             ...(reply?.problem ? { problem: true } : {}),
             cards: shown.map(cardSummary),
@@ -903,5 +937,3 @@ export class ConnectorTools {
     }
   }
 }
-
-export const TOOL_NAMES_BY_GROUP = CHAT_TAG_KINDS;

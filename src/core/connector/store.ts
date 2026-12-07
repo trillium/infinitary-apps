@@ -23,6 +23,8 @@ import { CONNECTOR_NAME } from "@shared/through";
 const READ_ITEMS_KEPT = 200;
 /** Unread items a channel holds before the oldest go; a service that never reads cannot grow the file without end. */
 const UNREAD_ITEMS_KEPT = 1000;
+/** Channels one service keeps; the one read least recently goes when a new name would pass it, since any name a service sends makes a channel. */
+const CHANNELS_KEPT = 32;
 /** How many tags a channel remembers, oldest first out. */
 const TAGS_KEPT = 400;
 /** How many presses a grant did not cover Settings remembers per service. */
@@ -62,6 +64,8 @@ type Channel = {
   read: number;
   tags: ChatTag[];
   items: ChatItem[];
+  /** When the channel was last opened or read, in ms; absent from a file written before channels were capped. */
+  used?: number;
 };
 
 type Pick = ConnectorServiceView["picks"][number];
@@ -308,7 +312,23 @@ export class ConnectorStore {
   private channel(service: Service, name: string): Channel {
     const found = service.channels[name];
     if (found) return found;
-    const made: Channel = { last: 0, seq: 0, read: 0, tags: [], items: [] };
+    const made: Channel = { last: 0, seq: 0, read: 0, tags: [], items: [], used: this.now() };
+    const names = Object.keys(service.channels);
+    if (names.length >= CHANNELS_KEPT) {
+      const oldest = names.reduce((one, other) =>
+        (service.channels[other]?.used ?? 0) < (service.channels[one]?.used ?? 0) ? other : one,
+      );
+      delete service.channels[oldest];
+      made.seq = 1;
+      made.items.push({
+        seq: 1,
+        at: this.now(),
+        tag: "",
+        kind: "F",
+        // i18n-exempt: read by the connected program, in English
+        text: `The channel ${oldest} was dropped, with what it held, because ${CHANNELS_KEPT} channels is the most kept.`,
+      });
+    }
     service.channels[name] = made;
     return made;
   }
@@ -321,7 +341,12 @@ export class ConnectorStore {
   /** Makes the channel exist, so the push that follow reach it. */
   openChannel(name: string, channel: string): void {
     const service = this.get(name);
-    if (!service || service.channels[channel]) return;
+    if (!service) return;
+    const existing = service.channels[channel];
+    if (existing) {
+      existing.used = this.now();
+      return;
+    }
     this.channel(service, channel);
     this.save();
   }
@@ -425,6 +450,7 @@ export class ConnectorStore {
     const service = this.get(name);
     if (!service) return { items: [], cursor: after, more: false };
     const found = this.channel(service, channel);
+    found.used = this.now();
     if (after > found.read) {
       found.read = Math.min(after, found.seq);
       this.save();

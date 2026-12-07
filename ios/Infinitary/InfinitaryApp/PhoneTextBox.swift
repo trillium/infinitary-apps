@@ -142,7 +142,8 @@ struct PhoneTextBox: UIViewRepresentable {
 
         override func paste(_ sender: Any?) {
             let pictures = pastedPictures
-            return super.paste(sender)
+            guard !pictures.isEmpty, takesPictures() else { return super.paste(sender) }
+            onPictures(pictures)
         }
 
         override func layoutSubviews() {

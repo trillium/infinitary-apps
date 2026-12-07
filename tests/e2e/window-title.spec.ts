@@ -14,10 +14,11 @@ import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * docs/keyboard.md, "The window title for other programs"): a program such
  * as voice control reads the main window's title to know where the person
  * is. Off by default, the title is `Infinitary`. Keyboard settings' switch,
- * reached by Tab and switched by Space, names Settings → Keyboard; home, a
- * decision card's kind, its choices without the app's Decline, its id and its
- * task's key follow; ⇧⌘L names the card's reply as typed into; and the
- * switch turned off again leaves the title `Infinitary`.
+ * reached by Tab and switched by Space, names Settings → Keyboard; a mouse
+ * click on another Settings tab names that section; home, a decision card's
+ * kind, its choices without the app's Decline, its id and its task's key
+ * follow; ⇧⌘L names the card's reply as typed into; and the switch turned
+ * off again leaves the title `Infinitary`.
  */
 
 const TITLE = "Pick the release day";
@@ -89,8 +90,25 @@ test("the window title names Settings, the shown card and the typed-into reply w
         );
     });
 
+    const appearance = page.getByRole("tab", { name: "Appearance", exact: true });
+    await test.step("a mouse click on another Settings tab names that section", async () => {
+      // Each held as a person holds a click, longer than the title's 50 ms settle.
+      await page.getByRole("tab", { name: "Projects", exact: true }).click({ delay: 150 });
+      await expect
+        .poll(title)
+        .toBe(
+          "Infinitary — inf:1 window:main view:settings settings:projects focus:settings typing:no",
+        );
+      await appearance.click({ delay: 150 });
+      await expect
+        .poll(title)
+        .toBe(
+          "Infinitary — inf:1 window:main view:settings settings:appearance focus:settings typing:no",
+        );
+    });
+
     await test.step("home, the decision card's kind, two choices, id and task key follow", async () => {
-      await pressKey(toggle, "Escape");
+      await pressKey(appearance, "Escape");
       await showCard(page, TITLE);
       await expect
         .poll(title)

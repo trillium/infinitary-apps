@@ -45,7 +45,7 @@ export type TitleState = Pick<
   "view" | "cards" | "cardIndex" | "heldBackCardIds" | "records" | "cardView" | "listOpen"
 > & {
   window: "main" | "overlay";
-  /** The open Settings section's id, as its tab panel names it. */
+  /** The open Settings section's id (`shownSettingsSection`). */
   settings: string | undefined;
   tasks: TaskRows<Pick<TaskView, "key">>;
 };
@@ -161,8 +161,7 @@ function readTitle(): string {
   const state: TitleState = {
     ...shell,
     window: isCardOverlayPage() ? "overlay" : "main",
-    settings:
-      document.querySelector<HTMLElement>("[data-settings-section]")?.dataset.settingsSection,
+    settings: shell.shownSettingsSection ?? undefined,
     tasks: taskKeyIndex,
   };
   return titleText(titleFields(state, readTitleFocus(shell, frontShows(shell))));

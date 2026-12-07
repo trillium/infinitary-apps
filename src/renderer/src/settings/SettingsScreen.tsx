@@ -113,6 +113,11 @@ export function SettingsScreen() {
   useEffect(() => {
     previousTab.current = tab?.id;
   }, [tab?.id]);
+  const shownId = tab?.id ?? null;
+  useEffect(() => {
+    useShellStore.getState().setShownSettingsSection(shownId);
+    return () => useShellStore.getState().setShownSettingsSection(null);
+  }, [shownId]);
   const ids = useId();
   const tabDomId = (id: string) => `${ids}-tab-${id}`;
   const panelDomId = `${ids}-panel`;

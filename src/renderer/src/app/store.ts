@@ -113,6 +113,12 @@ type ShellCore = {
    */
   settingsSection: string | null;
   /**
+   * The Settings section open now, as Settings shows it, or null while
+   * Settings is closed: the window title names it (docs/keyboard.md, "The
+   * window title for other programs").
+   */
+  shownSettingsSection: string | null;
+  /**
    * What a Settings section shows on arrival, named by a panel's
    * `point.openSettings` (docs/ui-plugins.md, "Pointing and the view"): an
    * id the section itself reads, such as an automation rule's, consumed
@@ -216,6 +222,7 @@ type ShellCore = {
   commandSearchCardsOnly: boolean;
   setCommandSearchOpen: (open: boolean, cardsOnly?: boolean) => void;
   clearSettingsSection: () => void;
+  setShownSettingsSection: (section: string | null) => void;
   clearSettingsItem: () => void;
   clearAccountArrival: () => void;
   clearPendingUseSavedReset: () => void;
@@ -331,6 +338,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   cardsSnapshotLoaded: false,
   bootCardId: null,
   settingsSection: null,
+  shownSettingsSection: null,
   settingsItem: null,
   accountArrival: null,
   pendingUseSavedReset: null,
@@ -570,6 +578,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       ...(cardsOnly === undefined ? {} : { commandSearchCardsOnly: cardsOnly }),
     }),
   clearSettingsSection: () => set({ settingsSection: null }),
+  setShownSettingsSection: (shownSettingsSection) => set({ shownSettingsSection }),
   clearSettingsItem: () => set({ settingsItem: null }),
   clearAccountArrival: () => set({ accountArrival: null }),
   clearPendingUseSavedReset: () => set({ pendingUseSavedReset: null }),

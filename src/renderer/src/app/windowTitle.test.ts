@@ -109,7 +109,8 @@ describe("the window title's fields", () => {
     expect(fieldsOf(showing([DECISION]), BODY)).toBe(
       "inf:1 window:main view:home shown:card kind:decision choices:3 card:card-b45350b6-title-plan task:INA-313 focus:body typing:no",
     );
-    expect(fieldsOf(showing([QUESTION]), BODY)).toContain("kind:question choices:2 ");
+    // A question reads as a decision, as it would after a restart, which keeps no `asking`.
+    expect(fieldsOf(showing([QUESTION]), BODY)).toContain("kind:decision choices:2 ");
     expect(fieldsOf(showing([MERGE]), BODY)).toContain("kind:merge choices:1 ");
     // A first mate decision about a task is found by the board row that waits on it.
     expect(fieldsOf(showing([FIRST_MATE]), BODY)).toContain(

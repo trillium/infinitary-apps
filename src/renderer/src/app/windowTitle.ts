@@ -52,11 +52,14 @@ export type TitleState = Pick<
 
 export type TitleField = readonly [name: string, value: string];
 
-type CardKind = "merge" | "question" | "decision" | "note";
+type CardKind = "merge" | "decision" | "note";
 
-function kindOf(card: Pick<Card, "actions" | "asking">): CardKind {
+/**
+ * A card that declared itself a question (`asking`) is a decision here: the
+ * card store keeps no such column, so a restart would change its kind.
+ */
+function kindOf(card: Pick<Card, "actions">): CardKind {
   if (card.actions.some((action) => mergeEffectOf(action) !== undefined)) return "merge";
-  if (card.asking) return "question";
   return card.actions.length > 0 ? "decision" : "note";
 }
 

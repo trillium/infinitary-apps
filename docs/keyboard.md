@@ -940,7 +940,7 @@ The fields come in this order, and their names and values are a contract scripts
 | `view` | `home` or `settings` |
 | `settings` | in Settings, the open section's id, such as `keyboard` |
 | `shown` | on home, what is in front (`frontShows`, `src/renderer/src/app/frontShows.ts`): `card`, `past-card`, `task` (one of a task's tabs), `conversation`, `panel` (a panel's card, such as the task board) or `nothing` (no card, or the card list at rest) |
-| `kind` | the shown card's: `merge` (a choice that merges), `question` (it asks), `decision` (any other choice) or `note` (no choice) |
+| `kind` | the shown card's: `merge` (a choice that merges), `decision` (any other choice, a question included: the card store keeps no word that a card asks, so a restart would turn a question into a decision) or `note` (no choice) |
 | `choices` | how many of the shown card's choices `cards.choice-1` to `cards.choice-4` can press, its way to say no left out; a live note's Done counts as its one |
 | `card` | the shown card's or past card's id, the one `infinitary-axi card act` takes |
 | `task` | the key of the task the shown card or tab is about, once the board has read it |

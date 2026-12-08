@@ -83,19 +83,58 @@ export function isNewerVersion(candidate: string, current: string): boolean {
   return (compareSemver(candidate, current) ?? 0) > 0;
 }
 
-export function isStableVersion(version: string): boolean {
+/** A fork counter: a whole number from 1, no leading zero. */
+const FORK_COUNTER = /^[1-9]\d*$/;
+
+/**
+ * What a fork's release number says (docs/alpha.md "Fork versions"): the
+ * upstream version it builds on and the fork's own counter. A fork never
+ * releases under a bare upstream-looking number: its stable is
+ * `X.Y.Z-fork.N` and its alpha `X.Y.Z-alpha.R.fork.N`, both valid SemVer.
+ * N counts the fork's releases on one upstream core and starts again at 1
+ * when the core changes. `upstream` is the upstream core `X.Y.Z` the fork
+ * build stands on; an alpha's R is the fork's own run number, not upstream's.
+ */
+export type ForkVersion = { upstream: string; counter: number; channel: "stable" | "alpha" };
+
+export function parseForkVersion(version: string): ForkVersion | null {
   const parsed = parseSemver(version);
-  return Boolean(parsed && parsed.prerelease.length === 0 && parsed.build.length === 0);
+  if (!parsed || parsed.build.length > 0) return null;
+  const core = `${parsed.major}.${parsed.minor}.${parsed.patch}`;
+  const pre = parsed.prerelease;
+  if (pre.length === 2 && pre[0] === "fork" && FORK_COUNTER.test(pre[1] as string)) {
+    return { upstream: core, counter: Number(pre[1]), channel: "stable" };
+  }
+  if (
+    pre.length === 4 &&
+    pre[0] === "alpha" &&
+    FORK_COUNTER.test(pre[1] as string) &&
+    pre[2] === "fork" &&
+    FORK_COUNTER.test(pre[3] as string)
+  ) {
+    return { upstream: core, counter: Number(pre[3]), channel: "alpha" };
+  }
+  return null;
 }
 
-/** An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build metadata. */
+export function isForkVersion(version: string): boolean {
+  return parseForkVersion(version) !== null;
+}
+
+export function isStableVersion(version: string): boolean {
+  const parsed = parseSemver(version);
+  if (parsed && parsed.prerelease.length === 0 && parsed.build.length === 0) return true;
+  return parseForkVersion(version)?.channel === "stable";
+}
+
+/**
+ * An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build
+ * metadata, or a fork's `X.Y.Z-alpha.N.fork.M`.
+ */
 export function isAlphaVersion(version: string): boolean {
   const parsed = parseSemver(version);
-  return Boolean(
-    parsed &&
-      parsed.build.length === 0 &&
-      parsed.prerelease.length === 2 &&
-      parsed.prerelease[0] === "alpha" &&
-      NUMERIC.test(parsed.prerelease[1] as string),
-  );
+  if (!parsed || parsed.build.length > 0) return false;
+  const [first, run] = parsed.prerelease;
+  if (parsed.prerelease.length === 4) return parseForkVersion(version)?.channel === "alpha";
+  return parsed.prerelease.length === 2 && first === "alpha" && NUMERIC.test(run as string);
 }

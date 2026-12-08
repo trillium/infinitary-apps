@@ -108,6 +108,8 @@ export const UNKNOWN_RELEASE_TRACKING: ReleaseTrackingRecord = {
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
+  // A fork's version already says it is one and which upstream it stands on:
+  // "stable 0.8.16-fork.2", "alpha 0.8.16-alpha.40.fork.2".
   return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
 }
 

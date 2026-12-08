@@ -31,9 +31,18 @@
 # OLD_TAP_REPO, with OLD_TAP_TAG_PREFIX's tags, the only ones an installed
 # Firstmate 3000 accepts.
 #
+# A fork never numbers a release like upstream's (docs/alpha.md "Fork
+# versions"): RELEASE_REPOSITORY, the repository running the release, names a
+# fork when it is outside infinitary-labs, and then every version carries the
+# fork's counter after the upstream core: X.Y.Z-fork.N for a stable and
+# X.Y.Z-alpha.R.fork.N for an alpha, N one above the newest the fork already
+# released on that core, so it starts again at 1 when the core changes. A
+# promoted alpha keeps its own N. The resolver refuses a fork version without
+# it, so a bare upstream-looking number can never be published from a fork.
+#
 # Environment: CHANNEL (stable or alpha), DRY_RUN (true or false), REF (the
 # dispatched ref), RUN_NUMBER, CANDIDATE, PROMOTE, HIGHLIGHTS, TAP_REPO,
-# TAP_TAG_PREFIX, OLD_TAP_REPO and OLD_TAP_TAG_PREFIX.
+# TAP_TAG_PREFIX, OLD_TAP_REPO, OLD_TAP_TAG_PREFIX and RELEASE_REPOSITORY.
 # Every refusal exits 1 and writes nothing. Writes key=value lines to
 # GITHUB_OUTPUT (stdout without one).
 set -euo pipefail
@@ -51,6 +60,13 @@ CANDIDATE="${CANDIDATE:-}"
 PROMOTE="${PROMOTE:-}"
 # Commas between ids; spaces are dropped.
 HIGHLIGHTS="$(tr -d '[:space:]' <<<"${HIGHLIGHTS:-}")"
+RELEASE_REPOSITORY="${RELEASE_REPOSITORY:-}"
+# Upstream's own repositories release plain numbers; any other repository
+# running this workflow is a fork.
+FORK=false
+if [[ -n "$RELEASE_REPOSITORY" && "$RELEASE_REPOSITORY" != infinitary-labs/* ]]; then
+  FORK=true
+fi
 NOTES_DIR=release-notes
 ARCHIVE="$NOTES_DIR/archive.json"
 SWITCH=packaging/old-cask-switch.json
@@ -87,6 +103,14 @@ newer_than() {
   [[ "$1" != "$core1" ]] || return 0
   [[ "$2" != "$core2" ]] || return 1
   ((${1##*.} > ${2##*.}))
+}
+
+# The counter the fork's next release on numeric core $1 takes: one above the
+# highest N any fork tag on that core carries, stable or alpha, or 1.
+next_fork_counter() {
+  local newest
+  newest="$(git tag --list "v$1-fork.*" "v$1-alpha.*.fork.*" | sed -E 's/.*fork\.//' | grep -E '^[1-9][0-9]*$' | sort -n | tail -n 1 || true)"
+  echo $((${newest:-0} + 1))
 }
 
 ARCHIVED_STABLE="$(archived_version stable)"
@@ -183,7 +207,9 @@ case "$CHANNEL" in
     else
       fail "a live alpha releases a candidate, the commit the release crewmate committed its notes review on (docs/alpha.md); give candidate"
     fi
-    VERSION="$(next_core "$SOURCE_COMMIT")-alpha.$RUN_NUMBER"
+    CORE="$(next_core "$SOURCE_COMMIT")"
+    VERSION="$CORE-alpha.$RUN_NUMBER"
+    [[ "$FORK" != true ]] || VERSION="$VERSION.fork.$(next_fork_counter "$CORE")"
     PUBLIC_TAG="${TAP_TAG_PREFIX}alpha-v$VERSION"
     OLD_PUBLIC_TAG="${OLD_TAP_TAG_PREFIX:-}alpha-v$VERSION"
     CASK_TOKEN=infinitary@alpha
@@ -193,12 +219,19 @@ case "$CHANNEL" in
     [[ -z "$CANDIDATE" ]] || fail "candidate is for alpha; a stable promotes a published alpha"
     if [[ -n "$PROMOTE" ]]; then
       [[ "$DRY_RUN" == true || "$REF" == refs/heads/main ]] || fail "a promotion is requested from main, not $REF"
-      [[ "$PROMOTE" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-alpha\.[1-9][0-9]*$ ]] \
-        || fail "'$PROMOTE' is not an alpha version like 0.1.31-alpha.40"
+      if [[ "$FORK" == true ]]; then
+        [[ "$PROMOTE" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-alpha\.[1-9][0-9]*\.fork\.[1-9][0-9]*$ ]] \
+          || fail "'$PROMOTE' is not a fork alpha version like 0.1.31-alpha.40.fork.2"
+      else
+        [[ "$PROMOTE" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-alpha\.[1-9][0-9]*$ ]] \
+          || fail "'$PROMOTE' is not an alpha version like 0.1.31-alpha.40"
+      fi
       # A published alpha has a private release, whose tag names its source commit.
       SOURCE_COMMIT="$(git rev-parse --verify -q "refs/tags/v$PROMOTE^{commit}")" \
         || fail "alpha $PROMOTE is not published: the repository has no tag v$PROMOTE"
       VERSION="${PROMOTE%%-*}"
+      # A fork's stable keeps the counter of the alpha it promotes.
+      [[ "$FORK" != true ]] || VERSION="$VERSION-fork.${PROMOTE##*.}"
       # A retried promotion finds its own tag on the same commit and keeps
       # what that version already published.
       RELEASED="$(git rev-parse --verify -q "refs/tags/v$VERSION^{commit}" || true)"
@@ -211,13 +244,20 @@ case "$CHANNEL" in
       LATEST="${PREVIOUS#v}"
       [[ -n "$LATEST" ]] || LATEST="$ARCHIVED_STABLE"
       [[ -n "$LATEST" ]] || fail "the repository has no stable release to promote past"
-      newer_than "$VERSION" "$LATEST" || fail "alpha $PROMOTE is not newer than the latest stable, $LATEST"
+      if [[ "$FORK" == true ]]; then
+        # The fork builds on an upstream core; its number is never the bare one.
+        [[ "$(printf '%s\n%s\n' "${VERSION%%-*}" "${LATEST%%-*}" | sort -V | tail -n 1)" == "${VERSION%%-*}" ]] \
+          || fail "alpha $PROMOTE stands on an older upstream core than the latest stable, $LATEST"
+      else
+        newer_than "$VERSION" "$LATEST" || fail "alpha $PROMOTE is not newer than the latest stable, $LATEST"
+      fi
       releasable_between "$PREVIOUS" "$SOURCE_COMMIT" \
         || fail "no feat, fix or breaking change between $LATEST and alpha $PROMOTE, so there is nothing to release"
       PROMOTED_FROM="$PROMOTE"
     elif [[ "$DRY_RUN" == true ]]; then
       SOURCE_COMMIT="$(git rev-parse HEAD)"
       VERSION="$(next_core "$SOURCE_COMMIT")"
+      [[ "$FORK" != true ]] || VERSION="$VERSION-fork.$(next_fork_counter "$VERSION")"
     else
       fail "a stable promotes a published alpha (docs/alpha.md \"Promoting an alpha\"); give promote, for example 0.1.31-alpha.40"
     fi
@@ -243,12 +283,20 @@ case "$CHANNEL" in
     ;;
 esac
 
+# A fork never releases under a bare upstream-looking version, whatever path
+# numbered it: its stable is X.Y.Z-fork.N and its alpha X.Y.Z-alpha.R.fork.N.
+if [[ "$FORK" == true ]]; then
+  [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-fork|-alpha\.[1-9][0-9]*\.fork)\.[1-9][0-9]*$ ]] \
+    || fail "$RELEASE_REPOSITORY is a fork, and a fork release carries the fork counter after upstream's number (X.Y.Z-fork.N), never a bare $VERSION"
+fi
+
 # Numbers never go back across a fresh history: every version is newer than
 # the newest each channel published there, unless this is a retry of a
 # version already released from this very commit.
 if [[ "$(git rev-parse --verify -q "refs/tags/v$VERSION^{commit}" || true)" != "$SOURCE_COMMIT" ]]; then
   for FLOOR in "$ARCHIVED_STABLE" "$ARCHIVED_ALPHA"; do
-    [[ -z "$FLOOR" ]] || newer_than "$VERSION" "$FLOOR" \
+    # A fork's number stands on an upstream core: it only never goes below one.
+    [[ -z "$FLOOR" ]] || { [[ "$FORK" == true ]] && [[ "$(printf '%s\n%s\n' "${VERSION%%-*}" "${FLOOR%%-*}" | sort -V | tail -n 1)" == "${VERSION%%-*}" ]]; } || newer_than "$VERSION" "$FLOOR" \
       || fail "$VERSION is not newer than $FLOOR, which the archived history already published ($ARCHIVE)"
   done
 fi

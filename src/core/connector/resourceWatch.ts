@@ -107,7 +107,8 @@ export class ResourceWatch {
   private async readMarked(): Promise<void> {
     const uris = [...this.marked];
     this.marked.clear();
-    const changed: string[] = [];
+    /** Each changed resource and the digest it had before this round. */
+    const changed = new Map<string, string>();
     for (const uri of uris) {
       let digest: string;
       try {
@@ -118,9 +119,20 @@ export class ResourceWatch {
       const before = this.digests.get(uri);
       this.digests.set(uri, digest);
       // No value before is a baseline, such as the first read after a start.
-      if (before !== undefined && before !== digest) changed.push(uri);
+      if (before !== undefined && before !== digest) changed.set(uri, before);
     }
-    if (changed.length > 0) this.tell(changed);
+    if (changed.size === 0) return;
+    try {
+      this.tell([...changed.keys()]);
+    } catch (error) {
+      // With its new digest kept, an untold change would wait for the resource's
+      // next change: put back the digest from before and mark it, so the next round tells it.
+      for (const [uri, before] of changed) {
+        this.digests.set(uri, before);
+        this.marked.add(uri);
+      }
+      throw error;
+    }
   }
 
   private tell(uris: string[]): void {

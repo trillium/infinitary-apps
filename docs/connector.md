@@ -20,7 +20,7 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 A service's first call that needs its tools or resources (`tools/list`, `tools/call` or a `resources/` method) records it as pending and puts up the card `card-connector-<name>`.
 It lists the five abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
 The service asks with the launcher's `--abilities` and `--grants`, comma lists of the words below, such as `infinitary-axi mcp --as deploy-bot --abilities read,answer --grants merge`; with neither, every ability is ticked and no consent.
-A word the connector does not know is refused on every call, naming the words it takes, and puts up no card; the launcher itself refuses anything but lowercase letters, commas and dashes, or more than 200 of them.
+A word the connector does not know is refused on every call, naming the words it takes, and puts up no card; the launcher itself refuses anything but lowercase letters, commas, dashes and underscores, or more than 200 of them.
 A service still waiting that asks again for other rows has its card redrawn with them; once it is connected, what the captain allowed stands until it is removed.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
@@ -70,9 +70,12 @@ Resources are in the read ability; a service without it is refused, and a URI th
 A service subscribes to a resource with `resources/subscribe` and stops with `resources/unsubscribe`, under its session, at most 32 resources a session.
 `ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
 A changed resource waits for its session's next listen.
-Beside its client the launcher keeps one listen open, the hidden `mcp-listen <service> --session <id> [--since <run>]` as the `captain.connector-listen` operation, which answers within 45 seconds: the core's run on the first line, then one `notifications/resources/updated` line per changed resource, which the launcher prints to the client.
+From its client's first `resources/subscribe` the launcher keeps one listen open, the hidden `mcp-listen <service> --session <id> [--since <run>]` as the `captain.connector-listen` operation, which answers within 45 seconds: the core's run on the first line, then one `notifications/resources/updated` line per changed resource, which the launcher prints to the client.
+A client that never subscribes keeps no listen, since each listen is a command process of the app's.
+A listen that fails, with the app quit or the command off in Settings, waits 2 seconds before the next, twice as long after each further failure, up to a minute.
 A listen that names an earlier run hears every resource the session subscribed to, since what changed while the app was away was never read.
 When the client closes stdin, or the launcher is stopped, it sends `mcp-listen --end`, which answers the waiting listen and drops the session's subscriptions.
+A launcher killed past its traps leaves its listen loop behind, which sends that `--end` itself once the launcher's process is gone.
 A session not heard from for a day is dropped, and a service keeps its eight newest sessions.
 
 ## Whose change it is

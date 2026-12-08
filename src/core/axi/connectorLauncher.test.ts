@@ -134,7 +134,18 @@ function client(service: string, flags: string[] = []) {
     end: () => child.stdin.end(),
     exited,
     close: () => child.kill(),
+    /** The launcher is killed past its traps, as SIGKILL does. */
+    killHard: () => child.kill("SIGKILL"),
   };
+}
+
+/** How many of a service's listens wait in the app now, read from the process table. */
+function listensOf(service: string): number {
+  const table = spawnSync("ps", ["-A", "-o", "args="], { encoding: "utf8" }).stdout;
+  return table
+    .split("\n")
+    .filter((args) => args.includes(`mcp-listen ${service} --session `) && !args.includes("--end"))
+    .length;
 }
 
 /** The captain's own press of the connect card's Allow, as the window sends it. */
@@ -323,7 +334,12 @@ describe("infinitary-axi mcp --as <name>", () => {
   // INA-115's approved plan, part 1: each ability and each consent kind the
   // service asks for is its own row on the connect card, ticked as asked.
   it("ticks the connect card's rows as --abilities and --grants ask, Allow grants those, and an unknown word is refused", async () => {
-    const asking = client("deploy-bot", ["--abilities", "read,answer", "--grants", "merge"]);
+    const asking = client("deploy-bot", [
+      "--abilities",
+      "read,answer",
+      "--grants",
+      "merge,request_write",
+    ]);
     const typo = client("typo-bot", ["--grants", "merge,deploy"]);
     try {
       expect((await asking.call("tools/list")).error?.message).toContain(
@@ -335,12 +351,12 @@ describe("infinitary-axi mcp --as <name>", () => {
       const ticked = [...(card?.body ?? "").matchAll(/value="([a-z_]+)" checked/g)].map(
         (one) => one[1],
       );
-      expect(ticked).toEqual(["read", "answer", "merge"]);
+      expect(ticked).toEqual(["read", "answer", "merge", "request_write"]);
       // The captain presses Allow with the ticks as the card drew them.
       core.services.supervisor.cardActions.act("card-connector-deploy-bot", "allow", "chrome", {
         answers: [
           { name: "abilities", values: ["read", "answer"], changed: false },
-          { name: "grants", values: ["merge"], changed: false },
+          { name: "grants", values: ["merge", "request_write"], changed: false },
         ],
       });
       const listed = (await asking.call("tools/list")).result as { tools: { name: string }[] };
@@ -350,7 +366,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       expect(names).not.toContain("talk_to_first_mate");
       expect(names).not.toContain("task_button");
       expect(core.services.connector.store.views()).toContainEqual(
-        expect.objectContaining({ name: "deploy-bot", grants: ["merge"] }),
+        expect.objectContaining({ name: "deploy-bot", grants: ["merge", "request_write"] }),
       );
 
       const refused = await typo.call("initialize", {});
@@ -466,11 +482,15 @@ describe("infinitary-axi mcp --as <name>", () => {
   // and a crewmate's report.
   it("writes an update line for each subscribed resource that changes, none after unsubscribe, keeps them across a restart of the app, and exits when the client closes stdin", async () => {
     const mcp = client("resource-watcher");
-    const heard = (uri: string, times = 1) =>
-      waitFor(() => mcp.updates().filter((one) => one === uri).length >= times, 20_000);
+    const heard = (uri: string, times = 1, withinMs = 20_000) =>
+      waitFor(() => mcp.updates().filter((one) => one === uri).length >= times, withinMs);
     try {
       await mcp.call("tools/list");
       allowOnCard("resource-watcher", []);
+      // The change's review: each listen is a command process of the app's, so
+      // a client that has not subscribed keeps none.
+      await mcp.call("tools/call", { name: "cards", arguments: {} });
+      expect(listensOf("resource-watcher")).toBe(0);
       probeCard("card-probe-watch", { id: "ok", label: "OK" });
       const ask = core.services.tasks.capture.openAsk({
         id: "ask-connector-watch",
@@ -485,6 +505,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       const taskUri = `infinitary://task/${task.key}`;
       for (const uri of ["infinitary://cards", card, "infinitary://conversation", taskUri])
         expect((await mcp.call("resources/subscribe", { uri })).result).toEqual({});
+      await waitFor(() => listensOf("resource-watcher") >= 1, 20_000);
       const unknown = (await mcp.call("resources/subscribe", {
         uri: "infinitary://card/card-none",
       })) as { error?: { code: number } };
@@ -544,7 +565,9 @@ describe("infinitary-axi mcp --as <name>", () => {
       core.dispose();
       await catalogRefreshesSettled();
       await boot();
-      await heard(taskUri, taskLines + 1);
+      // Listens failed while the door was closed, each waiting twice as long as
+      // the last, up to a minute.
+      await heard(taskUri, taskLines + 1, 75_000);
       const afterRestart = mcp.updates().filter((uri) => uri === "infinitary://cards").length;
       probeCard("card-probe-after-restart", { id: "ok", label: "OK" });
       await heard("infinitary://cards", afterRestart + 1);
@@ -563,6 +586,34 @@ describe("infinitary-axi mcp --as <name>", () => {
       mcp.close();
     }
   }, 180_000);
+
+  // The change's review: a launcher killed past its traps (SIGKILL) left its
+  // listen loop polling for as long as the machine ran, keeping its session.
+  it("ends a killed launcher's listen and drops its session's subscriptions", async () => {
+    const mcp = client("killed-watcher");
+    const kept = () =>
+      core.services.connector.store
+        .subscriptions()
+        .filter((one) => one.service === "killed-watcher");
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("killed-watcher", []);
+      expect((await mcp.call("resources/subscribe", { uri: "infinitary://cards" })).result).toEqual(
+        {},
+      );
+      await waitFor(() => listensOf("killed-watcher") >= 1, 20_000);
+      expect(kept()).toHaveLength(1);
+
+      mcp.killHard();
+      await mcp.exited;
+      // A new card answers the listen that was waiting, so its loop looks again.
+      probeCard("card-probe-killed", { id: "ok", label: "OK" });
+      await waitFor(() => kept().length === 0, 20_000);
+      await waitFor(() => listensOf("killed-watcher") === 0, 20_000);
+    } finally {
+      mcp.close();
+    }
+  }, 90_000);
 
   // INA-115's approved plan, the tools table: cards takes open or past and a limit.
   it("lists the cards closed most recently, newest first, with how each ended", async () => {

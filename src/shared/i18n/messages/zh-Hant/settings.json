@@ -260,7 +260,7 @@
   "settingsClaudeTokensCancel": "取消",
   "settingsClaudeTokensClose": "關閉",
   "settingsClaudeTokensCodeLabel": "頁面顯示的代碼（如果有）",
-  "settingsClaudeTokensDescription": "此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。",
+  "settingsClaudeTokensDescription": "此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。",
   "settingsClaudeTokensDigest": "指紋 {digest}",
   "settingsClaudeTokensFolder": "資料夾：{path}",
   "settingsClaudeTokensFolderMissing": "資料夾尚未存在。新增權杖時會建立它。",

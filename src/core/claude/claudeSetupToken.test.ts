@@ -11,8 +11,10 @@ import {
 } from "../../../tests/helpers/scriptedClaudeQuery";
 import { questionSessionSpec } from "../session/questionSession";
 import type { ResolveClaudeSettings } from "./claudeAccess";
+import { CLIENT_TOKEN_DESCRIPTOR } from "./claudeClientProcess";
 import { CLAUDE_MODELS } from "./claudeModels";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
+import { claudeSessionOptions } from "./claudeSessionOptions";
 import {
   configureClaudeSetupToken,
   parseSetupToken,
@@ -28,9 +30,9 @@ import { createClaudeSessionFactory } from "./session";
 /**
  * A Claude setup token (docs/claude-client.md, "A Claude setup token"): the
  * program that prints it, what its answer is checked against, how long it is
- * kept, and that a session hands it to its own client alone - as the
- * client's `CLAUDE_CODE_OAUTH_TOKEN` - while an ambient one still never
- * reaches any client.
+ * kept, and that a session hands a program or pool token to its own client
+ * alone as `CLAUDE_CODE_OAUTH_TOKEN`. A file token is handed on descriptor 3
+ * instead. An ambient one still never reaches any client.
  */
 
 const TOKEN = "sk-ant-oat01-setup-token-not-a-real-token-0123456789";
@@ -224,5 +226,44 @@ describe("a session's client and the setup token", () => {
     await session.prompt("go");
     expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     session.dispose();
+  });
+
+  it("writes a file token to descriptor 3 and keeps it out of the environment", async () => {
+    const options = claudeSessionOptions({
+      spec: questionSessionSpec({
+        homeDir: "/tmp/setup-token-hand",
+        binding: { backend: "claude", accountId: "acct_file" },
+        model: { provider: CLAUDE_MODEL_PROVIDER, id: CLAUDE_MODELS[0]?.id ?? "claude-haiku-4-5" },
+        instruction: "Answer with exactly one of: left, right.",
+      }),
+      env: { PATH: "/usr/bin", HOME: "/tmp", CLAUDE_CODE_OAUTH_TOKEN: "ambient" },
+      executable: process.execPath,
+      stderr: () => {},
+      setupToken: TOKEN,
+      setupTokenHandoff: "descriptor",
+    });
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(
+      String(CLIENT_TOKEN_DESCRIPTOR),
+    );
+    const spawn = options.spawnClaudeCodeProcess;
+    expect(spawn).toBeTypeOf("function");
+    const child = spawn?.({
+      command: process.execPath,
+      args: ["-e", "const fs=require('node:fs'); process.stdout.write(fs.readFileSync(3,'utf8'))"],
+      cwd: process.cwd(),
+      env: { ...options.env, PATH: process.env.PATH ?? "" },
+      signal: new AbortController().signal,
+    });
+    const read = await new Promise<string>((resolve, reject) => {
+      let out = "";
+      child?.stdout?.setEncoding("utf8");
+      child?.stdout?.on("data", (chunk: string) => {
+        out += chunk;
+      });
+      child?.once("error", reject);
+      child?.once("exit", () => resolve(out));
+    });
+    expect(read).toBe(TOKEN);
   });
 });

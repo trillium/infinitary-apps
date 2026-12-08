@@ -260,7 +260,7 @@
   "settingsClaudeTokensCancel": "Hủy",
   "settingsClaudeTokensClose": "Đóng",
   "settingsClaudeTokensCodeLabel": "Mã từ trang, nếu trang hiển thị",
-  "settingsClaudeTokensDescription": "Mọi tệp mã trong thư mục này đều đã được Claude sử dụng, trước bất kỳ mã nào đặt trong terminal. Không cần nhập gì.",
+  "settingsClaudeTokensDescription": "Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì.",
   "settingsClaudeTokensDigest": "Dấu vân tay {digest}",
   "settingsClaudeTokensFolder": "Thư mục: {path}",
   "settingsClaudeTokensFolderMissing": "Thư mục chưa tồn tại. Thêm mã sẽ tạo nó.",

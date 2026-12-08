@@ -265,7 +265,7 @@
   "settingsClaudeTokensCancel": "Abbrechen",
   "settingsClaudeTokensClose": "Schließen",
   "settingsClaudeTokensCodeLabel": "Code von der Seite, falls sie einen anzeigt",
-  "settingsClaudeTokensDescription": "Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.",
+  "settingsClaudeTokensDescription": "Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden.",
   "settingsClaudeTokensDigest": "Fingerabdruck {digest}",
   "settingsClaudeTokensFolder": "Ordner: {path}",
   "settingsClaudeTokensFolderMissing": "Der Ordner existiert noch nicht. Beim Hinzufügen eines Tokens wird er angelegt.",

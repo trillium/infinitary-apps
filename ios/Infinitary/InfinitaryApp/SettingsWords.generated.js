@@ -6754,6 +6754,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.`;
   }
+  function accountsSetupTokenRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
+  }
   function automationEventsSkipped() {
     switch (currentLanguage()) {
       case "ar":
@@ -20876,6 +20907,12 @@ ${events}` : prompt;
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
     /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription. An older home is not told it.
+     */
+    setupToken: boolean().optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -20920,7 +20957,7 @@ ${events}` : prompt;
     return asksOwnFolderSignInOn({
       enabled: account.enabled,
       onTerminalLogin: account.claudeLogin === "terminal" || account.antigravityLogin === "terminal",
-      onAccess: account.access !== void 0
+      onAccess: account.access !== void 0 || account.setupToken === true
     });
   }
   function asksOwnFolderSignInOn(facts) {
@@ -23866,7 +23903,7 @@ ${events}` : prompt;
     const kind = rowKind(account, row);
     const identity = account.identity ?? row?.account;
     const plan = account.plan ?? row?.plan;
-    const sub = account.access ? [
+    const sub = account.setupToken ? accountsSetupTokenRow() : account.access ? [
       CLAUDE_ACCESS_LABEL[account.access],
       account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0
     ].filter(Boolean).join(" · ") : [

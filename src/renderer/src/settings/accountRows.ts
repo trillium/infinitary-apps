@@ -267,32 +267,34 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
   // names the organization address it sends through.
   // Access its allowance reader measured says how old that reading is, kept
   // on one line so a narrow column never splits "as of" from its age.
-  const sub = account.access
-    ? [
-        CLAUDE_ACCESS_LABEL[account.access],
-        account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
-          ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
-          : undefined,
-      ]
-        .filter(Boolean)
-        .join(" · ")
-    : [
-        plan ?? kindCopy(account.kind),
-        identity,
-        // A row signed out names no login; its state says what to do instead.
-        account.claudeLogin && account.connected
-          ? CLAUDE_LOGIN_WORDS[account.claudeLogin]()
-          : undefined,
-        account.antigravityLogin && account.connected
-          ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]()
-          : undefined,
-        account.gateway ? CLAUDE_GATEWAY_LABEL[account.gateway] : undefined,
-        account.sentThrough
-          ? m.settingsSubscriptionsSentThrough({ host: account.sentThrough })
-          : undefined,
-      ]
-        .filter(Boolean)
-        .join(" · ");
+  const sub = account.setupToken
+    ? m.accountsSetupTokenRow()
+    : account.access
+      ? [
+          CLAUDE_ACCESS_LABEL[account.access],
+          account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
+            ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
+            : undefined,
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : [
+          plan ?? kindCopy(account.kind),
+          identity,
+          // A row signed out names no login; its state says what to do instead.
+          account.claudeLogin && account.connected
+            ? CLAUDE_LOGIN_WORDS[account.claudeLogin]()
+            : undefined,
+          account.antigravityLogin && account.connected
+            ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]()
+            : undefined,
+          account.gateway ? CLAUDE_GATEWAY_LABEL[account.gateway] : undefined,
+          account.sentThrough
+            ? m.settingsSubscriptionsSentThrough({ host: account.sentThrough })
+            : undefined,
+        ]
+          .filter(Boolean)
+          .join(" · ");
   const signedIn =
     account.kind === "api_key"
       ? m.settingsSubscriptionsApiKeySet({ apiKey: API_KEY_LABEL })

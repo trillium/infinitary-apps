@@ -285,7 +285,7 @@
   "settingsClaudeTokensCancel": "إلغاء",
   "settingsClaudeTokensClose": "إغلاق",
   "settingsClaudeTokensCodeLabel": "الرمز من الصفحة، إن عرضت واحدًا",
-  "settingsClaudeTokensDescription": "كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.",
+  "settingsClaudeTokensDescription": "كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء.",
   "settingsClaudeTokensDigest": "البصمة {digest}",
   "settingsClaudeTokensFolder": "المجلد: {path}",
   "settingsClaudeTokensFolderMissing": "المجلد غير موجود بعد. إضافة رمز تنشئه.",

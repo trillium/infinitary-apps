@@ -19370,6 +19370,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Used a saved reset on ${account}. Infinitary is checking its allowance again.`;
   }
+  function accountsSetupTokenMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف رمز الإعداد مفقود.`;
+      case "de":
+        return `Die Setup-Token-Datei fehlt.`;
+      case "es":
+        return `Falta el archivo del token de configuración.`;
+      case "fr":
+        return `Le fichier du jeton de configuration est absent.`;
+      case "ja":
+        return `セットアップトークンのファイルがありません。`;
+      case "ko":
+        return `설정 토큰 파일이 없습니다.`;
+      case "pt-BR":
+        return `O arquivo do token de configuração está ausente.`;
+      case "ru":
+        return `Файл токена настройки отсутствует.`;
+      case "vi":
+        return `Thiếu tệp mã thiết lập.`;
+      case "zh-Hans":
+        return `设置令牌文件缺失。`;
+      case "zh-Hant":
+        return `設定權杖檔案缺失。`;
+      case "en-XA":
+        return `[Ţĥé šéţûþ ţöķéñ ƒîļé îš ɱîššîñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The setup token file is missing.‬`;
+    }
+    return `The setup token file is missing.`;
+  }
+  function accountsSetupTokenRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
+  }
   function accountsUseSavedResetsSignInFirst(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
@@ -104227,33 +104289,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.`;
+        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء.`;
       case "de":
-        return `Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.`;
+        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden.`;
       case "es":
-        return `Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.`;
+        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar.`;
       case "fr":
-        return `Claude utilise déjà chaque fichier de jeton de ce dossier, avant tout jeton défini dans un terminal. Rien à importer.`;
+        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer.`;
       case "ja":
-        return `このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。`;
       case "ko":
-        return `이 폴더의 모든 토큰 파일은 터미널에 설정된 토큰보다 먼저 Claude가 이미 사용하고 있습니다. 가져올 것은 없습니다.`;
+        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다.`;
       case "pt-BR":
-        return `O Claude já usa cada arquivo de token desta pasta, antes de qualquer token definido em um terminal. Não há nada para importar.`;
+        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar.`;
       case "ru":
-        return `Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.`;
+        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно.`;
       case "vi":
-        return `Mọi tệp mã trong thư mục này đều đã được Claude sử dụng, trước bất kỳ mã nào đặt trong terminal. Không cần nhập gì.`;
+        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì.`;
       case "zh-Hans":
-        return `此文件夹中的每个令牌文件都已由 Claude 使用，优先于终端中设置的任何令牌。无需导入。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。`;
       case "zh-Hant":
-        return `此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。`;
       case "en-XA":
-        return `[Éṽéŕý ţöķéñ ƒîļé îñ ţĥîš ƒöļðéŕ îš áļŕéáðý îñ ûšé ƀý Çļáûðé, áĥéáð öƒ áñý ţöķéñ šéţ îñ á ţéŕɱîñáļ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.‬`;
+        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing.‬`;
     }
-    return `Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.`;
+    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;
@@ -183877,6 +183939,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupTokenMissing,
+    accountsSetupTokenRow,
     accountsUseSavedResetsSignInFirst,
     attachCancelled,
     automationEventsSkipped,
@@ -189120,6 +189184,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupTokenMissing": [],
+    "accountsSetupTokenRow": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "attachCancelled": ["name"],
     "automationEventsSkipped": [],
@@ -207487,6 +207553,12 @@ ${startersHtml()}`;
      * (`src/shared/claudeAccess.ts`). Absent for a subscription.
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
+    /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription. An older home is not told it.
+     */
+    setupToken: boolean().optional(),
     /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.

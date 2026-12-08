@@ -260,7 +260,7 @@
   "settingsClaudeTokensCancel": "취소",
   "settingsClaudeTokensClose": "닫기",
   "settingsClaudeTokensCodeLabel": "페이지에 코드가 표시되면 그 코드",
-  "settingsClaudeTokensDescription": "이 폴더의 모든 토큰 파일은 터미널에 설정된 토큰보다 먼저 Claude가 이미 사용하고 있습니다. 가져올 것은 없습니다.",
+  "settingsClaudeTokensDescription": "이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다.",
   "settingsClaudeTokensDigest": "지문 {digest}",
   "settingsClaudeTokensFolder": "폴더: {path}",
   "settingsClaudeTokensFolderMissing": "폴더가 아직 없습니다. 토큰을 추가하면 만들어집니다.",

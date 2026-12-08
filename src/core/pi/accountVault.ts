@@ -79,6 +79,7 @@ import {
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
+import { SetupTokenAccounts } from "./setupTokenAccounts";
 
 /**
  * The AccountVault: the one owner of the multi-account store matrix
@@ -137,10 +138,7 @@ export class AccountVault {
   private readonly statusReadAt = new Map<string, number>();
   /** A status read in flight, so concurrent callers share one. */
   private readonly statusInFlight = new Map<string, Promise<AccountStatus>>();
-  /**
-   * Last-known health as the backend reported it, so a throw cannot
-   * fabricate a sign-out. A standing cut-off is laid over it on the way out.
-   */
+  /** Last-known health, so a throw cannot fabricate a sign-out. A cut-off is laid over it. */
   private readonly lastHealth = new Map<string, CredentialHealth>();
   private readonly healthReadAt = new Map<string, number>();
   private readonly healthInFlight = new Map<string, Promise<CredentialHealth>>();
@@ -156,6 +154,15 @@ export class AccountVault {
     row: (id) => this.registry.accounts.find((entry) => entry.id === id),
     save: () => this.saveRegistry(),
     changed: (id) => this.cutOffChanged(id),
+    now: () => this.now(),
+  });
+  readonly setupTokens = new SetupTokenAccounts({
+    accounts: () => this.registry.accounts,
+    live: () => this.liveAccounts(),
+    storeDir: (providerId, id) => this.storeDir(providerId, id),
+    forget: (account) => this.forgetRow(account.providerId, account.id),
+    save: () => this.saveRegistry(),
+    unread: () => this.registryUnread,
     now: () => this.now(),
   });
   /** Who hears a cut-off recorded or cleared (`onCutOffChange`). */
@@ -268,6 +275,7 @@ export class AccountVault {
           createdAt: account.createdAt,
           ...(account.lastConnectedAt ? { lastConnectedAt: account.lastConnectedAt } : {}),
           ...accountViewStatusFields(status),
+          ...(this.setupTokens.has(account.id) ? { setupToken: true as const } : {}),
           ...(status.detail && isClientIssueReason(status.reason) ? { detail: status.detail } : {}),
           ...(cutOff
             ? {
@@ -662,15 +670,7 @@ export class AccountVault {
     if (this.options.signOutCodex && existsSync(codexHome))
       await this.options.signOutCodex(codexHome).catch(() => undefined);
     backend.forget?.(accountId);
-    this.lastStatus.delete(accountId);
-    this.statusReadAt.delete(accountId);
-    this.lastHealth.delete(accountId);
-    this.healthReadAt.delete(accountId);
-    this.removeStoreDir(account.providerId, accountId);
-    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
-    if (this.registry.pins[account.providerId] === accountId) {
-      delete this.registry.pins[account.providerId];
-    }
+    this.forgetRow(account.providerId, accountId);
     this.saveRegistry();
     return outcome;
   }
@@ -1670,6 +1670,14 @@ export class AccountVault {
     } catch {
       // Non-empty (sibling accounts remain) or already gone - both fine.
     }
+  }
+
+  private forgetRow(providerId: string, accountId: string): void {
+    for (const book of [this.lastStatus, this.statusReadAt, this.lastHealth, this.healthReadAt])
+      book.delete(accountId);
+    this.removeStoreDir(providerId, accountId);
+    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
+    if (this.registry.pins[providerId] === accountId) delete this.registry.pins[providerId];
   }
 
   /**

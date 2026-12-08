@@ -381,6 +381,8 @@
 "accountsSavedResetUnverified" = "Infinitary 無法確認 Codex 登入的是與 %1$@ 相同的 ChatGPT 帳號，因此沒有使用重設。";
 "accountsSavedResetUsedAutoChecking" = "為讓等待中的工作繼續，Infinitary 使用了 %1$@ 的一次已儲存的重設。它正在重新檢查額度。";
 "accountsSavedResetUsedChecking" = "已使用 %1$@ 的一次已儲存的重設。Infinitary 正在重新檢查它的額度。";
+"accountsSetupTokenMissing" = "設定權杖檔案缺失。";
+"accountsSetupTokenRow" = "設定權杖";
 "accountsUseSavedResetsSignInFirst" = "Codex 尚未登入 %1$@，因此「自動使用已儲存的重設」保持關閉。請在設定中該帳號那一列開啟它，讓 Codex 登入。";
 "activityPanelLinesLabel" = "動態項目";
 "attachCancelled" = "已取消 %1$@";
@@ -3937,7 +3939,7 @@
 "settingsClaudeTokensCancel" = "取消";
 "settingsClaudeTokensClose" = "關閉";
 "settingsClaudeTokensCodeLabel" = "頁面顯示的代碼（如果有）";
-"settingsClaudeTokensDescription" = "此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。";
+"settingsClaudeTokensDescription" = "此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。";
 "settingsClaudeTokensDigest" = "指紋 %1$@";
 "settingsClaudeTokensFolder" = "資料夾：%1$@";
 "settingsClaudeTokensFolderMissing" = "資料夾尚未存在。新增權杖時會建立它。";

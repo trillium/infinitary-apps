@@ -35,13 +35,10 @@ describe("what the Claude token section says", () => {
     ]);
   });
 
-  it("says a terminal token is ignored and a pinned account that cannot serve", () => {
+  it("says a terminal token is ignored", () => {
     expect(
       routeWarnings({ ...view, terminalTokenSet: true, pinned: "ghost", pinnedUnusable: true }),
-    ).toEqual([
-      m.settingsClaudeTokensTerminal(),
-      m.settingsClaudeTokensPinnedUnusable({ account: "ghost" }),
-    ]);
+    ).toEqual([m.settingsClaudeTokensTerminal()]);
   });
 
   it("words every reason a file is passed over, naming the file, and every guided-add problem", () => {

@@ -15,6 +15,7 @@ import { openTaskChannel, startTaskBrowsers } from "./browser/homeTaskBrowsers";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
+import { setupTokenDir } from "./claude/setupTokens";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import { Connector } from "./connector/connector";
@@ -78,6 +79,7 @@ import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import { accountKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { shellGroupsOf } from "./placed/shellGroups";
+import { hostPlatform } from "./platform";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { PluginRecords } from "./plugins/pluginRecords";
@@ -186,10 +188,12 @@ export async function createServices(
   // read it races, moves what an account serves just as a settled read does.
   const piBackend = appPiAccountBackend(paths.modelsPath, standIns, () => onCatalogSettled());
   const renewalRecord = paths.claudeRenewalRecordPath;
+  const tokenDir = host.app.packaged && hostPlatform() === "darwin" ? setupTokenDir() : undefined;
   const claudeBackend = startHomeClaude({
     loginPath,
     keychain: host.keychain,
     renewalRecord,
+    ...(tokenDir ? { tokenDir } : {}),
   });
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
@@ -216,6 +220,13 @@ export async function createServices(
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
+  if (tokenDir) {
+    try {
+      await vault.setupTokens.adopt(tokenDir, defaultClaudeConfigDir());
+    } catch (error) {
+      console.warn("[accounts] setup-token files were not adopted", error);
+    }
+  }
   startTimings.mark("pi-accounts");
   await vault.warm();
   startTimings.mark("account-warm");

@@ -264,7 +264,8 @@ export function startHomeQuota(options: {
           ...pushedProviderViews(
             vault.list().flatMap((account) => {
               const entry = quotaEntryForPiProvider(account.providerId);
-              if (!entry || entry.sensed) return [];
+              // A token file is not asked of Anthropic. Its turn's reading is the row.
+              if (!entry || (entry.sensed && !vault.setupTokens.has(account.id))) return [];
               return [
                 {
                   accountId: account.id,
@@ -357,6 +358,7 @@ export function startHomeQuota(options: {
       // account's headroom now rather than at the next sensor pass; so does
       // a change in what extra usage can do.
       if (
+        vault.setupTokens.has(accountId) ||
         (reading.status === "rejected") !== refusedBefore ||
         creditsBefore?.state !== creditsAfter?.state ||
         Boolean(creditsBefore?.inUse) !== Boolean(creditsAfter?.inUse)

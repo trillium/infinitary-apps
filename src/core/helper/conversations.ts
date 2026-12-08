@@ -19,6 +19,7 @@ import {
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
+import { accountSessionToken } from "../claude/setupTokens";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
 import { captureLoginPath, hostEnv } from "../hostEnv";
@@ -366,6 +367,9 @@ export async function startConversations(options: {
     log(`could not remove the Secrets runs an earlier start left: ${messageOf(error)}`),
   );
   const claudeFolders = claudeFoldersHere(options.dataDir, defaultClaudeConfigDir);
+  const onRefusal = readOnRefusal((reason) => {
+    void options.signedIn?.()?.then((accounts) => accounts.readAllowance(reason));
+  });
   const forgeStore = new ForgeSignInStore(computerForgesDir(options.dataDir));
   host = new SessionHost({
     tasks,
@@ -409,9 +413,29 @@ export async function startConversations(options: {
               log(`a served login on ${accountId} was not recorded: ${messageOf(error)}`),
             );
         },
-        onRateLimit: readOnRefusal((reason) => {
-          void options.signedIn?.()?.then((accounts) => accounts.readAllowance(reason));
-        }),
+        onRateLimit: (accountId, reading) => {
+          void options.signedIn?.()?.then((accounts) => {
+            if (accounts?.vault.setupTokens.has(accountId)) {
+              accounts.recordTokenReading(accountId, reading);
+              return;
+            }
+            onRefusal(accountId, reading);
+          });
+        },
+        setupToken: async (accountId) => {
+          const accounts = await options.signedIn?.();
+          if (!accounts) return undefined;
+          return accountSessionToken({
+            accountId,
+            route: "none",
+            readRunToken: async () => undefined,
+            commandSet: async () => {
+              const access = (await readClaudeAccess()).access;
+              return access?.source === "organization" || access?.source === "claude-settings";
+            },
+            fileToken: (id) => Promise.resolve(accounts.vault.setupTokens.token(id)),
+          });
+        },
         // A 429 on Claude Code access asks this computer's allowance reader for the account.
         onLimitRefused: (accountId) => {
           void options.signedIn?.()?.then((accounts) => accounts.limitRefused?.(accountId));

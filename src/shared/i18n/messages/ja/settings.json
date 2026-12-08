@@ -260,7 +260,7 @@
   "settingsClaudeTokensCancel": "キャンセル",
   "settingsClaudeTokensClose": "閉じる",
   "settingsClaudeTokensCodeLabel": "ページにコードが表示された場合はそのコード",
-  "settingsClaudeTokensDescription": "このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。",
+  "settingsClaudeTokensDescription": "このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。",
   "settingsClaudeTokensDigest": "フィンガープリント {digest}",
   "settingsClaudeTokensFolder": "フォルダ: {path}",
   "settingsClaudeTokensFolderMissing": "フォルダがまだありません。トークンを追加すると作成されます。",

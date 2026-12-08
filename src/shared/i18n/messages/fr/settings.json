@@ -270,7 +270,7 @@
   "settingsClaudeTokensCancel": "Annuler",
   "settingsClaudeTokensClose": "Fermer",
   "settingsClaudeTokensCodeLabel": "Code de la page, s’il y en a un",
-  "settingsClaudeTokensDescription": "Claude utilise déjà chaque fichier de jeton de ce dossier, avant tout jeton défini dans un terminal. Rien à importer.",
+  "settingsClaudeTokensDescription": "Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer.",
   "settingsClaudeTokensDigest": "Empreinte {digest}",
   "settingsClaudeTokensFolder": "Dossier : {path}",
   "settingsClaudeTokensFolderMissing": "Le dossier n’existe pas encore. Ajouter un jeton le crée.",

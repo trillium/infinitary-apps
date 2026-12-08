@@ -561,11 +561,24 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
   A file that fails these is passed over and counted, never read.
 - **When.**
-  The folder is listed again on every pick, so an added, replaced or removed token is in use within thirty seconds (`SETUP_TOKEN_CACHE_MS`).
-  Nothing needs a restart.
+  An installed Mac app adopts the folder when it starts, on this computer and on a computer that runs work.
+  A file added or removed after that is in use the next time the app starts.
+  A run's program or pool still keeps its answer for thirty seconds (`SETUP_TOKEN_CACHE_MS`).
 - **Which token a launch uses.**
-  In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then this folder, the account pinned in Settings first, then the first readable token in name order; and Claude's own browser sign-in when none is usable.
+  In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.
+  A file is matched to an account by the email in its name, in any letter case.
+  A file that matches none is a new account.
+  The home uses the same rule.
+  It no longer picks one pinned file, or the first by name, for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
+  A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`).
+  It is never put in the environment.
+  A program or pool token stays on `CLAUDE_CODE_OAUTH_TOKEN`.
+  Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
+  No idle client starts for it, and nothing renews it.
+  Each turn's `rate_limit_event` is that account's reading.
+  Nothing asks Anthropic for it.
+  The computer's existing account rule picks, Prefer for crew work first.
 - **What is said.**
   When the shell ask times out the log says so in plain words and that the folder is used instead (`TERMINAL_TIMEOUT_NOTE`, `src/core/hostEnv.ts`).
   The folder logs how many tokens it holds and how many files it passed over, never a name or a value.
@@ -578,16 +591,17 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
 
 - **What it shows.**
   The folder's full path, and whether a run's settings named it.
-  Each token by account with a fingerprint (`setupTokenDigest`: equal tokens, equal fingerprints, nothing of the value), its health, an In use badge on the token the next launch picks and a Pinned badge on the pinned account.
+  Each token by account with a fingerprint (`setupTokenDigest`: equal tokens, equal fingerprints, nothing of the value) and its health.
+  The account row says Setup token.
+  Prefer for crew work on that row chooses which account the crew uses first.
   Each file passed over with its plain reason: open to others, owned by another user, a link, not a plain file, or a hidden name ending in `.token`; a `.bak`, `.new` or `.meta` copy is left unsaid.
   A file open to others has a Make private button, which sets mode 600; nothing else is ever changed.
 - **What it says.**
   When no token is usable the next launch uses Claude's browser sign-in, and the section says so and to add a token.
   When a run's token program or pool comes first, it says the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
-  When the pinned account has no usable token, it says another account serves.
-- **Pinning.**
-  The pin is an account name in `claude-token-pin.json` in the app's data folder (`claudeTokenFolders.ts`); it moves that account first in the folder's order, and a pin on a missing account is refused.
+  The folder section no longer pins one file.
+  Prefer for crew work, already on the account row, is how you choose.
 - **The guided add.**
   It runs the same mint as `scripts/mint-setup-token.ts` (`mintAccount`, `realSource`) through `inf:settings:claude-tokens:mint`, one add at a time, never on Windows.
   The section shows the sign-in address for the person to open themselves, takes the code the page shows if it shows one, and hands it to the client; the app handles no password.
@@ -609,7 +623,7 @@ They stay through every upstream merge until the captain retires them, and an up
   Retiring them also waits on a way to mint or send a login with no browser, which is the one thing the pool does that upstream's accounts do not.
   The captain makes the call; until then a merge keeps them working.
 - **What retiring removes.**
-  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)` and `claudeTokenMint` in `src/core/claude/`, with their tests and `src/main/claudeTokenPoolKept.test.ts`; the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
+  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests and `src/main/claudeTokenPoolKept.test.ts`; the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
   Upstream's accounts take over, so the person signs each account in once in the browser and nothing else changes.
 
 ## The launch-shape canary

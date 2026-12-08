@@ -381,6 +381,8 @@
 "accountsSavedResetUnverified" = "Infinitary не смог подтвердить, что Codex вошёл в тот же аккаунт ChatGPT, что и %1$@, поэтому сброс не использован.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary использовал сохранённый сброс аккаунта %1$@, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.";
 "accountsSavedResetUsedChecking" = "Использован сохранённый сброс аккаунта %1$@. Infinitary снова проверяет его лимит.";
+"accountsSetupTokenMissing" = "Файл токена настройки отсутствует.";
+"accountsSetupTokenRow" = "Токен настройки";
 "accountsUseSavedResetsSignInFirst" = "Codex ещё не вошёл в аккаунт %1$@, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.";
 "activityPanelLinesLabel" = "Строки активности";
 "attachCancelled" = "Отменено: %1$@";
@@ -3937,7 +3939,7 @@
 "settingsClaudeTokensCancel" = "Отменить";
 "settingsClaudeTokensClose" = "Закрыть";
 "settingsClaudeTokensCodeLabel" = "Код со страницы, если она его показывает";
-"settingsClaudeTokensDescription" = "Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.";
+"settingsClaudeTokensDescription" = "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно.";
 "settingsClaudeTokensDigest" = "Отпечаток %1$@";
 "settingsClaudeTokensFolder" = "Папка: %1$@";
 "settingsClaudeTokensFolderMissing" = "Папки ещё нет. Она появится, когда вы добавите токен.";

@@ -381,6 +381,8 @@
 "accountsSavedResetUnverified" = "Infinitary konnte nicht bestätigen, dass Codex beim selben ChatGPT-Konto wie %1$@ angemeldet ist, daher wurde kein Reset eingelöst.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary hat einen gespeicherten Reset von %1$@ eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.";
 "accountsSavedResetUsedChecking" = "Einen gespeicherten Reset von %1$@ eingelöst. Infinitary prüft sein Kontingent erneut.";
+"accountsSetupTokenMissing" = "Die Setup-Token-Datei fehlt.";
+"accountsSetupTokenRow" = "Setup-Token";
 "accountsUseSavedResetsSignInFirst" = "Codex ist noch nicht bei %1$@ angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
 "attachCancelled" = "%1$@ abgebrochen";
@@ -3937,7 +3939,7 @@
 "settingsClaudeTokensCancel" = "Abbrechen";
 "settingsClaudeTokensClose" = "Schließen";
 "settingsClaudeTokensCodeLabel" = "Code von der Seite, falls sie einen anzeigt";
-"settingsClaudeTokensDescription" = "Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.";
+"settingsClaudeTokensDescription" = "Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden.";
 "settingsClaudeTokensDigest" = "Fingerabdruck %1$@";
 "settingsClaudeTokensFolder" = "Ordner: %1$@";
 "settingsClaudeTokensFolderMissing" = "Der Ordner existiert noch nicht. Beim Hinzufügen eines Tokens wird er angelegt.";

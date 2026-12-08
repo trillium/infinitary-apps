@@ -275,7 +275,7 @@
   "settingsClaudeTokensCancel": "Отменить",
   "settingsClaudeTokensClose": "Закрыть",
   "settingsClaudeTokensCodeLabel": "Код со страницы, если она его показывает",
-  "settingsClaudeTokensDescription": "Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.",
+  "settingsClaudeTokensDescription": "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно.",
   "settingsClaudeTokensDigest": "Отпечаток {digest}",
   "settingsClaudeTokensFolder": "Папка: {path}",
   "settingsClaudeTokensFolderMissing": "Папки ещё нет. Она появится, когда вы добавите токен.",

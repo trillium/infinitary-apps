@@ -8087,6 +8087,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary는 설정 토큰에 연결된 사용 한도를 읽지 않아요.`;
       case "pt-BR":
         return `O Infinitary não lê a franquia por trás de um token de configuração.`;
+      case "ru":
+        return `Infinitary не читает лимит, стоящий за токеном настройки.`;
       case "vi":
         return `Infinitary không đọc hạn mức đằng sau mã thiết lập.`;
       case "zh-Hans":
@@ -8118,6 +8120,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude가 설정 토큰을 거부해서 ${who}이(가) Claude에 연결하지 못했어요${there}. 토큰을 교체한 뒤 설정 → 지능에서 Claude의 다시 시도를 눌러 주세요.`;
       case "pt-BR":
         return `${who} não conseguiu acessar o Claude porque o Claude recusou o token de configuração${there}. Substitua-o e clique em Tentar de novo no Claude, em Ajustes → Inteligência.`;
+      case "ru":
+        return `${who} не смог подключиться к Claude, потому что Claude отклонил токен настройки${there}. Замените его, затем нажмите «Попробовать снова» у Claude в Настройки → Интеллект.`;
       case "vi":
         return `${who} không thể kết nối Claude vì Claude đã từ chối mã thiết lập${there}. Hãy thay mã, rồi nhấn Thử lại trên Claude trong Cài đặt → Intelligence.`;
       case "zh-Hans":
@@ -8147,6 +8151,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이번 실행에 주어진 Claude 설정 토큰을 쓰고 있어요.`;
       case "pt-BR":
         return `Usando o token de configuração do Claude dado a esta execução.`;
+      case "ru":
+        return `Используется токен настройки Claude, выданный этому запуску.`;
       case "vi":
         return `Đang dùng mã thiết lập Claude được cấp cho lần chạy này.`;
       case "zh-Hans":
@@ -8176,6 +8182,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude 설정 토큰 사용`;
       case "pt-BR":
         return `com um token de configuração do Claude`;
+      case "ru":
+        return `по токену настройки Claude`;
       case "vi":
         return `từ một mã thiết lập Claude`;
       case "zh-Hans":
@@ -8205,6 +8213,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude가 설정 토큰을 거부했어요.`;
       case "pt-BR":
         return `O Claude recusou o token de configuração.`;
+      case "ru":
+        return `Claude отклонил токен настройки.`;
       case "vi":
         return `Claude đã từ chối mã thiết lập.`;
       case "zh-Hans":
@@ -8234,6 +8244,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 명령이 읽는 곳에서 토큰을 교체한 뒤 다시 시도를 눌러 주세요.`;
       case "pt-BR":
         return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua-o onde o comando do token o lê e clique em Tentar de novo.`;
+      case "ru":
+        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».`;
       case "vi":
         return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.`;
       case "zh-Hans":
@@ -8263,6 +8275,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude가 설정 토큰을 거부했어요 - 교체한 뒤 다시 시도를 눌러 주세요`;
       case "pt-BR":
         return `o Claude recusou o token de configuração - substitua-o e clique em Tentar de novo`;
+      case "ru":
+        return `Claude отклонил токен настройки — замените его, затем нажмите «Попробовать снова»`;
       case "vi":
         return `Claude đã từ chối mã thiết lập - hãy thay mã, rồi nhấn Thử lại`;
       case "zh-Hans":
@@ -8292,6 +8306,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `설정 토큰을 교체한 뒤 다시 시도를 선택해 주세요.`;
       case "pt-BR":
         return `Substitua o token de configuração e escolha Tentar de novo.`;
+      case "ru":
+        return `Замените токен настройки, затем выберите «Попробовать снова».`;
       case "vi":
         return `Hãy thay mã thiết lập, rồi chọn Thử lại.`;
       case "zh-Hans":
@@ -60572,6 +60588,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `제공업체가 이 로그인을 거부하고 있어요 (${reason})`;
       case "pt-BR":
         return `o provedor está recusando este login (${reason})`;
+      case "ru":
+        return `провайдер отклоняет этот вход (${reason})`;
       case "vi":
         return `nhà cung cấp đang từ chối lần đăng nhập này (${reason})`;
       case "zh-Hans":
@@ -90029,6 +90047,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 빌드에서는 업데이트가 꺼져 있어요`;
       case "pt-BR":
         return `As atualizações estão desativadas nesta versão`;
+      case "ru":
+        return `В этой сборке обновления выключены`;
       case "vi":
         return `Cập nhật đã tắt trong bản dựng này`;
       case "zh-Hans":
@@ -104001,6 +104021,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `계정 이름`;
       case "pt-BR":
         return `Nome da conta`;
+      case "ru":
+        return `Имя аккаунта`;
       case "vi":
         return `Tên tài khoản`;
       case "zh-Hans":
@@ -104030,6 +104052,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `토큰 추가`;
       case "pt-BR":
         return `Adicionar um token`;
+      case "ru":
+        return `Добавить токен`;
       case "vi":
         return `Thêm mã`;
       case "zh-Hans":
@@ -104059,6 +104083,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `토큰을 추가하려면 이 컴퓨터에 Claude 클라이언트가 필요합니다.`;
       case "pt-BR":
         return `Adicionar um token exige o cliente do Claude neste computador.`;
+      case "ru":
+        return `Чтобы добавить токен, на этом компьютере нужен клиент Claude.`;
       case "vi":
         return `Thêm mã cần có ứng dụng khách Claude trên máy tính này.`;
       case "zh-Hans":
@@ -104090,6 +104116,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account}을(를) 추가했습니다. 지문 ${digest}.`;
       case "pt-BR":
         return `${account} adicionada. Impressão digital ${digest}.`;
+      case "ru":
+        return `Добавлен аккаунт ${account}. Отпечаток ${digest}.`;
       case "vi":
         return `Đã thêm ${account}. Dấu vân tay ${digest}.`;
       case "zh-Hans":
@@ -104119,6 +104147,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `취소`;
       case "pt-BR":
         return `Cancelar`;
+      case "ru":
+        return `Отменить`;
       case "vi":
         return `Hủy`;
       case "zh-Hans":
@@ -104148,6 +104178,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `닫기`;
       case "pt-BR":
         return `Fechar`;
+      case "ru":
+        return `Закрыть`;
       case "vi":
         return `Đóng`;
       case "zh-Hans":
@@ -104177,6 +104209,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `페이지에 코드가 표시되면 그 코드`;
       case "pt-BR":
         return `Código da página, se ela mostrar um`;
+      case "ru":
+        return `Код со страницы, если она его показывает`;
       case "vi":
         return `Mã từ trang, nếu trang hiển thị`;
       case "zh-Hans":
@@ -104206,6 +104240,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 폴더의 모든 토큰 파일은 터미널에 설정된 토큰보다 먼저 Claude가 이미 사용하고 있습니다. 가져올 것은 없습니다.`;
       case "pt-BR":
         return `O Claude já usa cada arquivo de token desta pasta, antes de qualquer token definido em um terminal. Não há nada para importar.`;
+      case "ru":
+        return `Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.`;
       case "vi":
         return `Mọi tệp mã trong thư mục này đều đã được Claude sử dụng, trước bất kỳ mã nào đặt trong terminal. Không cần nhập gì.`;
       case "zh-Hans":
@@ -104236,6 +104272,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `지문 ${digest}`;
       case "pt-BR":
         return `Impressão digital ${digest}`;
+      case "ru":
+        return `Отпечаток ${digest}`;
       case "vi":
         return `Dấu vân tay ${digest}`;
       case "zh-Hans":
@@ -104266,6 +104304,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `폴더: ${path}`;
       case "pt-BR":
         return `Pasta: ${path}`;
+      case "ru":
+        return `Папка: ${path}`;
       case "vi":
         return `Thư mục: ${path}`;
       case "zh-Hans":
@@ -104295,6 +104335,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `폴더가 아직 없습니다. 토큰을 추가하면 만들어집니다.`;
       case "pt-BR":
         return `A pasta ainda não existe. Adicionar um token a cria.`;
+      case "ru":
+        return `Папки ещё нет. Она появится, когда вы добавите токен.`;
       case "vi":
         return `Thư mục chưa tồn tại. Thêm mã sẽ tạo nó.`;
       case "zh-Hans":
@@ -104324,6 +104366,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `실행 설정에 지정되어 있습니다.`;
       case "pt-BR":
         return `Indicada nas suas configurações de execução.`;
+      case "ru":
+        return `Указана в ваших настройках запуска.`;
       case "vi":
         return `Được nêu trong cài đặt chạy của bạn.`;
       case "zh-Hans":
@@ -104353,6 +104397,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `사용 중`;
       case "pt-BR":
         return `Em uso`;
+      case "ru":
+        return `Используется`;
       case "vi":
         return `Đang dùng`;
       case "zh-Hans":
@@ -104382,6 +104428,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `비공개로 만들기`;
       case "pt-BR":
         return `Tornar privado`;
+      case "ru":
+        return `Сделать личным`;
       case "vi":
         return `Đặt riêng tư`;
       case "zh-Hans":
@@ -104412,6 +104460,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name} 비공개로 만들기`;
       case "pt-BR":
         return `Tornar ${name} privado`;
+      case "ru":
+        return `Сделать файл ${name} личным`;
       case "vi":
         return `Đặt ${name} riêng tư`;
       case "zh-Hans":
@@ -104441,6 +104491,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `폴더에 아직 토큰이 없습니다.`;
       case "pt-BR":
         return `Ainda não há tokens na pasta.`;
+      case "ru":
+        return `В папке пока нет токенов.`;
       case "vi":
         return `Chưa có mã nào trong thư mục.`;
       case "zh-Hans":
@@ -104470,6 +104522,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `로그인 페이지 열기`;
       case "pt-BR":
         return `Abrir a página de login`;
+      case "ru":
+        return `Открыть страницу входа`;
       case "vi":
         return `Mở trang đăng nhập`;
       case "zh-Hans":
@@ -104500,6 +104554,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}: 이름은 계정 이름 뒤에 .token이 붙어야 합니다.`;
       case "pt-BR":
         return `${name}: o nome deve ser um nome de conta seguido de .token.`;
+      case "ru":
+        return `${name}: имя должно состоять из имени аккаунта и окончания .token.`;
       case "vi":
         return `${name}: tên phải là tên tài khoản theo sau là .token.`;
       case "zh-Hans":
@@ -104530,6 +104586,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}: 링크이며, 일반 파일만 사용됩니다.`;
       case "pt-BR":
         return `${name}: é um link, e só arquivos comuns são usados.`;
+      case "ru":
+        return `${name}: это ссылка, а используются только обычные файлы.`;
       case "vi":
         return `${name}: đây là một liên kết, và chỉ các tệp thông thường được dùng.`;
       case "zh-Hans":
@@ -104560,6 +104618,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}: 일반 파일이 아닙니다.`;
       case "pt-BR":
         return `${name}: não é um arquivo comum.`;
+      case "ru":
+        return `${name}: это не обычный файл.`;
       case "vi":
         return `${name}: đây không phải tệp thông thường.`;
       case "zh-Hans":
@@ -104590,6 +104650,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}: 다른 사용자의 파일입니다.`;
       case "pt-BR":
         return `${name}: pertence a outro usuário.`;
+      case "ru":
+        return `${name}: файл принадлежит другому пользователю.`;
       case "vi":
         return `${name}: thuộc về người dùng khác.`;
       case "zh-Hans":
@@ -104620,6 +104682,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}: 다른 사람이 읽을 수 있습니다.`;
       case "pt-BR":
         return `${name}: outras pessoas podem lê-lo.`;
+      case "ru":
+        return `${name}: его могут читать другие люди.`;
       case "vi":
         return `${name}: người khác có thể đọc nó.`;
       case "zh-Hans":
@@ -104649,6 +104713,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `건너뛴 파일`;
       case "pt-BR":
         return `Ignorados`;
+      case "ru":
+        return `Пропущены`;
       case "vi":
         return `Đã bỏ qua`;
       case "zh-Hans":
@@ -104679,6 +104745,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account} 고정`;
       case "pt-BR":
         return `Fixar ${account}`;
+      case "ru":
+        return `Закрепить аккаунт ${account}`;
       case "vi":
         return `Ghim ${account}`;
       case "zh-Hans":
@@ -104708,6 +104776,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `고정됨`;
       case "pt-BR":
         return `Fixado`;
+      case "ru":
+        return `Закреплён`;
       case "vi":
         return `Đã ghim`;
       case "zh-Hans":
@@ -104738,6 +104808,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account}이(가) 고정되어 있지만 사용할 수 있는 토큰이 없어 다른 계정이 사용됩니다.`;
       case "pt-BR":
         return `${account} está fixada, mas não tem token utilizável, então outra conta atende.`;
+      case "ru":
+        return `Аккаунт ${account} закреплён, но у него нет пригодного токена, поэтому работает другой аккаунт.`;
       case "vi":
         return `${account} đã được ghim nhưng không có mã dùng được, nên tài khoản khác sẽ phục vụ.`;
       case "zh-Hans":
@@ -104767,6 +104839,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `다른 토큰을 추가하는 중입니다. 끝날 때까지 기다려 주세요.`;
       case "pt-BR":
         return `Outro token está sendo adicionado. Aguarde terminar.`;
+      case "ru":
+        return `Сейчас добавляется другой токен. Дождитесь, пока это закончится.`;
       case "vi":
         return `Một mã khác đang được thêm. Hãy chờ nó hoàn tất.`;
       case "zh-Hans":
@@ -104796,6 +104870,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `로그인이 취소되었습니다.`;
       case "pt-BR":
         return `O login foi cancelado.`;
+      case "ru":
+        return `Вход отменён.`;
       case "vi":
         return `Đăng nhập đã bị hủy.`;
       case "zh-Hans":
@@ -104825,6 +104901,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude 클라이언트를 시작할 수 없습니다.`;
       case "pt-BR":
         return `O cliente do Claude não pôde iniciar.`;
+      case "ru":
+        return `Не удалось запустить клиент Claude.`;
       case "vi":
         return `Không thể khởi động ứng dụng khách Claude.`;
       case "zh-Hans":
@@ -104854,6 +104932,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude 클라이언트가 토큰을 주지 않고 종료되었습니다.`;
       case "pt-BR":
         return `O cliente do Claude terminou sem fornecer um token.`;
+      case "ru":
+        return `Клиент Claude завершил работу, не выдав токен.`;
       case "vi":
         return `Ứng dụng khách Claude đã kết thúc mà không đưa ra mã.`;
       case "zh-Hans":
@@ -104883,6 +104963,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `해당 계정의 토큰이 이미 있습니다.`;
       case "pt-BR":
         return `Já existe um token para essa conta.`;
+      case "ru":
+        return `Токен для этого аккаунта уже есть.`;
       case "vi":
         return `Mã cho tài khoản đó đã có sẵn.`;
       case "zh-Hans":
@@ -104912,6 +104994,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `영문자나 숫자로 시작하는 1~128자의 영문자, 숫자, . _ @ + - 문자를 사용하세요.`;
       case "pt-BR":
         return `Use de 1 a 128 letras, dígitos e caracteres . _ @ + -, começando com uma letra ou dígito.`;
+      case "ru":
+        return `Используйте от 1 до 128 букв, цифр и символов . _ @ + -, начиная с буквы или цифры.`;
       case "vi":
         return `Dùng 1 đến 128 chữ cái, chữ số và các ký tự . _ @ + -, bắt đầu bằng chữ cái hoặc chữ số.`;
       case "zh-Hans":
@@ -104941,6 +105025,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 컴퓨터에서 Claude 클라이언트를 찾을 수 없습니다.`;
       case "pt-BR":
         return `O cliente do Claude não foi encontrado neste computador.`;
+      case "ru":
+        return `Клиент Claude не найден на этом компьютере.`;
       case "vi":
         return `Không tìm thấy ứng dụng khách Claude trên máy tính này.`;
       case "zh-Hans":
@@ -104970,6 +105056,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `토큰을 추가할 수 없습니다.`;
       case "pt-BR":
         return `Não foi possível adicionar o token.`;
+      case "ru":
+        return `Не удалось добавить токен.`;
       case "vi":
         return `Không thể thêm mã.`;
       case "zh-Hans":
@@ -104999,6 +105087,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `로그인 시간이 초과되었습니다.`;
       case "pt-BR":
         return `O login expirou.`;
+      case "ru":
+        return `Время входа истекло.`;
       case "vi":
         return `Đăng nhập đã hết thời gian chờ.`;
       case "zh-Hans":
@@ -105028,6 +105118,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 컴퓨터에서는 토큰 추가를 지원하지 않습니다.`;
       case "pt-BR":
         return `Adicionar um token não é compatível com este computador.`;
+      case "ru":
+        return `На этом компьютере нельзя добавить токен.`;
       case "vi":
         return `Máy tính này không hỗ trợ thêm mã.`;
       case "zh-Hans":
@@ -105057,6 +105149,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `토큰을 폴더에 저장할 수 없습니다.`;
       case "pt-BR":
         return `Não foi possível salvar o token na pasta.`;
+      case "ru":
+        return `Не удалось сохранить токен в папку.`;
       case "vi":
         return `Không thể lưu mã vào thư mục.`;
       case "zh-Hans":
@@ -105086,6 +105180,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `변경이 적용되지 않았습니다. 파일이나 계정이 더 이상 없습니다.`;
       case "pt-BR":
         return `A alteração não foi aplicada: o arquivo ou a conta não existe mais.`;
+      case "ru":
+        return `Изменение не применилось: файла или аккаунта больше нет.`;
       case "vi":
         return `Thay đổi đó không được áp dụng: tệp hoặc tài khoản không còn nữa.`;
       case "zh-Hans":
@@ -105115,6 +105211,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `기존 토큰 바꾸기`;
       case "pt-BR":
         return `Substituir o token existente`;
+      case "ru":
+        return `Заменить существующий токен`;
       case "vi":
         return `Thay mã hiện có`;
       case "zh-Hans":
@@ -105144,6 +105242,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `실행 설정의 토큰 프로그램이나 풀이 먼저이므로 이 폴더는 사용되지 않습니다.`;
       case "pt-BR":
         return `Um programa ou conjunto de tokens nas suas configurações de execução vem primeiro, então esta pasta não é usada.`;
+      case "ru":
+        return `Программа или набор токенов в ваших настройках запуска идут первыми, поэтому эта папка не используется.`;
       case "vi":
         return `Một chương trình hoặc nhóm mã trong cài đặt chạy của bạn được ưu tiên, nên thư mục này không được dùng.`;
       case "zh-Hans":
@@ -105173,6 +105273,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `여기에는 사용할 수 있는 토큰이 없어 다음 실행에서는 Claude 자체의 브라우저 로그인을 사용합니다. 폴더를 쓰려면 토큰을 추가하세요.`;
       case "pt-BR":
         return `Nenhum token aqui é utilizável, então a próxima execução usa o login pelo navegador do próprio Claude. Adicione um token para usar a pasta.`;
+      case "ru":
+        return `Здесь нет пригодного токена, поэтому следующий запуск использует вход Claude через браузер. Добавьте токен, чтобы вместо этого использовать папку.`;
       case "vi":
         return `Không có mã nào ở đây dùng được, nên lần khởi chạy tiếp theo dùng đăng nhập trình duyệt riêng của Claude. Hãy thêm mã để dùng thư mục này.`;
       case "zh-Hans":
@@ -105202,6 +105304,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `코드 보내기`;
       case "pt-BR":
         return `Enviar código`;
+      case "ru":
+        return `Отправить код`;
       case "vi":
         return `Gửi mã`;
       case "zh-Hans":
@@ -105231,6 +105335,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `로그인 시작`;
       case "pt-BR":
         return `Iniciar login`;
+      case "ru":
+        return `Начать вход`;
       case "vi":
         return `Bắt đầu đăng nhập`;
       case "zh-Hans":
@@ -105260,6 +105366,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude를 시작하는 중…`;
       case "pt-BR":
         return `Iniciando o Claude…`;
+      case "ru":
+        return `Запускаем Claude…`;
       case "vi":
         return `Đang khởi động Claude…`;
       case "zh-Hans":
@@ -105289,6 +105397,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `터미널에 설정된 토큰은 무시됩니다. 앱은 이 폴더를 사용합니다.`;
       case "pt-BR":
         return `Um token definido no terminal é ignorado. O app usa esta pasta.`;
+      case "ru":
+        return `Токен, заданный в терминале, не учитывается. Приложение использует эту папку.`;
       case "vi":
         return `Mã đặt trong terminal bị bỏ qua. Ứng dụng dùng thư mục này.`;
       case "zh-Hans":
@@ -105318,6 +105428,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude 설정 토큰`;
       case "pt-BR":
         return `Tokens de configuração do Claude`;
+      case "ru":
+        return `Токены настройки Claude`;
       case "vi":
         return `Mã thiết lập Claude`;
       case "zh-Hans":
@@ -105348,6 +105460,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${account} 고정 해제`;
       case "pt-BR":
         return `Desafixar ${account}`;
+      case "ru":
+        return `Открепить аккаунт ${account}`;
       case "vi":
         return `Bỏ ghim ${account}`;
       case "zh-Hans":
@@ -105377,6 +105491,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `사용할 수 없음`;
       case "pt-BR":
         return `Inutilizável`;
+      case "ru":
+        return `Непригоден`;
       case "vi":
         return `Không dùng được`;
       case "zh-Hans":
@@ -105406,6 +105522,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 주소를 열고 로그인하세요. 앱은 비밀번호를 보지 않습니다.`;
       case "pt-BR":
         return `Abra este endereço e entre. O app nunca vê sua senha.`;
+      case "ru":
+        return `Откройте этот адрес и войдите. Приложение никогда не видит ваш пароль.`;
       case "vi":
         return `Hãy mở địa chỉ này và đăng nhập. Ứng dụng không bao giờ thấy mật khẩu của bạn.`;
       case "zh-Hans":
@@ -105652,6 +105770,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `대신 카드에 답하기`;
       case "pt-BR":
         return `Responder cartões por você`;
+      case "ru":
+        return `Отвечать на карточки за вас`;
       case "vi":
         return `Trả lời thẻ thay bạn`;
       case "zh-Hans":
@@ -105681,6 +105801,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `받은 편지함에 메모 남기기`;
       case "pt-BR":
         return `Deixar notas na caixa de entrada`;
+      case "ru":
+        return `Оставлять заметки во входящих`;
       case "vi":
         return `Thả ghi chú vào hộp thư đến`;
       case "zh-Hans":
@@ -105710,6 +105832,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `카드, 작업, 대화 읽기`;
       case "pt-BR":
         return `Ler seus cartões, tarefas e conversa`;
+      case "ru":
+        return `Читать ваши карточки, задачи и разговор`;
       case "vi":
         return `Đọc thẻ, tác vụ và cuộc trò chuyện của bạn`;
       case "zh-Hans":
@@ -105739,6 +105863,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 시작, 중지, 대기열 추가`;
       case "pt-BR":
         return `Iniciar, parar e enfileirar tarefas`;
+      case "ru":
+        return `Запускать, останавливать и ставить в очередь задачи`;
       case "vi":
         return `Bắt đầu, dừng và xếp hàng tác vụ`;
       case "zh-Hans":
@@ -105768,6 +105894,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일등항해사와 크루에게 말하기`;
       case "pt-BR":
         return `Falar com seu imediato e sua tripulação`;
+      case "ru":
+        return `Говорить с вашим старпомом и экипажем`;
       case "vi":
         return `Trò chuyện với thuyền phó và thủy thủ đoàn của bạn`;
       case "zh-Hans":
@@ -105797,6 +105925,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용`;
       case "pt-BR":
         return `Permitir`;
+      case "ru":
+        return `Разрешить`;
       case "vi":
         return `Cho phép`;
       case "zh-Hans":
@@ -105827,6 +105957,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `변경은 '${service}에서'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.`;
       case "pt-BR":
         return `As mudanças dele aparecem como De ${service}. Ajustes, Integrações o lista, com Pausar e Remover.`;
+      case "ru":
+        return `Изменения, которые она вносит, подписаны «От ${service}». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».`;
       case "vi":
         return `Các thay đổi nó thực hiện được ghi là Từ ${service}. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.`;
       case "zh-Hans":
@@ -105857,6 +105989,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 컴퓨터의 ${service}라는 프로그램이 MCP 명령으로 연결을 요청했어요. 아래 항목은 체크된 동안만 허용돼요.`;
       case "pt-BR":
         return `Um programa deste computador chamado ${service} pediu para se conectar pelo comando MCP. Cada item abaixo só é permitido enquanto estiver marcado.`;
+      case "ru":
+        return `Программа ${service} на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.`;
       case "vi":
         return `Một chương trình trên máy tính này tên ${service} đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.`;
       case "zh-Hans":
@@ -105886,6 +106020,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `할 수 있는 일`;
       case "pt-BR":
         return `Ele pode`;
+      case "ru":
+        return `Она может`;
       case "vi":
         return `Nó có thể`;
       case "zh-Hans":
@@ -105915,6 +106051,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `지금은 안 함`;
       case "pt-BR":
         return `Agora não`;
+      case "ru":
+        return `Не сейчас`;
       case "vi":
         return `Để sau`;
       case "zh-Hans":
@@ -105944,6 +106082,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `스스로 누를 수 있는 것`;
       case "pt-BR":
         return `Ele pode apertar, por conta própria`;
+      case "ru":
+        return `Она может нажимать сама`;
       case "vi":
         return `Nó có thể bấm, theo đúng lời của chính nó`;
       case "zh-Hans":
@@ -105974,6 +106114,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${service}에 Infinitary 사용을 허용할까요?`;
       case "pt-BR":
         return `Permitir que ${service} use o Infinitary?`;
+      case "ru":
+        return `Разрешить программе ${service} использовать Infinitary?`;
       case "vi":
         return `Cho phép ${service} dùng Infinitary?`;
       case "zh-Hans":
@@ -106004,6 +106146,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `누를 수 있는 동의: ${kinds}`;
       case "pt-BR":
         return `Pode apertar: ${kinds}`;
+      case "ru":
+        return `Может нажимать: ${kinds}`;
       case "vi":
         return `Có thể bấm: ${kinds}`;
       case "zh-Hans":
@@ -106033,6 +106177,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.`;
       case "pt-BR":
         return `Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.`;
+      case "ru":
+        return `Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.`;
       case "vi":
         return `Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.`;
       case "zh-Hans":
@@ -106062,6 +106208,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용으로 남는 '예'`;
       case "pt-BR":
         return `Um sim guardado como permitido`;
+      case "ru":
+        return `«Да», сохранённое как разрешение`;
       case "vi":
         return `Một lời đồng ý được giữ làm đã cho phép`;
       case "zh-Hans":
@@ -106091,6 +106239,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업의 브라우저 넘기기`;
       case "pt-BR":
         return `Entregar o navegador de uma tarefa`;
+      case "ru":
+        return `Передавать браузер задачи`;
       case "vi":
         return `Giao trình duyệt của một tác vụ`;
       case "zh-Hans":
@@ -106120,6 +106270,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 삭제처럼 되돌릴 수 없는 버튼 누르기`;
       case "pt-BR":
         return `Apertar um botão destrutivo, como descartar uma tarefa`;
+      case "ru":
+        return `Нажимать необратимую кнопку, например снять задачу`;
       case "vi":
         return `Bấm một nút phá hủy, chẳng hạn bỏ qua một tác vụ`;
       case "zh-Hans":
@@ -106149,6 +106301,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `작업 폐기`;
       case "pt-BR":
         return `Descartar uma tarefa`;
+      case "ru":
+        return `Отбрасывать задачу`;
       case "vi":
         return `Hủy bỏ một tác vụ`;
       case "zh-Hans":
@@ -106178,6 +106332,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `연동 호출 승인`;
       case "pt-BR":
         return `Aprovar uma chamada de integração`;
+      case "ru":
+        return `Одобрять вызов интеграции`;
       case "vi":
         return `Chấp thuận một lệnh gọi tích hợp`;
       case "zh-Hans":
@@ -106207,6 +106363,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `병합`;
       case "pt-BR":
         return `Mesclar`;
+      case "ru":
+        return `Сливать`;
       case "vi":
         return `Gộp`;
       case "zh-Hans":
@@ -106236,6 +106394,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `크루가 요청한 쓰기 보내기`;
       case "pt-BR":
         return `Enviar uma gravação que um tripulante pediu`;
+      case "ru":
+        return `Отправлять запись, о которой попросил член экипажа`;
       case "vi":
         return `Gửi một thao tác ghi mà một thủy thủ đã xin`;
       case "zh-Hans":
@@ -106265,6 +106425,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `필요한 작업 확인`;
       case "pt-BR":
         return `Confirmar uma ação necessária`;
+      case "ru":
+        return `Подтверждать обязательное действие`;
       case "vi":
         return `Xác nhận một hành động bắt buộc`;
       case "zh-Hans":
@@ -106294,6 +106456,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `검증 요청 승인`;
       case "pt-BR":
         return `Aprovar um pedido de validação`;
+      case "ru":
+        return `Одобрять запрос на проверку`;
       case "vi":
         return `Chấp thuận một yêu cầu kiểm chứng`;
       case "zh-Hans":
@@ -106324,6 +106488,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `마지막 사용 ${when}`;
       case "pt-BR":
         return `Último uso ${when}`;
+      case "ru":
+        return `Последнее использование: ${when}`;
       case "vi":
         return `Dùng lần cuối ${when}`;
       case "zh-Hans":
@@ -106353,6 +106519,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `아직 사용 안 함`;
       case "pt-BR":
         return `Ainda não usado`;
+      case "ru":
+        return `Ещё не использовалась`;
       case "vi":
         return `Chưa dùng`;
       case "zh-Hans":
@@ -106382,6 +106550,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `동의를 누르지 않음`;
       case "pt-BR":
         return `Não aperta consentimentos`;
+      case "ru":
+        return `Не даёт согласий`;
       case "vi":
         return `Không bấm sự đồng ý nào`;
       case "zh-Hans":
@@ -106411,6 +106581,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일시중지`;
       case "pt-BR":
         return `Pausar`;
+      case "ru":
+        return `Пауза`;
       case "vi":
         return `Tạm dừng`;
       case "zh-Hans":
@@ -106440,6 +106612,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `일시중지됨`;
       case "pt-BR":
         return `Em pausa`;
+      case "ru":
+        return `На паузе`;
       case "vi":
         return `Đã tạm dừng`;
       case "zh-Hans":
@@ -106471,6 +106645,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${label} 버튼을 누르려 했지만 ${kind} 허용이 필요해요`;
       case "pt-BR":
         return `Quis apertar ${label}, que precisa da permissão ${kind}`;
+      case "ru":
+        return `Хотела нажать «${label}», для этого нужно разрешение «${kind}»`;
       case "vi":
         return `Muốn bấm ${label}, cần quyền ${kind}`;
       case "zh-Hans":
@@ -106500,6 +106676,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `허용되지 않음`;
       case "pt-BR":
         return `Não permitido`;
+      case "ru":
+        return `Не разрешено`;
       case "vi":
         return `Không được phép`;
       case "zh-Hans":
@@ -106529,6 +106707,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `제거`;
       case "pt-BR":
         return `Remover`;
+      case "ru":
+        return `Удалить`;
       case "vi":
         return `Gỡ bỏ`;
       case "zh-Hans":
@@ -106558,6 +106738,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `다시 시작`;
       case "pt-BR":
         return `Retomar`;
+      case "ru":
+        return `Продолжить`;
       case "vi":
         return `Tiếp tục`;
       case "zh-Hans":
@@ -106587,6 +106769,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `연결된 서비스`;
       case "pt-BR":
         return `Serviços conectados`;
+      case "ru":
+        return `Подключённые программы`;
       case "vi":
         return `Dịch vụ đã kết nối`;
       case "zh-Hans":
@@ -106616,6 +106800,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `카드에서 답을 기다리는 중`;
       case "pt-BR":
         return `Esperando sua resposta no cartão`;
+      case "ru":
+        return `Ждёт вашего ответа на её карточке`;
       case "vi":
         return `Đang chờ bạn trả lời trên thẻ của nó`;
       case "zh-Hans":
@@ -141815,6 +142001,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `런북 목록으로 돌아가기`;
       case "pt-BR":
         return `Voltar aos manuais`;
+      case "ru":
+        return `Назад к руководствам`;
       case "vi":
         return `Quay lại sổ tay`;
       case "zh-Hans":
@@ -142000,6 +142188,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 파일은 여기에서 보여 줄 수 없어요. 폴더에서 보기로 확인해 보세요.`;
       case "pt-BR":
         return `Este arquivo não pode ser mostrado aqui. Use Mostrar na pasta para vê-lo.`;
+      case "ru":
+        return `Этот файл нельзя показать здесь. Чтобы увидеть его, нажмите «Показать в папке».`;
       case "vi":
         return `Không thể hiển thị tệp này ở đây. Dùng Hiện trong thư mục để xem.`;
       case "zh-Hans":
@@ -142029,6 +142219,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 런북의 파일`;
       case "pt-BR":
         return `Arquivos deste manual`;
+      case "ru":
+        return `Файлы этого руководства`;
       case "vi":
         return `Các tệp trong sổ tay này`;
       case "zh-Hans":
@@ -142277,6 +142469,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 런북을 읽을 수 없었어요. 다시 시도해 주세요.`;
       case "pt-BR":
         return `Não foi possível ler este manual. Tente de novo.`;
+      case "ru":
+        return `Не удалось прочитать это руководство. Попробуйте снова.`;
       case "vi":
         return `Không thể đọc sổ tay này. Vui lòng thử lại.`;
       case "zh-Hans":
@@ -142306,6 +142500,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 런북을 읽는 중…`;
       case "pt-BR":
         return `Lendo este manual…`;
+      case "ru":
+        return `Читаем это руководство…`;
       case "vi":
         return `Đang đọc sổ tay này…`;
       case "zh-Hans":
@@ -142335,6 +142531,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `폴더에서 보기`;
       case "pt-BR":
         return `Mostrar na pasta`;
+      case "ru":
+        return `Показать в папке`;
       case "vi":
         return `Hiện trong thư mục`;
       case "zh-Hans":
@@ -152162,6 +152360,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 로그인이 거부되고 있어요: ${reason}.`;
       case "pt-BR":
         return `Este login está sendo recusado: ${reason}.`;
+      case "ru":
+        return `Этот вход отклоняется: ${reason}.`;
       case "vi":
         return `Đăng nhập này đang bị từ chối: ${reason}.`;
       case "zh-Hans":
@@ -178398,6 +178598,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 빌드에서는 업데이트가 꺼져 있어요. Infinitary는 직접 다시 빌드해 설치할 때만 바뀝니다.`;
       case "pt-BR":
         return `As atualizações estão desativadas nesta versão. O Infinitary só muda quando você a recompila e a instala por conta própria.`;
+      case "ru":
+        return `В этой сборке обновления выключены. Infinitary меняется, только когда вы сами пересобираете и устанавливаете его.`;
       case "vi":
         return `Cập nhật đã tắt trong bản dựng này. Infinitary chỉ thay đổi khi bạn tự dựng lại và cài đặt nó.`;
       case "zh-Hans":

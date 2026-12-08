@@ -6708,6 +6708,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude 설정 토큰 사용`;
       case "pt-BR":
         return `com um token de configuração do Claude`;
+      case "ru":
+        return `по токену настройки Claude`;
       case "vi":
         return `từ một mã thiết lập Claude`;
       case "zh-Hans":
@@ -6737,6 +6739,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 명령이 읽는 곳에서 토큰을 교체한 뒤 다시 시도를 눌러 주세요.`;
       case "pt-BR":
         return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua-o onde o comando do token o lê e clique em Tentar de novo.`;
+      case "ru":
+        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».`;
       case "vi":
         return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.`;
       case "zh-Hans":

@@ -5,11 +5,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// The review of the connector's resource watch: a read round that throws must
+// The reviews of the connector's resource watch: a read round that throws must
 // not stop the rounds after it, or a subscriber hears nothing more until the
-// app restarts.
+// app restarts, and the change that round read must still be told.
 describe("ResourceWatch", () => {
-  it("reads and tells again after a round that threw", async () => {
+  it("tells the change of a round that threw on the next round, and only once", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     let cards = [{ id: "card-ship", title: "Ship the release?" }];
     let heard = 0;
@@ -33,15 +33,19 @@ describe("ResourceWatch", () => {
 
     cards = [...cards, { id: "card-crawl", title: "Stop the nightly crawl?" }];
     watch.pushed("inf:cards");
-    await vi.waitFor(() => expect(heard).toBe(1));
+    await vi.waitFor(() =>
+      expect(warned).toHaveBeenCalledWith(
+        "[connector] a resource watch round failed: connector.json could not be read",
+      ),
+    );
 
-    cards = [...cards, { id: "card-notes", title: "Keep these notes?" }];
-    watch.pushed("inf:cards");
+    // A first mate reply reaches no card, and the cards have not changed since.
+    watch.pushed("inf:event");
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
       "infinitary://cards",
     ]);
-    expect(warned).toHaveBeenCalledWith(
-      "[connector] a resource watch round failed: connector.json could not be read",
-    );
+
+    watch.pushed("inf:cards");
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
   });
 });

@@ -134,6 +134,40 @@ describe("ResourceWatch", () => {
     ]);
   });
 
+  // The review of the resource watch: a service can hear again with no
+  // resume, as when the captain allows it again, and must then hear what its
+  // session missed.
+  it("tells a session what it missed once its service hears again with no resume", async () => {
+    let allowed = false;
+    let cards = [{ id: "card-ship", title: "Ship the release?" }];
+    const watch = new ResourceWatch({
+      store: {
+        subscriptions: () => [
+          { service: "chat-bridge", session: "a3b9b2db43a3d0fb", uris: ["infinitary://cards"] },
+        ],
+        heardFrom: () => {},
+        closeSession: () => {},
+      },
+      read: async () => ({ cards }),
+      hears: () => allowed,
+      gatherMs: 0,
+    });
+    watch.seen("infinitary://cards", { cards });
+
+    cards = [...cards, { id: "card-crawl", title: "Stop the nightly crawl?" }];
+    watch.pushed("inf:cards");
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
+
+    allowed = true;
+    const asked = Date.now();
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
+      "infinitary://cards",
+    ]);
+    // Answered at once, not when the listen's wait ran out.
+    expect(Date.now() - asked).toBeLessThan(1000);
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
+  });
+
   it("reads a resource again after its read fails, and tells nobody when it did not change", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     const cards = [{ id: "card-ship", title: "Ship the release?" }];

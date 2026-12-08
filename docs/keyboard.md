@@ -193,7 +193,7 @@ The page tells the window its panels' commands whenever the panels change (`star
 The main process runs a panel command's key once no catalog command took the press (`panelCommandFor`, `secondKeyPanelCommand`) and tells the page its id on the same `inf:keyboard:command` push.
 
 With nothing typed, command search lists the panels' commands after the catalog's, each panel's under its title.
-Once words are typed, a panel command ranks with the window's by how closely it matches, so it can sit above a window command.
+Once words are typed, a panel command ranks with the window's by how closely it matches, so it can sit above a window command, and its row reads the panel's title and the command, with no heading.
 Each is found by its words, its panel's title or the other words its manifest names (`words`).
 Keyboard settings lists them in the same list, saying where each works as "<panel title> · anywhere in the window", with Record, Remove and Reset like any row.
 The app's own panels' commands read as the window's own, as the app's own panels carry no maker's name (`PanelCommand.own`): both lists show them among the catalog's, before Open Settings (`APP_PANEL_COMMANDS_BEFORE`, `allCommandIds`), under no title, found by their words alone, and Keyboard settings says only where they work.
@@ -765,9 +765,9 @@ Dictation writes into the field that has focus - the main message, a card's repl
 
 `commands.search` (⌘K) opens command search over the whole window, home or Settings, from wherever focus is (`CommandSearch.tsx`; the design skill's `components/core/CommandSearch.prompt.md` owns its look).
 It lists every window command but itself, in the catalog's order, each with its first key, and with the reason beside any that cannot run now, read as the window would stand once search closes.
-Typed words narrow commands and Settings sections through `matchTier` (`commandMatch.ts`): a label or word-start match ranks above other words, and a one-letter miss of a word of five letters or more ranks below those.
+Typed words narrow commands and Settings sections through `matchTier` (`commandMatch.ts`): a label or word-start match ranks above other words, a one-letter miss of a word of five letters or more ranks below those, and letters typed in order rank below that miss.
 Inside a tier, commands keep the catalog's order, then sections in tab order. ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
-Typing a Settings section's name lists that section and Enter opens it, including a one-letter miss of the name.
+Typing a Settings section's name lists a row that reads Settings and that name, with no heading, and Enter opens it, including a one-letter miss or letters typed in order.
 With any words typed, **Search commands and cards** lists matching open cards under **Cards**, after the window's and panels' commands.
 Each word can match the title, project, task key or author.
 Card rows show the title, project (or First mate for its own cards), task key if there is one, and whether the card is shown, new, put aside or in another project.

@@ -6067,7 +6067,8 @@
 "shellCommandSearchLabel" = "Search commands and cards";
 "shellCommandSearchList" = "Commands and cards";
 "shellCommandSearchNoMatch" = "No matches";
-"shellCommandSearchSettings" = "Settings";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "Settings: %1$@";
 "shellComposerNoticeDismiss" = "Dismiss notice";
 "shellConversationAnswered" = "Answered";
 "shellConversationCards" = "Cards";

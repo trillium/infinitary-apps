@@ -6067,7 +6067,8 @@
 "shellCommandSearchLabel" = "搜索命令和卡片";
 "shellCommandSearchList" = "命令和卡片";
 "shellCommandSearchNoMatch" = "没有匹配项";
-"shellCommandSearchSettings" = "设置";
+"shellCommandSearchPanelRow" = "%2$@：%1$@";
+"shellCommandSearchSectionRow" = "设置：%1$@";
 "shellComposerNoticeDismiss" = "关闭提示";
 "shellConversationAnswered" = "已回答";
 "shellConversationCards" = "卡片";

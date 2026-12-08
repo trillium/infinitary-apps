@@ -6067,7 +6067,8 @@
 "shellCommandSearchLabel" = "البحث عن الأوامر والبطاقات";
 "shellCommandSearchList" = "الأوامر والبطاقات";
 "shellCommandSearchNoMatch" = "لا توجد نتائج";
-"shellCommandSearchSettings" = "الإعدادات";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "الإعدادات: %1$@";
 "shellComposerNoticeDismiss" = "إغلاق التنبيه";
 "shellConversationAnswered" = "تمت الإجابة";
 "shellConversationCards" = "البطاقات";

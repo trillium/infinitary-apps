@@ -9,9 +9,11 @@
  * ranks below a real word match. VS Code's palette puts misses in a similar
  * bucket through TF-IDF; this one-letter rule stands in for that bucket, and
  * it is what makes a one-letter miss of a section name find it.
+ * Letters typed in order, spaces ignored, match below those tiers, so a
+ * fragment such as intl does not outrank a real word.
  */
 
-export type MatchTier = 1 | 2 | 3;
+export type MatchTier = 1 | 2 | 3 | 4;
 
 const WORD = /[\p{L}\p{N}]+/gu;
 
@@ -19,7 +21,7 @@ export function queryWords(query: string): string[] {
   return query.toLowerCase().split(/\s+/).filter(Boolean);
 }
 
-/** 1: every word sits in the label. 2: in the label or other words. 3: one wrong letter. */
+/** 1: every word sits in the label. 2: in the label or other words. 3: one wrong letter. 4: letters in order. */
 export function matchTier(
   query: string,
   label: string,
@@ -27,6 +29,10 @@ export function matchTier(
 ): MatchTier | null {
   const words = queryWords(query);
   if (words.length === 0) return 1;
+  // Spaced single letters are a letter sequence, not a word sitting in the label.
+  if (words.every((word) => word.length === 1)) {
+    return lettersInOrder(query, label, otherWords) ? 4 : null;
+  }
   let tier: MatchTier = 1;
   for (const word of words) {
     const hit = wordTier(word, label, otherWords);
@@ -34,6 +40,28 @@ export function matchTier(
     if (hit > tier) tier = hit;
   }
   return tier;
+}
+
+/** A section label still matches letters in order when no word matched. */
+export function letterSequenceTier(
+  query: string,
+  label: string,
+  otherWords: readonly string[] = [],
+): 4 | null {
+  return lettersInOrder(query, label, otherWords) ? 4 : null;
+}
+
+/** Spaces ignored. Each typed letter appears later in the label or the other words. */
+function lettersInOrder(query: string, label: string, otherWords: readonly string[]): boolean {
+  const needles = query.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  if (needles.length === 0) return false;
+  const hay = [label, ...otherWords].join(" ").toLowerCase();
+  let at = 0;
+  for (const char of hay) {
+    if (char === needles[at]) at += 1;
+    if (at === needles.length) return true;
+  }
+  return false;
 }
 
 function wordTier(word: string, label: string, otherWords: readonly string[]): MatchTier | null {

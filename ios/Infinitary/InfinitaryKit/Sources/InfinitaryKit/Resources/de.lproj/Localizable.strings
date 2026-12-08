@@ -6067,7 +6067,8 @@
 "shellCommandSearchLabel" = "Befehle und Karten suchen";
 "shellCommandSearchList" = "Befehle und Karten";
 "shellCommandSearchNoMatch" = "Keine Treffer";
-"shellCommandSearchSettings" = "Einstellungen";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "Einstellungen: %1$@";
 "shellComposerNoticeDismiss" = "Hinweis schließen";
 "shellConversationAnswered" = "Beantwortet";
 "shellConversationCards" = "Karten";

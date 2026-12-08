@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "7c080db9059e33bf"
+    "bdd9897f9d316760"
   "#the-sections":
     "acc8f324980df860"
   "#general":
@@ -21,6 +21,7 @@ description: O que cada seção dos Ajustes contém, com Geral e Aparência expl
 ---
 
 Abra os Ajustes com ⌘, (Ctrl+, no Linux e no Windows), com o botão **Ajustes** no topo da janela ou com **Abrir Ajustes** na busca de comandos.
+Digitar o nome de uma seção na busca de comandos abre essa seção.
 As seções ficam listadas à esquerda.
 As setas para cima e para baixo passam de uma para outra, e Escape ou **Voltar** sai dos Ajustes.
 

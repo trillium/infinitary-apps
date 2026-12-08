@@ -18,7 +18,7 @@ The captain chose complete keyboard access with conventional controls and custom
 | A key the window took, told to the page without the key | `src/main/keyboard.ts` (`followWindowCommands`), the `inf:keyboard:taken` push, read by the dictation key (`src/renderer/src/app/dictationKey.ts`) |
 | The shell's window commands' handlers | `src/renderer/src/app/shellCommands.ts` (`followShellCommands`, `runWindowCommand`) |
 | Why a window command cannot run now | `src/renderer/src/app/commandRefusals.ts` (`commandRefusal`) |
-| Command search | `src/renderer/src/app/CommandSearch.tsx`, its lists `commandRows.ts` and `cardSearchRows.ts`; the design skill's `components/core/CommandSearch.prompt.md` |
+| Command search | `src/renderer/src/app/CommandSearch.tsx`, its lists `commandRows.ts` and `cardSearchRows.ts`, and matching in `commandMatch.ts`; the design skill's `components/core/CommandSearch.prompt.md` |
 | A main-process command chosen by name | the `inf:keyboard:run` request (`src/shared/channels/shell.ts`, `src/main/ipc/index.ts`) |
 | A control's key hint | `src/renderer/src/app/keyHints.ts` (`useCommandKeys`), drawn by `IconButton`'s label |
 | The installed map in the page | `src/renderer/src/design/core/installedKeys.ts`, read before the first render (`hydratePreferences`) and followed through the `inf:keyboard:keymap` push |
@@ -779,7 +779,9 @@ Dictation writes into the field that has focus - the main message, a card's repl
 
 `commands.search` (⌘K) opens command search over the whole window, home or Settings, from wherever focus is (`CommandSearch.tsx`; the design skill's `components/core/CommandSearch.prompt.md` owns its look).
 It lists every window command but itself, in the catalog's order, each with its first key, and with the reason beside any that cannot run now, read as the window would stand once search closes.
-Typed words narrow the list to the commands whose words hold every one, its label's and the other words it is found by (`commandMatches`); ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
+Typed words narrow commands and Settings sections through `matchTier` (`commandMatch.ts`): a label or word-start match ranks above other words, and a one-letter miss of a word of five letters or more ranks below those.
+Inside a tier, commands keep the catalog's order, then sections in tab order. ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
+Typing a Settings section's name lists that section and Enter opens it, including a one-letter miss of the name.
 With any words typed, **Search commands and cards** lists matching open cards under **Cards**, after the window's and panels' commands.
 Each word can match the title, project, task key or author.
 Card rows show the title, project (or First mate for its own cards), task key if there is one, and whether the card is shown, new, put aside or in another project.

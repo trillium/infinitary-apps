@@ -6288,6 +6288,7 @@
 "shellCommandSearchLabel" = "Tìm lệnh và thẻ";
 "shellCommandSearchList" = "Lệnh và thẻ";
 "shellCommandSearchNoMatch" = "Không có kết quả khớp";
+"shellCommandSearchSettings" = "Cài đặt";
 "shellComposerNoticeDismiss" = "Đóng thông báo";
 "shellConversationAnswered" = "Đã trả lời";
 "shellConversationCards" = "Thẻ";

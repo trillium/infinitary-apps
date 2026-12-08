@@ -4,6 +4,7 @@ description: What each section of Settings holds, with General and Appearance ex
 ---
 
 Open Settings with ⌘, (Ctrl+, on Linux and Windows), the **Settings** button at the top of the window, or **Open Settings** in command search.
+Typing a section's name in command search opens that section.
 The sections are listed down the left.
 The up and down arrows move between them, and Escape or **Back** leaves Settings.
 

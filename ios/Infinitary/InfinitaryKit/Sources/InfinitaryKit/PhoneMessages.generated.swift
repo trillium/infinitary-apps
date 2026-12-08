@@ -6516,6 +6516,7 @@ public enum PhoneMessages {
     public static func `shellCommandSearchLabel`() -> String { PhoneWords.format("shellCommandSearchLabel", []) }
     public static func `shellCommandSearchList`() -> String { PhoneWords.format("shellCommandSearchList", []) }
     public static func `shellCommandSearchNoMatch`() -> String { PhoneWords.format("shellCommandSearchNoMatch", []) }
+    public static func `shellCommandSearchSettings`() -> String { PhoneWords.format("shellCommandSearchSettings", []) }
     public static func `shellComposerNoticeDismiss`() -> String { PhoneWords.format("shellComposerNoticeDismiss", []) }
     public static func `shellConversationAnswered`() -> String { PhoneWords.format("shellConversationAnswered", []) }
     public static func `shellConversationCards`() -> String { PhoneWords.format("shellConversationCards", []) }
@@ -13591,6 +13592,7 @@ extension PhoneWords {
         "shellCommandSearchLabel": [],
         "shellCommandSearchList": [],
         "shellCommandSearchNoMatch": [],
+        "shellCommandSearchSettings": [],
         "shellComposerNoticeDismiss": [],
         "shellConversationAnswered": [],
         "shellConversationCards": [],

@@ -16,6 +16,8 @@ import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
+import { englishSectionLabel } from "../plugins/builtin/manifest";
+import { useOfferedSettingsSections } from "../settings/SettingsScreen";
 import {
   type CardSearchRow,
   cardSearchRefusal,
@@ -24,10 +26,15 @@ import {
 } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
-import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import { type SearchListRow, searchRows, selectedSearchIndex, stepSelection } from "./commandRows";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { useProjectFocus } from "./projectFocus";
-import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
+import {
+  closeCommandSearch,
+  openSettingsSection,
+  runWindowCommand,
+  windowCommandRefusal,
+} from "./shellCommands";
 import { useShellStore } from "./store";
 import { useTaskKeyNames } from "./taskKeyNames";
 
@@ -62,11 +69,12 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow;
+type SearchRow = SearchListRow | FirstMateSearchRow | CardSearchRow;
 
 function rowIdentity(row: SearchRow): string {
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
+  if ("sectionId" in row) return `section:${row.sectionId}`;
   return `command:${row.id}`;
 }
 
@@ -101,9 +109,10 @@ function SearchPanel({
   useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
 
+  const offeredSections = useOfferedSettingsSections();
   const commands = cardsOnly
     ? []
-    : commandRows(
+    : searchRows(
         query,
         (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
         bindings,
@@ -115,6 +124,11 @@ function SearchPanel({
         panels,
         thisDesktop().keys,
         windowCommandLabels(),
+        offeredSections.map((section) => ({
+          id: section.id,
+          label: section.label,
+          englishLabel: englishSectionLabel(section.id) ?? section.label,
+        })),
       );
   const cards = includeCards
     ? cardSearchRows(shell, query, (card) => {
@@ -179,6 +193,9 @@ function SearchPanel({
       if (!card || !searchableCard(card) || cardSearchRefusal(card, now.thisMac) !== null) return;
       closeCommandSearch();
       if (now.focusCard(card.id) && now.view !== "home") now.setView("home");
+    } else if ("sectionId" in row) {
+      closeCommandSearch();
+      openSettingsSection(row.sectionId);
     } else {
       if (row.refusal !== null) return;
       closeCommandSearch();
@@ -294,9 +311,11 @@ function SearchPanel({
         {rows.map((row, index) => {
           const card = "cardId" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
+          const section = "sectionId" in row ? row : undefined;
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
+          const previousSection = previous !== undefined && "sectionId" in previous;
           const heading = card
             ? index === commands.length + firstMates.length
               ? m.shellCardSearchGroup()
@@ -305,9 +324,13 @@ function SearchPanel({
               ? index === commands.length
                 ? m.commandFirstMatesGroup()
                 : undefined
-              : command?.panel !== previousPanel
-                ? command?.panel
-                : undefined;
+              : section
+                ? previousSection
+                  ? undefined
+                  : m.shellCommandSearchSettings()
+                : command?.panel !== previousPanel
+                  ? command?.panel
+                  : undefined;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -315,6 +338,7 @@ function SearchPanel({
                   role="presentation"
                   data-command-panel={command?.panel}
                   data-command-cards={card ? "" : undefined}
+                  data-command-settings={section && heading !== undefined ? "" : undefined}
                   style={{
                     padding: "var(--space-2) var(--space-3) 0",
                     fontSize: "var(--text-xs)",
@@ -339,6 +363,7 @@ function SearchPanel({
                   command?.panel === undefined ? undefined : `${command.panel}: ${row.label}`
                 }
                 data-command={command?.id}
+                data-command-section={section?.sectionId}
                 data-command-card={card?.cardId}
                 data-command-first-mate={firstMate?.firstMateId}
                 onPointerMove={() => {

@@ -22,6 +22,7 @@
   "shellCommandSearchLabel": "명령과 카드 검색",
   "shellCommandSearchList": "명령과 카드",
   "shellCommandSearchNoMatch": "일치하는 항목 없음",
+  "shellCommandSearchSettings": "설정",
   "shellComposerNoticeDismiss": "알림 닫기",
   "shellConversationAnswered": "답변함",
   "shellConversationCards": "카드",

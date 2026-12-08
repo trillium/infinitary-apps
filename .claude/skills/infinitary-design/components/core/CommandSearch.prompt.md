@@ -20,6 +20,12 @@ A command that cannot run now stays on the list: its words in `--fg-3`, and unde
 Choosing it runs nothing.
 No match leaves one quiet line, "No matches", at `--text-sm` / `--fg-3`.
 A panel's own commands follow the app's, each panel's under its title: the title as the uppercase tracked micro label (`--text-xs`, weight 500, `--tracking-label`, `--fg-3`) above its rows, never a row itself, and typing the panel's title finds them.
+Once words are typed, each Settings section this window offers follows under a Settings micro label, the same look as Cards, above the first section row in a run.
+A section row has the tab's words and no key.
+A hidden section is absent.
+A section whose only command opens it is not listed again while that command is already listed.
+Typing the section's name, its English name, or subscriptions for Intelligence, finds it, including one wrong letter in a word of 5 letters or more, and that near miss ranks below a real word match.
+Enter closes search and opens that section, focusing its panel, and runs nothing else.
 Open cards follow under a Cards micro label, only after words are typed.
 Each word can match the title, project, task key or author.
 A row has the card title and a `--text-sm` / `--fg-3` line for the project (First mate for its own cards), task key when present, and Shown, New, Put aside or Other project.

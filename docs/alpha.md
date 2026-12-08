@@ -225,7 +225,12 @@ It is a build-time stamp, not a setting: `"infinitaryUpdates": "off"` in the bun
 A switch the person can flip back in the app would let a later click install from upstream over their changes.
 `electron-builder.dev.yml`, the config `pnpm package:mac` builds with, stamps it through `extraMetadata`, so a fork build takes none by default.
 Any other config can stamp it with `-c.extraMetadata.infinitaryUpdates=off`; the release `electron-builder.yml` never does.
-`electron-builder.fork.yml` is the fork's own local build: it extends the dev overlay for its local signing, so the bundle keeps the dev bundle id (`com.getinfinitary.infinitary.dev`) under the release flavor. Its data folder is the release `infinitary` one, while its preferences, caches and saved window state sit under the dev id, so Reset clears those, and it shares its macOS identity with Infinitary Dev.app. The build passes the fork's version on the command line, as the file's header shows, and needs the Go toolchain and this Mac's signing material.
+`electron-builder.fork.yml` is the fork's own local build.
+It extends the dev overlay for its local signing, so the bundle keeps the dev bundle id (`com.getinfinitary.infinitary.dev`) under the release flavor.
+Its data folder is the release `infinitary` one.
+Its preferences, caches and saved window state sit under the dev id, while Reset clears the release id's files and leaves those alone.
+Its macOS identity is therefore the same as Infinitary Dev.app's.
+The build passes the fork's version on the command line, as the file's header shows, and needs the Go toolchain and this Mac's signing material.
 
 - **Nothing is read, downloaded or installed.**
   The host (`createElectronHost`) creates no native updater for a stamped build, and `createInstalledUpdateChecker` answers every check, install and follow from the stamp alone: no request to the feed, the tap or the builds file, on any system.

@@ -4,8 +4,8 @@ import { PLURAL_FORMS, readCatalogs } from "../scripts/generate-messages";
 import { electronBinary } from "./helpers/electronBundle";
 
 // The catalog check's verdict follows the app's runtime, never the Node that
-// runs it: an unchanged catalog failed the check under a Node whose plural
-// rules gave Vietnamese a form the app's Electron never picks.
+// runs it: a newer Node's plural rules can give a language a form the app's
+// Electron never picks.
 describe("the plural forms each catalog language gives", () => {
   it("are the forms Electron's own plural rules pick from", () => {
     const tags = Object.keys(readCatalogs()).sort();

@@ -14,5 +14,11 @@
       "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
+  ],
+  "exclusions": [
+    {
+      "id": "connector-resource-watch-catch-up",
+      "reason": "Later commits of this same change make the entry above hold when a resource watch round or read fails and when a program paused in Settings or allowed again hears again: it hears each change once, without waiting. No release had the earlier behavior, so a person meets these only as the entry already describes."
+    }
   ]
 }

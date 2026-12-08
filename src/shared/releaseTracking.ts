@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isAlphaVersion } from "./semver";
+import { isAlphaVersion, parseForkVersion } from "./semver";
 
 /**
  * Which app version this profile last ran, and what it has been told about
@@ -108,7 +108,10 @@ export const UNKNOWN_RELEASE_TRACKING: ReleaseTrackingRecord = {
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
-  return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
+  const name = `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
+  // A fork's build says it is one, and which upstream it builds on.
+  const fork = parseForkVersion(version);
+  return fork ? `${name} (fork build ${fork.counter} of upstream ${fork.upstream})` : name;
 }
 
 /**

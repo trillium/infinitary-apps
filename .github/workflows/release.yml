@@ -397,6 +397,9 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           REF: ${{ github.ref }}
           RUN_NUMBER: ${{ github.run_number }}
+          # A fork's versions carry its counter after upstream's number
+          # (docs/alpha.md "Fork versions"); the resolver refuses a bare one.
+          RELEASE_REPOSITORY: ${{ github.repository }}
         run: scripts/resolve-release.sh
 
       - name: Select the protected source for the signed installer gate
@@ -1232,6 +1235,28 @@ jobs:
       - name: Verify the packaged release notes
         id: packaged-notes
         run: node scripts/release-notes.ts verify-package --catalog "dist/mac-universal/$APP_NAME/Contents/Resources/release-notes.json" --version "$VERSION" --source "$SOURCE_COMMIT"
+
+      # A fork's release is the fork's own build (docs/alpha.md "Fork
+      # versions"): its version carries the fork's counter, the packaged app
+      # was built from this release's source commit, and that source contains
+      # the fork main commit the release was dispatched from, so an upstream
+      # installer can never ship under the fork's name. A promotion's source
+      # is its alpha's own commit, already checked when that alpha was cut.
+      - name: Verify the fork's own build
+        id: fork-build
+        if: ${{ !startsWith(github.repository, 'infinitary-labs/') }}
+        env:
+          MAIN_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          MAIN_ARGS=()
+          if [[ -z "$PROMOTED_FROM" ]]; then
+            git fetch --no-tags --filter=blob:none --unshallow origin "$MAIN_COMMIT" \
+              || git fetch --no-tags --filter=blob:none origin "$MAIN_COMMIT"
+            MAIN_ARGS=(--main "$MAIN_COMMIT")
+          fi
+          node scripts/verify-fork-release.mjs artifact "dist/mac-universal/$APP_NAME" \
+            --version "$VERSION" --source "$SOURCE_COMMIT" "${MAIN_ARGS[@]}"
 
       - name: Verify the signed app
         id: signed-app

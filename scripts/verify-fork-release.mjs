@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// verify-fork-release.mjs - the gates a fork's release passes so it never
+// reads as upstream's (docs/alpha.md "Fork versions"). Plain Node: the release
+// workflow runs it on the signing runner, against the packaged app.
+//
+//   verify-fork-release.mjs version <version>
+//     The version carries the fork's counter after upstream's number:
+//     X.Y.Z-fork.N or X.Y.Z-alpha.R.fork.N. A bare upstream-looking number,
+//     such as 0.8.16 or 0.8.14-alpha.113-1, is refused.
+//
+//   verify-fork-release.mjs artifact <app> --version <v> --source <sha> [--main <sha>]
+//     The packaged app is this fork's own build: its package.json version is
+//     the fork version, its self-map.json names the release's source commit
+//     (the commit the build read the tree from, so an installer built
+//     somewhere else, upstream's included, names another), and, when --main
+//     names the fork's main commit the release was cut from, that source
+//     contains it.
+//
+// Every refusal exits 1 and prints each reason.
+
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const FORK_VERSION =
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-fork|-alpha\.[1-9]\d*\.fork)\.[1-9]\d*$/;
+const COMMIT = /^[0-9a-f]{40}$/;
+
+/** The reasons a version is not a fork's; none when it is. */
+export function forkVersionProblems(version) {
+  return FORK_VERSION.test(version)
+    ? []
+    : [
+        `${version} does not carry the fork's counter after upstream's number (X.Y.Z-fork.N or X.Y.Z-alpha.R.fork.N): a fork never releases under a number that looks like upstream's`,
+      ];
+}
+
+/**
+ * The reasons a packaged app is not this fork's build of `source` at
+ * `version`. `contains(main, source)` says whether `source` has `main` in its
+ * history.
+ */
+export function forkArtifactProblems({ version, source, main, packaged, selfMap, contains }) {
+  const problems = forkVersionProblems(version);
+  if (!COMMIT.test(source)) problems.push(`source ${source} is not a full commit id`);
+  if (packaged?.version !== version) {
+    problems.push(
+      `the packaged app's version is ${packaged?.version ?? "unreadable"}, not ${version}: it is not this release's build`,
+    );
+  }
+  if (selfMap?.commit !== source) {
+    problems.push(
+      `the packaged app was built from ${selfMap?.commit ?? "no recorded commit"}, not the release's source ${source}: it is not a build of the fork's own code`,
+    );
+  }
+  if (main !== undefined) {
+    if (!COMMIT.test(main)) problems.push(`the fork's main commit ${main} is not a full commit id`);
+    else if (COMMIT.test(source) && !contains(main, source)) {
+      problems.push(`the release's source ${source} does not contain the fork's main commit ${main}`);
+    }
+  }
+  return problems;
+}
+
+function readJson(path) {
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/** The packaged app's package.json, read from its asar when it is packed there. */
+function readPackaged(resources) {
+  const loose = join(resources, "app", "package.json");
+  if (existsSync(loose)) return readJson(loose);
+  const asar = join(resources, "app.asar");
+  if (!existsSync(asar)) return null;
+  try {
+    return JSON.parse(
+      execFileSync("pnpm", ["exec", "asar", "extract-file", asar, "package.json"], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }),
+    );
+  } catch {
+    return null;
+  }
+}
+
+function gitContains(main, source) {
+  try {
+    execFileSync("git", ["merge-base", "--is-ancestor", main, source], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function flag(argv, name) {
+  const at = argv.indexOf(`--${name}`);
+  return at === -1 ? undefined : argv[at + 1];
+}
+
+export function run(argv) {
+  const [command, subject] = argv;
+  if (command === "version" && subject) return forkVersionProblems(subject);
+  if (command === "artifact" && subject) {
+    const version = flag(argv, "version");
+    const source = flag(argv, "source");
+    if (!version || !source) return ["usage: artifact <app> --version <v> --source <sha> [--main <sha>]"];
+    const resources = join(subject, "Contents", "Resources");
+    return forkArtifactProblems({
+      version,
+      source,
+      main: flag(argv, "main"),
+      packaged: readPackaged(resources),
+      selfMap: readJson(join(resources, "self-map.json")),
+      contains: gitContains,
+    });
+  }
+  return ["usage: verify-fork-release.mjs version <version> | artifact <app> --version <v> --source <sha> [--main <sha>]"];
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const problems = run(process.argv.slice(2));
+  if (problems.length > 0) {
+    for (const problem of problems) console.error(`::error title=Not a fork release::${problem}`);
+    process.exit(1);
+  }
+  console.log(`verify-fork-release: ${process.argv[2]} passed`);
+}

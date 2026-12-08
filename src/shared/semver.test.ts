@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   compareSemver,
   isAlphaVersion,
+  isForkVersion,
   isNewerVersion,
   isStableVersion,
+  parseForkVersion,
   parseSemver,
 } from "./semver";
 
@@ -49,5 +51,53 @@ describe("channel version shapes", () => {
     }
     expect(isAlphaVersion("0.1.25-alpha.3.1")).toBe(false);
     expect(isAlphaVersion("0.1.25-alpha.3+sha")).toBe(false);
+  });
+});
+
+describe("fork versions", () => {
+  it("reads the upstream version and the fork counter", () => {
+    expect(parseForkVersion("0.8.16-fork.2")).toEqual({
+      upstream: "0.8.16",
+      counter: 2,
+      channel: "stable",
+    });
+    expect(parseForkVersion("0.8.16-alpha.5.fork.3")).toEqual({
+      upstream: "0.8.16",
+      counter: 3,
+      channel: "alpha",
+    });
+  });
+
+  it("refuses what is not a fork version, including every upstream-looking number", () => {
+    for (const version of [
+      "0.8.16",
+      "0.8.16-alpha.5",
+      "0.8.16-fork",
+      "0.8.16-fork.0",
+      "0.8.16-fork.01",
+      "0.8.16-fork.2.1",
+      "0.8.16-fork.2+sha",
+      "0.8.16-alpha.5.fork",
+      "0.8.14-alpha.113-1",
+    ]) {
+      expect(isForkVersion(version)).toBe(false);
+    }
+  });
+
+  it("keeps a fork's stable and alpha in their channels", () => {
+    expect(isStableVersion("0.8.16-fork.2")).toBe(true);
+    expect(isAlphaVersion("0.8.16-fork.2")).toBe(false);
+    expect(isAlphaVersion("0.8.16-alpha.5.fork.2")).toBe(true);
+    expect(isStableVersion("0.8.16-alpha.5.fork.2")).toBe(false);
+  });
+
+  it("orders a fork's builds by counter, and never as the upstream release of the same core", () => {
+    expect(isNewerVersion("0.8.16-fork.10", "0.8.16-fork.9")).toBe(true);
+    expect(isNewerVersion("0.8.17-fork.1", "0.8.16-fork.9")).toBe(true);
+    expect(isNewerVersion("0.8.16-alpha.5.fork.2", "0.8.16-alpha.5.fork.1")).toBe(true);
+    expect(isNewerVersion("0.8.16-fork.1", "0.8.16-alpha.5.fork.9")).toBe(true);
+    // The fork build sorts below upstream's own release of its core: an upstream
+    // number never reads as the fork's update, nor the fork's as upstream's.
+    expect(isNewerVersion("0.8.16", "0.8.16-fork.1")).toBe(true);
   });
 });

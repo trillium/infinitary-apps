@@ -749,6 +749,79 @@ describe("resolving a release", () => {
     });
   });
 
+  // A fork's own numbers carry its counter after upstream's, never a bare
+  // upstream-looking version (docs/alpha.md, "Fork versions").
+  it("numbers a fork's releases X.Y.Z-alpha.R.fork.N and X.Y.Z-fork.N, the counter restarting with the core", () => {
+    const { clone, commit, head } = fixture();
+    const FORK = "someone/infinitary-apps";
+    const alpha = resolve(clone, { CANDIDATE: head, RUN_NUMBER: "312", RELEASE_REPOSITORY: FORK });
+    expect(alpha.status, alpha.stderr).toBe(0);
+    expect(alpha.outputs).toMatchObject({
+      version: "0.1.26-alpha.312.fork.1",
+      bundle_version: "0.1.26",
+      tag_name: "v0.1.26-alpha.312.fork.1",
+      prerelease: "true",
+    });
+    expect(isAlphaVersion(alpha.outputs.version as string)).toBe(true);
+    // The fork's next release on the same core takes the next counter.
+    git(clone, "tag", "v0.1.26-alpha.312.fork.1", head);
+    expect(
+      resolve(clone, { CANDIDATE: head, RUN_NUMBER: "313", RELEASE_REPOSITORY: FORK }).outputs
+        .version,
+    ).toBe("0.1.26-alpha.313.fork.2");
+    // Its promotion keeps the alpha's counter and drops the run.
+    const promoted = resolve(clone, {
+      CHANNEL: "stable",
+      PROMOTE: "0.1.26-alpha.312.fork.1",
+      HIGHLIGHTS: "lead-change",
+      RELEASE_REPOSITORY: FORK,
+    });
+    expect(promoted.status, promoted.stderr).toBe(0);
+    expect(promoted.outputs).toMatchObject({
+      version: "0.1.26-fork.1",
+      bundle_version: "0.1.26",
+      source_commit: head,
+      promoted_from: "0.1.26-alpha.312.fork.1",
+      prerelease: "false",
+    });
+    // A new upstream core starts the counter again.
+    git(clone, "tag", "v0.1.26", head);
+    commit("fix: next", { "src.txt": "9" });
+    const next = git(clone, "rev-parse", "HEAD");
+    git(clone, "update-ref", "refs/remotes/origin/main", next);
+    expect(
+      resolve(clone, { CANDIDATE: next, RUN_NUMBER: "320", RELEASE_REPOSITORY: FORK }).outputs
+        .version,
+    ).toBe("0.1.27-alpha.320.fork.1");
+    // A fork promotes a fork alpha only, and upstream's own repository only its own.
+    refusedWith(
+      resolve(clone, {
+        CHANNEL: "stable",
+        PROMOTE: "0.1.26-alpha.13",
+        HIGHLIGHTS: "lead-change",
+        RELEASE_REPOSITORY: FORK,
+      }),
+      /not a fork alpha version/,
+    );
+    refusedWith(
+      resolve(clone, {
+        CHANNEL: "stable",
+        PROMOTE: "0.1.26-alpha.312.fork.1",
+        HIGHLIGHTS: "lead-change",
+        RELEASE_REPOSITORY: "infinitary-labs/infinitary-apps",
+      }),
+      /not an alpha version/,
+    );
+    // Upstream's repository keeps its plain numbers.
+    expect(
+      resolve(clone, {
+        CANDIDATE: next,
+        RUN_NUMBER: "320",
+        RELEASE_REPOSITORY: "infinitary-labs/infinitary-apps",
+      }).outputs.version,
+    ).toBe("0.1.27-alpha.320");
+  });
+
   it.each([
     [{ REF: "refs/heads/fm/x" }, /a promotion is requested from main/],
     [{ PROMOTE: "0.1.26" }, /not an alpha version/],

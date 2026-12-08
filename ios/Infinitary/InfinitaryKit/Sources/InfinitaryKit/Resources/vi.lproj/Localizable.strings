@@ -389,6 +389,9 @@
 "automationLooksFailing" = "Mọi lần kiểm tra sự kiện mới đều thất bại từ %1$@, nên không có gì mới đến được thuyền phó của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.";
 "automationLooksFailingAnswer" = "Phản hồi mới nhất: %1$@";
 "automationNotesCarried" = "Ghi chú của tự động hóa “%1$@” đã thay đổi sau khi tác vụ này được giao; các dòng tác vụ thêm vào mà ghi chú mới hơn chưa có sẽ được chuyển cho tác vụ tiếp theo đảm nhiệm nó";
+"automationPaceBack" = "Tự động hóa trở lại chạy mỗi %3$@ phút thay vì mỗi %1$@ phút: lần chạy gần nhất không yên ắng - %2$@";
+"automationPacedOff" = "Tự động hóa không còn tự điều chỉnh nhịp chạy - %1$@";
+"automationPacedOn" = "Tự động hóa giờ tự điều chỉnh nhịp chạy, chạy thưa hơn khi các lần chạy đều yên ắng - %1$@";
 "automationPanelEmpty" = "Chưa có tự động hóa nào";
 "automationPanelKeptHeading" = "Đang giữ chạy";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Mở trong Cài đặt";

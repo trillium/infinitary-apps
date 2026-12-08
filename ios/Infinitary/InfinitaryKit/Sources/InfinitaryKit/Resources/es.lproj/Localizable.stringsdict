@@ -147,6 +147,24 @@
       <string>Infinitary usó un restablecimiento guardado de %1$@ para que el trabajo en espera continúe. Quedan %2$ld.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>La automatización ahora se ejecuta cada %4$@ minutos en vez de cada %2$@, tras %1$ld ejecución tranquila seguida - %3$@</string>
+      <key>many</key>
+      <string>La automatización ahora se ejecuta cada %4$@ minutos en vez de cada %2$@, tras %1$ld ejecuciones tranquilas seguidas - %3$@</string>
+      <key>other</key>
+      <string>La automatización ahora se ejecuta cada %4$@ minutos en vez de cada %2$@, tras %1$ld ejecuciones tranquilas seguidas - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

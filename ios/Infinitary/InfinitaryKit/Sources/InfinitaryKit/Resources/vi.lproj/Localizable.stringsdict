@@ -115,6 +115,20 @@
       <string>Infinitary đã dùng một lượt đặt lại đã lưu trên %1$@ để công việc đang chờ có thể tiếp tục. Tài khoản còn %2$ld lượt.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Tự động hóa giờ chạy mỗi %4$@ phút thay vì mỗi %2$@ phút, sau %1$ld lần chạy yên ắng liên tiếp - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

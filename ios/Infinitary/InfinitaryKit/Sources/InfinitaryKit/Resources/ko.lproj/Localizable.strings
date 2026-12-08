@@ -389,6 +389,9 @@
 "automationLooksFailing" = "%1$@부터 새 이벤트 확인이 모두 실패해 일등항해사에게 새로운 내용이 전달되지 않습니다. 확인이 성공하면 자동으로 다시 실행됩니다.";
 "automationLooksFailingAnswer" = "최근 응답: %1$@";
 "automationNotesCarried" = "자동화 \"%1$@\"의 메모가 이 작업에 넘어간 뒤에 바뀌었어요. 이 작업이 더한 줄 중 새 메모에 없는 줄은 이 자동화의 다음 작업에 넘어가요";
+"automationPaceBack" = "자동화가 다시 %1$@분 대신 %3$@분마다 실행돼요. 마지막 실행이 조용하지 않았어요 - %2$@";
+"automationPacedOff" = "자동화가 더 이상 실행 간격을 스스로 조절하지 않아요 - %1$@";
+"automationPacedOn" = "이제 자동화가 실행 간격을 스스로 조절해요. 조용한 실행이 이어지는 동안 덜 자주 실행해요 - %1$@";
 "automationPanelEmpty" = "아직 자동화가 없어요";
 "automationPanelKeptHeading" = "계속 실행 중";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 설정에서 열기";

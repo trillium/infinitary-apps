@@ -389,6 +389,9 @@
 "automationLooksFailing" = "Chaque vérification des nouveaux événements échoue depuis %1$@, donc rien de nouveau n’arrive à votre second. Elle reprend d’elle-même dès qu’une vérification réussit.";
 "automationLooksFailingAnswer" = "La réponse la plus récente : %1$@";
 "automationNotesCarried" = "Les notes de l’automatisation \"%1$@\" ont changé après leur remise à cette tâche ; les lignes qu’elle a ajoutées et qui manquent aux notes plus récentes passent à la prochaine tâche de cette automatisation";
+"automationPaceBack" = "L’automatisation revient à toutes les %3$@ minutes au lieu de toutes les %1$@ : sa dernière exécution n’était pas calme - %2$@";
+"automationPacedOff" = "L’automatisation ne règle plus son rythme elle-même - %1$@";
+"automationPacedOn" = "L’automatisation règle désormais son rythme elle-même, plus lente tant que ses exécutions sont calmes - %1$@";
 "automationPanelEmpty" = "Aucune automatisation pour l’instant";
 "automationPanelKeptHeading" = "Toujours en marche";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Ouvrir dans les Réglages";

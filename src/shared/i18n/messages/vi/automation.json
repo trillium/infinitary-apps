@@ -4,6 +4,13 @@
   "automationLooksFailing": "Mọi lần kiểm tra sự kiện mới đều thất bại từ {since}, nên không có gì mới đến được thuyền phó của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.",
   "automationLooksFailingAnswer": "Phản hồi mới nhất: {reason}",
   "automationNotesCarried": "Ghi chú của tự động hóa “{rule}” đã thay đổi sau khi tác vụ này được giao; các dòng tác vụ thêm vào mà ghi chú mới hơn chưa có sẽ được chuyển cho tác vụ tiếp theo đảm nhiệm nó",
+  "automationPaceBack": "Tự động hóa trở lại chạy mỗi {to} phút thay vì mỗi {from} phút: lần chạy gần nhất không yên ắng - {rule}",
+  "automationPaceChanged": {
+    "plural": "count",
+    "other": "Tự động hóa giờ chạy mỗi {to} phút thay vì mỗi {from} phút, sau {count} lần chạy yên ắng liên tiếp - {rule}"
+  },
+  "automationPacedOff": "Tự động hóa không còn tự điều chỉnh nhịp chạy - {rule}",
+  "automationPacedOn": "Tự động hóa giờ tự điều chỉnh nhịp chạy, chạy thưa hơn khi các lần chạy đều yên ắng - {rule}",
   "automationPanelActiveCount": {
     "plural": "count",
     "other": "{count} đang hoạt động"

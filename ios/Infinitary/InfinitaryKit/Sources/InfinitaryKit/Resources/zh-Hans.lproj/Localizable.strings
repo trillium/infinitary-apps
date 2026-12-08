@@ -389,6 +389,9 @@
 "automationLooksFailing" = "自 %1$@ 起，每次查看新事件都失败了，因此大副收不到任何新内容。一旦查看成功，它会自动恢复运行。";
 "automationLooksFailingAnswer" = "最新的回答：%1$@";
 "automationNotesCarried" = "自动化“%1$@”的笔记在交给这项任务之后有了变化；这项任务新增而较新笔记里没有的行，会交给这个自动化的下一项任务";
+"automationPaceBack" = "自动化恢复为每 %3$@ 分钟运行一次，原为每 %1$@ 分钟：上一次运行并不平静 - %2$@";
+"automationPacedOff" = "自动化不再自行调整运行间隔 - %1$@";
+"automationPacedOn" = "自动化现在会自行调整运行间隔，运行一直平静时会放慢 - %1$@";
 "automationPanelEmpty" = "还没有自动化";
 "automationPanelKeptHeading" = "持续运行";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 在设置中打开";

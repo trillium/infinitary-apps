@@ -402,6 +402,10 @@ public enum PhoneMessages {
     public static func `automationLooksFailing`(`since`: String) -> String { PhoneWords.format("automationLooksFailing", [`since`]) }
     public static func `automationLooksFailingAnswer`(`reason`: String) -> String { PhoneWords.format("automationLooksFailingAnswer", [`reason`]) }
     public static func `automationNotesCarried`(`rule`: String) -> String { PhoneWords.format("automationNotesCarried", [`rule`]) }
+    public static func `automationPaceBack`(`from`: String, `rule`: String, `to`: String) -> String { PhoneWords.format("automationPaceBack", [`from`, `rule`, `to`]) }
+    public static func `automationPaceChanged`(`count`: Int, `from`: String, `rule`: String, `to`: String) -> String { PhoneWords.format("automationPaceChanged", [`count`, `from`, `rule`, `to`]) }
+    public static func `automationPacedOff`(`rule`: String) -> String { PhoneWords.format("automationPacedOff", [`rule`]) }
+    public static func `automationPacedOn`(`rule`: String) -> String { PhoneWords.format("automationPacedOn", [`rule`]) }
     public static func `automationPanelActiveCount`(`count`: Int) -> String { PhoneWords.format("automationPanelActiveCount", [`count`]) }
     public static func `automationPanelEmpty`() -> String { PhoneWords.format("automationPanelEmpty", []) }
     public static func `automationPanelKeptCount`(`count`: Int) -> String { PhoneWords.format("automationPanelKeptCount", [`count`]) }
@@ -6896,6 +6900,10 @@ extension PhoneWords {
         "automationLooksFailing": ["since"],
         "automationLooksFailingAnswer": ["reason"],
         "automationNotesCarried": ["rule"],
+        "automationPaceBack": ["from", "rule", "to"],
+        "automationPaceChanged": ["count", "from", "rule", "to"],
+        "automationPacedOff": ["rule"],
+        "automationPacedOn": ["rule"],
         "automationPanelActiveCount": ["count"],
         "automationPanelEmpty": [],
         "automationPanelKeptCount": ["count"],
@@ -12999,6 +13007,7 @@ extension PhoneWords {
         "accountsCustomApiSavePlanSome": "count",
         "accountsSavedResetUsed": "count",
         "accountsSavedResetUsedAuto": "count",
+        "automationPaceChanged": "count",
         "automationPanelActiveCount": "count",
         "automationPanelKeptCount": "count",
         "automationPanelPausedCount": "count",

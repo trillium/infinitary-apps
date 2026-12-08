@@ -27,6 +27,7 @@ import { localTimeZone } from "./calendar";
 import { fileRuleRefusal } from "./fileRules";
 import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
 import { checkNotesPage } from "./notesChecks";
+import { PACE_RUNS_READ, PACED_RULE_REFUSAL, pacedChange, pacedWords } from "./quietPace";
 import { type RunView, runView } from "./scheduleRunView";
 import {
   checkTimes,
@@ -282,6 +283,12 @@ export type RuleChanges = {
    * undefined keeps them. They change no revision: a run waiting keeps going.
    */
   standingStarts?: AutomationStandingStarts;
+  /**
+   * Whether the rule paces itself (docs/automation.md, "A paced rule"),
+   * only for an every-N-minutes rule; undefined keeps what it had. It
+   * changes no revision: a run waiting keeps going.
+   */
+  paced?: boolean;
 };
 
 /** Whether a rule looks at the event it found: the same connection, its integration not paused. */
@@ -1001,6 +1008,7 @@ export class Scheduler {
         cards: record.disposition.cards,
         ...(found ? { found } : {}),
       });
+      this.pace(run.scheduleId, record.endedAt);
       const spec = this.options.store.get(run.scheduleId)?.spec;
       const carried = (run.events ?? []).filter((event) => !event.screened);
       if (spec?.kind === "event" && carried.length)
@@ -1011,6 +1019,22 @@ export class Scheduler {
         );
     }
     this.retire();
+  }
+
+  /**
+   * A paced rule's interval once one of its runs settled (docs/automation.md,
+   * "A paced rule"; `pacedChange`): saved as an edited interval, with one
+   * Activity line; an interval already right changes nothing.
+   */
+  pace(id: string, now = this.now()): ScheduleRecord | undefined {
+    const record = this.options.store.get(id);
+    const runs = record?.paced ? this.options.store.runs(id, PACE_RUNS_READ) : [];
+    const change = record && pacedChange(record, runs, now, label(record));
+    if (!change) return undefined;
+    this.recall(id, "edited");
+    this.options.store.save(change.next);
+    this.options.broadcastEvent({ type: "firstmate_note", ...change.line });
+    return change.next;
   }
 
   /**
@@ -1200,6 +1224,11 @@ export class Scheduler {
           : record.connection;
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
+    // Pacing follows an every-N-minutes rule saved in the app; a rule moved
+    // off that schedule stops pacing.
+    const paced =
+      spec.kind === "every" && !record.source && (changes.paced ?? record.paced === true);
+    if (changes.paced === true && !paced) throw new Error(PACED_RULE_REFUSAL);
     const name = changes.name === undefined ? record.name : changes.name.trim() || undefined;
     const projectId =
       changes.projectId === undefined ? record.projectId : changes.projectId || undefined;
@@ -1235,6 +1264,7 @@ export class Scheduler {
       ...(name ? { name } : {}),
       ...(projectId ? { projectId } : {}),
       ...standingStartsKept(changes.standingStarts ?? record.standingStarts),
+      ...(paced ? { paced: true as const } : {}),
       state,
       revision: edited ? record.revision + 1 : record.revision,
       // An event rule keeps its place while it runs on as it was; turned
@@ -1249,13 +1279,18 @@ export class Scheduler {
     };
     const recalled = edited ? this.recall(id, "edited") : 0;
     this.options.store.save(next);
+    const repaced = paced !== (record.paced === true);
+    if (repaced) this.options.store.setPaced(id, paced);
+    // A save that only turns pacing on or off says that alone.
     this.announce(
-      automationWords.saved(
-        state === "enabled" && record.state !== "enabled",
-        spec,
-        prompt,
-        recalled,
-      ),
+      repaced && !edited && state === record.state
+        ? pacedWords(label(next), paced)
+        : automationWords.saved(
+            state === "enabled" && record.state !== "enabled",
+            spec,
+            prompt,
+            recalled,
+          ),
       options,
     );
     if (next.cursor === undefined) this.placeAtOnce(next);

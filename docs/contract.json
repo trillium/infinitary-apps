@@ -113789,6 +113789,10 @@
                         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                       }
                     },
+                    "paced": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "revision": {
                       "type": "integer",
                       "minimum": -9007199254740991,
@@ -114648,6 +114652,10 @@
                         "type": "string",
                         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                       }
+                    },
+                    "paced": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "revision": {
                       "type": "integer",
@@ -115900,6 +115908,9 @@
                   "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                 }
               },
+              "paced": {
+                "type": "boolean"
+              },
               "enable": {
                 "type": "boolean"
               },
@@ -116146,6 +116157,10 @@
               "type": "string",
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
+          },
+          "paced": {
+            "type": "boolean",
+            "const": true
           },
           "revision": {
             "type": "integer",
@@ -116721,6 +116736,10 @@
                   "type": "string",
                   "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                 }
+              },
+              "paced": {
+                "type": "boolean",
+                "const": true
               },
               "revision": {
                 "type": "integer",
@@ -117302,6 +117321,10 @@
               "type": "string",
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
+          },
+          "paced": {
+            "type": "boolean",
+            "const": true
           },
           "revision": {
             "type": "integer",

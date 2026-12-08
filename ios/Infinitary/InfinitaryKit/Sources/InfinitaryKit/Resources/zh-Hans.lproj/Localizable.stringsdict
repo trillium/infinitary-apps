@@ -115,6 +115,20 @@
       <string>为让等待中的工作继续，Infinitary 使用了 %1$@ 的一次已保存的重置，还剩 %2$ld 次。</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>连续 %1$ld 次运行都很平静，自动化现在每 %4$@ 分钟运行一次，原为每 %2$@ 分钟 - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

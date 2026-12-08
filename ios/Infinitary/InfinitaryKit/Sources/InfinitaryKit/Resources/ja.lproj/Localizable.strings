@@ -389,6 +389,9 @@
 "automationLooksFailing" = "%1$@ から新しいイベントの確認がすべて失敗しているため、一等航海士には何も届いていません。確認が成功すると自動的に再開します。";
 "automationLooksFailingAnswer" = "最新の応答: %1$@";
 "automationNotesCarried" = "自動化「%1$@」のメモは、このタスクに渡されたあとで変わりました。このタスクが加えた行のうち新しいメモにないものは、この自動化の次のタスクに渡されます";
+"automationPaceBack" = "自動化の実行間隔を%1$@分から%3$@分に戻しました。直前の実行が静かではありませんでした - %2$@";
+"automationPacedOff" = "自動化は実行間隔を自分で調整しなくなりました - %1$@";
+"automationPacedOn" = "自動化が実行間隔を自分で調整するようになりました。静かな実行が続く間は間隔を空けます - %1$@";
 "automationPanelEmpty" = "自動化はまだありません";
 "automationPanelKeptHeading" = "継続中のジョブ";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 設定で開く";

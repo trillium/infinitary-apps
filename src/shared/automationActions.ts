@@ -23,7 +23,17 @@ export const automationLines = {
   // Settings → Automation's own changes (docs/automation.md, "One owner").
   // The words are the Scheduler's, and the trail is the dispatcher's.
   "automation-edit": {
-    fields: ["id", "name", "spec", "prompt", "projectId", "standingStarts", "enable", "reconnect"],
+    fields: [
+      "id",
+      "name",
+      "spec",
+      "prompt",
+      "projectId",
+      "standingStarts",
+      "paced",
+      "enable",
+      "reconnect",
+    ],
     area: "automation",
     tier: "asked",
     change: "inf:automation:save",
@@ -35,10 +45,11 @@ export const automationLines = {
       prompt: z.string().trim().min(1).optional(),
       projectId: z.string().min(1).nullable().optional(),
       standingStarts: automationStandingStartsSchema.optional(),
+      paced: z.boolean().optional(),
       enable: z.boolean().optional(),
       reconnect: z.literal(true).optional(),
     }),
-    line: `Edit one automation by id when asked: its name, spec, prompt or projectId (null takes it off); what you leave out stays. standingStarts is the captain's standing answer to offers to start work that readers of its runs propose, by the runbook offer's id, each the id of one of its choices that may stand, such as {"reproduce": "start"} to file and start every reproduce step or {"plan": "later"} to file each plan to wait on request, with no row; it replaces the answers the rule had, an offer left out asks again, and {} clears them. enable true turns a draft or a paused one on. reconnect true has an event rule that waits (stopped) listen to what its integration's id is connected to now. ${scheduleDetailsWords()} Its current value is the app's record of each rule: lastFired is when it last ran (null if never), and failing says since when an event rule's every look has failed; app_state read automation.history with its id lists its recent runs. A rule with source comes from a file in that project's repository: its name, spec, prompt and projectId change only in that file, so propose a change to the file instead; enable and standingStarts still work, and pending is a change to its file that runs only after the captain's Apply in Settings.`,
+    line: `Edit one automation by id when asked: its name, spec, prompt or projectId (null takes it off); what you leave out stays. standingStarts is the captain's standing answer to offers to start work that readers of its runs propose, by the runbook offer's id, each the id of one of its choices that may stand, such as {"reproduce": "start"} to file and start every reproduce step or {"plan": "later"} to file each plan to wait on request, with no row; it replaces the answers the rule had, an offer left out asks again, and {} clears them. paced true, only for an every-N-minutes rule and only when the captain asks, lets the app set its interval from its runs: each of its runs ends with one line "Found: quiet - ..." when it found nothing that needed you or the captain, or "Found: news - ..." otherwise; every 3 quiet runs in a row double the interval, up to 4 hours, and a run that is not quiet puts it back to 15 minutes; paced false stops that and keeps the interval as it stands. enable true turns a draft or a paused one on. reconnect true has an event rule that waits (stopped) listen to what its integration's id is connected to now. ${scheduleDetailsWords()} Its current value is the app's record of each rule: lastFired is when it last ran (null if never), and failing says since when an event rule's every look has failed; app_state read automation.history with its id lists its recent runs. A rule with source comes from a file in that project's repository: its name, spec, prompt and projectId change only in that file, so propose a change to the file instead; enable and standingStarts still work, and pending is a change to its file that runs only after the captain's Apply in Settings.`,
     toRequest: (v, current) => {
       const rule = automationRule(current, v.id);
       const projectId =
@@ -51,6 +62,7 @@ export const automationLines = {
           prompt: (v.prompt as string | undefined) ?? rule.prompt,
           ...(projectId ? { projectId } : {}),
           ...(v.standingStarts ? { standingStarts: v.standingStarts } : {}),
+          ...(typeof v.paced === "boolean" ? { paced: v.paced } : {}),
           ...(v.enable === true ? { enable: true } : {}),
           ...(v.reconnect === true ? { reconnect: true } : {}),
         },

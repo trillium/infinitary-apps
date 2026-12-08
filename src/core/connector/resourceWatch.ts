@@ -258,9 +258,16 @@ export class ResourceWatch {
         this.add(this.missed, key, due);
         return [];
       }
-      return due.filter((uri) => kept?.uris.includes(uri));
+      // A service can hear again with no resume, such as one allowed again,
+      // so what its session missed goes with this listen.
+      const missed = [...(this.missed.get(key) ?? [])];
+      this.missed.delete(key);
+      return [...new Set([...due, ...missed])].filter((uri) => kept?.uris.includes(uri));
     };
-    if ((this.due.get(key)?.size ?? 0) === 0 && !this.closed) {
+    const ready = () =>
+      (this.due.get(key)?.size ?? 0) > 0 ||
+      ((this.missed.get(key)?.size ?? 0) > 0 && this.options.hears(service));
+    if (!ready() && !this.closed) {
       const waitMs = Math.max(0, Math.min(LISTEN_WAIT_CEILING_MS, request.waitMs));
       await new Promise<void>((resolve) => {
         const wakes = this.waiting.get(key) ?? new Set<() => void>();

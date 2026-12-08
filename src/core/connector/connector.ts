@@ -198,6 +198,7 @@ export class Connector {
       ticked("abilities", CONNECTOR_ABILITIES, found.asked.abilities) as ConnectorAbility[],
       ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
     );
+    this.watch.hearsAgain(service);
   }
 
   decline(service: string): void {

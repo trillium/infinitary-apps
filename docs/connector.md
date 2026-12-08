@@ -71,6 +71,7 @@ A service subscribes to a resource with `resources/subscribe` and stops with `re
 `ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
 A changed resource waits for its session's next listen.
 A service that does not hear, such as one paused, is told nothing; once it hears again, each of its sessions hears every subscribed resource that changed meanwhile, once.
+A listen already waiting when the service is resumed in Settings or allowed again answers then, not when its wait ends.
 A round that fails before it tells every session tells none, and reads its changed resources again with no push, so each session hears the change once.
 A read that fails is no change: its round fails too, and the retry reads that resource again; a refusal, such as a card that is gone, is what the resource reads.
 That retry waits 2 seconds, twice as long after each further failed round, up to a minute (`RETRY_CEILING_MS`); a push still reads them a quarter of a second later, and a round that passes starts the wait at 2 seconds again.

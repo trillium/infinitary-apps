@@ -830,6 +830,33 @@ describe("resources", () => {
     expect((await listen(500)).lines).toEqual([]);
   });
 
+  // The review of the resource watch: a service can hear again with no
+  // resume, when it is allowed to read again, and a listen already waiting
+  // then must answer with what it missed, not when its wait runs out.
+  it("answers a waiting listen at once when its service is allowed to read again", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://cards" });
+    const allowTo = (abilities: string[]) =>
+      connector.allow("reader", [
+        { name: "abilities", values: abilities, changed: true },
+        { name: "grants", values: [], changed: true },
+      ]);
+
+    allowTo(["notes"]);
+    cards[0] = { ...cards[0], title: "Ship it now?" } as (typeof cards)[number];
+    connector.pushed("inf:cards");
+    expect((await listen(1000)).lines).toEqual([]);
+
+    const waiting = listen(3000);
+    const asked = Date.now();
+    allowTo([...CONNECTOR_ABILITIES]);
+    expect((await waiting).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+    ]);
+    expect(Date.now() - asked).toBeLessThan(1000);
+  });
+
   // INA-115's approved plan: a subscription tells the service when its
   // resource changed, and a card that is gone with no past card is one.
   it("tells a subscribed session when its card is gone", async () => {

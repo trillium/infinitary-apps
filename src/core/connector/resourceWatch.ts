@@ -212,14 +212,14 @@ export class ResourceWatch {
     for (const wake of [...(this.waiting.get(key) ?? [])]) wake();
   }
 
-  /** A service hears again, such as one resumed: each session is told what changed meanwhile. */
+  /**
+   * A service may hear again, such as one resumed or allowed: a listen already
+   * waiting answers now with what its session missed, not when its wait ends.
+   */
   hearsAgain(service: string): void {
-    for (const [key, uris] of [...this.missed]) {
-      if (!key.startsWith(keyOf(service, ""))) continue;
-      this.missed.delete(key);
-      this.add(this.due, key, uris);
-      this.wake(key);
-    }
+    if (!this.options.hears(service)) return;
+    for (const key of [...this.missed.keys()])
+      if (key.startsWith(keyOf(service, ""))) this.wake(key);
   }
 
   /**

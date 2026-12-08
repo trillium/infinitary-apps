@@ -489,17 +489,42 @@ describe("the infinitary-axi switch", () => {
 });
 
 describe("whom an Allow approves", () => {
-  it("leaves a client waiting when its service was connected another way, until its own card is allowed", async () => {
+  it("leaves a client waiting through Make a key on its name, until its own card is allowed", async () => {
     const client = await register("Chat Assistant");
     const id = await signInPage(client, pkce().challenge);
-    // The service is connected another way than this client's own card.
-    connector.store.allow("chat-assistant", [], []);
+    // Settings' Make a key on the same name raises nothing new and makes no key while the card is open.
+    expect(connector.makeKey("chat-assistant")).toBeUndefined();
     expect(await waitFor(id)).toEqual({ waiting: true });
     connector.allow("chat-assistant");
     expect((await waitFor(id)).redirect).toContain("code=");
   });
 
-  it("forgets a client's service when its sign-in ends, so a later claim of the name asks on its own card", async () => {
+  it("still approves the client that raised the card when its sign-in ended before the Allow", async () => {
+    let at = Date.now();
+    await network.stop();
+    await listen({ now: () => at });
+    const client = await register("Chat Assistant");
+    const challenge = pkce().challenge;
+    const first = await signInPage(client, challenge);
+    at += 11 * 60 * 1000;
+    expect(await waitFor(first)).toEqual({ error: "This sign-in has ended" });
+    connector.allow("chat-assistant");
+    const retry = await fetch(authorizeUrl(client, challenge), { redirect: "manual" });
+    expect(new URL(retry.headers.get("location") ?? "").searchParams.get("code")).toBeTruthy();
+    expect(raised.map((card) => card.id)).toEqual(["card-connector-chat-assistant"]);
+  });
+
+  it("gives a second sign-in of an allowed client a code at once", async () => {
+    const client = await register("Chat Assistant");
+    const challenge = pkce().challenge;
+    const first = await signInPage(client, challenge);
+    const second = await signInPage(client, challenge);
+    connector.allow("chat-assistant");
+    expect((await waitFor(first)).redirect).toContain("code=");
+    expect((await waitFor(second)).redirect).toContain("code=");
+  });
+
+  it("asks on its own card when another client claims the name of a removed service", async () => {
     const client = await register("Chat Assistant");
     const id = await signInPage(client, pkce().challenge);
     connector.decline("chat-assistant");
@@ -541,12 +566,23 @@ describe("a key made in Settings", () => {
     expect(connector.makeKey("homelab")).toBeUndefined();
   });
 
-  it("carries the grants the captain gave the service, and no more", async () => {
+  it("carries the abilities and grants the captain gave the service, and no more", async () => {
     connector.makeKey("homelab");
-    connector.store.allow("homelab", ["read"], ["merge"]);
-    const key = connector.makeKey("homelab") ?? "";
-    expect(connector.store.get("homelab")?.grants).toEqual(["merge"]);
-    // Only the read tools: the key is no more able than the service.
-    expect(await toolCount(key)).toBeLessThan(TOOLS);
+    connector.store.allow("homelab", ["read", "run"], ["danger"]);
+    const trusted = connector.makeKey("homelab") ?? "";
+    connector.makeKey("guest");
+    connector.store.allow("guest", ["read", "run"], []);
+    const guest = connector.makeKey("guest") ?? "";
+    const reads = connector.tools.tools.filter((tool) => tool.ability === "read").length;
+    const runs = connector.tools.tools.filter((tool) => tool.ability === "run").length;
+    expect(await toolCount(trusted)).toBe(reads + runs);
+    const stop = rpc(2, "tools/call", {
+      name: "task_button",
+      arguments: { key: "T-1", button: "stop" },
+    });
+    const text = async (key: string) =>
+      JSON.stringify(await (await post("/mcp", stop, bearer(key))).json());
+    expect(await text(guest)).toContain("holds no danger grant");
+    expect(await text(trusted)).not.toContain("holds no danger grant");
   });
 });

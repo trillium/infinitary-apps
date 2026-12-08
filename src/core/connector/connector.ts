@@ -55,8 +55,6 @@ export class Connector {
   readonly store: ConnectorStore;
   readonly tools: ConnectorTools;
 
-  private readonly allowedListeners: ((service: string) => void)[] = [];
-
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
 
@@ -125,11 +123,6 @@ export class Connector {
     this.store.setCard(service, id);
   }
 
-  /** Called after each Allow on a connect card, once the service is connected. */
-  onAllowed(listener: (service: string) => void): void {
-    this.allowedListeners.push(listener);
-  }
-
   /** The captain's Allow: what stayed ticked, or what the service asked when the card sent no ticks. */
   allow(service: string, answers?: readonly CardAnswer[]): void {
     const found = this.store.get(service);
@@ -145,7 +138,6 @@ export class Connector {
       ticked("abilities", CONNECTOR_ABILITIES, found.asked.abilities) as ConnectorAbility[],
       ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
     );
-    for (const listener of this.allowedListeners) listener(service);
   }
 
   decline(service: string): void {

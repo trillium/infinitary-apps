@@ -124,7 +124,7 @@ A service signs in by one of two ways:
 - **OAuth**, by MCP's rules: `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` describe it, `/register` registers a public client, `/authorize` and `/token` run the authorization code with PKCE (`S256` only), and a refresh token renews it once.
   A client's id is its name and redirect addresses signed with a secret kept in `connector.json`, so nothing is stored for registrations; a redirect must be `https` or a loopback `http` address and an unregistered one is never redirected to.
   The service's name is its client's own, made into a service name, and the connect card is the approval: `/authorize` puts the card up and shows a page that waits, and the captain's Allow ends the wait with a code.
-  The Allow on a client's own card is what approves that client: a service connected another way, such as a key made for the same name, leaves the waiting client waiting, and a client's service is forgotten when its sign-in ends.
+  The client whose `/authorize` raised a card is recorded on that service, and the Allow on that card is what approves it: a key made for the same name leaves the waiting client waiting, and the Allow still approves the client when its sign-in ended first, so its retry gets a code at once.
   At most ten services raised by the network wait on a card at once; past that `/authorize` answers `temporarily_unavailable`.
   A client that only claims the name of a service already connected is a different client, so it signs in as `<name>-2` on a card of its own, and the captain's Allow for a name is never reused by another client.
 - **A key**, made by Make a key in Settings (`inf:connector:key`), is shown once.

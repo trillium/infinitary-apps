@@ -56,8 +56,6 @@ export type ConnectorNetworkStatus = {
 };
 
 type SignIn = {
-  /** Set by the captain's Allow on this sign-in's own card, never by another way the service became connected. */
-  approved: boolean;
   client: string;
   redirect: string;
   challenge: string;
@@ -136,7 +134,6 @@ export class ConnectorNetwork {
   private readonly signIns = new Map<string, SignIn>();
   private readonly codes = new Map<string, Code>();
   /** A client's service while its sign-in is open, so a retry asks on the same card. */
-  private readonly serviceOfClient = new Map<string, string>();
   private readonly port: number;
   private readonly now: () => number;
   private readonly commandOn: () => boolean;
@@ -163,7 +160,6 @@ export class ConnectorNetwork {
     this.tls = options.plain !== true;
     this.appPid = options.appPid ?? process.pid;
     this.crewShell = options.crewShell;
-    connector.onAllowed((service) => this.allowed(service));
   }
 
   status(): ConnectorNetworkStatus {
@@ -424,8 +420,6 @@ export class ConnectorNetwork {
 
   /** The service name a client signs in as: its own, unless another connected program already holds it. */
   private serviceFor(clientId: string, client: ClientRegistration): string {
-    const open = this.serviceOfClient.get(clientId);
-    if (open && this.connector.store.get(open)) return open;
     const base = serviceNameOf(client.name);
     for (let n = 1; ; n += 1) {
       const name = n === 1 ? base : `${base.slice(0, CLIENT_NAME_CHARS - 4)}-${n}`;
@@ -470,7 +464,11 @@ export class ConnectorNetwork {
       back({ error: "temporarily_unavailable" });
       return;
     }
+    const raised = !this.connector.store.get(service);
     const answered = this.connector.beginSignIn(service);
+    // The client whose sign-in raised the card is the one its Allow approves, even if the
+    // sign-in ends first; the service stays pending, so no code is minted before the Allow.
+    if (raised) this.connector.store.approveClient(service, clientId);
     const known = this.connector.store.get(service)?.clients.includes(clientId) === true;
     if (answered === "refused") {
       back({ error: "access_denied" });
@@ -481,9 +479,7 @@ export class ConnectorNetwork {
       return;
     }
     const id = base64url(randomBytes(24));
-    this.serviceOfClient.set(clientId, service);
     this.signIns.set(id, {
-      approved: false,
       client: clientId,
       redirect,
       challenge,
@@ -516,13 +512,12 @@ export class ConnectorNetwork {
       go({ error: "access_denied" });
       return;
     }
-    // Only the Allow on this sign-in's own card answers it: a service another way connected
-    // (a key made in Settings) leaves the client waiting on its card.
-    if (!signIn.approved) {
+    // A service connects only through its card's Allow, and only the client that raised the
+    // card is on it: a key made in Settings for another name leaves this client waiting.
+    if (found.state !== "connected" || !found.clients.includes(signIn.client)) {
       json(response, 200, { waiting: true });
       return;
     }
-    this.connector.store.approveClient(signIn.service, signIn.client);
     go({
       code: this.mintCode({
         client: signIn.client,
@@ -531,12 +526,6 @@ export class ConnectorNetwork {
         service: signIn.service,
       }),
     });
-  }
-
-  /** The captain's Allow on a service's card approves the sign-ins that card asked about. */
-  private allowed(service: string): void {
-    for (const signIn of this.signIns.values())
-      if (signIn.service === service) signIn.approved = true;
   }
 
   private pendingServices(): number {
@@ -551,8 +540,6 @@ export class ConnectorNetwork {
     const signIn = this.signIns.get(id);
     if (!signIn) return;
     this.signIns.delete(id);
-    const stillOpen = [...this.signIns.values()].some((one) => one.client === signIn.client);
-    if (!stillOpen) this.serviceOfClient.delete(signIn.client);
   }
 
   private mintCode(about: Omit<Code, "expires">): string {

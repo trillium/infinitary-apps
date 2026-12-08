@@ -20,6 +20,7 @@ import { englishSectionLabel } from "../plugins/builtin/manifest";
 import {
   type CommandRow,
   commandMatches,
+  commandOffered,
   SEARCHED_COMMANDS,
   type SearchListRow,
   searchRows,
@@ -473,13 +474,22 @@ describe("Settings sections in command search", () => {
   });
 
   it("lists a one-letter miss below an exact word match, and not a four-letter fragment", () => {
-    const typo = list("intellgence");
+    const typo = searchRows(
+      "intellgence",
+      () => null,
+      DEFAULT_BINDINGS,
+      { devices: true },
+      [],
+      "mac",
+      { "whats-new.show": "intellgence" },
+      offered,
+    );
     const sectionAt = typo.findIndex(
       (row) => "sectionId" in row && row.sectionId === "subscriptions",
     );
-    expect(sectionAt).toBeGreaterThanOrEqual(0);
     const exact = typo.findIndex((row) => row.label.toLowerCase().includes("intellgence"));
-    if (exact >= 0) expect(sectionAt).toBeGreaterThan(exact);
+    expect(exact).toBeGreaterThanOrEqual(0);
+    expect(sectionAt).toBeGreaterThan(exact);
     expect(list("intl").map(idOf)).not.toContain("subscriptions");
   });
 
@@ -493,7 +503,7 @@ describe("Settings sections in command search", () => {
     const gates = { devices: true };
     expect(list("", offered, gates).some((row) => "sectionId" in row)).toBe(false);
     expect(list("", offered, gates).map(idOf)).toEqual(
-      commandList("", () => null, DEFAULT_BINDINGS, gates).map((row) => row.id),
+      SEARCHED_COMMANDS.filter((id) => commandOffered(id, gates)),
     );
   });
 

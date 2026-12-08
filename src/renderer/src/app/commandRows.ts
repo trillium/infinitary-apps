@@ -121,19 +121,16 @@ export function commandOffered(id: CommandId, sections: CommandSections): boolea
   return section === undefined || sections[section] === true;
 }
 
-/**
- * The rows for what is typed, each read against the window as it is now and
- * its key from the installed keys; a command this build does not offer is
- * never among them. The window's commands come first, in the catalog's
- * order with the app's own panels' among them, in the catalog's words and
- * found by their English as a catalog command is; then each other panel's,
- * under its title, found by it and by the other words its manifest names.
- */
 type CommandCandidate = {
   row: CommandRow;
   words: readonly string[];
 };
 
+/**
+ * Every offered command, unfiltered, in catalog order. The window's commands
+ * come first, with the app's own panels among them. Each other panel's
+ * follows under its title.
+ */
 function commandCandidates(
   refusal: (id: WindowCommandId | PanelCommandId) => string | null,
   bindings: Bindings,

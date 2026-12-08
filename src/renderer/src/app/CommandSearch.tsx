@@ -360,7 +360,11 @@ function SearchPanel({
                 aria-selected={index === at}
                 aria-disabled={row.refusal !== null || undefined}
                 aria-label={
-                  command?.panel === undefined ? undefined : `${command.panel}: ${row.label}`
+                  section
+                    ? `${m.shellCommandSearchSettings()}: ${row.label}`
+                    : command?.panel === undefined
+                      ? undefined
+                      : `${command.panel}: ${row.label}`
                 }
                 data-command={command?.id}
                 data-command-section={section?.sectionId}

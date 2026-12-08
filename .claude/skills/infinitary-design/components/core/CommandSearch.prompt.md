@@ -11,10 +11,15 @@ It grows in like a popover, from `--scale-pop` over `--dur-quick`, and fades out
 **The field.**
 An `Input` at `size="lg"`, placeholder matching the dialog name, with the caret in it on open.
 It is a combobox: the field keeps focus the whole time and names the chosen row (`aria-activedescendant`).
-What is typed narrows the list to the commands whose words hold every typed word, in any order and case: a command's label, and the other words it is found by (release notes find Show what's new).
+What is typed narrows the list to commands that match every typed word, in any order and case.
+A word matches when it sits inside a label or another word, or at the start of that text's words.
+A word of 5 letters or more that misses both still matches one wrong letter, and that near miss ranks below a real word match.
+Inside a tier, commands keep the catalog's order.
 
 **The rows.**
-One row per command, in the catalog's order: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.
+One row per command: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.
+An empty query lists them in the catalog's order.
+Once words are typed, a closer match ranks above a farther one.
 The chosen row has an `--accent-dim` fill and its words in `--fg-1`; it is the panel's only accent.
 A command that cannot run now stays on the list: its words in `--fg-3`, and under them, at `--text-sm` / `--fg-3`, the reason in a few plain words ("This is the only card", "A recording is running").
 Choosing it runs nothing.

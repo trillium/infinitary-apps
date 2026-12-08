@@ -9,7 +9,7 @@ source:
   "#the-built-in-runbooks":
     "3e6642ea58927cab"
   "#read-a-runbook":
-    "24bd42779c54ae45"
+    "7b77d3483efac27e"
   "#make-your-own":
     "e8f69a71c316a9d6"
   "#make-a-built-in-runbook-yours":
@@ -17,7 +17,7 @@ source:
   "#add-a-runbook-someone-shared":
     "6959af2be494a9d1"
   "#from-another-computer":
-    "3dcf50c7e7a414fe"
+    "0458bf5268790ec1"
   "#use-the-keyboard":
     "5a468dbc69944e02"
 title: Quy trình
@@ -107,7 +107,8 @@ Infinitary không cho bạn tắt **Pull request theo lô** khi một dự án �
 ## Đọc một quy trình {#read-a-runbook}
 
 Nhấn **Xem** bên cạnh một quy trình tích hợp sẵn.
-Nút này mở một bản sao chỉ đọc của thư mục quy trình trên máy tính của bạn.
+Nút này hiển thị các tệp của quy trình trong Cài đặt ở chế độ chỉ đọc, và một quy trình có nhiều tệp sẽ liệt kê chúng để bạn chọn.
+Thay vào đó, nhấn **Hiện trong thư mục** để mở thư mục của nó trên máy tính của bạn.
 Để thay đổi cách một quy trình tích hợp sẵn hoạt động, hãy nhờ thuyền phó biến nó thành của bạn, như bên dưới.
 
 ## Tự tạo quy trình {#make-your-own}
@@ -167,7 +168,7 @@ Một quy trình trong **Của bạn** mà Infinitary không đọc được s�
 ## Từ một máy tính khác {#from-another-computer}
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, các công tắc thay đổi quy trình ở nơi thuyền phó của bạn sống.
-**Xem** và **Mở thư mục** chỉ hoạt động trên máy tính đó, và hàng thư mục nêu tên máy tính ấy.
+**Xem** hiển thị quy trình từ máy tính đó, còn **Hiện trong thư mục** và **Mở thư mục** chỉ hoạt động ở đó, và hàng thư mục nêu tên máy tính ấy.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Dùng bàn phím {#use-the-keyboard}

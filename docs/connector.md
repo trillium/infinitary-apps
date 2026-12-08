@@ -70,6 +70,7 @@ Resources are in the read ability; a service without it is refused, and a URI th
 A service subscribes to a resource with `resources/subscribe` and stops with `resources/unsubscribe`, under its session, at most 32 resources a session.
 `ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
 A changed resource waits for its session's next listen.
+A round that fails before it tells every session tells none, and reads its changed resources again 2 seconds later with no push, so each session hears the change once.
 From its client's first `resources/subscribe` the launcher keeps one listen open, the hidden `mcp-listen <service> --session <id> [--since <run>]` as the `captain.connector-listen` operation, which answers within 45 seconds: the core's run on the first line, then one `notifications/resources/updated` line per changed resource, which the launcher prints to the client.
 A client that never subscribes keeps no listen, since each listen is a command process of the app's.
 A listen that fails, with the app quit or the command off in Settings, waits 2 seconds before the next, twice as long after each further failure, up to a minute.

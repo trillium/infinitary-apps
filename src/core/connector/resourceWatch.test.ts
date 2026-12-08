@@ -7,10 +7,11 @@ afterEach(() => {
 
 // The reviews of the connector's resource watch: a read round that throws must
 // not stop the rounds after it, or a subscriber hears nothing more until the
-// app restarts, and the change that round read must still be told, once to
-// each session; a listen that throws must leave its change for the next listen.
+// app restarts, and the change that round read must be read again with no push
+// and told, once to each session; a listen that throws must leave its change
+// for the next listen.
 describe("ResourceWatch", () => {
-  it("tells the change of a round that threw on the next round, and only once", async () => {
+  it("reads a round that threw again with no push, and tells its change once", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     let cards = [{ id: "card-ship", title: "Ship the release?" }];
     let heard = 0;
@@ -29,6 +30,7 @@ describe("ResourceWatch", () => {
         return true;
       },
       gatherMs: 0,
+      retryMs: 0,
     });
     watch.seen("infinitary://cards", { cards });
 
@@ -40,8 +42,7 @@ describe("ResourceWatch", () => {
       ),
     );
 
-    // A first mate reply reaches no card, and the cards have not changed since.
-    watch.pushed("inf:event");
+    // No push follows: the watch's own next round must read the cards again.
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
       "infinitary://cards",
     ]);
@@ -50,7 +51,7 @@ describe("ResourceWatch", () => {
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
   });
 
-  it("tells no session of a round that threw, then each once on the next round", async () => {
+  it("tells no session of a round that threw, then each once on the round after", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     let cards = [{ id: "card-ship", title: "Ship the release?" }];
     let askedOfNotes = 0;
@@ -71,6 +72,7 @@ describe("ResourceWatch", () => {
         return true;
       },
       gatherMs: 0,
+      retryMs: 1000,
     });
     watch.seen("infinitary://cards", { cards });
 
@@ -82,10 +84,10 @@ describe("ResourceWatch", () => {
       ),
     );
     // chat-bridge comes first in the list, so a round that told it before
-    // asking about note-taker would have told it already.
-    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 300 })).toEqual([]);
+    // asking about note-taker would have told it already. The listen answers
+    // at once, before the round after starts.
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 0 })).toEqual([]);
 
-    watch.pushed("inf:event");
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
       "infinitary://cards",
     ]);

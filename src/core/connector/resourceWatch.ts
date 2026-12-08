@@ -10,10 +10,18 @@ import type { ConnectorStore } from "./store";
  * listen, which the launcher keeps open beside its client.
  */
 
-/** Which resources each push can change. */
+/**
+ * Which resources each push can change. The conversation names each card by
+ * its current title and holds the captain's presses and the lines typed under
+ * cards (src/core/storage/conversationRead.ts), so both card pushes reach it.
+ */
 const REACHES: Record<string, (uri: string) => boolean> = {
-  "inf:cards": (uri) => uri === "infinitary://cards" || uri.startsWith("infinitary://card/"),
-  "inf:cards:thread": (uri) => uri.startsWith("infinitary://card/"),
+  "inf:cards": (uri) =>
+    uri === "infinitary://cards" ||
+    uri === "infinitary://conversation" ||
+    uri.startsWith("infinitary://card/"),
+  "inf:cards:thread": (uri) =>
+    uri === "infinitary://conversation" || uri.startsWith("infinitary://card/"),
   // A first mate reply, and a report's line on the feed.
   "inf:event": (uri) => uri === "infinitary://conversation" || uri.startsWith("infinitary://task/"),
   "inf:tasks": (uri) => uri.startsWith("infinitary://task/"),

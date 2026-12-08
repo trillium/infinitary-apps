@@ -529,6 +529,10 @@ describe("infinitary-axi mcp --as <name>", () => {
       });
       await heard(card, 2);
 
+      // The thread line above is a conversation round too, so the reply must bring one more line.
+      const conversationLines = mcp
+        .updates()
+        .filter((uri) => uri === "infinitary://conversation").length;
       core.services.tasks.capture.setAskReply(ask.id, {
         text: "Yes, it passed last night.",
         eligibility: "completed",
@@ -539,7 +543,7 @@ describe("infinitary-axi mcp --as <name>", () => {
         eligibility: "completed",
         askId: ask.id,
       });
-      await heard("infinitary://conversation");
+      await heard("infinitary://conversation", conversationLines + 1);
 
       core.services.tasks.turns.recordReport(task.id, { text: "The crawl passes again." });
       await heard(taskUri);
@@ -547,6 +551,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       expect((await mcp.call("resources/unsubscribe", { uri: card })).result).toEqual({});
       const cardLines = mcp.updates().filter((uri) => uri === card).length;
       const listLines = mcp.updates().filter((uri) => uri === "infinitary://cards").length;
+      const talkLines = mcp.updates().filter((uri) => uri === "infinitary://conversation").length;
       core.services.supervisor.cards.hostCards.raiseHostCard({
         id: "card-probe-watch",
         title: "A probe, again",
@@ -555,6 +560,8 @@ describe("infinitary-axi mcp --as <name>", () => {
         actions: [{ id: "ok", label: "OK" }],
       });
       await heard("infinitary://cards", listLines + 1);
+      // The conversation names the card under its thread line by its title, so a new title changes it.
+      await heard("infinitary://conversation", talkLines + 1);
       expect(mcp.updates().filter((uri) => uri === card)).toHaveLength(cardLines);
 
       // The app restarts while the client runs: what changed meanwhile was never read, so

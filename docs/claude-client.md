@@ -596,6 +596,22 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
 
 `src/core/claude/claudeTokenFolders.test.ts` runs the view, the pin, the fix and the add against a stand-in client in scratch folders.
 
+## When the setup-token pool is retired
+
+The setup token, the pool and the folder above are this fork's own; upstream signs each Claude account in with its own login and moves work between accounts by itself ("Moving work between Claude accounts").
+They stay through every upstream merge until the captain retires them, and an upstream merge that breaks them is not done.
+
+- **What guards them through a merge.**
+  `src/main/claudeTokenPoolKept.test.ts` goes in the way a run does: a settings file names a pool and a quota snapshot, and the launch, the Claude account's `setup-token` access and the allowance row all land on the account with the most left; with no pool, the folder in the home resolves its account the same way.
+  Run it, with `claudeTokenPool`, `claudeTokenFolder(s)` and `claudeSetupToken`, after each merge; a merge that keeps the modules but cuts their wiring fails it.
+- **When they are retired.**
+  Not before every computer runs the merged build and every Claude account on each Mac it serves has its own upstream login, signed in once in the browser.
+  Retiring them also waits on a way to mint or send a login with no browser, which is the one thing the pool does that upstream's accounts do not.
+  The captain makes the call; until then a merge keeps them working.
+- **What retiring removes.**
+  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)` and `claudeTokenMint` in `src/core/claude/`, with their tests and `src/main/claudeTokenPoolKept.test.ts`; the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
+  Upstream's accounts take over, so the person signs each account in once in the browser and nothing else changes.
+
 ## The launch-shape canary
 
 `scripts/canary-claude-shape.ts` answers the one question the app cannot answer from inside: does the provider accept a Claude login that works in plain `claude -p` when the request is made the way the app makes it?

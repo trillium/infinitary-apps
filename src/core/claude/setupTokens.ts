@@ -5,6 +5,7 @@ import { basename, join } from "node:path";
 import { ACCOUNT_LABEL_MAX } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { contractChange } from "../connection/contractChanges";
+import { checkClaudeClient, compareVersions } from "./claudeCli";
 
 /**
  * A computer adopted this Claude account from a setup-token file
@@ -29,6 +30,32 @@ export class SetupTokenMissing extends Error {
     super(m.accountsSetupTokenMissing());
     this.name = "SetupTokenMissing";
   }
+}
+
+/**
+ * The oldest Claude Code that reads a setup-token file from descriptor 3.
+ * Confirmed on the installed client 2.1.337: it sends the descriptor's
+ * token as its Bearer credential. Anything older, or a client whose version
+ * cannot be read, is refused rather than started with no token.
+ */
+export const DESCRIPTOR_CLIENT_FLOOR = "2.1.337";
+
+/** A file token is refused when this client cannot be shown to read descriptor 3. */
+export class SetupTokenClientTooOld extends Error {
+  constructor() {
+    super(m.accountsSetupTokenClient());
+    this.name = "SetupTokenClientTooOld";
+  }
+}
+
+export function clientReadsTokenDescriptor(version: string | undefined): boolean {
+  return version !== undefined && compareVersions(version, DESCRIPTOR_CLIENT_FLOOR) >= 0;
+}
+
+/** The installed client's version, or none when it is missing or did not say. */
+export async function installedClientVersion(): Promise<string | undefined> {
+  const check = await checkClaudeClient();
+  return check.state === "missing" ? undefined : check.version;
 }
 
 export function sameTokenEmail(left: string | undefined, right: string): boolean {
@@ -108,7 +135,7 @@ export async function readHandedToken(
     if (typeof value === "string") return { token: value, handoff: "env" };
     return value;
   } catch (error) {
-    if (error instanceof SetupTokenMissing) throw error;
+    if (error instanceof SetupTokenMissing || error instanceof SetupTokenClientTooOld) throw error;
     return undefined;
   }
 }
@@ -124,9 +151,14 @@ export async function accountSessionToken(input: {
   readRunToken: () => Promise<string | undefined>;
   commandSet: () => Promise<boolean>;
   fileToken: (accountId: string) => Promise<string | undefined>;
+  /** Absent, the installed client is read. A test names the version it stands in for. */
+  clientVersion?: () => Promise<string | undefined>;
 }): Promise<SetupTokenHand | undefined> {
   if (input.route === "program" || input.route === "pool") return input.readRunToken();
   if (await input.commandSet()) return undefined;
   const file = await input.fileToken(input.accountId);
-  return file ? { token: file, handoff: "descriptor" } : undefined;
+  if (!file) return undefined;
+  const version = await (input.clientVersion ?? installedClientVersion)();
+  if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
+  return { token: file, handoff: "descriptor" };
 }

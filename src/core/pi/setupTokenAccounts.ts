@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
+import { claudeLoginEmail } from "../claude/claudeQuota";
 import { scanTokenFolder } from "../claude/claudeTokenFolder";
 import { OWN_FOLDER_PREFIX } from "../claude/claudeTranscript";
 import {
@@ -31,8 +32,11 @@ type Host = {
 /**
  * Claude accounts a computer adopts from the setup-token files already in its
  * own folder, with no sign-in. An account's store holds only the file's name.
- * A file whose email matches an account already here, in any letter case,
- * serves that account. Any other file becomes a new account.
+ * A file serves the account whose own client reported that email, or the
+ * account this already created from that email. A display name is not a
+ * match: renaming an account must not add a second one, and naming an
+ * account after an email must not take that email's file. A second file
+ * for an email already served is left in the folder and named in the result.
  */
 export class SetupTokenAccounts {
   private tokenDir: string | undefined;
@@ -46,15 +50,31 @@ export class SetupTokenAccounts {
    * from: each token account runs in an empty folder beside it, so that login
    * does not win over the file.
    */
-  async adopt(tokenDir: string, terminalFolder: string): Promise<void> {
-    this.tokenDir = tokenDir;
-    if (this.host.unread()) return;
-    let changed = false;
+  async adopt(tokenDir: string, terminalFolder: string): Promise<string[]> {
     const scan = await scanTokenFolder(tokenDir);
-    const files = scan.tokens.map((entry) => ({
-      email: entry.account,
-      file: basename(entry.file),
-    }));
+    return this.adoptFiles(
+      tokenDir,
+      terminalFolder,
+      scan.tokens.map((entry) => ({
+        email: entry.account,
+        file: basename(entry.file),
+      })),
+    );
+  }
+
+  /**
+   * Adopts the files a scan already accepted, in that order.
+   * A later file for an email already served is left unused and named in the result.
+   */
+  async adoptFiles(
+    tokenDir: string,
+    terminalFolder: string,
+    files: { email: string; file: string }[],
+  ): Promise<string[]> {
+    this.tokenDir = tokenDir;
+    if (this.host.unread()) return [];
+    const skipped: string[] = [];
+    let changed = false;
     const wanted = new Set(files.map((file) => file.file));
     for (const account of [...this.host.accounts()]) {
       if (account.providerId !== CLAUDE_PROVIDER_ID) continue;
@@ -69,27 +89,32 @@ export class SetupTokenAccounts {
       }
     }
     const taken = new Set<string>();
+    const served: string[] = [];
     for (const file of files) {
+      if (served.some((email) => sameTokenEmail(email, file.email))) {
+        skipped.push(file.file);
+        continue;
+      }
       const hashId = setupTokenAccountId(file.email);
       const rows = this.host
         .accounts()
         .filter((account) => account.providerId === CLAUDE_PROVIDER_ID);
-      const labeled = rows.find(
-        (account) =>
-          account.id !== hashId &&
-          !taken.has(account.id) &&
-          sameTokenEmail(account.label, file.email),
-      );
+      const marked = rows.find((account) => this.markerMatches(account, file.email));
       const created = rows.find((account) => account.id === hashId);
-      // The file serves the account whose email matches. A row added earlier
-      // for the same file is not a second account beside that one.
-      if (labeled && created) {
+      const identified = marked ?? (await this.byIdentity(rows, file.email));
+      // The file serves the account that is that email. A row added earlier
+      // for the same email is not a second account beside that one.
+      if (identified && created && identified.id !== created.id) {
         this.host.forget(created);
         changed = true;
       }
-      const account = labeled ?? created;
+      const account = identified ?? created;
       const id = account?.id ?? hashId;
-      if (taken.has(id)) continue;
+      if (taken.has(id)) {
+        skipped.push(file.file);
+        continue;
+      }
+      served.push(file.email);
       taken.add(id);
       const dir = this.host.storeDir(CLAUDE_PROVIDER_ID, id);
       mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -123,6 +148,31 @@ export class SetupTokenAccounts {
       });
     }
     if (changed) this.host.save();
+    return skipped;
+  }
+
+  /** The account already records this email's file. The display name is not read. */
+  private markerMatches(account: AccountRecord, email: string): boolean {
+    const marker = readSetupTokenMarker(this.host.storeDir(account.providerId, account.id));
+    if (!marker) return false;
+    return sameTokenEmail(marker.file.slice(0, -TOKEN_SUFFIX.length), email);
+  }
+
+  /** The email the account's own client reported, from its Claude folder, never its label. */
+  private async byIdentity(
+    rows: readonly AccountRecord[],
+    email: string,
+  ): Promise<AccountRecord | undefined> {
+    for (const account of rows) {
+      const dir = this.host.storeDir(account.providerId, account.id);
+      const marker = readSetupTokenMarker(dir);
+      if (marker && !sameTokenEmail(marker.file.slice(0, -TOKEN_SUFFIX.length), email)) continue;
+      const folder = readOwnFolder(dir);
+      if (!folder) continue;
+      const login = await claudeLoginEmail(folder, process.env);
+      if (sameTokenEmail(login, email)) return account;
+    }
+    return undefined;
   }
 
   /** The token a session for this account hands the client; undefined for any other account. */

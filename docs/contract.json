@@ -106936,16 +106936,12 @@
                 },
                 "inUse": {
                   "type": "boolean"
-                },
-                "pinned": {
-                  "type": "boolean"
                 }
               },
               "required": [
                 "account",
                 "health",
-                "inUse",
-                "pinned"
+                "inUse"
               ]
             }
           },
@@ -106986,12 +106982,6 @@
               "sign-in"
             ]
           },
-          "pinned": {
-            "type": "string"
-          },
-          "pinnedUnusable": {
-            "type": "boolean"
-          },
           "terminalTokenSet": {
             "type": "boolean"
           },
@@ -107006,7 +106996,6 @@
           "tokens",
           "passedOver",
           "route",
-          "pinnedUnusable",
           "terminalTokenSet",
           "canAdd"
         ]
@@ -107019,46 +107008,19 @@
         "type": "array",
         "prefixItems": [
           {
-            "oneOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "const": "pin"
-                  },
-                  "account": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  }
-                },
-                "required": [
-                  "kind",
-                  "account"
-                ]
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "fix"
               },
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "const": "fix"
-                  },
-                  "name": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "name"
-                ]
+              "name": {
+                "type": "string"
               }
+            },
+            "required": [
+              "kind",
+              "name"
             ]
           }
         ],
@@ -107105,16 +107067,12 @@
                     },
                     "inUse": {
                       "type": "boolean"
-                    },
-                    "pinned": {
-                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
                     "health",
-                    "inUse",
-                    "pinned"
+                    "inUse"
                   ]
                 }
               },
@@ -107155,12 +107113,6 @@
                   "sign-in"
                 ]
               },
-              "pinned": {
-                "type": "string"
-              },
-              "pinnedUnusable": {
-                "type": "boolean"
-              },
               "terminalTokenSet": {
                 "type": "boolean"
               },
@@ -107175,7 +107127,6 @@
               "tokens",
               "passedOver",
               "route",
-              "pinnedUnusable",
               "terminalTokenSet",
               "canAdd"
             ]
@@ -107363,16 +107314,12 @@
                     },
                     "inUse": {
                       "type": "boolean"
-                    },
-                    "pinned": {
-                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
                     "health",
-                    "inUse",
-                    "pinned"
+                    "inUse"
                   ]
                 }
               },
@@ -107413,12 +107360,6 @@
                   "sign-in"
                 ]
               },
-              "pinned": {
-                "type": "string"
-              },
-              "pinnedUnusable": {
-                "type": "boolean"
-              },
               "terminalTokenSet": {
                 "type": "boolean"
               },
@@ -107433,7 +107374,6 @@
               "tokens",
               "passedOver",
               "route",
-              "pinnedUnusable",
               "terminalTokenSet",
               "canAdd"
             ]

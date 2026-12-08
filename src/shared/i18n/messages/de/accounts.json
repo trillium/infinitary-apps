@@ -421,6 +421,7 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary hat einen gespeicherten Reset von {account} eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.",
   "accountsSavedResetUsedChecking": "Einen gespeicherten Reset von {account} eingelöst. Infinitary prüft sein Kontingent erneut.",
+  "accountsSetupTokenClient": "Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.",
   "accountsSetupTokenMissing": "Die Setup-Token-Datei fehlt.",
   "accountsSetupTokenRow": "Setup-Token",
   "accountsUseSavedResetsSignInFirst": "Codex ist noch nicht bei {account} angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden."

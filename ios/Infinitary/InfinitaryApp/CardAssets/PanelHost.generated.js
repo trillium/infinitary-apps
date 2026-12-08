@@ -19601,6 +19601,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Used a saved reset on ${account}. Infinitary is checking its allowance again.`;
   }
+  function accountsSetupTokenClient() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.`;
+      case "de":
+        return `Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.`;
+      case "es":
+        return `Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.`;
+      case "fr":
+        return `Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.`;
+      case "ja":
+        return `この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。`;
+      case "ko":
+        return `이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.`;
+      case "pt-BR":
+        return `Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.`;
+      case "ru":
+        return `Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.`;
+      case "vi":
+        return `Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.`;
+      case "zh-Hans":
+        return `此 Claude 客户端过旧，无法读取设置令牌文件。Claude Code 2.1.337 或更高版本可以读取。`;
+      case "zh-Hant":
+        return `此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。`;
+      case "en-XA":
+        return `[Ţĥîš Çļáûðé çļîéñţ îš ţöö öļð ţö ŕéáð á šéţûþ-ţöķéñ ƒîļé. Çļáûðé Çöðé 2.1.337 öŕ ñéŵéŕ ŕéáðš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.‬`;
+    }
+    return `This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.`;
+  }
   function accountsSetupTokenMissing() {
     switch (currentLanguage()) {
       case "ar":
@@ -184170,6 +184201,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupTokenClient,
     accountsSetupTokenMissing,
     accountsSetupTokenRow,
     accountsUseSavedResetsSignInFirst,
@@ -189415,6 +189447,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupTokenClient": [],
     "accountsSetupTokenMissing": [],
     "accountsSetupTokenRow": [],
     "accountsUseSavedResetsSignInFirst": ["account"],

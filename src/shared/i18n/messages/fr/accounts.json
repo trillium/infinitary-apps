@@ -429,6 +429,7 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary a utilisé une réinitialisation enregistrée de {account} pour que le travail en attente continue. Il revérifie l’allocation.",
   "accountsSavedResetUsedChecking": "Une réinitialisation enregistrée de {account} a été utilisée. Infinitary revérifie son allocation.",
+  "accountsSetupTokenClient": "Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.",
   "accountsSetupTokenMissing": "Le fichier du jeton de configuration est absent.",
   "accountsSetupTokenRow": "Jeton de configuration",
   "accountsUseSavedResetsSignInFirst": "Codex n’est pas encore connecté à {account}, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex."

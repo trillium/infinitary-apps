@@ -107,8 +107,6 @@ export async function scanTokenFolder(
 type Configured = { folder: string; explicit: boolean };
 
 let configured: Configured | undefined;
-/** The account the person pinned in Settings: tried first, before any other token in the folder. */
-let pinned: string | undefined;
 let kept: { at: number; token: Promise<string | undefined> } | undefined;
 let lastLogged = "";
 
@@ -152,29 +150,9 @@ export function claudeTokenFolderIsNamed(): boolean {
   return configured?.explicit === true;
 }
 
-/**
- * Pins one account of the folder (or none): a launch tries its token before
- * any other. The next launch reads the folder again, so the choice is in use
- * at once.
- */
-export function configureClaudeTokenPin(account: string | undefined): void {
-  pinned = account;
-  forgetTokenFolderPick();
-}
-
-export function claudeTokenPin(): string | undefined {
-  return pinned;
-}
-
-/** Reads the folder again on the next ask: a token was added, fixed or pinned. */
+/** Reads the folder again on the next ask: a token was added or fixed. */
 export function forgetTokenFolderPick(): void {
   kept = undefined;
-}
-
-/** The folder's tokens in the order a launch tries them: the pinned account first, the rest in name order. */
-export function inLaunchOrder(tokens: readonly PoolToken[]): PoolToken[] {
-  const first = pinned === undefined ? undefined : tokens.find((entry) => entry.account === pinned);
-  return first ? [first, ...tokens.filter((entry) => entry !== first)] : [...tokens];
 }
 
 function pickFromFolder(deps: FolderDeps): Promise<string | undefined> {
@@ -192,7 +170,7 @@ function pickFromFolder(deps: FolderDeps): Promise<string | undefined> {
       log(line);
     }
     const pick = await pickPoolToken({
-      pool: { tokens: inLaunchOrder(scan.tokens) },
+      pool: { tokens: scan.tokens },
       readFile: (path) => readFile(path, "utf8"),
     });
     return pick ? parseSetupToken(pick.token) : undefined;
@@ -247,7 +225,7 @@ export async function describeTokenFolder(
     exists = false;
   }
   const read = await Promise.all(
-    inLaunchOrder(scan.tokens).map(async (entry) => {
+    scan.tokens.map(async (entry) => {
       let token: string | undefined;
       try {
         token = parseSetupToken(await readFile(entry.file, "utf8"));
@@ -271,7 +249,6 @@ export async function describeTokenFolder(
       ...(entry.token === undefined ? {} : { digest: setupTokenDigest(entry.token) }),
       health: entry.token === undefined ? ("unusable" as const) : ("usable" as const),
       inUse: route === "folder" && entry.account === first,
-      pinned: entry.account === pinned,
     }))
     .sort((a, b) => a.account.localeCompare(b.account));
   return {
@@ -281,9 +258,6 @@ export async function describeTokenFolder(
     tokens,
     passedOver: scan.passed.map((file) => ({ ...file, fixable: file.reason === "open" })),
     route,
-    ...(pinned === undefined ? {} : { pinned }),
-    pinnedUnusable:
-      pinned !== undefined && !read.some((entry) => entry.account === pinned && entry.token),
     terminalTokenSet: Boolean((inputs.env ?? process.env).CLAUDE_CODE_OAUTH_TOKEN?.trim()),
     canAdd: inputs.canAdd === true,
   };

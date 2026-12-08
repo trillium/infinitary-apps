@@ -219,6 +219,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FOLD_MIN: physical("a repeat folds to a pointer naming the line of its first copy"),
     CONTEXT_MAX: physical("three lines show above instead; a window from a line reads more"),
   },
+  "src/core/claude/setupTokens.ts": {
+    DESCRIPTOR_CLIENT_FLOOR: outside(
+      "a file token is refused; install Claude Code 2.1.337 or newer, the client confirmed to read descriptor 3",
+    ),
+  },
   "src/core/claude/claudeSetupToken.ts": {
     MAX_OUTPUT_BYTES: physical(
       "the program's printout is refused and reads as no token; the person names a program that prints only the token",

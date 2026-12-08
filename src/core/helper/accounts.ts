@@ -334,7 +334,13 @@ export async function startComputerAccounts(
   }
   if (tokenDir) {
     try {
-      await vault.setupTokens.adopt(tokenDir, claudeDir());
+      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
+      if (skipped.length > 0) {
+        // i18n-exempt: an operator log, not a window string
+        options.log?.(
+          `a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+        );
+      }
     } catch (error) {
       // One unreadable token folder must not fail every other account's start.
       // i18n-exempt: an operator log, not a window string

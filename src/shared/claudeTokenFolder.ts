@@ -25,7 +25,6 @@ export const claudeTokenRowSchema = z.object({
   health: tokenHealthSchema,
   /** The token the next launch runs on. */
   inUse: z.boolean(),
-  pinned: z.boolean(),
 });
 export type ClaudeTokenRow = z.infer<typeof claudeTokenRowSchema>;
 
@@ -56,10 +55,6 @@ export const claudeTokenFolderViewSchema = z.object({
   tokens: z.array(claudeTokenRowSchema),
   passedOver: z.array(claudePassedFileSchema),
   route: claudeTokenRouteSchema,
-  /** The account the person pinned, even when its token is gone. */
-  pinned: z.string().optional(),
-  /** The pinned account has no usable token, so another one (or the sign-in) serves. */
-  pinnedUnusable: z.boolean(),
   /** The environment the app started in sets `CLAUDE_CODE_OAUTH_TOKEN`; a launch never uses it. */
   terminalTokenSet: z.boolean(),
   /** Whether this computer can start a guided add (it needs the Claude client). */
@@ -67,11 +62,11 @@ export const claudeTokenFolderViewSchema = z.object({
 });
 export type ClaudeTokenFolderView = z.infer<typeof claudeTokenFolderViewSchema>;
 
-/** A change to the folder's use: pin an account (null clears the pin), or make a token file private again. */
-export const claudeTokenChangeSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("pin"), account: z.string().nullable() }),
-  z.object({ kind: z.literal("fix"), name: z.string() }),
-]);
+/** A change to the folder's use: make a token file private again. Which account the crew uses is Prefer, not a pin here. */
+export const claudeTokenChangeSchema = z.object({
+  kind: z.literal("fix"),
+  name: z.string(),
+});
 export type ClaudeTokenChange = z.infer<typeof claudeTokenChangeSchema>;
 
 export const claudeTokenChangedSchema = z.object({

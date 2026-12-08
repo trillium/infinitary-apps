@@ -566,13 +566,16 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A run's program or pool still keeps its answer for thirty seconds (`SETUP_TOKEN_CACHE_MS`).
 - **Which token a launch uses.**
   In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.
-  A file is matched to an account by the email in its name, in any letter case.
+  A file is matched to the account whose own client reported that email, in any letter case, or to the account already created from that email.
+  A display name is not a match, so renaming an account does not add a second one, and naming an account after an email does not take that file.
+  A second file for an email already served is left in the folder and not used, and the start log names it.
   A file that matches none is a new account.
   The home uses the same rule.
   It no longer picks one pinned file, or the first by name, for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
-  A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`).
-  It is never put in the environment.
+  A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
+  An older client, or one whose version cannot be read, is refused the file rather than started with no token.
+  The token is never put in the environment.
   A program or pool token stays on `CLAUDE_CODE_OAUTH_TOKEN`.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
   No idle client starts for it, and nothing renews it.
@@ -608,7 +611,8 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
   The token goes from the client to `<account>.token`, mode 600; a job's state carries only the address, a fingerprint and a plain problem.
   Leaving the section cancels a sign-in still running.
 
-`src/core/claude/claudeTokenFolders.test.ts` runs the view, the pin, the fix and the add against a stand-in client in scratch folders.
+`src/core/claude/claudeTokenFolders.test.ts` runs the view, the fix and the add against a stand-in client in scratch folders.
+The pin file and its handler are gone.
 
 ## When the setup-token pool is retired
 

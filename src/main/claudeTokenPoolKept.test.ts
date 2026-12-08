@@ -19,8 +19,11 @@ import {
   configureClaudeTokenPool,
   pickPoolToken,
 } from "@core/claude/claudeTokenPool";
+import { startHomeClaude } from "@core/claude/homeClaude";
+import { absentKeychain } from "@core/host";
 import { resetLoginPathForTests } from "@core/hostEnv";
 import { configureClaudeQuotaSource } from "@core/quota/claudeQuotaSource";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { applyRunSettings, readRunSettings } from "./runSettings";
@@ -137,6 +140,30 @@ describe("the setup-token pool on the merged main", () => {
     expect(await backend().access()).toEqual({
       source: "setup-token",
       digest: setupTokenDigest(TOKENS.mel),
+    });
+  });
+
+  it("starts the home so health sees a run's pool token", async () => {
+    const { settings } = poolOnDisk();
+    const reading = readRunSettings(settings);
+    if (!reading.ok) throw new Error(reading.reason);
+    applyRunSettings(reading.settings);
+    const home = startHomeClaude({
+      loginPath: Promise.resolve(),
+      keychain: absentKeychain,
+      renewalRecord: undefined,
+      available: () => true,
+      access: async () => ({}),
+    });
+    const health = await home.health({
+      providerId: CLAUDE_PROVIDER_ID,
+      accountId: "acct_home",
+      dir: scratchDir("home-pool-health-"),
+    });
+    expect(health).toMatchObject({
+      state: "healthy",
+      access: "setup-token",
+      stamp: { login: `access:${setupTokenDigest(TOKENS.shared)}` },
     });
   });
 });

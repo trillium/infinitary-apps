@@ -11,12 +11,9 @@ const view = claudeTokenFolderViewSchema.parse({
   folder: "/home/p/.config/claude-tokens",
   folderSource: "default",
   exists: true,
-  tokens: [
-    { account: "mel", digest: "0123456789abcdef", health: "usable", inUse: true, pinned: false },
-  ],
+  tokens: [{ account: "mel", digest: "0123456789abcdef", health: "usable", inUse: true }],
   passedOver: [],
   route: "folder",
-  pinnedUnusable: false,
   terminalTokenSet: false,
   canAdd: true,
 });
@@ -36,9 +33,9 @@ describe("what the Claude token section says", () => {
   });
 
   it("says a terminal token is ignored", () => {
-    expect(
-      routeWarnings({ ...view, terminalTokenSet: true, pinned: "ghost", pinnedUnusable: true }),
-    ).toEqual([m.settingsClaudeTokensTerminal()]);
+    expect(routeWarnings({ ...view, terminalTokenSet: true })).toEqual([
+      m.settingsClaudeTokensTerminal(),
+    ]);
   });
 
   it("words every reason a file is passed over, naming the file, and every guided-add problem", () => {
@@ -56,7 +53,6 @@ describe("what the Claude token section says", () => {
       "digest",
       "health",
       "inUse",
-      "pinned",
     ]);
   });
 });

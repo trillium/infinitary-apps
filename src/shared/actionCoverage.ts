@@ -100,7 +100,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:claude-tokens:change": [
     "destructive",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Pins a Claude setup token account or makes an open token file private on the captain's click in Settings; no token value passes through",
+    "Makes an open Claude setup-token file private on the captain's click in Settings; no token value passes through",
   ],
   "inf:settings:claude-tokens:mint": [
     "credential",

@@ -222,7 +222,13 @@ export async function createServices(
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
   if (tokenDir) {
     try {
-      await vault.setupTokens.adopt(tokenDir, defaultClaudeConfigDir());
+      const skipped = await vault.setupTokens.adopt(tokenDir, defaultClaudeConfigDir());
+      if (skipped.length > 0) {
+        // i18n-exempt: an operator log, not a window string
+        console.warn(
+          `[accounts] a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+        );
+      }
     } catch (error) {
       console.warn("[accounts] setup-token files were not adopted", error);
     }

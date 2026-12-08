@@ -2,20 +2,16 @@ import { chmodSync, readFileSync, statSync, symlinkSync, writeFileSync } from "n
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import {
-  configureClaudeSetupToken,
-  readSetupToken,
-  registerSetupTokenPool,
-} from "./claudeSetupToken";
-import { configureClaudeTokenFolder, configureClaudeTokenPin } from "./claudeTokenFolder";
-import { claudeTokenFoldersFor, readTokenPin, TOKEN_PIN_FILE } from "./claudeTokenFolders";
+import { configureClaudeSetupToken, registerSetupTokenPool } from "./claudeSetupToken";
+import { configureClaudeTokenFolder } from "./claudeTokenFolder";
+import { claudeTokenFoldersFor } from "./claudeTokenFolders";
 import { configureClaudeTokenPool } from "./claudeTokenPool";
 
 /**
  * Settings → Intelligence's folder of Claude setup tokens: what it shows,
- * what pinning and fixing do, and the guided add against a stand-in client.
+ * what fixing an open file does, and the guided add against a stand-in client.
  * Every token is a made-up string in a scratch folder; the person's real
- * folder is never read.
+ * folder is never read. Which account the crew uses is Prefer, not a pin.
  */
 
 const MEL = "sk-ant-oat01-folders-mel-not-a-real-token-1111111111";
@@ -35,7 +31,6 @@ function setup(files: Record<string, { text: string; mode?: number }> = {}) {
 
 afterEach(() => {
   configureClaudeTokenFolder(undefined);
-  configureClaudeTokenPin(undefined);
   registerSetupTokenPool(undefined);
   configureClaudeSetupToken(undefined);
   configureClaudeTokenPool(undefined);
@@ -107,47 +102,6 @@ describe("the view of the folder", () => {
     expect(view.exists).toBe(false);
     expect(view.tokens).toEqual([]);
     expect(view.folderSource).toBe("run-settings");
-  });
-});
-
-describe("pinning an account", () => {
-  it("makes the pinned account the one in use, keeps it across a restart, and clears it", async () => {
-    const { data } = setup({ "mel.token": { text: MEL }, "shared.token": { text: SHARED } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {} });
-    const pinned = await folders.change({ kind: "pin", account: "shared" });
-    expect(pinned.refused).toBe(false);
-    expect(pinned.view.tokens.find((t) => t.inUse)?.account).toBe("shared");
-    expect(pinned.view.pinned).toBe("shared");
-    expect(readTokenPin(data)).toBe("shared");
-    expect(await readSetupToken()).toBe(SHARED);
-
-    configureClaudeTokenPin(undefined);
-    const restarted = claudeTokenFoldersFor({ dir: data, env: {} });
-    expect((await restarted.view()).tokens.find((t) => t.inUse)?.account).toBe("shared");
-
-    const cleared = await restarted.change({ kind: "pin", account: null });
-    expect(cleared.view.pinned).toBeUndefined();
-    expect(cleared.view.tokens.find((t) => t.inUse)?.account).toBe("mel");
-    expect(readFileSync(join(data, TOKEN_PIN_FILE), "utf8")).not.toContain("shared");
-  });
-
-  it("refuses an account the folder does not hold, and keeps the pin file free of tokens", async () => {
-    const { data } = setup({ "mel.token": { text: MEL } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {} });
-    const answer = await folders.change({ kind: "pin", account: "ghost" });
-    expect(answer.refused).toBe(true);
-    expect(readTokenPin(data)).toBeUndefined();
-    await folders.change({ kind: "pin", account: "mel" });
-    expect(readFileSync(join(data, TOKEN_PIN_FILE), "utf8")).not.toContain(MEL);
-  });
-
-  it("warns when the pinned token is not usable and another serves", async () => {
-    const { data } = setup({ "mel.token": { text: MEL }, "broken.token": { text: "nonsense" } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {} });
-    await folders.change({ kind: "pin", account: "broken" });
-    const view = await folders.view();
-    expect(view.pinnedUnusable).toBe(true);
-    expect(view.tokens.find((t) => t.inUse)?.account).toBe("mel");
   });
 });
 

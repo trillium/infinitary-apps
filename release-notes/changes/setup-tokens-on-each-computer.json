@@ -4,7 +4,7 @@
       "id": "setup-tokens-on-each-computer",
       "kind": "feature",
       "title": "Claude accounts from setup-token files",
-      "body": "On a Mac, each setup-token file in your Claude tokens folder is its own Claude account, on this computer and on a computer that runs work. Nothing asks you to sign in for that account. The account row says Setup token. Prefer for crew work on the account chooses which one the crew uses first.",
+      "body": "On a Mac, each setup-token file in your Claude tokens folder is its own Claude account, on this computer and on a computer that runs work. Nothing asks you to sign in for that account. Claude Code 2.1.337 or newer reads the file. The account row says Setup token. Prefer for crew work on the account chooses which one the crew uses first.",
       "area": "subscriptions",
       "noPicture": "The account row already exists. It now says Setup token, and the token folder section no longer pins one file. Prefer for crew work, already on the account menu, is how you choose.",
       "noDocsSite": "The public docs site does not cover setup-token files. The app's own pages docs/claude-client.md and docs/helper.md do.",

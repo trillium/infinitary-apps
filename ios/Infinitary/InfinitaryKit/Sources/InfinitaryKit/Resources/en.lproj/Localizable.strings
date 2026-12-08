@@ -381,6 +381,7 @@
 "accountsSavedResetUnverified" = "Infinitary could not confirm that Codex is signed in to the same ChatGPT account as %1$@, so no reset was used.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary used a saved reset on %1$@ so waiting work could continue. It is checking the allowance again.";
 "accountsSavedResetUsedChecking" = "Used a saved reset on %1$@. Infinitary is checking its allowance again.";
+"accountsSetupTokenClient" = "This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.";
 "accountsSetupTokenMissing" = "The setup token file is missing.";
 "accountsSetupTokenRow" = "Setup token";
 "accountsUseSavedResetsSignInFirst" = "Codex is not signed in to %1$@ yet, so Use saved resets on their own stays off. Turn it on from the account's row in Settings to sign Codex in.";

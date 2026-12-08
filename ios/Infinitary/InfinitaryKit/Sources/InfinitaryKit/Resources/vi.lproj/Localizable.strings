@@ -381,6 +381,7 @@
 "accountsSavedResetUnverified" = "Infinitary không thể xác nhận Codex đang đăng nhập vào cùng tài khoản ChatGPT với %1$@, nên chưa dùng lượt đặt lại nào.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary đã dùng một lượt đặt lại đã lưu trên %1$@ để công việc đang chờ có thể tiếp tục. Ứng dụng đang kiểm tra lại hạn mức.";
 "accountsSavedResetUsedChecking" = "Đã dùng một lượt đặt lại đã lưu trên %1$@. Infinitary đang kiểm tra lại hạn mức.";
+"accountsSetupTokenClient" = "Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.";
 "accountsSetupTokenMissing" = "Thiếu tệp mã thiết lập.";
 "accountsSetupTokenRow" = "Mã thiết lập";
 "accountsUseSavedResetsSignInFirst" = "Codex chưa đăng nhập vào %1$@, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.";

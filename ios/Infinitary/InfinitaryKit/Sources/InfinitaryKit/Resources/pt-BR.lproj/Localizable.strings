@@ -381,6 +381,7 @@
 "accountsSavedResetUnverified" = "O Infinitary não conseguiu confirmar que o Codex fez login na mesma conta do ChatGPT que %1$@, então nenhuma redefinição foi usada.";
 "accountsSavedResetUsedAutoChecking" = "O Infinitary usou uma redefinição salva de %1$@ para o trabalho em espera continuar. Ele está lendo a franquia de novo.";
 "accountsSavedResetUsedChecking" = "Uma redefinição salva de %1$@ foi usada. O Infinitary está lendo a franquia de novo.";
+"accountsSetupTokenClient" = "Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.";
 "accountsSetupTokenMissing" = "O arquivo do token de configuração está ausente.";
 "accountsSetupTokenRow" = "Token de configuração";
 "accountsUseSavedResetsSignInFirst" = "O Codex ainda não fez login em %1$@, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.";

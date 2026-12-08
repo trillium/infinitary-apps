@@ -381,6 +381,7 @@
 "accountsSavedResetUnverified" = "تعذّر على Infinitary التأكد من أن Codex سجّل الدخول إلى حساب ChatGPT نفسه الخاص بـ %1$@، لذا لم تُستخدم أي إعادة تعيين.";
 "accountsSavedResetUsedAutoChecking" = "استخدم Infinitary إعادة تعيين محفوظة لـ %1$@ كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.";
 "accountsSavedResetUsedChecking" = "استُخدمت إعادة تعيين محفوظة لـ %1$@. يعيد Infinitary التحقق من رصيده.";
+"accountsSetupTokenClient" = "عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.";
 "accountsSetupTokenMissing" = "ملف رمز الإعداد مفقود.";
 "accountsSetupTokenRow" = "رمز الإعداد";
 "accountsUseSavedResetsSignInFirst" = "لم يسجّل Codex الدخول إلى %1$@ بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.";

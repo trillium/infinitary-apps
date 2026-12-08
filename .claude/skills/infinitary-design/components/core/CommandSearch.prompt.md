@@ -14,7 +14,8 @@ It is a combobox: the field keeps focus the whole time and names the chosen row 
 What is typed narrows the list to commands that match every typed word, in any order and case.
 A word matches when it sits inside a label or another word, or at the start of that text's words.
 A word of 5 letters or more that misses both still matches one wrong letter, and that near miss ranks below a real word match.
-Letters typed in order, spaces ignored, match below those, so a fragment does not outrank a real word.
+Spaced single letters match letters in order inside one text, the label or one other word, below those tiers.
+An unspaced fragment matches only a Settings section that way, when no word matched.
 Inside a tier, commands keep the catalog's order.
 
 **The rows.**

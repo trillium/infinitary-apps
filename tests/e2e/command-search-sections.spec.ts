@@ -45,7 +45,6 @@ test("typing letters in order opens the Intelligence section", async () => {
     const row = search.dialog.locator('[role="option"][data-command-section="subscriptions"]');
     await expect(row).toBeVisible();
     await expect(row).toContainText("Settings: Intelligence");
-    await row.hover();
     await expect(row).toHaveAttribute("aria-selected", "true");
     await pressWindowKey(app, "Enter");
     await expect(search.dialog).toBeHidden();

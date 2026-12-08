@@ -9,8 +9,10 @@
  * ranks below a real word match. VS Code's palette puts misses in a similar
  * bucket through TF-IDF; this one-letter rule stands in for that bucket, and
  * it is what makes a one-letter miss of a section name find it.
- * Letters typed in order, spaces ignored, match below those tiers, so a
- * fragment such as intl does not outrank a real word.
+ * Spaced single letters match letters in order inside one text, the label or
+ * one other word, never across those texts joined, and that match ranks below
+ * the word tiers. An unspaced fragment such as intl matches only a section
+ * row, the same way, when no word matched.
  */
 
 export type MatchTier = 1 | 2 | 3 | 4;
@@ -51,13 +53,16 @@ export function letterSequenceTier(
   return lettersInOrder(query, label, otherWords) ? 4 : null;
 }
 
-/** Spaces ignored. Each typed letter appears later in the label or the other words. */
+/** Spaces ignored. Each typed letter appears later in one text, never across texts joined. */
 function lettersInOrder(query: string, label: string, otherWords: readonly string[]): boolean {
   const needles = query.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   if (needles.length === 0) return false;
-  const hay = [label, ...otherWords].join(" ").toLowerCase();
+  return [label, ...otherWords].some((text) => sequenceIn(needles, text));
+}
+
+function sequenceIn(needles: string, text: string): boolean {
   let at = 0;
-  for (const char of hay) {
+  for (const char of text.toLowerCase()) {
     if (char === needles[at]) at += 1;
     if (at === needles.length) return true;
   }

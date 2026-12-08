@@ -490,7 +490,7 @@ describe("Settings sections in command search", () => {
     const exact = typo.findIndex((row) => row.label.toLowerCase().includes("intellgence"));
     expect(exact).toBeGreaterThanOrEqual(0);
     expect(sectionAt).toBeGreaterThan(exact);
-    expect(list("s t s i g e").map(idOf)).toContain("subscriptions");
+    expect(list("s t s i g e").map(idOf)[0]).toBe("subscriptions");
     const fragment = searchRows(
       "intl",
       () => null,

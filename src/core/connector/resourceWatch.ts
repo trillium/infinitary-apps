@@ -30,6 +30,8 @@ const REACHES: Record<string, (uri: string) => boolean> = {
 
 /** How long pushes gather before the resources they reached are read again. */
 const GATHER_MS = 250;
+/** How long after a failed round the next one reads its changes again, with no push needed. */
+const RETRY_MS = 2_000;
 /** How long one listen may wait: inside the minute a command process is given, as `watch`. */
 export const LISTEN_WAIT_CEILING_MS = 50_000;
 /** Ended sessions remembered, so a listen that reaches the app after its launcher's end answers at once. */
@@ -42,6 +44,7 @@ export type ResourceWatchOptions = {
   /** Whether a service hears updates now: connected, not paused, allowed to read. */
   hears: (service: string) => boolean;
   gatherMs?: number;
+  retryMs?: number;
 };
 
 const keyOf = (service: string, session: string) => `${service}\n${session}`;
@@ -62,6 +65,8 @@ export class ResourceWatch {
   private readonly ended = new Set<string>();
   private timer: ReturnType<typeof setTimeout> | undefined;
   private reading: Promise<void> = Promise.resolve();
+  /** The last failed round's error, until a round passes. */
+  private failure: string | undefined;
   private closed = false;
 
   constructor(private readonly options: ResourceWatchOptions) {}
@@ -87,7 +92,7 @@ export class ResourceWatch {
     if (this.marked.size > 0) this.gather();
   }
 
-  private gather(): void {
+  private gather(waitMs = this.options.gatherMs ?? GATHER_MS): void {
     if (this.timer || this.closed) return;
     this.timer = setTimeout(() => {
       this.timer = undefined;
@@ -95,12 +100,20 @@ export class ResourceWatch {
       // that throws ends there: left rejected, the chain would skip every later one.
       this.reading = this.reading
         .then(() => this.readMarked())
-        .catch((error: unknown) =>
-          console.warn(
-            `[connector] a resource watch round failed: ${error instanceof Error ? error.message : String(error)}`,
-          ),
-        );
-    }, this.options.gatherMs ?? GATHER_MS);
+        .then(() => {
+          this.failure = undefined;
+        })
+        .catch((error: unknown) => {
+          const failure = error instanceof Error ? error.message : String(error);
+          // A round that keeps failing is retried every RETRY_MS: its error is
+          // written once, not on every retry.
+          if (failure !== this.failure)
+            console.warn(`[connector] a resource watch round failed: ${failure}`);
+          this.failure = failure;
+          // The round marked its untold changes again; no push may come to read them.
+          if (this.marked.size > 0) this.gather(this.options.retryMs ?? RETRY_MS);
+        });
+    }, waitMs);
     this.timer.unref?.();
   }
 

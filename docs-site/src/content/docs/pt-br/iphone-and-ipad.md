@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -28,6 +30,8 @@ source:
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
     "a7f9c33d0dd52724"
+  "#tailscale-in-this-app":
+    "92123e0341046ac6"
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone e iPad
@@ -106,6 +110,12 @@ Depois o arquivo abre no visualizador do celular, onde **Compartilhar** o envia 
 Seu celular guarda o arquivo só enquanto o visualizador o mostra.
 Um cartão anterior que você já respondeu mantém as mesmas linhas da versão mais recente, para você poder abrir os arquivos dele de novo depois.
 
+## Os arquivos de uma tarefa em um só lugar {#a-tasks-files-in-one-place}
+
+No registro de uma tarefa, **Arquivos** vem depois de **Cartões** e reúne cada arquivo, imagem, gravação e clipe de som dos cartões da tarefa, uma vez cada, com quantos são ao lado.
+Eles ficam sob o cartão de onde vieram, o mais recente primeiro; toque no título de um cartão para mostrá-lo.
+Use **Abrir** em um arquivo como no cartão dele, toque em uma imagem para passar por todas as imagens da tarefa, toque em uma gravação para reproduzi-la e toque em **Ouvir** para escutar um clipe de som.
+
 ## O tema próprio do seu celular {#your-phones-own-theme}
 
 Ajustes → Aparência → **Tema** no seu iPhone ou iPad é só dele.
@@ -183,6 +193,11 @@ Enquanto você está em um computador que mostra seu imediato, seu celular fica 
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.
 Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Infinitary sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.
 
+## Tailscale neste app {#tailscale-in-this-app}
+
+Se o seu iPhone ou iPad já usa outro app de VPN, o iOS permite apenas um app de VPN ativo por vez. Abra **Ajustes → Dispositivos** no Infinitary e ative **Tailscale neste app** (desativado por padrão) para entrar na sua rede Tailscale diretamente dentro do Infinitary, sem instalar o app do Tailscale e sem ocupar o espaço de VPN do iOS. Se a primeira entrada por link falhar antes de o computador responder e o link trouxer um endereço Tailscale com o Tailscale desativado, o erro oferece **Ativar Tailscale neste app** para entrar na conta e tentar o link novamente assim que o Tailscale estiver em execução.
+
+Faça login na página do Tailscale na folha do navegador integrado; é necessária uma conta gratuita do Tailscale, e o Infinitary entra como `infinitary-` mais o nome do dispositivo com o envio de logs do Tailscale desativado; o servidor de coordenação do Tailscale ainda sabe os nomes dos dispositivos, endereços e quando estão online. O Infinitary tenta primeiro os endereços diretos salvos do seu computador e inicia o endereço Tailscale 1,5 segundo depois na mesma rodada para que a primeira conexão aberta vença, voltando ao direto primeiro na próxima reconexão. Atalhos, vários computadores e entrada por link funcionam por ele; **Assumir** continua direto. Quando conectado assim, a linha de alcance mostra **Ao vivo pelo Tailscale**, e uma chave expirada mostra **Entrar novamente**.
 ## Sair ou remover {#leave-or-remove}
 
 Para parar de mostrar seu computador, abra Ajustes no celular, toque em **Seu computador** e escolha **Sair de** seguido do nome do seu computador.

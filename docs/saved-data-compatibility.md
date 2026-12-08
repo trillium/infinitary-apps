@@ -317,6 +317,22 @@ An older build reads a card's files with `origin` as unreadable, because its sch
 An older build refuses to show or republish a saved story with `files` for the same reason, so a change prepared with files waits for a build that knows the field, or for a new story revision without them.
 The format revision therefore stays at 1.
 
+## Files a panel kept
+
+A panel's kept files live in `panel-files/` in the app's data folder, a folder per panel holding each copy as `<sha256>.file` and one `kept.json` index (`docs/personal-panels.md`, "Files a panel shows").
+They are part of the record a home move carries and a computer that keeps a copy receives (`RECORD_ROOTS`, `docs/devices.md`), since the panel's store that names them travels too.
+They are new files, so no migration adds them; an older build never reads them, and leaves them in place until the panel is removed by a build that knows them or the Settings purge removes the data folder.
+An index that does not parse reads as empty, and the next keep rewrites it and lets go of every copy it does not name.
+The format revision therefore stays at 1.
+
+## What a card file is
+
+A card file may carry an optional `kind`, what its own first bytes said when the host kept it: `pdf`, `video`, `picture`, `sound` or `other` (`src/shared/contract-changes/card-file-kind.md`).
+It is saved in `cards.files_json` and in a saved story's `files`, so no migration adds it.
+A file kept before it has no `kind`: its row offers View when its name says a kind the viewer shows, and the viewer reads the file's own first bytes before it draws anything, so a file whose bytes say otherwise opens nothing and keeps Save.
+An older build reads a card file with `kind` as unreadable, because its schema is strict, so a home leaves `kind` out of every card file it sends a view or a computer whose hello or welcome does not list the change; an older build that opens the database itself shows such a card without its file rows, and nothing is rewritten.
+The format revision therefore stays at 1.
+
 ## Sections on a story
 
 A saved change story may carry optional `cardSections` (`docs/forge.md`, "A section"): each section filled once when the story was saved, with its card markup, its pull request Markdown, its data and any foot words by language.
@@ -406,6 +422,15 @@ A profile updated from a version before that gets `computer-cleanup: true` added
 A new profile's fresh database skips it.
 An older build reads the row as before, but refuses the profile on its migration history ("Before services start"); removing that entry, or the row it added, undoes it.
 
+## A project's working branch
+
+`repos.working_branch` stores the branch new work starts from, is brought up to date with, and is offered onto (`docs/forge.md`, "The working branch").
+Null on every existing project, which keeps the host's default branch.
+`RepoRegistry` is the only writer; no published view reads the column.
+A working branch a repository's own settings file sets lays over the column and never writes it ("Settings from a repository's own files").
+Dropping the column reverses it.
+An older build refuses the profile on its migration history ("Before services start").
+
 ## Grouping the crew animation by project
 
 Grouping the crew animation by project (`docs/crew-orbits.md`, "Grouping by project") is the `crew-grouping` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and groups by computer.
@@ -473,6 +498,12 @@ The home keeps what each device said it is in its hello - its system and chip - 
 The list itself keeps its shape, so an older build reads it as before and never reads the new file.
 A `systems.json` this build cannot read is left as it is, and every device reads as a computer until it can.
 The format revision therefore stays at 1.
+
+## A left note with only its device
+
+A desktop's `joined/left.json` may hold only its `version` and `deviceId`, once its words no longer hold because the computer keeps another first mate (`docs/view.md`, "Leave and removal").
+An older build reads that file as unreadable, because its schema is strict: it shows no note, as it would after the file went, and nothing is rewritten.
+A computer that runs work may then open the first mate it left again in that older build, as one would with the file gone.
 
 ## Where a phone's cards are pushed
 
@@ -894,11 +925,12 @@ To undo before any later writes, delete the rules whose `source_repo` is set wit
 
 ## Settings from a repository's own files
 
-A migration (`projectFileSettingsMigration.ts`) adds a nullable `repos.file_settings_json`: the scope, rigor and Require pull request checks a repository's `.infinitary/settings.json` last applied, with that commit and when it applied (`docs/project-files.md`, "Settings").
+A migration (`projectFileSettingsMigration.ts`) adds a nullable `repos.file_settings_json`: the scope, rigor, Require pull request checks and working branch a repository's `.infinitary/settings.json` last applied, with that commit and when it applied (`docs/project-files.md`, "Settings").
 Every repository saved before it keeps null and reads its settings from its own columns, as before.
-The file's values never write `repos.scope`, `rigor` or `no_checks_json`: the app's own values stay beneath, so removing a key from the file, or the column, returns them.
+The file's values never write `repos.scope`, `rigor`, `no_checks_json` or `working_branch`: the app's own values stay beneath, so removing a key from the file, or the column, returns them.
 `RepoRegistry.applyFileSettings`, called only by `ProjectFileRules`, is the column's only writer.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+The working branch needs no migration: a build from before it reads a column that names `workingBranch` as none, since it reads the column's settings as a closed set, so while it runs the file's scope, rigor and Require pull request checks fall back to the app's own and it reports the file as faulty; it writes nothing while the file names the branch, so a newer build reads them all again.
 The published `v_repos_v1` reads the file's rigor from the column, so undoing it before any later writes drops the published views first (`docs/ui-plugins.md`), then the column, and removes the migration's history row; the next open re-creates the views, and each repository reads the app's own values.
 
 ## Whether a project's merges need a review
@@ -915,6 +947,7 @@ No published view reads the column; undoing it drops the column and removes the 
 The person's own styles and themes stay in the rows they were saved in, `ambient-own-styles` and `own-color-themes`, now kept only by the first mate's computer (`docs/view.md`, "Your own styles and themes"), so no migration moves them.
 A computer controlling another keeps its look's lists as before, in `appearance.json` and `own-color-themes.json`, and adds `own-list-joined.json` once its list joined; an older build ignores that file and reads the lists, which then hold the joined copy.
 Nothing is dropped on the join: a theme or style whose name is taken by different content is kept under a new name, and a pick of it follows the new id.
+Each joined first mate's folder also keeps `own-list.json`, that first mate's list as last heard, which an older build ignores; a folder without it, as a build before it left, takes the look's lists as that first mate's copy the first time it is heard.
 
 ## Held batch repair set
 

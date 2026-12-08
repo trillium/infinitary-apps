@@ -75,6 +75,12 @@ The file then opens in your phone's viewer, where **Share** sends it to another 
 Your phone keeps the file only while the viewer shows it.
 A past card you already answered keeps the same rows from its latest version, so you can open its files again later.
 
+## A task's files in one place
+
+In a task's record, **Files** comes after **Cards** and gathers every file, picture, recording and sound clip on the task's cards, each once, with how many beside it.
+They sit under the card they came from, newest card first; tap a card's title to show that card.
+**Open** a file as on its card, tap a picture to step through every picture of the task, tap a recording to play it, and press **Listen** to hear a sound clip.
+
 ## Your phone's own theme
 
 Settings → Appearance → **Theme** on your iPhone or iPad is its own.
@@ -151,6 +157,12 @@ With notifications on, your phone shows a notification for each new card, even w
 While you are at a computer that shows your first mate, your phone stays quiet; the cards that came meanwhile reach it once you leave, after five minutes without the keyboard or mouse or as soon as the screen locks, and a card you already saw there never does.
 With more than one computer kept, each one sends its own, and the notification names the computer it came from; tapping it shows that computer and opens the card.
 Each computer keeps sending them while you show another one: your phone leaves it a sealed note through Infinitary's relay whenever its notification permission renews, which only that computer can read.
+
+## Tailscale in this app
+
+If your iPhone or iPad already uses another VPN app, iOS lets only one VPN app run at a time. Open **Settings → Devices** in Infinitary and turn on **Tailscale in this app** (off by default) to join your Tailscale network directly inside Infinitary, with no Tailscale app installed and without taking iOS's VPN slot. If your first join by link fails before your computer answers and the link carries a Tailscale address while Tailscale is off, the join error offers **Turn on Tailscale in this app** so you can sign in and retry the link once Tailscale is running.
+
+Sign in on Tailscale's page in the in-app browser sheet; a free Tailscale account is needed, and Infinitary joins as `infinitary-` plus your device's name with Tailscale log upload turned off; Tailscale's coordination server still learns device names, addresses, and when devices are online. Infinitary tries your computer's direct saved addresses first and starts its Tailscale address 1.5 seconds later in the same round so whichever opens first wins, returning to direct first on the next reconnect. Shortcuts, multiple computers, and joining by link work through it; **Take over** stays direct. When connected this way, the reach line reads **Live over Tailscale**, and an expired key prompts **Sign in again**.
 
 ## Leave or remove
 

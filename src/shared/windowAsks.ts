@@ -20,6 +20,9 @@ export const WINDOW_CHANNELS = [
   "inf:keyboard:reminders:set",
   "inf:window:run",
   "inf:window:commands",
+  "inf:devices:local-tailscale:get",
+  "inf:devices:local-tailscale:set",
+  "inf:devices:local-tailscale:logout",
 ] as const;
 export type WindowChannel = (typeof WINDOW_CHANNELS)[number];
 
@@ -27,10 +30,13 @@ export function isWindowChannel(channel: string): channel is WindowChannel {
   return (WINDOW_CHANNELS as readonly string[]).includes(channel);
 }
 
-/** A key reminder lives only in a window's own program, so even this computer's is asked of its window. */
+/** Channels that live only in a window's own program, answered directly by that window. */
 export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
   "inf:keyboard:reminders",
   "inf:keyboard:reminders:set",
+  "inf:devices:local-tailscale:get",
+  "inf:devices:local-tailscale:set",
+  "inf:devices:local-tailscale:logout",
 ]);
 
 /** The live frame that carries one ask to the window of one computer. */

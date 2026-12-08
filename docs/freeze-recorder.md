@@ -16,7 +16,7 @@ The main thread sends a heartbeat every 10 ms (`HEARTBEAT_MS`) to a watchdog on 
 The main thread also writes each stamp to memory the two threads share, so the watchdog reads how long the main thread has been silent even before it has handled every heartbeat sent.
 The watchdog looks at least every 20 ms (`WATCH_MS`) and again the moment a silence would reach the line, so it notices a stall within a millisecond or two of the line when its own work is not holding it.
 When no heartbeat has come for 50 ms (`FREEZE_THRESHOLD_MS`, INF-2078's plan: the stall a person feels while typing or scrolling), the watchdog asks the main thread once for its call path, through the inspector (`inspector.Session.connectToMainThread()`).
-The watchdog persists an incident start before asking the inspector for names or receiving another heartbeat.
+The watchdog asks first and persists an incident start right after, before it handles the answer or another heartbeat: rewriting a record of 500 lines takes milliseconds, and a stall just past the line can end within them (INF-9755, which found a third of call paths read after their stall had ended while two rewrites went ahead of the request).
 When the next heartbeat arrives, it completes the same incident with the processor time the main thread spent during it.
 A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it, so the watchdog's own work after it notices the stall, such as rewriting the record or reading the system's memory, never counts in it (INF-7493, which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and, whatever its size, many never recorded).
 A gap the watchdog did not see while it lasted, such as one just past the line or one that fell while the watchdog was busy with its own work, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times.
@@ -80,6 +80,7 @@ A line's names can be marked `uncertain`:
 
 - `waited`: the main thread spent under half the stall on its own processor, so it was waiting outside JavaScript, on another program or a file, and the names can be where it went after the wait.
 - `late`: the names were read only after the stall had ended, so they name what ran next, or nothing when the main thread was idle.
+  The main thread stamps its read on the heartbeats' clock, and a read at or after the stamp of the heartbeat that ended the stall is late, in whichever order the answer and that heartbeat reach the watchdog.
 
 On a computer busy enough to take the processor away from the app, busy code can also fall under half and be marked `waited`; the mark then errs toward doubt, never toward trust.
 
@@ -97,7 +98,7 @@ With no recorder, which is every build but an alpha, a step only runs; with one,
 
 Each stall's line, started or completed, carries `step` when the main thread was inside a step or a step's promised work was outstanding:
 
-- `running`: the step whose synchronous work the main thread was in when the stall began, with `triggers` naming what set off a `presentation-refresh` or `board-push` run (such as the task event kind, `inbox`, `tick`, `crew-counts`, or `presentation-republish`, annotated with `@<step>` when scheduled inside another timed step).
+- `running`: the step whose synchronous work the main thread was in when the stall began, with `triggers` naming what set off a `presentation-refresh` or `board-push` run (such as the task event kind, `inbox`, `tick`, `crew-counts`, `presentation-republish`, or `presentation-invalidate:<source>` with who invalidated the presentation: `computer-loads`, `load-line`, `cards` or `projects`), annotated with `@<step>` when scheduled inside another timed step.
 - `unsettled`: the steps whose promises had not settled yet.
 
 The main thread tells the watchdog each time the running step or the unsettled set changes, as a message apart from the heartbeat, so the tag is what the main thread said just before it stopped.
@@ -141,8 +142,13 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`).
 - `card-broadcast` and `card-presentation`: the card stack's broadcast timer and its presentation check.
+- `load-reading`, `load-line` and `resource-feed`, tallied: keeping each reading of a work computer's declared runs (`ComputerLoads`), this computer's heavy-run line's watch, and the resource feed's rounds and pushes.
+- `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, each turn of its look over the record and what it does with what it found.
+- `quota-reading` and `quota-snapshot`: keeping an allowance reading as it lands, and each snapshot's push to the rest of the app.
+- `catalog-refresh` and `account-liveness`: the model lists' refresh and the daily sign-in sweep.
 
-Other timers, such as the personal workspace's poll, the load line's refresh and the standby stream's rescan, run in no step, and a stall's `ran` shows how much time that leaves.
+INF-10149 found half of an alpha run's stall time in no step and its most frequent board push traced only by elimination, which is why these timers run as steps and each presentation invalidation names its source.
+Other timers, such as the personal workspace's poll and the resource feed's idle disk reading, run in no step, and a stall's `ran` shows how much time that leaves.
 
 ## The system's memory
 
@@ -180,12 +186,13 @@ It records no values or text, and nothing sends it anywhere.
 ## The per-version tally
 
 Beside the record, the recorder keeps every stall each installed version had, over every run of it on this computer (INF-3044's plan, the captain's ask that the once-per-version summary "cover all freezses that happened from that app version").
-The tally is `freeze-tally.json` in the app's data folder (`AppPaths.freezeTallyPath`, `src/core/freeze/freezeTally.ts`), written only by the main thread, and the record's 500-line bound does not cut it short.
+The tally is `freeze-tally.json` in the app's data folder (`AppPaths.freezeTallyPath`, `src/core/freeze/freezeTally.ts`), kept and written only by a worker thread of its own, and the record's 500-line bound does not cut it short.
+The main thread only posts each run, minute and stall to it: writing the whole tally on the main thread held it up to 120 ms once the tally reached 8 MB on an efficiency core (INF-10149).
 For each version it holds the runs the recorder started, the time those runs were awake on the monotonic clock, which a sleeping computer stops, the completed stalls with their time between heartbeats and processor time in all, the unfinished ones, and every captured location with its count, time, processor time, longest stall, first and last seen and how many of its stalls were marked `waited` or `late`.
 A location is the exact captured call path; a stall with no frames captured has a location of its own.
 It also keeps the longest completed stall whole, or the newest unfinished one when none completed, as the summary's example.
 Each stall counts toward the version in its own build identity, so an unfinished stall recovered at the next start counts for the version that had it.
-The recorder writes the tally every minute (`TALLY_WRITE_MS`) and when it stops; a run that is force-quit loses the completed stalls of its last minute from the tally, while its unfinished stall is recovered from the record.
+The tally's thread writes it every minute (`TALLY_WRITE_MS`) and when the recorder stops, which waits up to 2 seconds for that last write (`STOP_WAIT_MS`); a run that is force-quit loses the completed stalls of its last minute from the tally, while its unfinished stall is recovered from the record.
 
 ## The first mate's offer
 

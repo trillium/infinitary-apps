@@ -20,6 +20,7 @@ import { riskAssessmentSchema } from "./risk";
 import { deliverableSchema } from "./routingPolicy";
 import { projectTagViewSchema, taskTagViewSchema } from "./tags";
 import { taskBrowserFactSchema } from "./taskBrowser";
+import { taskCardHoldsShape } from "./taskFiles";
 import { taskPlanSchema } from "./taskPlan";
 import { effectiveTaskPoliciesSchema, taskRunsOnSchema } from "./taskPolicies";
 import { taskWaitSchema } from "./taskWaits";
@@ -539,6 +540,15 @@ export const taskViewSchema = z.object({
   foundOn: z.string().optional(),
   /** Crew-filed, and the captain has not opened the record yet. */
   filingNew: z.boolean().optional(),
+  /**
+   * A crew filing waiting in the backlog (docs/task-graph.md, "The quiet
+   * ledger"), derived at read: `unread` before the first mate's verdict,
+   * `yours` after it, with that verdict. Absent on any other row, and from
+   * an older home.
+   */
+  crewFiling: z
+    .object({ state: z.enum(["unread", "yours"]), verdict: z.string().optional() })
+    .optional(),
   /** Accepted start, not yet a running crewmate. Absent otherwise. */
   startAttempt: startAttemptSchema.optional(),
   /** Confirmed manual start failure. Absent once cleared. */
@@ -824,6 +834,11 @@ export const taskCardRowSchema = z.strictObject({
   ending: z.string().optional(),
   /** When it ended, or when an open card was raised. */
   at: z.number(),
+  /**
+   * What its latest version holds for the task's Files tab (`./taskFiles`,
+   * `task-card-files`): absent from an older home, and on a card holding none.
+   */
+  ...taskCardHoldsShape,
 });
 export type TaskCardRow = z.infer<typeof taskCardRowSchema>;
 

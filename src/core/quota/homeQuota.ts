@@ -9,13 +9,14 @@ import {
   BEDROCK_SIGN_IN,
   CLAUDE_PROVIDER_ID,
 } from "@shared/providers";
-import { formatBedrockSpend, type QuotaSnapshotView } from "@shared/quota";
+import { BEDROCK_BILLED, type QuotaSnapshotView } from "@shared/quota";
 import { claudeFolderOf, type OwnAccounts } from "../accounts/ownAccounts";
 import { ANTIGRAVITY_MODELS } from "../antigravity/antigravityModels";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { claudeOutsideReading } from "../claude/claudeTokenPool";
+import type { StepRunner } from "../freeze/passSteps";
 import type { AccountVault } from "../pi/accountVault";
 import type { PiAuthService } from "../pi/piAuth";
 import type { StandIns } from "../standIns";
@@ -129,6 +130,8 @@ export function startHomeQuota(options: {
   broadcast: (snapshot: QuotaSnapshotView) => void;
   /** The first mate's allowance reader offers, as the home keeps them (`SettingsStore.allowanceReaderOffers`). */
   allowanceReaderOffers?: () => AllowanceReaderOffers;
+  /** Times what each reading sets off on landing, for the freeze recorder. */
+  step?: StepRunner;
 }): HomeQuota {
   const { db, own, auth } = options;
   // When each account on Claude Code access or a custom connection was last
@@ -234,8 +237,6 @@ export function startHomeQuota(options: {
             .list()
             .filter((account) => account.providerId === BEDROCK_PROVIDER_ID)
             .map((account) => {
-              const estimate = usage.monthlyAccountEstimate(account.id, BEDROCK_PROVIDER_ID, now);
-              const spend = formatBedrockSpend(estimate.cost, estimate.partial);
               const signedOut = vault.cutOff(account.id)?.class === "signed_out";
               const profileUnavailable = !signedOut && vault.bedrockProfileUnavailable(account.id);
               return {
@@ -255,7 +256,9 @@ export function startHomeQuota(options: {
                   : profileUnavailable
                     ? { reason: BEDROCK_PROFILE_UNAVAILABLE }
                     : {}),
-                detail: profileUnavailable ? `${BEDROCK_SIGN_IN.unavailable} ${spend}` : spend,
+                detail: profileUnavailable
+                  ? `${BEDROCK_SIGN_IN.unavailable} ${BEDROCK_BILLED}`
+                  : BEDROCK_BILLED,
               };
             }),
           ...pushedProviderViews(
@@ -287,8 +290,14 @@ export function startHomeQuota(options: {
           catalogFor: (snapshot: QuotaSnapshotView) =>
             buildModelsCatalog(catalogModels(), snapshot.providers, snapshot.generatedAt),
         }),
-    stamp: (snapshot) => stampSnapshot(snapshot, keepsGoing),
+    // Every turn's usage is booked here, a computer's placed turns included,
+    // so each pay-per-use row reads its month from this ledger alone.
+    stamp: (snapshot) => ({
+      ...stampSnapshot(snapshot, keepsGoing),
+      spend: usage.monthlySpend(Date.now()),
+    }),
     broadcast: options.broadcast,
+    ...(options.step ? { step: options.step } : {}),
   });
   // The captain's Try again on a spent allowance ends the vault's hold and
   // the refused readings laid over its meter together, so the seat, the crew

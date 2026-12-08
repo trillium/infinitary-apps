@@ -31,6 +31,7 @@ import {
 } from "./devices";
 import { dictationSettingsSchema } from "./dictation";
 import { fmEventSchema } from "./events";
+import { firstMatesViewSchema } from "./firstMates";
 import { forgesViewSchema } from "./forges";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
@@ -56,6 +57,7 @@ import { computerResourcesSchema } from "./resources";
 import { sharingViewSchema } from "./sharing";
 import { deviceSignInEventSchema, deviceSignInsSchema } from "./signIns";
 import { standbyViewsSchema } from "./standby";
+import { deviceTailscaleSchema, tailscaleStatusSchema } from "./tailscale";
 import { taskBrowserFrameSchema } from "./taskBrowser";
 import { taskBoardDeltaSchema, taskBoardSchema } from "./tasks";
 import { voiceDownloadProgressSchema } from "./voice";
@@ -158,7 +160,37 @@ const appInfoSchema = z.object({
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
-export const invokeContract = {
+/**
+ * The contract's type by its groups' names. Left to inference, the whole
+ * contract's type grows past the length the compiler writes into a
+ * declaration file (TS7056); no channel is in two groups, so the
+ * intersection is the spread below.
+ */
+type InvokeContract = {
+  "inf:app:healthcheck": {
+    effect: "read";
+    surface: "core";
+    reach: "views";
+    request: z.ZodTuple<[], null>;
+    response: typeof appInfoSchema;
+  };
+} & typeof talkChannels &
+  typeof deviceChannels &
+  typeof cardChannels &
+  typeof signInChannels &
+  typeof modelChannels &
+  typeof upkeepChannels &
+  typeof knowledgeChannels &
+  typeof taskChannels &
+  typeof settingsChannels &
+  typeof secretsChannels &
+  typeof shellChannels &
+  typeof activityChannels &
+  typeof panelChannels &
+  typeof ownWindowChannels &
+  typeof workChannels;
+
+export const invokeContract: InvokeContract = {
   "inf:app:healthcheck": {
     effect: "read",
     surface: "core",
@@ -401,6 +433,9 @@ export const pushContract = {
   // Where devices find this Mac, whole, after it reads differently - the
   // captain's choice, or this Mac's network moving (docs/devices.md).
   "inf:devices:addresses": { payload: deviceAddressesSchema, surface: "core" },
+  // Built-in Tailscale device status, whole, after every state change.
+  "inf:devices:tailscale": { payload: tailscaleStatusSchema, surface: "core" },
+  "inf:devices:tailscale:devices": { payload: z.array(deviceTailscaleSchema), surface: "core" },
   // Where moving the first mate to another computer stands, whole, at each
   // change (docs/devices.md, "Moving the first mate").
   "inf:home-move:progress": { payload: homeMoveProgressSchema, surface: "core" },
@@ -413,6 +448,9 @@ export const pushContract = {
   "inf:devices:sign-in": { payload: deviceSignInEventSchema, surface: "core" },
   // What this app is on its Mac, whole, after every change (docs/view.md).
   "inf:devices:this-mac": { payload: thisMacSchema, surface: "host" },
+  // The first mates this computer keeps, whole, after every change and check.
+  "inf:devices:first-mates": { payload: firstMatesViewSchema, surface: "host" },
+  "inf:devices:local-tailscale": { payload: tailscaleStatusSchema, surface: "host" },
   // A key this window heard for one of the shell's commands, by the command's id.
   "inf:keyboard:command": { payload: shellCommandSchema, surface: "host" },
   "inf:keyboard:run-asked": { payload: windowRunAskedSchema, surface: "host" },

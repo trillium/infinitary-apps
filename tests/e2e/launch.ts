@@ -263,6 +263,13 @@ export type LaunchOptions = {
    */
   shell?: boolean;
   /**
+   * Whether each frame in a process of its own gets emulated focus
+   * (`emulateFocusInFrames`, the default). Chromium keeps a page with any
+   * such session visible, so a minimized or covered window would still
+   * draw; a launch that measures the window at rest passes false.
+   */
+  frameFocus?: boolean;
+  /**
    * The keyboard preset the window starts on (docs/keyboard.md, "Presets"):
    * Legacy, today's keys, unless a journey names another, since a journey
    * about the app's keys is written against them; `new-profile` leaves the
@@ -500,6 +507,8 @@ export function hermeticEnv(input: {
     // No GitHub CLI unless the spec names its own stand-in, so no test finds
     // or asks the one installed on this Mac (docs/forge.md, "GitHub CLI's sign-in").
     INFINITARY_GITHUB_CLI: "none",
+    // No built-in Tailscale binary unless a spec names its own stand-in.
+    INFINITARY_TAILSCALE_BIN: "none",
     // No start entry is in place unless the spec names its own stand-in
     // file, so no test reads this computer's own (docs/run.md, "When the
     // command stops").
@@ -661,7 +670,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     app.on("window", keysWaitForCards);
     page = await app.firstWindow();
     keysWaitForCards(page);
-    emulateFocusInFrames(page);
+    if (options.frameFocus !== false) emulateFocusInFrames(page);
     if (process.platform === "linux") await paintLikeAMac(app);
     await page.waitForLoadState("domcontentloaded");
     // The page loads before the shell has drawn, and the key of a command

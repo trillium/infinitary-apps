@@ -13,6 +13,7 @@ import type {
 import type { ComputerReach } from "@shared/devices";
 import type { KnownForgeHost } from "@shared/forge";
 import type {
+  CommitIdentity,
   ForgeBrowserSignIn,
   ForgeCliSignInResult,
   ForgeKeySignIn,
@@ -133,6 +134,11 @@ export type ComputerForgesSide = {
   signInKey: (input: ForgeKeySignIn) => Promise<ForgeKeySignInResult>;
   signInCli: (address: string) => Promise<ForgeCliSignInResult>;
   cancel: () => Promise<void> | void;
+  setCommitIdentity: (
+    host: string,
+    identity: CommitIdentity | null,
+    revision: string,
+  ) => Promise<void> | void;
   signOut: (host: string) => Promise<void> | void;
 };
 
@@ -230,14 +236,22 @@ export class ComputerPort {
 
 /**
  * The home's copy keeper: the naming runbook's rule, the hosts the person
- * signs in to, the pool's own limits and the dispatch fetch's bound.
+ * signs in to, the pool's own limits, the dispatch fetch's bound and each
+ * project's working branch.
  */
 export function homeCopyKeeper(
   paths: WorkspacePaths,
   namingRule: () => NamingRule | null,
   knownHosts: () => readonly KnownForgeHost[],
+  workingBranch?: (repoDir: string) => string | null | undefined,
 ): WorkspaceService {
-  return copyKeeper(paths, { namingRule, knownHosts, pool: {}, fetchTimeoutMs: REMOTE_TIMEOUT_MS });
+  return copyKeeper(paths, {
+    namingRule,
+    knownHosts,
+    pool: {},
+    fetchTimeoutMs: REMOTE_TIMEOUT_MS,
+    ...(workingBranch ? { workingBranch } : {}),
+  });
 }
 
 /** The home's own working copies on the port: a running task's by its record, a leftover by its folder. */

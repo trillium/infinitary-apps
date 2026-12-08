@@ -5,7 +5,6 @@ import type { OverridableHold } from "@shared/holds";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import { TASK_CARD_VIA } from "@shared/provenance";
-import { DROP_BEFORE_START } from "@shared/recordDrop";
 import type { RepoView } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import type {
@@ -22,7 +21,6 @@ import {
   type PolicyRepo,
   type TaskPolicyEdits,
 } from "@shared/taskPolicies";
-import { QUEUE_POLICY } from "@shared/taskQueue";
 import type { DropEffects } from "@shared/tasks";
 import { savedTaskTitle } from "@shared/taskTitle";
 import { type Through, throughOf } from "@shared/through";
@@ -81,10 +79,11 @@ import {
 } from "./repositoryMove";
 import { TaskArchive } from "./taskArchive";
 import { TaskCapture } from "./taskCapture";
+import { taskCardOp } from "./taskCardOp";
 import { CLOSE_EVENT_KIND } from "./taskCloses";
 import { TaskDeliveries } from "./taskDeliveries";
 import { recordReference, updateTaskFields } from "./taskFieldEdits";
-import { START_AGAIN_KEY, TaskGraph, TaskGraphRefusal } from "./taskGraph";
+import { TaskGraph, TaskGraphRefusal } from "./taskGraph";
 import { RUN_NOTE_KEY } from "./taskOrigin";
 import { TaskPlacement } from "./taskPlacement";
 import { TaskStarts } from "./taskStarts";
@@ -98,7 +97,12 @@ import {
   tagIdsByName,
 } from "./taskTags";
 import { TaskTurns } from "./taskTurns";
-import { keyOrId, type TaskChangeListener, TaskWriter } from "./taskWriter";
+import {
+  keyOrId,
+  type PresentationSource,
+  type TaskChangeListener,
+  TaskWriter,
+} from "./taskWriter";
 import { liveWaitCycle, waitCycleWords } from "./waitCycles";
 
 /**
@@ -243,44 +247,6 @@ export type TaskCardClick = {
   /** The click came from the captain's own command, `infinitary-axi` (INF-3898 piece 2). */
   through?: Through;
 };
-
-/**
- * Which button a task card history entry records, read from its typed kind:
- * the steer is Continue, the close of started work is Drop task on it (a
- * cancel request recorded before the one drop is too), the drop before
- * start is the footer's own drop, the start is Start, a start policy the
- * captain set is the task board's queue or unqueue, and a close as done is
- * the record's Close as done.
- */
-function taskCardOp(event: TaskEvent): TaskCardClick["op"] | undefined {
-  const data = event.data ?? {};
-  switch (event.kind) {
-    case "note":
-      if (typeof data[START_AGAIN_KEY] === "string") return "start-again";
-      // A started task's move into the backlog and out of it (INF-2062).
-      if (data.backlog === "entered") return "unqueue-task";
-      if (data.backlog === "left") return "start-task";
-      return data.startPolicy === QUEUE_POLICY["queue-task"]
-        ? "queue-task"
-        : data.startPolicy === QUEUE_POLICY["unqueue-task"]
-          ? "unqueue-task"
-          : undefined;
-    case "steered":
-      return "continue-task";
-    case "interrupted":
-      return data.effect === "aborted-turn" || data.effect === "abort-failed" || data.backlog
-        ? undefined
-        : "stop-task";
-    case "status":
-      if (data.status === "done") return "close-done";
-      // Drop task closes the record by the one drop: before the work
-      // started it is the footer's own drop, after it the stop.
-      if (data[DROP_BEFORE_START] === true) return "drop-task";
-      return data.status === "dropped" ? "stop-task" : "start-task";
-    default:
-      return undefined;
-  }
-}
 
 /**
  * A follow-up a crewmate discovered while working (design section 7,
@@ -522,9 +488,10 @@ export class TaskService {
   }
 
   /** A derived presentation changed, without changing task state or its clocks. */
-  invalidatePresentation(): void {
+  invalidatePresentation(by?: PresentationSource): void {
     this.writer.write(() => {
       this.writer.pending.presentation = true;
+      if (by) this.writer.pending.presentationBy.add(by);
     })();
   }
 
@@ -856,6 +823,13 @@ export class TaskService {
   /** When the task's crewmate last reported (INF-1244: its crew line says how long ago). */
   lastReportAt(id: string): number | undefined {
     return this.writer.events.latestAt(id, "report");
+  }
+
+  /** The newer of the task's last check-back report and its last steer carrying none of these cards. */
+  ownMovedAt(id: string, cardIds: readonly string[]): number | undefined {
+    const checkBack = this.writer.events.latestWithObject(id, "report", "checkBack")?.at ?? -1;
+    const steer = this.writer.events.latestSteerAtNotFromCards(id, cardIds) ?? -1;
+    return Math.max(checkBack, steer) < 0 ? undefined : Math.max(checkBack, steer);
   }
 
   /** When a turn of the task last failed at its provider (`TaskTurns.recordTurnFailure`). */
@@ -1540,7 +1514,7 @@ export class TaskService {
   changeProjectTags(change: ProjectTagChange): ProjectTagChangeResult {
     const done = changeProjectTags(this.writer, change);
     // A project's tags ride its view, which no task row carries.
-    this.invalidatePresentation();
+    this.invalidatePresentation("projects");
     return { ...done, tags: this.projects.tags.views().get(done.projectId) ?? [] };
   }
 

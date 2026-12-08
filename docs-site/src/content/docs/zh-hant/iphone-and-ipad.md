@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -28,6 +30,8 @@ source:
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
     "a7f9c33d0dd52724"
+  "#tailscale-in-this-app":
+    "92123e0341046ac6"
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone 和 iPad
@@ -106,6 +110,12 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 手機只在檢視器顯示檔案時保留它。
 你已經回答過的過去的卡片也會保留最新版本中相同的列，方便之後再次開啟其中的檔案。
 
+## 在同一處查看任務的檔案 {#a-tasks-files-in-one-place}
+
+在任務的紀錄中，**檔案** 位於 **卡片** 之後，匯集任務各張卡片上的所有檔案、圖片、錄影和音訊片段，每項只列一次，旁邊顯示數量。
+它們排在各自來源的卡片下，最新的卡片在前；點一下卡片標題就能顯示那張卡片。
+像在卡片上一樣 **開啟** 檔案，點一下圖片可逐張查看任務的所有圖片，點一下錄影即可播放，按 **收聽** 即可聽音訊片段。
+
 ## 手機自己的主題 {#your-phones-own-theme}
 
 iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
@@ -183,6 +193,11 @@ Infinitary 會在「捷徑」App 中加入三個動作，你也可以透過 Siri
 保留多台電腦時，每台電腦都會送出自己的通知，通知會標出它來自哪台電腦；點一下通知就會顯示那台電腦並打開卡片。
 在你顯示另一台電腦時，每台電腦仍會繼續送出通知：每當通知權限更新時，你的手機都會透過 Infinitary 的中繼服務留給它一封封好的信，只有那台電腦讀得到。
 
+## App 內建 Tailscale {#tailscale-in-this-app}
+
+如果您的 iPhone 或 iPad 已在使用其他 VPN App，iOS 一次只允許執行一個 VPN App。在 Infinitary 中開啟**設定 → 裝置**並開啟**App 內建 Tailscale**（預設關閉），即可在不安裝 Tailscale App、也不佔用 iOS VPN 通道的情況下直接加入您的 Tailscale 網路。若在 Tailscale 關閉時首次透過連結加入於電腦回應前失敗，且連結包含 Tailscale 位址，錯誤列會提供**開啟 App 內建 Tailscale**，登入並在 Tailscale 啟動後自動重試該連結。
+
+在 App 內瀏覽器工作表中登入 Tailscale 頁面即可；需要免費的 Tailscale 帳號，Infinitary 會以 `infinitary-` 加上裝置名稱加入並關閉 Tailscale 日誌上傳，但 Tailscale 協調伺服器仍會得知裝置名稱、位址與上線狀態。Infinitary 會先嘗試電腦儲存的直連位址，並在同一輪連線中於 1.5 秒後啟動 Tailscale 位址，先連上者勝出，下次重新連線時仍優先直連。捷徑、多台電腦與透過連結加入皆可正常運作；**接手**維持直連。透過此方式連線時，狀態列會顯示**已透過 Tailscale 連線**，金鑰過期時會提示**重新登入**。
 ## 退出或移除 {#leave-or-remove}
 
 如果不想再顯示你的電腦，打開手機的設定，點一下 **你的電腦**，選擇帶有電腦名稱的 **退出**。

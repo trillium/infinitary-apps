@@ -227,7 +227,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // check, after installing the Chromium it draws in, which the browser
     // files the tests a change reaches and its later parts run draw in too.
     const chromium = gate.filter((step) => step.uses === "./.github/actions/browser-chromium");
-    const browser = gate.find((step) => step.run === "pnpm test --project browser");
+    const browser = gate.find((step) => step.run?.startsWith("pnpm test --project browser"));
     expect(chromium).toHaveLength(4);
     expect(ci.jobs["browser-tests"]?.steps).toContain(browser);
     expect(ci.jobs["browser-tests"]?.steps.indexOf(chromium[2] ?? {})).toBeLessThan(
@@ -276,6 +276,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     gated.push(criticalPath, skips, windowMethods, windowSkips);
     // The setup and code checks a branch built on a batch's version skips
     // (the case after next), which every other change runs.
+    const tailscaleTest = gate.find((step) => step.name === "Test built-in Tailscale helper");
+    expect(tailscaleTest).toBeDefined();
     const setup = gate.filter(
       (step) =>
         [
@@ -284,12 +286,14 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           "./.github/actions/electron-download",
         ].includes(step.uses ?? "") ||
         step.uses?.startsWith("actions/setup-node@") ||
+        step.uses?.startsWith("actions/setup-go@") ||
+        step === tailscaleTest ||
         ["pnpm install --frozen-lockfile", "pnpm typecheck", "pnpm check"].includes(step.run ?? ""),
     );
     // Each job sets up and installs on its own; the code checks job alone
-    // runs the typecheck and the lint.
+    // runs the typecheck, the lint, and the Go Tailscale helper tests.
     // The browser gate also sets up the hosted cache after it selects an install.
-    expect(setup).toHaveLength(5 * (BRANCH_CHECK.length + 2) + 3);
+    expect(setup).toHaveLength(5 * (BRANCH_CHECK.length + 2) + 5);
     gated.push(...setup);
     for (const [id, job] of Object.entries(ci.jobs)) {
       // INF-5493, INF-8593: the parts past the ones that start at once alone
@@ -396,6 +400,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         "pnpm build",
         "pnpm check",
         "pnpm typecheck",
+        tailscaleTest?.run,
         ...(change
           ? [
               count?.run,
@@ -411,12 +416,26 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           : ["pnpm lint:adherence"]),
       ].toSorted(),
     );
-    // The browser project runs once: in a change's browser tests job, and in
-    // a requested sweep's unit-tests, whose gate runs none.
+    // The browser project runs once: in a change's three browser test groups,
+    // which cover it (INF-9365's velocity review, the captain's pick "Split
+    // the browser tests into three jobs beside the others"), and in a
+    // requested sweep's unit-tests, whose gate runs none.
     const browserRuns = machines.flatMap(({ id, runs }) =>
-      runs.filter((run) => /^pnpm test .*--project browser\b/.test(run)).map(() => id),
+      runs.filter((run) => /^pnpm test .*--project browser\b/.test(run)).map((run) => [id, run]),
     );
-    expect(browserRuns).toEqual([change ? "browser-tests" : "unit-tests"]);
+    expect(browserRuns).toEqual(
+      change
+        ? [1, 2, 3].map((group) => [
+            "browser-tests",
+            `pnpm test --project browser --shard=${group}/3`,
+          ])
+        : [
+            [
+              "unit-tests",
+              "pnpm test --project pure --project unit --project unit-isolated --project browser",
+            ],
+          ],
+    );
     // Each job says what started it and what it checks (scripts/ci-job-names.mjs).
     const trigger = { pull_request: "Pull request", push: "Branch push" }[eventName];
     expect(
@@ -426,7 +445,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         ? [
             ["code-checks", `${trigger} · Code checks (Linux)`],
             ["reached-tests", `${trigger} · Tests a change reaches (Linux)`],
-            ["browser-tests", `${trigger} · Browser tests (Linux)`],
+            ...[1, 2, 3].map((group) => [
+              "browser-tests",
+              `${trigger} · Browser tests (Linux; group ${group}/3)`,
+            ]),
             ["build", `${trigger} · Build and critical path (Linux)`],
           ]
         : [
@@ -523,10 +545,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         runs,
       ]),
     ).toEqual(
-      STARTED.flatMap((id) => (id === PARTS ? AT_ONCE.map(() => id) : [id])).map((id) => [
-        id,
-        [fetched],
-      ]),
+      STARTED.flatMap((id) =>
+        id === PARTS ? AT_ONCE.map(() => id) : id === "browser-tests" ? [id, id, id] : [id],
+      ).map((id) => [id, [fetched]]),
     );
     // The batch's own run reads the notes and the phone contract flag from
     // the main version the batch left, which the check skips here.
@@ -580,7 +601,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const runs = ciJobs("pull_request", false, paths).flatMap((job) => job.runs);
     const ran = [
       runs.includes("pnpm build") && "build",
-      runs.includes("pnpm test --project browser") && "browser",
+      runs.some((run) => run.startsWith("pnpm test --project browser")) && "browser",
       runs.some((run) => run.includes("--files tests/e2e/critical-path.spec.ts")) &&
         "critical path",
     ].filter(Boolean);

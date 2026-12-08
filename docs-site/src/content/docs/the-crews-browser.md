@@ -16,6 +16,8 @@ A purchase, a booking or anything else that commits you is always yours to make.
 The browser runs on the computer where the task runs, and belongs to that one task.
 It starts empty and signed out of everything, kept apart from your own browser, so it never uses your own browser's sign-ins, history or saved passwords.
 When Google Chrome or Microsoft Edge is installed on that computer, the task's browser runs in it, kept apart the same way; otherwise it uses Infinitary's own.
+Its window stays minimized, and the crewmate's pictures of the page never bring it onto your screen.
+It can appear for an instant when a site opens a second page, and on Linux also when the browser opens.
 Nothing a page asks for opens in your own browser or in another app.
 
 A crewmate's browser may open:
@@ -30,6 +32,15 @@ When a page needs a sign-in, a code or a payment, the crewmate asks you ([below]
 
 The browser stops when the crewmate closes it, when you press **Stop browser**, when its task closes, after 30 minutes unused while nobody watches, or when Infinitary quits.
 A computer runs at most four task browsers at once.
+
+## How it finds pages
+
+A crewmate with a search tool finds pages on the web with it, not with its browser, so its searches never open a browser window and no search engine's check for people holds it up.
+Claude and Antigravity crewmates search with their own search tool, and open the browser only to use a page, such as to sign in, click or fill in a form.
+Other crewmates have no search tool yet: they still search in the browser, and try another search engine when one asks whether they are a person.
+When no search engine answers, they open addresses they already know, and say in their report what they could not find.
+A crewmate reads a page it found without its browser where it can.
+When a page the task needs asks whether it is a person, the crewmate asks you ([below](#when-a-page-needs-you)).
 
 ## Watch it work
 

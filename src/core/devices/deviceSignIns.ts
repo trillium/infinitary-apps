@@ -7,6 +7,7 @@ import { type ComputerReach, type DeviceView, deviceRunsWork, reachFrom } from "
 import type { FmEvent } from "@shared/events";
 import { hostOfAddress } from "@shared/forge";
 import {
+  type CommitIdentity,
   type ForgeBrowserSignIn,
   type ForgeCliSignInResult,
   type ForgeKeySignIn,
@@ -31,6 +32,7 @@ import {
 import { savedUseOn } from "../../shared/accountUseOn";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { accountWords } from "../codex/savedResets";
+import { FORGE_COMMIT_IDENTITY } from "../connection/cardCompatibility";
 import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/connection";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
@@ -84,6 +86,9 @@ const COMPUTER_FORGE_SERVERS = contractChange("computer-forge-servers");
 
 /** A computer that accepts a GitHub Copilot Enterprise host on `inf:sign-ins:start` (`computer-sign-in-enterprise-host.md`). */
 const SIGN_IN_ENTERPRISE_HOST = contractChange("computer-sign-in-enterprise-host");
+
+/** A computer that signs an account in with another of its provider's on `inf:sign-ins:start` (`computer-sign-in-another.md`). */
+const SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 
 type Running = DeviceSignInFlow & {
   /** The person's word for a project host ("GitHub"). */
@@ -268,6 +273,7 @@ export class DeviceSignIns {
     accountId?: string,
     enterpriseHost?: string,
     connectedAtHome = false,
+    another?: true,
   ): Promise<{ signInId: string }> {
     const device = this.computer(deviceId);
     const words = signInPlace({ ...device, onThisMac: device.onThisMac === true });
@@ -289,6 +295,9 @@ export class DeviceSignIns {
       ...(accountId ? { accountId } : {}),
     });
     try {
+      // An out-of-reach computer reports no version, so reach is checked before any change it must list.
+      if (!this.options.work.inReach(deviceId))
+        throw new Error(`${words.who} is out of reach, so no sign-in started.`);
       if (
         enterpriseHost !== undefined &&
         !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ENTERPRISE_HOST)
@@ -296,8 +305,8 @@ export class DeviceSignIns {
         throw new Error(
           `Update Infinitary on ${words.who} to sign in with GitHub Enterprise there.`,
         );
-      if (!this.options.work.inReach(deviceId))
-        throw new Error(`${words.who} is out of reach, so no sign-in started.`);
+      if (another && !listsChange(this.options.work.version(deviceId)?.changes, SIGN_IN_ANOTHER))
+        throw new Error(m.settingsDevicesSignInsAnotherUpdate({ here: words.who }));
       await this.options.work.ask(deviceId, "inf:sign-ins:start", [
         {
           signInId,
@@ -305,6 +314,7 @@ export class DeviceSignIns {
           type,
           ...(accountId ? { accountId } : {}),
           ...(enterpriseHost ? { enterpriseHost } : {}),
+          ...(another ? { another } : {}),
         },
       ]);
     } catch (error) {
@@ -318,8 +328,16 @@ export class DeviceSignIns {
     return { signInId };
   }
 
-  /** Signs an existing account on that computer in again, reading its provider and auth kind from its last report. */
-  async signInAccount(deviceId: string, accountId: string): Promise<{ signInId: string }> {
+  /**
+   * Signs an existing account on that computer in again, reading its provider
+   * and auth kind from its last report; `another` with another account of its
+   * provider's.
+   */
+  async signInAccount(
+    deviceId: string,
+    accountId: string,
+    another?: true,
+  ): Promise<{ signInId: string }> {
     this.computer(deviceId);
     const account = this.said
       .get(deviceId)
@@ -333,6 +351,9 @@ export class DeviceSignIns {
       account.providerId,
       account.kind === "api_key" ? "api_key" : "oauth",
       accountId,
+      undefined,
+      false,
+      another,
     );
   }
 
@@ -1026,6 +1047,23 @@ export class DeviceSignIns {
   /** Whether that computer takes the orders of `computer-account-settings.md`. */
   takesAccountSettings(deviceId: string): boolean {
     return listsChange(this.options.work.version(deviceId)?.changes, COMPUTER_ACCOUNT_SETTINGS);
+  }
+
+  async setCommitIdentity(
+    deviceId: string,
+    host: string,
+    identity: CommitIdentity | null,
+    revision: string,
+  ): Promise<void> {
+    this.computer(deviceId);
+    if (!listsChange(this.options.work.version(deviceId)?.changes, FORGE_COMMIT_IDENTITY))
+      throw new Error(`${this.who(deviceId)} needs an update before it can set a commit identity.`);
+    await this.options.work.ask(deviceId, "inf:sign-ins:commit-identity", [
+      host,
+      identity,
+      revision,
+    ]);
+    await this.refresh(deviceId);
   }
 
   /** Signs that computer out where a project lives; its sign-in there is deleted. */

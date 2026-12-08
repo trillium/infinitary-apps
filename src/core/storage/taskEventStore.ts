@@ -595,6 +595,20 @@ export class TaskEventStore {
     return row?.task_id;
   }
 
+  /** The data of the newest event of one of `kinds` carrying `ref`, on any task. */
+  latestDataForRef(
+    kinds: readonly TaskEventKind[],
+    ref: string,
+  ): Record<string, unknown> | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events WHERE kind IN (${kinds.map(() => "?").join(", ")})
+       AND ref = ? ORDER BY id DESC LIMIT 1`,
+    ).get(...kinds, ref) as Row | undefined;
+    return row ? (fromRow(row).data ?? undefined) : undefined;
+  }
+
   /** Every task with an event of `kind` carrying `ref` (a message id → the tasks it attached to). */
   taskIdsWithRef(kind: TaskEventKind, ref: string): string[] {
     // Every card in a snapshot reads its message's reach here (INF-4464).
@@ -711,6 +725,36 @@ export class TaskEventStore {
         "SELECT MAX(at) AS at FROM task_events WHERE task_id = ? AND kind = ? AND (ref IS NULL OR ref != ?)",
       )
       .get(taskId, kind, ref) as { at: number | null } | undefined;
+    return row?.at ?? undefined;
+  }
+
+  /**
+   * When the task was last steered by anything but a choice or reply on
+   * one of `cardIds`: a steer's `cardId` names the card it carried, and a
+   * steer no card carried has none, which the `COALESCE` keeps counting.
+   */
+  latestSteerAtNotFromCards(taskId: string, cardIds: readonly string[]): number | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT MAX(at) AS at FROM task_events WHERE task_id = ? AND kind = 'steered'
+       AND COALESCE(CASE WHEN json_valid(data_json) THEN json_extract(data_json, '$.cardId') END, '')
+         NOT IN (SELECT value FROM json_each(?))`,
+    ).get(taskId, JSON.stringify(cardIds)) as { at: number | null } | undefined;
+    return row?.at ?? undefined;
+  }
+
+  /** The first event of either kind on the task at or after a moment. */
+  firstAtSince(
+    taskId: string,
+    kinds: readonly [TaskEventKind, TaskEventKind],
+    since: number,
+  ): number | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT MIN(at) AS at FROM task_events WHERE task_id = ? AND kind IN (?, ?) AND at >= ?",
+    ).get(taskId, ...kinds, since) as { at: number | null } | undefined;
     return row?.at ?? undefined;
   }
 

@@ -5,6 +5,7 @@ import { catalogEntry } from "@shared/providers";
 import {
   type OtherHome,
   STANDBY_CHANGE,
+  STANDBY_COPY_PACKS_CHANGE,
   STANDBY_SECRETS_CHANGE,
   STANDBY_SECRETS_HYBRID_CHANGE,
   STANDBY_TAKE_OVER_CHANGE,
@@ -126,6 +127,7 @@ export function standbyCopies(
     read: Promise<Awaited<ReturnType<OutgoingHomeMove["takeOverFacts"]>> | null>;
   } | null = null;
   const stream = new StandbyStream({
+    ...(services.step ? { step: services.step } : {}),
     userData,
     claudeDir: defaultClaudeConfigDir(hostEnv()),
     stagingDir: join(userData, STANDBY_STAGING),
@@ -143,6 +145,7 @@ export function standbyCopies(
       emit("inf:standby:views", views());
     },
     speaksCopy: (deviceId) => speaks(deviceId, STANDBY_CHANGE),
+    speaksPacks: (deviceId) => speaks(deviceId, STANDBY_COPY_PACKS_CHANGE),
     onReach: (listener) => workDevices.onWorkDevice((contact) => listener(contact.deviceId)),
     speaksTakeOver: (deviceId) =>
       workDevices.version(deviceId)?.changes?.includes(STANDBY_TAKE_OVER_CHANGE) ?? false,

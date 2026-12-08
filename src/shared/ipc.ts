@@ -160,7 +160,37 @@ const appInfoSchema = z.object({
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
-export const invokeContract = {
+/**
+ * The contract's type by its groups' names. Left to inference, the whole
+ * contract's type grows past the length the compiler writes into a
+ * declaration file (TS7056); no channel is in two groups, so the
+ * intersection is the spread below.
+ */
+type InvokeContract = {
+  "inf:app:healthcheck": {
+    effect: "read";
+    surface: "core";
+    reach: "views";
+    request: z.ZodTuple<[], null>;
+    response: typeof appInfoSchema;
+  };
+} & typeof talkChannels &
+  typeof deviceChannels &
+  typeof cardChannels &
+  typeof signInChannels &
+  typeof modelChannels &
+  typeof upkeepChannels &
+  typeof knowledgeChannels &
+  typeof taskChannels &
+  typeof settingsChannels &
+  typeof secretsChannels &
+  typeof shellChannels &
+  typeof activityChannels &
+  typeof panelChannels &
+  typeof ownWindowChannels &
+  typeof workChannels;
+
+export const invokeContract: InvokeContract = {
   "inf:app:healthcheck": {
     effect: "read",
     surface: "core",

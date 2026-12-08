@@ -2,14 +2,15 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ResourceWatch } from "./resourceWatch";
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
 // The reviews of the connector's resource watch: a read round that throws must
 // not stop the rounds after it, or a subscriber hears nothing more until the
 // app restarts, and the change that round read must be read again with no push
-// and told, once to each session; a listen that throws must leave its change
-// for the next listen.
+// and told, once to each session, with a wait that grows up to a minute while
+// the failure lasts; a listen that throws must leave its change for the next listen.
 describe("ResourceWatch", () => {
   it("reads a round that threw again with no push, and tells its change once", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -130,5 +131,72 @@ describe("ResourceWatch", () => {
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([
       "infinitary://cards",
     ]);
+  });
+
+  it("waits twice as long after each further failed round, up to a minute", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const start = Date.now();
+    const readAt: number[] = [];
+    let cards = [{ id: "card-ship", title: "Ship the release?" }];
+    const watch = new ResourceWatch({
+      store: {
+        subscriptions: () => [
+          { service: "chat-bridge", session: "a3b9b2db43a3d0fb", uris: ["infinitary://cards"] },
+        ],
+        heardFrom: () => {},
+        closeSession: () => {},
+      },
+      read: async () => {
+        readAt.push(Date.now() - start);
+        return { cards };
+      },
+      hears: () => {
+        throw new Error("connector.json could not be read");
+      },
+      gatherMs: 0,
+    });
+    watch.seen("infinitary://cards", { cards });
+
+    cards = [...cards, { id: "card-crawl", title: "Stop the nightly crawl?" }];
+    watch.pushed("inf:cards");
+    await vi.advanceTimersByTimeAsync(242_000);
+
+    // Waits of 2, 4, 8, 16 and 32 seconds, then a minute each.
+    expect(readAt).toEqual([0, 2_000, 6_000, 14_000, 30_000, 62_000, 122_000, 182_000, 242_000]);
+  });
+
+  it("reads a push at once while a failed round waits a minute for its retry", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let cards = [{ id: "card-ship", title: "Ship the release?" }];
+    let failing = true;
+    const watch = new ResourceWatch({
+      store: {
+        subscriptions: () => [
+          { service: "chat-bridge", session: "a3b9b2db43a3d0fb", uris: ["infinitary://cards"] },
+        ],
+        heardFrom: () => {},
+        closeSession: () => {},
+      },
+      read: async () => ({ cards }),
+      hears: () => {
+        if (failing) throw new Error("connector.json could not be read");
+        return true;
+      },
+      gatherMs: 0,
+    });
+    watch.seen("infinitary://cards", { cards });
+
+    cards = [...cards, { id: "card-crawl", title: "Stop the nightly crawl?" }];
+    watch.pushed("inf:cards");
+    // Six failed rounds: the next retry is a minute away.
+    await vi.advanceTimersByTimeAsync(62_000);
+
+    failing = false;
+    watch.pushed("inf:cards");
+    const heard = watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 1_000 });
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(await heard).toEqual(["infinitary://cards"]);
   });
 });

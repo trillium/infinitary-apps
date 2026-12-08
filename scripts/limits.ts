@@ -1271,6 +1271,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
   },
+  // As the launcher's listen backoff (docs/connector.md, "Resources"), so the two retry alike.
+  "src/core/connector/resourceWatch.ts": {
+    RETRY_CEILING_MS: "a round that keeps failing is read again at most each minute; a push reads it a quarter second later",
+  },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",
   },

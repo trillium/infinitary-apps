@@ -136,8 +136,12 @@ export class ResourceWatch {
   }
 
   private tell(uris: string[]): void {
-    for (const one of this.options.store.subscriptions()) {
-      if (!this.options.hears(one.service)) continue;
+    // Every session that hears is found before any is told, so a throw leaves
+    // none told and the next round tells each once.
+    const hearing = this.options.store
+      .subscriptions()
+      .filter((one) => this.options.hears(one.service));
+    for (const one of hearing) {
       const hit = one.uris.filter((uri) => uris.includes(uri));
       if (hit.length === 0) continue;
       const key = keyOf(one.service, one.session);

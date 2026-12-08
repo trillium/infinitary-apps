@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "catalog-plural-forms-table",
+      "reason": "The message catalog check reads each language's plural forms from a table held to Electron's own plural rules instead of the Node that runs it, so a newer Node no longer fails an unchanged catalog; only how the project is checked changes."
+    }
+  ]
+}

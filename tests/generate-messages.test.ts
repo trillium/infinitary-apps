@@ -107,6 +107,16 @@ describe("the message compiler", () => {
     );
   });
 
+  // The plural forms come from a table held to the app's runtime, not from the
+  // Node running the compiler, so a language the table lacks is refused rather
+  // than left with its plural forms unchecked.
+  it("refuses a language with no row of plural forms", () => {
+    const { problems } = compileCatalogs({ en: english, sv: english });
+    expect(problems).toEqual([
+      expect.stringContaining("messages/sv: sv has no row in PLURAL_FORMS"),
+    ]);
+  });
+
   it("refuses a hand-written pseudo-language and a placeholder that is not one", () => {
     const { problems } = compileCatalogs({
       en: JSON.stringify({ ...catalog, fileAdd: "Add {file name}" }),

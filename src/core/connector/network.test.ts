@@ -514,17 +514,28 @@ describe("whom an Allow approves", () => {
     expect(raised.map((card) => card.id)).toEqual(["card-connector-chat-assistant"]);
   });
 
-  it("gives a second sign-in of an allowed client a code at once", async () => {
+  it("gives a second sign-in of an allowed client a code at once, with no second card", async () => {
     const client = await register("Chat Assistant");
     const challenge = pkce().challenge;
     const first = await signInPage(client, challenge);
-    const second = await signInPage(client, challenge);
     connector.allow("chat-assistant");
     expect((await waitFor(first)).redirect).toContain("code=");
-    expect((await waitFor(second)).redirect).toContain("code=");
+    const second = await fetch(authorizeUrl(client, challenge), { redirect: "manual" });
+    expect(new URL(second.headers.get("location") ?? "").searchParams.get("code")).toBeTruthy();
+    expect(raised.map((card) => card.id)).toEqual(["card-connector-chat-assistant"]);
   });
 
-  it("asks on its own card when another client claims the name of a removed service", async () => {
+  it("gives no code to a removed client when a key for the same name is allowed", async () => {
+    const client = await register("Chat Assistant");
+    const id = await signInPage(client, pkce().challenge);
+    connector.remove("chat-assistant");
+    expect(connector.makeKey("chat-assistant")).toBeUndefined();
+    connector.allow("chat-assistant");
+    expect(connector.store.get("chat-assistant")?.state).toBe("connected");
+    expect(await waitFor(id)).toEqual({ waiting: true });
+  });
+
+  it("asks on its own card when a client claims the name of a removed service", async () => {
     const client = await register("Chat Assistant");
     const id = await signInPage(client, pkce().challenge);
     connector.decline("chat-assistant");
@@ -534,7 +545,7 @@ describe("whom an Allow approves", () => {
     const again = await signInPage(client, pkce().challenge);
     expect(raised.at(-1)?.id).toBe("card-connector-chat-assistant-2");
     expect(await waitFor(again)).toEqual({ waiting: true });
-    expect(connector.store.get("chat-assistant")?.clients).toEqual([]);
+    expect(connector.store.get("chat-assistant")?.client).toBeUndefined();
   });
 
   it("answers temporarily_unavailable once ten services wait on a card", async () => {

@@ -133,7 +133,6 @@ export class ConnectorNetwork {
   private error: string | undefined;
   private readonly signIns = new Map<string, SignIn>();
   private readonly codes = new Map<string, Code>();
-  /** A client's service while its sign-in is open, so a retry asks on the same card. */
   private readonly port: number;
   private readonly now: () => number;
   private readonly commandOn: () => boolean;
@@ -424,7 +423,7 @@ export class ConnectorNetwork {
     for (let n = 1; ; n += 1) {
       const name = n === 1 ? base : `${base.slice(0, CLIENT_NAME_CHARS - 4)}-${n}`;
       const found = this.connector.store.get(name);
-      if (!found || found.clients.includes(clientId)) return name;
+      if (!found || found.client === clientId) return name;
     }
   }
 
@@ -468,8 +467,8 @@ export class ConnectorNetwork {
     const answered = this.connector.beginSignIn(service);
     // The client whose sign-in raised the card is the one its Allow approves, even if the
     // sign-in ends first; the service stays pending, so no code is minted before the Allow.
-    if (raised) this.connector.store.approveClient(service, clientId);
-    const known = this.connector.store.get(service)?.clients.includes(clientId) === true;
+    if (raised) this.connector.store.setClient(service, clientId);
+    const known = this.connector.store.get(service)?.client === clientId;
     if (answered === "refused") {
       back({ error: "access_denied" });
       return;
@@ -503,7 +502,7 @@ export class ConnectorNetwork {
     const found = this.connector.store.get(signIn.service);
     const target = new URL(signIn.redirect);
     const go = (params: Record<string, string>): void => {
-      this.endSignIn(id);
+      this.signIns.delete(id);
       for (const [key, value] of Object.entries(params)) target.searchParams.set(key, value);
       if (signIn.state !== undefined) target.searchParams.set("state", signIn.state);
       json(response, 200, { redirect: target.toString() });
@@ -513,8 +512,8 @@ export class ConnectorNetwork {
       return;
     }
     // A service connects only through its card's Allow, and only the client that raised the
-    // card is on it: a key made in Settings for another name leaves this client waiting.
-    if (found.state !== "connected" || !found.clients.includes(signIn.client)) {
+    // card is on it: the same name connected again after a Remove, by a key, leaves this client waiting.
+    if (found.state !== "connected" || found.client !== signIn.client) {
       json(response, 200, { waiting: true });
       return;
     }
@@ -534,12 +533,6 @@ export class ConnectorNetwork {
       const one = store.get(name);
       return one?.viaNetwork === true && one.state === "pending";
     }).length;
-  }
-
-  private endSignIn(id: string): void {
-    const signIn = this.signIns.get(id);
-    if (!signIn) return;
-    this.signIns.delete(id);
   }
 
   private mintCode(about: Omit<Code, "expires">): string {
@@ -604,7 +597,7 @@ export class ConnectorNetwork {
 
   private prune(): void {
     const at = this.now();
-    for (const [id, one] of this.signIns) if (one.expires <= at) this.endSignIn(id);
+    for (const [id, one] of this.signIns) if (one.expires <= at) this.signIns.delete(id);
     for (const [id, one] of this.codes) if (one.expires <= at) this.codes.delete(id);
   }
 }

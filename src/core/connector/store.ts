@@ -110,8 +110,8 @@ type Service = {
   channels: Record<string, Channel>;
   /** What a service on the network presents; removing the service removes all of it. */
   credentials: Credential[];
-  /** The OAuth client ids the captain allowed for this service, so a client that only claims its name is asked again. */
-  clients: string[];
+  /** The OAuth client whose sign-in raised this service's connect card; the card's Allow is what approves it, so a client that only claims the name is asked again. */
+  client?: string;
   /** The service first asked through the network door, so its connect card says so. */
   viaNetwork?: boolean;
 };
@@ -165,9 +165,7 @@ function serviceOf(raw: unknown): Service | undefined {
         )
       : [],
     ...(one.viaNetwork === true ? { viaNetwork: true } : {}),
-    clients: Array.isArray(one.clients)
-      ? (one.clients as unknown[]).filter((c): c is string => typeof c === "string")
-      : [],
+    ...(typeof one.client === "string" ? { client: one.client } : {}),
   };
 }
 
@@ -278,7 +276,6 @@ export class ConnectorStore {
       picks: [],
       channels: {},
       credentials: [],
-      clients: [],
     };
     this.services.push(service);
     this.save();
@@ -467,12 +464,11 @@ export class ConnectorStore {
     );
   }
 
-  /** The captain allowed this OAuth client for the service. */
-  approveClient(name: string, client: string): void {
+  /** Records the OAuth client whose sign-in raised the service's card; only that card's Allow approves it. */
+  setClient(name: string, client: string): void {
     const service = this.get(name);
-    if (!service || service.clients.includes(client)) return;
-    service.clients.push(client);
-    service.clients = service.clients.slice(-20);
+    if (!service || service.client === client) return;
+    service.client = client;
     this.save();
   }
 

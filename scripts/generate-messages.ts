@@ -245,14 +245,35 @@ function placeholdersOf(message: Message): string[] {
   return [...names].sort();
 }
 
-/** The plural forms a language's messages must each give, from the runtime's own plural rules. */
-function categoriesOf(tag: string): string[] {
-  return [...new Intl.PluralRules(tag).resolvedOptions().pluralCategories].sort();
-}
+/**
+ * The plural forms each catalog language's messages give, in name order: the
+ * forms the app's own runtime picks from, Electron's `Intl.PluralRules`. They
+ * are written here rather than read from the Node that runs this compiler,
+ * because each Node carries its own CLDR plural rules, and a newer Node can
+ * give a language a form Electron never picks, so the check's verdict would
+ * turn on which Node ran it. `tests/plural-forms.test.ts` holds this
+ * table to Electron's own rules.
+ */
+export const PLURAL_FORMS: Readonly<Record<string, readonly Intl.LDMLPluralRule[]>> = {
+  ar: ["few", "many", "one", "other", "two", "zero"],
+  de: ["one", "other"],
+  en: ["one", "other"],
+  es: ["many", "one", "other"],
+  fr: ["many", "one", "other"],
+  ja: ["other"],
+  ko: ["other"],
+  "pt-BR": ["many", "one", "other"],
+  ru: ["few", "many", "one", "other"],
+  vi: ["other"],
+  "zh-Hans": ["other"],
+  "zh-Hant": ["other"],
+};
 
 function checkPluralForms(message: Message, tag: string, where: string, problems: string[]): void {
   if (message.kind !== "plural") return;
-  const wanted = categoriesOf(tag);
+  // A language without a row is refused once, by `compileCatalogs`, rather than once per plural message.
+  const wanted: readonly string[] | undefined = PLURAL_FORMS[tag];
+  if (!wanted) return;
   const given = [...message.forms.keys()].sort();
   const missing = wanted.filter((category) => !given.includes(category));
   const unused = given.filter((category) => !wanted.includes(category));
@@ -739,6 +760,10 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
       problems.push(`${CATALOG_DIR}/${tag}: ${tag} is not a language tag`);
       continue;
     }
+    if (!PLURAL_FORMS[tag])
+      problems.push(
+        `${CATALOG_DIR}/${tag}: ${tag} has no row in PLURAL_FORMS (scripts/generate-messages.ts); add the forms Electron's Intl.PluralRules gives it`,
+      );
     const catalog = parseCatalog(tag, source, problems);
     checkTranslation(tag, catalog, english, problems);
     translations.push([tag, catalog]);

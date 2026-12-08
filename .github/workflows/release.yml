@@ -1256,7 +1256,7 @@ jobs:
             MAIN_ARGS=(--main "$MAIN_COMMIT")
           fi
           node scripts/verify-fork-release.mjs artifact "dist/mac-universal/$APP_NAME" \
-            --version "$VERSION" --source "$SOURCE_COMMIT" "${MAIN_ARGS[@]}"
+            --version "$VERSION" --source "$SOURCE_COMMIT" ${MAIN_ARGS[@]+"${MAIN_ARGS[@]}"}
 
       - name: Verify the signed app
         id: signed-app

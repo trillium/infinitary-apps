@@ -91,8 +91,15 @@ export class ResourceWatch {
     if (this.timer || this.closed) return;
     this.timer = setTimeout(() => {
       this.timer = undefined;
-      // One read round at a time, so two rounds never race on a digest.
-      this.reading = this.reading.then(() => this.readMarked());
+      // One read round at a time, so two rounds never race on a digest. A round
+      // that throws ends there: left rejected, the chain would skip every later one.
+      this.reading = this.reading
+        .then(() => this.readMarked())
+        .catch((error: unknown) =>
+          console.warn(
+            `[connector] a resource watch round failed: ${error instanceof Error ? error.message : String(error)}`,
+          ),
+        );
     }, this.options.gatherMs ?? GATHER_MS);
     this.timer.unref?.();
   }

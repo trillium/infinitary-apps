@@ -5,18 +5,27 @@ import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
-import { startWebView, type WebView, type WebViewLocalAnswer, webViewAsked } from "./webView";
+import {
+  startWebView,
+  type WebView,
+  type WebViewLocalAnswer,
+  webViewAsked,
+  webViewReach,
+} from "./webView";
 
 /**
  * Opens the web view when the run asks for it (docs/web-view.md). The
- * setting is `INFINITARY_WEB_VIEW`: `1` serves loopback alone; one private
- * address of this Mac (a Tailscale `100.x` address, say) serves loopback and
- * that address. Absent, nothing listens. `INFINITARY_WEB_VIEW_PORT` names a
- * port.
+ * setting is `INFINITARY_WEB_VIEW`: `1` serves loopback alone; this Mac's
+ * Tailscale address serves loopback and that address, and any other address
+ * is refused. Absent, nothing listens. `INFINITARY_WEB_VIEW_PORT` names a
+ * port; `INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full
+ * reach, which otherwise watches. The link is never logged: a command on
+ * this Mac asks for it once with the key written under the data folder.
  */
 async function begin(options: {
   shell: Shell;
   mainDir: string;
+  dataDir: string;
   keyReminders: KeyReminderStore;
   cardOverlay: CardOverlayHost;
 }): Promise<WebView | null> {
@@ -56,13 +65,15 @@ async function begin(options: {
     dispatch: (channel, args, viewer) => shell.dispatch(channel, args, viewer),
     onPush,
     local,
+    // Saves which panels are open on this Mac: a change a watching page may not make.
+    localChanges: new Set(["inf:keyboard:panels"]),
     rendererDir: join(options.mainDir, "../renderer"),
     setting: setting,
+    reach: webViewReach(settingFrom(process.env, "WEB_VIEW_REACH")),
+    linkKeyFile: join(options.dataDir, "web-view", "key"),
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
-  // The one place the token is shown: the captain's own console.
-  for (const link of web.links) console.info(`[infinitary] web view: open ${link}`);
   return web;
 }
 

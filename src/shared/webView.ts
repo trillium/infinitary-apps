@@ -11,6 +11,21 @@ import { z } from "zod";
 /** Where the page opens its WebSocket. */
 export const WEB_VIEW_SOCKET_PATH = "/web-view/socket";
 
+/**
+ * Where a command on this Mac asks for the web view's link, once, with the
+ * key the run wrote (docs/web-view.md, "The link").
+ */
+export const WEB_VIEW_LINK_PATH = "/web-view/link";
+
+/** The header the link's key travels in, as the one line of its key file. */
+export const WEB_VIEW_KEY_HEADER = "x-infinitary-web-view-key";
+
+/**
+ * What a page may ask: `watch` reads alone (the default); `full` is the
+ * captain's every request, only when the run asks for it.
+ */
+export type WebViewReach = "watch" | "full";
+
 /** The port the web view listens on unless a run names another. */
 export const WEB_VIEW_DEFAULT_PORT = 47624;
 
@@ -79,7 +94,7 @@ export const WEB_VIEW_TOKEN_KEY = "token";
  */
 // i18n-exempt: shown before the catalog has loaded
 export const WEB_VIEW_NO_LINK_WORDS =
-  "Open the link Infinitary printed on the computer that serves this page; it carries the token.";
+  "Ask Infinitary for the link on the computer that serves this page (its log names the command); the link carries the token.";
 // i18n-exempt: shown before the catalog has loaded
 export const WEB_VIEW_REFUSED_WORDS = "The link's token was refused.";
 

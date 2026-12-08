@@ -1,25 +1,29 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
-import { type AddressInfo, isIP } from "node:net";
-import { extname, join, normalize, sep } from "node:path";
+import { type AddressInfo, BlockList, isIP } from "node:net";
+import { dirname, extname, join, normalize, sep } from "node:path";
 import type { Duplex } from "node:stream";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { listenAddresses } from "@core/connection/addresses";
 import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
+  invokeContract,
   PROGRAM_ONLY_CHANNELS,
   type PushChannel,
 } from "@shared/ipc";
 import {
   redactLogText,
+  WEB_VIEW_KEY_HEADER,
+  WEB_VIEW_LINK_PATH,
   WEB_VIEW_LOG_TEXT_MAX,
   WEB_VIEW_LOGS_PATH,
   WEB_VIEW_SOCKET_PATH,
   WEB_VIEW_TOKEN_KEY,
   type WebViewLogEntry,
+  type WebViewReach,
   type WebViewReplyFrame,
   webViewRequestFrame,
 } from "@shared/webView";
@@ -35,11 +39,13 @@ import { type RawData, WebSocket, WebSocketServer } from "ws";
  * shell's, which validates every request against the contract) and the
  * window's pushes out. It names no channel of the core.
  *
- * Who gets in: it listens on loopback unless the run names one private
- * address of this Mac (`listenAddresses`, never a wildcard), and every
- * socket must open with the run's token, a hello in its first ten seconds.
- * The page itself is the same public bundle the app ships, so it is served
- * to anyone who can reach the port; nothing it shows comes from it.
+ * Who gets in: it listens on loopback unless the run names this Mac's
+ * Tailscale address (`tailnetAddress`, then `listenAddresses`), it answers
+ * only a peer on loopback or the tailnet and a desk browser, and every
+ * socket must open with the run's token, a hello in its first ten seconds,
+ * from a page of its own Origin. The page itself is the same public bundle
+ * the app ships; nothing it shows comes from it. A page watches (reads
+ * alone) unless the run asks for the captain's full reach.
  */
 
 const HELLO_MS = 10_000;
@@ -75,10 +81,28 @@ const TYPES: Record<string, string> = {
   ".map": "application/json",
 };
 
+/**
+ * The addresses Tailscale gives a device: its shared IPv4 range and its own
+ * IPv6 prefix. The home and office ranges, link-local and every public
+ * address are outside it.
+ */
+const TAILNET = new BlockList();
+TAILNET.addSubnet("100.64.0.0", 10, "ipv4");
+TAILNET.addSubnet("fd7a:115c:a1e0::", 48, "ipv6");
+
+const LOOPBACK = new BlockList();
+LOOPBACK.addSubnet("127.0.0.0", 8, "ipv4");
+LOOPBACK.addAddress("::1", "ipv6");
+
 /** What a request that only this computer's own window can answer is told. */
 const NOT_IN_A_BROWSER =
   // i18n-exempt: an answer's error on the wire, logged by the page
   "This is not available in the web view. Use Infinitary on the computer that serves it.";
+
+/** What a change asked of a page that only watches is told. */
+const WATCH_ONLY =
+  // i18n-exempt: an answer's error on the wire, logged by the page
+  "This web view only watches. Start Infinitary with INFINITARY_WEB_VIEW_REACH=full to act from it.";
 
 export type WebViewClient = {
   /** Sends one push to this page alone. */
@@ -102,10 +126,20 @@ export type WebViewOptions = {
   onPush: (listener: (channel: PushChannel, payload: unknown) => void) => () => void;
   /** Requests that are the window's own, which a page answers with what a browser can honestly say. */
   local: Partial<Record<string, WebViewLocalAnswer>>;
+  /** The local answers that change this Mac (a saved setting), refused to a page that watches. */
+  localChanges?: ReadonlySet<string>;
   /** The built renderer folder (the folder holding `index.html`). */
   rendererDir: string;
-  /** Names the setting: `1`, `true` or `loopback` for loopback, or one private address of this Mac. */
+  /** Names the setting: `1`, `true` or `loopback` for loopback, or this Mac's Tailscale address. */
   setting: string;
+  /** `watch` (the default) answers read requests alone; `full` answers the captain's every request. */
+  reach?: WebViewReach;
+  /**
+   * Where the run writes the key that asks for the link once, as the header
+   * line `curl -H @<file>` sends; readable by this account alone, removed on
+   * close. Without it the link is never served.
+   */
+  linkKeyFile?: string;
   port: number;
   /** A test hands its own token; a run makes a fresh one. */
   token?: string;
@@ -129,9 +163,10 @@ export type WebView = {
   clientLogs(limit?: number): ClientLogLine[];
   /** Where it listens, as `host:port`. */
   addresses: string[];
-  /** The addresses a person opens, token included. */
+  /** The addresses a person opens, token included. Never logged: asked once at `WEB_VIEW_LINK_PATH`. */
   links: string[];
   token: string;
+  reach: WebViewReach;
   close(): Promise<void>;
 };
 
@@ -141,6 +176,67 @@ export function webViewAddress(setting: string): string | undefined {
   if (word === "" || word === "1" || word === "true" || word === "on" || word === "loopback")
     return undefined;
   return setting.trim();
+}
+
+/**
+ * Whether an address is one Tailscale gives a device. The only address
+ * besides loopback the web view listens on or answers a peer from.
+ */
+export function onTailnet(address: string): boolean {
+  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const family = isIP(plain);
+  return family !== 0 && TAILNET.check(plain, family === 4 ? "ipv4" : "ipv6");
+}
+
+/** Whether a peer's address is loopback or on the tailnet: the only peers the web view answers. */
+export function peerIsOurs(address: string | undefined): boolean {
+  if (!address) return false;
+  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const family = isIP(plain);
+  if (family === 0) return false;
+  return LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6") || onTailnet(plain);
+}
+
+/** Whether a peer's address is this Mac's loopback. */
+function peerIsLoopback(address: string | undefined): boolean {
+  const plain = (address ?? "").toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const family = isIP(plain);
+  return family !== 0 && LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6");
+}
+
+/**
+ * The address a setting names when it is this Mac's Tailscale address, or
+ * an error naming what passes. Loopback (`undefined`) always passes; a home
+ * or office address, a LAN or public one, or a wildcard never does.
+ */
+export function tailnetAddress(chosen: string | undefined): string | undefined {
+  if (chosen === undefined || peerIsLoopback(chosen)) return undefined;
+  if (onTailnet(chosen)) return chosen;
+  throw new Error(
+    `${chosen} is not a Tailscale address. The web view listens on loopback, or on loopback and this Mac's Tailscale address (100.64.0.0/10 or fd7a:115c:a1e0::/48).`,
+  );
+}
+
+/**
+ * Whether a browser is a desk browser: a computer's or a tablet's. A phone's
+ * browser names itself an iPhone, an iPod, a Windows Phone, or an Android or
+ * Firefox that is Mobile; an iPad and an Android tablet do not.
+ */
+export function deskBrowser(userAgent: string | undefined): boolean {
+  const agent = userAgent ?? "";
+  return !/\b(iPhone|iPod|Windows Phone)\b|\bAndroid\b.*\bMobile\b|\bMobile\b.*\bFirefox\b/i.test(
+    agent,
+  );
+}
+
+/** What a reach setting asks: `full` alone gives the captain's reach; anything else watches. */
+export function webViewReach(setting: string | undefined): WebViewReach {
+  return setting?.trim().toLowerCase() === "full" ? "full" : "watch";
+}
+
+/** Whether a page of this reach may ask a core channel: a watching page reads alone. */
+export function reachAllows(reach: WebViewReach, channel: CoreInvokeChannel): boolean {
+  return reach === "full" || invokeContract[channel].effect === "read";
 }
 
 /** Whether a setting asks for the web view at all. */
@@ -183,9 +279,13 @@ export function tokenMatches(presented: string, expected: string): boolean {
 export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const log = options.log ?? (() => {});
   const token = options.token ?? randomBytes(24).toString("base64url");
-  const chosen = webViewAddress(options.setting);
-  // Loopback, plus the one private address when the run names it.
+  const reach = options.reach ?? "watch";
+  const chosen = tailnetAddress(webViewAddress(options.setting));
+  // Loopback, plus this Mac's Tailscale address when the run names it.
   const addresses = listenAddresses(chosen);
+  // The key that asks for the link, and whether the link was shown.
+  const linkKey = randomBytes(24).toString("base64url");
+  let linkShown = false;
   const root = normalize(options.rendererDir);
   const reaches = new Set<string>(
     CORE_INVOKE_CHANNELS.filter((c) => !PROGRAM_ONLY_CHANNELS.has(c)),
@@ -221,6 +321,19 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     bound.push(`${address}:${(server.address() as AddressInfo).port}`);
   }
 
+  if (options.linkKeyFile) {
+    const file = options.linkKeyFile;
+    try {
+      await mkdir(dirname(file), { recursive: true, mode: 0o700 });
+      await rm(file, { force: true });
+      await writeFile(file, `${WEB_VIEW_KEY_HEADER}: ${linkKey}\n`, { mode: 0o600, flag: "wx" });
+    } catch (caught) {
+      stopPushes();
+      await Promise.all(servers.map(close));
+      throw caught;
+    }
+  }
+
   async function serve(
     request: IncomingMessage,
     response: import("node:http").ServerResponse,
@@ -233,8 +346,24 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       });
       response.end(body);
     };
+    if (!peerIsOurs(request.socket.remoteAddress))
+      // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+      return plain(403, "Only this Mac and its tailnet reach the web view.");
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
     if (!hostIsOurs(request.headers.host)) return plain(421, "Unrecognized host.");
+    if (!deskBrowser(request.headers["user-agent"]))
+      // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+      return plain(403, "Open the web view in a computer's or a tablet's browser.");
+    if (!originIsOurs(request))
+      // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+      return plain(403, "Another site's page cannot ask the web view.");
+    let linkPath: string | undefined;
+    try {
+      linkPath = new URL(request.url ?? "/", "http://web-view.invalid").pathname;
+    } catch {
+      linkPath = undefined;
+    }
+    if (linkPath === WEB_VIEW_LINK_PATH) return showLink(request, plain);
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
     if (request.method !== "GET" && request.method !== "HEAD") return plain(405, "GET only.");
     let pathname: string;
@@ -284,6 +413,37 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   }
 
   /**
+   * The link, shown once and only on demand: to a request from this Mac's
+   * loopback that carries no Origin (so no page can ask it) and the key the
+   * run wrote to `linkKeyFile`. A second ask is refused: start the app again
+   * for a new link.
+   */
+  function showLink(request: IncomingMessage, plain: (code: number, body: string) => void) {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "POST") return plain(405, "POST only.");
+    if (!peerIsLoopback(request.socket.remoteAddress) || request.headers.origin !== undefined)
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(403, "Ask for the link on this Mac, from a command.");
+    const presented = request.headers[WEB_VIEW_KEY_HEADER];
+    if (!options.linkKeyFile || typeof presented !== "string" || !tokenMatches(presented, linkKey))
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(401, "Key needed.");
+    if (linkShown)
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(410, "The link was already shown. Start Infinitary again for a new one.");
+    linkShown = true;
+    // i18n-exempt: a log line
+    log("web view: the link was shown once, on demand");
+    return plain(200, `${linksOf().join("\n")}\n`);
+  }
+
+  /** Whether a request carries no Origin, or the Origin of a page this door served at the address it was reached by. */
+  function originIsOurs(request: IncomingMessage): boolean {
+    const origin = request.headers.origin;
+    return origin === undefined || origin === `http://${request.headers.host}`;
+  }
+
+  /**
    * The read endpoint: the lines pages reported, as JSON, for whoever holds
    * the run's token as a bearer. `?limit=` bounds the lines and `?refresh=1`
    * first asks every open page to send again what it still holds. It sets no
@@ -325,9 +485,19 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       socket.write(`HTTP/1.1 ${line}\r\nconnection: close\r\ncontent-length: 0\r\n\r\n`);
       socket.destroy();
     };
+    if (!peerIsOurs(request.socket.remoteAddress)) {
+      // i18n-exempt: an HTTP status line a browser reads, not shown by the app
+      refuse("403 Forbidden");
+      return;
+    }
     if (!hostIsOurs(request.headers.host)) {
       // i18n-exempt: an HTTP status line a browser reads, not shown by the app
       refuse("421 Misdirected Request");
+      return;
+    }
+    if (!deskBrowser(request.headers["user-agent"])) {
+      // i18n-exempt: an HTTP status line a browser reads, not shown by the app
+      refuse("403 Forbidden");
       return;
     }
     const path = new URL(request.url ?? "/", "http://web-view.invalid").pathname;
@@ -454,10 +624,13 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       try {
         const local = options.local[channel];
         let value: unknown;
-        if (local) value = await local(args, client);
-        else if (reaches.has(channel))
+        if (local) {
+          if (reach === "watch" && options.localChanges?.has(channel)) throw new Error(WATCH_ONLY);
+          value = await local(args, client);
+        } else if (reaches.has(channel)) {
+          if (!reachAllows(reach, channel as CoreInvokeChannel)) throw new Error(WATCH_ONLY);
           value = await options.dispatch(channel as CoreInvokeChannel, args, viewer);
-        else throw new Error(NOT_IN_A_BROWSER);
+        } else throw new Error(NOT_IN_A_BROWSER);
         send(ws, { kind: "answer", id, ok: true, value: value === undefined ? null : value });
       } catch (caught) {
         send(ws, {
@@ -479,18 +652,30 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     ws.on("error", () => ws.terminate());
   }
 
-  const links = bound.map((where) => `http://${where}/#${WEB_VIEW_TOKEN_KEY}=${token}`);
+  function linksOf(): string[] {
+    return bound.map((where) => `http://${where}/#${WEB_VIEW_TOKEN_KEY}=${token}`);
+  }
+  const links = linksOf();
   // i18n-exempt: a log line
-  log(`web view: listening at ${bound.join(", ")}`);
+  log(
+    `web view: listening at ${bound.join(", ")}, ${reach === "full" ? "with the captain's full reach" : "watching (read requests alone)"}`,
+  );
+  if (options.linkKeyFile)
+    // i18n-exempt: a log line; it names the key's file, never the key or the link
+    log(
+      `web view: show its link once with: curl -sX POST -H @'${options.linkKeyFile}' http://${bound[0]}${WEB_VIEW_LINK_PATH}`,
+    );
   return {
     addresses: bound,
     links,
     token,
+    reach,
     clientLogs,
     async close() {
       stopPushes();
       for (const ws of clients) ws.terminate();
       await Promise.all(servers.map(close));
+      if (options.linkKeyFile) await rm(options.linkKeyFile, { force: true });
     },
   };
 }

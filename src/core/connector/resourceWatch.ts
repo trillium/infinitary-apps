@@ -7,7 +7,8 @@ import type { ConnectorStore } from "./store";
  * resources it reaches; a short while later each is read again and its
  * digest compared, so a push that changed nothing a resource shows sends
  * nothing. A changed resource waits for each subscribed session's next
- * listen, which the launcher keeps open beside its client.
+ * listen, which the launcher keeps open beside its client; a session whose
+ * service does not hear now, such as one paused, is told once it hears again.
  */
 
 /**
@@ -41,7 +42,11 @@ const ENDED_KEPT = 256;
 
 export type ResourceWatchOptions = {
   store: Pick<ConnectorStore, "subscriptions" | "heardFrom" | "closeSession">;
-  /** A resource's value as its tool answers it; a throw is a value too, such as a card that ended. */
+  /**
+   * A resource's value as its tool answers it, a refusal included, such as a
+   * card that is gone. A throw is a read that failed: the resource keeps the
+   * value it had and is read again on the next round.
+   */
   read: (uri: string) => Promise<unknown>;
   /** Whether a service hears updates now: connected, not paused, allowed to read. */
   hears: (service: string) => boolean;
@@ -62,6 +67,8 @@ export class ResourceWatch {
   readonly epoch = randomUUID();
   private readonly digests = new Map<string, string>();
   private readonly due = new Map<string, Set<string>>();
+  /** Changes for sessions whose service did not hear when they came, told when it hears again. */
+  private readonly missed = new Map<string, Set<string>>();
   private readonly waiting = new Map<string, Set<() => void>>();
   private readonly marked = new Set<string>();
   private readonly ended = new Set<string>();
@@ -141,19 +148,28 @@ export class ResourceWatch {
     this.marked.clear();
     /** Each changed resource and the digest it had before this round. */
     const changed = new Map<string, string>();
+    let failed: unknown;
     for (const uri of uris) {
       let digest: string;
       try {
         digest = digestOf(await this.options.read(uri));
       } catch (error) {
-        digest = digestOf({ refused: error instanceof Error ? error.message : String(error) });
+        // Measured against a failed read, an unchanged resource would be told
+        // twice, at the failure and at the next good read.
+        this.marked.add(uri);
+        failed ??= error;
+        continue;
       }
       const before = this.digests.get(uri);
       this.digests.set(uri, digest);
       // No value before is a baseline, such as the first read after a start.
       if (before !== undefined && before !== digest) changed.set(uri, before);
     }
-    if (changed.size === 0) return;
+    if (changed.size > 0) this.tellOrMark(changed);
+    if (failed !== undefined) throw failed;
+  }
+
+  private tellOrMark(changed: Map<string, string>): void {
     try {
       this.tell([...changed.keys()]);
     } catch (error) {
@@ -168,19 +184,41 @@ export class ResourceWatch {
   }
 
   private tell(uris: string[]): void {
-    // Every session that hears is found before any is told, so a throw leaves
-    // none told and the next round tells each once.
-    const hearing = this.options.store
+    // Whether each session hears is asked before any is told, so a throw
+    // leaves none told and the next round tells each once.
+    const sessions = this.options.store
       .subscriptions()
-      .filter((one) => this.options.hears(one.service));
-    for (const one of hearing) {
+      .map((one) => ({ ...one, hearing: this.options.hears(one.service) }));
+    for (const one of sessions) {
       const hit = one.uris.filter((uri) => uris.includes(uri));
       if (hit.length === 0) continue;
       const key = keyOf(one.service, one.session);
-      const due = this.due.get(key) ?? new Set<string>();
-      for (const uri of hit) due.add(uri);
-      this.due.set(key, due);
-      for (const wake of [...(this.waiting.get(key) ?? [])]) wake();
+      if (!one.hearing) {
+        this.add(this.missed, key, hit);
+        continue;
+      }
+      this.add(this.due, key, hit);
+      this.wake(key);
+    }
+  }
+
+  private add(to: Map<string, Set<string>>, key: string, uris: Iterable<string>): void {
+    const kept = to.get(key) ?? new Set<string>();
+    for (const uri of uris) kept.add(uri);
+    to.set(key, kept);
+  }
+
+  private wake(key: string): void {
+    for (const wake of [...(this.waiting.get(key) ?? [])]) wake();
+  }
+
+  /** A service hears again, such as one resumed: each session is told what changed meanwhile. */
+  hearsAgain(service: string): void {
+    for (const [key, uris] of [...this.missed]) {
+      if (!key.startsWith(keyOf(service, ""))) continue;
+      this.missed.delete(key);
+      this.add(this.due, key, uris);
+      this.wake(key);
     }
   }
 
@@ -203,12 +241,8 @@ export class ResourceWatch {
         .subscriptions()
         .find((one) => one.service === service && one.session === session);
       if (kept) {
-        const due = this.due.get(key) ?? new Set<string>();
-        for (const uri of kept.uris) {
-          due.add(uri);
-          if (!this.digests.has(uri)) this.marked.add(uri);
-        }
-        this.due.set(key, due);
+        this.add(this.due, key, kept.uris);
+        for (const uri of kept.uris) if (!this.digests.has(uri)) this.marked.add(uri);
         this.gather();
       }
     }
@@ -220,7 +254,10 @@ export class ResourceWatch {
         .find((one) => one.service === service && one.session === session);
       const due = [...(this.due.get(key) ?? [])];
       this.due.delete(key);
-      if (!hearing) return [];
+      if (!hearing) {
+        this.add(this.missed, key, due);
+        return [];
+      }
       return due.filter((uri) => kept?.uris.includes(uri));
     };
     if ((this.due.get(key)?.size ?? 0) === 0 && !this.closed) {
@@ -246,9 +283,10 @@ export class ResourceWatch {
     const key = keyOf(service, session);
     this.options.store.closeSession(service, session);
     this.due.delete(key);
+    this.missed.delete(key);
     this.ended.add(key);
     if (this.ended.size > ENDED_KEPT) this.ended.delete(this.ended.values().next().value as string);
-    for (const wake of [...(this.waiting.get(key) ?? [])]) wake();
+    this.wake(key);
   }
 
   /** The core stops: every waiting listen answers now, and nothing is read again. */

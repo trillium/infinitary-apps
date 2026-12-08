@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "7c080db9059e33bf"
+    "bdd9897f9d316760"
   "#the-sections":
     "acc8f324980df860"
   "#general":
@@ -21,6 +21,7 @@ description: Mỗi mục của Cài đặt chứa gì, với Chung và Giao di�
 ---
 
 Mở Cài đặt bằng ⌘, (Ctrl+, trên Linux và Windows), nút **Cài đặt** ở đầu cửa sổ, hoặc **Mở Cài đặt** trong tìm kiếm lệnh.
+Gõ tên một mục trong tìm kiếm lệnh sẽ mở mục đó.
 Các mục được liệt kê dọc bên trái.
 Phím mũi tên lên và xuống di chuyển giữa các mục, và Escape hoặc **Quay lại** rời khỏi Cài đặt.
 

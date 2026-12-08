@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "open-settings-section",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Open a Settings section by typing its name",
+      "body": "Command search opens a Settings section when you type its name, including a one-letter misspelling.",
+      "docsSite": ["settings"],
+      "picture": {
+        "dark": "open-settings-section-dark.webp",
+        "light": "open-settings-section-light.webp",
+        "alt": "Command search with intelligence typed and the Intelligence section chosen under Settings."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

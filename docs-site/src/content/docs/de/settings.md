@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "7c080db9059e33bf"
+    "bdd9897f9d316760"
   "#the-sections":
     "acc8f324980df860"
   "#general":
@@ -21,6 +21,7 @@ description: Was jeder Bereich der Einstellungen enthält – Allgemein und Ersc
 ---
 
 Öffne die Einstellungen mit ⌘, (Strg+, unter Linux und Windows), mit der Schaltfläche **Einstellungen** oben im Fenster oder mit **Einstellungen öffnen** in der Befehlssuche.
+Wenn du den Namen eines Bereichs in der Befehlssuche tippst, öffnet sich dieser Bereich.
 Die Bereiche stehen links untereinander.
 Die Pfeiltasten nach oben und unten wechseln zwischen ihnen, und Escape oder **Zurück** verlässt die Einstellungen.
 

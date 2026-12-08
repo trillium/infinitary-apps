@@ -722,6 +722,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
 };
 
+export function openSettingsSection(section: string): void {
+  // The search row carries the same section marker. The panel is the tab panel.
+  openSettingsAt(section, `[role="tabpanel"][data-settings-section="${CSS.escape(section)}"]`);
+}
+
 /**
  * Opens Settings at `section`, from anywhere, Settings included, and puts
  * focus on the first `place` there once the section draws it. A window that

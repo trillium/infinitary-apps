@@ -6067,6 +6067,7 @@
 "shellCommandSearchLabel" = "Buscar comandos y tarjetas";
 "shellCommandSearchList" = "Comandos y tarjetas";
 "shellCommandSearchNoMatch" = "No hay coincidencias";
+"shellCommandSearchSettings" = "Configuración";
 "shellComposerNoticeDismiss" = "Descartar el aviso";
 "shellConversationAnswered" = "Respondidas";
 "shellConversationCards" = "Tarjetas";

@@ -175544,6 +175544,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No matches`;
   }
+  function shellCommandSearchSettings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإعدادات`;
+      case "de":
+        return `Einstellungen`;
+      case "es":
+        return `Configuración`;
+      case "fr":
+        return `Réglages`;
+      case "ja":
+        return `設定`;
+      case "ko":
+        return `설정`;
+      case "pt-BR":
+        return `Ajustes`;
+      case "vi":
+        return `Cài đặt`;
+      case "zh-Hans":
+        return `设置`;
+      case "zh-Hant":
+        return `設定`;
+      case "en-XA":
+        return `[Šéţţîñĝš ~~~]`;
+      case "ar-XB":
+        return `‮Settings‬`;
+    }
+    return `Settings`;
+  }
   function shellComposerNoticeDismiss() {
     switch (currentLanguage()) {
       case "ar":
@@ -199199,6 +199228,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCommandSearchLabel,
     shellCommandSearchList,
     shellCommandSearchNoMatch,
+    shellCommandSearchSettings,
     shellComposerNoticeDismiss,
     shellConversationAnswered,
     shellConversationCards,
@@ -204765,6 +204795,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCommandSearchLabel": [],
     "shellCommandSearchList": [],
     "shellCommandSearchNoMatch": [],
+    "shellCommandSearchSettings": [],
     "shellComposerNoticeDismiss": [],
     "shellConversationAnswered": [],
     "shellConversationCards": [],

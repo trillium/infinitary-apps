@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Permitir";
 "settingsConnectorCardFrom" = "As mudanças dele aparecem como De %1$@. Ajustes, Integrações o lista, com Pausar e Remover.";
 "settingsConnectorCardIntro" = "Um programa deste computador chamado %1$@ pediu para se conectar pelo comando MCP. Cada item abaixo só é permitido enquanto estiver marcado.";
+"settingsConnectorCardIntroNetwork" = "Um programa da sua rede privada chamado %1$@ pediu para entrar no Infinitary. Cada item abaixo só é permitido enquanto estiver marcado.";
 "settingsConnectorCardMay" = "Ele pode";
 "settingsConnectorCardNotNow" = "Agora não";
 "settingsConnectorCardPress" = "Ele pode apertar, por conta própria";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Cliente de %1$@: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De %2$@. Não pressiona consentimentos.";
 "settingsConnectorGrants" = "Pode apertar: %1$@";
 "settingsConnectorIntro" = "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.";
+"settingsConnectorKeyDone" = "Concluído";
+"settingsConnectorKeyMake" = "Criar uma chave";
+"settingsConnectorKeyName" = "Nome do serviço";
+"settingsConnectorKeyShown" = "Chave de %1$@. Copie agora: ela aparece só uma vez.";
+"settingsConnectorKeys" = "Chaves e entradas: %1$@";
 "settingsConnectorKindAllows" = "Um sim guardado como permitido";
 "settingsConnectorKindBrowser" = "Entregar o navegador de uma tarefa";
 "settingsConnectorKindDanger" = "Apertar um botão destrutivo, como descartar uma tarefa";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Confirmar uma ação necessária";
 "settingsConnectorKindValidation" = "Aprovar um pedido de validação";
 "settingsConnectorLastUsed" = "Último uso %1$@";
+"settingsConnectorNetworkFailed" = "Não foi possível escutar na porta %1$@: %2$@";
+"settingsConnectorNetworkLead" = "Abre a porta %1$@ somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Escutando em 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Deixar serviços da minha rede privada se conectarem";
 "settingsConnectorNeverUsed" = "Ainda não usado";
 "settingsConnectorNoGrants" = "Não aperta consentimentos";
 "settingsConnectorPause" = "Pausar";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "Não permitido";
 "settingsConnectorRemove" = "Remover";
 "settingsConnectorResume" = "Retomar";
+"settingsConnectorSignInEnded" = "Esta entrada terminou. Comece de novo pelo programa.";
+"settingsConnectorSignInWaiting" = "Esperando você permitir %1$@ no cartão dele no Infinitary. Esta página continua sozinha.";
 "settingsConnectorTitle" = "Serviços conectados";
 "settingsConnectorWaiting" = "Esperando sua resposta no cartão";
 "settingsControllingAway" = "%1$@ está fora de alcance, então ele continua listando este computador até você removê-lo lá.";

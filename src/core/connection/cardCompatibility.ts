@@ -395,11 +395,23 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
             integrations: listed.integrations.map((row) => without(row, ["runsRevision"])),
           }
         : listed;
+      const wired = unread.includes("connectorNetwork")
+        ? ({
+            ...(without(rows, ["connectorNetwork"]) as object),
+            ...((rows as { connectors?: object[] }).connectors
+              ? {
+                  connectors: (rows as unknown as { connectors: object[] }).connectors.map((one) =>
+                    without(one, ["keys"]),
+                  ),
+                }
+              : {}),
+          } as Listed)
+        : rows;
       const named = unread.includes("connectors")
-        ? (without(rows, ["connectors"]) as Listed)
+        ? (without(wired, ["connectors"]) as Listed)
         : unread.includes(SCREENS_ABILITY_UNREAD) || unread.includes(CLIENT_PROJECT_UNREAD)
-          ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
-          : rows;
+          ? withoutNewerServiceFields(wired as Listed & { connectors?: object[] }, unread)
+          : wired;
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...named, signingIn: without(listed.signingIn, ["attempt"]) }
         : named;
@@ -466,7 +478,8 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("signInAttempt") ||
       unread.includes("connectors") ||
       unread.includes(SCREENS_ABILITY_UNREAD) ||
-      unread.includes(CLIENT_PROJECT_UNREAD))
+      unread.includes(CLIENT_PROJECT_UNREAD) ||
+      unread.includes("connectorNetwork"))
   );
 }
 

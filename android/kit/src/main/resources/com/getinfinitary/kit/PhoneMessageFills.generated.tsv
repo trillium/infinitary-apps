@@ -4505,6 +4505,7 @@ settingsConnectorAbilityTalk
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
+settingsConnectorCardIntroNetwork	service	
 settingsConnectorCardMay		
 settingsConnectorCardNotNow		
 settingsConnectorCardPress		
@@ -4512,6 +4513,11 @@ settingsConnectorCardTitle	service
 settingsConnectorClientOf	project,service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
+settingsConnectorKeyDone		
+settingsConnectorKeyMake		
+settingsConnectorKeyName		
+settingsConnectorKeyShown	service	
+settingsConnectorKeys	count	
 settingsConnectorKindAllows		
 settingsConnectorKindBrowser		
 settingsConnectorKindDanger		
@@ -4522,6 +4528,10 @@ settingsConnectorKindRequestWrite
 settingsConnectorKindRequiredAction		
 settingsConnectorKindValidation		
 settingsConnectorLastUsed	when	
+settingsConnectorNetworkFailed	port,reason	
+settingsConnectorNetworkLead	port	
+settingsConnectorNetworkListening	port	
+settingsConnectorNetworkSwitch		
 settingsConnectorNeverUsed		
 settingsConnectorNoGrants		
 settingsConnectorPause		
@@ -4532,6 +4542,8 @@ settingsConnectorProjectNone
 settingsConnectorRefused		
 settingsConnectorRemove		
 settingsConnectorResume		
+settingsConnectorSignInEnded		
+settingsConnectorSignInWaiting	service	
 settingsConnectorTitle		
 settingsConnectorWaiting		
 settingsControllingAway	name	

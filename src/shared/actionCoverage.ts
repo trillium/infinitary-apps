@@ -189,6 +189,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain ticks or clears a connected service's abilities and grants in Settings; a service never widens its own, and the first mate has no tool for it",
   ],
+  "inf:connector:network": [
+    "consent",
+    "The captain opens or closes the connector's port for services on their private network in Settings; never a first mate operation",
+  ],
+  "inf:connector:key": [
+    "credential",
+    "The captain makes a key for a service in Settings and sees it once; a key lets that service in, so no first mate operation makes one",
+  ],
   "inf:connector:remove": [
     "consent",
     "The captain removes a connected service and its grants in Settings; never a first mate operation",

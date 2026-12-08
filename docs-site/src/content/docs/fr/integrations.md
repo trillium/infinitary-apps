@@ -28,6 +28,8 @@ source:
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
+  "#let-a-service-on-your-private-network-connect":
+    "88fb475e2ace0ef4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -379,6 +381,15 @@ Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton
 Choisissez un projet dans la ligne **Limiter à un projet** pour faire du programme un client de ce projet.
 Il voit alors chaque carte ouverte des tâches de ce projet et y répond aussitôt, marqué **De** son nom, et rien d'autre ; ses cases de capacités et de consentements cèdent la place à une note nommant le projet, et aucun consentement n'est jamais pressé pour lui.
 Choisissez **Aucune limite** pour lever la limite.
+
+### Connecter un service de votre réseau privé {#let-a-service-on-your-private-network-connect}
+
+Activez **Laisser les services de mon réseau privé se connecter** sous **Services connectés**, et Infinitary écoute uniquement sur le port 47680 de cet ordinateur.
+Dirigez votre propre Tailscale Serve vers ce port, par exemple `tailscale serve --bg --https=443 http://127.0.0.1:47680` ; Infinitary n’ouvre rien au réseau de lui-même.
+Un service utilise alors l’adresse `/mcp` que lui donne Tailscale Serve.
+Il se connecte comme MCP le demande : sa première connexion affiche la même carte que plus haut, et **Autoriser** est l’approbation.
+Un service qui prend une clé en reçoit une avec **Créer une clé**, qui ne l’affiche qu’une fois.
+**Retirer** sur un service supprime ses clés et ses connexions.
 
 ## Sites privés {#private-sites}
 

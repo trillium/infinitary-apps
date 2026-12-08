@@ -1510,6 +1510,8 @@ export type FirstmateApi = {
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
+    setConnectorNetwork: (on: boolean) => Promise<IntegrationsView>;
+    makeConnectorKey: (name: string) => Promise<{ name: string; key: string }>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

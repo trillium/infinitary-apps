@@ -27,6 +27,8 @@ const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
 const MOVE_BACK_STAY = contractChange("move-back-stay");
 /** The connect card's host operations and the connector mark (`connector-services.md`). */
 export const CONNECTOR_SERVICES = contractChange("connector-services");
+/** The private network switch, a service's keys and the integrations view's `connectorNetwork` (`connector-network.md`). */
+export const CONNECTOR_NETWORK = contractChange("connector-network");
 
 /** A Claude sign-in card's Use a setup token button (`setup-token-choice.md`). */
 const SETUP_TOKEN_CHOICE = contractChange("setup-token-choice");

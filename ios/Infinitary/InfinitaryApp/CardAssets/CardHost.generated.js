@@ -116536,6 +116536,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A program on this computer called ${service} asked to connect through the MCP command. Each thing below is allowed only while it is ticked.`;
   }
+  function settingsConnectorCardIntroNetwork(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب برنامج في شبكتك الخاصة اسمه ${service} تسجيل الدخول إلى Infinitary. كل بند أدناه مسموح فقط ما دام محددًا.`;
+      case "de":
+        return `Ein Programm in deinem privaten Netzwerk namens ${service} möchte sich bei Infinitary anmelden. Jedes Ding unten ist nur erlaubt, solange es angehakt ist.`;
+      case "es":
+        return `Un programa de tu red privada llamado ${service} pidió iniciar sesión en Infinitary. Cada cosa de abajo se permite solo mientras esté marcada.`;
+      case "fr":
+        return `Un programme de votre réseau privé nommé ${service} demande à se connecter à Infinitary. Chaque élément ci-dessous n’est permis que tant qu’il est coché.`;
+      case "ja":
+        return `プライベートネットワーク上の ${service} というプログラムが Infinitary へのサインインを求めています。下の各項目は、チェックが入っている間だけ許可されます。`;
+      case "ko":
+        return `개인 네트워크의 ${service}라는 프로그램이 Infinitary에 로그인하려고 합니다. 아래 항목은 체크된 동안만 허용됩니다.`;
+      case "pt-BR":
+        return `Um programa da sua rede privada chamado ${service} pediu para entrar no Infinitary. Cada item abaixo só é permitido enquanto estiver marcado.`;
+      case "vi":
+        return `Một chương trình trong mạng riêng của bạn tên ${service} xin đăng nhập vào Infinitary. Mỗi mục bên dưới chỉ được phép khi còn được đánh dấu.`;
+      case "zh-Hans":
+        return `你私有网络中名为 ${service} 的程序请求登录 Infinitary。下面每一项只在勾选时才被允许。`;
+      case "zh-Hant":
+        return `你私人網路中名為 ${service} 的程式要求登入 Infinitary。下列每一項只在勾選時才被允許。`;
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ çáļļéð ${service} ášķéð ţö šîĝñ îñ ţö Îñƒîñîţáŕý. Éáçĥ ţĥîñĝ ƀéļöŵ îš áļļöŵéð öñļý ŵĥîļé îţ îš ţîçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program on your private network called ‬${service}‮ asked to sign in to Infinitary. Each thing below is allowed only while it is ticked.‬`;
+    }
+    return `A program on your private network called ${service} asked to sign in to Infinitary. Each thing below is allowed only while it is ticked.`;
+  }
   function settingsConnectorCardMay() {
     switch (currentLanguage()) {
       case "ar":
@@ -116756,6 +116786,153 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.‬`;
     }
     return `Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.`;
+  }
+  function settingsConnectorKeyDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Listo`;
+      case "fr":
+        return `Terminé`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `Concluído`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function settingsConnectorKeyMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء مفتاح`;
+      case "de":
+        return `Schlüssel erstellen`;
+      case "es":
+        return `Crear una clave`;
+      case "fr":
+        return `Créer une clé`;
+      case "ja":
+        return `キーを作る`;
+      case "ko":
+        return `키 만들기`;
+      case "pt-BR":
+        return `Criar uma chave`;
+      case "vi":
+        return `Tạo khóa`;
+      case "zh-Hans":
+        return `生成密钥`;
+      case "zh-Hant":
+        return `產生金鑰`;
+      case "en-XA":
+        return `[Ṁáķé á ķéý ~~~~]`;
+      case "ar-XB":
+        return `‮Make a key‬`;
+    }
+    return `Make a key`;
+  }
+  function settingsConnectorKeyName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم الخدمة`;
+      case "de":
+        return `Name des Dienstes`;
+      case "es":
+        return `Nombre del servicio`;
+      case "fr":
+        return `Nom du service`;
+      case "ja":
+        return `サービス名`;
+      case "ko":
+        return `서비스 이름`;
+      case "pt-BR":
+        return `Nome do serviço`;
+      case "vi":
+        return `Tên dịch vụ`;
+      case "zh-Hans":
+        return `服务名称`;
+      case "zh-Hant":
+        return `服務名稱`;
+      case "en-XA":
+        return `[Šéŕṽîçé ñáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Service name‬`;
+    }
+    return `Service name`;
+  }
+  function settingsConnectorKeyShown(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاح ${service}. انسخه الآن: يظهر مرة واحدة فقط.`;
+      case "de":
+        return `Schlüssel für ${service}. Kopiere ihn jetzt: Er wird nur einmal gezeigt.`;
+      case "es":
+        return `Clave de ${service}. Cópiala ahora: solo se muestra una vez.`;
+      case "fr":
+        return `Clé de ${service}. Copiez-la maintenant : elle n’est affichée qu’une fois.`;
+      case "ja":
+        return `${service} のキーです。表示は一度だけなので、今コピーしてください。`;
+      case "ko":
+        return `${service}의 키입니다. 한 번만 표시되니 지금 복사하세요.`;
+      case "pt-BR":
+        return `Chave de ${service}. Copie agora: ela aparece só uma vez.`;
+      case "vi":
+        return `Khóa của ${service}. Hãy sao chép ngay: khóa chỉ hiện một lần.`;
+      case "zh-Hans":
+        return `${service} 的密钥。请现在复制：它只显示一次。`;
+      case "zh-Hant":
+        return `${service} 的金鑰。請現在複製：它只會顯示一次。`;
+      case "en-XA":
+        return `[Ķéý ƒöŕ ${service}. Çöþý îţ ñöŵ: îţ îš šĥöŵñ öñļý öñçé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Key for ‬${service}‮. Copy it now: it is shown only once.‬`;
+    }
+    return `Key for ${service}. Copy it now: it is shown only once.`;
+  }
+  function settingsConnectorKeys(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفاتيح وتسجيلات الدخول: ${count}`;
+      case "de":
+        return `Schlüssel und Anmeldungen: ${count}`;
+      case "es":
+        return `Claves e inicios de sesión: ${count}`;
+      case "fr":
+        return `Clés et connexions : ${count}`;
+      case "ja":
+        return `キーとサインイン: ${count}`;
+      case "ko":
+        return `키와 로그인: ${count}`;
+      case "pt-BR":
+        return `Chaves e entradas: ${count}`;
+      case "vi":
+        return `Khóa và lần đăng nhập: ${count}`;
+      case "zh-Hans":
+        return `密钥和登录：${count}`;
+      case "zh-Hant":
+        return `金鑰與登入：${count}`;
+      case "en-XA":
+        return `[Ķéýš áñð šîĝñ-îñš: ${count} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keys and sign-ins: ‬${count}`;
+    }
+    return `Keys and sign-ins: ${count}`;
   }
   function settingsConnectorKindAllows() {
     switch (currentLanguage()) {
@@ -117068,6 +117245,126 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Last used ${when}`;
   }
+  function settingsConnectorNetworkFailed(input2) {
+    const port = input2.port;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الاستماع على المنفذ ${port}: ${reason}`;
+      case "de":
+        return `Port ${port} konnte nicht geöffnet werden: ${reason}`;
+      case "es":
+        return `No se pudo escuchar en el puerto ${port}: ${reason}`;
+      case "fr":
+        return `Impossible d’écouter sur le port ${port} : ${reason}`;
+      case "ja":
+        return `ポート ${port} で待ち受けできません: ${reason}`;
+      case "ko":
+        return `포트 ${port}에서 대기할 수 없습니다: ${reason}`;
+      case "pt-BR":
+        return `Não foi possível escutar na porta ${port}: ${reason}`;
+      case "vi":
+        return `Không thể lắng nghe ở cổng ${port}: ${reason}`;
+      case "zh-Hans":
+        return `无法监听端口 ${port}：${reason}`;
+      case "zh-Hant":
+        return `無法監聽連接埠 ${port}：${reason}`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ļîšţéñ öñ þöŕţ ${port}: ${reason} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not listen on port ‬${port}‮: ‬${reason}`;
+    }
+    return `Could not listen on port ${port}: ${reason}`;
+  }
+  function settingsConnectorNetworkLead(input2) {
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح المنفذ ${port} على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "de":
+        return `Öffnet Port ${port} nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "es":
+        return `Abre el puerto ${port} solo en este ordenador. Apunta tu propio Tailscale Serve a él, por ejemplo: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "fr":
+        return `Ouvre le port ${port} sur cet ordinateur seulement. Dirigez votre propre Tailscale Serve vers lui, par exemple : tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "ja":
+        return `このコンピュータだけでポート ${port} を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "ko":
+        return `이 컴퓨터에서만 포트 ${port}를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "pt-BR":
+        return `Abre a porta ${port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "vi":
+        return `Chỉ mở cổng ${port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "zh-Hans":
+        return `只在这台电脑上打开端口 ${port}。请让你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "zh-Hant":
+        return `只在這部電腦上開啟連接埠 ${port}。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+      case "en-XA":
+        return `[Öþéñš þöŕţ ${port} öñ ţĥîš çöɱþûţéŕ öñļý. Þöîñţ ýöûŕ öŵñ Ţáîļšçáļé Šéŕṽé áţ îţ, ƒöŕ éẋáɱþļé: ţáîļšçáļé šéŕṽé --ƀĝ --ĥţţþš=443 ĥţţþ://127.0.0.1:${port} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Opens port ‬${port}‮ on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:‬${port}`;
+    }
+    return `Opens port ${port} on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+  }
+  function settingsConnectorNetworkListening(input2) {
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع على 127.0.0.1:${port}`;
+      case "de":
+        return `Lauscht auf 127.0.0.1:${port}`;
+      case "es":
+        return `Escuchando en 127.0.0.1:${port}`;
+      case "fr":
+        return `À l’écoute sur 127.0.0.1:${port}`;
+      case "ja":
+        return `127.0.0.1:${port} で待ち受け中`;
+      case "ko":
+        return `127.0.0.1:${port}에서 대기 중`;
+      case "pt-BR":
+        return `Escutando em 127.0.0.1:${port}`;
+      case "vi":
+        return `Đang lắng nghe tại 127.0.0.1:${port}`;
+      case "zh-Hans":
+        return `正在监听 127.0.0.1:${port}`;
+      case "zh-Hant":
+        return `正在監聽 127.0.0.1:${port}`;
+      case "en-XA":
+        return `[Ļîšţéñîñĝ öñ 127.0.0.1:${port} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listening on 127.0.0.1:‬${port}`;
+    }
+    return `Listening on 127.0.0.1:${port}`;
+  }
+  function settingsConnectorNetworkSwitch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للخدمات في شبكتي الخاصة بالاتصال`;
+      case "de":
+        return `Dienste in meinem privaten Netzwerk verbinden lassen`;
+      case "es":
+        return `Dejar que se conecten servicios de mi red privada`;
+      case "fr":
+        return `Laisser les services de mon réseau privé se connecter`;
+      case "ja":
+        return `プライベートネットワークのサービスの接続を許可する`;
+      case "ko":
+        return `내 개인 네트워크의 서비스가 연결되게 하기`;
+      case "pt-BR":
+        return `Deixar serviços da minha rede privada se conectarem`;
+      case "vi":
+        return `Cho phép dịch vụ trong mạng riêng của tôi kết nối`;
+      case "zh-Hans":
+        return `允许我的私有网络中的服务连接`;
+      case "zh-Hant":
+        return `允許我私人網路中的服務連線`;
+      case "en-XA":
+        return `[Ļéţ šéŕṽîçéš öñ ɱý þŕîṽáţé ñéţŵöŕķ çöññéçţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let services on my private network connect‬`;
+    }
+    return `Let services on my private network connect`;
+  }
   function settingsConnectorNeverUsed() {
     switch (currentLanguage()) {
       case "ar":
@@ -117379,6 +117676,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Resume‬`;
     }
     return `Resume`;
+  }
+  function settingsConnectorSignInEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى تسجيل الدخول هذا. ابدأه من جديد من البرنامج.`;
+      case "de":
+        return `Diese Anmeldung ist beendet. Starte sie im Programm neu.`;
+      case "es":
+        return `Este inicio de sesión terminó. Vuelve a empezarlo desde el programa.`;
+      case "fr":
+        return `Cette connexion est terminée. Relancez-la depuis le programme.`;
+      case "ja":
+        return `このサインインは終了しました。プログラムからやり直してください。`;
+      case "ko":
+        return `이 로그인은 끝났습니다. 프로그램에서 다시 시작하세요.`;
+      case "pt-BR":
+        return `Esta entrada terminou. Comece de novo pelo programa.`;
+      case "vi":
+        return `Lần đăng nhập này đã kết thúc. Hãy bắt đầu lại từ chương trình.`;
+      case "zh-Hans":
+        return `此次登录已结束。请从程序重新开始。`;
+      case "zh-Hant":
+        return `此次登入已結束。請從程式重新開始。`;
+      case "en-XA":
+        return `[Ţĥîš šîĝñ-îñ ĥáš éñðéð. Šţáŕţ îţ áĝáîñ ƒŕöɱ ţĥé þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This sign-in has ended. Start it again from the program.‬`;
+    }
+    return `This sign-in has ended. Start it again from the program.`;
+  }
+  function settingsConnectorSignInWaiting(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار أن تسمح لـ ${service} على بطاقته في Infinitary. تتابع هذه الصفحة تلقائيًا.`;
+      case "de":
+        return `Warte darauf, dass du ${service} auf seiner Karte in Infinitary erlaubst. Diese Seite geht von selbst weiter.`;
+      case "es":
+        return `Esperando a que permitas ${service} en su tarjeta de Infinitary. Esta página sigue sola.`;
+      case "fr":
+        return `En attente que vous autorisiez ${service} sur sa carte dans Infinitary. Cette page continue toute seule.`;
+      case "ja":
+        return `Infinitary のカードで ${service} を許可するのを待っています。このページは自動で進みます。`;
+      case "ko":
+        return `Infinitary의 카드에서 ${service}을(를) 허용하기를 기다리는 중입니다. 이 페이지는 자동으로 이어집니다.`;
+      case "pt-BR":
+        return `Esperando você permitir ${service} no cartão dele no Infinitary. Esta página continua sozinha.`;
+      case "vi":
+        return `Đang chờ bạn cho phép ${service} trên thẻ của nó trong Infinitary. Trang này tự tiếp tục.`;
+      case "zh-Hans":
+        return `正在等你在 Infinitary 的卡片上允许 ${service}。此页面会自动继续。`;
+      case "zh-Hant":
+        return `正在等你在 Infinitary 的卡片上允許 ${service}。此頁面會自動繼續。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöû ţö áļļöŵ ${service} öñ îţš çáŕð îñ Îñƒîñîţáŕý. Ţĥîš þáĝé çöñţîñûéš ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for you to allow ‬${service}‮ on its card in Infinitary. This page continues by itself.‬`;
+    }
+    return `Waiting for you to allow ${service} on its card in Infinitary. This page continues by itself.`;
   }
   function settingsConnectorTitle() {
     switch (currentLanguage()) {
@@ -208869,6 +209225,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
+    settingsConnectorCardIntroNetwork,
     settingsConnectorCardMay,
     settingsConnectorCardNotNow,
     settingsConnectorCardPress,
@@ -208876,6 +209233,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorClientOf,
     settingsConnectorGrants,
     settingsConnectorIntro,
+    settingsConnectorKeyDone,
+    settingsConnectorKeyMake,
+    settingsConnectorKeyName,
+    settingsConnectorKeyShown,
+    settingsConnectorKeys,
     settingsConnectorKindAllows,
     settingsConnectorKindBrowser,
     settingsConnectorKindDanger,
@@ -208886,6 +209248,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorKindRequiredAction,
     settingsConnectorKindValidation,
     settingsConnectorLastUsed,
+    settingsConnectorNetworkFailed,
+    settingsConnectorNetworkLead,
+    settingsConnectorNetworkListening,
+    settingsConnectorNetworkSwitch,
     settingsConnectorNeverUsed,
     settingsConnectorNoGrants,
     settingsConnectorPause,
@@ -208896,6 +209262,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRefused,
     settingsConnectorRemove,
     settingsConnectorResume,
+    settingsConnectorSignInEnded,
+    settingsConnectorSignInWaiting,
     settingsConnectorTitle,
     settingsConnectorWaiting,
     settingsControllingAway,
@@ -214785,6 +215153,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
+    "settingsConnectorCardIntroNetwork": ["service"],
     "settingsConnectorCardMay": [],
     "settingsConnectorCardNotNow": [],
     "settingsConnectorCardPress": [],
@@ -214792,6 +215161,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorClientOf": ["project", "service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
+    "settingsConnectorKeyDone": [],
+    "settingsConnectorKeyMake": [],
+    "settingsConnectorKeyName": [],
+    "settingsConnectorKeyShown": ["service"],
+    "settingsConnectorKeys": ["count"],
     "settingsConnectorKindAllows": [],
     "settingsConnectorKindBrowser": [],
     "settingsConnectorKindDanger": [],
@@ -214802,6 +215176,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorKindRequiredAction": [],
     "settingsConnectorKindValidation": [],
     "settingsConnectorLastUsed": ["when"],
+    "settingsConnectorNetworkFailed": ["port", "reason"],
+    "settingsConnectorNetworkLead": ["port"],
+    "settingsConnectorNetworkListening": ["port"],
+    "settingsConnectorNetworkSwitch": [],
     "settingsConnectorNeverUsed": [],
     "settingsConnectorNoGrants": [],
     "settingsConnectorPause": [],
@@ -214812,6 +215190,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRefused": [],
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
+    "settingsConnectorSignInEnded": [],
+    "settingsConnectorSignInWaiting": ["service"],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
     "settingsControllingAway": ["name"],

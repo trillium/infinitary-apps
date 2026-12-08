@@ -41,7 +41,7 @@ import {
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
-import { readsConnector } from "./taskAllow";
+import { CONNECTOR_NETWORK, readsConnector } from "./taskAllow";
 
 /**
  * The additions major 16 folded in that a home and a view still check of
@@ -163,5 +163,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
+    // The private network switch and a service's key count, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, CONNECTOR_NETWORK) ? [] : ["connectorNetwork", "keys"]),
   ];
 }

@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Erlauben";
 "settingsConnectorCardFrom" = "Seine Änderungen erscheinen als Von %1$@. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.";
 "settingsConnectorCardIntro" = "Ein Programm auf diesem Computer namens %1$@ möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.";
+"settingsConnectorCardIntroNetwork" = "Ein Programm in deinem privaten Netzwerk namens %1$@ möchte sich bei Infinitary anmelden. Jedes Ding unten ist nur erlaubt, solange es angehakt ist.";
 "settingsConnectorCardMay" = "Es darf";
 "settingsConnectorCardNotNow" = "Nicht jetzt";
 "settingsConnectorCardPress" = "Es darf auf eigenes Wort drücken";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Client von %1$@: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$@. Drückt keine Zustimmungen.";
 "settingsConnectorGrants" = "Darf bestätigen: %1$@";
 "settingsConnectorIntro" = "Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.";
+"settingsConnectorKeyDone" = "Fertig";
+"settingsConnectorKeyMake" = "Schlüssel erstellen";
+"settingsConnectorKeyName" = "Name des Dienstes";
+"settingsConnectorKeyShown" = "Schlüssel für %1$@. Kopiere ihn jetzt: Er wird nur einmal gezeigt.";
+"settingsConnectorKeys" = "Schlüssel und Anmeldungen: %1$@";
 "settingsConnectorKindAllows" = "Ein Ja, das als erlaubt gilt";
 "settingsConnectorKindBrowser" = "Den Browser einer Aufgabe übergeben";
 "settingsConnectorKindDanger" = "Eine zerstörerische Schaltfläche drücken, etwa eine Aufgabe fallen lassen";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Eine erforderliche Aktion bestätigen";
 "settingsConnectorKindValidation" = "Eine Validierungsanfrage genehmigen";
 "settingsConnectorLastUsed" = "Zuletzt benutzt %1$@";
+"settingsConnectorNetworkFailed" = "Port %1$@ konnte nicht geöffnet werden: %2$@";
+"settingsConnectorNetworkLead" = "Öffnet Port %1$@ nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Lauscht auf 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Dienste in meinem privaten Netzwerk verbinden lassen";
 "settingsConnectorNeverUsed" = "Noch nicht benutzt";
 "settingsConnectorNoGrants" = "Bestätigt keine Einwilligungen";
 "settingsConnectorPause" = "Pausieren";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "Nicht erlaubt";
 "settingsConnectorRemove" = "Entfernen";
 "settingsConnectorResume" = "Fortsetzen";
+"settingsConnectorSignInEnded" = "Diese Anmeldung ist beendet. Starte sie im Programm neu.";
+"settingsConnectorSignInWaiting" = "Warte darauf, dass du %1$@ auf seiner Karte in Infinitary erlaubst. Diese Seite geht von selbst weiter.";
 "settingsConnectorTitle" = "Verbundene Dienste";
 "settingsConnectorWaiting" = "Wartet auf deine Antwort auf seiner Karte";
 "settingsControllingAway" = "%1$@ ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.";

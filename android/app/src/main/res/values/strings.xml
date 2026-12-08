@@ -5054,6 +5054,7 @@
     <string name="settingsConnectorCardAllow">Allow</string>
     <string name="settingsConnectorCardFrom">Changes it makes read From %1$s. Settings, Integrations lists it, with Pause and Remove.</string>
     <string name="settingsConnectorCardIntro">A program on this computer called %1$s asked to connect through the MCP command. Each thing below is allowed only while it is ticked.</string>
+    <string name="settingsConnectorCardIntroNetwork">A program on your private network called %1$s asked to sign in to Infinitary. Each thing below is allowed only while it is ticked.</string>
     <string name="settingsConnectorCardMay">It may</string>
     <string name="settingsConnectorCardNotNow">Not now</string>
     <string name="settingsConnectorCardPress">It may press, on its own word</string>
@@ -5061,6 +5062,11 @@
     <string name="settingsConnectorClientOf">Client of %1$s: sees and presses every open card of that project\'s tasks at once, marked From %2$s. Presses no consents.</string>
     <string name="settingsConnectorGrants">May press: %1$s</string>
     <string name="settingsConnectorIntro">Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.</string>
+    <string name="settingsConnectorKeyDone">Done</string>
+    <string name="settingsConnectorKeyMake">Make a key</string>
+    <string name="settingsConnectorKeyName">Service name</string>
+    <string name="settingsConnectorKeyShown">Key for %1$s. Copy it now: it is shown only once.</string>
+    <string name="settingsConnectorKeys">Keys and sign-ins: %1$s</string>
     <string name="settingsConnectorKindAllows">A yes kept as allowed</string>
     <string name="settingsConnectorKindBrowser">Hand over a task\'s browser</string>
     <string name="settingsConnectorKindDanger">Press a destructive button, such as dropping a task</string>
@@ -5071,6 +5077,10 @@
     <string name="settingsConnectorKindRequiredAction">Confirm a required action</string>
     <string name="settingsConnectorKindValidation">Approve a validation request</string>
     <string name="settingsConnectorLastUsed">Last used %1$s</string>
+    <string name="settingsConnectorNetworkFailed">Could not listen on port %1$s: %2$s</string>
+    <string name="settingsConnectorNetworkLead">Opens port %1$s on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">Listening on 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">Let services on my private network connect</string>
     <string name="settingsConnectorNeverUsed">Not used yet</string>
     <string name="settingsConnectorNoGrants">Presses no consents</string>
     <string name="settingsConnectorPause">Pause</string>
@@ -5081,6 +5091,8 @@
     <string name="settingsConnectorRefused">Not allowed</string>
     <string name="settingsConnectorRemove">Remove</string>
     <string name="settingsConnectorResume">Resume</string>
+    <string name="settingsConnectorSignInEnded">This sign-in has ended. Start it again from the program.</string>
+    <string name="settingsConnectorSignInWaiting">Waiting for you to allow %1$s on its card in Infinitary. This page continues by itself.</string>
     <string name="settingsConnectorTitle">Connected services</string>
     <string name="settingsConnectorWaiting">Waiting for your answer on its card</string>
     <string name="settingsControllingAway">%1$s is out of reach, so it lists this computer until you remove it there.</string>

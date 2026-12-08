@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
@@ -72,6 +73,26 @@ type Channel = {
 
 type Pick = ConnectorServiceView["picks"][number];
 
+/**
+ * A credential a service on the network presents, kept only as the SHA-256 of
+ * the secret: a `key` the captain made in Settings and showed once, an
+ * `access` token of a sign-in by OAuth, or the `refresh` token that renews it.
+ */
+export type Credential = {
+  digest: string;
+  kind: "key" | "access" | "refresh";
+  at: number;
+  /** Milliseconds since the epoch after which it is refused; a key has none. */
+  expires?: number;
+};
+
+/** Access and refresh tokens one service keeps; a sign-in past it drops the oldest tokens. */
+const TOKENS_KEPT = 20;
+
+export function digestOf(secret: string): string {
+  return createHash("sha256").update(secret).digest("hex");
+}
+
 type Service = {
   name: string;
   state: "pending" | "connected" | "refused";
@@ -87,9 +108,22 @@ type Service = {
   card?: string;
   picks: Pick[];
   channels: Record<string, Channel>;
+  /** What a service on the network presents; removing the service removes all of it. */
+  credentials: Credential[];
+  /** The OAuth client ids the captain allowed for this service, so a client that only claims its name is asked again. */
+  clients: string[];
+  /** The service first asked through the network door, so its connect card says so. */
+  viaNetwork?: boolean;
 };
 
-type Kept = { version: 1; services: Service[] };
+type Kept = {
+  version: 1;
+  services: Service[];
+  /** Whether the connector listens on its loopback port for services on the private network. */
+  network?: boolean;
+  /** Signs the client ids the connector's OAuth registration hands out, so none needs to be kept. */
+  secret?: string;
+};
 
 function listOf<T extends string>(value: unknown, known: readonly T[]): T[] {
   return Array.isArray(value) ? known.filter((one) => (value as unknown[]).includes(one)) : [];
@@ -122,6 +156,18 @@ function serviceOf(raw: unknown): Service | undefined {
       one.channels && typeof one.channels === "object"
         ? (one.channels as Record<string, Channel>)
         : {},
+    credentials: Array.isArray(one.credentials)
+      ? (one.credentials as Credential[]).filter(
+          (c) =>
+            c &&
+            typeof c.digest === "string" &&
+            (c.kind === "key" || c.kind === "access" || c.kind === "refresh"),
+        )
+      : [],
+    ...(one.viaNetwork === true ? { viaNetwork: true } : {}),
+    clients: Array.isArray(one.clients)
+      ? (one.clients as unknown[]).filter((c): c is string => typeof c === "string")
+      : [],
   };
 }
 
@@ -137,6 +183,8 @@ export class ConnectorStore {
   private readonly file: string;
   private readonly now: () => number;
   private services: Service[] = [];
+  private network = false;
+  private secret: string | undefined;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -155,6 +203,8 @@ export class ConnectorStore {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
       this.services = (kept.services ?? []).flatMap((raw) => serviceOf(raw) ?? []);
+      this.network = kept.network === true;
+      this.secret = typeof kept.secret === "string" ? kept.secret : undefined;
     } catch {
       // An unreadable file is kept as it is until the next write replaces it: nothing is connected.
       this.services = [];
@@ -188,7 +238,12 @@ export class ConnectorStore {
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
       temp,
-      `${JSON.stringify({ version: 1, services: this.services } satisfies Kept)}\n`,
+      `${JSON.stringify({
+        version: 1,
+        services: this.services,
+        network: this.network,
+        ...(this.secret ? { secret: this.secret } : {}),
+      } satisfies Kept)}\n`,
       {
         mode: 0o600,
       },
@@ -222,6 +277,8 @@ export class ConnectorStore {
       asked,
       picks: [],
       channels: {},
+      credentials: [],
+      clients: [],
     };
     this.services.push(service);
     this.save();
@@ -313,6 +370,117 @@ export class ConnectorStore {
     return true;
   }
 
+  /** Whether services on the private network may reach the connector's loopback port. */
+  networkOn(): boolean {
+    return this.network;
+  }
+
+  setNetwork(on: boolean): void {
+    if (this.network === on) return;
+    this.network = on;
+    this.save();
+  }
+
+  markNetwork(name: string): void {
+    const service = this.get(name);
+    if (!service || service.viaNetwork) return;
+    service.viaNetwork = true;
+    this.save();
+  }
+
+  /** The key the connector signs its OAuth client ids with, made the first time one is needed. */
+  signingSecret(): string {
+    if (!this.secret) {
+      this.secret = randomBytes(32).toString("hex");
+      this.save();
+    }
+    return this.secret;
+  }
+
+  /**
+   * The captain's own key for a service, made in Settings: the service is
+   * connected with every ability and no consent grant, as an Allow with the
+   * card's default ticks would. The key is returned once and kept only as a digest.
+   */
+  makeKey(name: string, abilities: ConnectorAbility[]): string {
+    const key = `inf_${randomBytes(32).toString("base64url")}`;
+    let service = this.get(name);
+    if (!service) {
+      service = this.ensure(name, { abilities, grants: [] }).service;
+    }
+    if (service.state !== "connected") {
+      service.state = "connected";
+      service.abilities = abilities;
+      service.grants = [];
+      service.connectedAt = this.now();
+      delete service.card;
+    }
+    service.credentials.push({ digest: digestOf(key), kind: "key", at: this.now() });
+    this.save();
+    return key;
+  }
+
+  /** A token an OAuth sign-in handed out, kept as a digest; the oldest go past TOKENS_KEPT. */
+  addToken(name: string, kind: "access" | "refresh", secret: string, expires: number): void {
+    const service = this.get(name);
+    if (!service) return;
+    const at = this.now();
+    const live = service.credentials.filter(
+      (one) => one.kind === "key" || one.expires === undefined || one.expires > at,
+    );
+    const keys = live.filter((one) => one.kind === "key");
+    const tokens = live.filter((one) => one.kind !== "key");
+    tokens.push({ digest: digestOf(secret), kind, at, expires });
+    service.credentials = [...keys, ...tokens.slice(-TOKENS_KEPT)];
+    this.save();
+  }
+
+  /** Which service a presented secret belongs to, and as which kind; none when unknown, expired or removed. */
+  serviceFor(
+    secret: string,
+    kinds: readonly Credential["kind"][],
+  ): { service: string; kind: Credential["kind"] } | undefined {
+    const digest = digestOf(secret);
+    const at = this.now();
+    for (const service of this.services) {
+      const found = service.credentials.find(
+        (one) =>
+          one.digest === digest &&
+          kinds.includes(one.kind) &&
+          (one.expires === undefined || one.expires > at),
+      );
+      if (found) return { service: service.name, kind: found.kind };
+    }
+    return undefined;
+  }
+
+  /** A refresh token is used once: the sign-in's next call carries a new one. */
+  spend(name: string, secret: string): void {
+    const service = this.get(name);
+    if (!service) return;
+    const digest = digestOf(secret);
+    service.credentials = service.credentials.filter((one) => one.digest !== digest);
+    this.save();
+  }
+
+  /** How many keys and tokens a service holds that still work, for Settings. */
+  credentialCount(name: string): number {
+    const at = this.now();
+    return (
+      this.get(name)?.credentials.filter((one) => one.expires === undefined || one.expires > at)
+        .length ?? 0
+    );
+  }
+
+  /** The captain allowed this OAuth client for the service. */
+  approveClient(name: string, client: string): void {
+    const service = this.get(name);
+    if (!service || service.clients.includes(client)) return;
+    service.clients.push(client);
+    service.clients = service.clients.slice(-20);
+    this.save();
+  }
+
   /** A call was made: Settings shows when. Saved at most once a minute, so a busy service writes little. */
   used(name: string): void {
     const service = this.get(name);
@@ -342,6 +510,7 @@ export class ConnectorStore {
       abilities: service.abilities,
       grants: service.grants,
       ...(service.project ? { project: service.project } : {}),
+      keys: this.credentialCount(service.name),
       ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
       picks: service.picks,
     }));

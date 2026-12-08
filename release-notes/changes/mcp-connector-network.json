@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "mcp-connector-network",
+      "kind": "feature",
+      "title": "Let services on your private network use Infinitary through MCP",
+      "body": "Turn on Let services on my private network connect, under Connected services in Settings, Integrations, and Infinitary listens on one port of this computer only. Point your own Tailscale Serve at it and a service reaches the same MCP tools at its /mcp address. It signs in by MCP's OAuth, with the connect card as your approval, or uses a key from Make a key, shown once. Remove on a service takes away its keys and sign-ins.",
+      "area": "settings",
+      "noPicture": "The change is one switch and a key row in an existing Settings box; no picture pair was kept for it.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

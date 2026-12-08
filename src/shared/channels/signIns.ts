@@ -15,7 +15,13 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
-import { connectorNameSchema, connectorTickSchema } from "../connector";
+import {
+  connectorKeyRequest,
+  connectorKeyResponse,
+  connectorNameSchema,
+  connectorNetworkRequest,
+  connectorTickSchema,
+} from "../connector";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -54,6 +60,7 @@ import {
   integrationSecretValueSchema,
   integrationSignInAttemptSchema,
   integrationSignInConsentSchema,
+  integrationsViewReply,
   integrationsViewSchema,
 } from "../integrations";
 import { slotSchema } from "../modelSlots";
@@ -544,7 +551,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // The connected services Settings lists (docs/connector.md): Pause and Remove.
   "inf:connector:pause": {
@@ -552,7 +559,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([connectorNameSchema, z.boolean()]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   "inf:connector:allowed": {
     effect: "change",
@@ -566,14 +573,29 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([connectorNameSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
+  },
+  // The private network door (docs/connector.md): the switch, and a key shown once.
+  "inf:connector:network": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: connectorNetworkRequest,
+    response: integrationsViewReply,
+  },
+  "inf:connector:key": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: connectorKeyRequest,
+    response: connectorKeyResponse,
   },
   "inf:integrations:configure": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema, integrationConfigureSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   "inf:integrations:rule": {
     effect: "change",
@@ -585,7 +607,7 @@ export const signInChannels = {
       z.boolean(),
       z.string().length(64).optional(),
     ]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // Always allow here's saved places and open tasks' yeses (INF-7339 piece
   // 2), read apart from the integrations view, and the captain's Remove on
@@ -613,14 +635,14 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   "inf:integrations:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // A key the captain enters for one slot (docs/integrations.md, "Keys"),
   // or null to forget it. The answer says only whether each slot is kept.
@@ -633,7 +655,7 @@ export const signInChannels = {
       integrationSecretNameSchema,
       integrationSecretValueSchema.nullable(),
     ]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // The person's own client for a kind that signs in as one (Google's
   // client file, docs/integrations.md "Google"), dropped or
@@ -644,7 +666,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationKindSchema, integrationClientFileSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   "inf:integrations:add": {
     effect: "change",
@@ -660,7 +682,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // Open the waiting sign-in's page once more (`IntegrationsView.signingIn`);
   // with an attempt, only that attempt's page.
@@ -669,7 +691,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.strictObject({ attempt: integrationSignInAttemptSchema }).optional()]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // Sign in to a kind that signs in in the person's browser (Google): the
   // answer comes once the browser is back, and the cancel ends the wait.
@@ -703,7 +725,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.strictObject({ attempt: integrationSignInAttemptSchema }).optional()]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
   // The inbox's one-click link of its command into /usr/local/bin
   // (docs/integrations.md, "The inbox"), only where that path is free and
@@ -713,6 +735,6 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: integrationsViewSchema,
+    response: integrationsViewReply,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

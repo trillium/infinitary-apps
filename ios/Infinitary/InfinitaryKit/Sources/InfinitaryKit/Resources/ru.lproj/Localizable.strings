@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Разрешить";
 "settingsConnectorCardFrom" = "Изменения, которые она вносит, подписаны «От %1$@». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».";
 "settingsConnectorCardIntro" = "Программа %1$@ на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.";
+"settingsConnectorCardIntroNetwork" = "Программа в вашей частной сети под именем %1$@ просит войти в Infinitary. Каждое действие ниже разрешено, только пока отмечено.";
 "settingsConnectorCardMay" = "Она может";
 "settingsConnectorCardNotNow" = "Не сейчас";
 "settingsConnectorCardPress" = "Она может нажимать сама";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Клиент проекта %1$@: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$@. Не нажимает согласий.";
 "settingsConnectorGrants" = "Может нажимать: %1$@";
 "settingsConnectorIntro" = "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.";
+"settingsConnectorKeyDone" = "Готово";
+"settingsConnectorKeyMake" = "Создать ключ";
+"settingsConnectorKeyName" = "Имя службы";
+"settingsConnectorKeyShown" = "Ключ для %1$@. Скопируйте его сейчас: он показывается только один раз.";
+"settingsConnectorKeys" = "Ключи и входы: %1$@";
 "settingsConnectorKindAllows" = "«Да», сохранённое как разрешение";
 "settingsConnectorKindBrowser" = "Передавать браузер задачи";
 "settingsConnectorKindDanger" = "Нажимать необратимую кнопку, например снять задачу";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Подтверждать обязательное действие";
 "settingsConnectorKindValidation" = "Одобрять запрос на проверку";
 "settingsConnectorLastUsed" = "Последнее использование: %1$@";
+"settingsConnectorNetworkFailed" = "Не удалось слушать порт %1$@: %2$@";
+"settingsConnectorNetworkLead" = "Открывает порт %1$@ только на этом компьютере. Направьте на него свой Tailscale Serve, например: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Слушает 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Разрешить службам в моей частной сети подключаться";
 "settingsConnectorNeverUsed" = "Ещё не использовалась";
 "settingsConnectorNoGrants" = "Не даёт согласий";
 "settingsConnectorPause" = "Пауза";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "Не разрешено";
 "settingsConnectorRemove" = "Удалить";
 "settingsConnectorResume" = "Продолжить";
+"settingsConnectorSignInEnded" = "Этот вход завершён. Начните его заново в программе.";
+"settingsConnectorSignInWaiting" = "Ждём, пока вы разрешите %1$@ на его карточке в Infinitary. Эта страница продолжит сама.";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
 "settingsControllingAway" = "Компьютер %1$@ вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.";

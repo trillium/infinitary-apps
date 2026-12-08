@@ -2,8 +2,10 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorNetworkView,
   type ConnectorServiceView,
   type ConnectorTick,
+  connectorNameSchema,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
@@ -30,6 +32,7 @@ function stateWords(service: ConnectorServiceView, ticks: boolean): string | nul
  */
 export function ConnectorsSection(props: {
   services: readonly ConnectorServiceView[] | undefined;
+  network?: ConnectorNetworkView;
   onView: (view: IntegrationsView) => void;
 }) {
   // A home built before `connector-allowed` refuses the request, so its ticks stay read-only words.
@@ -79,30 +82,99 @@ export function abilitiesToTick(homeChanges: readonly string[]): readonly Connec
 
 export function ConnectorsSectionView({
   services,
+  network,
   onView,
   homeTakesTicks,
   abilities,
   projects,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
+  network?: ConnectorNetworkView;
   onView: (view: IntegrationsView) => void;
   homeTakesTicks: boolean;
   abilities: readonly ConnectorAbility[];
   /** The projects a service can be limited to; absent when the home takes no project limit. */
   projects?: readonly Pick<ProjectView, "id" | "name">[];
 }) {
-  if (!services?.length) return null;
+  const { integrations: api } = window.infinitary;
+  const [keyName, setKeyName] = useState("");
+  const [shown, setShown] = useState<{ service: string; key: string } | undefined>();
+  if (!services?.length && !network) return null;
   const onPause = (name: string, paused: boolean) =>
     void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
   const onTick = (name: string, tick: ConnectorTick) =>
     void window.infinitary.integrations.setConnectorAllowed(name, tick).then(onView);
   const onRemove = (name: string) =>
     void window.infinitary.integrations.removeConnector(name).then(onView);
+  const onNetwork = (on: boolean) => void api.setConnectorNetwork(on).then(onView);
+  const nameOk = connectorNameSchema.safeParse(keyName).success;
+  const makeKey = () => {
+    if (!nameOk) return;
+    const service = keyName;
+    void api.makeConnectorKey(service).then((made) => {
+      void api.list().then(onView);
+      setShown({ service, key: made.key });
+      setKeyName("");
+    });
+  };
   return (
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
-      {services.map((service) => (
+      {network && (
+        <div className="fm-integrations-door" data-connector-network="">
+          <label className="fm-integrations-door-line">
+            <input
+              type="checkbox"
+              checked={network.on}
+              onChange={(event) => onNetwork(event.target.checked)}
+            />{" "}
+            {m.settingsConnectorNetworkSwitch()}
+          </label>
+          <p className="fm-integrations-door-note">
+            {m.settingsConnectorNetworkLead({ port: String(network.port) })}
+          </p>
+          {network.on && (
+            <p className="fm-integrations-door-note" data-connector-listening={network.listening}>
+              {network.listening
+                ? m.settingsConnectorNetworkListening({ port: String(network.port) })
+                : m.settingsConnectorNetworkFailed({
+                    port: String(network.port),
+                    reason: network.error ?? "",
+                  })}
+            </p>
+          )}
+          {network.on && (
+            <div className="fm-integrations-door-line">
+              <input
+                type="text"
+                value={keyName}
+                placeholder={m.settingsConnectorKeyName()}
+                aria-label={m.settingsConnectorKeyName()}
+                onChange={(event) => setKeyName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") makeKey();
+                }}
+              />
+              <Button variant="secondary" size="sm" disabled={!nameOk} onClick={makeKey}>
+                {m.settingsConnectorKeyMake()}
+              </Button>
+            </div>
+          )}
+          {shown && (
+            <div data-connector-key="">
+              <p className="fm-integrations-door-note">
+                {m.settingsConnectorKeyShown({ service: shown.service })}
+              </p>
+              <code style={{ userSelect: "all", wordBreak: "break-all" }}>{shown.key}</code>{" "}
+              <Button variant="secondary" size="sm" onClick={() => setShown(undefined)}>
+                {m.settingsConnectorKeyDone()}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+      {services?.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">
             <code>{service.name}</code>
@@ -204,6 +276,7 @@ export function ConnectorsSectionView({
                       })
                     : m.settingsConnectorNoGrants()
                 } · `}
+              {service.keys ? `${m.settingsConnectorKeys({ count: String(service.keys) })} · ` : ""}
               {service.lastUsedAt === undefined
                 ? m.settingsConnectorNeverUsed()
                 : m.settingsConnectorLastUsed({

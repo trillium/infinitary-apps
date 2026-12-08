@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Allow";
 "settingsConnectorCardFrom" = "Changes it makes read From %1$@. Settings, Integrations lists it, with Pause and Remove.";
 "settingsConnectorCardIntro" = "A program on this computer called %1$@ asked to connect through the MCP command. Each thing below is allowed only while it is ticked.";
+"settingsConnectorCardIntroNetwork" = "A program on your private network called %1$@ asked to sign in to Infinitary. Each thing below is allowed only while it is ticked.";
 "settingsConnectorCardMay" = "It may";
 "settingsConnectorCardNotNow" = "Not now";
 "settingsConnectorCardPress" = "It may press, on its own word";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Client of %1$@: sees and presses every open card of that project's tasks at once, marked From %2$@. Presses no consents.";
 "settingsConnectorGrants" = "May press: %1$@";
 "settingsConnectorIntro" = "Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.";
+"settingsConnectorKeyDone" = "Done";
+"settingsConnectorKeyMake" = "Make a key";
+"settingsConnectorKeyName" = "Service name";
+"settingsConnectorKeyShown" = "Key for %1$@. Copy it now: it is shown only once.";
+"settingsConnectorKeys" = "Keys and sign-ins: %1$@";
 "settingsConnectorKindAllows" = "A yes kept as allowed";
 "settingsConnectorKindBrowser" = "Hand over a task's browser";
 "settingsConnectorKindDanger" = "Press a destructive button, such as dropping a task";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Confirm a required action";
 "settingsConnectorKindValidation" = "Approve a validation request";
 "settingsConnectorLastUsed" = "Last used %1$@";
+"settingsConnectorNetworkFailed" = "Could not listen on port %1$@: %2$@";
+"settingsConnectorNetworkLead" = "Opens port %1$@ on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Listening on 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Let services on my private network connect";
 "settingsConnectorNeverUsed" = "Not used yet";
 "settingsConnectorNoGrants" = "Presses no consents";
 "settingsConnectorPause" = "Pause";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "Not allowed";
 "settingsConnectorRemove" = "Remove";
 "settingsConnectorResume" = "Resume";
+"settingsConnectorSignInEnded" = "This sign-in has ended. Start it again from the program.";
+"settingsConnectorSignInWaiting" = "Waiting for you to allow %1$@ on its card in Infinitary. This page continues by itself.";
 "settingsConnectorTitle" = "Connected services";
 "settingsConnectorWaiting" = "Waiting for your answer on its card";
 "settingsControllingAway" = "%1$@ is out of reach, so it lists this computer until you remove it there.";

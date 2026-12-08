@@ -5236,6 +5236,7 @@
     <string name="settingsConnectorCardAllow">Permitir</string>
     <string name="settingsConnectorCardFrom">Sus cambios aparecen como De %1$s. Ajustes, Integraciones lo lista, con Pausar y Quitar.</string>
     <string name="settingsConnectorCardIntro">Un programa de este ordenador llamado %1$s pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.</string>
+    <string name="settingsConnectorCardIntroNetwork">Un programa de tu red privada llamado %1$s pidió iniciar sesión en Infinitary. Cada cosa de abajo se permite solo mientras esté marcada.</string>
     <string name="settingsConnectorCardMay">Puede</string>
     <string name="settingsConnectorCardNotNow">Ahora no</string>
     <string name="settingsConnectorCardPress">Puede pulsar, por su cuenta</string>
@@ -5243,6 +5244,11 @@
     <string name="settingsConnectorClientOf">Cliente de %1$s: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$s. No pulsa consentimientos.</string>
     <string name="settingsConnectorGrants">Puede pulsar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.</string>
+    <string name="settingsConnectorKeyDone">Listo</string>
+    <string name="settingsConnectorKeyMake">Crear una clave</string>
+    <string name="settingsConnectorKeyName">Nombre del servicio</string>
+    <string name="settingsConnectorKeyShown">Clave de %1$s. Cópiala ahora: solo se muestra una vez.</string>
+    <string name="settingsConnectorKeys">Claves e inicios de sesión: %1$s</string>
     <string name="settingsConnectorKindAllows">Un sí guardado como permitido</string>
     <string name="settingsConnectorKindBrowser">Entregar el navegador de una tarea</string>
     <string name="settingsConnectorKindDanger">Pulsar un botón destructivo, como abandonar una tarea</string>
@@ -5253,6 +5259,10 @@
     <string name="settingsConnectorKindRequiredAction">Confirmar una acción necesaria</string>
     <string name="settingsConnectorKindValidation">Aprobar una solicitud de validación</string>
     <string name="settingsConnectorLastUsed">Último uso %1$s</string>
+    <string name="settingsConnectorNetworkFailed">No se pudo escuchar en el puerto %1$s: %2$s</string>
+    <string name="settingsConnectorNetworkLead">Abre el puerto %1$s solo en este ordenador. Apunta tu propio Tailscale Serve a él, por ejemplo: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">Escuchando en 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">Dejar que se conecten servicios de mi red privada</string>
     <string name="settingsConnectorNeverUsed">Aún sin usar</string>
     <string name="settingsConnectorNoGrants">No pulsa consentimientos</string>
     <string name="settingsConnectorPause">Pausar</string>
@@ -5263,6 +5273,8 @@
     <string name="settingsConnectorRefused">No permitido</string>
     <string name="settingsConnectorRemove">Quitar</string>
     <string name="settingsConnectorResume">Reanudar</string>
+    <string name="settingsConnectorSignInEnded">Este inicio de sesión terminó. Vuelve a empezarlo desde el programa.</string>
+    <string name="settingsConnectorSignInWaiting">Esperando a que permitas %1$s en su tarjeta de Infinitary. Esta página sigue sola.</string>
     <string name="settingsConnectorTitle">Servicios conectados</string>
     <string name="settingsConnectorWaiting">Esperando tu respuesta en su tarjeta</string>
     <string name="settingsControllingAway">%1$s está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.</string>

@@ -27,6 +27,7 @@ import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import { startHomeConnector } from "./connector/homeConnector";
+import { ConnectorNetwork } from "./connector/network";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
@@ -1127,6 +1128,9 @@ export async function createServices(
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
   });
+  const connectorNetwork = new ConnectorNetwork(connector);
+  integrations.connectorNetworkThrough(() => connectorNetwork.status());
+  void connectorNetwork.apply().then(() => integrations.changed());
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
     runbooks,
@@ -1739,6 +1743,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    connectorNetwork,
     secrets,
     secretBrings,
     savedOutsideData,

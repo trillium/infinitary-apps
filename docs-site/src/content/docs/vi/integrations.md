@@ -28,6 +28,8 @@ source:
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
+  "#let-a-service-on-your-private-network-connect":
+    "88fb475e2ace0ef4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -379,6 +381,15 @@ Khi một chương trình bấm một lựa chọn trên thẻ mà một màn h�
 Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
 Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.
 Chọn **Không giới hạn** để bỏ giới hạn.
+
+### Cho một dịch vụ trong mạng riêng của bạn kết nối {#let-a-service-on-your-private-network-connect}
+
+Bật **Cho phép các dịch vụ trong mạng riêng của tôi kết nối** trong **Dịch vụ đã kết nối**, và Infinitary sẽ chỉ lắng nghe cổng 47680 trên máy tính này.
+Hãy trỏ Tailscale Serve của chính bạn vào cổng đó, ví dụ `tailscale serve --bg --https=443 http://127.0.0.1:47680`; bản thân Infinitary không mở gì ra mạng.
+Sau đó dịch vụ dùng địa chỉ `/mcp` mà Tailscale Serve cấp cho nó.
+Nó đăng nhập theo cách MCP yêu cầu: lần đăng nhập đầu tiên hiện cùng thẻ như trên, và **Cho phép** là sự phê duyệt.
+Dịch vụ dùng khóa thay vào đó sẽ nhận khóa từ **Tạo khóa**, khóa chỉ hiện một lần.
+**Gỡ** ở một dịch vụ sẽ xóa các khóa và lượt đăng nhập của nó.
 
 ## Trang riêng tư {#private-sites}
 

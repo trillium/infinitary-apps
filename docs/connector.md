@@ -2,6 +2,8 @@
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
 Through 23 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, and reads and moves the cards each screen shows (`docs/screens.md`).
+
+Services on the captain's private network reach the same server over HTTP ("The private network").
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -103,9 +105,33 @@ Tags are numbered per channel and never reused; a card keeps its tag and the ver
 `chat_updates(channel, after)` answers the items after a cursor, in order, each once; naming a cursor says everything up to it was read.
 Read items are trimmed to the last 200 and unread items are kept up to 1,000 per channel, and past that the oldest go and the reader's list opens with a line saying how many; all of it is kept across restarts.
 
+## The private network
+
+A switch in Settings, Integrations, under Connected services, makes `ConnectorNetwork` (`network.ts`) listen on `127.0.0.1` at the fixed port `CONNECTOR_PORT` (47680), and the switch is kept in `connector.json`.
+Infinitary opens nothing to the network itself: the person points their own Tailscale Serve at the port, such as `tailscale serve --bg --https=443 http://127.0.0.1:47680`, and Settings shows that line and whether the port is bound or why not.
+Every request goes through the same `Connector.handle` as a line from the launcher, as the service its credential names, so abilities, grants, Pause and the consent rules apply unchanged.
+
+- `POST /mcp` takes one JSON-RPC message in the body (MCP's Streamable HTTP, answering JSON, no event stream and no session); a notification answers 202 and `GET` answers 405.
+- A call with no good credential answers 401 with `WWW-Authenticate: Bearer resource_metadata=…`, which is how an MCP client finds the sign-in.
+- Only a host name the person's own tailnet uses is served (loopback, `*.ts.net`, a Tailscale address or a name with no dot), and a request whose `Origin` is any other site is refused, so a web page cannot reach it by rebinding a name.
+
+A service signs in by one of two ways:
+
+- **OAuth**, by MCP's rules: `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` describe it, `/register` registers a public client, `/authorize` and `/token` run the authorization code with PKCE (`S256` only), and a refresh token renews it once.
+  A client's id is its name and redirect addresses signed with a secret kept in `connector.json`, so nothing is stored for registrations; a redirect must be `https` or a loopback `http` address and an unregistered one is never redirected to.
+  The service's name is its client's own, made into a service name, and the connect card is the approval: `/authorize` puts the card up and shows a page that waits, and the captain's Allow ends the wait with a code.
+  A client that only claims the name of a service already connected is a different client, so it signs in as `<name>-2` on a card of its own, and the captain's Allow for a name is never reused by another client.
+- **A key**, made by Make a key in Settings (`inf:connector:key`): the service is connected with every ability and no consent grant, and the key is shown once.
+
+Only the SHA-256 of a key, access token or refresh token is kept, with the service it belongs to.
+Remove deletes the service and so every one of them; Pause refuses the calls and keeps them.
+An access token lasts an hour and a refresh token thirty days; a key does not expire.
+A service keeps 20 tokens, the oldest going first.
+
 ## What is kept
 
-`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
+`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, its channels and the digests of its keys and tokens, with the private network switch and the secret that signs client ids.
+
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.

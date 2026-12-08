@@ -1056,6 +1056,8 @@ export function createApi(
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
+      setConnectorNetwork: (on) => invoke("inf:connector:network", on),
+      makeConnectorKey: (name) => invoke("inf:connector:key", name),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

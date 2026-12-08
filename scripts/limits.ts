@@ -281,6 +281,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "watch answers what it has with its cursor; the next watch --after reads on",
     ),
   },
+  "src/core/connector/network.ts": {
+    BODY_LIMIT: physical(
+      "answered 413 naming the 1 MiB; the launcher's door takes at most as much, so a service sends the same size on either way in",
+    ),
+  },
   "src/core/axi/channel.ts": {
     CAP_MARGIN_MS: physical("the op keeps running; the shell's next command gets its kept answer"),
     REQUEST_MAX: physical("refused in words: arguments too long; the 1 MiB bound is not named"),

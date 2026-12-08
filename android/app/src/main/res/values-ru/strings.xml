@@ -5418,6 +5418,7 @@
     <string name="settingsConnectorCardAllow">Разрешить</string>
     <string name="settingsConnectorCardFrom">Изменения, которые она вносит, подписаны «От %1$s». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».</string>
     <string name="settingsConnectorCardIntro">Программа %1$s на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.</string>
+    <string name="settingsConnectorCardIntroNetwork">Программа в вашей частной сети под именем %1$s просит войти в Infinitary. Каждое действие ниже разрешено, только пока отмечено.</string>
     <string name="settingsConnectorCardMay">Она может</string>
     <string name="settingsConnectorCardNotNow">Не сейчас</string>
     <string name="settingsConnectorCardPress">Она может нажимать сама</string>
@@ -5425,6 +5426,11 @@
     <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
     <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.</string>
+    <string name="settingsConnectorKeyDone">Готово</string>
+    <string name="settingsConnectorKeyMake">Создать ключ</string>
+    <string name="settingsConnectorKeyName">Имя службы</string>
+    <string name="settingsConnectorKeyShown">Ключ для %1$s. Скопируйте его сейчас: он показывается только один раз.</string>
+    <string name="settingsConnectorKeys">Ключи и входы: %1$s</string>
     <string name="settingsConnectorKindAllows">«Да», сохранённое как разрешение</string>
     <string name="settingsConnectorKindBrowser">Передавать браузер задачи</string>
     <string name="settingsConnectorKindDanger">Нажимать необратимую кнопку, например снять задачу</string>
@@ -5435,6 +5441,10 @@
     <string name="settingsConnectorKindRequiredAction">Подтверждать обязательное действие</string>
     <string name="settingsConnectorKindValidation">Одобрять запрос на проверку</string>
     <string name="settingsConnectorLastUsed">Последнее использование: %1$s</string>
+    <string name="settingsConnectorNetworkFailed">Не удалось слушать порт %1$s: %2$s</string>
+    <string name="settingsConnectorNetworkLead">Открывает порт %1$s только на этом компьютере. Направьте на него свой Tailscale Serve, например: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">Слушает 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">Разрешить службам в моей частной сети подключаться</string>
     <string name="settingsConnectorNeverUsed">Ещё не использовалась</string>
     <string name="settingsConnectorNoGrants">Не даёт согласий</string>
     <string name="settingsConnectorPause">Пауза</string>
@@ -5445,6 +5455,8 @@
     <string name="settingsConnectorRefused">Не разрешено</string>
     <string name="settingsConnectorRemove">Удалить</string>
     <string name="settingsConnectorResume">Продолжить</string>
+    <string name="settingsConnectorSignInEnded">Этот вход завершён. Начните его заново в программе.</string>
+    <string name="settingsConnectorSignInWaiting">Ждём, пока вы разрешите %1$s на его карточке в Infinitary. Эта страница продолжит сама.</string>
     <string name="settingsConnectorTitle">Подключённые программы</string>
     <string name="settingsConnectorWaiting">Ждёт вашего ответа на её карточке</string>
     <string name="settingsControllingAway">Компьютер %1$s вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.</string>

@@ -487,8 +487,8 @@ describe("infinitary-axi mcp --as <name>", () => {
     try {
       await mcp.call("tools/list");
       allowOnCard("resource-watcher", []);
-      // The change's review: each listen is a command process of the app's, so
-      // a client that has not subscribed keeps none.
+      // Each listen is a command process of the app's, so a client that has
+      // not subscribed keeps none.
       await mcp.call("tools/call", { name: "cards", arguments: {} });
       expect(listensOf("resource-watcher")).toBe(0);
       probeCard("card-probe-watch", { id: "ok", label: "OK" });
@@ -587,8 +587,8 @@ describe("infinitary-axi mcp --as <name>", () => {
     }
   }, 180_000);
 
-  // The change's review: a launcher killed past its traps (SIGKILL) left its
-  // listen loop polling for as long as the machine ran, keeping its session.
+  // A launcher killed past its traps (SIGKILL) leaves its listen loop behind,
+  // which must end and drop its session's subscriptions.
   it("ends a killed launcher's listen and drops its session's subscriptions", async () => {
     const mcp = client("killed-watcher");
     const kept = () =>

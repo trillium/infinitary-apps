@@ -1093,6 +1093,8 @@ const WATCH_GROUPS: Record<string, string[]> = {
 /** Seconds `watch` waits by default, and at most: inside the minute a command is given. */
 const WATCH_SECONDS = 25;
 const WATCH_SECONDS_AT_MOST = 50;
+/** How long one `mcp-listen` waits for an update, inside the door's own ceiling. */
+const MCP_LISTEN_MS = 45_000;
 
 async function watch(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   if (args.positional.length > 0) invalid("watch takes no words", [`Usage: ${C} ${WATCH_USAGE}`]);
@@ -1473,11 +1475,11 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     },
     mcp: {
       // i18n-exempt: the command answers in English, as its usage line does
-      usage: "mcp --as <name>",
+      usage: "mcp --as <name> [--abilities <list>] [--grants <list>]",
       // i18n-exempt: the command answers in English, as its usage line does
       description:
-        "An MCP server on stdio for a program of yours, as the service you name (docs/connector.md). Put this command in the program's MCP configuration; its first call raises a card where you allow it.",
-      flags: { "--as": "value" },
+        "An MCP server on stdio for a program of yours, as the service you name (docs/connector.md). Put this command in the program's MCP configuration; its first call raises a card where you allow it, ticked with the abilities and grants it asks for in comma lists (every ability and no grant when it names none).",
+      flags: { "--as": "value", "--abilities": "value", "--grants": "value" },
       run: () => {
         throw new AxiError(
           `${C} mcp serves a program over stdio; set it as that program's MCP command`,
@@ -1492,13 +1494,51 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       usage: "mcp-call <service> <json-rpc line>",
       // i18n-exempt: the command answers in English, as its usage line does
       description: "One line of an MCP client, answered with one line; run by `mcp`.",
-      flags: {},
+      flags: { "--session": "value", "--abilities": "value", "--grants": "value" },
       run: async (args, connection) => {
         const [service, line] = args.positional;
         if (!service || line === undefined) invalid("mcp-call takes a service and one line");
+        const flag = (name: string) => {
+          const value = args.flags[`--${name}`];
+          return typeof value === "string" ? { [name]: value } : {};
+        };
         return String(
-          answerOf(await connection.call("mcp", "captain.connector", { service, line })).line ?? "",
+          answerOf(
+            await connection.call("mcp", "captain.connector", {
+              service,
+              line,
+              ...flag("session"),
+              ...flag("abilities"),
+              ...flag("grants"),
+            }),
+          ).line ?? "",
         );
+      },
+    },
+    "mcp-listen": {
+      // i18n-exempt: the command answers in English, as its usage line does
+      usage: "mcp-listen <service> --session <id> [--since <run>] [--end]",
+      // i18n-exempt: the command answers in English, as its usage line does
+      description:
+        "Waits for a subscribed resource of an MCP client's session to change, and answers the core's run on the first line and each update's notification on its own line after it; run by `mcp`.",
+      flags: { "--session": "value", "--since": "value", "--end": "switch" },
+      run: async (args, connection) => {
+        const [service] = args.positional;
+        const session = args.flags["--session"];
+        if (!service || typeof session !== "string")
+          invalid("mcp-listen takes a service and --session");
+        const since = args.flags["--since"];
+        const answer = answerOf(
+          await connection.call("mcp", "captain.connector-listen", {
+            service,
+            session,
+            ...(typeof since === "string" ? { since } : {}),
+            waitMs: MCP_LISTEN_MS,
+            ...(args.flags["--end"] === true ? { end: true } : {}),
+          }),
+        );
+        const lines = Array.isArray(answer.lines) ? answer.lines.map(String) : [];
+        return [String(answer.epoch ?? ""), ...lines].join("\n");
       },
     },
     receipts: {

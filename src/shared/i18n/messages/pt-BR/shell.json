@@ -3,6 +3,7 @@
   "shellAmbientQuiet": "Em silêncio enquanto você fala",
   "shellAmbientStop": "Parar música ambiente",
   "shellAmbientStyleNamed": "Estilo: {name}",
+  "shellCardConnectorPick": "{service} quis apertar {label}: só o seu clique aperta",
   "shellCardFoldPanels": "Recolher painéis",
   "shellCardMateAnswering": "Seu imediato está respondendo neste cartão",
   "shellCardNotesFirst": "Envie as notas como resposta primeiro",

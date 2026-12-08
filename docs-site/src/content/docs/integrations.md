@@ -327,6 +327,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 ### Connect a program as a service
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
+It can ask for what it needs by adding `--abilities` and `--grants`, such as `--abilities read,answer --grants merge`; without them, it asks for everything it may do and no consent.
 Its first call puts up a card that asks whether to allow it.
 The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks and see which card each screen shows, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
@@ -335,10 +336,12 @@ Until you answer, every call it makes is refused, and **Not now** keeps it refus
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
 A program allowed to answer cards presses a card's buttons and answers its questions as your click in the window would: the default button waits for every required answer, and a card that changed since the program read it is refused, with the card as it is now.
 A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button only your window presses.
+A program allowed to read can also read your open cards, a past card, the conversation and a task, and be told when one changes.
 Under **Connected services** in the same box, each program shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
 You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
+When it presses a button whose consent you did not tick, the card names that program and the button, and only your click presses it.
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.

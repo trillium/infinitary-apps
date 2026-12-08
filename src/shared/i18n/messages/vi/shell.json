@@ -3,6 +3,7 @@
   "shellAmbientQuiet": "Giảm tiếng khi bạn nói",
   "shellAmbientStop": "Dừng nhạc nền",
   "shellAmbientStyleNamed": "Phong cách: {name}",
+  "shellCardConnectorPick": "{service} muốn bấm {label}: chỉ cú nhấp của bạn mới bấm được",
   "shellCardFoldPanels": "Thu gọn các bảng",
   "shellCardMateAnswering": "Thuyền phó của bạn đang trả lời trên thẻ này",
   "shellCardNotesFirst": "Hãy gửi các ghi chú dưới dạng phản hồi trước",

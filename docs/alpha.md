@@ -225,6 +225,7 @@ It is a build-time stamp, not a setting: `"infinitaryUpdates": "off"` in the bun
 A switch the person can flip back in the app would let a later click install from upstream over their changes.
 `electron-builder.dev.yml`, the config `pnpm package:mac` builds with, stamps it through `extraMetadata`, so a fork build takes none by default.
 Any other config can stamp it with `-c.extraMetadata.infinitaryUpdates=off`; the release `electron-builder.yml` never does.
+`electron-builder.fork.yml` is the fork's own local build: it extends the dev overlay for its local signing, keeps the Infinitary name and the release data folder, and writes the fork's version into the bundle.
 
 - **Nothing is read, downloaded or installed.**
   The host (`createElectronHost`) creates no native updater for a stamped build, and `createInstalledUpdateChecker` answers every check, install and follow from the stamp alone: no request to the feed, the tap or the builds file, on any system.

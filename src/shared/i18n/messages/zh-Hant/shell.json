@@ -3,6 +3,7 @@
   "shellAmbientQuiet": "說話時靜音",
   "shellAmbientStop": "停止環境音樂",
   "shellAmbientStyleNamed": "風格：{name}",
+  "shellCardConnectorPick": "{service} 想按下 {label}：只有你的點擊才能按下",
   "shellCardFoldPanels": "摺疊面板",
   "shellCardMateAnswering": "你的大副正在這張卡片上回覆",
   "shellCardNotesFirst": "請先把筆記當作回覆送出",

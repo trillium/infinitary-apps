@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "f82e0f2d43326ec4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,6 +360,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 ### Connecter un programme comme service {#connect-a-program-as-a-service}
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
+Il peut demander ce dont il a besoin avec `--abilities` et `--grants`, par exemple `--abilities read,answer --grants merge` ; sans eux, il demande tout ce qu'il peut faire et aucun consentement.
 Son premier appel affiche une carte qui demande s'il est autorisé.
 La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches et voir quelle carte chaque écran affiche, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
@@ -368,10 +369,12 @@ Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas mainte
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
 Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
 Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton que seule ta fenêtre presse.
+Un programme autorisé à lire peut aussi lire tes cartes ouvertes, une carte passée, la conversation et une tâche, et être prévenu quand l'une d'elles change.
 Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
+S'il presse un bouton dont tu n'as pas coché le consentement, la carte nomme ce programme et le bouton, et seul ton clic le presse.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.

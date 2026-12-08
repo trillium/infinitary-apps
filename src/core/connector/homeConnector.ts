@@ -13,6 +13,7 @@ import { Connector, type ConnectorOptions } from "./connector";
 export function startHomeConnector(options: {
   dataDir: string;
   note: ConnectorOptions["host"]["note"];
+  closedCards: ConnectorOptions["host"]["closedCards"];
   raiseCard: ConnectorOptions["raiseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
@@ -26,7 +27,7 @@ export function startHomeConnector(options: {
   });
   const connector = new Connector({
     dataDir: options.dataDir,
-    host: { note: options.note, screens },
+    host: { note: options.note, closedCards: options.closedCards, screens },
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
   });

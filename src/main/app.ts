@@ -1625,7 +1625,7 @@ export async function startApp(
         voice: { place: voicePlace, helper: voiceHelper },
         reset: resets.inApp(shell, secrets?.authentication),
       });
-      startWebViewIfAsked({ shell, mainDir, keyReminders: reminders, cardOverlay });
+      startWebViewIfAsked({ shell, mainDir, dataDir, keyReminders: reminders, cardOverlay });
       handleVoiceModelProtocol(voiceModel);
       handleFrameProtocol({
         mounts: frameMounts,

@@ -1,6 +1,6 @@
 # The web view
 
-The Mac that runs Infinitary serves the window's own page over HTTP, and a browser, on this Mac or another device on the same private network, draws it and uses it, with this Mac doing the work.
+The Mac that runs Infinitary serves the window's own page over HTTP, and a desk browser (a computer's or a tablet's), on this Mac or another device on the same tailnet, draws it, with this Mac doing the work.
 It is a second transport for the window's API beside Electron's IPC: the same requests and pushes, as JSON frames over one WebSocket.
 
 ## Turning it on
@@ -8,15 +8,31 @@ It is a second transport for the window's API beside Electron's IPC: the same re
 Off unless the run sets `INFINITARY_WEB_VIEW`:
 
 - `1` serves loopback (`127.0.0.1`) alone.
-- One private address of this Mac, such as its Tailscale `100.x` address, serves loopback and that address.
-  The address goes through `listenAddresses` (`docs/connection.md`, "When and where it listens"): private ranges only, never a wildcard, never a public address, and only an address on one of this Mac's own interfaces now.
+- This Mac's Tailscale address (in `100.64.0.0/10` or `fd7a:115c:a1e0::/48`) serves loopback and that address.
+  Any other address is refused and the web view does not start: a home or office range (`10.x`, `172.16.x`, `192.168.x`, `fc00::/7`), link-local, public, or a wildcard (`tailnetAddress`).
+  The address then goes through `listenAddresses` (`docs/connection.md`, "When and where it listens"), so it must be on one of this Mac's own interfaces now.
 
 `INFINITARY_WEB_VIEW_PORT` names the port (47624 by default).
+`INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach; without it a page watches ("What a page may ask").
 There is no setting screen yet; see "Not done".
-The run prints each link once, in the main process's log: `[infinitary] web view: open http://<address>:<port>/#token=<token>`.
+
+## The link
+
+The link a person opens carries the run's token, so it is never written to the log.
+At start the run writes a key, as the one header line `x-infinitary-web-view-key: <key>`, to `<data folder>/web-view/key`, readable by this account alone, and removes it when the web view closes.
+The log names the command that shows the link, never the key or the link:
+
+`curl -sX POST -H @'<data folder>/web-view/key' http://127.0.0.1:<port>/web-view/link`
+
+It answers each link, one a line, once.
+The door answers it only from this Mac's loopback, only with no `Origin` (so no page can ask it), and only with the key; a second ask is refused (`410`): start Infinitary again for a new link and token.
 
 ## Who gets in
 
+- **The peer.**
+  Every request and socket comes from loopback or the tailnet (`peerIsOurs`), or it is refused (`403`), whichever address it reached; a computer on the local network that routes to this Mac's Tailscale address is refused too.
+- **A desk browser.**
+  A phone's browser (an iPhone, an iPod, a Windows Phone, or an Android or Firefox that says Mobile) is refused the page and the socket (`deskBrowser`); an iPad and an Android tablet are answered.
 - **The token.**
   Each run makes a new 192-bit token, held in memory and never written.
   The page reads it from the address's fragment, which a browser sends nowhere, sends it as the socket's first frame and removes it from the address bar.
@@ -24,8 +40,11 @@ The run prints each link once, in the main process's log: `[infinitary] web view
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.
-  The socket's upgrade must carry an `Origin` equal to `http://<its own Host>`.
+  The socket's upgrade must carry an `Origin` equal to `http://<its own Host>`; any other request that carries an `Origin` must carry that one.
 - **At most eight pages** at once.
+- **What a page may ask.**
+  A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
+  `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
   The channels that are this computer's window's own (windows, system dialogs, folder pickers, microphone, Reset, Quit, joining another Mac) are answered with what a browser can honestly say, or refused with "This is not available in the web view".
@@ -67,7 +86,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## How it is built
 
-- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the checks above); `start.ts` reads the setting and answers the window-only channels.
+- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file and answers the window-only channels.
 - `src/main/ipc/index.ts`: `onPush` gives the server every push a window hears.
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
@@ -76,7 +95,8 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## Not done
 
-- A setting and a pairing flow in the app (the token is printed, not shown in a screen).
+- A setting and a pairing flow in the app (the link is shown by a command, not in a screen).
+- Phones: the web view is for desk browsers.
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.

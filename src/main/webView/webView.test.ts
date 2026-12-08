@@ -1,17 +1,34 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { hostIsOurs, startWebView, type WebView, webViewAddress, webViewAsked } from "./webView";
+import {
+  deskBrowser,
+  hostIsOurs,
+  onTailnet,
+  peerIsOurs,
+  reachAllows,
+  startWebView,
+  tailnetAddress,
+  type WebView,
+  webViewAddress,
+  webViewAsked,
+  webViewReach,
+} from "./webView";
 
 const open: WebView[] = [];
 afterEach(async () => {
   for (const web of open.splice(0)) await web.close();
 });
 
-async function serve(local: Parameters<typeof startWebView>[0]["local"] = {}) {
+type Options = Parameters<typeof startWebView>[0];
+
+async function serve(
+  local: Options["local"] = {},
+  more: Partial<Omit<Options, "local">> = { reach: "full" },
+) {
   const dir = scratchDir("web-view-");
   writeFileSync(join(dir, "index.html"), "<p>page</p>");
   const pushes = new Set<(c: never, p: unknown) => void>();
@@ -32,6 +49,7 @@ async function serve(local: Parameters<typeof startWebView>[0]["local"] = {}) {
     port: 0,
     token: "secret-token",
     log: (line) => lines.push(line),
+    ...more,
   });
   open.push(web);
   return {
@@ -298,5 +316,169 @@ describe("the page's own console and errors", () => {
     const { web } = await serve();
     const answer = await read(web);
     expect(answer.headers.get("access-control-allow-origin")).toBeNull();
+  });
+});
+
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+const ANDROID_PHONE =
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36";
+const ANDROID_TABLET =
+  "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+const IPAD =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+const FIREFOX_PHONE = "Mozilla/5.0 (Android 14; Mobile; rv:128.0) Gecko/128.0 Firefox/128.0";
+
+describe("the tailnet alone", () => {
+  it("listens on loopback or this Mac's Tailscale address, and refuses every other address", () => {
+    expect(tailnetAddress(undefined)).toBeUndefined();
+    expect(tailnetAddress("127.0.0.1")).toBeUndefined();
+    expect(tailnetAddress("100.101.102.103")).toBe("100.101.102.103");
+    expect(tailnetAddress("fd7a:115c:a1e0::1")).toBe("fd7a:115c:a1e0::1");
+    for (const refused of [
+      "192.168.1.20",
+      "10.0.0.5",
+      "172.16.4.4",
+      "fd00::1",
+      "169.254.1.1",
+      "8.8.8.8",
+      "100.63.255.255",
+      "100.128.0.1",
+      "0.0.0.0",
+      "::",
+      "mac.local",
+    ])
+      expect(() => tailnetAddress(refused), refused).toThrow(/not a Tailscale address/);
+  });
+  it("refuses to start on a home or office address", async () => {
+    await expect(serve({}, { setting: "192.168.1.20" })).rejects.toThrow(/not a Tailscale address/);
+  });
+  it("answers a peer on loopback or the tailnet alone", () => {
+    for (const ok of ["127.0.0.1", "::1", "::ffff:127.0.0.1", "100.64.0.1", "::ffff:100.100.1.2"])
+      expect(peerIsOurs(ok), ok).toBe(true);
+    for (const bad of [undefined, "", "192.168.1.9", "10.1.1.1", "8.8.8.8", "fe80::1", "fd00::2"])
+      expect(peerIsOurs(bad), String(bad)).toBe(false);
+    expect(onTailnet("100.127.255.255")).toBe(true);
+    expect(onTailnet("100.128.0.0")).toBe(false);
+  });
+});
+
+describe("desk browsers alone", () => {
+  it("tells a phone's browser from a computer's or a tablet's", () => {
+    for (const phone of [IPHONE, ANDROID_PHONE, FIREFOX_PHONE])
+      expect(deskBrowser(phone), phone).toBe(false);
+    for (const desk of [IPAD, ANDROID_TABLET, undefined, "curl/8.7.1"])
+      expect(deskBrowser(desk), String(desk)).toBe(true);
+  });
+  it("refuses a phone the page and the socket", async () => {
+    const { web } = await serve();
+    const host = web.addresses[0];
+    expect((await fetch(`http://${host}/`, { headers: { "user-agent": IPHONE } })).status).toBe(
+      403,
+    );
+    expect((await fetch(`http://${host}/`, { headers: { "user-agent": IPAD } })).status).toBe(200);
+    const ws = connect(web, { "user-agent": ANDROID_PHONE });
+    await expect(opened(ws)).rejects.toThrow("403");
+  });
+});
+
+describe("the token and the Origin", () => {
+  it("refuses another site's page the log endpoint, even with the token", async () => {
+    const { web } = await serve();
+    const answer = await fetch(`http://${web.addresses[0]}/web-view/client-logs`, {
+      headers: { authorization: "Bearer secret-token", origin: "http://evil.example.com" },
+    });
+    expect(answer.status).toBe(403);
+  });
+  it("refuses a socket with no Origin", async () => {
+    const { web } = await serve();
+    const host = web.addresses[0] as string;
+    const ws = new WebSocket(`ws://${host}/web-view/socket`);
+    await expect(opened(ws)).rejects.toThrow("403");
+  });
+});
+
+describe("the link, shown once on demand", () => {
+  const ask = (web: WebView, headers: Record<string, string>) =>
+    fetch(`http://${web.addresses[0]}/web-view/link`, { method: "POST", headers });
+  const keyOf = (file: string) => {
+    const [name, value] = readFileSync(file, "utf8").trim().split(": ");
+    return { [name as string]: value as string };
+  };
+
+  it("never writes the link or the token to the log", async () => {
+    const file = join(scratchDir("web-view-key-"), "web-view", "key");
+    const { lines } = await serve({}, { reach: "full", linkKeyFile: file });
+    expect(lines.join("\n")).not.toContain("secret-token");
+    expect(lines.join("\n")).toContain(file);
+  });
+  it("shows the link once, to the key from this Mac, and removes the key on close", async () => {
+    const file = join(scratchDir("web-view-key-"), "web-view", "key");
+    const { web } = await serve({}, { reach: "full", linkKeyFile: file });
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expect((await ask(web, {})).status).toBe(401);
+    expect((await ask(web, { "x-infinitary-web-view-key": "wrong" })).status).toBe(401);
+    expect((await ask(web, { ...keyOf(file), origin: `http://${web.addresses[0]}` })).status).toBe(
+      403,
+    );
+    const shown = await ask(web, keyOf(file));
+    expect(shown.status).toBe(200);
+    expect(await shown.text()).toContain("#token=secret-token");
+    expect((await ask(web, keyOf(file))).status).toBe(410);
+    expect(
+      (await fetch(`http://${web.addresses[0]}/web-view/link`, { headers: keyOf(file) })).status,
+    ).toBe(405);
+    await web.close();
+    expect(existsSync(file)).toBe(false);
+  });
+  it("serves no link when the run wrote no key", async () => {
+    const { web } = await serve();
+    expect((await ask(web, { "x-infinitary-web-view-key": "anything" })).status).toBe(401);
+  });
+});
+
+describe("watch unless the run asks for full reach", () => {
+  it("reads the reach setting: full alone is full", () => {
+    expect(webViewReach(undefined)).toBe("watch");
+    expect(webViewReach("1")).toBe("watch");
+    expect(webViewReach("view")).toBe("watch");
+    expect(webViewReach(" FULL ")).toBe("full");
+    expect(reachAllows("watch", "inf:app:healthcheck")).toBe(true);
+    expect(reachAllows("watch", "inf:converse")).toBe(false);
+    expect(reachAllows("full", "inf:converse")).toBe(true);
+  });
+  it("watches by default: answers reads, refuses changes and local answers that change this Mac", async () => {
+    const { web, dispatched } = await serve(
+      { "inf:keyboard:panels": () => ({ ok: true }), "inf:window:state": () => ({}) },
+      { localChanges: new Set(["inf:keyboard:panels"]) },
+    );
+    expect(web.reach).toBe("watch");
+    const ws = await welcomed(web);
+    ws.send(JSON.stringify({ kind: "invoke", id: 1, channel: "inf:app:healthcheck", args: [] }));
+    expect(await next(ws)).toMatchObject({ id: 1, ok: true });
+    ws.send(JSON.stringify({ kind: "invoke", id: 2, channel: "inf:converse", args: [] }));
+    expect(await next(ws)).toMatchObject({
+      id: 2,
+      ok: false,
+      error: expect.stringMatching(/only watches/),
+    });
+    ws.send(JSON.stringify({ kind: "invoke", id: 3, channel: "inf:keyboard:panels", args: [] }));
+    expect(await next(ws)).toMatchObject({
+      id: 3,
+      ok: false,
+      error: expect.stringMatching(/only watches/),
+    });
+    ws.send(JSON.stringify({ kind: "invoke", id: 4, channel: "inf:window:state", args: [] }));
+    expect(await next(ws)).toMatchObject({ id: 4, ok: true });
+    expect(dispatched.map(([channel]) => channel)).toEqual(["inf:app:healthcheck"]);
+    ws.close();
+  });
+  it("answers a change when the run asks for full reach", async () => {
+    const { web, dispatched } = await serve({}, { reach: "full" });
+    const ws = await welcomed(web);
+    ws.send(JSON.stringify({ kind: "invoke", id: 1, channel: "inf:converse", args: [] }));
+    expect(await next(ws)).toMatchObject({ id: 1, ok: true });
+    expect(dispatched.map(([channel]) => channel)).toEqual(["inf:converse"]);
+    ws.close();
   });
 });

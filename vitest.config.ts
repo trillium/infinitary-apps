@@ -83,6 +83,8 @@ const isolatedUnit = [
   "src/core/claude/claudeSession.contract.test.ts",
   "src/core/claude/claudeSession.record.test.ts",
   "src/core/claude/claudeSession.test.ts",
+  // Importing the Claude SDK writes a process environment variable.
+  "src/core/claude/claudeSetupToken.test.ts",
   "src/core/claude/claudeStoreLease.test.ts",
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeToolValidation.test.ts",

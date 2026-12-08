@@ -10,7 +10,7 @@
       "picture": {
         "dark": "open-settings-section-dark.webp",
         "light": "open-settings-section-light.webp",
-        "alt": "Command search with intelligence typed and the Intelligence section chosen under Settings."
+        "alt": "Command search with intelligence typed and Settings: Intelligence chosen."
       },
       "provenance": { "origin": "change" }
     }

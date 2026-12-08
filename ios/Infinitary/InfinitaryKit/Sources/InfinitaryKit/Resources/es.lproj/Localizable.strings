@@ -6288,7 +6288,8 @@
 "shellCommandSearchLabel" = "Buscar comandos y tarjetas";
 "shellCommandSearchList" = "Comandos y tarjetas";
 "shellCommandSearchNoMatch" = "No hay coincidencias";
-"shellCommandSearchSettings" = "Configuración";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "Configuración: %1$@";
 "shellComposerNoticeDismiss" = "Descartar el aviso";
 "shellConversationAnswered" = "Respondidas";
 "shellConversationCards" = "Tarjetas";

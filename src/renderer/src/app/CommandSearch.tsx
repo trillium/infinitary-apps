@@ -315,7 +315,7 @@ function SearchPanel({
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
-          const previousSection = previous !== undefined && "sectionId" in previous;
+          const typed = query.trim().length > 0;
           const heading = card
             ? index === commands.length + firstMates.length
               ? m.shellCardSearchGroup()
@@ -324,13 +324,15 @@ function SearchPanel({
               ? index === commands.length
                 ? m.commandFirstMatesGroup()
                 : undefined
-              : section
-                ? previousSection
-                  ? undefined
-                  : m.shellCommandSearchSettings()
+              : section || typed
+                ? undefined
                 : command?.panel !== previousPanel
                   ? command?.panel
                   : undefined;
+          const shown =
+            typed && command?.panel !== undefined
+              ? m.shellCommandSearchPanelRow({ panel: command.panel, command: row.label })
+              : row.label;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -338,7 +340,6 @@ function SearchPanel({
                   role="presentation"
                   data-command-panel={command?.panel}
                   data-command-cards={card ? "" : undefined}
-                  data-command-settings={section && heading !== undefined ? "" : undefined}
                   style={{
                     padding: "var(--space-2) var(--space-3) 0",
                     fontSize: "var(--text-xs)",
@@ -360,11 +361,9 @@ function SearchPanel({
                 aria-selected={index === at}
                 aria-disabled={row.refusal !== null || undefined}
                 aria-label={
-                  section
-                    ? `${m.shellCommandSearchSettings()}: ${row.label}`
-                    : command?.panel === undefined
-                      ? undefined
-                      : `${command.panel}: ${row.label}`
+                  typed || command?.panel === undefined
+                    ? undefined
+                    : m.shellCommandSearchPanelRow({ panel: command.panel, command: row.label })
                 }
                 data-command={command?.id}
                 data-command-section={section?.sectionId}
@@ -400,7 +399,7 @@ function SearchPanel({
                             : "var(--fg-2)",
                     }}
                   >
-                    {row.label}
+                    {shown}
                   </span>
                   {(card ?? firstMate) && (
                     <span

@@ -20,7 +20,33 @@ test("typing intelligence in command search opens the Intelligence section", asy
     const row = search.dialog.locator('[role="option"][data-command-section="subscriptions"]');
     await expect(row).toBeVisible();
     await expect(row).toHaveAttribute("aria-selected", "true");
-    await expect(row).toHaveAttribute("aria-label", "Settings: Intelligence");
+    await expect(row).toContainText("Settings: Intelligence");
+    await expect(
+      search.dialog.locator('[role="presentation"]', { hasText: /^Settings$/ }),
+    ).toHaveCount(0);
+    await pressWindowKey(app, "Enter");
+    await expect(search.dialog).toBeHidden();
+    await expect(
+      page.locator('[role="tabpanel"][data-settings-section="subscriptions"]'),
+    ).toBeFocused();
+  } finally {
+    await launched.close();
+  }
+});
+
+test("typing letters in order opens the Intelligence section", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await pressWindowKey(app, "k", ["meta"]);
+    const search = commandSearch(page);
+    await expect(search.field).toBeFocused();
+    await search.field.fill("s t s i g e");
+    const row = search.dialog.locator('[role="option"][data-command-section="subscriptions"]');
+    await expect(row).toBeVisible();
+    await expect(row).toContainText("Settings: Intelligence");
+    await row.hover();
+    await expect(row).toHaveAttribute("aria-selected", "true");
     await pressWindowKey(app, "Enter");
     await expect(search.dialog).toBeHidden();
     await expect(

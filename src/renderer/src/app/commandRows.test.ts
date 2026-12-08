@@ -462,7 +462,7 @@ describe("Settings sections in command search", () => {
     expect(list("intelligence").map(idOf)).toContain("subscriptions");
     expect(list("intelligence").find((row) => "sectionId" in row)).toEqual({
       sectionId: "subscriptions",
-      label: "Intelligence",
+      label: "Settings: Intelligence",
       refusal: null,
     });
     expect(
@@ -473,7 +473,7 @@ describe("Settings sections in command search", () => {
     ).not.toContain("subscriptions");
   });
 
-  it("lists a one-letter miss below an exact word match, and not a four-letter fragment", () => {
+  it("lists a one-letter miss and letters in order below an exact word match", () => {
     const typo = searchRows(
       "intellgence",
       () => null,
@@ -490,7 +490,23 @@ describe("Settings sections in command search", () => {
     const exact = typo.findIndex((row) => row.label.toLowerCase().includes("intellgence"));
     expect(exact).toBeGreaterThanOrEqual(0);
     expect(sectionAt).toBeGreaterThan(exact);
-    expect(list("intl").map(idOf)).not.toContain("subscriptions");
+    expect(list("s t s i g e").map(idOf)).toContain("subscriptions");
+    const fragment = searchRows(
+      "intl",
+      () => null,
+      DEFAULT_BINDINGS,
+      { devices: true },
+      [],
+      "mac",
+      { "whats-new.show": "intl" },
+      offered,
+    );
+    const fragmentAt = fragment.findIndex(
+      (row) => "sectionId" in row && row.sectionId === "subscriptions",
+    );
+    const word = fragment.findIndex((row) => row.label.toLowerCase() === "intl");
+    expect(word).toBeGreaterThanOrEqual(0);
+    expect(fragmentAt).toBeGreaterThan(word);
   });
 
   it("lists the Intelligence section ahead of Check for new models for subscriptions", () => {

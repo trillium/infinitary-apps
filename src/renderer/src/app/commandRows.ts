@@ -1,5 +1,6 @@
 import { currentLanguage, inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import * as m from "@shared/i18n/messages.generated";
 import {
   allCommandIds,
   type Bindings,
@@ -18,7 +19,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import type { KeySystem } from "@shared/platform";
-import { matchTier, queryWords } from "./commandMatch";
+import { letterSequenceTier, matchTier, queryWords } from "./commandMatch";
 
 /**
  * Command search's list (docs/keyboard.md): the window's commands by name,
@@ -178,8 +179,15 @@ function commandCandidates(
   });
 }
 
+function sectionRowLabel(name: string): string {
+  return m.shellCommandSearchSectionRow({ section: name });
+}
+
 function sectionWords(section: SettingsSearchSection): string[] {
-  const words = [section.englishLabel];
+  const words = [
+    section.englishLabel,
+    inLanguage(SOURCE_LANGUAGE, () => sectionRowLabel(section.englishLabel)),
+  ];
   const idWord = SECTION_ID_WORD[section.id];
   if (idWord) words.push(idWord);
   return words;
@@ -202,7 +210,7 @@ export function searchRows(
 ): SearchListRow[] {
   const candidates = commandCandidates(refusal, bindings, sections, panels, system, labels);
   if (queryWords(query).length === 0) return candidates.map((candidate) => candidate.row);
-  const ranked: { tier: 1 | 2 | 3; kind: 0 | 1; index: number; row: SearchListRow }[] = [];
+  const ranked: { tier: 1 | 2 | 3 | 4; kind: 0 | 1; index: number; row: SearchListRow }[] = [];
   candidates.forEach((candidate, index) => {
     const tier = matchTier(query, candidate.row.label, candidate.words);
     if (tier === null) return;
@@ -212,13 +220,15 @@ export function searchRows(
   settings.forEach((section, index) => {
     const onlyOpen = SECTION_ONLY_OPEN[section.id];
     if (onlyOpen !== undefined && listed.has(onlyOpen)) return;
-    const tier = matchTier(query, section.label, sectionWords(section));
+    const label = sectionRowLabel(section.label);
+    const words = sectionWords(section);
+    const tier = matchTier(query, label, words) ?? letterSequenceTier(query, label, words);
     if (tier === null) return;
     ranked.push({
       tier,
       kind: 1,
       index,
-      row: { sectionId: section.id, label: section.label, refusal: null },
+      row: { sectionId: section.id, label, refusal: null },
     });
   });
   ranked.sort(

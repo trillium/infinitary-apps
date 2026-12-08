@@ -1,10 +1,15 @@
 # A fork's local build that keeps the Infinitary name and the infinitary data
 # folder and takes no updates. It extends the local dev overlay only for its
-# local signing hook (scripts/sign-local-mac.mjs). It keeps the dev appId,
-# because the local designated requirement pins the bundle identifier to it;
-# the data folder follows the flavor, not the appId, so the release flavor
-# below keeps the infinitary data folder. It also puts back the Infinitary
-# product name and writes the fork's version into package.json.
+# local signing hook (scripts/sign-local-mac.mjs), which pins the bundle id to
+# the dev id, so the fork's build keeps that id under the release flavor. The
+# data folder follows the flavor, not the id, so the release flavor below keeps
+# the infinitary data folder. The fork's version is not in this file: the build
+# passes it on the command line, as the release does (docs/alpha.md, "Two
+# version identities"):
+#   INFINITARY_RELEASE_VERSION=0.8.16-fork.1 electron-builder --mac dir \
+#     --universal --config electron-builder.fork.yml \
+#     -c.extraMetadata.version=0.8.16-fork.1 \
+#     -c.mac.bundleShortVersion=0.8.16 -c.mac.bundleVersion=0.8.16
 # The stamp `infinitaryUpdates: off` makes the build take no update
 # (docs/alpha.md, "A build that takes no updates").
 extends: ./electron-builder.dev.yml
@@ -12,7 +17,6 @@ productName: Infinitary
 extraMetadata:
   infinitaryBuildFlavor: release
   infinitaryUpdates: "off"
-  version: 0.8.16-fork.1
 mac:
   extendInfo:
     CFBundleDisplayName: Infinitary

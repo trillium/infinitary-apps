@@ -276,7 +276,8 @@ export async function clearSafeStorage(
  * What the app and macOS keep for a Mac's app outside its folder: its
  * preferences, caches, the updater's downloads, the saved window state and
  * the logs of its run and its work. Other systems keep these inside the data
- * folder. Each is named by this flavor's own app id or label.
+ * folder. Each is named by the bundle's own app id, or label: for a local
+ * fork build that is the dev id under the release flavor, not the release id.
  */
 export function appFilePaths(input: {
   platform: NodeJS.Platform;

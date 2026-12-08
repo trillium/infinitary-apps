@@ -172,7 +172,8 @@ export function workLabelOf(spelling: Spelling, flavor: BuildFlavor): string {
 /**
  * This build's app id for its flavor: the bundle id, `.dev` for the
  * development flavor, as `appId` in electron-builder.yml and
- * electron-builder.dev.yml. Windows names the app by it (its App User Model
+ * electron-builder.dev.yml. A local fork build (electron-builder.fork.yml)
+ * keeps the dev id under the release flavor, so its app id is the dev one. Windows names the app by it (its App User Model
  * ID), which its Start menu entry carries and its notifications need.
  */
 export function appIdOf(flavor: BuildFlavor): string {

@@ -843,17 +843,7 @@ export function IntegrationsTab() {
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
-      {view.connectors && view.connectors.length > 0 && (
-        <ConnectorsSection
-          services={view.connectors}
-          onPause={(name, paused) =>
-            void window.infinitary.integrations.pauseConnector(name, paused).then(setView)
-          }
-          onRemove={(name) =>
-            void window.infinitary.integrations.removeConnector(name).then(setView)
-          }
-        />
-      )}
+      <ConnectorsSection services={view.connectors} onView={setView} />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (

@@ -2,21 +2,27 @@ import type { ConnectorServiceView } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import type { IntegrationsView } from "@shared/integrations";
 import { Button } from "../design";
 
 /**
  * The services connected through `infinitary-axi mcp` (docs/connector.md):
- * what each may press, when it last asked, Pause and Remove.
+ * what each may press, when it last asked, Pause and Remove. Nothing shows
+ * until a service has connected; each press hands back the Integrations
+ * tab's new view.
  */
 export function ConnectorsSection({
   services,
-  onPause,
-  onRemove,
+  onView,
 }: {
-  services: readonly ConnectorServiceView[];
-  onPause: (name: string, paused: boolean) => void;
-  onRemove: (name: string) => void;
+  services: readonly ConnectorServiceView[] | undefined;
+  onView: (view: IntegrationsView) => void;
 }) {
+  if (!services?.length) return null;
+  const onPause = (name: string, paused: boolean) =>
+    void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
+  const onRemove = (name: string) =>
+    void window.infinitary.integrations.removeConnector(name).then(onView);
   return (
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>

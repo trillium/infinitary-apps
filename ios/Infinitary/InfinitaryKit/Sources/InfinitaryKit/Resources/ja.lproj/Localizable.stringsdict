@@ -115,6 +115,20 @@
       <string>待っている作業を続けるため、Infinitary が %1$@ の保存済みのリセットを使いました。残りは %2$ld 回分です。</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>静かな実行が%1$ld回続いたため、自動化の実行間隔を%2$@分から%4$@分にしました - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -163,6 +163,26 @@
       <string>Infinitary использовал сохранённый сброс аккаунта %1$@, чтобы ожидающая работа могла продолжиться. Осталось %2$ld сброса.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойного запуска подряд - %3$@</string>
+      <key>few</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+      <key>many</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+      <key>other</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

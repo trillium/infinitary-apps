@@ -4,6 +4,14 @@
   "automationLooksFailing": "Every look for new events has failed since {since}, so nothing new reaches your first mate. It runs again by itself once a look works.",
   "automationLooksFailingAnswer": "The newest answer: {reason}",
   "automationNotesCarried": "The notes of the automation \"{rule}\" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it",
+  "automationPaceBack": "Automation back to every {to} minutes from every {from}: its last run was not quiet - {rule}",
+  "automationPaceChanged": {
+    "plural": "count",
+    "one": "Automation now runs every {to} minutes instead of every {from}, after {count} quiet run in a row - {rule}",
+    "other": "Automation now runs every {to} minutes instead of every {from}, after {count} quiet runs in a row - {rule}"
+  },
+  "automationPacedOff": "Automation no longer paces itself - {rule}",
+  "automationPacedOn": "Automation now paces itself, slower while its runs are quiet - {rule}",
   "automationPanelActiveCount": {
     "plural": "count",
     "one": "{count} active",

@@ -389,6 +389,9 @@
 "automationLooksFailing" = "Every look for new events has failed since %1$@, so nothing new reaches your first mate. It runs again by itself once a look works.";
 "automationLooksFailingAnswer" = "The newest answer: %1$@";
 "automationNotesCarried" = "The notes of the automation \"%1$@\" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it";
+"automationPaceBack" = "Automation back to every %3$@ minutes from every %1$@: its last run was not quiet - %2$@";
+"automationPacedOff" = "Automation no longer paces itself - %1$@";
+"automationPacedOn" = "Automation now paces itself, slower while its runs are quiet - %1$@";
 "automationPanelEmpty" = "No automations yet";
 "automationPanelKeptHeading" = "Kept running";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Open in Settings";

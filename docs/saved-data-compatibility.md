@@ -431,6 +431,13 @@ A working branch a repository's own settings file sets lays over the column and 
 Dropping the column reverses it.
 An older build refuses the profile on its migration history ("Before services start").
 
+## A paced rule
+
+`schedules.paced` marks an every-N-minutes rule the captain lets pace itself (`docs/automation.md`, "A paced rule"): 1 on such a rule, null on every existing rule, which keeps its interval as saved.
+`ScheduleStore` is the only writer, through `setPaced` alone; no published view reads the column.
+Dropping the column reverses it, and the rule keeps the interval it last reached.
+An older build refuses the profile on its migration history ("Before services start").
+
 ## Grouping the crew animation by project
 
 Grouping the crew animation by project (`docs/crew-orbits.md`, "Grouping by project") is the `crew-grouping` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and groups by computer.

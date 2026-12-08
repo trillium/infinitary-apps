@@ -147,6 +147,24 @@
       <string>O Infinitary usou uma redefinição salva de %1$@ para o trabalho em espera continuar. Restam %2$ld.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>A automação agora roda a cada %4$@ minutos em vez de a cada %2$@, após %1$ld execução tranquila seguida - %3$@</string>
+      <key>many</key>
+      <string>A automação agora roda a cada %4$@ minutos em vez de a cada %2$@, após %1$ld execuções tranquilas seguidas - %3$@</string>
+      <key>other</key>
+      <string>A automação agora roda a cada %4$@ minutos em vez de a cada %2$@, após %1$ld execuções tranquilas seguidas - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

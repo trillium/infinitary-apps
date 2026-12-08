@@ -85,6 +85,17 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "a shorter start is answered as no direction, with words to read the directions for the whole d: id; the whole id always names it",
     },
   },
+  // The captain's bounds for a paced automation on SCR-629: "floor 15m, ceiling 4h", the heartbeat's own interval.
+  "src/core/orchestrator/quietPace.ts": {
+    PACE_FLOOR_MINUTES: {
+      rests: "consent",
+      way: "a run that is not quiet puts the rule back here; the captain or the first mate on their word turns pacing off and sets any interval of 15 minutes or more",
+    },
+    PACE_CEILING_MINUTES: {
+      rests: "consent",
+      way: "a quiet rule stays here and keeps running; the first run that finds news puts it back to 15 minutes, and turning pacing off keeps any interval the captain sets",
+    },
+  },
   // The captain's bound for a report's asks, "like 4000 chars", on INF-8592's audit card.
   "src/core/tasks/reportEntry.ts": {
     DELIVERED_ASK_LIMIT: {

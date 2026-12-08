@@ -4,6 +4,14 @@
   "automationLooksFailing": "Jede Suche nach neuen Ereignissen schlägt seit {since} fehl, daher erreicht deinen ersten Offizier nichts Neues. Sie läuft von selbst wieder, sobald eine Suche gelingt.",
   "automationLooksFailingAnswer": "Die neueste Antwort: {reason}",
   "automationNotesCarried": "Die Notizen der Automatisierung \"{rule}\" haben sich geändert, nachdem diese Aufgabe sie bekommen hat; die Zeilen, die sie hinzugefügt hat und die den neueren Notizen fehlen, gehen an die nächste Aufgabe dieser Automatisierung",
+  "automationPaceBack": "Automatisierung läuft wieder alle {to} Minuten statt alle {from}: Ihr letzter Lauf war nicht ruhig - {rule}",
+  "automationPaceChanged": {
+    "plural": "count",
+    "one": "Automatisierung läuft jetzt alle {to} Minuten statt alle {from}, nach {count} ruhigen Lauf in Folge - {rule}",
+    "other": "Automatisierung läuft jetzt alle {to} Minuten statt alle {from}, nach {count} ruhigen Läufen in Folge - {rule}"
+  },
+  "automationPacedOff": "Automatisierung passt ihren Takt nicht mehr selbst an - {rule}",
+  "automationPacedOn": "Automatisierung passt ihren Takt jetzt selbst an und läuft seltener, solange ihre Läufe ruhig sind - {rule}",
   "automationPanelActiveCount": {
     "plural": "count",
     "one": "{count} aktiv",

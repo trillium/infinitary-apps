@@ -17472,6 +17472,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectId: string().optional(),
     /** Its standing answers to offers to start work; absent when it has none. */
     standingStarts: automationStandingStartsSchema.optional(),
+    /**
+     * The captain lets this every-N-minutes rule pace itself
+     * (docs/automation.md, "A paced rule"): its interval slows while its runs
+     * find nothing and goes back to 15 minutes on news. Absent on every other rule.
+     */
+    paced: literal(true).optional(),
     revision: number().int(),
     /** The next run; null unless the rule is enabled. */
     nextFire: number().nullable(),
@@ -17608,6 +17614,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * absent keeps them, so a view that never shows them never clears them.
      */
     standingStarts: automationStandingStartsSchema.optional(),
+    /**
+     * Whether the rule paces itself (docs/automation.md, "A paced rule"),
+     * only for an every-N-minutes rule; absent keeps what it had, so a view
+     * that never shows it never clears it.
+     */
+    paced: boolean().optional(),
     /**
      * The review's Turn on: the rule runs once saved. Without it a new rule
      * is saved as a draft, and an existing one keeps its state.

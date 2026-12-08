@@ -4,6 +4,13 @@
   "automationLooksFailing": "{since} から新しいイベントの確認がすべて失敗しているため、一等航海士には何も届いていません。確認が成功すると自動的に再開します。",
   "automationLooksFailingAnswer": "最新の応答: {reason}",
   "automationNotesCarried": "自動化「{rule}」のメモは、このタスクに渡されたあとで変わりました。このタスクが加えた行のうち新しいメモにないものは、この自動化の次のタスクに渡されます",
+  "automationPaceBack": "自動化の実行間隔を{from}分から{to}分に戻しました。直前の実行が静かではありませんでした - {rule}",
+  "automationPaceChanged": {
+    "plural": "count",
+    "other": "静かな実行が{count}回続いたため、自動化の実行間隔を{from}分から{to}分にしました - {rule}"
+  },
+  "automationPacedOff": "自動化は実行間隔を自分で調整しなくなりました - {rule}",
+  "automationPacedOn": "自動化が実行間隔を自分で調整するようになりました。静かな実行が続く間は間隔を空けます - {rule}",
   "automationPanelActiveCount": {
     "plural": "count",
     "other": "{count}件が有効"

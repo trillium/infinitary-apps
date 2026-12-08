@@ -107,6 +107,21 @@ INF-6664 piece 2: while a runbook that is on names the `heartbeat` wake (the bui
 - What the first mate does with a beat is in the runbook's guide: act on a row whose next move is already its own, a held or linked row whose end has happened included, ask the captain once on one card when only they can move it and something changed since they decided, such as a wait only they can end, or leave it; a beat gives no new permission.
   A part the app already asked about on its own card, such as the last-part card (`card-last-part-<task>`, `docs/report-sort.md`, "The last part the captain stopped"), counts as asked, so a beat never asks about it again.
 
+## A paced rule
+
+An every-N-minutes rule saved in the app may pace itself on the captain's standing direction: it slows while its runs find nothing and goes back to its fastest as soon as one finds news (`src/core/orchestrator/quietPace.ts`).
+`paced` is the rule's typed setting beside its schedule, kept in the `paced` column of its row (`ScheduleStore.setPaced` is its one writer, so `insert` and `save` keep the statements an older profile takes); the first mate turns it on or off through `automation-edit`'s `paced` when the captain asks, a save without it keeps it, and turning it on or off makes no new revision and says one Activity line ("Automation now paces itself, slower while its runs are quiet - Heartbeat").
+`automation-edit` refuses `paced` for a rule on any other schedule or one from a project's files (`PACED_RULE_REFUSAL`), and a save that moves a paced rule off every N minutes stops its pacing.
+
+- Whether a run found news is the first mate's call: the rule's runs end their turn with one line that starts "Found: quiet -" when nothing needed the first mate or the captain, and "Found: news -" otherwise, as `automation-edit`'s line says.
+  The host reads only the first word after the last "Found:" of what the run found, as History keeps it; no such line, or any word but `quiet`, is not quiet.
+- Once a turn handled one of its runs (`Scheduler.noteDecision`), `Scheduler.pace` (`pacedChange`) counts its quiet runs in a row from the newest back, skipping a run still waiting and stopping at any other, and sets the interval from that count alone: 15 minutes (`PACE_FLOOR_MINUTES`), doubled once for every 3 quiet runs in a row (`QUIET_RUNS_PER_STEP`), never past 4 hours (`PACE_CEILING_MINUTES`).
+  So the third quiet run in a row moves 15 to 30 minutes, the sixth to 60, the ninth to 120 and the twelfth to 240, where it stays; a run that is not quiet puts it back to 15 minutes in the same turn.
+- The interval is a function of the count and never a step from where it is, so a change the app missed, or one the captain made by hand, is made right by the next run, and no change leaves the floor or the ceiling.
+- A change of interval is an edit to the schedule: it counts from the turn's end, as any edited interval does, makes a new revision so History tells the intervals apart, and says one Activity line naming the old and new interval and why ("Automation now runs every 30 minutes instead of every 15, after 3 quiet runs in a row - Heartbeat", "Automation back to every 15 minutes from every 60: its last run was not quiet - Heartbeat"), saved as a fact in the catalog's words (`pacedChange`, `src/core/orchestrator/quietPace.ts`).
+  A run that keeps the interval changes nothing and says nothing.
+- A paused rule keeps its interval; a run taken back by the pause ends the count, so a resumed rule's next handled run sets it again.
+
 ## A rule from the project file
 
 A repository may declare rules in its own `.infinitary` folder, read from its default branch (`docs/project-files.md`).

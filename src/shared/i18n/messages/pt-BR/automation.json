@@ -4,6 +4,15 @@
   "automationLooksFailing": "Toda verificação de novos eventos falha desde {since}, então nada novo chega ao seu imediato. Ela volta a funcionar sozinha assim que uma verificação der certo.",
   "automationLooksFailingAnswer": "A resposta mais recente: {reason}",
   "automationNotesCarried": "As notas da automação \"{rule}\" mudaram depois de serem entregues a esta tarefa; as linhas que ela acrescentou e que faltam nas notas mais novas vão para a próxima tarefa dessa automação",
+  "automationPaceBack": "A automação volta a rodar a cada {to} minutos em vez de a cada {from}: a última execução não foi tranquila - {rule}",
+  "automationPaceChanged": {
+    "plural": "count",
+    "one": "A automação agora roda a cada {to} minutos em vez de a cada {from}, após {count} execução tranquila seguida - {rule}",
+    "many": "A automação agora roda a cada {to} minutos em vez de a cada {from}, após {count} execuções tranquilas seguidas - {rule}",
+    "other": "A automação agora roda a cada {to} minutos em vez de a cada {from}, após {count} execuções tranquilas seguidas - {rule}"
+  },
+  "automationPacedOff": "A automação não ajusta mais o próprio ritmo - {rule}",
+  "automationPacedOn": "A automação agora ajusta o próprio ritmo e roda menos enquanto suas execuções estão tranquilas - {rule}",
   "automationPanelActiveCount": {
     "plural": "count",
     "one": "{count} ativa",

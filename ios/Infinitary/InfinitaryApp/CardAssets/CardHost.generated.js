@@ -19595,6 +19595,217 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The notes of the automation "${rule}" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it`;
   }
+  function automationPaceBack(input2) {
+    const from = input2.from;
+    const rule = input2.rule;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عادت الأتمتة إلى العمل كل ${to} دقيقة بدلًا من كل ${from}: تشغيلها الأخير لم يكن هادئًا - ${rule}`;
+      case "de":
+        return `Automatisierung läuft wieder alle ${to} Minuten statt alle ${from}: Ihr letzter Lauf war nicht ruhig - ${rule}`;
+      case "es":
+        return `La automatización vuelve a ejecutarse cada ${to} minutos en vez de cada ${from}: su última ejecución no fue tranquila - ${rule}`;
+      case "fr":
+        return `L’automatisation revient à toutes les ${to} minutes au lieu de toutes les ${from} : sa dernière exécution n’était pas calme - ${rule}`;
+      case "ja":
+        return `自動化の実行間隔を${from}分から${to}分に戻しました。直前の実行が静かではありませんでした - ${rule}`;
+      case "ko":
+        return `자동화가 다시 ${from}분 대신 ${to}분마다 실행돼요. 마지막 실행이 조용하지 않았어요 - ${rule}`;
+      case "pt-BR":
+        return `A automação volta a rodar a cada ${to} minutos em vez de a cada ${from}: a última execução não foi tranquila - ${rule}`;
+      case "ru":
+        return `Автоматизация снова запускается раз в ${to} мин вместо раза в ${from} мин: её последний запуск прошёл не спокойно - ${rule}`;
+      case "vi":
+        return `Tự động hóa trở lại chạy mỗi ${to} phút thay vì mỗi ${from} phút: lần chạy gần nhất không yên ắng - ${rule}`;
+      case "zh-Hans":
+        return `自动化恢复为每 ${to} 分钟运行一次，原为每 ${from} 分钟：上一次运行并不平静 - ${rule}`;
+      case "zh-Hant":
+        return `自動化恢復為每 ${to} 分鐘執行一次，原為每 ${from} 分鐘：上一次執行並不平靜 - ${rule}`;
+      case "en-XA":
+        return `[Åûţöɱáţîöñ ƀáçķ ţö éṽéŕý ${to} ɱîñûţéš ƒŕöɱ éṽéŕý ${from}: îţš ļášţ ŕûñ ŵáš ñöţ ǫûîéţ - ${rule} ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automation back to every ‬${to}‮ minutes from every ‬${from}‮: its last run was not quiet - ‬${rule}`;
+    }
+    return `Automation back to every ${to} minutes from every ${from}: its last run was not quiet - ${rule}`;
+  }
+  function automationPaceChanged(input2) {
+    const count = formatNumber(input2.count);
+    const from = input2.from;
+    const rule = input2.rule;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد ${count} تشغيل هادئ متتالٍ - ${rule}`;
+          case "one":
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد تشغيل هادئ واحد - ${rule}`;
+          case "two":
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد تشغيلين هادئين متتاليين - ${rule}`;
+          case "few":
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد ${count} تشغيلات هادئة متتالية - ${rule}`;
+          case "many":
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد ${count} تشغيلًا هادئًا متتاليًا - ${rule}`;
+          default:
+            return `الأتمتة تعمل الآن كل ${to} دقيقة بدلًا من كل ${from}، بعد ${count} تشغيل هادئ متتالٍ - ${rule}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Automatisierung läuft jetzt alle ${to} Minuten statt alle ${from}, nach ${count} ruhigen Lauf in Folge - ${rule}`;
+          default:
+            return `Automatisierung läuft jetzt alle ${to} Minuten statt alle ${from}, nach ${count} ruhigen Läufen in Folge - ${rule}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La automatización ahora se ejecuta cada ${to} minutos en vez de cada ${from}, tras ${count} ejecución tranquila seguida - ${rule}`;
+          case "many":
+            return `La automatización ahora se ejecuta cada ${to} minutos en vez de cada ${from}, tras ${count} ejecuciones tranquilas seguidas - ${rule}`;
+          default:
+            return `La automatización ahora se ejecuta cada ${to} minutos en vez de cada ${from}, tras ${count} ejecuciones tranquilas seguidas - ${rule}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `L’automatisation s’exécute désormais toutes les ${to} minutes au lieu de toutes les ${from}, après ${count} exécution calme d’affilée - ${rule}`;
+          case "many":
+            return `L’automatisation s’exécute désormais toutes les ${to} minutes au lieu de toutes les ${from}, après ${count} exécutions calmes d’affilée - ${rule}`;
+          default:
+            return `L’automatisation s’exécute désormais toutes les ${to} minutes au lieu de toutes les ${from}, après ${count} exécutions calmes d’affilée - ${rule}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `静かな実行が${count}回続いたため、自動化の実行間隔を${from}分から${to}分にしました - ${rule}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `조용한 실행이 ${count}번 이어져 자동화가 이제 ${from}분 대신 ${to}분마다 실행돼요 - ${rule}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A automação agora roda a cada ${to} minutos em vez de a cada ${from}, após ${count} execução tranquila seguida - ${rule}`;
+          case "many":
+            return `A automação agora roda a cada ${to} minutos em vez de a cada ${from}, após ${count} execuções tranquilas seguidas - ${rule}`;
+          default:
+            return `A automação agora roda a cada ${to} minutos em vez de a cada ${from}, após ${count} execuções tranquilas seguidas - ${rule}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Автоматизация теперь запускается раз в ${to} мин вместо раза в ${from} мин, после ${count} спокойного запуска подряд - ${rule}`;
+          case "few":
+            return `Автоматизация теперь запускается раз в ${to} мин вместо раза в ${from} мин, после ${count} спокойных запусков подряд - ${rule}`;
+          case "many":
+            return `Автоматизация теперь запускается раз в ${to} мин вместо раза в ${from} мин, после ${count} спокойных запусков подряд - ${rule}`;
+          default:
+            return `Автоматизация теперь запускается раз в ${to} мин вместо раза в ${from} мин, после ${count} спокойных запусков подряд - ${rule}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Tự động hóa giờ chạy mỗi ${to} phút thay vì mỗi ${from} phút, sau ${count} lần chạy yên ắng liên tiếp - ${rule}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `连续 ${count} 次运行都很平静，自动化现在每 ${to} 分钟运行一次，原为每 ${from} 分钟 - ${rule}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `連續 ${count} 次執行都很平靜，自動化現在每 ${to} 分鐘執行一次，原為每 ${from} 分鐘 - ${rule}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Åûţöɱáţîöñ ñöŵ ŕûñš éṽéŕý ${to} ɱîñûţéš îñšţéáð öƒ éṽéŕý ${from}, áƒţéŕ ${count} ǫûîéţ ŕûñ îñ á ŕöŵ - ${rule} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Åûţöɱáţîöñ ñöŵ ŕûñš éṽéŕý ${to} ɱîñûţéš îñšţéáð öƒ éṽéŕý ${from}, áƒţéŕ ${count} ǫûîéţ ŕûñš îñ á ŕöŵ - ${rule} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Automation now runs every ‬${to}‮ minutes instead of every ‬${from}‮, after ‬${count}‮ quiet run in a row - ‬${rule}`;
+          default:
+            return `‮Automation now runs every ‬${to}‮ minutes instead of every ‬${from}‮, after ‬${count}‮ quiet runs in a row - ‬${rule}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Automation now runs every ${to} minutes instead of every ${from}, after ${count} quiet run in a row - ${rule}`;
+      default:
+        return `Automation now runs every ${to} minutes instead of every ${from}, after ${count} quiet runs in a row - ${rule}`;
+    }
+  }
+  function automationPacedOff(input2) {
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد الأتمتة تضبط إيقاعها بنفسها - ${rule}`;
+      case "de":
+        return `Automatisierung passt ihren Takt nicht mehr selbst an - ${rule}`;
+      case "es":
+        return `La automatización ya no ajusta su propio ritmo - ${rule}`;
+      case "fr":
+        return `L’automatisation ne règle plus son rythme elle-même - ${rule}`;
+      case "ja":
+        return `自動化は実行間隔を自分で調整しなくなりました - ${rule}`;
+      case "ko":
+        return `자동화가 더 이상 실행 간격을 스스로 조절하지 않아요 - ${rule}`;
+      case "pt-BR":
+        return `A automação não ajusta mais o próprio ritmo - ${rule}`;
+      case "ru":
+        return `Автоматизация больше не задаёт свой темп сама - ${rule}`;
+      case "vi":
+        return `Tự động hóa không còn tự điều chỉnh nhịp chạy - ${rule}`;
+      case "zh-Hans":
+        return `自动化不再自行调整运行间隔 - ${rule}`;
+      case "zh-Hant":
+        return `自動化不再自行調整執行間隔 - ${rule}`;
+      case "en-XA":
+        return `[Åûţöɱáţîöñ ñö ļöñĝéŕ þáçéš îţšéļƒ - ${rule} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automation no longer paces itself - ‬${rule}`;
+    }
+    return `Automation no longer paces itself - ${rule}`;
+  }
+  function automationPacedOn(input2) {
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأتمتة تضبط إيقاعها بنفسها الآن، فتعمل أقل ما دامت تشغيلاتها هادئة - ${rule}`;
+      case "de":
+        return `Automatisierung passt ihren Takt jetzt selbst an und läuft seltener, solange ihre Läufe ruhig sind - ${rule}`;
+      case "es":
+        return `La automatización ahora ajusta su propio ritmo y va más lenta mientras sus ejecuciones están tranquilas - ${rule}`;
+      case "fr":
+        return `L’automatisation règle désormais son rythme elle-même, plus lente tant que ses exécutions sont calmes - ${rule}`;
+      case "ja":
+        return `自動化が実行間隔を自分で調整するようになりました。静かな実行が続く間は間隔を空けます - ${rule}`;
+      case "ko":
+        return `이제 자동화가 실행 간격을 스스로 조절해요. 조용한 실행이 이어지는 동안 덜 자주 실행해요 - ${rule}`;
+      case "pt-BR":
+        return `A automação agora ajusta o próprio ritmo e roda menos enquanto suas execuções estão tranquilas - ${rule}`;
+      case "ru":
+        return `Автоматизация теперь сама задаёт свой темп и запускается реже, пока её запуски проходят спокойно - ${rule}`;
+      case "vi":
+        return `Tự động hóa giờ tự điều chỉnh nhịp chạy, chạy thưa hơn khi các lần chạy đều yên ắng - ${rule}`;
+      case "zh-Hans":
+        return `自动化现在会自行调整运行间隔，运行一直平静时会放慢 - ${rule}`;
+      case "zh-Hant":
+        return `自動化現在會自行調整執行間隔，執行一直平靜時會放慢 - ${rule}`;
+      case "en-XA":
+        return `[Åûţöɱáţîöñ ñöŵ þáçéš îţšéļƒ, šļöŵéŕ ŵĥîļé îţš ŕûñš áŕé ǫûîéţ - ${rule} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automation now paces itself, slower while its runs are quiet - ‬${rule}`;
+    }
+    return `Automation now paces itself, slower while its runs are quiet - ${rule}`;
+  }
   function automationRunAlsoSkipped(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -183884,6 +184095,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     automationLooksFailing,
     automationLooksFailingAnswer,
     automationNotesCarried,
+    automationPaceBack,
+    automationPaceChanged,
+    automationPacedOff,
+    automationPacedOn,
     automationRunAlsoSkipped,
     automationRunFound,
     automationRunSkipped,
@@ -189127,6 +189342,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "automationLooksFailing": ["since"],
     "automationLooksFailingAnswer": ["reason"],
     "automationNotesCarried": ["rule"],
+    "automationPaceBack": ["from", "rule", "to"],
+    "automationPaceChanged": ["count", "from", "rule", "to"],
+    "automationPacedOff": ["rule"],
+    "automationPacedOn": ["rule"],
     "automationRunAlsoSkipped": ["count"],
     "automationRunFound": ["words"],
     "automationRunSkipped": ["count", "date"],

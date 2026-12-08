@@ -79,6 +79,13 @@ export type ScheduleRecord = {
    */
   standingStarts?: AutomationStandingStarts;
   /**
+   * The captain's standing direction that this every-N-minutes rule paces
+   * itself (docs/automation.md, "A paced rule"): it slows while its runs
+   * find nothing and snaps back on news, within the bounds the host holds.
+   * Absent on every other rule. Written only by `setPaced`, never by `save`.
+   */
+  paced?: true;
+  /**
    * The project file that declares this rule (docs/project-files.md): its
    * repository, its key (the file name) and the default-branch commit whose
    * text it runs. Absent on a rule saved in the app.
@@ -194,6 +201,8 @@ type Row = {
   card_id: string | null;
   task_id: string | null;
   standing_starts: string | null;
+  /** 1 on a paced rule; absent on a profile from before the column. */
+  paced?: number | null;
   source_repo: string | null;
   source_key: string | null;
   source_commit: string | null;
@@ -352,6 +361,7 @@ function fromRow(row: Row): ScheduleRecord {
     ...(row.card_id !== null ? { card: row.card_id } : {}),
     ...(row.task_id !== null ? { task: row.task_id } : {}),
     ...standingStartsOf(row.standing_starts),
+    ...(row.paced === 1 ? { paced: true as const } : {}),
     ...(row.id === HEARTBEAT_RULE_ID ? { brought: "heartbeat" as const } : {}),
     ...(row.source_repo && row.source_key && row.source_commit
       ? { source: { repoId: row.source_repo, key: row.source_key, commit: row.source_commit } }
@@ -633,6 +643,16 @@ export class ScheduleStore {
       .prepare("SELECT * FROM schedule_runs WHERE schedule_id = ? ORDER BY id DESC LIMIT ?")
       .all(scheduleId, limit) as RunRow[];
     return rows.map(runOf);
+  }
+
+  /**
+   * Turns a rule's pacing on or off (docs/automation.md, "A paced rule").
+   * Its own statement, so `insert` and `save` keep the ones a profile from
+   * before the column takes.
+   */
+  setPaced(id: string, on: boolean): void {
+    // i18n-exempt: SQL, never shown to a person
+    this.db.prepare("UPDATE schedules SET paced = ? WHERE id = ?").run(on ? 1 : null, id);
   }
 
   /**

@@ -11,6 +11,7 @@ afterEach(() => {
 // app restarts, and the change that round read must be read again with no push
 // and told, once to each session, with a wait that grows up to a minute while
 // the failure lasts; a listen that throws must leave its change for the next listen.
+// A read that fails is not a change: an unchanged resource must tell nobody.
 describe("ResourceWatch", () => {
   it("reads a round that threw again with no push, and tells its change once", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -131,6 +132,39 @@ describe("ResourceWatch", () => {
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([
       "infinitary://cards",
     ]);
+  });
+
+  it("reads a resource again after its read fails, and tells nobody when it did not change", async () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const cards = [{ id: "card-ship", title: "Ship the release?" }];
+    let reads = 0;
+    const watch = new ResourceWatch({
+      store: {
+        subscriptions: () => [
+          { service: "chat-bridge", session: "a3b9b2db43a3d0fb", uris: ["infinitary://cards"] },
+        ],
+        heardFrom: () => {},
+        closeSession: () => {},
+      },
+      read: async () => {
+        reads += 1;
+        if (reads === 1) throw new Error("database is locked");
+        return { cards };
+      },
+      hears: () => true,
+      gatherMs: 0,
+      retryMs: 0,
+    });
+    watch.seen("infinitary://cards", { cards });
+
+    watch.pushed("inf:cards");
+    await vi.waitFor(() =>
+      expect(warned).toHaveBeenCalledWith(
+        "[connector] a resource watch round failed: database is locked",
+      ),
+    );
+    await vi.waitFor(() => expect(reads).toBe(2));
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
   });
 
   it("waits twice as long after each further failed round, up to a minute", async () => {

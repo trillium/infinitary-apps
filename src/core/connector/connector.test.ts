@@ -807,6 +807,42 @@ describe("resources", () => {
       '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
     ]);
   });
+
+  // The review of the resource watch: a service paused in Settings hears
+  // nothing, and once resumed it must hear what changed meanwhile, or it keeps
+  // what it read before the pause.
+  it("tells a resumed service each subscribed resource that changed while it was paused", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://cards" });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://card/card-ship" });
+
+    connector.pause("reader", true);
+    cards[0] = { ...cards[0], title: "Ship it now?" } as (typeof cards)[number];
+    connector.pushed("inf:cards");
+    expect((await listen(1000)).lines).toEqual([]);
+
+    connector.pause("reader", false);
+    expect((await listen(1000)).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://card/card-ship"}}',
+    ]);
+    expect((await listen(500)).lines).toEqual([]);
+  });
+
+  // INA-115's approved plan: a subscription tells the service when its
+  // resource changed, and a card that is gone with no past card is one.
+  it("tells a subscribed session when its card is gone", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://card/card-ship" });
+
+    cards = [];
+    connector.pushed("inf:cards");
+    expect((await listen(5000)).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://card/card-ship"}}',
+    ]);
+  });
 });
 
 describe("what initialize and ping do", () => {

@@ -107,7 +107,12 @@ export class Connector {
     });
     this.watch = new ResourceWatch({
       store: this.store,
-      read: (uri) => this.tools.readResource(uri),
+      // A refusal, such as a card that is gone, is what the resource reads now.
+      read: (uri) =>
+        this.tools.readResource(uri).catch((error: unknown) => {
+          if (error instanceof ToolRefused) return { refused: error.message };
+          throw error;
+        }),
       hears: (service) => {
         const found = this.store.get(service);
         return found?.state === "connected" && !found.paused && found.abilities.includes("read");
@@ -201,7 +206,9 @@ export class Connector {
 
   /** Settings' Pause and Remove. */
   pause(service: string, paused: boolean): boolean {
-    return this.store.pause(service, paused);
+    if (!this.store.pause(service, paused)) return false;
+    if (!paused) this.watch.hearsAgain(service);
+    return true;
   }
 
   remove(service: string): boolean {

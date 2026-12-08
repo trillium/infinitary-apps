@@ -7,8 +7,8 @@
  * misses both still matches one insert, delete, substitution, or adjacent
  * swap from a single word, never from the joined text, and that near miss
  * ranks below a real word match. VS Code's palette puts misses in a similar
- * bucket through TF-IDF; this one-letter rule is the bucket the named checks
- * ask for, and it is what makes a one-letter miss of a section name find it.
+ * bucket through TF-IDF; this one-letter rule stands in for that bucket, and
+ * it is what makes a one-letter miss of a section name find it.
  */
 
 export type MatchTier = 1 | 2 | 3;

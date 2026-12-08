@@ -723,7 +723,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
 };
 
 export function openSettingsSection(section: string): void {
-  // The search row carries the same section marker. The panel is the tab panel.
+  // Focus the section's tab panel. A search row names the section too, and
+  // it is still in the document when focus is asked for.
   openSettingsAt(section, `[role="tabpanel"][data-settings-section="${CSS.escape(section)}"]`);
 }
 

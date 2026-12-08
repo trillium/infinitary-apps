@@ -198,6 +198,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | send back (a change out of a batch) | вернуть | "Вернуть с объяснением"; the change "возвращается" to its crewmate. |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
+| setup token (what `claude setup-token` makes) | токен настройки | Masculine ("токен настройки Claude"); the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a токен, since the person made it by that name. |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign-in / sign in | вход / войти | "войти снова". |
 | skills (an agent's) | навыки | |

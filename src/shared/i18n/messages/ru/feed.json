@@ -109,6 +109,7 @@
   "feedProjectRepositoryAdded": "{who}Проект {project} · добавлен репозиторий {name}",
   "feedProjectSettings": "{who}Проект {name} · настройки: {delivery}, {merging}",
   "feedProjectSettingsCare": "{who}Проект {name} · настройки: {delivery}, {merging}, тщательность: {care}",
+  "feedProviderRefusedSignIn": "провайдер отклоняет этот вход ({reason})",
   "feedPullOpened": "Пул-реквест открыт",
   "feedReleased": "Выпущена вне этой задачи",
   "feedRemembered": "Старпом · запомнил: {text}",

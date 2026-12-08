@@ -61,5 +61,6 @@
   "refuseThisCardIsPlayingNoSound": "Эта карточка не воспроизводит звук",
   "refuseThisCardIsWorking": "Эта карточка ещё выполняет действие",
   "refuseThisCardTakesNoReply": "Эта карточка не принимает ответов",
-  "refuseThisIsTheOnlyCard": "Это единственная карточка"
+  "refuseThisIsTheOnlyCard": "Это единственная карточка",
+  "refuseUpdatesAreOffInThisBuild": "В этой сборке обновления выключены"
 }

@@ -187,6 +187,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | cuộc trò chuyện | |
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
+| setup token (what `claude setup-token` makes) | mã thiết lập | "Mã thiết lập Claude"; the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a mã, since the person made it by that name. |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
 | Something else (a card question's last option) | Điều khác | |

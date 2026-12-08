@@ -181,12 +181,14 @@ export class ResourceWatch {
       }
     }
     const take = (): string[] => {
-      const due = [...(this.due.get(key) ?? [])];
-      this.due.delete(key);
-      if (!this.options.hears(service)) return [];
+      // Asked before the changes are taken, so a throw leaves them for the next listen.
+      const hearing = this.options.hears(service);
       const kept = this.options.store
         .subscriptions()
         .find((one) => one.service === service && one.session === session);
+      const due = [...(this.due.get(key) ?? [])];
+      this.due.delete(key);
+      if (!hearing) return [];
       return due.filter((uri) => kept?.uris.includes(uri));
     };
     if ((this.due.get(key)?.size ?? 0) === 0 && !this.closed) {

@@ -944,6 +944,17 @@ export class CardStore {
       .run(cardId);
   }
 
+  /** The ids of the cards closed most recently, newest first; pure read. */
+  closedIds(limit: number): string[] {
+    const rows = this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown
+        "SELECT id FROM cards WHERE resolved_at IS NOT NULL ORDER BY resolved_at DESC, rowid DESC LIMIT ?",
+      )
+      .all(limit) as { id: string }[];
+    return rows.map((row) => row.id);
+  }
+
   /**
    * A closed card as the captain last saw it (FI3-579 piece 2): the version
    * the stage showed him - the newest `seen` offer on the card's lifecycle,

@@ -89,14 +89,37 @@ export type CaptainOp =
   | "captain.request"
   | "captain.channels"
   | "captain.watch"
-  | "captain.connector";
+  | "captain.connector"
+  | "captain.connector-listen";
 
 export type CaptainOpInput = {
   "captain.request": { channel: string; args: unknown[] };
   "captain.channels": { channel?: string };
   "captain.watch": { after?: string; waitMs: number; channels?: string[]; full?: boolean };
-  /** One JSON-RPC line from the MCP client of a connected service (`Connector.handle`). */
-  "captain.connector": { service: string; line: string };
+  /**
+   * One JSON-RPC line from the MCP client of a connected service, with the
+   * launcher's session and the service's `--abilities` and `--grants`
+   * (`Connector.handle`).
+   */
+  "captain.connector": {
+    service: string;
+    line: string;
+    session?: string;
+    abilities?: string;
+    grants?: string;
+  };
+  /**
+   * One listen of a launcher's session for its subscribed resources'
+   * updates, naming the core's run it last heard from; `end` says the
+   * launcher stopped (`Connector.listen`).
+   */
+  "captain.connector-listen": {
+    service: string;
+    session: string;
+    since?: string;
+    waitMs: number;
+    end?: boolean;
+  };
 };
 
 export type IntegrationChannelAnswer = {

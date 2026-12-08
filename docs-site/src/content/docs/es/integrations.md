@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "8fdded739d693ffe"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,14 +360,17 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 ### Conectar un programa como servicio {#connect-a-program-as-a-service}
 
 Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
+Puede pedir lo que necesita con `--abilities` y `--grants`, por ejemplo `--abilities read,answer --grants merge`; sin ellos, pide todo lo que puede hacer y ningún consentimiento.
 Su primera llamada muestra una tarjeta que pregunta si lo permites.
 La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas y ejecutar tareas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
 Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
 Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene rechazado hasta que lo quites.
 
 Una vez permitido, lo que cambia aparece marcado con **De** y su nombre, en la ventana y ante tu primer oficial.
+Un programa que puede leer también puede leer tus tarjetas abiertas, una tarjeta anterior, la conversación y una tarea, y enterarse cuando alguna cambia.
 En **Servicios conectados**, en el mismo cuadro, cada programa muestra lo que puede pulsar y cuándo preguntó por última vez, con **Pausar** y **Quitar**.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic, y las aprobaciones de Secrets siguen en la ventana marques lo que marques.
+Si pulsa un botón cuyo consentimiento no marcaste, la tarjeta nombra ese programa y el botón, y solo tu clic lo pulsa.
 
 ## Sitios privados {#private-sites}
 

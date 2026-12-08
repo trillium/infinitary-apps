@@ -6271,6 +6271,7 @@
 "shellAmbientQuiet" = "말하는 동안 음소거";
 "shellAmbientStop" = "배경 음악 정지";
 "shellAmbientStyleNamed" = "스타일: %1$@";
+"shellCardConnectorPick" = "%2$@이(가) %1$@ 버튼을 누르려 했어요. 내 클릭으로만 누를 수 있어요";
 "shellCardFoldPanels" = "패널 접기";
 "shellCardMateAnswering" = "일등항해사가 이 카드에서 답하는 중이에요";
 "shellCardNotesFirst" = "먼저 메모를 답장으로 보내세요";

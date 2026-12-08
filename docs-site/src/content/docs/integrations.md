@@ -327,14 +327,17 @@ Turn it off, and the command answers with an error while the saved notes stay.
 ### Connect a program as a service
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
+It can ask for what it needs by adding `--abilities` and `--grants`, such as `--abilities read,answer --grants merge`; without them, it asks for everything it may do and no consent.
 Its first call puts up a card that asks whether to allow it.
 The card lists what it may do, which are read, notes, talk to your first mate, answer cards and run tasks, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
+A program allowed to read can also read your open cards, a past card, the conversation and a task, and be told when one changes.
 Under **Connected services** in the same box, each program shows what it may press and when it last asked, with **Pause** and **Remove**.
 A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
+When it presses a button whose consent you did not tick, the card names that program and the button, and only your click presses it.
 
 ## Private sites
 

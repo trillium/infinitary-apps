@@ -5662,6 +5662,7 @@
   {"said":{"m":"shellAmbientQuiet"},"words":"Quiet while you talk"},
   {"said":{"m":"shellAmbientStop"},"words":"Stop ambient music"},
   {"said":{"m":"shellAmbientStyleNamed","a":{"name":"‹name›"}},"words":"Style: ‹name›"},
+  {"said":{"m":"shellCardConnectorPick","a":{"label":"‹label›","service":"‹service›"}},"words":"‹service› wanted to press ‹label›: only your click presses it"},
   {"said":{"m":"shellCardFoldPanels"},"words":"Fold panels"},
   {"said":{"m":"shellCardMateAnswering"},"words":"Your first mate is answering on this card"},
   {"said":{"m":"shellCardNotesFirst"},"words":"Send the notes as a reply first"},

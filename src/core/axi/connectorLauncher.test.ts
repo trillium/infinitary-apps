@@ -1,4 +1,6 @@
 import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -11,6 +13,7 @@ import { type Core, startCore } from "../index";
 import { INBOX_ID } from "../integrations/providers/inbox";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { seedTask } from "../tasks/seedTask";
 import { openCommandDoor } from "./commandDoor";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -32,14 +35,11 @@ let core: Core;
 let connection: ReturnType<typeof startConnection>;
 let closeDoor: () => void;
 let app: ChildProcessWithoutNullStreams;
+let entry: string;
 
-beforeAll(async () => {
-  const entry = await bundleAxiProcess();
-  userDataDir = scratchDir("infinitary-connector-");
-  quotaFixture("infinitary-connector-quota-");
-  process.env.PI_OFFLINE = "1";
+/** The core with its command door and connection, as the app opens them. */
+async function boot(): Promise<void> {
   core = await startCore({ ...fakeHost(userDataDir).host, axiProcess: forkChildProcess(entry) });
-  app = spawn("/bin/sh", ["-s"], { stdio: "pipe" });
   const door = openCommandDoor(core, { appPid: app.pid });
   if (!door) throw new Error("the core opened no command process");
   closeDoor = () => door.close();
@@ -53,6 +53,15 @@ beforeAll(async () => {
   });
   await connection.settled();
   await core.services.integrations.signIn(INBOX_ID);
+}
+
+beforeAll(async () => {
+  entry = await bundleAxiProcess();
+  userDataDir = scratchDir("infinitary-connector-");
+  quotaFixture("infinitary-connector-quota-");
+  process.env.PI_OFFLINE = "1";
+  app = spawn("/bin/sh", ["-s"], { stdio: "pipe" });
+  await boot();
 }, 90_000);
 
 afterAll(async () => {
@@ -65,16 +74,21 @@ afterAll(async () => {
 });
 
 /** One MCP client session: the launcher on stdio, one request line at a time. */
-function client(service: string) {
-  const child = spawn("/bin/sh", [join(BIN_DIR, "infinitary-axi"), "mcp", "--as", service], {
-    env: {
-      PATH: process.env.PATH ?? "",
-      HOME: scratchDir("infinitary-connector-home-"),
-      INFINITARY_DATA: userDataDir,
+function client(service: string, flags: string[] = []) {
+  const child = spawn(
+    "/bin/sh",
+    [join(BIN_DIR, "infinitary-axi"), "mcp", "--as", service, ...flags],
+    {
+      env: {
+        PATH: process.env.PATH ?? "",
+        HOME: scratchDir("infinitary-connector-home-"),
+        INFINITARY_DATA: userDataDir,
+      },
     },
-  });
+  );
   let buffer = "";
   const lines: string[] = [];
+  const exited = new Promise<number | null>((resolve) => child.on("exit", resolve));
   child.stdout.on("data", (chunk: Buffer) => {
     buffer += chunk.toString("utf8");
     for (let at = buffer.indexOf("\n"); at >= 0; at = buffer.indexOf("\n")) {
@@ -110,6 +124,15 @@ function client(service: string) {
     send: (method: string, params: unknown = {}) => ask(method, params),
     callStringIdLast: askStringId,
     callIdLast: (method: string, params: unknown = {}) => ask(method, params, true),
+    /** The lines the launcher wrote with no request of the client's, in order. */
+    updates: () =>
+      lines.flatMap((one) => {
+        const parsed = JSON.parse(one) as { method?: string; params?: { uri?: string } };
+        return parsed.method === "notifications/resources/updated" ? [parsed.params?.uri] : [];
+      }),
+    /** The client closes its end of stdio, as one does when it quits. */
+    end: () => child.stdin.end(),
+    exited,
     close: () => child.kill(),
   };
 }
@@ -296,4 +319,399 @@ describe("infinitary-axi mcp --as <name>", () => {
     expect(dashed.status).toBe(2);
     expect(dashed.stdout).toContain("VALIDATION_ERROR");
   }, 120_000);
+
+  // INA-115's approved plan, part 1: each ability and each consent kind the
+  // service asks for is its own row on the connect card, ticked as asked.
+  it("ticks the connect card's rows as --abilities and --grants ask, Allow grants those, and an unknown word is refused", async () => {
+    const asking = client("deploy-bot", ["--abilities", "read,answer", "--grants", "merge"]);
+    const typo = client("typo-bot", ["--grants", "merge,deploy"]);
+    try {
+      expect((await asking.call("tools/list")).error?.message).toContain(
+        "waiting for you to allow it",
+      );
+      const card = core.services.supervisor.cards
+        .snapshot()
+        .find((one) => one.id === "card-connector-deploy-bot");
+      const ticked = [...(card?.body ?? "").matchAll(/value="([a-z_]+)" checked/g)].map(
+        (one) => one[1],
+      );
+      expect(ticked).toEqual(["read", "answer", "merge"]);
+      // The captain presses Allow with the ticks as the card drew them.
+      core.services.supervisor.cardActions.act("card-connector-deploy-bot", "allow", "chrome", {
+        answers: [
+          { name: "abilities", values: ["read", "answer"], changed: false },
+          { name: "grants", values: ["merge"], changed: false },
+        ],
+      });
+      const listed = (await asking.call("tools/list")).result as { tools: { name: string }[] };
+      const names = listed.tools.map((tool) => tool.name);
+      expect(names).toEqual(expect.arrayContaining(["cards", "card", "choose", "done"]));
+      expect(names).not.toContain("note");
+      expect(names).not.toContain("talk_to_first_mate");
+      expect(names).not.toContain("task_button");
+      expect(core.services.connector.store.views()).toContainEqual(
+        expect.objectContaining({ name: "deploy-bot", grants: ["merge"] }),
+      );
+
+      const refused = await typo.call("initialize", {});
+      expect(refused.error?.message).toBe(
+        "--grants takes merge, discard, request_write, allows, validation, required_action, browser, integration, danger; deploy is not one of them",
+      );
+      expect((await typo.call("tools/list")).error?.message).toContain("deploy is not one of them");
+      expect(
+        core.services.supervisor.cards
+          .snapshot()
+          .some((one) => one.id === "card-connector-typo-bot"),
+      ).toBe(false);
+    } finally {
+      asking.close();
+      typo.close();
+    }
+  });
+
+  // INA-115's approved plan, part 1: the resources infinitary://cards,
+  // infinitary://card/{id}, infinitary://conversation and infinitary://task/{key}.
+  it("reads the four resources as their tools answer them, an ended card as its past card, and refuses what it does not serve", async () => {
+    const mcp = client("resource-reader");
+    const blind = client("note-taker");
+    try {
+      expect((await mcp.call("resources/list")).error?.message).toContain(
+        "waiting for you to allow it",
+      );
+      allowOnCard("resource-reader", []);
+      const init = await mcp.call("initialize", {
+        protocolVersion: "2025-06-18",
+        capabilities: {},
+        clientInfo: { name: "probe", version: "1" },
+      });
+      expect((init.result as { capabilities?: unknown }).capabilities).toEqual({
+        tools: {},
+        resources: { subscribe: true, listChanged: false },
+      });
+      const listed = (await mcp.call("resources/list")).result as { resources: { uri: string }[] };
+      expect(listed.resources.map((one) => one.uri)).toEqual([
+        "infinitary://cards",
+        "infinitary://conversation",
+      ]);
+      const templates = (await mcp.call("resources/templates/list")).result as {
+        resourceTemplates: { uriTemplate: string }[];
+      };
+      expect(templates.resourceTemplates.map((one) => one.uriTemplate)).toEqual([
+        "infinitary://card/{id}",
+        "infinitary://task/{key}",
+      ]);
+
+      probeCard("card-probe-read", { id: "ok", label: "OK" });
+      const task = seedTask(core.services.tasks, {
+        id: "task-read",
+        title: "Fix the nightly crawl",
+        status: "running",
+      });
+      const read = async (uri: string) =>
+        (
+          (await mcp.call("resources/read", { uri })).result as {
+            contents: { uri: string; mimeType: string; text: string }[];
+          }
+        ).contents;
+      for (const [uri, name, args] of [
+        [
+          "infinitary://card/card-probe-read",
+          "card",
+          { card: "card-probe-read", full: true, thread: true },
+        ],
+        [`infinitary://task/${task.key}`, "task", { key: task.key }],
+        ["infinitary://conversation", "conversation", {}],
+        ["infinitary://cards", "cards", {}],
+      ] as const) {
+        const contents = await read(uri);
+        expect(contents).toEqual([{ uri, mimeType: "application/json", text: expect.any(String) }]);
+        expect(contents[0]?.text).toBe(
+          reading(await mcp.call("tools/call", { name, arguments: args })),
+        );
+      }
+      core.services.supervisor.cardActions.act("card-probe-read", "ok", "chrome", {});
+      const ended = JSON.parse((await read("infinitary://card/card-probe-read"))[0]?.text ?? "{}");
+      expect(ended).toMatchObject({ past: true, card: { id: "card-probe-read" } });
+
+      for (const [uri, says] of [
+        ["infinitary://secrets", "infinitary://secrets is not a resource of this server"],
+        ["infinitary://card/card-none", "No card card-none"],
+        ["infinitary://task/INA-0", "No task INA-0"],
+      ]) {
+        const refused = (await mcp.call("resources/read", { uri })) as {
+          error?: { code: number; message: string };
+        };
+        expect(refused.error?.code).toBe(-32002);
+        expect(refused.error?.message).toContain(says);
+      }
+
+      await blind.call("tools/list");
+      core.services.supervisor.cardActions.act("card-connector-note-taker", "allow", "chrome", {
+        answers: [
+          { name: "abilities", values: ["notes"], changed: true },
+          { name: "grants", values: [], changed: true },
+        ],
+      });
+      expect(
+        (await blind.call("resources/read", { uri: "infinitary://cards" })).error?.message,
+      ).toBe("note-taker was not allowed to read; resources are in that ability");
+    } finally {
+      mcp.close();
+      blind.close();
+    }
+  });
+
+  // INA-115's approved plan, part 1: subscriptions fed by the watch - a
+  // service hears a new or redrawn card, a thread answer, a first mate reply
+  // and a crewmate's report.
+  it("writes an update line for each subscribed resource that changes, none after unsubscribe, keeps them across a restart of the app, and exits when the client closes stdin", async () => {
+    const mcp = client("resource-watcher");
+    const heard = (uri: string, times = 1) =>
+      waitFor(() => mcp.updates().filter((one) => one === uri).length >= times, 20_000);
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("resource-watcher", []);
+      probeCard("card-probe-watch", { id: "ok", label: "OK" });
+      const ask = core.services.tasks.capture.openAsk({
+        id: "ask-connector-watch",
+        text: "Is the nightly crawl fixed?",
+      });
+      const task = seedTask(core.services.tasks, {
+        id: "task-watch",
+        title: "Fix the nightly crawl",
+        status: "running",
+      });
+      const card = "infinitary://card/card-probe-watch";
+      const taskUri = `infinitary://task/${task.key}`;
+      for (const uri of ["infinitary://cards", card, "infinitary://conversation", taskUri])
+        expect((await mcp.call("resources/subscribe", { uri })).result).toEqual({});
+      const unknown = (await mcp.call("resources/subscribe", {
+        uri: "infinitary://card/card-none",
+      })) as { error?: { code: number } };
+      expect(unknown.error?.code).toBe(-32002);
+
+      // A new card changes the open cards, and nothing the subscribed card shows: the
+      // same read round that names the list names no card.
+      probeCard("card-probe-watch-new", { id: "ok", label: "OK" });
+      await heard("infinitary://cards");
+      expect(mcp.updates().filter((uri) => uri === card)).toEqual([]);
+
+      await core.dispatch("inf:cards:reply", ["card-probe-watch", "Which one is safer?"]);
+      await heard(card);
+
+      core.services.supervisor.cards.hostCards.raiseHostCard({
+        id: "card-probe-watch",
+        title: "A probe",
+        meta: "the app",
+        body: "<p>Go ahead now?</p>",
+        actions: [{ id: "ok", label: "OK" }],
+      });
+      await heard(card, 2);
+
+      core.services.tasks.capture.setAskReply(ask.id, {
+        text: "Yes, it passed last night.",
+        eligibility: "completed",
+      });
+      core.services.broadcastEvent({
+        type: "firstmate_reply",
+        text: "Yes, it passed last night.",
+        eligibility: "completed",
+        askId: ask.id,
+      });
+      await heard("infinitary://conversation");
+
+      core.services.tasks.turns.recordReport(task.id, { text: "The crawl passes again." });
+      await heard(taskUri);
+
+      expect((await mcp.call("resources/unsubscribe", { uri: card })).result).toEqual({});
+      const cardLines = mcp.updates().filter((uri) => uri === card).length;
+      const listLines = mcp.updates().filter((uri) => uri === "infinitary://cards").length;
+      core.services.supervisor.cards.hostCards.raiseHostCard({
+        id: "card-probe-watch",
+        title: "A probe, again",
+        meta: "the app",
+        body: "<p>Go ahead after all?</p>",
+        actions: [{ id: "ok", label: "OK" }],
+      });
+      await heard("infinitary://cards", listLines + 1);
+      expect(mcp.updates().filter((uri) => uri === card)).toHaveLength(cardLines);
+
+      // The app restarts while the client runs: what changed meanwhile was never read, so
+      // each kept subscription hears an update, and the next change one more.
+      const taskLines = mcp.updates().filter((uri) => uri === taskUri).length;
+      closeDoor();
+      await connection.close();
+      core.dispose();
+      await catalogRefreshesSettled();
+      await boot();
+      await heard(taskUri, taskLines + 1);
+      const afterRestart = mcp.updates().filter((uri) => uri === "infinitary://cards").length;
+      probeCard("card-probe-after-restart", { id: "ok", label: "OK" });
+      await heard("infinitary://cards", afterRestart + 1);
+      expect(mcp.updates().filter((uri) => uri === card)).toHaveLength(cardLines);
+
+      const closing = Date.now();
+      mcp.end();
+      expect(await mcp.exited).toBe(0);
+      expect(Date.now() - closing).toBeLessThan(10_000);
+      expect(
+        core.services.connector.store
+          .subscriptions()
+          .filter((one) => one.service === "resource-watcher"),
+      ).toEqual([]);
+    } finally {
+      mcp.close();
+    }
+  }, 180_000);
+
+  // INA-115's approved plan, the tools table: cards takes open or past and a limit.
+  it("lists the cards closed most recently, newest first, with how each ended", async () => {
+    const mcp = client("past-reader");
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("past-reader", []);
+      probeCard("card-probe-chosen", { id: "ok", label: "Keep it running" });
+      core.services.supervisor.cardActions.act("card-probe-chosen", "ok", "chrome", {});
+      probeCard("card-probe-withdrawn", { id: "ok", label: "OK" });
+      core.services.supervisor.cards.hostCards.withdrawHostCard(
+        "card-probe-withdrawn",
+        "no longer needed",
+      );
+      probeCard("card-probe-open", { id: "ok", label: "OK" });
+
+      const past = JSON.parse(
+        reading(
+          await mcp.call("tools/call", { name: "cards", arguments: { past: true, limit: 3 } }),
+        ),
+      ).past as { id: string; ended: string; chose?: string; at: string }[];
+      // The connect card's Allow ended before both probes; the cards the tests
+      // above ended came earlier still, past the limit.
+      expect(past.map((one) => [one.id, one.ended, one.chose])).toEqual([
+        ["card-probe-withdrawn", "host-withdrawal", undefined],
+        ["card-probe-chosen", "chose", "Keep it running"],
+        ["card-connector-past-reader", "chose", "Allow"],
+      ]);
+      expect(past.every((one) => !Number.isNaN(Date.parse(one.at)))).toBe(true);
+
+      const over = await mcp.call("tools/call", {
+        name: "cards",
+        arguments: { past: true, limit: 81 },
+      });
+      expect(over.result?.isError).toBe(true);
+      expect(reading(over)).toContain("limit");
+      const card = JSON.parse(
+        reading(await mcp.call("tools/call", { name: "card", arguments: { card: past[1]?.id } })),
+      );
+      expect(card).toMatchObject({ past: true, card: { ending: { how: "chose" } } });
+    } finally {
+      mcp.close();
+    }
+  });
+
+  // INA-115's approved plan, part 1: card_media returns pictures and demo
+  // posters as MCP image content and files as resources.
+  it("answers a card's picture as an image, a sound as audio, and a recording's piece or a file as an embedded resource", async () => {
+    const mcp = client("media-reader");
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("media-reader", []);
+      const dir = join(core.paths.crewmatesDir, "task-media", "cards");
+      mkdirSync(dir, { recursive: true });
+      const keep = (fixture: string, extension: string) => {
+        const bytes = readFileSync(fixture);
+        const name = `task-media-${createHash("sha256").update(bytes).digest("hex").slice(0, 32)}.${extension}`;
+        writeFileSync(join(dir, name), bytes);
+        return { name, bytes };
+      };
+      const picture = keep("tests/fixtures/before-after-pictures/ebb865979007a6c5.png", "png");
+      const sound = keep("tests/fixtures/sound/tone.m4a", "m4a");
+      const recording = keep("tests/fixtures/demo/moving-box.mp4", "mp4");
+      const report = Buffer.from("Nightly crawl: 412 pages, 0 failures.\n");
+      const sha256 = createHash("sha256").update(report).digest("hex");
+      const fileId = `task-media-${sha256.slice(0, 32)}`;
+      writeFileSync(join(dir, `${fileId}.file`), report);
+      core.services.supervisor.cards.hostCards.raiseHostCard({
+        id: "card-probe-media",
+        title: "The crawl's report",
+        meta: "the app",
+        body: "<p>Here it is.</p>",
+        actions: [{ id: "ok", label: "OK" }],
+        files: [
+          {
+            id: fileId,
+            name: "crawl-report.txt",
+            bytes: report.length,
+            sha256,
+            path: join(dir, `${fileId}.file`),
+          },
+        ],
+      });
+      type Content = {
+        type: string;
+        mimeType?: string;
+        data?: string;
+        text?: string;
+        resource?: { uri: string; mimeType: string; blob: string };
+      };
+      const media = async (args: Record<string, unknown>) =>
+        (await mcp.call("tools/call", { name: "card_media", arguments: args })).result as {
+          content: Content[];
+          isError?: boolean;
+        };
+
+      const image = await media({ kind: "picture", id: picture.name });
+      expect(image.content).toEqual([
+        { type: "image", mimeType: "image/png", data: picture.bytes.toString("base64") },
+      ]);
+      const audio = await media({ kind: "media", id: sound.name });
+      expect(audio.content).toEqual([
+        { type: "audio", mimeType: "audio/mp4", data: sound.bytes.toString("base64") },
+      ]);
+      const part = await media({ kind: "media", id: recording.name, length: 4096 });
+      expect(part.content).toEqual([
+        {
+          type: "resource",
+          resource: {
+            uri: `infinitary://media/${recording.name}`,
+            mimeType: "video/mp4",
+            blob: recording.bytes.subarray(0, 4096).toString("base64"),
+          },
+        },
+        {
+          type: "text",
+          text: JSON.stringify({
+            size: recording.bytes.length,
+            offset: 0,
+            length: 4096,
+            next: 4096,
+          }),
+        },
+      ]);
+      const file = await media({ kind: "file", id: "card-probe-media", name: fileId });
+      expect(file.content).toEqual([
+        {
+          type: "resource",
+          resource: {
+            uri: `infinitary://card/card-probe-media/file/${fileId}`,
+            mimeType: "application/octet-stream",
+            blob: report.toString("base64"),
+          },
+        },
+        {
+          type: "text",
+          text: JSON.stringify({
+            name: "crawl-report.txt",
+            sha256,
+            size: report.length,
+            offset: 0,
+            length: report.length,
+          }),
+        },
+      ]);
+      const unknown = await media({ kind: "picture", id: `task-media-${"0".repeat(32)}.png` });
+      expect(unknown.isError).toBe(true);
+    } finally {
+      mcp.close();
+    }
+  });
 });

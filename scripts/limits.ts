@@ -325,6 +325,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
+  // Inside the minute a command process is given, as watch's ceiling.
+  "src/core/connector/resourceWatch.ts": {
+    LISTEN_WAIT_CEILING_MS: physical(
+      "a listen answers the app's run and what changed so far; the launcher's next listen waits on",
+    ),
+  },
   "src/core/connection/stagedText.ts": {
     STAGED_TEXT_MIN_BYTES: physical(
       "a shorter string rides in the request's own frame; a longer one goes ahead in its own",

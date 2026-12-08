@@ -7,7 +7,8 @@ afterEach(() => {
 
 // The reviews of the connector's resource watch: a read round that throws must
 // not stop the rounds after it, or a subscriber hears nothing more until the
-// app restarts, and the change that round read must still be told.
+// app restarts, and the change that round read must still be told, once to
+// each session.
 describe("ResourceWatch", () => {
   it("tells the change of a round that threw on the next round, and only once", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -42,6 +43,53 @@ describe("ResourceWatch", () => {
     // A first mate reply reaches no card, and the cards have not changed since.
     watch.pushed("inf:event");
     expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
+      "infinitary://cards",
+    ]);
+
+    watch.pushed("inf:cards");
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 500 })).toEqual([]);
+  });
+
+  it("tells no session of a round that threw, then each once on the next round", async () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let cards = [{ id: "card-ship", title: "Ship the release?" }];
+    let askedOfNotes = 0;
+    const watch = new ResourceWatch({
+      store: {
+        subscriptions: () => [
+          { service: "chat-bridge", session: "a3b9b2db43a3d0fb", uris: ["infinitary://cards"] },
+          { service: "note-taker", session: "5f0c7e19d2b4a688", uris: ["infinitary://cards"] },
+        ],
+        heardFrom: () => {},
+        closeSession: () => {},
+      },
+      read: async () => ({ cards }),
+      hears: (service) => {
+        if (service !== "note-taker") return true;
+        askedOfNotes += 1;
+        if (askedOfNotes === 1) throw new Error("connector.json could not be read");
+        return true;
+      },
+      gatherMs: 0,
+    });
+    watch.seen("infinitary://cards", { cards });
+
+    cards = [...cards, { id: "card-crawl", title: "Stop the nightly crawl?" }];
+    watch.pushed("inf:cards");
+    await vi.waitFor(() =>
+      expect(warned).toHaveBeenCalledWith(
+        "[connector] a resource watch round failed: connector.json could not be read",
+      ),
+    );
+    // chat-bridge comes first in the list, so a round that told it before
+    // asking about note-taker would have told it already.
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 300 })).toEqual([]);
+
+    watch.pushed("inf:event");
+    expect(await watch.listen("chat-bridge", "a3b9b2db43a3d0fb", { waitMs: 2000 })).toEqual([
+      "infinitary://cards",
+    ]);
+    expect(await watch.listen("note-taker", "5f0c7e19d2b4a688", { waitMs: 2000 })).toEqual([
       "infinitary://cards",
     ]);
 

@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
   "#let-a-service-on-your-private-network-connect":
-    "88fb475e2ace0ef4"
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -385,10 +385,10 @@ Wähle **Keine Beschränkung**, um das aufzuheben.
 ### Einen Dienst in deinem privaten Netzwerk verbinden {#let-a-service-on-your-private-network-connect}
 
 Schalte unter **Verbundene Dienste** **Dienste in meinem privaten Netzwerk verbinden lassen** ein, und Infinitary lauscht nur auf Port 47680 dieses Computers.
-Richte dein eigenes Tailscale Serve auf diesen Port, zum Beispiel `tailscale serve --bg --https=443 http://127.0.0.1:47680`; Infinitary öffnet selbst nichts im Netzwerk.
+Richte dein eigenes Tailscale Serve auf diesen Port, zum Beispiel `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`; Infinitary öffnet selbst nichts im Netzwerk.
 Ein Dienst nutzt dann die `/mcp`-Adresse, die Tailscale Serve ihm gibt.
 Er meldet sich so an, wie MCP es vorsieht: Seine erste Anmeldung zeigt dieselbe Karte wie oben, und **Erlauben** ist die Freigabe.
-Ein Dienst, der stattdessen einen Schlüssel nimmt, bekommt ihn über **Schlüssel erstellen**, das den Schlüssel nur einmal zeigt.
+Ein Dienst, der stattdessen einen Schlüssel nimmt, bekommt ihn über **Schlüssel erstellen**, das den Schlüssel nur einmal zeigt. Ein neuer Name zeigt zuerst dieselbe Karte, und der Schlüssel erscheint, nachdem du ihn erlaubt hast; ein Schlüssel für einen bereits erlaubten Dienst darf, was dieser Dienst darf.
 **Entfernen** bei einem Dienst nimmt seine Schlüssel und Anmeldungen weg.
 
 ## Private Websites {#private-sites}

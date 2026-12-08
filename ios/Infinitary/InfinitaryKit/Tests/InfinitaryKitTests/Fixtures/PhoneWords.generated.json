@@ -3577,7 +3577,7 @@
   {"said":{"m":"settingsConnectorKindValidation"},"words":"Approve a validation request"},
   {"said":{"m":"settingsConnectorLastUsed","a":{"when":"‹when›"}},"words":"Last used ‹when›"},
   {"said":{"m":"settingsConnectorNetworkFailed","a":{"port":"‹port›","reason":"‹reason›"}},"words":"Could not listen on port ‹port›: ‹reason›"},
-  {"said":{"m":"settingsConnectorNetworkLead","a":{"port":"‹port›"}},"words":"Opens port ‹port› on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:‹port›"},
+  {"said":{"m":"settingsConnectorNetworkLead","a":{"port":"‹port›"}},"words":"Opens port ‹port› on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 https+insecure://127.0.0.1:‹port›"},
   {"said":{"m":"settingsConnectorNetworkListening","a":{"port":"‹port›"}},"words":"Listening on 127.0.0.1:‹port›"},
   {"said":{"m":"settingsConnectorNetworkSwitch"},"words":"Let services on my private network connect"},
   {"said":{"m":"settingsConnectorNeverUsed"},"words":"Not used yet"},

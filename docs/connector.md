@@ -108,11 +108,15 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 ## The private network
 
 A switch in Settings, Integrations, under Connected services, makes `ConnectorNetwork` (`network.ts`) listen on `127.0.0.1` at the fixed port `CONNECTOR_PORT` (47680), and the switch is kept in `connector.json`.
-Infinitary opens nothing to the network itself: the person points their own Tailscale Serve at the port, such as `tailscale serve --bg --https=443 http://127.0.0.1:47680`, and Settings shows that line and whether the port is bound or why not.
+The door speaks TLS 1.3 with a key made new each run and kept nowhere, as the local door does, so there is no plain listener even on loopback.
+Infinitary opens nothing to the network itself: the person points their own Tailscale Serve at the port, such as `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680` (`https+insecure` because Serve does not check the certificate), and Settings shows that line and whether the port is bound or why not.
 Every request goes through the same `Connector.handle` as a line from the launcher, as the service its credential names, so abilities, grants, Pause and the consent rules apply unchanged.
 
 - `POST /mcp` takes one JSON-RPC message in the body (MCP's Streamable HTTP, answering JSON, no event stream and no session); a notification answers 202 and `GET` answers 405.
 - A call with no good credential answers 401 with `WWW-Authenticate: Bearer resource_metadata=…`, which is how an MCP client finds the sign-in.
+- The door's checks stand here too (`ConnectorNetwork.crewCalled`): a program Infinitary started, or one left running in a crewmate's shell group, is refused as `CommandDoor` refuses it, and a caller the system will not list passes, as Tailscale's proxy, which runs as root, is one.
+  A crew program that goes out through the person's own Serve address arrives as that proxy and is guarded only by the connect card.
+- While the inbox switch in Settings, Integrations, is off, every request answers 503, as the command does.
 - Only a host name the person's own tailnet uses is served (loopback, `*.ts.net`, a Tailscale address or a name with no dot), and a request whose `Origin` is any other site is refused, so a web page cannot reach it by rebinding a name.
 
 A service signs in by one of two ways:
@@ -120,8 +124,12 @@ A service signs in by one of two ways:
 - **OAuth**, by MCP's rules: `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` describe it, `/register` registers a public client, `/authorize` and `/token` run the authorization code with PKCE (`S256` only), and a refresh token renews it once.
   A client's id is its name and redirect addresses signed with a secret kept in `connector.json`, so nothing is stored for registrations; a redirect must be `https` or a loopback `http` address and an unregistered one is never redirected to.
   The service's name is its client's own, made into a service name, and the connect card is the approval: `/authorize` puts the card up and shows a page that waits, and the captain's Allow ends the wait with a code.
+  The Allow on a client's own card is what approves that client: a service connected another way, such as a key made for the same name, leaves the waiting client waiting, and a client's service is forgotten when its sign-in ends.
+  At most ten services raised by the network wait on a card at once; past that `/authorize` answers `temporarily_unavailable`.
   A client that only claims the name of a service already connected is a different client, so it signs in as `<name>-2` on a card of its own, and the captain's Allow for a name is never reused by another client.
-- **A key**, made by Make a key in Settings (`inf:connector:key`): the service is connected with every ability and no consent grant, and the key is shown once.
+- **A key**, made by Make a key in Settings (`inf:connector:key`), is shown once.
+  A new name puts up its connect card first, as any service does, and Settings makes the key when the captain's Allow connects it; a refused name gets none.
+  A key for a service already connected carries that service's own abilities and grants, so a key for a service granted merges can merge, and a leaked one can until Pause or Remove.
 
 Only the SHA-256 of a key, access token or refresh token is kept, with the service it belongs to.
 Remove deletes the service and so every one of them; Pause refuses the calls and keeps them.

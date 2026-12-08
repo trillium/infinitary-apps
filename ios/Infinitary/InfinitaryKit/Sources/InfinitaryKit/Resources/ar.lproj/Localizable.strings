@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "الموافقة على طلب تحقق";
 "settingsConnectorLastUsed" = "آخر استخدام %1$@";
 "settingsConnectorNetworkFailed" = "تعذّر الاستماع على المنفذ %1$@: %2$@";
-"settingsConnectorNetworkLead" = "يفتح المنفذ %1$@ على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "يفتح المنفذ %1$@ على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "يستمع على 127.0.0.1:%1$@";
 "settingsConnectorNetworkSwitch" = "السماح للخدمات في شبكتي الخاصة بالاتصال";
 "settingsConnectorNeverUsed" = "لم يُستخدم بعد";

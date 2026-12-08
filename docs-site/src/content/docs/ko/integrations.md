@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
   "#let-a-service-on-your-private-network-connect":
-    "88fb475e2ace0ef4"
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -385,10 +385,10 @@ MCP를 쓰는 프로그램은 이 명령으로 Infinitary를 사용할 수 있�
 ### 개인 네트워크의 서비스 연결하기 {#let-a-service-on-your-private-network-connect}
 
 **연결된 서비스**에서 **내 개인 네트워크의 서비스가 연결되게 하기**를 켜면 Infinitary는 이 컴퓨터의 47680번 포트에서만 대기합니다.
-직접 쓰는 Tailscale Serve가 그 포트를 가리키게 하세요. 예: `tailscale serve --bg --https=443 http://127.0.0.1:47680`. Infinitary는 스스로 네트워크에 아무것도 열지 않습니다.
+직접 쓰는 Tailscale Serve가 그 포트를 가리키게 하세요. 예: `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`. Infinitary는 스스로 네트워크에 아무것도 열지 않습니다.
 그러면 서비스는 Tailscale Serve가 알려 주는 `/mcp` 주소를 씁니다.
 서비스는 MCP가 정한 방식으로 로그인합니다. 첫 로그인에서 위와 같은 카드가 나오고 **허용**이 승인입니다.
-대신 키를 쓰는 서비스는 **키 만들기**로 키를 받으며, 키는 한 번만 표시됩니다.
+대신 키를 쓰는 서비스는 **키 만들기**로 키를 받으며, 키는 한 번만 표시됩니다. 새 이름은 먼저 같은 카드를 띄우고, 허용하면 키가 나타납니다. 이미 허용한 서비스의 키는 그 서비스가 할 수 있는 일을 합니다.
 서비스의 **제거**는 그 키와 로그인을 없앱니다.
 
 ## 비공개 사이트 {#private-sites}

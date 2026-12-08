@@ -117280,31 +117280,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const port = input2.port;
     switch (currentLanguage()) {
       case "ar":
-        return `يفتح المنفذ ${port} على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `يفتح المنفذ ${port} على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "de":
-        return `Öffnet Port ${port} nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `Öffnet Port ${port} nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "es":
-        return `Abre el puerto ${port} solo en este ordenador. Apunta tu propio Tailscale Serve a él, por ejemplo: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `Abre el puerto ${port} solo en este ordenador. Apunta tu propio Tailscale Serve a él, por ejemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "fr":
-        return `Ouvre le port ${port} sur cet ordinateur seulement. Dirigez votre propre Tailscale Serve vers lui, par exemple : tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `Ouvre le port ${port} sur cet ordinateur seulement. Dirigez votre propre Tailscale Serve vers lui, par exemple : tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "ja":
-        return `このコンピュータだけでポート ${port} を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `このコンピュータだけでポート ${port} を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "ko":
-        return `이 컴퓨터에서만 포트 ${port}를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `이 컴퓨터에서만 포트 ${port}를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "pt-BR":
-        return `Abre a porta ${port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `Abre a porta ${port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "vi":
-        return `Chỉ mở cổng ${port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `Chỉ mở cổng ${port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "zh-Hans":
-        return `只在这台电脑上打开端口 ${port}。请让你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `只在这台电脑上打开端口 ${port}。请让你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "zh-Hant":
-        return `只在這部電腦上開啟連接埠 ${port}。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+        return `只在這部電腦上開啟連接埠 ${port}。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "en-XA":
-        return `[Öþéñš þöŕţ ${port} öñ ţĥîš çöɱþûţéŕ öñļý. Þöîñţ ýöûŕ öŵñ Ţáîļšçáļé Šéŕṽé áţ îţ, ƒöŕ éẋáɱþļé: ţáîļšçáļé šéŕṽé --ƀĝ --ĥţţþš=443 ĥţţþ://127.0.0.1:${port} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñš þöŕţ ${port} öñ ţĥîš çöɱþûţéŕ öñļý. Þöîñţ ýöûŕ öŵñ Ţáîļšçáļé Šéŕṽé áţ îţ, ƒöŕ éẋáɱþļé: ţáîļšçáļé šéŕṽé --ƀĝ --ĥţţþš=443 ĥţţþš+îñšéçûŕé://127.0.0.1:${port} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Opens port ‬${port}‮ on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:‬${port}`;
+        return `‮Opens port ‬${port}‮ on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 https+insecure://127.0.0.1:‬${port}`;
     }
-    return `Opens port ${port} on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:${port}`;
+    return `Opens port ${port} on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
   }
   function settingsConnectorNetworkListening(input2) {
     const port = input2.port;

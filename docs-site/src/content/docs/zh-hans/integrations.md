@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
   "#let-a-service-on-your-private-network-connect":
-    "88fb475e2ace0ef4"
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -385,10 +385,10 @@ Gmail 自动化会在邮件到达后约六分钟内得知哪个会话收到了�
 ### 连接你私有网络中的服务 {#let-a-service-on-your-private-network-connect}
 
 在**已连接的服务**中打开**允许我的私有网络中的服务连接**，Infinitary 就只在这台电脑的 47680 端口监听。
-让你自己的 Tailscale Serve 指向该端口，例如 `tailscale serve --bg --https=443 http://127.0.0.1:47680`；Infinitary 自己不会向网络开放任何东西。
+让你自己的 Tailscale Serve 指向该端口，例如 `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`；Infinitary 自己不会向网络开放任何东西。
 服务随后使用 Tailscale Serve 给它的 `/mcp` 地址。
 它按 MCP 的要求登录：第一次登录会出现与上文相同的卡片，**允许**就是批准。
-改用密钥的服务从**生成密钥**得到密钥，密钥只显示一次。
+改用密钥的服务从**生成密钥**得到密钥，密钥只显示一次。新名称会先弹出同样的卡片，你允许后才会出现密钥；已获允许的服务的密钥可以做该服务能做的事。
 对服务点**移除**，会删掉它的密钥和登录。
 
 ## 私有站点 {#private-sites}

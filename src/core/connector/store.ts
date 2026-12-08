@@ -398,23 +398,14 @@ export class ConnectorStore {
   }
 
   /**
-   * The captain's own key for a service, made in Settings: the service is
-   * connected with every ability and no consent grant, as an Allow with the
-   * card's default ticks would. The key is returned once and kept only as a digest.
+   * A key for a connected service, made in Settings: it works as the service
+   * does, with the abilities and consent grants the captain's Allow gave it. The
+   * key is returned once and kept only as a digest; an unconnected one gets none.
    */
-  makeKey(name: string, abilities: ConnectorAbility[]): string {
+  makeKey(name: string): string | undefined {
+    const service = this.get(name);
+    if (service?.state !== "connected") return undefined;
     const key = `inf_${randomBytes(32).toString("base64url")}`;
-    let service = this.get(name);
-    if (!service) {
-      service = this.ensure(name, { abilities, grants: [] }).service;
-    }
-    if (service.state !== "connected") {
-      service.state = "connected";
-      service.abilities = abilities;
-      service.grants = [];
-      service.connectedAt = this.now();
-      delete service.card;
-    }
     service.credentials.push({ digest: digestOf(key), kind: "key", at: this.now() });
     this.save();
     return key;
@@ -463,12 +454,16 @@ export class ConnectorStore {
     this.save();
   }
 
-  /** How many keys and tokens a service holds that still work, for Settings. */
+  /**
+   * How many keys and sign-ins a service holds that still work, for Settings. A sign-in
+   * is its refresh token: the access token it came with is not a second one.
+   */
   credentialCount(name: string): number {
     const at = this.now();
     return (
-      this.get(name)?.credentials.filter((one) => one.expires === undefined || one.expires > at)
-        .length ?? 0
+      this.get(name)?.credentials.filter(
+        (one) => one.kind !== "access" && (one.expires === undefined || one.expires > at),
+      ).length ?? 0
     );
   }
 

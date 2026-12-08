@@ -56350,8 +56350,7 @@
           }
         },
         "required": [
-          "name",
-          "key"
+          "name"
         ]
       }
     },

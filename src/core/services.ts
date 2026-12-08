@@ -1128,7 +1128,10 @@ export async function createServices(
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
   });
-  const connectorNetwork = new ConnectorNetwork(connector);
+  const connectorNetwork = new ConnectorNetwork(connector, {
+    commandOn: () => integrationInbox.on,
+    crewShell: (group) => shellGroups.of(group),
+  });
   integrations.connectorNetworkThrough(() => connectorNetwork.status());
   void connectorNetwork.apply().then(() => integrations.changed());
   const { pluginInstaller, removePanel } = await startHomePlugins({

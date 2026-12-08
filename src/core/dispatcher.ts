@@ -1369,7 +1369,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await services.connectorNetwork.apply();
       return services.integrations.changed();
     },
-    "inf:connector:key": (name) => ({ name, key: services.connector.makeKey(name) }),
+    "inf:connector:key": (name) => {
+      const key = services.connector.makeKey(name);
+      return { name, ...(key ? { key } : {}) };
+    },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);
       return services.integrations.changed();

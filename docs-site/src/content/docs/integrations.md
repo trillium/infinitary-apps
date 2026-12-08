@@ -350,10 +350,10 @@ Choose **No limit** to lift it.
 ### Let a service on your private network connect
 
 Turn on **Let services on my private network connect** under **Connected services**, and Infinitary listens on port 47680 of this computer only.
-Point your own Tailscale Serve at that port, for example `tailscale serve --bg --https=443 http://127.0.0.1:47680`; Infinitary opens nothing to the network itself.
+Point your own Tailscale Serve at that port, for example `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`; Infinitary opens nothing to the network itself.
 A service then uses the `/mcp` address that Tailscale Serve gives it.
 It signs in the way MCP asks: its first sign-in puts up the same card as above, and **Allow** is the approval.
-A service that takes a key instead gets one from **Make a key**, which shows the key once.
+A service that takes a key instead gets one from **Make a key**, which shows the key once. A new name puts up the same card first, and the key appears after you allow it; a key for a service you already allowed does what that service may do.
 **Remove** on a service takes away its keys and sign-ins.
 
 ## Private sites

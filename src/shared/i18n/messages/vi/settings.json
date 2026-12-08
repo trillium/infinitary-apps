@@ -383,7 +383,7 @@
   "settingsConnectorKindValidation": "Chấp thuận một yêu cầu kiểm chứng",
   "settingsConnectorLastUsed": "Dùng lần cuối {when}",
   "settingsConnectorNetworkFailed": "Không thể lắng nghe ở cổng {port}: {reason}",
-  "settingsConnectorNetworkLead": "Chỉ mở cổng {port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 http://127.0.0.1:{port}",
+  "settingsConnectorNetworkLead": "Chỉ mở cổng {port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 https+insecure://127.0.0.1:{port}",
   "settingsConnectorNetworkListening": "Đang lắng nghe tại 127.0.0.1:{port}",
   "settingsConnectorNetworkSwitch": "Cho phép dịch vụ trong mạng riêng của tôi kết nối",
   "settingsConnectorNeverUsed": "Chưa dùng",

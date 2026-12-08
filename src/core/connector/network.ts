@@ -1,9 +1,25 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import {
+  createHash,
+  createHmac,
+  constants as cryptoConstants,
+  randomBytes,
+  timingSafeEqual,
+} from "node:crypto";
+import {
+  createServer as createPlainServer,
+  type IncomingMessage,
+  type Server,
+  type ServerResponse,
+} from "node:http";
+import { createServer as createTlsServer } from "node:https";
 import { isIP } from "node:net";
+import type { TLSSocket } from "node:tls";
 import { escapeHtml } from "@shared/cardBodyMarkup";
 import * as m from "@shared/i18n/messages.generated";
 import { CONNECTOR_NAME } from "@shared/through";
+import { createKeyIdentity } from "../devices/identity";
+import { loopbackCaller } from "../placed/loopbackCaller";
+import type { ShellGroup } from "../placed/shellGroups";
 import type { Connector } from "./connector";
 
 /**
@@ -19,12 +35,17 @@ import type { Connector } from "./connector";
 /** The loopback port the connector listens on; the person's Tailscale Serve points at it. */
 export const CONNECTOR_PORT = 47680;
 
+/** The name on the door's own certificate, which nothing reads: Serve skips the check. */
+const DOOR_NAME = "infinitary-connector";
+
 const BODY_LIMIT = 1024 * 1024;
 const ACCESS_SECONDS = 3600;
 const REFRESH_SECONDS = 30 * 24 * 3600;
 const CODE_SECONDS = 60;
 const SIGN_IN_SECONDS = 600;
 const PENDING_SIGN_INS = 50;
+/** How many services the network may have waiting on a connect card at once. */
+const PENDING_SERVICES = 10;
 const CLIENT_NAME_CHARS = 36;
 
 export type ConnectorNetworkStatus = {
@@ -35,6 +56,8 @@ export type ConnectorNetworkStatus = {
 };
 
 type SignIn = {
+  /** Set by the captain's Allow on this sign-in's own card, never by another way the service became connected. */
+  approved: boolean;
   client: string;
   redirect: string;
   challenge: string;
@@ -116,13 +139,31 @@ export class ConnectorNetwork {
   private readonly serviceOfClient = new Map<string, string>();
   private readonly port: number;
   private readonly now: () => number;
+  private readonly commandOn: () => boolean;
+  private readonly tls: boolean;
+  private readonly appPid: number;
+  private readonly crewShell: ((group: number) => ShellGroup | undefined) | undefined;
 
   constructor(
     private readonly connector: Connector,
-    options: { port?: number; now?: () => number } = {},
+    options: {
+      port?: number;
+      now?: () => number;
+      /** The `infinitary-axi` switch: off, the network door refuses every request as the command does. */
+      commandOn?: () => boolean;
+      /** A test serves plain HTTP so its client needs no certificate; the app always serves TLS. */
+      plain?: boolean;
+      appPid?: number;
+      crewShell?: (group: number) => ShellGroup | undefined;
+    } = {},
   ) {
     this.port = options.port ?? CONNECTOR_PORT;
     this.now = options.now ?? Date.now;
+    this.commandOn = options.commandOn ?? (() => true);
+    this.tls = options.plain !== true;
+    this.appPid = options.appPid ?? process.pid;
+    this.crewShell = options.crewShell;
+    connector.onAllowed((service) => this.allowed(service));
   }
 
   status(): ConnectorNetworkStatus {
@@ -148,9 +189,23 @@ export class ConnectorNetwork {
   }
 
   private async start(): Promise<void> {
-    const server = createServer((request, response) => {
+    const handle = (request: IncomingMessage, response: ServerResponse): void => {
       void this.serve(request, response);
-    });
+    };
+    // TLS 1.3 only, as the local door: Serve fronts it as https+insecure, which skips the
+    // certificate check, so a key made new each run is enough and nothing is written.
+    const identity = this.tls ? createKeyIdentity(DOOR_NAME) : undefined;
+    const server = identity
+      ? createTlsServer(
+          {
+            key: identity.key,
+            cert: identity.cert,
+            minVersion: "TLSv1.3",
+            secureOptions: cryptoConstants.SSL_OP_NO_TICKET,
+          },
+          handle,
+        )
+      : createPlainServer(handle);
     this.error = undefined;
     await new Promise<void>((resolve) => {
       server.once("error", (error: NodeJS.ErrnoException) => {
@@ -180,6 +235,12 @@ export class ConnectorNetwork {
       const host = request.headers.host;
       // i18n-exempt: answered to the connected program in English
       if (!allowedHost(host)) throw new Refused(403, "This host name is not allowed");
+      if (!this.commandOn())
+        // i18n-exempt: answered to the connected program in English
+        throw new Refused(503, "infinitary-axi is off in Settings, Integrations");
+      if (await this.crewCalled(request))
+        // i18n-exempt: answered to the connected program in English
+        throw new Refused(403, "A program Infinitary started may not use the connector");
       const origin = request.headers.origin;
       if (origin) {
         let originHost: string;
@@ -195,7 +256,8 @@ export class ConnectorNetwork {
       const forwarded = String(request.headers["x-forwarded-proto"] ?? "")
         .split(",")[0]
         ?.trim();
-      const proto = forwarded === "https" ? "https" : "http";
+      const secure = (request.socket as TLSSocket).encrypted === true;
+      const proto = forwarded === "https" || secure ? "https" : "http";
       const base = `${proto}://${host}`;
       const url = new URL(request.url ?? "/", base);
       this.prune();
@@ -246,6 +308,21 @@ export class ConnectorNetwork {
         json(response, 500, { error: "Something went wrong" });
       }
     }
+  }
+
+  /**
+   * Whether a program this app started, or one left in a crewmate's shell group,
+   * holds the connection: the crew never uses the connector, as it never uses
+   * `infinitary-axi` (`CommandDoor.crewRefusal`). Tailscale's proxy runs as root,
+   * which the system will not list, so a caller it cannot read passes.
+   */
+  private async crewCalled(request: IncomingMessage): Promise<boolean> {
+    const { remotePort, localPort } = request.socket;
+    const reading = await loopbackCaller(
+      { clientPort: Number(remotePort), serverPort: Number(localPort) },
+      { appPid: this.appPid, ...(this.crewShell ? { shells: this.crewShell } : {}) },
+    ).catch(() => undefined);
+    return reading?.status === "checked" && reading.crew;
   }
 
   private async mcp(
@@ -304,7 +381,7 @@ export class ConnectorNetwork {
           "A redirect address must be https or a loopback address",
           "invalid_redirect_uri",
         );
-      checked.push(url.toString());
+      checked.push(String(one));
     }
     if (checked.length === 0)
       // i18n-exempt: answered to the connected program in English
@@ -353,10 +430,7 @@ export class ConnectorNetwork {
     for (let n = 1; ; n += 1) {
       const name = n === 1 ? base : `${base.slice(0, CLIENT_NAME_CHARS - 4)}-${n}`;
       const found = this.connector.store.get(name);
-      if (!found || found.clients.includes(clientId)) {
-        this.serviceOfClient.set(clientId, name);
-        return name;
-      }
+      if (!found || found.clients.includes(clientId)) return name;
     }
   }
 
@@ -392,6 +466,10 @@ export class ConnectorNetwork {
       return;
     }
     const service = this.serviceFor(clientId, client);
+    if (!this.connector.store.get(service) && this.pendingServices() >= PENDING_SERVICES) {
+      back({ error: "temporarily_unavailable" });
+      return;
+    }
     const answered = this.connector.beginSignIn(service);
     const known = this.connector.store.get(service)?.clients.includes(clientId) === true;
     if (answered === "refused") {
@@ -403,7 +481,9 @@ export class ConnectorNetwork {
       return;
     }
     const id = base64url(randomBytes(24));
+    this.serviceOfClient.set(clientId, service);
     this.signIns.set(id, {
+      approved: false,
       client: clientId,
       redirect,
       challenge,
@@ -427,7 +507,7 @@ export class ConnectorNetwork {
     const found = this.connector.store.get(signIn.service);
     const target = new URL(signIn.redirect);
     const go = (params: Record<string, string>): void => {
-      this.signIns.delete(id);
+      this.endSignIn(id);
       for (const [key, value] of Object.entries(params)) target.searchParams.set(key, value);
       if (signIn.state !== undefined) target.searchParams.set("state", signIn.state);
       json(response, 200, { redirect: target.toString() });
@@ -436,7 +516,9 @@ export class ConnectorNetwork {
       go({ error: "access_denied" });
       return;
     }
-    if (found.state === "pending") {
+    // Only the Allow on this sign-in's own card answers it: a service another way connected
+    // (a key made in Settings) leaves the client waiting on its card.
+    if (!signIn.approved) {
       json(response, 200, { waiting: true });
       return;
     }
@@ -449,6 +531,28 @@ export class ConnectorNetwork {
         service: signIn.service,
       }),
     });
+  }
+
+  /** The captain's Allow on a service's card approves the sign-ins that card asked about. */
+  private allowed(service: string): void {
+    for (const signIn of this.signIns.values())
+      if (signIn.service === service) signIn.approved = true;
+  }
+
+  private pendingServices(): number {
+    const { store } = this.connector;
+    return store.names().filter((name) => {
+      const one = store.get(name);
+      return one?.viaNetwork === true && one.state === "pending";
+    }).length;
+  }
+
+  private endSignIn(id: string): void {
+    const signIn = this.signIns.get(id);
+    if (!signIn) return;
+    this.signIns.delete(id);
+    const stillOpen = [...this.signIns.values()].some((one) => one.client === signIn.client);
+    if (!stillOpen) this.serviceOfClient.delete(signIn.client);
   }
 
   private mintCode(about: Omit<Code, "expires">): string {
@@ -513,7 +617,7 @@ export class ConnectorNetwork {
 
   private prune(): void {
     const at = this.now();
-    for (const [id, one] of this.signIns) if (one.expires <= at) this.signIns.delete(id);
+    for (const [id, one] of this.signIns) if (one.expires <= at) this.endSignIn(id);
     for (const [id, one] of this.codes) if (one.expires <= at) this.codes.delete(id);
   }
 }
@@ -523,10 +627,6 @@ function json(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, {
     "content-type": "application/json",
     "cache-control": "no-store",
-    ...(response.getHeader("www-authenticate")
-      ? { "www-authenticate": String(response.getHeader("www-authenticate")) }
-      : {}),
-    ...(response.getHeader("allow") ? { allow: String(response.getHeader("allow")) } : {}),
   });
   response.end(JSON.stringify(body));
 }

@@ -388,7 +388,7 @@
   "settingsConnectorKindValidation": "Approve a validation request",
   "settingsConnectorLastUsed": "Last used {when}",
   "settingsConnectorNetworkFailed": "Could not listen on port {port}: {reason}",
-  "settingsConnectorNetworkLead": "Opens port {port} on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 http://127.0.0.1:{port}",
+  "settingsConnectorNetworkLead": "Opens port {port} on this computer only. Point your own Tailscale Serve at it, for example: tailscale serve --bg --https=443 https+insecure://127.0.0.1:{port}",
   "settingsConnectorNetworkListening": "Listening on 127.0.0.1:{port}",
   "settingsConnectorNetworkSwitch": "Let services on my private network connect",
   "settingsConnectorNeverUsed": "Not used yet",

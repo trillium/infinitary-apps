@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "Aprovar um pedido de validação";
 "settingsConnectorLastUsed" = "Último uso %1$@";
 "settingsConnectorNetworkFailed" = "Não foi possível escutar na porta %1$@: %2$@";
-"settingsConnectorNetworkLead" = "Abre a porta %1$@ somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "Abre a porta %1$@ somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "Escutando em 127.0.0.1:%1$@";
 "settingsConnectorNetworkSwitch" = "Deixar serviços da minha rede privada se conectarem";
 "settingsConnectorNeverUsed" = "Ainda não usado";

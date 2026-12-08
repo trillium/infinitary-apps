@@ -393,7 +393,7 @@
   "settingsConnectorKindValidation": "Aprovar um pedido de validação",
   "settingsConnectorLastUsed": "Último uso {when}",
   "settingsConnectorNetworkFailed": "Não foi possível escutar na porta {port}: {reason}",
-  "settingsConnectorNetworkLead": "Abre a porta {port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 http://127.0.0.1:{port}",
+  "settingsConnectorNetworkLead": "Abre a porta {port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:{port}",
   "settingsConnectorNetworkListening": "Escutando em 127.0.0.1:{port}",
   "settingsConnectorNetworkSwitch": "Deixar serviços da minha rede privada se conectarem",
   "settingsConnectorNeverUsed": "Ainda não usado",

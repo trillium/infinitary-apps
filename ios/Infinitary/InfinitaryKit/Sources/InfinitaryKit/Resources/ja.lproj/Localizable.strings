@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "検証リクエストを承認する";
 "settingsConnectorLastUsed" = "最終使用 %1$@";
 "settingsConnectorNetworkFailed" = "ポート %1$@ で待ち受けできません: %2$@";
-"settingsConnectorNetworkLead" = "このコンピュータだけでポート %1$@ を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "このコンピュータだけでポート %1$@ を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "127.0.0.1:%1$@ で待ち受け中";
 "settingsConnectorNetworkSwitch" = "プライベートネットワークのサービスの接続を許可する";
 "settingsConnectorNeverUsed" = "未使用";

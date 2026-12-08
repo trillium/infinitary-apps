@@ -383,7 +383,7 @@
   "settingsConnectorKindValidation": "核准驗證要求",
   "settingsConnectorLastUsed": "上次使用 {when}",
   "settingsConnectorNetworkFailed": "無法監聽連接埠 {port}：{reason}",
-  "settingsConnectorNetworkLead": "只在這部電腦上開啟連接埠 {port}。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:{port}",
+  "settingsConnectorNetworkLead": "只在這部電腦上開啟連接埠 {port}。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:{port}",
   "settingsConnectorNetworkListening": "正在監聽 127.0.0.1:{port}",
   "settingsConnectorNetworkSwitch": "允許我私人網路中的服務連線",
   "settingsConnectorNeverUsed": "尚未使用",

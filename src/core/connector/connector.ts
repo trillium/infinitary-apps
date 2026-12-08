@@ -55,6 +55,8 @@ export class Connector {
   readonly store: ConnectorStore;
   readonly tools: ConnectorTools;
 
+  private readonly allowedListeners: ((service: string) => void)[] = [];
+
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
 
@@ -123,6 +125,11 @@ export class Connector {
     this.store.setCard(service, id);
   }
 
+  /** Called after each Allow on a connect card, once the service is connected. */
+  onAllowed(listener: (service: string) => void): void {
+    this.allowedListeners.push(listener);
+  }
+
   /** The captain's Allow: what stayed ticked, or what the service asked when the card sent no ticks. */
   allow(service: string, answers?: readonly CardAnswer[]): void {
     const found = this.store.get(service);
@@ -138,15 +145,23 @@ export class Connector {
       ticked("abilities", CONNECTOR_ABILITIES, found.asked.abilities) as ConnectorAbility[],
       ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
     );
+    for (const listener of this.allowedListeners) listener(service);
   }
 
   decline(service: string): void {
     this.store.refuse(service);
   }
 
-  /** Settings' Make a key: the service is connected with every ability and no consent grant, and the key is shown once. */
-  makeKey(service: string): string {
-    return this.store.makeKey(service, [...CONNECTOR_ABILITIES]);
+  /**
+   * Settings' Make a key. A connected service's key carries its own abilities and
+   * grants and is shown once; a new name raises the connect card instead, and the
+   * key is made when Settings asks again after the captain's Allow.
+   */
+  makeKey(service: string): string | undefined {
+    const found = this.store.get(service);
+    if (found?.state === "connected") return this.store.makeKey(service);
+    if (!found) this.beginSignIn(service);
+    return undefined;
   }
 
   /** Settings' Pause and Remove. */

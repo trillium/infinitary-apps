@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
   "#let-a-service-on-your-private-network-connect":
-    "88fb475e2ace0ef4"
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -385,10 +385,10 @@ MCP を話せるプログラムは、このコマンドを通して Infinitary �
 ### プライベートネットワークのサービスを接続する {#let-a-service-on-your-private-network-connect}
 
 **接続済みのサービス**で**プライベートネットワークのサービスの接続を許可する**をオンにすると、Infinitary はこのコンピュータのポート 47680 だけで待ち受けます。
-ご自身の Tailscale Serve をそのポートに向けてください。例: `tailscale serve --bg --https=443 http://127.0.0.1:47680`。Infinitary 自身はネットワークに何も開きません。
+ご自身の Tailscale Serve をそのポートに向けてください。例: `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`。Infinitary 自身はネットワークに何も開きません。
 サービスは、Tailscale Serve が示す `/mcp` のアドレスを使います。
 サービスは MCP の定める方法でサインインします。最初のサインインで上と同じカードが出て、**許可**が承認になります。
-代わりにキーを使うサービスには、**キーを作る**でキーを渡します。キーは一度だけ表示されます。
+代わりにキーを使うサービスには、**キーを作る**でキーを渡します。キーは一度だけ表示されます。新しい名前では先に同じカードが表示され、許可するとキーが表示されます。すでに許可したサービスのキーは、そのサービスができることをそのまま行えます。
 サービスの**削除**で、そのキーとサインインがなくなります。
 
 ## プライベートサイト {#private-sites}

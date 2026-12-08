@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "검증 요청 승인";
 "settingsConnectorLastUsed" = "마지막 사용 %1$@";
 "settingsConnectorNetworkFailed" = "포트 %1$@에서 대기할 수 없습니다: %2$@";
-"settingsConnectorNetworkLead" = "이 컴퓨터에서만 포트 %1$@를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "이 컴퓨터에서만 포트 %1$@를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "127.0.0.1:%1$@에서 대기 중";
 "settingsConnectorNetworkSwitch" = "내 개인 네트워크의 서비스가 연결되게 하기";
 "settingsConnectorNeverUsed" = "아직 사용 안 함";

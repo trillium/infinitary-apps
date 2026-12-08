@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { request } from "node:http";
+import { request as secureRequest } from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -29,17 +30,33 @@ function open(): Connector {
   });
 }
 
-async function listen(): Promise<void> {
+// A process number no test program descends from, so the crew check reads these tests' fetches as not the crew's.
+const NOT_THE_APP = 2 ** 22 - 3;
+let commandOn = true;
+// Every tool a fully able service is offered, read from the connector so a new tool breaks nothing here.
+let TOOLS = 0;
+
+async function listen(
+  options: ConstructorParameters<typeof ConnectorNetwork>[1] = {},
+): Promise<void> {
   connector.store.setNetwork(true);
-  network = new ConnectorNetwork(connector, { port: 0 });
+  network = new ConnectorNetwork(connector, {
+    port: 0,
+    plain: true,
+    appPid: NOT_THE_APP,
+    commandOn: () => commandOn,
+    ...options,
+  });
   await network.apply();
   base = `http://127.0.0.1:${network.boundPort()}`;
 }
 
 beforeEach(async () => {
+  commandOn = true;
   dir = mkdtempSync(join(tmpdir(), "infinitary-network-"));
   raised = [];
   connector = open();
+  TOOLS = connector.tools.tools.length;
   await listen();
 });
 afterEach(async () => {
@@ -57,6 +74,14 @@ function post(path: string, body: string, headers: Record<string, string> = {}) 
     body,
     redirect: "manual",
   });
+}
+
+/** A key the way Settings makes one: the first ask raises the connect card, and the key comes once it is allowed. */
+function keyFor(name: string): string {
+  const first = connector.makeKey(name);
+  if (first) return first;
+  connector.allow(name);
+  return connector.makeKey(name) ?? "";
 }
 
 const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
@@ -181,8 +206,8 @@ describe("the door", () => {
 
 describe("a key shown once", () => {
   it("serves the tools to the key, keeping only its digest", async () => {
-    const key = connector.makeKey("homelab");
-    expect(await toolCount(key)).toBe(21);
+    const key = keyFor("homelab");
+    expect(await toolCount(key)).toBe(TOOLS);
     expect(await toolCount(`${key}x`)).toBe("HTTP 401");
     const kept = readFileSync(join(dir, "connector", "connector.json"), "utf8");
     expect(kept).not.toContain(key);
@@ -190,15 +215,15 @@ describe("a key shown once", () => {
   });
 
   it("still works after the app restarts, from the digest alone", async () => {
-    const key = connector.makeKey("homelab");
+    const key = keyFor("homelab");
     await network.stop();
     connector = open();
     await listen();
-    expect(await toolCount(key)).toBe(21);
+    expect(await toolCount(key)).toBe(TOOLS);
   });
 
   it("is refused for a paused service and for a removed one", async () => {
-    const key = connector.makeKey("homelab");
+    const key = keyFor("homelab");
     connector.pause("homelab", true);
     expect(await toolCount(key)).toContain("paused");
     connector.pause("homelab", false);
@@ -236,7 +261,7 @@ describe("signing in by OAuth", () => {
       redirect_uri: "https://client.example/callback",
     });
     const body = (await token.json()) as { access_token: string; refresh_token: string };
-    expect(await toolCount(body.access_token)).toBe(21);
+    expect(await toolCount(body.access_token)).toBe(TOOLS);
   });
 
   it("spends a code once and refuses a wrong verifier", async () => {
@@ -258,12 +283,42 @@ describe("signing in by OAuth", () => {
     expect(((await again.json()) as { error: string }).error).toBe("invalid_grant");
   });
 
+  it("gives a token for a right code once and refuses the same code again", async () => {
+    const client = await register("Chat Assistant");
+    const { verifier, challenge } = pkce();
+    const id = await signInPage(client, challenge);
+    connector.allow("chat-assistant");
+    const code = new URL((await waitFor(id)).redirect ?? "").searchParams.get("code") ?? "";
+    const form = {
+      grant_type: "authorization_code",
+      code,
+      code_verifier: verifier,
+      client_id: client,
+      redirect_uri: "https://client.example/callback",
+    };
+    expect((await exchange(form)).status).toBe(200);
+    expect((await exchange(form)).status).toBe(400);
+  });
+
+  it("takes a redirect address as the client registered it, even where a URL would rewrite it", async () => {
+    const made = await post(
+      "/register",
+      JSON.stringify({ client_name: "Bare Host", redirect_uris: ["https://Client.example"] }),
+    );
+    const client = ((await made.json()) as { client_id: string }).client_id;
+    const url = authorizeUrl(client, pkce().challenge).replace(
+      encodeURIComponent("https://client.example/callback"),
+      encodeURIComponent("https://Client.example"),
+    );
+    expect((await fetch(url)).status).toBe(200);
+  });
+
   it("renews with a refresh token that works once", async () => {
     const first = await signIn("Chat Assistant");
     const refresh = first.body.refresh_token ?? "";
     const renewed = await exchange({ grant_type: "refresh_token", refresh_token: refresh });
     const next = (await renewed.json()) as { access_token: string };
-    expect(await toolCount(next.access_token)).toBe(21);
+    expect(await toolCount(next.access_token)).toBe(TOOLS);
     const reused = await exchange({ grant_type: "refresh_token", refresh_token: refresh });
     expect(reused.status).toBe(400);
   });
@@ -306,9 +361,9 @@ describe("signing in by OAuth", () => {
 
   it("revokes every key and token when the service is removed", async () => {
     const first = await signIn("Chat Assistant");
-    const key = connector.makeKey(first.service);
-    expect(await toolCount(first.body.access_token ?? "")).toBe(21);
-    expect(await toolCount(key)).toBe(21);
+    const key = keyFor(first.service);
+    expect(await toolCount(first.body.access_token ?? "")).toBe(TOOLS);
+    expect(await toolCount(key)).toBe(TOOLS);
     connector.remove(first.service);
     expect(await toolCount(first.body.access_token ?? "")).toBe("HTTP 401");
     expect(await toolCount(key)).toBe("HTTP 401");
@@ -317,5 +372,181 @@ describe("signing in by OAuth", () => {
       refresh_token: first.body.refresh_token ?? "",
     });
     expect(renewed.status).toBe(400);
+  });
+});
+
+describe("as Tailscale Serve forwards a request", () => {
+  const through = (path: string, method = "GET") =>
+    new Promise<{ status: number; headers: Record<string, unknown>; body: string }>(
+      (resolve, reject) => {
+        const asked = request(
+          {
+            host: "127.0.0.1",
+            port: network.boundPort(),
+            path,
+            method,
+            headers: { host: "macbook.tail1234.ts.net", "x-forwarded-proto": "https" },
+          },
+          (response) => {
+            let body = "";
+            response.on("data", (chunk) => {
+              body += String(chunk);
+            });
+            response.on("end", () =>
+              resolve({ status: response.statusCode ?? 0, headers: response.headers, body }),
+            );
+          },
+        );
+        asked.on("error", reject);
+        asked.end();
+      },
+    );
+
+  it("names the https tailnet address in the 401 and in both discovery documents", async () => {
+    const denied = await through("/mcp", "POST");
+    expect(denied.status).toBe(401);
+    expect(denied.headers["www-authenticate"]).toBe(
+      'Bearer resource_metadata="https://macbook.tail1234.ts.net/.well-known/oauth-protected-resource"',
+    );
+    const resource = JSON.parse((await through("/.well-known/oauth-protected-resource")).body);
+    expect(resource).toMatchObject({
+      resource: "https://macbook.tail1234.ts.net/mcp",
+      authorization_servers: ["https://macbook.tail1234.ts.net"],
+    });
+    const server = JSON.parse((await through("/.well-known/oauth-authorization-server")).body);
+    expect(server).toMatchObject({
+      issuer: "https://macbook.tail1234.ts.net",
+      authorization_endpoint: "https://macbook.tail1234.ts.net/authorize",
+      token_endpoint: "https://macbook.tail1234.ts.net/token",
+      registration_endpoint: "https://macbook.tail1234.ts.net/register",
+    });
+  });
+});
+
+describe("the door's own TLS", () => {
+  it("speaks TLS 1.3 and names itself https without a forwarded header", async () => {
+    await network.stop();
+    await listen({ plain: false });
+    const answer = await new Promise<{ protocol: string | null; status: number; header: string }>(
+      (resolve, reject) => {
+        const asked = secureRequest(
+          {
+            host: "127.0.0.1",
+            port: network.boundPort(),
+            path: "/mcp",
+            method: "POST",
+            rejectUnauthorized: false,
+          },
+          (response) =>
+            resolve({
+              protocol: (response.socket as import("node:tls").TLSSocket).getProtocol(),
+              status: response.statusCode ?? 0,
+              header: String(response.headers["www-authenticate"]),
+            }),
+        );
+        asked.on("error", reject);
+        asked.end("{}");
+      },
+    );
+    expect(answer.protocol).toBe("TLSv1.3");
+    expect(answer.status).toBe(401);
+    expect(answer.header).toContain('resource_metadata="https://127.0.0.1:');
+  });
+});
+
+describe("who may call it", () => {
+  it("refuses a program Infinitary started, and lets the person's own programs through", async () => {
+    await network.stop();
+    const key = keyFor("homelab");
+    // This test's own process plays a program the app started: its parent plays the app.
+    await listen({ appPid: process.ppid });
+    const call = async () =>
+      (
+        await fetch(`${base}/mcp`, {
+          method: "POST",
+          headers: bearer(key),
+          body: "{}",
+        })
+      ).status;
+    expect(await call()).toBe(403);
+    // When the app is some other program, the same caller is the person's own: a notification, answered 202.
+    await network.stop();
+    await listen();
+    expect(await call()).toBe(202);
+  });
+});
+
+describe("the infinitary-axi switch", () => {
+  it("turns the door off with the command, keys and discovery included", async () => {
+    const key = keyFor("homelab");
+    expect(await toolCount(key)).toBe(TOOLS);
+    commandOn = false;
+    expect(await toolCount(key)).toBe("HTTP 503");
+    expect((await fetch(`${base}/.well-known/oauth-authorization-server`)).status).toBe(503);
+    commandOn = true;
+    expect(await toolCount(key)).toBe(TOOLS);
+  });
+});
+
+describe("whom an Allow approves", () => {
+  it("leaves a client waiting when its service was connected another way, until its own card is allowed", async () => {
+    const client = await register("Chat Assistant");
+    const id = await signInPage(client, pkce().challenge);
+    // The service is connected another way than this client's own card.
+    connector.store.allow("chat-assistant", [], []);
+    expect(await waitFor(id)).toEqual({ waiting: true });
+    connector.allow("chat-assistant");
+    expect((await waitFor(id)).redirect).toContain("code=");
+  });
+
+  it("forgets a client's service when its sign-in ends, so a later claim of the name asks on its own card", async () => {
+    const client = await register("Chat Assistant");
+    const id = await signInPage(client, pkce().challenge);
+    connector.decline("chat-assistant");
+    expect((await waitFor(id)).redirect).toContain("error=access_denied");
+    connector.remove("chat-assistant");
+    keyFor("chat-assistant");
+    const again = await signInPage(client, pkce().challenge);
+    expect(raised.at(-1)?.id).toBe("card-connector-chat-assistant-2");
+    expect(await waitFor(again)).toEqual({ waiting: true });
+    expect(connector.store.get("chat-assistant")?.clients).toEqual([]);
+  });
+
+  it("answers temporarily_unavailable once ten services wait on a card", async () => {
+    for (let n = 0; n < 10; n += 1)
+      await signInPage(await register(`client ${n}`), pkce().challenge);
+    const eleventh = await fetch(authorizeUrl(await register("client 10"), pkce().challenge), {
+      redirect: "manual",
+    });
+    expect(eleventh.status).toBe(302);
+    expect(new URL(eleventh.headers.get("location") ?? "").searchParams.get("error")).toBe(
+      "temporarily_unavailable",
+    );
+    expect(connector.store.names()).toHaveLength(10);
+  });
+});
+
+describe("a key made in Settings", () => {
+  it("raises the connect card for a new name and makes the key only after Allow", () => {
+    expect(connector.makeKey("homelab")).toBeUndefined();
+    expect(raised.map((card) => card.id)).toEqual(["card-connector-homelab"]);
+    expect(connector.store.get("homelab")?.credentials).toEqual([]);
+    connector.allow("homelab");
+    expect(connector.makeKey("homelab")).toMatch(/^inf_/);
+  });
+
+  it("gives no key to a name the captain refused", () => {
+    connector.makeKey("homelab");
+    connector.decline("homelab");
+    expect(connector.makeKey("homelab")).toBeUndefined();
+  });
+
+  it("carries the grants the captain gave the service, and no more", async () => {
+    connector.makeKey("homelab");
+    connector.store.allow("homelab", ["read"], ["merge"]);
+    const key = connector.makeKey("homelab") ?? "";
+    expect(connector.store.get("homelab")?.grants).toEqual(["merge"]);
+    // Only the read tools: the key is no more able than the service.
+    expect(await toolCount(key)).toBeLessThan(TOOLS);
   });
 });

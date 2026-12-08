@@ -106,9 +106,9 @@ export const connectorNetworkViewSchema: z.ZodType<ConnectorNetworkView> = z.str
 /** The two requests of the private network door, typed by hand for the same reason. */
 export const connectorNetworkRequest: z.ZodType<[boolean]> = z.tuple([z.boolean()]);
 export const connectorKeyRequest: z.ZodType<[string]> = z.tuple([connectorNameSchema]);
-export const connectorKeyResponse: z.ZodType<{ name: string; key: string }> = z.strictObject({
+export const connectorKeyResponse: z.ZodType<{ name: string; key?: string }> = z.strictObject({
   name: connectorNameSchema,
-  key: z.string().min(1).max(200),
+  key: z.string().min(1).max(200).optional(),
 });
 
 /** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */

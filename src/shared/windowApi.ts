@@ -1511,7 +1511,7 @@ export type FirstmateApi = {
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
     setConnectorNetwork: (on: boolean) => Promise<IntegrationsView>;
-    makeConnectorKey: (name: string) => Promise<{ name: string; key: string }>;
+    makeConnectorKey: (name: string) => Promise<{ name: string; key?: string }>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

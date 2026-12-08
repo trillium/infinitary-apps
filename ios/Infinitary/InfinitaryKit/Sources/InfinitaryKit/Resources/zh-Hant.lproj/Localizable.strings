@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "核准驗證要求";
 "settingsConnectorLastUsed" = "上次使用 %1$@";
 "settingsConnectorNetworkFailed" = "無法監聽連接埠 %1$@：%2$@";
-"settingsConnectorNetworkLead" = "只在這部電腦上開啟連接埠 %1$@。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "只在這部電腦上開啟連接埠 %1$@。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "正在監聽 127.0.0.1:%1$@";
 "settingsConnectorNetworkSwitch" = "允許我私人網路中的服務連線";
 "settingsConnectorNeverUsed" = "尚未使用";

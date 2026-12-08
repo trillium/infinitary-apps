@@ -10,11 +10,18 @@ import {
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import type { IntegrationsView } from "@shared/integrations";
+import { INBOX_WORDS, type IntegrationsView } from "@shared/integrations";
 import { SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
 import { useEffect, useState } from "react";
-import { Button } from "../design";
+import { useCopyCode } from "../accounts/CopyCode";
+import { Button, Input, Switch } from "../design";
+
+/**
+ * The name Make a key is waiting on the captain's Allow for. The card is answered outside
+ * Settings, which closes this box, so the wait outlives it for as long as the window does.
+ */
+let keyAwaited: string | undefined;
 
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
@@ -97,40 +104,62 @@ export function ConnectorsSectionView({
   projects?: readonly Pick<ProjectView, "id" | "name">[];
 }) {
   const { integrations: api } = window.infinitary;
+  const onPause = (name: string, paused: boolean) =>
+    void api.pauseConnector(name, paused).then(onView);
+  const onTick = (name: string, tick: ConnectorTick) =>
+    void api.setConnectorAllowed(name, tick).then(onView);
+  const onRemove = (name: string) => void api.removeConnector(name).then(onView);
+  const onNetwork = (on: boolean) => void api.setConnectorNetwork(on).then(onView);
   const [keyName, setKeyName] = useState("");
   const [shown, setShown] = useState<{ service: string; key: string } | undefined>();
-  if (!services?.length && !network) return null;
-  const onPause = (name: string, paused: boolean) =>
-    void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
-  const onTick = (name: string, tick: ConnectorTick) =>
-    void window.infinitary.integrations.setConnectorAllowed(name, tick).then(onView);
-  const onRemove = (name: string) =>
-    void window.infinitary.integrations.removeConnector(name).then(onView);
-  const onNetwork = (on: boolean) => void api.setConnectorNetwork(on).then(onView);
+  // A new name's key waits for the captain's Allow on its card, then is made once.
+  const [waitingFor, setWaitingForState] = useState<string | undefined>(keyAwaited);
+  const setWaitingFor = (name: string | undefined) => {
+    keyAwaited = name;
+    setWaitingForState(name);
+  };
   const nameOk = connectorNameSchema.safeParse(keyName).success;
+  const askKey = (name: string) =>
+    void api.makeConnectorKey(name).then((made) => {
+      void api.list().then(onView);
+      if (made.key) {
+        setShown({ service: name, key: made.key });
+        setWaitingFor(undefined);
+      } else setWaitingFor(name);
+    });
   const makeKey = () => {
     if (!nameOk) return;
-    const service = keyName;
-    void api.makeConnectorKey(service).then((made) => {
-      void api.list().then(onView);
-      setShown({ service, key: made.key });
-      setKeyName("");
-    });
+    askKey(keyName);
+    setKeyName("");
   };
+  const waitingState = services?.find((one) => one.name === waitingFor)?.state;
+  useEffect(() => {
+    if (!waitingFor) return;
+    if (waitingState === "pending") return;
+    // Cleared first, so a second render before the answer arrives asks for no second key.
+    keyAwaited = undefined;
+    setWaitingForState(undefined);
+    if (waitingState === "connected")
+      void api.makeConnectorKey(waitingFor).then((made) => {
+        if (made.key) setShown({ service: waitingFor, key: made.key });
+        void api.list().then(onView);
+      });
+  }, [waitingFor, waitingState, api, onView]);
+  if (!services?.length && !network) return null;
   return (
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
       {network && (
         <div className="fm-integrations-door" data-connector-network="">
-          <label className="fm-integrations-door-line">
-            <input
-              type="checkbox"
+          <div className="fm-integrations-door-line">
+            <span>{m.settingsConnectorNetworkSwitch()}</span>
+            <Switch
               checked={network.on}
-              onChange={(event) => onNetwork(event.target.checked)}
-            />{" "}
-            {m.settingsConnectorNetworkSwitch()}
-          </label>
+              aria-label={m.settingsConnectorNetworkSwitch()}
+              onChange={onNetwork}
+            />
+          </div>
           <p className="fm-integrations-door-note">
             {m.settingsConnectorNetworkLead({ port: String(network.port) })}
           </p>
@@ -146,32 +175,30 @@ export function ConnectorsSectionView({
           )}
           {network.on && (
             <div className="fm-integrations-door-line">
-              <input
-                type="text"
-                value={keyName}
-                placeholder={m.settingsConnectorKeyName()}
-                aria-label={m.settingsConnectorKeyName()}
-                onChange={(event) => setKeyName(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") makeKey();
-                }}
-              />
+              <div style={{ flex: 1, minWidth: 160 }}>
+                <Input
+                  mono
+                  value={keyName}
+                  placeholder={m.settingsConnectorKeyName()}
+                  aria-label={m.settingsConnectorKeyName()}
+                  autoComplete="off"
+                  onChange={(event) => setKeyName(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") makeKey();
+                  }}
+                />
+              </div>
               <Button variant="secondary" size="sm" disabled={!nameOk} onClick={makeKey}>
                 {m.settingsConnectorKeyMake()}
               </Button>
             </div>
           )}
-          {shown && (
-            <div data-connector-key="">
-              <p className="fm-integrations-door-note">
-                {m.settingsConnectorKeyShown({ service: shown.service })}
-              </p>
-              <code style={{ userSelect: "all", wordBreak: "break-all" }}>{shown.key}</code>{" "}
-              <Button variant="secondary" size="sm" onClick={() => setShown(undefined)}>
-                {m.settingsConnectorKeyDone()}
-              </Button>
-            </div>
+          {waitingFor && (
+            <p className="fm-integrations-door-note" data-connector-key-waiting="">
+              <code>{waitingFor}</code> {m.settingsConnectorWaiting()}
+            </p>
           )}
+          {shown && <ShownKey shown={shown} onDone={() => setShown(undefined)} />}
         </div>
       )}
       {services?.map((service) => (
@@ -298,6 +325,38 @@ export function ConnectorsSectionView({
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** A key's one showing: the key, Copy and Done. */
+function ShownKey({
+  shown,
+  onDone,
+}: {
+  shown: { service: string; key: string };
+  onDone: () => void;
+}) {
+  const { state, copy, status } = useCopyCode(shown.key, true);
+  return (
+    <div data-connector-key="">
+      <p className="fm-integrations-door-note">
+        {m.settingsConnectorKeyShown({ service: shown.service })}
+      </p>
+      <code style={{ userSelect: "all", wordBreak: "break-all" }}>{shown.key}</code>{" "}
+      <Button
+        variant="secondary"
+        size="sm"
+        pending={state === "copying"}
+        pendingLabel={m.settingsIntegrationsCopying()}
+        onClick={() => void copy()}
+      >
+        {INBOX_WORDS.copy}
+      </Button>
+      {status}{" "}
+      <Button variant="secondary" size="sm" onClick={onDone}>
+        {m.settingsConnectorKeyDone()}
+      </Button>
     </div>
   );
 }

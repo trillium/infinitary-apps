@@ -182059,6 +182059,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${service}이(가) ${label} 버튼을 누르려 했어요. 내 클릭으로만 누를 수 있어요`;
       case "pt-BR":
         return `${service} quis apertar ${label}: só o seu clique aperta`;
+      case "ru":
+        return `Программа ${service} хотела нажать «${label}»: нажать эту кнопку можете только вы`;
       case "vi":
         return `${service} muốn bấm ${label}: chỉ cú nhấp của bạn mới bấm được`;
       case "zh-Hans":

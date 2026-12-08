@@ -98,7 +98,12 @@ import {
   tagIdsByName,
 } from "./taskTags";
 import { TaskTurns } from "./taskTurns";
-import { keyOrId, type TaskChangeListener, TaskWriter } from "./taskWriter";
+import {
+  keyOrId,
+  type PresentationSource,
+  type TaskChangeListener,
+  TaskWriter,
+} from "./taskWriter";
 import { liveWaitCycle, waitCycleWords } from "./waitCycles";
 
 /**
@@ -522,9 +527,10 @@ export class TaskService {
   }
 
   /** A derived presentation changed, without changing task state or its clocks. */
-  invalidatePresentation(): void {
+  invalidatePresentation(by?: PresentationSource): void {
     this.writer.write(() => {
       this.writer.pending.presentation = true;
+      if (by) this.writer.pending.presentationBy.add(by);
     })();
   }
 
@@ -856,6 +862,13 @@ export class TaskService {
   /** When the task's crewmate last reported (INF-1244: its crew line says how long ago). */
   lastReportAt(id: string): number | undefined {
     return this.writer.events.latestAt(id, "report");
+  }
+
+  /** The newer of the task's last check-back report and its last steer carrying none of these cards. */
+  ownMovedAt(id: string, cardIds: readonly string[]): number | undefined {
+    const checkBack = this.writer.events.latestWithObject(id, "report", "checkBack")?.at ?? -1;
+    const steer = this.writer.events.latestSteerAtNotFromCards(id, cardIds) ?? -1;
+    return Math.max(checkBack, steer) < 0 ? undefined : Math.max(checkBack, steer);
   }
 
   /** When a turn of the task last failed at its provider (`TaskTurns.recordTurnFailure`). */
@@ -1540,7 +1553,7 @@ export class TaskService {
   changeProjectTags(change: ProjectTagChange): ProjectTagChangeResult {
     const done = changeProjectTags(this.writer, change);
     // A project's tags ride its view, which no task row carries.
-    this.invalidatePresentation();
+    this.invalidatePresentation("projects");
     return { ...done, tags: this.projects.tags.views().get(done.projectId) ?? [] };
   }
 

@@ -114,7 +114,7 @@ A Linux installation updates through the one update reader (`src/core/update/upd
 - **A deb or an rpm.**
   The panel offers Install.
   The app downloads the build into its own data folder, refuses bytes whose SHA-256 is not the published one, saves the crew's work ("Saving work before an update" below), and asks the system for the person's password (`pkexec`).
-  The command that runs then copies the package into a folder only the superuser can write, checks that copy's checksum again before the folder opens for the installer to read, so the bytes it installs are the bytes it checked, and hands it to `apt-get` or `dnf`, which bring anything the package needs; it is the one root install a computer that runs work runs too (`rootInstallScript`, `src/core/update/rootInstall.ts`).
+  The command that runs then copies the package into a folder only the superuser can write, checks that copy's checksum again before the folder opens for the installer to read, so the bytes it installs are the bytes it checked, and hands it to `apt-get`, `dnf` or, on openSUSE, which has no dnf, `zypper` with `--allow-unsigned-rpm`, as the package carries no signature; each brings anything the package needs, and only a system with none of them falls back to `dpkg` or `rpm`, which bring nothing; it is the one root install a computer that runs work runs too (`rootInstallScript`, `src/core/update/rootInstall.ts`).
   The app then writes its channel marker with the version it installed and starts again.
 - **An AppImage.**
   The panel offers Install; the app downloads the build beside the AppImage it runs from, checks its checksum, saves the crew's work, replaces the file in one rename and starts the new one, with no password.
@@ -125,6 +125,8 @@ A Linux installation updates through the one update reader (`src/core/update/upd
   The recipes publish on the configured public release; nothing publishes to the Arch User Repository.
 - **When installing cannot finish.**
   A closed password prompt, a computer with no way to ask, a refused checksum or a stopped installer each say so in the panel, nothing changes, the crew's work carries on, and the panel shows the command that installs the same build by hand, checksum first.
+  A stopped installer's notice names every requirement it said it could not meet, read from rpm's, dnf's, zypper's or apt's own words, and otherwise its last line (`stoppedInstallerProblem`).
+  An rpm's command names `dnf`, or `zypper` with `--allow-unsigned-rpm` where the system has zypper and no dnf, as on openSUSE.
 - **Development and tests.**
   Only an unpackaged run reads `INFINITARY_UPDATE_BUILDS_URL` and `INFINITARY_UPDATE_LINUX_PACKAGE` (with `APPIMAGE` for an AppImage), which point the reader at a stand-in download source and stand in for a package; a run from source on Linux without them reads what a Mac reads.
 
@@ -290,7 +292,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
 
 - **One source commit.**
   The `channel` input is `stable` - the workflow's default - or `alpha`, and both are requested from main, so the workflow file is always main's.
-  The `resolve` job (Linux, no secret) provisions Node 24 before running `scripts/resolve-release.sh` from the workflow's own commit, in a clone with every branch and tag, and pins the source commit first.
+  The `resolve` job (Linux, no secret) provisions Node 24 before running `scripts/resolve-release.sh` from the workflow's own commit, in a clone of `main`'s history, the release tags (`v*`) and an alpha's candidate commit, with none of the repository's other branches, and pins the source commit first.
   Both the resolver and its source-destination check need Node on the job's search path; a gate runner's action runtime alone does not provide it.
   For an automatic alpha it is the successful rolling-main run's exact `head_sha`; a manual alpha names its `candidate`, and a stable names the `promote`d alpha's own commit ("Promoting an alpha").
   The verify lanes, the update check, the signing job and the source tag use exactly it, and the targets file records it.
@@ -687,7 +689,7 @@ Read the named job's log on a failure wake; a release run outcome is not a pull 
    Each slot lists every one of those changes, the lead's only the ones with a picture, and the card shows each change's hero picture beside its title.
    It marks one recommendation per slot by the release review's rule (`docs/release-notes.md` "Who writes what"): a new feature most people will see, over a fix or a niche case.
    It starts nothing until the captain picks, and the captain's picks, lead first, are the run's `highlights`.
-   The same card offers the phone's App Store release beside it (the captain's pick on INF-7401: each stable offers the phone version): the newest TestFlight build external testers have had, which goes to Apple only through its own listing record and the App Store step's dispatches (`docs/ios.md`, "App Store releases"), each asked first.
+   The same card offers the phone's App Store release beside it (the captain's pick on INF-7401: each stable offers the phone version): the newest build Apple confirmed on TestFlight, which goes to Apple only through its own listing record and the App Store step's dispatches (`docs/ios.md`, "App Store releases"), each asked first.
 2. **Start.**
    `gh workflow run release.yml --ref main -f channel=stable -f promote=<alpha version> -f highlights=<lead>,<second>,<third>` (for example `0.1.31-alpha.40`, and the picked changes' entry ids).
    The resolver refuses unless the alpha has a source tag `v<alpha>`, its numeric core is newer than the latest stable, and it carries a feat, fix or breaking change since that stable.

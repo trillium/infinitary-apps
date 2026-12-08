@@ -48,6 +48,15 @@ export const LEDGER: Ledger = {
       stands("link", OUT_OF_REACH, 1),
     ],
     "src/core/orchestrator/crewmateCards.ts": [stands("owns", FILES_THERE, 3)],
+    "src/core/orchestrator/crewRenewals.ts": [
+      stands("owns", "a lane held after a run ended unexpectedly names the computer whose run it was", 1),
+    ],
+    "src/core/orchestrator/crewServing.ts": [
+      stands("owns", "a turn's usage is booked on the account id the computer that served it named", 1),
+    ],
+    "src/core/orchestrator/crewAppCommands.ts": [
+      stands("older", "a computer serves app tools as task commands only when its contract lists app-tool-commands; the home's own task channel always can", 1),
+    ],
     "src/core/orchestrator/crewSession.ts": [merges("tool-table", 10)],
     "src/core/orchestrator/crewSessions.ts": [merges("restart-rules", 22)],
     "src/core/orchestrator/crewSteer.ts": [merges("restart-rules", 2), stands("owns", "a file kept for a message is copied to the computer that runs the task", 2)],
@@ -59,7 +68,6 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewTurns.ts": [
       merges("restart-rules", 3),
       stands("owns", "a cut-off is recorded on the computer whose own sign-in met it, which keeps that account", 1),
-      stands("owns", "a turn's usage is booked on the account id the computer that served it named", 1),
     ],
     "src/core/orchestrator/crewUpdates.ts": [
       stands("one record", "each computer saves the turns that run on it; the home's crew picks its own turns from the task record it holds", 3),
@@ -73,7 +81,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/homeFirstmate.ts": [
       stands("one record", "the first mate runs only at the home, so its account is never another computer's", 2),
     ],
-    "src/core/orchestrator/idleLadder.ts": [stands("owns", OWN_SESSION, 1)],
+    "src/core/orchestrator/idleAccountHolds.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/orchestrator/keptApproval.ts": [stands("one record", BRANCH_HOME, 1)],
     "src/core/orchestrator/lostStarts.ts": [stands("link", OUT_OF_REACH, 1)],
     "src/core/orchestrator/pictureHandover.ts": [stands("owns", FILES_THERE, 1)],
@@ -123,7 +131,7 @@ export const LEDGER: Ledger = {
     "src/core/workspace/projectSetups.ts": [merges("computer-port", 2)],
     "src/core/workspace/repoRegistry.ts": [merges("working-copies", 1)],
     "src/panels/now/cards/board.tsx": [stands("link", OUT_OF_REACH, 1)],
-    "src/panels/now/panel.tsx": [stands("link", OUT_OF_REACH, 3)],
+    "src/panels/now/row.tsx": [stands("link", OUT_OF_REACH, 3)],
     "src/renderer/src/design/core/TaskStatusMark.tsx": [stands("link", OUT_OF_REACH, 2)],
     "src/renderer/src/settings/devicesState.ts": [stands("link", DEVICES, 3)],
     "src/renderer/src/settings/DevicesTab.tsx": [stands("link", DEVICES, 1)],

@@ -333,6 +333,12 @@ export type CrewSupervisorOptions = {
   /** The app build every card observation is stamped with (docs/card-evidence.md). */
   build?: string;
   /**
+   * Whether a runtime's switch serves its crewmates the bridged app tools as
+   * task commands on this build (`appToolCommandsOn`, docs/axi-commands.md,
+   * "The switch"); absent, every crewmate is served tools.
+   */
+  appToolCommands?: (backend: string) => boolean;
+  /**
    * Each backend's session factory (the session contract): a crewmate is
    * the crewmate preset, opened by the factory of the backend its account
    * binds to.
@@ -390,7 +396,7 @@ export type CrewSupervisorOptions = {
    * working copy when it opens here (`workspace/commitName.ts`). Absent, as
    * in tests that open sessions with no real git, the shell carries none.
    */
-  commitName?: (cwd: string) => Promise<CommitName>;
+  commitName?: (cwd: string, taskId: string) => Promise<CommitName>;
   workspace: WorkspaceService;
   repos: RepoRegistry;
   /** Resolve a project's contribution destination before starting code work, on either computer. */
@@ -681,7 +687,7 @@ export type CrewSupervisorOptions = {
    */
   readComments?: (taskId: string) => Promise<void>;
   /**
-   * The default branch's checks for projects with a standing baseline wait
+   * The checks of the branch work goes into for projects with a standing baseline wait
    * (INF-833 Fix 4, `ChangeChecks.readDefaultBranchChecks`). Absent means a
    * main failure still resumes only when the named task closes.
    */

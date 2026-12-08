@@ -110,6 +110,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `setup-remote.md`: setting up a Mac over ssh with `scripts/setup-remote.sh`: install a build, keep a pool of setup tokens, launch and verify.
 - `phone-push.md`: card pushes to a phone, and what Infinitary's relay receives.
 - `ios.md`: the native iPhone and iPad reader, its checks and TestFlight.
+- `android.md`: the Android app's phases from MVP to iPhone parity, its architecture, and the parity ledger.
 
 ## Projects, where they live and delivery
 

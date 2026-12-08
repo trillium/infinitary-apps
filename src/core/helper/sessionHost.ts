@@ -34,8 +34,11 @@ import {
   eventsForHome,
 } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
+import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
+import { withAppToolWords } from "../axi/appToolWords";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import { revisionFor } from "../connection/projectFileCompatibility";
 import {
   HomeLinkStoppedError,
   HomeRefusalError,
@@ -59,7 +62,7 @@ import {
   crewmateResumeToken,
 } from "../orchestrator/crewSession";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import { type SelfSourceReader, sourceContext } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
@@ -206,6 +209,12 @@ export type SessionHostOptions = {
    * (src/shared/contract-changes/README.md).
    */
   homeChanges?: () => readonly string[] | null;
+  /**
+   * The last run of the work here ended without its stop: a crash, a kill or
+   * a power loss (src/core/runNote.ts). A turn it left running ends
+   * `unexpected`, which the home counts toward holding its lane.
+   */
+  lastRunEndedUnexpectedly?: true;
   /** The home's personal set as it last sent it (docs/personal-resources.md); absent, this user's own is read. */
   personal?: PersonalCopy;
   /**
@@ -218,7 +227,7 @@ export type SessionHostOptions = {
    * copy here as it opens (`workspace/commitName.ts`). Absent, as in tests
    * with no real git, the shell carries none.
    */
-  commitName?: (cwd: string) => Promise<CommitName>;
+  commitName?: (cwd: string, taskId: string) => Promise<CommitName>;
   /**
    * This computer's task channel and its task browsers (docs/task-browser.md,
    * "On another computer"): a conversation whose task the home says has a
@@ -431,7 +440,7 @@ export class SessionHost {
         this.writeOut(held);
       }
       if (held.state.running) {
-        this.interruptNumberedTurn(held);
+        this.interruptNumberedTurn(held, options.lastRunEndedUnexpectedly);
         this.writeOut(held);
       }
       this.interruptContinuation(held);
@@ -601,6 +610,10 @@ export class SessionHost {
       const [piece] = request as WorkOrderRequest<"inf:session:source-file">;
       return this.options.tasks.sourceFile(piece) as Promise<WorkOrderResponse<C>>;
     }
+    if (channel === "inf:working-copy:revision")
+      return workingCopyOrder(this.copyHost, channel, request).then((answer) =>
+        revisionFor(answer, this.options.homeChanges?.()),
+      ) as Promise<WorkOrderResponse<C>>;
     if (channel.startsWith("inf:working-copy:"))
       return workingCopyOrder(this.copyHost, channel, request) as Promise<WorkOrderResponse<C>>;
     const held = this.hold(fields.task);
@@ -858,6 +871,10 @@ export class SessionHost {
       if (this.options.copies && !this.options.copies.has(held.task))
         throw new Error("This task has no working copy here yet.");
       const folders = this.options.tasks.ensure(held.task);
+      // Read before the personal copy and the granted commands: it fails
+      // closed, and only a failed factory.open below releases the personal
+      // copy's reader.
+      const commitName = await this.options.commitName?.(folders.work, held.task);
       const instructions = `${spec.instructions}\n${sourceFacts}`;
       const personal = spec.personalResources
         ? this.options.personal?.forHome(this.options.homeChanges?.() ?? null)
@@ -889,12 +906,19 @@ export class SessionHost {
                 : {}),
             })
           : undefined;
+      // Served commands, the home's prompt names them, and so do the tools'
+      // descriptions their help reads and the grant its command processes
+      // render in (docs/axi-commands.md, "The switch").
+      const commands =
+        spec.appCommands === true && this.options.commands?.grantAppTools !== undefined;
+      const words = appToolWordsFor(commands);
       // An answer too long to read whole is saved here, beside its shell.
-      const tools = serveAnswerFiles(
+      const bound = serveAnswerFiles(
         held.openReads.serve(
           bindTools(
             (
-              this.options.tools ?? CREWMATE_TOOLS.filter((tool) => FORWARDED_TOOLS.has(tool.name))
+              this.options.tools ??
+              crewmateToolsFor(words).filter((tool) => FORWARDED_TOOLS.has(tool.name))
             ).filter((tool) => spec.tools.includes(tool.name)),
             {
               ...toolCallbacks(this.asks(held), folders, this.options),
@@ -904,11 +928,17 @@ export class SessionHost {
         ),
         folders.temp,
       );
+      const split = commands ? splitAppCommands(bound) : undefined;
+      const tools = split ? split.kept : bound;
       // Grant the forwarded bound app tools to this computer's AxiChannel so
       // the bridged task commands work here too (panel tools stay home-only).
-      const bridged = tools.filter((tool) => isBridgedAppTool(tool.name));
+      const bridged = split ? split.commands : bound.filter((tool) => isBridgedAppTool(tool.name));
       const appShell =
-        bridged.length > 0 ? this.options.commands?.grantAppTools?.(held.task, bridged) : undefined;
+        bridged.length > 0
+          ? withAppToolWords(words, () =>
+              this.options.commands?.grantAppTools?.(held.task, bridged),
+            )
+          : undefined;
       const baseShell = appShell ?? granted?.shell;
       const sessionSpec: SessionSpec = {
         machine: LOCAL_MACHINE_ID,
@@ -949,8 +979,8 @@ export class SessionHost {
         ...(personal ? { personalRoot: personal.root } : {}),
         builtins: "coding",
         tools,
-        ...(this.options.commitName
-          ? { shell: withCommitName(baseShell, await this.options.commitName(folders.work)) }
+        ...(commitName
+          ? { shell: withCommitName(baseShell, commitName) }
           : baseShell
             ? { shell: baseShell }
             : {}),
@@ -1292,7 +1322,7 @@ export class SessionHost {
     this.updates.homeAsked();
   }
 
-  private interruptNumberedTurn(held: Held): void {
+  private interruptNumberedTurn(held: Held, unexpected?: true): void {
     const running = held.state.running;
     if (!running) return;
     held.state = { ...held.state, running: undefined };
@@ -1300,6 +1330,7 @@ export class SessionHost {
       type: "turn_ended",
       turn: running.turn,
       outcome: "interrupted",
+      ...(unexpected ? { unexpected } : {}),
       orderId: running.orderId,
       ...(running.failure ? { failure: running.failure } : {}),
       undelivered: [],

@@ -443,6 +443,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
+  "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch(true),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
@@ -495,13 +496,16 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       );
   },
   "viewer.save-picture": () => {
-    document.querySelector("[data-picture-viewer]")?.dispatchEvent(new Event(SAVE_PICTURE_EVENT));
+    document
+      .querySelector("[data-picture-viewer], [data-file-viewer]")
+      ?.dispatchEvent(new Event(SAVE_PICTURE_EVENT));
   },
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-cards": () => toTab("cards.show-cards"),
+  "cards.show-files": () => toTab("cards.show-files"),
   "cards.show-activity": () => toTab("cards.show-activity"),
   "cards.show-crewmate": () => toTab("cards.show-crewmate"),
   "browser.control": () => toShownPart(browserControlButton, (button) => button.click()),
@@ -726,7 +730,7 @@ function windowFacts(s: ShellState): WindowFacts {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     dialogOpen: modalOpen(),
     viewerPointAt: viewerPointAt() !== null,
-    viewerOpen: document.querySelector("[data-picture-viewer]") !== null,
+    viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     browserPointAt: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPointAt(id) !== null;
@@ -837,6 +841,9 @@ export function focusPanelCard(entryId: string): void {
     if (forgotten) return true;
     const entry = root();
     if (entry === null || !available(entry) || entry.style.opacity === "0") return false;
+    // The card's view loads the first time one is shown and draws nothing
+    // until it has (EntrySurface): an entry without it holds nothing to enter.
+    if (entry.querySelector("[data-panel-card]") === null) return false;
     // A card in a page of its own takes focus once that page's frame is there.
     const page = entry.querySelector("[data-panel-card-page]");
     return page === null || page.querySelector("iframe") !== null;

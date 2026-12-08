@@ -168,7 +168,7 @@ type BodyProps = {
       /** The note whose mark the viewer opens at. */
       mark?: PictureMark | undefined;
     },
-    opener: HTMLIFrameElement | null,
+    opener: HTMLElement | null,
     title?: string,
   ) => void;
   /**
@@ -741,17 +741,17 @@ function cardFrameSpec(
       ? {
           taskKeys: props.links.keys,
           litKey: props.links.lit,
-          onTask: (gesture, key, box) => {
+          onTask: (point) => {
             const links = props.links;
             if (!links) return;
             const run = () =>
-              taskKeyGesture(gesture, key, box, {
+              taskKeyGesture(point, {
                 frame: frameRef.current,
                 links,
                 admitted: admitted(),
               });
             // Opening a task takes the stage: only the captain's own click or Enter.
-            if (gesture === "open") fromCaptain(run);
+            if (point.gesture === "open") fromCaptain(run);
             else run();
           },
         }

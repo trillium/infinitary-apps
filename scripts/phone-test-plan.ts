@@ -82,6 +82,8 @@ export const PHONE_PARTS = [
   { name: "cards-merge", test: "testMergeCard", photos: false },
   // INF-7850 part 2: a card's files as rows with Open, read from the computer with progress and Cancel into the system viewer.
   { name: "cards-files", test: "testCardFiles", photos: false, devices: ["ipad"], why: "the iPad shows the system viewer and its share sheet in a layout of its own, the share sheet as a popover" },
+  // INF-9315 part files-place-phone: a task record's Files tab, what its cards hold gathered newest card first.
+  { name: "task-files", test: "testTaskFiles", photos: false, devices: ["ipad"], why: "the iPad presents the system viewer and the full-screen picture viewer in layouts of their own" },
   { name: "cards-form", test: "testCardForm", photos: false },
   { name: "cards-media", test: "testCardMediaAndBody", photos: false },
   // INF-1183: joining a home by its address, against the Mac's own sshd beside the test home.
@@ -171,6 +173,8 @@ export const PHONE_PARTS = [
   // INF-7521's plan, parts 2 and 3: what the captain sent, small in each place the phone draws it and large in its
   // viewer, as reads of each picture are held back, fail or find its saved copy gone.
   { name: "sent-rows", test: "testSentPicturesAndFiles", photos: false },
+  // INF-9620 part 2: Tailscale in this app under Settings -> Devices with a stand-in Tailscale backend.
+  { name: "tailscale", test: "testTailscaleInApp", photos: false, keys: true },
   // The Crewmate tab's steer box takes a library photo (the plan to hand a whole set of pictures to a running task,
   // part 4), so the part that steers a task runs with the parts that choose one.
   { name: "talk-tasks", test: "testTasksAndSteer", photos: true, devices: ["ipad"], why: "turned, Home's stage and Tasks sit beside the wide layout's sidebar, and the strip comes back from nowhere upright" },

@@ -1,4 +1,5 @@
 import { appendFileSync, existsSync } from "node:fs";
+import type { Socket } from "node:net";
 import { homedir, type NetworkInterfaceInfo } from "node:os";
 import { dirname, join } from "node:path";
 import type { MachineLoginOutcome } from "@shared/accounts";
@@ -40,7 +41,8 @@ import {
   STANDBY_PHONE_TAKE_OVER,
   standbyPhoneOrders,
 } from "@shared/standbyPhone";
-import { worktreesDirOf } from "@shared/work";
+import { isTailscaleOrderChannel, tailscaleOrders } from "@shared/tailscale";
+import { placedTaskFolders, worktreesDirOf } from "@shared/work";
 import { isBrowserOrderChannel } from "@shared/workBrowsers";
 import {
   downloadOrders,
@@ -91,12 +93,14 @@ import { type LoadLine, workLoadLine } from "../placed/loadLine";
 import { answerPlacementFacts } from "../placed/placementFacts";
 import { readProcesses } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
+import { beginRunNote } from "../runNote";
 import { CopyAccess } from "../standby/copyAccess";
 import { readStandbyState, StandbyKeeper } from "../standby/keeper";
 import { type StandbyLockHost, StandbyLockKeeper } from "../standby/lock";
 import { readCopyPeers, StandbyPeers } from "../standby/peers";
 import { askTakeOver, phoneOffer, TakeOverHere } from "../standby/takeOver";
 import { readStandIns } from "../standIns";
+import type { ClientTailscaleDialer } from "../tailscale/clientDialer";
 import { runKeptJobHere } from "../tasks/keptRunning";
 import type { LeftBehindHere } from "../tasks/leftBehind";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
@@ -273,6 +277,10 @@ export type StartHelperOptions = {
    * dns-sd stand-in (`homeFinder`); none when left out.
    */
   findHome?: () => Promise<readonly string[]>;
+  /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
+  dialTailscale?: (target: string, timeoutMs: number) => Promise<Socket>;
+  /** This computer's built-in Tailscale controller, answered remotely when the home toggles or signs it out. */
+  tailscale?: ClientTailscaleDialer;
   retryMs?: readonly number[];
   /** How long a stop waits for what it holds to let go; `HELPER_LET_GO_MS` when left out. */
   letGoMs?: number;
@@ -283,6 +291,7 @@ export type StartHelperOptions = {
    */
   conversations?: (options: {
     dataDir: string;
+    tasks: PlacedTasks;
     placedClaudePolicy?: string;
     load?: LoadLine;
     leftBehind?: LeftBehindHere;
@@ -429,6 +438,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     return { ok: false, reason: "not-joined" };
   }
   const log = options.log ?? workLog(dataDir);
+  // Under the lock, so the note has this one writer: whether the last run
+  // here stopped in order, which the conversations tell the home with a turn
+  // that run left running (docs/inbox.md, "A turn the app stops under twice").
+  const runNote = beginRunNote(dataDir, { log });
   const packageKind = (): SystemPackageKind | null =>
     options.packageKind !== undefined
       ? options.packageKind
@@ -492,9 +505,11 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),
   });
+  // The one PlacedTasks of this run, which the conversations write through,
+  // so the open tasks it keeps in memory see every close (docs/helper.md).
+  const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
-  const placedTasks = new PlacedTasks(dataDir);
   const leftBehind = leftBehindHere({
     tasksDir: placedTasks.tasksDir,
     closed: (task) => placedTasks.has(task) && placedTasks.state(task).closed,
@@ -522,13 +537,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         { path: worktreesDirOf(dataDir), location: { kind: "work-area" } },
       ],
       tasks: () =>
-        placedTasks
-          .list()
-          .filter((task) => !placedTasks.state(task).closed)
-          .map((task) => ({
-            taskId: task,
-            ...placedTasks.folders(task),
-          })),
+        placedTasks.open().map((task) => ({
+          taskId: task,
+          ...placedTaskFolders(placedTasks.tasksDir, task),
+        })),
     },
     observed: (observation, processes, started, window, cpuWindow) =>
       loadLine.observe(observation, processes, started, window, cpuWindow),
@@ -712,6 +724,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           (async (start) => (await import("./conversations")).startConversations(start))
         )({
           dataDir,
+          tasks: placedTasks,
           ...(placedClaudePolicy ? { placedClaudePolicy } : {}),
           load: loadLine,
           leftBehind,
@@ -730,6 +743,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           homeVersion: () => link.state().homeVersion,
           // The changes its home listed, which decide whether a report hands files on.
           homeChanges: () => link.state().homeChanges,
+          ...(runNote.endedUnexpectedly ? { lastRunEndedUnexpectedly: true as const } : {}),
           belowUi: !separateMac(dataDir, options.interfaces),
         }),
       )
@@ -745,6 +759,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const end = (how: HelperEnded): Promise<void> => {
     if (ending) return ending;
     stopped = true;
+    // A stop asked for: what it cuts is a stop's cut, even past the let-go limit.
+    runNote.end();
     // The home hears this computer leave before anything here lets go: it
     // stops reading it as in reach and placing work on it, and every request
     // still waiting on the home is refused. The conversations hear the stop
@@ -1094,6 +1110,9 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           ...homeDialOptions(dataDir, grant, options.now),
           reached,
           ...(findHome && routesFor(grant) ? { find: findHome } : {}),
+          ...(options.dialTailscale && routesFor(grant)
+            ? { dialTailscale: options.dialTailscale }
+            : {}),
         })),
     // Every address the home offers, kept for this computer's next run.
     onRoutes: (routes) => {
@@ -1139,6 +1158,9 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     onCaughtUp: () => {
       void conversations?.then((held) => held.host.reached());
       void signIns?.then((held) => held.host.reached());
+      if (options.tailscale) {
+        void link.invoke("inf:work:tailscale", [options.tailscale.status()]).catch(() => undefined);
+      }
     },
     onInvoke: async (channel, args) => {
       if (stopped) throw new Error("This computer is stopping.");
@@ -1197,6 +1219,20 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         return resources.read(receipt ?? undefined, skip);
       }
       if (isSignInOrderChannel(channel)) return (await signingIn()).host.answer(channel, args);
+      if (isTailscaleOrderChannel(channel)) {
+        if (!options.tailscale)
+          throw new Error("Built-in Tailscale is not available on this computer.");
+        if (channel === "inf:tailscale:status") {
+          tailscaleOrders[channel].request.parse(args);
+          return options.tailscale.status();
+        }
+        if (channel === "inf:tailscale:set") {
+          const [{ enabled }] = tailscaleOrders[channel].request.parse(args);
+          return options.tailscale.setEnabled(enabled);
+        }
+        tailscaleOrders[channel].request.parse(args);
+        return options.tailscale.logout();
+      }
       if (isFileOrderChannel(channel)) return files.answer(channel, args);
       if (isBrowserOrderChannel(channel)) {
         const held = await holding();
@@ -1319,12 +1355,20 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       if (!stopped) link.start();
     });
   else link.start();
+  const unsubTailscale = options.tailscale?.subscribe((status) => {
+    if (!stopped && link.state().contact === "in-reach") {
+      void link.invoke("inf:work:tailscale", [status]).catch(() => undefined);
+    }
+  });
   return {
     ok: true,
     run: {
       state: () => link.state(),
       ended,
-      stop: () => end("stopped"),
+      stop: () => {
+        unsubTailscale?.();
+        return end("stopped");
+      },
       askCopy: (deviceId, channel, args) => peers.ask(deviceId, channel, args),
     },
   };

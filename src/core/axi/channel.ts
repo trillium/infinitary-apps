@@ -50,11 +50,12 @@ import {
   type SecretsCommand,
   type UseCheckInput,
 } from "../secrets/requests";
-import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
-import type { AppToolAnswer, AppToolOpInput, BridgeToolSpec } from "./appToolCommands";
-import { appCommandForTool, appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
+import { answerAppToolOp } from "./appToolCalls";
+import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
+import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
+import { type AppToolWordsMode, appToolWordsChosen, withAppToolWords } from "./appToolWords";
 import { answerTaskAxiCommand } from "./cli";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
@@ -254,6 +255,8 @@ type Grant = {
   keyFile: string;
   digest: string;
   tools: TaskTools;
+  /** How served app-tool mentions render for this task's command processes, captured when granted. */
+  appToolWords: AppToolWordsMode;
   /**
    * An operation that ran past its shell's limit, kept for the task's next
    * command of the same tool: a browser's answer never reaches an
@@ -417,11 +420,21 @@ export class AxiChannel {
       const key = randomBytes(32).toString("hex");
       const keyFile = join(this.dir, `${randomBytes(9).toString("hex")}.key`);
       writeFileSync(keyFile, `${KEY_HEADER}: ${key}\n`, { mode: 0o600, flag: "wx" });
-      grant = { taskId, keyFile, digest: digestOf(key), tools, parked: new Map() };
+      grant = {
+        taskId,
+        keyFile,
+        digest: digestOf(key),
+        tools,
+        appToolWords: appToolWordsChosen() ?? "tools",
+        parked: new Map(),
+      };
       this.grants.set(taskId, grant);
       this.byDigest.set(grant.digest, grant);
     } else {
       grant.tools = tools;
+      // A grant made outside any session's words, such as a browser's later
+      // start, keeps the words its session's open chose.
+      grant.appToolWords = appToolWordsChosen() ?? grant.appToolWords;
     }
     const bash =
       (this.options.platform ?? hostPlatform()) === "win32"
@@ -511,7 +524,14 @@ export class AxiChannel {
     }
     answer(
       await this.run(
-        { taskId: "person:captain", keyFile: "", digest: "", tools, parked: new Map() },
+        {
+          taskId: "person:captain",
+          keyFile: "",
+          digest: "",
+          tools,
+          appToolWords: "tools",
+          parked: new Map(),
+        },
         {
           tool,
           argv: form.getAll("arg"),
@@ -779,6 +799,7 @@ export class AxiChannel {
         cwd: command.cwd,
         version: this.options.version,
         ...(command.toolSpecs ? { toolSpecs: command.toolSpecs } : {}),
+        appToolWords: grant.appToolWords,
       });
     });
   }
@@ -849,7 +870,8 @@ export class AxiChannel {
       if (grant.parked.get(parkedKey) === parked) grant.parked.delete(parkedKey);
       return { kind: "earlier", command: parked.command, answer: settled };
     }
-    const work: Promise<OpAnswer> =
+    // Every answer and refusal speaks in the words the task's conversation names the app's tools in.
+    const work: Promise<OpAnswer> = withAppToolWords(grant.appToolWords, () =>
       tool === LOAD_COMMAND
         ? this.load(grant, message, signal)
         : tool === INTEGRATIONS_COMMAND
@@ -872,7 +894,8 @@ export class AxiChannel {
                     ? this.feedback(grant, message, command.cwd)
                     : isAppToolCommand(tool)
                       ? this.appTool(grant, tool, message)
-                      : this.operate(grant, message, command.cwd);
+                      : this.operate(grant, message, command.cwd),
+    );
     // A copy or bridged app-tool verb may outlast the command's process: park it
     // before the 60-second process bound even on shells with no cap (such as
     // Claude's) so a slow write never loses its answer while its effect lands.
@@ -1314,67 +1337,13 @@ export class AxiChannel {
       }));
   }
 
-  /**
-   * One bridged app-tool operation, dispatched to the session's bound
-   * `BoundTool.run` so every refusal stays with its owner.
-   */
+  /** One bridged app-tool operation, answered by the task's granted tools (`answerAppToolOp`). */
   private async appTool(
     grant: Grant,
     commandName: string,
     message: AxiCallMessage,
   ): Promise<AppToolAnswer> {
-    const def = appToolCommandSpec(commandName);
-    const bound = grant.tools.appTools;
-    if (!def || !bound || bound.length === 0) {
-      // i18n-exempt: served to the crew in English
-      return { text: `This task has no ${commandName} command.`, refused: "refused" };
-    }
-    if (message.op === "app.home") {
-      const boundNames = new Set(bound.map((t) => t.name));
-      const verbs = def.verbs.filter((entry) => boundNames.has(entry.tool)).map((e) => e.verb);
-      const extra = grant.tools.appHome ? await grant.tools.appHome(commandName) : {};
-      return {
-        data: {
-          command: commandName,
-          verbs,
-          ...extra,
-        },
-      };
-    }
-    if (message.op !== "app.call") {
-      // i18n-exempt: served to the crew in English
-      return { text: "That is not an app-tool operation.", refused: "invalid" };
-    }
-    const { tool: toolName, params } = (message.input ?? {}) as AppToolOpInput["app.call"];
-    const owner = typeof toolName === "string" ? appCommandForTool(toolName) : undefined;
-    if (!owner || owner.command !== commandName) {
-      return {
-        // i18n-exempt: served to the crew in English
-        text: `${toolName || "That tool"} does not belong to ${commandName}.`,
-        refused: "invalid",
-      };
-    }
-    const target = bound.find((t) => t.name === toolName);
-    if (!target) {
-      return {
-        // i18n-exempt: served to the crew in English
-        text: `This task does not have the ${toolName} tool.`,
-        refused: "refused",
-      };
-    }
-    const checked = validateToolArgs(target, params ?? {});
-    if (!checked.ok) {
-      return { text: checked.message, refused: "invalid" };
-    }
-    try {
-      const output = await target.run(checked.data);
-      return { text: output.text };
-    } catch (error) {
-      return {
-        text: error instanceof Error ? error.message : String(error),
-        refused: "refused",
-      };
-    }
+    return answerAppToolOp(grant.tools, commandName, message.op, message.input);
   }
 
   /** The browser's own operation, never its picture's bytes. */

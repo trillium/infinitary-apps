@@ -1,4 +1,5 @@
 import { createServer, type Server } from "node:http";
+import type { Socket } from "node:net";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { AUTOMATION_SEVERAL_TIMES, previewArgsFor } from "@core/connection/automationCompatibility";
 import { SIGN_IN_ATTEMPTS } from "@core/connection/cardCompatibility";
@@ -17,6 +18,7 @@ import type { HostNotifications } from "@core/host";
 import { hostPlatform } from "@core/platform";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { SIGN_IN_RETURN } from "@core/signInReturns";
+import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import { ACTIONS } from "@shared/actions";
@@ -52,7 +54,13 @@ import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferenc
 import type { SecretBringInput } from "@shared/secretBring";
 import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
-import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
+import {
+  answerKeyReminders,
+  answerLocalTailscale,
+  answerWindowAsk,
+  isLocalTailscaleWindowChannel,
+  type WindowKeyReminders,
+} from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import {
   type DeviceWorkSetup,
@@ -87,6 +95,8 @@ const FILE_REFERENCES = contractChange("message-file-references");
 const PAIRED_PROJECT_EDITS = contractChange("paired-project-edits");
 /** A home that keeps a custom connection's allowance reader (`custom-allowance-reader.md`). */
 const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
+/** A home that carries a work computer's sign-in with another account there (`computer-sign-in-another.md`). */
+const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
@@ -158,6 +168,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:sharing",
   "inf:devices",
   "inf:devices:addresses",
+  "inf:devices:tailscale",
+  "inf:devices:tailscale:devices",
   "inf:devices:nearby",
   "inf:devices:sign-ins",
   "inf:devices:sign-in",
@@ -187,6 +199,18 @@ export const OWN_LOOK = new Set<CoreInvokeChannel>([
   "inf:settings:layout:set",
 ]);
 
+/**
+ * What a window beside this computer's own first mate asks of that first mate
+ * while it shows another: its look, and the list of own styles and themes
+ * that look shows, so Remove acts on the list Settings lists
+ * (docs/view.md, "Several first mates").
+ */
+export const WINDOW_LOOK = new Set<CoreInvokeChannel>([
+  ...OWN_LOOK,
+  "inf:settings:own-list:get",
+  "inf:settings:own-list:remove",
+]);
+
 /** Channels about the app installed on this Mac: its update notice and release page. */
 export const OWN_APP = new Set<CoreInvokeChannel>([
   "inf:update:status",
@@ -208,6 +232,12 @@ type Link = Pick<HomeLink, "start" | "invoke" | "state" | "leave" | "close">;
 
 export type ViewBackendOptions = {
   joined: JoinedHome;
+  /**
+   * Where this computer's own look is kept, when not beside `joined`: one
+   * look for every first mate a computer with several keeps (docs/view.md,
+   * "Several first mates").
+   */
+  lookStore?: JoinedHome;
   record: Joined;
   /** Hands a push to this Mac's windows. */
   broadcast: (channel: PushChannel, payload: unknown) => void;
@@ -279,6 +309,10 @@ export type ViewBackendOptions = {
    * again"); none when absent.
    */
   find?: () => Promise<readonly string[]>;
+  /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
+  dialTailscale?: (target: string, timeoutMs: number) => Promise<Socket>;
+  /** This computer's built-in Tailscale controller, answered remotely when another controlling app toggles it. */
+  localTailscale?: Pick<ClientTailscaleDialer, "status" | "setEnabled" | "logout" | "subscribe">;
   /**
    * When this window carried on as the entry its Mac's work keeps, after the
    * entry it held was removed (`Shell`); the window says so.
@@ -378,6 +412,7 @@ export class ViewBackend {
   /** The one read or join of the list there in flight, after a welcome. */
   private following: Promise<void> | null = null;
   private disposed = false;
+  private readonly unsubLocalTailscale?: () => void;
   /** Whether this Mac's window is in front, as it last said (`front`). */
   private inFront = false;
   /** Whether someone is at this Mac, as its program last read it (`here`). */
@@ -404,9 +439,10 @@ export class ViewBackend {
     this.joined = options.joined;
     this.record = options.record;
     this.look = new ViewLook(
-      options.joined,
+      options.lookStore ?? options.joined,
       (value) => options.broadcast("inf:shell:preferences", value),
       () => this.listShared(),
+      options.joined,
     );
     this.notices = new ViewNotices(options.notifications, (channel, args) =>
       this.link.invoke(channel, args),
@@ -472,7 +508,11 @@ export class ViewBackend {
       dial:
         options.dial ??
         ((grant, reached) =>
-          dialHome(grant, { reached, ...(options.find ? { find: options.find } : {}) })),
+          dialHome(grant, {
+            reached,
+            ...(options.find ? { find: options.find } : {}),
+            ...(options.dialTailscale ? { dialTailscale: options.dialTailscale } : {}),
+          })),
       // Every address that Mac offers, kept for the next time this Mac starts.
       onRoutes: (routes) => {
         try {
@@ -547,9 +587,11 @@ export class ViewBackend {
             payload,
             options.record.grant.deviceId,
             (asked, args) =>
-              WINDOW_ONLY_CHANNELS.has(asked)
-                ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                : this.dispatch(asked as CoreInvokeChannel, [...args]),
+              isLocalTailscaleWindowChannel(asked)
+                ? answerLocalTailscale(options.localTailscale, asked, args)
+                : WINDOW_ONLY_CHANNELS.has(asked)
+                  ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                  : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -590,6 +632,11 @@ export class ViewBackend {
         options.onConnected?.();
         // A home on a newer version has this app follow it.
         this.follows.connected();
+        if (options.localTailscale) {
+          void this.link
+            .invoke("inf:view:tailscale", [options.localTailscale.status()])
+            .catch(() => undefined);
+        }
         // Read again whole - at the start too - what the other Mac holds is
         // old news here, as restored cards are there. A replay needs
         // nothing: the missed pushes follow, and a card that became ready
@@ -608,6 +655,11 @@ export class ViewBackend {
         this.changed();
       },
       onState: (state) => this.followed(state),
+    });
+    this.unsubLocalTailscale = options.localTailscale?.subscribe((status) => {
+      if (!this.disposed && this.link.state().contact === "in-reach") {
+        void this.link.invoke("inf:view:tailscale", [status]).catch(() => undefined);
+      }
     });
     this.link.start();
   }
@@ -628,6 +680,7 @@ export class ViewBackend {
     const state = this.link.state();
     return {
       role: "view",
+      deviceId: this.record.grant.deviceId,
       name: this.homeName(),
       address: this.homeAddress(),
       joinedAt: this.record.joinedAt,
@@ -805,6 +858,14 @@ export class ViewBackend {
     // An older home has no such request, and would refuse it unnamed.
     if (channel === "inf:models:check" && !listsChange(this.link.state().homeChanges, MODEL_CHECK))
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.homeName() }));
+    // An older home drops `another` for a work computer's account, which would use the sign-in already there.
+    if (
+      channel === "inf:accounts:sign-in" &&
+      (rawArgs[1] as { another?: unknown; deviceId?: unknown } | undefined)?.another === true &&
+      typeof (rawArgs[1] as { deviceId?: unknown }).deviceId === "string" &&
+      !listsChange(this.link.state().homeChanges, COMPUTER_SIGN_IN_ANOTHER)
+    )
+      throw new Error(m.viewSignInAnotherUpdateThere({ mac: this.homeName() }));
     if (noteWordsUnheard(channel, rawArgs, this.link.state().homeChanges))
       throw new Error(
         `Update Infinitary on ${HOME.the} before words go with this button. Send them with Chat first.`,
@@ -958,6 +1019,7 @@ export class ViewBackend {
     this.pairedClipboard?.close();
     if (this.disposed) return;
     this.disposed = true;
+    this.unsubLocalTailscale?.();
     this.taking?.dispose();
     this.follows.dispose();
     this.notices.stop();

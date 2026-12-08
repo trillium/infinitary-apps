@@ -84,6 +84,7 @@ import type { ProjectFileRules } from "./projectFiles/projectFileRules";
 import type { QuotaService } from "./quota/quotaService";
 import type { ModelSlots } from "./routing/modelSlots";
 import type { Runbooks } from "./runbooks/runbooks";
+import type { RunNote } from "./runNote";
 import type { SecretBrings } from "./secrets/bring";
 import type { SecretsSettings } from "./secrets/settings";
 import type { SharingService } from "./sharing/sharingService";
@@ -93,6 +94,7 @@ import type { SettledBeforeAct } from "./standby/settled";
 import type { ActivityStore } from "./storage/activityStore";
 import type { AppDatabase } from "./storage/db";
 import type { SettingsStore } from "./storage/settingsStore";
+import type { TailscaleService } from "./tailscale/tailscaleService";
 import type { CrewLiveText } from "./tasks/crewTranscript";
 import type { KeptFilesControl } from "./tasks/homeTaskFiles";
 import type { KeptRunning } from "./tasks/keptRunning";
@@ -234,6 +236,8 @@ export type CoreServices = {
   taskCommands?: AxiChannel;
   /** The launch marker safe mode reads (Step 5); a clean quit settles it. */
   launchWatch: LaunchWatch;
+  /** This run's note in the data folder (src/core/runNote.ts); a quit ends it. */
+  runNote: RunNote;
   repos: RepoRegistry;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
@@ -328,6 +332,7 @@ export type CoreServices = {
   nearbyMacs: NearbyMacs;
   /** This computer's Bonjour announcement to a phone on its list; stopped at dispose. */
   homeAnnouncement: HomeAnnouncement;
+  tailscale: TailscaleService;
   /** The door a phone signed in over SSH asks for a link at; closed at dispose. */
   phoneDoor?: PhoneDoor;
   /**
@@ -355,8 +360,8 @@ export type CoreServices = {
   placed: PlacedWork & { stopCopies(): Promise<void> };
   /** The jobs kept running past their task's close, and each one's check and remove (docs/leftover-programs.md, "Kept running"). */
   keptRunning: KeptRunning;
-  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md). */
-  leftovers: Pick<LeftoverPrograms, "settled">;
+  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md); its kept jobs record is the one the home writes. */
+  leftovers: Pick<LeftoverPrograms, "settled" | "keptJobs">;
   /**
    * The core's way to the computers that run work (src/core/placed/workDevices.ts):
    * the shell attaches the connection once it listens.

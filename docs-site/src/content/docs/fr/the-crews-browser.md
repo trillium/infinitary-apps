@@ -3,7 +3,9 @@ source:
   start:
     "0c94c7b0c508c877"
   "#a-tasks-own-browser":
-    "4ae29374ba9b3d6c"
+    "61545bfb88717a0f"
+  "#how-it-finds-pages":
+    "0cad863af20aca44"
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
@@ -39,6 +41,8 @@ Un achat, une réservation ou toute autre chose qui vous engage reste toujours �
 Le navigateur s’exécute sur l’ordinateur où s’exécute la tâche, et appartient à cette seule tâche.
 Il démarre vide et déconnecté de tout, séparé de votre propre navigateur, si bien qu’il n’utilise jamais les connexions, l’historique ni les mots de passe enregistrés de votre navigateur.
 Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui d’Infinitary.
+Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
+Elle peut apparaître un instant quand un site ouvre une deuxième page, et sous Linux aussi quand le navigateur s’ouvre.
 Rien de ce que demande une page ne s’ouvre dans votre propre navigateur ni dans une autre app.
 
 Le navigateur d’un équipier peut ouvrir :
@@ -53,6 +57,15 @@ Quand une page a besoin d’une connexion, d’un code ou d’un paiement, l’�
 
 Le navigateur s’arrête quand l’équipier le ferme, quand vous appuyez sur **Arrêter le navigateur**, quand sa tâche se ferme, après 30 minutes sans usage pendant que personne ne regarde, ou quand Infinitary quitte.
 Un ordinateur fait tourner au plus quatre navigateurs de tâche à la fois.
+
+## Comment il trouve des pages {#how-it-finds-pages}
+
+Un équipier qui a un outil de recherche trouve des pages sur le web avec lui, pas avec son navigateur : ses recherches n’ouvrent donc jamais de fenêtre de navigateur, et aucune vérification d’un moteur de recherche demandant s’il est une personne ne le bloque.
+Les équipiers sur Claude et Antigravity cherchent avec leur propre outil de recherche, et n’ouvrent le navigateur que pour utiliser une page, par exemple pour se connecter, cliquer ou remplir un formulaire.
+Les autres équipiers n’ont pas encore d’outil de recherche : ils cherchent toujours dans le navigateur, et essaient un autre moteur de recherche quand l’un d’eux demande s’ils sont une personne.
+Quand aucun moteur de recherche ne répond, ils ouvrent des adresses qu’ils connaissent déjà, et disent dans leur compte rendu ce qu’ils n’ont pas pu trouver.
+Un équipier lit une page qu’il a trouvée sans son navigateur quand il le peut.
+Quand une page dont la tâche a besoin demande s’il est une personne, l’équipier vous le demande ([voir plus bas](#when-a-page-needs-you)).
 
 ## Le regarder travailler {#watch-it-work}
 

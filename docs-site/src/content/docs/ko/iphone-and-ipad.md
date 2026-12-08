@@ -14,6 +14,8 @@ source:
     "d188846b2dd4392d"
   "#open-a-cards-files":
     "4587eb2ada3869a4"
+  "#a-tasks-files-in-one-place":
+    "d9a763349f0e0c7a"
   "#your-phones-own-theme":
     "30937530742d2a87"
   "#read-a-card-on-an-open-foldable-iphone":
@@ -28,6 +30,8 @@ source:
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
     "a7f9c33d0dd52724"
+  "#tailscale-in-this-app":
+    "92123e0341046ac6"
   "#leave-or-remove":
     "059e1311ef9c76b1"
 title: iPhone과 iPad
@@ -106,6 +110,12 @@ iPhone과 iPad용 Infinitary는 [App Store](https://apps.apple.com/app/infinitar
 휴대폰은 뷰어가 파일을 보여 주는 동안에만 파일을 보관해요.
 이미 답한 지난 카드에도 최신 버전과 같은 줄이 남아서 나중에 파일을 다시 열 수 있어요.
 
+## 작업의 파일을 한곳에서 보기 {#a-tasks-files-in-one-place}
+
+작업의 기록에서 **파일**은 **카드** 다음에 있고, 작업의 카드에 있는 모든 파일, 이미지, 녹화, 사운드 클립을 하나씩, 개수와 함께 모아 보여 줘요.
+각 항목은 나온 카드 아래에 있고, 가장 새로운 카드가 먼저예요. 카드 제목을 탭하면 그 카드가 나와요.
+파일은 카드에서처럼 **열기**로 열고, 이미지를 탭하면 작업의 모든 이미지를 차례로 볼 수 있고, 녹화를 탭하면 재생되며, **듣기**를 누르면 사운드 클립을 들을 수 있어요.
+
 ## 휴대폰만의 테마 {#your-phones-own-theme}
 
 iPhone이나 iPad의 설정 → 모양 → **테마**는 그 기기만의 설정이에요.
@@ -183,6 +193,11 @@ Infinitary는 단축어 앱에 세 가지 동작을 추가해요. Siri나 Spotli
 둘 이상의 컴퓨터를 유지하고 있으면 컴퓨터마다 따로 알림을 보내고, 알림에는 보낸 컴퓨터의 이름이 나와요. 알림을 탭하면 그 컴퓨터가 보이고 카드가 열려요.
 다른 컴퓨터를 보여 주는 동안에도 각 컴퓨터는 알림을 계속 보내요: 알림 권한이 갱신될 때마다 휴대폰이 Infinitary 중계 서버를 거쳐 그 컴퓨터에 봉인된 메모를 남기고, 그 메모는 그 컴퓨터만 읽을 수 있어요.
 
+## 이 앱의 Tailscale {#tailscale-in-this-app}
+
+iPhone이나 iPad에서 이미 다른 VPN 앱을 사용 중이라면 iOS는 한 번에 하나의 VPN 앱만 실행할 수 있습니다. Infinitary의 **설정 → 기기**에서 **이 앱의 Tailscale**(기본값 꺼짐)을 켜면 Tailscale 앱을 설치하거나 iOS VPN 슬롯을 차지하지 않고 Infinitary 안에서 직접 Tailscale 네트워크에 연결할 수 있습니다. Tailscale이 꺼진 상태에서 첫 링크 연결이 컴퓨터 응답 전에 실패하고 링크에 Tailscale 주소가 포함되어 있으면, 오류 배너에 **이 앱의 Tailscale 켜기**가 표시되어 로그인 후 Tailscale이 켜지면 링크를 다시 시도합니다.
+
+앱 내 브라우저 시트에서 Tailscale 페이지로 로그인하세요. 무료 Tailscale 계정이 필요하며, Infinitary는 Tailscale 로그 업로드를 끈 채 `infinitary-`와 기기 이름으로 참여합니다. 다만 Tailscale 조정 서버는 기기 이름, 주소 및 온라인 상태를 계속 확인합니다. Infinitary는 저장된 직접 주소를 먼저 시도하고 같은 라운드에서 1.5초 뒤에 Tailscale 주소를 시작해 먼저 열린 연결을 사용하며, 다음 재연결 시 다시 직접 연결을 우선합니다. 단축어, 여러 컴퓨터, 링크로 연결하기가 모두 동작하며 **이어받기**는 직접 연결을 유지합니다. 이 방식으로 연결되면 상태 표시줄에 **Tailscale로 연결됨**이 표시되고, 키가 만료되면 **다시 로그인**이 표시됩니다.
 ## 나가기 또는 제거 {#leave-or-remove}
 
 컴퓨터를 그만 보여 주려면, 휴대폰의 설정을 열고 **내 컴퓨터**를 탭한 다음 컴퓨터 이름이 붙은 **나가기**를 고르세요.

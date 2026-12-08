@@ -337,6 +337,7 @@ export class Connector {
         kinds: saidList([first as never, ...(rest as never[])]),
       }),
     );
+    this.watch.hearsAgain(service);
   }
 
   /** An Allow everything, on the press card or the connect card. */

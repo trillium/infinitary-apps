@@ -1,0 +1,299 @@
+import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
+import { join, resolve } from "node:path";
+import { CONNECTOR_ABILITIES } from "@shared/connector";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
+import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCore";
+import { claimedPort } from "../../../tests/helpers/claimedPort";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { startConnection } from "../connection/connection";
+import { type Core, startCore } from "../index";
+import { INBOX_ID } from "../integrations/providers/inbox";
+import { catalogRefreshesSettled } from "../pi/modelRuntime";
+import { forkChildProcess } from "../sql/forkChildProcess";
+import { openCommandDoor } from "./commandDoor";
+
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+vi.setConfig({ testTimeout: 60_000 });
+
+/**
+ * docs/connector.md: an MCP client runs `infinitary-axi mcp --as <name>` for
+ * real - the shell launcher by sh with the system's curl, the local door's
+ * pinned TLS, the command process bundled as the app builds it and the whole
+ * core - and the captain allows it on its connect card.
+ */
+
+const BIN_DIR = resolve(__dirname, "../../../resources/axi-bin");
+
+let userDataDir: string;
+let core: Core;
+let connection: ReturnType<typeof startConnection>;
+let closeDoor: () => void;
+let app: ChildProcessWithoutNullStreams;
+
+beforeAll(async () => {
+  const entry = await bundleAxiProcess();
+  userDataDir = scratchDir("infinitary-connector-");
+  quotaFixture("infinitary-connector-quota-");
+  process.env.PI_OFFLINE = "1";
+  core = await startCore({ ...fakeHost(userDataDir).host, axiProcess: forkChildProcess(entry) });
+  app = spawn("/bin/sh", ["-s"], { stdio: "pipe" });
+  const door = openCommandDoor(core, { appPid: app.pid });
+  if (!door) throw new Error("the core opened no command process");
+  closeDoor = () => door.close();
+  connection = startConnection({
+    dispatch: core.dispatch,
+    events: core.events,
+    devices: core.services.devices,
+    port: await claimedPort(),
+    localDoor: core.paths.localDoorDir,
+    command: door.serve,
+  });
+  await connection.settled();
+  await core.services.integrations.signIn(INBOX_ID);
+}, 90_000);
+
+afterAll(async () => {
+  app?.kill();
+  closeDoor?.();
+  await connection?.close();
+  core?.dispose();
+  await catalogRefreshesSettled();
+  delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+});
+
+/** One MCP client session: the launcher on stdio, one request line at a time. */
+function client(service: string) {
+  const child = spawn("/bin/sh", [join(BIN_DIR, "infinitary-axi"), "mcp", "--as", service], {
+    env: {
+      PATH: process.env.PATH ?? "",
+      HOME: scratchDir("infinitary-connector-home-"),
+      INFINITARY_DATA: userDataDir,
+    },
+  });
+  let buffer = "";
+  const lines: string[] = [];
+  child.stdout.on("data", (chunk: Buffer) => {
+    buffer += chunk.toString("utf8");
+    for (let at = buffer.indexOf("\n"); at >= 0; at = buffer.indexOf("\n")) {
+      lines.push(buffer.slice(0, at));
+      buffer = buffer.slice(at + 1);
+    }
+  });
+  let id = 0;
+  const ask = async (method: string, params: unknown, idLast = false) => {
+    id += 1;
+    const mine = id;
+    // The SDK writes method and params before the id, so a fallback reply must find it there too.
+    const request = idLast
+      ? { jsonrpc: "2.0", method, params, id: mine }
+      : { jsonrpc: "2.0", id: mine, method, params };
+    child.stdin.write(`${JSON.stringify(request)}\n`);
+    await waitFor(() => lines.some((one) => one.includes(`"id":${mine},`)), 90_000);
+    return JSON.parse(lines.find((one) => one.includes(`"id":${mine},`)) ?? "null") as {
+      result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
+      error?: { message: string };
+    };
+  };
+  const askStringId = async (method: string, params: unknown, name: string) => {
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method, params, id: name })}\n`);
+    await waitFor(() => lines.some((one) => one.includes(`"id":"${name}"`)), 90_000);
+    return JSON.parse(lines.find((one) => one.includes(`"id":"${name}"`)) ?? "null") as {
+      error?: { message: string };
+    };
+  };
+  return {
+    call: (method: string, params: unknown = {}) => ask(method, params),
+    /** Starts a request and gives its answer later, so a second call can pass it. */
+    send: (method: string, params: unknown = {}) => ask(method, params),
+    callStringIdLast: askStringId,
+    callIdLast: (method: string, params: unknown = {}) => ask(method, params, true),
+    close: () => child.kill(),
+  };
+}
+
+/** The captain's own press of the connect card's Allow, as the window sends it. */
+function allowOnCard(service: string, grants: string[]) {
+  core.services.supervisor.cardActions.act(`card-connector-${service}`, "allow", "chrome", {
+    answers: [
+      { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+      { name: "grants", values: grants, changed: true },
+    ],
+  });
+}
+
+function probeCard(
+  id: string,
+  action: { id: string; label: string; effect?: { kind: string; after?: string } },
+) {
+  core.services.supervisor.cards.hostCards.raiseHostCard({
+    id,
+    title: "A probe",
+    meta: "the app",
+    body: "<p>Go ahead?</p>",
+    actions: [action as never],
+  });
+}
+
+const reading = (result: { result?: { content?: { text: string }[] } }) =>
+  result.result?.content?.[0]?.text ?? "";
+
+describe("infinitary-axi mcp --as <name>", () => {
+  it("is refused until the captain presses Allow on the connect card, then serves the 21 tools", async () => {
+    const mcp = client("scripted-chat");
+    try {
+      const refused = await mcp.call("tools/list");
+      expect(refused.error?.message).toContain("waiting for you to allow it");
+      const card = core.services.supervisor.cards
+        .snapshot()
+        .find((one) => one.id === "card-connector-scripted-chat");
+      expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "not-now"]);
+
+      allowOnCard("scripted-chat", []);
+      const listed = await mcp.call("tools/list");
+      expect(listed.result?.tools).toHaveLength(21);
+    } finally {
+      mcp.close();
+    }
+  });
+
+  it("refuses a merge without its grant and the connect card's Allow to every service, and presses an ordinary button", async () => {
+    const mcp = client("scripted-chat");
+    const other = client("other-chat");
+    try {
+      await other.call("tools/list");
+      probeCard("card-probe-merge", {
+        id: "merge",
+        label: "Merge",
+        effect: { kind: "merge", after: "close" },
+      });
+      probeCard("card-probe-plain", { id: "ok", label: "OK" });
+      const version = async (card: string) => {
+        const read = await mcp.call("tools/call", { name: "card", arguments: { card } });
+        return JSON.parse(reading(read)).version as string;
+      };
+
+      const merge = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-probe-merge",
+          version: await version("card-probe-merge"),
+          button: "merge",
+        },
+      });
+      expect(merge.result?.isError).toBe(true);
+      expect(reading(merge)).toContain("holds no merge grant");
+
+      const allow = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-connector-other-chat",
+          version: await version("card-connector-other-chat"),
+          button: "allow",
+        },
+      });
+      expect(allow.result?.isError).toBe(true);
+      expect(reading(allow)).toContain("cannot press that button");
+      expect((await other.call("tools/list")).error?.message).toContain(
+        "waiting for you to allow it",
+      );
+
+      const plain = await mcp.call("tools/call", {
+        name: "choose",
+        arguments: {
+          card: "card-probe-plain",
+          version: await version("card-probe-plain"),
+          button: "ok",
+        },
+      });
+      expect(plain.result?.isError).toBeUndefined();
+      expect(reading(plain)).toContain("OK");
+
+      expect(core.services.connector.remove("scripted-chat")).toBe(true);
+      const after = await mcp.call("tools/list");
+      expect(after.error?.message).toContain("waiting for you to allow it");
+    } finally {
+      mcp.close();
+      other.close();
+    }
+  });
+
+  it("carries a 300 KB line, answers a line past the door's 1 MiB with its id, refuses a name starting with a dash, and answers a later call while a slow one waits", async () => {
+    const mcp = client("big-chat");
+    try {
+      await mcp.call("tools/list");
+      allowOnCard("big-chat", []);
+      const long = await mcp.call("tools/call", {
+        name: "note",
+        arguments: { text: "x".repeat(300 * 1024) },
+      });
+      expect(long.error).toBeUndefined();
+      expect(long.result?.isError).toBe(true);
+      expect(reading(long)).toContain("note: text");
+
+      const past = await mcp.callIdLast("tools/call", {
+        name: "note",
+        arguments: { text: "x".repeat(2048 * 1024) },
+      });
+      expect(past.error?.message).toContain("too long");
+
+      // The launcher's id match reads strings, so an unmatched brace in a text, with the id last, still finds the id.
+      const braces = await mcp.callIdLast("tools/call", {
+        name: "note",
+        arguments: { text: `{ \\"id\\": 1 ${"{".repeat(2048 * 1024)}` },
+      });
+      expect(braces.error?.message).toContain("too long");
+
+      // A string id of 24 MB comes back whole, and in time that grows with its length: a scan that
+      // copied the id so far on every 256-byte piece took 256 times as long as on 1.5 MB, a linear one
+      // 16 times. The bound is that ratio, not seconds, so machine load does not decide it.
+      const timeIdOf = async (size: number) => {
+        const started = Date.now();
+        const named = await mcp.callStringIdLast(
+          "tools/call",
+          { name: "note", arguments: { text: "x".repeat(2048 * 1024) } },
+          `request-${"k".repeat(size)}`,
+        );
+        expect(named.error?.message).toContain("too long");
+        return Date.now() - started;
+      };
+      const small = await timeIdOf(1_500_000);
+      const large = await timeIdOf(24_000_000);
+      expect(large).toBeLessThan(60 * Math.max(small, 500));
+
+      // A request past 1 MiB that is all short strings, empty arrays, escaped quotes or backslashes is
+      // read in time that grows with its length: a scan that measured the whole line on every step
+      // took over 20 s on 3 MB and over a minute at 18 MB, past the SDK's 60 s.
+      for (const arguments_ of [
+        { text: "x", more: Array.from({ length: 300_000 }, () => "ab") },
+        { text: "x", more: Array.from({ length: 1_000_000 }, () => []) },
+        { text: '"'.repeat(1_500_000) },
+        { text: "\\".repeat(1_500_000) },
+      ]) {
+        const started = Date.now();
+        const many = await mcp.callIdLast("tools/call", { name: "note", arguments: arguments_ });
+        expect(many.error?.message).toContain("too long");
+        expect(Date.now() - started).toBeLessThan(20_000);
+      }
+
+      const slow = mcp.send("tools/call", {
+        name: "talk_to_first_mate",
+        arguments: { words: "hello" },
+      });
+      const quick = await mcp.call("tools/list");
+      expect(quick.result?.tools).toHaveLength(21);
+      await slow;
+    } finally {
+      mcp.close();
+    }
+
+    const dashed = spawnSync("/bin/sh", [join(BIN_DIR, "infinitary-axi"), "mcp", "--as", "-x"], {
+      env: { PATH: process.env.PATH ?? "", INFINITARY_DATA: userDataDir },
+      encoding: "utf8",
+    });
+    expect(dashed.status).toBe(2);
+    expect(dashed.stdout).toContain("VALIDATION_ERROR");
+  }, 120_000);
+});

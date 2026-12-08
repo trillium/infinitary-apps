@@ -133,7 +133,7 @@ const LOCAL_DOOR_NAME = "Infinitary local door";
 
 import { Outbox } from "./outbox";
 import { holdStaged, readRequest } from "./stagedText";
-import { actionReadsFor, withoutUnreadActions } from "./taskAllow";
+import { actionReadsFor, withoutConnectorMarks, withoutUnreadActions } from "./taskAllow";
 import {
   COMPUTER_READINGS_LIVE,
   EVERY_VIEW_ASKS,
@@ -931,7 +931,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         );
         const value = decisionsFor(
           channel,
-          pastCardFor(channel, looked, client.changes),
+          pastCardFor(channel, withoutConnectorMarks(looked, client.actionReads), client.changes),
           client.changes,
         );
         reply({

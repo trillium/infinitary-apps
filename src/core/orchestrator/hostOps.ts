@@ -34,6 +34,8 @@ import {
   queueStartedRefusal,
 } from "@shared/taskQueue";
 import { isUnstartedWork } from "@shared/tasks";
+import { connectorNow } from "../askedFromTheCommand";
+import { ConnectorGrantRefused } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
@@ -43,7 +45,11 @@ import { CardChoiceUnavailableError } from "./cardActions";
 import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
 import type { InterruptSource } from "./crewRuntime";
-import type { PluginConsentHandler, ProjectSetupHandler } from "./crewSupervisorOptions";
+import type {
+  ConnectorConsentHandler,
+  PluginConsentHandler,
+  ProjectSetupHandler,
+} from "./crewSupervisorOptions";
 import { stallCardId } from "./idleLadder";
 import { awaitsGo } from "./readyGo";
 import { describeStatus } from "./settleService";
@@ -85,6 +91,18 @@ function tagWaitRefusal(handle: string, audience: "tool" | "captain"): string {
 /** The one line a Start puts before what waited on a started task's lane in the backlog. */
 export function backlogLeftLine(actor: "captain" | "firstmate"): string {
   return `This task left the backlog: ${actor === "captain" ? "the captain" : "the first mate"} started it again. Carry on from where you stopped, with anything that waited on this task while it was there.`;
+}
+
+/**
+ * A drop ends work and keeps only a copy, so a connected service presses it
+ * only on its danger grant, whichever way it reaches the host (stop and drop
+ * both end here; docs/connector.md, "Consents").
+ */
+function connectorDropRefusal(taskId: string): string | undefined {
+  const service = connectorNow();
+  if (!service || service.holds("danger")) return undefined;
+  // i18n-exempt: the refusal goes back to the connected program in English
+  return new ConnectorGrantRefused(service.service, "danger", taskId, "drop", "Drop task").message;
 }
 
 /**
@@ -183,12 +201,18 @@ export class HostOps {
   }
 
   private projectSetup: ProjectSetupHandler | null = null;
+  private connectorConsent: ConnectorConsentHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
   /** The installer answers the consent card's host ops (A2a). */
   setPluginConsent(handler: PluginConsentHandler): void {
     this.pluginConsent = handler;
+  }
+
+  /** The connector's store answers the connect card's host ops (docs/connector.md). */
+  setConnectorConsent(handler: ConnectorConsentHandler): void {
+    this.connectorConsent = handler;
   }
 
   setProjectChange(handler: NonNullable<HostOps["projectChange"]>): void {
@@ -278,6 +302,12 @@ export class HostOps {
         };
       case "add-plugin":
         if (effect.arg) this.pluginConsent?.add(effect.arg);
+        return {};
+      case "connector-allow":
+        if (effect.arg) this.connectorConsent?.allow(effect.arg, answers);
+        return {};
+      case "connector-decline":
+        if (effect.arg) this.connectorConsent?.decline(effect.arg);
         return {};
       case "decline-plugin":
         if (effect.arg) this.pluginConsent?.decline(effect.arg);
@@ -543,6 +573,8 @@ export class HostOps {
     via: typeof TASK_CARD_VIA | "shell",
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId);
+    if (held) return held;
     const input = {
       actor: "captain" as const,
       reason: "cancelled" as const,
@@ -571,6 +603,8 @@ export class HostOps {
     review: DropTaskReview | undefined,
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId);
+    if (held) return held;
     const record = this.core.options.tasks.get(taskId);
     const key = record?.key || taskId;
     if (!record) return dropMissingRefusal(key);

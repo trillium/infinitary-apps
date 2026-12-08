@@ -555,6 +555,8 @@ describe("ipc contract", () => {
       "inf:cards:typeface",
       "inf:computers:presence",
       "inf:computers:resources",
+      "inf:connector:pause",
+      "inf:connector:remove",
       "inf:conversation:last-turn",
       "inf:conversation:state",
       "inf:conversation:take-back",

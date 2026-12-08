@@ -1,4 +1,4 @@
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { CAPTAIN_COMMAND, type Through, throughName } from "@shared/through";
 
 /**
  * The integrations' command on a crewmate's search path (docs/axi-commands.md,
@@ -28,6 +28,12 @@ export const INFINITARY_COMMAND = CAPTAIN_COMMAND;
  * click names its panel.
  */
 export const FROM_THE_COMMAND = `from ${INFINITARY_COMMAND}`;
+
+/** The same words for a mark: the command's, or the connected service's name. */
+export function fromThrough(through: Through): string {
+  // i18n-exempt: served to the first mate, which reads English
+  return `from ${throughName(through)}`;
+}
 
 /**
  * The inbox's own command before `infinitary-axi`, kept as a second name of

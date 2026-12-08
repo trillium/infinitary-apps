@@ -19,7 +19,11 @@ import { secretKeepFields } from "@shared/secrets";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
-import { type ActionReads, frameWithoutUnreadActions } from "./taskAllow";
+import {
+  type ActionReads,
+  frameWithoutConnectorMarks,
+  frameWithoutUnreadActions,
+} from "./taskAllow";
 
 /** The ambient music's switch and volume in the look (`ambient-music.md`). */
 export const AMBIENT_MUSIC = contractChange("ambient-music");
@@ -319,9 +323,12 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
             integrations: listed.integrations.map((row) => without(row, ["runsRevision"])),
           }
         : listed;
-      return unread.includes("signInAttempt") && listed.signingIn
-        ? { ...rows, signingIn: without(listed.signingIn, ["attempt"]) }
+      const named = unread.includes("connectors")
+        ? (without(rows, ["connectors"]) as Listed)
         : rows;
+      return unread.includes("signInAttempt") && listed.signingIn
+        ? { ...named, signingIn: without(listed.signingIn, ["attempt"]) }
+        : named;
     };
     if (Array.isArray(view.integrations)) return strip(view as Listed);
     if (Array.isArray(view.view?.integrations)) return { ...view, view: strip(view.view) };
@@ -352,7 +359,9 @@ function devicesRead(channel: string, unread: readonly string[]): boolean {
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
-    (unread.includes("runsRevision") || unread.includes("signInAttempt"))
+    (unread.includes("runsRevision") ||
+      unread.includes("signInAttempt") ||
+      unread.includes("connectors"))
   );
 }
 
@@ -516,9 +525,12 @@ export function cardPushFor(
   unread: readonly string[] = [],
 ): string {
   const spelled = lookPushFor(entry, spelling, unread);
-  const text = entry.channel.startsWith("inf:cards")
-    ? frameWithoutUnreadActions(spelled, actionReads)
-    : spelled;
+  const text = frameWithoutConnectorMarks(
+    entry.channel.startsWith("inf:cards")
+      ? frameWithoutUnreadActions(spelled, actionReads)
+      : spelled,
+    actionReads,
+  );
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
     const frame = JSON.parse(text);
     return JSON.stringify({

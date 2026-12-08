@@ -486,6 +486,7 @@ describe("electron-builder configuration", () => {
       "infinitary-axi",
       "infinitary-browser-axi",
       "infinitary-integrations-axi",
+      "infinitary-load-axi",
       // INF-2468's files command, which reads a file on another of the captain's computers.
       "infinitary-files-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.

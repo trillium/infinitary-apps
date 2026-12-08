@@ -27,6 +27,7 @@ import type { Batches } from "./batches/batches";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
+import type { Connector } from "./connector/connector";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
 import type { startCorrections } from "./decisions/startCorrections";
@@ -253,6 +254,8 @@ export type CoreServices = {
   integrations: IntegrationsService;
   /** The inbox integration's door, key and receipts (docs/integrations.md, "The inbox"). */
   integrationInbox: Inbox;
+  /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
+  connector: Connector;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */

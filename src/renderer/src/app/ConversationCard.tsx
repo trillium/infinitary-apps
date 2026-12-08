@@ -9,7 +9,7 @@ import { newerRound, sentAsMessage } from "@shared/conversation";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LastTurn } from "@shared/lastTurn";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { type Through, throughName } from "@shared/through";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCardReadingPlace } from "../cards/cardReadingPlace";
 import { SentRows } from "../cards/SentRows";
@@ -147,7 +147,7 @@ function You({
   files,
 }: {
   words: string;
-  through?: boolean;
+  through?: Through;
   /** The captain took it back: struck, after a quiet Reverted mark. */
   takenBack?: boolean;
   /** The words of the message it replaced, folded under an Edited mark. */
@@ -162,7 +162,7 @@ function You({
       <div className="conversation-you">
         {through && (
           <span className="conversation-through">
-            {m.shellLastTurnFromCommand({ command: CAPTAIN_COMMAND })}
+            {m.shellLastTurnFromCommand({ command: throughName(through) })}
           </span>
         )}
         {takenBack && (
@@ -236,7 +236,7 @@ function RoundView({
       <>
         <You
           words={round.words ?? round.you}
-          through={round.through !== undefined}
+          through={round.through}
           takenBack={round.takenBack === true}
           replaces={round.replaces}
           sent={round.sent}

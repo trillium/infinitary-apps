@@ -4070,6 +4070,40 @@ public enum PhoneMessages {
     public static func `settingsCommandStopFailed`() -> String { PhoneWords.format("settingsCommandStopFailed", []) }
     public static func `settingsCommandStopTitle`() -> String { PhoneWords.format("settingsCommandStopTitle", []) }
     public static func `settingsCommandStopping`() -> String { PhoneWords.format("settingsCommandStopping", []) }
+    public static func `settingsConnectorAbilityAnswer`() -> String { PhoneWords.format("settingsConnectorAbilityAnswer", []) }
+    public static func `settingsConnectorAbilityNotes`() -> String { PhoneWords.format("settingsConnectorAbilityNotes", []) }
+    public static func `settingsConnectorAbilityRead`() -> String { PhoneWords.format("settingsConnectorAbilityRead", []) }
+    public static func `settingsConnectorAbilityRun`() -> String { PhoneWords.format("settingsConnectorAbilityRun", []) }
+    public static func `settingsConnectorAbilityTalk`() -> String { PhoneWords.format("settingsConnectorAbilityTalk", []) }
+    public static func `settingsConnectorCardAllow`() -> String { PhoneWords.format("settingsConnectorCardAllow", []) }
+    public static func `settingsConnectorCardFrom`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardFrom", [`service`]) }
+    public static func `settingsConnectorCardIntro`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntro", [`service`]) }
+    public static func `settingsConnectorCardMay`() -> String { PhoneWords.format("settingsConnectorCardMay", []) }
+    public static func `settingsConnectorCardNotNow`() -> String { PhoneWords.format("settingsConnectorCardNotNow", []) }
+    public static func `settingsConnectorCardPress`() -> String { PhoneWords.format("settingsConnectorCardPress", []) }
+    public static func `settingsConnectorCardTitle`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardTitle", [`service`]) }
+    public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
+    public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
+    public static func `settingsConnectorKindAllows`() -> String { PhoneWords.format("settingsConnectorKindAllows", []) }
+    public static func `settingsConnectorKindBrowser`() -> String { PhoneWords.format("settingsConnectorKindBrowser", []) }
+    public static func `settingsConnectorKindDanger`() -> String { PhoneWords.format("settingsConnectorKindDanger", []) }
+    public static func `settingsConnectorKindDiscard`() -> String { PhoneWords.format("settingsConnectorKindDiscard", []) }
+    public static func `settingsConnectorKindIntegration`() -> String { PhoneWords.format("settingsConnectorKindIntegration", []) }
+    public static func `settingsConnectorKindMerge`() -> String { PhoneWords.format("settingsConnectorKindMerge", []) }
+    public static func `settingsConnectorKindRequestWrite`() -> String { PhoneWords.format("settingsConnectorKindRequestWrite", []) }
+    public static func `settingsConnectorKindRequiredAction`() -> String { PhoneWords.format("settingsConnectorKindRequiredAction", []) }
+    public static func `settingsConnectorKindValidation`() -> String { PhoneWords.format("settingsConnectorKindValidation", []) }
+    public static func `settingsConnectorLastUsed`(`when`: String) -> String { PhoneWords.format("settingsConnectorLastUsed", [`when`]) }
+    public static func `settingsConnectorNeverUsed`() -> String { PhoneWords.format("settingsConnectorNeverUsed", []) }
+    public static func `settingsConnectorNoGrants`() -> String { PhoneWords.format("settingsConnectorNoGrants", []) }
+    public static func `settingsConnectorPause`() -> String { PhoneWords.format("settingsConnectorPause", []) }
+    public static func `settingsConnectorPaused`() -> String { PhoneWords.format("settingsConnectorPaused", []) }
+    public static func `settingsConnectorPick`(`kind`: String, `label`: String) -> String { PhoneWords.format("settingsConnectorPick", [`kind`, `label`]) }
+    public static func `settingsConnectorRefused`() -> String { PhoneWords.format("settingsConnectorRefused", []) }
+    public static func `settingsConnectorRemove`() -> String { PhoneWords.format("settingsConnectorRemove", []) }
+    public static func `settingsConnectorResume`() -> String { PhoneWords.format("settingsConnectorResume", []) }
+    public static func `settingsConnectorTitle`() -> String { PhoneWords.format("settingsConnectorTitle", []) }
+    public static func `settingsConnectorWaiting`() -> String { PhoneWords.format("settingsConnectorWaiting", []) }
     public static func `settingsControllingAway`(`name`: String) -> String { PhoneWords.format("settingsControllingAway", [`name`]) }
     public static func `settingsControllingCarriedOn`(`name`: String) -> String { PhoneWords.format("settingsControllingCarriedOn", [`name`]) }
     public static func `settingsControllingJoined`(`address`: String, `when`: String) -> String { PhoneWords.format("settingsControllingJoined", [`address`, `when`]) }
@@ -10354,6 +10388,40 @@ extension PhoneWords {
         "settingsCommandStopFailed": [],
         "settingsCommandStopTitle": [],
         "settingsCommandStopping": [],
+        "settingsConnectorAbilityAnswer": [],
+        "settingsConnectorAbilityNotes": [],
+        "settingsConnectorAbilityRead": [],
+        "settingsConnectorAbilityRun": [],
+        "settingsConnectorAbilityTalk": [],
+        "settingsConnectorCardAllow": [],
+        "settingsConnectorCardFrom": ["service"],
+        "settingsConnectorCardIntro": ["service"],
+        "settingsConnectorCardMay": [],
+        "settingsConnectorCardNotNow": [],
+        "settingsConnectorCardPress": [],
+        "settingsConnectorCardTitle": ["service"],
+        "settingsConnectorGrants": ["kinds"],
+        "settingsConnectorIntro": [],
+        "settingsConnectorKindAllows": [],
+        "settingsConnectorKindBrowser": [],
+        "settingsConnectorKindDanger": [],
+        "settingsConnectorKindDiscard": [],
+        "settingsConnectorKindIntegration": [],
+        "settingsConnectorKindMerge": [],
+        "settingsConnectorKindRequestWrite": [],
+        "settingsConnectorKindRequiredAction": [],
+        "settingsConnectorKindValidation": [],
+        "settingsConnectorLastUsed": ["when"],
+        "settingsConnectorNeverUsed": [],
+        "settingsConnectorNoGrants": [],
+        "settingsConnectorPause": [],
+        "settingsConnectorPaused": [],
+        "settingsConnectorPick": ["kind", "label"],
+        "settingsConnectorRefused": [],
+        "settingsConnectorRemove": [],
+        "settingsConnectorResume": [],
+        "settingsConnectorTitle": [],
+        "settingsConnectorWaiting": [],
         "settingsControllingAway": ["name"],
         "settingsControllingCarriedOn": ["name"],
         "settingsControllingJoined": ["address", "when"],

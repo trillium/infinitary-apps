@@ -241,6 +241,10 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
 });
 
 export const forkBaseline: Record<string, Record<string, string>> = {
+  // As the launcher's listen backoff (docs/connector.md, "Resources"), so the two retry alike.
+  "src/core/connector/resourceWatch.ts": {
+    RETRY_CEILING_MS: "a round that keeps failing is read again at most each minute; a push reads it a quarter second later",
+  },
   "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {
     MAX_GAP_REACH: "a shared lane is nudged only within 160 pixels of its line; the wire stays where the router put it",
   },

@@ -44,12 +44,15 @@ SEED_ITEMS="devices accounts auth"
 # never puts one back: a renewed sign-in put back carries a key its service
 # already replaced, and an older Secrets rules record reads as tampered.
 SETTINGS=(devices/home-key.pem devices/home-cert.pem devices/devices.json devices/names.json devices/source-builds.json integrations/inbox/key start-at-login.json update-channel.json)
-# Files the running app removes itself: SQLite drops its write-ahead files on a
-# clean close, the phone door and the inbox's address are emptied when the app
-# closes, and the MCP mark goes once no server carries it. Gone is noted, and
-# putting an old write-ahead file back beside a newer database would corrupt it.
-# Any other file going missing stops the run.
-APP_REMOVES=('*.db-wal' '*.db-shm' 'phone-door/*' integrations/inbox/address integrations/mcp-no-resources.json)
+# Files the running app removes itself: SQLite drops a database's -wal and -shm
+# files on a clean close, the phone door and the inbox's address are emptied
+# when the app closes, the MCP mark goes once no server carries it, another
+# version's builds for other computers go once this version's arrive, Google's
+# earlier key file goes once Secrets holds its key, and Secrets' run folders go
+# after each run. Gone is noted, never put back: an old write-ahead file beside a
+# newer database corrupts it, and Google's old key file would replace the key
+# Secrets holds at the next start. Any other file going missing stops the run.
+APP_REMOVES=('*-wal' '*-shm' 'phone-door/*' 'devices/builds/*' 'integrations/secrets/*' 'secrets/runs/*' integrations/inbox/address integrations/mcp-no-resources.json)
 
 fail() {
   echo "rebuild: $1" >&2
@@ -60,8 +63,8 @@ say() {
   echo "rebuild: $1"
 }
 
-usage() {
-  sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
+usage() { # the whole leading comment block, so a longer header is never cut short
+  awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
   exit "${1:-0}"
 }
 

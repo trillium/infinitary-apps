@@ -41,7 +41,9 @@ Only setup or the person's own choice writes them.
 Every other file is a record the running app rewrites on its own, such as an account's last use, the devices' seen times, a sign-in it renews, an appended log, a Secrets record or a database: a change there is noted, never fatal, and a stop never offers to put it back.
 A renewed sign-in put back from the snapshot carries a key its service already replaced, and an older Secrets rules record reads as tampered.
 
-A file that goes missing stops the run, except the ones the app removes itself (`APP_REMOVES`): SQLite's write-ahead files, which it drops on a clean close, the phone door's files and the inbox's address, which go when the app closes, and the MCP servers' no-resources mark.
+A file that goes missing stops the run, except the ones the app removes itself (`APP_REMOVES`), which are noted and never put back.
+These are a database's `-wal` and `-shm` files, which SQLite drops on a clean close, and the phone door's files and the inbox's address, which go when the app closes.
+They also include the MCP servers' no-resources mark, another version's builds for other computers (`devices/builds/`), Google's earlier key file once Secrets holds its key (`integrations/secrets/`), and Secrets' run folders (`secrets/runs/`).
 
 ## Seeding the dev profile
 

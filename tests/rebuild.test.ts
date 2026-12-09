@@ -84,6 +84,11 @@ function running(h: Home) {
   );
   write(join(dir, "forges", "health.log"), "2026-12-09T09:08:00Z github.com signed in\n");
   write(join(dir, "firstmate.db-wal"), "wal");
+  write(join(dir, "devices", "builds", "0.8.15", "mac-arm64", "Infinitary.zip"), "zip");
+  write(
+    join(dir, "integrations", "secrets", "google", "secrets.json"),
+    JSON.stringify({ refresh_token: "1//before" }),
+  );
   return dir;
 }
 
@@ -324,7 +329,11 @@ describe("scripts/rebuild.sh", () => {
     const dir = running(h);
     const backup = installed(h);
     appWrites(dir);
+    // A clean close drops the WAL, this version's builds replace another's, and
+    // Google's lasting key moves from its old file into Secrets.
     rmSync(join(dir, "firstmate.db-wal"));
+    rmSync(join(dir, "devices", "builds", "0.8.15"), { recursive: true });
+    rmSync(join(dir, "integrations", "secrets"), { recursive: true });
 
     const r = run(h, ["--profile", "dev", "--verify", backup]);
     expect(r.status, r.stderr + r.stdout).toBe(0);
@@ -335,7 +344,12 @@ describe("scripts/rebuild.sh", () => {
       "forges/health.log",
     ])
       expect(r.stdout).toContain(`changed (the app's own writes)  ${rel}`);
-    expect(r.stdout).toContain("gone (the app removes it itself)  firstmate.db-wal");
+    for (const rel of [
+      "firstmate.db-wal",
+      "devices/builds/0.8.15/mac-arm64/Infinitary.zip",
+      "integrations/secrets/google/secrets.json",
+    ])
+      expect(r.stdout).toContain(`gone (the app removes it itself)  ${rel}`);
     expect(r.stdout + r.stderr).not.toContain("ditto");
   });
 
@@ -365,6 +379,14 @@ describe("scripts/rebuild.sh", () => {
       ],
       ["ditto", join(backup, "config", UPDATE_CHANNEL_MARKER), join(dir, UPDATE_CHANNEL_MARKER)],
     ]);
+  });
+
+  it("--help prints the whole header", () => {
+    const r = run(home(), ["--help"]);
+    expect(r.status).toBe(0);
+    expect(r.stdout.trimEnd()).toMatch(
+      /usage: scripts\/rebuild\.sh[\s\S]*which only copies a folder that is absent from the dev profile\.$/,
+    );
   });
 
   it("refuses while the app holds the profile", () => {

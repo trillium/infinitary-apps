@@ -7335,6 +7335,8 @@
     <string name="shellCommandSearchLabel">Поиск команд и карточек</string>
     <string name="shellCommandSearchList">Команды и карточки</string>
     <string name="shellCommandSearchNoMatch">Ничего не найдено</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Настройки: %1$s</string>
     <string name="shellComposerNoticeDismiss">Закрыть уведомление</string>
     <string name="shellConversationAnswered">Отвечено</string>
     <string name="shellConversationCards">Карточки</string>

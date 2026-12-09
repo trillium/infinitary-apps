@@ -7757,6 +7757,8 @@
     <string name="shellCommandSearchLabel">البحث عن الأوامر والبطاقات</string>
     <string name="shellCommandSearchList">الأوامر والبطاقات</string>
     <string name="shellCommandSearchNoMatch">لا توجد نتائج</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">الإعدادات: %1$s</string>
     <string name="shellComposerNoticeDismiss">إغلاق التنبيه</string>
     <string name="shellConversationAnswered">تمت الإجابة</string>
     <string name="shellConversationCards">البطاقات</string>

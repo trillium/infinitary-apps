@@ -7124,6 +7124,8 @@
     <string name="shellCommandSearchLabel">Buscar comandos y tarjetas</string>
     <string name="shellCommandSearchList">Comandos y tarjetas</string>
     <string name="shellCommandSearchNoMatch">No hay coincidencias</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Configuración: %1$s</string>
     <string name="shellComposerNoticeDismiss">Descartar el aviso</string>
     <string name="shellConversationAnswered">Respondidas</string>
     <string name="shellConversationCards">Tarjetas</string>

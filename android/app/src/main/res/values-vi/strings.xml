@@ -6702,6 +6702,8 @@
     <string name="shellCommandSearchLabel">Tìm lệnh và thẻ</string>
     <string name="shellCommandSearchList">Lệnh và thẻ</string>
     <string name="shellCommandSearchNoMatch">Không có kết quả khớp</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Cài đặt: %1$s</string>
     <string name="shellComposerNoticeDismiss">Đóng thông báo</string>
     <string name="shellConversationAnswered">Đã trả lời</string>
     <string name="shellConversationCards">Thẻ</string>

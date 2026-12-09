@@ -6067,6 +6067,8 @@
 "shellCommandSearchLabel" = "Поиск команд и карточек";
 "shellCommandSearchList" = "Команды и карточки";
 "shellCommandSearchNoMatch" = "Ничего не найдено";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "Настройки: %1$@";
 "shellComposerNoticeDismiss" = "Закрыть уведомление";
 "shellConversationAnswered" = "Отвечено";
 "shellConversationCards" = "Карточки";

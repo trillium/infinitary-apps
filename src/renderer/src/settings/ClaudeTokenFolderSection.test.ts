@@ -48,12 +48,41 @@ describe("what the Claude token section says", () => {
   });
 
   it("carries no token value in the view's shape", () => {
+    // FORK-65 added the row's name and the login it shows, never a value.
     expect(Object.keys(claudeTokenFolderViewSchema.shape.tokens.element.shape).sort()).toEqual([
       "account",
       "digest",
       "health",
       "inUse",
+      "login",
+      "name",
+      "paused",
       "pinned",
+      "unused",
+      "viaTurn",
+      "warning",
     ]);
+  });
+
+  it("carries each file's row name and login through the view", () => {
+    const parsed = claudeTokenFolderViewSchema.parse({
+      ...view,
+      tokens: [
+        {
+          account: "mel",
+          name: "Mel's laptop",
+          login: "Claude account 3b1f2c4d",
+          paused: true,
+          health: "usable",
+          inUse: false,
+          pinned: false,
+        },
+      ],
+    });
+    expect(parsed.tokens[0]).toMatchObject({
+      name: "Mel's laptop",
+      login: "Claude account 3b1f2c4d",
+      paused: true,
+    });
   });
 });

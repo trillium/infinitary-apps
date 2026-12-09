@@ -68,4 +68,35 @@ describe("AccountVault and a setup-token account", () => {
       "grace@example.com",
     ]);
   });
+
+  it("keeps the name the captain gave a token row, whatever its file is named, after a health read", async () => {
+    const tokens = join(scratchDir("infinitary-vault-tokens-"), "claude-tokens");
+    mkdirSync(tokens, { mode: 0o700 });
+    writeFileSync(join(tokens, "studio laptop.token"), "sk-ant-oat01-vault-test\n", {
+      mode: 0o600,
+    });
+    const terminal = join(scratchDir("infinitary-vault-terminal-"), ".claude");
+    mkdirSync(terminal, { mode: 0o700 });
+    const vault = AccountVault.create(appPathsFor(scratchDir("infinitary-vault-")), {
+      backends: [
+        new ClaudeAuthBackend({
+          available: () => true,
+          configDir: () => terminal,
+          setupTokenDir: tokens,
+          run: async () => ({ code: 0, stdout: "", stderr: "" }),
+        }),
+      ],
+    });
+    await vault.setupTokens.adopt(tokens, terminal);
+    const [row] = vault.list(CLAUDE_PROVIDER_ID);
+    if (!row) throw new Error("the file was not adopted");
+    expect(row.label).toBe("studio laptop");
+
+    vault.rename(row.id, "Studio");
+    vault.setEnabled(row.id, false);
+    const views = await vault.views();
+
+    expect(views.map((view) => view.label)).toEqual(["Studio"]);
+    expect(views[0]?.setupToken).toBe(true);
+  });
 });

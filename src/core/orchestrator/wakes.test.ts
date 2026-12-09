@@ -939,6 +939,17 @@ describe("the answer-delivery wake", () => {
       renderWake(captainTurn("hello", false)),
     );
   });
+
+  it("names the connected service that sent a captain's words, not the command", () => {
+    const viaService = renderWake(
+      captainTurn("hello", false, undefined, undefined, "connector:github"),
+    );
+    expect(viaService).toContain("(Sent from github.)");
+    expect(viaService).not.toContain("Sent from infinitary-axi");
+    expect(renderWake(captainTurn("hello", false, undefined, undefined, "command"))).toContain(
+      "(Sent from infinitary-axi.)",
+    );
+  });
 });
 
 // The captain's ask: long crewmate sessions pay again to re-read their conversation, so the

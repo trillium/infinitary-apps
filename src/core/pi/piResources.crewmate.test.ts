@@ -14,6 +14,7 @@ import {
   buildCrewmateSystemPrompt,
   buildFirstmateSystemPrompt,
   CAPTAIN_PLACE_RULE,
+  CREWMATE_STOPS_LINE,
   CREWMATE_TEST_DEFAULT,
   type CrewmateProcedureFacts,
   crewmateBackendNote,
@@ -756,5 +757,18 @@ describe("validation resource consent on every tier", () => {
         }
       }
     }
+  });
+});
+
+// The port sentence the fork kept in the stops paragraph (e43ab0075): a crewmate that
+// stops a server by its port ends only the listener, never every client of the port.
+describe("the stops paragraph names the listener only", () => {
+  it("serves the port sentence after the borrowed-stop sentence, verbatim", () => {
+    const portSentence =
+      "To stop a server by its port, end only the program listening on it, such as `lsof -ti tcp:PORT -sTCP:LISTEN | xargs kill`; never end every program connected to the port, since Infinitary itself or the captain's browser may be one.";
+    expect(CREWMATE_STOPS_LINE).toContain(portSentence);
+    expect(CREWMATE_STOPS_LINE).toContain(
+      `only stops what it borrowed. ${portSentence} Keep a machine's disks`,
+    );
   });
 });

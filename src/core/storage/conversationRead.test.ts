@@ -148,6 +148,42 @@ describe("the conversation's read", () => {
     });
   });
 
+  it("keeps the other cards an answer under the first mate's own card acted on, not that card", () => {
+    const { db, cards, tasks, crewCard, tick } = fixture();
+    tick();
+    const own = cards.addFirstmateCard({
+      title: "Your reminders",
+      body: "<p>One reminder on Friday.</p>",
+      actions: [],
+    });
+    const chart = crewCard("chart", "A monthly backlog chart");
+    tick();
+    const line = cards.addMessage(own, "captain", "chart them too");
+    tasks.capture.openAsk({
+      id: "under-card",
+      text: "chart them too",
+      at: line.at,
+      typedUnder: { cardId: own, line: line.id },
+    });
+    tasks.capture.setAskReply("under-card", { text: "The chart is on a card." });
+    for (const ref of [own, chart.id]) {
+      tasks.capture.noteDelivery(["under-card"], {
+        outcome: "action",
+        kind: "reply",
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    }
+
+    const round = readConversation(db).rounds.find((r) => r.kind === "reply");
+    expect(round).toMatchObject({
+      kind: "reply",
+      card: { id: own },
+      cards: [{ id: chart.id, title: "A monthly backlog chart" }],
+    });
+  });
+
   it("gives two lines in a row under one card only the answer that followed each", () => {
     const { db, cards, crewCard, tick } = fixture();
     const asked = crewCard("asked", "Which chart reads best?");

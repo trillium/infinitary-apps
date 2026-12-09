@@ -105,6 +105,12 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
      * is also a message (null while none was given); absent on any other line.
      */
     reply: lastTurnReplySchema.nullable().optional(),
+    /**
+     * For a line typed under the first mate's own card: the other cards it
+     * showed, revised, closed or answered while it answered, as a message
+     * round's `cards` are; the round's own card is its tile above and is left out.
+     */
+    cards: z.array(conversationCardSchema).optional(),
     /** The pictures the line sent. */
     sent: sentPicturesSchema.optional(),
     ...sentFilesFields,

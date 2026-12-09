@@ -1321,6 +1321,27 @@ describe("a project that asks where each change goes", () => {
     );
     // A Local only project still sends the one change as a pull request.
     expect(tasks.policiesOf(tasks.get(task.id))?.delivery.value).toBe("direct-pr");
+    // The change's own publication cuts from the original's main and sends its
+    // branch only to the fork, whichever delivery the project would use.
+    const workspace = new WorkspaceService(world.paths, { pool: false });
+    const worktree = await workspace.createTaskWorktree(
+      task.id,
+      world.folder,
+      undefined,
+      preparedPublicationRemote(tasks.get(task.id)),
+    );
+    expect(await git(worktree.cwd, ["rev-parse", "HEAD"])).toBe(world.upstreamMain);
+    const committed = await world.commit(worktree.cwd, "Ship the fix\n");
+    await git(worktree.cwd, ["push", "--quiet"]);
+    expect(await git(world.forkDir, ["rev-parse", `refs/heads/${worktree.branch}`])).toBe(
+      committed,
+    );
+    expect(await git(world.forkDir, ["rev-parse", "refs/heads/main"])).toBe(world.forkMain);
+    expect(await git(world.upstreamDir, ["rev-parse", "refs/heads/main"])).toBe(world.upstreamMain);
+    await expect(
+      git(world.upstreamDir, ["show-ref", "--verify", `refs/heads/${worktree.branch}`]),
+    ).rejects.toThrow();
+    await workspace.removeTaskWorktree(worktree);
     expect(started).toEqual([task.id]);
     expect(world.withdrawn).toContain("card-task-contribution-one-change");
     // Its own route stands, so it never asks again and never takes the ask value.

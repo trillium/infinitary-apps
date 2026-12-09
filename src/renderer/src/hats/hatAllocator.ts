@@ -34,28 +34,58 @@ let previous: readonly TokenHat[] = [];
 
 export function forgetHats(): void {
   previous = [];
+  slotOf = new WeakMap();
+  slots = 0;
+}
+
+/**
+ * Each line's offsets start at a slot that belongs to the line itself, the
+ * text node or text box it came from plus where in it the line starts, never
+ * to its place among the lines in view. The engine recognises a word's old hat
+ * by the word's offsets, so scrolling or a line above changing length must not
+ * move them. A text box is keyed by the box, since its measuring mirror is new
+ * on every scan.
+ */
+const SLOT_SPAN = 2 ** 24;
+let slotOf = new WeakMap<object, Map<number, number>>();
+let slots = 0;
+
+function slotFor(line: HatLine): number {
+  const owner = line.field ?? line.node;
+  const bases = slotOf.get(owner) ?? new Map<number, number>();
+  slotOf.set(owner, bases);
+  const known = bases.get(line.base);
+  if (known !== undefined) return known;
+  const slot = slots++;
+  bases.set(line.base, slot);
+  return slot;
 }
 
 /** The window's lines as the one text editor Cursorless's allocator ranks tokens in. */
 function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): TextEditor {
-  const starts: number[] = [];
-  let length = 0;
-  for (const line of lines) {
-    starts.push(length);
-    length += line.text.length + 1;
-  }
-  const text = lines.map((line) => line.text).join("\n");
-  const offsetAt = (position: Position) =>
-    (starts[position.line] ?? text.length) + position.character;
+  const starts = lines.map((line) => slotFor(line) * SLOT_SPAN);
+  const offsetAt = (position: Position) => (starts[position.line] ?? 0) + position.character;
+  const lineAt = (offset: number) => {
+    const found = starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);
+    return found < 0 ? lines.length - 1 : found;
+  };
   const positionAt = (offset: number) => {
-    let low = 0;
-    let high = starts.length - 1;
-    while (low < high) {
-      const middle = Math.ceil((low + high) / 2);
-      if ((starts[middle] ?? 0) <= offset) low = middle;
-      else high = middle - 1;
+    const line = lineAt(offset);
+    return new Position(line, offset - (starts[line] ?? 0));
+  };
+  const getText = (range?: Range) => {
+    if (!range) return lines.map((line) => line.text).join("\n");
+    const out: string[] = [];
+    for (let at = range.start.line; at <= range.end.line; at++) {
+      const text = lines[at]?.text ?? "";
+      out.push(
+        text.slice(
+          at === range.start.line ? range.start.character : 0,
+          at === range.end.line ? range.end.character : text.length,
+        ),
+      );
     }
-    return new Position(low, offset - (starts[low] ?? 0));
+    return out.join("\n");
   };
   const nearest = lines.reduce(
     (best, line, index) => {
@@ -68,7 +98,7 @@ function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): Text
     id: "window",
     document: {
       languageId: "plaintext",
-      getText: (range) => (range ? text.slice(offsetAt(range.start), offsetAt(range.end)) : text),
+      getText,
       offsetAt,
       positionAt,
     },
@@ -84,20 +114,17 @@ function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): Text
 }
 
 /**
- * Allocates hats over the scanned lines with Cursorless's own allocator, near
- * `at` first, and measures where each hat sits. Hats whose character is not
- * one a person can type (Cursorless's unknown grapheme) are left off, since no
- * key names them.
+ * Allocates hats over the lines with Cursorless's own allocator, near `at`
+ * first, and remembers them so the next allocation keeps each word's hat.
  */
-export function placeHats(
-  scan: HatScan,
+export function allocateOver(
+  lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
-): PlacedHat[] {
-  const { lines } = scan;
+): readonly TokenHat[] {
   if (lines.length === 0) {
     previous = [];
-    return [];
+    return previous;
   }
   const editor = editorOf(lines, at);
   previous = allocateHats({
@@ -110,9 +137,24 @@ export function placeHats(
     activeTextEditor: editor,
     visibleTextEditors: [editor],
   });
+  return previous;
+}
+
+/**
+ * Places hats over the scanned lines and measures where each sits. Hats whose
+ * character is not one a person can type (Cursorless's unknown grapheme) are
+ * left off, since no key names them.
+ */
+export function placeHats(
+  scan: HatScan,
+  settings: HatsSettings,
+  at: { x: number; y: number },
+): PlacedHat[] {
+  const { lines } = scan;
+  const hats = allocateOver(lines, settings, at);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
-  for (const hat of previous) {
+  for (const hat of hats) {
     if (hat.grapheme === UNKNOWN) continue;
     const line = lines[hat.hatRange.start.line];
     if (!line) continue;

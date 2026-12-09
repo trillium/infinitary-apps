@@ -193,10 +193,16 @@ function sectionWords(section: SettingsSearchSection): string[] {
   return words;
 }
 
+/** The tier of rows that matched only by letters typed in order (MatchTier 4). */
+const LETTERS_TIER = 4;
+
 /**
  * Commands and offered Settings sections, ranked together once words are
  * typed. An empty query is today's command list, with no section row.
- * Inside a tier, commands keep today's order, then sections in tab order.
+ * Inside a tier, commands keep today's order, then sections in tab order,
+ * except the letters-in-order tier, where sections come first: a growing
+ * catalog of command labels will sooner or later hold the letters of a
+ * section name, and typing those letters must still open the section.
  */
 export function searchRows(
   query: string,
@@ -232,7 +238,10 @@ export function searchRows(
     });
   });
   ranked.sort(
-    (left, right) => left.tier - right.tier || left.kind - right.kind || left.index - right.index,
+    (left, right) =>
+      left.tier - right.tier ||
+      (left.tier === LETTERS_TIER ? right.kind - left.kind : left.kind - right.kind) ||
+      left.index - right.index,
   );
   return ranked.map((item) => item.row);
 }

@@ -16,7 +16,7 @@ A word matches when it sits inside a label or another word, or at the start of t
 A word of 5 letters or more that misses both still matches one wrong letter, and that near miss ranks below a real word match.
 Spaced single letters match letters in order inside one text, the label or one other word, below those tiers.
 An unspaced fragment matches only a Settings section that way, when no word matched.
-Inside a tier, commands keep the catalog's order.
+Inside a tier, commands keep the catalog's order, then sections in tab order; in the letters-in-order tier sections come first, so s t s i g e chooses Settings: Intelligence even when a command label holds those letters.
 
 **The rows.**
 One row per command: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.

@@ -15,8 +15,9 @@ import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
  * One idle session of the installed Claude client: opened over an input
  * stream that never yields, so the client answers control requests and no
  * turn ever starts, asked one thing, and closed on every path, the time
- * limit included. The model list read and the idle sign-in renewal both use
- * it (`claudeModelCatalog.ts`, `claudeUsageRead.ts`).
+ * limit included. The model list read, the idle sign-in renewal and a setup
+ * token's login read use it (`claudeModelCatalog.ts`, `claudeUsageRead.ts`,
+ * `claudeTokenLoginClient.ts`).
  *
  * It runs under the production credential boundary: the installed
  * executable (or INFINITARY_CLAUDE_CLI), the account's own folder named in
@@ -49,8 +50,8 @@ export type IdleClaudeQueryOptions<Q extends Pick<Query, "close">> = {
   settings?: ClaudeAccessSettings;
   /**
    * Laid over the child's environment after the credential boundary, as
-   * `RunClaude`'s `env` is. Only tests set it, to box a client into scratch
-   * folders.
+   * `RunClaude`'s `env` is. A test sets it to box a client into scratch
+   * folders; the token-login read sets it to name the token's descriptor.
    */
   env?: NodeJS.ProcessEnv;
   /**

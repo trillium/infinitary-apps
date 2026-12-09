@@ -27,7 +27,7 @@ Oldest at the top, the newest at the foot, the body scrolled to the foot on open
   Before each act on a card: a button with a 1 px `--line-1` border, `--radius-m`, `--bg-2` fill (`--bg-3` and `--line-2` on hover), padding `--space-2` by `--space-3`, the card's kind chip, its title cut with an ellipsis, and its task's key in mono `--fg-3`.
   A press of a card's button follows as the captain's bubble, "Chose “Approve and build”"; a line typed under it follows as their bubble, then the author's first answer: the first mate beside its mark, a crewmate after a mono "Crewmate" label.
 - **The cards a reply acted on.**
-  Under a reply, one tile each for the cards it showed, revised, closed or answered, in that order, wrapped and `--space-2` apart, inset from the round's start by the mark's width plus `--space-2` so they line up with the reply's words.
+  Under a reply, one tile each for the cards it showed, revised, closed or answered, in the order it acted on them and each once, wrapped and `--space-2` apart, inset from the round's start by the mark's width plus `--space-2` so they line up with the reply's words.
   A reply that acted on no card keeps no such row, and a tile here is the card's own door, as a tile before an act is.
 - Rounds are `--space-5` apart; the parts of a round `--space-2`.
 

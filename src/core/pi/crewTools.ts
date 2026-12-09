@@ -721,8 +721,9 @@ export function createCrewTools(delegate: CrewDelegate) {
     }),
     prepareArguments: (args) => groupSpawnArgs(args, { forCheck: true }),
     run: async (raw) => {
-      // Grouped since v4.12. Every seat hands run checked, grouped args; the
-      // replay engine calls it unchecked, so a flat recorded call groups here.
+      // Grouped since v4.12. Every seat hands run checked, grouped args, but
+      // the eval runner (whose check keeps unlisted keys) and tests that call
+      // execute directly can still pass a flat call, which groups here.
       const params = groupSpawnArgs(raw as Record<string, unknown>) as typeof raw;
       const shapeParams = params.shape ?? {};
       // The escalation gate is the captain's turn itself (Q2, report

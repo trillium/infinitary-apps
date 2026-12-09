@@ -344,7 +344,8 @@ private struct PhoneConversationRoundView: View {
                                           taskKey: card.taskKey, open: openCard)
                 }
             }
-            .padding(.leading, PhoneTheme.space4)
+            // The mark's 16 points plus the gap to its words, as the Mac's `calc(14px + --space-2)`.
+            .padding(.leading, PhoneTheme.space4 + PhoneTheme.space2)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("conversation-reply-cards")
         }

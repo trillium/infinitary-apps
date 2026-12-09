@@ -15,7 +15,7 @@ import {
   TWO_CARDS_REPLY,
 } from "./scenarios/replyCardTiles";
 import { noteDone, shownCard, stageAtRest } from "./stack";
-import { runFromSearch } from "./windowKeys";
+import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * FORK-17's first piece, from the captain's words: "whenever infinitary is
@@ -26,8 +26,8 @@ import { runFromSearch } from "./windowKeys";
  * (docs/composer.md, "The conversation").
  *
  * Driven through the real first mate session and the mock provider: the
- * first turn shows one card, the second shows two, and the third acts on
- * none, so each reply's row is read against its own turn.
+ * first turn shows one card and the second shows two, so each reply's row is
+ * read against its own turn and the two never share a tile.
  */
 let launched: LaunchedApp;
 
@@ -99,9 +99,10 @@ test("the conversation draws a tile under a reply for each card it acted on, and
     new RegExp(SECOND_CHART_TITLE),
   ]);
 
-  // A tile is the card's door: the press brings it forward, and the way back
-  // returns to the Conversation where the captain left it.
-  await replyCards(page).nth(1).locator("[data-conversation-card]").nth(1).click();
+  // A tile is the card's door, and a key opens it as a press does
+  // (docs/keyboard.md, "A new feature"): Enter brings the card forward, and
+  // the way back returns to the Conversation where the captain left it.
+  await pressKey(replyCards(page).nth(1).locator("[data-conversation-card]").nth(1), "Enter");
   await expect(shownCard(page, SECOND_CHART_TITLE)).toBeVisible({ timeout: 30_000 });
   await expect(conversation(page)).toHaveCount(0);
   await stageAtRest(page);

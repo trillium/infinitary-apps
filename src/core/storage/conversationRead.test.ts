@@ -170,6 +170,7 @@ describe("the conversation's read", () => {
     const weekly = crewCard("weekly", "A weekly backlog chart");
     const monthly = crewCard("monthly", "A monthly backlog chart");
     const answered = crewCard("answered", "Which chart reads best?");
+    const closed = crewCard("closed", "An older chart");
     const refused = crewCard("refused", "A card the write never showed");
     const note = (kind: "card" | "reply" | "close" | "work", ref: string) =>
       tasks.capture.noteDelivery(["ask-1"], {
@@ -181,14 +182,16 @@ describe("the conversation's read", () => {
       });
     note("card", weekly.id);
     note("card", monthly.id);
-    // A revision or a close of a card already shown adds no second tile, and
-    // work started for the reply names a task, never a card.
+    // A revision of a card already shown adds no second tile, and work
+    // started for the reply names a task, never a card.
     note("card", weekly.id);
-    note("close", weekly.id);
     note("work", "panel");
-    // An answer in a card's thread is a card the reply acted on; a refused
-    // write changed nothing, so the card it names keeps no tile.
+    // An answer in a card's thread and a close both act on a card, even one
+    // the turn never showed; a refused write changed nothing, so the card it
+    // names keeps no tile.
     note("reply", answered.id);
+    note("close", closed.id);
+    note("close", weekly.id);
     tasks.capture.noteDelivery(["ask-1"], {
       outcome: "refused",
       tool: "emit_card",
@@ -205,6 +208,7 @@ describe("the conversation's read", () => {
         { id: weekly.id, title: "A weekly backlog chart" },
         { id: monthly.id, title: "A monthly backlog chart" },
         { id: answered.id, title: "Which chart reads best?" },
+        { id: closed.id, title: "An older chart" },
       ],
     });
   });

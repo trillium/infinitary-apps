@@ -24,6 +24,7 @@ import {
 import { ClaudeRollingSession } from "./claudeRollingSession";
 import { acquireSessionLease } from "./claudeStoreLease";
 import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
+import { readHandedToken } from "./setupTokens";
 
 /**
  * Claude's implementation of the one session contract
@@ -257,6 +258,8 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // old fails its open with the client's sentence, as any attach does.
       await refuseMissingClient(deps, env);
       await assertClaudeWorkSettings(deps.resolveWorkSettings);
+      // A missing token file refuses the open before a lease is taken.
+      await readHandedToken(deps.setupToken, binding.accountId);
       if (spec.shape.turns === "rolling" && clock) {
         return openRolling(spec, spec.shape.record, binding.accountId, clock, env);
       }

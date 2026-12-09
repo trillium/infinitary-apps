@@ -81,6 +81,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
+| fork | fork | Masculine, as GitHub's French docs say it. |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |

@@ -56,8 +56,8 @@
   "accountsClaudeSetupTokenInUse": "Es wird das Claude-Setup-Token verwendet, das dieser Lauf erhalten hat.",
   "accountsClaudeSetupTokenLabel": "über ein Claude-Setup-Token",
   "accountsClaudeSetupTokenPaused": "Claude hat das Setup-Token abgelehnt.",
-  "accountsClaudeSetupTokenRefused": "Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze es dort, wo der Token-Befehl es liest, und tippe dann auf „Erneut versuchen“.",
-  "accountsClaudeSetupTokenRefusedLine": "Claude hat das Setup-Token abgelehnt – ersetze es und tippe dann auf „Erneut versuchen“",
+  "accountsClaudeSetupTokenRefused": "Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze die Token-Datei und tippe dann auf „Erneut versuchen“.",
+  "accountsClaudeSetupTokenRefusedLine": "Claude hat das Setup-Token abgelehnt – ersetze die Token-Datei und tippe dann auf „Erneut versuchen“",
   "accountsClaudeSetupTokenRenew": "Ersetze das Setup-Token und wähle dann „Erneut versuchen“.",
   "accountsCodeStepCopyAndOpen": "Code kopieren und {site} öffnen",
   "accountsCodeStepEnter": "Gib diesen Code auf {site} ein:",
@@ -425,5 +425,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary hat einen gespeicherten Reset von {account} eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.",
   "accountsSavedResetUsedChecking": "Einen gespeicherten Reset von {account} eingelöst. Infinitary prüft sein Kontingent erneut.",
+  "accountsSetupTokenClient": "Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.",
+  "accountsSetupTokenMissing": "Die Setup-Token-Datei fehlt.",
+  "accountsSetupTokenRow": "Setup-Token",
   "accountsUseSavedResetsSignInFirst": "Codex ist noch nicht bei {account} angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden."
 }

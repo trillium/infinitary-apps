@@ -358,7 +358,8 @@ export function ownAllowance(
                   },
                 ];
               const entry = quotaEntryForPiProvider(account.providerId);
-              if (!entry?.sensed) return [];
+              // A setup-token file is not asked of Anthropic. Its turn records the reading.
+              if (!entry?.sensed || vault.setupTokens.has(account.id)) return [];
               return [
                 {
                   accountId: account.id,

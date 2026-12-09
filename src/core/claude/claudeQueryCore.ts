@@ -138,7 +138,7 @@ export type ClaudeSessionDeps = {
    * each client starts and handed to that client alone. Tests that leave it
    * out hand the client none.
    */
-  setupToken?: () => Promise<string | undefined>;
+  setupToken?: (accountId: string) => Promise<import("./setupTokens").SetupTokenHand | undefined>;
   resolveWorkSettings?: ResolveClaudeSettings;
 };
 

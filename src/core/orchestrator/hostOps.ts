@@ -226,6 +226,15 @@ export class HostOps {
     this.projectChange = handler;
   }
 
+  /**
+   * The record's own Start, for a card whose answer settled what its start
+   * waited for (a change's own contribution choice): the same start the
+   * record's Start runs, with the captain as who asked.
+   */
+  startFromCardAnswer(taskId: string): void {
+    this.startOnRequest(taskId, TASK_CARD_VIA);
+  }
+
   /** The setup card's host ops reach the project setups (docs/fleet.md). */
   setProjectSetup(handler: ProjectSetupHandler): void {
     this.projectSetup = handler;

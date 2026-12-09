@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "086869503c9fdaae"
+    "872e01712cbd5a87"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -205,6 +205,14 @@ Os detalhes da tarefa e o cartão de mesclagem dela nomeiam esse branch.
 - **mesclagem local**: a mudança é mesclada no projeto neste computador, sem solicitação de pull.
 
 Um projeto que fica só neste computador oferece apenas **mesclagem local**.
+
+Quando o projeto é seu fork de outro, **Target project** oferece **Original project**, **My fork** e **Perguntar a cada alteração**.
+**Original project** oferece cada mudança ao projeto de onde você fez o fork, como uma solicitação de pull a partir do seu fork.
+**My fork** mantém as mudanças no seu fork.
+**Perguntar a cada alteração** pergunta toda vez: antes de uma mudança começar, um cartão a nomeia e pergunta para onde ela deve ir, com **Contribute to original**, **Keep in my fork** e **Not now**.
+Seu imediato sugere uma resposta com um motivo de uma linha, tirado do que leu no projeto, e o cartão começa com essa sugestão; sem ela, começa com **Keep in my fork**.
+**Contribute to original** envia essa única mudança ao projeto original, partindo do branch principal do original, mesmo em um projeto que de resto constrói localmente.
+Sua resposta não muda a escolha do projeto, então a próxima mudança pergunta de novo.
 
 Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem.
 O botão do cartão diz o que ele faz, como **Mesclar a solicitação de pull**, **Mesclar o branch** ou **Mesclar no próximo lote**.

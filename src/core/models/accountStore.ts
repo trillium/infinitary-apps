@@ -259,6 +259,8 @@ export function createAccountStore(
   ): Promise<CatalogReadSettled | undefined> => {
     const account = vault.list().find((entry) => entry.id === accountId && entry.enabled);
     if (!account) return undefined;
+    // A token file has no client to ask for a model list. The shipped list serves.
+    if (vault.setupTokens.has(accountId)) return "ok";
     if (!isPi(account.providerId)) return ownLists.refresh(accountId);
     piTried.set(accountId, now());
     const landed = await pi.refreshCatalog(

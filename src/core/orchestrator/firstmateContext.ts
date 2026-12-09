@@ -6,6 +6,7 @@ import {
   cardWord,
   isPreviewBody,
 } from "@shared/cards";
+import { asksEachChange } from "@shared/contributions";
 import { HOME } from "@shared/deviceNames";
 import { forgePlace } from "@shared/forge";
 import { inLanguage } from "@shared/i18n/current";
@@ -538,6 +539,12 @@ export class FirstmateContext {
         name: repo.name,
         ...this.projectFact(repo),
         scope: repo.scope || "not set",
+        ...(asksEachChange(repo.contribution)
+          ? {
+              // i18n-exempt: served only to the first mate's model (docs/forge.md).
+              target_project: "asks where each change goes; pass target and target_reason",
+            }
+          : {}),
       }));
   }
 

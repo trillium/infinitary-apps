@@ -176,6 +176,14 @@ export class HostCardStack {
   }
 
   /**
+   * Whether the host still shows a card under this id: a service that redraws
+   * its own card at start asks before raising one the person already answered.
+   */
+  hostCardOpen(id: string): boolean {
+    return this.cards.has(id);
+  }
+
+  /**
    * Takes a host card down without an answer: the question it asked is gone.
    * A card shown while the first mate was down stays while a reply under it
    * waits (`withdraw`).

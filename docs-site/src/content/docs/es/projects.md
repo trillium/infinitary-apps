@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "086869503c9fdaae"
+    "872e01712cbd5a87"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -205,6 +205,14 @@ Los detalles de la tarea y su tarjeta de fusión nombran esa rama.
 - **fusión local**: el cambio se fusiona en el proyecto en esta computadora, sin solicitud de incorporación de cambios.
 
 Un proyecto que solo se aloja en esta computadora ofrece solo **fusión local**.
+
+Cuando el proyecto es tu bifurcación de otro, **Target project** ofrece **Original project**, **My fork** y **Preguntar en cada cambio**.
+**Original project** ofrece cada cambio como solicitud de incorporación de cambios desde tu bifurcación al proyecto del que lo bifurcaste.
+**My fork** guarda los cambios en tu bifurcación.
+**Preguntar en cada cambio** te pregunta cada vez: antes de que un cambio empiece, una tarjeta lo nombra y pregunta a dónde debe ir, con **Contribute to original**, **Keep in my fork** y **Not now**.
+Tu primer oficial sugiere una respuesta con un motivo de una línea, tomado de lo que leyó en el proyecto, y la tarjeta empieza con esa sugerencia; si no la hay, con **Keep in my fork**.
+**Contribute to original** envía ese único cambio al proyecto original, partiendo de la rama principal del original, incluso en un proyecto que por lo demás compila localmente.
+Tu respuesta no cambia la elección del proyecto, así que el siguiente cambio vuelve a preguntar.
 
 Cuando un cambio está listo, su tripulante te trae una tarjeta de fusión.
 El botón de la tarjeta dice lo que hace, como **Fusionar la solicitud de incorporación de cambios**, **Fusionar la rama** o **Fusionar en el próximo lote**.

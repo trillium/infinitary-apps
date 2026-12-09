@@ -36,6 +36,20 @@ export const CLAUDE_ACCESS_LABEL: Record<ClaudeAccessSource, string> = {
 export const CLAUDE_ACCESS_ACCOUNT_LABEL = "Claude Code access";
 
 /**
+ * The name a Claude read gives its account: the access when one is set,
+ * else the subscription's email. An account held from a token file keeps its
+ * own name, which is the email its file is named for and tells N files apart.
+ */
+export function claudeReadLabel(
+  access: ClaudeAccessSource | undefined,
+  identity: string | undefined,
+  fromTokenFile = false,
+): string | undefined {
+  if (fromTokenFile) return undefined;
+  return access ? CLAUDE_ACCESS_ACCOUNT_LABEL : identity;
+}
+
+/**
  * The row's words when Claude Code's settings name only an address, with no
  * token command: the subscription sign-in still serves, and its requests
  * go to that address instead of Claude's own.

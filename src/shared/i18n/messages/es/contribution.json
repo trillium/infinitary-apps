@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "Preguntar en cada cambio",
+  "contributionAskTaskBody": "{project} pregunta a dónde va cada cambio: a {upstream} como pull request desde tu bifurcación, guardado en {fork}, o compilado en este ordenador sin uno.",
+  "contributionAskTaskPick": "Tu primer oficial eligió {pick}.",
+  "contributionAskTaskReason": "Por qué: {reason}",
+  "contributionAskTaskTitle": "¿A dónde va {task}?",
+  "contributionKeepShort": "Mantener en mi bifurcación",
+  "contributionTargetAsk": "Las tareas nuevas en {project} ahora preguntan a dónde va cada cambio."
+}

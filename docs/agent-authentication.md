@@ -54,7 +54,7 @@ If the command prints anything that looks like a token, stop and tell the person
 
 ## Runbook: a first mate keeps the tokens
 
-A first mate can place, check and send setup tokens with no Infinitary window, because the app already reads a folder of them (`docs/claude-client.md`, "A folder of setup tokens"): every `<account>.token` in `~/.config/claude-tokens/` that is the person's own, mode 600 and holds one token, listed again at every pick, so nothing needs a restart.
+A first mate can place, check and send setup tokens with no Infinitary window, because the app already reads a folder of them (`docs/claude-client.md`, "A folder of setup tokens"): every `<account>.token` in `~/.config/claude-tokens/` that is the person's own, mode 600 and holds one token is its own account the next time the app starts.
 `scripts/claude-token.ts` is the command-line way to keep that folder.
 This is a repo rule (how we work here), not an app change.
 
@@ -77,7 +77,7 @@ node scripts/claude-token.ts send (<account> | --all) --to <host> [--to <host> .
   `tests/claude-token.test.ts` holds this listing to the same answers as the app's own scan (`scanTokenFolder`).
 - **check.**
   Says whether the running app will pick the token up and, when not, why: the file is passed over, the folder is not the app's (it reads the default unless its run settings name `claudeTokenFolder`), or `~/.infinitary-setup/run-settings.json` names a `claudeTokenPool` or `claudeSetupTokenCommand`, which comes before the folder (`scripts/setup-remote.sh` writes such a pool).
-  It also says whether Infinitary is running here: it lists the folder within thirty seconds, or reads it when it starts.
+  It also says whether Infinitary is running here: a file added this way is an account the next time the app starts.
   Exit 0 means picked up, 1 not.
 - **remove.**
   Deletes that one `<account>.token`; exit 1 when there was none.

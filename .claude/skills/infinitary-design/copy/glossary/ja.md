@@ -90,6 +90,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | folder picker | フォルダの選択画面 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | フォント | |
 | forget (a computer, on the phone) | 登録を解除 | Kept apart from 削除 (Remove) and 離脱 (Leave). |
+| fork | フォーク | As GitHub's Japanese docs say it. |
 | gate | 関門 | The checks work passes before it merges; ゲート would read as a physical gate. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | held (a batch that stopped) | 保留中 | The same word as a merge a rule holds (保留しています); 一時停止 stays for what a person pauses. |

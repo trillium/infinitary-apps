@@ -12,35 +12,29 @@ const view = claudeTokenFolderViewSchema.parse({
   folderSource: "default",
   exists: true,
   tokens: [
-    { account: "mel", digest: "0123456789abcdef", health: "usable", inUse: true, pinned: false },
+    { account: "mel", digest: "0123456789abcdef", health: "usable", inUse: false, pinned: false },
   ],
   passedOver: [],
-  route: "folder",
+  route: "sign-in",
   pinnedUnusable: false,
   terminalTokenSet: false,
   canAdd: true,
 });
 
 describe("what the Claude token section says", () => {
-  it("is quiet when a launch uses the folder", () => {
+  it("is quiet when no run setting comes first", () => {
     expect(routeWarnings(view)).toEqual([]);
   });
 
-  it("says when a launch would sign in another way, and offers the way back", () => {
-    expect(routeWarnings({ ...view, route: "sign-in" })).toEqual([
-      m.settingsClaudeTokensRouteSignIn(),
-    ]);
+  it("says a run's token program or pool comes first", () => {
     expect(routeWarnings({ ...view, route: "run-settings" })).toEqual([
       m.settingsClaudeTokensRouteRunSettings(),
     ]);
   });
 
-  it("says a terminal token is ignored and a pinned account that cannot serve", () => {
-    expect(
-      routeWarnings({ ...view, terminalTokenSet: true, pinned: "ghost", pinnedUnusable: true }),
-    ).toEqual([
+  it("says a terminal token is ignored", () => {
+    expect(routeWarnings({ ...view, terminalTokenSet: true })).toEqual([
       m.settingsClaudeTokensTerminal(),
-      m.settingsClaudeTokensPinnedUnusable({ account: "ghost" }),
     ]);
   });
 

@@ -56,8 +56,8 @@
   "accountsClaudeSetupTokenInUse": "Đang dùng mã thiết lập Claude được cấp cho lần chạy này.",
   "accountsClaudeSetupTokenLabel": "từ một mã thiết lập Claude",
   "accountsClaudeSetupTokenPaused": "Claude đã từ chối mã thiết lập.",
-  "accountsClaudeSetupTokenRefused": "Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.",
-  "accountsClaudeSetupTokenRefusedLine": "Claude đã từ chối mã thiết lập - hãy thay mã, rồi nhấn Thử lại",
+  "accountsClaudeSetupTokenRefused": "Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay tệp mã, rồi nhấn Thử lại.",
+  "accountsClaudeSetupTokenRefusedLine": "Claude đã từ chối mã thiết lập - hãy thay tệp mã, rồi nhấn Thử lại",
   "accountsClaudeSetupTokenRenew": "Hãy thay mã thiết lập, rồi chọn Thử lại.",
   "accountsCodeStepCopyAndOpen": "Sao chép mã và mở {site}",
   "accountsCodeStepEnter": "Nhập mã này trên {site}:",
@@ -417,5 +417,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary đã dùng một lượt đặt lại đã lưu trên {account} để công việc đang chờ có thể tiếp tục. Ứng dụng đang kiểm tra lại hạn mức.",
   "accountsSavedResetUsedChecking": "Đã dùng một lượt đặt lại đã lưu trên {account}. Infinitary đang kiểm tra lại hạn mức.",
+  "accountsSetupTokenClient": "Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.",
+  "accountsSetupTokenMissing": "Thiếu tệp mã thiết lập.",
+  "accountsSetupTokenRow": "Mã thiết lập",
   "accountsUseSavedResetsSignInFirst": "Codex chưa đăng nhập vào {account}, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex."
 }

@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "변경마다 묻기",
+  "contributionAskTaskBody": "{project}은(는) 변경마다 어디로 갈지 묻습니다: 포크에서 만든 풀 리퀘스트로 {upstream}에, {fork}에 보관, 또는 이 컴퓨터에서 풀 리퀘스트 없이 빌드.",
+  "contributionAskTaskPick": "일등항해사가 {pick}을(를) 골랐어요.",
+  "contributionAskTaskReason": "이유: {reason}",
+  "contributionAskTaskTitle": "{task}을(를) 어디로 보낼까요?",
+  "contributionKeepShort": "포크에 두기",
+  "contributionTargetAsk": "{project}의 새 작업은 이제 변경마다 어디로 갈지 물어요."
+}

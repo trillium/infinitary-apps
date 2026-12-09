@@ -8532,64 +8532,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsClaudeSetupTokenRefused() {
     switch (currentLanguage()) {
       case "ar":
-        return `توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدله في المكان الذي يقرأه منه أمر الرمز، ثم اضغط «إعادة المحاولة».`;
+        return `توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدل ملف الرمز، ثم اضغط «إعادة المحاولة».`;
       case "de":
-        return `Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze es dort, wo der Token-Befehl es liest, und tippe dann auf „Erneut versuchen“.`;
+        return `Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze die Token-Datei und tippe dann auf „Erneut versuchen“.`;
       case "es":
-        return `El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplázalo donde lo lee el comando del token y pulsa Volver a intentar.`;
+        return `El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplaza el archivo del token y pulsa Volver a intentar.`;
       case "fr":
-        return `Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez-le là où la commande de jeton le lit, puis appuyez sur Réessayer.`;
+        return `Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez le fichier de jeton, puis appuyez sur Réessayer.`;
       case "ja":
-        return `Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンコマンドが読み取る場所でトークンを置き換えてから、「もう一度試す」を押してください。`;
+        return `Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンファイルを置き換えてから、「もう一度試す」を押してください。`;
       case "ko":
-        return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 명령이 읽는 곳에서 토큰을 교체한 뒤 다시 시도를 눌러 주세요.`;
+        return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 파일을 교체한 뒤 다시 시도를 눌러 주세요.`;
       case "pt-BR":
-        return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua-o onde o comando do token o lê e clique em Tentar de novo.`;
+        return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua o arquivo do token e clique em Tentar de novo.`;
       case "ru":
-        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».`;
+        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените файл токена, затем нажмите «Попробовать снова».`;
       case "vi":
-        return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.`;
+        return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay tệp mã, rồi nhấn Thử lại.`;
       case "zh-Hans":
-        return `工作已暂停，因为 Claude 拒绝了设置令牌。请在令牌命令读取的地方替换它，然后点按“重试”。`;
+        return `工作已暂停，因为 Claude 拒绝了设置令牌。请替换令牌文件，然后点按“重试”。`;
       case "zh-Hant":
-        return `工作已暫停，因為 Claude 拒絕了設定權杖。請在權杖指令讀取的地方替換它，然後點一下「再試一次」。`;
+        return `工作已暫停，因為 Claude 拒絕了設定權杖。請替換權杖檔案，然後點一下「再試一次」。`;
       case "en-XA":
-        return `[Ŵöŕķ îš þáûšéð ƀéçáûšé Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ. Ŕéþļáçé îţ ŵĥéŕé ţĥé ţöķéñ çöɱɱáñð ŕéáðš îţ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵöŕķ îš þáûšéð ƀéçáûšé Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ. Ŕéþļáçé ţĥé ţöķéñ ƒîļé, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.‬`;
+        return `‮Work is paused because Claude refused the setup token. Replace the token file, then press Try again.‬`;
     }
-    return `Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.`;
+    return `Work is paused because Claude refused the setup token. Replace the token file, then press Try again.`;
   }
   function accountsClaudeSetupTokenRefusedLine() {
     switch (currentLanguage()) {
       case "ar":
-        return `رفض Claude رمز الإعداد - استبدله ثم اضغط «إعادة المحاولة»`;
+        return `رفض Claude رمز الإعداد - استبدل ملف الرمز ثم اضغط «إعادة المحاولة»`;
       case "de":
-        return `Claude hat das Setup-Token abgelehnt – ersetze es und tippe dann auf „Erneut versuchen“`;
+        return `Claude hat das Setup-Token abgelehnt – ersetze die Token-Datei und tippe dann auf „Erneut versuchen“`;
       case "es":
-        return `Claude rechazó el token de configuración: reemplázalo y pulsa Volver a intentar`;
+        return `Claude rechazó el token de configuración: reemplaza el archivo del token y pulsa Volver a intentar`;
       case "fr":
-        return `Claude a refusé le jeton de configuration – remplacez-le, puis appuyez sur Réessayer`;
+        return `Claude a refusé le jeton de configuration – remplacez le fichier de jeton, puis appuyez sur Réessayer`;
       case "ja":
-        return `Claude がセットアップトークンを拒否しました - 置き換えてから「もう一度試す」を押してください`;
+        return `Claude がセットアップトークンを拒否しました - トークンファイルを置き換えてから「もう一度試す」を押してください`;
       case "ko":
-        return `Claude가 설정 토큰을 거부했어요 - 교체한 뒤 다시 시도를 눌러 주세요`;
+        return `Claude가 설정 토큰을 거부했어요 - 토큰 파일을 교체한 뒤 다시 시도를 눌러 주세요`;
       case "pt-BR":
-        return `o Claude recusou o token de configuração - substitua-o e clique em Tentar de novo`;
+        return `o Claude recusou o token de configuração - substitua o arquivo do token e clique em Tentar de novo`;
       case "ru":
-        return `Claude отклонил токен настройки — замените его, затем нажмите «Попробовать снова»`;
+        return `Claude отклонил токен настройки — замените файл токена, затем нажмите «Попробовать снова»`;
       case "vi":
-        return `Claude đã từ chối mã thiết lập - hãy thay mã, rồi nhấn Thử lại`;
+        return `Claude đã từ chối mã thiết lập - hãy thay tệp mã, rồi nhấn Thử lại`;
       case "zh-Hans":
-        return `Claude 拒绝了设置令牌 - 请替换它，然后点按“重试”`;
+        return `Claude 拒绝了设置令牌 - 请替换令牌文件，然后点按“重试”`;
       case "zh-Hant":
-        return `Claude 拒絕了設定權杖 - 請替換它，然後點一下「再試一次」`;
+        return `Claude 拒絕了設定權杖 - 請替換權杖檔案，然後點一下「再試一次」`;
       case "en-XA":
-        return `[Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ - ŕéþļáçé îţ, ţĥéñ þŕéšš Ţŕý áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ - ŕéþļáçé ţĥé ţöķéñ ƒîļé, ţĥéñ þŕéšš Ţŕý áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude refused the setup token - replace it, then press Try again‬`;
+        return `‮Claude refused the setup token - replace the token file, then press Try again‬`;
     }
-    return `Claude refused the setup token - replace it, then press Try again`;
+    return `Claude refused the setup token - replace the token file, then press Try again`;
   }
   function accountsClaudeSetupTokenRenew() {
     switch (currentLanguage()) {
@@ -19732,6 +19732,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Used a saved reset on ‬${account}‮. Infinitary is checking its allowance again.‬`;
     }
     return `Used a saved reset on ${account}. Infinitary is checking its allowance again.`;
+  }
+  function accountsSetupTokenClient() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.`;
+      case "de":
+        return `Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.`;
+      case "es":
+        return `Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.`;
+      case "fr":
+        return `Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.`;
+      case "ja":
+        return `この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。`;
+      case "ko":
+        return `이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.`;
+      case "pt-BR":
+        return `Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.`;
+      case "ru":
+        return `Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.`;
+      case "vi":
+        return `Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.`;
+      case "zh-Hans":
+        return `此 Claude 客户端过旧，无法读取设置令牌文件。Claude Code 2.1.337 或更高版本可以读取。`;
+      case "zh-Hant":
+        return `此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。`;
+      case "en-XA":
+        return `[Ţĥîš Çļáûðé çļîéñţ îš ţöö öļð ţö ŕéáð á šéţûþ-ţöķéñ ƒîļé. Çļáûðé Çöðé 2.1.337 öŕ ñéŵéŕ ŕéáðš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.‬`;
+    }
+    return `This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.`;
+  }
+  function accountsSetupTokenMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف رمز الإعداد مفقود.`;
+      case "de":
+        return `Die Setup-Token-Datei fehlt.`;
+      case "es":
+        return `Falta el archivo del token de configuración.`;
+      case "fr":
+        return `Le fichier du jeton de configuration est absent.`;
+      case "ja":
+        return `セットアップトークンのファイルがありません。`;
+      case "ko":
+        return `설정 토큰 파일이 없습니다.`;
+      case "pt-BR":
+        return `O arquivo do token de configuração está ausente.`;
+      case "ru":
+        return `Файл токена настройки отсутствует.`;
+      case "vi":
+        return `Thiếu tệp mã thiết lập.`;
+      case "zh-Hans":
+        return `设置令牌文件缺失。`;
+      case "zh-Hant":
+        return `設定權杖檔案缺失。`;
+      case "en-XA":
+        return `[Ţĥé šéţûþ ţöķéñ ƒîļé îš ɱîššîñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The setup token file is missing.‬`;
+    }
+    return `The setup token file is missing.`;
+  }
+  function accountsSetupTokenRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
   }
   function accountsUseSavedResetsSignInFirst(input2) {
     const account = input2.account;
@@ -46476,6 +46569,230 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only words can go until Infinitary is updated. Remove the pictures and files to send this.‬`;
     }
     return `Only words can go until Infinitary is updated. Remove the pictures and files to send this.`;
+  }
+  function contributionAskEachChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال عند كل تغيير`;
+      case "de":
+        return `Bei jeder Änderung fragen`;
+      case "es":
+        return `Preguntar en cada cambio`;
+      case "fr":
+        return `Demander à chaque modification`;
+      case "ja":
+        return `変更ごとに尋ねる`;
+      case "ko":
+        return `변경마다 묻기`;
+      case "pt-BR":
+        return `Perguntar a cada alteração`;
+      case "ru":
+        return `Спрашивать о каждом изменении`;
+      case "vi":
+        return `Hỏi mỗi thay đổi`;
+      case "zh-Hans":
+        return `每次改动都询问`;
+      case "zh-Hant":
+        return `每次變更都詢問`;
+      case "en-XA":
+        return `[Åšķ öñ éáçĥ çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask on each change‬`;
+    }
+    return `Ask on each change`;
+  }
+  function contributionAskTaskBody(input2) {
+    const fork = input2.fork;
+    const project = input2.project;
+    const upstream = input2.upstream;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${project} يسأل عن وجهة كل تغيير: إلى ${upstream} كطلب سحب من نسختك المتشعّبة، أو الإبقاء في ${fork}، أو البناء على هذا الحاسوب دون طلب سحب.`;
+      case "de":
+        return `${project} fragt, wohin jede Änderung geht: an ${upstream} als Pull Request aus deinem Fork, in ${fork} behalten oder auf diesem Computer ohne Pull Request gebaut.`;
+      case "es":
+        return `${project} pregunta a dónde va cada cambio: a ${upstream} como pull request desde tu bifurcación, guardado en ${fork}, o compilado en este ordenador sin uno.`;
+      case "fr":
+        return `${project} demande où va chaque modification : vers ${upstream} en pull request depuis votre fork, gardée dans ${fork}, ou construite sur cet ordinateur sans pull request.`;
+      case "ja":
+        return `${project} は、変更ごとの行き先を尋ねます: フォークからのプルリクエストとして ${upstream} へ、${fork} に保持、またはこのコンピューターでプルリクエストなしでビルド。`;
+      case "ko":
+        return `${project}은(는) 변경마다 어디로 갈지 묻습니다: 포크에서 만든 풀 리퀘스트로 ${upstream}에, ${fork}에 보관, 또는 이 컴퓨터에서 풀 리퀘스트 없이 빌드.`;
+      case "pt-BR":
+        return `${project} pergunta para onde vai cada alteração: para ${upstream} como pull request a partir do seu fork, mantida em ${fork}, ou compilada neste computador sem um.`;
+      case "ru":
+        return `${project} спрашивает, куда идёт каждое изменение: в ${upstream} как pull request из вашего форка, остаётся в ${fork} или собирается на этом компьютере без него.`;
+      case "vi":
+        return `${project} hỏi mỗi thay đổi sẽ đi đâu: đến ${upstream} dưới dạng pull request từ bản fork của bạn, giữ trong ${fork}, hoặc build trên máy này mà không có pull request.`;
+      case "zh-Hans":
+        return `${project} 会询问每项改动去往哪里：作为来自你的 fork 的拉取请求发给 ${upstream}，留在 ${fork}，或在这台电脑上不发布拉取请求直接构建。`;
+      case "zh-Hant":
+        return `${project} 會詢問每一項變更要去哪裡：以來自你的 fork 的拉取請求送到 ${upstream}，留在 ${fork}，或在這台電腦上不發拉取請求直接建置。`;
+      case "en-XA":
+        return `[${project} ášķš ŵĥéŕé éáçĥ çĥáñĝé ĝöéš: ţö ${upstream} áš á þûļļ ŕéǫûéšţ ƒŕöɱ ýöûŕ ƒöŕķ, ķéþţ îñ ${fork}, öŕ ƀûîļţ öñ ţĥîš çöɱþûţéŕ ŵîţĥöûţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${project}‮ asks where each change goes: to ‬${upstream}‮ as a pull request from your fork, kept in ‬${fork}‮, or built on this computer without one.‬`;
+    }
+    return `${project} asks where each change goes: to ${upstream} as a pull request from your fork, kept in ${fork}, or built on this computer without one.`;
+  }
+  function contributionAskTaskPick(input2) {
+    const pick2 = input2.pick;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار نائب القبطان ${pick2}.`;
+      case "de":
+        return `Dein erster Offizier hat ${pick2} gewählt.`;
+      case "es":
+        return `Tu primer oficial eligió ${pick2}.`;
+      case "fr":
+        return `Votre second a choisi ${pick2}.`;
+      case "ja":
+        return `一等航海士は${pick2}を選びました。`;
+      case "ko":
+        return `일등항해사가 ${pick2}을(를) 골랐어요.`;
+      case "pt-BR":
+        return `Seu imediato escolheu ${pick2}.`;
+      case "ru":
+        return `Ваш старпом выбрал ${pick2}.`;
+      case "vi":
+        return `Thuyền phó của bạn đã chọn ${pick2}.`;
+      case "zh-Hans":
+        return `你的大副选择了${pick2}。`;
+      case "zh-Hant":
+        return `你的大副選擇了${pick2}。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé þîçķéð ${pick2}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate picked ‬${pick2}‮.‬`;
+    }
+    return `Your first mate picked ${pick2}.`;
+  }
+  function contributionAskTaskReason(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب: ${reason}`;
+      case "de":
+        return `Warum: ${reason}`;
+      case "es":
+        return `Por qué: ${reason}`;
+      case "fr":
+        return `Pourquoi : ${reason}`;
+      case "ja":
+        return `理由：${reason}`;
+      case "ko":
+        return `이유: ${reason}`;
+      case "pt-BR":
+        return `Por quê: ${reason}`;
+      case "ru":
+        return `Почему: ${reason}`;
+      case "vi":
+        return `Vì sao: ${reason}`;
+      case "zh-Hans":
+        return `原因：${reason}`;
+      case "zh-Hant":
+        return `原因：${reason}`;
+      case "en-XA":
+        return `[Ŵĥý: ${reason} ~~]`;
+      case "ar-XB":
+        return `‮Why: ‬${reason}`;
+    }
+    return `Why: ${reason}`;
+  }
+  function contributionAskTaskTitle(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى أين يذهب ${task}؟`;
+      case "de":
+        return `Wohin soll ${task} gehen?`;
+      case "es":
+        return `¿A dónde va ${task}?`;
+      case "fr":
+        return `Où doit aller ${task} ?`;
+      case "ja":
+        return `${task} はどこへ送りますか？`;
+      case "ko":
+        return `${task}을(를) 어디로 보낼까요?`;
+      case "pt-BR":
+        return `Para onde vai ${task}?`;
+      case "ru":
+        return `Куда направить ${task}?`;
+      case "vi":
+        return `${task} sẽ đi đâu?`;
+      case "zh-Hans":
+        return `${task}应去哪里？`;
+      case "zh-Hant":
+        return `${task}應去哪裡？`;
+      case "en-XA":
+        return `[Ŵĥéŕé šĥöûļð ${task} ĝö? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Where should ‬${task}‮ go?‬`;
+    }
+    return `Where should ${task} go?`;
+  }
+  function contributionKeepShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء في نسختي المتشعّبة`;
+      case "de":
+        return `In meinem Fork behalten`;
+      case "es":
+        return `Mantener en mi bifurcación`;
+      case "fr":
+        return `Garder dans mon fork`;
+      case "ja":
+        return `フォーク内に残す`;
+      case "ko":
+        return `포크에 두기`;
+      case "pt-BR":
+        return `Manter no meu fork`;
+      case "ru":
+        return `Оставить в моём форке`;
+      case "vi":
+        return `Giữ trong bản fork của tôi`;
+      case "zh-Hans":
+        return `留在我的 fork`;
+      case "zh-Hant":
+        return `留在我的 fork`;
+      case "en-XA":
+        return `[Ķééþ îñ ɱý ƒöŕķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Keep in my fork‬`;
+    }
+    return `Keep in my fork`;
+  }
+  function contributionTargetAsk(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام الجديدة في ${project} تسأل الآن عن وجهة كل تغيير.`;
+      case "de":
+        return `Neue Aufgaben in ${project} fragen jetzt, wohin jede Änderung geht.`;
+      case "es":
+        return `Las tareas nuevas en ${project} ahora preguntan a dónde va cada cambio.`;
+      case "fr":
+        return `Les nouvelles tâches de ${project} demandent maintenant où va chaque modification.`;
+      case "ja":
+        return `${project} の新しいタスクは、変更ごとに行き先を尋ねます。`;
+      case "ko":
+        return `${project}의 새 작업은 이제 변경마다 어디로 갈지 물어요.`;
+      case "pt-BR":
+        return `As tarefas novas em ${project} agora perguntam para onde vai cada alteração.`;
+      case "ru":
+        return `Новые задачи в ${project} теперь спрашивают, куда идёт каждое изменение.`;
+      case "vi":
+        return `Các tác vụ mới trong ${project} giờ hỏi mỗi thay đổi sẽ đi đâu.`;
+      case "zh-Hans":
+        return `${project} 中的新任务现在会询问每项改动去往哪里。`;
+      case "zh-Hant":
+        return `${project} 中的新任務現在會詢問每一項變更要去哪裡。`;
+      case "en-XA":
+        return `[Ñéŵ ţášķš îñ ${project} ñöŵ ášķ ŵĥéŕé éáçĥ çĥáñĝé ĝöéš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New tasks in ‬${project}‮ now ask where each change goes.‬`;
+    }
+    return `New tasks in ${project} now ask where each change goes.`;
   }
   function crewAPart() {
     switch (currentLanguage()) {
@@ -109752,33 +110069,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.`;
+        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.`;
       case "de":
-        return `Jede Token-Datei in diesem Ordner wird von Claude bereits verwendet, vor jedem im Terminal gesetzten Token. Es muss nichts importiert werden.`;
+        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.`;
       case "es":
-        return `Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.`;
+        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.`;
       case "fr":
-        return `Claude utilise déjà chaque fichier de jeton de ce dossier, avant tout jeton défini dans un terminal. Rien à importer.`;
+        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.`;
       case "ja":
-        return `このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。`;
       case "ko":
-        return `이 폴더의 모든 토큰 파일은 터미널에 설정된 토큰보다 먼저 Claude가 이미 사용하고 있습니다. 가져올 것은 없습니다.`;
+        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.`;
       case "pt-BR":
-        return `O Claude já usa cada arquivo de token desta pasta, antes de qualquer token definido em um terminal. Não há nada para importar.`;
+        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac.`;
       case "ru":
-        return `Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.`;
+        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.`;
       case "vi":
-        return `Mọi tệp mã trong thư mục này đều đã được Claude sử dụng, trước bất kỳ mã nào đặt trong terminal. Không cần nhập gì.`;
+        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.`;
       case "zh-Hans":
-        return `此文件夹中的每个令牌文件都已由 Claude 使用，优先于终端中设置的任何令牌。无需导入。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。`;
       case "zh-Hant":
-        return `此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。`;
       case "en-XA":
-        return `[Éṽéŕý ţöķéñ ƒîļé îñ ţĥîš ƒöļðéŕ îš áļŕéáðý îñ ûšé ƀý Çļáûðé, áĥéáð öƒ áñý ţöķéñ šéţ îñ á ţéŕɱîñáļ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.‬`;
+        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.‬`;
     }
-    return `Every token file in this folder is already in use by Claude, ahead of any token set in a terminal. Nothing needs importing.`;
+    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;
@@ -109905,37 +110222,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Named in your run settings.‬`;
     }
     return `Named in your run settings.`;
-  }
-  function settingsClaudeTokensInUse() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `قيد الاستخدام`;
-      case "de":
-        return `In Verwendung`;
-      case "es":
-        return `En uso`;
-      case "fr":
-        return `Utilisé`;
-      case "ja":
-        return `使用中`;
-      case "ko":
-        return `사용 중`;
-      case "pt-BR":
-        return `Em uso`;
-      case "ru":
-        return `Используется`;
-      case "vi":
-        return `Đang dùng`;
-      case "zh-Hans":
-        return `使用中`;
-      case "zh-Hant":
-        return `使用中`;
-      case "en-XA":
-        return `[Îñ ûšé ~~]`;
-      case "ar-XB":
-        return `‮In use‬`;
-    }
-    return `In use`;
   }
   function settingsClaudeTokensMakePrivate() {
     switch (currentLanguage()) {
@@ -110252,101 +110538,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Passed over‬`;
     }
     return `Passed over`;
-  }
-  function settingsClaudeTokensPin(input2) {
-    const account = input2.account;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تثبيت ${account}`;
-      case "de":
-        return `${account} anheften`;
-      case "es":
-        return `Fijar ${account}`;
-      case "fr":
-        return `Épingler ${account}`;
-      case "ja":
-        return `${account} を固定`;
-      case "ko":
-        return `${account} 고정`;
-      case "pt-BR":
-        return `Fixar ${account}`;
-      case "ru":
-        return `Закрепить аккаунт ${account}`;
-      case "vi":
-        return `Ghim ${account}`;
-      case "zh-Hans":
-        return `固定 ${account}`;
-      case "zh-Hant":
-        return `固定 ${account}`;
-      case "en-XA":
-        return `[Þîñ ${account} ~~]`;
-      case "ar-XB":
-        return `‮Pin ‬${account}`;
-    }
-    return `Pin ${account}`;
-  }
-  function settingsClaudeTokensPinned() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `مثبّت`;
-      case "de":
-        return `Angeheftet`;
-      case "es":
-        return `Fijado`;
-      case "fr":
-        return `Épinglé`;
-      case "ja":
-        return `固定済み`;
-      case "ko":
-        return `고정됨`;
-      case "pt-BR":
-        return `Fixado`;
-      case "ru":
-        return `Закреплён`;
-      case "vi":
-        return `Đã ghim`;
-      case "zh-Hans":
-        return `已固定`;
-      case "zh-Hant":
-        return `已固定`;
-      case "en-XA":
-        return `[Þîññéð ~~]`;
-      case "ar-XB":
-        return `‮Pinned‬`;
-    }
-    return `Pinned`;
-  }
-  function settingsClaudeTokensPinnedUnusable(input2) {
-    const account = input2.account;
-    switch (currentLanguage()) {
-      case "ar":
-        return `الحساب ${account} مثبّت لكن ليس لديه رمز صالح، لذا يخدم حساب آخر.`;
-      case "de":
-        return `${account} ist angeheftet, hat aber kein nutzbares Token, daher übernimmt ein anderes Konto.`;
-      case "es":
-        return `${account} está fijada pero no tiene un token utilizable, así que sirve otra cuenta.`;
-      case "fr":
-        return `${account} est épinglé mais n’a pas de jeton utilisable, donc un autre compte sert.`;
-      case "ja":
-        return `${account} は固定されていますが使えるトークンがないため、別のアカウントが使われます。`;
-      case "ko":
-        return `${account}이(가) 고정되어 있지만 사용할 수 있는 토큰이 없어 다른 계정이 사용됩니다.`;
-      case "pt-BR":
-        return `${account} está fixada, mas não tem token utilizável, então outra conta atende.`;
-      case "ru":
-        return `Аккаунт ${account} закреплён, но у него нет пригодного токена, поэтому работает другой аккаунт.`;
-      case "vi":
-        return `${account} đã được ghim nhưng không có mã dùng được, nên tài khoản khác sẽ phục vụ.`;
-      case "zh-Hans":
-        return `${account} 已固定，但没有可用的令牌，所以由其他账户提供服务。`;
-      case "zh-Hant":
-        return `${account} 已固定，但沒有可用的權杖，所以由其他帳號提供服務。`;
-      case "en-XA":
-        return `[${account} îš þîññéð ƀûţ ĥáš ñö ûšáƀļé ţöķéñ, šö áñöţĥéŕ áççöûñţ šéŕṽéš. ~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${account}‮ is pinned but has no usable token, so another account serves.‬`;
-    }
-    return `${account} is pinned but has no usable token, so another account serves.`;
   }
   function settingsClaudeTokensProblemBusy() {
     switch (currentLanguage()) {
@@ -110782,37 +110973,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A token program or pool in your run settings comes first, so this folder is not used.`;
   }
-  function settingsClaudeTokensRouteSignIn() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يوجد هنا رمز صالح للاستخدام، لذا سيستخدم التشغيل التالي تسجيل الدخول عبر متصفح Claude نفسه. أضف رمزًا لاستخدام المجلد بدلًا من ذلك.`;
-      case "de":
-        return `Hier ist kein Token nutzbar, daher verwendet der nächste Start die eigene Browser-Anmeldung von Claude. Füge ein Token hinzu, um stattdessen den Ordner zu nutzen.`;
-      case "es":
-        return `Ningún token de aquí es utilizable, así que el próximo inicio usa el inicio de sesión del navegador de Claude. Añade un token para usar la carpeta.`;
-      case "fr":
-        return `Aucun jeton ici n’est utilisable, donc le prochain lancement utilise la connexion par navigateur de Claude. Ajoutez un jeton pour utiliser le dossier.`;
-      case "ja":
-        return `ここに使えるトークンがないため、次回の起動では Claude 自身のブラウザサインインを使います。フォルダを使うにはトークンを追加してください。`;
-      case "ko":
-        return `여기에는 사용할 수 있는 토큰이 없어 다음 실행에서는 Claude 자체의 브라우저 로그인을 사용합니다. 폴더를 쓰려면 토큰을 추가하세요.`;
-      case "pt-BR":
-        return `Nenhum token aqui é utilizável, então a próxima execução usa o login pelo navegador do próprio Claude. Adicione um token para usar a pasta.`;
-      case "ru":
-        return `Здесь нет пригодного токена, поэтому следующий запуск использует вход Claude через браузер. Добавьте токен, чтобы вместо этого использовать папку.`;
-      case "vi":
-        return `Không có mã nào ở đây dùng được, nên lần khởi chạy tiếp theo dùng đăng nhập trình duyệt riêng của Claude. Hãy thêm mã để dùng thư mục này.`;
-      case "zh-Hans":
-        return `这里没有可用的令牌，所以下次启动会使用 Claude 自带的浏览器登录。添加令牌即可改用此文件夹。`;
-      case "zh-Hant":
-        return `這裡沒有可用的權杖，所以下次啟動會使用 Claude 本身的瀏覽器登入。新增權杖即可改用此資料夾。`;
-      case "en-XA":
-        return `[Ñö ţöķéñ ĥéŕé îš ûšáƀļé, šö ţĥé ñéẋţ ļáûñçĥ ûšéš Çļáûðé’š öŵñ ƀŕöŵšéŕ šîĝñ-îñ. Åðð á ţöķéñ ţö ûšé ţĥé ƒöļðéŕ îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No token here is usable, so the next launch uses Claude’s own browser sign-in. Add a token to use the folder instead.‬`;
-    }
-    return `No token here is usable, so the next launch uses Claude’s own browser sign-in. Add a token to use the folder instead.`;
-  }
   function settingsClaudeTokensSendCode() {
     switch (currentLanguage()) {
       case "ar":
@@ -110967,38 +111127,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Claude setup tokens‬`;
     }
     return `Claude setup tokens`;
-  }
-  function settingsClaudeTokensUnpin(input2) {
-    const account = input2.account;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إلغاء تثبيت ${account}`;
-      case "de":
-        return `${account} lösen`;
-      case "es":
-        return `Desfijar ${account}`;
-      case "fr":
-        return `Désépingler ${account}`;
-      case "ja":
-        return `${account} の固定を解除`;
-      case "ko":
-        return `${account} 고정 해제`;
-      case "pt-BR":
-        return `Desafixar ${account}`;
-      case "ru":
-        return `Открепить аккаунт ${account}`;
-      case "vi":
-        return `Bỏ ghim ${account}`;
-      case "zh-Hans":
-        return `取消固定 ${account}`;
-      case "zh-Hant":
-        return `取消固定 ${account}`;
-      case "en-XA":
-        return `[Ûñþîñ ${account} ~~]`;
-      case "ar-XB":
-        return `‮Unpin ‬${account}`;
-    }
-    return `Unpin ${account}`;
   }
   function settingsClaudeTokensUnusable() {
     switch (currentLanguage()) {
@@ -193864,6 +193992,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupTokenClient,
+    accountsSetupTokenMissing,
+    accountsSetupTokenRow,
     accountsUseSavedResetsSignInFirst,
     attachCancelled,
     automationEventsSkipped,
@@ -194627,6 +194758,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerTooLargeForHome,
     composerTooLongShorten,
     composerWordsOnly,
+    contributionAskEachChange,
+    contributionAskTaskBody,
+    contributionAskTaskPick,
+    contributionAskTaskReason,
+    contributionAskTaskTitle,
+    contributionKeepShort,
+    contributionTargetAsk,
     crewAPart,
     crewFirstmateLabel,
     crewModelNames,
@@ -196490,7 +196628,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudeTokensFolder,
     settingsClaudeTokensFolderMissing,
     settingsClaudeTokensFolderRunSettings,
-    settingsClaudeTokensInUse,
     settingsClaudeTokensMakePrivate,
     settingsClaudeTokensMakePrivateFor,
     settingsClaudeTokensNone,
@@ -196501,9 +196638,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudeTokensPassedNotOwn,
     settingsClaudeTokensPassedOpen,
     settingsClaudeTokensPassedTitle,
-    settingsClaudeTokensPin,
-    settingsClaudeTokensPinned,
-    settingsClaudeTokensPinnedUnusable,
     settingsClaudeTokensProblemBusy,
     settingsClaudeTokensProblemCancelled,
     settingsClaudeTokensProblemClient,
@@ -196518,13 +196652,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsClaudeTokensRefused,
     settingsClaudeTokensReplace,
     settingsClaudeTokensRouteRunSettings,
-    settingsClaudeTokensRouteSignIn,
     settingsClaudeTokensSendCode,
     settingsClaudeTokensStart,
     settingsClaudeTokensStarting,
     settingsClaudeTokensTerminal,
     settingsClaudeTokensTitle,
-    settingsClaudeTokensUnpin,
     settingsClaudeTokensUnusable,
     settingsClaudeTokensWaiting,
     settingsCommandStartAtLogin,
@@ -199407,6 +199539,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupTokenClient": [],
+    "accountsSetupTokenMissing": [],
+    "accountsSetupTokenRow": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "attachCancelled": ["name"],
     "automationEventsSkipped": [],
@@ -200170,6 +200305,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerTooLargeForHome": [],
     "composerTooLongShorten": [],
     "composerWordsOnly": [],
+    "contributionAskEachChange": [],
+    "contributionAskTaskBody": ["fork", "project", "upstream"],
+    "contributionAskTaskPick": ["pick"],
+    "contributionAskTaskReason": ["reason"],
+    "contributionAskTaskTitle": ["task"],
+    "contributionKeepShort": [],
+    "contributionTargetAsk": ["project"],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
     "crewModelNames": [],
@@ -202033,7 +202175,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudeTokensFolder": ["path"],
     "settingsClaudeTokensFolderMissing": [],
     "settingsClaudeTokensFolderRunSettings": [],
-    "settingsClaudeTokensInUse": [],
     "settingsClaudeTokensMakePrivate": [],
     "settingsClaudeTokensMakePrivateFor": ["name"],
     "settingsClaudeTokensNone": [],
@@ -202044,9 +202185,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudeTokensPassedNotOwn": ["name"],
     "settingsClaudeTokensPassedOpen": ["name"],
     "settingsClaudeTokensPassedTitle": [],
-    "settingsClaudeTokensPin": ["account"],
-    "settingsClaudeTokensPinned": [],
-    "settingsClaudeTokensPinnedUnusable": ["account"],
     "settingsClaudeTokensProblemBusy": [],
     "settingsClaudeTokensProblemCancelled": [],
     "settingsClaudeTokensProblemClient": [],
@@ -202061,13 +202199,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsClaudeTokensRefused": [],
     "settingsClaudeTokensReplace": [],
     "settingsClaudeTokensRouteRunSettings": [],
-    "settingsClaudeTokensRouteSignIn": [],
     "settingsClaudeTokensSendCode": [],
     "settingsClaudeTokensStart": [],
     "settingsClaudeTokensStarting": [],
     "settingsClaudeTokensTerminal": [],
     "settingsClaudeTokensTitle": [],
-    "settingsClaudeTokensUnpin": ["account"],
     "settingsClaudeTokensUnusable": [],
     "settingsClaudeTokensWaiting": [],
     "settingsCommandStartAtLogin": [],
@@ -213732,6 +213868,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
     /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription. An older home is not told it.
+     */
+    setupToken: boolean().optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -215711,7 +215853,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     fullName: string().min(1),
     origin: string().url()
   });
-  const contributionDestinationSchema = _enum(["upstream", "fork"]);
+  const contributionDestinationSchema = _enum(["upstream", "fork", "ask"]);
   const contributionRouteSchema = strictObject({
     upstream: contributionProjectSchema,
     fork: contributionProjectSchema.nullable(),

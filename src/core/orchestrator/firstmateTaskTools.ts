@@ -130,7 +130,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
   };
   return {
     checkInto: intoChecker({ repos: host.options.repos, tasks }),
-    plan: ({ captainStop, ...input }) => {
+    plan: ({ captainStop, contributionPick, ...input }) => {
       let record: TaskRecord;
       try {
         const origin = host.asks.startOrigin();
@@ -141,6 +141,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           return { taskId: "", key: "", text: caught.message };
         throw caught;
       }
+      // The first mate's own judgment of where this change belongs, recorded
+      // before anything starts, so the card the captain answers defaults to it.
+      if (contributionPick) tasks.delivery.recordChangeEvidence(record.id, { contributionPick });
       host.asks.attach(record.id, "create_task", true);
       // The captain asked for it to wait, as when they chose to file it for
       // later (INF-4165 finding 3): recorded at filing, so the next-move

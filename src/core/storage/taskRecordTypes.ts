@@ -408,6 +408,16 @@ export type TaskDelivery = {
   publicationPushOrigin?: string;
   /** The selected contribution route stays with this task after project settings change. */
   contribution?: import("@shared/contributions").ContributionRoute;
+  /**
+   * The first mate's pick for this change and its one-line reason, recorded
+   * when it filed the change in a project that asks on each change (`
+   * docs/forge.md`, "Contributing through an owned fork"). The card the captain
+   * answers defaults to it; the resolved route is `contribution`, never this.
+   */
+  contributionPick?: {
+    destination: import("@shared/contributions").ContributionPick;
+    reason?: string;
+  };
   contributionState?: import("@shared/contributions").ContributionState;
   /**
    * Whether a person's review still holds the task's pull request, as its

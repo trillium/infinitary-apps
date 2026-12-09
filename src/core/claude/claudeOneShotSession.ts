@@ -20,6 +20,7 @@ import {
 } from "./claudeQueryCore";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 import { redactSetupToken } from "./claudeSetupToken";
+import { readHandedToken } from "./setupTokens";
 
 /**
  * The question's one-shot on Claude: ONE query, its one answer read off it,
@@ -103,17 +104,17 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
       const policy = await readClaudeWorkSettings(this.deps.resolveWorkSettings);
       // Abort and dispose settle the turn and return the lease while settings are pending.
       if (!this.turn) return;
-      const setupToken = await this.deps.setupToken?.().catch(() => undefined);
+      const handed = await readHandedToken(this.deps.setupToken, this.accountId);
       if (!this.turn) return;
       const options = claudeSessionOptions({
         spec: this.spec,
         env: this.env,
         configDir: configDirFor(this.deps, this.accountId),
         executable: resolveClaudeExecutable(this.env),
-        stderr: (data) => this.deps.log?.(redactSetupToken(data.trimEnd(), setupToken)),
+        stderr: (data) => this.deps.log?.(redactSetupToken(data.trimEnd(), handed?.token)),
         exit,
         ...(this.access ? { access: this.access } : {}),
-        ...(setupToken ? { setupToken } : {}),
+        ...(handed ? { setupToken: handed.token, setupTokenHandoff: handed.handoff } : {}),
         mode: claudeRequestedMode(policy, "app-tools"),
       });
       query = (this.deps.query ?? sdkQuery)({ prompt: input, options });

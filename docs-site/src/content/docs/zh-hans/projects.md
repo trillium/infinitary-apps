@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "086869503c9fdaae"
+    "872e01712cbd5a87"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -205,6 +205,14 @@ Infinitary 重新启动后会记住你的聚焦。
 - **本地合并**：改动在这台电脑上合并到项目中，不经过拉取请求。
 
 只存在于这台电脑上的项目只提供 **本地合并**。
+
+当这个项目是你从别的项目 fork 出来的仓库时，**Target project** 提供 **Original project**、**My fork** 和 **每次改动都询问**。
+**Original project** 会把每个改动从你的 fork 以拉取请求发给你 fork 的那个项目。
+**My fork** 把改动留在你的 fork 里。
+**每次改动都询问** 每次都会询问：在改动开始之前，一张卡片会点明它，并在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之间询问它该去哪里。
+你的大副会根据它在项目里读到的内容，附上一行理由给出一个建议，卡片就以这个建议开始；没有建议时以 **Keep in my fork** 开始。
+**Contribute to original** 会把这一项改动从原始项目的主分支开始，发送到原始项目，即使这个项目平时只在本地构建。
+你的回答不会改变项目自己的选择，所以下一项改动还会再问。
 
 改动准备好后，负责它的船员会给你一张合并卡片。
 卡片上的按钮会说明它做什么，例如 **合并拉取请求**、**合并分支** 或 **随下一批改动合并**。

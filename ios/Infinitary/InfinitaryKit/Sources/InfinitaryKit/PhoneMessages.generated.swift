@@ -398,6 +398,9 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
+    public static func `accountsSetupTokenClient`() -> String { PhoneWords.format("accountsSetupTokenClient", []) }
+    public static func `accountsSetupTokenMissing`() -> String { PhoneWords.format("accountsSetupTokenMissing", []) }
+    public static func `accountsSetupTokenRow`() -> String { PhoneWords.format("accountsSetupTokenRow", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
@@ -1300,6 +1303,13 @@ public enum PhoneMessages {
     public static func `composerTooLargeForHome`() -> String { PhoneWords.format("composerTooLargeForHome", []) }
     public static func `composerTooLongShorten`() -> String { PhoneWords.format("composerTooLongShorten", []) }
     public static func `composerWordsOnly`() -> String { PhoneWords.format("composerWordsOnly", []) }
+    public static func `contributionAskEachChange`() -> String { PhoneWords.format("contributionAskEachChange", []) }
+    public static func `contributionAskTaskBody`(`fork`: String, `project`: String, `upstream`: String) -> String { PhoneWords.format("contributionAskTaskBody", [`fork`, `project`, `upstream`]) }
+    public static func `contributionAskTaskPick`(`pick`: String) -> String { PhoneWords.format("contributionAskTaskPick", [`pick`]) }
+    public static func `contributionAskTaskReason`(`reason`: String) -> String { PhoneWords.format("contributionAskTaskReason", [`reason`]) }
+    public static func `contributionAskTaskTitle`(`task`: String) -> String { PhoneWords.format("contributionAskTaskTitle", [`task`]) }
+    public static func `contributionKeepShort`() -> String { PhoneWords.format("contributionKeepShort", []) }
+    public static func `contributionTargetAsk`(`project`: String) -> String { PhoneWords.format("contributionTargetAsk", [`project`]) }
     public static func `crewAPart`() -> String { PhoneWords.format("crewAPart", []) }
     public static func `crewFirstmateLabel`(`state`: String) -> String { PhoneWords.format("crewFirstmateLabel", [`state`]) }
     public static func `crewModelNames`() -> String { PhoneWords.format("crewModelNames", []) }
@@ -4295,7 +4305,6 @@ public enum PhoneMessages {
     public static func `settingsClaudeTokensFolder`(`path`: String) -> String { PhoneWords.format("settingsClaudeTokensFolder", [`path`]) }
     public static func `settingsClaudeTokensFolderMissing`() -> String { PhoneWords.format("settingsClaudeTokensFolderMissing", []) }
     public static func `settingsClaudeTokensFolderRunSettings`() -> String { PhoneWords.format("settingsClaudeTokensFolderRunSettings", []) }
-    public static func `settingsClaudeTokensInUse`() -> String { PhoneWords.format("settingsClaudeTokensInUse", []) }
     public static func `settingsClaudeTokensMakePrivate`() -> String { PhoneWords.format("settingsClaudeTokensMakePrivate", []) }
     public static func `settingsClaudeTokensMakePrivateFor`(`name`: String) -> String { PhoneWords.format("settingsClaudeTokensMakePrivateFor", [`name`]) }
     public static func `settingsClaudeTokensNone`() -> String { PhoneWords.format("settingsClaudeTokensNone", []) }
@@ -4306,9 +4315,6 @@ public enum PhoneMessages {
     public static func `settingsClaudeTokensPassedNotOwn`(`name`: String) -> String { PhoneWords.format("settingsClaudeTokensPassedNotOwn", [`name`]) }
     public static func `settingsClaudeTokensPassedOpen`(`name`: String) -> String { PhoneWords.format("settingsClaudeTokensPassedOpen", [`name`]) }
     public static func `settingsClaudeTokensPassedTitle`() -> String { PhoneWords.format("settingsClaudeTokensPassedTitle", []) }
-    public static func `settingsClaudeTokensPin`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokensPin", [`account`]) }
-    public static func `settingsClaudeTokensPinned`() -> String { PhoneWords.format("settingsClaudeTokensPinned", []) }
-    public static func `settingsClaudeTokensPinnedUnusable`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokensPinnedUnusable", [`account`]) }
     public static func `settingsClaudeTokensProblemBusy`() -> String { PhoneWords.format("settingsClaudeTokensProblemBusy", []) }
     public static func `settingsClaudeTokensProblemCancelled`() -> String { PhoneWords.format("settingsClaudeTokensProblemCancelled", []) }
     public static func `settingsClaudeTokensProblemClient`() -> String { PhoneWords.format("settingsClaudeTokensProblemClient", []) }
@@ -4323,13 +4329,11 @@ public enum PhoneMessages {
     public static func `settingsClaudeTokensRefused`() -> String { PhoneWords.format("settingsClaudeTokensRefused", []) }
     public static func `settingsClaudeTokensReplace`() -> String { PhoneWords.format("settingsClaudeTokensReplace", []) }
     public static func `settingsClaudeTokensRouteRunSettings`() -> String { PhoneWords.format("settingsClaudeTokensRouteRunSettings", []) }
-    public static func `settingsClaudeTokensRouteSignIn`() -> String { PhoneWords.format("settingsClaudeTokensRouteSignIn", []) }
     public static func `settingsClaudeTokensSendCode`() -> String { PhoneWords.format("settingsClaudeTokensSendCode", []) }
     public static func `settingsClaudeTokensStart`() -> String { PhoneWords.format("settingsClaudeTokensStart", []) }
     public static func `settingsClaudeTokensStarting`() -> String { PhoneWords.format("settingsClaudeTokensStarting", []) }
     public static func `settingsClaudeTokensTerminal`() -> String { PhoneWords.format("settingsClaudeTokensTerminal", []) }
     public static func `settingsClaudeTokensTitle`() -> String { PhoneWords.format("settingsClaudeTokensTitle", []) }
-    public static func `settingsClaudeTokensUnpin`(`account`: String) -> String { PhoneWords.format("settingsClaudeTokensUnpin", [`account`]) }
     public static func `settingsClaudeTokensUnusable`() -> String { PhoneWords.format("settingsClaudeTokensUnusable", []) }
     public static func `settingsClaudeTokensWaiting`() -> String { PhoneWords.format("settingsClaudeTokensWaiting", []) }
     public static func `settingsCommandStartAtLogin`() -> String { PhoneWords.format("settingsCommandStartAtLogin", []) }
@@ -7215,6 +7219,9 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
+        "accountsSetupTokenClient": [],
+        "accountsSetupTokenMissing": [],
+        "accountsSetupTokenRow": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityPanelLinesLabel": [],
         "attachCancelled": ["name"],
@@ -8117,6 +8124,13 @@ extension PhoneWords {
         "composerTooLargeForHome": [],
         "composerTooLongShorten": [],
         "composerWordsOnly": [],
+        "contributionAskEachChange": [],
+        "contributionAskTaskBody": ["fork", "project", "upstream"],
+        "contributionAskTaskPick": ["pick"],
+        "contributionAskTaskReason": ["reason"],
+        "contributionAskTaskTitle": ["task"],
+        "contributionKeepShort": [],
+        "contributionTargetAsk": ["project"],
         "crewAPart": [],
         "crewFirstmateLabel": ["state"],
         "crewModelNames": [],
@@ -11112,7 +11126,6 @@ extension PhoneWords {
         "settingsClaudeTokensFolder": ["path"],
         "settingsClaudeTokensFolderMissing": [],
         "settingsClaudeTokensFolderRunSettings": [],
-        "settingsClaudeTokensInUse": [],
         "settingsClaudeTokensMakePrivate": [],
         "settingsClaudeTokensMakePrivateFor": ["name"],
         "settingsClaudeTokensNone": [],
@@ -11123,9 +11136,6 @@ extension PhoneWords {
         "settingsClaudeTokensPassedNotOwn": ["name"],
         "settingsClaudeTokensPassedOpen": ["name"],
         "settingsClaudeTokensPassedTitle": [],
-        "settingsClaudeTokensPin": ["account"],
-        "settingsClaudeTokensPinned": [],
-        "settingsClaudeTokensPinnedUnusable": ["account"],
         "settingsClaudeTokensProblemBusy": [],
         "settingsClaudeTokensProblemCancelled": [],
         "settingsClaudeTokensProblemClient": [],
@@ -11140,13 +11150,11 @@ extension PhoneWords {
         "settingsClaudeTokensRefused": [],
         "settingsClaudeTokensReplace": [],
         "settingsClaudeTokensRouteRunSettings": [],
-        "settingsClaudeTokensRouteSignIn": [],
         "settingsClaudeTokensSendCode": [],
         "settingsClaudeTokensStart": [],
         "settingsClaudeTokensStarting": [],
         "settingsClaudeTokensTerminal": [],
         "settingsClaudeTokensTitle": [],
-        "settingsClaudeTokensUnpin": ["account"],
         "settingsClaudeTokensUnusable": [],
         "settingsClaudeTokensWaiting": [],
         "settingsCommandStartAtLogin": [],

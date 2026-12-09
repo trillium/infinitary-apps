@@ -1,7 +1,6 @@
 import { ClaudeAuthBackend, type ClaudeAuthBackendOptions } from "./claudeAuth";
 import { describeClaudeClient, primeClaudeExecutable } from "./claudeCli";
-import { readSetupToken } from "./claudeSetupToken";
-import { adoptDefaultTokenFolder } from "./claudeTokenFolder";
+import { readSetupToken, setupTokenRoute } from "./claudeSetupToken";
 
 /**
  * The Claude account backend and what must be learned about the machine's
@@ -15,14 +14,28 @@ export function startHomeClaude(deps: {
   loginPath: Promise<unknown>;
   keychain: ClaudeAuthBackendOptions["keychain"];
   renewalRecord: string | undefined;
+  /** This Mac's setup-token folder, when the installed app adopts it. */
+  tokenDir?: string;
+  /** A test's stand-in for the client probe. Production omits it. */
+  available?: () => boolean;
+  /** A test's stand-in for the settings reader. Production omits it. */
+  access?: ClaudeAuthBackendOptions["access"];
 }): ClaudeAuthBackend {
   void deps.loginPath
     .then(() => primeClaudeExecutable())
     .then(() => console.info(`[claude-client] ${describeClaudeClient()}`));
-  adoptDefaultTokenFolder();
   return new ClaudeAuthBackend({
     keychain: deps.keychain,
-    setupToken: () => readSetupToken(),
     renewalRecord: deps.renewalRecord,
+    // A run's program or pool is this account's access. A folder file is not:
+    // each file is its own account. Health must still see the run's token.
+    setupToken: async () => {
+      const route = setupTokenRoute();
+      if (route !== "program" && route !== "pool") return undefined;
+      return readSetupToken();
+    },
+    ...(deps.tokenDir ? { setupTokenDir: deps.tokenDir } : {}),
+    ...(deps.available ? { available: deps.available } : {}),
+    ...(deps.access ? { access: deps.access } : {}),
   });
 }

@@ -34,7 +34,7 @@ export function signInsNowOf(said: ComputerSignIns, now: number): SignInsNow {
       label: row.label,
       enabled: row.enabled,
       onTerminalLogin: row.claudeLogin === "terminal" || row.antigravityLogin === "terminal",
-      onAccess: row.access !== undefined,
+      onAccess: row.access !== undefined || row.setupToken === true,
       spent: standingCutOff(row, now)?.class === "no_headroom",
       ...(row.organization ? { organization: row.organization } : {}),
     })),

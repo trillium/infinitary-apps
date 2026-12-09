@@ -259,6 +259,8 @@ type RecordUsageInput = {
 };
 
 export type SetupExtras = {
+  /** The project question a change meets before it starts; absent, none. */
+  prepareContribution?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["prepareContribution"];
   /** The integrations a task reaches (docs/integrations.md); absent, none. */
   integrations?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["integrations"];
   realRouter?: (
@@ -668,6 +670,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
         }
       : {}),
     ...(extras.accounts ? { accounts: extras.accounts } : {}),
+    ...(extras.prepareContribution ? { prepareContribution: extras.prepareContribution } : {}),
     ...(extras.integrations ? { integrations: extras.integrations } : {}),
     ...(extras.accountlessServes ? { accountlessServes: extras.accountlessServes } : {}),
     ...(extras.accountlessModels ? { accountlessModels: extras.accountlessModels } : {}),

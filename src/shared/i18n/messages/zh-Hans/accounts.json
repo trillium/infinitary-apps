@@ -56,8 +56,8 @@
   "accountsClaudeSetupTokenInUse": "正在使用这次运行获得的 Claude 设置令牌。",
   "accountsClaudeSetupTokenLabel": "来自 Claude 设置令牌",
   "accountsClaudeSetupTokenPaused": "Claude 拒绝了设置令牌。",
-  "accountsClaudeSetupTokenRefused": "工作已暂停，因为 Claude 拒绝了设置令牌。请在令牌命令读取的地方替换它，然后点按“重试”。",
-  "accountsClaudeSetupTokenRefusedLine": "Claude 拒绝了设置令牌 - 请替换它，然后点按“重试”",
+  "accountsClaudeSetupTokenRefused": "工作已暂停，因为 Claude 拒绝了设置令牌。请替换令牌文件，然后点按“重试”。",
+  "accountsClaudeSetupTokenRefusedLine": "Claude 拒绝了设置令牌 - 请替换令牌文件，然后点按“重试”",
   "accountsClaudeSetupTokenRenew": "替换设置令牌，然后选择“重试”。",
   "accountsCodeStepCopyAndOpen": "复制代码并打开 {site}",
   "accountsCodeStepEnter": "在 {site} 上输入此代码：",
@@ -417,5 +417,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "为让等待中的工作继续，Infinitary 使用了 {account} 的一次已保存的重置。它正在重新检查额度。",
   "accountsSavedResetUsedChecking": "已使用 {account} 的一次已保存的重置。Infinitary 正在重新检查它的额度。",
+  "accountsSetupTokenClient": "此 Claude 客户端过旧，无法读取设置令牌文件。Claude Code 2.1.337 或更高版本可以读取。",
+  "accountsSetupTokenMissing": "设置令牌文件缺失。",
+  "accountsSetupTokenRow": "设置令牌",
   "accountsUseSavedResetsSignInFirst": "Codex 尚未登录 {account}，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。"
 }

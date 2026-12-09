@@ -56,8 +56,8 @@
   "accountsClaudeSetupTokenInUse": "Usando o token de configuração do Claude dado a esta execução.",
   "accountsClaudeSetupTokenLabel": "com um token de configuração do Claude",
   "accountsClaudeSetupTokenPaused": "O Claude recusou o token de configuração.",
-  "accountsClaudeSetupTokenRefused": "O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua-o onde o comando do token o lê e clique em Tentar de novo.",
-  "accountsClaudeSetupTokenRefusedLine": "o Claude recusou o token de configuração - substitua-o e clique em Tentar de novo",
+  "accountsClaudeSetupTokenRefused": "O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua o arquivo do token e clique em Tentar de novo.",
+  "accountsClaudeSetupTokenRefusedLine": "o Claude recusou o token de configuração - substitua o arquivo do token e clique em Tentar de novo",
   "accountsClaudeSetupTokenRenew": "Substitua o token de configuração e escolha Tentar de novo.",
   "accountsCodeStepCopyAndOpen": "Copiar código e abrir {site}",
   "accountsCodeStepEnter": "Digite este código no {site}:",
@@ -433,5 +433,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "O Infinitary usou uma redefinição salva de {account} para o trabalho em espera continuar. Ele está lendo a franquia de novo.",
   "accountsSavedResetUsedChecking": "Uma redefinição salva de {account} foi usada. O Infinitary está lendo a franquia de novo.",
+  "accountsSetupTokenClient": "Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.",
+  "accountsSetupTokenMissing": "O arquivo do token de configuração está ausente.",
+  "accountsSetupTokenRow": "Token de configuração",
   "accountsUseSavedResetsSignInFirst": "O Codex ainda não fez login em {account}, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex."
 }

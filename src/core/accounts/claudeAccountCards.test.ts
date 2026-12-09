@@ -116,7 +116,12 @@ describe("the card asking an older Claude account to sign in once more", () => {
     const actions = withTokens.state.up.get("card-claude-own-folder-acct_max")?.actions ?? [];
     expect(actions.map((a) => [a.id, a.label, a.default === true, a.effect])).toEqual([
       ["sign-in", "Sign in", true, { kind: "host", op: "restore-account", arg: "acct_max" }],
-      ["use-setup-token", "Use a setup token", false, undefined],
+      [
+        "use-setup-token",
+        "Use a setup token",
+        false,
+        { kind: "host", op: "use-setup-token", arg: "acct_max" },
+      ],
     ]);
     expect(withTokens.state.up.get("card-antigravity-own-folder-acct_agy")?.actions).toHaveLength(
       1,

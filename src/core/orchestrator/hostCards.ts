@@ -979,6 +979,11 @@ export function claudeOwnFolderCard(input: {
               id: "use-setup-token",
               label: m.cardClaudeOwnFolderUseToken(),
               variant: "secondary" as const,
+              effect: {
+                kind: "host" as const,
+                op: "use-setup-token" as const,
+                arg: input.accountId,
+              },
             },
           ]
         : []),

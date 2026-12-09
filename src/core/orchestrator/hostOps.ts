@@ -308,6 +308,9 @@ export class HostOps {
         if (this.core.hooks().turnOnSavedResets?.(effect.arg) === "ran") return {};
         return { effect: { kind: "open", target: "subscriptions", useSavedResets: effect.arg } };
       }
+      case "use-setup-token":
+        // Told to the first mate in `CardActions`, which holds the clicked card.
+        return {};
       case "restore-account":
         return {
           effect: {

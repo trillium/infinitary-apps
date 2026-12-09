@@ -50,6 +50,8 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   [FSEVENTSD_AUTO_RESTART_OP]: "window",
   [FSEVENTSD_AUTO_OFF_OP]: "window",
   "restore-account": "window",
+  // The choice has a token file placed for the account, which a service never asks for.
+  "use-setup-token": "window",
   "move-flagship": "window",
   "retry-firstmate": "ordinary",
   "try-again": "ordinary",

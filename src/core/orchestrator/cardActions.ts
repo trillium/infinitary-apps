@@ -1110,6 +1110,7 @@ export class CardActions {
       return {};
     }
     if (effect) tellFirstmate();
+    const setupTokenChoice = effect?.kind === "host" && effect.op === "use-setup-token";
     switch (effect?.kind) {
       case "settle": {
         // Host-owned teardown: the host runs it instead of steering the
@@ -1214,6 +1215,8 @@ export class CardActions {
           this.answerRunCard(card, effect.arg, answers);
           return {};
         }
+        // The first mate gets the account its token file, so it hears this choice.
+        if (effect.op === "use-setup-token") break;
         return this.core.hostOps.runHostOp(effect, answers);
       default:
         break;
@@ -1239,11 +1242,12 @@ export class CardActions {
       );
       return {};
     }
-    if (cardId.startsWith(FIRSTMATE_CARD_PREFIX)) {
+    if (cardId.startsWith(FIRSTMATE_CARD_PREFIX) || setupTokenChoice) {
       const wake: TypedWake = {
         facts: {
           kind: "card-choice",
           to: "firstmate",
+          ...(setupTokenChoice ? { setupToken: true as const } : {}),
           source,
           card: {
             id: card.id,

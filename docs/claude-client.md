@@ -81,11 +81,11 @@ A carry that fails leaves the session reading the old folder, and its turn fails
 Retry on the first mate's "Your first mate hit a problem" card lets go of an idle seat's session (`FirstmateSeat.reopenForRetry`), so the retried words run on the same conversation opened again from its saved id, whose open carries the transcript as a restart's does, and nothing an open session still holds can repeat the failure.
 A sign-in that leaves the account on the Terminal's login, refused, cancelled or timed out, raises the card again, since the click answered it and nothing else offers that sign-in (`ClaudeAccountCards.signInEnded`).
 On a Mac app that adopts setup-token files (this fork, "A folder of setup tokens"), including a Mac that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
-The choice has no host effect, and a host card's choice with no effect only closes that card, so today it wakes no one and places no token.
-The account is then served by a `<email>.token` file placed in the token folder on that computer (`scripts/claude-token.ts send` copies one from another computer, `scripts/mint-setup-token.ts` mints one with a browser sign-in; neither prints a token).
+The choice is the host operation `use-setup-token` (`setup-token-choice`; a view that does not list that change gets Sign in alone): `CardActions` closes the card and wakes the first mate with a `card-choice` wake whose title names the account and the computer and whose words (`SETUP_TOKEN_WORDS`, `captainWakes.ts`) say what to do in general terms.
+The first mate gets the account a `<email>.token` file in the token folder on that computer: a crewmate in this repository copies one from another computer with `scripts/claude-token.ts send` or mints one with the captain's browser sign-in with `scripts/mint-setup-token.ts`; neither prints a token.
 Each computer adopts the folder again every minute, with no restart, and the file matches the account still on the Terminal's login by that login's email, so the card goes; a computer that runs work tells the home when that changed an account.
 A folder that cannot be read leaves every account as it is.
-`ClaudeAccountCards.tokenPathEnded` asks again for an account still on the Terminal's login as `signInEnded` does, but nothing calls it yet.
+`ClaudeAccountCards.tokenPathEnded` asks again for an account still on the Terminal's login as `signInEnded` does, but nothing calls it yet: the first mate has no way to say a token path failed, so the card returns at the next start.
 The Antigravity card keeps Sign in alone.
 The Terminal's login stays as it is; access set up for Claude Code has no sign-in and is never asked.
 One condition decides both the card and the row's own Sign in (`asksOwnFolderSignIn`): the account is on, still runs on the Terminal's login, and is not access set up for Claude Code, so the row and the card never disagree.

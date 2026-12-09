@@ -1216,7 +1216,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "帽子の色",
   "settingsKeyboardCursorlessColorsDescription": "帽子に使える色です。色が少ないと、1画面の帽子も少なくなります。",
-  "settingsKeyboardCursorlessDescription": "ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。{toggle} で帽子を表示/非表示、{take} でキーによる選択を始めます。",
+  "settingsKeyboardCursorlessDescription": "ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは {toggle} と {take} です。",
   "settingsKeyboardCursorlessHeight": "帽子の高さ",
   "settingsKeyboardCursorlessHeightDescription": "帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。",
   "settingsKeyboardCursorlessShapes": "帽子の形",

@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "ergänzen, hinzufügen, Kommentar, kommentieren";
 "commandFocusMainMessage" = "Zur Hauptnachricht gehen";
 "commandHatsTake" = "Wort über seinen Hut nehmen";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Hüte zeigen oder verbergen";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Computer des ersten Offiziers aktualisieren";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "Benutzerfarbe 3";
 "hatsColorUserColor4" = "Benutzerfarbe 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Hutmodus: %1$@. Tippe die Tasten eines Huts; Escape beendet.";
+"hatsModeLine" = "Hutmodus: %1$@. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.";
 "hatsNoHat" = "Kein Hut heißt %1$@";
 "hatsNoTextBox" = "Es gibt kein Textfeld, in das das Wort kommen könnte";
+"hatsNotEditable" = "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern";
 "hatsNothingToFollow" = "Dieses Wort ist kein Link und keine Schaltfläche";
-"hatsReadOnly" = "Dieser Text ist schreibgeschützt: Löschen und Ändern gehen nur in einem Textfeld";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Hutfarben";
 "settingsKeyboardCursorlessColorsDescription" = "Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.";
-"settingsKeyboardCursorlessDescription" = "Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. %2$@ zeigt oder verbirgt die Hüte, %1$@ nimmt ein Wort über seine Tasten.";
+"settingsKeyboardCursorlessDescription" = "Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind %2$@ und %1$@.";
 "settingsKeyboardCursorlessHeight" = "Huthöhe";
 "settingsKeyboardCursorlessHeightDescription" = "Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.";
 "settingsKeyboardCursorlessShapes" = "Hutformen";

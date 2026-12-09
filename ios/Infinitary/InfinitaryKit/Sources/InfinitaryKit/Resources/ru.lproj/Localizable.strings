@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "что добавить, комментарий";
 "commandFocusMainMessage" = "Перейти к главному сообщению";
 "commandHatsTake" = "Взять слово по его шляпе";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Показать или скрыть шляпы";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Обновить компьютер старпома";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "Свой цвет 3";
 "hatsColorUserColor4" = "Свой цвет 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Режим шляп: %1$@. Введите клавиши шляпы; Escape выходит.";
+"hatsModeLine" = "Режим шляп: %1$@. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.";
 "hatsNoHat" = "Нет шляпы с именем %1$@";
 "hatsNoTextBox" = "Нет текстового поля, куда можно перенести слово";
+"hatsNotEditable" = "Chuck и change работают только в полях сообщений";
 "hatsNothingToFollow" = "Это слово не ссылка и не кнопка";
-"hatsReadOnly" = "Этот текст только для чтения: chuck и change работают только в текстовом поле";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Цвета шляп";
 "settingsKeyboardCursorlessColorsDescription" = "Какие цвета может иметь шляпа. Меньше цветов — меньше шляп на экране.";
-"settingsKeyboardCursorlessDescription" = "Ставит цветную шляпу над словами в окне и называет слово по его шляпе. %2$@ показывает или скрывает шляпы, %1$@ берёт слово по его клавишам.";
+"settingsKeyboardCursorlessDescription" = "Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: %2$@ и %1$@.";
 "settingsKeyboardCursorlessHeight" = "Высота шляп";
 "settingsKeyboardCursorlessHeightDescription" = "Насколько шляпы приподняты над буквами, в процентах от размера текста.";
 "settingsKeyboardCursorlessShapes" = "Формы шляп";

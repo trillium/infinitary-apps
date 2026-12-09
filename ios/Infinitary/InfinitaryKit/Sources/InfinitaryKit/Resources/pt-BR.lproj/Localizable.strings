@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "algo a acrescentar, comentário, comentar";
 "commandFocusMainMessage" = "Ir para a mensagem principal";
 "commandHatsTake" = "Pegar uma palavra pelo chapéu";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Mostrar ou ocultar chapéus";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Atualizar o computador do imediato";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "Cor própria 3";
 "hatsColorUserColor4" = "Cor própria 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Modo chapéu: %1$@. Digite as teclas de um chapéu; Escape sai.";
+"hatsModeLine" = "Modo chapéu: %1$@. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.";
 "hatsNoHat" = "Nenhum chapéu se chama %1$@";
 "hatsNoTextBox" = "Não há caixa de texto para trazer a palavra";
+"hatsNotEditable" = "Chuck e change só funcionam nas caixas de mensagem";
 "hatsNothingToFollow" = "Essa palavra não é um link nem um botão";
-"hatsReadOnly" = "Esse texto é somente leitura: chuck e change só funcionam em uma caixa de texto";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Cores dos chapéus";
 "settingsKeyboardCursorlessColorsDescription" = "As cores que um chapéu pode ter. Menos cores significam menos chapéus em uma tela.";
-"settingsKeyboardCursorlessDescription" = "Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. %2$@ mostra ou oculta os chapéus e %1$@ pega uma palavra pelas teclas.";
+"settingsKeyboardCursorlessDescription" = "Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são %2$@ e %1$@.";
 "settingsKeyboardCursorlessHeight" = "Altura do chapéu";
 "settingsKeyboardCursorlessHeightDescription" = "Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.";
 "settingsKeyboardCursorlessShapes" = "Formas dos chapéus";

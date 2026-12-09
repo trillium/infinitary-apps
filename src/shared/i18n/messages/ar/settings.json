@@ -1316,7 +1316,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "ألوان القبعات",
   "settingsKeyboardCursorlessColorsDescription": "الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.",
-  "settingsKeyboardCursorlessDescription": "يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. اضغط {toggle} لإظهار القبعات أو إخفائها و{take} لاختيار كلمة بمفاتيحها.",
+  "settingsKeyboardCursorlessDescription": "يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي {toggle} و{take}.",
   "settingsKeyboardCursorlessHeight": "ارتفاع القبعة",
   "settingsKeyboardCursorlessHeightDescription": "مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.",
   "settingsKeyboardCursorlessShapes": "أشكال القبعات",

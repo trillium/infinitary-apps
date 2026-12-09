@@ -821,10 +821,7 @@ export class ClaudeAuthBackend implements AccountBackend {
     const made = await this.signOutMadeLogin(join(account.dir, MADE_LOGIN_FILE));
     clearKeychainLock(this.configDir());
     clearClaudeCredentialCache(this.configDir());
-    // The set-aside login is this account's own folder, kept for its
-    // transcripts. Sign it out so its Keychain item does not stay signed in.
-    // The folder stays: deleting it would drop those transcripts.
-    if (aside && aside !== own) await this.signOutFolderLogin(aside);
+    if (aside && aside !== own) await this.signOutOwnFolder(aside);
     if (own === undefined) return { login: made };
     const login = await this.signOutOwnFolder(own);
     return { login: made === "not-signed-out" ? made : login };

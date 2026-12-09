@@ -197,6 +197,13 @@ export class SetupTokenAccounts {
     return readSetupTokenMarker(this.host.storeDir(account.providerId, accountId)) !== undefined;
   }
 
+  /** Callers read the set-aside login here, so they do not rebuild the store path. */
+  loginFolder(accountId: string): string | undefined {
+    const account = this.host.live().find((entry) => entry.id === accountId);
+    if (!account) return undefined;
+    return readSetupTokenMarker(this.host.storeDir(account.providerId, accountId))?.loginFolder;
+  }
+
   private clearMarker(account: AccountRecord, loginFolder: string | undefined): void {
     const dir = this.host.storeDir(account.providerId, account.id);
     try {

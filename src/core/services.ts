@@ -241,7 +241,7 @@ export async function createServices(
   startTimings.mark("account-warm");
   await loginPath;
   startTimings.mark("shell-path");
-  const claudeLoginFolders = () => claudeLoginFoldersOf(vault, paths.accountsDir);
+  const claudeLoginFolders = () => claudeLoginFoldersOf(vault);
   // Checked at the top of this start, before anything could write to it.
   // Optional query index builds run after startCore returns (INF-9443, INF-9464).
   const db = openCheckedDatabase(paths.userData, undefined, { deferQueryIndexes: true });

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
@@ -9,6 +9,7 @@ import {
   fakeClient,
 } from "../../../tests/helpers/claudeAuthClient";
 import { ClaudeAuthBackend } from "./claudeAuth";
+import { SetupTokenMissing } from "./setupTokens";
 
 /**
  * A setup-token file account's health, Try again and Disconnect
@@ -55,7 +56,24 @@ describe("a setup-token file account", () => {
     expect(relay.prompts).toEqual([]);
   });
 
-  it("signs the set-aside login out and keeps its folder", async () => {
+  it("refuses Try again when the token file is missing", async () => {
+    const { store, tokens } = tokenAccount("token-missing");
+    unlinkSync(join(tokens, file));
+    const client = fakeClient();
+    const relay = bridge();
+    const backend = new ClaudeAuthBackend({
+      run: client.run,
+      available: () => true,
+      setupTokenDir: tokens,
+    });
+    await expect(
+      backend.login({ ...accountRef(store), type: "api_key", bridge: relay, again: true }),
+    ).rejects.toBeInstanceOf(SetupTokenMissing);
+    expect(client.calls).toEqual([]);
+    expect(relay.prompts).toEqual([]);
+  });
+
+  it("signs the set-aside login out and removes its folder", async () => {
     const store = accountDir("token-out");
     const aside = join(dirname(store), ".claude-infinitary-aside");
     const own = join(dirname(store), ".claude-infinitary-token");
@@ -75,6 +93,6 @@ describe("a setup-token file account", () => {
     expect(client.calls.some((call) => call.configDir === aside && call.args[1] === "logout")).toBe(
       true,
     );
-    expect(existsSync(aside)).toBe(true);
+    expect(existsSync(aside)).toBe(false);
   });
 });

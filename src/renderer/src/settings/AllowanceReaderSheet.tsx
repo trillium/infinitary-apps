@@ -65,9 +65,12 @@ export function readerItem(accountId: string, off?: string): RowMenuItem {
   };
 }
 
-/** Whether a row offers a reader: Claude Code access, the allowance Infinitary cannot read itself. */
-export function offersReader(account: Pick<AccountView, "access">): boolean {
-  return account.access !== undefined;
+/**
+ * Whether a row offers a reader: Claude Code access or a setup-token file,
+ * the allowances Infinitary cannot read itself.
+ */
+export function offersReader(account: Pick<AccountView, "access" | "setupToken">): boolean {
+  return account.access !== undefined || account.setupToken === true;
 }
 
 const FAILURE_WORDS: Record<AllowanceReaderFailure, () => string> = {

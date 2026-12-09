@@ -161,7 +161,7 @@ An allowance reader is a command the person gives the account that asks their hu
   The sheet's See the JSON format opens the docs site's Claude Code access section, in the person's language, which shows what the command prints (`readerFormatPage` in `src/renderer/src/settings/AllowanceReaderSheet.tsx`, through `docsPage` in `src/shared/sitePages.ts`).
   Save shows the whole command and asks again; only Run it and save sets it, on the account's registry row (`AccountRecord.allowanceReader`, additive) through `AccountVault.setAllowanceReader`, which takes only a Claude account.
   No project file, model reply or Claude settings file sets one; the home's order to a computer that runs work carries only that Save, for an account kept there.
-  The row offers it only while the account is on Claude Code access (`offersReader`).
+  The row offers it only while the account is on Claude Code access or runs on a setup-token file (`offersReader`; `docs/claude-client.md`, "A folder of setup tokens").
 - **Running.**
   The command runs through the system's command interpreter from the person's home folder with `hostEnv()`, no input and no console window, as a custom connection's token command does (`runBoundedCommand` in `src/core/jobs/boundedCommand.ts`).
   At 60 seconds (`ALLOWANCE_READER_TIME_LIMIT_MS`) everything it started is stopped: its process group on macOS and Linux, its whole tree through taskkill on Windows.

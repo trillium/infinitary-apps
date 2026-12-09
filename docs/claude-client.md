@@ -576,6 +576,10 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A second file for an email already served is left in the folder and not used, and the start log names it.
   A file that matches none is a new account.
   The home uses the same rule.
+- **Its allowance.**
+  A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
+  The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, the reader's reading is the row, and a 429 asks it (`ownAllowance`, `src/core/accounts/ownAccounts.ts`).
+  Pointed at the person's own quota server, one reader per Mac gives every token account its allowance from one place, on this computer and, through the home's order, on a computer that runs work.
   It does not pick one file for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
   A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.

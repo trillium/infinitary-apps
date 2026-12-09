@@ -305,6 +305,18 @@ export function ownAllowance(
       );
       return undefined;
     }
+    // A setup-token file is no store login: with a reader its allowance is
+    // the reader's reading, with none the turn records it (`accounts` below).
+    const tokenReader = vault.setupTokens.has(accountId)
+      ? vault.allowanceReader(accountId)
+      : undefined;
+    if (tokenReader) {
+      unread.set(
+        accountId,
+        readerOutcome(await readerRead(accountId, tokenReader, asked?.allowPrompt === true)),
+      );
+      return undefined;
+    }
     const dir = claudeFolderOf(vault, accountId, claude.configDir);
     if (dir === undefined) return vault.resolveForQuota(accountId);
     // Access set up for Claude Code serves no subscription allowance, and
@@ -358,8 +370,11 @@ export function ownAllowance(
                   },
                 ];
               const entry = quotaEntryForPiProvider(account.providerId);
-              // A setup-token file is not asked of Anthropic. Its turn records the reading.
-              if (!entry?.sensed || vault.setupTokens.has(account.id)) return [];
+              // A setup-token file is not asked of Anthropic: its allowance
+              // comes from the reader the person saved on it, else from its turn.
+              if (!entry?.sensed) return [];
+              if (vault.setupTokens.has(account.id) && !vault.allowanceReader(account.id))
+                return [];
               return [
                 {
                   accountId: account.id,
@@ -450,7 +465,7 @@ export function ownAllowance(
       // counts only while it is on Claude Code access, whose hub sets it.
       if (!provider || !isCustomApiProvider(provider)) {
         if (claudeFolderOf(vault, accountId, () => "") === undefined) return;
-        if (!(await claude.access())) return;
+        if (!vault.setupTokens.has(accountId) && !(await claude.access())) return;
       }
       const read = await readerRead(accountId, command, true);
       const hold = readerHold(read, refusedAt, now());

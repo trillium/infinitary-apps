@@ -621,7 +621,8 @@ Each file is its own account row, and the row says which Claude login its token 
   The app never sends a request with the token (`docs/architecture.md`, 16.1).
   The client starts in a folder of its own for the file, which is made before the first read.
   In order: the signed policy answer the client already kept in that folder (`policy-limits.json.signature.json`: the account is `sub`, the organization `aud`), accepted only when the client received it after the token file last changed, so a replaced file is read again; else one client start with no prompt, whose SDK account info names the account when it can, then the answer the start writes while it runs; else one short turn, which the row says only when it read the login.
-  A login is kept by the token's fingerprint, so a token is read once, and a token whose one check found no login is not started again: only the answer in its folder is read after that.
+  A login is kept by the token's fingerprint, so a token is read once, and a token whose one check found no login is not started again once Claude answered that check (a policy answer arrived, or the short turn ended in success): only the answer in its folder is read after that.
+  A check that never reached Claude, offline included, is made again at the next adoption.
   Files are read at the same time, one adoption at a time, on the home and on every computer that runs work (`createOwnAccounts`).
 - **How it is named.**
   By email when a login file on this computer names the same account (and organization), else "Claude account" and eight hex digits of the account id.

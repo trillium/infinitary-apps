@@ -71,7 +71,7 @@ async function shortTurn(input: {
   env: NodeJS.ProcessEnv;
   hold: () => Promise<unknown>;
   emailOf: (info: { email?: unknown }) => { email?: string };
-}): Promise<{ email?: string }> {
+}): Promise<{ email?: string; answered?: true }> {
   // Loaded here, not at import: the SDK changes the process's environment when
   // it loads, and the computers that only adopt token files must not pay for it.
   const { query: sdkQuery } = await import("@anthropic-ai/claude-agent-sdk");
@@ -96,10 +96,15 @@ async function shortTurn(input: {
     return await Promise.race([
       (async () => {
         messages.push(userMessage(SHORT_TURN_TEXT));
-        for await (const message of query) if (message.type === "result") break;
+        let answered = false;
+        for await (const message of query) {
+          if (message.type !== "result") continue;
+          answered = message.subtype === "success";
+          break;
+        }
         const info = await query.accountInfo();
         await input.hold();
-        return input.emailOf(info);
+        return { ...input.emailOf(info), ...(answered ? { answered: true as const } : {}) };
       })(),
       new Promise<never>((_resolve, reject) => {
         timer = setTimeout(() => reject(new Error("turn limit")), TURN_TIMEOUT_MS);

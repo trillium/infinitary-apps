@@ -146,11 +146,17 @@ describe("reading a token's login through the client", () => {
     expect(starts).toEqual([]);
   });
 
-  it("says the client ran only when a start answered", async () => {
+  it("counts the check only once Claude answered", async () => {
     const dir = folder();
     const never = await readTokenLogin("tok", dir, { probe: async () => undefined, wait: noWait });
     expect(never.ran).toBe(false);
-    const answered = await readTokenLogin("tok", dir, { probe: async () => ({}), wait: noWait });
+    // The client started and answered its account read locally, but the short turn got no answer.
+    const offline = await readTokenLogin("tok", dir, { probe: async () => ({}), wait: noWait });
+    expect(offline.ran).toBe(false);
+    const answered = await readTokenLogin("tok", dir, {
+      probe: async ({ turn }) => (turn ? { answered: true } : {}),
+      wait: noWait,
+    });
     expect(answered.ran).toBe(true);
   });
 });

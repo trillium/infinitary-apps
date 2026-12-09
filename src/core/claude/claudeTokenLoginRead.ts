@@ -23,12 +23,16 @@ export type ClientProbe = (input: {
    * answers: the client writes its policy answer only while it runs.
    */
   hold: () => Promise<unknown>;
-}) => Promise<{ email?: string } | undefined>;
+}) => Promise<{ email?: string; answered?: true } | undefined>;
 
 export type LoginRead = {
   login?: TokenLogin;
   turn: boolean;
-  /** The client started and answered at least once: a check that never started is not this token's one check. */
+  /**
+   * Claude answered: a policy answer arrived or the short turn ended in
+   * success. A start that never reached Claude, offline included, is not
+   * this token's one check and is made again at the next adoption.
+   */
   ran: boolean;
 };
 
@@ -104,6 +108,6 @@ export async function readTokenLogin(
   return {
     ...(turned?.email ? { login: { email: turned.email, source: "turn" as const } } : {}),
     turn: true,
-    ran: started !== undefined || turned !== undefined,
+    ran: turned?.answered === true,
   };
 }

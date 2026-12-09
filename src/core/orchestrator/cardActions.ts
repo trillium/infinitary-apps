@@ -1109,8 +1109,9 @@ export class CardActions {
       );
       return {};
     }
-    if (effect) tellFirstmate();
     const setupTokenChoice = effect?.kind === "host" && effect.op === "use-setup-token";
+    // The setup-token wake below carries the typed words and files itself, so telling the first mate here too would wake it twice.
+    if (effect && !setupTokenChoice) tellFirstmate();
     switch (effect?.kind) {
       case "settle": {
         // Host-owned teardown: the host runs it instead of steering the

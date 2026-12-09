@@ -6,11 +6,12 @@
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { withAnythingElse } from "@shared/cards";
 import { claudeOwnFolderCard } from "./hostCards";
 
 fakeCrewTimersEachTest();
 
-function press(actionId: string) {
+function press(actionId: string, value?: unknown) {
   const h = setup(fakeCrewmate());
   h.supervisor.cards.hostCards.raiseHostCard(
     claudeOwnFolderCard({
@@ -21,7 +22,7 @@ function press(actionId: string) {
     }),
   );
   const before = h.ops.length;
-  h.supervisor.cardActions.act("card-claude-own-folder-dev1:acct_max", actionId, "chrome");
+  h.supervisor.cardActions.act("card-claude-own-folder-dev1:acct_max", actionId, "chrome", value);
   return { h, told: h.ops.slice(before) };
 }
 
@@ -36,6 +37,17 @@ describe("Use a setup token on a Claude once-more sign-in card", () => {
     expect(h.supervisor.cards.get("card-claude-own-folder-dev1:acct_max")?.status).not.toBe(
       "ready",
     );
+  });
+
+  // Review of INA-437: words typed beside the button must not start a second wake.
+  it("wakes the first mate once, with the words, when words ride the press", () => {
+    const { told } = press("use-setup-token", {
+      answers: withAnythingElse([], "Use the token from the MacBook"),
+    });
+    expect(told).toHaveLength(1);
+    expect(told[0]).toContain("Use the token from the MacBook");
+    expect(told[0]).toContain("setup-token file");
+    expect(told[0]).not.toContain("already carried out");
   });
 
   it("does not wake the first mate for the other button", () => {

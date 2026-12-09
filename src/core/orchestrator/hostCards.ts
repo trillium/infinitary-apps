@@ -942,8 +942,8 @@ export function claudeOwnFolderCard(input: {
   where?: string;
   /**
    * Whether the computer adopts setup-token files (a Mac app does): the card
-   * then also offers Use a setup token, a choice with no host effect that the
-   * first mate hears, naming the account and the computer. Fork only
+   * then also offers Use a setup token, whose host operation wakes the first
+   * mate, naming the account and the computer. Fork only
    * (docs/claude-client.md, "When the setup-token pool is retired").
    */
   setupToken?: boolean;

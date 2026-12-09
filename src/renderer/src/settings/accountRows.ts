@@ -274,12 +274,7 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
   const sub = account.setupToken
     ? [m.accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ")
     : account.access
-      ? [
-          CLAUDE_ACCESS_LABEL[account.access],
-          readerAge,
-        ]
-          .filter(Boolean)
-          .join(" · ")
+      ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ")
       : [
           plan ?? kindCopy(account.kind),
           identity,

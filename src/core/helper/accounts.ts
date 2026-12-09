@@ -237,8 +237,7 @@ export async function startComputerAccounts(
             ...vault
               .list()
               .filter(
-                (account) =>
-                  vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id),
+                (account) => vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id),
               ),
           ].flatMap((account) => {
             const entry = quotaEntryForPiProvider(account.providerId);

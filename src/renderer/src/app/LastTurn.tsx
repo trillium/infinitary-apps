@@ -29,7 +29,8 @@ import {
 } from "./lastTurnFade";
 import { conversationFocus, useProjectFocus } from "./projectFocus";
 import { LAST_TURN_GAP, lastTurnLane } from "./promptGeometry";
-import { type ConversationEntry, shownEntry, stackOf } from "./stack";
+import { type ConversationEntry, conversationShown, stackOf } from "./stack";
+import { conversationOnScreen } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
 import { replyText, revertControlFor, revertibleFor } from "./takeBack";
@@ -57,7 +58,7 @@ import "./lastTurn.css";
  * conversation at that round (./ConversationCard, docs/composer.md "The
  * conversation"), as a press on the round anywhere does unless it selected
  * words, so no press on the strip opens a card; the captain's words
- * are plain text. While the conversation is the shown entry the strip is
+ * are plain text. While the conversation is the shown entry, or stands in its own column, the strip is
  * not drawn: the conversation holds the same rounds whole. A line too long for its row ends on its last whole word
  * and an ellipsis, never part way through a word (../design/core/wholeWords);
  * resting on a cut line shows its whole text and pauses the count.
@@ -532,14 +533,17 @@ function messageCovered(): boolean {
   return document.documentElement.hasAttribute("data-card-maximized");
 }
 
-/** Whether a card or another stack entry is up: then only the newest round shows. */
+/**
+ * Whether the stage is up: a card or another stack entry, or the
+ * conversation, a view of the stage of its own. Then only the newest round shows.
+ */
 export function useCardUp(): boolean {
-  return useShellStore((s) => stackOf(s).length > 0);
+  return useShellStore((s) => stackOf(s).length > 0 || conversationShown(s));
 }
 
-/** Whether the conversation is the shown entry: it holds the strip's rounds whole. */
+/** Whether the conversation is on the stage or in its own column: it holds the strip's rounds whole. */
 function useConversationShown(): boolean {
-  return useShellStore((s) => shownEntry(s)?.conversation !== undefined);
+  return useShellStore(conversationOnScreen);
 }
 
 type Shown = { strip: StripRound; older: boolean };

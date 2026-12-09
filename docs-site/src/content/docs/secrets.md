@@ -24,8 +24,10 @@ Secrets stay on the computer where your first mate lives.
 On a computer that controls your first mate from elsewhere, **Settings**, then **Secrets** shows the same secrets.
 There you can add, replace and forget a secret, end access, review or cancel a waiting request, and export or delete **Use history**.
 **Unlock or check again**, **Backup and restore**, **Start over** and setting up approving devices stay on the computer where your first mate lives.
+Where your first mate's secret store is GNOME Keyring on Linux, you can also unlock it or set it up from there ([When Secrets cannot open](#when-secrets-cannot-open)).
+While that computer cannot confirm it is you, you set up an approving device from a computer that controls it instead ([When your computer cannot confirm you](#when-your-computer-cannot-confirm-you)).
 **Copy value** also works in a linked Mac window set up to approve, after that Mac’s Touch ID.
-A linked Mac window already set up to approve can remove a saved decision or stop a device’s approvals with that Mac’s Touch ID or password.
+A linked Mac or Windows PC window already set up to approve can remove a saved decision or stop a device’s approvals with that computer’s Touch ID, password or Windows Hello.
 Changes to secrets, access and use history from another computer show in **Activity**, naming that computer.
 
 ## Keep a secret
@@ -89,9 +91,10 @@ Then choose:
 - **Only this time** gives the secret to this run only.
 - **Allow for this task** gives it to this run, and lets the same program, such as python3, use the same secret again for that task with any arguments or script.
   It lasts until the task closes, Infinitary restarts, you replace the secret, or you press **End access** on the secret's row in Settings → Secrets.
-  It is offered only on your computer, and never for a secret set to ask every time.
+  It is offered only in the window of the computer your first mate is on, and never for a secret set to ask every time.
+  When the program runs on another computer that runs work, it covers that program's runs from that task on that computer only, and the line beside the button names the computer.
 - **Always allow** gives it to this run and saves this exact run, for any task: the same program, files, arguments and folder.
-  A run inside a task's working copy is saved by its place in the project, so another task of the same project can run it unchanged.
+  A run inside a task's working copy is saved by its place in the project, so another task of the same project can run it unchanged, on this computer or on any computer that runs your work.
   Anything different asks again.
 - **Not now** refuses, and the next run asks again.
 
@@ -129,6 +132,8 @@ From then on, a request's card on the phone offers **Only this time** and **Not 
 Each Allow asks for Face ID, Touch ID or the phone's passcode.
 A decision that always allows a run, or allows it for a task, is made only on your computer.
 A Mac that controls your first mate from elsewhere can approve uses too, set up the same way from its row.
+So can a Windows PC, with Windows Hello for each Allow.
+If Windows Hello is not set up on that PC, its row says to set it up there first; your Windows password never approves in its place.
 
 To stop, turn the switch off, or choose **Stop approvals** under **Approving devices** in **Access, history & recovery**.
 
@@ -145,7 +150,7 @@ Infinitary runs the command or reads the file itself, and keeps only what you ti
 For a file such as a .env file, **Read it** first lists the names it holds.
 The crewmate gets names, never a value, and the copy in the other tool stays as it is.
 You can pick them in Infinitary's window on the computer where your first mate lives, or on the card on your iPhone or iPad.
-When the command needs a key Secrets keeps, such as your vault's unlock key, **Bring into Secrets** asks you to confirm where you choose it, as an Allow does: a phone or Mac needs **Approves secret uses** turned on first.
+When the command needs a key Secrets keeps, such as your vault's unlock key, **Bring into Secrets** asks you to confirm where you choose it, as an Allow does: a phone, Mac or Windows PC needs **Approves secret uses** turned on first.
 
 When the tool is on another of your computers that runs work, name that computer in your request, and a crewmate working there brings from it.
 The card still appears on the computer where your first mate lives, with an **On computer** line naming the computer the command runs on.
@@ -177,11 +182,19 @@ Keep them apart: anyone with both can read the saved values, and there is no key
 Some computers have no way to confirm it is you, such as a Linux computer running the AppImage.
 There, Secrets still keeps the sign-ins in **Integrations**, but no new use by your crew can be allowed.
 A notice at the top of the Secrets section says so, and how to change it, such as installing the .deb, .rpm or Arch package.
-**Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices**, **Remove** in **Saved decisions** and **Stop approvals**.
+**Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
 A use you saved with **Always allow** still runs.
-If a phone or Mac already approves secret uses, the section names it: allow each use once from there, and **Add secret** and **Move from another tool** stay on.
-If a linked Mac window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
-After answering the question there, open **Secrets** on the named Mac and confirm with its own Touch ID or password.
+If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use once from there, and **Add secret** and **Move from another tool** stay on.
+If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
+After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
+
+To set up an approving device, use a Mac, Windows PC or Linux computer that controls your first mate:
+
+1. In Settings → **Devices** on that computer, turn on **Approves secret uses** on the row of the phone, Mac or Windows PC that should approve.
+2. When the card appears, check that its code matches the one that device shows.
+3. Choose **Confirm and allow** on the card on the computer you are using, which asks for its own Touch ID, Windows Hello or password.
+
+**Activity** then names the computer that confirmed it.
 
 ## When Secrets cannot open
 
@@ -191,6 +204,11 @@ Requests keep waiting until it opens.
 On Linux, a secret store with no keyring yet shows **No keyring**, with **Set up keyring**: your system asks, on the Linux computer itself, for the new keyring's password; choose your login password so the keyring opens each time you log in.
 With no secret store running, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
 A card asking you to add a secret shows the same step in place of **Save secret**.
+
+If your first mate lives on a Linux computer with no screen, the secret store's own prompt has nowhere to show.
+Where that store is GNOME Keyring, open **Settings**, then **Secrets** on the computer you control your first mate from: **Set up keyring** asks for a new keyring password twice, and **Unlock** asks for the keyring password.
+The password goes to the computer with no screen once and is kept nowhere.
+With another secret store, Secrets says that only that computer's own screen opens it.
 
 If Infinitary can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
 **Recovery options** opens **Backup and restore**, to restore from a backup.

@@ -58,6 +58,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/CLibtailscale/include/tailscale.h",
     "ios/Infinitary/InfinitaryKit/Sources/CLibtailscale/shim.c",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTailscale.swift",
+    // What the phone tells its computer of its Tailscale, which every part's welcome starts.
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTailscaleReport.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Dial.swift",
     "ios/Infinitary/InfinitaryApp/LibtailscaleBackend.swift",
     "ios/Infinitary/InfinitaryApp/PhoneAppearance.swift",
@@ -70,6 +72,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/CardRuntime/themeRule.ts",
     "ios/Infinitary/InfinitaryApp/PhoneCardBodies.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardRow.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneCardDeck.swift",
     // The Maximize card control in every card head beside a side panel (PhoneCards.swift).
     "ios/Infinitary/InfinitaryApp/PhoneCardSize.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
@@ -122,6 +125,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHomeUpdate.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIntents.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneLook.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSwipeToDecide.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneMessages.generated.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRecordRules.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneUpdate.swift",
@@ -235,8 +239,12 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // task record's Files tab (task-files) lists.
   { parts: ["cards-files", "task-files"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneCardFileRows.swift",
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardFiles.swift",
     "tests/helpers/phoneCardFiles.ts",
+  ] },
+  // The opening behind a card's file Open, which a task record's Files tab (task-files) also opens files through, and
+  // which a panel's files.show reads and keeps its copy with.
+  { parts: ["cards-files", "panels-files", "task-files"], files: [
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardFiles.swift",
   ] },
   { parts: family("rest"), files: [
     "ios/Infinitary/InfinitaryApp/CharacterCatalog.swift",
@@ -260,6 +268,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCrewSummary.swift",
     "ios/Infinitary/InfinitaryApp/PhoneFixedStars.swift",
     "ios/Infinitary/InfinitaryApp/PhoneFocusLight.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneLargeFleet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneSceneCompanions.swift",
     "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json",
     "ios/Infinitary/InfinitaryApp/PhoneSceneRate.swift",
@@ -318,6 +327,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardAssets/PanelHost.generated.js",
     "ios/Infinitary/InfinitaryApp/PanelWebView.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelCardPane.swift",
+    "ios/Infinitary/InfinitaryApp/PhonePanelFileStrip.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanelStatusMark.swift",
     "ios/Infinitary/InfinitaryApp/PhonePanels.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhonePanelCards.swift",

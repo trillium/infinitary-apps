@@ -41,6 +41,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | built in place | direkt im Ordner gebaut | Says where the work happened without "in place" jargon. |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalender, Drive, Docs, Tabellen | Google's own German names; Gmail stays Gmail. |
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
+| Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
 | captain | Kapitän | The usual word a ship's crew uses; masculine default form, see Register. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
@@ -176,6 +177,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | setup token (what `claude setup-token` makes) | Setup-Token | Neuter ("das Setup-Token"); the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
+| spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
 | starter | Einstieg | A button that begins a sentence in the message box. |

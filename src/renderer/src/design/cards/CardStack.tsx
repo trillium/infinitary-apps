@@ -35,18 +35,26 @@ const unreadDot: React.CSSProperties = {
 
 type CommandKeyHint = { keys?: string | undefined; "aria-keyshortcuts"?: string | undefined };
 
+/** The stage's three views, in the switch's order (docs/renderer.md, "The center views"). */
+export type CardStageView = "list" | "stack" | "conversation";
+
 /**
- * The switch between the stack and the list beside the pager (design skill
- * CardStack, "The list view"), named for where a press goes: the list, the
- * stack, or back to the list from an entry opened in front of it.
+ * The switch between the stage's views beside the pager (design skill
+ * CardStack, "The view switch"): a segment per view it offers, in their row
+ * order, the view on the stage lit. A press on a segment shows its view.
+ * Side by side (docs/renderer.md, "Side-by-side views") every view on screen
+ * is lit, the one whose column holds the keyboard underlined, and a press on
+ * a lit segment puts the keyboard in its column.
  */
 export type CardViewSwitch = {
-  to: "list" | "stack" | "back";
-  onPress: () => void;
-  keys?: CommandKeyHint;
+  /** The view on the stage; side by side, the column that holds the keyboard. */
+  current: CardStageView;
+  views: readonly { view: CardStageView; onPress: () => void; keys?: CommandKeyHint }[];
+  /** Side by side: the views on screen, each lit. */
+  onScreen?: readonly CardStageView[];
 };
 
-const SWITCH_ICONS: Record<CardViewSwitch["to"], React.ReactNode> = {
+const SWITCH_ICONS: Record<CardStageView, React.ReactNode> = {
   list: (
     <>
       <path d="M9 6h11M9 12h11M9 18h11" />
@@ -59,16 +67,74 @@ const SWITCH_ICONS: Record<CardViewSwitch["to"], React.ReactNode> = {
       <path d="M6.5 5.5h11" />
     </>
   ),
-  back: (
+  conversation: (
     <>
-      <path d="M10 6h10M10 12h10M10 18h10" />
-      <path d="m6 9-3 3 3 3" />
+      <path d="M4 8.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3V14a3 3 0 0 1-3 3h-2.5L12 20l-2.5-3H7a3 3 0 0 1-3-3Z" />
     </>
   ),
 };
 
-const switchLabel = (to: CardViewSwitch["to"]) =>
-  to === "list" ? m.uiCardListShow() : to === "stack" ? m.uiCardListStack() : m.uiCardListBack();
+const switchLabel = (view: CardStageView) =>
+  view === "list"
+    ? m.uiCardListShow()
+    : view === "stack"
+      ? m.uiCardListStack()
+      : m.shellConversationHeading();
+
+/** The segments' track, as the grouped pills draw theirs (../core/GroupedPills). */
+const SWITCH_TRACK: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 2,
+  padding: 1,
+  background: "var(--bg-0)",
+  border: "1px solid var(--line-1)",
+  borderRadius: "var(--radius-pill)",
+};
+
+/** The view switch's segments: one button each, the lit one pressed. */
+function ViewSegments({ viewSwitch }: { viewSwitch: CardViewSwitch }) {
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a row of toggle buttons, not a form's fieldset
+    <span role="group" aria-label={m.uiCardViews()} style={SWITCH_TRACK}>
+      {viewSwitch.views.map(({ view, onPress, keys }) => {
+        const columns = viewSwitch.onScreen;
+        const lit = columns ? columns.includes(view) : view === viewSwitch.current;
+        const focused = columns !== undefined && view === viewSwitch.current;
+        return (
+          <span
+            key={view}
+            data-card-view={view}
+            data-lit={lit ? "" : undefined}
+            data-focused={focused ? "" : undefined}
+          >
+            <IconButton
+              label={switchLabel(view)}
+              size={24}
+              tone={lit ? "accent" : "quiet"}
+              aria-pressed={lit}
+              aria-current={focused ? "true" : undefined}
+              onClick={lit && !columns ? undefined : onPress}
+              style={
+                lit
+                  ? {
+                      background: "var(--accent-dim)",
+                      ...(focused ? { boxShadow: "inset 0 -2px 0 var(--accent)" } : {}),
+                    }
+                  : undefined
+              }
+              {...(lit && !columns ? {} : keys)}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
+                {SWITCH_ICONS[view]}
+              </svg>
+            </IconButton>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
 export type CardStackProps = {
   index?: number;
@@ -103,9 +169,12 @@ export type CardStackProps = {
   style?: React.CSSProperties;
   /** Stage-only maximum envelope; the pager never follows measured shell height. */
   envelopeHeight?: string;
-  /** The switch to the list or back to the stack, hung left of the pager. */
+  /** The switch between the stage's views, hung left of the pager. */
   viewSwitch?: CardViewSwitch | undefined;
-  /** The list rests on the stage: the count of cards stands where the arrows and number are. */
+  /**
+   * The list rests on the stage, or the conversation is on it: the count of
+   * cards stands where the arrows and number are.
+   */
   listing?: boolean;
 };
 
@@ -154,9 +223,10 @@ export function CardStack({
       </div>
       {(count > 1 || viewSwitch) && (
         <div
-          data-card-pager=""
-          data-pager-position={index + 1}
-          data-pager-count={count}
+          data-card-pager-lane=""
+          data-card-pager={count > 1 ? "" : undefined}
+          data-pager-position={count > 1 ? index + 1 : undefined}
+          data-pager-count={count > 1 ? count : undefined}
           style={{
             display: "flex",
             justifyContent: "center",
@@ -179,7 +249,7 @@ export function CardStack({
               // Outside the centred group's flow, as the badge is on its
               // other side, so nothing moves as the switch changes.
               <span
-                data-card-view-switch={viewSwitch.to}
+                data-card-view-switch={viewSwitch.current}
                 style={{
                   position: "absolute",
                   right: "100%",
@@ -187,17 +257,7 @@ export function CardStack({
                   display: "inline-flex",
                 }}
               >
-                <IconButton
-                  label={switchLabel(viewSwitch.to)}
-                  size={28}
-                  tone="quiet"
-                  onClick={viewSwitch.onPress}
-                  {...viewSwitch.keys}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" {...csIcoS} aria-hidden="true">
-                    {SWITCH_ICONS[viewSwitch.to]}
-                  </svg>
-                </IconButton>
+                <ViewSegments viewSwitch={viewSwitch} />
               </span>
             )}
             {count > 1 && (

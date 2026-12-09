@@ -45,6 +45,7 @@ import {
 } from "./keyboard";
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
+import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
@@ -160,21 +161,19 @@ const appInfoSchema = z.object({
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
-/**
- * The contract's type by its groups' names. Left to inference, the whole
- * contract's type grows past the length the compiler writes into a
- * declaration file (TS7056); no channel is in two groups, so the
- * intersection is the spread below.
- */
-type InvokeContract = {
+const healthcheckChannels = {
   "inf:app:healthcheck": {
-    effect: "read";
-    surface: "core";
-    reach: "views";
-    request: z.ZodTuple<[], null>;
-    response: typeof appInfoSchema;
-  };
-} & typeof talkChannels &
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: appInfoSchema,
+  },
+} as const satisfies Record<string, ChannelDeclaration>;
+
+// Name the groups in the public type so declaration emit need not flatten every schema.
+type InvokeContract = typeof healthcheckChannels &
+  typeof talkChannels &
   typeof deviceChannels &
   typeof cardChannels &
   typeof signInChannels &
@@ -191,13 +190,7 @@ type InvokeContract = {
   typeof workChannels;
 
 export const invokeContract: InvokeContract = {
-  "inf:app:healthcheck": {
-    effect: "read",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([]),
-    response: appInfoSchema,
-  },
+  ...healthcheckChannels,
   ...talkChannels,
   ...deviceChannels,
   ...cardChannels,
@@ -271,7 +264,8 @@ export const WORK_INVOKE_CHANNELS = CORE_INVOKE_CHANNELS.filter(isWorkInvokeChan
  * captain's command: Join by its address's link, which stays in the main
  * process (docs/view.md, "Joining by its address"), and a reset's undoing
  * and a reset asked by a computer that controls this one, which each only
- * follow the system's own confirmation (docs/reset.md). The desktop adapter
+ * follow the system's own confirmation (docs/reset.md), and setting up an
+ * approving device confirmed on such a computer (docs/secrets.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
  * `infinitary-axi` reaches none (`commandReaches`).
  */
@@ -280,6 +274,7 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:app:reset-prepare",
   "inf:secrets:paired-copy",
   "inf:home-reset:start",
+  "inf:secrets:enroll-confirm",
 ]);
 
 /**
@@ -398,9 +393,9 @@ export const pushContract = {
   // The live board, whole, rebuilt from SQLite after each commit and
   // coalesced like inf:cards; `seq` orders pushes (task-system P3).
   "inf:tasks": { payload: taskBoardSchema, surface: "core" },
-  // Above the measured trigger (task-system P5, design section 9.1) the
-  // board rides as deltas on the same seq: what changed since the last
-  // push, applied by the client, resynced from inf:tasks:board on a gap.
+  // After the first push the board rides as deltas on the same seq: what
+  // changed since the last push, applied by the client, resynced from
+  // inf:tasks:board on a gap.
   "inf:tasks:delta": { payload: taskBoardDeltaSchema, surface: "core" },
   // Personal extensions: the whole snapshot on any change (a file saved, a
   // presence key written, a task on an extension starting or ending), and
@@ -435,6 +430,9 @@ export const pushContract = {
   "inf:devices:addresses": { payload: deviceAddressesSchema, surface: "core" },
   // Built-in Tailscale device status, whole, after every state change.
   "inf:devices:tailscale": { payload: tailscaleStatusSchema, surface: "core" },
+  // The first mate's computer's administrator policy changed (docs/managed-policy.md).
+  "inf:policy": { payload: managedPolicySchema, surface: "core" },
+  "inf:policy:worker": { payload: z.null(), surface: "core" },
   "inf:devices:tailscale:devices": { payload: z.array(deviceTailscaleSchema), surface: "core" },
   // Where moving the first mate to another computer stands, whole, at each
   // change (docs/devices.md, "Moving the first mate").

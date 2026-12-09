@@ -8,6 +8,7 @@ import { claudeRunOutTarget } from "../accounts/claudeAccountCardsHost";
 import type { CredentialHealthService } from "../accounts/credentialHealthService";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
+import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
 import { selectorsAttachment } from "../computers/accountChoice";
 import { quotaGateWhere } from "../computers/quotaGateWhere";
@@ -133,7 +134,8 @@ export function startHomeCrew({
   leftoverPrograms,
   step,
   homePersonal,
-  browsers,
+  readBrowsers,
+  browserDisabled,
   taskCommands,
   feedback,
   leftBehind,
@@ -143,6 +145,7 @@ export function startHomeCrew({
   quota,
   broadcastEvent,
   scheduleWorkPresentation,
+  crewCountsPass,
   notifier,
   cardDrafts,
   emit,
@@ -202,7 +205,8 @@ export function startHomeCrew({
   leftoverPrograms: LeftoverPrograms;
   step: <T>(name: string, run: () => T) => T;
   homePersonal: Pick<HomePersonal, "live">;
-  browsers: ReturnType<typeof startTaskBrowsers>;
+  readBrowsers: () => ReturnType<typeof startTaskBrowsers>;
+  browserDisabled: (taskId: string) => boolean;
   taskCommands: Awaited<ReturnType<typeof openTaskChannel>>;
   /** What a /feedback report's command reaches (docs/feedback.md); absent, no crewmate has it. */
   feedback?: FeedbackHost;
@@ -214,6 +218,8 @@ export function startHomeCrew({
   broadcastEvent: (event: FmEvent) => void;
   /** Late-bound: the work presentation is built after the crew. */
   scheduleWorkPresentation: () => void;
+  /** Late-bound like it: a crew change, whose counts the presentation's pass announces. */
+  crewCountsPass: () => void;
   notifier: Pick<ReturnType<typeof cardNotifiers>, "observe">;
   cardDrafts: Pick<CardDrafts, "prefill">;
   emit: CoreEventSink;
@@ -441,7 +447,10 @@ export function startHomeCrew({
     personal: homePersonal.live,
     ...(host.mediaProbe ? { mediaProbe: host.mediaProbe } : {}),
     ...(host.typefaceProbe ? { typefaceProbe: host.typefaceProbe } : {}),
-    ...(browsers ? { browsers } : {}),
+    get browsers() {
+      return readBrowsers();
+    },
+    browserDisabled,
     ...(taskCommands
       ? {
           taskCommands,
@@ -457,7 +466,7 @@ export function startHomeCrew({
             forTask: (taskId: string) => loadLine.forTask(taskId),
             available: (machine: string) =>
               machine === LOCAL_MACHINE_ID ||
-              (placed.keepsBrowsers(machine) && computerLoads.supports(machine)),
+              (placed.keepsTaskCommands(machine) && computerLoads.supports(machine)),
           },
         }
       : {}),
@@ -494,11 +503,17 @@ export function startHomeCrew({
       pool: (deviceId) => placed.served(deviceId),
     }),
     broadcastEvent,
+    crewCountsPass: () => crewCountsPass(),
     presentationChanged: () => tasks.invalidatePresentation("cards"),
     broadcastCards: (cards) => {
       scheduleWorkPresentation();
       notifier.observe(cards);
-      emit("inf:cards", cards);
+      emit(
+        "inf:cards",
+        cards.map((card) =>
+          card.taskId && browserDisabled(card.taskId) ? withoutBrowserAttachment(card) : card,
+        ),
+      );
       onCardsChanged();
     },
     onCardPlaced,

@@ -38,10 +38,12 @@ import { isTurnReferencedFile, type TurnFile } from "@shared/pictureSets";
 import { unknownOpenCardRefusal } from "@shared/refusalList";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
+import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { connectorNow, throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
+import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
 import {
   ConnectorGrantRefused,
@@ -369,6 +371,7 @@ export class CardActions {
           ...this.captainFrom(),
           ...(this.browsers.browserHeldFor(card) ? { browserHeld: true as const } : {}),
           ...(card.author === "host" ? { appCard: true as const } : {}),
+          ...(this.core.cards.get(id) ? {} : { ended: true as const }),
           // A reply's files reach its crewmate apart from the captain's words.
           ...(given ? { files: given } : {}),
         },
@@ -594,6 +597,13 @@ export class CardActions {
       throw new Error(
         `Nothing ran: the answer for ${unreadable.join(", ")} is not one this card offers. Read the card again and choose.`,
       );
+    if (
+      card.taskId &&
+      this.core.options.browserDisabled?.(card.taskId) &&
+      isOpenBrowser(chosen.effect)
+    ) {
+      throw new Error(browserPolicyResult().text);
+    }
     // The request stays with the page (docs/task-browser.md, "Asking for
     // help"): the captain's open-browser click on a request card hands him
     // its browser and leaves the card up, docked beside the page with its
@@ -1198,6 +1208,7 @@ export class CardActions {
             ...(effect.add ? { add: effect.add } : {}),
             ...(effect.addressForm ? { addressForm: effect.addressForm } : {}),
             ...(effect.update ? { update: effect.update } : {}),
+            ...(effect.ability ? { ability: effect.ability } : {}),
             ...(effect.updateNow ? { updateNow: effect.updateNow } : {}),
             ...(typeof effect.tailscale === "boolean" ? { tailscale: effect.tailscale } : {}),
             ...(effect.privateSite ? { privateSite: effect.privateSite } : {}),
@@ -1647,6 +1658,10 @@ export class CardActions {
   // `inf:browser:return`); their owner is `CardBrowserClicks`.
   browserReturned(taskId: string, returned: BrowserReturned): void {
     this.browsers.browserReturned(taskId, returned);
+  }
+
+  cancelBrowserHandoffs(taskId: string, stillHeld?: TaskBrowserHandle): void {
+    this.browsers.cancelBrowserHandoffs(taskId, stillHeld);
   }
 
   pageUnanswered(taskId: string, unanswered: PageUnanswered): void {

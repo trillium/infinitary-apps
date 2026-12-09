@@ -65,6 +65,7 @@ import {
   RUN_WATCH_WORDS,
   reviewSameFilesWords,
 } from "@shared/vocabulary";
+import { goesIntoOwnBranch } from "@shared/workingBranch";
 import { changeLineBatchBases } from "../batches/line";
 import { recordSections } from "../forge/recordSections";
 import type { EmittedCardInput } from "../session/tools";
@@ -717,6 +718,10 @@ export class SettleFacts {
         `<span data-fact="${fact}"${title ? ` title="${escapeCardText(title)}"` : ""}><span class="${SETTLE_FACT_VALUE_CLASS}">${value}</span>${after}</span>`,
       );
     ref("project", repo ? escapeCardText(repo.name) : DEFAULT_WORKSPACE_WORD);
+    // A change going into a branch other than the project's own names it
+    // (docs/forge.md, "A task's own branch").
+    const into = goesIntoOwnBranch(record, repo) ? record.shape?.into?.trim() : undefined;
+    if (into) ref("into", saidMark(said("settleIntoBranch", { branch: into })));
     // The change by the forge's own label (`#N`, or the sent-up branch) and
     // its page where the host has one - never parsed back out of a link.
     const changeLabel =
@@ -746,12 +751,20 @@ export class SettleFacts {
     // git by the host, beside the change it measures: the signed counts in
     // the open, the words on rest. Shown only while it was read at the
     // version on offer; an unread change shows nothing, never a zero.
+    // Files the project marks generated are counted apart and named after
+    // the written lines, so a regenerated table neither swells the count nor
+    // hides.
     const lines = factsDelivery?.changeLines;
     if (lines && (offered === undefined || lines.head === offered)) {
+      const made = lines.generated;
       ref(
         "lines",
-        changeLinesShortWords(lines.added, lines.deleted),
-        changeLinesWords(lines.added, lines.deleted),
+        made
+          ? `${changeLinesShortWords(lines.added, lines.deleted)} · ${saidMark(said("settleLinesGenerated", { lines: changeLinesShortWords(made.added, made.deleted) }))}`
+          : changeLinesShortWords(lines.added, lines.deleted),
+        made
+          ? `${changeLinesWords(lines.added, lines.deleted)} · ${englishOf(said("settleLinesGeneratedRest", { lines: changeLinesWords(made.added, made.deleted) }))}`
+          : changeLinesWords(lines.added, lines.deleted),
       );
     }
     // What merging changes in the repository's own rules (docs/project-files.md,
@@ -912,7 +925,14 @@ export class SettleFacts {
       if (!head || (record.delivery?.headSha && record.delivery.headSha !== head)) return;
       const reading = record.deviceId
         ? remote?.changeLines
-        : await workspace.changeLines(record.repoDir, head, builtOn?.head, undefined, batchBases);
+        : await workspace.changeLines(
+            record.repoDir,
+            head,
+            builtOn?.head,
+            // A task's own branch is counted from, as its review reads it.
+            await workspace.taskReviewBase(record.repoDir, record.id, false),
+            batchBases,
+          );
       if (!reading) return;
       const current = this.options.tasks.get(record.id);
       // A read crossing the connection may finish after the offered version or placement moved.
@@ -928,6 +948,8 @@ export class SettleFacts {
         kept.base === reading.base &&
         kept.added === reading.added &&
         kept.deleted === reading.deleted &&
+        kept.generated?.added === reading.generated?.added &&
+        kept.generated?.deleted === reading.generated?.deleted &&
         JSON.stringify(kept.projectFiles ?? []) === JSON.stringify(reading.projectFiles ?? []) &&
         JSON.stringify(kept.projectSettings ?? []) === JSON.stringify(reading.projectSettings ?? [])
       )

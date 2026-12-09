@@ -11,15 +11,15 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "66757e1c14178b2d"
   "#your-own-usage-reporting":
-    "713d7c8295a794cf"
+    "a66d91812b7b4e9d"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "dc4c93e934515f49"
+    "c520daaae0b35be9"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#secrets":
@@ -72,9 +72,9 @@ Si tu archivo de ajustes de Claude Code o tu shell configura informes de uso par
 El trabajo de Claude va como los registros que el propio Claude Code enviaría allí.
 El trabajo de cualquier otro modelo va con los mismos nombres, con su modelo, proveedor, tokens, costo estimado, si lo hizo tu primer oficial o un tripulante, el tipo de trabajo y el correo de tu inicio de sesión de Claude Code, nunca tus palabras, títulos de tareas ni nombres de proyectos.
 Configuración → **Uso** dice a dónde va.
-Si ese lugar sigue rechazando el trabajo de Claude, o no se puede llegar a él, esa línea lo dice en su lugar.
+Si ese lugar sigue rechazando el uso de tu tripulación, o no se puede llegar a él, esa línea lo dice en su lugar.
 Una configuración que el administrador de tu empresa gestiona para toda la computadora llega a Claude Code directamente, como siempre, e Infinitary también envía allí el trabajo de cualquier otro modelo, del mismo modo.
-Cualquiera de las dos configuraciones recibe solo el trabajo de Claude si envía su uso por gRPC, y Configuración → **Uso** lo indica entonces.
+Esto vale sea cual sea la forma en que la configuración envía su uso: por HTTP, como JSON o protobuf, o por gRPC.
 
 ## Tus propios informes de uso {#your-own-usage-reporting}
 
@@ -84,6 +84,7 @@ Cada registro lleva además el correo de tu inicio de sesión en Claude Code, si
 Tus palabras solo se envían si activas **Enviar también prompts y respuestas**: los prompts que recibe tu tripulación, sus respuestas y lo que da a sus herramientas, con las claves y contraseñas que Infinitary reconoce ocultas antes.
 La configuración de informes de una empresa nunca recibe tus palabras.
 Envía cada diez minutos, y una vez más al salir.
+Envía por OTLP/HTTP, o por OTLP/gRPC si lo eliges en **Protocolo**.
 Los encabezados que pide la herramienta, como un token, se guardan en Secretos y solo se envían a esa dirección.
 Configuración → **Uso** dice a dónde va, y Quitar lo detiene.
 
@@ -116,7 +117,7 @@ Diagnósticos envía eventos de uso anónimos:
 - que se abrió la app,
 - que tu primer oficial terminó o falló un turno, solo con el tipo de fallo,
 - hasta dónde ha avanzado la configuración inicial,
-- y, desde un iPhone o iPad que agregaste, que se abrió la app, que se configuró, que se envió un mensaje y que se respondió una tarjeta.
+- y, desde un iPhone, iPad o teléfono Android que agregaste, que se abrió la app, que se configuró, que se envió un mensaje y que se respondió una tarjeta.
 
 Cada evento lleva la versión de la app y un identificador de instalación aleatorio.
 El identificador no está ligado a nada sobre ti ni sobre tu computadora, y se reemplaza cada vez que Diagnósticos se desactiva y se vuelve a activar.

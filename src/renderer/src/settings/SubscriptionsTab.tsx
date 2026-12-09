@@ -213,6 +213,8 @@ export function SubscriptionsTab() {
   const accountsSave = useSettingSave(() => window.infinitary.accounts.list());
   const accounts = accountsSave.value ?? NO_ACCOUNTS;
   const [snapshot, setSnapshot] = useState<QuotaSnapshotView | null>(null);
+  // A snapshot read applies only when no snapshot was pushed while it was out: that push is newer.
+  const snapshotPushes = useRef(0);
   const slotSave = useSettingSave(() => window.infinitary.models.slots());
   const decisionSave = useSettingSave(() => window.infinitary.models.decisions());
   const personalSave = useSettingSave(() => window.infinitary.settings.getPersonalResources());
@@ -274,7 +276,10 @@ export function SubscriptionsTab() {
 
   useEffect(() => {
     refresh();
-    void window.infinitary.quota.snapshot().then(setSnapshot);
+    const pushes = snapshotPushes.current;
+    void window.infinitary.quota.snapshot().then((read) => {
+      if (snapshotPushes.current === pushes) setSnapshot(read);
+    });
     // Opening the tab is the press that reads an allowance read only on a
     // press (Antigravity's usage report, docs/antigravity-client.md); an
     // older home has no such request, and the tab keeps its snapshot.
@@ -289,6 +294,7 @@ export function SubscriptionsTab() {
     // Status dots poll while the tab is open.
     const interval = setInterval(refresh, 10_000);
     const offSnapshot = window.infinitary.quota.onSnapshot((incoming) => {
+      snapshotPushes.current += 1;
       setSnapshot(incoming);
       // The same reading can discover a changed Claude login and row label.
       void accountsSave.refresh();
@@ -619,6 +625,8 @@ export function SubscriptionsTab() {
       window.infinitary.accounts
         .setAllowanceReader(account.id, command)
         .then(() => accountsSave.refresh()),
+    saveBudget: (account, budget) =>
+      window.infinitary.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;

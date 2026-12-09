@@ -70,6 +70,7 @@ import {
 import { type OpenMergeAction, openMergeActionIn } from "./settleHost";
 import { withMergeLine } from "./settleWords";
 import { seenMergeOf } from "./sinceSeen";
+import type { StackHold } from "./stackHold";
 
 /**
  * The card stack (the primitives review's P4 and P6, docs/card-threads.md):
@@ -809,14 +810,14 @@ export class CardService {
       record.shape?.deliverable !== "answer"
     )
       return;
-    const card = this.host.cardStore.newestForTask(taskId, "crewmate");
-    return card?.answering &&
-      card.actions.length === 0 &&
-      !card.continues &&
-      card.awaiting === undefined &&
-      card.status === "ready" &&
-      cardEmitter(card.id, taskId) === "crewmate"
-      ? card
+    const head = this.host.cardStore.newestHeadForTask(taskId, "crewmate");
+    return head?.answering &&
+      head.actions === 0 &&
+      !head.continues &&
+      head.awaiting === undefined &&
+      head.status === "ready" &&
+      cardEmitter(head.id, taskId) === "crewmate"
+      ? this.host.cardStore.get(head.id)
       : undefined;
   }
 
@@ -884,6 +885,11 @@ export class CardService {
   /** One card's current facts for a writer about to edit or answer it (`CardThreads`). */
   cardRead(id: string): CardRead | undefined {
     return this.threads.cardRead(id);
+  }
+
+  /** Why the stack does not show an open card, or undefined while it does (`CardThreads`). */
+  stackHold(id: string): StackHold | undefined {
+    return this.threads.stackHold(id);
   }
 
   /** Revise or answer someone else's card (`CardThreads`). */

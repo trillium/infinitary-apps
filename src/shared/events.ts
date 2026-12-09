@@ -2,6 +2,7 @@ import { z } from "zod";
 import { machineLoginOutcomeSchema } from "./accounts";
 import { sentLineFields } from "./attachments";
 import { CUT_OFF_CLASSES } from "./authFailure";
+import { deviceAbilitySchema } from "./deviceAbilities";
 import { deviceKindSchema, foundToolsSchema } from "./devices";
 import { emoteWords, FIRSTMATE_EMOTES } from "./emotes";
 import { saidSchema } from "./i18n/said";
@@ -191,9 +192,9 @@ export const turnFailedSchema = z.object({
    */
   refused: z.object({ category: z.string().optional() }).optional(),
   /**
-   * A Claude Code policy turned the client's permission bypass off, so a
-   * crewmate's commands and edits would each wait for a yes nobody can
-   * give: the turn stopped before its work (docs/claude-client.md, "A
+   * A Claude Code policy left the client in neither permission bypass nor
+   * auto mode, so a crewmate's commands and edits would each wait for a yes
+   * nobody can give: the turn stopped before its work (docs/claude-client.md, "A
    * policy that turns bypass off"). Absent on an older side.
    */
   bypassWithheld: z.literal(true).optional(),
@@ -462,6 +463,20 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     kind: deviceKindSchema,
   }),
   /**
+   * The captain turned one of a computer's switches (docs/devices.md, "What a
+   * computer can do"): Can control your first mate or Can take work.
+   * `changedOn` names the computer whose window turned it, when that is not
+   * the first mate's own.
+   */
+  z.object({
+    type: z.literal("device_ability"),
+    deviceId: z.string(),
+    name: z.string(),
+    ability: deviceAbilitySchema,
+    on: z.boolean(),
+    changedOn: z.string().optional(),
+  }),
+  /**
    * A paired computer out of reach when Infinitary was reset came back and
    * heard it was removed, or stayed out of reach for the 30 days the reset
    * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
@@ -555,6 +570,12 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
     /**
+     * The whole line as a fact, its lead included (`doneSaid` on the
+     * action), worded where it is shown (docs/i18n.md, "Saved facts");
+     * `text` stays the action's English words without the lead.
+     */
+    said: saidSchema.optional(),
+    /**
      * The captain's settled run this line belongs to (docs/orchestrator-contract.md,
      * "Settled runs"): a later step of the same run rewrites the run's line
      * in place while it is still Activity's newest, and `withdrawn` takes
@@ -644,7 +665,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   /**
    * A task record changed (task-system P3): per-task invalidation for
    * `tasks.detail`. `seq` is the board sequence the change committed
-   * under, the same one the next `inf:tasks` push carries. Emitted after
+   * under, the same one the next board push carries (`inf:tasks` first and
+   * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
    * the commit, never from memory.
    */
   z.object({

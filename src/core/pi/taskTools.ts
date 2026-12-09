@@ -9,7 +9,7 @@ import type { RequiredActionRevisionInput } from "@shared/requiredActions";
 import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
 import { type Static, Type } from "typebox";
-import { parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
+import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
 import { ANSWER_WHOLE_MAX_CHARACTERS } from "../session/answerFiles";
 import {
   bindTool,
@@ -29,7 +29,13 @@ import {
   type TaskQueryRow,
   taskListRow,
 } from "../tasks/taskQuery";
-import { CONSTRAINTS_PARAM, PLACEMENT_REQUIREMENTS_PARAM, RESULT_SCHEMA_PARAM } from "./crewTools";
+import {
+  CONSTRAINTS_PARAM,
+  checkInto,
+  type IntoChecker,
+  PLACEMENT_REQUIREMENTS_PARAM,
+  RESULT_SCHEMA_PARAM,
+} from "./crewTools";
 
 /**
  * The Firstmate agent's graph tools (task-system P2, design section 7):
@@ -55,6 +61,8 @@ export type TaskToolsDelegate = {
     /** The captain asked for it to wait, as when they chose to file it for later (INF-4165 finding 3). */
     captainStop?: boolean;
   }): { taskId: string; key: string; text: string };
+  /** Checks `into` where the project lives before anything is filed or edited (`checkTaskInto`). */
+  checkInto?: IntoChecker;
   update(input: {
     task: string;
     correctRequiredAction?: boolean;
@@ -88,6 +96,8 @@ export type TaskToolsDelegate = {
     branchFrom?: string;
     /** The branch name the first mate wrote, before it starts; empty clears it. */
     branch?: string;
+    /** The branch it starts from and its change goes into, checked, before it starts; empty clears it. */
+    into?: string;
     /** The blocked_by task whose approved merge starts it, before it starts; empty clears it. */
     startAtApproval?: string;
     /** The blocked_by tasks whose merge it needs, before it starts; empty clears it. */
@@ -144,7 +154,7 @@ export type TaskToolsDelegate = {
    * his words from this turn, or from the message `from` cites - his reply
    * under a card of the task, or his line in its Crewmate tab - which the
    * host keeps; refused without them, and in a scheduled check. `from` may
-   * instead cite a heard direction of the task's project by its `d:` id,
+   * instead cite a heard direction of the task's project or everywhere by its `d:` id,
    * on any turn, a scheduled check included (INF-7021).
    */
   override(input: {
@@ -162,8 +172,12 @@ export type TaskToolsDelegate = {
    * its project's or the app's again.
    */
   costLimit?(input: { task: string; limit: CostLimit | null }): string;
-  /** A queued row starts now, past any reasoning re-ask (P0, WI-3). Refusals are text. */
-  startNow(input: { task: string }): Promise<string>;
+  /**
+   * A queued row starts now, past any reasoning re-ask (P0, WI-3). Refusals are text.
+   * A task the crew stopped starts on the captain's words (`from`, or this
+   * turn's) or the reason its stop's wait cleared (INF-10347's plan, part crew-stop).
+   */
+  startNow(input: { task: string; from?: string; reason?: string }): Promise<string>;
   startAgain(input: { task: string }): Promise<string>;
   link(input: { from: string; to: string; type: TaskLinkType; remove?: boolean }): string;
   /** One card as it stands, before a revision or an answer on it (docs/card-threads.md). */
@@ -181,7 +195,7 @@ const PRIORITY = Type.Optional(
   Type.Integer({
     minimum: 0,
     maximum: 3,
-    description: "0 urgent, 1 high, 2 normal (default), 3 low",
+    description: "0 urgent, 1 high, 2 normal (default), 3 low; P0 to P3 name 0 to 3",
   }),
 );
 
@@ -301,12 +315,20 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.Boolean({ description: "As spawn_crewmate's shape.unsafe_data_reader." }),
       ),
       branch: Type.Optional(Type.String({ description: "As spawn_crewmate's branch." })),
+      into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
       tags: Type.Optional(TAGS_PARAM),
     }),
     run: async (params) => {
       // Automatic creation must not turn an undeclared graph into independent work (INF-143).
       if (params.start_policy === "when-ready" && params.blocked_by === undefined)
         return undeclaredPrerequisites("filed");
+      const into = await checkInto(delegate.checkInto, {
+        into: params.into ?? "",
+        ...(params.repo_id ? { repoId: params.repo_id } : {}),
+        ...(params.parent ? { parent: params.parent } : {}),
+        ...(params.branch ? { branch: params.branch } : {}),
+      });
+      if (into && "refused" in into) return { text: `Nothing was filed. ${into.refused}` };
       const basis = params.basis?.trim();
       const shape = {
         ...(params.placement_requirements
@@ -332,6 +354,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.moment_tag?.trim() ? { side_effect_tag: params.moment_tag.trim() } : {}),
         ...(params.unsafe_data_reader ? { unsafe_data_reader: true } : {}),
         ...(params.branch?.trim() ? { branch: params.branch.trim() } : {}),
+        ...(into && "into" in into && into.into ? { into: into.into } : {}),
       };
       const intent = parseSpawnIntent({
         goal: params.goal,
@@ -339,6 +362,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.constraints ? { constraints: params.constraints } : {}),
         ...(params.delivery_note !== undefined ? { delivery_note: params.delivery_note } : {}),
       });
+      const contradicts = answerKindRefusal(intent, params.kind);
+      if (contradicts) return { text: `Nothing was filed. ${contradicts}` };
       const planned = delegate.plan({
         title: params.title,
         intent,
@@ -351,8 +376,10 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.captain_stop ? { captainStop: true } : {}),
       });
       // A refused filing answers with no task id, and its words alone.
-      if (params.tags === undefined || !planned.taskId) return { text: planned.text };
-      return { text: `${planned.text}\n${tagsOf(planned.taskId, params.tags)}` };
+      const intoNote = planned.taskId && into && "note" in into && into.note ? ` ${into.note}` : "";
+      if (params.tags === undefined || !planned.taskId)
+        return { text: `${planned.text}${intoNote}` };
+      return { text: `${planned.text}${intoNote}\n${tagsOf(planned.taskId, params.tags)}` };
     },
   });
 
@@ -420,6 +447,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.String({
           description: "As spawn_crewmate's branch, pre-start; empty clears.",
         }),
+      ),
+      into: Type.Optional(
+        Type.String({ description: "As spawn_crewmate's into, pre-start; empty clears." }),
       ),
       start_at_approval: Type.Optional(
         Type.String({
@@ -507,6 +537,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       // What start_again and start_now do is said once, in the description above.
       start_again: Type.Optional(Type.Boolean()),
       start_now: Type.Optional(Type.Boolean()),
+      from: Type.Optional(
+        Type.String({
+          description:
+            "With start_now on a task its crew stopped: where the captain's words to start it are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
+        }),
+      ),
       // The description says how to drop a task (drop true with reason), and the
       // refusal says a drop needs its reason, so drop is served bare.
       drop: Type.Optional(Type.Boolean()),
@@ -530,7 +566,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           },
           {
             description:
-              "On an approved plan's key: files every part and step its card declared, with each link, in one write, and answers each key and when it starts; a second call files nothing new. changes is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part whose when the answers missed, title?, goal?, repo?, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.",
+              "On an approved plan's key: files every part and step its card declared, with each link, in one write, and answers each key and when it starts; a second call files nothing new. changes is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part or step whose when the answers missed, title?, goal?, repo?, kind?: what it delivers, as the card's kinds, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.",
           },
         ),
       ),
@@ -600,7 +636,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           },
           {
             description:
-              "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
+              "Captain's words (this turn's; or from: a card id, their reply or click there; crewmate-tab; standing, the recorded words, to add holds; or a heard direction of the task's project or everywhere by d: id, on any turn, ending when it is revised or retired) pass soft holds you judge, until as they mean, even unrefused; empty holds takes it back.",
           },
         ),
       ),
@@ -802,6 +838,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           ? { decisionCards: params.decision_cards === "project" ? null : params.decision_cards }
           : {}),
       };
+      const into = await checkInto(delegate.checkInto, {
+        into: params.into ?? "",
+        task: params.task,
+        ...(params.branch ? { branch: params.branch } : {}),
+      });
+      if (into && "refused" in into) return { text: `Nothing changed. ${into.refused}` };
       const edits = {
         task: params.task,
         ...(params.correct_required_action ? { correctRequiredAction: true } : {}),
@@ -818,6 +860,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           : {}),
         ...(params.branch_from !== undefined ? { branchFrom: params.branch_from } : {}),
         ...(params.branch !== undefined ? { branch: params.branch } : {}),
+        // A branch already the project's own clears it, so the task follows its project.
+        ...(params.into !== undefined ? { into: into ? (into.into ?? "") : params.into } : {}),
         ...(params.start_at_approval !== undefined
           ? { startAtApproval: params.start_at_approval }
           : {}),
@@ -856,11 +900,18 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       if (updated && !updated.ok) return { text: updated.text };
       // After the other edits: a move to another project drops the task's tags first.
       const tagged = params.tags !== undefined ? tagsOf(params.task, params.tags) : undefined;
+      const intoNote = into && "note" in into ? into.note : undefined;
       if (params.start_now) {
-        const started = await delegate.startNow({ task: params.task });
-        return { text: [updated?.text, tagged, started].filter(Boolean).join("\n") };
+        const started = await delegate.startNow({
+          task: params.task,
+          ...(params.from?.trim() ? { from: params.from.trim() } : {}),
+          ...(params.reason?.trim() && !params.start_policy
+            ? { reason: params.reason.trim() }
+            : {}),
+        });
+        return { text: [updated?.text, intoNote, tagged, started].filter(Boolean).join("\n") };
       }
-      return { text: [updated?.text, tagged].filter(Boolean).join("\n") };
+      return { text: [updated?.text, intoNote, tagged].filter(Boolean).join("\n") };
     },
   });
 

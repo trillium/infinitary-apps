@@ -8,6 +8,10 @@ It opens websites and pages your project serves, reads them, clicks and types in
 You can watch it work, take control when a page needs a person, and hand it back.
 A purchase, a booking or anything else that commits you is always yours to make.
 
+If your organization turns off task browsers on either the home computer or the computer running the task, the task has no Browser tab. An open task browser closes. Links and sign-ins you open still use your default browser. You can still remove saved website sign-ins and private sites in Settings.
+
+If the work computer is disconnected when the home turns task browsing off, it keeps applying the last policy it received until it reconnects.
+
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="A task's card on its Browser tab while you have control: Return control sits at the start of the address bar above a made-up club page, the line under it says the crewmate cannot see the page, and the crewmate's decision card beside it asks you to sign in to the club page." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="A task's card on its Browser tab while you have control: Return control sits at the start of the address bar above a made-up club page, the line under it says the crewmate cannot see the page, and the crewmate's decision card beside it asks you to sign in to the club page." width="1272" height="636" />
 
@@ -19,6 +23,8 @@ When Google Chrome or Microsoft Edge is installed on that computer, the task's b
 Its window stays minimized, and the crewmate's pictures of the page never bring it onto your screen.
 It can appear for an instant when a site opens a second page, and on Linux also when the browser opens.
 Nothing a page asks for opens in your own browser or in another app.
+A sign-in that tries to open an app on your computer, such as an authenticator, is refused too.
+While you have control, the line under the address field says so: sign in another way, such as with a code.
 
 A crewmate's browser may open:
 
@@ -36,7 +42,8 @@ A computer runs at most four task browsers at once.
 ## How it finds pages
 
 A crewmate with a search tool finds pages on the web with it, not with its browser, so its searches never open a browser window and no search engine's check for people holds it up.
-Claude and Antigravity crewmates search with their own search tool, and open the browser only to use a page, such as to sign in, click or fill in a form.
+Claude and Antigravity crewmates search with their own search tool, and Codex crewmates with Codex's own web search, which counts on the same Codex plan as the crewmate's work.
+They open the browser only to use a page, such as to sign in, click or fill in a form.
 Other crewmates have no search tool yet: they still search in the browser, and try another search engine when one asks whether they are a person.
 When no search engine answers, they open addresses they already know, and say in their report what they could not find.
 A crewmate reads a page it found without its browser where it can.
@@ -74,7 +81,7 @@ Nothing else moves control: not a click on the page, a sign-in, a redirect, Hide
 
 While you have control:
 
-- nothing you do on the page is recorded, and the crewmate never hears what the page said in your time;
+- nothing you do on the page is recorded, and the crewmate never hears what the page said in your time, except the name of a site that tried to open another app;
 - you can type or paste a web address in the address field, which a click or ⌥⌘L (Ctrl+Alt+L on Linux and Windows) puts you in, and press Enter to open it; nothing records what you type there, so a sign-in link from your email never needs to pass through a card;
 - a website that does not answer over https, or a link that leads to plain http, offers **Open over http** in the line under the address field; your click opens that site over http until you return control, the field says **Not secure** while you are there, and the crewmate still opens websites over https only;
 - a page that asks for your camera, microphone, clipboard or notifications asks you in a line above the page, with **Allow once** and **Not now**, and Return control takes back what you allowed;

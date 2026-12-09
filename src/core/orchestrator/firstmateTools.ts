@@ -63,6 +63,7 @@ import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
 import { writeStartedLine } from "./startedFromCard";
 import { creditedAsks, takenBackOf, takenBackRefusalText } from "./takeBack";
+import { intoChecker } from "./taskInto";
 import { unheardDirectionNotice } from "./unheardDirection";
 
 /**
@@ -182,6 +183,7 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
     host.replyEmote("nod");
   };
   const delegate: CrewDelegate = {
+    checkInto: intoChecker({ repos: host.options.repos, tasks: host.options.tasks }),
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
@@ -647,6 +649,7 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
           storedCard: (id) => supervisor.cards.get(id) ?? supervisor.cards.stored(id),
           pastCard: (id) => supervisor.cards.past(id),
           owed: (id) => supervisor.cards.owed(id),
+          stackHold: (id) => supervisor.cards.stackHold(id),
           thread: (id) => supervisor.cards.thread(id),
           served: supervisor.cards.threads,
         },

@@ -106,11 +106,14 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `view.md`: the app as a view of another Mac.
 - `web-view.md`: the window served to a browser by the first mate's computer.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
+- `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
+- `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.
 - `run.md`: Infinitary started by a command with no window.
 - `setup-remote.md`: setting up a Mac over ssh with `scripts/setup-remote.sh`: install a build, keep a pool of setup tokens, launch and verify.
 - `phone-push.md`: card pushes to a phone, and what Infinitary's relay receives.
 - `ios.md`: the native iPhone and iPad reader, its checks and TestFlight.
 - `android.md`: the Android app's phases from MVP to iPhone parity, its architecture, and the parity ledger.
+- `android-build.md`: the Android app's Gradle project, its versions, and the files the phone generators write for it.
 
 ## Projects, where they live and delivery
 

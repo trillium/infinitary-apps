@@ -62,8 +62,10 @@ export type CrewmateSpec = CrewmateToolDelegate & {
   openReads?: OpenReads;
   /** The task worktree the crewmate operates in. */
   cwd: string;
-  /** The project's working branch, when set; the prompt names it instead of the default branch. */
+  /** The branch work goes into, when named; the prompt names it instead of the default branch. */
   workBranch?: string;
+  /** `workBranch` is the task's own, not the project's working branch. */
+  ownBranch?: boolean;
   /**
    * The captain's computers and the one it runs on (INF-992); absent while
    * no computer that runs work is listed.
@@ -102,6 +104,13 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * shell, web, browser or subagent.
    */
   fenced?: true;
+  /**
+   * The computer it runs on was built before the app's own crewmate search
+   * (`codex-web-search.md`), so a Pi session there has no such tool and is
+   * told it has none.
+   */
+  noAppSearch?: true;
+  browserEligible?: true;
   /** What its shell carries: its task's commands (docs/axi-commands.md). */
   shell?: TaskShell;
   /**
@@ -362,7 +371,12 @@ function servedCrewmateSpec(
       // The captain's language as this Mac's app speaks it when the session opens.
       crewmateLanguage(),
       spec.workBranch,
-      spec.fenced ? undefined : crewSearchFor(spec.model?.provider, binding.backend),
+      spec.fenced
+        ? undefined
+        : spec.noAppSearch && binding.backend === "pi"
+          ? null
+          : crewSearchFor(spec.model?.provider, binding.backend),
+      spec.ownBranch,
     ) +
     (commandsNote ? `\n\n${commandsNote}` : "") +
     (spec.machineId === LOCAL_MACHINE_ID
@@ -393,6 +407,7 @@ function servedCrewmateSpec(
     tools,
     ...(split ? { appCommands: split.commands } : {}),
     ...(spec.shell ? { shell: spec.shell } : {}),
+    ...(spec.browserEligible ? { browserEligible: true as const } : {}),
     ...(spec.load ? { load: true } : {}),
     ...(spec.stops ? { stops: true } : {}),
     callbacks: spec,

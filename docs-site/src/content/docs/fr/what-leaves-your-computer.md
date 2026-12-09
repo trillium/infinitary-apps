@@ -11,15 +11,15 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "66757e1c14178b2d"
   "#your-own-usage-reporting":
-    "713d7c8295a794cf"
+    "a66d91812b7b4e9d"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "dc4c93e934515f49"
+    "c520daaae0b35be9"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#secrets":
@@ -72,9 +72,9 @@ Si votre fichier de réglages Claude Code ou votre shell configure des rapports 
 Le travail de Claude part sous la forme des relevés que Claude Code lui-même y enverrait.
 Le travail de tout autre modèle part sous les mêmes noms, avec son modèle, son fournisseur, ses tokens, son coût estimé, le fait que votre second ou un membre d’équipage l’a fait, le type de travail et l’adresse e-mail de votre connexion Claude Code, jamais vos mots, les titres des tâches ni les noms des projets.
 Réglages → **Utilisation** indique où il va.
-Si cet endroit continue de refuser le travail de Claude, ou s’il est impossible de le joindre, cette ligne le dit à la place.
+Si cet endroit continue de refuser l’utilisation de votre équipage, ou s’il est impossible de le joindre, cette ligne le dit à la place.
 Une configuration que l’administrateur de votre entreprise gère pour tout l’ordinateur atteint Claude Code directement, comme avant, et Infinitary y envoie aussi le travail de tout autre modèle, de la même façon.
-Les deux sortes de configuration ne reçoivent que le travail de Claude si elles envoient leur utilisation par gRPC, et Réglages → **Utilisation** le précise alors.
+C’est vrai quelle que soit la façon dont la configuration envoie son utilisation : par HTTP, en JSON ou en protobuf, ou par gRPC.
 
 ## Vos propres rapports d’utilisation {#your-own-usage-reporting}
 
@@ -84,6 +84,7 @@ Chaque enregistrement porte aussi l’adresse e-mail de votre connexion à Claud
 Vos mots ne partent que si vous activez **Envoyer aussi les prompts et les réponses** : les prompts que reçoit votre équipage, ses réponses et ce qu’il donne à ses outils, les clés et mots de passe qu’Infinitary reconnaît étant d’abord masqués.
 La configuration de rapports d’une entreprise ne reçoit jamais vos mots.
 Elle envoie toutes les dix minutes, et une dernière fois quand vous quittez.
+Elle envoie en OTLP/HTTP, ou en OTLP/gRPC si vous le choisissez sous **Protocole**.
 Les en-têtes que l’outil demande, comme un jeton, sont gardés dans Secrets et envoyés seulement à cette adresse.
 Réglages → **Utilisation** indique où il va, et Retirer l’arrête.
 
@@ -116,7 +117,7 @@ Diagnostics envoie des événements d’utilisation anonymes :
 - l’ouverture de l’app,
 - votre second qui termine ou échoue un tour, avec seulement le type d’échec,
 - l’avancement de la première configuration,
-- et, depuis un iPhone ou un iPad que vous avez ajouté, l’ouverture de l’app, sa configuration, un message envoyé et une carte répondue.
+- et, depuis un iPhone, un iPad ou un téléphone Android que vous avez ajouté, l’ouverture de l’app, sa configuration, un message envoyé et une carte répondue.
 
 Chaque événement transporte la version de l’app et un identifiant d’installation aléatoire.
 L’identifiant n’est lié à rien qui vous concerne ni à votre ordinateur, et il est remplacé chaque fois que Diagnostics est désactivé puis réactivé.

@@ -11,15 +11,15 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "66757e1c14178b2d"
   "#your-own-usage-reporting":
-    "713d7c8295a794cf"
+    "a66d91812b7b4e9d"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "dc4c93e934515f49"
+    "c520daaae0b35be9"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#secrets":
@@ -72,9 +72,9 @@ Infinitary 在你的电脑上运行，使用的是你已有的订阅。
 Claude 的工作以 Claude Code 自己会发送到那里的记录发送。
 其他模型的工作以相同的名称发送，附带模型、提供方、token、估算费用、由大副还是船员完成、工作类型，以及你的 Claude Code 登录邮箱，从不包含你的文字、任务标题或项目名称。
 设置 → “**用量**”会说明它发往何处。
-如果那个地方一直拒收 Claude 的工作，或无法访问，这一行会改为说明这一点。
+如果那个地方一直拒收船员的用量，或无法访问，这一行会改为说明这一点。
 由你公司的管理员为整台电脑管理的设置，会像以前一样直接作用于 Claude Code，Infinitary 也会以同样的方式把其他模型的工作发送到那里。
-无论哪种设置，只要通过 gRPC 发送用量，就只会收到 Claude 的工作，这时设置 → “**用量**”也会这样说明。
+无论设置以哪种方式发送用量都是如此：通过 HTTP（JSON 或 protobuf），或通过 gRPC。
 
 ## 你自己的用量报告 {#your-own-usage-reporting}
 
@@ -84,6 +84,7 @@ Claude 的工作以 Claude Code 自己会发送到那里的记录发送。
 只有打开“**同时发送提示和回复**”后，你的话语才会一并发送：船员收到的提示、它的回复以及交给工具的内容，Infinitary 识别出的密钥和密码会先被隐去。
 公司的报告设置永远不会收到你的话语。
 它每十分钟发送一次，退出时再发送一次。
+它通过 OTLP/HTTP 发送；在 **协议** 中选择 OTLP/gRPC 时则通过 OTLP/gRPC 发送。
 工具要求的请求头（例如令牌）保存在“密钥”中，只发送到该地址。
 设置 → “**用量**”会说明它发往何处，移除即可停止。
 
@@ -116,7 +117,7 @@ Infinitary 每隔几个小时会从发布版本的地方检查是否有新版本
 - 应用打开，
 - 你的大副完成或未能完成一轮工作，只带有失败的类型，
 - 首次设置进行到了哪一步，
-- 以及，来自你添加的 iPhone 或 iPad：应用打开、完成设置、发送了一条消息，以及回答了一张卡片。
+- 以及，来自你添加的 iPhone、iPad 或 Android 手机：应用打开、完成设置、发送了一条消息，以及回答了一张卡片。
 
 每个事件都带有应用版本和一个随机的安装 ID。
 这个 ID 与你或你的电脑的任何信息都无关，并且每次关闭再重新打开“诊断”时都会换成新的。

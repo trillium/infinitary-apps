@@ -1541,6 +1541,8 @@ export function captainAxi(
     description: DESCRIPTION,
     version,
     commands: commands(cwd),
+    // i18n-exempt: served to the crew in English
+    bare: "your open cards, your tasks by lane, your crew and your plan allowance",
     home,
     connect,
   };

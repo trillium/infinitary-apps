@@ -37,6 +37,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | built in place | construit sur place | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
+| Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
 | claim (a recorded relationship) | affirmation | "Affirmation enregistrée". |
@@ -172,6 +173,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | setup token (what `claude setup-token` makes) | jeton de configuration | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a jeton, since the person made it by that name. |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
+| spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |

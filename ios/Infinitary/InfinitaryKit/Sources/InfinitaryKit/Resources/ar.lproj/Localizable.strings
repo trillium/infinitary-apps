@@ -1217,6 +1217,13 @@
 "composerTooLargeForHome" = "هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث Infinitary هناك.";
 "composerTooLongShorten" = "النص أطول من أن يُرسل. اختصره أولًا.";
 "composerWordsOnly" = "يمكن إرسال الكلمات فقط حتى يتم تحديث Infinitary. أزل الصور والملفات لإرسال هذه الرسالة.";
+"contributionAskEachChange" = "السؤال عند كل تغيير";
+"contributionAskTaskBody" = "%2$@ يسأل عن وجهة كل تغيير: إلى %3$@ كطلب سحب من نسختك المتشعّبة، أو الإبقاء في %1$@، أو البناء على هذا الحاسوب دون طلب سحب.";
+"contributionAskTaskPick" = "اختار نائب القبطان %1$@.";
+"contributionAskTaskReason" = "السبب: %1$@";
+"contributionAskTaskTitle" = "إلى أين يذهب %1$@؟";
+"contributionKeepShort" = "الإبقاء في نسختي المتشعّبة";
+"contributionTargetAsk" = "المهام الجديدة في %1$@ تسأل الآن عن وجهة كل تغيير.";
 "crewAPart" = "جزء";
 "crewFirstmateLabel" = "نائب القبطان - %1$@";
 "crewModelNames" = "أسماء نماذج الطاقم";

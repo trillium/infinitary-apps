@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "a2bd90b80cf750dc"
+    "546485ad4823f750"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -202,6 +202,14 @@ Infinitary 重新啟動後會記得你的聚焦設定。
 - **本機合併**：變更會直接合併到這台電腦上的專案，不經過 pull request。
 
 只存在這台電腦上的專案只提供 **本機合併**。
+
+當這個專案是你從別的專案分支出來的存放庫時，**Target project** 提供 **Original project**、**My fork** 和 **每次變更都詢問**。
+**Original project** 會把每一項變更從你的分支存放庫以 pull request 送給你分支來源的專案。
+**My fork** 會把變更留在你的分支存放庫裡。
+**每次變更都詢問** 每次都會詢問：在變更開始之前，一張卡片會點名它，並在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之間詢問它該去哪裡。
+你的大副會依它在專案裡讀到的內容，附上一行理由提出建議，卡片就以這個建議開始；沒有建議時以 **Keep in my fork** 開始。
+**Contribute to original** 會把這一項變更從原始專案的主要分支開始，送到原始專案，即使這個專案平常只在本機構建也一樣。
+你的回答不會改變專案自己的選擇，所以下一項變更還會再問。
 
 變更準備好時，負責的船員會帶來一張合併卡片。
 卡片上的按鈕會說明它做什麼，例如 **合併 pull request**、**合併分支** 或 **隨下一個批次合併**。

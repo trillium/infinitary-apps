@@ -176,6 +176,14 @@ A pull request you aim at a different branch stays aimed there.
 
 A project that lives only on this computer offers **local merge** alone.
 
+When the project is your fork of another one, **Target project** offers **Original project**, **My fork** and **Ask on each change**.
+**Original project** offers each change to the project you forked as a pull request from your fork.
+**My fork** keeps changes in your fork.
+**Ask on each change** asks you each time: before a change starts, a card names it and asks where it should go, with **Contribute to original**, **Keep in my fork** and **Not now**.
+Your first mate suggests an answer with a one-line reason from what it read in the project, and the card starts on that suggestion; otherwise it starts on **Keep in my fork**.
+**Contribute to original** sends that one change to the original project, starting from the original's main branch, even in a project that otherwise builds locally.
+What you answer changes nothing about the project's own choice, so the next change asks again.
+
 When a change is ready, its crewmate brings you a merge card.
 The card's button says what it does, such as **Merge the pull request**, **Merge the branch** or **Merge in the next batch**.
 If the checks are still running, the button reads **Merge when checks pass**, and Infinitary merges once they pass.

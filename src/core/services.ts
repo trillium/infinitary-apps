@@ -1398,6 +1398,9 @@ export async function createServices(
       now: ticker.now,
       broadcastEvent,
     });
+  // A project's contribution card already open gains the choices this build
+  // offers (Ask on each change), without asking a question already answered.
+  if (!options.paused) projectContributions.redrawOffers();
   const claudeCardIds = () => deviceSignIns.view().map((computer) => computer.deviceId);
   const claudeCards = startHomeClaudeCards({
     computerIds: () => claudeCardIds(),

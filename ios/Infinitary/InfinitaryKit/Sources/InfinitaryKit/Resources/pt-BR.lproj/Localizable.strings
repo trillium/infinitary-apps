@@ -1217,6 +1217,13 @@
 "composerTooLargeForHome" = "Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o Infinitary lá.";
 "composerTooLongShorten" = "Longo demais para enviar. Encurte primeiro.";
 "composerWordsOnly" = "Só palavras podem ir até o Infinitary ser atualizado. Remova as imagens e os arquivos para enviar isto.";
+"contributionAskEachChange" = "Perguntar a cada alteração";
+"contributionAskTaskBody" = "%2$@ pergunta para onde vai cada alteração: para %3$@ como pull request a partir do seu fork, mantida em %1$@, ou compilada neste computador sem um.";
+"contributionAskTaskPick" = "Seu imediato escolheu %1$@.";
+"contributionAskTaskReason" = "Por quê: %1$@";
+"contributionAskTaskTitle" = "Para onde vai %1$@?";
+"contributionKeepShort" = "Manter no meu fork";
+"contributionTargetAsk" = "As tarefas novas em %1$@ agora perguntam para onde vai cada alteração.";
 "crewAPart" = "Uma parte";
 "crewFirstmateLabel" = "Imediato - %1$@";
 "crewModelNames" = "Nomes dos modelos da tripulação";

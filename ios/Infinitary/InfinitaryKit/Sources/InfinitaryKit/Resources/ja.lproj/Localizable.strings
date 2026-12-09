@@ -1217,6 +1217,13 @@
 "composerTooLargeForHome" = "このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの Infinitary を更新してください。";
 "composerTooLongShorten" = "長すぎて送信できません。先に短くしてください。";
 "composerWordsOnly" = "Infinitary が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。";
+"contributionAskEachChange" = "変更ごとに尋ねる";
+"contributionAskTaskBody" = "%2$@ は、変更ごとの行き先を尋ねます: フォークからのプルリクエストとして %3$@ へ、%1$@ に保持、またはこのコンピューターでプルリクエストなしでビルド。";
+"contributionAskTaskPick" = "一等航海士は%1$@を選びました。";
+"contributionAskTaskReason" = "理由：%1$@";
+"contributionAskTaskTitle" = "%1$@ はどこへ送りますか？";
+"contributionKeepShort" = "フォーク内に残す";
+"contributionTargetAsk" = "%1$@ の新しいタスクは、変更ごとに行き先を尋ねます。";
 "crewAPart" = "パート";
 "crewFirstmateLabel" = "一等航海士 - %1$@";
 "crewModelNames" = "乗組員のモデル名";

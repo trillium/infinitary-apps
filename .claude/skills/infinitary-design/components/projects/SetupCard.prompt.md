@@ -3,11 +3,15 @@ The first mate may propose at any time - on the captain's message, after a crewm
 Settings' own Add project (`AddProject.prompt.md`) adds at once and never shows it.
 
 **Contributing from a fork.**
-After adding an owned fork, an app-written card asks whether changes contribute to the original project or stay in the fork.
-Its buttons read "Contribute to original", "Keep changes in my fork" and "Not now".
+After adding an owned fork, an app-written card asks whether changes contribute to the original project, stay in the fork, or ask where each change goes.
+Its buttons read "Contribute to original", "Keep changes in my fork", "Ask on each change" and "Not now".
+The host redraws that card when the app starts while it is still open, so a question asked by an older build gains the third choice.
 Neither destination is inferred from the fork relationship.
-Settings → Projects adds a "Target project" row with the "Original project" and "My fork" grouped pills, using the existing row, focus and keyboard treatment.
-The row explains that the choice sends changes upstream or keeps them in the fork.
+Settings → Projects adds a "Target project" row with the "Original project", "My fork" and "Ask on each change" grouped pills, using the existing row, focus and keyboard treatment.
+The row explains that the choice sends changes upstream, keeps them in the fork, or asks for each change.
+On "Ask on each change" the project's own copy follows the fork, and each change task is held before its start while an app-written card asks where that one change goes: it is titled "Where should <task title> go?" and its buttons read "Contribute to original", "Keep in my fork" and "Not now".
+The first mate's own pick and one-line reason, when it made one, are the default and are quoted on the card; with none, "Keep in my fork" is the default.
+A change sent to the original is a pull request from the fork even where the project builds locally, a change kept in the fork follows the project's Delivery, and "Not now" builds it on this computer.
 When a sign-in cannot push and no owned fork exists, an app-written card asks "Make your fork of …?", with "Make my fork" and "Not now".
 It explains that Infinitary asks once for this project and leaves merging to its maintainers.
 The contribution's story is a note, headed "Waiting for the maintainers", with no merge or queue action.

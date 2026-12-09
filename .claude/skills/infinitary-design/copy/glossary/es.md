@@ -76,6 +76,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
+| fork | bifurcación | As GitHub's Spanish docs say it. |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
 | header (a request's) | encabezado | |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |

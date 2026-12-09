@@ -88,6 +88,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
 | font (Settings → Appearance) | phông chữ | |
 | forget (a computer, on the phone) | Quên | Pairs with "Rời khỏi" for Leave. |
+| fork | bản fork | Giữ nguyên “fork”, như tài liệu tiếng Việt của GitHub. |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
 | header (a request's) | tiêu đề (header) | |
 | held (a batch that stopped) | đang tạm giữ | "Lô đang tạm giữ", "Tạm giữ từ {since}". |

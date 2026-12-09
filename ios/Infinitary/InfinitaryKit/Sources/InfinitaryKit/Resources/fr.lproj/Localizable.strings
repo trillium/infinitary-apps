@@ -1217,6 +1217,13 @@
 "composerTooLargeForHome" = "Ce message est trop long pour partir d’un coup vers l’autre ordinateur. Joignez-y moins d’images ou des fichiers plus courts, ou mettez à jour Infinitary là-bas.";
 "composerTooLongShorten" = "Trop long pour être envoyé. Raccourcissez-le d’abord.";
 "composerWordsOnly" = "Seuls des mots peuvent partir tant qu’Infinitary n’est pas mis à jour. Retirez les images et les fichiers pour envoyer ceci.";
+"contributionAskEachChange" = "Demander à chaque modification";
+"contributionAskTaskBody" = "%2$@ demande où va chaque modification : vers %3$@ en pull request depuis votre fork, gardée dans %1$@, ou construite sur cet ordinateur sans pull request.";
+"contributionAskTaskPick" = "Votre second a choisi %1$@.";
+"contributionAskTaskReason" = "Pourquoi : %1$@";
+"contributionAskTaskTitle" = "Où doit aller %1$@ ?";
+"contributionKeepShort" = "Garder dans mon fork";
+"contributionTargetAsk" = "Les nouvelles tâches de %1$@ demandent maintenant où va chaque modification.";
 "crewAPart" = "Une partie";
 "crewFirstmateLabel" = "Second – %1$@";
 "crewModelNames" = "Noms des modèles de l’équipage";

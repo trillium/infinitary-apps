@@ -1217,6 +1217,13 @@
 "composerTooLargeForHome" = "이 메시지는 너무 길어서 다른 컴퓨터에 한 번에 보낼 수 없어요. 함께 보내는 사진을 줄이거나 파일을 짧게 하거나, 그쪽의 Infinitary를 업데이트해 주세요.";
 "composerTooLongShorten" = "너무 길어서 보낼 수 없어요. 먼저 줄여 주세요.";
 "composerWordsOnly" = "Infinitary가 업데이트될 때까지는 글만 보낼 수 있어요. 보내려면 사진과 파일을 빼 주세요.";
+"contributionAskEachChange" = "변경마다 묻기";
+"contributionAskTaskBody" = "%2$@은(는) 변경마다 어디로 갈지 묻습니다: 포크에서 만든 풀 리퀘스트로 %3$@에, %1$@에 보관, 또는 이 컴퓨터에서 풀 리퀘스트 없이 빌드.";
+"contributionAskTaskPick" = "일등항해사가 %1$@을(를) 골랐어요.";
+"contributionAskTaskReason" = "이유: %1$@";
+"contributionAskTaskTitle" = "%1$@을(를) 어디로 보낼까요?";
+"contributionKeepShort" = "포크에 두기";
+"contributionTargetAsk" = "%1$@의 새 작업은 이제 변경마다 어디로 갈지 물어요.";
 "crewAPart" = "부분";
 "crewFirstmateLabel" = "일등항해사 - %1$@";
 "crewModelNames" = "선원 모델 이름";

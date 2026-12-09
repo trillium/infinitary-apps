@@ -621,6 +621,7 @@ function RepositorySettings({
               options={[
                 { value: "upstream", label: CONTRIBUTION_WORDS.upstream },
                 { value: "fork", label: CONTRIBUTION_WORDS.fork },
+                { value: "ask", label: m.contributionAskEachChange() },
               ]}
               onChange={(contributionDestination) => {
                 if (contributionDestination) onPatch({ contributionDestination });

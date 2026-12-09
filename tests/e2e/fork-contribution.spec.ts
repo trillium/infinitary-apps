@@ -83,6 +83,21 @@ test("an imported owned fork asks its destination and the target setting works f
     const { page } = world.app;
     const title = CONTRIBUTION_WORDS.destinationTitle(world.repo.name);
     await showCard(page, title);
+    // The card reads its choices right to left and counts them from zero, the
+    // primary one first: keeping the fork sits beside Ask on each change, which
+    // sits before Not now.
+    const choice = (label: string) =>
+      shownCard(page, title).locator("[data-card-actions]").getByRole("button", {
+        name: label,
+        exact: true,
+      });
+    await expect(choice(CONTRIBUTION_WORDS.contribute)).toHaveAttribute("data-card-choice", "0");
+    await expect(choice("Not now")).toHaveAttribute("data-card-choice", "1");
+    await expect(choice(CONTRIBUTION_WORDS.askEachChange())).toHaveAttribute(
+      "data-card-choice",
+      "2",
+    );
+    await expect(choice(CONTRIBUTION_WORDS.keepFork)).toHaveAttribute("data-card-choice", "3");
     await shownCard(page, title)
       .getByRole("button", { name: CONTRIBUTION_WORDS.contribute, exact: true })
       .click();
@@ -99,7 +114,13 @@ test("an imported owned fork asks its destination and the target setting works f
     const row = await openProject(page, world.repo.id);
     const original = row.getByRole("radio", { name: CONTRIBUTION_WORDS.upstream, exact: true });
     const fork = row.getByRole("radio", { name: CONTRIBUTION_WORDS.fork, exact: true });
+    const ask = row.getByRole("radio", {
+      name: CONTRIBUTION_WORDS.askEachChange(),
+      exact: true,
+    });
     await expect(original).toBeChecked();
+    // The keyboard steps through all three, and Ask on each change is saved as
+    // the project's own route: each change then asks, and its copy stays at the fork.
     await focusOn(original, { focusVisible: true });
     await pressKey(original, "ArrowRight");
     await expect(fork).toBeChecked();
@@ -111,6 +132,16 @@ test("an imported owned fork asks its destination and the target setting works f
           )?.origin,
       )
       .toBe(world.forge.fork.clone_url);
+    await pressKey(fork, "ArrowRight");
+    await expect(ask).toBeChecked();
+    await expect
+      .poll(
+        async () =>
+          (await page.evaluate(() => window.infinitary.repos.list())).find(
+            (repo) => repo.id === world.repo.id,
+          )?.contribution?.destination,
+      )
+      .toBe("ask");
     expect(world.forge.createCalls()).toBe(0);
   } finally {
     await world.close();

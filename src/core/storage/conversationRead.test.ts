@@ -164,6 +164,66 @@ describe("the conversation's read", () => {
     ]);
   });
 
+  it("keeps the cards a reply acted on under that reply, in order and once each", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "chart my backlog?", "Both ways are on cards.");
+    const weekly = crewCard("weekly", "A weekly backlog chart");
+    const monthly = crewCard("monthly", "A monthly backlog chart");
+    const note = (kind: "card" | "work", ref: string) =>
+      tasks.capture.noteDelivery(["ask-1"], {
+        outcome: "action",
+        kind,
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    note("card", weekly.id);
+    note("card", monthly.id);
+    // A revision of a card already shown adds no second tile, and work
+    // started for the reply names a task, never a card.
+    note("card", weekly.id);
+    note("work", "panel");
+
+    const [round] = readConversation(db).rounds;
+    expect(round).toMatchObject({
+      kind: "message",
+      reply: { text: "Both ways are on cards." },
+      cards: [
+        { id: weekly.id, title: "A weekly backlog chart" },
+        { id: monthly.id, title: "A monthly backlog chart" },
+      ],
+    });
+  });
+
+  it("leaves out a card deleted since and work started for the reply, keeping the card that stands", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "and the old chart?", "The new chart is on a card; the old one is gone.");
+    const chart = crewCard("chart", "A monthly backlog chart");
+    const fact = (kind: "card" | "work", ref: string) =>
+      tasks.capture.noteDelivery(["ask-1"], {
+        outcome: "action",
+        kind,
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    fact("card", "card-deleted-since");
+    fact("work", "panel");
+    fact("card", chart.id);
+
+    // A message whose turn saved no fact at all keeps no tiles.
+    message("ask-2", "and nothing on a card?", "Nothing this time.");
+
+    const [plain, round] = readConversation(db).rounds;
+    if (plain?.kind !== "message") throw new Error("the newest round is the plain message");
+    expect(plain.cards).toBeUndefined();
+    expect(round).toMatchObject({
+      kind: "message",
+      reply: { text: "The new chart is on a card; the old one is gone." },
+      cards: [{ id: chart.id, title: "A monthly backlog chart" }],
+    });
+  });
+
   it("pages back from a cursor with no round twice and none skipped", () => {
     const { db, message } = fixture();
     for (let n = 1; n <= 35; n += 1) message(`ask-${String(n).padStart(2, "0")}`, `message ${n}`);

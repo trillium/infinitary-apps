@@ -37,6 +37,9 @@ struct PhoneConversationTests {
         #expect(rounds[2].answer?.text == "Moved to Monday at 9:00 AM.")
         #expect(rounds[3].answer?.text == "Bars it is.")
         #expect(rounds[3].reply == nil)
+        // The cards each reply acted on, under it: the message that showed the plan card keeps it, and no other round
+        // keeps a card there (FORK-17's first piece).
+        #expect(rounds.map(\.cards.map(\.title)) == [[], [], [], [], [], ["A panel that charts your backlog"]])
     }
 
     @Test func pagesReadBackwardsMeetTheWholeConversationOnce() {

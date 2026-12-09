@@ -19,19 +19,28 @@ const FOUR = [
   { id: "later", label: "Not now" },
   { id: "original", label: "Contribute to original", default: true },
 ];
-/** Each choice button's words, and the rows they stand on. */
+/**
+ * The choice buttons, the rows they stand on, whether a word is wider than
+ * its own button (read with word breaks off, so a word the card would break
+ * shows), and whether the default shares its row with the choice before it.
+ */
 function footer() {
   const buttons = [...document.querySelectorAll<HTMLElement>("[data-card-actions] button")].filter(
-    (b) => b.closest("[data-card-footer-group='choices']"),
+    (b) => b.closest("[data-card-footer-group='choices']") && b.hasAttribute("data-card-choice"),
   );
-  const rows = new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top)));
+  const top = (b: HTMLElement) => Math.round(b.getBoundingClientRect().top);
+  const broken = buttons.filter((b) => {
+    const kept = b.style.overflowWrap;
+    b.style.overflowWrap = "normal";
+    const wider = b.scrollWidth > b.clientWidth + 0.5;
+    b.style.overflowWrap = kept;
+    return wider;
+  }).length;
+  const at = buttons.findIndex((b) => b.hasAttribute("data-card-action-default"));
   return {
-    rows: rows.size,
-    // A word broken inside shows as a button whose text is wider than its own box.
-    broken: buttons.filter((b) => b.scrollWidth > b.clientWidth + 0.5).length,
-    lastRowCount: buttons.filter(
-      (b) => Math.round(b.getBoundingClientRect().top) === Math.max(...[...rows]),
-    ).length,
+    rows: new Set(buttons.map(top)).size,
+    broken,
+    neighbourShares: top(buttons[at - 1] as HTMLElement) === top(buttons[at] as HTMLElement),
   };
 }
 
@@ -47,10 +56,16 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
   await stageAtRest();
   expect(footer()).toMatchObject({ rows: 1, broken: 0 });
 
-  await page.viewport(560, 800);
-  await stageAtRest();
-  await expect.poll(() => footer().rows).toBeGreaterThan(1);
-  const narrow = footer();
-  expect(narrow.broken).toBe(0);
-  expect(narrow.lastRowCount).toBeGreaterThanOrEqual(2);
+  // Every width from the card's usual footer row down to a narrow one: no word breaks and the
+  // default never stands apart from the choice before it.
+  const rows = new Set<number>();
+  for (let width = 900; width >= 480; width -= 20) {
+    await page.viewport(width, 800);
+    await stageAtRest();
+    const at = footer();
+    expect(at.broken, `${width} wide`).toBe(0);
+    expect(at.neighbourShares, `${width} wide`).toBe(true);
+    rows.add(at.rows);
+  }
+  expect(Math.max(...rows)).toBeGreaterThan(1);
 });

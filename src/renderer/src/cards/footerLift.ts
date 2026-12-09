@@ -99,8 +99,8 @@ function oneRowWidth(group: HTMLElement): number {
 /**
  * The footer groups whose buttons would break a label inside a word on one
  * row, by `data-card-footer-group` key. Those groups wrap whole buttons onto
- * more rows instead; every other group keeps main's one row, whose labels
- * wrap only at spaces.
+ * more rows instead; every other group keeps one row, whose labels wrap
+ * only at spaces.
  *
  * It reads each group as one row with every button shrunk to its share and
  * no break allowed inside a word: a button whose word is wider than its box

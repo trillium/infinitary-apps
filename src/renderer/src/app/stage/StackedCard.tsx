@@ -478,9 +478,9 @@ export function StackedCard({
     // whole buttons instead (`useWholeWordGroups`); the others keep one
     // row, as the #627 card's footer does.
     const whole = !choicesIn && wholeWords.has(group.key);
-    // Whole buttons move down together with the default's left-hand
-    // neighbour, never the default alone (design skill ResponseCard
-    // footer rule).
+    // The last two choices move down together, so the default keeps its
+    // left-hand neighbour and never stands alone with only Chat (design
+    // skill ResponseCard footer rule). Chat follows the pair.
     const pairLast = (nodes: React.ReactNode[]): React.ReactNode[] =>
       !whole || nodes.length < 2
         ? nodes
@@ -501,9 +501,9 @@ export function StackedCard({
             </span>,
           ];
     return (
-      // Under an open thread's field the column is too narrow for that, so
-      // the groups give their buttons to the slot's one wrapping row
-      // (`withChat`), and no label breaks.
+      // Under an open thread's field the column is too narrow to hold a
+      // group's own row, so the groups give their buttons to the slot's one
+      // wrapping row (`withChat`), and no label breaks.
       <div
         key={group.key}
         data-card-footer-group={group.key}
@@ -516,8 +516,9 @@ export function StackedCard({
           maxWidth: "100%",
         }}
       >
-        {pairLast(
-          withChat(index === all.length - 1, [
+        {withChat(
+          index === all.length - 1,
+          pairLast([
             ...group.actions.map((action) => {
               const at = choiceIndex.get(action.id);
               const choiceKey = at === undefined ? undefined : choiceKeys[at];

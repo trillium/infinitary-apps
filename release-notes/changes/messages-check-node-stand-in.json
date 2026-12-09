@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "messages-check-node-stand-in",
+      "reason": "Adds a test that the message catalog check keeps the app's plural forms when the Node running it names others, and names the check's refusal of a language with no plural forms row in the i18n page; only how the project is checked and documented changes."
+    }
+  ]
+}

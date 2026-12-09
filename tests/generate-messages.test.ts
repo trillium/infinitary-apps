@@ -107,6 +107,37 @@ describe("the message compiler", () => {
     );
   });
 
+  // This task's goal: `node scripts/generate-messages.ts --check` passes on
+  // every branch, whichever Node runs it. Node 26 (ICU 79.1, CLDR 49) reads
+  // Vietnamese as `one` and `other`; the app's Electron reads `other` alone,
+  // and the catalog follows the app.
+  it("asks Vietnamese for the app's plural forms whatever plural rules the running Node has", () => {
+    const resolved = Intl.PluralRules.prototype.resolvedOptions;
+    const node26 = vi
+      .spyOn(Intl.PluralRules.prototype, "resolvedOptions")
+      .mockImplementation(function (this: Intl.PluralRules) {
+        const options = resolved.call(this);
+        return options.locale === "vi"
+          ? { ...options, pluralCategories: ["one", "other"] }
+          : options;
+      });
+    try {
+      const vietnamese = JSON.parse(readCatalogs().vi ?? "{}") as Record<string, unknown>;
+      expect(compileCatalogs({ en: english, vi: JSON.stringify(vietnamese) }).problems).toEqual([]);
+      const withOne = JSON.stringify({
+        ...vietnamese,
+        composerLines: { plural: "count", one: "{count} dòng", other: "{count} dòng" },
+      });
+      expect(compileCatalogs({ en: english, vi: withOne }).problems).toEqual([
+        expect.stringContaining(
+          "vi/composer.json: composerLines: vi never uses the plural forms one; remove them",
+        ),
+      ]);
+    } finally {
+      node26.mockRestore();
+    }
+  });
+
   // The plural forms come from a table held to the app's runtime, not from the
   // Node running the compiler, so a language the table lacks is refused rather
   // than left with its plural forms unchecked.

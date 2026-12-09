@@ -12,10 +12,13 @@ import { z } from "zod";
  * colour and one for its shape, as Cursorless counts a syllable each, and the
  * cheapest styles go to the words nearest where the person is.
  *
- * Cursorless's engine itself is not published to npm, so `./hatsAllocation`
- * (the renderer's side) allocates these styles in this module's order rather
- * than through the engine's own allocator. Its own module holds that seam, so
- * a later part can put the engine behind it without the rest moving.
+ * The renderer places hats with Cursorless's own allocator (vendored in
+ * `src/renderer/src/hats/engine`), which takes the style map built here. A hat
+ * is a colour and a shape drawn over one character of a word. The default
+ * colour is grey, always on at penalty 0, and the default shape is a plain
+ * block, so the cheapest hat is a plain grey one. Every other colour and shape
+ * adds its own penalty, and the cheapest styles go to the words nearest the
+ * person.
  */
 
 export const HAT_COLORS = [
@@ -133,48 +136,44 @@ export const DEFAULT_HATS: HatsSettings = {
   verticalOffset: 0,
 };
 
-/** One hat a person can say or type: a colour, a shape, and what it costs to say. */
-export interface HatStyle {
-  /** Cursorless's style name: the colour alone for the plain shape, else `colour-shape`. */
-  name: string;
-  color: HatColor;
-  shape: HatShape;
-  penalty: number;
-}
+/** Cursorless's default colour: the grey hat, always on, with no penalty. */
+export const HAT_GREY = "default";
 
 /**
- * The styles the settings leave on, cheapest first and, at equal cost, in
- * Cursorless's own palette order: colours in the order its settings list them,
- * the plain shape before the named ones.
+ * VS Code's hat style map: the grey default and every enabled colour with the
+ * plain shape, then each of those with every enabled shape. The key is
+ * Cursorless's style name: the colour, then `-shape` for a shaped one.
  */
-export function enabledHatStyles(settings: HatsSettings): HatStyle[] {
-  const styles: HatStyle[] = [];
-  for (const color of HAT_COLORS) {
-    if (!settings.colors[color]) continue;
-    styles.push({
-      name: color,
-      color,
-      shape: HAT_DEFAULT_SHAPE,
-      penalty: HAT_COLOR_PENALTY,
-    });
-    for (const shape of HAT_SHAPES) {
-      if (shape === HAT_DEFAULT_SHAPE || !settings.shapes[shape]) continue;
-      styles.push({
-        name: `${color}-${shape}`,
-        color,
-        shape,
-        penalty: HAT_COLOR_PENALTY + HAT_SHAPE_PENALTY,
-      });
-    }
-  }
-  return styles;
+export function hatStyleMap(settings: HatsSettings): Record<string, { penalty: number }> {
+  const colors = [HAT_GREY, ...HAT_COLORS.filter((color) => settings.colors[color])];
+  const shapes = HAT_SHAPES.filter(
+    (shape) => shape !== HAT_DEFAULT_SHAPE && settings.shapes[shape],
+  );
+  const penaltyOf = (color: string) => (color === HAT_GREY ? 0 : HAT_COLOR_PENALTY);
+  const map: Record<string, { penalty: number }> = {};
+  for (const color of colors) map[color] = { penalty: penaltyOf(color) };
+  for (const color of colors)
+    for (const shape of shapes)
+      map[`${color}-${shape}`] = { penalty: penaltyOf(color) + HAT_SHAPE_PENALTY };
+  return map;
+}
+
+/** A style name taken apart; a name that is no style gives null. */
+export function parseHatStyle(
+  name: string,
+): { color: HatColor | "default"; shape: HatShape } | null {
+  const [color, shape = HAT_DEFAULT_SHAPE, ...extra] = name.split("-");
+  const colorKnown = color === HAT_GREY || HAT_COLORS.some((known) => known === color);
+  const shapeKnown = HAT_SHAPES.some((known) => known === shape);
+  if (!colorKnown || !shapeKnown || extra.length > 0) return null;
+  return { color: color as HatColor | "default", shape: shape as HatShape };
 }
 
 /**
- * Each hat's keys. A hat is a style over one character of a word, as in
- * Cursorless, where "blue air" is the blue hat over an "a". The keyboard types
- * the colour's letter, then, only for a hat with a shape, the shape's letter
- * held with ⇧, then the character itself.
+ * Each hat's keys, typed in Cursorless's order: ⇧ with the colour's letter,
+ * then ⇧ with the shape's letter, then the character itself. A grey plain hat
+ * is just its character. The colour and shape letters never overlap, so each
+ * is told from the other by its table alone.
  */
 export const HAT_COLOR_KEYS: Record<HatColor, string> = {
   blue: "b",
@@ -201,17 +200,18 @@ export const HAT_SHAPE_KEYS: Record<Exclude<HatShape, "default">, string> = {
   eye: "e",
 };
 
-/** The keys that name a style: its colour's letter, then its shape's letter in capitals. */
-export function hatStyleKeys(style: HatStyle): string {
-  const color = HAT_COLOR_KEYS[style.color];
-  return style.shape === HAT_DEFAULT_SHAPE
-    ? color
-    : color + HAT_SHAPE_KEYS[style.shape].toUpperCase();
+/** The capitals that name a style, then the character: `BF` is blue fox. */
+export function hatStyleKeys(name: string): string {
+  const style = parseHatStyle(name);
+  if (!style) return "";
+  const color = style.color === HAT_GREY ? "" : HAT_COLOR_KEYS[style.color].toUpperCase();
+  const shape = style.shape === HAT_DEFAULT_SHAPE ? "" : HAT_SHAPE_KEYS[style.shape].toUpperCase();
+  return color + shape;
 }
 
 /**
  * What a hat can be made to do, each reached by holding ⌃ with its letter
- * before the hat's own two keys: the keyboard's way of saying what Cursorless
+ * before the hat's own keys: the keyboard's way of saying what Cursorless
  * hears as a spoken action before the hat.
  */
 export const HAT_ACTIONS = ["take", "copy", "bring", "point", "follow", "chuck", "change"] as const;
@@ -227,124 +227,57 @@ export const HAT_ACTION_KEYS: Record<HatAction, string> = {
   change: "g",
 };
 
-/** The actions that write words, and so work only in a text box (Cursorless's editable editors). */
+/** The actions that write words, and so work only in the message boxes. */
 export const HAT_WRITING_ACTIONS: readonly HatAction[] = ["chuck", "change"];
 
 export function hatWrites(action: HatAction): boolean {
   return HAT_WRITING_ACTIONS.includes(action);
 }
 
-/** One character of a word, where it sits, as the overlay measured it. */
-export interface HatChar {
-  char: string;
-  x: number;
-  y: number;
-}
-
-/** A word that can wear a hat and the first of its characters, whose centres are in window pixels. */
-export interface HatAnchor {
-  id: string;
-  x: number;
-  y: number;
-  chars: readonly HatChar[];
-}
-
-export interface HatAllocation {
-  anchor: HatAnchor;
-  style: HatStyle;
-  /** The character the hat sits over, as typed: compared without case. */
-  char: string;
-  x: number;
-  y: number;
-}
-
-/** The most characters of a word that are tried for a hat. */
-const HAT_CHARS_TRIED = 6;
-
-/**
- * Gives each word, nearest to `at` first, the cheapest free hat: a style over
- * one of its first characters. A style over a character is used once, so
- * "blue a" names one word, and a word further in a long line may take a dearer
- * style or a later character than a near one. Cursorless weighs the same two
- * costs; this allocator counts one point per style penalty and one per
- * character passed over, with the style first, and leaves a word bare when
- * none of its characters has a free hat.
- */
-export function allocateHats(
-  anchors: readonly HatAnchor[],
-  styles: readonly HatStyle[],
-  at: { x: number; y: number },
-): HatAllocation[] {
-  const byDistance = [...anchors].sort((left, right) => {
-    const leftDistance = (left.x - at.x) ** 2 + (left.y - at.y) ** 2;
-    const rightDistance = (right.x - at.x) ** 2 + (right.y - at.y) ** 2;
-    if (leftDistance !== rightDistance) return leftDistance - rightDistance;
-    if (left.y !== right.y) return left.y - right.y;
-    if (left.x !== right.x) return left.x - right.x;
-    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
-  });
-  const used = new Set<string>();
-  const allocations: HatAllocation[] = [];
-  for (const anchor of byDistance) {
-    let best: { style: HatStyle; char: HatChar; cost: number } | undefined;
-    anchor.chars.slice(0, HAT_CHARS_TRIED).forEach((char, place) => {
-      for (const style of styles) {
-        const cost = style.penalty * HAT_CHARS_TRIED + place;
-        if (best && cost >= best.cost) break;
-        if (used.has(`${style.name}|${char.char.toLowerCase()}`)) continue;
-        best = { style, char, cost };
-        break;
-      }
-    });
-    if (!best) continue;
-    used.add(`${best.style.name}|${best.char.char.toLowerCase()}`);
-    allocations.push({
-      anchor,
-      style: best.style,
-      char: best.char.char,
-      x: best.char.x,
-      y: best.char.y,
-    });
-  }
-  return allocations;
+/** A hat as the keys see it: its style name and the character it sits over. */
+export interface NamedHat {
+  style: string;
+  grapheme: string;
 }
 
 /**
  * Where typed hat keys stand: still short of a hat, a hat, or no hat at all.
- * The first key is a colour's letter. A capital that is an enabled shape's
- * letter names the shape; the next key is the character.
+ * Capitals are style letters and anything else is the character, which ends
+ * the keys.
  */
-export type HatTyped =
+export type HatTyped<Hat extends NamedHat> =
   | { kind: "more" }
   | { kind: "none" }
-  | { kind: "hat"; allocation: HatAllocation };
+  | { kind: "hat"; hat: Hat };
 
-export function resolveHatKeys(typed: string, allocations: readonly HatAllocation[]): HatTyped {
+export function resolveHatKeys<Hat extends NamedHat>(
+  typed: string,
+  hats: readonly Hat[],
+): HatTyped<Hat> {
   const chars = [...typed];
-  if (chars.length === 0) return { kind: "more" };
-  const color = HAT_COLORS.find((candidate) => HAT_COLOR_KEYS[candidate] === chars[0]);
-  if (!color) return { kind: "none" };
-  const ofColor = allocations.filter((allocation) => allocation.style.color === color);
-  let rest = chars.slice(1);
-  let shape: HatShape = HAT_DEFAULT_SHAPE;
-  const shapeOf = HAT_SHAPES.find(
-    (candidate) =>
-      candidate !== HAT_DEFAULT_SHAPE &&
-      rest[0] !== undefined &&
-      rest[0] === rest[0].toUpperCase() &&
-      HAT_SHAPE_KEYS[candidate] === rest[0].toLowerCase() &&
-      ofColor.some((allocation) => allocation.style.shape === candidate),
-  );
-  if (shapeOf) {
-    shape = shapeOf;
-    rest = rest.slice(1);
+  let color: string = HAT_GREY;
+  let shape: string = HAT_DEFAULT_SHAPE;
+  let at = 0;
+  const first = chars[at];
+  const colorName = HAT_COLORS.find((name) => HAT_COLOR_KEYS[name].toUpperCase() === first);
+  if (colorName) {
+    color = colorName;
+    at += 1;
   }
-  if (rest.length === 0) return { kind: "more" };
-  const char = (rest[0] ?? "").toLowerCase();
-  const found = ofColor.find(
-    (allocation) => allocation.style.shape === shape && allocation.char.toLowerCase() === char,
+  const second = chars[at];
+  const shapeName = HAT_SHAPES.find(
+    (name) => name !== HAT_DEFAULT_SHAPE && HAT_SHAPE_KEYS[name].toUpperCase() === second,
   );
-  return rest.length === 1 && found ? { kind: "hat", allocation: found } : { kind: "none" };
+  if (shapeName) {
+    shape = shapeName;
+    at += 1;
+  }
+  const char = chars[at];
+  if (char === undefined) return { kind: "more" };
+  if (chars.length > at + 1 || char !== char.toLowerCase()) return { kind: "none" };
+  const name = shape === HAT_DEFAULT_SHAPE ? color : `${color}-${shape}`;
+  const found = hats.find((hat) => hat.style === name && hat.grapheme === char);
+  return found ? { kind: "hat", hat: found } : { kind: "none" };
 }
 
 /** A hat's drawn size in pixels for a word of this font size, as the size row asks. */
@@ -357,19 +290,5 @@ export function hatLift(fontSizePx: number, verticalOffset: number): number {
   return Math.round((fontSizePx * verticalOffset) / 100);
 }
 
-/**
- * The words of a text that can wear a hat, as character ranges: a run of
- * letters, digits and underscores is one token and every other mark is one of
- * its own, which is how Cursorless splits "take air" from "take plus".
- */
-export function hatTokens(text: string): Array<{ start: number; end: number }> {
-  const tokens: Array<{ start: number; end: number }> = [];
-  for (const match of text.matchAll(/[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]/gu)) {
-    const start = match.index ?? 0;
-    tokens.push({ start, end: start + match[0].length });
-  }
-  return tokens;
-}
-
-/** The most words one window scan measures, so a long thread never stalls a frame. */
+/** The most lines of text one window scan measures, so a long thread never stalls a frame. */
 export const HAT_SCAN_LIMIT = 4000;

@@ -1110,7 +1110,6 @@ export class CardActions {
       return {};
     }
     const setupTokenChoice = effect?.kind === "host" && effect.op === "use-setup-token";
-    // The setup-token wake below carries the typed words and files itself, so telling the first mate here too would wake it twice.
     if (effect && !setupTokenChoice) tellFirstmate();
     switch (effect?.kind) {
       case "settle": {
@@ -1216,9 +1215,9 @@ export class CardActions {
           this.answerRunCard(card, effect.arg, answers);
           return {};
         }
-        // The first mate gets the account its token file, so it hears this choice.
-        if (effect.op === "use-setup-token") break;
-        return this.core.hostOps.runHostOp(effect, answers);
+        if (setupTokenChoice) this.core.hostOps.runHostOp(effect, answers);
+        else return this.core.hostOps.runHostOp(effect, answers);
+        break;
       default:
         break;
     }

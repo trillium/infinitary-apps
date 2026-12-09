@@ -143,7 +143,7 @@ function world(accounts: Account[], tasks: Task[]) {
         cards.delete(id);
       },
     },
-    ticker: { register: () => () => {} },
+    ticker: { register: () => () => {}, now: () => 0 },
   });
   return { host, moves, cards };
 }

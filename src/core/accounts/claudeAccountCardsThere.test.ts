@@ -98,6 +98,7 @@ function world(accounts: AccountView[]) {
       },
     },
     ticker: {
+      now: () => NOW,
       register: (_name, _cadence, run) => {
         tick = () => run(NOW);
         return () => {};
@@ -351,7 +352,7 @@ describe("one-active provider switch cards through startClaudeAccountCards", () 
           state.withdrawn.push([id, reason]);
         },
       },
-      ticker: { register: () => () => {} },
+      ticker: { register: () => () => {}, now: () => 0 },
     });
     return { state, cards };
   }

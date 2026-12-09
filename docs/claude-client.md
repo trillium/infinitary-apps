@@ -85,7 +85,8 @@ The choice is the host operation `use-setup-token` (`setup-token-choice`; a view
 The first mate gets the account a `<email>.token` file in the token folder on that computer: a crewmate in this repository copies one from another computer with `scripts/claude-token.ts send` or mints one with the captain's browser sign-in with `scripts/mint-setup-token.ts`; neither prints a token.
 Each computer adopts the folder again every minute, with no restart, and the file matches the account still on the Terminal's login by that login's email, so the card goes; a computer that runs work tells the home when that changed an account.
 A folder that cannot be read leaves every account as it is.
-`ClaudeAccountCards.tokenPathEnded` asks again for an account still on the Terminal's login as `signInEnded` does, but nothing calls it yet: the first mate has no way to say a token path failed, so the card returns at the next start.
+`ClaudeAccountCards.tokenPathEnded` asks again for an account still on the Terminal's login as `signInEnded` does, and the host calls it ten minutes after the captain chose Use a setup token (`TOKEN_PATH_WAIT_MS`), checked on each sync: the first mate has no way to say a token path failed, so the wait stands in.
+An account that has moved off the Terminal's login by then gets no card.
 The Antigravity card keeps Sign in alone.
 The Terminal's login stays as it is; access set up for Claude Code has no sign-in and is never asked.
 One condition decides both the card and the row's own Sign in (`asksOwnFolderSignIn`): the account is on, still runs on the Terminal's login, and is not access set up for Claude Code, so the row and the card never disagree.

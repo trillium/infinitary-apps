@@ -119,7 +119,7 @@ export function startClaudeAccountCards(deps: {
   /** Whether a computer (null for the home) adopts setup-token files, so its sign-in card offers them. */
   adoptsSetupTokens?: (computer: string | null) => boolean;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
-  ticker: Pick<Ticker, "register">;
+  ticker: Pick<Ticker, "register" | "now">;
   /**
    * Runs one sync inside one read projection of the task record and the
    * facts it composes, the computers' sign-ins among them
@@ -130,6 +130,8 @@ export function startClaudeAccountCards(deps: {
   sync: () => void;
   signInEnded: (accountKey: string) => void;
   tokenPathEnded: (accountKey: string) => void;
+  /** Use a setup token was chosen on the account's card, by the account's key. */
+  tokenChosen: (accountKey: string) => void;
   tasksChanged: () => void;
 } {
   // One sync reads each computer's sign-ins once. The rules look an account
@@ -187,6 +189,7 @@ export function startClaudeAccountCards(deps: {
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
       adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
+      now: () => deps.ticker.now(),
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
         startedOn(key)
@@ -316,6 +319,7 @@ export function startClaudeAccountCards(deps: {
     sync,
     signInEnded: (key) => ended(key, (cards) => cards.signInEnded(key)),
     tokenPathEnded: (key) => ended(key, (cards) => cards.tokenPathEnded(key)),
+    tokenChosen: (key) => ended(key, (cards) => cards.tokenChosen(key)),
     tasksChanged,
   };
 }

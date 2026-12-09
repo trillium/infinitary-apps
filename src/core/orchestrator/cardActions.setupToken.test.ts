@@ -3,10 +3,11 @@
  * setup token button wakes the first mate with the account and the computer,
  * through the real `CardActions`, where a host card's plain choice only closes.
  */
+
+import { withAnythingElse } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
-import { withAnythingElse } from "@shared/cards";
 import { claudeOwnFolderCard } from "./hostCards";
 
 fakeCrewTimersEachTest();

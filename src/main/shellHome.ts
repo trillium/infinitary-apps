@@ -88,6 +88,7 @@ export class ShellHome {
             if (!replayedPointing(channel, payload, replayed)) this.host.ownPush(channel, payload);
           },
           ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
+          ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
           // A gap the first mate could not replay: the window reads everything again.
           onReload: () => this.host.readAgainHere(),
           // A drop the link dialed through: the window asks its one-time reads again.

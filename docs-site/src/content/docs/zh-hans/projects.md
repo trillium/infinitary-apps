@@ -203,10 +203,10 @@ Infinitary 重新启动后会记住你的聚焦。
 
 只存在于这台电脑上的项目只提供 **本地合并**。
 
-当这个项目是你从别的项目 fork 出来的仓库时，**Target project** 提供 **Original project**、**My fork** 和 **Ask on each change**。
+当这个项目是你从别的项目 fork 出来的仓库时，**Target project** 提供 **Original project**、**My fork** 和 **每次改动都询问**。
 **Original project** 会把每个改动从你的 fork 以拉取请求发给你 fork 的那个项目。
 **My fork** 把改动留在你的 fork 里。
-**Ask on each change** 每次都会询问：在改动开始之前，一张卡片会点明它，并在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之间询问它该去哪里。
+**每次改动都询问** 每次都会询问：在改动开始之前，一张卡片会点明它，并在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之间询问它该去哪里。
 你的大副会根据它在项目里读到的内容，附上一行理由给出一个建议，卡片就以这个建议开始；没有建议时以 **Keep in my fork** 开始。
 **Contribute to original** 会把这一项改动从原始项目的主分支开始，发送到原始项目，即使这个项目平时只在本地构建。
 你的回答不会改变项目自己的选择，所以下一项改动还会再问。

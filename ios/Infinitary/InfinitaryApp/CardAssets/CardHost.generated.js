@@ -45736,6 +45736,230 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Only words can go until Infinitary is updated. Remove the pictures and files to send this.`;
   }
+  function contributionAskEachChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال عند كل تغيير`;
+      case "de":
+        return `Bei jeder Änderung fragen`;
+      case "es":
+        return `Preguntar en cada cambio`;
+      case "fr":
+        return `Demander à chaque modification`;
+      case "ja":
+        return `変更ごとに尋ねる`;
+      case "ko":
+        return `변경마다 묻기`;
+      case "pt-BR":
+        return `Perguntar a cada alteração`;
+      case "ru":
+        return `Спрашивать о каждом изменении`;
+      case "vi":
+        return `Hỏi mỗi thay đổi`;
+      case "zh-Hans":
+        return `每次改动都询问`;
+      case "zh-Hant":
+        return `每次變更都詢問`;
+      case "en-XA":
+        return `[Åšķ öñ éáçĥ çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask on each change‬`;
+    }
+    return `Ask on each change`;
+  }
+  function contributionAskTaskBody(input2) {
+    const fork = input2.fork;
+    const project = input2.project;
+    const upstream = input2.upstream;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${project} يسأل عن وجهة كل تغيير: إلى ${upstream} كطلب سحب من نسختك المتشعّبة، أو الإبقاء في ${fork}، أو البناء على هذا الحاسوب دون طلب سحب.`;
+      case "de":
+        return `${project} fragt, wohin jede Änderung geht: an ${upstream} als Pull Request aus deinem Fork, in ${fork} behalten oder auf diesem Computer ohne Pull Request gebaut.`;
+      case "es":
+        return `${project} pregunta a dónde va cada cambio: a ${upstream} como pull request desde tu bifurcación, guardado en ${fork}, o compilado en este ordenador sin uno.`;
+      case "fr":
+        return `${project} demande où va chaque modification : vers ${upstream} en pull request depuis votre fork, gardée dans ${fork}, ou construite sur cet ordinateur sans pull request.`;
+      case "ja":
+        return `${project} は、変更ごとの行き先を尋ねます: フォークからのプルリクエストとして ${upstream} へ、${fork} に保持、またはこのコンピューターでプルリクエストなしでビルド。`;
+      case "ko":
+        return `${project}은(는) 변경마다 어디로 갈지 묻습니다: 포크에서 만든 풀 리퀘스트로 ${upstream}에, ${fork}에 보관, 또는 이 컴퓨터에서 풀 리퀘스트 없이 빌드.`;
+      case "pt-BR":
+        return `${project} pergunta para onde vai cada alteração: para ${upstream} como pull request a partir do seu fork, mantida em ${fork}, ou compilada neste computador sem um.`;
+      case "ru":
+        return `${project} спрашивает, куда идёт каждое изменение: в ${upstream} как pull request из вашего форка, остаётся в ${fork} или собирается на этом компьютере без него.`;
+      case "vi":
+        return `${project} hỏi mỗi thay đổi sẽ đi đâu: đến ${upstream} dưới dạng pull request từ bản fork của bạn, giữ trong ${fork}, hoặc build trên máy này mà không có pull request.`;
+      case "zh-Hans":
+        return `${project} 会询问每项改动去往哪里：作为来自你的 fork 的拉取请求发给 ${upstream}，留在 ${fork}，或在这台电脑上不发布拉取请求直接构建。`;
+      case "zh-Hant":
+        return `${project} 會詢問每一項變更要去哪裡：以來自你的 fork 的拉取請求送到 ${upstream}，留在 ${fork}，或在這台電腦上不發拉取請求直接建置。`;
+      case "en-XA":
+        return `[${project} ášķš ŵĥéŕé éáçĥ çĥáñĝé ĝöéš: ţö ${upstream} áš á þûļļ ŕéǫûéšţ ƒŕöɱ ýöûŕ ƒöŕķ, ķéþţ îñ ${fork}, öŕ ƀûîļţ öñ ţĥîš çöɱþûţéŕ ŵîţĥöûţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${project}‮ asks where each change goes: to ‬${upstream}‮ as a pull request from your fork, kept in ‬${fork}‮, or built on this computer without one.‬`;
+    }
+    return `${project} asks where each change goes: to ${upstream} as a pull request from your fork, kept in ${fork}, or built on this computer without one.`;
+  }
+  function contributionAskTaskPick(input2) {
+    const pick2 = input2.pick;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار نائب القبطان ${pick2}.`;
+      case "de":
+        return `Dein erster Offizier hat ${pick2} gewählt.`;
+      case "es":
+        return `Tu primer oficial eligió ${pick2}.`;
+      case "fr":
+        return `Votre second a choisi ${pick2}.`;
+      case "ja":
+        return `一等航海士は${pick2}を選びました。`;
+      case "ko":
+        return `일등항해사가 ${pick2}을(를) 골랐어요.`;
+      case "pt-BR":
+        return `Seu imediato escolheu ${pick2}.`;
+      case "ru":
+        return `Ваш старпом выбрал ${pick2}.`;
+      case "vi":
+        return `Thuyền phó của bạn đã chọn ${pick2}.`;
+      case "zh-Hans":
+        return `你的大副选择了${pick2}。`;
+      case "zh-Hant":
+        return `你的大副選擇了${pick2}。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé þîçķéð ${pick2}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate picked ‬${pick2}‮.‬`;
+    }
+    return `Your first mate picked ${pick2}.`;
+  }
+  function contributionAskTaskReason(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب: ${reason}`;
+      case "de":
+        return `Warum: ${reason}`;
+      case "es":
+        return `Por qué: ${reason}`;
+      case "fr":
+        return `Pourquoi : ${reason}`;
+      case "ja":
+        return `理由：${reason}`;
+      case "ko":
+        return `이유: ${reason}`;
+      case "pt-BR":
+        return `Por quê: ${reason}`;
+      case "ru":
+        return `Почему: ${reason}`;
+      case "vi":
+        return `Vì sao: ${reason}`;
+      case "zh-Hans":
+        return `原因：${reason}`;
+      case "zh-Hant":
+        return `原因：${reason}`;
+      case "en-XA":
+        return `[Ŵĥý: ${reason} ~~]`;
+      case "ar-XB":
+        return `‮Why: ‬${reason}`;
+    }
+    return `Why: ${reason}`;
+  }
+  function contributionAskTaskTitle(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى أين يذهب ${task}؟`;
+      case "de":
+        return `Wohin soll ${task} gehen?`;
+      case "es":
+        return `¿A dónde va ${task}?`;
+      case "fr":
+        return `Où doit aller ${task} ?`;
+      case "ja":
+        return `${task} はどこへ送りますか？`;
+      case "ko":
+        return `${task}을(를) 어디로 보낼까요?`;
+      case "pt-BR":
+        return `Para onde vai ${task}?`;
+      case "ru":
+        return `Куда направить ${task}?`;
+      case "vi":
+        return `${task} sẽ đi đâu?`;
+      case "zh-Hans":
+        return `${task}应去哪里？`;
+      case "zh-Hant":
+        return `${task}應去哪裡？`;
+      case "en-XA":
+        return `[Ŵĥéŕé šĥöûļð ${task} ĝö? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Where should ‬${task}‮ go?‬`;
+    }
+    return `Where should ${task} go?`;
+  }
+  function contributionKeepShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء في نسختي المتشعّبة`;
+      case "de":
+        return `In meinem Fork behalten`;
+      case "es":
+        return `Mantener en mi bifurcación`;
+      case "fr":
+        return `Garder dans mon fork`;
+      case "ja":
+        return `フォーク内に残す`;
+      case "ko":
+        return `포크에 두기`;
+      case "pt-BR":
+        return `Manter no meu fork`;
+      case "ru":
+        return `Оставить в моём форке`;
+      case "vi":
+        return `Giữ trong bản fork của tôi`;
+      case "zh-Hans":
+        return `留在我的 fork`;
+      case "zh-Hant":
+        return `留在我的 fork`;
+      case "en-XA":
+        return `[Ķééþ îñ ɱý ƒöŕķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Keep in my fork‬`;
+    }
+    return `Keep in my fork`;
+  }
+  function contributionTargetAsk(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام الجديدة في ${project} تسأل الآن عن وجهة كل تغيير.`;
+      case "de":
+        return `Neue Aufgaben in ${project} fragen jetzt, wohin jede Änderung geht.`;
+      case "es":
+        return `Las tareas nuevas en ${project} ahora preguntan a dónde va cada cambio.`;
+      case "fr":
+        return `Les nouvelles tâches de ${project} demandent maintenant où va chaque modification.`;
+      case "ja":
+        return `${project} の新しいタスクは、変更ごとに行き先を尋ねます。`;
+      case "ko":
+        return `${project}의 새 작업은 이제 변경마다 어디로 갈지 물어요.`;
+      case "pt-BR":
+        return `As tarefas novas em ${project} agora perguntam para onde vai cada alteração.`;
+      case "ru":
+        return `Новые задачи в ${project} теперь спрашивают, куда идёт каждое изменение.`;
+      case "vi":
+        return `Các tác vụ mới trong ${project} giờ hỏi mỗi thay đổi sẽ đi đâu.`;
+      case "zh-Hans":
+        return `${project} 中的新任务现在会询问每项改动去往哪里。`;
+      case "zh-Hant":
+        return `${project} 中的新任務現在會詢問每一項變更要去哪裡。`;
+      case "en-XA":
+        return `[Ñéŵ ţášķš îñ ${project} ñöŵ ášķ ŵĥéŕé éáçĥ çĥáñĝé ĝöéš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New tasks in ‬${project}‮ now ask where each change goes.‬`;
+    }
+    return `New tasks in ${project} now ask where each change goes.`;
+  }
   function crewAPart() {
     switch (currentLanguage()) {
       case "ar":
@@ -184839,6 +185063,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerTooLargeForHome,
     composerTooLongShorten,
     composerWordsOnly,
+    contributionAskEachChange,
+    contributionAskTaskBody,
+    contributionAskTaskPick,
+    contributionAskTaskReason,
+    contributionAskTaskTitle,
+    contributionKeepShort,
+    contributionTargetAsk,
     crewAPart,
     crewFirstmateLabel,
     crewModelNames,
@@ -190086,6 +190317,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerTooLargeForHome": [],
     "composerTooLongShorten": [],
     "composerWordsOnly": [],
+    "contributionAskEachChange": [],
+    "contributionAskTaskBody": ["fork", "project", "upstream"],
+    "contributionAskTaskPick": ["pick"],
+    "contributionAskTaskReason": ["reason"],
+    "contributionAskTaskTitle": ["task"],
+    "contributionKeepShort": [],
+    "contributionTargetAsk": ["project"],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
     "crewModelNames": [],
@@ -209507,7 +209745,7 @@ ${startersHtml()}`;
     fullName: string().min(1),
     origin: string().url()
   });
-  const contributionDestinationSchema = _enum(["upstream", "fork"]);
+  const contributionDestinationSchema = _enum(["upstream", "fork", "ask"]);
   const contributionRouteSchema = strictObject({
     upstream: contributionProjectSchema,
     fork: contributionProjectSchema.nullable(),

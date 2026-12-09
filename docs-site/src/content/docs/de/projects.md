@@ -203,10 +203,10 @@ Ein Pull Request, den du auf einen anderen Branch zielst, bleibt dort gezielt.
 
 Ein Projekt, das nur auf diesem Computer liegt, bietet allein **Lokal zusammenführen**.
 
-Ist das Projekt dein Fork eines anderen Projekts, bietet **Target project** **Original project**, **My fork** und **Ask on each change**.
+Ist das Projekt dein Fork eines anderen Projekts, bietet **Target project** **Original project**, **My fork** und **Bei jeder Änderung fragen**.
 **Original project** bietet jede Änderung dem Projekt an, von dem du geforkt hast, als Pull Request aus deinem Fork.
 **My fork** behält Änderungen in deinem Fork.
-**Ask on each change** fragt jedes Mal nach: Bevor eine Änderung startet, nennt eine Karte sie und fragt, wohin sie gehen soll, mit **Contribute to original**, **Keep in my fork** und **Not now**.
+**Bei jeder Änderung fragen** fragt jedes Mal nach: Bevor eine Änderung startet, nennt eine Karte sie und fragt, wohin sie gehen soll, mit **Contribute to original**, **Keep in my fork** und **Not now**.
 Dein erster Offizier schlägt eine Antwort mit einem einzeiligen Grund vor, den er aus dem Projekt gelesen hat, und die Karte startet mit diesem Vorschlag; sonst mit **Keep in my fork**.
 **Contribute to original** schickt genau diese eine Änderung an das Originalprojekt, ausgehend vom Hauptbranch des Originals, auch in einem Projekt, das sonst lokal baut.
 Deine Antwort ändert nichts an der Wahl des Projekts, also fragt die nächste Änderung wieder.

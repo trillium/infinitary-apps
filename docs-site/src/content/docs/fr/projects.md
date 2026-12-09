@@ -203,10 +203,10 @@ Une demande de fusion que vous visez vers une autre branche y reste visée.
 
 Un projet qui n’existe que sur cet ordinateur ne propose que **fusion locale**.
 
-Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Ask on each change**.
+Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Demander à chaque modification**.
 **Original project** propose chaque modification en demande de tirage depuis votre fork vers le projet dont vous avez fait un fork.
 **My fork** garde les modifications dans votre fork.
-**Ask on each change** vous demande à chaque fois : avant qu’une modification commence, une carte la nomme et demande où elle doit aller, avec **Contribute to original**, **Keep in my fork** et **Not now**.
+**Demander à chaque modification** vous demande à chaque fois : avant qu’une modification commence, une carte la nomme et demande où elle doit aller, avec **Contribute to original**, **Keep in my fork** et **Not now**.
 Votre second propose une réponse avec une raison d’une ligne, tirée de ce qu’il a lu dans le projet, et la carte démarre sur cette proposition ; sinon, sur **Keep in my fork**.
 **Contribute to original** envoie cette seule modification au projet d’origine, en partant de la branche principale de l’original, même dans un projet qui construit localement.
 Votre réponse ne change rien au choix du projet, donc la modification suivante redemande.

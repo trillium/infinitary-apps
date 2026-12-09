@@ -203,10 +203,10 @@ Một pull request bạn nhắm vào một nhánh khác vẫn được nhắm v�
 
 Một dự án chỉ nằm trên máy tính này chỉ có lựa chọn **Gộp cục bộ**.
 
-Khi dự án là bản fork của một dự án khác, **Target project** có **Original project**, **My fork** và **Ask on each change**.
+Khi dự án là bản fork của một dự án khác, **Target project** có **Original project**, **My fork** và **Hỏi mỗi thay đổi**.
 **Original project** đề xuất từng thay đổi cho dự án bạn đã fork, dưới dạng pull request từ bản fork của bạn.
 **My fork** giữ các thay đổi trong bản fork của bạn.
-**Ask on each change** hỏi mỗi lần: trước khi một thay đổi bắt đầu, một thẻ nêu tên nó và hỏi nó nên đi đâu, với **Contribute to original**, **Keep in my fork** và **Not now**.
+**Hỏi mỗi thay đổi** hỏi mỗi lần: trước khi một thay đổi bắt đầu, một thẻ nêu tên nó và hỏi nó nên đi đâu, với **Contribute to original**, **Keep in my fork** và **Not now**.
 Thuyền phó của bạn đề xuất một câu trả lời kèm lý do một dòng, rút từ những gì nó đọc trong dự án, và thẻ bắt đầu với đề xuất đó; nếu không có, thẻ chọn **Keep in my fork**.
 **Contribute to original** gửi đúng thay đổi đó đến dự án gốc, bắt đầu từ nhánh chính của bản gốc, kể cả trong dự án vốn dựng cục bộ.
 Câu trả lời của bạn không đổi lựa chọn của dự án, nên thay đổi tiếp theo sẽ hỏi lại.

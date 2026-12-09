@@ -19419,7 +19419,7 @@ ${events}` : prompt;
     fullName: string().min(1),
     origin: string().url()
   });
-  const contributionDestinationSchema = _enum(["upstream", "fork"]);
+  const contributionDestinationSchema = _enum(["upstream", "fork", "ask"]);
   const contributionRouteSchema = strictObject({
     upstream: contributionProjectSchema,
     fork: contributionProjectSchema.nullable(),

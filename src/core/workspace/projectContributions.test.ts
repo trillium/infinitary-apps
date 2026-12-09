@@ -1380,6 +1380,34 @@ describe("a project that asks where each change goes", () => {
     expect(world.repos.get(world.repo.id)?.contribution?.destination).toBe("ask");
   });
 
+  // A branch already cut from the fork's main would carry the fork's own
+  // commits onto the original as one pull request, so work that started keeps
+  // the route it started with.
+  it("leaves a change that already started where it is, never asking where that work goes", async () => {
+    const world = await fixture();
+    const tasks = new TaskService({ db: world.db, strict: true, repos: world.repos });
+    const service = world.make(undefined, tasks);
+    world.repos.setContribution(world.repo.id, {
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "ask",
+    });
+    const running = seedTask(tasks, {
+      id: "started-change",
+      title: "Ship the release script",
+      repoId: world.repo.id,
+      status: "running",
+      repoDir: world.folder,
+      worktreeDir: join(world.folder, "started-worktree"),
+      branch: "inf/ship-the-release-script",
+      shape: { kind: "chore" },
+    });
+    const before = tasks.get(running.id)?.delivery;
+    expect(await service.prepareTask(running.id, tasks)).toBeUndefined();
+    expect(world.cards).toHaveLength(0);
+    expect(tasks.get(running.id)?.delivery?.contribution).toBe(before?.contribution);
+  });
+
   it("redraws a project's open destination card at start and never raises one the person already answered", async () => {
     const world = await fixture();
     const openCards = new Set<string>();

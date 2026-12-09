@@ -203,10 +203,10 @@ iPhone이나 iPad에서는 위쪽 막대 오른쪽의 **필터**를 탭해 휴�
 
 이 컴퓨터에만 있는 프로젝트는 **로컬 병합**만 제공해요.
 
-프로젝트가 다른 프로젝트의 포크라면 **Target project**에서 **Original project**, **My fork**, **Ask on each change** 중에서 고를 수 있어요.
+프로젝트가 다른 프로젝트의 포크라면 **Target project**에서 **Original project**, **My fork**, **변경마다 묻기** 중에서 고를 수 있어요.
 **Original project**은(는) 변경을 포크에서 포크한 프로젝트로 끌어오기 요청으로 올려요.
 **My fork**은(는) 변경을 포크에 그대로 둬요.
-**Ask on each change**은(는) 매번 물어요. 변경이 시작되기 전에 카드가 그 변경을 이름으로 짚고 어디로 보낼지 **Contribute to original**, **Keep in my fork**, **Not now**으로 물어요.
+**변경마다 묻기**은(는) 매번 물어요. 변경이 시작되기 전에 카드가 그 변경을 이름으로 짚고 어디로 보낼지 **Contribute to original**, **Keep in my fork**, **Not now**으로 물어요.
 일등항해사가 프로젝트에서 읽은 내용을 바탕으로 한 줄 이유와 함께 답을 제안하고, 카드는 그 제안이 선택된 채로 시작해요. 제안이 없으면 **Keep in my fork**이(가) 선택돼요.
 **Contribute to original**은(는) 그 변경 하나만 원래 프로젝트의 main 브랜치에서 시작해 원래 프로젝트로 보내요. 로컬에서 만드는 프로젝트에서도 마찬가지예요.
 당신의 답은 프로젝트의 선택을 바꾸지 않으므로 다음 변경에서 다시 물어요.

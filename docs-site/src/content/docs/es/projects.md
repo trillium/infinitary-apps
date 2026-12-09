@@ -203,10 +203,10 @@ Una solicitud de incorporación que apuntes a otra rama sigue apuntando allí.
 
 Un proyecto que solo se aloja en esta computadora ofrece solo **fusión local**.
 
-Cuando el proyecto es tu bifurcación de otro, **Target project** ofrece **Original project**, **My fork** y **Ask on each change**.
+Cuando el proyecto es tu bifurcación de otro, **Target project** ofrece **Original project**, **My fork** y **Preguntar en cada cambio**.
 **Original project** ofrece cada cambio como solicitud de incorporación de cambios desde tu bifurcación al proyecto del que lo bifurcaste.
 **My fork** guarda los cambios en tu bifurcación.
-**Ask on each change** te pregunta cada vez: antes de que un cambio empiece, una tarjeta lo nombra y pregunta a dónde debe ir, con **Contribute to original**, **Keep in my fork** y **Not now**.
+**Preguntar en cada cambio** te pregunta cada vez: antes de que un cambio empiece, una tarjeta lo nombra y pregunta a dónde debe ir, con **Contribute to original**, **Keep in my fork** y **Not now**.
 Tu primer oficial sugiere una respuesta con un motivo de una línea, tomado de lo que leyó en el proyecto, y la tarjeta empieza con esa sugerencia; si no la hay, con **Keep in my fork**.
 **Contribute to original** envía ese único cambio al proyecto original, partiendo de la rama principal del original, incluso en un proyecto que por lo demás compila localmente.
 Tu respuesta no cambia la elección del proyecto, así que el siguiente cambio vuelve a preguntar.

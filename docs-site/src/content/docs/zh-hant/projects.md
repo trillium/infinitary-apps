@@ -203,10 +203,10 @@ Infinitary 重新啟動後會記得你的聚焦設定。
 
 只存在這台電腦上的專案只提供 **本機合併**。
 
-當這個專案是你從別的專案分支出來的存放庫時，**Target project** 提供 **Original project**、**My fork** 和 **Ask on each change**。
+當這個專案是你從別的專案分支出來的存放庫時，**Target project** 提供 **Original project**、**My fork** 和 **每次變更都詢問**。
 **Original project** 會把每一項變更從你的分支存放庫以 pull request 送給你分支來源的專案。
 **My fork** 會把變更留在你的分支存放庫裡。
-**Ask on each change** 每次都會詢問：在變更開始之前，一張卡片會點名它，並在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之間詢問它該去哪裡。
+**每次變更都詢問** 每次都會詢問：在變更開始之前，一張卡片會點名它，並在 **Contribute to original**、**Keep in my fork** 和 **Not now** 之間詢問它該去哪裡。
 你的大副會依它在專案裡讀到的內容，附上一行理由提出建議，卡片就以這個建議開始；沒有建議時以 **Keep in my fork** 開始。
 **Contribute to original** 會把這一項變更從原始專案的主要分支開始，送到原始專案，即使這個專案平常只在本機構建也一樣。
 你的回答不會改變專案自己的選擇，所以下一項變更還會再問。

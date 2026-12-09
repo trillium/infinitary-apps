@@ -473,18 +473,18 @@ export function StackedCard({
     index: number,
     all: readonly unknown[],
   ) => (
-    // Each group stays on one row: a narrow card moves the choices
-    // down together, never the default alone (design skill
-    // ResponseCard footer rule). Under an open thread's field the
-    // column is too narrow for that, so the groups give their buttons
-    // to the slot's one wrapping row (`withChat`), and no label breaks.
+    // A group's choices keep their order and stay together, and a row too
+    // narrow for them wraps whole buttons to the next line rather than
+    // squeezing one label (design skill ResponseCard footer rule). Under an
+    // open thread's field the groups give their buttons to the slot's one
+    // wrapping row (`withChat`), and no label breaks.
     <div
       key={group.key}
       data-card-footer-group={group.key}
       style={{
         display: choicesIn ? "contents" : "flex",
         gap: "var(--space-2)",
-        flexWrap: choicesIn ? "wrap" : "nowrap",
+        flexWrap: "wrap",
         justifyContent: "flex-end",
         minWidth: 0,
         maxWidth: "100%",
@@ -515,12 +515,12 @@ export function StackedCard({
               style={{
                 minWidth: choicesIn ? undefined : 0,
                 maxWidth: "100%",
-                flexShrink: 1,
-                whiteSpace: "normal",
-                // break-word, never anywhere: a label shares a crowded row by
-                // wrapping at its spaces, and a word breaks only when it alone
-                // cannot fit (the four-choice destination card).
-                overflowWrap: "break-word",
+                // A button that names its key keeps its label on one line: the
+                // key sits on that line's baseline, and a wrapped label draws it
+                // above the words. Its row wraps whole buttons instead.
+                ...(choiceKey?.keys
+                  ? { flexShrink: 0, whiteSpace: "nowrap" }
+                  : { flexShrink: 1, whiteSpace: "normal", overflowWrap: "break-word" }),
                 ...(unanswered && action.default
                   ? {
                       background: "var(--bg-2)",

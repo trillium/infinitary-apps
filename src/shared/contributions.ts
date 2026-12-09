@@ -106,11 +106,11 @@ export const CONTRIBUTION_WORDS = {
   makeFork: "Make my fork",
   contribute: "Contribute to original",
   keepFork: "Keep changes in my fork",
-  /** The same choice, kept short where a card lists three: in the window (the card draws it in English). */
+  /** The same choice in the cards' shorter words; the window names it in its own language. */
   keepForkShort: () => englishOf(said("contributionKeepShort")),
   consentTitle: (name: string) => `Make your fork of ${name}?`,
   destinationTitle: (name: string) => `Where should ${name}'s changes go?`,
-  /** The third choice, in the window's language (the card draws it in English, as its siblings). */
+  /** The third choice in the cards' words, as their siblings are; the window reads the catalog itself. */
   askEachChange: () => englishOf(said("contributionAskEachChange")),
 } as const;
 

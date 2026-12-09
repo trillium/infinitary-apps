@@ -203,10 +203,10 @@ Uma pull request que você aponta para outro branch continua apontada para lá.
 
 Um projeto que fica só neste computador oferece apenas **mesclagem local**.
 
-Quando o projeto é seu fork de outro, **Target project** oferece **Original project**, **My fork** e **Ask on each change**.
+Quando o projeto é seu fork de outro, **Target project** oferece **Original project**, **My fork** e **Perguntar a cada alteração**.
 **Original project** oferece cada mudança ao projeto de onde você fez o fork, como uma solicitação de pull a partir do seu fork.
 **My fork** mantém as mudanças no seu fork.
-**Ask on each change** pergunta toda vez: antes de uma mudança começar, um cartão a nomeia e pergunta para onde ela deve ir, com **Contribute to original**, **Keep in my fork** e **Not now**.
+**Perguntar a cada alteração** pergunta toda vez: antes de uma mudança começar, um cartão a nomeia e pergunta para onde ela deve ir, com **Contribute to original**, **Keep in my fork** e **Not now**.
 Seu imediato sugere uma resposta com um motivo de uma linha, tirado do que leu no projeto, e o cartão começa com essa sugestão; sem ela, começa com **Keep in my fork**.
 **Contribute to original** envia essa única mudança ao projeto original, partindo do branch principal do original, mesmo em um projeto que de resto constrói localmente.
 Sua resposta não muda a escolha do projeto, então a próxima mudança pergunta de novo.

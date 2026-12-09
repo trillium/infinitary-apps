@@ -274,7 +274,8 @@ describe("ResourceWatch", () => {
     watch.pushed("inf:cards");
     await vi.advanceTimersByTimeAsync(10_000);
 
-    // The failure at 20 seconds waits 2 seconds, then 4, not the 16 the earlier run reached.
+    // The failure at 20 seconds waits 2 seconds, then 4, not the 16 seconds the earlier
+    // failures would double to without the reset.
     expect(readAt).toEqual([0, 2_000, 6_000, 14_000, 20_000, 22_000, 26_000]);
   });
 

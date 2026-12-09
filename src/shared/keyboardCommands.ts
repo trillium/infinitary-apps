@@ -764,6 +764,35 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
   },
   // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
+  // Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's
+  // `cursorless.toggleDecorations`, which hides the hats and leaves Cursorless on.
+  "hats.toggle": {
+    get label() {
+      return m.commandHatsToggle();
+    },
+    get searchWords() {
+      return searchWords(m.commandHatsToggleWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "h", ctrl: true, alt: true }],
+  },
+  // Hat mode: the next keys name a hat. Its writing actions edit the text boxes, so `window run` refuses it.
+  "hats.take": {
+    get label() {
+      return m.commandHatsTake();
+    },
+    get searchWords() {
+      return searchWords(m.commandHatsTakeWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "h", ctrl: true, meta: true }],
+  },
   "cards.cursor": {
     get label() {
       return m.commandCardsCursor();

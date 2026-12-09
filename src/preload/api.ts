@@ -635,6 +635,10 @@ export function createApi(
         readableRequest("inf:settings:dictation:set", () =>
           invoke("inf:settings:dictation:set", setting),
         ),
+      onHats: (listener) => subscribe("inf:settings:hats", listener),
+      getHats: () => invoke("inf:settings:hats:get"),
+      setHats: (setting) =>
+        readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

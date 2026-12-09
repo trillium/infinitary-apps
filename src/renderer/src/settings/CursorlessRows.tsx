@@ -1,0 +1,242 @@
+import {
+  HAT_COLORS,
+  HAT_SHAPES,
+  type HatColor,
+  type HatShape,
+  type HatsSettings,
+} from "@shared/hats";
+import * as m from "@shared/i18n/messages.generated";
+import { useState } from "react";
+import { useCommandKeys } from "../app/keyHints";
+import { Switch } from "../design";
+import { saveHats, useHats } from "../hats/hatsState";
+import { ROW_GAP, SettingRow } from "./settingRows";
+
+/**
+ * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, off by
+ * default, and under it the rows of VS Code's own Cursorless settings. While
+ * the switch is off no hat is measured or drawn.
+ */
+
+const COLOR_WORDS: Record<HatColor, () => string> = {
+  blue: m.hatsColorBlue,
+  green: m.hatsColorGreen,
+  red: m.hatsColorRed,
+  pink: m.hatsColorPink,
+  yellow: m.hatsColorYellow,
+  userColor1: m.hatsColorUserColor1,
+  userColor2: m.hatsColorUserColor2,
+  userColor3: m.hatsColorUserColor3,
+  userColor4: m.hatsColorUserColor4,
+};
+
+const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
+  bolt: m.hatsShapeBolt,
+  curve: m.hatsShapeCurve,
+  fox: m.hatsShapeFox,
+  frame: m.hatsShapeFrame,
+  play: m.hatsShapePlay,
+  wing: m.hatsShapeWing,
+  hole: m.hatsShapeHole,
+  ex: m.hatsShapeEx,
+  crosshairs: m.hatsShapeCrosshairs,
+  eye: m.hatsShapeEye,
+};
+
+function Checks<K extends string>({
+  name,
+  keys,
+  words,
+  values,
+  disabled,
+  onChange,
+}: {
+  name: string;
+  keys: readonly K[];
+  words: Record<K, () => string>;
+  values: Record<K, boolean>;
+  disabled: boolean;
+  onChange: (key: K, on: boolean) => void;
+}) {
+  return (
+    <fieldset
+      aria-label={name}
+      style={{
+        border: 0,
+        padding: 0,
+        margin: 0,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--space-3)",
+        flexBasis: "100%",
+        marginTop: "var(--space-2)",
+      }}
+    >
+      {keys.map((key) => (
+        <label
+          key={key}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-1)",
+            fontSize: "var(--text-sm)",
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={values[key]}
+            disabled={disabled}
+            onChange={(event) => onChange(key, event.target.checked)}
+          />
+          {words[key]()}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function PercentRow({
+  id,
+  title,
+  description,
+  value,
+  min,
+  max,
+  disabled,
+  onSave,
+}: {
+  id: string;
+  title: string;
+  description: string;
+  value: number;
+  min: number;
+  max: number;
+  disabled: boolean;
+  onSave: (value: number) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    const parsed = Number.parseInt(draft ?? "", 10);
+    setDraft(null);
+    if (Number.isFinite(parsed)) onSave(Math.min(max, Math.max(min, parsed)));
+  };
+  return (
+    <SettingRow
+      id={id}
+      title={title}
+      description={description}
+      control={
+        <input
+          type="number"
+          style={{ width: "calc(var(--space-6) * 3)" }}
+          aria-label={title}
+          min={min}
+          max={max}
+          disabled={disabled}
+          value={draft ?? String(value)}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") commit();
+          }}
+        />
+      }
+    />
+  );
+}
+
+export function CursorlessRows() {
+  const { settings, read } = useHats();
+  const toggle = useCommandKeys("hats.toggle").keys ?? "";
+  const take = useCommandKeys("hats.take").keys ?? "";
+  const write = (next: HatsSettings) => {
+    void saveHats(next).catch(() => {});
+  };
+  const off = !read || !settings.enabled;
+  return (
+    <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
+      <SettingRow
+        id="cursorless"
+        title={m.settingsKeyboardCursorless()}
+        description={m.settingsKeyboardCursorlessDescription({ toggle, take })}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorless()}
+            checked={settings.enabled}
+            disabled={!read}
+            onChange={(enabled) => write({ ...settings, enabled })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-show-on-start"
+        title={m.settingsKeyboardCursorlessShowOnStart()}
+        description={m.settingsKeyboardCursorlessShowOnStartDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessShowOnStart()}
+            checked={settings.showOnStart}
+            disabled={off}
+            onChange={(showOnStart) => write({ ...settings, showOnStart })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-colors"
+        title={m.settingsKeyboardCursorlessColors()}
+        description={m.settingsKeyboardCursorlessColorsDescription()}
+        control={null}
+        below={
+          <Checks
+            name={m.settingsKeyboardCursorlessColors()}
+            keys={HAT_COLORS}
+            words={COLOR_WORDS}
+            values={settings.colors}
+            disabled={off}
+            onChange={(key, on) =>
+              write({ ...settings, colors: { ...settings.colors, [key]: on } })
+            }
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-shapes"
+        title={m.settingsKeyboardCursorlessShapes()}
+        description={m.settingsKeyboardCursorlessShapesDescription()}
+        control={null}
+        below={
+          <Checks
+            name={m.settingsKeyboardCursorlessShapes()}
+            keys={HAT_SHAPES.filter((shape) => shape !== "default")}
+            words={SHAPE_WORDS}
+            values={settings.shapes}
+            disabled={off}
+            onChange={(key, on) =>
+              write({ ...settings, shapes: { ...settings.shapes, [key]: on } })
+            }
+          />
+        }
+      />
+      <PercentRow
+        id="cursorless-size"
+        title={m.settingsKeyboardCursorlessSize()}
+        description={m.settingsKeyboardCursorlessSizeDescription()}
+        value={settings.sizeAdjustment}
+        min={-90}
+        max={300}
+        disabled={off}
+        onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
+      />
+      <PercentRow
+        id="cursorless-height"
+        title={m.settingsKeyboardCursorlessHeight()}
+        description={m.settingsKeyboardCursorlessHeightDescription()}
+        value={settings.verticalOffset}
+        min={-100}
+        max={100}
+        disabled={off}
+        onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
+      />
+    </div>
+  );
+}

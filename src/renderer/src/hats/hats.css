@@ -1,0 +1,122 @@
+/* Cursorless hats (docs/hats.md): one overlay over the window, never in the way of a click. */
+.hats-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  --hat-blue: #4f8cff;
+  --hat-green: #3fb950;
+  --hat-red: #f2564b;
+  --hat-pink: #e873c0;
+  --hat-yellow: #e6b422;
+  --hat-userColor1: #7a5cff;
+  --hat-userColor2: #1fb8b0;
+  --hat-userColor3: #ff8a3d;
+  --hat-userColor4: #8a8f98;
+}
+.hats-hat {
+  position: absolute;
+  background: var(--hat-color);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg-0, #000) 70%, transparent);
+  border-radius: 999px;
+}
+.hats-hat[data-dim="true"] {
+  opacity: 0.25;
+}
+.hats-hat[data-shape="bolt"] {
+  clip-path: polygon(60% 0, 10% 60%, 45% 60%, 35% 100%, 90% 35%, 55% 35%);
+  border-radius: 0;
+}
+.hats-hat[data-shape="curve"] {
+  border-radius: 100% 100% 0 0;
+}
+.hats-hat[data-shape="fox"] {
+  clip-path: polygon(0 100%, 0 0, 35% 40%, 65% 40%, 100% 0, 100% 100%);
+  border-radius: 0;
+}
+.hats-hat[data-shape="frame"] {
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 25%,
+    25% 25%,
+    25% 75%,
+    75% 75%,
+    75% 25%,
+    0 25%
+  );
+}
+.hats-hat[data-shape="play"] {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border-radius: 0;
+}
+.hats-hat[data-shape="wing"] {
+  clip-path: polygon(0 100%, 0 0, 100% 40%, 100% 100%);
+  border-radius: 0;
+}
+.hats-hat[data-shape="hole"] {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 30%,
+    30% 30%,
+    30% 70%,
+    70% 70%,
+    70% 30%,
+    0 30%
+  );
+}
+.hats-hat[data-shape="ex"] {
+  clip-path: polygon(
+    15% 0,
+    50% 35%,
+    85% 0,
+    100% 15%,
+    65% 50%,
+    100% 85%,
+    85% 100%,
+    50% 65%,
+    15% 100%,
+    0 85%,
+    35% 50%,
+    0 15%
+  );
+  border-radius: 0;
+}
+.hats-hat[data-shape="crosshairs"] {
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 40%,
+    100% 40%,
+    100% 60%,
+    60% 60%,
+    60% 100%,
+    40% 100%,
+    40% 60%,
+    0 60%,
+    0 40%,
+    40% 40%
+  );
+  border-radius: 0;
+}
+.hats-hat[data-shape="eye"] {
+  border-radius: 100% 0;
+}
+.hats-status {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: var(--space-4, 16px);
+  translate: -50% 0;
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  background: var(--bg-3, #222);
+  color: var(--fg-1, #fff);
+  border: 1px solid var(--line-2, #444);
+  border-radius: var(--radius-md, 8px);
+  font-size: var(--text-sm, 13px);
+}

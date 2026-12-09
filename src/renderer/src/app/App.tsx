@@ -4,6 +4,7 @@ import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { HatsOverlay } from "../hats/HatsOverlay";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -315,6 +316,8 @@ export function App() {
       />
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
       <KeyReminder />
+      {/* Cursorless hats over the words the window shows, only while Settings turns them on. */}
+      <HatsOverlay />
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}
       <NextKeysHint />
       {/* A file a panel's server kept, over the window on the captain's press in that panel. */}

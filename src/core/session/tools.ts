@@ -623,6 +623,17 @@ export type BoundTool<N extends string = string, T extends TObject = TObject> = 
   label: string;
   description: string;
   parameters: T;
+  /**
+   * A call's arguments in the parameters' current shape, applied by every
+   * seat before it checks them (`validateToolArgs`, Pi's `prepareArguments`).
+   * It exists for a durable session that still sends an older shape
+   * (spawn_crewmate's flat shape fields): Claude's, Antigravity's and the
+   * app tools' check would drop a field the parameters no longer list, and
+   * Pi's would pass it on unchecked. Moved first, the field is checked as
+   * the current shape on every seat and `run` receives checked arguments.
+   * Arguments already in the current shape come back equal.
+   */
+  prepareArguments?: (args: Record<string, unknown>) => Record<string, unknown>;
   run: ToolRun;
 };
 
@@ -639,6 +650,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
   label: string;
   description: string;
   parameters: T;
+  prepareArguments?: (args: Record<string, unknown>) => Record<string, unknown>;
   run: (params: Static<T>, signal?: AbortSignal) => ToolOutput | Promise<ToolOutput>;
 }): BoundTool<N, T> {
   return {
@@ -646,6 +658,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
     label: spec.label,
     description: spec.description,
     parameters: spec.parameters,
+    ...(spec.prepareArguments ? { prepareArguments: spec.prepareArguments } : {}),
     run: async (params, signal) => {
       try {
         return await (signal === undefined

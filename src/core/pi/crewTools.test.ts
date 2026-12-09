@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { BATCH_WORDS } from "../batches/batches";
 import type { LaneHold } from "../orchestrator/crewRuntime";
+import { validateToolArgs } from "../session/toolArgs";
 import {
   type CrewDelegate,
   closingSentenceMissing,
@@ -8,7 +9,7 @@ import {
   groupSpawnArgs,
   reviewAssignedWords,
 } from "./crewTools";
-import { piToolsOf } from "./toolSpec";
+import { piToolOf, piToolsOf } from "./toolSpec";
 
 /**
  * The crew control plane: each tool routes into the delegate and every
@@ -1001,6 +1002,68 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
     };
     expect(fromFlat.delegate.commission).toHaveBeenCalledWith(expected);
     expect(fromGrouped.delegate.commission).toHaveBeenCalledWith(expected);
+  });
+
+  // Intent: a spawn with a shape field at the top level starts what that field
+  // asks, or is refused with what passes, on every seat. A first mate's flat
+  // review_of on the Claude seat was dropped by the argument check before the
+  // run could group it, and filed an ordinary task instead of the review.
+  it("groups a flat field before every seat's argument check, which then judges it as the grouped one", async () => {
+    const { delegate } = toolset();
+    const spawn = createCrewTools(delegate).find((tool) => tool.name === "spawn_crewmate");
+    if (!spawn) throw new Error("spawn_crewmate is not a crew tool");
+    const review = {
+      title: "Review the meter fix",
+      goal: "The meter fix is reviewed.",
+      user_words: "review the meter fix",
+      review_of: "SCR-7",
+    };
+    // The Claude and Antigravity seats and the app-tool commands check here.
+    const checked = validateToolArgs(spawn, review);
+    if (!checked.ok) throw new Error(checked.message);
+    await spawn.run(checked.data);
+    expect(delegate.commission).toHaveBeenCalledWith({
+      title: review.title,
+      intent: { goal: review.goal, userWords: review.user_words },
+      shape: { review_of: "SCR-7" },
+    });
+
+    const careful = {
+      title: review.title,
+      goal: review.goal,
+      user_words: review.user_words,
+      rigor_ask: "careful",
+    };
+    const refused = validateToolArgs(spawn, careful);
+    expect(refused.ok).toBe(false);
+    const message = refused.ok ? "" : refused.message;
+    expect(message).toContain("shape.rigor_ask");
+    expect(message).toContain('"reviewed"');
+    // Pi checks in its tool's own preparation, which refuses with the same words.
+    expect(() => piToolOf(spawn).prepareArguments?.(careful)).toThrow(message);
+  });
+
+  // Intent: a spawn the check cannot accept is refused with what passes on
+  // every seat instead of silently starting an ordinary task. Grouping before
+  // the check once dropped a flat field of the wrong type and a group sent as
+  // text, so the check never saw them.
+  it("refuses a flat field of the wrong type or a group that is not an object, on every seat", () => {
+    const { delegate } = toolset();
+    const spawn = createCrewTools(delegate).find((tool) => tool.name === "spawn_crewmate");
+    if (!spawn) throw new Error("spawn_crewmate is not a crew tool");
+    const work = { title: "Fix the meter", goal: "The meter reads right.", user_words: "fix it" };
+    for (const [args, path, passes] of [
+      [{ ...work, premium_ask: "yes" }, "shape.premium_ask is", "true or false passes"],
+      [{ ...work, shape: '{"review_of":"SCR-7"}' }, "shape is", "an object passes"],
+      [{ ...work, start_after: "SCR-3" }, "start_after is", "an object passes"],
+    ] as const) {
+      const refused = validateToolArgs(spawn, args);
+      expect(refused.ok, JSON.stringify(args)).toBe(false);
+      const message = refused.ok ? "" : refused.message;
+      expect(message).toContain(path);
+      expect(message).toContain(passes);
+      expect(() => piToolOf(spawn).prepareArguments?.(args)).toThrow(message);
+    }
   });
 
   it("holds a flat escalation to the captain's turn as it holds a grouped one", async () => {

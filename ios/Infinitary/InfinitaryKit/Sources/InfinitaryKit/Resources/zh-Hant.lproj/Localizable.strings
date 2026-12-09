@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "補充, 留言, 意見";
 "commandFocusMainMessage" = "前往主要訊息";
 "commandHatsTake" = "透過帽子選取單字";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "顯示或隱藏帽子";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "更新大副所在的電腦";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "自訂顏色 3";
 "hatsColorUserColor4" = "自訂顏色 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "帽子模式：%1$@。輸入帽子的按鍵；按 Escape 離開。";
+"hatsModeLine" = "帽子模式：%1$@。輸入帽子下方的字元。有顏色或形狀的帽子，先按住 ⇧ 輸入其顏色或形狀的字母。按 Escape 離開。";
 "hatsNoHat" = "沒有名為 %1$@ 的帽子";
 "hatsNoTextBox" = "沒有可放入該單字的文字方塊";
+"hatsNotEditable" = "chuck 和 change 只能在訊息方塊中使用";
 "hatsNothingToFollow" = "該單字不是連結或按鈕";
-"hatsReadOnly" = "這段文字為唯讀：chuck 和 change 只能在文字方塊中使用";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "帽子顏色";
 "settingsKeyboardCursorlessColorsDescription" = "帽子可以使用的顏色。顏色越少，一個畫面上的帽子越少。";
-"settingsKeyboardCursorlessDescription" = "在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。按 %2$@ 顯示或隱藏帽子，按 %1$@ 用按鍵選取單字。";
+"settingsKeyboardCursorlessDescription" = "在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 %2$@ 和 %1$@。";
 "settingsKeyboardCursorlessHeight" = "帽子高度";
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比計。";
 "settingsKeyboardCursorlessShapes" = "帽子形狀";

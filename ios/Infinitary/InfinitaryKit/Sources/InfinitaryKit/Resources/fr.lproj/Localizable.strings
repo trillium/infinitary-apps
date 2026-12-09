@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "ajouter, commentaire, remarque";
 "commandFocusMainMessage" = "Aller au message principal";
 "commandHatsTake" = "Prendre un mot par son chapeau";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Afficher ou masquer les chapeaux";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Mettre à jour l’ordinateur du second";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "Couleur perso 3";
 "hatsColorUserColor4" = "Couleur perso 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Mode chapeau : %1$@. Tapez les touches d’un chapeau ; Échap quitte.";
+"hatsModeLine" = "Mode chapeau : %1$@. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.";
 "hatsNoHat" = "Aucun chapeau ne s’appelle %1$@";
 "hatsNoTextBox" = "Aucun champ de texte n’est disponible pour y amener le mot";
+"hatsNotEditable" = "Chuck et change ne fonctionnent que dans les zones de message";
 "hatsNothingToFollow" = "Ce mot n’est ni un lien ni un bouton";
-"hatsReadOnly" = "Ce texte est en lecture seule : chuck et change ne fonctionnent que dans un champ de texte";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Couleurs des chapeaux";
 "settingsKeyboardCursorlessColorsDescription" = "Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.";
-"settingsKeyboardCursorlessDescription" = "Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. %2$@ affiche ou masque les chapeaux et %1$@ prend un mot par ses touches.";
+"settingsKeyboardCursorlessDescription" = "Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont %2$@ et %1$@.";
 "settingsKeyboardCursorlessHeight" = "Hauteur des chapeaux";
 "settingsKeyboardCursorlessHeightDescription" = "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.";
 "settingsKeyboardCursorlessShapes" = "Formes des chapeaux";

@@ -1230,7 +1230,7 @@
 "commandFocusCardReplyWords" = "추가할 말, 댓글, 답장";
 "commandFocusMainMessage" = "메인 메시지 칸으로 이동";
 "commandHatsTake" = "모자로 단어 선택";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "모자 표시 또는 숨기기";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "일등항해사의 컴퓨터 업데이트";
@@ -2091,11 +2091,11 @@
 "hatsColorUserColor3" = "사용자 색 3";
 "hatsColorUserColor4" = "사용자 색 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "모자 모드: %1$@. 모자의 키를 입력하세요. Escape로 나갑니다.";
+"hatsModeLine" = "모자 모드: %1$@. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.";
 "hatsNoHat" = "%1$@라는 모자가 없습니다";
 "hatsNoTextBox" = "단어를 가져올 텍스트 상자가 없습니다";
+"hatsNotEditable" = "chuck과 change는 메시지 입력란에서만 작동합니다";
 "hatsNothingToFollow" = "그 단어는 링크도 버튼도 아닙니다";
-"hatsReadOnly" = "이 텍스트는 읽기 전용입니다. chuck과 change는 텍스트 상자에서만 작동합니다";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5422,7 +5422,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "모자 색";
 "settingsKeyboardCursorlessColorsDescription" = "모자가 가질 수 있는 색입니다. 색이 적으면 한 화면의 모자도 적습니다.";
-"settingsKeyboardCursorlessDescription" = "창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. %2$@로 모자를 표시하거나 숨기고, %1$@로 키로 단어를 선택합니다.";
+"settingsKeyboardCursorlessDescription" = "창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 %2$@과 %1$@입니다.";
 "settingsKeyboardCursorlessHeight" = "모자 높이";
 "settingsKeyboardCursorlessHeightDescription" = "모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.";
 "settingsKeyboardCursorlessShapes" = "모자 모양";

@@ -1256,7 +1256,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Colores de sombrero",
   "settingsKeyboardCursorlessColorsDescription": "Los colores que puede tener un sombrero. Menos colores significan menos sombreros en una pantalla.",
-  "settingsKeyboardCursorlessDescription": "Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. {toggle} muestra u oculta los sombreros y {take} toma una palabra por sus teclas.",
+  "settingsKeyboardCursorlessDescription": "Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son {toggle} y {take}.",
   "settingsKeyboardCursorlessHeight": "Altura del sombrero",
   "settingsKeyboardCursorlessHeightDescription": "Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.",
   "settingsKeyboardCursorlessShapes": "Formas de sombrero",

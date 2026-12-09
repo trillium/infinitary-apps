@@ -765,7 +765,6 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   // Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's
   // `cursorless.toggleDecorations`, which hides the hats and leaves Cursorless on.
   "hats.toggle": {
@@ -795,6 +794,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "edit",
     keys: [{ key: "h", ctrl: true, meta: true }],
   },
+  // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   "cards.cursor": {
     get label() {
       return m.commandCardsCursor();

@@ -7,7 +7,6 @@ import {
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
-import { useCommandKeys } from "../app/keyHints";
 import { Switch } from "../design";
 import { saveHats, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
@@ -147,8 +146,6 @@ function PercentRow({
 
 export function CursorlessRows() {
   const { settings, read } = useHats();
-  const toggle = useCommandKeys("hats.toggle").keys ?? "";
-  const take = useCommandKeys("hats.take").keys ?? "";
   const write = (next: HatsSettings) => {
     void saveHats(next).catch(() => {});
   };
@@ -158,7 +155,10 @@ export function CursorlessRows() {
       <SettingRow
         id="cursorless"
         title={m.settingsKeyboardCursorless()}
-        description={m.settingsKeyboardCursorlessDescription({ toggle, take })}
+        description={m.settingsKeyboardCursorlessDescription({
+          toggle: m.commandHatsToggle(),
+          take: m.commandHatsTake(),
+        })}
         control={
           <Switch
             aria-label={m.settingsKeyboardCursorless()}

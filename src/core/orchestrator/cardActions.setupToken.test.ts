@@ -12,8 +12,9 @@ import { claudeOwnFolderCard } from "./hostCards";
 
 fakeCrewTimersEachTest();
 
-function press(actionId: string, value?: unknown) {
+function press(actionId: string, value?: unknown, chosen: (key: string) => void = () => {}) {
   const h = setup(fakeCrewmate());
+  h.supervisor.hostOps.setSetupTokenChosen(chosen);
   h.supervisor.cards.hostCards.raiseHostCard(
     claudeOwnFolderCard({
       accountId: "dev1:acct_max",
@@ -49,6 +50,14 @@ describe("Use a setup token on a Claude once-more sign-in card", () => {
     expect(told[0]).toContain("Use the token from the MacBook");
     expect(told[0]).toContain("setup-token file");
     expect(told[0]).not.toContain("already carried out");
+  });
+
+  // The captain's pick: the host brings the card back after a wait, which starts at this press.
+  it("opens the account's token path, naming the account, only for this button", () => {
+    const opened: string[] = [];
+    press("use-setup-token", undefined, (key) => opened.push(key));
+    press("sign-in", undefined, (key) => opened.push(key));
+    expect(opened).toEqual(["dev1:acct_max"]);
   });
 
   it("does not wake the first mate for the other button", () => {

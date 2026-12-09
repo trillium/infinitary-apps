@@ -35,6 +35,10 @@
   font-size: var(--text-base);
   overflow-wrap: anywhere;
 }
+.fm-claude-tokens-login {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
 .fm-claude-tokens-digest {
   font-family: var(--font-mono);
   font-size: var(--text-xs);

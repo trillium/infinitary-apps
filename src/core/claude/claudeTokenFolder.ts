@@ -1,6 +1,6 @@
 import { chmod, lstat, readdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import type {
   ClaudeTokenFolderView,
   ClaudeTokenRoute,
@@ -107,6 +107,18 @@ export type TokenFolderInputs = FolderDeps & {
   env?: NodeJS.ProcessEnv;
   /** Whether a guided add can start (the Claude client is installed and this is not Windows). */
   canAdd?: boolean;
+  /** What the account row serving a file says: its name, login and state. */
+  rowOf?: (file: string) => TokenRowFacts | undefined;
+};
+
+/** The row facts a view adds to a file, as `setupTokenAccounts.ts` reads them. */
+export type TokenRowFacts = {
+  name: string;
+  login?: string;
+  viaTurn: boolean;
+  warning: boolean;
+  unused: boolean;
+  paused: boolean;
 };
 
 /**
@@ -134,13 +146,14 @@ export async function describeTokenFolder(
       } catch {
         token = undefined;
       }
-      return { account: entry.account, token };
+      return { account: entry.account, file: basename(entry.file), token };
     }),
   );
   const route: ClaudeTokenRoute = setupTokenRoute() === "none" ? "sign-in" : "run-settings";
   const tokens = read
     .map((entry) => ({
       account: entry.account,
+      ...rowFacts(inputs.rowOf?.(entry.file)),
       ...(entry.token === undefined ? {} : { digest: setupTokenDigest(entry.token) }),
       health: entry.token === undefined ? ("unusable" as const) : ("usable" as const),
       // Each file is its own account: an older view's in-use and pin columns stay empty.
@@ -158,6 +171,18 @@ export async function describeTokenFolder(
     pinnedUnusable: false,
     terminalTokenSet: Boolean((inputs.env ?? process.env).CLAUDE_CODE_OAUTH_TOKEN?.trim()),
     canAdd: inputs.canAdd === true,
+  };
+}
+
+function rowFacts(row: TokenRowFacts | undefined) {
+  if (!row) return {};
+  return {
+    name: row.name,
+    ...(row.login ? { login: row.login } : {}),
+    ...(row.viaTurn ? { viaTurn: true as const } : {}),
+    ...(row.warning ? { warning: true as const } : {}),
+    ...(row.unused ? { unused: true as const } : {}),
+    ...(row.paused ? { paused: true as const } : {}),
   };
 }
 

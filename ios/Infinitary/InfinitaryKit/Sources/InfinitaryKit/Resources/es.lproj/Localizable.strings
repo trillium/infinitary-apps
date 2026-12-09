@@ -388,6 +388,13 @@
 "accountsSetupTokenClient" = "Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.";
 "accountsSetupTokenMissing" = "Falta el archivo del token de configuración.";
 "accountsSetupTokenRow" = "Token de configuración";
+"accountsTokenLogin" = "Inicia sesión como %1$@";
+"accountsTokenLoginAccount" = "Cuenta de Claude";
+"accountsTokenLoginTurn" = "leído con un turno corto";
+"accountsTokenLoginUnread" = "Inicio de sesión aún sin leer";
+"accountsTokenLoginWarning" = "El nombre contiene un correo que no es el inicio de sesión de este token (%1$@).";
+"accountsTokenPaused" = "En pausa hasta que la reanudes";
+"accountsTokenUnused" = "Sin usar: otro archivo ya atiende este inicio de sesión.";
 "accountsUseSavedResetsSignInFirst" = "Codex todavía no inició sesión en %1$@, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex.";
 "activityPanelLinesLabel" = "Líneas de actividad";
 "attachCancelled" = "Se canceló %1$@";

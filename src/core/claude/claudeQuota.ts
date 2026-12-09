@@ -785,6 +785,14 @@ async function readAccountIdentityRecord(
   }
 }
 
+/** What the Claude Code login kept in this config home names: email, account and organization ids. */
+export async function claudeLoginIdentity(
+  configDir: string,
+  env: NodeJS.ProcessEnv,
+): Promise<ClaudeStoreIdentity | undefined> {
+  return (await readAccountIdentityRecord(configDir, env))?.identity;
+}
+
 /** The email address of the Claude Code login kept in this config home, when it has one. */
 export async function claudeLoginEmail(
   configDir: string,

@@ -460,5 +460,12 @@
   "accountsSetupTokenClient": "عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.",
   "accountsSetupTokenMissing": "ملف رمز الإعداد مفقود.",
   "accountsSetupTokenRow": "رمز الإعداد",
+  "accountsTokenLogin": "يسجّل الدخول باسم {login}",
+  "accountsTokenLoginAccount": "حساب Claude",
+  "accountsTokenLoginTurn": "قُرئت بدور قصير واحد",
+  "accountsTokenLoginUnread": "لم تُقرأ بيانات تسجيل الدخول بعد",
+  "accountsTokenLoginWarning": "يحتوي الاسم على بريد إلكتروني ليس تسجيل دخول هذا الرمز ({login}).",
+  "accountsTokenPaused": "متوقف مؤقتًا حتى تستأنفه",
+  "accountsTokenUnused": "غير مستخدم: ملف آخر يخدم تسجيل الدخول هذا بالفعل.",
   "accountsUseSavedResetsSignInFirst": "لم يسجّل Codex الدخول إلى {account} بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول."
 }

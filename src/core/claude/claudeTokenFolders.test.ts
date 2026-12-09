@@ -37,14 +37,13 @@ afterEach(() => {
 });
 
 describe("the view of the folder", () => {
-  it("lists each token by account with a digest, marks the one in use, and never carries a value", async () => {
+  it("lists each token by account with a digest and never carries a value", async () => {
     const { data } = setup({ "mel.token": { text: MEL }, "shared.token": { text: SHARED } });
     const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
-    expect(view.route).toBe("folder");
     expect(view.exists).toBe(true);
-    expect(view.tokens.map((t) => [t.account, t.health, t.inUse])).toEqual([
-      ["mel", "usable", true],
-      ["shared", "usable", false],
+    expect(view.tokens.map((t) => [t.account, t.health])).toEqual([
+      ["mel", "usable"],
+      ["shared", "usable"],
     ]);
     expect(view.tokens[0]?.digest).toMatch(/^[0-9a-f]{16}$/);
     expect(view.tokens[0]?.digest).not.toBe(view.tokens[1]?.digest);
@@ -92,7 +91,6 @@ describe("the view of the folder", () => {
     configureClaudeSetupToken(["/bin/echo", NEW]);
     const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
     expect(view.route).toBe("run-settings");
-    expect(view.tokens.some((t) => t.inUse)).toBe(false);
   });
 
   it("reads a folder that is not there as empty", async () => {

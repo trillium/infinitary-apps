@@ -3940,12 +3940,11 @@
 "settingsClaudeTokensCancel" = "Abbrechen";
 "settingsClaudeTokensClose" = "Schließen";
 "settingsClaudeTokensCodeLabel" = "Code von der Seite, falls sie einen anzeigt";
-"settingsClaudeTokensDescription" = "Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden.";
+"settingsClaudeTokensDescription" = "Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.";
 "settingsClaudeTokensDigest" = "Fingerabdruck %1$@";
 "settingsClaudeTokensFolder" = "Ordner: %1$@";
 "settingsClaudeTokensFolderMissing" = "Der Ordner existiert noch nicht. Beim Hinzufügen eines Tokens wird er angelegt.";
 "settingsClaudeTokensFolderRunSettings" = "In deinen Ausführungseinstellungen festgelegt.";
-"settingsClaudeTokensInUse" = "In Verwendung";
 "settingsClaudeTokensMakePrivate" = "Privat machen";
 "settingsClaudeTokensMakePrivateFor" = "%1$@ privat machen";
 "settingsClaudeTokensNone" = "Noch keine Tokens im Ordner.";
@@ -3956,9 +3955,6 @@
 "settingsClaudeTokensPassedNotOwn" = "%1$@: Sie gehört einem anderen Benutzer.";
 "settingsClaudeTokensPassedOpen" = "%1$@: Andere können sie lesen.";
 "settingsClaudeTokensPassedTitle" = "Übergangen";
-"settingsClaudeTokensPin" = "%1$@ anheften";
-"settingsClaudeTokensPinned" = "Angeheftet";
-"settingsClaudeTokensPinnedUnusable" = "%1$@ ist angeheftet, hat aber kein nutzbares Token, daher übernimmt ein anderes Konto.";
 "settingsClaudeTokensProblemBusy" = "Gerade wird ein anderes Token hinzugefügt. Warte, bis es fertig ist.";
 "settingsClaudeTokensProblemCancelled" = "Die Anmeldung wurde abgebrochen.";
 "settingsClaudeTokensProblemClient" = "Der Claude-Client konnte nicht gestartet werden.";
@@ -3973,13 +3969,11 @@
 "settingsClaudeTokensRefused" = "Die Änderung wurde nicht angewendet: Die Datei oder das Konto ist nicht mehr da.";
 "settingsClaudeTokensReplace" = "Vorhandenes Token ersetzen";
 "settingsClaudeTokensRouteRunSettings" = "Ein Token-Programm oder -Pool in deinen Ausführungseinstellungen hat Vorrang, daher wird dieser Ordner nicht verwendet.";
-"settingsClaudeTokensRouteSignIn" = "Hier ist kein Token nutzbar, daher verwendet der nächste Start die eigene Browser-Anmeldung von Claude. Füge ein Token hinzu, um stattdessen den Ordner zu nutzen.";
 "settingsClaudeTokensSendCode" = "Code senden";
 "settingsClaudeTokensStart" = "Anmeldung starten";
 "settingsClaudeTokensStarting" = "Claude wird gestartet …";
 "settingsClaudeTokensTerminal" = "Ein im Terminal gesetztes Token wird ignoriert. Die App nutzt diesen Ordner.";
 "settingsClaudeTokensTitle" = "Claude-Setup-Tokens";
-"settingsClaudeTokensUnpin" = "%1$@ lösen";
 "settingsClaudeTokensUnusable" = "Nicht nutzbar";
 "settingsClaudeTokensWaiting" = "Öffne diese Adresse und melde dich an. Die App sieht dein Passwort nie.";
 "settingsCommandStartAtLogin" = "Deinen ersten Offizier und deine Crew starten, wenn du dich anmeldest.";

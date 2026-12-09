@@ -18,13 +18,11 @@ export const tokenHealthSchema = z.enum(["usable", "unusable"]);
 export type TokenHealth = z.infer<typeof tokenHealthSchema>;
 
 export const claudeTokenRowSchema = z.object({
-  /** The name before `.token`. */
+  /** The name before `.token`, which is the account this file serves. */
   account: z.string(),
   /** Equal tokens, equal digests; nothing of the value. Absent for a file that holds no token. */
   digest: z.string().optional(),
   health: tokenHealthSchema,
-  /** The token the next launch runs on. */
-  inUse: z.boolean(),
 });
 export type ClaudeTokenRow = z.infer<typeof claudeTokenRowSchema>;
 
@@ -37,12 +35,12 @@ export const claudePassedFileSchema = z.object({
 export type ClaudePassedFile = z.infer<typeof claudePassedFileSchema>;
 
 /**
- * What the next launch signs in with:
- * `folder` a token from this folder; `run-settings` the token program or
- * pool a run's settings file names, which comes first; `sign-in` Claude
- * Code's own browser sign-in, because no token above could be used.
+ * What a launch has besides these accounts:
+ * `run-settings` the token program or pool a run's settings file names, which
+ * comes first; `sign-in` Claude Code's own browser sign-in, which an account
+ * without a token file uses.
  */
-export const CLAUDE_TOKEN_ROUTES = ["folder", "run-settings", "sign-in"] as const;
+export const CLAUDE_TOKEN_ROUTES = ["run-settings", "sign-in"] as const;
 export const claudeTokenRouteSchema = z.enum(CLAUDE_TOKEN_ROUTES);
 export type ClaudeTokenRoute = z.infer<typeof claudeTokenRouteSchema>;
 

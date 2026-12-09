@@ -3940,12 +3940,11 @@
 "settingsClaudeTokensCancel" = "Отменить";
 "settingsClaudeTokensClose" = "Закрыть";
 "settingsClaudeTokensCodeLabel" = "Код со страницы, если она его показывает";
-"settingsClaudeTokensDescription" = "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно.";
+"settingsClaudeTokensDescription" = "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.";
 "settingsClaudeTokensDigest" = "Отпечаток %1$@";
 "settingsClaudeTokensFolder" = "Папка: %1$@";
 "settingsClaudeTokensFolderMissing" = "Папки ещё нет. Она появится, когда вы добавите токен.";
 "settingsClaudeTokensFolderRunSettings" = "Указана в ваших настройках запуска.";
-"settingsClaudeTokensInUse" = "Используется";
 "settingsClaudeTokensMakePrivate" = "Сделать личным";
 "settingsClaudeTokensMakePrivateFor" = "Сделать файл %1$@ личным";
 "settingsClaudeTokensNone" = "В папке пока нет токенов.";
@@ -3956,9 +3955,6 @@
 "settingsClaudeTokensPassedNotOwn" = "%1$@: файл принадлежит другому пользователю.";
 "settingsClaudeTokensPassedOpen" = "%1$@: его могут читать другие люди.";
 "settingsClaudeTokensPassedTitle" = "Пропущены";
-"settingsClaudeTokensPin" = "Закрепить аккаунт %1$@";
-"settingsClaudeTokensPinned" = "Закреплён";
-"settingsClaudeTokensPinnedUnusable" = "Аккаунт %1$@ закреплён, но у него нет пригодного токена, поэтому работает другой аккаунт.";
 "settingsClaudeTokensProblemBusy" = "Сейчас добавляется другой токен. Дождитесь, пока это закончится.";
 "settingsClaudeTokensProblemCancelled" = "Вход отменён.";
 "settingsClaudeTokensProblemClient" = "Не удалось запустить клиент Claude.";
@@ -3973,13 +3969,11 @@
 "settingsClaudeTokensRefused" = "Изменение не применилось: файла или аккаунта больше нет.";
 "settingsClaudeTokensReplace" = "Заменить существующий токен";
 "settingsClaudeTokensRouteRunSettings" = "Программа или набор токенов в ваших настройках запуска идут первыми, поэтому эта папка не используется.";
-"settingsClaudeTokensRouteSignIn" = "Здесь нет пригодного токена, поэтому следующий запуск использует вход Claude через браузер. Добавьте токен, чтобы вместо этого использовать папку.";
 "settingsClaudeTokensSendCode" = "Отправить код";
 "settingsClaudeTokensStart" = "Начать вход";
 "settingsClaudeTokensStarting" = "Запускаем Claude…";
 "settingsClaudeTokensTerminal" = "Токен, заданный в терминале, не учитывается. Приложение использует эту папку.";
 "settingsClaudeTokensTitle" = "Токены настройки Claude";
-"settingsClaudeTokensUnpin" = "Открепить аккаунт %1$@";
 "settingsClaudeTokensUnusable" = "Непригоден";
 "settingsClaudeTokensWaiting" = "Откройте этот адрес и войдите. Приложение никогда не видит ваш пароль.";
 "settingsCommandStartAtLogin" = "Запускать старпома и экипаж при входе в систему.";

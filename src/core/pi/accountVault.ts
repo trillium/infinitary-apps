@@ -458,9 +458,9 @@ export class AccountVault {
 
   /**
    * Applies what the home last sent again, such as once a connection from it
-   * is saved. A connection that send does not name is left as it is: one
-   * just approved from the home's may be newer than that send, and the
-   * home's next send says whether it is gone.
+   * is saved. A connection that send does not name is left as it is: one just
+   * approved from the home's may be newer, and the home's next send says
+   * whether it is gone.
    */
   reapplyCustomHome(): Promise<void>[] {
     return this.homeDefinitions ? this.applyFollowed("home", this.homeDefinitions, true) : [];
@@ -651,8 +651,7 @@ export class AccountVault {
    * Remove an account: best-effort harness logout (upstream revocation),
    * then delete the store directory. Sibling accounts are untouchable by
    * construction - each lives in its own directory. Resolves with what the
-   * logout did to a login the vendor's client keeps for the whole macOS user,
-   * when the backend says.
+   * logout did to a login the vendor's client keeps for the whole macOS user.
    */
   async remove(accountId: string): Promise<LogoutOutcome | undefined> {
     const account = this.requireAccount(accountId);
@@ -670,6 +669,7 @@ export class AccountVault {
     if (this.options.signOutCodex && existsSync(codexHome))
       await this.options.signOutCodex(codexHome).catch(() => undefined);
     backend.forget?.(accountId);
+    this.setupTokens.releaseFile(accountId);
     this.forgetRow(account.providerId, accountId);
     this.saveRegistry();
     return outcome;

@@ -106933,15 +106933,11 @@
                     "usable",
                     "unusable"
                   ]
-                },
-                "inUse": {
-                  "type": "boolean"
                 }
               },
               "required": [
                 "account",
-                "health",
-                "inUse"
+                "health"
               ]
             }
           },
@@ -106977,7 +106973,6 @@
           "route": {
             "type": "string",
             "enum": [
-              "folder",
               "run-settings",
               "sign-in"
             ]
@@ -107064,15 +107059,11 @@
                         "usable",
                         "unusable"
                       ]
-                    },
-                    "inUse": {
-                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
-                    "health",
-                    "inUse"
+                    "health"
                   ]
                 }
               },
@@ -107108,7 +107099,6 @@
               "route": {
                 "type": "string",
                 "enum": [
-                  "folder",
                   "run-settings",
                   "sign-in"
                 ]
@@ -107311,15 +107301,11 @@
                         "usable",
                         "unusable"
                       ]
-                    },
-                    "inUse": {
-                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
-                    "health",
-                    "inUse"
+                    "health"
                   ]
                 }
               },
@@ -107355,7 +107341,6 @@
               "route": {
                 "type": "string",
                 "enum": [
-                  "folder",
                   "run-settings",
                   "sign-in"
                 ]

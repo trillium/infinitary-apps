@@ -4,7 +4,7 @@
       "id": "setup-tokens-on-each-computer",
       "kind": "feature",
       "title": "Claude accounts from setup-token files",
-      "body": "On a Mac, each setup-token file in your Claude tokens folder is its own Claude account, on this computer and on a computer that runs work. Nothing asks you to sign in for that account. Claude Code 2.1.337 or newer reads the file. The account row says Setup token. Prefer for crew work on the account chooses which one the crew uses first.",
+      "body": "On a Mac, each setup-token file in your Claude tokens folder is its own Claude account, on this computer and on a computer that runs work. Nothing asks you to sign in for that account. Claude Code 2.1.337 or newer reads the file. The account row says Setup token. Prefer for crew work on the account chooses which one the crew uses first. Disconnect keeps the file, renamed to .bak, so the account does not come back.",
       "area": "subscriptions",
       "picture": {
         "dark": "setup-tokens-on-each-computer-dark.webp",

@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { asksOwnFolderSignIn } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -196,6 +196,37 @@ describe("adopting setup-token files", () => {
     expect(host.accounts()).toHaveLength(1);
     expect(adopted.token(setupTokenAccountId(EMAIL))).toBe("first");
     expect(skipped).toEqual(["shared@example.com.token"]);
+  });
+
+  it("sets the file aside on Disconnect, so the account does not come back", async () => {
+    const root = scratchDir("setup-token-disconnect-");
+    roots.push(root);
+    const tokens = join(root, "tokens");
+    const terminal = join(root, ".claude");
+    mkdirSync(tokens, { mode: 0o700 });
+    mkdirSync(terminal, { mode: 0o700 });
+    const name = tokenFile(tokens, EMAIL);
+    const existing: AccountRecord = {
+      id: "acct_here",
+      providerId: CLAUDE_PROVIDER_ID,
+      kind: "subscription_oauth",
+      label: "Work",
+      enabled: true,
+      createdAt: 1,
+    };
+    signedIn(root, existing.id, EMAIL);
+    const host = hostOf([existing], root);
+    const adopted = new SetupTokenAccounts(host);
+    await adopted.adopt(tokens, terminal);
+    const again = hostOf([], root);
+    adopted.releaseFile(existing.id);
+
+    expect(existsSync(join(tokens, name))).toBe(false);
+    expect(existsSync(join(tokens, `${name}.bak`))).toBe(true);
+    // The next start reads the folder again: the set-aside copy is passed over.
+    const next = new SetupTokenAccounts(again);
+    await next.adopt(tokens, terminal);
+    expect(again.accounts()).toEqual([]);
   });
 
   it("keeps a stored login aside and points the account at an empty folder", async () => {

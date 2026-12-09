@@ -1502,6 +1502,7 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   On macOS, each `<email>.token` file in the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, is its own Claude account, with no sign-in, on this computer and on the home (`docs/claude-client.md`, "A folder of setup tokens").
   The session writes that file to descriptor 3 when Claude Code is 2.1.337 or newer, and runs in an empty Claude Code folder beside the terminal's, so a stored login does not win.
   A second file for the same email is left unused, and the start log names it.
+  A home run from source or on Linux adopts none of these files, and Settings says token-file accounts need the Mac app.
   Nothing starts an idle client or renews it.
   Each turn's rate limit event is that account's reading.
   The same account rule picks, Prefer for crew work first.
@@ -1515,6 +1516,7 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   Each conversation, health read and allowance read of an account uses its folder (`claudeFoldersHere`, `src/core/helper/claudeFolders.ts`), and the account list a home that lists `claude-login-on-account-rows` reads names which login each uses (`claudeLogin`), which tells it this computer takes another Claude account.
 - **Claude's login, signed out on Disconnect.**
   Disconnect at the home (`inf:sign-ins:remove`) signs the account's own folder out with the vendor's own `claude auth logout` and removes it; the client's own status read afterwards says whether it went.
+  An account made from a setup-token file keeps the person's file, renamed to `<file>.bak`, which the scan never matches, so the account does not come back at the next start.
   The terminal's own login stays, except one an earlier version made from a pasted code and recorded in the account's folder (`made-login.json`, `MADE_LOGIN_FILE`: the stamp's digest of its account and organisation, never a token), which is signed out only while the login there is still the one it made (`signOutMadeLogin`).
   The answer carries what happened (`login`: `signed-out`, `kept`, or `not-signed-out` when a login Infinitary made was not signed out), and the home's feed says it (`device_signed_out`): "Infinitary signed Mac mini out of the Claude login it made.", "Infinitary stopped using Mac mini's Claude login.
   It stays, since Infinitary did not make it.", or the warning "Infinitary stopped using Mac mini's Claude login, but could not sign it out."

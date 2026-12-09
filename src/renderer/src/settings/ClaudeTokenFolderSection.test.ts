@@ -11,22 +11,19 @@ const view = claudeTokenFolderViewSchema.parse({
   folder: "/home/p/.config/claude-tokens",
   folderSource: "default",
   exists: true,
-  tokens: [{ account: "mel", digest: "0123456789abcdef", health: "usable", inUse: true }],
+  tokens: [{ account: "mel", digest: "0123456789abcdef", health: "usable" }],
   passedOver: [],
-  route: "folder",
+  route: "sign-in",
   terminalTokenSet: false,
   canAdd: true,
 });
 
 describe("what the Claude token section says", () => {
-  it("is quiet when a launch uses the folder", () => {
+  it("is quiet when no run setting comes first", () => {
     expect(routeWarnings(view)).toEqual([]);
   });
 
-  it("says when a launch would sign in another way, and offers the way back", () => {
-    expect(routeWarnings({ ...view, route: "sign-in" })).toEqual([
-      m.settingsClaudeTokensRouteSignIn(),
-    ]);
+  it("says a run's token program or pool comes first", () => {
     expect(routeWarnings({ ...view, route: "run-settings" })).toEqual([
       m.settingsClaudeTokensRouteRunSettings(),
     ]);
@@ -52,7 +49,6 @@ describe("what the Claude token section says", () => {
       "account",
       "digest",
       "health",
-      "inUse",
     ]);
   });
 });

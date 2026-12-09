@@ -3940,12 +3940,11 @@
 "settingsClaudeTokensCancel" = "Annuler";
 "settingsClaudeTokensClose" = "Fermer";
 "settingsClaudeTokensCodeLabel" = "Code de la page, s’il y en a un";
-"settingsClaudeTokensDescription" = "Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer.";
+"settingsClaudeTokensDescription" = "Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.";
 "settingsClaudeTokensDigest" = "Empreinte %1$@";
 "settingsClaudeTokensFolder" = "Dossier : %1$@";
 "settingsClaudeTokensFolderMissing" = "Le dossier n’existe pas encore. Ajouter un jeton le crée.";
 "settingsClaudeTokensFolderRunSettings" = "Indiqué dans vos réglages d’exécution.";
-"settingsClaudeTokensInUse" = "Utilisé";
 "settingsClaudeTokensMakePrivate" = "Rendre privé";
 "settingsClaudeTokensMakePrivateFor" = "Rendre %1$@ privé";
 "settingsClaudeTokensNone" = "Aucun jeton dans le dossier pour l’instant.";
@@ -3956,9 +3955,6 @@
 "settingsClaudeTokensPassedNotOwn" = "%1$@ : il appartient à un autre utilisateur.";
 "settingsClaudeTokensPassedOpen" = "%1$@ : d’autres personnes peuvent le lire.";
 "settingsClaudeTokensPassedTitle" = "Ignorés";
-"settingsClaudeTokensPin" = "Épingler %1$@";
-"settingsClaudeTokensPinned" = "Épinglé";
-"settingsClaudeTokensPinnedUnusable" = "%1$@ est épinglé mais n’a pas de jeton utilisable, donc un autre compte sert.";
 "settingsClaudeTokensProblemBusy" = "Un autre jeton est en cours d’ajout. Attendez qu’il se termine.";
 "settingsClaudeTokensProblemCancelled" = "La connexion a été annulée.";
 "settingsClaudeTokensProblemClient" = "Le client Claude n’a pas pu démarrer.";
@@ -3973,13 +3969,11 @@
 "settingsClaudeTokensRefused" = "La modification n’a pas été appliquée : le fichier ou le compte n’existe plus.";
 "settingsClaudeTokensReplace" = "Remplacer le jeton existant";
 "settingsClaudeTokensRouteRunSettings" = "Un programme ou un groupe de jetons de vos réglages d’exécution passe en premier, donc ce dossier n’est pas utilisé.";
-"settingsClaudeTokensRouteSignIn" = "Aucun jeton ici n’est utilisable, donc le prochain lancement utilise la connexion par navigateur de Claude. Ajoutez un jeton pour utiliser le dossier.";
 "settingsClaudeTokensSendCode" = "Envoyer le code";
 "settingsClaudeTokensStart" = "Démarrer la connexion";
 "settingsClaudeTokensStarting" = "Démarrage de Claude…";
 "settingsClaudeTokensTerminal" = "Un jeton défini dans le terminal est ignoré. L’app utilise ce dossier.";
 "settingsClaudeTokensTitle" = "Jetons de configuration Claude";
-"settingsClaudeTokensUnpin" = "Désépingler %1$@";
 "settingsClaudeTokensUnusable" = "Inutilisable";
 "settingsClaudeTokensWaiting" = "Ouvrez cette adresse et connectez-vous. L’app ne voit jamais votre mot de passe.";
 "settingsCommandStartAtLogin" = "Démarrer votre second et l’équipage quand vous vous connectez.";

@@ -5,15 +5,10 @@ import { configureClaudeClient } from "@core/claude/claudeCli";
 import {
   configureClaudeSetupToken,
   readSetupToken,
-  registerFolderSetupTokens,
   setupTokenDigest,
   setupTokenRoute,
 } from "@core/claude/claudeSetupToken";
-import {
-  adoptDefaultTokenFolder,
-  configureClaudeTokenFolder,
-  defaultTokenFolder,
-} from "@core/claude/claudeTokenFolder";
+import { configureClaudeTokenFolder } from "@core/claude/claudeTokenFolder";
 import {
   claudeOutsideReading,
   configureClaudeTokenPool,
@@ -24,7 +19,7 @@ import { absentKeychain } from "@core/host";
 import { resetLoginPathForTests } from "@core/hostEnv";
 import { configureClaudeQuotaSource } from "@core/quota/claudeQuotaSource";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { applyRunSettings, readRunSettings } from "./runSettings";
 
@@ -84,7 +79,6 @@ const backend = () =>
 afterEach(() => {
   configureClaudeTokenPool(undefined);
   configureClaudeTokenFolder(undefined);
-  registerFolderSetupTokens(undefined);
   configureClaudeSetupToken(undefined);
   configureClaudeQuotaSource(undefined);
   configureClaudeClient(undefined);
@@ -125,22 +119,6 @@ describe("the setup-token pool on the merged main", () => {
     const outcome = await claudeOutsideReading(Date.now());
     expect(outcome?.status).toBe("ok");
     expect(outcome?.windows.map((window) => window.percentRemaining)).toEqual([75]);
-  });
-
-  it("resolves an account from the token folder in the home when no run names a pool", async () => {
-    const home = scratchDir("infinitary-pool-kept-home-");
-    mkdirSync(defaultTokenFolder(home), { recursive: true });
-    writeFileSync(join(defaultTokenFolder(home), "mel@example.com.token"), TOKENS.mel, {
-      mode: 0o600,
-    });
-    adoptDefaultTokenFolder(home, { log: vi.fn() });
-
-    expect(setupTokenRoute()).toBe("folder");
-    expect(await readSetupToken()).toBe(TOKENS.mel);
-    expect(await backend().access()).toEqual({
-      source: "setup-token",
-      digest: setupTokenDigest(TOKENS.mel),
-    });
   });
 
   it("starts the home so health sees a run's pool token", async () => {

@@ -13,7 +13,6 @@ import {
   claudeTokenFolder,
   defaultTokenFolder,
   describeTokenFolder,
-  forgetTokenFolderPick,
   makeTokenFilePrivate,
 } from "./claudeTokenFolder";
 import { type MintDeps, TokenMints } from "./claudeTokenMint";
@@ -53,7 +52,6 @@ export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolder
     ...deps.mint,
     onKept: () => {
       deps.mint?.onKept?.();
-      forgetTokenFolderPick();
       void adopt();
     },
   });

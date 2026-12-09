@@ -42,10 +42,9 @@ export const MINT_PROBLEM_WORDS: Record<MintProblem, () => string> = {
   other: m.settingsClaudeTokensProblemOther,
 };
 
-/** The words for what a launch would use instead of the folder, or none when it uses the folder. */
+/** The words for what a run's settings put ahead of these accounts, and a terminal token the app ignores. */
 export function routeWarnings(view: ClaudeTokenFolderView): string[] {
   const lines: string[] = [];
-  if (view.route === "sign-in") lines.push(m.settingsClaudeTokensRouteSignIn());
   if (view.route === "run-settings") lines.push(m.settingsClaudeTokensRouteRunSettings());
   if (view.terminalTokenSet) lines.push(m.settingsClaudeTokensTerminal());
   return lines;

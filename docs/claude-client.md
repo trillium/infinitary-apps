@@ -584,9 +584,13 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   Each turn's `rate_limit_event` is that account's reading.
   Nothing asks Anthropic for it.
   The computer's existing account rule picks, Prefer for crew work first.
+- **Disconnect.**
+  Disconnecting an account made from a file keeps the person's file and renames it to `<file>.bak`, which the scan never matches, so the account does not come back.
+  The token stays recoverable by the person; nothing is deleted.
+  A `.bak` already there is another Disconnect's, so the copy takes the next free number.
 - **What is said.**
   When the shell ask times out the log says so in plain words and that the folder is used instead (`TERMINAL_TIMEOUT_NOTE`, `src/core/hostEnv.ts`).
-  The folder logs how many tokens it holds and how many files it passed over, never a name or a value.
+  Nothing here logs a name or a value.
 
 `src/core/claude/claudeTokenFolder.test.ts` holds the scan and the order; every token in it is made up.
 
@@ -602,10 +606,10 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
   Each file passed over with its plain reason: open to others, owned by another user, a link, not a plain file, or a hidden name ending in `.token`; a `.bak`, `.new` or `.meta` copy is left unsaid.
   A file open to others has a Make private button, which sets mode 600; nothing else is ever changed.
 - **What it says.**
-  When no token is usable the next launch uses Claude's browser sign-in, and the section says so and to add a token.
   When a run's token program or pool comes first, it says the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
-  The folder section does not pin a file.
+  It says that token-file accounts need the Mac app: a home run from source or on Linux adopts no file.
+  The folder section picks no file and pins none.
   Prefer for crew work, already on the account row, is how you choose.
 - **The guided add.**
   It runs the same mint as `scripts/mint-setup-token.ts` (`mintAccount`, `realSource`) through `inf:settings:claude-tokens:mint`, one add at a time, never on Windows.
@@ -622,7 +626,7 @@ The setup token, the pool and the folder above are this fork's own; upstream sig
 They stay through every upstream merge until the captain retires them, and an upstream merge that breaks them is not done.
 
 - **What guards them through a merge.**
-  `src/main/claudeTokenPoolKept.test.ts` goes in the way a run does: a settings file names a pool and a quota snapshot, and the launch, the Claude account's `setup-token` access and the allowance row all land on the account with the most left; with no pool, the folder in the home resolves its account the same way.
+  `src/main/claudeTokenPoolKept.test.ts` goes in the way a run does: a settings file names a pool and a quota snapshot, and the launch, the Claude account's `setup-token` access and the allowance row all land on the account with the most left.
   Run it, with `claudeTokenPool`, `claudeTokenFolder(s)` and `claudeSetupToken`, after each merge; a merge that keeps the modules but cuts their wiring fails it.
 - **When they are retired.**
   Not before every computer runs the merged build and every Claude account on each Mac it serves has its own upstream login, signed in once in the browser.

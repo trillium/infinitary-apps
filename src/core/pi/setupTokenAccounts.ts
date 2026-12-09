@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
@@ -201,7 +201,32 @@ export class SetupTokenAccounts {
   loginFolder(accountId: string): string | undefined {
     const account = this.host.live().find((entry) => entry.id === accountId);
     if (!account) return undefined;
-    return readSetupTokenMarker(this.host.storeDir(account.providerId, accountId))?.loginFolder;
+    return readSetupTokenMarker(this.host.storeDir(account.providerId, account.id))?.loginFolder;
+  }
+
+  /**
+   * Disconnect keeps the person's file and stops adopting it: the folder scan
+   * matches only `<account>.token`, so a `.bak` copy is passed over and the
+   * account does not come back at the next start. A `.bak` already there is
+   * another Disconnect's, so the copy takes the next free number instead of
+   * replacing it.
+   */
+  releaseFile(accountId: string): void {
+    const account = this.host.accounts().find((entry) => entry.id === accountId);
+    if (!account || !this.tokenDir) return;
+    const marker = readSetupTokenMarker(this.host.storeDir(account.providerId, account.id));
+    if (!marker) return;
+    const file = join(this.tokenDir, marker.file);
+    for (let copy = 1; copy <= 100; copy += 1) {
+      const aside = `${file}${copy === 1 ? "" : `.${copy}`}.bak`;
+      if (existsSync(aside)) continue;
+      try {
+        renameSync(file, aside);
+      } catch {
+        // The file is gone or its folder is not writable: nothing to set aside.
+      }
+      return;
+    }
   }
 
   private clearMarker(account: AccountRecord, loginFolder: string | undefined): void {

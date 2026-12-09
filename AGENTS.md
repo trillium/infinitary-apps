@@ -26,7 +26,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 
 ## Rules no check will stop you from breaking
 
-- **Signing.** Never package with the release `electron-builder.yml`, and leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person: they sign with this Mac's real material (`docs/local-code-signing.md`, "In a crewmate's working copy").
+- **Signing.** Never package with the release `electron-builder.yml`, and leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and a packaging run with `electron-builder.fork.yml` to the person: they sign with this Mac's real material (`docs/local-code-signing.md`, "In a crewmate's working copy").
 - **Sign-ins.** Never let a test or probe start a real Claude sign-in or boot into the real home folders; launch through `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`).
 - **Tests.** Weakening, skipping or deleting a test that was there before the change waits for the captain's approval. Never run the full journey suite locally. Never call a test your change edited a flake.
 - **Pictures.** Photograph each changed view before the first edit and again after it (`docs/testing.md`, "Capturing pictures of a change").

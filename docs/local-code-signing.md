@@ -13,7 +13,7 @@ No install signs.
 An install often runs with nobody there: pnpm installs on its own before a `pnpm run` or `pnpm exec` whose packages are out of date (its `verifyDepsBeforeRun` default), so bringing a branch up to date with a new version is enough to start one, and the app installs every working copy it makes for a crewmate.
 Signing can unlock the signing keychain, rebuild it, or regenerate the certificate, and none of that may happen without the captain’s consent.
 So run from any install stage (`preinstall`, `install`, `postinstall`, `prepare`, as `npm_lifecycle_event` names it), `scripts/prepare-local-codesign.mjs` only checks the dev Electron: it reads `designated-requirement.txt`, runs `codesign --verify`, and never calls `security`, signs, or writes the material.
-Signing waits for a command the captain runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, or `pnpm package:mac`.
+Signing waits for a command the captain runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac`, or a packaging run that names `electron-builder.fork.yml`, which runs the same sign hook.
 
 ## In a crewmate's working copy
 
@@ -28,6 +28,7 @@ A scratch `HOME` does not move macOS's keychain search list.
 - **Real signing asks first.**
   `pnpm dev` and `pnpm codesign:local` can unlock, rebuild or regenerate the signing keychain and put it on the user search list.
   `pnpm package:mac` signs with the same material, after electron-builder lists the identities in the user's keychains.
+  A packaging run with `electron-builder.fork.yml` (`docs/alpha.md`, "A build that takes no updates") signs with that same material through the same hook, so it asks first too.
   In a working copy, launch the app through the hermetic launcher instead (`docs/testing.md`, "Capturing pictures of a change").
   Prefer reproducing signing behavior under a scratch `INFINITARY_LOCAL_CODESIGN_DIR`, with the stand-in `security` and `codesign` from `tests/fixtures/local-codesign/` named by `INFINITARY_SECURITY_BIN` and `INFINITARY_CODESIGN_BIN`, as `tests/local-codesign.test.ts` does.
 - **Never package with the release `electron-builder.yml` on this Mac.**
@@ -118,6 +119,7 @@ The load-bearing details:
 | --- | --- | --- |
 | `pnpm dev` | `scripts/prepare-local-codesign.mjs`, from `predev` and `pnpm codesign:local` | only when the dev Electron does not already satisfy `designated-requirement.txt`. That check is `codesign --verify` and does not call `security` against the signing keychain. From `postinstall` the script runs that check alone and never signs |
 | `pnpm package:mac` | `scripts/sign-local-mac.mjs`, wired as electron-builder's `mac.sign` hook | after the universal merge and after the fuse flip, which is the only correct point. The hook passes `keychain` so osx-sign signs with `--keychain`, inside the same search-list window |
+| `electron-builder --config electron-builder.fork.yml` | the same `scripts/sign-local-mac.mjs` hook, inherited through `electron-builder.dev.yml` | the same window as `pnpm package:mac`; the fork build is one such packaging run |
 
 The dev run's `Electron.app` is signed top-level only, with `--identifier` set to the dev appId; the nested helpers keep the ad-hoc signatures they arrive with.
 Keychain work now runs in a utility helper: the ordinary Claude item uses Apple's already-trusted reader, while an explicit native-fallback grant belongs to the helper's identity rather than the main executable's old grant.

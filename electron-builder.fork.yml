@@ -1,0 +1,29 @@
+# A fork's local build that keeps the Infinitary name and the infinitary data
+# folder and takes no updates. It extends the local dev overlay only for its
+# local signing hook (scripts/sign-local-mac.mjs), which pins the bundle id to
+# the dev id, so the fork's build keeps that id under the release flavor. The
+# data folder follows the flavor, not the id, so the release flavor below keeps
+# the infinitary data folder. The fork's version is not in this file: the build
+# passes it on the command line, as the release does (docs/alpha.md, "Two
+# version identities"). Run the whole chain of `pnpm package:mac` with this
+# config, the version exported so the self-source step reads it, with <version>
+# the fork's version (e.g. 0.8.16-fork.1) and <core> its numeric core (e.g.
+# 0.8.16):
+#   export INFINITARY_RELEASE_VERSION=<version>
+#   node scripts/generate-messages.ts --compiled && node scripts/build-tailscale.ts \
+#     && electron-vite build && node scripts/generate-self-source.mjs \
+#     && node scripts/release-notes.ts generate --dev --out packaging/generated/release-notes.json \
+#     && electron-builder --mac dir --universal --config electron-builder.fork.yml \
+#       -c.extraMetadata.version=<version> \
+#       -c.mac.bundleShortVersion=<core> -c.mac.bundleVersion=<core> \
+#     && node scripts/verify-local-codesign.mjs --packaged
+# The stamp `infinitaryUpdates: off` makes the build take no update
+# (docs/alpha.md, "A build that takes no updates").
+extends: ./electron-builder.dev.yml
+productName: Infinitary
+extraMetadata:
+  infinitaryBuildFlavor: release
+  infinitaryUpdates: "off"
+mac:
+  extendInfo:
+    CFBundleDisplayName: Infinitary

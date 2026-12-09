@@ -19,6 +19,7 @@ import { registerFrameScheme } from "./frames/frameScheme";
 import { createAxiProcessSpawner } from "./host/axiProcess";
 import { diskDiscovery } from "./host/diskDiscovery";
 import { hostProbes } from "./host/hostProbes";
+import { createLoopbackRelaySpawner } from "./host/loopbackRelayProcess";
 import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
@@ -291,6 +292,8 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     browser: {
       host: createTaskBrowserHost(),
       spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
+      // A stop that ends every program on a task server's port ends this, never the run.
+      relay: createLoopbackRelaySpawner(join(mainDir, "loopbackRelayProcess.js")),
       binDir: app.isPackaged
         ? join(process.resourcesPath, "axi-bin")
         : join(app.getAppPath(), "resources", "axi-bin"),

@@ -184,6 +184,24 @@ describe("the conversation's read", () => {
     });
   });
 
+  it("keeps the cards of an earlier message of a steered turn that never got a reply", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "chart my backlog", undefined);
+    message("ask-2", "by month", "The monthly chart is on a card.");
+    const chart = crewCard("chart", "A monthly backlog chart");
+    tasks.capture.noteDelivery(["ask-1", "ask-2"], {
+      outcome: "action",
+      kind: "card",
+      tool: "emit_card",
+      ref: chart.id,
+      at: tick(),
+    });
+
+    const [later, earlier] = readConversation(db).rounds;
+    expect(earlier).toMatchObject({ kind: "message", reply: null, cards: [{ id: chart.id }] });
+    expect(later).toMatchObject({ kind: "message", cards: [{ id: chart.id }] });
+  });
+
   it("gives two lines in a row under one card only the answer that followed each", () => {
     const { db, cards, crewCard, tick } = fixture();
     const asked = crewCard("asked", "Which chart reads best?");

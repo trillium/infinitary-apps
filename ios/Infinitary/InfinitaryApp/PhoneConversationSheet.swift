@@ -334,7 +334,7 @@ private struct PhoneConversationRoundView: View {
         }
     }
 
-    /// The cards this reply acted on, under it, each opening its card: lined up with the answer's words rather than
+    /// The cards the turn acted on, under the round's reply or answer (or under the bubble when none came), each opening its card: lined up with the answer's words rather than
     /// the first mate's mark, as on the Mac.
     @ViewBuilder private var replyCards: some View {
         if !round.cards.isEmpty {

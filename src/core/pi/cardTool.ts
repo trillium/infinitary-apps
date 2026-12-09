@@ -404,6 +404,11 @@ export type OnReplyAlone = (
 export const FIRSTMATE_SIGN_OFF_BODY_REFUSAL =
   "Card refused: signs_off goes on a reply alone. Leave body out, keep id, reply and answers_message. Nothing was shown.";
 
+/** The refusal of an emit_card whose answers_message is a string, such as the message's id. */
+// i18n-exempt: a refusal served only to the first mate's model
+export const ANSWERS_MESSAGE_TYPE_REFUSAL =
+  "Card refused: answers_message must be the message's number, not its id. Leave answers_message out when the message has no number. Nothing was shown.";
+
 /** The refusal of a first mate emit_card that gives no body and is no reply alone. */
 // i18n-exempt: a refusal served only to the first mate's model
 export const REPLY_ALONE_REFUSAL =
@@ -591,7 +596,10 @@ const sharedCardParams = {
   expected_revision: Type.Optional(Type.String()),
   contribution_reason: Type.Optional(Type.String()),
   operation_id: Type.Optional(Type.String()),
-  answers_message: Type.Optional(Type.Integer({ minimum: 1 })),
+  // A string is accepted here only so a wrong-typed value reaches emitCard's
+  // clear refusal instead of a bare schema error; an unquoted non-JSON token
+  // still dies in the transport before any schema runs.
+  answers_message: Type.Optional(Type.Union([Type.Integer({ minimum: 1 }), Type.String()])),
   // The refusal of a repeated question says when to pass it and what the
   // card then opens with (INF-6523 part 4); its fields are named here, since
   // a nested field carries no description of its own.
@@ -1078,6 +1086,8 @@ async function emitCard(
     contributionNotes?: boolean;
   },
 ): Promise<string> {
+  if (params.answers_message !== undefined && typeof params.answers_message !== "number")
+    throw new Error(ANSWERS_MESSAGE_TYPE_REFUSAL);
   if (!options.firstmate && params.presentation !== undefined) {
     const actions = params.actions ?? [];
     const merges =

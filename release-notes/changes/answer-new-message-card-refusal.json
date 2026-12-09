@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "answer-new-message-card-refusal",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate answers a new message it could not put on a card before",
+      "body": "When you wrote to your first mate from your phone and it had no card for that message yet, it sometimes failed to answer and said it could not put the answer on a card. It now knows to leave out the message number there, and a wrong kind of number is turned back with a clear reason it can fix at once.",
+      "noPicture": "The change is the first mate's answer arriving where it used to fail; no new screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

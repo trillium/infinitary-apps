@@ -6,6 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bindTool, type DeclaredCardInput } from "../session/tools";
 import { lintCrewmateCard, lintFirstmateCard } from "./cardLint";
 import {
+  ANSWERS_MESSAGE_TYPE_REFUSAL,
   CLOSE_CARD_TOOL_NAME,
   createCloseCardTool,
   createEmitCardTool,
@@ -256,6 +257,28 @@ describe("createEmitCardTool", () => {
       body: "<p>This test adds one shared record.</p>",
       actions,
       validationDecision: request,
+    });
+  });
+
+  it("accepts a string answers_message at the schema and refuses it in emitCard", async () => {
+    const onCard = vi.fn(() => "card-1");
+    const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
+    const schema = (tool.parameters.properties as Record<string, unknown>).answers_message;
+    expect(JSON.stringify(schema)).toContain('"string"');
+    expect(JSON.stringify(schema)).toContain('"integer"');
+    await expect(
+      tool.execute("t1", { title: "Note", body: "x", answers_message: "a1b2c3d4" }),
+    ).rejects.toThrow(ANSWERS_MESSAGE_TYPE_REFUSAL);
+    expect(ANSWERS_MESSAGE_TYPE_REFUSAL).toContain(
+      "answers_message must be the message's number, not its id",
+    );
+    expect(onCard).not.toHaveBeenCalled();
+    await tool.execute("t2", { title: "Note", body: "x", answers_message: 7 });
+    expect(onCard).toHaveBeenCalledWith({
+      title: "Note",
+      body: "x",
+      actions: [],
+      answersMessage: 7,
     });
   });
 

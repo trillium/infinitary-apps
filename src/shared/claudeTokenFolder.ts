@@ -2,13 +2,14 @@ import { z } from "zod";
 
 /**
  * The folder of Claude setup tokens, as Settings → Intelligence shows it
- * (docs/claude-client.md, "A folder of setup tokens"): which tokens are
- * there, which one a launch uses, which files were passed over and why, and
- * when a launch would not use the folder at all. A view never carries a
- * token's value: only its digest, which tells two tokens apart.
+ * (docs/claude-client.md, "A folder of setup tokens"): each token file as its
+ * own account with its fingerprint and health, the files passed over and why,
+ * and whether a run's token program or pool comes before these accounts. A
+ * view never carries a token's value: only its digest, which tells two tokens
+ * apart.
  */
 
-/** Why a file in the folder is not a token in use. */
+/** Why no account comes from a file in the folder. */
 export const TOKEN_PASS_REASONS = ["open", "not-own", "link", "not-file", "bad-name"] as const;
 export const tokenPassReasonSchema = z.enum(TOKEN_PASS_REASONS);
 export type TokenPassReason = z.infer<typeof tokenPassReasonSchema>;

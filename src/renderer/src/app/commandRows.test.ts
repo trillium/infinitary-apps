@@ -501,7 +501,7 @@ describe("Settings sections in command search", () => {
       { "whats-new.show": "Set a spending budget" },
       offered,
     );
-    expect("sectionId" in crowded[0] && crowded[0].sectionId).toBe("subscriptions");
+    expect(crowded.map(idOf)[0]).toBe("subscriptions");
     const fragment = searchRows(
       "intl",
       () => null,

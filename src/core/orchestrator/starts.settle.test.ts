@@ -116,7 +116,6 @@ describe("a start that began no crewmate", () => {
     await vi.waitFor(() => expect(tasks.get(taskId)?.status).toBe("active"));
   });
 
-  // A review starts on a record born active (INF-3060); its sign-in refusal holds it the same way.
   // A project that asks where each change goes holds the start with its own
   // card; the cleanup of a start that began no crewmate deletes every row the
   // task owns, so the question is raised again and survives a restart.
@@ -159,6 +158,7 @@ describe("a start that began no crewmate", () => {
     expect(tasks.get("change")).toMatchObject({ status: "open" });
   });
 
+  // A review starts on a record born active (INF-3060); its sign-in refusal holds it the same way.
   it("holds a review refused for its sign-in behind that sign-in and answers that it is queued", async () => {
     const ctx = setup(fakeCrewmate());
     const { supervisor, tasks, workspace, cards } = ctx;

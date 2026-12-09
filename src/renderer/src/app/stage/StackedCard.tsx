@@ -542,8 +542,9 @@ export function StackedCard({
                   style={{
                     minWidth: choicesIn ? undefined : 0,
                     maxWidth: "100%",
-                    // A label wraps at its spaces, never inside a word, so a
-                    // choice wider than the card still fits and its key keeps a line.
+                    // A label wraps at its spaces, and inside a word only when
+                    // one word alone is wider than the button, so a long choice
+                    // still fits a narrow card and its key keeps a line.
                     flexShrink: 1,
                     whiteSpace: "normal",
                     overflowWrap: "break-word",

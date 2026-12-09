@@ -6,7 +6,10 @@
  * shape are the client's own. The certificate chain and signature are
  * placeholders, which nothing here verifies (the client already did).
  */
-export function policyAnswerFile(ids: { account: string; organization: string }): string {
+export function policyAnswerFile(
+  ids: { account: string; organization: string },
+  receivedAt = 1_796_854_791_124,
+): string {
   const part = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
   const header = {
     alg: "ES256",
@@ -26,7 +29,7 @@ export function policyAnswerFile(ids: { account: string; organization: string })
     sha: "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   };
   const signature = Buffer.alloc(64, 7).toString("base64url");
-  return `${JSON.stringify({ jws: `${part(header)}.${part(claims)}.${signature}`, receivedAt: 1_796_854_791_124 })}\n`;
+  return `${JSON.stringify({ jws: `${part(header)}.${part(claims)}.${signature}`, receivedAt })}\n`;
 }
 
 export const ACCOUNT_A = {

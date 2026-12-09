@@ -21,7 +21,6 @@ import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { clientProbe } from "./claude/claudeTokenLoginClient";
-import { readTokenLogin } from "./claude/claudeTokenLoginRead";
 import { startHomeClaude } from "./claude/homeClaude";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
@@ -77,7 +76,6 @@ import { PersonalStore } from "./personal/personalStore";
 import { appPiAccountBackend } from "./pi/appPiAccountBackend";
 import { standInCatalog } from "./pi/modelRuntime";
 import { PiAuthService } from "./pi/piAuth";
-import { tokenLoginText } from "./pi/setupTokenAccounts";
 import { AutomaticPlacement } from "./placed/automaticPlacement";
 import { computerChooser } from "./placed/computerChoice";
 import { attachComputerNotices } from "./placed/computerNotices";
@@ -222,6 +220,7 @@ export async function createServices(
   const own = createOwnAccounts({
     paths,
     clientVersion: host.app.version,
+    tokenLogins: tokenDir ? { probe: clientProbe, pauseNew: true } : undefined,
     store: {
       pi: piBackend,
       backends: [claudeBackend],
@@ -237,15 +236,6 @@ export async function createServices(
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
-  if (tokenDir) {
-    // Each file's login is read through the installed client, and a new file
-    // waits paused until the person resumes its row (docs/claude-client.md).
-    vault.setupTokens.configure({
-      read: (token, configDir) => readTokenLogin(token, configDir, { probe: clientProbe }),
-      pauseNew: true,
-      loginsFile: join(paths.accountsDir, "setup-token-logins.json"),
-    });
-  }
   const adoptTokenAccounts = async (): Promise<void> => {
     if (!tokenDir) return;
     try {
@@ -253,7 +243,7 @@ export async function createServices(
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         console.warn(
-          `[accounts] a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+          `[accounts] a later setup-token file for the same login was left unused: ${skipped.join(", ")}`,
         );
       }
     } catch (error) {
@@ -1621,19 +1611,7 @@ export async function createServices(
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
     claudeTokens: claudeTokenFoldersFor({
       onAccounts: adoptTokenAccounts,
-      rowOf: (file) => {
-        const state = vault.setupTokens.fileState(file);
-        if (!state) return undefined;
-        const login = tokenLoginText(state);
-        return {
-          name: state.name,
-          ...(login ? { login } : {}),
-          viaTurn: state.viaTurn,
-          warning: state.warning,
-          unused: state.unused,
-          paused: state.paused,
-        };
-      },
+      rowOf: (file) => vault.setupTokens.fileFacts(file),
     }),
     costLimit: {
       view: () => appCostLimitView(),

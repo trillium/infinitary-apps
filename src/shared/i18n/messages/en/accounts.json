@@ -433,7 +433,7 @@
   "accountsTokenLoginTurn": "read by one short turn",
   "accountsTokenLoginUnread": "Login not read yet",
   "accountsTokenLoginWarning": "The name holds an email that is not this token's login ({login}).",
-  "accountsTokenPaused": "Paused until you resume it",
+  "accountsTokenPaused": "Paused: check its login, then resume it",
   "accountsTokenUnused": "Not used: another file already serves this login.",
   "accountsUseSavedResetsSignInFirst": "Codex is not signed in to {account} yet, so Use saved resets on their own stays off. Turn it on from the account's row in Settings to sign Codex in."
 }

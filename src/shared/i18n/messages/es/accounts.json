@@ -441,7 +441,7 @@
   "accountsTokenLoginTurn": "leído con un turno corto",
   "accountsTokenLoginUnread": "Inicio de sesión aún sin leer",
   "accountsTokenLoginWarning": "El nombre contiene un correo que no es el inicio de sesión de este token ({login}).",
-  "accountsTokenPaused": "En pausa hasta que la reanudes",
+  "accountsTokenPaused": "En pausa: comprueba su inicio de sesión y luego reanúdala",
   "accountsTokenUnused": "Sin usar: otro archivo ya atiende este inicio de sesión.",
   "accountsUseSavedResetsSignInFirst": "Codex todavía no inició sesión en {account}, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex."
 }

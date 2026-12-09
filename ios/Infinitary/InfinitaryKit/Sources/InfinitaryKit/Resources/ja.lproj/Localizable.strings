@@ -393,7 +393,7 @@
 "accountsTokenLoginTurn" = "短いターン 1 回で読み取り";
 "accountsTokenLoginUnread" = "サインインはまだ読み取られていません";
 "accountsTokenLoginWarning" = "名前に、このトークンのサインイン (%1$@) とは異なるメールアドレスが含まれています。";
-"accountsTokenPaused" = "再開するまで一時停止中";
+"accountsTokenPaused" = "一時停止中: サインインを確認してから再開してください";
 "accountsTokenUnused" = "未使用: 別のファイルがすでにこのサインインに使われています。";
 "accountsUseSavedResetsSignInFirst" = "Codex はまだ %1$@ にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。";
 "activityPanelLinesLabel" = "アクティビティの行";

@@ -441,7 +441,7 @@
   "accountsTokenLoginTurn": "lido por um turno curto",
   "accountsTokenLoginUnread": "Login ainda não lido",
   "accountsTokenLoginWarning": "O nome contém um e-mail que não é o login deste token ({login}).",
-  "accountsTokenPaused": "Pausado até você retomar",
+  "accountsTokenPaused": "Pausado: confira o login e depois retome",
   "accountsTokenUnused": "Sem uso: outro arquivo já atende este login.",
   "accountsUseSavedResetsSignInFirst": "O Codex ainda não fez login em {account}, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex."
 }

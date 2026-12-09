@@ -19986,33 +19986,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsTokenPaused() {
     switch (currentLanguage()) {
       case "ar":
-        return `متوقف مؤقتًا حتى تستأنفه`;
+        return `متوقف مؤقتًا: تحقق من تسجيل الدخول ثم استأنفه`;
       case "de":
-        return `Pausiert, bis du es fortsetzt`;
+        return `Pausiert: prüfe die Anmeldung, dann setze es fort`;
       case "es":
-        return `En pausa hasta que la reanudes`;
+        return `En pausa: comprueba su inicio de sesión y luego reanúdala`;
       case "fr":
-        return `En pause jusqu'à ce que vous la repreniez`;
+        return `En pause : vérifiez sa connexion, puis reprenez-la`;
       case "ja":
-        return `再開するまで一時停止中`;
+        return `一時停止中: サインインを確認してから再開してください`;
       case "ko":
-        return `다시 시작할 때까지 일시 중지됨`;
+        return `일시 중지됨: 로그인을 확인한 다음 다시 시작하세요`;
       case "pt-BR":
-        return `Pausado até você retomar`;
+        return `Pausado: confira o login e depois retome`;
       case "ru":
-        return `Приостановлен, пока вы его не возобновите`;
+        return `Приостановлен: проверьте вход, затем возобновите`;
       case "vi":
-        return `Tạm dừng cho đến khi bạn tiếp tục`;
+        return `Tạm dừng: kiểm tra thông tin đăng nhập rồi tiếp tục`;
       case "zh-Hans":
-        return `已暂停，直到你恢复`;
+        return `已暂停：先检查其登录信息，再恢复`;
       case "zh-Hant":
-        return `已暫停，直到你恢復`;
+        return `已暫停：先檢查其登入資訊，再恢復`;
       case "en-XA":
-        return `[Þáûšéð ûñţîļ ýöû ŕéšûɱé îţ ~~~~~~~~~]`;
+        return `[Þáûšéð: çĥéçķ îţš ļöĝîñ, ţĥéñ ŕéšûɱé îţ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Paused until you resume it‬`;
+        return `‮Paused: check its login, then resume it‬`;
     }
-    return `Paused until you resume it`;
+    return `Paused: check its login, then resume it`;
   }
   function accountsTokenUnused() {
     switch (currentLanguage()) {
@@ -214144,7 +214144,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      * The Claude login a setup-token row's token signs in as, said in words
      * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
      * one short turn read it. `warning`: the row's name holds an email that is
-     * not the login's. `unused`: another file already serves this login.
+     * not the login's.
      */
     tokenLogin: object({
       login: string().optional(),

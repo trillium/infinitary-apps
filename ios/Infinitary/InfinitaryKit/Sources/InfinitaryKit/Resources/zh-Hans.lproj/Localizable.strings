@@ -393,7 +393,7 @@
 "accountsTokenLoginTurn" = "通过一次简短对话读取";
 "accountsTokenLoginUnread" = "尚未读取登录信息";
 "accountsTokenLoginWarning" = "名称中包含的电子邮件与此令牌的登录（%1$@）不一致。";
-"accountsTokenPaused" = "已暂停，直到你恢复";
+"accountsTokenPaused" = "已暂停：先检查其登录信息，再恢复";
 "accountsTokenUnused" = "未使用：另一个文件已在使用此登录。";
 "accountsUseSavedResetsSignInFirst" = "Codex 尚未登录 %1$@，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。";
 "activityPanelLinesLabel" = "动态条目";

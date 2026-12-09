@@ -619,24 +619,26 @@ Each file is its own account row, and the row says which Claude login its token 
   A health read never replaces a token row's name: `AccountVault.noteCredentialRead` leaves a row with a setup-token marker alone.
 - **The login is read only through the installed client.**
   The app never sends a request with the token (`docs/architecture.md`, 16.1).
-  In order: the signed policy answer the client already kept in the token's own folder (`policy-limits.json.signature.json`: the account is `sub`, the organization `aud`); else one client start with no prompt, whose SDK account info names the account when it can, then the answer the start wrote; else one short turn, which the row says.
-  A login is kept by the token's fingerprint, so a token is read once.
+  The client starts in a folder of its own for the file, which is made before the first read.
+  In order: the signed policy answer the client already kept in that folder (`policy-limits.json.signature.json`: the account is `sub`, the organization `aud`), accepted only when the client received it after the token file last changed, so a replaced file is read again; else one client start with no prompt, whose SDK account info names the account when it can, then the answer the start writes while it runs; else one short turn, which the row says only when it read the login.
+  A login is kept by the token's fingerprint, so a token is read once, and a token whose one check found no login is not started again: only the answer in its folder is read after that.
+  Files are read at the same time, one adoption at a time, on the home and on every computer that runs work (`createOwnAccounts`).
 - **How it is named.**
   By email when a login file on this computer names the same account (and organization), else "Claude account" and eight hex digits of the account id.
 - **Which row a file joins.**
   A file joins a signed-in account only when its login is that account's, account and organization both.
-  A different login splits it into its own row, whatever the file is named.
+  A different login splits it into its own row, whatever the file is named, including a file that had joined an account by its name while its login was unread.
   A second file for a login already served stays unused and is named, in the log and in Settings.
   A file whose login is unread falls back to the email in its name, as before.
 - **A warning.**
   A name that holds an email which differs from the login's known email gets a warning on the row and in Settings.
 - **First use.**
-  A file new to the computer adds its row paused (the row's Pause and Resume) until the person resumes it, so no turn lands on it before its login shows.
+  A file new to a computer adds its row paused (the row's Pause and Resume) until the person resumes it, so no turn lands on it before its login shows; every computer that runs work does this for its own files, so a new file needs one Resume per computer.
   A row that already exists keeps its state.
 - **Settings.**
   The folder section lists each file with its row's name, login, whether one short turn read it, and whether it is paused, unused or carries the warning.
 
-`src/core/pi/setupTokenLogins.test.ts` holds the matching and first-use rules, and `claudeTokenLoginRead.test.ts` the order, against a stand-in client and a policy answer in the client's own shape with made-up ids.
+`src/core/pi/setupTokenLogins.test.ts` holds the matching and first-use rules, `src/core/helper/accountsTokenLogins.integration.test.ts` the same rule on a computer that runs work, and `claudeTokenLoginRead.test.ts` the order, against a stand-in client and a policy answer in the client's own shape with made-up ids.
 
 ### The Settings section
 

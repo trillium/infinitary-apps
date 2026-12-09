@@ -1,5 +1,6 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it } from "vitest";
 import { ACCOUNT_A, ACCOUNT_B } from "../../../tests/helpers/policyAnswer";
@@ -10,7 +11,7 @@ import { OWN_FOLDER_PREFIX } from "../claude/claudeTranscript";
 import { setupTokenAccountId } from "../claude/setupTokens";
 import type { TokenLogin } from "../claude/tokenLogin";
 import type { AccountRecord } from "./accountRecord";
-import { SetupTokenAccounts } from "./setupTokenAccounts";
+import { SetupTokenAccounts, tokenLoginText } from "./setupTokenAccounts";
 
 /**
  * FORK-65's plan: a row keeps the name the captain gives it, shows the login
@@ -32,6 +33,12 @@ type World = {
   accounts: AccountRecord[];
   adopted: SetupTokenAccounts;
   reads: string[];
+  /** Whether each read was allowed to start the client, in order. */
+  starts: boolean[];
+  /** The moment each read was told the file last changed. */
+  changed: (number | undefined)[];
+  /** The most reads that were open at once. */
+  widest: () => number;
 };
 
 function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []): World {
@@ -42,9 +49,13 @@ function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []
   mkdirSync(terminal, { mode: 0o700 });
   const accounts = existing;
   const reads: string[] = [];
+  const starts: boolean[] = [];
+  const changed: (number | undefined)[] = [];
+  let open = 0;
+  let widest = 0;
   const adopted = new SetupTokenAccounts({
     accounts: () => accounts,
-    live: () => accounts.filter((account) => account.enabled),
+    live: () => accounts,
     storeDir: (_providerId, id) => join(root, "stores", id),
     forget: (account) => {
       accounts.splice(accounts.indexOf(account), 1);
@@ -56,12 +67,30 @@ function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []
   adopted.configure({
     pauseNew: true,
     loginsFile: join(root, "logins.json"),
-    read: async (token) => {
+    read: async (token, configDir, options) => {
+      // The client cannot start in a folder that is not there.
+      if (!existsSync(configDir)) throw new Error("the client's folder is missing");
       reads.push(token);
+      starts.push(options.start);
+      changed.push(options.fileChangedAt);
+      open += 1;
+      widest = Math.max(widest, open);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      open -= 1;
       return logins[token] ?? { turn: false };
     },
   });
-  return { root, tokens, terminal, accounts, adopted, reads };
+  return {
+    root,
+    tokens,
+    terminal,
+    accounts,
+    adopted,
+    reads,
+    starts,
+    changed,
+    widest: () => widest,
+  };
 }
 
 function file(w: World, name: string, token: string): void {
@@ -130,8 +159,8 @@ describe("the login a token row shows", () => {
     file(w, "work-a", "tok-a");
     await w.adopted.adopt(w.tokens, w.terminal);
     const state = w.adopted.fileState("work-a.token");
-    expect(state?.login?.account).toBe(ACCOUNT_A.account);
     expect(state?.login?.email).toBeUndefined();
+    expect(tokenLoginText(state)).toBe(`${m.accountsTokenLoginAccount()} 3b1f2c4d`);
   });
 
   it("is named by email when a login file on the computer names the same account", async () => {
@@ -164,6 +193,49 @@ describe("the login a token row shows", () => {
     await w.adopted.adopt(w.tokens, w.terminal);
     expect(w.accounts).toHaveLength(1);
     expect(w.adopted.fileState("work-a.token")?.login).toBeUndefined();
+  });
+
+  it("is checked with the client once: a later adoption of an unread file starts nothing", async () => {
+    const w = world({});
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.starts).toEqual([true, false]);
+  });
+
+  it("is not called a short turn's when the turn ran and read nothing", async () => {
+    const w = world({ "tok-a": { turn: true } });
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.fileState("work-a.token")?.viaTurn).toBe(false);
+  });
+
+  it("is read again when the file's token is replaced by another account's", async () => {
+    const w = world({
+      "tok-a": { login: LOGIN(ACCOUNT_A), turn: false },
+      "tok-b": { login: LOGIN(ACCOUNT_B), turn: false },
+    });
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    file(w, "work-a", "tok-b");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.reads).toEqual(["tok-a", "tok-b"]);
+    expect(w.adopted.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_B.account);
+  });
+
+  it("is read for every new file at once, so start waits for one read", async () => {
+    const w = world({});
+    for (const name of ["a", "b", "c"]) file(w, name, `tok-${name}`);
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.widest()).toBe(3);
+  });
+
+  it("is given the moment the file last changed, so an older answer is not read as this token's", async () => {
+    const w = world({ "tok-a": { login: LOGIN(ACCOUNT_A), turn: false } });
+    file(w, "work-a", "tok-a");
+    utimesSync(join(w.tokens, "work-a.token"), 1_000, 1_000);
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.changed).toEqual([1_000_000]);
   });
 });
 
@@ -202,6 +274,25 @@ describe("which row a file joins", () => {
     expect(w.accounts).toHaveLength(2);
   });
 
+  it("splits a file already joined to an account once its login is another account's", async () => {
+    const logins: Record<string, LoginRead> = {};
+    const w = world(logins);
+    signedIn(w, "acct_grace", "grace@example.com");
+    file(w, "grace@example.com", "tok-b");
+    // Unread, the file joins the account its name is the email of.
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.has("acct_grace")).toBe(true);
+    logins["tok-b"] = { login: LOGIN(ACCOUNT_B), turn: false };
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.has("acct_grace")).toBe(false);
+    expect(w.accounts.map((account) => account.id).sort()).toEqual(
+      ["acct_grace", setupTokenAccountId("grace@example.com")].sort(),
+    );
+    expect(w.adopted.fileState("grace@example.com.token")?.accountId).toBe(
+      setupTokenAccountId("grace@example.com"),
+    );
+  });
+
   it("leaves a second file for a served login unused and names it", async () => {
     const same = { login: LOGIN(ACCOUNT_A), turn: false };
     const w = world({ "tok-1": same, "tok-2": same });
@@ -221,21 +312,26 @@ describe("a name that holds a different email", () => {
     file(w, "ada@example.com", "tok-a");
     await w.adopted.adopt(w.tokens, w.terminal);
     const row = w.accounts.find((account) => account.id === "acct_grace");
-    if (row) row.label = "ada@example.com";
+    if (!row) throw new Error("the file did not join the signed-in account");
+    expect(w.adopted.rowFacts("acct_grace").tokenLogin?.warning).toBeUndefined();
+    row.label = "ada@example.com";
     expect(w.adopted.fileState("ada@example.com.token")?.warning).toBe(true);
+    expect(w.adopted.rowFacts("acct_grace").tokenLogin?.warning).toBe(true);
   });
 });
 
 describe("first use", () => {
-  it("adds a new file's row paused, and no turn can take it until it is resumed", async () => {
+  it("adds a new file's row paused, which stays that file's until it is resumed", async () => {
     const w = world({ "tok-a": { login: LOGIN(ACCOUNT_A), turn: false } });
     file(w, "work-a", "tok-a");
     await w.adopted.adopt(w.tokens, w.terminal);
     const row = w.accounts[0];
     if (!row) throw new Error("not adopted");
     expect(row.enabled).toBe(false);
-    expect(w.adopted.token(row.id)).toBeUndefined();
+    expect(w.adopted.has(row.id)).toBe(true);
+    expect(w.adopted.fileState("work-a.token")?.paused).toBe(true);
     row.enabled = true;
+    expect(w.adopted.fileState("work-a.token")?.paused).toBe(false);
     expect(w.adopted.token(row.id)).toBe("tok-a");
   });
 

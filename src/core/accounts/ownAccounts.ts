@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import {
   ALLOWANCE_READER_EMPTY,
   type AllowanceReaderCheck,
@@ -15,6 +16,7 @@ import {
 import { AntigravityHome } from "../antigravity/antigravityHome";
 import type { ClaudeAccess } from "../claude/claudeAccess";
 import { claudeCredentialStamp, clearKeychainLock, readClaudeStore } from "../claude/claudeQuota";
+import { type ClientProbe, readTokenLogin } from "../claude/claudeTokenLoginRead";
 import type { HostKeychain } from "../host";
 import {
   type AccountStore,
@@ -63,6 +65,13 @@ export type OwnAccountsOptions = {
   now?: () => number;
   antigravity?: ConstructorParameters<typeof AntigravityHome>[0];
   clientVersion?: string;
+  /**
+   * How each setup-token file's login is read and what a new file's row
+   * starts as (docs/claude-client.md, "Which login a token file is"). Required
+   * so the home and a computer that runs work cannot leave the rule out;
+   * undefined where no token folder is adopted.
+   */
+  tokenLogins: { probe: ClientProbe; pauseNew: boolean } | undefined;
 };
 
 /** This computer's Claude Code, which an account's allowance is read through. */
@@ -180,6 +189,14 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
     now,
   });
   const { vault } = store;
+  if (options.tokenLogins) {
+    const { probe, pauseNew } = options.tokenLogins;
+    vault.setupTokens.configure({
+      read: (token, configDir, read) => readTokenLogin(token, configDir, { probe, ...read }),
+      pauseNew,
+      loginsFile: join(options.paths.accountsDir, "setup-token-logins.json"),
+    });
+  }
   const health = new CredentialHealthService({
     host: {
       listEnabled: () =>

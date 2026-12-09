@@ -393,7 +393,7 @@
 "accountsTokenLoginTurn" = "lu par un court tour";
 "accountsTokenLoginUnread" = "Connexion pas encore lue";
 "accountsTokenLoginWarning" = "Le nom contient une adresse e-mail qui n'est pas la connexion de ce jeton (%1$@).";
-"accountsTokenPaused" = "En pause jusqu'à ce que vous la repreniez";
+"accountsTokenPaused" = "En pause : vérifiez sa connexion, puis reprenez-la";
 "accountsTokenUnused" = "Inutilisé : un autre fichier sert déjà cette connexion.";
 "accountsUseSavedResetsSignInFirst" = "Codex n’est pas encore connecté à %1$@, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.";
 "activityPanelLinesLabel" = "Lignes d’activité";

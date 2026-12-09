@@ -118,7 +118,7 @@ export const accountViewSchema = z.object({
    * The Claude login a setup-token row's token signs in as, said in words
    * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
    * one short turn read it. `warning`: the row's name holds an email that is
-   * not the login's. `unused`: another file already serves this login.
+   * not the login's.
    */
   tokenLogin: z
     .object({

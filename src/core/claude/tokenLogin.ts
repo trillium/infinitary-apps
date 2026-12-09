@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setupTokenDigest } from "./claudeSetupToken";
 
@@ -57,12 +57,29 @@ export function parsePolicyAnswer(
   }
 }
 
-export function readPolicyLogin(configDir: string): TokenLogin | undefined {
+/**
+ * The login the folder's signed answer names. With `since`, an answer the
+ * client received no later than that moment is not read: it was kept for
+ * whatever token the folder served before.
+ */
+export function readPolicyLogin(configDir: string, since?: number): TokenLogin | undefined {
   try {
-    const read = parsePolicyAnswer(readFileSync(join(configDir, POLICY_ANSWER_FILE), "utf8"));
+    const text = readFileSync(join(configDir, POLICY_ANSWER_FILE), "utf8");
+    if (since !== undefined) {
+      const receivedAt = (JSON.parse(text) as { receivedAt?: unknown }).receivedAt;
+      if (typeof receivedAt !== "number" || receivedAt <= since) return undefined;
+    }
+    const read = parsePolicyAnswer(text);
     return read ? { ...read, source: "policy" } : undefined;
   } catch {
     return undefined;
+  }
+}
+
+/** Removes the client's kept policy answer, so the next start fetches it for the token now in the folder. */
+export function forgetPolicyAnswer(configDir: string): void {
+  for (const name of [POLICY_ANSWER_FILE, "policy-limits.json", "policy-limits.json.stamp.json"]) {
+    rmSync(join(configDir, name), { force: true });
   }
 }
 
@@ -111,9 +128,12 @@ export function nameContradictsLogin(name: string, knownEmail: string | undefine
   return named !== undefined && named.toLowerCase() !== knownEmail.toLowerCase();
 }
 
-type LoginBook = Record<string, { login: TokenLogin; readAt: number }>;
+type LoginBook = Record<string, { login?: TokenLogin; readAt: number; checked?: true }>;
 
-/** The logins read so far, by token fingerprint, so a restart reads none again. */
+/**
+ * The logins read so far, by token fingerprint, so a restart reads none again.
+ * A fingerprint whose check found no login is kept too: one check per file.
+ */
 export class TokenLoginBook {
   constructor(private readonly file: string) {}
 
@@ -129,9 +149,15 @@ export class TokenLoginBook {
     return this.load()[setupTokenDigest(token)]?.login;
   }
 
-  put(token: string, login: TokenLogin, readAt: number): void {
+  /** Whether a check already ran on this token and found no login. */
+  checkedWithoutLogin(token: string): boolean {
+    const entry = this.load()[setupTokenDigest(token)];
+    return entry?.checked === true && !entry.login;
+  }
+
+  put(token: string, login: TokenLogin | undefined, readAt: number): void {
     const book = this.load();
-    book[setupTokenDigest(token)] = { login, readAt };
+    book[setupTokenDigest(token)] = login ? { login, readAt } : { readAt, checked: true };
     writeFileSync(this.file, `${JSON.stringify(book)}\n`, { mode: 0o600 });
   }
 }

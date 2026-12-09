@@ -48,7 +48,7 @@ describe("what the Claude token section says", () => {
   });
 
   it("carries no token value in the view's shape", () => {
-    // FORK-65 added the row's name and the login it shows, never a value.
+    // The view names each file's row and its login, never a token value.
     expect(Object.keys(claudeTokenFolderViewSchema.shape.tokens.element.shape).sort()).toEqual([
       "account",
       "digest",

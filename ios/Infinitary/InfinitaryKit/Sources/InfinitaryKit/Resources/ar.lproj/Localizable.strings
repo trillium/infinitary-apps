@@ -393,7 +393,7 @@
 "accountsTokenLoginTurn" = "قُرئت بدور قصير واحد";
 "accountsTokenLoginUnread" = "لم تُقرأ بيانات تسجيل الدخول بعد";
 "accountsTokenLoginWarning" = "يحتوي الاسم على بريد إلكتروني ليس تسجيل دخول هذا الرمز (%1$@).";
-"accountsTokenPaused" = "متوقف مؤقتًا حتى تستأنفه";
+"accountsTokenPaused" = "متوقف مؤقتًا: تحقق من تسجيل الدخول ثم استأنفه";
 "accountsTokenUnused" = "غير مستخدم: ملف آخر يخدم تسجيل الدخول هذا بالفعل.";
 "accountsUseSavedResetsSignInFirst" = "لم يسجّل Codex الدخول إلى %1$@ بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.";
 "activityPanelLinesLabel" = "أسطر النشاط";

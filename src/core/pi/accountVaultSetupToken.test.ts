@@ -99,4 +99,34 @@ describe("AccountVault and a setup-token account", () => {
     expect(views.map((view) => view.label)).toEqual(["Studio"]);
     expect(views[0]?.setupToken).toBe(true);
   });
+
+  it("adds a new file's row paused, and Resume turns it on", async () => {
+    const tokens = join(scratchDir("infinitary-vault-tokens-"), "claude-tokens");
+    mkdirSync(tokens, { mode: 0o700 });
+    writeFileSync(join(tokens, "work-a.token"), "sk-ant-oat01-vault-test\n", { mode: 0o600 });
+    const terminal = join(scratchDir("infinitary-vault-terminal-"), ".claude");
+    mkdirSync(terminal, { mode: 0o700 });
+    const paths = appPathsFor(scratchDir("infinitary-vault-"));
+    const vault = AccountVault.create(paths, {
+      backends: [
+        new ClaudeAuthBackend({
+          available: () => true,
+          configDir: () => terminal,
+          setupTokenDir: tokens,
+          run: async () => ({ code: 0, stdout: "", stderr: "" }),
+        }),
+      ],
+    });
+    vault.setupTokens.configure({
+      read: async () => ({ turn: false }),
+      pauseNew: true,
+      loginsFile: join(paths.accountsDir, "setup-token-logins.json"),
+    });
+    await vault.setupTokens.adopt(tokens, terminal);
+    const [row] = vault.list(CLAUDE_PROVIDER_ID);
+    expect(row?.enabled).toBe(false);
+    expect(row?.label).toBe("work-a");
+    vault.setEnabled(row?.id ?? "", true);
+    expect(vault.list(CLAUDE_PROVIDER_ID)[0]?.enabled).toBe(true);
+  });
 });

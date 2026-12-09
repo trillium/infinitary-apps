@@ -1,4 +1,3 @@
-import { query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
 import { CLIENT_TOKEN_DESCRIPTOR, claudeClientSpawn } from "./claudeClientProcess";
 import { MessageQueue, userMessage } from "./claudeQueryCore";
@@ -16,9 +15,12 @@ const SHORT_TURN_MODEL = "claude-haiku-5-5";
 const SHORT_TURN_TEXT = "Reply with the single word ok.";
 
 /** The installed client as a probe; none is started when it is not installed. */
-export const clientProbe: ClientProbe = async ({ token, configDir, turn }) => {
+export const clientProbe: ClientProbe = async ({ token, configDir, turn, hold }) => {
   const executable = resolveClaudeExecutable();
   if (!executable) return undefined;
+  // Loaded here, not at import: the SDK changes the process's environment when
+  // it loads, and the computers that only adopt token files must not pay for it.
+  const { query: sdkQuery } = await import("@anthropic-ai/claude-agent-sdk");
   const input = new MessageQueue();
   const query = sdkQuery({
     prompt: input,
@@ -45,6 +47,7 @@ export const clientProbe: ClientProbe = async ({ token, configDir, turn }) => {
       for await (const message of query) if (message.type === "result") break;
     }
     const info = await query.accountInfo();
+    await hold();
     return typeof info.email === "string" && info.email ? { email: info.email } : {};
   } finally {
     input.close();

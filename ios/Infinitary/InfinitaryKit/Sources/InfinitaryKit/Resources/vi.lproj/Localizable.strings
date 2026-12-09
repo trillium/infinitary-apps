@@ -393,7 +393,7 @@
 "accountsTokenLoginTurn" = "đọc bằng một lượt ngắn";
 "accountsTokenLoginUnread" = "Chưa đọc được thông tin đăng nhập";
 "accountsTokenLoginWarning" = "Tên chứa một email không phải đăng nhập của token này (%1$@).";
-"accountsTokenPaused" = "Tạm dừng cho đến khi bạn tiếp tục";
+"accountsTokenPaused" = "Tạm dừng: kiểm tra thông tin đăng nhập rồi tiếp tục";
 "accountsTokenUnused" = "Không dùng: một tệp khác đã phục vụ đăng nhập này.";
 "accountsUseSavedResetsSignInFirst" = "Codex chưa đăng nhập vào %1$@, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.";
 "activityPanelLinesLabel" = "Các dòng hoạt động";

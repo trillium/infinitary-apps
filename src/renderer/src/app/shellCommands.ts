@@ -40,6 +40,7 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
+import { startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -528,6 +529,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else runWindowCommand(FIND_A_TASK, via);
   },
   "cards.cursor": () => startCardCursor(),
+  "hats.toggle": () => toggleHats(),
+  "hats.take": () => startTaking(),
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
     toShownPart(cardBody, (body) =>

@@ -222,6 +222,7 @@ export const REQUEST_COPY = {
     fallback: "Could not save dictation. Please try again.",
     prefix: "Could not save dictation: ",
   },
+  "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:runbooks:set": {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",

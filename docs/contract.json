@@ -119923,6 +119923,385 @@
         ]
       }
     },
+    "inf:settings:hats:get": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:hats:set": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "showOnStart": {
+                "type": "boolean"
+              },
+              "colors": {
+                "type": "object",
+                "properties": {
+                  "blue": {
+                    "type": "boolean"
+                  },
+                  "green": {
+                    "type": "boolean"
+                  },
+                  "red": {
+                    "type": "boolean"
+                  },
+                  "pink": {
+                    "type": "boolean"
+                  },
+                  "yellow": {
+                    "type": "boolean"
+                  },
+                  "userColor1": {
+                    "type": "boolean"
+                  },
+                  "userColor2": {
+                    "type": "boolean"
+                  },
+                  "userColor3": {
+                    "type": "boolean"
+                  },
+                  "userColor4": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "blue",
+                  "green",
+                  "red",
+                  "pink",
+                  "yellow",
+                  "userColor1",
+                  "userColor2",
+                  "userColor3",
+                  "userColor4"
+                ]
+              },
+              "shapes": {
+                "type": "object",
+                "properties": {
+                  "bolt": {
+                    "type": "boolean"
+                  },
+                  "curve": {
+                    "type": "boolean"
+                  },
+                  "fox": {
+                    "type": "boolean"
+                  },
+                  "frame": {
+                    "type": "boolean"
+                  },
+                  "play": {
+                    "type": "boolean"
+                  },
+                  "wing": {
+                    "type": "boolean"
+                  },
+                  "hole": {
+                    "type": "boolean"
+                  },
+                  "ex": {
+                    "type": "boolean"
+                  },
+                  "crosshairs": {
+                    "type": "boolean"
+                  },
+                  "eye": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "bolt",
+                  "curve",
+                  "fox",
+                  "frame",
+                  "play",
+                  "wing",
+                  "hole",
+                  "ex",
+                  "crosshairs",
+                  "eye"
+                ]
+              },
+              "sizeAdjustment": {
+                "type": "integer",
+                "minimum": -90,
+                "maximum": 300
+              },
+              "verticalOffset": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "enabled",
+              "showOnStart",
+              "colors",
+              "shapes",
+              "sizeAdjustment",
+              "verticalOffset"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
+        ]
+      }
+    },
     "inf:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
@@ -173524,6 +173903,127 @@
         "required": [
           "enabled",
           "key"
+        ]
+      }
+    },
+    "inf:settings:hats": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
         ]
       }
     },

@@ -496,13 +496,21 @@ const START_AFTER_FIELDS = {
  * under `shape`, the waits under `start_after`. Before v4.12 the same fields
  * sat at the top level, and a Firstmate session - which is durable - or a
  * recorded one still passes them there; they move into their group, where
- * a value the group already carries wins. A field of the wrong type is not
- * carried, the way a schema would refuse it. The one reader of both
- * shapes: every seat runs it before its argument check (the tool's
- * `prepareArguments`), which would otherwise drop the top-level fields, and
- * the tool's run and the replay engine, which call it unchecked, run it too.
+ * a value the group already carries wins. The one reader of both shapes.
+ *
+ * Every seat runs it `forCheck` before its argument check (the tool's
+ * `prepareArguments`): Claude's, Antigravity's and the app tools' check
+ * drops a key the parameters do not list, and Pi's would pass it on
+ * unchecked. There every flat value moves whatever its type, and a group
+ * that came as something other than an object stays as it came, so the
+ * check judges and refuses both exactly as it would the grouped form.
+ * The tool's run and the replay engine call it unchecked, where a field of
+ * the wrong type is not carried, the way a schema would refuse it.
  */
-export function groupSpawnArgs(args: Record<string, unknown>): Record<string, unknown> {
+export function groupSpawnArgs(
+  args: Record<string, unknown>,
+  { forCheck = false }: { forCheck?: boolean } = {},
+): Record<string, unknown> {
   const grouped: Record<string, unknown> = {};
   const groups = {
     shape: { fields: SHAPE_FIELDS, values: {} as Record<string, unknown> },
@@ -515,12 +523,17 @@ export function groupSpawnArgs(args: Record<string, unknown>): Record<string, un
       grouped[key] = value;
       continue;
     }
-    if (typeof value === group.fields[key as keyof typeof group.fields]) group.values[key] = value;
+    if (forCheck || typeof value === group.fields[key as keyof typeof group.fields]) {
+      group.values[key] = value;
+    }
   }
   for (const [name, group] of Object.entries(groups)) {
     const nested = args[name];
     if (nested && typeof nested === "object" && !Array.isArray(nested)) {
       Object.assign(group.values, nested);
+    } else if (forCheck && nested != null) {
+      grouped[name] = nested;
+      continue;
     }
     if (Object.keys(group.values).length > 0) grouped[name] = group.values;
   }
@@ -748,9 +761,10 @@ export function createCrewTools(delegate: CrewDelegate) {
       ),
       from_card: Type.Optional(Type.String({ description: FROM_CARD_DESCRIPTION })),
     }),
-    prepareArguments: groupSpawnArgs,
+    prepareArguments: (args) => groupSpawnArgs(args, { forCheck: true }),
     run: async (raw) => {
-      // Grouped since v4.12; a flat call from before it reads the same.
+      // Grouped since v4.12. Every seat hands run checked, grouped args; the
+      // replay engine calls it unchecked, so a flat recorded call groups here.
       const params = groupSpawnArgs(raw as Record<string, unknown>) as typeof raw;
       const shapeParams = params.shape ?? {};
       // The escalation gate is the captain's turn itself (Q2, report

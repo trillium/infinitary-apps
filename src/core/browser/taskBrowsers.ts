@@ -931,6 +931,7 @@ export class TaskBrowsers {
           notices.block(refusal.host, refusal.noRoute ? "no-route" : refusal.kind);
         },
         ...(this.options.lookup ? { lookup: this.options.lookup } : {}),
+        ...(this.options.relay ? { relay: this.options.relay } : {}),
         listed: (host) => listsPrivateSite(this.sites, host),
         // An engine that sends loopback here reaches only the origins its
         // crewmate opened, a live-reload socket on the same port included.
@@ -995,6 +996,7 @@ export class TaskBrowsers {
         }
       },
       ...(this.options.lookup ? { lookup: this.options.lookup } : {}),
+      ...(this.options.relay ? { relay: this.options.relay } : {}),
       listed: (host) => listsPrivateSite(this.sites, host),
       local: (host, port) => kept().some((browser) => reachesOrigin(browser, host, port)),
       insecure: (host, port) => kept().some((browser) => allowsHttp(browser, host, port)),

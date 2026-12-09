@@ -9,8 +9,10 @@ import {
 import { type AddressInfo, isIP, connect as netConnect, type Socket } from "node:net";
 import { type Duplex, pipeline } from "node:stream";
 import { settingFrom } from "@shared/envSettings";
+import type { HostChildSpawner } from "../host";
 import { type AddressKind, addressKind, neverReachable } from "./addresses";
 import { isLoopbackHost } from "./destinations";
+import { LoopbackRelay } from "./loopbackRelay";
 
 /**
  * A task browser's connection guard (docs/task-browser.md, "Where a page
@@ -38,6 +40,8 @@ import { isLoopbackHost } from "./destinations";
  * connection (Google Chrome's websockets, docs/task-browser.md, "Installed browser engines") sends loopback here too: the guard carries it
  * to this Mac only for a host and port its browser registered (`local`),
  * never through a name server, and refuses every other as this Mac's.
+ * With a relay (`relay`), a process of its own dials that host and port, so
+ * the app's process holds no socket on a task's server's port.
  *
  * It listens on loopback alone, only while its browser is open, and answers
  * only that browser: the session signs in with a secret made for this one
@@ -97,6 +101,12 @@ export type ConnectionGuardOptions = {
   insecure?: (host: string, port: number) => boolean;
   /** Opens the socket to a checked address; a test stands in its own. */
   connect?: (address: string, port: number) => Duplex;
+  /**
+   * Starts the process that dials this Mac's loopback for the guard
+   * (`LoopbackRelay`), on its first such dial, and stops with the guard.
+   * Absent, the guard dials loopback itself.
+   */
+  relay?: HostChildSpawner;
   /** How long one address may take to answer before the next is tried. */
   connectMs?: number;
 };
@@ -185,6 +195,10 @@ export async function startConnectionGuard(
 ): Promise<ConnectionGuardHandle> {
   const lookup = options.lookup ?? systemLookup;
   const connect = options.connect ?? defaultConnect;
+  const relay = options.relay ? new LoopbackRelay(options.relay) : undefined;
+  const connectLoopback = relay
+    ? (address: string, port: number): Duplex => relay.connect(address, port)
+    : connect;
   const connectMs = options.connectMs ?? CONNECT_MS;
   const username = "task";
   const password = randomBytes(32).toString("base64url");
@@ -213,11 +227,12 @@ export async function startConnectionGuard(
   const reach = async (
     addresses: string[],
     port: number,
+    dial: (address: string, port: number) => Duplex = connect,
   ): Promise<{ upstream?: Duplex; noRoute: boolean }> => {
     let routed = false;
     for (const address of addresses) {
       if (closed) return { noRoute: false };
-      const upstream = connect(address, port);
+      const upstream = dial(address, port);
       track(upstream);
       const ok = await new Promise<boolean>((resolve) => {
         const timer = setTimeout(() => {
@@ -260,7 +275,7 @@ export async function startConnectionGuard(
     if (options.local?.(written, port) !== true) {
       return { ok: false, refusal: { host, kind: "private", answers } };
     }
-    const { upstream } = await reach(addresses, port);
+    const { upstream } = await reach(addresses, port, connectLoopback);
     if (upstream) return { ok: true, upstream };
     return closed ? { ok: false } : { ok: false, refusal: { host, kind: "unreachable", answers } };
   };
@@ -485,6 +500,7 @@ export async function startConnectionGuard(
       server.close();
       for (const socket of sockets) socket.destroy();
       sockets.clear();
+      relay?.close();
     },
     recheck: () => {
       for (const [upstream, host] of byListing)

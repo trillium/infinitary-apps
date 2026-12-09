@@ -16,6 +16,7 @@ import { createDesktopKeychain } from "./electronKeychain";
 import { hostProbes } from "./hostProbes";
 import { openExternalOnLinux } from "./linuxOpenExternal";
 import { createLinuxSecretClipboard } from "./linuxSecretClipboard";
+import { createLoopbackRelaySpawner } from "./loopbackRelayProcess";
 import { macUpdateStandIn } from "./macUpdateStandIn";
 import { createMacUpdateDriver } from "./macUpdates";
 import { captureDockedPanel } from "./panelCapture";
@@ -74,6 +75,8 @@ export type ElectronHostOptions = {
   panelProcessPath?: string | undefined;
   /** The built `setAsideProcess` entry: the process one file the files command copies is set aside in. */
   setAsideProcessPath?: string | undefined;
+  /** The built `loopbackRelayProcess` entry: the process that holds a task browser's loopback connections. */
+  loopbackRelayProcessPath?: string | undefined;
   /** The Linux autostart entry's name: this run's data folder's name (`startAtLoginFor`). */
   autostartName?: string | undefined;
   /** The flavor of this run's folders (../workContext.ts `ownRunFlavor`), when the window knows it. */
@@ -189,6 +192,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     programProcessPath,
     panelProcessPath,
     setAsideProcessPath,
+    loopbackRelayProcessPath,
     openWindow,
   } = options;
   // A build stamped to take no update from the release feed (docs/alpha.md,
@@ -343,6 +347,9 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     ...(panelProcessPath ? { panelProcess: createPanelProcessSpawner(panelProcessPath) } : {}),
     ...(setAsideProcessPath
       ? { setAsideProcess: createSetAsideProcessSpawner(setAsideProcessPath) }
+      : {}),
+    ...(loopbackRelayProcessPath
+      ? { loopbackRelay: createLoopbackRelaySpawner(loopbackRelayProcessPath) }
       : {}),
   };
 }

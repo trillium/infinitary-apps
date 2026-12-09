@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "agent-authentication-token-routes",
+      "reason": "Correct the project's agent authentication page and remote setup page to name only the Claude setup-token routes the app has and to link only to pages that exist; only the project's own documents change."
+    }
+  ]
+}

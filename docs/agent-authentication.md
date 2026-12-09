@@ -6,11 +6,14 @@ This is a repo rule (how we work here), not an app change: the app reads the poo
 
 ## How accounts and tokens arrive
 
-- **The app's own accounts.**
-  Settings → Intelligence adds a setup token pasted, read from a file, or printed by a program (`docs/claude-accounts.md`); a pasted one is kept in protected secrets.
+- **The app's folder of token files.**
+  Each `<account>.token` in `~/.config/claude-tokens/`, or in the folder a run names with `claudeTokenFolder`, is its own Claude account the next time the installed Mac app starts; an account with no file signs in through Claude in the browser (`docs/claude-client.md`, "A folder of setup tokens").
+  Settings → Intelligence lists that folder, makes a file open to others private, and adds a token through a guided browser sign-in (`docs/claude-client.md`, "The Settings section").
+  Settings takes no pasted token, and the app's protected secrets keep none (`docs/claude-client.md`, "A Claude setup token").
 - **A run's settings file.**
   `claudeSetupTokenCommand` names one program that prints a token, and `claudeTokenPool` names several token files beside their accounts (`docs/run.md`; `docs/claude-client.md`, "A pool of setup tokens").
   The settings file holds a path, never a token.
+  Either one comes before the folder of token files, and Settings then says the folder is not used.
 - **Where a token comes from.**
   `claude setup-token` prints a long-lived token after a browser sign-in.
   Until now a person ran it, copied the token and saved it into a file by hand.
@@ -47,7 +50,8 @@ node scripts/mint-setup-token.ts --account <name> --pool-dir <full path> [--sett
    The person is the only one who types a password.
 5. Confirm with `ls -l <file>`: the mode is `-rw-------`.
    Never `cat` the file or paste its contents anywhere.
-6. Restart the run so it reads the pool, or, for Settings accounts, add the file there.
+6. With `--settings`, restart the run so it reads the pool.
+   With `--pool-dir` set to the app's folder of token files instead, the token is its own account the next time the app starts (`docs/claude-client.md`, "A folder of setup tokens").
 
 Never put a token in a commit, a pull request, a log, a message or an argument list.
 If the command prints anything that looks like a token, stop and tell the person to revoke it.
@@ -103,4 +107,5 @@ Never put a token in an argument list, a commit, a log or a message.
 - It does not type a password or drive the browser: a browser sign-in is the person's step.
   Driving it through a password vault is a larger design, left for the captain to choose.
 - It does not call Claude's OAuth endpoints directly; the client's own `setup-token` stays the only issuer.
-- It does not refresh or rotate tokens, and it does not test one; Test and save in Settings does (`docs/claude-accounts.md`).
+- It does not refresh, rotate or test tokens, and neither the app nor these scripts test one against Claude before a turn uses it.
+  Settings marks a file that holds no token as not usable (`docs/claude-client.md`, "The Settings section"), and `scripts/claude-token.ts check` says only whether the app will pick a file up.

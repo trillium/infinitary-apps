@@ -52,6 +52,6 @@ The run settings file lists the tokens in the file you pass last; a name left ou
 
 The pool needs a Claude Code client on the target: the script warns when it finds none in the usual folders, and does not install one.
 The app's login agent starts only in a logged-in session; where nobody is logged in the process check reports exit 3 and the app starts at the next login.
-A token pool in a run settings file keeps Settings' own accounts out of the way on that computer (`docs/claude-accounts.md`, "A run's settings file").
+A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target; the real steps were exercised against a stand-in app bundle over `ssh localhost` with `--apps-dir`, `--config-dir` and `--no-launch` set to scratch folders.

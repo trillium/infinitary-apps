@@ -280,10 +280,10 @@ private struct PhoneConversationRoundView: View {
                 mate(answer.text, problem: false, crewmate: answer.who == "crewmate")
             } else if let reply = round.reply {
                 mate(reply.whole, problem: reply.problem == true, crewmate: false)
-                replyCards
             } else if working {
                 mate(nil, problem: false, crewmate: false)
             }
+            replyCards
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("conversation-round-\(round.id)")

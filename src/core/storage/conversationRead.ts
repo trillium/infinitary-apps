@@ -236,6 +236,7 @@ function roundOf(
     const card = row.typed_card_id ? cardOf(row.typed_card_id) : null;
     const actedOn = replyCards(facts.entries, cardOf);
     if (card && row.typed_card_id && row.typed_line !== null) {
+      const others = actedOn.filter((acted) => acted.id !== card.id);
       return {
         id,
         at,
@@ -244,6 +245,7 @@ function roundOf(
         you,
         answer: answerOf(db, row.typed_card_id, row.typed_line),
         reply,
+        ...(others.length ? { cards: others } : {}),
         ...(sent ? { sent } : {}),
         ...files,
       };

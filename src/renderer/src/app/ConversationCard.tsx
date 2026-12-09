@@ -340,6 +340,7 @@ function RoundView({
       ) : working ? (
         <Mate words={null} working />
       ) : null}
+      {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
     </>
   );
 }

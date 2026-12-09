@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { BATCH_WORDS } from "../batches/batches";
 import type { LaneHold } from "../orchestrator/crewRuntime";
+import { validateToolArgs } from "../session/toolArgs";
 import {
   type CrewDelegate,
   closingSentenceMissing,
@@ -8,7 +9,6 @@ import {
   groupSpawnArgs,
   reviewAssignedWords,
 } from "./crewTools";
-import { validateToolArgs } from "../session/toolArgs";
 import { piToolOf, piToolsOf } from "./toolSpec";
 
 /**

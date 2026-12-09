@@ -17,8 +17,8 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *
  * - Promised result: `window commands` lists the window's commands, and `window run`
  *   of a command the list reports ready answers "ran" with the window open.
- *   Not walked here: the window closed answer ("no page"); destroying the window
- *   leaves its state answering, so that case needs its own journey.
+ *   Not walked here: the window closed answer ("no page"), which the window
+ *   command's unit tests cover.
  * - Also walked: the Subscriptions tab draws the Claude setup-token folder section,
  *   one of the fork's own features.
  * - Data: none beyond the mock provider's defaults.

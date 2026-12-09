@@ -18,7 +18,7 @@ import {
   type CutOffClass,
   isLapsedRefresh,
 } from "@shared/authFailure";
-import { CLAUDE_ACCESS_ACCOUNT_LABEL, type ClaudeAccessSource } from "@shared/claudeAccess";
+import { type ClaudeAccessSource, claudeReadLabel } from "@shared/claudeAccess";
 import { isClientIssueReason } from "@shared/claudeClient";
 import {
   CUSTOM_API_PROVIDER_PREFIX,
@@ -848,7 +848,7 @@ export class AccountVault {
       this.statusReadAt.delete(accountId);
     }
     const account = this.registry.accounts.find((entry) => entry.id === accountId);
-    const current = access ? CLAUDE_ACCESS_ACCOUNT_LABEL : identity?.label;
+    const current = claudeReadLabel(access, identity?.label);
     if (account?.providerId === CLAUDE_PROVIDER_ID && current && account.label !== current) {
       account.label = current;
       this.saveRegistry();
@@ -1700,7 +1700,7 @@ export class AccountVault {
         this.healthReadAt.set(ref.accountId, Date.now());
         this.statusReadAt.set(ref.accountId, Date.now());
         // Claude on access set up for Claude Code is named for the access.
-        return health.access ? CLAUDE_ACCESS_ACCOUNT_LABEL : health.identity?.label;
+        return claudeReadLabel(health.access, health.identity?.label);
       })
       .catch(() => undefined);
     if (identity) return cutText(identity, 64);

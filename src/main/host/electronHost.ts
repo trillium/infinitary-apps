@@ -19,6 +19,11 @@ import { createLinuxSecretClipboard } from "./linuxSecretClipboard";
 import { createLoopbackRelaySpawner } from "./loopbackRelayProcess";
 import { macUpdateStandIn } from "./macUpdateStandIn";
 import { createMacUpdateDriver } from "./macUpdates";
+import {
+  type NotificationParts,
+  notificationCenterStandIn,
+  type PostedNotification,
+} from "./notificationCenterStandIn";
 import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createProgramProcessSpawner } from "./programProcess";
@@ -179,7 +184,7 @@ function platformSecretClipboard(): SecretClipboard | undefined {
 }
 
 /** The notifications on screen, the newest for each card, held so each still hears its click. */
-const shownNotifications = new Map<string, Notification>();
+const shownNotifications = new Map<string, PostedNotification>();
 
 export function createElectronHost(options: ElectronHostOptions = {}): HostCapabilities {
   const {
@@ -199,6 +204,8 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
   // "A build that takes no updates"); a run from source is never stamped.
   const updatesOff = app.isPackaged && packagedUpdatesOff(readPackageJsonAt(app.getAppPath()));
   const startAtLogin = startAtLoginFor(options.autostartName ?? ownAutostartName());
+  // A development or test run may stand in the Notification Center (notificationCenterStandIn.ts).
+  const notificationCenter = notificationCenterStandIn(process.env, app.isPackaged);
   const secretClipboard = options.secrets
     ? (options.secrets.clipboard ?? (!isolatedUserDataDir ? platformSecretClipboard() : undefined))
     : undefined;
@@ -269,10 +276,18 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       else app.quit();
     },
     notifications: {
-      supported: () => !isolatedUserDataDir && Notification.isSupported(),
+      supported: () =>
+        notificationCenter !== undefined || (!isolatedUserDataDir && Notification.isSupported()),
       focused: () => appWindows().some((win) => win.isFocused()),
-      show: ({ title, body, cardId, opening }) => {
-        const notification = new Notification({ title, body, silent: true });
+      show: ({ title, subtitle, body, cardId, opening }) => {
+        // Only macOS draws a subtitle; elsewhere the name leads the body.
+        const parts: NotificationParts =
+          subtitle && hostPlatform() !== "darwin"
+            ? { title, body: `${subtitle}\n${body}`, silent: true }
+            : { title, ...(subtitle ? { subtitle } : {}), body, silent: true };
+        const notification: PostedNotification = notificationCenter
+          ? notificationCenter(parts)
+          : new Notification(parts);
         if (cardId) noteNoticedCard(cardId);
         // Held until it goes, the newest for each card: a notification the
         // collector took hears no click (Windows' among them).

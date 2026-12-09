@@ -59,10 +59,12 @@ import {
 } from "../session/session";
 import { stagePluginTrees } from "../session/stagedPlugins";
 import { claimStagingFolder } from "../session/stagingFolders";
+import { createWebSearchTool, runCodexSearch, servesCodexSearch } from "./codexSearch";
 import { PI_CONTROL_PROFILE } from "./controlProfile";
 import { speedRuntime } from "./crewSpeed";
 import { customCacheRetention, customCompaction } from "./customCompaction";
 import { customPictureContext } from "./customPictureContext";
+import { typedWordsBlocks } from "./typedWordsBlocks";
 
 export { PI_CONTROL_PROFILE } from "./controlProfile";
 
@@ -311,6 +313,11 @@ function requestClock(session: AgentSession): PiRequestClock {
 /** What a second prompt, a steer, or a prompt after dispose is told. */
 const ONE_QUESTION_TEXT = "A one-shot session answers one question.";
 const ENDED_SESSION_TEXT = "This conversation has ended.";
+/**
+ * A line Pi adds after a message's words for one of its pictures: shrunk
+ * (`[Image: original 1320x2868, displayed at ...]`), converted or left out.
+ */
+const PI_PICTURE_NOTE = /^\[Image\b.*\]$/;
 /** A crewmate prompt that would not fit its model's context window, even after shortening. */
 // i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line for it (`crewProblem`)
 export const PAST_WINDOW_TEXT =
@@ -452,6 +459,8 @@ class PiRollingSession implements ModelSession {
   /** The order of the prompt open now, and of each steer queued into it not yet served, oldest first. */
   private promptOrder: string | undefined;
   private steerOrders: Array<{ textSha256: string; order: string }> = [];
+  /** The words of the prompt open now and of each steer given into it, as their owners gave them. */
+  private given: string[] = [];
   private lastAssistant: AssistantMessage | undefined;
   private disposed = false;
   /** Includes host-side prompt preparation before Pi itself becomes busy. */
@@ -505,10 +514,12 @@ class PiRollingSession implements ModelSession {
     if (agent?.convertToLlm) {
       const convert = agent.convertToLlm;
       const pictures = customPictureContext(session.sessionManager);
-      agent.convertToLlm = (messages) =>
-        convert.call(
-          agent,
-          isCustomApiProvider(session.model?.provider ?? "") ? pictures(messages) : messages,
+      agent.convertToLlm = async (messages) =>
+        typedWordsBlocks(
+          await convert.call(
+            agent,
+            isCustomApiProvider(session.model?.provider ?? "") ? pictures(messages) : messages,
+          ),
         );
     }
     // The safe stop's gate (`stopSafely`), after Pi's own check: a call
@@ -615,6 +626,7 @@ class PiRollingSession implements ModelSession {
     const parts = toImageContents(images);
     this.promptOrder = order;
     this.steerOrders = [];
+    this.given = [text];
     this.keptSteers = [];
     this.failure = undefined;
     this.modelTurns = 0;
@@ -788,6 +800,7 @@ class PiRollingSession implements ModelSession {
   async steer(text: string, images?: SessionImage[], order?: string): Promise<void> {
     if (this.disposed) throw new Error(ENDED_SESSION_TEXT);
     refuseUnreadablePictures(this.session.model, images);
+    this.given.push(text);
     // Pi 0.99 returns the queued input disposition; callers only need the
     // queueing to finish, not its internal placement decision.
     await this.session.steer(text, toImageContents(images));
@@ -811,6 +824,7 @@ class PiRollingSession implements ModelSession {
       timestamp: Date.now(),
     };
     this.firstSteers.add(message);
+    this.given.push(text);
     this.session.agent.steer(message);
     const queue = steeringQueue(this.session.agent);
     if (!queue) return;
@@ -985,6 +999,25 @@ class PiRollingSession implements ModelSession {
     if (this.modelTurns >= cap && toolsRan) void this.abort(modelTurnsErrorMessage(cap));
   }
 
+  /**
+   * The words an input was given with. Pi shrinks a picture past the model's
+   * size (2000 pixels a side by default) and adds a line saying so after the
+   * words it serves, so a message served with only those lines added reads
+   * as the words its owner gave and knows it by.
+   */
+  private givenWords(served: string): string {
+    if (this.given.includes(served)) return served;
+    const given = this.given.find(
+      (words) =>
+        served.startsWith(`${words}\n\n`) &&
+        served
+          .slice(words.length + 2)
+          .split("\n")
+          .every((line) => PI_PICTURE_NOTE.test(line)),
+    );
+    return given ?? served;
+  }
+
   private takeSteerOrder(textSha256: string): string | undefined {
     const at = this.steerOrders.findIndex((queued) => queued.textSha256 === textSha256);
     return at < 0 ? undefined : this.steerOrders.splice(at, 1)[0]?.order;
@@ -1005,7 +1038,7 @@ class PiRollingSession implements ModelSession {
     const message = (event as { message?: unknown }).message;
     if (!message || typeof message !== "object") return;
     if ((message as { role?: unknown }).role !== "user") return;
-    const text = userText((message as { content?: unknown }).content);
+    const text = this.givenWords(userText((message as { content?: unknown }).content));
     const item: (typeof this.served)[number] = {
       message,
       textSha256: sha256(text),
@@ -1461,6 +1494,7 @@ async function openCoding(
   record: Extract<SessionSpec["shape"], { turns: "rolling" }>["record"],
   binding: Extract<SessionSpec["binding"], { backend: "pi" }>,
   staged: string | undefined,
+  ownTools: readonly ToolDefinition[] = [],
 ): Promise<ModelSession> {
   const request = spec.bounds?.request;
   const sessionFile = record.resume?.backend === "pi" ? record.resume.sessionFile : undefined;
@@ -1519,6 +1553,7 @@ async function openCoding(
   // Pi's own set, and no shell.
   const customTools: ToolDefinition[] = [
     ...piToolsOf(spec.tools),
+    ...ownTools,
     ...(spec.fenced ? fencedPiReadTools(spec.cwd) : []),
     ...(runBash && !spec.fenced
       ? [
@@ -1592,7 +1627,7 @@ async function openCoding(
  * change them together.
  */
 export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
-  return {
+  const factory: SessionFactory = {
     backend: "pi",
     controlProfile: PI_CONTROL_PROFILE,
     open: async (spec) => {
@@ -1600,6 +1635,29 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
         throw new Error(`A Pi session cannot run on machine ${spec.machine}.`);
       }
       const originalBinding = spec.binding;
+      // A Codex crewmate's web search runs on its own account's runtime as
+      // it came, so the crewmate's speed choice never rides the search.
+      const searchModel = servesCodexSearch(spec) ? spec.model : undefined;
+      const searchTools =
+        searchModel && originalBinding.backend === "pi"
+          ? [
+              createWebSearchTool((query, signal) =>
+                runCodexSearch(
+                  {
+                    open: factory.open,
+                    runtime: originalBinding.runtime,
+                    ...(originalBinding.accountId ? { accountId: originalBinding.accountId } : {}),
+                    machine: spec.machine,
+                    owner: spec.owner,
+                    model: searchModel,
+                    cwd: spec.cwd,
+                  },
+                  query,
+                  signal,
+                ),
+              ),
+            ]
+          : [];
       if (originalBinding.backend === "pi") {
         spec = {
           ...spec,
@@ -1633,7 +1691,14 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
             ? await claimStagingFolder(spec.shape.record.dir)
             : undefined;
         try {
-          const session = await openCoding(deps, spec, spec.shape.record, binding, staging?.dir);
+          const session = await openCoding(
+            deps,
+            spec,
+            spec.shape.record,
+            binding,
+            staging?.dir,
+            searchTools,
+          );
           if (staging) void session.closed().then(staging.release, staging.release);
           return session;
         } catch (caught) {
@@ -1646,4 +1711,5 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
         : openOneShot(deps, spec, binding.runtime);
     },
   };
+  return factory;
 }

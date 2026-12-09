@@ -75,7 +75,7 @@ export class ProjectContributions {
     // A project that asks on each change asks before a local-only start too: the
     // answer may be Contribute to original, which makes this task a pull request.
     if (
-      !opensPullRequest(deliveryForRecord(record, repo?.delivery)) &&
+      !opensPullRequest(deliveryForRecord(record, repo?.delivery, repo)) &&
       !asksEachChange(repo?.contribution)
     )
       return undefined;
@@ -638,7 +638,7 @@ export class ProjectContributions {
       if (
         record.repoId !== repo.id ||
         (!record.branch && !record.worktreeDir) ||
-        !opensPullRequest(deliveryForRecord(record, repo.delivery))
+        !opensPullRequest(deliveryForRecord(record, repo.delivery, repo))
       )
         continue;
       const copy =

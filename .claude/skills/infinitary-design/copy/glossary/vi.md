@@ -4,7 +4,7 @@ This file is read by anyone in Vietnam who uses Infinitary, most of whom have ne
 The register is calm, plain and courteous Vietnamese, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "bạn", with "của bạn" for what belongs to them, and buttons and instructions use direct verbs ("Mở", "Chọn", "Nhấn").
 Quotation marks are curly double quotes “ ”, numbers use a dot for thousands and a comma for decimals ("1.234,5", "1,6 GB"), a space sits between a number and its unit ("3 phút", "1,6 GB"), and "%" sits right after the number ("40%").
-Vietnamese does not inflect nouns for plural, so every plural message gives only the `other` form (`Intl.PluralRules("vi")` has `other` alone).
+Vietnamese does not inflect nouns for plural, so every plural message gives only the `other` form (the app's Electron gives `Intl.PluralRules("vi")` `other` alone, and the compiler's `PLURAL_FORMS` follows it).
 
 ## Terms
 
@@ -36,10 +36,12 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | brief (a crewmate's) | bản giao việc | |
 | bring up to date | cập nhật | Replaces rebase and conflict; "không thể cập nhật". |
 | browser | trình duyệt | |
+| budget (an account's spending budget) | ngân sách, ngân sách chi tiêu | An amount in US dollars per day, week or month; kept apart from "hạn mức" (a plan's allowance) and "giới hạn chi phí". |
 | builder (the crewmate whose change a review reads) | người xây dựng | The crewmate whose change a review reads; "nhà cung cấp của người xây dựng". |
 | built in place | xây dựng tại chỗ | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Lịch, Drive, Tài liệu, Trang tính | Google's own Vietnamese names; Gmail stays Gmail. |
 | call (one request an integration action sends) | lệnh gọi | "{place} đã dừng lệnh gọi". |
+| Can run your first mate, Runs your first mate (a computer's switches) | Có thể chạy thuyền phó của bạn; Chạy thuyền phó của bạn | Same verb as the runner's fixed reason. |
 | captain | thuyền trưởng | The word a ship's crew uses; lowercase mid-sentence ("Chào mừng đến với Infinitary, thuyền trưởng."). |
 | card | thẻ | |
 | Chat (card button) | Chat | The button is shown in English in every language; pages name it as shown. |
@@ -129,6 +131,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Only this time (secrets approval button) | Chỉ lần này | Gives the secret to one run. |
 | out of reach | ngoài tầm với | Never "ngoại tuyến" or "mất kết nối". |
 | Overruled (the Wrapped number) | Đã điều chỉnh | |
+| pace (the crew's work, to a budget) | điều chỉnh nhịp làm việc | "điều chỉnh nhịp làm việc theo số tiền bạn chọn". |
 | panel | bảng | |
 | part (of a task) | phần | "tất cả các phần". |
 | passcode (iOS) | mật mã | As Vietnamese iOS says "Face ID & Mật mã". |

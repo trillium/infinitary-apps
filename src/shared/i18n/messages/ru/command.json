@@ -1,4 +1,6 @@
 {
+  "commandAllowanceBudget": "Задать бюджет расходов",
+  "commandAllowanceBudgetWords": "бюджет, расходы, стоимость, доллары, деньги, лимит, оплата, OpenRouter, Bedrock",
   "commandAllowanceReader": "Настроить чтение лимита",
   "commandAllowanceReaderWords": "квота, хаб, шлюз, использование, лимит, команда, измерить",
   "commandAllowanceRecheck": "Перепроверить лимит",
@@ -241,6 +243,10 @@
   "commandUsageWrappedWords": "wrapped, поделиться, изображение, итоги года, пост",
   "commandViewerSavePicture": "Сохранить то, что показывает просмотр",
   "commandViewerSavePictureWords": "скачать, картинка, изображение, файл, pdf, видео, просмотр",
+  "commandViewsLeft": "Показать вид слева",
+  "commandViewsLeftWords": "список, стопка, разговор, вид, слева",
+  "commandViewsRight": "Показать вид справа",
+  "commandViewsRightWords": "список, стопка, разговор, вид, справа",
   "commandWhatsNewShow": "Показать, что нового",
   "commandWhatsNewShowWords": "выпуск, заметки, изменения, версия"
 }

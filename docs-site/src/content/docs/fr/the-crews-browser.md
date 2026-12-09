@@ -1,15 +1,15 @@
 ---
 source:
   start:
-    "0c94c7b0c508c877"
+    "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "61545bfb88717a0f"
+    "a69dcb7242a9f48c"
   "#how-it-finds-pages":
-    "0cad863af20aca44"
+    "addf997bdd0eca27"
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
-    "a748e98542207ac8"
+    "80e0d46038b47f19"
   "#point-at-a-place-on-the-page":
     "510b7d8da72dba9b"
   "#when-a-page-needs-you":
@@ -33,6 +33,10 @@ Il ouvre des sites web et des pages que sert votre projet, les lit, y clique et 
 Vous pouvez le regarder travailler, prendre le contrôle quand une page a besoin d’une personne, et le lui rendre.
 Un achat, une réservation ou toute autre chose qui vous engage reste toujours à faire par vous.
 
+Si votre organisation désactive les navigateurs de tâche sur l’ordinateur principal ou sur celui qui exécute la tâche, celle-ci n’a pas d’onglet Navigateur. Tout navigateur de tâche ouvert se ferme. Les liens et les connexions que vous ouvrez utilisent toujours votre navigateur par défaut. Vous pouvez toujours supprimer les connexions aux sites et les sites privés enregistrés dans les réglages.
+
+Si l’ordinateur de travail est déconnecté quand l’ordinateur principal désactive les navigateurs de tâche, il applique la dernière politique reçue jusqu’à sa reconnexion.
+
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="La carte d’une tâche sur son onglet Navigateur pendant que vous avez le contrôle : Rendre le contrôle se trouve au début de la barre d’adresse, au-dessus d’une page de club inventée, la ligne en dessous indique que l’équipier ne voit pas la page, et la carte de décision de l’équipier à côté vous demande de vous connecter à la page du club." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="La carte d’une tâche sur son onglet Navigateur pendant que vous avez le contrôle : Rendre le contrôle se trouve au début de la barre d’adresse, au-dessus d’une page de club inventée, la ligne en dessous indique que l’équipier ne voit pas la page, et la carte de décision de l’équipier à côté vous demande de vous connecter à la page du club." width="1272" height="636" />
 
@@ -44,6 +48,8 @@ Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navig
 Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
 Elle peut apparaître un instant quand un site ouvre une deuxième page, et sous Linux aussi quand le navigateur s’ouvre.
 Rien de ce que demande une page ne s’ouvre dans votre propre navigateur ni dans une autre app.
+Une connexion qui tente d’ouvrir une app de votre ordinateur, comme un authentificateur, est refusée elle aussi.
+Quand vous avez le contrôle, la ligne sous la barre d’adresse le dit : connectez-vous autrement, par exemple avec un code.
 
 Le navigateur d’un équipier peut ouvrir :
 
@@ -61,7 +67,8 @@ Un ordinateur fait tourner au plus quatre navigateurs de tâche à la fois.
 ## Comment il trouve des pages {#how-it-finds-pages}
 
 Un équipier qui a un outil de recherche trouve des pages sur le web avec lui, pas avec son navigateur : ses recherches n’ouvrent donc jamais de fenêtre de navigateur, et aucune vérification d’un moteur de recherche demandant s’il est une personne ne le bloque.
-Les équipiers sur Claude et Antigravity cherchent avec leur propre outil de recherche, et n’ouvrent le navigateur que pour utiliser une page, par exemple pour se connecter, cliquer ou remplir un formulaire.
+Les équipiers sur Claude et Antigravity cherchent avec leur propre outil de recherche, et ceux sur Codex avec la recherche web propre à Codex, qui compte sur le même forfait Codex que leur travail.
+Ils n’ouvrent le navigateur que pour utiliser une page, par exemple pour se connecter, cliquer ou remplir un formulaire.
 Les autres équipiers n’ont pas encore d’outil de recherche : ils cherchent toujours dans le navigateur, et essaient un autre moteur de recherche quand l’un d’eux demande s’ils sont une personne.
 Quand aucun moteur de recherche ne répond, ils ouvrent des adresses qu’ils connaissent déjà, et disent dans leur compte rendu ce qu’ils n’ont pas pu trouver.
 Un équipier lit une page qu’il a trouvée sans son navigateur quand il le peut.
@@ -99,7 +106,7 @@ Rien d’autre ne fait changer le contrôle de main : ni un clic sur la page, n
 
 Pendant que vous avez le contrôle :
 
-- rien de ce que vous faites sur la page n’est enregistré, et l’équipier n’apprend jamais ce que la page a dit pendant votre temps ;
+- rien de ce que vous faites sur la page n’est enregistré, et l’équipier n’apprend jamais ce que la page a dit pendant votre temps, sauf le nom d’un site qui a tenté d’ouvrir une autre app ;
 - vous pouvez saisir ou coller une adresse web dans le champ d’adresse, où un clic ou ⌥⌘L (Ctrl+Alt+L sous Linux et Windows) vous place, puis appuyer sur Entrée pour l’ouvrir ; rien n’enregistre ce que vous y saisissez, si bien qu’un lien de connexion reçu par e-mail n’a jamais à passer par une carte ;
 - un site web qui ne répond pas en https, ou un lien qui mène à du http simple, propose **Ouvrir en http** dans la ligne sous le champ d’adresse ; votre clic ouvre ce site en http jusqu’à ce que vous rendiez le contrôle, le champ indique **Non sécurisé** tant que vous y êtes, et l’équipier n’ouvre toujours les sites web qu’en https ;
 - une page qui demande votre caméra, votre micro, votre presse-papiers ou vos notifications vous le demande sur une ligne au-dessus de la page, avec **Autoriser une fois** et **Pas maintenant**, et Rendre le contrôle reprend ce que vous avez autorisé ;

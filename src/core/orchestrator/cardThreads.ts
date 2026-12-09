@@ -48,6 +48,7 @@ import {
 import type { WakeCard } from "./reportWakes";
 import { requiredActionCard, requiredActionProvenance } from "./requiredActionCard";
 import { openReviewQuestions } from "./reviewCard";
+import { type StackHold, stackHold, stackHoldWords } from "./stackHold";
 
 /**
  * A card's thread and every write on someone else's card
@@ -613,6 +614,7 @@ export class CardThreads {
     const card = this.stack.cards.get(id) ?? this.host.cardStore.get(id);
     if (!card) return undefined;
     const open = this.stack.cards.has(id);
+    const held = open ? this.stackHold(id) : undefined;
     const task = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
     const captainAction = task?.delivery?.captainAction;
     const question =
@@ -628,6 +630,9 @@ export class CardThreads {
       author: card.author,
       ...(task ? { task: task.key || task.id } : {}),
       open,
+      ...(held
+        ? { offStack: stackHoldWords(held, (taskId) => this.host.tasks.get(taskId)?.key || taskId) }
+        : {}),
       ...(past
         ? {
             ended: {
@@ -694,6 +699,16 @@ export class CardThreads {
           }
         : {}),
     };
+  }
+
+  /**
+   * Why the captain's stack does not show an open card, from the stage's
+   * typed hold on it (`stackHold`); undefined while the stack shows it or
+   * for no open card.
+   */
+  stackHold(id: string): StackHold | undefined {
+    const card = this.stack.cards.get(id);
+    return card && stackHold(card, this.stack.stage.of(card));
   }
 
   /**
@@ -901,12 +916,10 @@ export class CardThreads {
     const facts: MessageFacts = answerer ? {} : { contributor };
     if (!answerable) facts.clarification = true;
     if (!answerable && input.answersMessage !== undefined) {
-      return refuse(
-        "the card is closed, so a line on it answers no question; drop answers_message to add a dated clarification.",
-        card,
-      );
+      const late = this.endedAnswerRefusal(card, input.answersMessage);
+      if (late) return refuse(late, card);
     }
-    let answer = answerable ? this.answerFacts(card, input.answersMessage) : undefined;
+    let answer = this.answerFacts(card, input.answersMessage);
     if (answer && "refusal" in answer) return refuse(answer.refusal, card);
     // A queued answerer whose question someone else already answered hears
     // that answer instead of answering again: its line is a comment.
@@ -1143,6 +1156,23 @@ export class CardThreads {
   }
 
   /**
+   * Why a line on a closed card cannot answer this captain message, or
+   * undefined when it can (docs/card-threads.md, "Shared cards"). A card
+   * often ends seconds after the captain replies under it - their own click,
+   * a returned browser, its author's close - so the answer to their newest
+   * message on its latest showing still lands, as a dated line. An older
+   * message, or one from an earlier showing, was overtaken by what came
+   * after it.
+   */
+  private endedAnswerRefusal(card: Card, named: number): string | undefined {
+    const message = this.host.cardStore.messageById(named);
+    if (!message || message.cardId !== card.id || message.who !== "captain") return undefined;
+    const newest = this.host.cardStore.newestCaptainMessage(card.id);
+    if (newest?.id === named && message.at >= card.createdAt) return undefined;
+    return `the card is closed, and message ${named} is not the captain's newest message on its latest showing, so a line on it answers no question; drop answers_message to add a dated clarification.`;
+  }
+
+  /**
    * Why someone else's open card cannot take this revision, or undefined
    * when it can (docs/card-threads.md, "Shared cards"): a closed card keeps
    * its offered words and choices; the app's own cards, a required action's
@@ -1327,6 +1357,8 @@ export type CardRead = {
     choice?: { id: string; label: string };
     answers: string[];
   };
+  /** Why the captain's stack does not show the open card (`stackHoldWords`). */
+  offStack?: string;
   lifecycle?: string;
   revision?: string;
   waitingOn?: { messageId: number; text: string };

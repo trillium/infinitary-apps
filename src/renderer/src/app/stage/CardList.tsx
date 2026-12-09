@@ -33,6 +33,12 @@ export type CardListProps = {
   width: number;
   /** The list itself is in front, no entry open over it: it takes the keyboard and the pointer. */
   resting: boolean;
+  /**
+   * The list stands in a column of its own beside the card (docs/renderer.md,
+   * "Side-by-side views"): always in reach, it takes the keyboard only when
+   * the column is asked to, and the column, not the list, is the window's part.
+   */
+  column?: boolean;
   minimizeAllKeys?: CommandKeys;
   onLight: (index: number) => void;
   onOpen: (index: number) => void;
@@ -70,7 +76,6 @@ function heldHeading(entry: StackEntry): { key: string; title: string; task: str
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
   if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
-  if (entry.conversation) return of(m.shellConversationHeading(), undefined);
   if (entry.panelCard) return of(entry.panelCard.title, undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
@@ -131,6 +136,7 @@ export function CardList({
   workingIds = [],
   width,
   resting,
+  column = false,
   minimizeAllKeys,
   onLight,
   onOpen,
@@ -149,7 +155,7 @@ export function CardList({
   // outside the stage holds it (the message box, a panel).
   const wasResting = useRef(false);
   useLayoutEffect(() => {
-    const came = resting && !wasResting.current;
+    const came = resting && !column && !wasResting.current;
     wasResting.current = resting;
     if (!came) return;
     const focused = document.activeElement;
@@ -159,7 +165,7 @@ export function CardList({
       focused.closest("[data-card-layer]") !== null ||
       focused.closest("[inert]") !== null;
     if (free) listRef.current?.focus({ preventScroll: true });
-  }, [resting]);
+  }, [resting, column]);
 
   useLayoutEffect(() => {
     const row = listRef.current?.querySelector<HTMLElement>(`[data-list-index="${litIndex}"]`);
@@ -197,8 +203,8 @@ export function CardList({
     <div
       data-card-list=""
       data-card-list-resting={resting ? "" : undefined}
-      inert={!resting}
-      aria-hidden={resting ? undefined : true}
+      inert={!resting && !column}
+      aria-hidden={resting || column ? undefined : true}
       // The stage's depth wrapper moves the list (`CardLayer`); this only
       // keeps the keyboard and readers off it while an entry is open.
       style={
@@ -227,7 +233,8 @@ export function CardList({
           aria-activedescendant={entries.length > 0 ? optionId(litIndex) : undefined}
           onKeyDown={onKeyDown}
           // The resting list is the window's card part: F6 lands on it, at its lit row.
-          data-window-region={resting ? "card" : undefined}
+          data-window-region={resting && !column ? "card" : undefined}
+          data-column-start={column ? "" : undefined}
           data-card-list-rows=""
           style={{
             maxHeight: `calc(min(60vh, 528px) - ${HEAD_HEIGHT}px)`,

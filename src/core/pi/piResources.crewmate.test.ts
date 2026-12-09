@@ -14,6 +14,7 @@ import {
   buildCrewmateSystemPrompt,
   buildFirstmateSystemPrompt,
   CAPTAIN_PLACE_RULE,
+  CREWMATE_STOPS_LINE,
   CREWMATE_TEST_DEFAULT,
   type CrewmateProcedureFacts,
   crewmateBackendNote,
@@ -527,8 +528,9 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       "A failed run that is not one of the pull request's own checks is yours to handle like a failed command, never a merge input; if it stays failed, your merge card names the run, what failed and why it lies outside this change.",
     );
     // INF-2114: a project recorded as running no checks needs no declaration per version.
+    // Outside issue #355: a pushed branch's declaration covers that branch, never its batch.
     expect(prompt).toContain(
-      "A reading where no check ran, none registered or every one skipped, is pending, not no checks, until you declare their absence with check_change's absentChecks from positive evidence, adding project true when the project's default branch runs none; once a project is recorded as running none, its readings say so and need no declaration.",
+      "A reading where no check ran, none registered or every one skipped, is pending, not no checks, until you declare their absence with check_change's absentChecks from positive evidence, adding project true when the project's pull requests run none, as its default branch shows; a pushed branch's declaration covers that branch only, since its batch pull request runs the project's pull request checks; once a project is recorded as running none, its readings say so and need no declaration.",
     );
     // The freshness rule is the host's: a completion card is refused unless
     // the checks it reads at that moment passed (INF-490).
@@ -755,5 +757,18 @@ describe("validation resource consent on every tier", () => {
         }
       }
     }
+  });
+});
+
+// The port sentence the fork kept in the stops paragraph (e43ab0075): a crewmate that
+// stops a server by its port ends only the listener, never every client of the port.
+describe("the stops paragraph names the listener only", () => {
+  it("serves the port sentence after the borrowed-stop sentence, verbatim", () => {
+    const portSentence =
+      "To stop a server by its port, end only the program listening on it, such as `lsof -ti tcp:PORT -sTCP:LISTEN | xargs kill`; never end every program connected to the port, since Infinitary itself or the captain's browser may be one.";
+    expect(CREWMATE_STOPS_LINE).toContain(portSentence);
+    expect(CREWMATE_STOPS_LINE).toContain(
+      `only stops what it borrowed. ${portSentence} Keep a machine's disks`,
+    );
   });
 });

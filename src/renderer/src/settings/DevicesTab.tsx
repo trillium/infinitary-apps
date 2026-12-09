@@ -1,3 +1,4 @@
+import type { DeviceAbility } from "@shared/deviceAbilities";
 import { anotherUserHere, HERE } from "@shared/deviceNames";
 import {
   type DeviceAddresses,
@@ -9,6 +10,7 @@ import {
   type OwnComputerNames,
   ownNameOf,
 } from "@shared/devices";
+import { type MoveLeave, moveCandidates, runFixedFor } from "@shared/firstMateRoles";
 import { switches } from "@shared/firstMates";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -34,6 +36,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { isView, updateThereWords } from "../devices/viewWords";
 import { ControllingTab } from "./ControllingTab";
+import { DeviceAbilities, type FirstMateSwitches, HOME_ABILITIES } from "./DeviceAbilities";
 import { RenameQuestion, THIS_ROW } from "./DeviceRename";
 import { AddressChange, CarryQuestion, DeviceRow, RemoveQuestion } from "./DeviceRow";
 import {
@@ -52,12 +55,15 @@ import {
   WaysSection,
 } from "./DevicesLinks";
 import { DeviceTopology } from "./DeviceTopology";
+import { readTailnets } from "./deviceTailnet";
 import { FirstMatesSection } from "./FirstMatesSection";
 import { HomeMoveQuestion, useHomeMove } from "./HomeMove";
+import { ThisComputerAlone } from "./LocalTailscaleRow";
 import { StandbyQuestion, useStandbyViews } from "./Standby";
 import { KeepHomeQuestion } from "./TakeOverSection";
 import { TakeoverAddresses } from "./TakeoverAddresses";
 import "./devices.css";
+import { AddedAddresses } from "./AddedAddresses";
 import {
   type Busy,
   type CarryAsk,
@@ -214,8 +220,14 @@ function HomeDevicesTab() {
   const [deviceTailscales, setDeviceTailscales] = useState<Record<string, DeviceTailscale>>({});
   const [deviceTailscaleBusy, setDeviceTailscaleBusy] = useState<Record<string, boolean>>({});
   const deviceTailscalePushes = useRef(0);
+  // A list read applies only when no device list was pushed while it was out: that push is newer.
+  const devicesPushes = useRef(0);
   const tailscalePushes = useRef(0);
   const [removing, setRemoving] = useState<string | null>(null);
+  // A card's button that arrived to turn a switch off: its question opens on that row.
+  const [abilityAsk, setAbilityAsk] = useState<{ deviceId: string; ability: DeviceAbility } | null>(
+    null,
+  );
   const [carrying, setCarrying] = useState<CarryAsk | null>(null);
   const [changing, setChanging] = useState<string | null>(null);
   const [askingAddress, setAskingAddress] = useState(false);
@@ -333,8 +345,17 @@ function HomeDevicesTab() {
     [],
   );
 
+  // A refused read leaves this computer's row out of the list, so it stands alone until one answers.
+  const [listUnread, setListUnread] = useState(false);
   const refresh = useCallback(() => {
-    void window.infinitary.devices.list().then(updateDevices, () => undefined);
+    const pushes = devicesPushes.current;
+    void window.infinitary.devices.list().then(
+      (listed) => {
+        setListUnread(false);
+        if (devicesPushes.current === pushes) updateDevices(listed);
+      },
+      () => setListUnread(true),
+    );
   }, [updateDevices]);
 
   useEffect(() => {
@@ -357,7 +378,10 @@ function HomeDevicesTab() {
       () => undefined,
     );
     void window.infinitary.devices.signIns().then(setSignIns, () => undefined);
-    const offDevices = window.infinitary.devices.onDevices(updateDevices);
+    const offDevices = window.infinitary.devices.onDevices((next) => {
+      devicesPushes.current += 1;
+      updateDevices(next);
+    });
     // This Mac's network moves while the tab is open, and the row follows.
     const offAddresses = window.infinitary.devices.onAddresses(setAddresses);
     const offTailscale = window.infinitary.devices.onTailscale((status) => {
@@ -915,6 +939,15 @@ function HomeDevicesTab() {
       if (takeArrival()) openAddressForm();
       return;
     }
+    if ("ability" in arrival) {
+      if (!takeArrival()) return;
+      const { deviceId, ability, on } = arrival.ability;
+      setSelected(deviceId);
+      // Turning on asks nothing; turning off opens the row's question, and only its click turns it.
+      if (on) void window.infinitary.devices.setAbility(deviceId, ability, true).catch(() => {});
+      else setAbilityAsk({ deviceId, ability });
+      return;
+    }
     if ("update" in arrival) {
       const now = arrival.now ? (true as const) : undefined;
       void window.infinitary.devices.list().then(
@@ -944,10 +977,11 @@ function HomeDevicesTab() {
       );
     } else {
       const gone = arrival.remove;
+      const pushes = devicesPushes.current;
       void window.infinitary.devices.list().then(
         (listed) => {
           if (!takeArrival()) return;
-          updateDevices(listed);
+          if (devicesPushes.current === pushes) updateDevices(listed);
           const device = listed.find((entry) => entry.id === gone);
           setSelected(device?.id ?? null);
           if (device && deviceRunsWork(device.kind) && !device.inReach) setRemoving(device.id);
@@ -1009,6 +1043,8 @@ function HomeDevicesTab() {
       panel={shown}
       now={now}
       removing={removing}
+      abilityAsk={abilityAsk}
+      onAbilityAsked={() => setAbilityAsk(null)}
       carrying={carrying}
       changing={changing}
       moving={moving}
@@ -1132,6 +1168,9 @@ function HomeDevicesTab() {
           .finally(() => setTailscaleBusy(false));
       }}
       selfDeviceId={fromView ? thisMac.deviceId : undefined}
+      thisComputerAlone={
+        fromView && listUnread && !devices.some((device) => device.id === thisMac.deviceId)
+      }
       deviceTailscales={deviceTailscales}
       deviceTailscaleBusy={deviceTailscaleBusy}
       onToggleDeviceTailscale={(deviceId, enabled) => {
@@ -1229,12 +1268,20 @@ export function DevicesTabView(
   const followed = given.devices
     .filter((device) => device.updating && !given.updating.includes(device.id))
     .map((device) => device.id);
-  const props =
-    followed.length > 0 ? { ...given, updating: [...given.updating, ...followed] } : given;
-  const { devices, addresses, busy, problem } = props;
-  const firewall = homeFirewallOf(addresses);
   const here = useHereAs();
   const fromAView = useShellStore((s) => isView(s.thisMac));
+  const props: typeof given = {
+    ...given,
+    ...(followed.length > 0 ? { updating: [...given.updating, ...followed] } : {}),
+    tailnets: readTailnets(
+      given.tailscale,
+      given.addresses?.addresses.some((entry) => entry.network === "private") ?? false,
+      given.deviceTailscales,
+    ),
+    homePlace: fromAView ? here(HERE.this) : m.placeThisComputer(),
+  };
+  const { devices, addresses, busy, problem } = props;
+  const firewall = homeFirewallOf(addresses);
   const homeMove = useHomeMove(devices);
   const reveal = usePanelReveal(props);
   const standbyViews = useStandbyViews();
@@ -1243,7 +1290,6 @@ export function DevicesTabView(
   useEffect(() => {
     setStandbyAsking((id) => (devices.some((device) => device.id === id) ? id : null));
   }, [devices]);
-  const [standbyProblem, setStandbyProblem] = useState<string | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   useEffect(() => {
     setRenaming((id) =>
@@ -1322,21 +1368,39 @@ export function DevicesTabView(
       }
       open(id);
     };
-  const keepCopy = (deviceId: string) => {
-    setStandbyProblem(null);
-    void window.infinitary.devices.standby
-      .name(deviceId, true)
-      .then((answer) => {
-        if (!answer.ok) setStandbyProblem(answer.text);
-      })
-      .catch(() => {});
+  // Can run and Runs your first mate (docs/devices.md, "What a computer can do"):
+  // only this computer's own window moves the first mate or names a copy.
+  const moveTo = (deviceId: string, leave: MoveLeave) =>
+    ask((id: string | null) => homeMove.ask(id, leave))(deviceId);
+  const firstMateOf = (device: DeviceView): FirstMateSwitches | undefined => {
+    if (fromAView) return undefined;
+    const standby = standbys.get(device.id);
+    const fixed = standby ? undefined : runFixedFor(device);
+    return {
+      run: { on: standby !== undefined, ...(fixed ? { fixed } : {}) },
+      runs: false,
+      standby,
+      now: props.now,
+      onRun: (on) => window.infinitary.devices.standby.name(device.id, on),
+      onMove: moveTo,
+      onReady: () => ask(setStandbyAsking)(device.id),
+    };
   };
+  const homeFirstMate: FirstMateSwitches | undefined = fromAView
+    ? undefined
+    : {
+        run: { on: true },
+        runs: true,
+        now: props.now,
+        candidates: moveCandidates(devices),
+        onMove: moveTo,
+      };
   return (
     <div data-devices="" ref={reveal.tab}>
       <LinkPanelView {...props} />
-      {(problem ?? standbyProblem) && (
+      {problem && (
         <div style={{ marginBottom: 16 }}>
-          <SettingError error={here(problem ?? standbyProblem ?? "")} surface="devices" />
+          <SettingError error={here(problem)} surface="devices" />
         </div>
       )}
       {!fromAView && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
@@ -1348,6 +1412,7 @@ export function DevicesTabView(
         home={home}
         peers={peers}
         selected={selectedPeer?.id ?? null}
+        tailnets={props.tailnets ?? readTailnets(null, false, undefined)}
         progressFor={(device) => {
           const adding = props.adding.find((each) => each.deviceId === device.id);
           const download = (adding?.copy ?? props.updateCopy?.[device.id])?.download;
@@ -1439,13 +1504,22 @@ export function DevicesTabView(
                   )}
                 </div>
               )}
+              {renaming !== THIS_ROW && (
+                <DeviceAbilities
+                  abilities={HOME_ABILITIES}
+                  firstMate={homeFirstMate}
+                  homeLabel={home}
+                />
+              )}
               <WaysSection {...props} />
               {firewall && !panelForAnotherComputer(props.panel) && (
                 <FirewallLine firewall={firewall} under="address" />
               )}
+              <AddedAddresses addresses={addresses} />
               {localUsers.length > 0 && (
                 <div className="fm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
               )}
+              {props.thisComputerAlone && <ThisComputerAlone home={home} />}
             </>
           )}
           {(selectedPeer ? [selectedPeer] : localUsers).map((device) => (
@@ -1472,11 +1546,15 @@ export function DevicesTabView(
                     onAskRemove={ask(props.onAskRemove)}
                     onAskCarry={props.onAskCarry ? ask(props.onAskCarry) : undefined}
                     onAskChangeAddress={ask(props.onAskChangeAddress)}
-                    onAskMoveHome={fromAView ? undefined : ask(homeMove.ask)}
                     standby={standbys.get(device.id)}
-                    onKeepCopy={fromAView ? undefined : keepCopy}
-                    onAskStandbyReady={fromAView ? undefined : ask(setStandbyAsking)}
+                    firstMate={firstMateOf(device)}
                     onAskRename={ownNames ? ask(setRenaming) : undefined}
+                    askAbility={
+                      props.abilityAsk?.deviceId === device.id
+                        ? props.abilityAsk.ability
+                        : undefined
+                    }
+                    onAbilityAsked={props.onAbilityAsked}
                   />
                   {props.packageUpdate?.id === device.id &&
                     (props.workerAskingAddress ||
@@ -1520,6 +1598,7 @@ export function DevicesTabView(
                   {homeMove.asking === device.id && (
                     <HomeMoveQuestion
                       device={device}
+                      leave={homeMove.leave}
                       progress={homeMove.progress}
                       onClose={() => homeMove.ask(null)}
                     />

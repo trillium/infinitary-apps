@@ -45,7 +45,8 @@ export function contributionForTask(
   record: TaskRecord | undefined,
   repo: RepoView | undefined,
 ): ContributionRoute | undefined {
-  if (!record || !opensPullRequest(deliveryForRecord(record, repo?.delivery))) return undefined;
+  if (!record || !opensPullRequest(deliveryForRecord(record, repo?.delivery, repo)))
+    return undefined;
   if (record.delivery?.publicationOrigin !== undefined) return record.delivery.contribution;
   return record.delivery?.contribution ?? repo?.contribution;
 }
@@ -74,7 +75,7 @@ export function mergesInOwnBatch(
   if (!record?.repoId || !repo) return false;
   if (change === "current" && record.delivery?.checkTarget) return false;
   if (taskContributesUpstream(record, repo)) return false;
-  return ownsBatches(deliveryForRecord(record, repo.delivery), repo);
+  return ownsBatches(deliveryForRecord(record, repo.delivery, repo), repo);
 }
 
 /**
@@ -369,7 +370,7 @@ function classifierInput(
           ...(repo.kind === "personal"
             ? {}
             : {
-                delivery: deliveryForRecord({ shape }, repo.delivery),
+                delivery: deliveryForRecord({ shape }, repo.delivery, repo),
               }),
         }
       : {}),
@@ -611,17 +612,143 @@ export function branchFromSource(
 }
 
 /**
+ * A `branch_from` source whose crewmate has closed while its working copy
+ * is still on the computer that ran it, with nothing of it saved here yet:
+ * its work is on its way home (`PlacedCopies.retire`), which saves it on
+ * the source's kept ref and only then marks the copy removed. A task that
+ * branches from it waits for that save instead of being refused, and
+ * starts at the saved commit (`branchFromSource`). Undefined for every
+ * other source, which `branchFromSource` answers as it always has.
+ */
+export function sourceComingHome(
+  tasks: TaskService,
+  ref: string,
+  repoId: string | null,
+  selfId?: string,
+): { task: TaskRecord; deviceId: string } | undefined {
+  const source = tasks.resolve(ref.trim());
+  if (!source || source.id === selfId || source.repoId !== repoId) return undefined;
+  // Open and active work is not closed: its crewmate may still commit there.
+  if (source.status === "open" || source.status === "active") return undefined;
+  if (source.workspaceState !== "present" || !source.deviceId) return undefined;
+  if (keptRefOf(tasks, source.id)) return undefined;
+  return { task: source, deviceId: source.deviceId };
+}
+
+/** A listed part whose saved work a combining part brings in, at `ref`. */
+export type MergeSource = { task: TaskRecord; ref: string };
+/** A listed part a combining part leaves out: dropped, or closed with nothing saved. */
+export type MergeLeftOut = { task: TaskRecord; why: "dropped" | "nothing-saved" };
+
+/**
+ * Where each listed part a program part combines stands (`merge_from`,
+ * docs/programs.md, "Parts that combine"), read in the order listed: a part
+ * closed done with saved work is a source at that work (`branchFromSource`),
+ * a dropped part or one closed with nothing saved is left out, and the first
+ * part closed on another computer with its work not home yet is `coming`,
+ * which the start waits for. A part still open or running, unknown, this
+ * task itself or in another repository refuses the start in words: the
+ * part's `blocks` links hold its start until each listed part closes, so a
+ * refusal means a link was removed.
+ */
+export function mergeFromSources(
+  tasks: TaskService,
+  refs: readonly string[],
+  repoId: string | null,
+  selfId?: string,
+):
+  | { sources: MergeSource[]; leftOut: MergeLeftOut[] }
+  | { coming: { task: TaskRecord; deviceId: string } }
+  | { refused: string } {
+  const sources: MergeSource[] = [];
+  const leftOut: MergeLeftOut[] = [];
+  for (const ref of refs) {
+    const task = tasks.resolve(ref.trim());
+    const named = mergeFromRefusal(tasks, ref, task, repoId, selfId);
+    if (named) return { refused: named };
+    if (!task) continue;
+    const key = task.key || task.id;
+    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    if (task.status === "open" || task.status === "active")
+      return {
+        refused: `merge_from ${key} is still ${task.status}: a part that combines others starts only once each has closed.`,
+      };
+    if (task.status === "dropped") {
+      leftOut.push({ task, why: "dropped" });
+      continue;
+    }
+    const home = sourceComingHome(tasks, ref, repoId, selfId);
+    if (home) return { coming: home };
+    const source = branchFromSource(tasks, ref, repoId, selfId);
+    if ("refused" in source) leftOut.push({ task, why: "nothing-saved" });
+    else sources.push(source);
+  }
+  return { sources, leftOut };
+}
+
+/** Why one listed part cannot be combined at all, whatever state it is in. */
+function mergeFromRefusal(
+  tasks: TaskService,
+  ref: string,
+  task: TaskRecord | undefined,
+  repoId: string | null,
+  selfId: string | undefined,
+): string | undefined {
+  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  if (!task) return `Unknown merge_from "${ref}": name a task by its key.`;
+  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  if (task.id === selfId) return "A task cannot combine its own work.";
+  if (task.repoId === repoId) return undefined;
+  const projectId =
+    (selfId ? tasks.get(selfId)?.projectId : undefined) ??
+    (repoId ? tasks.projects.forRepo(repoId)?.id : undefined) ??
+    "";
+  return elsewhereWords("merge_from", task, { repoId, projectId }, (record) =>
+    tasks.repositoryNameOf(record),
+  );
+}
+
+/**
+ * The `merge_from` a program part is filed with: each listed part by key,
+ * in the order listed, refused in words when one is unknown, repeated,
+ * this task or in another repository. Whether each has saved work is read
+ * at the start (`mergeFromSources`), since a listed part may still run.
+ */
+export function mergeFromShape(
+  tasks: TaskService,
+  refs: readonly string[],
+  repoId: string | null,
+  selfId?: string,
+): { merge_from: string[] } | { refused: string } {
+  // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+  if (refs.length < 2) return { refused: "merge_from names two or more parts." };
+  const keys: string[] = [];
+  for (const ref of refs) {
+    const task = tasks.resolve(ref.trim());
+    const refused = mergeFromRefusal(tasks, ref, task, repoId, selfId);
+    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    if (refused || !task) return { refused: refused ?? `Unknown merge_from "${ref}".` };
+    const key = task.key || task.id;
+    // i18n-exempt: tool text served to the first mate or a program's crewmate, never shown to a person
+    if (keys.includes(key)) return { refused: `merge_from names ${key} twice.` };
+    keys.push(key);
+  }
+  return { merge_from: keys };
+}
+
+/**
  * The typed hand-off a new task declares (INF-799 piece 1): its result
  * shape, checked to be a JSON Schema with an object at its root, and the
  * task it branches from, checked to hold a branch or saved work in the
- * same project and stored by key. A refusal is words, nothing filed.
+ * same project and stored by key, or to be closed with that work still on
+ * its way home (`sourceComingHome`). A refusal is words, nothing filed.
  */
 export function handOffShape(
   tasks: TaskService,
-  ask: Pick<WorkShapeAsk, "result_schema" | "branch_from" | "branch"> | undefined,
+  ask: Pick<WorkShapeAsk, "result_schema" | "branch_from" | "branch" | "into"> | undefined,
   repoId: string | null,
   selfId?: string,
-): Pick<WorkShape, "result_schema" | "branch_from" | "branch"> | { refused: string } {
+): Pick<WorkShape, "result_schema" | "branch_from" | "branch" | "into"> | { refused: string } {
   const refused = ask?.result_schema ? resultSchemaRefusal(ask.result_schema) : undefined;
   if (refused) return { refused };
   // The first mate's branch name is taken as written or refused in words,
@@ -631,13 +758,23 @@ export function handOffShape(
   if (branchRefused) return { refused: branchRefused };
   const ref = ask?.branch_from?.trim();
   const source = ref ? branchFromSource(tasks, ref, repoId, selfId) : undefined;
-  // A step filed behind the step it continues names work that has not
-  // started yet: its branch is checked again when this one starts.
+  // A step filed behind the step it continues names work with no working
+  // copy yet: not started, or claimed while its copy is still being made
+  // (`claimForDispatch` marks it active with no assignee; `dispatch` records
+  // the copy and the assignee together). Work dispatched with no copy, such
+  // as a personal-workspace task, has an assignee and stays refused.
+  // Its branch is checked again when this one starts.
   const named = ref ? tasks.resolve(ref) : undefined;
-  const unstarted = named?.status === "open" && named.workspaceState === "none";
+  const unstarted =
+    named?.workspaceState === "none" &&
+    (named.status === "open" || (named.status === "active" && !named.assignee));
+  // A source that closed with its work still on another computer is checked
+  // again at the start, which waits for that work to come home.
+  const comingHome = ref ? sourceComingHome(tasks, ref, repoId, selfId) : undefined;
   if (
     source &&
     "refused" in source &&
+    !comingHome &&
     !(unstarted && named.repoId === repoId && named.id !== selfId)
   )
     return source;
@@ -645,6 +782,8 @@ export function handOffShape(
     ...(ask?.result_schema ? { result_schema: ask.result_schema } : {}),
     ...(named ? { branch_from: named.key || named.id } : {}),
     ...(branch ? { branch } : {}),
+    // Checked where the project lives by the tool call (`checkTaskInto`).
+    ...(ask?.into?.trim() ? { into: ask.into.trim() } : {}),
   };
 }
 

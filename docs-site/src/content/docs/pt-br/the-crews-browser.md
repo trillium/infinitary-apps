@@ -1,15 +1,15 @@
 ---
 source:
   start:
-    "0c94c7b0c508c877"
+    "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "61545bfb88717a0f"
+    "a69dcb7242a9f48c"
   "#how-it-finds-pages":
-    "0cad863af20aca44"
+    "addf997bdd0eca27"
   "#watch-it-work":
     "5c437ad4a0b07294"
   "#take-control":
-    "a748e98542207ac8"
+    "80e0d46038b47f19"
   "#point-at-a-place-on-the-page":
     "510b7d8da72dba9b"
   "#when-a-page-needs-you":
@@ -33,6 +33,10 @@ Ele abre sites e páginas servidas pelo seu projeto, lê o que há nelas, clica 
 Você pode acompanhar o trabalho, assumir o controle quando uma página precisar de uma pessoa e depois devolvê-lo.
 Uma compra, uma reserva ou qualquer outra coisa que comprometa você é sempre decisão sua.
 
+Se sua organização desativar os navegadores de tarefas no computador principal ou no computador que executa a tarefa, ela não terá uma aba de navegador. Se o navegador da tarefa estiver aberto, ele será fechado. Os links e logins que você abrir continuarão usando seu navegador padrão. Você ainda pode remover os logins de sites e os sites privados salvos nas configurações.
+
+Se o computador de trabalho estiver desconectado quando o computador principal desativar os navegadores de tarefas, ele continua aplicando a última política recebida até se reconectar.
+
 <img class="picture-dark" src="/pictures/browser-dark.webp" alt="O cartão de uma tarefa na aba Navegador enquanto você tem o controle: Devolver o controle fica no início da barra de endereço acima da página de um clube inventado, a linha abaixo diz que o tripulante não vê a página, e o cartão de decisão do tripulante ao lado pede que você faça login na página do clube." width="1272" height="636" />
 <img class="picture-light" src="/pictures/browser-light.webp" alt="O cartão de uma tarefa na aba Navegador enquanto você tem o controle: Devolver o controle fica no início da barra de endereço acima da página de um clube inventado, a linha abaixo diz que o tripulante não vê a página, e o cartão de decisão do tripulante ao lado pede que você faça login na página do clube." width="1272" height="636" />
 
@@ -44,6 +48,8 @@ Quando o Google Chrome ou o Microsoft Edge está instalado nesse computador, o n
 A janela dele continua minimizada, e as imagens que o tripulante tira da página nunca a trazem para a sua tela.
 Ela pode aparecer por um instante quando um site abre uma segunda página, e no Linux também quando o navegador abre.
 Nada que uma página peça se abre no seu próprio navegador ou em outro app.
+Um login que tenta abrir um app do seu computador, como um autenticador, também é recusado.
+Enquanto você tem o controle, a linha abaixo da barra de endereço avisa: faça login de outro jeito, como com um código.
 
 O navegador de um tripulante pode abrir:
 
@@ -61,7 +67,8 @@ Um computador roda no máximo quatro navegadores de tarefa ao mesmo tempo.
 ## Como ele encontra páginas {#how-it-finds-pages}
 
 Um tripulante com ferramenta de busca encontra páginas na web com ela, não com o navegador dele, então as buscas dele nunca abrem uma janela do navegador e nenhuma verificação de um buscador que pergunta se ele é uma pessoa o trava.
-Tripulantes no Claude e no Antigravity buscam com a própria ferramenta de busca, e abrem o navegador só para usar uma página, como para fazer login, clicar ou preencher um formulário.
+Tripulantes no Claude e no Antigravity buscam com a própria ferramenta de busca, e tripulantes no Codex com a busca na web do próprio Codex, que conta no mesmo plano do Codex que o trabalho deles.
+Eles abrem o navegador só para usar uma página, como para fazer login, clicar ou preencher um formulário.
 Os outros tripulantes ainda não têm ferramenta de busca: eles continuam buscando no navegador, e tentam outro buscador quando um pergunta se eles são uma pessoa.
 Quando nenhum buscador responde, eles abrem endereços que já conhecem e dizem no relatório o que não conseguiram encontrar.
 Um tripulante lê uma página que encontrou sem o navegador sempre que pode.
@@ -99,7 +106,7 @@ Nada mais muda o controle de mãos: nem um clique na página, nem um login, nem 
 
 Enquanto você tem o controle:
 
-- nada do que você faz na página é registrado, e o tripulante nunca fica sabendo o que a página mostrou durante o seu tempo;
+- nada do que você faz na página é registrado, e o tripulante nunca fica sabendo o que a página mostrou durante o seu tempo, exceto o nome de um site que tentou abrir outro app;
 - você pode digitar ou colar um endereço da web no campo de endereço, aonde um clique ou ⌥⌘L (Ctrl+Alt+L no Linux e no Windows) leva você, e apertar Enter para abri-lo; nada registra o que você digita ali, então um link de login do seu e-mail nunca precisa passar por um cartão;
 - um site que não responde por https, ou um link que leva a http simples, oferece **Abrir por http** na linha abaixo do campo de endereço; seu clique abre esse site por http até você devolver o controle, o campo diz **Não seguro** enquanto você estiver lá, e o tripulante continua abrindo sites só por https;
 - uma página que pede sua câmera, seu microfone, sua área de transferência ou notificações pergunta a você em uma linha acima da página, com **Permitir uma vez** e **Agora não**, e Devolver o controle retira o que você permitiu;

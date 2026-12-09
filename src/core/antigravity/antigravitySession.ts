@@ -8,6 +8,7 @@ import { HERE } from "@shared/deviceNames";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import type { Reasoning } from "@shared/reasoning";
+import { servedTextBlocks } from "@shared/servedFrame";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { hostPlatform } from "../platform";
@@ -309,7 +310,7 @@ export type AntigravitySessionDeps = {
  */
 // i18n-exempt: served to the crewmate's model, never shown
 export const ANTIGRAVITY_WINDOWS_SHELL =
-  "On Windows, your shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), not bash. Infinitary's task commands (such as infinitary-load-axi, infinitary-stops-axi, infinitary-browser-axi, infinitary-secrets-axi, infinitary-files-axi and infinitary-integrations-axi) run there by name. When calling a task command from PowerShell, pass compact JSON (no spaces outside JSON strings, using \\u0022 for a quote inside a JSON string), use single quotes inside plain words, wrap a spaceless word holding & | < > in double quotes inside single quotes (as '\"R&D\"'), and pass untrusted text through a file where the command takes one (such as infinitary-feedback-axi draft --body-file). Quote browser refs such as '@g1:e5' or write them without @ (g1:e5), because PowerShell reads a bare @ref as splatting.";
+  "On Windows, your shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), not bash. Infinitary's task commands (such as infinitary-load-axi, infinitary-stops-axi, infinitary-secrets-axi, infinitary-files-axi and infinitary-integrations-axi) run there by name. When calling a task command from PowerShell, pass compact JSON (no spaces outside JSON strings, using \\u0022 for a quote inside a JSON string), use single quotes inside plain words, wrap a spaceless word holding & | < > in double quotes inside single quotes (as '\"R&D\"'), and pass untrusted text through a file where the command takes one (such as infinitary-feedback-axi draft --body-file). If your task has a browser, quote its refs such as '@g1:e5' or write them without @ (g1:e5), because PowerShell reads a bare @ref as splatting.";
 /** A refusal that carries the class it was typed with, when the program typed it. */
 class AntigravityRefusal extends Error {
   constructor(
@@ -1688,7 +1689,8 @@ function skillLine(skill: { name: string; dir: string }): string {
 /** A prompt's blocks: its words, then its images. */
 function promptBlocks(text: string, images?: SessionImage[]): Record<string, unknown>[] {
   return [
-    { type: "text", text },
+    // A person's typed words go as a text block of their own (`servedTextBlocks`).
+    ...servedTextBlocks(text).map((block) => ({ type: "text", text: block })),
     ...(images ?? []).map((image) => ({
       type: "image",
       data: image.data,

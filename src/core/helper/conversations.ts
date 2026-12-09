@@ -267,6 +267,7 @@ export async function startConversations(options: {
   tell?: (channel: WorkInvokeChannel, args: unknown) => Promise<unknown>;
   /** This computer's browser engine and command process; absent, it keeps no task browsers. */
   browser?: ComputerBrowserParts;
+  policy?: ComputerBrowsersOptions["policy"];
   /** This computer's own sign-ins, which a Pi conversation binds to. */
   accounts?: () => Promise<ComputerAccounts>;
   /**
@@ -341,6 +342,7 @@ export async function startConversations(options: {
       ? await ComputerBrowsers.open({
           ...parts,
           keysDir: join(options.dataDir, "task-channel"),
+          ...(options.policy ? { policy: options.policy } : {}),
           // The signed-in sites this computer keeps for this home (docs/task-browser.md, "Signed-in sites").
           signInsDir: join(options.dataDir, "web-sign-ins"),
           ...(options.load ? { load: options.load } : {}),
@@ -487,6 +489,7 @@ export async function startConversations(options: {
     ...(browsers
       ? {
           commands: {
+            keepsBrowserEngine: browsers.keepsBrowserEngine(),
             grant: (task, tools) => browsers.grant(task, tools),
             grantAppTools: (task, appTools) => browsers.grantAppTools(task, appTools),
             close: (task) => browsers.close(task),

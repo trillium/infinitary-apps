@@ -25,6 +25,7 @@ import {
   withBases,
   withoutTrial,
 } from "./line";
+import { batchRunsNoChecks } from "./noChecks";
 import { stackReady } from "./stackPractice";
 import { BATCH_WORDS } from "./words";
 
@@ -229,6 +230,7 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
     base: result.base,
     members: result.members,
     at,
+    pushed: options.now(),
   };
   owner.save(repoId, setTrial(withBases(record, result), repair, trial));
   const label = owner.label(repo, open);
@@ -292,9 +294,12 @@ export async function followTrial(
       const written = await owner.generated(repo, open.branch, trial.head, pushed);
       if (written === null) return record;
       if (written) {
-        const taken = { ...trial, head: written, generated: written };
+        const taken = { ...trial, head: written, generated: written, pushed: options.now() };
         const { failed: _failed, passed: _passed, ...run } = taken;
-        return owner.save(repo.id, setTrial(record, repair, run));
+        return owner.save(repo.id, {
+          ...setTrial(record, repair, run),
+          regenerated: options.now(),
+        });
       }
     }
     return drop(pushed);
@@ -340,9 +345,13 @@ export async function followTrial(
     items,
     ...(checks.complete !== undefined ? { complete: checks.complete } : {}),
     ...(checks.problem ? { problem: checks.problem } : {}),
-    absenceDeclared: trial.members.every((member) =>
-      options.runsNoChecks(member.taskId, member.head),
-    ),
+    // The same rule as the batch's own reading (`Batches.follow`).
+    absenceDeclared: batchRunsNoChecks({
+      hostHasChecks: forge.hasChecks,
+      projectRecord: options.repos.get(repo.id)?.noChecks !== undefined,
+      pushed: trial.pushed ?? trial.at,
+      now: options.now(),
+    }),
   });
   if (summary.overall === "red") {
     const failed = items.filter((item) => isRedCheckState(item.state)).map((item) => item.name);
@@ -362,7 +371,8 @@ export async function followTrial(
     }
     return saved;
   }
-  const green = summary.overall === "green";
+  // A reading where no check ran passes only where the rule above counts it as no checks.
+  const green = summary.overall === "green" || summary.overall === "none";
   if (trial.failed || Boolean(trial.passed) !== green) {
     const { failed: _failed, passed: _passed, ...run } = trial;
     record = owner.save(repo.id, setTrial(record, repair, green ? { ...run, passed: true } : run));
@@ -380,8 +390,7 @@ export async function followTrial(
     pull.readiness !== "behind" &&
     pull.readiness !== "conflict"
   ) {
-    if (summary.overall === "green")
-      return owner.follow(repo, owner.save(repo.id, promoted(record, approved)));
+    if (green) return owner.follow(repo, owner.save(repo.id, promoted(record, approved)));
     if (summary.overall === "pending") return record;
   }
   return owner.recombine(repo, owner.save(repo.id, withoutTrial(record)), "fixes");
@@ -404,7 +413,7 @@ export function approvedFixInLine(
   if (record.line.some((entry) => entry.taskId === trial.task && entry.head === trial.version))
     return record;
   if (options.approved(trial.task, trial.version, repo) !== true) return record;
-  const { commit: _commit, fix: _fix, ...change } = fix;
+  const { commit: _commit, fix: _fix, generatedKept: _kept, ...change } = fix;
   return { ...record, line: [...record.line, { ...change, at: options.now() }] };
 }
 
@@ -417,7 +426,7 @@ export function mergedAtTrial(record: BatchRecord, merged: string): BatchRecord 
   const trial = repairTrialOf(record);
   const fix = trial?.members.at(-1);
   if (!trial || !fix || trial.head !== merged) return undefined;
-  const { commit: _commit, fix: _fix, ...change } = fix;
+  const { commit: _commit, fix: _fix, generatedKept: _kept, ...change } = fix;
   return promoted(
     record,
     record.line.find((entry) => entry.taskId === trial.task && entry.head === trial.version) ??

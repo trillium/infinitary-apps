@@ -127,7 +127,7 @@ A task's close (`TaskClosing.closeTask`) runs each of its synchronous parts as a
 - `close-record`: closing the record and purging its lane and queued wakes in one transaction.
 - `close-cards`: retiring its cards, placing the outcome and releasing its kept notes.
 - `close-asks`: letting the first mate's answer check read how each of the captain's messages now stands.
-- `close-broadcast`: scheduling the cards' broadcast and sending the crew counts.
+- `close-broadcast`: scheduling the cards' broadcast and asking the presentation pass for the crew counts.
 - `close-worktree` and `close-children`: starting the working copy's retirement and the delivery tasks' closes.
 - `close-gates`: the sweep of the rows that waited on the task.
 
@@ -232,6 +232,7 @@ It then starts nine crewmates from one first mate turn while the window takes ty
 It then merges a local-only change whose story declares a required action, with the captain's click on its merge card: on the captain's record that close's step that files the action's task read every task and held the main thread 491 ms (INF-4224).
 It fails, naming the call path, on any recorded stall of 250 ms or more of the main thread's own processor time (`cpuMs`).
 It grades processor time, never wall time, so a busy test computer that stretches a stall does not fail it.
+A slower processor does spend more processor time on the same work: GitHub's three-processor Mac spent about twice the project Mac's, and reached the line on about one batch run in three with no app change, so the full Mac check runs this journey on the project's Mac (`PROJECT_MAC_JOURNEYS`, `docs/testing.md`, "E2E scheduling and launch diagnostics").
 Every run prints and annotates its busiest stall, so a change that brings the app nearer the line shows before it crosses it.
 It also prints how many stalls the recorder named and how long their call paths took to arrive once asked for.
 That time counts the wait until the main thread next ran JavaScript as well as the read, so a long built-in call or a wait shows there as a long time the read itself did not cost.

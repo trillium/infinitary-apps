@@ -300,6 +300,15 @@ export const workShapeSchema = z.object({
    */
   branch_from: z.string().optional(),
   /**
+   * The earlier parts of a program, by key in the order the script listed
+   * them, whose saved work this part brings in, each as one commit of its
+   * own (docs/programs.md, "Parts that combine"). Written only by the
+   * program runner when a task() call's `from` lists two or more parts,
+   * never beside `branch_from`: the part starts at the branch work goes
+   * into, and its brief names each part's saved commit.
+   */
+  merge_from: z.array(z.string()).optional(),
+  /**
    * The earlier part of a plan, by key, whose approved merge starts this
    * task (docs/task-graph.md, "A part that starts at approval"): one of its
    * `blocks` prerequisites, declared by the first mate to name which wait
@@ -353,6 +362,15 @@ export const workShapeSchema = z.object({
    * first made; with none, the branch is named from the title.
    */
   branch: z.string().optional(),
+  /**
+   * The branch this task starts from and its change goes into, written by
+   * the first mate from the captain's words for this one piece of work
+   * (docs/forge.md, "A task's own branch"). It wins over the project's
+   * working branch and the host's default branch (`branchWorkGoesInto`),
+   * and a change going into a branch other than the project's working
+   * branch opens its own pull request and merges alone.
+   */
+  into: z.string().optional(),
   /**
    * The program this task runs (INF-799 piece 2, docs/programs.md): a plain
    * JavaScript script the first mate declared, the args it reads, and the
@@ -537,6 +555,7 @@ export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "side_effect_moment",
   "side_effect_tag",
   "branch",
+  "into",
   "program",
 ] as const satisfies readonly (keyof WorkShape)[];
 
@@ -565,6 +584,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "home_copy",
   "away_copies",
   "program_part",
+  "merge_from",
   "built_on",
   "review_model",
 ] as const satisfies readonly (keyof WorkShape)[];
@@ -628,6 +648,7 @@ export const workShapeAskSchema = workShapeSchema
     side_effect_moment: true,
     side_effect_tag: true,
     branch: true,
+    into: true,
     program: true,
   })
   .extend({

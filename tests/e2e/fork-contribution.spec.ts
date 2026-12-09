@@ -93,7 +93,10 @@ test("an imported owned fork asks its destination and the target setting works f
       });
     await expect(choice(CONTRIBUTION_WORDS.contribute)).toHaveAttribute("data-card-choice", "0");
     await expect(choice("Not now")).toHaveAttribute("data-card-choice", "1");
-    await expect(choice(CONTRIBUTION_WORDS.askEachChange())).toHaveAttribute("data-card-choice", "2");
+    await expect(choice(CONTRIBUTION_WORDS.askEachChange())).toHaveAttribute(
+      "data-card-choice",
+      "2",
+    );
     await expect(choice(CONTRIBUTION_WORDS.keepFork)).toHaveAttribute("data-card-choice", "3");
     await shownCard(page, title)
       .getByRole("button", { name: CONTRIBUTION_WORDS.contribute, exact: true })

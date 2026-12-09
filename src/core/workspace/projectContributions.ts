@@ -113,11 +113,7 @@ export class ProjectContributions {
       // Only work that has not started asks. A branch already cut from the
       // fork's main would carry the fork's own commits onto the original as a
       // pull request, and an active task has no start left to hold.
-      if (
-        prepared?.branch ||
-        prepared?.worktreeDir ||
-        prepared?.delivery?.prNumber !== undefined
-      )
+      if (prepared?.branch || prepared?.worktreeDir || prepared?.delivery?.prNumber !== undefined)
         return undefined;
       this.askTask(
         selected,
@@ -199,7 +195,9 @@ export class ProjectContributions {
       ...(primary ? { default: true } : {}),
       effect: { kind: "host" as const, op: "apply-project-change" as const, arg: arg(picked) },
     });
-    const pickLabel = toUpstream ? CONTRIBUTION_WORDS.contribute : CONTRIBUTION_WORDS.keepForkShort();
+    const pickLabel = toUpstream
+      ? CONTRIBUTION_WORDS.contribute
+      : CONTRIBUTION_WORDS.keepForkShort();
     const body = [
       `<p>${escapeCardText(
         englishOf(
@@ -545,8 +543,7 @@ export class ProjectContributions {
       contribution: { ...route, destination: pick },
       publicationOrigin: source,
       publicationPushOrigin:
-        record.delivery?.publicationPushOrigin ??
-        contributionTransport(route.fork, repo.origin),
+        record.delivery?.publicationPushOrigin ?? contributionTransport(route.fork, repo.origin),
     });
     const policy = options.local
       ? "local-only"

@@ -24,6 +24,7 @@ import { secretKeepFields } from "@shared/secrets";
 import { isWelcomeFirstmateStarter, isWelcomeFolderStarter, wordedTitle } from "@shared/welcome";
 import {
   type CSSProperties,
+  type ReactNode,
   useCallback,
   useEffect,
   useLayoutEffect,

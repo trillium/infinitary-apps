@@ -403,7 +403,8 @@ export function startHomeQuota(options: {
             ...pushedProviderViews(
               vault.list().flatMap((account) => {
                 const entry = quotaEntryForPiProvider(account.providerId);
-                // A token file is not asked of Anthropic. Its turn's reading is the row.
+                // A token file is not asked of Anthropic. Its turn's reading is the row,
+                // unless the person saved a reader on it: then the reader is.
                 if (
                   !entry ||
                   (entry.sensed && !vault.setupTokens.has(account.id)) ||

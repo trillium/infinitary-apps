@@ -41,7 +41,10 @@ type World = {
   widest: () => number;
 };
 
-function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []): World {
+/** What the stand-in client answers; it ran unless a case says it did not start. */
+type Answer = Omit<LoginRead, "ran"> & { ran?: boolean };
+
+function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): World {
   const root = scratchDir("setup-token-logins-");
   const tokens = join(root, "tokens");
   const terminal = join(root, ".claude");
@@ -77,7 +80,8 @@ function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []
       widest = Math.max(widest, open);
       await new Promise((resolve) => setTimeout(resolve, 5));
       open -= 1;
-      return logins[token] ?? { turn: false };
+      const answer = logins[token] ?? { turn: false };
+      return { ...answer, ran: answer.ran ?? true };
     },
   });
   return {
@@ -203,6 +207,14 @@ describe("the login a token row shows", () => {
     expect(w.starts).toEqual([true, false]);
   });
 
+  it("is checked again when the client never started, since that was no check", async () => {
+    const w = world({ "tok-a": { turn: false, ran: false } });
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.starts).toEqual([true, true]);
+  });
+
   it("is not called a short turn's when the turn ran and read nothing", async () => {
     const w = world({ "tok-a": { turn: true } });
     file(w, "work-a", "tok-a");
@@ -275,7 +287,7 @@ describe("which row a file joins", () => {
   });
 
   it("splits a file already joined to an account once its login is another account's", async () => {
-    const logins: Record<string, LoginRead> = {};
+    const logins: Record<string, Answer> = {};
     const w = world(logins);
     signedIn(w, "acct_grace", "grace@example.com");
     file(w, "grace@example.com", "tok-b");

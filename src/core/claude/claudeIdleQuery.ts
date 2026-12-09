@@ -36,6 +36,11 @@ export type IdleClaudeQueryOptions<Q extends Pick<Query, "close">> = {
   /** What the time limit's failure says. */
   timeoutText: string;
   factory?: IdleClaudeQueryFactory<Q>;
+  /**
+   * Starts the client in place of the default spawn, for a caller that hands
+   * it a token on a descriptor (`claudeClientSpawn`).
+   */
+  spawn?: NonNullable<Options["spawnClaudeCodeProcess"]>;
   /** Run the client at utility QoS: background work. */
   utilityQos?: boolean;
   /** The account's own folder; absent, the machine's default login. */
@@ -104,12 +109,14 @@ export async function withIdleClaudeQuery<Q extends Pick<Query, "close">, T>(
       strictMcpConfig: true,
       ...(executable ? { pathToClaudeCodeExecutable: executable } : {}),
       ...(options.output ? { extraArgs: { "debug-to-stderr": null } } : {}),
-      ...(options.utilityQos || output
-        ? {
-            spawnClaudeCodeProcess: (spawned) =>
-              spawnClient(spawned, options.utilityQos === true, output),
-          }
-        : {}),
+      ...(options.spawn
+        ? { spawnClaudeCodeProcess: options.spawn }
+        : options.utilityQos || output
+          ? {
+              spawnClaudeCodeProcess: (spawned) =>
+                spawnClient(spawned, options.utilityQos === true, output),
+            }
+          : {}),
     },
   });
   let timer: NodeJS.Timeout | undefined;

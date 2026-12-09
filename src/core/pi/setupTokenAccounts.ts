@@ -301,7 +301,7 @@ export class SetupTokenAccounts {
       return undefined;
     }
     const login = read.login ? withKnownEmail(read.login, await known()) : undefined;
-    if (login || !checked) {
+    if (login || (read.ran && !checked)) {
       try {
         logins.book.put(token, login, this.host.now());
       } catch {

@@ -25,7 +25,12 @@ export type ClientProbe = (input: {
   hold: () => Promise<unknown>;
 }) => Promise<{ email?: string } | undefined>;
 
-export type LoginRead = { login?: TokenLogin; turn: boolean };
+export type LoginRead = {
+  login?: TokenLogin;
+  turn: boolean;
+  /** The client started and answered at least once: a check that never started is not this token's one check. */
+  ran: boolean;
+};
 
 export type LoginReadDeps = {
   probe: ClientProbe;
@@ -67,8 +72,8 @@ export async function readTokenLogin(
   const wait = deps.wait ?? sleep;
   const since = deps.fileChangedAt;
   const kept = readPolicyLogin(configDir, since);
-  if (kept) return { login: kept, turn: false };
-  if (deps.start === false) return { turn: false };
+  if (kept) return { login: kept, turn: false, ran: false };
+  if (deps.start === false) return { turn: false, ran: false };
   if (since !== undefined) forgetPolicyAnswer(configDir);
   const hold = () => policyWithin(configDir, wait, since);
   const started = await deps.probe({ token, configDir, turn: false, hold }).catch(() => undefined);
@@ -77,9 +82,12 @@ export async function readTokenLogin(
     return {
       login: started?.email ? { ...answered, email: started.email, source: "sdk" } : answered,
       turn: false,
+      ran: true,
     };
   }
-  if (started?.email) return { login: { email: started.email, source: "sdk" }, turn: false };
+  if (started?.email) {
+    return { login: { email: started.email, source: "sdk" }, turn: false, ran: true };
+  }
   const turned = await deps.probe({ token, configDir, turn: true, hold }).catch(() => undefined);
   const afterTurn = readPolicyLogin(configDir, since);
   if (afterTurn) {
@@ -90,10 +98,12 @@ export async function readTokenLogin(
         source: "turn",
       },
       turn: true,
+      ran: true,
     };
   }
   return {
     ...(turned?.email ? { login: { email: turned.email, source: "turn" as const } } : {}),
     turn: true,
+    ran: started !== undefined || turned !== undefined,
   };
 }

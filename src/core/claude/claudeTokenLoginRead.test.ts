@@ -145,4 +145,12 @@ describe("reading a token's login through the client", () => {
     expect(read.login).toBeUndefined();
     expect(starts).toEqual([]);
   });
+
+  it("says the client ran only when a start answered", async () => {
+    const dir = folder();
+    const never = await readTokenLogin("tok", dir, { probe: async () => undefined, wait: noWait });
+    expect(never.ran).toBe(false);
+    const answered = await readTokenLogin("tok", dir, { probe: async () => ({}), wait: noWait });
+    expect(answered.ran).toBe(true);
+  });
 });

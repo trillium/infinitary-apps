@@ -118,7 +118,7 @@ describe("AccountVault and a setup-token account", () => {
       ],
     });
     vault.setupTokens.configure({
-      read: async () => ({ turn: false }),
+      read: async () => ({ turn: false, ran: true }),
       pauseNew: true,
       loginsFile: join(paths.accountsDir, "setup-token-logins.json"),
     });

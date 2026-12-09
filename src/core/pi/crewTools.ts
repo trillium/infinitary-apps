@@ -498,7 +498,9 @@ const START_AFTER_FIELDS = {
  * recorded one still passes them there; they move into their group, where
  * a value the group already carries wins. A field of the wrong type is not
  * carried, the way a schema would refuse it. The one reader of both
- * shapes: the tool and the replay engine both go through it.
+ * shapes: every seat runs it before its argument check (the tool's
+ * `prepareArguments`), which would otherwise drop the top-level fields, and
+ * the tool's run and the replay engine, which call it unchecked, run it too.
  */
 export function groupSpawnArgs(args: Record<string, unknown>): Record<string, unknown> {
   const grouped: Record<string, unknown> = {};
@@ -746,6 +748,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       ),
       from_card: Type.Optional(Type.String({ description: FROM_CARD_DESCRIPTION })),
     }),
+    prepareArguments: groupSpawnArgs,
     run: async (raw) => {
       // Grouped since v4.12; a flat call from before it reads the same.
       const params = groupSpawnArgs(raw as Record<string, unknown>) as typeof raw;

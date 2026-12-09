@@ -85,6 +85,11 @@ export function piToolOf(tool: BoundTool): ToolDefinition {
       ) {
         return args;
       }
+      // The tool's older-shape fields move first, so Pi's validator checks
+      // them as the current shape, as every other seat does (`validateToolArgs`).
+      const prepared = tool.prepareArguments
+        ? tool.prepareArguments(args as Record<string, unknown>)
+        : args;
       // Let Pi's coercing validator decide pass or fail first so calls Pi
       // accepts after coercion (optional nulls, numeric strings, single items)
       // still run unchanged.
@@ -93,10 +98,10 @@ export function piToolOf(tool: BoundTool): ToolDefinition {
           type: "toolCall",
           id: "",
           name: tool.name,
-          arguments: args as ToolCall["arguments"],
+          arguments: prepared as ToolCall["arguments"],
         });
       } catch (piError) {
-        const coerced = coerceLikePi(tool.parameters as JsonSchema, args);
+        const coerced = coerceLikePi(tool.parameters as JsonSchema, prepared);
         const checked = validateToolArgs(tool, coerced);
         if (!checked.ok) throw new Error(checked.message);
         throw piError;

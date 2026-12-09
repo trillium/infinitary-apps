@@ -212317,8 +212317,8 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandAllowanceRecheckWords());
       }
     },
-    // The allowance reader sheet on the first Claude Code access row of this
-    // Mac's, with focus on its command (docs/quota.md, "An allowance reader").
+    // The allowance reader sheet on the first Claude Code access or setup-token
+    // row of this Mac's, with focus on its command (docs/quota.md, "An allowance reader").
     // No default key.
     "allowance.reader": {
       get label() {

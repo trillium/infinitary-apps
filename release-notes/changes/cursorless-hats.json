@@ -4,15 +4,19 @@
       "id": "cursorless-hats",
       "kind": "feature",
       "title": "Put Cursorless hats over the words in the window",
-      "body": "Settings \u2192 Keyboard has a new Cursorless group, off until you turn it on. Turned on, a colored hat sits over one letter of each word the window shows, as Cursorless does in VS Code, and the group has VS Code's rows for showing hats at start, hat colors, shapes, size and height. Show or hide hats hides them without turning Cursorless off. In hat mode you type a hat's color letter and its character to take a word, copy it, bring it into the text box you were in, follow a link or button, or chuck and change a word in the message boxes.",
+      "body": "Settings → Keyboard has a new Cursorless group, off until you turn it on. Turned on, a hat sits over one letter of each word the window shows, placed by Cursorless's own allocator, and the group has VS Code's rows for showing hats at start, hat colors, shapes, size and height. Show or hide hats hides them without turning Cursorless off. In hat mode you type the character under a grey hat, or hold ⇧ with a color's letter first, to take a word, copy it, bring it into the text box you were in, follow a link or button, or chuck and change a word in the message box.",
       "area": "keyboard",
-      "noPicture": "The hats are small shapes drawn over live text, which a still picture of the off-by-default setting would not show.",
       "provenance": {
         "origin": "change"
       },
       "docsSite": [
         "keyboard"
-      ]
+      ],
+      "picture": {
+        "dark": "cursorless-hats-dark.webp",
+        "light": "cursorless-hats-light.webp",
+        "alt": "Hat mode in the main window: grey hats over the words of the message, and a line at the top that lists the color keys."
+      }
     }
   ],
   "exclusions": []

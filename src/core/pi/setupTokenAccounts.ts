@@ -38,8 +38,6 @@ type Host = {
   /** The registry file was there but not read; writing it would erase what it held. */
   unread: () => boolean;
   now: () => number;
-  /** Where the logins read so far are kept, by token fingerprint. */
-  loginsFile?: () => string;
 };
 
 type LoginReader = (token: string, configDir: string) => Promise<LoginRead>;
@@ -74,6 +72,7 @@ export class SetupTokenAccounts {
   private tokenDir: string | undefined;
   private reader: LoginReader | undefined;
   private pauseNew = false;
+  private loginsFile: string | undefined;
   private terminalFolder: string | undefined;
   private readonly states = new Map<string, TokenFileState>();
   /** Files whose login was learned from a short turn, by file name. */
@@ -92,9 +91,8 @@ export class SetupTokenAccounts {
   }
 
   private get logins(): { book: TokenLoginBook; read: LoginReader } | undefined {
-    const file = this.host.loginsFile?.();
-    if (!this.reader || !file) return undefined;
-    this.book ??= new TokenLoginBook(file);
+    if (!this.reader || !this.loginsFile) return undefined;
+    this.book ??= new TokenLoginBook(this.loginsFile);
     return { book: this.book, read: this.reader };
   }
   private book: TokenLoginBook | undefined;
@@ -356,6 +354,12 @@ export class SetupTokenAccounts {
     };
   }
 
+  /** What an account row says of its token file: that it is one, and the login it shows. */
+  rowFacts(accountId: string): { setupToken?: true; tokenLogin?: TokenLoginView } {
+    if (!this.has(accountId)) return {};
+    return { setupToken: true, ...tokenLoginView(this.rowLogin(accountId)) };
+  }
+
   /** The login line and warning for an account's row, from the fingerprint kept for its file. */
   rowLogin(accountId: string): TokenFileState | undefined {
     const marker = readSetupTokenMarker(this.host.storeDir(CLAUDE_PROVIDER_ID, accountId));
@@ -441,9 +445,9 @@ export function tokenLoginText(state: TokenFileState | undefined): string | unde
 }
 
 /** What an account row carries of its token's login; nothing for a row with no token file. */
-export function tokenLoginView(state: TokenFileState | undefined): {
-  tokenLogin?: { login?: string; viaTurn?: boolean; warning?: boolean };
-} {
+type TokenLoginView = { login?: string; viaTurn?: boolean; warning?: boolean };
+
+function tokenLoginView(state: TokenFileState | undefined): { tokenLogin?: TokenLoginView } {
   if (!state) return {};
   const login = tokenLoginText(state);
   return {

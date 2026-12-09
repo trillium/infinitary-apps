@@ -76,7 +76,7 @@ import {
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
-import { SetupTokenAccounts, tokenLoginView } from "./setupTokenAccounts";
+import { SetupTokenAccounts } from "./setupTokenAccounts";
 
 /**
  * The AccountVault: the one owner of the multi-account store matrix
@@ -163,7 +163,6 @@ export class AccountVault {
     save: () => this.saveRegistry(),
     unread: () => this.registryUnread,
     now: () => this.now(),
-    loginsFile: () => join(this.paths.accountsDir, "setup-token-logins.json"),
   });
   /** Who hears a cut-off recorded or cleared (`onCutOffChange`). */
   private readonly cutOffListeners = new Set<(accountId: string) => void>();
@@ -276,8 +275,7 @@ export class AccountVault {
           createdAt: account.createdAt,
           ...(account.lastConnectedAt ? { lastConnectedAt: account.lastConnectedAt } : {}),
           ...accountViewStatusFields(status),
-          ...(this.setupTokens.has(account.id) ? { setupToken: true as const } : {}),
-          ...tokenLoginView(this.setupTokens.rowLogin(account.id)),
+          ...this.setupTokens.rowFacts(account.id),
           ...(status.detail && isClientIssueReason(status.reason) ? { detail: status.detail } : {}),
           ...(cutOff
             ? {

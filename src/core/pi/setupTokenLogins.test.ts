@@ -52,10 +52,10 @@ function world(logins: Record<string, LoginRead>, existing: AccountRecord[] = []
     save: () => {},
     unread: () => false,
     now: () => 1_700_000_000_000,
-    loginsFile: () => join(root, "logins.json"),
   });
   adopted.configure({
     pauseNew: true,
+    loginsFile: join(root, "logins.json"),
     read: async (token) => {
       reads.push(token);
       return logins[token] ?? { turn: false };

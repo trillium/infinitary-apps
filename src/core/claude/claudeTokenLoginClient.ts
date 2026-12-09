@@ -12,6 +12,7 @@ import type { ClientProbe } from "./claudeTokenLoginRead";
 
 /** The cheapest model the client offers; a token's short turn asks nothing of it. */
 const SHORT_TURN_MODEL = "claude-haiku-5-5";
+// i18n-exempt: served to the model, never shown in the app.
 const SHORT_TURN_TEXT = "Reply with the single word ok.";
 
 /** The installed client as a probe; none is started when it is not installed. */

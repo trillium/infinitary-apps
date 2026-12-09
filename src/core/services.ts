@@ -243,6 +243,7 @@ export async function createServices(
     vault.setupTokens.configure({
       read: (token, configDir) => readTokenLogin(token, configDir, { probe: clientProbe }),
       pauseNew: true,
+      loginsFile: join(paths.accountsDir, "setup-token-logins.json"),
     });
   }
   const adoptTokenAccounts = async (): Promise<void> => {

@@ -991,6 +991,29 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
     expect(() => piToolOf(spawn).prepareArguments?.(careful)).toThrow(message);
   });
 
+  // Intent: a spawn the check cannot accept is refused with what passes on
+  // every seat instead of silently starting an ordinary task. Grouping before
+  // the check once dropped a flat field of the wrong type and a group sent as
+  // text, so the check never saw them.
+  it("refuses a flat field of the wrong type or a group that is not an object, on every seat", () => {
+    const { delegate } = toolset();
+    const spawn = createCrewTools(delegate).find((tool) => tool.name === "spawn_crewmate");
+    if (!spawn) throw new Error("spawn_crewmate is not a crew tool");
+    const work = { title: "Fix the meter", goal: "The meter reads right.", user_words: "fix it" };
+    for (const [args, path, passes] of [
+      [{ ...work, premium_ask: "yes" }, "shape.premium_ask is", "true or false passes"],
+      [{ ...work, shape: '{"review_of":"SCR-7"}' }, "shape is", "an object passes"],
+      [{ ...work, start_after: "SCR-3" }, "start_after is", "an object passes"],
+    ] as const) {
+      const refused = validateToolArgs(spawn, args);
+      expect(refused.ok, JSON.stringify(args)).toBe(false);
+      const message = refused.ok ? "" : refused.message;
+      expect(message).toContain(path);
+      expect(message).toContain(passes);
+      expect(() => piToolOf(spawn).prepareArguments?.(args)).toThrow(message);
+    }
+  });
+
   it("holds a flat escalation to the captain's turn as it holds a grouped one", async () => {
     for (const args of [flat, grouped]) {
       const { delegate, byName } = toolset({ isCaptainTurn: vi.fn(() => false) });

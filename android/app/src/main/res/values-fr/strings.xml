@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">Le jeton de configuration Claude donné à cette exécution est utilisé.</string>
     <string name="accountsClaudeSetupTokenLabel">avec un jeton de configuration Claude</string>
     <string name="accountsClaudeSetupTokenPaused">Claude a refusé le jeton de configuration.</string>
-    <string name="accountsClaudeSetupTokenRefused">Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez-le là où la commande de jeton le lit, puis appuyez sur Réessayer.</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude a refusé le jeton de configuration – remplacez-le, puis appuyez sur Réessayer</string>
+    <string name="accountsClaudeSetupTokenRefused">Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez le fichier de jeton, puis appuyez sur Réessayer.</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude a refusé le jeton de configuration – remplacez le fichier de jeton, puis appuyez sur Réessayer</string>
     <string name="accountsClaudeSetupTokenRenew">Remplacez le jeton de configuration, puis choisissez Réessayer.</string>
     <string name="accountsCodeStepCopyAndOpen">Copier le code et ouvrir %1$s</string>
     <string name="accountsCodeStepEnter">Saisissez ce code sur %1$s :</string>
@@ -427,6 +427,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary a utilisé une réinitialisation enregistrée de %1$s pour que le travail en attente continue. Il revérifie l’allocation.</string>
     <string name="accountsSavedResetUsedChecking">Une réinitialisation enregistrée de %1$s a été utilisée. Infinitary revérifie son allocation.</string>
+    <string name="accountsSetupTokenClient">Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.</string>
+    <string name="accountsSetupTokenMissing">Le fichier du jeton de configuration est absent.</string>
+    <string name="accountsSetupTokenRow">Jeton de configuration</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex n’est pas encore connecté à %1$s, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.</string>
     <string name="activityPanelLinesLabel">Lignes d’activité</string>
     <string name="attachCancelled">%1$s annulé</string>
@@ -1517,6 +1520,13 @@
     <string name="composerTooLargeForHome">Ce message est trop long pour partir d’un coup vers l’autre ordinateur. Joignez-y moins d’images ou des fichiers plus courts, ou mettez à jour Infinitary là-bas.</string>
     <string name="composerTooLongShorten">Trop long pour être envoyé. Raccourcissez-le d’abord.</string>
     <string name="composerWordsOnly">Seuls des mots peuvent partir tant qu’Infinitary n’est pas mis à jour. Retirez les images et les fichiers pour envoyer ceci.</string>
+    <string name="contributionAskEachChange">Demander à chaque modification</string>
+    <string name="contributionAskTaskBody">%2$s demande où va chaque modification : vers %3$s en pull request depuis votre fork, gardée dans %1$s, ou construite sur cet ordinateur sans pull request.</string>
+    <string name="contributionAskTaskPick">Votre second a choisi %1$s.</string>
+    <string name="contributionAskTaskReason">Pourquoi : %1$s</string>
+    <string name="contributionAskTaskTitle">Où doit aller %1$s ?</string>
+    <string name="contributionKeepShort">Garder dans mon fork</string>
+    <string name="contributionTargetAsk">Les nouvelles tâches de %1$s demandent maintenant où va chaque modification.</string>
     <string name="crewAPart">Une partie</string>
     <string name="crewFirstmateLabel">Second – %1$s</string>
     <string name="crewModelNames">Noms des modèles de l’équipage</string>
@@ -4963,12 +4973,11 @@
     <string name="settingsClaudeTokensCancel">Annuler</string>
     <string name="settingsClaudeTokensClose">Fermer</string>
     <string name="settingsClaudeTokensCodeLabel">Code de la page, s’il y en a un</string>
-    <string name="settingsClaudeTokensDescription">Claude utilise déjà chaque fichier de jeton de ce dossier, avant tout jeton défini dans un terminal. Rien à importer.</string>
+    <string name="settingsClaudeTokensDescription">Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.</string>
     <string name="settingsClaudeTokensDigest">Empreinte %1$s</string>
     <string name="settingsClaudeTokensFolder">Dossier : %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Le dossier n’existe pas encore. Ajouter un jeton le crée.</string>
     <string name="settingsClaudeTokensFolderRunSettings">Indiqué dans vos réglages d’exécution.</string>
-    <string name="settingsClaudeTokensInUse">Utilisé</string>
     <string name="settingsClaudeTokensMakePrivate">Rendre privé</string>
     <string name="settingsClaudeTokensMakePrivateFor">Rendre %1$s privé</string>
     <string name="settingsClaudeTokensNone">Aucun jeton dans le dossier pour l’instant.</string>
@@ -4979,9 +4988,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s : il appartient à un autre utilisateur.</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s : d’autres personnes peuvent le lire.</string>
     <string name="settingsClaudeTokensPassedTitle">Ignorés</string>
-    <string name="settingsClaudeTokensPin">Épingler %1$s</string>
-    <string name="settingsClaudeTokensPinned">Épinglé</string>
-    <string name="settingsClaudeTokensPinnedUnusable">%1$s est épinglé mais n’a pas de jeton utilisable, donc un autre compte sert.</string>
     <string name="settingsClaudeTokensProblemBusy">Un autre jeton est en cours d’ajout. Attendez qu’il se termine.</string>
     <string name="settingsClaudeTokensProblemCancelled">La connexion a été annulée.</string>
     <string name="settingsClaudeTokensProblemClient">Le client Claude n’a pas pu démarrer.</string>
@@ -4996,13 +5002,11 @@
     <string name="settingsClaudeTokensRefused">La modification n’a pas été appliquée : le fichier ou le compte n’existe plus.</string>
     <string name="settingsClaudeTokensReplace">Remplacer le jeton existant</string>
     <string name="settingsClaudeTokensRouteRunSettings">Un programme ou un groupe de jetons de vos réglages d’exécution passe en premier, donc ce dossier n’est pas utilisé.</string>
-    <string name="settingsClaudeTokensRouteSignIn">Aucun jeton ici n’est utilisable, donc le prochain lancement utilise la connexion par navigateur de Claude. Ajoutez un jeton pour utiliser le dossier.</string>
     <string name="settingsClaudeTokensSendCode">Envoyer le code</string>
     <string name="settingsClaudeTokensStart">Démarrer la connexion</string>
     <string name="settingsClaudeTokensStarting">Démarrage de Claude…</string>
     <string name="settingsClaudeTokensTerminal">Un jeton défini dans le terminal est ignoré. L’app utilise ce dossier.</string>
     <string name="settingsClaudeTokensTitle">Jetons de configuration Claude</string>
-    <string name="settingsClaudeTokensUnpin">Désépingler %1$s</string>
     <string name="settingsClaudeTokensUnusable">Inutilisable</string>
     <string name="settingsClaudeTokensWaiting">Ouvrez cette adresse et connectez-vous. L’app ne voit jamais votre mot de passe.</string>
     <string name="settingsCommandStartAtLogin">Démarrer votre second et l’équipage quand vous vous connectez.</string>

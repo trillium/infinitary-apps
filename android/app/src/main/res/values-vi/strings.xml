@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">Đang dùng mã thiết lập Claude được cấp cho lần chạy này.</string>
     <string name="accountsClaudeSetupTokenLabel">từ một mã thiết lập Claude</string>
     <string name="accountsClaudeSetupTokenPaused">Claude đã từ chối mã thiết lập.</string>
-    <string name="accountsClaudeSetupTokenRefused">Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude đã từ chối mã thiết lập - hãy thay mã, rồi nhấn Thử lại</string>
+    <string name="accountsClaudeSetupTokenRefused">Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay tệp mã, rồi nhấn Thử lại.</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude đã từ chối mã thiết lập - hãy thay tệp mã, rồi nhấn Thử lại</string>
     <string name="accountsClaudeSetupTokenRenew">Hãy thay mã thiết lập, rồi chọn Thử lại.</string>
     <string name="accountsCodeStepCopyAndOpen">Sao chép mã và mở %1$s</string>
     <string name="accountsCodeStepEnter">Nhập mã này trên %1$s:</string>
@@ -411,6 +411,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary đã dùng một lượt đặt lại đã lưu trên %1$s để công việc đang chờ có thể tiếp tục. Ứng dụng đang kiểm tra lại hạn mức.</string>
     <string name="accountsSavedResetUsedChecking">Đã dùng một lượt đặt lại đã lưu trên %1$s. Infinitary đang kiểm tra lại hạn mức.</string>
+    <string name="accountsSetupTokenClient">Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.</string>
+    <string name="accountsSetupTokenMissing">Thiếu tệp mã thiết lập.</string>
+    <string name="accountsSetupTokenRow">Mã thiết lập</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex chưa đăng nhập vào %1$s, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.</string>
     <string name="activityPanelLinesLabel">Các dòng hoạt động</string>
     <string name="attachCancelled">Đã hủy %1$s</string>
@@ -1407,6 +1410,13 @@
     <string name="composerTooLargeForHome">Tin nhắn này quá dài để gửi cùng lúc đến máy tính kia. Hãy gửi ít ảnh hơn hoặc tệp ngắn hơn, hoặc cập nhật Infinitary trên máy tính đó.</string>
     <string name="composerTooLongShorten">Quá dài để gửi. Hãy rút ngắn trước.</string>
     <string name="composerWordsOnly">Chỉ có thể gửi chữ cho đến khi Infinitary được cập nhật. Hãy gỡ ảnh và tệp để gửi tin này.</string>
+    <string name="contributionAskEachChange">Hỏi mỗi thay đổi</string>
+    <string name="contributionAskTaskBody">%2$s hỏi mỗi thay đổi sẽ đi đâu: đến %3$s dưới dạng pull request từ bản fork của bạn, giữ trong %1$s, hoặc build trên máy này mà không có pull request.</string>
+    <string name="contributionAskTaskPick">Thuyền phó của bạn đã chọn %1$s.</string>
+    <string name="contributionAskTaskReason">Vì sao: %1$s</string>
+    <string name="contributionAskTaskTitle">%1$s sẽ đi đâu?</string>
+    <string name="contributionKeepShort">Giữ trong bản fork của tôi</string>
+    <string name="contributionTargetAsk">Các tác vụ mới trong %1$s giờ hỏi mỗi thay đổi sẽ đi đâu.</string>
     <string name="crewAPart">Một phần</string>
     <string name="crewFirstmateLabel">Thuyền phó - %1$s</string>
     <string name="crewModelNames">Tên mô hình của thủy thủ đoàn</string>
@@ -4625,12 +4635,11 @@
     <string name="settingsClaudeTokensCancel">Hủy</string>
     <string name="settingsClaudeTokensClose">Đóng</string>
     <string name="settingsClaudeTokensCodeLabel">Mã từ trang, nếu trang hiển thị</string>
-    <string name="settingsClaudeTokensDescription">Mọi tệp mã trong thư mục này đều đã được Claude sử dụng, trước bất kỳ mã nào đặt trong terminal. Không cần nhập gì.</string>
+    <string name="settingsClaudeTokensDescription">Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.</string>
     <string name="settingsClaudeTokensDigest">Dấu vân tay %1$s</string>
     <string name="settingsClaudeTokensFolder">Thư mục: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Thư mục chưa tồn tại. Thêm mã sẽ tạo nó.</string>
     <string name="settingsClaudeTokensFolderRunSettings">Được nêu trong cài đặt chạy của bạn.</string>
-    <string name="settingsClaudeTokensInUse">Đang dùng</string>
     <string name="settingsClaudeTokensMakePrivate">Đặt riêng tư</string>
     <string name="settingsClaudeTokensMakePrivateFor">Đặt %1$s riêng tư</string>
     <string name="settingsClaudeTokensNone">Chưa có mã nào trong thư mục.</string>
@@ -4641,9 +4650,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s: thuộc về người dùng khác.</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s: người khác có thể đọc nó.</string>
     <string name="settingsClaudeTokensPassedTitle">Đã bỏ qua</string>
-    <string name="settingsClaudeTokensPin">Ghim %1$s</string>
-    <string name="settingsClaudeTokensPinned">Đã ghim</string>
-    <string name="settingsClaudeTokensPinnedUnusable">%1$s đã được ghim nhưng không có mã dùng được, nên tài khoản khác sẽ phục vụ.</string>
     <string name="settingsClaudeTokensProblemBusy">Một mã khác đang được thêm. Hãy chờ nó hoàn tất.</string>
     <string name="settingsClaudeTokensProblemCancelled">Đăng nhập đã bị hủy.</string>
     <string name="settingsClaudeTokensProblemClient">Không thể khởi động ứng dụng khách Claude.</string>
@@ -4658,13 +4664,11 @@
     <string name="settingsClaudeTokensRefused">Thay đổi đó không được áp dụng: tệp hoặc tài khoản không còn nữa.</string>
     <string name="settingsClaudeTokensReplace">Thay mã hiện có</string>
     <string name="settingsClaudeTokensRouteRunSettings">Một chương trình hoặc nhóm mã trong cài đặt chạy của bạn được ưu tiên, nên thư mục này không được dùng.</string>
-    <string name="settingsClaudeTokensRouteSignIn">Không có mã nào ở đây dùng được, nên lần khởi chạy tiếp theo dùng đăng nhập trình duyệt riêng của Claude. Hãy thêm mã để dùng thư mục này.</string>
     <string name="settingsClaudeTokensSendCode">Gửi mã</string>
     <string name="settingsClaudeTokensStart">Bắt đầu đăng nhập</string>
     <string name="settingsClaudeTokensStarting">Đang khởi động Claude…</string>
     <string name="settingsClaudeTokensTerminal">Mã đặt trong terminal bị bỏ qua. Ứng dụng dùng thư mục này.</string>
     <string name="settingsClaudeTokensTitle">Mã thiết lập Claude</string>
-    <string name="settingsClaudeTokensUnpin">Bỏ ghim %1$s</string>
     <string name="settingsClaudeTokensUnusable">Không dùng được</string>
     <string name="settingsClaudeTokensWaiting">Hãy mở địa chỉ này và đăng nhập. Ứng dụng không bao giờ thấy mật khẩu của bạn.</string>
     <string name="settingsCommandStartAtLogin">Khởi chạy thuyền phó và thủy thủ đoàn khi bạn đăng nhập.</string>

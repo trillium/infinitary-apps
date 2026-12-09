@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">يجري استخدام رمز إعداد Claude الذي مُنح لهذا التشغيل.</string>
     <string name="accountsClaudeSetupTokenLabel">عبر رمز إعداد Claude</string>
     <string name="accountsClaudeSetupTokenPaused">رفض Claude رمز الإعداد.</string>
-    <string name="accountsClaudeSetupTokenRefused">توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدله في المكان الذي يقرأه منه أمر الرمز، ثم اضغط «إعادة المحاولة».</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">رفض Claude رمز الإعداد - استبدله ثم اضغط «إعادة المحاولة»</string>
+    <string name="accountsClaudeSetupTokenRefused">توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدل ملف الرمز، ثم اضغط «إعادة المحاولة».</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">رفض Claude رمز الإعداد - استبدل ملف الرمز ثم اضغط «إعادة المحاولة»</string>
     <string name="accountsClaudeSetupTokenRenew">استبدل رمز الإعداد ثم اختر «إعادة المحاولة».</string>
     <string name="accountsCodeStepCopyAndOpen">نسخ الرمز وفتح %1$s</string>
     <string name="accountsCodeStepEnter">أدخل هذا الرمز على %1$s:</string>
@@ -451,6 +451,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">استخدم Infinitary إعادة تعيين محفوظة لـ %1$s كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.</string>
     <string name="accountsSavedResetUsedChecking">استُخدمت إعادة تعيين محفوظة لـ %1$s. يعيد Infinitary التحقق من رصيده.</string>
+    <string name="accountsSetupTokenClient">عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.</string>
+    <string name="accountsSetupTokenMissing">ملف رمز الإعداد مفقود.</string>
+    <string name="accountsSetupTokenRow">رمز الإعداد</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
     <string name="attachCancelled">أُلغي %1$s</string>
@@ -1682,6 +1685,13 @@
     <string name="composerTooLargeForHome">هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث Infinitary هناك.</string>
     <string name="composerTooLongShorten">النص أطول من أن يُرسل. اختصره أولًا.</string>
     <string name="composerWordsOnly">يمكن إرسال الكلمات فقط حتى يتم تحديث Infinitary. أزل الصور والملفات لإرسال هذه الرسالة.</string>
+    <string name="contributionAskEachChange">السؤال عند كل تغيير</string>
+    <string name="contributionAskTaskBody">%2$s يسأل عن وجهة كل تغيير: إلى %3$s كطلب سحب من نسختك المتشعّبة، أو الإبقاء في %1$s، أو البناء على هذا الحاسوب دون طلب سحب.</string>
+    <string name="contributionAskTaskPick">اختار نائب القبطان %1$s.</string>
+    <string name="contributionAskTaskReason">السبب: %1$s</string>
+    <string name="contributionAskTaskTitle">إلى أين يذهب %1$s؟</string>
+    <string name="contributionKeepShort">الإبقاء في نسختي المتشعّبة</string>
+    <string name="contributionTargetAsk">المهام الجديدة في %1$s تسأل الآن عن وجهة كل تغيير.</string>
     <string name="crewAPart">جزء</string>
     <string name="crewFirstmateLabel">نائب القبطان - %1$s</string>
     <string name="crewModelNames">أسماء نماذج الطاقم</string>
@@ -5470,12 +5480,11 @@
     <string name="settingsClaudeTokensCancel">إلغاء</string>
     <string name="settingsClaudeTokensClose">إغلاق</string>
     <string name="settingsClaudeTokensCodeLabel">الرمز من الصفحة، إن عرضت واحدًا</string>
-    <string name="settingsClaudeTokensDescription">كل ملف رمز في هذا المجلد يستخدمه Claude بالفعل، قبل أي رمز مضبوط في الطرفية. لا حاجة إلى استيراد أي شيء.</string>
+    <string name="settingsClaudeTokensDescription">كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.</string>
     <string name="settingsClaudeTokensDigest">البصمة %1$s</string>
     <string name="settingsClaudeTokensFolder">المجلد: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">المجلد غير موجود بعد. إضافة رمز تنشئه.</string>
     <string name="settingsClaudeTokensFolderRunSettings">محدد في إعدادات التشغيل لديك.</string>
-    <string name="settingsClaudeTokensInUse">قيد الاستخدام</string>
     <string name="settingsClaudeTokensMakePrivate">جعله خاصًا</string>
     <string name="settingsClaudeTokensMakePrivateFor">جعل %1$s خاصًا</string>
     <string name="settingsClaudeTokensNone">لا توجد رموز في المجلد بعد.</string>
@@ -5486,9 +5495,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s: يعود إلى مستخدم آخر.</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s: يمكن للآخرين قراءته.</string>
     <string name="settingsClaudeTokensPassedTitle">ملفات تم تجاوزها</string>
-    <string name="settingsClaudeTokensPin">تثبيت %1$s</string>
-    <string name="settingsClaudeTokensPinned">مثبّت</string>
-    <string name="settingsClaudeTokensPinnedUnusable">الحساب %1$s مثبّت لكن ليس لديه رمز صالح، لذا يخدم حساب آخر.</string>
     <string name="settingsClaudeTokensProblemBusy">تتم إضافة رمز آخر. انتظر حتى ينتهي.</string>
     <string name="settingsClaudeTokensProblemCancelled">أُلغي تسجيل الدخول.</string>
     <string name="settingsClaudeTokensProblemClient">تعذّر تشغيل عميل Claude.</string>
@@ -5503,13 +5509,11 @@
     <string name="settingsClaudeTokensRefused">لم يُطبَّق التغيير: الملف أو الحساب لم يعد موجودًا.</string>
     <string name="settingsClaudeTokensReplace">استبدال الرمز الموجود</string>
     <string name="settingsClaudeTokensRouteRunSettings">لبرنامج الرموز أو مجموعتها في إعدادات التشغيل الأولوية، لذا لا يُستخدم هذا المجلد.</string>
-    <string name="settingsClaudeTokensRouteSignIn">لا يوجد هنا رمز صالح للاستخدام، لذا سيستخدم التشغيل التالي تسجيل الدخول عبر متصفح Claude نفسه. أضف رمزًا لاستخدام المجلد بدلًا من ذلك.</string>
     <string name="settingsClaudeTokensSendCode">إرسال الرمز</string>
     <string name="settingsClaudeTokensStart">بدء تسجيل الدخول</string>
     <string name="settingsClaudeTokensStarting">جارٍ تشغيل Claude…</string>
     <string name="settingsClaudeTokensTerminal">الرمز المضبوط في الطرفية يُتجاهل. يستخدم التطبيق هذا المجلد.</string>
     <string name="settingsClaudeTokensTitle">رموز إعداد Claude</string>
-    <string name="settingsClaudeTokensUnpin">إلغاء تثبيت %1$s</string>
     <string name="settingsClaudeTokensUnusable">غير صالح للاستخدام</string>
     <string name="settingsClaudeTokensWaiting">افتح هذا العنوان وسجّل الدخول. لا يرى التطبيق كلمة المرور أبدًا.</string>
     <string name="settingsCommandStartAtLogin">ابدأ نائب القبطان والطاقم عند تسجيل الدخول.</string>

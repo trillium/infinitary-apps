@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">正在使用這次執行取得的 Claude 設定權杖。</string>
     <string name="accountsClaudeSetupTokenLabel">來自 Claude 設定權杖</string>
     <string name="accountsClaudeSetupTokenPaused">Claude 拒絕了設定權杖。</string>
-    <string name="accountsClaudeSetupTokenRefused">工作已暫停，因為 Claude 拒絕了設定權杖。請在權杖指令讀取的地方替換它，然後點一下「再試一次」。</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude 拒絕了設定權杖 - 請替換它，然後點一下「再試一次」</string>
+    <string name="accountsClaudeSetupTokenRefused">工作已暫停，因為 Claude 拒絕了設定權杖。請替換權杖檔案，然後點一下「再試一次」。</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude 拒絕了設定權杖 - 請替換權杖檔案，然後點一下「再試一次」</string>
     <string name="accountsClaudeSetupTokenRenew">替換設定權杖，然後選擇「再試一次」。</string>
     <string name="accountsCodeStepCopyAndOpen">複製代碼並開啟 %1$s</string>
     <string name="accountsCodeStepEnter">在 %1$s 上輸入這組代碼：</string>
@@ -411,6 +411,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">為讓等待中的工作繼續，Infinitary 使用了 %1$s 的一次已儲存的重設。它正在重新檢查額度。</string>
     <string name="accountsSavedResetUsedChecking">已使用 %1$s 的一次已儲存的重設。Infinitary 正在重新檢查它的額度。</string>
+    <string name="accountsSetupTokenClient">此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。</string>
+    <string name="accountsSetupTokenMissing">設定權杖檔案缺失。</string>
+    <string name="accountsSetupTokenRow">設定權杖</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex 尚未登入 %1$s，因此「自動使用已儲存的重設」保持關閉。請在設定中該帳號那一列開啟它，讓 Codex 登入。</string>
     <string name="activityPanelLinesLabel">動態項目</string>
     <string name="attachCancelled">已取消 %1$s</string>
@@ -1407,6 +1410,13 @@
     <string name="composerTooLargeForHome">這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 Infinitary。</string>
     <string name="composerTooLongShorten">太長了，無法傳送。請先縮短。</string>
     <string name="composerWordsOnly">在 Infinitary 更新之前只能傳送文字。請移除圖片和檔案後再傳送。</string>
+    <string name="contributionAskEachChange">每次變更都詢問</string>
+    <string name="contributionAskTaskBody">%2$s 會詢問每一項變更要去哪裡：以來自你的 fork 的拉取請求送到 %3$s，留在 %1$s，或在這台電腦上不發拉取請求直接建置。</string>
+    <string name="contributionAskTaskPick">你的大副選擇了%1$s。</string>
+    <string name="contributionAskTaskReason">原因：%1$s</string>
+    <string name="contributionAskTaskTitle">%1$s應去哪裡？</string>
+    <string name="contributionKeepShort">留在我的 fork</string>
+    <string name="contributionTargetAsk">%1$s 中的新任務現在會詢問每一項變更要去哪裡。</string>
     <string name="crewAPart">一個部分</string>
     <string name="crewFirstmateLabel">大副 - %1$s</string>
     <string name="crewModelNames">船員的模型名稱</string>
@@ -4625,12 +4635,11 @@
     <string name="settingsClaudeTokensCancel">取消</string>
     <string name="settingsClaudeTokensClose">關閉</string>
     <string name="settingsClaudeTokensCodeLabel">頁面顯示的代碼（如果有）</string>
-    <string name="settingsClaudeTokensDescription">此資料夾中的每個權杖檔案都已由 Claude 使用，優先於終端機中設定的任何權杖。無需匯入。</string>
+    <string name="settingsClaudeTokensDescription">此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。</string>
     <string name="settingsClaudeTokensDigest">指紋 %1$s</string>
     <string name="settingsClaudeTokensFolder">資料夾：%1$s</string>
     <string name="settingsClaudeTokensFolderMissing">資料夾尚未存在。新增權杖時會建立它。</string>
     <string name="settingsClaudeTokensFolderRunSettings">由你的執行設定指定。</string>
-    <string name="settingsClaudeTokensInUse">使用中</string>
     <string name="settingsClaudeTokensMakePrivate">設為私人</string>
     <string name="settingsClaudeTokensMakePrivateFor">將 %1$s 設為私人</string>
     <string name="settingsClaudeTokensNone">資料夾中還沒有權杖。</string>
@@ -4641,9 +4650,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s：它屬於另一位使用者。</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s：其他人可以讀取它。</string>
     <string name="settingsClaudeTokensPassedTitle">已略過</string>
-    <string name="settingsClaudeTokensPin">固定 %1$s</string>
-    <string name="settingsClaudeTokensPinned">已固定</string>
-    <string name="settingsClaudeTokensPinnedUnusable">%1$s 已固定，但沒有可用的權杖，所以由其他帳號提供服務。</string>
     <string name="settingsClaudeTokensProblemBusy">正在新增另一個權杖。請等它完成。</string>
     <string name="settingsClaudeTokensProblemCancelled">登入已取消。</string>
     <string name="settingsClaudeTokensProblemClient">無法啟動 Claude 用戶端。</string>
@@ -4658,13 +4664,11 @@
     <string name="settingsClaudeTokensRefused">變更未生效：檔案或帳號已不存在。</string>
     <string name="settingsClaudeTokensReplace">取代現有權杖</string>
     <string name="settingsClaudeTokensRouteRunSettings">你的執行設定中的權杖程式或權杖池優先，所以不使用此資料夾。</string>
-    <string name="settingsClaudeTokensRouteSignIn">這裡沒有可用的權杖，所以下次啟動會使用 Claude 本身的瀏覽器登入。新增權杖即可改用此資料夾。</string>
     <string name="settingsClaudeTokensSendCode">傳送代碼</string>
     <string name="settingsClaudeTokensStart">開始登入</string>
     <string name="settingsClaudeTokensStarting">正在啟動 Claude…</string>
     <string name="settingsClaudeTokensTerminal">終端機中設定的權杖會被忽略。App 使用此資料夾。</string>
     <string name="settingsClaudeTokensTitle">Claude 設定權杖</string>
-    <string name="settingsClaudeTokensUnpin">取消固定 %1$s</string>
     <string name="settingsClaudeTokensUnusable">無法使用</string>
     <string name="settingsClaudeTokensWaiting">開啟此網址並登入。App 絕不會看到你的密碼。</string>
     <string name="settingsCommandStartAtLogin">登入時開始你的大副和船員。</string>

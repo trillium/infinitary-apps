@@ -392,6 +392,9 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
+accountsSetupTokenClient		
+accountsSetupTokenMissing		
+accountsSetupTokenRow		
 accountsUseSavedResetsSignInFirst	account	
 activityPanelLinesLabel		
 attachCancelled	name	
@@ -1294,6 +1297,13 @@ composerTextTooBig	max
 composerTooLargeForHome		
 composerTooLongShorten		
 composerWordsOnly		
+contributionAskEachChange		
+contributionAskTaskBody	fork,project,upstream	
+contributionAskTaskPick	pick	
+contributionAskTaskReason	reason	
+contributionAskTaskTitle	task	
+contributionKeepShort		
+contributionTargetAsk	project	
 crewAPart		
 crewFirstmateLabel	state	
 crewModelNames		
@@ -4289,7 +4299,6 @@ settingsClaudeTokensDigest	digest
 settingsClaudeTokensFolder	path	
 settingsClaudeTokensFolderMissing		
 settingsClaudeTokensFolderRunSettings		
-settingsClaudeTokensInUse		
 settingsClaudeTokensMakePrivate		
 settingsClaudeTokensMakePrivateFor	name	
 settingsClaudeTokensNone		
@@ -4300,9 +4309,6 @@ settingsClaudeTokensPassedNotFile	name
 settingsClaudeTokensPassedNotOwn	name	
 settingsClaudeTokensPassedOpen	name	
 settingsClaudeTokensPassedTitle		
-settingsClaudeTokensPin	account	
-settingsClaudeTokensPinned		
-settingsClaudeTokensPinnedUnusable	account	
 settingsClaudeTokensProblemBusy		
 settingsClaudeTokensProblemCancelled		
 settingsClaudeTokensProblemClient		
@@ -4317,13 +4323,11 @@ settingsClaudeTokensProblemWrite
 settingsClaudeTokensRefused		
 settingsClaudeTokensReplace		
 settingsClaudeTokensRouteRunSettings		
-settingsClaudeTokensRouteSignIn		
 settingsClaudeTokensSendCode		
 settingsClaudeTokensStart		
 settingsClaudeTokensStarting		
 settingsClaudeTokensTerminal		
 settingsClaudeTokensTitle		
-settingsClaudeTokensUnpin	account	
 settingsClaudeTokensUnusable		
 settingsClaudeTokensWaiting		
 settingsCommandStartAtLogin		

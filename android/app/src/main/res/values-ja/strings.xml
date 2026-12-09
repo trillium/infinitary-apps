@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">この実行に渡された Claude のセットアップトークンを使用中です。</string>
     <string name="accountsClaudeSetupTokenLabel">Claude のセットアップトークン経由</string>
     <string name="accountsClaudeSetupTokenPaused">Claude がセットアップトークンを拒否しました。</string>
-    <string name="accountsClaudeSetupTokenRefused">Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンコマンドが読み取る場所でトークンを置き換えてから、「もう一度試す」を押してください。</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude がセットアップトークンを拒否しました - 置き換えてから「もう一度試す」を押してください</string>
+    <string name="accountsClaudeSetupTokenRefused">Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンファイルを置き換えてから、「もう一度試す」を押してください。</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude がセットアップトークンを拒否しました - トークンファイルを置き換えてから「もう一度試す」を押してください</string>
     <string name="accountsClaudeSetupTokenRenew">セットアップトークンを置き換えてから、「もう一度試す」を選んでください。</string>
     <string name="accountsCodeStepCopyAndOpen">コードをコピーして %1$s を開く</string>
     <string name="accountsCodeStepEnter">%1$s でこのコードを入力してください：</string>
@@ -411,6 +411,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">待っている作業を続けるため、Infinitary が %1$s の保存済みのリセットを使いました。利用枠を読み取り直しています。</string>
     <string name="accountsSavedResetUsedChecking">%1$s の保存済みのリセットを使いました。Infinitary が利用枠を読み取り直しています。</string>
+    <string name="accountsSetupTokenClient">この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。</string>
+    <string name="accountsSetupTokenMissing">セットアップトークンのファイルがありません。</string>
+    <string name="accountsSetupTokenRow">セットアップトークン</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex はまだ %1$s にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。</string>
     <string name="activityPanelLinesLabel">アクティビティの行</string>
     <string name="attachCancelled">%1$s を取り消しました</string>
@@ -1407,6 +1410,13 @@
     <string name="composerTooLargeForHome">このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの Infinitary を更新してください。</string>
     <string name="composerTooLongShorten">長すぎて送信できません。先に短くしてください。</string>
     <string name="composerWordsOnly">Infinitary が更新されるまで、送れるのは文字だけです。送るには画像とファイルを取り除いてください。</string>
+    <string name="contributionAskEachChange">変更ごとに尋ねる</string>
+    <string name="contributionAskTaskBody">%2$s は、変更ごとの行き先を尋ねます: フォークからのプルリクエストとして %3$s へ、%1$s に保持、またはこのコンピューターでプルリクエストなしでビルド。</string>
+    <string name="contributionAskTaskPick">一等航海士は%1$sを選びました。</string>
+    <string name="contributionAskTaskReason">理由：%1$s</string>
+    <string name="contributionAskTaskTitle">%1$s はどこへ送りますか？</string>
+    <string name="contributionKeepShort">フォーク内に残す</string>
+    <string name="contributionTargetAsk">%1$s の新しいタスクは、変更ごとに行き先を尋ねます。</string>
     <string name="crewAPart">パート</string>
     <string name="crewFirstmateLabel">一等航海士 - %1$s</string>
     <string name="crewModelNames">乗組員のモデル名</string>
@@ -4625,12 +4635,11 @@
     <string name="settingsClaudeTokensCancel">キャンセル</string>
     <string name="settingsClaudeTokensClose">閉じる</string>
     <string name="settingsClaudeTokensCodeLabel">ページにコードが表示された場合はそのコード</string>
-    <string name="settingsClaudeTokensDescription">このフォルダのトークンファイルは、ターミナルで設定されたトークンより先に、すでに Claude が使っています。取り込みは不要です。</string>
+    <string name="settingsClaudeTokensDescription">このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。</string>
     <string name="settingsClaudeTokensDigest">フィンガープリント %1$s</string>
     <string name="settingsClaudeTokensFolder">フォルダ: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">フォルダがまだありません。トークンを追加すると作成されます。</string>
     <string name="settingsClaudeTokensFolderRunSettings">実行設定で指定されています。</string>
-    <string name="settingsClaudeTokensInUse">使用中</string>
     <string name="settingsClaudeTokensMakePrivate">非公開にする</string>
     <string name="settingsClaudeTokensMakePrivateFor">%1$s を非公開にする</string>
     <string name="settingsClaudeTokensNone">フォルダにトークンはまだありません。</string>
@@ -4641,9 +4650,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s: 別のユーザーのものです。</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s: 他のユーザーが読み取れます。</string>
     <string name="settingsClaudeTokensPassedTitle">スキップしたファイル</string>
-    <string name="settingsClaudeTokensPin">%1$s を固定</string>
-    <string name="settingsClaudeTokensPinned">固定済み</string>
-    <string name="settingsClaudeTokensPinnedUnusable">%1$s は固定されていますが使えるトークンがないため、別のアカウントが使われます。</string>
     <string name="settingsClaudeTokensProblemBusy">別のトークンを追加中です。完了するまでお待ちください。</string>
     <string name="settingsClaudeTokensProblemCancelled">サインインはキャンセルされました。</string>
     <string name="settingsClaudeTokensProblemClient">Claude クライアントを起動できませんでした。</string>
@@ -4658,13 +4664,11 @@
     <string name="settingsClaudeTokensRefused">変更は適用されませんでした。ファイルまたはアカウントがなくなっています。</string>
     <string name="settingsClaudeTokensReplace">既存のトークンを置き換える</string>
     <string name="settingsClaudeTokensRouteRunSettings">実行設定のトークンプログラムまたはプールが優先されるため、このフォルダは使われません。</string>
-    <string name="settingsClaudeTokensRouteSignIn">ここに使えるトークンがないため、次回の起動では Claude 自身のブラウザサインインを使います。フォルダを使うにはトークンを追加してください。</string>
     <string name="settingsClaudeTokensSendCode">コードを送信</string>
     <string name="settingsClaudeTokensStart">サインインを開始</string>
     <string name="settingsClaudeTokensStarting">Claude を起動しています…</string>
     <string name="settingsClaudeTokensTerminal">ターミナルで設定されたトークンは無視されます。アプリはこのフォルダを使います。</string>
     <string name="settingsClaudeTokensTitle">Claude セットアップトークン</string>
-    <string name="settingsClaudeTokensUnpin">%1$s の固定を解除</string>
     <string name="settingsClaudeTokensUnusable">使用不可</string>
     <string name="settingsClaudeTokensWaiting">このアドレスを開いてサインインしてください。アプリがパスワードを見ることはありません。</string>
     <string name="settingsCommandStartAtLogin">サインインしたときに一等航海士と乗組員を開始します。</string>

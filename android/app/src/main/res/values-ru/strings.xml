@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">Используется токен настройки Claude, выданный этому запуску.</string>
     <string name="accountsClaudeSetupTokenLabel">по токену настройки Claude</string>
     <string name="accountsClaudeSetupTokenPaused">Claude отклонил токен настройки.</string>
-    <string name="accountsClaudeSetupTokenRefused">Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude отклонил токен настройки — замените его, затем нажмите «Попробовать снова»</string>
+    <string name="accountsClaudeSetupTokenRefused">Работа приостановлена, потому что Claude отклонил токен настройки. Замените файл токена, затем нажмите «Попробовать снова».</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude отклонил токен настройки — замените файл токена, затем нажмите «Попробовать снова»</string>
     <string name="accountsClaudeSetupTokenRenew">Замените токен настройки, затем выберите «Попробовать снова».</string>
     <string name="accountsCodeStepCopyAndOpen">Скопировать код и открыть %1$s</string>
     <string name="accountsCodeStepEnter">Введите этот код на %1$s:</string>
@@ -435,6 +435,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary использовал сохранённый сброс аккаунта %1$s, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.</string>
     <string name="accountsSavedResetUsedChecking">Использован сохранённый сброс аккаунта %1$s. Infinitary снова проверяет его лимит.</string>
+    <string name="accountsSetupTokenClient">Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.</string>
+    <string name="accountsSetupTokenMissing">Файл токена настройки отсутствует.</string>
+    <string name="accountsSetupTokenRow">Токен настройки</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ещё не вошёл в аккаунт %1$s, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
     <string name="attachCancelled">Отменено: %1$s</string>
@@ -1572,6 +1575,13 @@
     <string name="composerTooLargeForHome">Это сообщение слишком большое, чтобы отправить его на другой компьютер за один раз. Приложите меньше изображений или более короткие файлы либо обновите Infinitary на том компьютере.</string>
     <string name="composerTooLongShorten">Слишком длинное для отправки. Сначала сократите его.</string>
     <string name="composerWordsOnly">Пока Infinitary не обновят, можно отправлять только текст. Удалите изображения и файлы, чтобы отправить это сообщение.</string>
+    <string name="contributionAskEachChange">Спрашивать о каждом изменении</string>
+    <string name="contributionAskTaskBody">%2$s спрашивает, куда идёт каждое изменение: в %3$s как pull request из вашего форка, остаётся в %1$s или собирается на этом компьютере без него.</string>
+    <string name="contributionAskTaskPick">Ваш старпом выбрал %1$s.</string>
+    <string name="contributionAskTaskReason">Почему: %1$s</string>
+    <string name="contributionAskTaskTitle">Куда направить %1$s?</string>
+    <string name="contributionKeepShort">Оставить в моём форке</string>
+    <string name="contributionTargetAsk">Новые задачи в %1$s теперь спрашивают, куда идёт каждое изменение.</string>
     <string name="crewAPart">Часть</string>
     <string name="crewFirstmateLabel">Старпом — %1$s</string>
     <string name="crewModelNames">Названия моделей экипажа</string>
@@ -5132,12 +5142,11 @@
     <string name="settingsClaudeTokensCancel">Отменить</string>
     <string name="settingsClaudeTokensClose">Закрыть</string>
     <string name="settingsClaudeTokensCodeLabel">Код со страницы, если она его показывает</string>
-    <string name="settingsClaudeTokensDescription">Claude уже использует каждый файл токена в этой папке, прежде любого токена, заданного в терминале. Ничего импортировать не нужно.</string>
+    <string name="settingsClaudeTokensDescription">Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.</string>
     <string name="settingsClaudeTokensDigest">Отпечаток %1$s</string>
     <string name="settingsClaudeTokensFolder">Папка: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Папки ещё нет. Она появится, когда вы добавите токен.</string>
     <string name="settingsClaudeTokensFolderRunSettings">Указана в ваших настройках запуска.</string>
-    <string name="settingsClaudeTokensInUse">Используется</string>
     <string name="settingsClaudeTokensMakePrivate">Сделать личным</string>
     <string name="settingsClaudeTokensMakePrivateFor">Сделать файл %1$s личным</string>
     <string name="settingsClaudeTokensNone">В папке пока нет токенов.</string>
@@ -5148,9 +5157,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s: файл принадлежит другому пользователю.</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s: его могут читать другие люди.</string>
     <string name="settingsClaudeTokensPassedTitle">Пропущены</string>
-    <string name="settingsClaudeTokensPin">Закрепить аккаунт %1$s</string>
-    <string name="settingsClaudeTokensPinned">Закреплён</string>
-    <string name="settingsClaudeTokensPinnedUnusable">Аккаунт %1$s закреплён, но у него нет пригодного токена, поэтому работает другой аккаунт.</string>
     <string name="settingsClaudeTokensProblemBusy">Сейчас добавляется другой токен. Дождитесь, пока это закончится.</string>
     <string name="settingsClaudeTokensProblemCancelled">Вход отменён.</string>
     <string name="settingsClaudeTokensProblemClient">Не удалось запустить клиент Claude.</string>
@@ -5165,13 +5171,11 @@
     <string name="settingsClaudeTokensRefused">Изменение не применилось: файла или аккаунта больше нет.</string>
     <string name="settingsClaudeTokensReplace">Заменить существующий токен</string>
     <string name="settingsClaudeTokensRouteRunSettings">Программа или набор токенов в ваших настройках запуска идут первыми, поэтому эта папка не используется.</string>
-    <string name="settingsClaudeTokensRouteSignIn">Здесь нет пригодного токена, поэтому следующий запуск использует вход Claude через браузер. Добавьте токен, чтобы вместо этого использовать папку.</string>
     <string name="settingsClaudeTokensSendCode">Отправить код</string>
     <string name="settingsClaudeTokensStart">Начать вход</string>
     <string name="settingsClaudeTokensStarting">Запускаем Claude…</string>
     <string name="settingsClaudeTokensTerminal">Токен, заданный в терминале, не учитывается. Приложение использует эту папку.</string>
     <string name="settingsClaudeTokensTitle">Токены настройки Claude</string>
-    <string name="settingsClaudeTokensUnpin">Открепить аккаунт %1$s</string>
     <string name="settingsClaudeTokensUnusable">Непригоден</string>
     <string name="settingsClaudeTokensWaiting">Откройте этот адрес и войдите. Приложение никогда не видит ваш пароль.</string>
     <string name="settingsCommandStartAtLogin">Запускать старпома и экипаж при входе в систему.</string>

@@ -58,8 +58,8 @@
     <string name="accountsClaudeSetupTokenInUse">Se usa el token de configuración de Claude que recibió esta ejecución.</string>
     <string name="accountsClaudeSetupTokenLabel">con un token de configuración de Claude</string>
     <string name="accountsClaudeSetupTokenPaused">Claude rechazó el token de configuración.</string>
-    <string name="accountsClaudeSetupTokenRefused">El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplázalo donde lo lee el comando del token y pulsa Volver a intentar.</string>
-    <string name="accountsClaudeSetupTokenRefusedLine">Claude rechazó el token de configuración: reemplázalo y pulsa Volver a intentar</string>
+    <string name="accountsClaudeSetupTokenRefused">El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplaza el archivo del token y pulsa Volver a intentar.</string>
+    <string name="accountsClaudeSetupTokenRefusedLine">Claude rechazó el token de configuración: reemplaza el archivo del token y pulsa Volver a intentar</string>
     <string name="accountsClaudeSetupTokenRenew">Reemplaza el token de configuración y elige Volver a intentar.</string>
     <string name="accountsCodeStepCopyAndOpen">Copiar código y abrir %1$s</string>
     <string name="accountsCodeStepEnter">Escribe este código en %1$s:</string>
@@ -427,6 +427,9 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary usó un restablecimiento guardado de %1$s para que el trabajo en espera continúe. Vuelve a consultar la asignación.</string>
     <string name="accountsSavedResetUsedChecking">Se usó un restablecimiento guardado de %1$s. Infinitary vuelve a consultar su asignación.</string>
+    <string name="accountsSetupTokenClient">Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.</string>
+    <string name="accountsSetupTokenMissing">Falta el archivo del token de configuración.</string>
+    <string name="accountsSetupTokenRow">Token de configuración</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex todavía no inició sesión en %1$s, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex.</string>
     <string name="activityPanelLinesLabel">Líneas de actividad</string>
     <string name="attachCancelled">Se canceló %1$s</string>
@@ -1517,6 +1520,13 @@
     <string name="composerTooLargeForHome">Este mensaje es demasiado largo para enviarlo de una vez a la otra computadora. Envía menos imágenes o archivos más cortos con él, o actualiza Infinitary allí.</string>
     <string name="composerTooLongShorten">Demasiado largo para enviar. Acórtalo primero.</string>
     <string name="composerWordsOnly">Solo se pueden enviar palabras hasta que se actualice Infinitary. Quita las imágenes y los archivos para enviar esto.</string>
+    <string name="contributionAskEachChange">Preguntar en cada cambio</string>
+    <string name="contributionAskTaskBody">%2$s pregunta a dónde va cada cambio: a %3$s como pull request desde tu bifurcación, guardado en %1$s, o compilado en este ordenador sin uno.</string>
+    <string name="contributionAskTaskPick">Tu primer oficial eligió %1$s.</string>
+    <string name="contributionAskTaskReason">Por qué: %1$s</string>
+    <string name="contributionAskTaskTitle">¿A dónde va %1$s?</string>
+    <string name="contributionKeepShort">Mantener en mi bifurcación</string>
+    <string name="contributionTargetAsk">Las tareas nuevas en %1$s ahora preguntan a dónde va cada cambio.</string>
     <string name="crewAPart">Una parte</string>
     <string name="crewFirstmateLabel">Primer oficial - %1$s</string>
     <string name="crewModelNames">Nombres de los modelos de la tripulación</string>
@@ -4963,12 +4973,11 @@
     <string name="settingsClaudeTokensCancel">Cancelar</string>
     <string name="settingsClaudeTokensClose">Cerrar</string>
     <string name="settingsClaudeTokensCodeLabel">Código de la página, si muestra uno</string>
-    <string name="settingsClaudeTokensDescription">Claude ya usa cada archivo de token de esta carpeta, antes que cualquier token definido en una terminal. No hay nada que importar.</string>
+    <string name="settingsClaudeTokensDescription">Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.</string>
     <string name="settingsClaudeTokensDigest">Huella %1$s</string>
     <string name="settingsClaudeTokensFolder">Carpeta: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">La carpeta aún no existe. Al añadir un token se crea.</string>
     <string name="settingsClaudeTokensFolderRunSettings">Indicada en tus ajustes de ejecución.</string>
-    <string name="settingsClaudeTokensInUse">En uso</string>
     <string name="settingsClaudeTokensMakePrivate">Hacer privado</string>
     <string name="settingsClaudeTokensMakePrivateFor">Hacer privado %1$s</string>
     <string name="settingsClaudeTokensNone">Aún no hay tokens en la carpeta.</string>
@@ -4979,9 +4988,6 @@
     <string name="settingsClaudeTokensPassedNotOwn">%1$s: pertenece a otro usuario.</string>
     <string name="settingsClaudeTokensPassedOpen">%1$s: otras personas pueden leerlo.</string>
     <string name="settingsClaudeTokensPassedTitle">Omitidos</string>
-    <string name="settingsClaudeTokensPin">Fijar %1$s</string>
-    <string name="settingsClaudeTokensPinned">Fijado</string>
-    <string name="settingsClaudeTokensPinnedUnusable">%1$s está fijada pero no tiene un token utilizable, así que sirve otra cuenta.</string>
     <string name="settingsClaudeTokensProblemBusy">Se está añadiendo otro token. Espera a que termine.</string>
     <string name="settingsClaudeTokensProblemCancelled">Se canceló el inicio de sesión.</string>
     <string name="settingsClaudeTokensProblemClient">No se pudo iniciar el cliente de Claude.</string>
@@ -4996,13 +5002,11 @@
     <string name="settingsClaudeTokensRefused">El cambio no se aplicó: el archivo o la cuenta ya no existe.</string>
     <string name="settingsClaudeTokensReplace">Reemplazar el token existente</string>
     <string name="settingsClaudeTokensRouteRunSettings">Un programa o grupo de tokens de tus ajustes de ejecución tiene prioridad, así que esta carpeta no se usa.</string>
-    <string name="settingsClaudeTokensRouteSignIn">Ningún token de aquí es utilizable, así que el próximo inicio usa el inicio de sesión del navegador de Claude. Añade un token para usar la carpeta.</string>
     <string name="settingsClaudeTokensSendCode">Enviar código</string>
     <string name="settingsClaudeTokensStart">Iniciar sesión</string>
     <string name="settingsClaudeTokensStarting">Iniciando Claude…</string>
     <string name="settingsClaudeTokensTerminal">Un token definido en la terminal se ignora. La app usa esta carpeta.</string>
     <string name="settingsClaudeTokensTitle">Tokens de configuración de Claude</string>
-    <string name="settingsClaudeTokensUnpin">Desfijar %1$s</string>
     <string name="settingsClaudeTokensUnusable">No utilizable</string>
     <string name="settingsClaudeTokensWaiting">Abre esta dirección e inicia sesión. La app nunca ve tu contraseña.</string>
     <string name="settingsCommandStartAtLogin">Iniciar tu primer oficial y tu tripulación cuando inicies sesión.</string>

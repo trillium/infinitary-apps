@@ -4,7 +4,7 @@
       "id": "sign-in-card-use-a-setup-token",
       "kind": "improvement",
       "title": "Use a setup token from a Claude sign-in card",
-      "body": "On a Mac, the card that asks you to sign in to a Claude account once more now also offers Use a setup token. Sign in stays the main choice. The first mate then gets that account a setup-token file on that computer, and the account is used within a minute with no restart and no browser sign-in.",
+      "body": "On a Mac, the card that asks you to sign in to a Claude account once more now also offers Use a setup token. Sign in stays the main choice. Choosing the setup token closes the card; the account is used within a minute of a setup-token file for its email appearing in your Claude tokens folder, with no restart.",
       "area": "subscriptions",
       "noPicture": "A button on an existing card; no new view to show.",
       "noDocsSite": "The public docs site does not cover setup-token files. The app's own page docs/claude-client.md does.",

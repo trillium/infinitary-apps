@@ -332,16 +332,25 @@ export async function startComputerAccounts(
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // A token file placed in the folder is an account within a minute, with no restart.
-      setInterval(() => void adoptTokenFiles(), 60_000),
+      setInterval(() => void adoptTokenFiles(true), 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
     ];
     for (const timer of timers) timer.unref();
   }
-  const adoptTokenFiles = async (): Promise<void> => {
+  const adoptTokenFiles = async (reportChange: boolean): Promise<void> => {
     if (!tokenDir) return;
+    const served = () =>
+      vault
+        .list()
+        .filter((account) => vault.setupTokens.has(account.id))
+        .map((account) => account.id)
+        .join();
+    const before = served();
     try {
       const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
+      // The home learns of a changed account now, not at the next allowance report.
+      if (reportChange && served() !== before) void readAllowance("account-changed");
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         options.log?.(
@@ -354,7 +363,7 @@ export async function startComputerAccounts(
       options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
     }
   };
-  await adoptTokenFiles();
+  await adoptTokenFiles(false);
   const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
     if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
     const status =

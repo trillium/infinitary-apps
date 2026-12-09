@@ -34,6 +34,8 @@ export type TokenFolderScan = {
   tokens: PoolToken[];
   /** The files named like a token that were passed over, by name and plain reason, for Settings. */
   passed: PassedFile[];
+  /** The folder or a file in it could not be read, so the scan says nothing of what is there. */
+  unreadable?: boolean;
 };
 
 type FolderDeps = {
@@ -55,7 +57,10 @@ export async function scanTokenFolder(
   let names: string[];
   try {
     names = (await readdir(folder)).sort();
-  } catch {
+  } catch (error) {
+    // A folder that is not there holds none; one that could not be read says
+    // nothing about its files, so no adopt may treat it as empty.
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") scan.unreadable = true;
     return scan;
   }
   for (const name of names) {
@@ -76,7 +81,8 @@ export async function scanTokenFolder(
       } else if ((info.mode & 0o077) !== 0) {
         scan.passed.push({ name, reason: "open" });
       } else scan.tokens.push({ account, file });
-    } catch {
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") scan.unreadable = true;
       scan.passed.push({ name, reason: "not-file" });
     }
   }

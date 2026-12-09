@@ -1363,8 +1363,11 @@ export async function createServices(
     router,
     broadcastEvent,
     offerAnswers,
-    // A computer that runs work is a Mac; the home adopts only as a Mac app.
-    adoptsSetupTokens: (computer) => computer !== null || tokenDir !== undefined,
+    // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
+    adoptsSetupTokens: (computer) =>
+      computer === null
+        ? tokenDir !== undefined
+        : devices.list().some((device) => device.id === computer && device.system === "macos"),
     vault,
     homeQuota,
     firstmate,

@@ -1,8 +1,8 @@
 import { connect, isIP, type Socket } from "node:net";
 
 /**
- * The loopback relay's entry (docs/task-browser.md, "Installed browser
- * engines"): the one process that holds a task browser's connections to
+ * The loopback relay's entry (docs/task-browser.md, "Where a page may
+ * go"): the one process that holds a task browser's connections to
  * programs on this computer, such as a task's dev server, so a command that
  * ends every program with a socket on that server's port, as
  * `lsof -ti tcp:PORT | xargs kill` does, ends this process and never the

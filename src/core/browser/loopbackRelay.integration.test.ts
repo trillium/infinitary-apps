@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { createServer as createHttpServer } from "node:http";
 import { createServer, connect as netConnect, type Server, type Socket } from "node:net";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import type { HostChildSpawner } from "../host";
 import { loopbackPeers } from "../placed/loopbackCaller";
 import { forkChildProcess } from "../sql/forkChildProcess";
@@ -14,19 +14,15 @@ import {
 import { LoopbackRelay } from "./loopbackRelay";
 
 /**
- * A task browser's loopback relay (docs/task-browser.md, "Installed browser
- * engines"), the fix for a task's port-kill stop that ended the first mate:
- * `lsof -ti tcp:PORT | xargs kill` lists every program with a socket on the
- * port, and the guard that carried the page's live socket to the task's
- * dev server ran inside the app. Here the real guard carries real
- * connections to a server on this computer through the real relay
+ * A task browser's loopback relay (docs/task-browser.md, "Where a page may
+ * go"): a stop such as `lsof -ti tcp:PORT | xargs kill` ends every program
+ * the system lists with a socket on a task's server's port, and that list
+ * must hold the relay, never the app's own process. The real guard carries
+ * real connections to servers on this computer through the real relay
  * process, and the system's own socket table says who holds them.
  */
 
 const ENTRY = fileURLToPath(new URL("./loopbackRelayProcess.ts", import.meta.url));
-
-// A relay starts in about a tenth of a second here; each case starts one or two.
-vi.setConfig({ testTimeout: 20_000 });
 
 const open: { close: () => void }[] = [];
 
@@ -212,12 +208,17 @@ describe("a task browser's loopback relay", () => {
 
   it("dials only a loopback address, refusing any other undialed", async () => {
     const relay = relaySpawner();
+    const server = await echoServer();
     const loopback = new LoopbackRelay(relay.spawner);
     open.push(loopback);
-    const socket = loopback.connect("192.0.2.1", 80);
-    const code = await new Promise((resolve) =>
-      socket.once("error", (error: NodeJS.ErrnoException) => resolve(error.code)),
-    );
-    expect(code).toBe("EACCES");
+    // The unspecified address, which a Mac or Linux carries to a server
+    // here when dialed: only the refusal keeps it from connecting.
+    const socket = loopback.connect("0.0.0.0", server.port);
+    const answer = await new Promise((resolve) => {
+      socket.once("connect", () => resolve("connected"));
+      socket.once("error", (error: NodeJS.ErrnoException) => resolve(error.code));
+    });
+    expect(answer).toBe("EACCES");
+    expect(server.accepted).toEqual([]);
   });
 });

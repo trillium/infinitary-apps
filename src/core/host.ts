@@ -795,7 +795,7 @@ export type HostCapabilities = {
   /**
    * Starts a task browser's loopback relay
    * (src/core/browser/loopbackRelayProcess.ts, docs/task-browser.md,
-   * "Installed browser engines"): the process that holds the browser's
+   * "Where a page may go"): the process that holds the browser's
    * connections to programs on this computer, so a command ending every
    * program with a socket on a task's server's port never ends the core's.
    * Electron spawns a utility process; a test forks the same entry with

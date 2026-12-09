@@ -3,8 +3,8 @@ import type { HostChildProcess, HostChildSpawner } from "../host";
 import type { RelayChildMessage, RelayParentMessage } from "./loopbackRelayProcess";
 
 /**
- * A task browser's loopback relay (docs/task-browser.md, "Installed browser
- * engines"): its connection guard's way to a program on this computer, such
+ * A task browser's loopback relay (docs/task-browser.md, "Where a page may
+ * go"): its connection guard's way to a program on this computer, such
  * as a task's dev server, through a process of its own
  * (./loopbackRelayProcess.ts), so the app's own process never holds a
  * socket on that program's port. A crewmate that stops its server with a
@@ -135,9 +135,10 @@ class RelayedSocket extends Duplex {
 
   /**
    * The relay process ended. A connection still opening fails as a reset
-   * one does, so the guard tries no other address and reads it as not
-   * reached; an open one closes without an error event, as the guard and
-   * an http request read a closed socket.
+   * one does, which the guard reads as an address that did not answer,
+   * never as one with no route, and goes on to its next address through a
+   * fresh relay; an open one closes without an error event, as the guard
+   * and an http request read a closed socket.
    */
   relayEnded(): void {
     if (this.destroyed) return;

@@ -151,7 +151,8 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
   await expect
     .element(page.getByRole("tab", { name: "Intelligence", exact: true, selected: true }))
     .toBeVisible();
-  expect(document.activeElement).toBe(customReaderField());
+  // The filled-in field paints before the dialog's effects move focus to it.
+  await expect.poll(() => document.activeElement).toBe(customReaderField());
   expect(customApproval()?.textContent).toBe(COMMAND);
   expect(bridge.requests("inf:accounts:custom:save")).toEqual([]);
 

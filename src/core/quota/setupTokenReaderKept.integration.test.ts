@@ -6,6 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ownAllowance } from "../accounts/ownAccounts";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import { claudeAvailableModels } from "../claude/claudeModels";
+import { startComputerAccounts } from "../helper/accounts";
 import { absentKeychain } from "../host";
 import { appPathsFor } from "../paths";
 import { AccountVault } from "../pi/accountVault";
@@ -116,7 +117,7 @@ describe("an allowance reader on a setup-token account", () => {
       windows: [{ id: "seven_day", percentRemaining: 62, resetsAtMs: resetsAt }],
     });
 
-    // A token turn's own reading says 10% used; it is not a second row nor the first's windows.
+    // A token turn's own reading says 90% used, 10% left; it is not a second row nor the first's windows.
     run.homeQuota.recordClaudeRateLimit(run.id, {
       status: "allowed",
       windowId: "seven_day",
@@ -158,5 +159,53 @@ describe("an allowance reader on a setup-token account", () => {
     run.vault.setAllowanceReader(run.id, run.command);
     await run.allowance.limitRefused(run.id, () => run.homeQuota.quota.latest());
     expect(run.vault.cutOff(run.id)).toMatchObject({ class: "no_headroom", resetsAt });
+  });
+});
+
+describe("an allowance reader on a setup-token account on a computer that runs work", () => {
+  it("keeps the reader's one row when a turn here records its own reading", async () => {
+    const root = scratchDir("token-reader-work-");
+    const tokens = join(root, "claude-tokens");
+    mkdirSync(tokens, { mode: 0o700 });
+    writeFileSync(join(tokens, "ada@example.com.token"), "sk-ant-oat01-reader-test\n", {
+      mode: 0o600,
+    });
+    const terminal = join(root, ".claude");
+    mkdirSync(terminal, { mode: 0o700 });
+    const accounts = await startComputerAccounts({
+      dataDir: join(root, "data"),
+      clock: false,
+      onAllowance: () => {},
+      tokenDir: tokens,
+      claude: {
+        available: () => true,
+        configDir: () => terminal,
+        run: async () => ({ code: 0, stdout: "{}", stderr: "" }),
+      },
+    });
+    try {
+      const account = accounts.vault.list("anthropic-claude")[0];
+      if (!account) throw new Error("the token file was not adopted");
+      const resetsAt = Date.now() + 24 * 3600_000;
+      const answer = join(root, "quota-server.json");
+      writeFileSync(answer, JSON.stringify(reading(62, resetsAt)));
+      accounts.setAllowanceReader?.(account.id, readerCommand(answer));
+      await accounts.readAllowance("demand");
+      accounts.recordTokenReading(account.id, {
+        status: "allowed",
+        windowId: "seven_day",
+        utilization: 0.9,
+        resetsAt,
+      });
+      await accounts.readAllowance("pushed");
+      const rows = accounts.allowance()?.providers.filter((row) => row.accountId === account.id);
+      expect(rows).toHaveLength(1);
+      expect(rows?.[0]).toMatchObject({
+        plan: "Quota server",
+        windows: [{ id: "seven_day", percentRemaining: 62 }],
+      });
+    } finally {
+      accounts.close();
+    }
   });
 });

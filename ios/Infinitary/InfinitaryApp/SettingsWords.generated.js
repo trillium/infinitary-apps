@@ -24180,7 +24180,7 @@ ${events}` : prompt;
     const readerAge = account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0;
     const sub = account.setupToken ? [accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ") : account.access ? [
       CLAUDE_ACCESS_LABEL[account.access],
-      account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0
+      readerAge
     ].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
       identity,

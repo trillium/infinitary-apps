@@ -590,7 +590,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
   The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, shows a Reader tag and its reading's age, and a 429 asks it (`tokenReaderOf`, `ownAllowance`, `src/core/accounts/ownAccounts.ts`).
   With a reader, its reading is the account's one row and a turn's reading adds no second one, unless a run's settings name a quota source that answers first (`docs/quota.md`, "A reading from outside").
-  A reader is saved per account row; one command pointed at the person's own quota server, saved on each token row, gives each its allowance from one place, and the home sends it to a computer that runs work.
+  A reader is saved per account row and runs with no input naming the account, so each token row takes a command that asks the person's quota server for that row's account; the home sends it to a computer that runs work.
 - **Disconnect.**
   Disconnecting an account made from a file keeps the person's file and renames it to `<file>.bak`, which the scan never matches, so the account does not come back.
   The token stays recoverable by the person; nothing is deleted.

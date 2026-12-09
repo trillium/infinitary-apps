@@ -276,9 +276,7 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
     : account.access
       ? [
           CLAUDE_ACCESS_LABEL[account.access],
-          account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
-            ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
-            : undefined,
+          readerAge,
         ]
           .filter(Boolean)
           .join(" · ")

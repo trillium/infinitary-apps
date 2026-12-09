@@ -11,6 +11,7 @@ import {
   signInOrders,
 } from "@shared/signIns";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { SETUP_TOKENS } from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
   redeemOwnSavedReset,
@@ -80,13 +81,15 @@ export function rowsForHome(
   const useOnRows = listsChange(homeChanges, ACCOUNT_USE_ON);
   const holds = listsChange(homeChanges, MODEL_HOLD_ROWS);
   const antigravity = listsChange(homeChanges, ANTIGRAVITY_ON_COMPUTERS);
+  const setupTokens = listsChange(homeChanges, SETUP_TOKENS);
   return views
     .filter((view) => antigravity || view.providerId !== ANTIGRAVITY_PROVIDER_ID)
-    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, ...view }) => ({
+    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, setupToken, ...view }) => ({
       ...view,
       ...(login && claudeLogin ? { claudeLogin } : {}),
       ...(useOnRows && useOn ? { useOn } : {}),
       ...(holds && modelHolds ? { modelHolds } : {}),
+      ...(setupTokens && setupToken ? { setupToken: true as const } : {}),
     }));
 }
 

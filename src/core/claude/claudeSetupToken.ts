@@ -83,17 +83,6 @@ export function configureClaudeSetupToken(command: SetupTokenCommand | undefined
 export type SetupTokenPool = { read(): Promise<string | undefined> };
 
 let pool: SetupTokenPool | undefined;
-/**
- * The tokens a person already keeps in a folder on this Mac
- * (`claudeTokenFolder.ts`): read when nothing above names a token, and before
- * any token their shell sets, so the account never depends on a shell that
- * did not answer.
- */
-let folder: SetupTokenPool | undefined;
-
-export function registerFolderSetupTokens(next: SetupTokenPool | undefined): void {
-  folder = next;
-}
 
 /** The token one program prints now, read the way a run's configured program is. */
 export async function readSetupTokenFrom(
@@ -112,12 +101,12 @@ export function registerSetupTokenPool(next: SetupTokenPool | undefined): void {
 
 /**
  * Which route the next token read takes, in the order `readSetupToken` tries
- * them: a run's program, a run's pool, the folder, or none registered.
+ * them: a run's program, a run's pool, or none registered.
  */
-export function setupTokenRoute(): "program" | "pool" | "folder" | "none" {
+export function setupTokenRoute(): "program" | "pool" | "none" {
   if (pool) return "pool";
   if (configured) return "program";
-  return folder ? "folder" : "none";
+  return "none";
 }
 
 /** Whether a run named a program or a pool at all, which is when the account shows a setup token. */
@@ -141,7 +130,7 @@ export async function readSetupToken(
 ): Promise<string | undefined> {
   if (pool) return pool.read();
   const command = configured;
-  if (!command) return folder?.read();
+  if (!command) return undefined;
   const key = JSON.stringify(command);
   const now = (options.now ?? Date.now)();
   if (cache && cache.command === key && now - cache.at < SETUP_TOKEN_CACHE_MS) return cache.token;

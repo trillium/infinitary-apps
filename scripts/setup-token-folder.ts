@@ -34,9 +34,6 @@ export function defaultTokenFolder(home: string = homedir()): string {
   return join(home, ".config", "claude-tokens");
 }
 
-/** How long the app keeps a pick before it lists the folder again (`SETUP_TOKEN_CACHE_MS`). */
-export const PICKUP_SECONDS = 30;
-
 const TOKEN_FILE = /^([^.][^/\\]*)\.token$/;
 
 export type FolderEntry = {
@@ -180,13 +177,10 @@ export async function checkPickup(folder: string, account: string, deps: PickupD
     willPickUp = false;
     lines.push(`not used: ${override}, and a run's token program or pool comes before this folder`);
   }
-  const first = entries.find((entry) => entry.usable);
-  if (first && first.account !== account) {
-    lines.push(`${first.account} is tried first (name order, unless one is pinned in Settings); ${account} serves when it fails`);
-  }
   const running = await deps.appRunning?.();
-  if (running === true) lines.push(`Infinitary is running here and lists the folder within ${PICKUP_SECONDS} seconds`);
-  else if (running === false) lines.push("Infinitary is not running here; it reads the folder when it starts");
+  if (running === true) {
+    lines.push("Infinitary is running here; a file added this way is an account the next time it starts");
+  } else if (running === false) lines.push("Infinitary is not running here; it reads the folder when it starts");
   return { willPickUp, lines };
 }
 
@@ -329,7 +323,7 @@ export async function sendToken(
     ok = false;
     lines.push(`${host}: not used yet: ${said.get("OVERRIDE")} names a claudeTokenPool or claudeSetupTokenCommand, which comes before the folder`);
   } else if (said.has("RUNNING")) {
-    lines.push(`${host}: Infinitary is running and lists the folder within ${PICKUP_SECONDS} seconds`);
+    lines.push(`${host}: Infinitary is running; a file added this way is an account the next time it starts`);
   } else {
     lines.push(`${host}: Infinitary is not running there; it reads the folder when it starts`);
   }

@@ -2,13 +2,14 @@ import { z } from "zod";
 
 /**
  * The folder of Claude setup tokens, as Settings → Intelligence shows it
- * (docs/claude-client.md, "A folder of setup tokens"): which tokens are
- * there, which one a launch uses, which files were passed over and why, and
- * when a launch would not use the folder at all. A view never carries a
- * token's value: only its digest, which tells two tokens apart.
+ * (docs/claude-client.md, "A folder of setup tokens"): each token file as its
+ * own account with its fingerprint and health, the files passed over and why,
+ * and whether a run's token program or pool comes before these accounts. A
+ * view never carries a token's value: only its digest, which tells two tokens
+ * apart.
  */
 
-/** Why a file in the folder is not a token in use. */
+/** Why no account comes from a file in the folder. */
 export const TOKEN_PASS_REASONS = ["open", "not-own", "link", "not-file", "bad-name"] as const;
 export const tokenPassReasonSchema = z.enum(TOKEN_PASS_REASONS);
 export type TokenPassReason = z.infer<typeof tokenPassReasonSchema>;
@@ -18,13 +19,14 @@ export const tokenHealthSchema = z.enum(["usable", "unusable"]);
 export type TokenHealth = z.infer<typeof tokenHealthSchema>;
 
 export const claudeTokenRowSchema = z.object({
-  /** The name before `.token`. */
+  /** The name before `.token`, which is the account this file serves. */
   account: z.string(),
   /** Equal tokens, equal digests; nothing of the value. Absent for a file that holds no token. */
   digest: z.string().optional(),
   health: tokenHealthSchema,
-  /** The token the next launch runs on. */
+  /** Published shape kept for older views; each file is its own account, so no row is ever in use. */
   inUse: z.boolean(),
+  /** Published shape kept for older views; this view keeps no pin, so it is always false. */
   pinned: z.boolean(),
 });
 export type ClaudeTokenRow = z.infer<typeof claudeTokenRowSchema>;
@@ -38,10 +40,10 @@ export const claudePassedFileSchema = z.object({
 export type ClaudePassedFile = z.infer<typeof claudePassedFileSchema>;
 
 /**
- * What the next launch signs in with:
- * `folder` a token from this folder; `run-settings` the token program or
- * pool a run's settings file names, which comes first; `sign-in` Claude
- * Code's own browser sign-in, because no token above could be used.
+ * Published values an older view reads: `folder` no longer arrives, since
+ * every file is its own account; `run-settings` is the token program or pool
+ * a run's settings file names; `sign-in` is what an account without a token
+ * file uses.
  */
 export const CLAUDE_TOKEN_ROUTES = ["folder", "run-settings", "sign-in"] as const;
 export const claudeTokenRouteSchema = z.enum(CLAUDE_TOKEN_ROUTES);
@@ -56,9 +58,9 @@ export const claudeTokenFolderViewSchema = z.object({
   tokens: z.array(claudeTokenRowSchema),
   passedOver: z.array(claudePassedFileSchema),
   route: claudeTokenRouteSchema,
-  /** The account the person pinned, even when its token is gone. */
+  /** Published shape kept for older views; this view keeps no pin, so it is never set. */
   pinned: z.string().optional(),
-  /** The pinned account has no usable token, so another one (or the sign-in) serves. */
+  /** Published shape kept for older views; no pin means nothing is unusable because of one. */
   pinnedUnusable: z.boolean(),
   /** The environment the app started in sets `CLAUDE_CODE_OAUTH_TOKEN`; a launch never uses it. */
   terminalTokenSet: z.boolean(),
@@ -67,7 +69,7 @@ export const claudeTokenFolderViewSchema = z.object({
 });
 export type ClaudeTokenFolderView = z.infer<typeof claudeTokenFolderViewSchema>;
 
-/** A change to the folder's use: pin an account (null clears the pin), or make a token file private again. */
+/** A change to the folder's use: make a token file private again. Which account the crew uses is Prefer, not a pin here, so a pin is refused. */
 export const claudeTokenChangeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("pin"), account: z.string().nullable() }),
   z.object({ kind: z.literal("fix"), name: z.string() }),

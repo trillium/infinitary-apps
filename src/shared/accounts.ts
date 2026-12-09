@@ -103,6 +103,12 @@ export const accountViewSchema = z.object({
    */
   access: z.enum(CLAUDE_ACCESS_SOURCES).optional(),
   /**
+   * This computer adopted the account from a setup-token file already in
+   * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+   * Absent for a subscription. An older home is not told it.
+   */
+  setupToken: z.boolean().optional(),
+  /**
    * Who set the address a Claude subscription's requests go to, when Claude
    * Code's settings name an address and no token command. Absent otherwise.
    */
@@ -159,12 +165,15 @@ export type AccountView = z.infer<typeof accountViewSchema>;
  * row keeps its own Sign in by it, so the row and the card never disagree.
  */
 export function asksOwnFolderSignIn(
-  account: Pick<AccountView, "enabled" | "claudeLogin" | "antigravityLogin" | "access">,
+  account: Pick<
+    AccountView,
+    "enabled" | "claudeLogin" | "antigravityLogin" | "access" | "setupToken"
+  >,
 ): boolean {
   return asksOwnFolderSignInOn({
     enabled: account.enabled,
     onTerminalLogin: account.claudeLogin === "terminal" || account.antigravityLogin === "terminal",
-    onAccess: account.access !== undefined,
+    onAccess: account.access !== undefined || account.setupToken === true,
   });
 }
 

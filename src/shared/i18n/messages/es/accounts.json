@@ -54,8 +54,8 @@
   "accountsClaudeSetupTokenInUse": "Se usa el token de configuración de Claude que recibió esta ejecución.",
   "accountsClaudeSetupTokenLabel": "con un token de configuración de Claude",
   "accountsClaudeSetupTokenPaused": "Claude rechazó el token de configuración.",
-  "accountsClaudeSetupTokenRefused": "El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplázalo donde lo lee el comando del token y pulsa Volver a intentar.",
-  "accountsClaudeSetupTokenRefusedLine": "Claude rechazó el token de configuración: reemplázalo y pulsa Volver a intentar",
+  "accountsClaudeSetupTokenRefused": "El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplaza el archivo del token y pulsa Volver a intentar.",
+  "accountsClaudeSetupTokenRefusedLine": "Claude rechazó el token de configuración: reemplaza el archivo del token y pulsa Volver a intentar",
   "accountsClaudeSetupTokenRenew": "Reemplaza el token de configuración y elige Volver a intentar.",
   "accountsCodeStepCopyAndOpen": "Copiar código y abrir {site}",
   "accountsCodeStepEnter": "Escribe este código en {site}:",
@@ -429,5 +429,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary usó un restablecimiento guardado de {account} para que el trabajo en espera continúe. Vuelve a consultar la asignación.",
   "accountsSavedResetUsedChecking": "Se usó un restablecimiento guardado de {account}. Infinitary vuelve a consultar su asignación.",
+  "accountsSetupTokenClient": "Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.",
+  "accountsSetupTokenMissing": "Falta el archivo del token de configuración.",
+  "accountsSetupTokenRow": "Token de configuración",
   "accountsUseSavedResetsSignInFirst": "Codex todavía no inició sesión en {account}, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex."
 }

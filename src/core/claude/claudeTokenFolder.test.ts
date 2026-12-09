@@ -1,17 +1,12 @@
 import { chmodSync, mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { configureClaudeSetupToken, registerSetupTokenPool } from "./claudeSetupToken";
 import {
-  configureClaudeSetupToken,
-  readSetupToken,
-  registerSetupTokenPool,
-} from "./claudeSetupToken";
-import {
-  adoptDefaultTokenFolder,
+  adoptedTokenFolder,
   configureClaudeTokenFolder,
   defaultTokenFolder,
-  describeScan,
   scanTokenFolder,
 } from "./claudeTokenFolder";
 import { configureClaudeTokenPool } from "./claudeTokenPool";
@@ -58,28 +53,23 @@ describe("scanTokenFolder", () => {
     mkdirSync(join(dir, "folder.token"));
     const scan = await scanTokenFolder(dir);
     expect(scan.tokens.map((token) => token.account)).toEqual(["mel@example.com", "shared"]);
-    expect(scan.skipped).toEqual({ open: 1, notOwn: 0, notFile: 2 });
+    expect(scan.passed.map((file) => `${file.name} ${file.reason}`).sort()).toEqual([
+      ".hidden.token bad-name",
+      "folder.token not-file",
+      "linked.token link",
+      "open.token open",
+    ]);
   });
 
   it("passes over a file another person owns", async () => {
     const dir = folderWith({ "mel.token": { text: TOKENS.mel } });
     const scan = await scanTokenFolder(dir, { uid: -2 });
     expect(scan.tokens).toEqual([]);
-    expect(scan.skipped.notOwn).toBe(1);
+    expect(scan.passed).toEqual([{ name: "mel.token", reason: "not-own" }]);
   });
 
   it("reads a folder that is not there as holding none", async () => {
     expect((await scanTokenFolder(join(scratchDir("gone"), "missing"))).tokens).toEqual([]);
-  });
-
-  it("describes a scan with counts and no names or values", () => {
-    const line = describeScan({
-      tokens: [{ account: "mel@example.com", file: "/x/mel@example.com.token" }],
-      skipped: { open: 2, notOwn: 0, notFile: 1 },
-    });
-    expect(line).toBe(
-      "the token folder holds 1 usable token; passed over: 2 readable by others, 1 not a plain file",
-    );
   });
 });
 
@@ -98,76 +88,19 @@ describe("a folder laid out like a person's real one", () => {
     writeFileSync(join(dir, "backup-20261130-120650", "old.token"), TOKENS.shared, { mode: 0o600 });
     const scan = await scanTokenFolder(dir);
     expect(scan.tokens.map((token) => token.account)).toEqual(["mel@example.com", "shared"]);
-    expect(scan.skipped).toEqual({ open: 0, notOwn: 0, notFile: 0 });
+    expect(scan.passed).toEqual([]);
   });
 });
 
-describe("the folder as the launch's token", () => {
-  const start = (dir: string, log = vi.fn()) => {
-    configureClaudeTokenFolder(dir, { log });
-    return log;
-  };
-
-  it("answers with the first readable token, in name order, and logs counts only", async () => {
-    const log = start(
-      folderWith({
-        "b-shared.token": { text: `  ${TOKENS.shared}\n` },
-        "a-mel.token": { text: TOKENS.mel },
-        "c-open.token": { text: TOKENS.mel, mode: 0o666 },
-      }),
-    );
-    expect(await readSetupToken()).toBe(TOKENS.mel);
-    expect(log).toHaveBeenCalledTimes(1);
-    const said = log.mock.calls.map(String).join("\n");
-    expect(said).not.toContain(TOKENS.mel);
-    expect(said).not.toContain("a-mel");
-  });
-
-  it("moves to the next token when the first holds no token", async () => {
-    start(
-      folderWith({
-        "a.token": { text: "not a token because it has spaces in it" },
-        "b.token": { text: TOKENS.shared },
-      }),
-    );
-    expect(await readSetupToken()).toBe(TOKENS.shared);
-  });
-
-  it("answers nothing for an empty folder, then finds a token that appears", async () => {
-    const dir = folderWith({});
-    start(dir);
-    expect(await readSetupToken()).toBeUndefined();
-    writeFileSync(join(dir, "late.token"), TOKENS.mel, { mode: 0o600 });
-    expect(await readSetupToken()).toBe(TOKENS.mel);
-  });
-
-  it("yields to a pool and to a program", async () => {
-    start(folderWith({ "mel.token": { text: TOKENS.mel } }));
-    registerSetupTokenPool({ read: async () => TOKENS.shared });
-    expect(await readSetupToken()).toBe(TOKENS.shared);
-    configureClaudeSetupToken(["/bin/echo", TOKENS.shared]);
-    expect(await readSetupToken({ run: async () => TOKENS.shared })).toBe(TOKENS.shared);
-  });
-
-  it("keeps a folder a settings file named over the default", async () => {
-    const named = folderWith({ "mel.token": { text: TOKENS.mel } });
-    const home = scratchDir("home");
-    mkdirSync(join(home, ".config", "claude-tokens"), { recursive: true });
-    writeFileSync(join(home, ".config", "claude-tokens", "other.token"), TOKENS.shared, {
-      mode: 0o600,
-    });
-    configureClaudeTokenFolder(named, { log: vi.fn() });
-    adoptDefaultTokenFolder(home, { log: vi.fn() });
-    expect(await readSetupToken()).toBe(TOKENS.mel);
-  });
-
-  it("reads the default folder in the home when nothing names one", async () => {
-    const home = scratchDir("home");
+describe("the folder accounts are adopted from", () => {
+  it("reads the folder a run names, and the default when none is named", () => {
+    const home = scratchDir("home-adopt");
     expect(defaultTokenFolder(home)).toBe(join(home, ".config", "claude-tokens"));
-    mkdirSync(defaultTokenFolder(home), { recursive: true });
-    writeFileSync(join(defaultTokenFolder(home), "shared.token"), TOKENS.shared, { mode: 0o600 });
     configureClaudeTokenFolder(undefined);
-    adoptDefaultTokenFolder(home, { log: vi.fn() });
-    expect(await readSetupToken()).toBe(TOKENS.shared);
+    expect(adoptedTokenFolder()).toBe(defaultTokenFolder());
+    const named = join(home, "named-tokens");
+    configureClaudeTokenFolder(named);
+    expect(adoptedTokenFolder()).toBe(named);
+    configureClaudeTokenFolder(undefined);
   });
 });

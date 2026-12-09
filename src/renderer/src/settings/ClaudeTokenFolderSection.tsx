@@ -12,11 +12,11 @@ import { SettingRow } from "./settingRows";
 import "./claudeTokenFolder.css";
 
 /**
- * Settings → Intelligence: the folder of Claude setup tokens, the one way
- * the app signs the first mate and crew in (docs/claude-client.md, "A folder
- * of setup tokens"). It shows each token by account and fingerprint (never
- * the value), the one in use, the files passed over and why, and says so
- * when a launch would not use the folder. A guided add shows the sign-in
+ * Settings → Intelligence: the folder of Claude setup tokens
+ * (docs/claude-client.md, "A folder of setup tokens"). Each file is its own
+ * account. The section shows each by name and fingerprint, never the value,
+ * and the files passed over and why. Prefer for crew work on the account
+ * chooses which one the crew uses first. A guided add shows the sign-in
  * address; the person opens it themselves and the app handles no password.
  */
 
@@ -42,15 +42,11 @@ export const MINT_PROBLEM_WORDS: Record<MintProblem, () => string> = {
   other: m.settingsClaudeTokensProblemOther,
 };
 
-/** The words for what a launch would use instead of the folder, or none when it uses the folder. */
+/** The words for what a run's settings put ahead of these accounts, and a terminal token the app ignores. */
 export function routeWarnings(view: ClaudeTokenFolderView): string[] {
   const lines: string[] = [];
-  if (view.route === "sign-in") lines.push(m.settingsClaudeTokensRouteSignIn());
   if (view.route === "run-settings") lines.push(m.settingsClaudeTokensRouteRunSettings());
   if (view.terminalTokenSet) lines.push(m.settingsClaudeTokensTerminal());
-  if (view.pinned !== undefined && view.pinnedUnusable) {
-    lines.push(m.settingsClaudeTokensPinnedUnusable({ account: view.pinned }));
-  }
   return lines;
 }
 
@@ -199,22 +195,6 @@ export function ClaudeTokenFolderSection() {
                   {token.health === "unusable" ? (
                     <Badge tone="danger">{m.settingsClaudeTokensUnusable()}</Badge>
                   ) : null}
-                  {token.inUse ? <Badge tone="ok">{m.settingsClaudeTokensInUse()}</Badge> : null}
-                  {token.pinned ? (
-                    <Badge tone="accent">{m.settingsClaudeTokensPinned()}</Badge>
-                  ) : null}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    data-claude-token-pin={token.account}
-                    onClick={() =>
-                      change({ kind: "pin", account: token.pinned ? null : token.account })
-                    }
-                  >
-                    {token.pinned
-                      ? m.settingsClaudeTokensUnpin({ account: token.account })
-                      : m.settingsClaudeTokensPin({ account: token.account })}
-                  </Button>
                 </li>
               ))}
             </ul>

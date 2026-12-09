@@ -5,23 +5,21 @@ import { configureClaudeClient } from "@core/claude/claudeCli";
 import {
   configureClaudeSetupToken,
   readSetupToken,
-  registerFolderSetupTokens,
   setupTokenDigest,
   setupTokenRoute,
 } from "@core/claude/claudeSetupToken";
-import {
-  adoptDefaultTokenFolder,
-  configureClaudeTokenFolder,
-  defaultTokenFolder,
-} from "@core/claude/claudeTokenFolder";
+import { configureClaudeTokenFolder } from "@core/claude/claudeTokenFolder";
 import {
   claudeOutsideReading,
   configureClaudeTokenPool,
   pickPoolToken,
 } from "@core/claude/claudeTokenPool";
+import { startHomeClaude } from "@core/claude/homeClaude";
+import { absentKeychain } from "@core/host";
 import { resetLoginPathForTests } from "@core/hostEnv";
 import { configureClaudeQuotaSource } from "@core/quota/claudeQuotaSource";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { applyRunSettings, readRunSettings } from "./runSettings";
 
@@ -81,7 +79,6 @@ const backend = () =>
 afterEach(() => {
   configureClaudeTokenPool(undefined);
   configureClaudeTokenFolder(undefined);
-  registerFolderSetupTokens(undefined);
   configureClaudeSetupToken(undefined);
   configureClaudeQuotaSource(undefined);
   configureClaudeClient(undefined);
@@ -124,19 +121,27 @@ describe("the setup-token pool on the merged main", () => {
     expect(outcome?.windows.map((window) => window.percentRemaining)).toEqual([75]);
   });
 
-  it("resolves an account from the token folder in the home when no run names a pool", async () => {
-    const home = scratchDir("infinitary-pool-kept-home-");
-    mkdirSync(defaultTokenFolder(home), { recursive: true });
-    writeFileSync(join(defaultTokenFolder(home), "mel@example.com.token"), TOKENS.mel, {
-      mode: 0o600,
+  it("starts the home so health sees a run's pool token", async () => {
+    const { settings } = poolOnDisk();
+    const reading = readRunSettings(settings);
+    if (!reading.ok) throw new Error(reading.reason);
+    applyRunSettings(reading.settings);
+    const home = startHomeClaude({
+      loginPath: Promise.resolve(),
+      keychain: absentKeychain,
+      renewalRecord: undefined,
+      available: () => true,
+      access: async () => ({}),
     });
-    adoptDefaultTokenFolder(home, { log: vi.fn() });
-
-    expect(setupTokenRoute()).toBe("folder");
-    expect(await readSetupToken()).toBe(TOKENS.mel);
-    expect(await backend().access()).toEqual({
-      source: "setup-token",
-      digest: setupTokenDigest(TOKENS.mel),
+    const health = await home.health({
+      providerId: CLAUDE_PROVIDER_ID,
+      accountId: "acct_home",
+      dir: scratchDir("home-pool-health-"),
+    });
+    expect(health).toMatchObject({
+      state: "healthy",
+      access: "setup-token",
+      stamp: { login: `access:${setupTokenDigest(TOKENS.shared)}` },
     });
   });
 });

@@ -41,6 +41,7 @@ async function world() {
       checkReader: async () => ({ ok: false, reason: "reader_failed" }),
       setAllowanceReader: (accountId, command) => vault.setAllowanceReader(accountId, command),
       accountList: LISTED,
+      recordTokenReading: () => {},
       close: () => {},
     },
     forges: { view: () => NO_FORGES, cancel: () => {} } as unknown as HeldForges,

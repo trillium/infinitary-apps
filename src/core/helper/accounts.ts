@@ -10,7 +10,9 @@ import { providerViewsOf } from "../accounts/providerViews";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
+import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { adoptedTokenFolder } from "../claude/claudeTokenFolder";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -18,6 +20,7 @@ import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import { PiAuthService } from "../pi/piAuth";
+import { hostPlatform } from "../platform";
 import { quotaEntryForPiProvider } from "../quota/auth";
 import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
@@ -104,6 +107,11 @@ export type ComputerAccounts = {
   accountList?: (accountId: string) => readonly string[] | undefined;
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
+  /**
+   * A token account's turn said this. It is that account's reading. Nothing
+   * asks Anthropic.
+   */
+  recordTokenReading: (accountId: string, reading: ClaudeRateLimit) => void;
 };
 
 export type ComputerAccountsOptions = {
@@ -131,6 +139,11 @@ export type ComputerAccountsOptions = {
   onModels?: () => void;
   log?: (line: string) => void;
   now?: () => number;
+  /**
+   * The setup-token folder to adopt. Production uses this Mac's own on
+   * macOS when the app is installed. A test names a scratch folder.
+   */
+  tokenDir?: string;
   /** Signs Codex out of an account's Codex home before the account is removed (`AccountVaultOptions.signOutCodex`). */
   signOutCodex?: (home: string) => Promise<void>;
 };
@@ -151,11 +164,18 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
+  // Only an installed app reads the person's own token folder. Only macOS
+  // adopts: the client reads the token from a descriptor the SDK's client
+  // cannot open on Linux, and Windows is not verified.
+  const tokenDir =
+    options.tokenDir ??
+    (options.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,
     ...options.claude,
     pasteCode: true,
+    ...(tokenDir ? { setupTokenDir: tokenDir } : {}),
   });
   const claudeDir = options.claude?.configDir ?? (() => defaultClaudeConfigDir());
   const pi = new PiAccountBackend({
@@ -212,7 +232,10 @@ export async function startComputerAccounts(
       http: options.http ?? createQuotaHttp(),
       pushed: (at) =>
         pushedProviderViews(
-          vault.list(ANTIGRAVITY_PROVIDER_ID).flatMap((account) => {
+          [
+            ...vault.list(ANTIGRAVITY_PROVIDER_ID),
+            ...vault.list().filter((account) => vault.setupTokens.has(account.id)),
+          ].flatMap((account) => {
             const entry = quotaEntryForPiProvider(account.providerId);
             return entry
               ? [
@@ -309,6 +332,70 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
+  if (tokenDir) {
+    try {
+      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
+      if (skipped.length > 0) {
+        // i18n-exempt: an operator log, not a window string
+        options.log?.(
+          `a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+        );
+      }
+    } catch (error) {
+      // One unreadable token folder must not fail every other account's start.
+      // i18n-exempt: an operator log, not a window string
+      options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
+    }
+  }
+  const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
+    if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
+    const status =
+      reading.errorCode === "credits_required" && reading.status === "rejected"
+        ? "allowed"
+        : reading.status;
+    pushed.record(accountId, {
+      windowId: reading.windowId,
+      status,
+      ...(reading.utilization !== undefined ? { utilization: reading.utilization } : {}),
+      ...(reading.resetsAt !== undefined ? { resetsAt: reading.resetsAt } : {}),
+      ...(reading.overageStatus !== undefined ? { overageStatus: reading.overageStatus } : {}),
+      ...(reading.overageDisabledReason !== undefined
+        ? { overageReason: reading.overageDisabledReason }
+        : {}),
+      ...(reading.usingOverage !== undefined ? { usingOverage: reading.usingOverage } : {}),
+      at: now(),
+    });
+    const tokenRows = pushedProviderViews(
+      vault.list().flatMap((account) => {
+        if (!vault.setupTokens.has(account.id)) return [];
+        const entry = quotaEntryForPiProvider(account.providerId);
+        return entry
+          ? [
+              {
+                accountId: account.id,
+                accountLabel: account.label,
+                quotaId: entry.quotaId,
+                providerLabel: entry.label,
+              },
+            ]
+          : [];
+      }),
+      (id) => pushed.windowsFor(id),
+      now(),
+    );
+    const ids = new Set(tokenRows.map((row) => row.accountId));
+    const at = now();
+    latest = {
+      generatedAt: new Date(at).toISOString(),
+      fetchedAt: at,
+      providers: [
+        ...(latest?.providers.filter((row) => !ids.has(row.accountId)) ?? []),
+        ...tokenRows,
+      ],
+    };
+    const view = stamped();
+    if (view) options.onAllowance(view);
+  };
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
   return {
@@ -334,6 +421,7 @@ export async function startComputerAccounts(
     providers,
     allowance: stamped,
     readAllowance: readAntigravity,
+    recordTokenReading,
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

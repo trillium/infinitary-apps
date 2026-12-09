@@ -10,7 +10,11 @@ import type { BoundTool } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { claudeEnvFor } from "./claudeCli";
-import { type ClaudeClientExit, claudeClientSpawn } from "./claudeClientProcess";
+import {
+  CLIENT_TOKEN_DESCRIPTOR,
+  type ClaudeClientExit,
+  claudeClientSpawn,
+} from "./claudeClientProcess";
 import {
   CLAUDE_REMOVED_CLIENT_TOOLS,
   claudeKeptClientSkills,
@@ -151,6 +155,24 @@ function setupTokenEnv(token: string | undefined): NodeJS.ProcessEnv {
   return token ? { CLAUDE_CODE_OAUTH_TOKEN: token } : {};
 }
 
+function handedToken(input: ClaudeSessionOptionsInput): {
+  env: NodeJS.ProcessEnv;
+  token?: string;
+  stderr: (data: string) => void;
+} {
+  const token = input.setupToken;
+  if (!token) return { env: {}, stderr: input.stderr };
+  // Callers already redact the token from stderr before it reaches here.
+  if (input.setupTokenHandoff === "descriptor") {
+    return {
+      env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
+      token,
+      stderr: input.stderr,
+    };
+  }
+  return { env: setupTokenEnv(token), stderr: input.stderr };
+}
+
 /** The client's own words a rolling session turns on: the idle signal the settle rule reads. */
 export const CLAUDE_ROLLING_ENV = { CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS: "1" } as const;
 
@@ -206,6 +228,12 @@ type ClaudeSessionOptionsInput = {
    * (`redactSetupToken`).
    */
   setupToken?: string;
+  /**
+   * `env` is a run's program or pool, which stays on `CLAUDE_CODE_OAUTH_TOKEN`.
+   * `descriptor` is this account's token file, written to descriptor 3 and
+   * never put in the environment. Absent means `env`.
+   */
+  setupTokenHandoff?: "env" | "descriptor";
   /**
    * A rolling session's client attachment: the model it asks for (never
    * one the client swapped in), the captain's text served right now, and
@@ -296,6 +324,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
   const maxOutput = request?.maxOutputTokens;
   const outputCap =
     maxOutput !== undefined ? { CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(maxOutput) } : {};
+  const handed = handedToken(input);
   const thinks =
     level !== "off" && !(maxOutput !== undefined && maxOutput <= CLAUDE_THINKING_FLOOR_TOKENS);
   if (spec.shape.turns === "rolling") {
@@ -318,7 +347,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // a coding session's client is its task's process root on macOS and
       // Linux.
       spawnClaudeCodeProcess: claudeClientSpawn({
-        stderr: input.stderr,
+        stderr: handed.stderr,
+        ...(handed.token ? { token: handed.token } : {}),
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
@@ -332,7 +362,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...CLAUDE_ROLLING_ENV,
         ...(coding ? CLAUDE_CODING_ENV : CLAUDE_SEAT_ENV),
         ...outputCap,
-        ...setupTokenEnv(input.setupToken),
+        ...handed.env,
       },
       // The person's own Claude configuration is not the app's: a session
       // imports no settings source on any machine. Of the person's own
@@ -463,7 +493,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
     cwd: spec.cwd,
     // The app spawns the client, so the session knows when it has exited.
     spawnClaudeCodeProcess: claudeClientSpawn({
-      stderr: input.stderr,
+      stderr: handed.stderr,
+      ...(handed.token ? { token: handed.token } : {}),
       ...(input.exit ? { exit: input.exit } : {}),
     }),
     // The account's own login and nothing ambient, none of the person's
@@ -475,7 +506,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // never an answer-only cap inherited from the shell (INF-1451).
       CLAUDE_CODE_MAX_OUTPUT_TOKENS: undefined,
       ...outputCap,
-      ...setupTokenEnv(input.setupToken),
+      ...handed.env,
     },
     settings: { ...input.access, ...CLAUDE_COMPACTION_SETTINGS },
     // The person's own Claude configuration is not the app's, but for the

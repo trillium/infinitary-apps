@@ -13,6 +13,7 @@ import { initAttachmentsDir } from "./attachments";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { openTaskChannel, startTaskBrowsers } from "./browser/homeTaskBrowsers";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
+import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
@@ -78,6 +79,7 @@ import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import { accountKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { shellGroupsOf } from "./placed/shellGroups";
+import { hostPlatform } from "./platform";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { PluginRecords } from "./plugins/pluginRecords";
@@ -186,10 +188,13 @@ export async function createServices(
   // read it races, moves what an account serves just as a settled read does.
   const piBackend = appPiAccountBackend(paths.modelsPath, standIns, () => onCatalogSettled());
   const renewalRecord = paths.claudeRenewalRecordPath;
+  const tokenDir =
+    host.app.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined;
   const claudeBackend = startHomeClaude({
     loginPath,
     keychain: host.keychain,
     renewalRecord,
+    ...(tokenDir ? { tokenDir } : {}),
   });
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
@@ -216,6 +221,21 @@ export async function createServices(
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
+  const adoptTokenAccounts = async (): Promise<void> => {
+    if (!tokenDir) return;
+    try {
+      const skipped = await vault.setupTokens.adopt(tokenDir, defaultClaudeConfigDir());
+      if (skipped.length > 0) {
+        // i18n-exempt: an operator log, not a window string
+        console.warn(
+          `[accounts] a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+        );
+      }
+    } catch (error) {
+      console.warn("[accounts] setup-token files were not adopted", error);
+    }
+  };
+  await adoptTokenAccounts();
   startTimings.mark("pi-accounts");
   await vault.warm();
   startTimings.mark("account-warm");
@@ -1641,7 +1661,7 @@ export async function createServices(
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
-    claudeTokens: claudeTokenFoldersFor({ dir: paths.userData }),
+    claudeTokens: claudeTokenFoldersFor({ onAccounts: adoptTokenAccounts }),
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

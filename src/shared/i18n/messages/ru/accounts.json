@@ -54,8 +54,8 @@
   "accountsClaudeSetupTokenInUse": "Используется токен настройки Claude, выданный этому запуску.",
   "accountsClaudeSetupTokenLabel": "по токену настройки Claude",
   "accountsClaudeSetupTokenPaused": "Claude отклонил токен настройки.",
-  "accountsClaudeSetupTokenRefused": "Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».",
-  "accountsClaudeSetupTokenRefusedLine": "Claude отклонил токен настройки — замените его, затем нажмите «Попробовать снова»",
+  "accountsClaudeSetupTokenRefused": "Работа приостановлена, потому что Claude отклонил токен настройки. Замените файл токена, затем нажмите «Попробовать снова».",
+  "accountsClaudeSetupTokenRefusedLine": "Claude отклонил токен настройки — замените файл токена, затем нажмите «Попробовать снова»",
   "accountsClaudeSetupTokenRenew": "Замените токен настройки, затем выберите «Попробовать снова».",
   "accountsCodeStepCopyAndOpen": "Скопировать код и открыть {site}",
   "accountsCodeStepEnter": "Введите этот код на {site}:",
@@ -437,5 +437,8 @@
   },
   "accountsSavedResetUsedAutoChecking": "Infinitary использовал сохранённый сброс аккаунта {account}, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.",
   "accountsSavedResetUsedChecking": "Использован сохранённый сброс аккаунта {account}. Infinitary снова проверяет его лимит.",
+  "accountsSetupTokenClient": "Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.",
+  "accountsSetupTokenMissing": "Файл токена настройки отсутствует.",
+  "accountsSetupTokenRow": "Токен настройки",
   "accountsUseSavedResetsSignInFirst": "Codex ещё не вошёл в аккаунт {account}, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex."
 }

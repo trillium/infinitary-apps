@@ -22839,6 +22839,9 @@
                               "setup-token"
                             ]
                           },
+                          "setupToken": {
+                            "type": "boolean"
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -44202,6 +44205,9 @@
                 "setup-token"
               ]
             },
+            "setupToken": {
+              "type": "boolean"
+            },
             "gateway": {
               "type": "string",
               "enum": [
@@ -44410,6 +44416,9 @@
                   "claude-settings",
                   "setup-token"
                 ]
+              },
+              "setupToken": {
+                "type": "boolean"
               },
               "gateway": {
                 "type": "string",
@@ -44624,6 +44633,9 @@
                   "claude-settings",
                   "setup-token"
                 ]
+              },
+              "setupToken": {
+                "type": "boolean"
               },
               "gateway": {
                 "type": "string",
@@ -139717,6 +139729,9 @@
                         "setup-token"
                       ]
                     },
+                    "setupToken": {
+                      "type": "boolean"
+                    },
                     "gateway": {
                       "type": "string",
                       "enum": [
@@ -157907,6 +157922,9 @@
                               "setup-token"
                             ]
                           },
+                          "setupToken": {
+                            "type": "boolean"
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -160024,6 +160042,9 @@
                               "claude-settings",
                               "setup-token"
                             ]
+                          },
+                          "setupToken": {
+                            "type": "boolean"
                           },
                           "gateway": {
                             "type": "string",
@@ -164875,6 +164896,9 @@
                       "claude-settings",
                       "setup-token"
                     ]
+                  },
+                  "setupToken": {
+                    "type": "boolean"
                   },
                   "gateway": {
                     "type": "string",

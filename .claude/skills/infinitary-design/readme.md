@@ -202,6 +202,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Everything else is neutral gray.
   Light theme via `[data-theme="light"]`.
   **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
+  Cursorless hats (`docs/hats.md`) are the one exception to two families: `--hat-default` and one `--hat-*` per Cursorless colour, each with a dark and a light value, because a hat is told from its neighbours by hue alone.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
   One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.

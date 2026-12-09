@@ -331,12 +331,15 @@ export async function startComputerAccounts(
     timers = [
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
+      // A token file placed in the folder is an account within a minute, with no restart.
+      setInterval(() => void adoptTokenFiles(), 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
     ];
     for (const timer of timers) timer.unref();
   }
-  if (tokenDir) {
+  const adoptTokenFiles = async (): Promise<void> => {
+    if (!tokenDir) return;
     try {
       const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
       if (skipped.length > 0) {
@@ -350,7 +353,8 @@ export async function startComputerAccounts(
       // i18n-exempt: an operator log, not a window string
       options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
     }
-  }
+  };
+  await adoptTokenFiles();
   const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
     if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
     const status =

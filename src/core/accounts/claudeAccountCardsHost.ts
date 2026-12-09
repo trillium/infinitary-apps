@@ -116,6 +116,8 @@ export function startClaudeAccountCards(deps: {
   /** A move that threw, said on the task with the account it could not leave. */
   couldNotMove: (taskId: string, fromLabel: string, error: unknown) => void;
   cards: ClaudeAccountCardsOptions["cards"];
+  /** Whether a computer (null for the home) adopts setup-token files, so its sign-in card offers them. */
+  adoptsSetupTokens?: (computer: string | null) => boolean;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
   ticker: Pick<Ticker, "register">;
   /**
@@ -127,6 +129,7 @@ export function startClaudeAccountCards(deps: {
 }): {
   sync: () => void;
   signInEnded: (accountKey: string) => void;
+  tokenPathEnded: (accountKey: string) => void;
   tasksChanged: () => void;
 } {
   // One sync reads each computer's sign-ins once. The rules look an account
@@ -183,6 +186,7 @@ export function startClaudeAccountCards(deps: {
       organization: (key) => account(key)?.organization,
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
+      adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
         startedOn(key)
@@ -300,16 +304,18 @@ export function startClaudeAccountCards(deps: {
       });
     });
   };
+  const ended = (key: string, ask: (cards: ClaudeAccountCards) => void) =>
+    guarded(() => {
+      const computer = accountOnKey(key).deviceId;
+      if (!listed().includes(computer)) return;
+      // A computer that has said nothing keeps what it had, as on the tick.
+      if (computers().at(computer).signIns.now() === null) return;
+      ask(at(computer).cards);
+    });
   return {
     sync,
-    signInEnded: (key) =>
-      guarded(() => {
-        const computer = accountOnKey(key).deviceId;
-        if (!listed().includes(computer)) return;
-        // A computer that has said nothing keeps what it had, as on the tick.
-        if (computers().at(computer).signIns.now() === null) return;
-        at(computer).cards.signInEnded(key);
-      }),
+    signInEnded: (key) => ended(key, (cards) => cards.signInEnded(key)),
+    tokenPathEnded: (key) => ended(key, (cards) => cards.tokenPathEnded(key)),
     tasksChanged,
   };
 }

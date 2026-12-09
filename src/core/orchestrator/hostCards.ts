@@ -940,6 +940,13 @@ export function claudeOwnFolderCard(input: {
    * Terminal login it still uses; absent for this Mac's own.
    */
   where?: string;
+  /**
+   * Whether the computer adopts setup-token files (a Mac app does): the card
+   * then also offers Use a setup token, a choice with no host effect that the
+   * first mate hears, naming the account and the computer. Fork only
+   * (docs/claude-client.md, "When the setup-token pool is retired").
+   */
+  setupToken?: boolean;
 }): HostCard {
   const account = input.label;
   const organization = input.organization;
@@ -966,6 +973,15 @@ export function claudeOwnFolderCard(input: {
         default: true,
         effect: restoreAccountEffect(input.accountId),
       },
+      ...(input.setupToken
+        ? [
+            {
+              id: "use-setup-token",
+              label: m.cardClaudeOwnFolderUseToken(),
+              variant: "secondary" as const,
+            },
+          ]
+        : []),
     ],
   });
 }

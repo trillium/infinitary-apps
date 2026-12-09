@@ -683,6 +683,7 @@
 "cardClaudeOwnFolderSignIn" = "Iniciar sesión";
 "cardClaudeOwnFolderTitle" = "Inicia sesión en %1$@ una vez más";
 "cardClaudeOwnFolderTitleThere" = "Vuelve a iniciar sesión en %1$@ %2$@";
+"cardClaudeOwnFolderUseToken" = "Usar un token de configuración";
 "cardClaudeOwnFolderWho" = "Inicia sesión como %1$@ en %2$@, para que la cuenta conserve el mismo inicio de sesión.";
 "cardClaudeSwitchBody" = "%1$@ agotó su asignación. Este trabajo se ejecuta en ella.";
 "cardClaudeSwitchKeepWaiting" = "Seguir esperando";

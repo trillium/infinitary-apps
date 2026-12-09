@@ -61,6 +61,11 @@ export type ClaudeAccountCardsOptions = {
   organization: (accountId: string) => string | undefined;
   /** Whether the account still runs on the Terminal's login (`AccountBinding` `default-login`). */
   onTerminalLogin: (accountId: string) => boolean;
+  /**
+   * Whether this computer adopts setup-token files, so a Terminal-login
+   * Claude account's card also offers Use a setup token. Fork only.
+   */
+  adoptsSetupTokens?: () => boolean;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -161,6 +166,7 @@ export class ClaudeAccountCards {
               label: account.label,
               ...(organization ? { organization } : {}),
               ...(where !== undefined ? { where } : {}),
+              ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
             }),
           );
         }
@@ -248,6 +254,19 @@ export class ClaudeAccountCards {
    * sign-in. One that moved it takes its card down.
    */
   signInEnded(accountId: string): void {
+    this.askAgainIfStillOnTerminalLogin(accountId);
+  }
+
+  /**
+   * A setup-token path for the account ended, a file placed or not. One that
+   * left it on the Terminal's login asks again, as an unfinished sign-in does:
+   * the card's choice answered it, and nothing else offers either path.
+   */
+  tokenPathEnded(accountId: string): void {
+    this.askAgainIfStillOnTerminalLogin(accountId);
+  }
+
+  private askAgainIfStillOnTerminalLogin(accountId: string): void {
     const account = this.options.accounts().find((entry) => entry.id === accountId);
     if (account && this.asksToMove(account)) this.askedToMove.delete(accountId);
     this.sync();

@@ -185,6 +185,7 @@
   "cardClaudeOwnFolderSignIn": "تسجيل الدخول",
   "cardClaudeOwnFolderTitle": "سجّل الدخول إلى {account} مرة أخرى",
   "cardClaudeOwnFolderTitleThere": "سجّل الدخول إلى {account} {where} مرة أخرى",
+  "cardClaudeOwnFolderUseToken": "استخدام رمز إعداد",
   "cardClaudeOwnFolderWho": "سجّل الدخول باسم {account} في {organization}، ليبقى الحساب على تسجيل الدخول نفسه.",
   "cardClaudeSwitchBody": "نفدت حصة {from}. هذا العمل يعمل عليها.",
   "cardClaudeSwitchIdle": {

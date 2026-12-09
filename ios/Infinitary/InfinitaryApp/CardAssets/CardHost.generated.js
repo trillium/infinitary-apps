@@ -25971,6 +25971,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sign in to ${account} ${where} once more`;
   }
+  function cardClaudeOwnFolderUseToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام رمز إعداد`;
+      case "de":
+        return `Setup-Token verwenden`;
+      case "es":
+        return `Usar un token de configuración`;
+      case "fr":
+        return `Utiliser un jeton de configuration`;
+      case "ja":
+        return `セットアップトークンを使う`;
+      case "ko":
+        return `설정 토큰 사용`;
+      case "pt-BR":
+        return `Usar um token de configuração`;
+      case "ru":
+        return `Использовать токен настройки`;
+      case "vi":
+        return `Dùng mã thiết lập`;
+      case "zh-Hans":
+        return `使用设置令牌`;
+      case "zh-Hant":
+        return `使用設定權杖`;
+      case "en-XA":
+        return `[Ûšé á šéţûþ ţöķéñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Use a setup token‬`;
+    }
+    return `Use a setup token`;
+  }
   function cardClaudeOwnFolderWho(input2) {
     const account = input2.account;
     const organization = input2.organization;
@@ -193934,6 +193965,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardClaudeOwnFolderSignIn,
     cardClaudeOwnFolderTitle,
     cardClaudeOwnFolderTitleThere,
+    cardClaudeOwnFolderUseToken,
     cardClaudeOwnFolderWho,
     cardClaudeSwitchBody,
     cardClaudeSwitchIdle,
@@ -199481,6 +199513,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardClaudeOwnFolderSignIn": [],
     "cardClaudeOwnFolderTitle": ["account"],
     "cardClaudeOwnFolderTitleThere": ["account", "where"],
+    "cardClaudeOwnFolderUseToken": [],
     "cardClaudeOwnFolderWho": ["account", "organization"],
     "cardClaudeSwitchBody": ["from"],
     "cardClaudeSwitchIdle": ["count"],

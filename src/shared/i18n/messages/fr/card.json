@@ -161,6 +161,7 @@
   "cardClaudeOwnFolderSignIn": "Se connecter",
   "cardClaudeOwnFolderTitle": "Connectez-vous encore une fois à {account}",
   "cardClaudeOwnFolderTitleThere": "Reconnectez-vous une fois à {account} {where}",
+  "cardClaudeOwnFolderUseToken": "Utiliser un jeton de configuration",
   "cardClaudeOwnFolderWho": "Connectez-vous en tant que {account} dans {organization}, pour que le compte garde la même connexion.",
   "cardClaudeSwitchBody": "{from} a épuisé son allocation. Ce travail tourne dessus.",
   "cardClaudeSwitchIdle": {

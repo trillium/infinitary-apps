@@ -683,6 +683,7 @@
 "cardClaudeOwnFolderSignIn" = "登入";
 "cardClaudeOwnFolderTitle" = "再登入一次 %1$@";
 "cardClaudeOwnFolderTitleThere" = "再次登入%2$@的 %1$@";
+"cardClaudeOwnFolderUseToken" = "使用設定權杖";
 "cardClaudeOwnFolderWho" = "請以 %2$@ 中的 %1$@ 登入，讓該帳號保持同一登入。";
 "cardClaudeSwitchBody" = "%1$@ 的額度已用完。這些工作在它上面執行。";
 "cardClaudeSwitchKeepWaiting" = "繼續等待";

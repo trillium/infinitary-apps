@@ -683,6 +683,7 @@
 "cardClaudeOwnFolderSignIn" = "Войти";
 "cardClaudeOwnFolderTitle" = "Войдите в аккаунт %1$@ ещё раз";
 "cardClaudeOwnFolderTitleThere" = "Войдите в аккаунт %1$@ %2$@ ещё раз";
+"cardClaudeOwnFolderUseToken" = "Использовать токен настройки";
 "cardClaudeOwnFolderWho" = "Войдите в аккаунт %1$@ в организации %2$@, чтобы у аккаунта остался тот же вход.";
 "cardClaudeSwitchBody" = "У аккаунта %1$@ закончился лимит. Эта работа идёт на нём.";
 "cardClaudeSwitchKeepWaiting" = "Ждать дальше";

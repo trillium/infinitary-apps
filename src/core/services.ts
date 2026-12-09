@@ -1363,6 +1363,8 @@ export async function createServices(
     router,
     broadcastEvent,
     offerAnswers,
+    // A computer that runs work is a Mac; the home adopts only as a Mac app.
+    adoptsSetupTokens: (computer) => computer !== null || tokenDir !== undefined,
     vault,
     homeQuota,
     firstmate,

@@ -683,6 +683,7 @@
 "cardClaudeOwnFolderSignIn" = "サインイン";
 "cardClaudeOwnFolderTitle" = "%1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderTitleThere" = "%2$@ の %1$@ にもう一度サインインしてください";
+"cardClaudeOwnFolderUseToken" = "セットアップトークンを使う";
 "cardClaudeOwnFolderWho" = "同じログインのままにするため、%2$@ の %1$@ としてサインインしてください。";
 "cardClaudeSwitchBody" = "%1$@ の利用枠を使い切りました。この作業はそこで動いています。";
 "cardClaudeSwitchKeepWaiting" = "このまま待つ";

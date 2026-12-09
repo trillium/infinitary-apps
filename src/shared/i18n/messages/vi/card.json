@@ -145,6 +145,7 @@
   "cardClaudeOwnFolderSignIn": "Đăng nhập",
   "cardClaudeOwnFolderTitle": "Đăng nhập vào {account} một lần nữa",
   "cardClaudeOwnFolderTitleThere": "Đăng nhập vào {account} {where} một lần nữa",
+  "cardClaudeOwnFolderUseToken": "Dùng mã thiết lập",
   "cardClaudeOwnFolderWho": "Đăng nhập bằng {account} trong {organization}, để tài khoản giữ nguyên thông tin đăng nhập cũ.",
   "cardClaudeSwitchBody": "{from} đã hết hạn mức. Công việc này chạy trên tài khoản đó.",
   "cardClaudeSwitchIdle": {

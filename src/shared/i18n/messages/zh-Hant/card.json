@@ -145,6 +145,7 @@
   "cardClaudeOwnFolderSignIn": "登入",
   "cardClaudeOwnFolderTitle": "再登入一次 {account}",
   "cardClaudeOwnFolderTitleThere": "再次登入{where}的 {account}",
+  "cardClaudeOwnFolderUseToken": "使用設定權杖",
   "cardClaudeOwnFolderWho": "請以 {organization} 中的 {account} 登入，讓該帳號保持同一登入。",
   "cardClaudeSwitchBody": "{from} 的額度已用完。這些工作在它上面執行。",
   "cardClaudeSwitchIdle": {

@@ -80,6 +80,12 @@ A session the sign-in finds open, the first mate's or a crewmate's, keeps its co
 A carry that fails leaves the session reading the old folder, and its turn fails; the next attach tries again.
 Retry on the first mate's "Your first mate hit a problem" card lets go of an idle seat's session (`FirstmateSeat.reopenForRetry`), so the retried words run on the same conversation opened again from its saved id, whose open carries the transcript as a restart's does, and nothing an open session still holds can repeat the failure.
 A sign-in that leaves the account on the Terminal's login, refused, cancelled or timed out, raises the card again, since the click answered it and nothing else offers that sign-in (`ClaudeAccountCards.signInEnded`).
+On a Mac app that adopts setup-token files (this fork, "A folder of setup tokens"), the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
+That choice has no host effect: it reaches the first mate as the captain's choice on that card, whose title names the account and the computer.
+The first mate gets that account a token file on that computer: it copies that email's token already on another of the captain's computers (`scripts/claude-token.ts send`), else mints one with the captain's browser sign-in (`scripts/mint-setup-token.ts`), and never prints a token.
+The computer adopts the file on its next tick, within a minute and with no restart, and the file matches the account still on the Terminal's login by that login's email, so the card goes.
+A token path that ends with the account still on the Terminal's login raises the card again, as an unfinished sign-in does (`ClaudeAccountCards.tokenPathEnded`).
+The Antigravity card keeps Sign in alone.
 The Terminal's login stays as it is; access set up for Claude Code has no sign-in and is never asked.
 One condition decides both the card and the row's own Sign in (`asksOwnFolderSignIn`): the account is on, still runs on the Terminal's login, and is not access set up for Claude Code, so the row and the card never disagree.
 
@@ -564,9 +570,9 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
   A file that fails these is passed over and named in Settings, never read.
 - **When.**
-  An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts, on this computer and on a computer that runs work.
+  An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
   A file added or made private in Settings becomes an account then.
-  A file placed in the folder another way is an account the next time the app starts.
+  A file placed in the folder another way is an account within a minute, with no restart.
   A run's program or pool still keeps its answer for thirty seconds (`SETUP_TOKEN_CACHE_MS`).
 - **Which token a launch uses.**
   In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.

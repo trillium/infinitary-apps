@@ -153,6 +153,7 @@
   "cardClaudeOwnFolderSignIn": "Sign in",
   "cardClaudeOwnFolderTitle": "Sign in to {account} once more",
   "cardClaudeOwnFolderTitleThere": "Sign in to {account} {where} once more",
+  "cardClaudeOwnFolderUseToken": "Use a setup token",
   "cardClaudeOwnFolderWho": "Sign in as {account} in {organization}, so the account keeps the same login.",
   "cardClaudeSwitchBody": "{from} ran out of allowance. This work runs on it.",
   "cardClaudeSwitchIdle": {

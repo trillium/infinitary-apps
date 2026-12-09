@@ -10,7 +10,7 @@ type Card = {
   actions?: { id: string; label?: string; default?: boolean; effect?: unknown }[];
 };
 
-function world() {
+function world(options: { tokens?: boolean } = {}) {
   const state = {
     accounts: [
       { id: "acct_max", label: "alex@example.com", enabled: true },
@@ -31,6 +31,7 @@ function world() {
     organization: (id) => state.organizations[id],
     onTerminalLogin: (id) => state.terminal.has(id),
     onAccess: (id) => state.access.has(id),
+    ...(options.tokens ? { adoptsSetupTokens: () => true } : {}),
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
     roomElsewhere: (from, project) => state.room.get(`${from}:${project}`),
@@ -90,6 +91,56 @@ describe("the card asking an older Claude account to sign in once more", () => {
     cards.signInEnded("acct_max");
     expect(state.up.has("card-claude-own-folder-acct_max")).toBe(false);
     expect(state.withdrawn).toContain("card-claude-own-folder-acct_max");
+  });
+
+  // INA-437 / card-setup-token-choice: a Mac that adopts setup-token files
+  // offers Use a setup token beside Sign in, with no host effect.
+  it("offers Use a setup token beside Sign in only where token files are adopted, and Antigravity never", () => {
+    const withTokens = world({ tokens: true });
+    withTokens.state.terminal.add("acct_max");
+    (
+      withTokens.state.accounts as {
+        id: string;
+        label: string;
+        enabled: boolean;
+        providerId?: string;
+      }[]
+    ).push({
+      id: "acct_agy",
+      label: "Antigravity",
+      enabled: true,
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+    });
+    withTokens.state.terminal.add("acct_agy");
+    withTokens.cards.sync();
+    const actions = withTokens.state.up.get("card-claude-own-folder-acct_max")?.actions ?? [];
+    expect(actions.map((a) => [a.id, a.label, a.default === true, a.effect])).toEqual([
+      ["sign-in", "Sign in", true, { kind: "host", op: "restore-account", arg: "acct_max" }],
+      ["use-setup-token", "Use a setup token", false, undefined],
+    ]);
+    expect(withTokens.state.up.get("card-antigravity-own-folder-acct_agy")?.actions).toHaveLength(
+      1,
+    );
+
+    const without = world();
+    without.state.terminal.add("acct_max");
+    without.cards.sync();
+    expect(without.state.up.get("card-claude-own-folder-acct_max")?.actions).toHaveLength(1);
+  });
+
+  it("asks again when a setup-token path ends with the account still on the Terminal's login", () => {
+    const { state, cards } = world({ tokens: true });
+    state.terminal.add("acct_max");
+    cards.sync();
+    state.up.clear();
+    cards.tokenPathEnded("acct_max");
+    expect(state.up.get("card-claude-own-folder-acct_max")?.title).toBe(
+      "Sign in to alex@example.com once more",
+    );
+    state.up.clear();
+    state.terminal.delete("acct_max");
+    cards.tokenPathEnded("acct_max");
+    expect(state.up.size).toBe(0);
   });
 
   it("never asks an account that runs on access set up for Claude Code", () => {

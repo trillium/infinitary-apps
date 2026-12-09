@@ -1,16 +1,19 @@
 import { spawnSync } from "node:child_process";
 import {
+  appendFileSync,
   chmodSync,
   existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { UPDATE_CHANNEL_MARKER } from "../src/core/update/updateChannels";
 import { DEV_USER_DATA_FOLDER, RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
@@ -48,6 +51,70 @@ function profile(h: Home, folder: string, devices = true) {
   write(join(dir, "firstmate.db"), "db");
   write(join(dir, "Cache", "junk"), "cache");
   return dir;
+}
+
+const HOUR_MS = 60 * 60 * 1000;
+const T0 = Date.parse("2026-12-09T09:08:00Z");
+
+function signIn(token: string, refreshToken: string, at: number) {
+  return {
+    token,
+    scopes: ["repo", "workflow", "read:org"],
+    login: "octocat",
+    createdAt: T0 - 30 * 24 * HOUR_MS,
+    refreshToken,
+    expiresAt: at + 8 * HOUR_MS,
+    refreshExpiresAt: at + 180 * 24 * HOUR_MS,
+  };
+}
+
+function registry(lastSelectedAt: number) {
+  const account = { id: "acct_06c52810", providerId: "xai", label: "xAI", lastSelectedAt };
+  return { version: 1, accounts: [account], pins: {} };
+}
+
+/** A profile with the records a running app rewrites, in the shapes it writes them. */
+function running(h: Home) {
+  const dir = profile(h, DEV_USER_DATA_FOLDER);
+  write(join(dir, "accounts", "registry.json"), JSON.stringify(registry(T0), null, 2));
+  write(join(dir, "devices", "seen.json"), JSON.stringify({ version: 1, seen: { mini0: T0 } }));
+  write(
+    join(dir, "forges", "github.com", "sign-in.json"),
+    JSON.stringify(signIn("ghu_before", "ghr_before", T0)),
+  );
+  write(join(dir, "forges", "health.log"), "2026-12-09T09:08:00Z github.com signed in\n");
+  write(join(dir, "firstmate.db-wal"), "wal");
+  write(join(dir, "devices", "builds", "0.8.15", "mac-arm64", "Infinitary.zip"), "zip");
+  write(
+    join(dir, "integrations", "secrets", "google", "secrets.json"),
+    JSON.stringify({ refresh_token: "1//before" }),
+  );
+  return dir;
+}
+
+/** What the app did on its own once opened: picked an account, heard a device, renewed its GitHub sign-in. */
+function appWrites(dir: string) {
+  const later = T0 + 4 * 60 * 1000;
+  write(join(dir, "accounts", "registry.json"), JSON.stringify(registry(later), null, 2));
+  write(join(dir, "devices", "seen.json"), JSON.stringify({ version: 1, seen: { mini0: later } }));
+  write(
+    join(dir, "forges", "github.com", "sign-in.json"),
+    JSON.stringify(signIn("ghu_renewed", "ghr_renewed", later)),
+  );
+  appendFileSync(join(dir, "forges", "health.log"), "2026-12-09T09:12:00Z github.com renewed\n");
+}
+
+/** Installs over the profile and returns the snapshot folder the install wrote. */
+function installed(h: Home) {
+  const r = run(h, ["--profile", "dev", "--app", h.app]);
+  expect(r.status, r.stderr + r.stdout).toBe(0);
+  return join(h.backups, "dev", readdirSync(join(h.backups, "dev"))[0] ?? "");
+}
+
+/** The words bash reads from one printed restore line, quoting undone. */
+function words(line: string) {
+  const r = spawnSync("bash", ["-c", `printf '%s\\n' ${line}`], { encoding: "utf8" });
+  return r.stdout.trimEnd().split("\n");
 }
 
 function run(h: Home, args: string[]) {
@@ -255,6 +322,71 @@ describe("scripts/rebuild.sh", () => {
       1,
     );
     expect(run(h, ["--profile", "release"]).stderr).toContain("never built here");
+  });
+
+  it("--verify after the app ran notes its own writes and offers nothing to put back", () => {
+    const h = home();
+    const dir = running(h);
+    const backup = installed(h);
+    appWrites(dir);
+    // A clean close drops the WAL, this version's builds replace another's, and
+    // Google's lasting key moves from its old file into Secrets.
+    rmSync(join(dir, "firstmate.db-wal"));
+    rmSync(join(dir, "devices", "builds", "0.8.15"), { recursive: true });
+    rmSync(join(dir, "integrations", "secrets"), { recursive: true });
+
+    const r = run(h, ["--profile", "dev", "--verify", backup]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    for (const rel of [
+      "accounts/registry.json",
+      "devices/seen.json",
+      "forges/github.com/sign-in.json",
+      "forges/health.log",
+    ])
+      expect(r.stdout).toContain(`changed (the app's own writes)  ${rel}`);
+    for (const rel of [
+      "firstmate.db-wal",
+      "devices/builds/0.8.15/mac-arm64/Infinitary.zip",
+      "integrations/secrets/google/secrets.json",
+    ])
+      expect(r.stdout).toContain(`gone (the app removes it itself)  ${rel}`);
+    expect(r.stdout + r.stderr).not.toContain("ditto");
+  });
+
+  it("--verify stops on a lost or changed setting and puts back only those files", () => {
+    const h = home();
+    const dir = running(h);
+    write(join(dir, UPDATE_CHANNEL_MARKER), '{"schemaVersion":1,"channel":"stable"}\n');
+    const backup = installed(h);
+    appWrites(dir);
+    rmSync(join(dir, "devices", "home-key.pem"));
+    write(join(dir, UPDATE_CHANNEL_MARKER), '{"schemaVersion":1,"channel":"alpha"}\n');
+
+    const r = run(h, ["--profile", "dev", "--verify", backup]);
+    expect(r.status).toBe(3);
+    expect(r.stderr).toContain("MISSING  devices/home-key.pem");
+    expect(r.stderr).toContain(`CHANGED  ${UPDATE_CHANNEL_MARKER}`);
+    expect(r.stdout).toContain("changed (the app's own writes)  forges/github.com/sign-in.json");
+    const putBack = r.stderr
+      .split("\n")
+      .filter((line) => line.startsWith("  ditto "))
+      .map(words);
+    expect(putBack).toEqual([
+      [
+        "ditto",
+        join(backup, "config", "devices", "home-key.pem"),
+        join(dir, "devices", "home-key.pem"),
+      ],
+      ["ditto", join(backup, "config", UPDATE_CHANNEL_MARKER), join(dir, UPDATE_CHANNEL_MARKER)],
+    ]);
+  });
+
+  it("--help prints the whole header", () => {
+    const r = run(home(), ["--help"]);
+    expect(r.status).toBe(0);
+    expect(r.stdout.trimEnd()).toMatch(
+      /usage: scripts\/rebuild\.sh[\s\S]*which only copies a folder that is absent from the dev profile\.$/,
+    );
   });
 
   it("refuses while the app holds the profile", () => {

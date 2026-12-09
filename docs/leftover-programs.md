@@ -16,6 +16,7 @@ The active pause record is removed only after the process is gone; any unsent no
 A stop keeps its label, its command, and the folder the shell was in when it was registered, where it runs.
 The stops live in `stops.json` in the task's own folder on the computer that runs the task (`crewmates/<task>/` here, the task's folder under the work folder on a computer that runs work), readable only by the user, so they survive a restart (`src/core/tasks/taskStops.ts`).
 A stop deletes what the task created, such as a machine or a simulator it made, and only stops what it borrowed (the captain's answer on INF-3447).
+A crewmate is told to stop a server by its port through only the program listening on it, such as `lsof -ti tcp:PORT -sTCP:LISTEN | xargs kill`, never every program connected to that port (`CREWMATE_STOPS_LINE`, `src/core/pi/piResources.ts`): `lsof -ti tcp:PORT` alone also lists each client of the port, which can be the app itself or the person's browser.
 
 ## At the close
 

@@ -559,7 +559,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
 - **Which files.**
   Only a name ending exactly in `.token`, not starting with a dot, that is a plain file (not a link) owned by the person and open to nobody else.
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
-  A file that fails these is passed over and counted, never read.
+  A file that fails these is passed over and named in Settings, never read.
 - **When.**
   An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts, on this computer and on a computer that runs work.
   A file added or made private in Settings becomes an account then.

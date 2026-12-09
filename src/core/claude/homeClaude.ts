@@ -1,7 +1,6 @@
 import { ClaudeAuthBackend, type ClaudeAuthBackendOptions } from "./claudeAuth";
 import { describeClaudeClient, primeClaudeExecutable } from "./claudeCli";
 import { readSetupToken, setupTokenRoute } from "./claudeSetupToken";
-import { adoptDefaultTokenFolder } from "./claudeTokenFolder";
 
 /**
  * The Claude account backend and what must be learned about the machine's
@@ -25,8 +24,6 @@ export function startHomeClaude(deps: {
   void deps.loginPath
     .then(() => primeClaudeExecutable())
     .then(() => console.info(`[claude-client] ${describeClaudeClient()}`));
-  // The folder stays listed for Settings. Sessions do not use its one-token pick.
-  adoptDefaultTokenFolder();
   return new ClaudeAuthBackend({
     keychain: deps.keychain,
     renewalRecord: deps.renewalRecord,

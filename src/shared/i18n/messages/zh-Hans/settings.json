@@ -260,7 +260,7 @@
   "settingsClaudeTokensCancel": "取消",
   "settingsClaudeTokensClose": "关闭",
   "settingsClaudeTokensCodeLabel": "页面显示的代码（如果有）",
-  "settingsClaudeTokensDescription": "此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。 令牌文件账户需要 Mac 应用。",
+  "settingsClaudeTokensDescription": "此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。",
   "settingsClaudeTokensDigest": "指纹 {digest}",
   "settingsClaudeTokensFolder": "文件夹：{path}",
   "settingsClaudeTokensFolderMissing": "文件夹还不存在。添加令牌时会创建它。",

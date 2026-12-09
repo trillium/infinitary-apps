@@ -20,13 +20,12 @@ const NEW = "sk-ant-oat01-folders-new-not-a-real-token-3333333333";
 
 function setup(files: Record<string, { text: string; mode?: number }> = {}) {
   const folder = scratchDir("token-folders");
-  const data = scratchDir("token-folders-data");
   for (const [name, { text, mode }] of Object.entries(files)) {
     writeFileSync(join(folder, name), text);
     chmodSync(join(folder, name), mode ?? 0o600);
   }
   configureClaudeTokenFolder(folder);
-  return { folder, data };
+  return { folder };
 }
 
 afterEach(() => {
@@ -38,8 +37,8 @@ afterEach(() => {
 
 describe("the view of the folder", () => {
   it("lists each token by account with a digest and never carries a value", async () => {
-    const { data } = setup({ "mel.token": { text: MEL }, "shared.token": { text: SHARED } });
-    const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    setup({ "mel.token": { text: MEL }, "shared.token": { text: SHARED } });
+    const view = await claudeTokenFoldersFor({ env: {} }).view();
     expect(view.exists).toBe(true);
     expect(view.tokens.map((t) => [t.account, t.health])).toEqual([
       ["mel", "usable"],
@@ -54,7 +53,7 @@ describe("the view of the folder", () => {
   });
 
   it("says each passed-over file's plain reason", async () => {
-    const { folder, data } = setup({
+    const { folder } = setup({
       "ok.token": { text: MEL },
       "open.token": { text: SHARED, mode: 0o644 },
       "target.txt": { text: SHARED },
@@ -62,7 +61,7 @@ describe("the view of the folder", () => {
       "old.token.bak": { text: SHARED },
     });
     symlinkSync(join(folder, "target.txt"), join(folder, "linked.token"));
-    const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    const view = await claudeTokenFoldersFor({ env: {} }).view();
     const reasons = Object.fromEntries(view.passedOver.map((f) => [f.name, f.reason]));
     expect(reasons).toMatchObject({
       "open.token": "open",
@@ -75,9 +74,8 @@ describe("the view of the folder", () => {
   });
 
   it("says the launch would sign in another way when no token is usable, and when a terminal token is set", async () => {
-    const { data } = setup({ "empty.token": { text: "nonsense" } });
+    setup({ "empty.token": { text: "nonsense" } });
     const view = await claudeTokenFoldersFor({
-      dir: data,
       env: { CLAUDE_CODE_OAUTH_TOKEN: NEW },
     }).view();
     expect(view.route).toBe("sign-in");
@@ -87,16 +85,15 @@ describe("the view of the folder", () => {
   });
 
   it("says a token program in the run settings comes first", async () => {
-    const { data } = setup({ "mel.token": { text: MEL } });
+    setup({ "mel.token": { text: MEL } });
     configureClaudeSetupToken(["/bin/echo", NEW]);
-    const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    const view = await claudeTokenFoldersFor({ env: {} }).view();
     expect(view.route).toBe("run-settings");
   });
 
   it("reads a folder that is not there as empty", async () => {
-    const data = scratchDir("token-folders-data");
     configureClaudeTokenFolder(join(scratchDir("gone"), "missing"));
-    const view = await claudeTokenFoldersFor({ dir: data, env: {} }).view();
+    const view = await claudeTokenFoldersFor({ env: {} }).view();
     expect(view.exists).toBe(false);
     expect(view.tokens).toEqual([]);
     expect(view.folderSource).toBe("run-settings");
@@ -105,14 +102,13 @@ describe("the view of the folder", () => {
 
 describe("making an open token file private", () => {
   it("sets the mode to the owner's alone, only for a file passed over as open", async () => {
-    const { folder, data } = setup({
+    const { folder } = setup({
       "open.token": { text: MEL, mode: 0o644 },
       "target.txt": { text: SHARED, mode: 0o644 },
     });
     symlinkSync(join(folder, "target.txt"), join(folder, "linked.token"));
     let adopted = 0;
     const folders = claudeTokenFoldersFor({
-      dir: data,
       env: {},
       onAccounts: async () => {
         adopted += 1;
@@ -149,10 +145,9 @@ describe("the guided add", () => {
   }
 
   it("shows the address, keeps the token at mode 600, and offers the new account at once", async () => {
-    const { folder, data } = setup({ "mel.token": { text: MEL } });
+    const { folder } = setup({ "mel.token": { text: MEL } });
     let adopted = 0;
     const folders = claudeTokenFoldersFor({
-      dir: data,
       env: {},
       mint: fake(NEW),
       onAccounts: async () => {
@@ -172,8 +167,8 @@ describe("the guided add", () => {
   });
 
   it("never puts the token in the job's state", async () => {
-    const { data } = setup();
-    const folders = claudeTokenFoldersFor({ dir: data, env: {}, mint: fake(NEW) });
+    setup();
+    const folders = claudeTokenFoldersFor({ env: {}, mint: fake(NEW) });
     const started = await folders.mint({ kind: "start", account: "new", replace: false });
     const done = await expectDone(folders, started.mint?.id ?? "");
     expect(JSON.stringify(done)).not.toContain(NEW);
@@ -182,8 +177,8 @@ describe("the guided add", () => {
   });
 
   it("refuses a bad name, an account already there, and a second add at once", async () => {
-    const { data } = setup({ "mel.token": { text: MEL } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {}, mint: fake(NEW, { hold: true }) });
+    setup({ "mel.token": { text: MEL } });
+    const folders = claudeTokenFoldersFor({ env: {}, mint: fake(NEW, { hold: true }) });
     expect(
       (await folders.mint({ kind: "start", account: "../x", replace: false })).mint?.problem,
     ).toBe("name");
@@ -205,17 +200,16 @@ describe("the guided add", () => {
   });
 
   it("replaces an existing token only when asked to", async () => {
-    const { folder, data } = setup({ "mel.token": { text: MEL } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {}, mint: fake(NEW) });
+    const { folder } = setup({ "mel.token": { text: MEL } });
+    const folders = claudeTokenFoldersFor({ env: {}, mint: fake(NEW) });
     const started = await folders.mint({ kind: "start", account: "mel", replace: true });
     await expectDone(folders, started.mint?.id ?? "");
     expect(readFileSync(join(folder, "mel.token"), "utf8").trim()).toBe(NEW);
   });
 
   it("says there is no client when none is installed", async () => {
-    const { data } = setup();
+    setup();
     const folders = claudeTokenFoldersFor({
-      dir: data,
       env: {},
       mint: { claude: async () => undefined, platform: "darwin" },
     });

@@ -1661,10 +1661,7 @@ export async function createServices(
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
-    claudeTokens: claudeTokenFoldersFor({
-      dir: paths.userData,
-      onAccounts: adoptTokenAccounts,
-    }),
+    claudeTokens: claudeTokenFoldersFor({ onAccounts: adoptTokenAccounts }),
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

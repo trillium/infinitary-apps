@@ -11,9 +11,12 @@ const view = claudeTokenFolderViewSchema.parse({
   folder: "/home/p/.config/claude-tokens",
   folderSource: "default",
   exists: true,
-  tokens: [{ account: "mel", digest: "0123456789abcdef", health: "usable" }],
+  tokens: [
+    { account: "mel", digest: "0123456789abcdef", health: "usable", inUse: false, pinned: false },
+  ],
   passedOver: [],
   route: "sign-in",
+  pinnedUnusable: false,
   terminalTokenSet: false,
   canAdd: true,
 });
@@ -49,6 +52,8 @@ describe("what the Claude token section says", () => {
       "account",
       "digest",
       "health",
+      "inUse",
+      "pinned",
     ]);
   });
 });

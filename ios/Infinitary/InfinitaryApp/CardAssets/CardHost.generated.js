@@ -104328,7 +104328,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.`;
       case "ja":
-        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。 トークンファイルのアカウントには Mac アプリが必要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。`;
       case "ko":
         return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.`;
       case "pt-BR":
@@ -104338,9 +104338,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "vi":
         return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.`;
       case "zh-Hans":
-        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。 令牌文件账户需要 Mac 应用。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。`;
       case "zh-Hant":
-        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。 權杖檔案帳號需要 Mac 應用程式。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。`;
       case "en-XA":
         return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":

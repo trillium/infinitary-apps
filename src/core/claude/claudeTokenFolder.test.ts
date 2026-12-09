@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { configureClaudeSetupToken, registerSetupTokenPool } from "./claudeSetupToken";
 import {
-  adoptDefaultTokenFolder,
   adoptedTokenFolder,
   configureClaudeTokenFolder,
   defaultTokenFolder,
@@ -94,17 +93,14 @@ describe("a folder laid out like a person's real one", () => {
 });
 
 describe("the folder accounts are adopted from", () => {
-  it("adopts the folder a run names, and the default when none is named", () => {
+  it("reads the folder a run names, and the default when none is named", () => {
     const home = scratchDir("home-adopt");
     expect(defaultTokenFolder(home)).toBe(join(home, ".config", "claude-tokens"));
     configureClaudeTokenFolder(undefined);
-    adoptDefaultTokenFolder(home);
-    expect(adoptedTokenFolder()).toBe(join(home, ".config", "claude-tokens"));
+    expect(adoptedTokenFolder()).toBe(defaultTokenFolder());
     const named = join(home, "named-tokens");
     configureClaudeTokenFolder(named);
     expect(adoptedTokenFolder()).toBe(named);
-    // A run's named folder is not replaced by the default.
-    adoptDefaultTokenFolder(home);
-    expect(adoptedTokenFolder()).toBe(named);
+    configureClaudeTokenFolder(undefined);
   });
 });

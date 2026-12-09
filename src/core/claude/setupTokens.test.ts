@@ -42,7 +42,7 @@ describe("which token a session uses", () => {
   it("uses the file when no command is set, and none when a token command is set", async () => {
     const file = await accountSessionToken({
       accountId: "acct_a",
-      route: "folder",
+      route: "none",
       readRunToken: async () => "should-not-run",
       commandSet: async () => false,
       fileToken: async () => TOKEN,

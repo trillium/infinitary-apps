@@ -147,7 +147,7 @@ export async function readHandedToken(
  */
 export async function accountSessionToken(input: {
   accountId: string;
-  route: "program" | "pool" | "folder" | "none";
+  route: "program" | "pool" | "none";
   readRunToken: () => Promise<string | undefined>;
   commandSet: () => Promise<boolean>;
   fileToken: (accountId: string) => Promise<string | undefined>;

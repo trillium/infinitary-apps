@@ -23,6 +23,10 @@ export const claudeTokenRowSchema = z.object({
   /** Equal tokens, equal digests; nothing of the value. Absent for a file that holds no token. */
   digest: z.string().optional(),
   health: tokenHealthSchema,
+  /** Published shape kept for older views; each file is its own account, so no row is ever in use. */
+  inUse: z.boolean(),
+  /** Published shape kept for older views; this view keeps no pin, so it is always false. */
+  pinned: z.boolean(),
 });
 export type ClaudeTokenRow = z.infer<typeof claudeTokenRowSchema>;
 
@@ -35,12 +39,12 @@ export const claudePassedFileSchema = z.object({
 export type ClaudePassedFile = z.infer<typeof claudePassedFileSchema>;
 
 /**
- * What a launch has besides these accounts:
- * `run-settings` the token program or pool a run's settings file names, which
- * comes first; `sign-in` Claude Code's own browser sign-in, which an account
- * without a token file uses.
+ * Published values an older view reads: `folder` no longer arrives, since
+ * every file is its own account; `run-settings` is the token program or pool
+ * a run's settings file names; `sign-in` is what an account without a token
+ * file uses.
  */
-export const CLAUDE_TOKEN_ROUTES = ["run-settings", "sign-in"] as const;
+export const CLAUDE_TOKEN_ROUTES = ["folder", "run-settings", "sign-in"] as const;
 export const claudeTokenRouteSchema = z.enum(CLAUDE_TOKEN_ROUTES);
 export type ClaudeTokenRoute = z.infer<typeof claudeTokenRouteSchema>;
 
@@ -53,6 +57,10 @@ export const claudeTokenFolderViewSchema = z.object({
   tokens: z.array(claudeTokenRowSchema),
   passedOver: z.array(claudePassedFileSchema),
   route: claudeTokenRouteSchema,
+  /** Published shape kept for older views; this view keeps no pin, so it is never set. */
+  pinned: z.string().optional(),
+  /** Published shape kept for older views; no pin means nothing is unusable because of one. */
+  pinnedUnusable: z.boolean(),
   /** The environment the app started in sets `CLAUDE_CODE_OAUTH_TOKEN`; a launch never uses it. */
   terminalTokenSet: z.boolean(),
   /** Whether this computer can start a guided add (it needs the Claude client). */
@@ -60,11 +68,11 @@ export const claudeTokenFolderViewSchema = z.object({
 });
 export type ClaudeTokenFolderView = z.infer<typeof claudeTokenFolderViewSchema>;
 
-/** A change to the folder's use: make a token file private again. Which account the crew uses is Prefer, not a pin here. */
-export const claudeTokenChangeSchema = z.object({
-  kind: z.literal("fix"),
-  name: z.string(),
-});
+/** A change to the folder's use: make a token file private again. Which account the crew uses is Prefer, not a pin here, so a pin is refused. */
+export const claudeTokenChangeSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("pin"), account: z.string().nullable() }),
+  z.object({ kind: z.literal("fix"), name: z.string() }),
+]);
 export type ClaudeTokenChange = z.infer<typeof claudeTokenChangeSchema>;
 
 export const claudeTokenChangedSchema = z.object({

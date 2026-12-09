@@ -106933,11 +106933,19 @@
                     "usable",
                     "unusable"
                   ]
+                },
+                "inUse": {
+                  "type": "boolean"
+                },
+                "pinned": {
+                  "type": "boolean"
                 }
               },
               "required": [
                 "account",
-                "health"
+                "health",
+                "inUse",
+                "pinned"
               ]
             }
           },
@@ -106973,9 +106981,16 @@
           "route": {
             "type": "string",
             "enum": [
+              "folder",
               "run-settings",
               "sign-in"
             ]
+          },
+          "pinned": {
+            "type": "string"
+          },
+          "pinnedUnusable": {
+            "type": "boolean"
           },
           "terminalTokenSet": {
             "type": "boolean"
@@ -106991,6 +107006,7 @@
           "tokens",
           "passedOver",
           "route",
+          "pinnedUnusable",
           "terminalTokenSet",
           "canAdd"
         ]
@@ -107003,19 +107019,46 @@
         "type": "array",
         "prefixItems": [
           {
-            "type": "object",
-            "properties": {
-              "kind": {
-                "type": "string",
-                "const": "fix"
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "pin"
+                  },
+                  "account": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "account"
+                ]
               },
-              "name": {
-                "type": "string"
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "fix"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ]
               }
-            },
-            "required": [
-              "kind",
-              "name"
             ]
           }
         ],
@@ -107059,11 +107102,19 @@
                         "usable",
                         "unusable"
                       ]
+                    },
+                    "inUse": {
+                      "type": "boolean"
+                    },
+                    "pinned": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
-                    "health"
+                    "health",
+                    "inUse",
+                    "pinned"
                   ]
                 }
               },
@@ -107099,9 +107150,16 @@
               "route": {
                 "type": "string",
                 "enum": [
+                  "folder",
                   "run-settings",
                   "sign-in"
                 ]
+              },
+              "pinned": {
+                "type": "string"
+              },
+              "pinnedUnusable": {
+                "type": "boolean"
               },
               "terminalTokenSet": {
                 "type": "boolean"
@@ -107117,6 +107175,7 @@
               "tokens",
               "passedOver",
               "route",
+              "pinnedUnusable",
               "terminalTokenSet",
               "canAdd"
             ]
@@ -107301,11 +107360,19 @@
                         "usable",
                         "unusable"
                       ]
+                    },
+                    "inUse": {
+                      "type": "boolean"
+                    },
+                    "pinned": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
                     "account",
-                    "health"
+                    "health",
+                    "inUse",
+                    "pinned"
                   ]
                 }
               },
@@ -107341,9 +107408,16 @@
               "route": {
                 "type": "string",
                 "enum": [
+                  "folder",
                   "run-settings",
                   "sign-in"
                 ]
+              },
+              "pinned": {
+                "type": "string"
+              },
+              "pinnedUnusable": {
+                "type": "boolean"
               },
               "terminalTokenSet": {
                 "type": "boolean"
@@ -107359,6 +107433,7 @@
               "tokens",
               "passedOver",
               "route",
+              "pinnedUnusable",
               "terminalTokenSet",
               "canAdd"
             ]

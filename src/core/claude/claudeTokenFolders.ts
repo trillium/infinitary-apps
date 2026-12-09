@@ -9,12 +9,7 @@ import type {
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { primeClaudeExecutable } from "./claudeCli";
-import {
-  claudeTokenFolder,
-  defaultTokenFolder,
-  describeTokenFolder,
-  makeTokenFilePrivate,
-} from "./claudeTokenFolder";
+import { adoptedTokenFolder, describeTokenFolder, makeTokenFilePrivate } from "./claudeTokenFolder";
 import { type MintDeps, TokenMints } from "./claudeTokenMint";
 
 /**
@@ -31,8 +26,6 @@ export type ClaudeTokenFolders = {
 };
 
 export type TokenFoldersDeps = {
-  /** The app's data folder. Settings does not keep a pin here. */
-  dir: string;
   /** Stand-ins for tests; production reads the real environment and client. */
   mint?: Partial<MintDeps>;
   env?: NodeJS.ProcessEnv;
@@ -42,7 +35,7 @@ export type TokenFoldersDeps = {
 };
 
 export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolders {
-  const folder = () => claudeTokenFolder() ?? defaultTokenFolder();
+  const folder = () => adoptedTokenFolder();
   const claude = deps.mint?.claude ?? (() => primeClaudeExecutable());
   const adopt = () => deps.onAccounts?.() ?? Promise.resolve();
   const mints = new TokenMints({
@@ -64,6 +57,9 @@ export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolder
   return {
     view,
     async change(change) {
+      // A pin is what an older view asks for; Prefer for crew work on the
+      // account replaced it, so it changes nothing and is refused.
+      if (change.kind === "pin") return { view: await view(), refused: true };
       const refused = !(await makeTokenFilePrivate(change.name));
       if (!refused) await adopt();
       return { view: await view(), refused };

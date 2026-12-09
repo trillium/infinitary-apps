@@ -32,7 +32,7 @@ export type PassedFile = { name: string; reason: TokenPassReason };
 
 export type TokenFolderScan = {
   tokens: PoolToken[];
-  /** The same files by name and plain reason, for Settings; a log line never carries these. */
+  /** The files named like a token that were passed over, by name and plain reason, for Settings. */
   passed: PassedFile[];
 };
 
@@ -83,42 +83,16 @@ export async function scanTokenFolder(
   return scan;
 }
 
-type Configured = { folder: string; explicit: boolean };
+let configured: string | undefined;
 
-let configured: Configured | undefined;
-
-/**
- * Names the folder a run reads (its settings file's `claudeTokenFolder`), or
- * clears it with undefined. A folder named here is not replaced by the
- * default (`adoptDefaultTokenFolder`).
- */
+/** Names the folder a run reads (its settings file's `claudeTokenFolder`), or clears it. */
 export function configureClaudeTokenFolder(folder: string | undefined): void {
-  configured = folder ? { folder, explicit: true } : undefined;
+  configured = folder;
 }
 
-/**
- * The folder every Mac has by default, unless a settings file named another:
- * called as the core starts, so a Dock launch reads the person's tokens
- * without asking their shell.
- */
-export function adoptDefaultTokenFolder(home: string = homedir()): void {
-  if (configured?.explicit) return;
-  configured = { folder: defaultTokenFolder(home), explicit: false };
-}
-
-/** The folder in use, for a line that says where tokens come from. */
-export function claudeTokenFolder(): string | undefined {
-  return configured?.folder;
-}
-
-/** The folder accounts are adopted from: a run's named folder, or the default. */
+/** The folder accounts come from: a run's named folder, or the default beside the person's tool configuration. */
 export function adoptedTokenFolder(): string {
-  return claudeTokenFolder() ?? defaultTokenFolder();
-}
-
-/** Whether a run's settings named the folder, rather than the default one. */
-export function claudeTokenFolderIsNamed(): boolean {
-  return configured?.explicit === true;
+  return configured ?? defaultTokenFolder();
 }
 
 /** What `describeTokenFolder` reads besides the folder; stand-ins for tests. */
@@ -138,7 +112,7 @@ export type TokenFolderInputs = FolderDeps & {
 export async function describeTokenFolder(
   inputs: TokenFolderInputs = {},
 ): Promise<ClaudeTokenFolderView> {
-  const folder = configured?.folder ?? defaultTokenFolder();
+  const folder = adoptedTokenFolder();
   const scan = await scanTokenFolder(folder, inputs);
   let exists = true;
   try {
@@ -163,15 +137,19 @@ export async function describeTokenFolder(
       account: entry.account,
       ...(entry.token === undefined ? {} : { digest: setupTokenDigest(entry.token) }),
       health: entry.token === undefined ? ("unusable" as const) : ("usable" as const),
+      // Each file is its own account: an older view's in-use and pin columns stay empty.
+      inUse: false,
+      pinned: false,
     }))
     .sort((a, b) => a.account.localeCompare(b.account));
   return {
     folder,
-    folderSource: configured?.explicit ? "run-settings" : "default",
+    folderSource: configured ? "run-settings" : "default",
     exists,
     tokens,
     passedOver: scan.passed.map((file) => ({ ...file, fixable: file.reason === "open" })),
     route,
+    pinnedUnusable: false,
     terminalTokenSet: Boolean((inputs.env ?? process.env).CLAUDE_CODE_OAUTH_TOKEN?.trim()),
     canAdd: inputs.canAdd === true,
   };
@@ -183,7 +161,7 @@ export async function describeTokenFolder(
  * touched. Returns whether it was changed.
  */
 export async function makeTokenFilePrivate(name: string, deps: FolderDeps = {}): Promise<boolean> {
-  const folder = configured?.folder ?? defaultTokenFolder();
+  const folder = adoptedTokenFolder();
   const scan = await scanTokenFolder(folder, deps);
   if (!scan.passed.some((file) => file.name === name && file.reason === "open")) return false;
   try {

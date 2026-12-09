@@ -4,7 +4,7 @@
  * (docs/task-browser.md).
  */
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
-import type { HostBrowserFrame, HostTaskBrowser } from "../host";
+import type { HostBrowserFrame, HostChildSpawner, HostTaskBrowser } from "../host";
 import type { ConnectionGuardHandle, ConnectionGuardOptions, GuardLookup } from "./connectionGuard";
 import type {
   BrowserActInput,
@@ -66,6 +66,12 @@ export type TaskBrowsersOptions = {
   guard?: (options: ConnectionGuardOptions) => Promise<ConnectionGuardHandle>;
   /** How a guard resolves a name; the system's resolver when absent. */
   lookup?: GuardLookup;
+  /**
+   * Starts each guard's loopback relay (`ConnectionGuardOptions.relay`), so
+   * this process holds no socket on a task's server's port; absent, the
+   * guards dial loopback themselves.
+   */
+  relay?: HostChildSpawner;
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
   /**

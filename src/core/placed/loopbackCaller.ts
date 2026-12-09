@@ -127,6 +127,18 @@ export function inCrewShell(
 }
 
 /**
+ * The programs holding the client end of a loopback connection, as the
+ * system lists them, or null where it cannot list them.
+ */
+export async function loopbackPeers(ends: LoopbackEnds): Promise<number[] | null> {
+  const platform = hostPlatform();
+  if (platform === "darwin") return lsofPeers(ends);
+  if (platform === "win32") return readWindowsLoopbackOwners(ends);
+  if (platform === "linux") return procPeers(ends);
+  return null;
+}
+
+/**
  * Who holds the client end of a loopback connection, and whether it is the
  * crew's: started by the app (`appPid`, this process unless named), or in a
  * crewmate shell's group while its task is open (`shells`). A program
@@ -142,12 +154,7 @@ export async function loopbackCaller(
     return { status: "unsupported" };
   if (!Number.isSafeInteger(ends.clientPort) || !Number.isSafeInteger(ends.serverPort))
     return { status: "unreadable" };
-  const peers =
-    platform === "darwin"
-      ? await lsofPeers(ends)
-      : platform === "win32"
-        ? readWindowsLoopbackOwners(ends)
-        : await procPeers(ends);
+  const peers = await loopbackPeers(ends);
   if (!peers || peers.length === 0) return { status: "unreadable" };
   const rows = await readProcesses();
   if (!rows) return { status: "unreadable" };

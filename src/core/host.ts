@@ -806,6 +806,16 @@ export type HostCapabilities = {
    * Node. Absent, a file is set aside in the core's own process.
    */
   readonly setAsideProcess?: HostChildSpawner;
+  /**
+   * Starts a task browser's loopback relay
+   * (src/core/browser/loopbackRelayProcess.ts, docs/task-browser.md,
+   * "Where a page may go"): the process that holds the browser's
+   * connections to programs on this computer, so a command ending every
+   * program with a socket on a task's server's port never ends the core's.
+   * Electron spawns a utility process; a test forks the same entry with
+   * Node. Absent, a guard dials loopback in the core's own process.
+   */
+  readonly loopbackRelay?: HostChildSpawner;
 };
 
 /** A child process the core talks to by messages and may kill at any moment. */

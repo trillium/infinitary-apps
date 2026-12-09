@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-gate-lists-only-test-files",
+      "reason": "The Mac-only gate test lists test files only, so a leftover browser failure screenshot folder no longer fails it; only how the project is checked changes."
+    }
+  ]
+}

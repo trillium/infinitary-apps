@@ -32,6 +32,10 @@ export function servedText(path: string): boolean {
   return path.startsWith("resources/runbooks/") || path === "src/core/runbooks/fallback.generated.ts";
 }
 
+/**
+ * Files only: a failing browser test leaves its screenshots in a git-ignored folder named after
+ * its file (tests/browser/__screenshots__/<name>.test.tsx/), and reading that folder fails with EISDIR.
+ */
 export function unitFiles(root: string): string[] {
   return ["src", "tests"]
     .flatMap((dir) =>
@@ -614,7 +618,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
   },
   // INF-9437's audit, the captain's pick "1. Four reach rows" (the `*Tool.ts`
   // widening sits above): firstmateTools.ts reaches firstmateAgent.actions.test.ts
-  // through three hops, mac-unit-gates.test.ts globs every test file, and
+  // through three hops, mac-unit-gates.test.ts reads every test file, and
   // core.capture.test.ts boots the whole core.
   {
     owns: (path) => path === "src/core/orchestrator/firstmateTools.ts",

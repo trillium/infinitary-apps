@@ -2,8 +2,9 @@
 # rebuild.sh - rebuild and install the app without losing the person's setup
 # (docs/rebuild.md). One command: it snapshots the target profile's config,
 # builds and installs the bundle keeping the old one as a .bak, then checks
-# every config file is still there and stops loudly, printing the exact
-# restore command, if one is missing or changed. It never deletes anything.
+# every config file is still there and stops loudly if one is missing or a
+# setting changed, printing the command that puts back each of those files.
+# It never deletes anything.
 #
 # usage: scripts/rebuild.sh [--profile release|dev] [--dry-run]
 #          [--seed-dev-from-release [--seed-replace]] [--app <bundle>] [--skip-build]
@@ -35,9 +36,23 @@ DEV_FOLDER="infinitary-dev"
 CONFIG_ITEMS="accounts auth devices secrets forges integrations knowledge phone-door firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json start-at-login.json key-reminders.json update-channel.json"
 # The seed copies only these, and only the ones the dev profile lacks.
 SEED_ITEMS="devices accounts auth"
-# What the app itself rewrites in normal use: a change here is noted, never fatal.
-# Anything else changing, or any file going missing, is fatal.
-VOLATILE_PATHS="firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json key-reminders.json devices/push-letters.json devices/push-withdrawals.json devices/pushes.json devices/reached.json"
+# Settings: files only setup or the person's own choice writes, matched as
+# patterns against the path inside the profile. A change here is lost setup and
+# stops the run. Every other file in the snapshot is a record the running app
+# rewrites on its own (sign-ins it renews, account stores, device records,
+# Secrets records, logs, databases), so a change there is noted, and a stop
+# never puts one back: a renewed sign-in put back carries a key its service
+# already replaced, and an older Secrets rules record reads as tampered.
+SETTINGS=(devices/home-key.pem devices/home-cert.pem devices/devices.json devices/names.json devices/source-builds.json integrations/inbox/key start-at-login.json update-channel.json)
+# Files the running app removes itself: SQLite drops a database's -wal and -shm
+# files on a clean close, the phone door and the inbox's address are emptied
+# when the app closes, the MCP mark goes once no server carries it, another
+# version's builds for other computers go once this version's arrive, Google's
+# earlier key file goes once Secrets holds its key, and Secrets' run folders go
+# after each run. Gone is noted, never put back: an old write-ahead file beside a
+# newer database corrupts it, and Google's old key file would replace the key
+# Secrets holds at the next start. Any other file going missing stops the run.
+APP_REMOVES=('*-wal' '*-shm' 'phone-door/*' 'devices/builds/*' 'integrations/secrets/*' 'secrets/runs/*' integrations/inbox/address integrations/mcp-no-resources.json)
 
 fail() {
   echo "rebuild: $1" >&2
@@ -48,8 +63,8 @@ say() {
   echo "rebuild: $1"
 }
 
-usage() {
-  sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
+usage() { # the whole leading comment block, so a longer header is never cut short
+  awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
   exit "${1:-0}"
 }
 
@@ -116,9 +131,11 @@ hash_of() {
   if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d' ' -f1; else sha256sum "$1" | cut -d' ' -f1; fi
 }
 
-is_volatile() {
-  local p
-  for p in $VOLATILE_PATHS; do [[ "$1" == "$p" ]] && return 0; done
+matches() { # matches <path> <pattern>...
+  local path="$1" p
+  shift
+  # shellcheck disable=SC2053 # each p is a pattern: unquoted, * spans folders
+  for p in "$@"; do [[ "$path" == $p ]] && return 0; done
   return 1
 }
 
@@ -148,45 +165,52 @@ manifest_of() {
   done
 }
 
-# compare <profile> <manifest>: prints findings, returns 1 when a file is missing or wrongly changed.
+# compare <profile> <manifest>: prints findings and fills PUT_BACK with each
+# missing file and changed setting; returns 1 when there is one.
 compare() {
-  local line want rel got bad=0 noted=0 checked=0
+  local line want rel noted=0 checked=0
+  PUT_BACK=()
   while IFS= read -r line; do
     want="${line%%  *}"
     rel="${line#*  }"
     checked=$((checked + 1))
     if [[ ! -f "$1/$rel" ]]; then
-      echo "rebuild: MISSING  $rel" >&2
-      bad=1
-    else
-      got="$(hash_of "$1/$rel")"
-      if [[ "$got" != "$want" ]]; then
-        if is_volatile "$rel"; then
-          echo "rebuild: changed (the app's own writes)  $rel"
-          noted=$((noted + 1))
-        else
-          echo "rebuild: CHANGED  $rel" >&2
-          bad=1
-        fi
+      if matches "$rel" "${APP_REMOVES[@]}"; then
+        echo "rebuild: gone (the app removes it itself)  $rel"
+        noted=$((noted + 1))
+      else
+        echo "rebuild: MISSING  $rel" >&2
+        PUT_BACK+=("$rel")
+      fi
+    elif [[ "$(hash_of "$1/$rel")" != "$want" ]]; then
+      if matches "$rel" "${SETTINGS[@]}"; then
+        echo "rebuild: CHANGED  $rel" >&2
+        PUT_BACK+=("$rel")
+      else
+        echo "rebuild: changed (the app's own writes)  $rel"
+        noted=$((noted + 1))
       fi
     fi
   done <"$2"
-  say "checked $checked config files, $noted changed by the app's own writes"
-  return "$bad"
+  say "checked $checked config files, $noted changed or removed by the app's own writes"
+  [[ ${#PUT_BACK[@]} -eq 0 ]]
 }
 
-restore_command() { # restore_command <backup-dir>
-  printf 'ditto %q %q\n' "$1/config" "$PROFILE_DIR"
-}
-
-stop_loudly() { # stop_loudly <backup-dir>
+# stop_loudly <backup-dir>: one restore line per file in PUT_BACK, never the
+# whole folder, which would also put back the app's own records.
+stop_loudly() {
+  local rel
   {
     echo
     echo "rebuild: *** CONFIG LOST OR CHANGED - STOPPED. Nothing was deleted. ***"
-    echo "rebuild: Quit the app, then put the snapshot back with:"
+    echo "rebuild: If you removed or changed one of these yourself in the app since the snapshot, leave it."
+    echo "rebuild: Otherwise quit the app, then put each one back with:"
     echo
-    echo "  $(restore_command "$1")"
+    for rel in "${PUT_BACK[@]}"; do
+      printf '  ditto %q %q\n' "$1/config/$rel" "$PROFILE_DIR/$rel"
+    done
     echo
+    echo "rebuild: Only those files go back; the app's own records, such as a sign-in it renewed, stay as they are."
     echo "rebuild: The snapshot is in $1 and is never removed by this script."
   } >&2
   exit 3

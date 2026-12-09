@@ -96,6 +96,9 @@ export default defineConfig({
           // The process one file the files command copies is set aside in, so
           // its handle's close never drops the app's own locks (src/core/files/).
           setAsideProcess: resolve(__dirname, "src/core/files/setAsideProcess.ts"),
+          // A task browser's loopback relay, also a utility process: it holds the
+          // page's sockets on a task's server's port (src/core/browser/).
+          loopbackRelayProcess: resolve(__dirname, "src/core/browser/loopbackRelayProcess.ts"),
         },
       },
     },

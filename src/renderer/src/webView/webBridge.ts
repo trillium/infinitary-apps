@@ -21,11 +21,53 @@ type Handler = (event: unknown, raw: unknown) => void;
 
 const RETRY_MS = 2000;
 
+/**
+ * Where a tab keeps the token the Mac welcomed: its session storage, which a
+ * browser holds for this tab and this address alone and drops when the tab
+ * closes. The token leaves the address once it is used and the link is shown
+ * once a run, so without it a reload, the person's or the page's own after a
+ * dropped connection, would find no token.
+ */
+const KEPT_TOKEN = "infinitary-web-view-token";
+
 /** The token the address carries after `#`, which a browser sends nowhere. */
 export function tokenFromAddress(hash: string): string | null {
   const value = new URLSearchParams(hash.replace(/^#/, "")).get(WEB_VIEW_TOKEN_KEY);
   return value && value.length > 0 ? value : null;
 }
+
+/** Whether the Mac refused the token, as against a connection that failed. */
+function refusedToken(caught: unknown): boolean {
+  return caught instanceof Error && caught.message === WEB_VIEW_REFUSED_WORDS;
+}
+
+/**
+ * The tab's session storage, or none where the browser refuses the page
+ * storage: reading `sessionStorage` itself throws there, and so can a write.
+ */
+const tabStorage = {
+  read(): string | null {
+    try {
+      return window.sessionStorage.getItem(KEPT_TOKEN);
+    } catch {
+      return null;
+    }
+  },
+  keep(token: string): void {
+    try {
+      window.sessionStorage.setItem(KEPT_TOKEN, token);
+    } catch {
+      // Nothing kept: a reload in this browser needs the link again.
+    }
+  },
+  forget(): void {
+    try {
+      window.sessionStorage.removeItem(KEPT_TOKEN);
+    } catch {
+      // Nothing was kept.
+    }
+  },
+};
 
 function openSocket(token: string): Promise<WebSocket> {
   const scheme = location.protocol === "https:" ? "wss:" : "ws:";
@@ -52,8 +94,7 @@ async function firstSocket(token: string): Promise<WebSocket> {
     try {
       return await openSocket(token);
     } catch (caught) {
-      const refused = caught instanceof Error && caught.message.includes("token");
-      if (refused || attempt >= 7) throw caught;
+      if (refusedToken(caught) || attempt >= 7) throw caught;
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   }
@@ -98,7 +139,8 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
   };
 
   // The page holds state from the old connection, and pushes were missed
-  // while it was away, so a connection that returns reloads the page.
+  // while it was away, so a connection that returns reloads the page, which
+  // connects again with the token its tab kept.
   async function comeBack(): Promise<void> {
     for (;;) {
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
@@ -108,7 +150,7 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
         location.reload();
         return;
       } catch (caught) {
-        if (caught instanceof Error && caught.message.includes("token")) return;
+        if (refusedToken(caught)) return;
       }
     }
   }
@@ -139,11 +181,14 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
 }
 
 /**
- * Gives the page its `window.infinitary` when Electron's preload did not. On
- * a page opened without the link's token it says so and stops.
+ * Gives the page its `window.infinitary` when Electron's preload did not. A
+ * link's token wins over the one the tab kept, since a new link follows a new
+ * run. On a page with neither it says so and stops.
  */
 export async function installWebBridge(): Promise<boolean> {
-  const token = tokenFromAddress(location.hash);
+  const linked = tokenFromAddress(location.hash);
+  const kept = linked ? null : tabStorage.read();
+  const token = linked ?? kept;
   const root = document.getElementById("root");
   if (!token) {
     if (root) root.textContent = WEB_VIEW_NO_LINK_WORDS;
@@ -153,7 +198,8 @@ export async function installWebBridge(): Promise<boolean> {
   const log = startClientLog(token);
   try {
     const ipc = await connectWebBridge(token, log);
-    // The token has done its work; keep it out of the address bar and history.
+    tabStorage.keep(token);
+    // Kept in the tab, the token leaves the address bar and history.
     history.replaceState(null, "", location.pathname);
     const api: FirstmateApi = createApi(ipc, {
       pathForFile: () => {
@@ -164,6 +210,9 @@ export async function installWebBridge(): Promise<boolean> {
     Object.defineProperty(window, "firstmate", { value: api, configurable: false });
     return true;
   } catch (caught) {
+    // A kept token the Mac refuses is an earlier run's: forget it, so the
+    // next load asks for a link instead of offering it again.
+    if (kept && refusedToken(caught)) tabStorage.forget();
     if (root)
       // i18n-exempt: shown before the window's own code, and so its catalog, has loaded; a browser page with no link or no connection
       root.textContent = caught instanceof Error ? caught.message : "The connection failed.";

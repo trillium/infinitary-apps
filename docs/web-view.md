@@ -34,8 +34,13 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
 - **A desk browser.**
   A phone's browser (an iPhone, an iPod, a Windows Phone, or an Android or Firefox that says Mobile) is refused the page and the socket (`deskBrowser`); an iPad and an Android tablet are answered.
 - **The token.**
-  Each run makes a new 192-bit token, held in memory and never written.
-  The page reads it from the address's fragment, which a browser sends nowhere, sends it as the socket's first frame and removes it from the address bar.
+  Each run makes a new 192-bit token, held in the run's memory and never written by this Mac.
+  The page reads it from the address's fragment, which a browser sends nowhere, and sends it as the socket's first frame.
+  Once this Mac welcomes it, the page keeps it in the tab's session storage and removes it from the address bar.
+  A browser holds that storage for the one tab and the one address (scheme, host and port) and drops it when the tab closes; a browser that restores closed tabs may keep it with them, and it works only until Infinitary starts again.
+  So a reload, the person's or the page's own after a dropped connection, connects again with no new link, while another tab at the bare address gets no token.
+  A link's token wins over a kept one; a kept token this Mac refuses, as after Infinitary started again, is forgotten, so the next load asks for a link.
+  A browser that refuses the page storage keeps nothing, and a reload there needs the link again.
   A socket that has not said hello with the right token in 10 seconds, or says it wrong, is closed; the comparison does not depend on how much matched.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
@@ -91,7 +96,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
 - `src/renderer/src/entry.ts` is the page's first script: with Electron's preload present it loads the app as before; in a browser `webView/webBridge.ts` builds `window.infinitary` with the preload's own `createApi` over the socket, so every answer and push is validated against the contract by the same code.
-  A page whose connection returns after a drop reloads, since it missed pushes.
+  A page whose connection returns after a drop reloads, since it missed pushes, and connects again with the token its tab kept.
 
 ## Not done
 

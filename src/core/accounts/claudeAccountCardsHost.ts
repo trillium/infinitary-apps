@@ -129,7 +129,6 @@ export function startClaudeAccountCards(deps: {
 }): {
   sync: () => void;
   signInEnded: (accountKey: string) => void;
-  tokenPathEnded: (accountKey: string) => void;
   /** Use a setup token was chosen on the account's card, by the account's key. */
   tokenChosen: (accountKey: string) => void;
   tasksChanged: () => void;
@@ -318,7 +317,6 @@ export function startClaudeAccountCards(deps: {
   return {
     sync,
     signInEnded: (key) => ended(key, (cards) => cards.signInEnded(key)),
-    tokenPathEnded: (key) => ended(key, (cards) => cards.tokenPathEnded(key)),
     tokenChosen: (key) => ended(key, (cards) => cards.tokenChosen(key)),
     tasksChanged,
   };

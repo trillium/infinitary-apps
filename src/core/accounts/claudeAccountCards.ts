@@ -293,16 +293,6 @@ export class ClaudeAccountCards {
     }
   }
 
-  /**
-   * A setup-token path for the account ended, a file placed or not. One that
-   * left it on the Terminal's login asks again, as an unfinished sign-in does:
-   * the card's choice answered it, and nothing else offers either path.
-   */
-  tokenPathEnded(accountId: string): void {
-    this.tokenChosenAt.delete(accountId);
-    this.askAgainIfStillOnTerminalLogin(accountId);
-  }
-
   private askAgainIfStillOnTerminalLogin(accountId: string): void {
     const account = this.options.accounts().find((entry) => entry.id === accountId);
     if (account && this.asksToMove(account)) this.askedToMove.delete(accountId);

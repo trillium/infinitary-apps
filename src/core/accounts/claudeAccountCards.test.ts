@@ -163,21 +163,6 @@ describe("the card asking an older Claude account to sign in once more", () => {
     expect(state.up.size).toBe(0);
   });
 
-  it("asks again when a setup-token path ends with the account still on the Terminal's login", () => {
-    const { state, cards } = world({ tokens: true });
-    state.terminal.add("acct_max");
-    cards.sync();
-    state.up.clear();
-    cards.tokenPathEnded("acct_max");
-    expect(state.up.get("card-claude-own-folder-acct_max")?.title).toBe(
-      "Sign in to alex@example.com once more",
-    );
-    state.up.clear();
-    state.terminal.delete("acct_max");
-    cards.tokenPathEnded("acct_max");
-    expect(state.up.size).toBe(0);
-  });
-
   it("never asks an account that runs on access set up for Claude Code", () => {
     const { state, cards } = world();
     state.terminal.add("acct_max");

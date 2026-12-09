@@ -1305,8 +1305,10 @@ const actionLines = {
     value: z
       .strictObject({ enabled: z.boolean().optional(), showOnStart: z.boolean().optional() })
       .refine((v) => v.enabled !== undefined || v.showOnStart !== undefined, {
+        // i18n-exempt: served to the first mate, a model, never shown
         message: "hats needs enabled or showOnStart",
       }),
+    // i18n-exempt: served to the first mate, a model, never shown
     line: "Turn Cursorless hats (Settings, Keyboard) on or off, or choose whether they show when it turns on. The colors, shapes, size and height rows stay in Settings.",
     toRequest: (v, c) => [
       {
@@ -1319,6 +1321,7 @@ const actionLines = {
       enabled: (c as HatsSettings).enabled,
       showOnStart: (c as HatsSettings).showOnStart,
     }),
+    // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
   },
   "firstmate-model": {

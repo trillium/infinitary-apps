@@ -13,6 +13,7 @@ import { dictationSettingsSchema } from "../dictation";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
 import { managedPolicySchema } from "../managedPolicy";
+import { hatsSettingsSchema } from "../hats";
 import { workedOwnThemeSchema } from "../ownColorThemes";
 import {
   ownListChangeSchema,
@@ -324,6 +325,22 @@ export const settingsChannels = {
     reach: "home",
     request: z.tuple([dictationSettingsSchema]),
     response: dictationSettingsSchema,
+  },
+  // Settings → Keyboard's Cursorless group (docs/hats.md): one row, read by
+  // every window and written only there.
+  "inf:settings:hats:get": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: hatsSettingsSchema,
+  },
+  "inf:settings:hats:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([hatsSettingsSchema]),
+    response: hatsSettingsSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

@@ -30,6 +30,7 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
+import { hatsView } from "../hats/hatsState";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
@@ -319,6 +320,11 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "focus.card-reply",
 ]);
 
+/** Hats answer only while Settings → Keyboard has Cursorless on. */
+function hatsRefusal(): string | null {
+  return hatsView().settings.enabled ? null : m.refuseCursorlessIsOff();
+}
+
 const REFUSALS: Readonly<
   Record<ShellCommandId, (s: RefusalState, facts: WindowFacts) => string | null>
 > = {
@@ -451,6 +457,13 @@ const REFUSALS: Readonly<
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
   // Words are moved through and selected where they are found, in a body the card draws.
+  "hats.toggle": () => hatsRefusal(),
+  "hats.take": (s) => {
+    if (s.recording) return m.refuseARecordingIsRunning();
+    const view = hatsView();
+    if (!view.settings.enabled) return m.refuseCursorlessIsOff();
+    return view.showing ? null : m.refuseHatsAreHidden();
+  },
   "cards.cursor": (s, facts) =>
     findRefusal(s) ?? (facts.cardBodyShown ? null : m.refuseThisCardHasNoBodyToSelect()),
   "cards.select-words": (s, facts) =>

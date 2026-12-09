@@ -1,0 +1,55 @@
+import { DEFAULT_HATS } from "@shared/hats";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
+
+/** Intent: FORK-25's plan card: the switch is off by default, and hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
+describe("the hats state", () => {
+  beforeEach(() => {
+    vi.stubGlobal("document", { activeElement: null });
+    vi.stubGlobal("HTMLTextAreaElement", class {});
+    vi.stubGlobal("HTMLInputElement", class {});
+    resetHats();
+  });
+
+  it("draws nothing while Cursorless is off, whatever the toggle says", () => {
+    applyHats(DEFAULT_HATS);
+    toggleHats(true);
+    expect(hatsActive(hatsView())).toBe(false);
+  });
+
+  it("shows hats as soon as Cursorless turns on when show at start is on", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  it("starts hidden when show at start is off, and the toggle then shows them", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: false });
+    expect(hatsActive(hatsView())).toBe(false);
+    toggleHats();
+    expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  it("hides hats with the toggle and leaves the switch on", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    toggleHats(false);
+    expect(hatsView().settings.enabled).toBe(true);
+    expect(hatsActive(hatsView())).toBe(false);
+  });
+
+  it("keeps showing across a later change to a row", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: false });
+    toggleHats(true);
+    applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: false, sizeAdjustment: 20 });
+    expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  it("enters hat mode only while hats show, and leaves it when they hide", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    startTaking();
+    expect(hatsView().taking).toEqual({ action: "take", typed: "" });
+    toggleHats(false);
+    expect(hatsView().taking).toBeNull();
+    startTaking();
+    expect(hatsView().taking).toBeNull();
+  });
+});

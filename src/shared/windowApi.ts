@@ -106,6 +106,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { HatsSettings } from "./hats";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -1122,6 +1123,10 @@ export type FirstmateApi = {
     onDictation: (listener: (setting: DictationSettings) => void) => () => void;
     getDictation: () => Promise<DictationSettings>;
     setDictation: (setting: DictationSettings) => Promise<DictationSettings>;
+    /** Settings → Keyboard's Cursorless group, pushed whole after every write (docs/hats.md). */
+    onHats: (listener: (setting: HatsSettings) => void) => () => void;
+    getHats: () => Promise<HatsSettings>;
+    setHats: (setting: HatsSettings) => Promise<HatsSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;

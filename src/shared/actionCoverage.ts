@@ -411,6 +411,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:cards:seen": ["not-a-setting", "View stamp"],
   "inf:cards:seen-update": ["not-a-setting", "View stamp"],
+  "inf:settings:hats:set": [
+    "window",
+    "Cursorless hats are drawn and read only in the captain's own window, which the first mate's tools do not reach",
+  ],
   "inf:settings:sharing:viewed": ["not-a-setting", "View stamp"],
   "inf:settings:own-list:remove": [
     "window",

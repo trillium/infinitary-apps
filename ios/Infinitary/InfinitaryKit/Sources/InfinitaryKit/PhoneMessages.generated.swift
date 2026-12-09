@@ -1299,6 +1299,10 @@ public enum PhoneMessages {
     public static func `commandFocusCardReply`() -> String { PhoneWords.format("commandFocusCardReply", []) }
     public static func `commandFocusCardReplyWords`() -> String { PhoneWords.format("commandFocusCardReplyWords", []) }
     public static func `commandFocusMainMessage`() -> String { PhoneWords.format("commandFocusMainMessage", []) }
+    public static func `commandHatsTake`() -> String { PhoneWords.format("commandHatsTake", []) }
+    public static func `commandHatsTakeWords`() -> String { PhoneWords.format("commandHatsTakeWords", []) }
+    public static func `commandHatsToggle`() -> String { PhoneWords.format("commandHatsToggle", []) }
+    public static func `commandHatsToggleWords`() -> String { PhoneWords.format("commandHatsToggleWords", []) }
     public static func `commandHomeUpdate`() -> String { PhoneWords.format("commandHomeUpdate", []) }
     public static func `commandHomeUpdateWords`() -> String { PhoneWords.format("commandHomeUpdateWords", []) }
     public static func `commandMessageDeleteToLineEnd`() -> String { PhoneWords.format("commandMessageDeleteToLineEnd", []) }
@@ -2156,6 +2160,37 @@ public enum PhoneMessages {
     public static func `handoverStoppingTitle`(`from`: String) -> String { PhoneWords.format("handoverStoppingTitle", [`from`]) }
     public static func `handoverWontStopText`(`to`: String) -> String { PhoneWords.format("handoverWontStopText", [`to`]) }
     public static func `handoverWontStopTitle`(`from`: String) -> String { PhoneWords.format("handoverWontStopTitle", [`from`]) }
+    public static func `hatsActionBring`() -> String { PhoneWords.format("hatsActionBring", []) }
+    public static func `hatsActionChange`() -> String { PhoneWords.format("hatsActionChange", []) }
+    public static func `hatsActionChuck`() -> String { PhoneWords.format("hatsActionChuck", []) }
+    public static func `hatsActionCopy`() -> String { PhoneWords.format("hatsActionCopy", []) }
+    public static func `hatsActionFollow`() -> String { PhoneWords.format("hatsActionFollow", []) }
+    public static func `hatsActionPoint`() -> String { PhoneWords.format("hatsActionPoint", []) }
+    public static func `hatsActionTake`() -> String { PhoneWords.format("hatsActionTake", []) }
+    public static func `hatsColorBlue`() -> String { PhoneWords.format("hatsColorBlue", []) }
+    public static func `hatsColorGreen`() -> String { PhoneWords.format("hatsColorGreen", []) }
+    public static func `hatsColorPink`() -> String { PhoneWords.format("hatsColorPink", []) }
+    public static func `hatsColorRed`() -> String { PhoneWords.format("hatsColorRed", []) }
+    public static func `hatsColorUserColor1`() -> String { PhoneWords.format("hatsColorUserColor1", []) }
+    public static func `hatsColorUserColor2`() -> String { PhoneWords.format("hatsColorUserColor2", []) }
+    public static func `hatsColorUserColor3`() -> String { PhoneWords.format("hatsColorUserColor3", []) }
+    public static func `hatsColorUserColor4`() -> String { PhoneWords.format("hatsColorUserColor4", []) }
+    public static func `hatsColorYellow`() -> String { PhoneWords.format("hatsColorYellow", []) }
+    public static func `hatsModeLine`(`action`: String) -> String { PhoneWords.format("hatsModeLine", [`action`]) }
+    public static func `hatsNoHat`(`keys`: String) -> String { PhoneWords.format("hatsNoHat", [`keys`]) }
+    public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
+    public static func `hatsNothingToFollow`() -> String { PhoneWords.format("hatsNothingToFollow", []) }
+    public static func `hatsReadOnly`() -> String { PhoneWords.format("hatsReadOnly", []) }
+    public static func `hatsShapeBolt`() -> String { PhoneWords.format("hatsShapeBolt", []) }
+    public static func `hatsShapeCrosshairs`() -> String { PhoneWords.format("hatsShapeCrosshairs", []) }
+    public static func `hatsShapeCurve`() -> String { PhoneWords.format("hatsShapeCurve", []) }
+    public static func `hatsShapeEx`() -> String { PhoneWords.format("hatsShapeEx", []) }
+    public static func `hatsShapeEye`() -> String { PhoneWords.format("hatsShapeEye", []) }
+    public static func `hatsShapeFox`() -> String { PhoneWords.format("hatsShapeFox", []) }
+    public static func `hatsShapeFrame`() -> String { PhoneWords.format("hatsShapeFrame", []) }
+    public static func `hatsShapeHole`() -> String { PhoneWords.format("hatsShapeHole", []) }
+    public static func `hatsShapePlay`() -> String { PhoneWords.format("hatsShapePlay", []) }
+    public static func `hatsShapeWing`() -> String { PhoneWords.format("hatsShapeWing", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
     public static func `integrationsAheadExact`(`path`: String) -> String { PhoneWords.format("integrationsAheadExact", [`path`]) }
     public static func `integrationsAheadExample`() -> String { PhoneWords.format("integrationsAheadExample", []) }
@@ -4158,11 +4193,13 @@ public enum PhoneMessages {
     public static func `refuseCardIsComingUp`() -> String { PhoneWords.format("refuseCardIsComingUp", []) }
     public static func `refuseCloseTheOpenDialogFirst`() -> String { PhoneWords.format("refuseCloseTheOpenDialogFirst", []) }
     public static func `refuseCommandSearchIsOpen`() -> String { PhoneWords.format("refuseCommandSearchIsOpen", []) }
+    public static func `refuseCursorlessIsOff`() -> String { PhoneWords.format("refuseCursorlessIsOff", []) }
     public static func `refuseDevicesOn`(`home`: String) -> String { PhoneWords.format("refuseDevicesOn", [`home`]) }
     public static func `refuseEachNewCardWasAlreadyShown`() -> String { PhoneWords.format("refuseEachNewCardWasAlreadyShown", []) }
     public static func `refuseEveryProjectIsShown`() -> String { PhoneWords.format("refuseEveryProjectIsShown", []) }
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
+    public static func `refuseHatsAreHidden`() -> String { PhoneWords.format("refuseHatsAreHidden", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
@@ -5594,6 +5631,18 @@ public enum PhoneMessages {
     public static func `settingsKeyboardChanged`() -> String { PhoneWords.format("settingsKeyboardChanged", []) }
     public static func `settingsKeyboardClashMovesKeeps`(`clash`: String, `command`: String) -> String { PhoneWords.format("settingsKeyboardClashMovesKeeps", [`clash`, `command`]) }
     public static func `settingsKeyboardClashMovesNoKey`(`clash`: String, `command`: String) -> String { PhoneWords.format("settingsKeyboardClashMovesNoKey", [`clash`, `command`]) }
+    public static func `settingsKeyboardCursorless`() -> String { PhoneWords.format("settingsKeyboardCursorless", []) }
+    public static func `settingsKeyboardCursorlessColors`() -> String { PhoneWords.format("settingsKeyboardCursorlessColors", []) }
+    public static func `settingsKeyboardCursorlessColorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessColorsDescription", []) }
+    public static func `settingsKeyboardCursorlessDescription`(`take`: String, `toggle`: String) -> String { PhoneWords.format("settingsKeyboardCursorlessDescription", [`take`, `toggle`]) }
+    public static func `settingsKeyboardCursorlessHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeight", []) }
+    public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
+    public static func `settingsKeyboardCursorlessShapesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapesDescription", []) }
+    public static func `settingsKeyboardCursorlessShowOnStart`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStart", []) }
+    public static func `settingsKeyboardCursorlessShowOnStartDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", []) }
+    public static func `settingsKeyboardCursorlessSize`() -> String { PhoneWords.format("settingsKeyboardCursorlessSize", []) }
+    public static func `settingsKeyboardCursorlessSizeDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSizeDescription", []) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobSwitchesWorkspaces`() -> String { PhoneWords.format("settingsKeyboardJobSwitchesWorkspaces", []) }
@@ -8970,6 +9019,10 @@ extension PhoneWords {
         "commandFocusCardReply": [],
         "commandFocusCardReplyWords": [],
         "commandFocusMainMessage": [],
+        "commandHatsTake": [],
+        "commandHatsTakeWords": [],
+        "commandHatsToggle": [],
+        "commandHatsToggleWords": [],
         "commandHomeUpdate": [],
         "commandHomeUpdateWords": [],
         "commandMessageDeleteToLineEnd": [],
@@ -9827,6 +9880,37 @@ extension PhoneWords {
         "handoverStoppingTitle": ["from"],
         "handoverWontStopText": ["to"],
         "handoverWontStopTitle": ["from"],
+        "hatsActionBring": [],
+        "hatsActionChange": [],
+        "hatsActionChuck": [],
+        "hatsActionCopy": [],
+        "hatsActionFollow": [],
+        "hatsActionPoint": [],
+        "hatsActionTake": [],
+        "hatsColorBlue": [],
+        "hatsColorGreen": [],
+        "hatsColorPink": [],
+        "hatsColorRed": [],
+        "hatsColorUserColor1": [],
+        "hatsColorUserColor2": [],
+        "hatsColorUserColor3": [],
+        "hatsColorUserColor4": [],
+        "hatsColorYellow": [],
+        "hatsModeLine": ["action"],
+        "hatsNoHat": ["keys"],
+        "hatsNoTextBox": [],
+        "hatsNothingToFollow": [],
+        "hatsReadOnly": [],
+        "hatsShapeBolt": [],
+        "hatsShapeCrosshairs": [],
+        "hatsShapeCurve": [],
+        "hatsShapeEx": [],
+        "hatsShapeEye": [],
+        "hatsShapeFox": [],
+        "hatsShapeFrame": [],
+        "hatsShapeHole": [],
+        "hatsShapePlay": [],
+        "hatsShapeWing": [],
         "integrationsAheadAllow": [],
         "integrationsAheadExact": ["path"],
         "integrationsAheadExample": [],
@@ -11829,11 +11913,13 @@ extension PhoneWords {
         "refuseCardIsComingUp": [],
         "refuseCloseTheOpenDialogFirst": [],
         "refuseCommandSearchIsOpen": [],
+        "refuseCursorlessIsOff": [],
         "refuseDevicesOn": ["home"],
         "refuseEachNewCardWasAlreadyShown": [],
         "refuseEveryProjectIsShown": [],
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
+        "refuseHatsAreHidden": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],
@@ -13265,6 +13351,18 @@ extension PhoneWords {
         "settingsKeyboardChanged": [],
         "settingsKeyboardClashMovesKeeps": ["clash", "command"],
         "settingsKeyboardClashMovesNoKey": ["clash", "command"],
+        "settingsKeyboardCursorless": [],
+        "settingsKeyboardCursorlessColors": [],
+        "settingsKeyboardCursorlessColorsDescription": [],
+        "settingsKeyboardCursorlessDescription": ["take", "toggle"],
+        "settingsKeyboardCursorlessHeight": [],
+        "settingsKeyboardCursorlessHeightDescription": [],
+        "settingsKeyboardCursorlessShapes": [],
+        "settingsKeyboardCursorlessShapesDescription": [],
+        "settingsKeyboardCursorlessShowOnStart": [],
+        "settingsKeyboardCursorlessShowOnStartDescription": [],
+        "settingsKeyboardCursorlessSize": [],
+        "settingsKeyboardCursorlessSizeDescription": [],
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobSwitchesWorkspaces": [],

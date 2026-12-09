@@ -35,6 +35,7 @@ import {
 } from "@shared/dictation";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
+import { DEFAULT_HATS, type HatsSettings, hatsSettingsSchema } from "@shared/hats";
 import {
   approvedHookSchema,
   type SavedHooks,
@@ -956,6 +957,16 @@ export class SettingsStore {
 
   setDictation(setting: DictationSettings): void {
     this.set("dictation", setting);
+  }
+
+  /** Settings → Keyboard's Cursorless group; a row this build cannot read is VS Code's defaults, off. */
+  getHats(): HatsSettings {
+    const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
+    return parsed.success ? parsed.data : { ...DEFAULT_HATS };
+  }
+
+  setHats(setting: HatsSettings): void {
+    this.set("hats", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

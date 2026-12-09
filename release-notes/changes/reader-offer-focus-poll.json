@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "reader-offer-focus-poll",
+      "reason": "A browser test of a custom connection's reader offer now waits for focus to reach the filled-in field instead of reading it at once; it changes only how the project is checked, never what a person using the app sees."
+    }
+  ]
+}

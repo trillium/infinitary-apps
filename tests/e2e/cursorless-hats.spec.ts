@@ -14,6 +14,22 @@ import { commandSearch, focusOn, pressWindowKey } from "./windowKeys";
  * default Vim preset, never `page.keyboard`.
  */
 
+// Both commands have a key only on a Mac, so they run from command search everywhere.
+const TOGGLE = "hats.toggle";
+const TAKE = "hats.take";
+/** Runs a command by typing its words into command search, which narrows the list to it. */
+async function runCommand(app: ElectronApplication, page: Page, id: string): Promise<void> {
+  const search = commandSearch(page);
+  await pressWindowKey(app, "k", ["meta"]);
+  await search.field.fill(
+    id.startsWith("hats.take") ? "take a word by its hat" : "show or hide hats",
+  );
+  await expect(search.row(id)).toBeVisible();
+  await expect(search.row(id)).toHaveAttribute("aria-selected", "true");
+  await pressWindowKey(app, "Enter");
+  await expect(search.dialog).toHaveCount(0);
+}
+
 const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
 
 type Found = { style: string; char: string; word: string };
@@ -78,8 +94,14 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
     await test.step("start with no hats and no recorded keys while the Cursorless switch is off", async () => {
       await promptInput(page).fill("alpha beta gamma");
       await expect(hats(page)).toHaveCount(0);
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "k", ["meta"]);
+      const search = commandSearch(page);
+      await search.field.fill("take a word by its hat");
+      await expect(search.row(TAKE)).toHaveAttribute("aria-selected", "true");
+      await pressWindowKey(app, "Enter");
       await expect(page.locator("[data-hats-status]")).toHaveCount(0);
+      if (await search.dialog.count()) await pressWindowKey(app, "Escape");
+      await expect(search.dialog).toHaveCount(0);
     });
 
     await test.step("turn Cursorless on in Settings, Keyboard: hats appear", async () => {
@@ -95,10 +117,10 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
     });
 
     await test.step("the Show or hide hats key hides hats and leaves Cursorless on", async () => {
-      await pressWindowKey(app, "h", ["control", "alt"]);
+      await runCommand(app, page, TOGGLE);
       await expect(hats(page)).toHaveCount(0);
       await expect(page.locator('[data-setting="cursorless"]').getByRole("switch")).toBeChecked();
-      await pressWindowKey(app, "h", ["control", "alt"]);
+      await runCommand(app, page, TOGGLE);
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
       await pressWindowKey(app, "Escape");
       await expect(promptInput(page)).toBeVisible();
@@ -113,7 +135,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
 
     await test.step("hat mode takes a word of the main message by its hat's keys", async () => {
       const hat = await untilHat(page, "alpha", "message");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
@@ -122,7 +144,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
 
     await test.step("copy takes a word onto the clipboard and leaves hat mode", async () => {
       const hat = await untilHat(page, "beta", "message");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "c", ["control"]);
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
@@ -153,7 +175,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       });
       expect(word).not.toBe("");
       const hat = await untilHat(page, word, "button");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "b", ["control"]);
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
@@ -163,12 +185,12 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
     await test.step("chuck removes a word, change removes it and leaves the caret there", async () => {
       await promptInput(page).fill("alpha beta gamma");
       const chuck = await untilHat(page, "alpha", "message");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "x", ["control"]);
       await pressHat(app, chuck);
       await expect(promptInput(page)).toHaveValue("beta gamma");
       const change = await untilHat(page, "gamma", "message");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "g", ["control"]);
       await pressHat(app, change);
       await expect(promptInput(page)).toHaveValue("beta ");
@@ -192,7 +214,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       expect(word).not.toBe("");
       const hat = await untilHat(page, word, "button");
       const before = await page.locator("body").innerText();
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "x", ["control"]);
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toHaveText(
@@ -234,7 +256,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       });
       expect(word).not.toBe("");
       const hat = await untilHat(page, word, "button");
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await pressWindowKey(app, "o", ["control"]);
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
@@ -246,7 +268,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
     });
 
     await test.step("Escape leaves hat mode and nothing is recorded after it", async () => {
-      await pressWindowKey(app, "h", ["control", "meta"]);
+      await runCommand(app, page, TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       await pressWindowKey(app, "Escape");
       await expect(page.locator("[data-hats-status]")).toBeHidden();

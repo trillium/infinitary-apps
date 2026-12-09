@@ -6,12 +6,6 @@ import { z } from "zod";
  * 3c77c47: `packages/app-vscode/src/ide/vscode/hatStyles.types.ts` and the
  * `cursorless.*` settings in its `package.json`).
  *
- * A hat is a colour and a shape drawn over a word. The default shape is a
- * plain block, and its style is named by the colour alone ("blue"); every
- * other shape adds its name ("blue-curve"). A style's penalty is one for its
- * colour and one for its shape, as Cursorless counts a syllable each, and the
- * cheapest styles go to the words nearest where the person is.
- *
  * The renderer places hats with Cursorless's own allocator (vendored in
  * `src/renderer/src/hats/engine`), which takes the style map built here. A hat
  * is a colour and a shape drawn over one character of a word. The default
@@ -102,7 +96,7 @@ export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
 /**
  * VS Code's defaults, kept as they are: five colours on and every extra shape
- * off, so five hats show until a person turns more on in Settings. Their
+ * off, so grey and five colours show until a person turns more on in Settings. Their
  * answers for thing names such as "navy" are the user colours, which start
  * off.
  */

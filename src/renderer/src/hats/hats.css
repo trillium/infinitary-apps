@@ -9,7 +9,7 @@
   position: absolute;
   background: var(--hat-color);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg-0) 70%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .hats-hat[data-shape="bolt"] {
   clip-path: polygon(60% 0, 10% 60%, 45% 60%, 35% 100%, 90% 35%, 55% 35%);
@@ -107,7 +107,7 @@
   background: var(--bg-3);
   color: var(--fg-1);
   border: 1px solid var(--line-2);
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-m);
   font-size: var(--text-sm, 13px);
 }
 .hats-legend {

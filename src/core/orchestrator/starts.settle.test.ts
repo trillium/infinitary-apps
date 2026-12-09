@@ -117,6 +117,48 @@ describe("a start that began no crewmate", () => {
   });
 
   // A review starts on a record born active (INF-3060); its sign-in refusal holds it the same way.
+  // A project that asks where each change goes holds the start with its own
+  // card; the cleanup of a start that began no crewmate deletes every row the
+  // task owns, so the question is raised again and survives a restart.
+  it("keeps a held change's question in the card store after the held start deletes the task's rows", async () => {
+    const title = "Where should Paint the fence go?";
+    const ask = "The contribution card needs the captain's choice before this task can start.";
+    let ctx: Harness;
+    const question = async (taskId: string): Promise<string> => {
+      ctx.supervisor.cards.hostCards.raiseHostCard({
+        id: `card-task-contribution-${taskId}`,
+        taskId,
+        title,
+        meta: "first mate",
+        body: "<p>Where should this change go?</p>",
+        actions: [{ id: "task-fork", label: "Keep in my fork", default: true }],
+      });
+      return ask;
+    };
+    ctx = setup(fakeCrewmate(), { prepareContribution: question });
+    const { supervisor, tasks, cardStore } = ctx;
+    tasks.create({
+      id: "change",
+      title: "Paint the fence",
+      prompt: "paint it",
+      repoId: null,
+      status: "active",
+    });
+    await expect(
+      supervisor.starts.startTask({
+        taskId: "change",
+        title: "Paint the fence",
+        brief: "paint it",
+        repoId: null,
+        routed: undefined,
+        fresh: true,
+        asked: true,
+      }),
+    ).rejects.toThrow(ask);
+    expect(cardStore.listOpen().map((row) => row.id)).toContain("card-task-contribution-change");
+    expect(tasks.get("change")).toMatchObject({ status: "open" });
+  });
+
   it("holds a review refused for its sign-in behind that sign-in and answers that it is queued", async () => {
     const ctx = setup(fakeCrewmate());
     const { supervisor, tasks, workspace, cards } = ctx;

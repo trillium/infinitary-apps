@@ -426,10 +426,22 @@ export class CrewStarts {
     let step: StartStep = "checks";
     // Whether the working copy begins at its branch_from source (the brief says so).
     let fromSource = false;
+    // Whether a project's question held the start: its card is raised with the
+    // hold, and the cleanups below delete every row a task owns, so the
+    // question is raised again after them and survives a restart.
+    let heldForQuestion = false;
+    const askAgain = async (): Promise<void> => {
+      if (!heldForQuestion) return;
+      heldForQuestion = false;
+      await this.core.options.prepareContribution?.(taskId);
+    };
     try {
       if (record && deliverableOf(record) === "change") {
         const pending = await this.core.options.prepareContribution?.(taskId);
-        if (pending) throw new Error(pending);
+        if (pending) {
+          heldForQuestion = true;
+          throw new Error(pending);
+        }
       }
       // Without a routed model or a model the local runtime serves in its
       // own right, do not open a session that cannot take the task.
@@ -826,6 +838,7 @@ export class CrewStarts {
       const keep = !forge && !held && (spec.asked || spec.backlog);
       if (spec.fresh && !forge && !keep && !backInLine && !held) {
         await this.core.sessions.cleanupFailedSpawn(task);
+        await askAgain();
         this.spent.failed(taskId, caught); // Asks the captain, as a queued start does; nothing is listed.
         throw new StartFailure(message, { cause: caught });
       }
@@ -833,6 +846,7 @@ export class CrewStarts {
       task.session?.dispose();
       this.core.tasks.delete(taskId);
       this.core.cards.deleteRowsForTask(taskId);
+      await askAgain();
       if (task.workspace && !keep)
         await this.core.options.workspace.removeTaskWorktree(task.workspace).catch(() => {});
       if (held) {

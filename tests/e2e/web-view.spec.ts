@@ -12,8 +12,7 @@ import { type LaunchedApp, launchApp } from "./launch";
  * through that Mac. Opt-in by the run's setting, token to get in, loopback
  * unless the run names an address, the link shown once to a command and
  * never logged. A tab keeps its token, so a reload, the person's or the
- * page's own after a dropped connection, comes back connected: such a page
- * used to show the no-link words until Infinitary started again.
+ * page's own after a dropped connection, comes back connected.
  */
 
 let launched: LaunchedApp | undefined;

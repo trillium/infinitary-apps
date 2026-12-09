@@ -17,9 +17,9 @@ const SHORT_TURN_MODEL = "claude-haiku-5-5";
 const SHORT_TURN_TEXT = "Reply with the single word ok.";
 
 /** How long the client has to answer a start with no prompt, the wait for its policy answer included. */
-const START_LIMIT_MS = 30_000;
+const START_TIMEOUT_MS = 30_000;
 /** How long one short turn has to finish. */
-const TURN_LIMIT_MS = 60_000;
+const TURN_TIMEOUT_MS = 60_000;
 
 /**
  * The installed client as a probe. None is started when it is not installed;
@@ -45,7 +45,7 @@ export const clientProbe: ClientProbe = async ({ token, configDir, turn, hold })
         {
           cwd: configDir,
           configDir,
-          timeoutMs: START_LIMIT_MS,
+          timeoutMs: START_TIMEOUT_MS,
           // i18n-exempt: an operator-only reason; the probe answers nothing on it.
           timeoutText: "The Claude client did not answer a login read in time.",
           spawn: claudeClientSpawn({ token }),
@@ -102,7 +102,7 @@ async function shortTurn(input: {
         return input.emailOf(info);
       })(),
       new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => reject(new Error("turn limit")), TURN_LIMIT_MS);
+        timer = setTimeout(() => reject(new Error("turn limit")), TURN_TIMEOUT_MS);
       }),
     ]);
   } finally {

@@ -567,6 +567,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
 - **Which token a launch uses.**
   In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.
   A file is matched to the account whose own client reported that email, in any letter case, or to the account already created from that email.
+  An account that still uses the Terminal's login has no folder of its own, so that email is read from the Terminal's Claude folder.
   A display name is not a match, so renaming an account does not add a second one, and naming an account after an email does not take that file.
   A second file for an email already served is left in the folder and not used, and the start log names it.
   A file that matches none is a new account.

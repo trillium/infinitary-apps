@@ -1,9 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { asksOwnFolderSignIn } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CLAUDE_FOLDER_FILE } from "../claude/claudeAuth";
+import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
 import { OWN_FOLDER_PREFIX } from "../claude/claudeTranscript";
 import { SETUP_TOKEN_FILE, setupTokenAccountId } from "../claude/setupTokens";
 import type { AccountRecord } from "./accountRecord";
@@ -105,6 +106,44 @@ describe("adopting setup-token files", () => {
       readFileSync(join(root, "stores", "acct_already", SETUP_TOKEN_FILE), "utf8"),
     ) as { file: string };
     expect(marker.file).toBe(`${EMAIL}.token`);
+  });
+
+  it("matches a Terminal login that has no folder of its own", async () => {
+    const root = scratchDir("setup-token-terminal-");
+    roots.push(root);
+    const tokens = join(root, "tokens");
+    const terminal = join(root, ".claude");
+    mkdirSync(tokens, { mode: 0o700 });
+    mkdirSync(terminal, { mode: 0o700 });
+    const reported = "SHAREDANTHROPIC2@gmail.com";
+    const fileEmail = reported.toLowerCase();
+    writeFileSync(
+      join(terminal, ".claude.json"),
+      JSON.stringify({ oauthAccount: { emailAddress: reported } }),
+      { mode: 0o600 },
+    );
+    tokenFile(tokens, fileEmail);
+    const existing: AccountRecord = {
+      id: "acct_terminal",
+      providerId: CLAUDE_PROVIDER_ID,
+      kind: "subscription_oauth",
+      label: reported,
+      enabled: true,
+      createdAt: 1,
+    };
+    const host = hostOf([existing], root);
+    const adopted = new SetupTokenAccounts(host);
+    await adopted.adopt(tokens, terminal);
+    expect(host.accounts().map((account) => account.id)).toEqual(["acct_terminal"]);
+    expect(adopted.token("acct_terminal")).toBe(`token-for-${fileEmail}`);
+    const store = host.storeDir(CLAUDE_PROVIDER_ID, "acct_terminal");
+    expect(
+      asksOwnFolderSignIn({
+        enabled: true,
+        claudeLogin: readOwnFolder(store) ? "own-folder" : "terminal",
+        setupToken: adopted.has("acct_terminal"),
+      }),
+    ).toBe(false);
   });
 
   it("does not take a file because the display name is that email", async () => {

@@ -33,10 +33,12 @@ type Host = {
  * Claude accounts a computer adopts from the setup-token files already in its
  * own folder, with no sign-in. An account's store holds only the file's name.
  * A file serves the account whose own client reported that email, or the
- * account this already created from that email. A display name is not a
- * match: renaming an account must not add a second one, and naming an
- * account after an email must not take that email's file. A second file
- * for an email already served is left in the folder and named in the result.
+ * account this already created from that email. An account with no folder
+ * of its own is still the Terminal login, so that email is read there.
+ * A display name is not a match: renaming an account must not add a second
+ * one, and naming an account after an email must not take that email's file.
+ * A second file for an email already served is left in the folder and named
+ * in the result.
  */
 export class SetupTokenAccounts {
   private tokenDir: string | undefined;
@@ -101,7 +103,7 @@ export class SetupTokenAccounts {
         .filter((account) => account.providerId === CLAUDE_PROVIDER_ID);
       const marked = rows.find((account) => this.markerMatches(account, file.email));
       const created = rows.find((account) => account.id === hashId);
-      const identified = marked ?? (await this.byIdentity(rows, file.email));
+      const identified = marked ?? (await this.byIdentity(rows, file.email, terminalFolder));
       // The file serves the account that is that email. A row added earlier
       // for the same email is not a second account beside that one.
       if (identified && created && identified.id !== created.id) {
@@ -158,17 +160,21 @@ export class SetupTokenAccounts {
     return sameTokenEmail(marker.file.slice(0, -TOKEN_SUFFIX.length), email);
   }
 
-  /** The email the account's own client reported, from its Claude folder, never its label. */
+  /**
+   * The email the account's client reported, never its display name.
+   * An own folder is read first. An account with none is still the Terminal
+   * login, so the email is read from the Terminal folder adopt was given.
+   */
   private async byIdentity(
     rows: readonly AccountRecord[],
     email: string,
+    terminalFolder: string,
   ): Promise<AccountRecord | undefined> {
     for (const account of rows) {
       const dir = this.host.storeDir(account.providerId, account.id);
       const marker = readSetupTokenMarker(dir);
       if (marker && !sameTokenEmail(marker.file.slice(0, -TOKEN_SUFFIX.length), email)) continue;
-      const folder = readOwnFolder(dir);
-      if (!folder) continue;
+      const folder = readOwnFolder(dir) ?? terminalFolder;
       const login = await claudeLoginEmail(folder, process.env);
       if (sameTokenEmail(login, email)) return account;
     }

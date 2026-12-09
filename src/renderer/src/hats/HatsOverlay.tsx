@@ -1,26 +1,29 @@
 import {
-  allocateHats,
-  enabledHatStyles,
   HAT_ACTION_KEYS,
   HAT_ACTIONS,
+  HAT_COLOR_KEYS,
+  HAT_COLORS,
+  HAT_DEFAULT_SHAPE,
+  HAT_SHAPE_KEYS,
+  HAT_SHAPES,
   type HatAction,
-  type HatAllocation,
+  type HatColor,
+  type HatShape,
   hatLift,
   hatSize,
+  parseHatStyle,
   resolveHatKeys,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { runHatAction } from "./hatActions";
+import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
 import { hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
-import { type HatTarget, scanHatTargets } from "./hatTargets";
+import { scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
-
-/** How often the hats look again for words an animation or a transition moved. */
-const SETTLE_MS = 500;
 
 const ACTION_WORDS: Record<HatAction, () => string> = {
   take: m.hatsActionTake,
@@ -32,7 +35,45 @@ const ACTION_WORDS: Record<HatAction, () => string> = {
   change: m.hatsActionChange,
 };
 
-type Scan = { targets: HatTarget[]; allocations: HatAllocation[] };
+const COLOR_WORDS: Record<HatColor, () => string> = {
+  blue: m.hatsColorBlue,
+  green: m.hatsColorGreen,
+  red: m.hatsColorRed,
+  pink: m.hatsColorPink,
+  yellow: m.hatsColorYellow,
+  userColor1: m.hatsColorUserColor1,
+  userColor2: m.hatsColorUserColor2,
+  userColor3: m.hatsColorUserColor3,
+  userColor4: m.hatsColorUserColor4,
+};
+
+const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
+  bolt: m.hatsShapeBolt,
+  curve: m.hatsShapeCurve,
+  fox: m.hatsShapeFox,
+  frame: m.hatsShapeFrame,
+  play: m.hatsShapePlay,
+  wing: m.hatsShapeWing,
+  hole: m.hatsShapeHole,
+  ex: m.hatsShapeEx,
+  crosshairs: m.hatsShapeCrosshairs,
+  eye: m.hatsShapeEye,
+};
+
+/** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
+function isOwn(record: MutationRecord): boolean {
+  const own = (node: Node) =>
+    node instanceof Element &&
+    (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"));
+  const inside = (node: Node) =>
+    (node instanceof Element ? node : node.parentElement)?.closest(
+      "[data-hats-overlay], [data-hats-mirror]",
+    ) != null;
+  return (
+    inside(record.target) ||
+    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
+  );
+}
 
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
@@ -42,18 +83,21 @@ type Scan = { targets: HatTarget[]; allocations: HatAllocation[] };
 export function HatsOverlay() {
   const view = useHats();
   const active = hatsActive(view);
-  const styles = useMemo(() => enabledHatStyles(view.settings), [view.settings]);
-  const [scan, setScan] = useState<Scan>({ targets: [], allocations: [] });
+  const [hats, setHats] = useState<PlacedHat[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const isTaking = view.taking !== null;
-  const scanRef = useRef(scan);
-  scanRef.current = scan;
+  const hatsRef = useRef(hats);
+  hatsRef.current = hats;
+  const taking = view.taking;
+  const takingRef = useRef(taking);
+  takingRef.current = taking;
 
   useEffect(() => {
     // Hat mode freezes the hats, so a key never meets a hat that moved.
     if (isTaking) return;
     if (!active) {
-      setScan({ targets: [], allocations: [] });
+      forgetHats();
+      setHats([]);
       return;
     }
     let timer: number | undefined;
@@ -64,84 +108,84 @@ export function HatsOverlay() {
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const targets = scanHatTargets();
-      setScan({
-        targets,
-        allocations: allocateHats(
-          targets.map((t) => t.anchor),
-          styles,
-          at,
-        ),
-      });
+      const scan = scanHatLines();
+      try {
+        setHats(placeHats(scan, view.settings, at));
+      } finally {
+        scan.release();
+      }
     };
     const soon = () => {
       if (timer === undefined) timer = window.setTimeout(measure, RESCAN_MS);
     };
     measure();
-    const observer = new MutationObserver(soon);
+    const observer = new MutationObserver((records) => {
+      if (!records.every(isOwn)) soon();
+    });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
     window.addEventListener("scroll", soon, true);
     window.addEventListener("resize", soon);
     document.addEventListener("input", soon, true);
     // Transitions and animations move words without touching the document.
-    const settle = window.setInterval(soon, SETTLE_MS);
+    document.addEventListener("transitionend", soon, true);
+    document.addEventListener("animationend", soon, true);
     return () => {
-      window.clearInterval(settle);
       observer.disconnect();
       window.removeEventListener("scroll", soon, true);
       window.removeEventListener("resize", soon);
       document.removeEventListener("input", soon, true);
+      document.removeEventListener("transitionend", soon, true);
+      document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, styles, isTaking]);
+  }, [active, view.settings, isTaking]);
 
   useEffect(() => {
-    if (!view.taking) return;
+    if (!isTaking) return;
     setNotice(null);
-    const press = (event: KeyboardEvent) => {
-      if (event.isComposing || event.key === "Shift" || event.key === "Control") return;
-      const taking = view.taking;
-      if (!taking) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (event.key === "Escape") {
+    // Hat mode records every key in the main process, so these arrive before
+    // any page, frame or preset window key could take them.
+    const offKeys = window.infinitary.keyboard.onRecorded((press) => {
+      const now = takingRef.current;
+      if (!now) return;
+      if (press.key === "Escape") {
         setTaking(null);
         return;
       }
-      if (event.key === "Backspace") {
-        setTaking({ ...taking, typed: [...taking.typed].slice(0, -1).join("") });
+      if (press.key === "Backspace") {
+        setTaking({ ...now, typed: [...now.typed].slice(0, -1).join("") });
         return;
       }
-      if (event.ctrlKey && !event.metaKey && taking.typed === "") {
+      if (press.meta || press.alt || press.key.length !== 1) return;
+      if (press.ctrl) {
         const action = HAT_ACTIONS.find(
-          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === event.key,
+          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === press.key.toLowerCase(),
         );
-        if (action) setTaking({ action, typed: "" });
+        if (action && now.typed === "") setTaking({ action, typed: "" });
         return;
       }
-      if (event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1) return;
-      const typed = taking.typed + event.key;
-      const found = resolveHatKeys(typed, scanRef.current.allocations);
+      const typed = now.typed + press.key;
+      const found = resolveHatKeys(typed, hatsRef.current);
       if (found.kind === "more") {
-        setTaking({ ...taking, typed });
+        setTaking({ ...now, typed });
         return;
       }
       if (found.kind === "none") {
         setNotice(m.hatsNoHat({ keys: typed }));
-        setTaking({ ...taking, typed: "" });
+        setTaking({ ...now, typed: "" });
         return;
       }
-      const target = scanRef.current.targets.find(
-        (t) => t.anchor.id === found.allocation.anchor.id,
-      );
       setTaking(null);
-      if (!target) return;
-      const outcome = runHatAction(taking.action, target, hatReturnField());
+      const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
+    });
+    const leave = () => setTaking(null);
+    window.addEventListener("blur", leave);
+    return () => {
+      offKeys();
+      window.removeEventListener("blur", leave);
     };
-    window.addEventListener("keydown", press, true);
-    return () => window.removeEventListener("keydown", press, true);
-  }, [view.taking]);
+  }, [isTaking]);
 
   useEffect(() => {
     if (!notice) return;
@@ -149,35 +193,62 @@ export function HatsOverlay() {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
+  const legend = useMemo(
+    () => [
+      ...HAT_COLORS.filter((color) => view.settings.colors[color]).map((color) => ({
+        keys: HAT_COLOR_KEYS[color].toUpperCase(),
+        word: COLOR_WORDS[color](),
+      })),
+      ...HAT_SHAPES.filter(
+        (shape): shape is Exclude<HatShape, "default"> =>
+          shape !== HAT_DEFAULT_SHAPE && view.settings.shapes[shape],
+      ).map((shape) => ({
+        keys: HAT_SHAPE_KEYS[shape].toUpperCase(),
+        word: SHAPE_WORDS[shape](),
+      })),
+    ],
+    [view.settings.colors, view.settings.shapes],
+  );
+
   if (!active) return null;
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
-    <div className="hats-overlay" data-hats-overlay="" aria-hidden={view.taking ? undefined : true}>
-      {scan.allocations.map((allocation) => {
-        const target = scan.targets.find((t) => t.anchor.id === allocation.anchor.id);
-        const size = hatSize((target?.fontPx ?? 14) * 0.45, sizeAdjustment);
-        const lift = hatLift(target?.fontPx ?? 14, verticalOffset);
-        const keys = allocation.style.name;
+    <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
+      {hats.map((hat) => {
+        const style = parseHatStyle(hat.style);
+        const size = hatSize(hat.fontPx * 0.45, sizeAdjustment);
+        const lift = hatLift(hat.fontPx, verticalOffset);
         return (
           <span
-            key={allocation.anchor.id}
+            key={hat.id}
             className="hats-hat"
-            data-hat={`${keys}-${allocation.char}`}
-            data-hat-word={target?.word}
-            data-shape={allocation.style.shape}
+            data-hat={`${hat.style}-${hat.grapheme}`}
+            data-hat-word={hat.word}
+            data-shape={style?.shape}
             style={{
-              left: allocation.x - size / 2,
-              top: allocation.y - size - lift,
+              left: hat.x - size / 2,
+              top: hat.y - size - lift,
               width: size,
               height: size * 0.7,
-              ["--hat-color" as string]: `var(--hat-${allocation.style.color})`,
+              ["--hat-color" as string]: `var(--hat-${style?.color ?? "default"})`,
             }}
           />
         );
       })}
-      {(view.taking || notice) && (
+      {(taking || notice) && (
         <div className="hats-status" data-hats-status="" role="status">
-          {notice ?? m.hatsModeLine({ action: ACTION_WORDS[view.taking?.action ?? "take"]() })}
+          <div>
+            {notice ?? m.hatsModeLine({ action: ACTION_WORDS[taking?.action ?? "take"]() })}
+          </div>
+          {taking && (
+            <div className="hats-legend" data-hats-legend="">
+              {legend.map((item) => (
+                <span key={item.keys + item.word}>
+                  <kbd>⇧{item.keys}</kbd> {item.word}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

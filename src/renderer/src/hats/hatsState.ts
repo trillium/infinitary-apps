@@ -20,8 +20,16 @@ let current: HatsView = { settings: DEFAULT_HATS, read: false, showing: false, t
 let following = false;
 const listeners = new Set<() => void>();
 
+/**
+ * Hat mode takes every key through the main process's key recording, which
+ * runs before any page or frame hears one and before the preset window keys:
+ * a card's frame or a Vim ⌃P never sees a hat's keys (docs/hats.md).
+ */
 function publish(next: HatsView): void {
+  const was = current.taking !== null;
+  const is = next.taking !== null;
   current = next;
+  if (was !== is) window.infinitary?.keyboard.record(is).catch(() => {});
   for (const listener of listeners) listener();
 }
 

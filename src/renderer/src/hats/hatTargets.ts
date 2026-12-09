@@ -1,25 +1,36 @@
-import { HAT_SCAN_LIMIT, type HatAnchor, hatTokens } from "@shared/hats";
+import { HAT_SCAN_LIMIT } from "@shared/hats";
 
 /**
- * The words the window shows, measured for the overlay (docs/hats.md, "What
- * wears a hat"). A word is a token of a text node or of a text box's value,
- * kept only while it sits inside the window. Each anchor remembers how to be
- * taken, so an action never searches again.
+ * The window's text as a Cursorless document (docs/hats.md, "What wears a
+ * hat"): each line of a text node or of a text box's value is one line of the
+ * document, in reading order, and the part of it that shows is its visible
+ * range. The engine allocates hats over that document; the measuring here
+ * turns a hat's place in it back into a place in the window.
  */
-export type HatTarget = {
-  anchor: HatAnchor;
-  word: string;
-  fontPx: number;
-  /** The text box the word is in, or null for read-only text. */
+export type HatLine = {
+  text: string;
+  /** Where the line starts in its node's or field's own text. */
+  base: number;
+  /** The text node the line is measured in: the page's own, or a mirror's for a text box. */
+  node: Text;
+  /** The text box the line is the value of, or null for read-only text. */
   field: HTMLTextAreaElement | HTMLInputElement | null;
-  /** The word's character range in its text node or its field's value. */
-  start: number;
-  end: number;
-  node: Text | null;
-  /** The element the word sits in, which `follow` looks in for a link or a button. */
-  element: Element | null;
-  /** Where the word's box is, for the flash. */
-  box: { left: number; top: number; width: number; height: number };
+  /** The element the line sits in, which `follow` looks in for a link or a button. */
+  element: Element;
+  fontPx: number;
+  /** The characters that show, as offsets in the line; null when none does. */
+  shown: { from: number; to: number } | null;
+  top: number;
+  left: number;
+  /** A text box's scroll, which the mirror does not have. */
+  yShift: number;
+  clip: DOMRect | null;
+};
+
+export type HatScan = {
+  lines: HatLine[];
+  /** Removes the measuring mirrors; the scan's measuring is done before it runs. */
+  release: () => void;
 };
 
 const SKIPPED = new Set([
@@ -68,30 +79,6 @@ function visibleBox(rect: DOMRect): boolean {
   );
 }
 
-function charsOf(
-  range: Range,
-  node: Node,
-  text: string,
-  from: number,
-  to: number,
-  fieldClip: DOMRect | null,
-  yShift: number,
-) {
-  const chars: HatAnchor["chars"][number][] = [];
-  for (let at = from; at < to && chars.length < 6; at += 1) {
-    range.setStart(node, at);
-    range.setEnd(node, at + 1);
-    const rect = range.getBoundingClientRect();
-    if (rect.width === 0 && rect.height === 0) continue;
-    const top = rect.top + yShift;
-    const x = rect.left + rect.width / 2;
-    if (fieldClip && (top < fieldClip.top || top > fieldClip.bottom || x > fieldClip.right))
-      continue;
-    chars.push({ char: text.charAt(at), x, y: top });
-  }
-  return chars;
-}
-
 /** The mirror that lays a text box's value out as a page would, to measure its words. */
 function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
   const style = getComputedStyle(field);
@@ -131,44 +118,103 @@ function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement
   return mirror;
 }
 
-function fieldTargets(
-  field: HTMLTextAreaElement | HTMLInputElement,
-  out: HatTarget[],
-  limit: number,
-): void {
-  if (!field.value || !visibleBox(field.getBoundingClientRect())) return;
-  const mirror = mirrorOf(field);
-  document.body.append(mirror);
-  const node = mirror.firstChild as Text;
-  const clip = field.getBoundingClientRect();
-  const fontPx = Number.parseFloat(getComputedStyle(field).fontSize) || 14;
-  const range = document.createRange();
-  for (const token of hatTokens(field.value)) {
-    if (out.length >= limit) break;
-    const chars = charsOf(range, node, field.value, token.start, token.end, clip, -field.scrollTop);
-    const first = chars[0];
-    if (!first) continue;
-    range.setStart(node, token.start);
-    range.setEnd(node, token.end);
-    const box = range.getBoundingClientRect();
-    out.push({
-      anchor: { id: `f${out.length}`, x: first.x, y: first.y, chars: chars.slice(0, 6) },
-      word: field.value.slice(token.start, token.end),
-      fontPx,
-      field,
-      start: token.start,
-      end: token.end,
-      node: null,
-      element: field,
-      box: { left: box.left, top: box.top - field.scrollTop, width: box.width, height: box.height },
-    });
-  }
-  mirror.remove();
+function pointFits(x: number, y: number, clip: DOMRect | null, yShift: number): boolean {
+  const top = y + yShift;
+  if (clip && (top < clip.top || top > clip.bottom || x < clip.left || x > clip.right))
+    return false;
+  return x >= 0 && x <= window.innerWidth && top >= 0 && top <= window.innerHeight;
 }
 
-/** Every word in the window, in reading order: read-only text and the text boxes' own words. */
-export function scanHatTargets(root: HTMLElement = document.body): HatTarget[] {
-  const out: HatTarget[] = [];
+/** The first and last characters of a line that show, measured only when the line is not whole in view. */
+function shownSpan(
+  range: Range,
+  node: Text,
+  base: number,
+  length: number,
+  clip: DOMRect | null,
+  yShift: number,
+): { from: number; to: number } | null {
+  let from = -1;
+  let to = -1;
+  for (let at = 0; at < length; at += 1) {
+    range.setStart(node, base + at);
+    range.setEnd(node, base + at + 1);
+    const rect = range.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) continue;
+    if (!pointFits(rect.left + rect.width / 2, rect.top, clip, yShift)) continue;
+    if (from < 0) from = at;
+    to = at + 1;
+  }
+  return from < 0 ? null : { from, to };
+}
+
+function wholeInView(rect: DOMRect, clip: DOMRect | null): boolean {
+  const inside =
+    rect.left >= 0 &&
+    rect.top >= 0 &&
+    rect.right <= window.innerWidth &&
+    rect.bottom <= window.innerHeight;
+  return (
+    inside &&
+    (!clip ||
+      (rect.left >= clip.left &&
+        rect.right <= clip.right &&
+        rect.top >= clip.top &&
+        rect.bottom <= clip.bottom))
+  );
+}
+
+/** Adds the lines of one text node or one text box value; text that is hidden or covered adds none. */
+function addLines(
+  out: HatLine[],
+  range: Range,
+  node: Text,
+  text: string,
+  field: HatLine["field"],
+  element: Element,
+  fontPx: number,
+  clip: DOMRect | null,
+  yShift: number,
+): void {
+  let base = 0;
+  for (const lineText of text.split("\n")) {
+    const start = base;
+    base += lineText.length + 1;
+    if (!lineText.trim() || out.length >= HAT_SCAN_LIMIT) continue;
+    range.setStart(node, start);
+    range.setEnd(node, start + lineText.length);
+    const rect = range.getBoundingClientRect();
+    if (!visibleBox(new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height))) continue;
+    const whole = !field && wholeInView(rect, clip);
+    const shown = whole
+      ? { from: 0, to: lineText.length }
+      : shownSpan(range, node, start, lineText.length, clip, yShift);
+    if (!shown) continue;
+    range.setStart(node, start + shown.from);
+    range.setEnd(node, start + shown.from + 1);
+    const first = range.getBoundingClientRect();
+    if (!field && !hitsWord(element, first.left + first.width / 2, first.top + first.height / 2))
+      continue;
+    out.push({
+      text: lineText,
+      base: start,
+      node,
+      field,
+      element,
+      fontPx,
+      shown,
+      top: first.top + yShift,
+      left: first.left,
+      yShift,
+      clip,
+    });
+  }
+}
+
+/** Every line of text in the window, in reading order, with the text boxes' own values. */
+export function scanHatLines(root: HTMLElement = document.body): HatScan {
+  const out: HatLine[] = [];
+  const mirrors: HTMLElement[] = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
     acceptNode(node) {
       if (node instanceof Element) {
@@ -184,7 +230,6 @@ export function scanHatTargets(root: HTMLElement = document.body): HatTarget[] {
     },
   });
   const range = document.createRange();
-  const fontSizes = new Map<Element, number>();
   const shown = new Map<Element, boolean>();
   for (
     let node = walker.nextNode();
@@ -195,44 +240,43 @@ export function scanHatTargets(root: HTMLElement = document.body): HatTarget[] {
       node instanceof HTMLTextAreaElement ||
       (node instanceof HTMLInputElement && node.type === "text")
     ) {
-      if (seen(node, shown)) fieldTargets(node, out, HAT_SCAN_LIMIT);
+      if (!node.value || !visibleBox(node.getBoundingClientRect()) || !seen(node, shown)) continue;
+      const mirror = mirrorOf(node);
+      document.body.append(mirror);
+      mirrors.push(mirror);
+      addLines(
+        out,
+        range,
+        mirror.firstChild as Text,
+        node.value,
+        node,
+        node,
+        Number.parseFloat(getComputedStyle(node).fontSize) || 14,
+        node.getBoundingClientRect(),
+        -node.scrollTop,
+      );
       continue;
     }
     if (!(node instanceof Text) || !node.data.trim()) continue;
     const parent = node.parentElement;
-    if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
-    range.selectNodeContents(node);
-    if (!visibleBox(range.getBoundingClientRect())) continue;
-    if (!seen(parent, shown)) continue;
-    const style = getComputedStyle(parent);
-    let fontPx = fontSizes.get(parent);
-    if (fontPx === undefined) {
-      fontPx = Number.parseFloat(style.fontSize) || 14;
-      fontSizes.set(parent, fontPx);
-    }
-    for (const token of hatTokens(node.data)) {
-      if (out.length >= HAT_SCAN_LIMIT) break;
-      const chars = charsOf(range, node, node.data, token.start, token.end, null, 0).filter(
-        (char) =>
-          char.x >= 0 && char.x <= window.innerWidth && char.y >= 0 && char.y <= window.innerHeight,
-      );
-      const first = chars[0];
-      if (!first || !hitsWord(parent, first.x, first.y + 2)) continue;
-      range.setStart(node, token.start);
-      range.setEnd(node, token.end);
-      const box = range.getBoundingClientRect();
-      out.push({
-        anchor: { id: `t${out.length}`, x: first.x, y: first.y, chars: chars.slice(0, 6) },
-        word: node.data.slice(token.start, token.end),
-        fontPx,
-        field: null,
-        start: token.start,
-        end: token.end,
-        node,
-        element: parent,
-        box: { left: box.left, top: box.top, width: box.width, height: box.height },
-      });
-    }
+    if (!parent || SKIPPED.has(parent.tagName.toUpperCase()) || !seen(parent, shown)) continue;
+    addLines(
+      out,
+      range,
+      node,
+      node.data,
+      null,
+      parent,
+      Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
+      null,
+      0,
+    );
   }
-  return out;
+  out.sort((left, right) => left.top - right.top || left.left - right.left);
+  return {
+    lines: out,
+    release: () => {
+      for (const mirror of mirrors) mirror.remove();
+    },
+  };
 }

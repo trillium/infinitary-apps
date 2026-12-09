@@ -3,11 +3,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
 
 /** Intent: FORK-25's plan card: the switch is off by default, and hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
+const recording: boolean[] = [];
+
 describe("the hats state", () => {
   beforeEach(() => {
     vi.stubGlobal("document", { activeElement: null });
     vi.stubGlobal("HTMLTextAreaElement", class {});
     vi.stubGlobal("HTMLInputElement", class {});
+    recording.length = 0;
+    vi.stubGlobal("window", {
+      infinitary: {
+        keyboard: { record: async (on: boolean) => void recording.push(on) },
+        settings: { onHats: () => () => {}, getHats: () => new Promise(() => {}) },
+      },
+    });
     resetHats();
   });
 
@@ -51,5 +60,14 @@ describe("the hats state", () => {
     expect(hatsView().taking).toBeNull();
     startTaking();
     expect(hatsView().taking).toBeNull();
+  });
+
+  /** Intent: FORK-70 review, preset window keys such as Vim's ⌃P must not swallow hat keys, so hat mode records every key in the main process while it lasts. */
+  it("records the window's keys exactly while hat mode lasts", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    startTaking();
+    expect(recording).toEqual([true]);
+    toggleHats(false);
+    expect(recording).toEqual([true, false]);
   });
 });

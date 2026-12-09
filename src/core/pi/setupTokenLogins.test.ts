@@ -188,6 +188,20 @@ describe("which row a file joins", () => {
     );
   });
 
+  it("does not join an account whose login cannot be compared with the token's", async () => {
+    const w = world({ "tok-a": { login: LOGIN(ACCOUNT_A), turn: false } });
+    const row = signedIn(w, "acct_grace", "grace@example.com");
+    // Its login file names an email only, so nothing says it is the token's account.
+    writeFileSync(
+      join(w.root, `${OWN_FOLDER_PREFIX}acct_grace`, ".claude.json"),
+      JSON.stringify({ oauthAccount: { emailAddress: "grace@example.com" } }),
+    );
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.has(row.id)).toBe(false);
+    expect(w.accounts).toHaveLength(2);
+  });
+
   it("leaves a second file for a served login unused and names it", async () => {
     const same = { login: LOGIN(ACCOUNT_A), turn: false };
     const w = world({ "tok-1": same, "tok-2": same });

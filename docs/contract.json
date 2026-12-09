@@ -3527,7 +3527,8 @@
                       "type": "string",
                       "enum": [
                         "upstream",
-                        "fork"
+                        "fork",
+                        "ask"
                       ]
                     },
                     {
@@ -5753,7 +5754,8 @@
                         "type": "string",
                         "enum": [
                           "upstream",
-                          "fork"
+                          "fork",
+                          "ask"
                         ]
                       },
                       {
@@ -7997,7 +7999,8 @@
                 "type": "string",
                 "enum": [
                   "upstream",
-                  "fork"
+                  "fork",
+                  "ask"
                 ]
               },
               "placementRequirements": {
@@ -8349,7 +8352,8 @@
                     "type": "string",
                     "enum": [
                       "upstream",
-                      "fork"
+                      "fork",
+                      "ask"
                     ]
                   },
                   {
@@ -10463,7 +10467,8 @@
                     "type": "string",
                     "enum": [
                       "upstream",
-                      "fork"
+                      "fork",
+                      "ask"
                     ]
                   },
                   {
@@ -20642,7 +20647,8 @@
                     "type": "string",
                     "enum": [
                       "upstream",
-                      "fork"
+                      "fork",
+                      "ask"
                     ]
                   },
                   {

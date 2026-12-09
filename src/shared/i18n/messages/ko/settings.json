@@ -1152,7 +1152,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "모자 색",
   "settingsKeyboardCursorlessColorsDescription": "모자가 가질 수 있는 색입니다. 색이 적으면 한 화면의 모자도 적습니다.",
-  "settingsKeyboardCursorlessDescription": "창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. {toggle}로 모자를 표시하거나 숨기고, {take}로 키로 단어를 선택합니다.",
+  "settingsKeyboardCursorlessDescription": "창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 {toggle}과 {take}입니다.",
   "settingsKeyboardCursorlessHeight": "모자 높이",
   "settingsKeyboardCursorlessHeightDescription": "모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.",
   "settingsKeyboardCursorlessShapes": "모자 모양",

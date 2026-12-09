@@ -1186,6 +1186,7 @@ export type PanelChangeSetting =
   | "firstmate-account"
   | "firstmate-model"
   | "font"
+  | "hats"
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"

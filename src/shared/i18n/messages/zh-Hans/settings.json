@@ -1152,7 +1152,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "帽子颜色",
   "settingsKeyboardCursorlessColorsDescription": "帽子可以使用的颜色。颜色越少，一屏上的帽子越少。",
-  "settingsKeyboardCursorlessDescription": "在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。按 {toggle} 显示或隐藏帽子，按 {take} 用按键选取单词。",
+  "settingsKeyboardCursorlessDescription": "在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 {toggle} 和 {take}。",
   "settingsKeyboardCursorlessHeight": "帽子高度",
   "settingsKeyboardCursorlessHeightDescription": "帽子高出字母多少，以文字大小的百分比计。",
   "settingsKeyboardCursorlessShapes": "帽子形状",

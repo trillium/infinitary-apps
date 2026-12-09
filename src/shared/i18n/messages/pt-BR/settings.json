@@ -1192,7 +1192,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Cores dos chapéus",
   "settingsKeyboardCursorlessColorsDescription": "As cores que um chapéu pode ter. Menos cores significam menos chapéus em uma tela.",
-  "settingsKeyboardCursorlessDescription": "Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. {toggle} mostra ou oculta os chapéus e {take} pega uma palavra pelas teclas.",
+  "settingsKeyboardCursorlessDescription": "Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são {toggle} e {take}.",
   "settingsKeyboardCursorlessHeight": "Altura do chapéu",
   "settingsKeyboardCursorlessHeightDescription": "Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.",
   "settingsKeyboardCursorlessShapes": "Formas dos chapéus",

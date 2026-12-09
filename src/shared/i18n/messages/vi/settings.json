@@ -1152,7 +1152,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Màu mũ",
   "settingsKeyboardCursorlessColorsDescription": "Các màu một chiếc mũ có thể có. Ít màu thì ít mũ trên một màn hình.",
-  "settingsKeyboardCursorlessDescription": "Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. {toggle} hiện hoặc ẩn mũ, {take} lấy một từ bằng phím của nó.",
+  "settingsKeyboardCursorlessDescription": "Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là {toggle} và {take}.",
   "settingsKeyboardCursorlessHeight": "Độ cao mũ",
   "settingsKeyboardCursorlessHeightDescription": "Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.",
   "settingsKeyboardCursorlessShapes": "Hình dạng mũ",

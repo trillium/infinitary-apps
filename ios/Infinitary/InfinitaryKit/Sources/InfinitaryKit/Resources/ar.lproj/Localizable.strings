@@ -1176,7 +1176,7 @@
 "commandFocusCardReplyWords" = "إضافة, تعليق, رد";
 "commandFocusMainMessage" = "الانتقال إلى الرسالة الرئيسية";
 "commandHatsTake" = "اختيار كلمة بقبعتها";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "إظهار القبعات أو إخفاؤها";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "تحديث حاسوب نائب القبطان";
@@ -2008,11 +2008,11 @@
 "hatsColorUserColor3" = "لون مخصص 3";
 "hatsColorUserColor4" = "لون مخصص 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "وضع القبعات: %1$@. اكتب مفاتيح قبعة؛ يخرج Escape.";
+"hatsModeLine" = "وضع القبعات: %1$@. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.";
 "hatsNoHat" = "لا توجد قبعة اسمها %1$@";
 "hatsNoTextBox" = "لا يوجد مربع نص لإحضار الكلمة إليه";
+"hatsNotEditable" = "يعمل chuck وchange في مربعات الرسائل فقط";
 "hatsNothingToFollow" = "هذه الكلمة ليست رابطًا ولا زرًا";
-"hatsReadOnly" = "هذا النص للقراءة فقط: يعمل chuck وchange في مربع نص فقط";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5169,7 +5169,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "ألوان القبعات";
 "settingsKeyboardCursorlessColorsDescription" = "الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.";
-"settingsKeyboardCursorlessDescription" = "يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. اضغط %2$@ لإظهار القبعات أو إخفائها و%1$@ لاختيار كلمة بمفاتيحها.";
+"settingsKeyboardCursorlessDescription" = "يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي %2$@ و%1$@.";
 "settingsKeyboardCursorlessHeight" = "ارتفاع القبعة";
 "settingsKeyboardCursorlessHeightDescription" = "مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.";
 "settingsKeyboardCursorlessShapes" = "أشكال القبعات";

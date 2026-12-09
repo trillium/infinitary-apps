@@ -1176,7 +1176,7 @@
 "commandFocusCardReplyWords" = "anything to add, comment";
 "commandFocusMainMessage" = "Go to the main message";
 "commandHatsTake" = "Take a word by its hat";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Show or hide hats";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Update the first mate's computer";
@@ -2008,11 +2008,11 @@
 "hatsColorUserColor3" = "User color 3";
 "hatsColorUserColor4" = "User color 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Hat mode: %1$@. Type a hat's keys; Escape leaves.";
+"hatsModeLine" = "Hat mode: %1$@. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.";
 "hatsNoHat" = "No hat is named %1$@";
 "hatsNoTextBox" = "There is no text box to bring the word into";
+"hatsNotEditable" = "Chuck and change work only in the message boxes";
 "hatsNothingToFollow" = "That word is not a link or a button";
-"hatsReadOnly" = "That text is read-only: chuck and change work only in a text box";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5169,7 +5169,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Hat colors";
 "settingsKeyboardCursorlessColorsDescription" = "The colors a hat may have. Fewer colors mean fewer hats on one screen.";
-"settingsKeyboardCursorlessDescription" = "Put a colored hat over the words the window shows, and name a word by its hat. Press %2$@ to show or hide the hats and %1$@ to take a word by its keys.";
+"settingsKeyboardCursorlessDescription" = "Put a colored hat over the words the window shows, and name a word by its hat. Its commands are %2$@ and %1$@.";
 "settingsKeyboardCursorlessHeight" = "Hat height";
 "settingsKeyboardCursorlessHeightDescription" = "How far the hats rise above their letters, in percent of the text size.";
 "settingsKeyboardCursorlessShapes" = "Hat shapes";

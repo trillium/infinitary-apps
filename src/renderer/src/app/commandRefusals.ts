@@ -465,7 +465,7 @@ const REFUSALS: Readonly<
   // The shown card where it can be found, otherwise a task: refused only when neither can run.
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
-  // Words are moved through and selected where they are found, in a body the card draws.
+  // Settings → Keyboard's Cursorless group (docs/hats.md).
   "hats.toggle": () => hatsRefusal(),
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
@@ -473,6 +473,7 @@ const REFUSALS: Readonly<
     if (!view.settings.enabled) return m.refuseCursorlessIsOff();
     return view.showing ? null : m.refuseHatsAreHidden();
   },
+  // Words are moved through and selected where they are found, in a body the card draws.
   "cards.cursor": (s, facts) =>
     findRefusal(s) ?? (facts.cardBodyShown ? null : m.refuseThisCardHasNoBodyToSelect()),
   "cards.select-words": (s, facts) =>

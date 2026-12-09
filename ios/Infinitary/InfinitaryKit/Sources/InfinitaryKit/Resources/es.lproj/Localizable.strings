@@ -1176,7 +1176,7 @@
 "commandFocusCardReplyWords" = "algo que agregar, comentario";
 "commandFocusMainMessage" = "Ir al mensaje principal";
 "commandHatsTake" = "Tomar una palabra por su sombrero";
-"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard";
+"commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Mostrar u ocultar sombreros";
 "commandHatsToggleWords" = "cursorless, hats, decorations, toggle, show, hide, on, off";
 "commandHomeUpdate" = "Actualizar la computadora del primer oficial";
@@ -2008,11 +2008,11 @@
 "hatsColorUserColor3" = "Color propio 3";
 "hatsColorUserColor4" = "Color propio 4";
 "hatsColorYellow" = "yellow";
-"hatsModeLine" = "Modo sombrero: %1$@. Escribe las teclas de un sombrero; Escape sale.";
+"hatsModeLine" = "Modo sombrero: %1$@. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.";
 "hatsNoHat" = "Ningún sombrero se llama %1$@";
 "hatsNoTextBox" = "No hay un cuadro de texto donde traer la palabra";
+"hatsNotEditable" = "Chuck y change solo funcionan en los cuadros de mensaje";
 "hatsNothingToFollow" = "Esa palabra no es un enlace ni un botón";
-"hatsReadOnly" = "Ese texto es de solo lectura: chuck y change funcionan solo en un cuadro de texto";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -5169,7 +5169,7 @@
 "settingsKeyboardCursorless" = "Cursorless";
 "settingsKeyboardCursorlessColors" = "Colores de sombrero";
 "settingsKeyboardCursorlessColorsDescription" = "Los colores que puede tener un sombrero. Menos colores significan menos sombreros en una pantalla.";
-"settingsKeyboardCursorlessDescription" = "Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. %2$@ muestra u oculta los sombreros y %1$@ toma una palabra por sus teclas.";
+"settingsKeyboardCursorlessDescription" = "Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son %2$@ y %1$@.";
 "settingsKeyboardCursorlessHeight" = "Altura del sombrero";
 "settingsKeyboardCursorlessHeightDescription" = "Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.";
 "settingsKeyboardCursorlessShapes" = "Formas de sombrero";

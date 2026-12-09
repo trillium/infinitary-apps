@@ -1172,7 +1172,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Hat colors",
   "settingsKeyboardCursorlessColorsDescription": "The colors a hat may have. Fewer colors mean fewer hats on one screen.",
-  "settingsKeyboardCursorlessDescription": "Put a colored hat over the words the window shows, and name a word by its hat. Press {toggle} to show or hide the hats and {take} to take a word by its keys.",
+  "settingsKeyboardCursorlessDescription": "Put a colored hat over the words the window shows, and name a word by its hat. Its commands are {toggle} and {take}.",
   "settingsKeyboardCursorlessHeight": "Hat height",
   "settingsKeyboardCursorlessHeightDescription": "How far the hats rise above their letters, in percent of the text size.",
   "settingsKeyboardCursorlessShapes": "Hat shapes",

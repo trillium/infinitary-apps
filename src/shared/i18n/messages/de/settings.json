@@ -1172,7 +1172,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Hutfarben",
   "settingsKeyboardCursorlessColorsDescription": "Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.",
-  "settingsKeyboardCursorlessDescription": "Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. {toggle} zeigt oder verbirgt die Hüte, {take} nimmt ein Wort über seine Tasten.",
+  "settingsKeyboardCursorlessDescription": "Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind {toggle} und {take}.",
   "settingsKeyboardCursorlessHeight": "Huthöhe",
   "settingsKeyboardCursorlessHeightDescription": "Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.",
   "settingsKeyboardCursorlessShapes": "Hutformen",

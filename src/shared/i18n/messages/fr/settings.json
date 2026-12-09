@@ -1192,7 +1192,7 @@
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessColors": "Couleurs des chapeaux",
   "settingsKeyboardCursorlessColorsDescription": "Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.",
-  "settingsKeyboardCursorlessDescription": "Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. {toggle} affiche ou masque les chapeaux et {take} prend un mot par ses touches.",
+  "settingsKeyboardCursorlessDescription": "Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont {toggle} et {take}.",
   "settingsKeyboardCursorlessHeight": "Hauteur des chapeaux",
   "settingsKeyboardCursorlessHeightDescription": "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.",
   "settingsKeyboardCursorlessShapes": "Formes des chapeaux",

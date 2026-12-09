@@ -2088,8 +2088,8 @@ public enum PhoneMessages {
     public static func `hatsModeLine`(`action`: String) -> String { PhoneWords.format("hatsModeLine", [`action`]) }
     public static func `hatsNoHat`(`keys`: String) -> String { PhoneWords.format("hatsNoHat", [`keys`]) }
     public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
+    public static func `hatsNotEditable`() -> String { PhoneWords.format("hatsNotEditable", []) }
     public static func `hatsNothingToFollow`() -> String { PhoneWords.format("hatsNothingToFollow", []) }
-    public static func `hatsReadOnly`() -> String { PhoneWords.format("hatsReadOnly", []) }
     public static func `hatsShapeBolt`() -> String { PhoneWords.format("hatsShapeBolt", []) }
     public static func `hatsShapeCrosshairs`() -> String { PhoneWords.format("hatsShapeCrosshairs", []) }
     public static func `hatsShapeCurve`() -> String { PhoneWords.format("hatsShapeCurve", []) }
@@ -9510,8 +9510,8 @@ extension PhoneWords {
         "hatsModeLine": ["action"],
         "hatsNoHat": ["keys"],
         "hatsNoTextBox": [],
+        "hatsNotEditable": [],
         "hatsNothingToFollow": [],
-        "hatsReadOnly": [],
         "hatsShapeBolt": [],
         "hatsShapeCrosshairs": [],
         "hatsShapeCurve": [],

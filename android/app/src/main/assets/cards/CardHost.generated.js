@@ -182632,6 +182632,71 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No matches`;
   }
+  function shellCommandSearchPanelRow(input2) {
+    const command = input2.command;
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${panel}: ${command}`;
+      case "de":
+        return `${panel}: ${command}`;
+      case "es":
+        return `${panel}: ${command}`;
+      case "fr":
+        return `${panel} : ${command}`;
+      case "ja":
+        return `${panel}: ${command}`;
+      case "ko":
+        return `${panel}: ${command}`;
+      case "pt-BR":
+        return `${panel}: ${command}`;
+      case "ru":
+        return `${panel}: ${command}`;
+      case "vi":
+        return `${panel}: ${command}`;
+      case "zh-Hans":
+        return `${panel}：${command}`;
+      case "zh-Hant":
+        return `${panel}：${command}`;
+      case "en-XA":
+        return `[${panel}: ${command} ~]`;
+      case "ar-XB":
+        return `${panel}‮: ‬${command}`;
+    }
+    return `${panel}: ${command}`;
+  }
+  function shellCommandSearchSectionRow(input2) {
+    const section = input2.section;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإعدادات: ${section}`;
+      case "de":
+        return `Einstellungen: ${section}`;
+      case "es":
+        return `Configuración: ${section}`;
+      case "fr":
+        return `Réglages : ${section}`;
+      case "ja":
+        return `設定: ${section}`;
+      case "ko":
+        return `설정: ${section}`;
+      case "pt-BR":
+        return `Ajustes: ${section}`;
+      case "ru":
+        return `Настройки: ${section}`;
+      case "vi":
+        return `Cài đặt: ${section}`;
+      case "zh-Hans":
+        return `设置：${section}`;
+      case "zh-Hant":
+        return `設定：${section}`;
+      case "en-XA":
+        return `[Šéţţîñĝš: ${section} ~~~~]`;
+      case "ar-XB":
+        return `‮Settings: ‬${section}`;
+    }
+    return `Settings: ${section}`;
+  }
   function shellComposerNoticeDismiss() {
     switch (currentLanguage()) {
       case "ar":
@@ -206568,6 +206633,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellCommandSearchLabel,
     shellCommandSearchList,
     shellCommandSearchNoMatch,
+    shellCommandSearchPanelRow,
+    shellCommandSearchSectionRow,
     shellComposerNoticeDismiss,
     shellConversationAnswered,
     shellConversationCards,
@@ -212354,6 +212421,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellCommandSearchLabel": [],
     "shellCommandSearchList": [],
     "shellCommandSearchNoMatch": [],
+    "shellCommandSearchPanelRow": ["command", "panel"],
+    "shellCommandSearchSectionRow": ["section"],
     "shellComposerNoticeDismiss": [],
     "shellConversationAnswered": [],
     "shellConversationCards": [],

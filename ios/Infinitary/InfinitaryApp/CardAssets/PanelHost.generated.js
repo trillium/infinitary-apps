@@ -182884,6 +182884,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${panel}: ${command}`;
       case "pt-BR":
         return `${panel}: ${command}`;
+      case "ru":
+        return `${panel}: ${command}`;
       case "vi":
         return `${panel}: ${command}`;
       case "zh-Hans":
@@ -182914,6 +182916,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `설정: ${section}`;
       case "pt-BR":
         return `Ajustes: ${section}`;
+      case "ru":
+        return `Настройки: ${section}`;
       case "vi":
         return `Cài đặt: ${section}`;
       case "zh-Hans":

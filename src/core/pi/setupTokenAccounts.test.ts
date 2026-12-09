@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { asksOwnFolderSignIn } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { afterEach, describe, expect, it } from "vitest";
@@ -8,7 +8,7 @@ import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
 import { OWN_FOLDER_PREFIX } from "../claude/claudeTranscript";
 import { SETUP_TOKEN_FILE, setupTokenAccountId } from "../claude/setupTokens";
 import type { AccountRecord } from "./accountRecord";
-import { SetupTokenAccounts, tokenConfigDir } from "./setupTokenAccounts";
+import { SetupTokenAccounts } from "./setupTokenAccounts";
 
 /**
  * The captain's words (FORK-11): each `<email>.token` file is its own account,
@@ -100,8 +100,9 @@ describe("adopting setup-token files", () => {
     expect(adopted.has("acct_already")).toBe(true);
     expect(adopted.token("acct_already")).toBe(`token-for-${EMAIL}`);
     expect(adopted.has(setupTokenAccountId(OTHER))).toBe(true);
-    const empty = tokenConfigDir(terminal, "acct_already");
-    expect(adopted.configDir("acct_already", terminal)).toBe(empty);
+    expect(host.accounts().find((account) => account.id === setupTokenAccountId(OTHER))?.kind).toBe(
+      "subscription_oauth",
+    );
     const marker = JSON.parse(
       readFileSync(join(root, "stores", "acct_already", SETUP_TOKEN_FILE), "utf8"),
     ) as { file: string };
@@ -235,7 +236,9 @@ describe("adopting setup-token files", () => {
       configDir: string;
     };
     expect(marker.loginFolder).toBe(login);
-    expect(folder.configDir).toBe(tokenConfigDir(terminal, id));
+    expect(dirname(folder.configDir)).toBe(dirname(terminal));
+    expect(basename(folder.configDir)).toBe(`${OWN_FOLDER_PREFIX}token-${id}`);
     expect(folder.configDir).not.toBe(login);
+    expect(readdirSync(folder.configDir)).toEqual([]);
   });
 });

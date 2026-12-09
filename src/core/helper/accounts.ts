@@ -12,7 +12,7 @@ import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
-import { setupTokenDir } from "../claude/setupTokens";
+import { adoptedTokenFolder } from "../claude/claudeTokenFolder";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -169,7 +169,7 @@ export async function startComputerAccounts(
   // cannot open on Linux, and Windows is not verified.
   const tokenDir =
     options.tokenDir ??
-    (options.packaged && hostPlatform() === "darwin" ? setupTokenDir() : undefined);
+    (options.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,

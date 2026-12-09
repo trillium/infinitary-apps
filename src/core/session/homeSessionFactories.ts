@@ -71,10 +71,7 @@ export function startHomeSessionFactories({
     claude: bounds.factory(
       createClaudeSessionFactory({
         configDir: defaultClaudeConfigDir(),
-        configDirOf: (accountId) =>
-          vault.setupTokens.configDir(accountId, defaultClaudeConfigDir()) ??
-          claudeStoreDirOf(vault, accountId) ??
-          defaultClaudeConfigDir(),
+        configDirOf: (accountId) => claudeStoreDirOf(vault, accountId) ?? defaultClaudeConfigDir(),
         loginFolders,
         clock,
         onRateLimit: recordClaudeRateLimit,

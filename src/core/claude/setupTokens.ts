@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, isAbsolute, join } from "node:path";
 import { ACCOUNT_LABEL_MAX } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { contractChange } from "../connection/contractChanges";
 import { checkClaudeClient, compareVersions } from "./claudeCli";
+import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 
 /**
  * A computer adopted this Claude account from a setup-token file
@@ -13,11 +13,6 @@ import { checkClaudeClient, compareVersions } from "./claudeCli";
  * that lists it: an older home is not told `setupToken`.
  */
 export const SETUP_TOKENS = contractChange("setup-tokens-on-work");
-
-/** The folder each Mac already keeps its setup-token files in. */
-export function setupTokenDir(): string {
-  return join(homedir(), ".config", "claude-tokens");
-}
 
 /** The marker in an account's store: the file name only, never the token. */
 export const SETUP_TOKEN_FILE = "setup-token.json";
@@ -89,9 +84,14 @@ export function readSetupTokenMarker(
       !parsed.file.endsWith(TOKEN_SUFFIX)
     )
       return undefined;
+    const loginFolder = parsed.loginFolder;
     return {
       file: parsed.file,
-      ...(typeof parsed.loginFolder === "string" ? { loginFolder: parsed.loginFolder } : {}),
+      ...(typeof loginFolder === "string" &&
+      isAbsolute(loginFolder) &&
+      basename(loginFolder).startsWith(OWN_FOLDER_PREFIX)
+        ? { loginFolder }
+        : {}),
     };
   } catch {
     return undefined;

@@ -13,9 +13,9 @@ import { initAttachmentsDir } from "./attachments";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { openTaskChannel, startTaskBrowsers } from "./browser/homeTaskBrowsers";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
+import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
-import { setupTokenDir } from "./claude/setupTokens";
 import { type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import { Connector } from "./connector/connector";
@@ -188,7 +188,8 @@ export async function createServices(
   // read it races, moves what an account serves just as a settled read does.
   const piBackend = appPiAccountBackend(paths.modelsPath, standIns, () => onCatalogSettled());
   const renewalRecord = paths.claudeRenewalRecordPath;
-  const tokenDir = host.app.packaged && hostPlatform() === "darwin" ? setupTokenDir() : undefined;
+  const tokenDir =
+    host.app.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined;
   const claudeBackend = startHomeClaude({
     loginPath,
     keychain: host.keychain,
@@ -220,7 +221,8 @@ export async function createServices(
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
   const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
-  if (tokenDir) {
+  const adoptTokenAccounts = async (): Promise<void> => {
+    if (!tokenDir) return;
     try {
       const skipped = await vault.setupTokens.adopt(tokenDir, defaultClaudeConfigDir());
       if (skipped.length > 0) {
@@ -232,13 +234,14 @@ export async function createServices(
     } catch (error) {
       console.warn("[accounts] setup-token files were not adopted", error);
     }
-  }
+  };
+  await adoptTokenAccounts();
   startTimings.mark("pi-accounts");
   await vault.warm();
   startTimings.mark("account-warm");
   await loginPath;
   startTimings.mark("shell-path");
-  const claudeLoginFolders = () => claudeLoginFoldersOf(vault);
+  const claudeLoginFolders = () => claudeLoginFoldersOf(vault, paths.accountsDir);
   // Checked at the top of this start, before anything could write to it.
   // Optional query index builds run after startCore returns (INF-9443, INF-9464).
   const db = openCheckedDatabase(paths.userData, undefined, { deferQueryIndexes: true });
@@ -1658,7 +1661,10 @@ export async function createServices(
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
-    claudeTokens: claudeTokenFoldersFor({ dir: paths.userData }),
+    claudeTokens: claudeTokenFoldersFor({
+      dir: paths.userData,
+      onAccounts: adoptTokenAccounts,
+    }),
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

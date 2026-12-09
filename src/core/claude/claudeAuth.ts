@@ -56,7 +56,12 @@ import { setupTokenDigest } from "./claudeSetupToken";
 import { runExclusiveStoreTask, tryExclusiveStoreTask } from "./claudeStoreLease";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
-import { readAccountSetupToken, readSetupTokenMarker } from "./setupTokens";
+import {
+  clientReadsTokenDescriptor,
+  readAccountSetupToken,
+  readSetupTokenMarker,
+  SetupTokenMissing,
+} from "./setupTokens";
 
 /**
  * The Claude account backend (account-broker phase 7). Each Claude account
@@ -390,6 +395,15 @@ export class ClaudeAuthBackend implements AccountBackend {
    * different login (`newLogin`).
    */
   async login(request: AccountLoginRequest): Promise<void> {
+    // A token file is the credential, including a row still stored as a key.
+    // Try again re-reads the file. It does not open a browser, and a missing
+    // file is the refusal, not a sign-in.
+    const marker = readSetupTokenMarker(request.dir);
+    if (marker) {
+      if (!this.setupTokenDir) throw new SetupTokenMissing();
+      readAccountSetupToken(this.setupTokenDir, marker.file);
+      return;
+    }
     if (request.type !== "oauth") {
       throw new Error("A Claude subscription signs in through Claude, not with a key.");
     }
@@ -803,9 +817,14 @@ export class ClaudeAuthBackend implements AccountBackend {
    */
   async logout(account: AccountRef): Promise<LogoutOutcome> {
     const own = readOwnFolder(account.dir);
+    const aside = readSetupTokenMarker(account.dir)?.loginFolder;
     const made = await this.signOutMadeLogin(join(account.dir, MADE_LOGIN_FILE));
     clearKeychainLock(this.configDir());
     clearClaudeCredentialCache(this.configDir());
+    // The set-aside login is this account's own folder, kept for its
+    // transcripts. Sign it out so its Keychain item does not stay signed in.
+    // The folder stays: deleting it would drop those transcripts.
+    if (aside && aside !== own) await this.signOutFolderLogin(aside);
     if (own === undefined) return { login: made };
     const login = await this.signOutOwnFolder(own);
     return { login: made === "not-signed-out" ? made : login };
@@ -984,14 +1003,27 @@ export class ClaudeAuthBackend implements AccountBackend {
     } catch {
       return { state: "unsigned" };
     }
+    const stamp = {
+      login: `setup-token:${setupTokenDigest(token)}`,
+      ...(version ? { client: version } : {}),
+    };
+    // An open refuses this file below the descriptor floor. Health says the
+    // same, so the row is not healthy on a client that cannot read the file.
+    if (!clientReadsTokenDescriptor(version)) {
+      return {
+        state: "degraded",
+        reason: "client_outdated",
+        authType: "api_key",
+        access: "setup-token",
+        detail: m.accountsSetupTokenClient(),
+        stamp,
+      };
+    }
     return {
       state: "healthy",
       authType: "api_key",
       access: "setup-token",
-      stamp: {
-        login: `setup-token:${setupTokenDigest(token)}`,
-        ...(version ? { client: version } : {}),
-      },
+      stamp,
     };
   }
 

@@ -143,7 +143,7 @@ export class SetupTokenAccounts {
       this.host.accounts().push({
         id,
         providerId: CLAUDE_PROVIDER_ID,
-        kind: "api_key",
+        kind: "subscription_oauth",
         label: setupTokenLabel(file.email),
         enabled: true,
         createdAt: this.host.now(),
@@ -195,12 +195,6 @@ export class SetupTokenAccounts {
     const account = this.host.live().find((entry) => entry.id === accountId);
     if (!account) return false;
     return readSetupTokenMarker(this.host.storeDir(account.providerId, accountId)) !== undefined;
-  }
-
-  /** The empty Claude Code folder a token account runs in, or undefined for any other account. */
-  configDir(accountId: string, terminalFolder: string): string | undefined {
-    if (!this.has(accountId)) return undefined;
-    return tokenConfigDir(terminalFolder, accountId);
   }
 
   private clearMarker(account: AccountRecord, loginFolder: string | undefined): void {

@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import type { AllowanceReaderCheck, AllowanceReaderOffers } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
@@ -16,6 +17,7 @@ import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { claudeOutsideReading } from "../claude/claudeTokenPool";
+import { readSetupTokenMarker } from "../claude/setupTokens";
 import type { StepRunner } from "../freeze/passSteps";
 import type { AccountVault } from "../pi/accountVault";
 import type { PiAuthService } from "../pi/piAuth";
@@ -109,13 +111,17 @@ export function claudeStoreDirOf(vault: AccountVault, accountId: string): string
  * Every folder Claude sessions live in: the Terminal's, and each Claude
  * account's own (docs/claude-client.md, "Each Claude account's own folder").
  */
-export function claudeLoginFoldersOf(vault: AccountVault): string[] {
+export function claudeLoginFoldersOf(vault: AccountVault, accountsDir: string): string[] {
   return [
     ...new Set([
       defaultClaudeConfigDir(),
-      ...vault
-        .list(CLAUDE_PROVIDER_ID)
-        .flatMap((account) => claudeStoreDirOf(vault, account.id) ?? []),
+      ...vault.list(CLAUDE_PROVIDER_ID).flatMap((account) => {
+        const own = claudeStoreDirOf(vault, account.id);
+        const aside = readSetupTokenMarker(
+          join(accountsDir, CLAUDE_PROVIDER_ID, account.id),
+        )?.loginFolder;
+        return [own, aside].filter((folder): folder is string => folder !== undefined);
+      }),
     ]),
   ];
 }

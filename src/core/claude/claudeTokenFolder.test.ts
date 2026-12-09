@@ -9,6 +9,7 @@ import {
 } from "./claudeSetupToken";
 import {
   adoptDefaultTokenFolder,
+  adoptedTokenFolder,
   configureClaudeTokenFolder,
   defaultTokenFolder,
   describeScan,
@@ -169,5 +170,14 @@ describe("the folder as the launch's token", () => {
     configureClaudeTokenFolder(undefined);
     adoptDefaultTokenFolder(home, { log: vi.fn() });
     expect(await readSetupToken()).toBe(TOKENS.shared);
+  });
+
+  it("adopts the folder a run names, and the default when none is named", () => {
+    const home = scratchDir("home-adopt");
+    configureClaudeTokenFolder(undefined);
+    expect(adoptedTokenFolder()).toBe(defaultTokenFolder());
+    const named = join(home, "named-tokens");
+    configureClaudeTokenFolder(named);
+    expect(adoptedTokenFolder()).toBe(named);
   });
 });

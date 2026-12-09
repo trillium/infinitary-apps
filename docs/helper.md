@@ -1499,7 +1499,7 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
 - **Claude** keeps each account's login in a Claude Code folder of its own in this macOS user's home folder, `~/.claude-infinitary-<account>`, as the home keeps its own (`docs/claude-client.md`, "Each Claude account's own folder"), so a computer holds as many Claude accounts as the home does.
   Every account, the first included, signs in once from a code pasted back into its own folder (`pasteCode`, `ClaudeAuthBackend`), and the terminal's own login there, `~/.claude`, is never read for an account, signed in over or signed out.
   A token command set up for Claude Code here, by an organization or in this user's own Claude settings, comes first: Claude connects with that access and signs nothing in (`docs/claude-client.md`, "Access a company set up").
-  On macOS, each `<email>.token` file in `~/.config/claude-tokens` is its own Claude account, with no sign-in, on this computer and on the home (`docs/claude-client.md`, "A folder of setup tokens").
+  On macOS, each `<email>.token` file in the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, is its own Claude account, with no sign-in, on this computer and on the home (`docs/claude-client.md`, "A folder of setup tokens").
   The session writes that file to descriptor 3 when Claude Code is 2.1.337 or newer, and runs in an empty Claude Code folder beside the terminal's, so a stored login does not win.
   A second file for the same email is left unused, and the start log names it.
   Nothing starts an idle client or renews it.

@@ -112,13 +112,22 @@ describe("making an open token file private", () => {
       "target.txt": { text: SHARED, mode: 0o644 },
     });
     symlinkSync(join(folder, "target.txt"), join(folder, "linked.token"));
-    const folders = claudeTokenFoldersFor({ dir: data, env: {} });
+    let adopted = 0;
+    const folders = claudeTokenFoldersFor({
+      dir: data,
+      env: {},
+      onAccounts: async () => {
+        adopted += 1;
+      },
+    });
     expect((await folders.change({ kind: "fix", name: "linked.token" })).refused).toBe(true);
+    expect(adopted).toBe(0);
     expect(statSync(join(folder, "target.txt")).mode & 0o777).toBe(0o644);
     expect((await folders.change({ kind: "fix", name: "../escape.token" })).refused).toBe(true);
 
     const fixed = await folders.change({ kind: "fix", name: "open.token" });
     expect(fixed.refused).toBe(false);
+    expect(adopted).toBe(1);
     expect(statSync(join(folder, "open.token")).mode & 0o777).toBe(0o600);
     expect(fixed.view.tokens.map((t) => t.account)).toEqual(["open"]);
     expect(fixed.view.passedOver.some((f) => f.name === "open.token")).toBe(false);
@@ -143,11 +152,20 @@ describe("the guided add", () => {
 
   it("shows the address, keeps the token at mode 600, and offers the new account at once", async () => {
     const { folder, data } = setup({ "mel.token": { text: MEL } });
-    const folders = claudeTokenFoldersFor({ dir: data, env: {}, mint: fake(NEW) });
+    let adopted = 0;
+    const folders = claudeTokenFoldersFor({
+      dir: data,
+      env: {},
+      mint: fake(NEW),
+      onAccounts: async () => {
+        adopted += 1;
+      },
+    });
     const started = await folders.mint({ kind: "start", account: "new", replace: false });
     const id = started.mint?.id ?? "";
     expect(id).not.toBe("");
     await expectDone(folders, id);
+    expect(adopted).toBe(1);
     expect(statSync(join(folder, "new.token")).mode & 0o777).toBe(0o600);
     expect(readFileSync(join(folder, "new.token"), "utf8").trim()).toBe(NEW);
     const view = await folders.view();

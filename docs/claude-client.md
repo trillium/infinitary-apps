@@ -561,8 +561,9 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
   A file that fails these is passed over and counted, never read.
 - **When.**
-  An installed Mac app adopts the folder when it starts, on this computer and on a computer that runs work.
-  A file added or removed after that is in use the next time the app starts.
+  An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts, on this computer and on a computer that runs work.
+  A file added or made private in Settings becomes an account then.
+  A file placed in the folder another way is an account the next time the app starts.
   A run's program or pool still keeps its answer for thirty seconds (`SETUP_TOKEN_CACHE_MS`).
 - **Which token a launch uses.**
   In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.
@@ -572,7 +573,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A second file for an email already served is left in the folder and not used, and the start log names it.
   A file that matches none is a new account.
   The home uses the same rule.
-  It no longer picks one pinned file, or the first by name, for every account.
+  It does not pick one file for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
   A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
   An older client, or one whose version cannot be read, is refused the file rather than started with no token.
@@ -587,7 +588,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   When the shell ask times out the log says so in plain words and that the folder is used instead (`TERMINAL_TIMEOUT_NOTE`, `src/core/hostEnv.ts`).
   The folder logs how many tokens it holds and how many files it passed over, never a name or a value.
 
-`src/core/claude/claudeTokenFolder.test.ts` holds the scan, the order and the pinned account; every token in it is made up.
+`src/core/claude/claudeTokenFolder.test.ts` holds the scan and the order; every token in it is made up.
 
 ### The Settings section
 
@@ -604,7 +605,7 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
   When no token is usable the next launch uses Claude's browser sign-in, and the section says so and to add a token.
   When a run's token program or pool comes first, it says the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
-  The folder section no longer pins one file.
+  The folder section does not pin a file.
   Prefer for crew work, already on the account row, is how you choose.
 - **The guided add.**
   It runs the same mint as `scripts/mint-setup-token.ts` (`mintAccount`, `realSource`) through `inf:settings:claude-tokens:mint`, one add at a time, never on Windows.
@@ -613,7 +614,7 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
   Leaving the section cancels a sign-in still running.
 
 `src/core/claude/claudeTokenFolders.test.ts` runs the view, the fix and the add against a stand-in client in scratch folders.
-The pin file and its handler are gone.
+Prefer for crew work chooses the account.
 
 ## When the setup-token pool is retired
 

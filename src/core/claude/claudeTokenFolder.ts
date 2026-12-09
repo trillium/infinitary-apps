@@ -145,6 +145,11 @@ export function claudeTokenFolder(): string | undefined {
   return configured?.folder;
 }
 
+/** The folder accounts are adopted from: a run's named folder, or the default. */
+export function adoptedTokenFolder(): string {
+  return claudeTokenFolder() ?? defaultTokenFolder();
+}
+
 /** Whether a run's settings named the folder, rather than the default one. */
 export function claudeTokenFolderIsNamed(): boolean {
   return configured?.explicit === true;

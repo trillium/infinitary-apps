@@ -54,8 +54,8 @@
 "accountsClaudeSetupTokenInUse" = "Using the Claude setup token this run was given.";
 "accountsClaudeSetupTokenLabel" = "from a Claude setup token";
 "accountsClaudeSetupTokenPaused" = "Claude refused the setup token.";
-"accountsClaudeSetupTokenRefused" = "Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.";
-"accountsClaudeSetupTokenRefusedLine" = "Claude refused the setup token - replace it, then press Try again";
+"accountsClaudeSetupTokenRefused" = "Work is paused because Claude refused the setup token. Replace the token file, then press Try again.";
+"accountsClaudeSetupTokenRefusedLine" = "Claude refused the setup token - replace the token file, then press Try again";
 "accountsClaudeSetupTokenRenew" = "Replace the setup token, then choose Try again.";
 "accountsCodeStepCopyAndOpen" = "Copy code and open %1$@";
 "accountsCodeStepEnter" = "Enter this code on %1$@:";

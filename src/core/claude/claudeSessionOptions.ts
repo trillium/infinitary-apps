@@ -26,7 +26,6 @@ import {
   claudeProjectInstructionsText,
   stagedSkillPlugins,
 } from "./claudeProjectResources";
-import { redactSetupToken } from "./claudeSetupToken";
 import { claudeToolNameHint, claudeToolServer } from "./claudeTaskTools";
 import {
   CLAUDE_FIRSTMATE_MCP_OUTPUT_TOKENS,
@@ -163,15 +162,15 @@ function handedToken(input: ClaudeSessionOptionsInput): {
 } {
   const token = input.setupToken;
   if (!token) return { env: {}, stderr: input.stderr };
-  const stderr = (data: string) => input.stderr(redactSetupToken(data, token));
+  // Callers already redact the token from stderr before it reaches here.
   if (input.setupTokenHandoff === "descriptor") {
     return {
       env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
       token,
-      stderr,
+      stderr: input.stderr,
     };
   }
-  return { env: setupTokenEnv(token), stderr };
+  return { env: setupTokenEnv(token), stderr: input.stderr };
 }
 
 /** The client's own words a rolling session turns on: the idle signal the settle rule reads. */

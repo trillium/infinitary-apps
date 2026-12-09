@@ -32,23 +32,30 @@ export type ClaudeTokenFolders = {
 };
 
 export type TokenFoldersDeps = {
-  /** The app's data folder. Callers still pass it; a pin is no longer kept here. */
+  /** The app's data folder. Settings does not keep a pin here. */
   dir: string;
   /** Stand-ins for tests; production reads the real environment and client. */
   mint?: Partial<MintDeps>;
   env?: NodeJS.ProcessEnv;
   uid?: number | undefined;
+  /** Adopts the folder again after a file is added or made private, so the account appears without a restart. */
+  onAccounts?: () => Promise<void>;
 };
 
 export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolders {
   const folder = () => claudeTokenFolder() ?? defaultTokenFolder();
   const claude = deps.mint?.claude ?? (() => primeClaudeExecutable());
+  const adopt = () => deps.onAccounts?.() ?? Promise.resolve();
   const mints = new TokenMints({
     folder,
     claude,
     env: () => hostEnv(),
-    onKept: forgetTokenFolderPick,
     ...deps.mint,
+    onKept: () => {
+      deps.mint?.onKept?.();
+      forgetTokenFolderPick();
+      void adopt();
+    },
   });
   const view = async (): Promise<ClaudeTokenFolderView> =>
     describeTokenFolder({
@@ -60,6 +67,7 @@ export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolder
     view,
     async change(change) {
       const refused = !(await makeTokenFilePrivate(change.name));
+      if (!refused) await adopt();
       return { view: await view(), refused };
     },
     async mint(request) {

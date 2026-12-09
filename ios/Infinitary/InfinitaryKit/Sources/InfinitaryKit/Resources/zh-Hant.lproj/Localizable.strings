@@ -54,8 +54,8 @@
 "accountsClaudeSetupTokenInUse" = "正在使用這次執行取得的 Claude 設定權杖。";
 "accountsClaudeSetupTokenLabel" = "來自 Claude 設定權杖";
 "accountsClaudeSetupTokenPaused" = "Claude 拒絕了設定權杖。";
-"accountsClaudeSetupTokenRefused" = "工作已暫停，因為 Claude 拒絕了設定權杖。請在權杖指令讀取的地方替換它，然後點一下「再試一次」。";
-"accountsClaudeSetupTokenRefusedLine" = "Claude 拒絕了設定權杖 - 請替換它，然後點一下「再試一次」";
+"accountsClaudeSetupTokenRefused" = "工作已暫停，因為 Claude 拒絕了設定權杖。請替換權杖檔案，然後點一下「再試一次」。";
+"accountsClaudeSetupTokenRefusedLine" = "Claude 拒絕了設定權杖 - 請替換權杖檔案，然後點一下「再試一次」";
 "accountsClaudeSetupTokenRenew" = "替換設定權杖，然後選擇「再試一次」。";
 "accountsCodeStepCopyAndOpen" = "複製代碼並開啟 %1$@";
 "accountsCodeStepEnter" = "在 %1$@ 上輸入這組代碼：";

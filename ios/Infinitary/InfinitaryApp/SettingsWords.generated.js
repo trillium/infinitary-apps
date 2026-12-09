@@ -6726,33 +6726,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsClaudeSetupTokenRefused() {
     switch (currentLanguage()) {
       case "ar":
-        return `توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدله في المكان الذي يقرأه منه أمر الرمز، ثم اضغط «إعادة المحاولة».`;
+        return `توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدل ملف الرمز، ثم اضغط «إعادة المحاولة».`;
       case "de":
-        return `Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze es dort, wo der Token-Befehl es liest, und tippe dann auf „Erneut versuchen“.`;
+        return `Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze die Token-Datei und tippe dann auf „Erneut versuchen“.`;
       case "es":
-        return `El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplázalo donde lo lee el comando del token y pulsa Volver a intentar.`;
+        return `El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplaza el archivo del token y pulsa Volver a intentar.`;
       case "fr":
-        return `Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez-le là où la commande de jeton le lit, puis appuyez sur Réessayer.`;
+        return `Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez le fichier de jeton, puis appuyez sur Réessayer.`;
       case "ja":
-        return `Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンコマンドが読み取る場所でトークンを置き換えてから、「もう一度試す」を押してください。`;
+        return `Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンファイルを置き換えてから、「もう一度試す」を押してください。`;
       case "ko":
-        return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 명령이 읽는 곳에서 토큰을 교체한 뒤 다시 시도를 눌러 주세요.`;
+        return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 파일을 교체한 뒤 다시 시도를 눌러 주세요.`;
       case "pt-BR":
-        return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua-o onde o comando do token o lê e clique em Tentar de novo.`;
+        return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua o arquivo do token e clique em Tentar de novo.`;
       case "ru":
-        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените его там, откуда его читает команда токена, затем нажмите «Попробовать снова».`;
+        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените файл токена, затем нажмите «Попробовать снова».`;
       case "vi":
-        return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay mã ở nơi lệnh mã đọc nó, rồi nhấn Thử lại.`;
+        return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay tệp mã, rồi nhấn Thử lại.`;
       case "zh-Hans":
-        return `工作已暂停，因为 Claude 拒绝了设置令牌。请在令牌命令读取的地方替换它，然后点按“重试”。`;
+        return `工作已暂停，因为 Claude 拒绝了设置令牌。请替换令牌文件，然后点按“重试”。`;
       case "zh-Hant":
-        return `工作已暫停，因為 Claude 拒絕了設定權杖。請在權杖指令讀取的地方替換它，然後點一下「再試一次」。`;
+        return `工作已暫停，因為 Claude 拒絕了設定權杖。請替換權杖檔案，然後點一下「再試一次」。`;
       case "en-XA":
-        return `[Ŵöŕķ îš þáûšéð ƀéçáûšé Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ. Ŕéþļáçé îţ ŵĥéŕé ţĥé ţöķéñ çöɱɱáñð ŕéáðš îţ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵöŕķ îš þáûšéð ƀéçáûšé Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ. Ŕéþļáçé ţĥé ţöķéñ ƒîļé, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.‬`;
+        return `‮Work is paused because Claude refused the setup token. Replace the token file, then press Try again.‬`;
     }
-    return `Work is paused because Claude refused the setup token. Replace it where the token command reads it, then press Try again.`;
+    return `Work is paused because Claude refused the setup token. Replace the token file, then press Try again.`;
   }
   function accountsSetupTokenRow() {
     switch (currentLanguage()) {

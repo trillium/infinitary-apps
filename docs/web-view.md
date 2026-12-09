@@ -1,6 +1,6 @@
 # The web view
 
-The Mac that runs Infinitary serves the window's own page over HTTP, and a desk browser (a computer's or a tablet's), on this Mac or another device on the same tailnet, draws it, with this Mac doing the work.
+The Mac that runs Infinitary serves the window's own page over HTTP, and a browser (a computer's, a tablet's or a phone's), on this Mac or another device on the same tailnet, draws it, with this Mac doing the work.
 It is a second transport for the window's API beside Electron's IPC: the same requests and pushes, as JSON frames over one WebSocket.
 
 ## Turning it on
@@ -22,7 +22,7 @@ The link a person opens carries the run's token, so it is never written to the l
 At start the run writes a key, as the one header line `x-infinitary-web-view-key: <key>`, to `<data folder>/web-view/key`, readable by this account alone, and removes it when the web view closes.
 The log names the command that shows the link, never the key or the link:
 
-`curl -sX POST -H @'<data folder>/web-view/key' http://127.0.0.1:<port>/web-view/link`
+`curl -sX POST -H @'<data folder>/web-view/key' 'http://127.0.0.1:<port>/web-view/link?qr=1'`
 
 It answers each link, one a line, once.
 Asked with `?qr=1` (`.../web-view/link?qr=1`), the same single showing also draws the tailnet link as a terminal QR code a phone's camera reads, or says no tailnet address is listening; the code is made in the run from the app's own phone-code maker and is never logged.

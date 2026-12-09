@@ -212,3 +212,45 @@ test("a browser opens the window's page from the Mac and uses it", async ({}, te
     await browser.close();
   }
 });
+
+// Source: the captain's ask that phones be fine in the web view (FORK-30): a
+// browser that says it is an iPhone gets the page and the socket.
+// biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
+test("a phone's browser opens the page and is welcomed", async ({}, testInfo) => {
+  const port = await claimedPort();
+  launched = await launchApp({
+    env: {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "full",
+    },
+  });
+  const link = await linkOf(launched, port);
+  const browser = await chromium.launch();
+  try {
+    const phone = await browser.newContext({
+      viewport: { width: 402, height: 874 },
+      isMobile: true,
+      hasTouch: true,
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+    });
+    const page = await phone.newPage();
+    await page.addInitScript(() => {
+      Object.defineProperty(crypto, "randomUUID", { value: undefined });
+      Object.defineProperty(navigator, "clipboard", { value: undefined });
+    });
+    const refused: string[] = [];
+    page.on("response", (response) => {
+      if (response.status() === 403) refused.push(response.url());
+    });
+    await page.goto(link);
+    // The stage is drawn from state the Mac answered over the socket the phone opened.
+    await expect(page.locator("#root")).toContainText("Activity", { timeout: 30_000 });
+    expect(page.url()).not.toContain("token");
+    expect(refused).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath("web-view-phone.png") });
+  } finally {
+    await browser.close();
+  }
+});

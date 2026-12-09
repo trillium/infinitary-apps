@@ -43,7 +43,7 @@ import { terminalCode } from "../linkCommand";
  *
  * Who gets in: it listens on loopback unless the run names this Mac's
  * Tailscale address (`tailnetAddress`, then `listenAddresses`), it answers
- * only a peer on loopback or the tailnet and a desk browser, and every
+ * only a peer on loopback or the tailnet, and every
  * socket must open with the run's token, a hello in its first ten seconds,
  * from a page of its own Origin. The page itself is the same public bundle
  * the app ships; nothing it shows comes from it. A page watches (reads
@@ -675,7 +675,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   if (options.linkKeyFile)
     // i18n-exempt: a log line; it names the key's file, never the key or the link
     log(
-      `web view: show its link once with: curl -sX POST -H @'${options.linkKeyFile}' http://${bound[0]}${WEB_VIEW_LINK_PATH}`,
+      `web view: show its link once with: curl -sX POST -H @'${options.linkKeyFile}' 'http://${bound[0]}${WEB_VIEW_LINK_PATH}?qr=1'`,
     );
   return {
     addresses: bound,

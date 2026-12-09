@@ -363,8 +363,8 @@ describe("the tailnet alone", () => {
   });
 });
 
-// Source: the captain's ask "I want phone to be fine" (FORK-30): a phone's
-// browser is answered like any other; the other checks still apply.
+// Source: the captain's ask that phones be fine in the web view (FORK-30): a
+// phone's browser is answered like any other; the other checks still apply.
 describe("phones are let in", () => {
   it("answers a phone's browser the page and the socket", async () => {
     const { web } = await serve();
@@ -378,7 +378,7 @@ describe("phones are let in", () => {
       ws.close();
     }
   });
-  it("still refuses a phone's page of another site and a name of its own", async () => {
+  it("still refuses a phone a page of another site and a Host of another name", async () => {
     const { web } = await serve();
     const host = web.addresses[0];
     const other = await fetch(`http://${host}/`, {
@@ -387,6 +387,24 @@ describe("phones are let in", () => {
     expect(other.status).toBe(403);
     const ws = connect(web, { "user-agent": IPHONE, origin: "http://evil.example.com" });
     await expect(opened(ws)).rejects.toThrow("403");
+    const [address, port] = (host as string).split(":");
+    const status = await new Promise<number | undefined>((resolve, reject) => {
+      const request = httpRequest(
+        {
+          host: address,
+          port: Number(port),
+          path: "/",
+          headers: { host: "evil.example.com", "user-agent": IPHONE },
+        },
+        (response) => {
+          response.resume();
+          resolve(response.statusCode);
+        },
+      );
+      request.on("error", reject);
+      request.end();
+    });
+    expect(status).toBe(421);
   });
 });
 
@@ -439,8 +457,8 @@ describe("the link, shown once on demand", () => {
     await web.close();
     expect(existsSync(file)).toBe(false);
   });
-  // Source: the captain's ask for a way to get the link onto a phone.
-  it("adds a terminal code of the tailnet link to the one showing, when asked with ?qr=1", async () => {
+  // Source: the approved FORK-30 plan's way to get the link onto a phone.
+  it("answers ?qr=1 once, says no code can be made when no tailnet address listens, and logs no token", async () => {
     const file = join(scratchDir("web-view-key-"), "web-view", "key");
     const { web, lines } = await serve({}, { reach: "full", linkKeyFile: file });
     const asked = await fetch(`http://${web.addresses[0]}/web-view/link?qr=1`, {

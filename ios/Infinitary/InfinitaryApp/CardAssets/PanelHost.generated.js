@@ -6485,6 +6485,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
+    hats: true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -46168,33 +46169,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandHatsTakeWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "de":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "es":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "fr":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "ja":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "ko":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "pt-BR":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "ru":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "vi":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "zh-Hans":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "zh-Hant":
-        return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
       case "en-XA":
-        return `[çûŕšöŕļéšš, ĥáţ, ţáķé, šéļéçţ, çöþý, ƀŕîñĝ, çĥûçķ, çĥáñĝé, ƒöļļöŵ, ķéýƀöáŕð ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[çûŕšöŕļéšš, ĥáţ, ţáķé, šéļéçţ, çöþý, ƀŕîñĝ, çĥûçķ, çĥáñĝé, ƒöļļöŵ ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard‬`;
+        return `‮cursorless, hat, take, select, copy, bring, chuck, change, follow‬`;
     }
-    return `cursorless, hat, take, select, copy, bring, chuck, change, follow, keyboard`;
+    return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
   }
   function commandHatsToggle() {
     switch (currentLanguage()) {
@@ -75062,33 +75063,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const action = input2.action;
     switch (currentLanguage()) {
       case "ar":
-        return `وضع القبعات: ${action}. اكتب مفاتيح قبعة؛ يخرج Escape.`;
+        return `وضع القبعات: ${action}. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.`;
       case "de":
-        return `Hutmodus: ${action}. Tippe die Tasten eines Huts; Escape beendet.`;
+        return `Hutmodus: ${action}. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.`;
       case "es":
-        return `Modo sombrero: ${action}. Escribe las teclas de un sombrero; Escape sale.`;
+        return `Modo sombrero: ${action}. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.`;
       case "fr":
-        return `Mode chapeau : ${action}. Tapez les touches d’un chapeau ; Échap quitte.`;
+        return `Mode chapeau : ${action}. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.`;
       case "ja":
-        return `帽子モード: ${action}。帽子のキーを入力します。Escape で終了します。`;
+        return `帽子モード: ${action}。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。`;
       case "ko":
-        return `모자 모드: ${action}. 모자의 키를 입력하세요. Escape로 나갑니다.`;
+        return `모자 모드: ${action}. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.`;
       case "pt-BR":
-        return `Modo chapéu: ${action}. Digite as teclas de um chapéu; Escape sai.`;
+        return `Modo chapéu: ${action}. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.`;
       case "ru":
-        return `Режим шляп: ${action}. Введите клавиши шляпы; Escape выходит.`;
+        return `Режим шляп: ${action}. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.`;
       case "vi":
-        return `Chế độ mũ: ${action}. Gõ phím của một mũ; Escape để thoát.`;
+        return `Chế độ mũ: ${action}. Gõ ký tự dưới một chiếc mũ. Với mũ có màu hoặc hình dạng, giữ ⇧ và gõ trước chữ cái của màu hoặc hình dạng đó. Escape để thoát.`;
       case "zh-Hans":
-        return `帽子模式：${action}。输入帽子的按键；按 Escape 退出。`;
+        return `帽子模式：${action}。输入帽子下方的字符。带颜色或形状的帽子，先按住 ⇧ 输入其颜色或形状的字母。按 Escape 退出。`;
       case "zh-Hant":
-        return `帽子模式：${action}。輸入帽子的按鍵；按 Escape 離開。`;
+        return `帽子模式：${action}。輸入帽子下方的字元。有顏色或形狀的帽子，先按住 ⇧ 輸入其顏色或形狀的字母。按 Escape 離開。`;
       case "en-XA":
-        return `[Ĥáţ ɱöðé: ${action}. Ţýþé á ĥáţ'š ķéýš; Éšçáþé ļéáṽéš. ~~~~~~~~~~~~~~~]`;
+        return `[Ĥáţ ɱöðé: ${action}. Ţýþé ţĥé çĥáŕáçţéŕ ûñðéŕ á ĥáţ. Ƒöŕ á çöļöŕéð öŕ šĥáþéð ĥáţ, ĥöļð ⇧ áñð ţýþé îţš çöļöŕ'š öŕ šĥáþé'š ļéţţéŕ ƒîŕšţ. Éšçáþé ļéáṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Hat mode: ‬${action}‮. Type a hat's keys; Escape leaves.‬`;
+        return `‮Hat mode: ‬${action}‮. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.‬`;
     }
-    return `Hat mode: ${action}. Type a hat's keys; Escape leaves.`;
+    return `Hat mode: ${action}. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.`;
   }
   function hatsNoHat(input2) {
     const keys = input2.keys;
@@ -75153,6 +75154,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `There is no text box to bring the word into`;
   }
+  function hatsNotEditable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل chuck وchange في مربعات الرسائل فقط`;
+      case "de":
+        return `Löschen und Ändern funktionieren nur in den Nachrichtenfeldern`;
+      case "es":
+        return `Chuck y change solo funcionan en los cuadros de mensaje`;
+      case "fr":
+        return `Chuck et change ne fonctionnent que dans les zones de message`;
+      case "ja":
+        return `chuck と change はメッセージ欄でのみ使えます`;
+      case "ko":
+        return `chuck과 change는 메시지 입력란에서만 작동합니다`;
+      case "pt-BR":
+        return `Chuck e change só funcionam nas caixas de mensagem`;
+      case "ru":
+        return `Chuck и change работают только в полях сообщений`;
+      case "vi":
+        return `Chuck và change chỉ dùng được trong các ô tin nhắn`;
+      case "zh-Hans":
+        return `chuck 和 change 只能在消息框中使用`;
+      case "zh-Hant":
+        return `chuck 和 change 只能在訊息方塊中使用`;
+      case "en-XA":
+        return `[Çĥûçķ áñð çĥáñĝé ŵöŕķ öñļý îñ ţĥé ɱéššáĝé ƀöẋéš ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Chuck and change work only in the message boxes‬`;
+    }
+    return `Chuck and change work only in the message boxes`;
+  }
   function hatsNothingToFollow() {
     switch (currentLanguage()) {
       case "ar":
@@ -75183,37 +75215,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮That word is not a link or a button‬`;
     }
     return `That word is not a link or a button`;
-  }
-  function hatsReadOnly() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا النص للقراءة فقط: يعمل chuck وchange في مربع نص فقط`;
-      case "de":
-        return `Dieser Text ist schreibgeschützt: Löschen und Ändern gehen nur in einem Textfeld`;
-      case "es":
-        return `Ese texto es de solo lectura: chuck y change funcionan solo en un cuadro de texto`;
-      case "fr":
-        return `Ce texte est en lecture seule : chuck et change ne fonctionnent que dans un champ de texte`;
-      case "ja":
-        return `このテキストは読み取り専用です。chuck と change はテキストボックスでのみ使えます`;
-      case "ko":
-        return `이 텍스트는 읽기 전용입니다. chuck과 change는 텍스트 상자에서만 작동합니다`;
-      case "pt-BR":
-        return `Esse texto é somente leitura: chuck e change só funcionam em uma caixa de texto`;
-      case "ru":
-        return `Этот текст только для чтения: chuck и change работают только в текстовом поле`;
-      case "vi":
-        return `Văn bản này chỉ đọc: chuck và change chỉ dùng được trong ô văn bản`;
-      case "zh-Hans":
-        return `这段文字是只读的：chuck 和 change 只能在文本框中使用`;
-      case "zh-Hant":
-        return `這段文字為唯讀：chuck 和 change 只能在文字方塊中使用`;
-      case "en-XA":
-        return `[Ţĥáţ ţéẋţ îš ŕéáð-öñļý: çĥûçķ áñð çĥáñĝé ŵöŕķ öñļý îñ á ţéẋţ ƀöẋ ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮That text is read-only: chuck and change work only in a text box‬`;
-    }
-    return `That text is read-only: chuck and change work only in a text box`;
   }
   function hatsShapeBolt() {
     switch (currentLanguage()) {
@@ -152914,33 +152915,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const toggle = input2.toggle;
     switch (currentLanguage()) {
       case "ar":
-        return `يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. اضغط ${toggle} لإظهار القبعات أو إخفائها و${take} لاختيار كلمة بمفاتيحها.`;
+        return `يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي ${toggle} و${take}.`;
       case "de":
-        return `Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. ${toggle} zeigt oder verbirgt die Hüte, ${take} nimmt ein Wort über seine Tasten.`;
+        return `Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind ${toggle} und ${take}.`;
       case "es":
-        return `Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. ${toggle} muestra u oculta los sombreros y ${take} toma una palabra por sus teclas.`;
+        return `Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son ${toggle} y ${take}.`;
       case "fr":
-        return `Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. ${toggle} affiche ou masque les chapeaux et ${take} prend un mot par ses touches.`;
+        return `Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont ${toggle} et ${take}.`;
       case "ja":
-        return `ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。${toggle} で帽子を表示/非表示、${take} でキーによる選択を始めます。`;
+        return `ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは ${toggle} と ${take} です。`;
       case "ko":
-        return `창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. ${toggle}로 모자를 표시하거나 숨기고, ${take}로 키로 단어를 선택합니다.`;
+        return `창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 ${toggle}과 ${take}입니다.`;
       case "pt-BR":
-        return `Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. ${toggle} mostra ou oculta os chapéus e ${take} pega uma palavra pelas teclas.`;
+        return `Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são ${toggle} e ${take}.`;
       case "ru":
-        return `Ставит цветную шляпу над словами в окне и называет слово по его шляпе. ${toggle} показывает или скрывает шляпы, ${take} берёт слово по его клавишам.`;
+        return `Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: ${toggle} и ${take}.`;
       case "vi":
-        return `Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. ${toggle} hiện hoặc ẩn mũ, ${take} lấy một từ bằng phím của nó.`;
+        return `Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là ${toggle} và ${take}.`;
       case "zh-Hans":
-        return `在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。按 ${toggle} 显示或隐藏帽子，按 ${take} 用按键选取单词。`;
+        return `在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 ${toggle} 和 ${take}。`;
       case "zh-Hant":
-        return `在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。按 ${toggle} 顯示或隱藏帽子，按 ${take} 用按鍵選取單字。`;
+        return `在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 ${toggle} 和 ${take}。`;
       case "en-XA":
-        return `[Þûţ á çöļöŕéð ĥáţ öṽéŕ ţĥé ŵöŕðš ţĥé ŵîñðöŵ šĥöŵš, áñð ñáɱé á ŵöŕð ƀý îţš ĥáţ. Þŕéšš ${toggle} ţö šĥöŵ öŕ ĥîðé ţĥé ĥáţš áñð ${take} ţö ţáķé á ŵöŕð ƀý îţš ķéýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þûţ á çöļöŕéð ĥáţ öṽéŕ ţĥé ŵöŕðš ţĥé ŵîñðöŵ šĥöŵš, áñð ñáɱé á ŵöŕð ƀý îţš ĥáţ. Îţš çöɱɱáñðš áŕé ${toggle} áñð ${take}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Put a colored hat over the words the window shows, and name a word by its hat. Press ‬${toggle}‮ to show or hide the hats and ‬${take}‮ to take a word by its keys.‬`;
+        return `‮Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ‬${toggle}‮ and ‬${take}‮.‬`;
     }
-    return `Put a colored hat over the words the window shows, and name a word by its hat. Press ${toggle} to show or hide the hats and ${take} to take a word by its keys.`;
+    return `Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ${toggle} and ${take}.`;
   }
   function settingsKeyboardCursorlessHeight() {
     switch (currentLanguage()) {
@@ -223727,8 +223728,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsModeLine,
     hatsNoHat,
     hatsNoTextBox,
+    hatsNotEditable,
     hatsNothingToFollow,
-    hatsReadOnly,
     hatsShapeBolt,
     hatsShapeCrosshairs,
     hatsShapeCurve,
@@ -230132,8 +230133,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsModeLine": ["action"],
     "hatsNoHat": ["keys"],
     "hatsNoTextBox": [],
+    "hatsNotEditable": [],
     "hatsNothingToFollow": [],
-    "hatsReadOnly": [],
     "hatsShapeBolt": [],
     "hatsShapeCrosshairs": [],
     "hatsShapeCurve": [],
@@ -235173,7 +235174,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: []
     },
-    // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     // Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's
     // `cursorless.toggleDecorations`, which hides the hats and leaves Cursorless on.
     "hats.toggle": {
@@ -235203,6 +235203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "edit",
       keys: [{ key: "h", ctrl: true, meta: true }]
     },
+    // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {
         return commandCardsCursor();
@@ -255846,6 +255847,17 @@ details[open]::details-content {
   --hot-glow: rgba(255, 148, 66, 0.35);
   --warn: #ffa257; /* attention, pace behind — ember */
   --warn-dim: rgba(255, 162, 87, 0.14);
+  /* Cursorless hats (docs/hats.md): one colour per hat colour, apart from the two chromatic families above because a hat is told from its neighbours by hue alone. */
+  --hat-default: #9aa3b5;
+  --hat-blue: #4f8cff;
+  --hat-green: #3fb950;
+  --hat-red: #f2564b;
+  --hat-pink: #e873c0;
+  --hat-yellow: #e6b422;
+  --hat-userColor1: #7a5cff;
+  --hat-userColor2: #1fb8b0;
+  --hat-userColor3: #ff8a3d;
+  --hat-userColor4: #c0a07a;
   --danger: #ff6b52; /* lava — errors, exhausted quota (hot family, redder) */
   --danger-dim: rgba(255, 107, 82, 0.12);
   --captain: #b99aff; /* violet — the captain's own activity */
@@ -255888,6 +255900,16 @@ details[open]::details-content {
   --on-accent: #05070d;
   --ok: #0e8fd0;
   --ok-dim: rgba(14, 143, 208, 0.1);
+  --hat-default: #5d6677;
+  --hat-blue: #1f5fd6;
+  --hat-green: #1f8a35;
+  --hat-red: #cf2f25;
+  --hat-pink: #c2379a;
+  --hat-yellow: #a87d00;
+  --hat-userColor1: #5638d6;
+  --hat-userColor2: #0c8a84;
+  --hat-userColor3: #c25d12;
+  --hat-userColor4: #8a6b45;
   --hot: #d97a1f;
   --hot-dim: rgba(217, 122, 31, 0.12);
   --hot-glow: rgba(217, 122, 31, 0.28);

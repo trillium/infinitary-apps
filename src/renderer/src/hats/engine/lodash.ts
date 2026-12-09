@@ -4,6 +4,7 @@
  * decomposition, then maps the Latin letters that do not decompose the way
  * lodash does.
  */
+// i18n-exempt: letter folding for hat keys, never shown
 const NOT_DECOMPOSED: Record<string, string> = {
   "Æ": "Ae", "Ð": "D", "Ø": "O", "Þ": "Th", "ß": "ss", "æ": "ae", "ð": "d", "ø": "o",
   "þ": "th", "Đ": "D", "đ": "d", "Ħ": "H", "ħ": "h", "ı": "i", "Ĳ": "IJ", "ĳ": "ij",

@@ -43,7 +43,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { git, preserveWorktreeRemotes, taskRemoteName } from "./git";
 import * as gitProcesses from "./gitProcess";
-import { ProjectContributions } from "./projectContributions";
+import { CONTRIBUTION_HOLD, ProjectContributions } from "./projectContributions";
 import { RepoRegistry } from "./repoRegistry";
 import { WorkspaceService } from "./workspaceService";
 
@@ -135,7 +135,11 @@ async function fixture(imported = true, host = "github.com") {
   const withdrawn: string[] = [];
   const events: FmEvent[] = [];
   const branchReader = vi.fn(async () => "main");
-  const make = (hasWorkingCopy?: (repoId: string) => boolean, tasks?: TaskService) =>
+  const make = (
+    hasWorkingCopy?: (repoId: string) => boolean,
+    tasks?: TaskService,
+    extra: { openCards?: Set<string>; started?: string[] } = {},
+  ) =>
     new ProjectContributions({
       hasWorkingCopy,
       repos,
@@ -145,6 +149,8 @@ async function fixture(imported = true, host = "github.com") {
       raise: (card) => cards.push(card),
       withdraw: (id) => withdrawn.push(id),
       note: (text) => notes.push(typeof text === "string" ? text : englishOf(text)),
+      ...(extra.openCards ? { cardOpen: (id: string) => extra.openCards?.has(id) ?? false } : {}),
+      ...(extra.started ? { startTask: (taskId: string) => extra.started?.push(taskId) } : {}),
     });
   const offer = () => {
     const card = cards.at(-1);
@@ -1226,5 +1232,176 @@ describe("approved once-per-project contribution consent", () => {
     expect(await service.prepareTask(later.id, tasks, false)).toContain(
       "contribution card needs the captain's choice",
     );
+  });
+});
+
+describe("a project that asks where each change goes", () => {
+  // The captain's words (FORK-31): "Each change should ask whether or not the
+  // change is appropriate for the upstream repository or if it's just our own
+  // personal workflow" - with the card's own buttons, not a second question.
+  it("offers Ask on each change between keeping the fork and not now, and saves it with the copy at the fork", async () => {
+    const world = await fixture();
+    const service = world.make();
+    await service.discover(world.repo.id);
+    const offered = world.offer();
+    expect(offered.actions.map((action) => action.id)).toEqual([
+      "contribute-upstream",
+      "keep-fork",
+      "ask-each-change",
+      "not-now",
+    ]);
+    expect(offered.actions.map((action) => action.label)).toEqual([
+      CONTRIBUTION_WORDS.contribute,
+      CONTRIBUTION_WORDS.keepFork,
+      CONTRIBUTION_WORDS.askEachChange(),
+      "Not now",
+    ]);
+    expect(offered.actions.find((action) => action.id === "contribute-upstream")?.default).toBe(
+      true,
+    );
+    expect(
+      offered.actions.find((action) => action.id === "ask-each-change")?.default,
+    ).toBeUndefined();
+    await service.answer(world.choose(offered, "ask-each-change"));
+    expect(world.repos.get(world.repo.id)?.contribution?.destination).toBe("ask");
+    expect(world.repos.get(world.repo.id)?.origin).toBe(world.fork.origin);
+    expect(
+      new RepoRegistry(world.db, world.paths.fleetDir).get(world.repo.id)?.contribution,
+    ).toMatchObject({ destination: "ask", fork: world.fork, upstream: world.upstream });
+  });
+
+  it("holds one change in a local-only project, asks with the first mate's pick, and makes that change a pull request when it goes upstream", async () => {
+    const world = await fixture();
+    const tasks = new TaskService({ db: world.db, strict: true, repos: world.repos });
+    const started: string[] = [];
+    const service = world.make(undefined, tasks, { started });
+    world.repos.setContribution(world.repo.id, {
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "ask",
+    });
+    // A project whose Delivery is Local only: the change still asks, and
+    // Contribute to original makes this one task a pull request.
+    world.repos.configure(world.repo.id, { delivery: "local-only" });
+    const task = seedTask(tasks, {
+      id: "one-change",
+      title: "Ship the fix",
+      repoId: world.repo.id,
+      status: "queued",
+      shape: { kind: "fix" },
+    });
+    tasks.delivery.recordChangeEvidence(task.id, {
+      contributionPick: { destination: "upstream", reason: "The original ships this too" },
+    });
+    expect(await service.prepareTask(task.id, tasks)).toBe(CONTRIBUTION_HOLD);
+    // Nothing is recorded on the task until the captain answers: the project's
+    // ask value is a question, never a change's own route.
+    expect(tasks.get(task.id)?.delivery?.contribution).toBeUndefined();
+    expect(started).toEqual([]);
+    const card = world.cards.at(-1);
+    expect(card?.id).toBe("card-task-contribution-one-change");
+    expect(card?.title).toBe("Where should Ship the fix go?");
+    expect(card?.body).toContain("The original ships this too");
+    expect(card?.actions.map((action) => action.label)).toEqual([
+      CONTRIBUTION_WORDS.contribute,
+      CONTRIBUTION_WORDS.keepForkShort(),
+      "Not now",
+    ]);
+    expect(card?.actions.find((action) => action.id === "task-upstream")?.default).toBe(true);
+    expect(await service.prepareTask(task.id, tasks)).toBe(CONTRIBUTION_HOLD);
+    await service.answer(world.choose(world.cards.at(-1), "task-upstream"));
+    expect(tasks.get(task.id)?.delivery?.contribution).toMatchObject({ destination: "upstream" });
+    expect(tasks.get(task.id)?.delivery?.contribution?.destination).not.toBe("ask");
+    const forkOrigin = world.repos.get(world.repo.id)?.origin;
+    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBe(
+      contributionTransport(world.upstream, forkOrigin),
+    );
+    expect(tasks.get(task.id)?.delivery?.publicationPushOrigin).toBe(
+      contributionTransport(world.fork, forkOrigin),
+    );
+    // A Local only project still sends the one change as a pull request.
+    expect(tasks.policiesOf(tasks.get(task.id))?.delivery.value).toBe("direct-pr");
+    expect(started).toEqual([task.id]);
+    expect(world.withdrawn).toContain("card-task-contribution-one-change");
+    // Its own route stands, so it never asks again and never takes the ask value.
+    const drawn = world.cards.length;
+    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
+    expect(world.cards).toHaveLength(drawn);
+  });
+
+  it("keeps a change in the fork with the project's Delivery, builds one locally after Not now, and asks again for the next change", async () => {
+    const world = await fixture();
+    const tasks = new TaskService({ db: world.db, strict: true, repos: world.repos });
+    const started: string[] = [];
+    const service = world.make(undefined, tasks, { started });
+    world.repos.setContribution(world.repo.id, {
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "ask",
+    });
+    const kept = seedTask(tasks, {
+      id: "kept-change",
+      title: "Keep the workflow",
+      repoId: world.repo.id,
+      status: "queued",
+      shape: { kind: "chore" },
+    });
+    const delivery = tasks.policiesOf(tasks.get(kept.id))?.delivery.value;
+    expect(await service.prepareTask(kept.id, tasks)).toBe(CONTRIBUTION_HOLD);
+    expect(world.cards.at(-1)?.actions.find((action) => action.id === "task-fork")?.default).toBe(
+      true,
+    );
+    await service.answer(world.choose(world.cards.at(-1), "task-fork"));
+    expect(tasks.get(kept.id)?.delivery?.contribution).toMatchObject({ destination: "fork" });
+    expect(tasks.policiesOf(tasks.get(kept.id))?.delivery.value).toBe(delivery);
+    const built = seedTask(tasks, {
+      id: "local-change",
+      title: "Try it here",
+      repoId: world.repo.id,
+      status: "queued",
+      shape: { kind: "chore" },
+    });
+    expect(await service.prepareTask(built.id, tasks)).toBe(CONTRIBUTION_HOLD);
+    const notNow = world.cards.at(-1)?.actions.find((action) => action.id === "task-not-now");
+    expect(notNow?.declines).toBe(true);
+    service.decline(world.choose(world.cards.at(-1), "task-not-now"));
+    expect(tasks.policiesOf(tasks.get(built.id))?.delivery.value).toBe("local-only");
+    expect(tasks.get(built.id)?.delivery?.contribution).toMatchObject({ destination: "fork" });
+    expect(started).toEqual([kept.id, built.id]);
+    expect(await service.prepareTask(built.id, tasks)).toBeUndefined();
+    const later = seedTask(tasks, {
+      id: "later-change",
+      title: "Next one",
+      repoId: world.repo.id,
+      status: "queued",
+      shape: { kind: "chore" },
+    });
+    expect(await service.prepareTask(later.id, tasks)).toBe(CONTRIBUTION_HOLD);
+    expect(world.repos.get(world.repo.id)?.contribution?.destination).toBe("ask");
+  });
+
+  it("redraws a project's open destination card at start and never raises one the person already answered", async () => {
+    const world = await fixture();
+    const openCards = new Set<string>();
+    const service = world.make(undefined, undefined, { openCards });
+    world.repos.setContribution(world.repo.id, {
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: null,
+    });
+    service.redrawOffers();
+    expect(world.cards).toHaveLength(0);
+    openCards.add(`card-project-contribution-${world.repo.id}`);
+    service.redrawOffers();
+    expect(world.cards.at(-1)?.id).toBe(`card-project-contribution-${world.repo.id}`);
+    expect(world.cards.at(-1)?.actions.map((action) => action.id)).toContain("ask-each-change");
+    world.repos.setContribution(world.repo.id, {
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "ask",
+    });
+    const raised = world.cards.length;
+    service.redrawOffers();
+    expect(world.cards).toHaveLength(raised);
   });
 });

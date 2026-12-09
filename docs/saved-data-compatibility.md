@@ -13,6 +13,8 @@ Existing projects have no route until discovery succeeds; adding the column chan
 An imported owned fork keeps a null destination until the person's choice, and an uncertain create request is reconciled by reading rather than sent again.
 A task captures its selected route and the host's contribution state on its delivery record.
 Saved story destinations may additionally carry `media: card-only`, retaining the pictures on the card while publishing the contribution as text.
+The destination may also read `ask`, the project's Ask on each change (`docs/forge.md`, "Contributing through an owned fork"): a build from before that choice reads the value strictly and refuses the project rather than reading its changes as one of the two older destinations.
+A change's own answer is its task's `contribution`, which never carries `ask`, and the first mate's suggestion waits in the same record as `contributionPick` with its optional one-line `reason`, which an older build ignores.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
 ## Before services start

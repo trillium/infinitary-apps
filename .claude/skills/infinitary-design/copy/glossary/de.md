@@ -88,6 +88,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
 | font (Settings → Appearance) | Schrift | |
 | forget (a computer, on the phone) | vergessen | Pairs with "Verlassen" for Leave. |
+| fork | Fork | Masculine, as GitHub's German docs say it: „der Fork“. |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
 | header (a request header) | Header | Masculine, plural "Header"; only in the custom API form and the usage reporting form. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |

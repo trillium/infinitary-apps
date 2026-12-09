@@ -517,7 +517,10 @@ export function StackedCard({
                 maxWidth: "100%",
                 flexShrink: 1,
                 whiteSpace: "normal",
-                overflowWrap: choicesIn ? "break-word" : "anywhere",
+                // break-word, never anywhere: a label shares a crowded row by
+                // wrapping at its spaces, and a word breaks only when it alone
+                // cannot fit (the four-choice destination card).
+                overflowWrap: "break-word",
                 ...(unanswered && action.default
                   ? {
                       background: "var(--bg-2)",

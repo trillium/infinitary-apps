@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "a2bd90b80cf750dc"
+    "546485ad4823f750"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -202,6 +202,14 @@ Une demande de fusion que vous visez vers une autre branche y reste visée.
 - **fusion locale** : le changement est fusionné dans le projet sur cet ordinateur, sans demande de tirage.
 
 Un projet qui n’existe que sur cet ordinateur ne propose que **fusion locale**.
+
+Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Ask on each change**.
+**Original project** propose chaque modification en demande de tirage depuis votre fork vers le projet dont vous avez fait un fork.
+**My fork** garde les modifications dans votre fork.
+**Ask on each change** vous demande à chaque fois : avant qu’une modification commence, une carte la nomme et demande où elle doit aller, avec **Contribute to original**, **Keep in my fork** et **Not now**.
+Votre second propose une réponse avec une raison d’une ligne, tirée de ce qu’il a lu dans le projet, et la carte démarre sur cette proposition ; sinon, sur **Keep in my fork**.
+**Contribute to original** envoie cette seule modification au projet d’origine, en partant de la branche principale de l’original, même dans un projet qui construit localement.
+Votre réponse ne change rien au choix du projet, donc la modification suivante redemande.
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.

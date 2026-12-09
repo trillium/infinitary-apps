@@ -1274,6 +1274,13 @@ public enum PhoneMessages {
     public static func `composerTooLargeForHome`() -> String { PhoneWords.format("composerTooLargeForHome", []) }
     public static func `composerTooLongShorten`() -> String { PhoneWords.format("composerTooLongShorten", []) }
     public static func `composerWordsOnly`() -> String { PhoneWords.format("composerWordsOnly", []) }
+    public static func `contributionAskEachChange`() -> String { PhoneWords.format("contributionAskEachChange", []) }
+    public static func `contributionAskTaskBody`(`fork`: String, `project`: String, `upstream`: String) -> String { PhoneWords.format("contributionAskTaskBody", [`fork`, `project`, `upstream`]) }
+    public static func `contributionAskTaskPick`(`pick`: String) -> String { PhoneWords.format("contributionAskTaskPick", [`pick`]) }
+    public static func `contributionAskTaskReason`(`reason`: String) -> String { PhoneWords.format("contributionAskTaskReason", [`reason`]) }
+    public static func `contributionAskTaskTitle`(`task`: String) -> String { PhoneWords.format("contributionAskTaskTitle", [`task`]) }
+    public static func `contributionKeepShort`() -> String { PhoneWords.format("contributionKeepShort", []) }
+    public static func `contributionTargetAsk`(`project`: String) -> String { PhoneWords.format("contributionTargetAsk", [`project`]) }
     public static func `crewAPart`() -> String { PhoneWords.format("crewAPart", []) }
     public static func `crewFirstmateLabel`(`state`: String) -> String { PhoneWords.format("crewFirstmateLabel", [`state`]) }
     public static func `crewModelNames`() -> String { PhoneWords.format("crewModelNames", []) }
@@ -7772,6 +7779,13 @@ extension PhoneWords {
         "composerTooLargeForHome": [],
         "composerTooLongShorten": [],
         "composerWordsOnly": [],
+        "contributionAskEachChange": [],
+        "contributionAskTaskBody": ["fork", "project", "upstream"],
+        "contributionAskTaskPick": ["pick"],
+        "contributionAskTaskReason": ["reason"],
+        "contributionAskTaskTitle": ["task"],
+        "contributionKeepShort": [],
+        "contributionTargetAsk": ["project"],
         "crewAPart": [],
         "crewFirstmateLabel": ["state"],
         "crewModelNames": [],

@@ -1214,6 +1214,13 @@
 "composerTooLargeForHome" = "Tin nhắn này quá dài để gửi cùng lúc đến máy tính kia. Hãy gửi ít ảnh hơn hoặc tệp ngắn hơn, hoặc cập nhật Infinitary trên máy tính đó.";
 "composerTooLongShorten" = "Quá dài để gửi. Hãy rút ngắn trước.";
 "composerWordsOnly" = "Chỉ có thể gửi chữ cho đến khi Infinitary được cập nhật. Hãy gỡ ảnh và tệp để gửi tin này.";
+"contributionAskEachChange" = "Hỏi mỗi thay đổi";
+"contributionAskTaskBody" = "%2$@ hỏi mỗi thay đổi sẽ đi đâu: đến %3$@ dưới dạng pull request từ bản fork của bạn, giữ trong %1$@, hoặc build trên máy này mà không có pull request.";
+"contributionAskTaskPick" = "Thuyền phó của bạn đã chọn %1$@.";
+"contributionAskTaskReason" = "Vì sao: %1$@";
+"contributionAskTaskTitle" = "%1$@ sẽ đi đâu?";
+"contributionKeepShort" = "Giữ trong bản fork của tôi";
+"contributionTargetAsk" = "Các tác vụ mới trong %1$@ giờ hỏi mỗi thay đổi sẽ đi đâu.";
 "crewAPart" = "Một phần";
 "crewFirstmateLabel" = "Thuyền phó - %1$@";
 "crewModelNames" = "Tên mô hình của thủy thủ đoàn";

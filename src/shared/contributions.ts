@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { forgeOf } from "./forge";
 import { changeRequestHost } from "./forgeKinds";
+import { englishOf, said } from "./i18n/said";
 
 /** Host identities, never credentials, for a project's contribution route. */
 export const contributionProjectSchema = z.strictObject({
@@ -50,7 +51,16 @@ export function contributionTransport(
 export const CONTRIBUTION_MERGE_REFUSAL =
   "This contribution waits for the project's maintainers. Infinitary cannot merge it or mark their queue.";
 
-export const contributionDestinationSchema = z.enum(["upstream", "fork"]);
+/**
+ * Where a project's changes go: to the original project, inside the person's
+ * fork, or (ask) each change asks before its task starts. The saved value is
+ * read strictly, so a build from before Ask on each change refuses the project
+ * rather than reading its changes as one of the two older choices.
+ */
+export const contributionDestinationSchema = z.enum(["upstream", "fork", "ask"]);
+export type ContributionDestination = z.infer<typeof contributionDestinationSchema>;
+/** The two a single change can choose; Ask on each change is never a task's own route. */
+export type ContributionPick = Exclude<ContributionDestination, "ask">;
 export const contributionRouteSchema = z.strictObject({
   upstream: contributionProjectSchema,
   fork: contributionProjectSchema.nullable(),
@@ -88,19 +98,29 @@ export const CONTRIBUTION_WORDS = {
   target: "Target project",
   upstream: "Original project",
   fork: "My fork",
-  description: "Choose whether changes contribute to the original project or stay in your fork.",
+  description:
+    "Choose whether changes contribute to the original project, stay in your fork, or ask where each change goes.",
   waiting: "Waiting for the maintainers",
   merged: "The maintainers merged this contribution",
   closed: "The maintainers closed this contribution without merging",
   makeFork: "Make my fork",
   contribute: "Contribute to original",
   keepFork: "Keep changes in my fork",
+  /** The same choice, kept short where a card lists three: in the window (the card draws it in English). */
+  keepForkShort: () => englishOf(said("contributionKeepShort")),
   consentTitle: (name: string) => `Make your fork of ${name}?`,
   destinationTitle: (name: string) => `Where should ${name}'s changes go?`,
+  /** The third choice, in the window's language (the card draws it in English, as its siblings). */
+  askEachChange: () => englishOf(said("contributionAskEachChange")),
 } as const;
 
 export function contributesUpstream(route: ContributionRoute | null | undefined): boolean {
   return route?.destination === "upstream" && route.fork !== null;
+}
+
+/** A project whose every change asks whether it goes to the original or stays in the fork. */
+export function asksEachChange(route: ContributionRoute | null | undefined): boolean {
+  return route?.destination === "ask" && route.fork !== null;
 }
 
 /** The source address and optional fork push address already prepared for this task. */

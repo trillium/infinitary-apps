@@ -1214,6 +1214,13 @@
 "composerTooLargeForHome" = "這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 Infinitary。";
 "composerTooLongShorten" = "太長了，無法傳送。請先縮短。";
 "composerWordsOnly" = "在 Infinitary 更新之前只能傳送文字。請移除圖片和檔案後再傳送。";
+"contributionAskEachChange" = "每次變更都詢問";
+"contributionAskTaskBody" = "%2$@ 會詢問每一項變更要去哪裡：以來自你的 fork 的拉取請求送到 %3$@，留在 %1$@，或在這台電腦上不發拉取請求直接建置。";
+"contributionAskTaskPick" = "你的大副選擇了%1$@。";
+"contributionAskTaskReason" = "原因：%1$@";
+"contributionAskTaskTitle" = "%1$@應去哪裡？";
+"contributionKeepShort" = "留在我的 fork";
+"contributionTargetAsk" = "%1$@ 中的新任務現在會詢問每一項變更要去哪裡。";
 "crewAPart" = "一個部分";
 "crewFirstmateLabel" = "大副 - %1$@";
 "crewModelNames" = "船員的模型名稱";

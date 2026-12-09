@@ -50,6 +50,8 @@ export function startHomeProjects({
         ),
     raise: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdraw: (id, reason) => supervisor.cards.hostCards.withdrawHostCard(id, reason),
+    cardOpen: (id) => supervisor.cards.hostCards?.hostCardOpen(id) ?? false,
+    startTask: (taskId) => supervisor.hostOps.startFromCardAnswer(taskId),
     note: (text, outcome) => {
       const line = typeof text === "string" ? { text } : saidLine(text);
       broadcastEvent({ type: "firstmate_note", ...line });

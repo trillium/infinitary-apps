@@ -85,6 +85,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
 | font (Settings → Appearance) | خط | |
+| fork | نسخة متشعّبة | As GitHub's Arabic docs say it; “fork” stays in mono where the app names it. |
 | form (a dialog to fill in) | استمارة | Never "نموذج", which names a model. |
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
 | Got it (a note's button) | «فهمت» | |

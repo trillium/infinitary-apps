@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "Hỏi mỗi thay đổi",
+  "contributionAskTaskBody": "{project} hỏi mỗi thay đổi sẽ đi đâu: đến {upstream} dưới dạng pull request từ bản fork của bạn, giữ trong {fork}, hoặc build trên máy này mà không có pull request.",
+  "contributionAskTaskPick": "Thuyền phó của bạn đã chọn {pick}.",
+  "contributionAskTaskReason": "Vì sao: {reason}",
+  "contributionAskTaskTitle": "{task} sẽ đi đâu?",
+  "contributionKeepShort": "Giữ trong bản fork của tôi",
+  "contributionTargetAsk": "Các tác vụ mới trong {project} giờ hỏi mỗi thay đổi sẽ đi đâu."
+}

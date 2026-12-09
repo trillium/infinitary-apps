@@ -41,16 +41,11 @@ import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
-import { connectorNow, throughNow } from "../askedFromTheCommand";
+import { throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import {
-  ConnectorGrantRefused,
-  ConnectorWindowOnly,
-  consentKindsOf,
-  isWindowOnlyButton,
-} from "../connector/grants";
+import { connectorCardGate } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -508,30 +503,22 @@ export class CardActions {
       throw new CardChoiceUnavailableError("undeclared");
     }
     // A connected service presses a consent only on its named grant (docs/connector.md).
-    const service = connectorNow();
-    if (service && isWindowOnlyButton(chosen))
-      throw new ConnectorWindowOnly(service.service, card.id);
-    if (service && source === "chrome") {
-      const validation = associated?.delivery?.liveValidation?.permissions.some(
-        (item) => item.state === "requested" && item.decision?.card === card.id,
-      );
-      const kinds = consentKindsOf(chosen, {
-        allowsMarked:
-          card.taskId !== undefined &&
-          card.author === "crewmate" &&
-          this.core.options.tasks.delivery.allowanceOffer(
-            card.taskId,
-            card.id,
-            card.offerId,
-            actionId,
-          ) !== undefined,
-        validationRow: validation === true,
-        stepCard: Boolean(card.taskId && associated?.delivery?.captainAction),
-      });
-      const missing = kinds.find((kind) => !service.holds(kind));
-      if (missing)
-        throw new ConnectorGrantRefused(service.service, missing, card.id, actionId, chosen.label);
-    }
+    connectorCardGate(card, chosen, actionId, source, () => ({
+      allowsMarked:
+        card.taskId !== undefined &&
+        card.author === "crewmate" &&
+        this.core.options.tasks.delivery.allowanceOffer(
+          card.taskId,
+          card.id,
+          card.offerId,
+          actionId,
+        ) !== undefined,
+      validationRow:
+        associated?.delivery?.liveValidation?.permissions.some(
+          (item) => item.state === "requested" && item.decision?.card === card.id,
+        ) === true,
+      stepCard: Boolean(card.taskId && associated?.delivery?.captainAction),
+    }));
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");

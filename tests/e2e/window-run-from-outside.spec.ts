@@ -35,17 +35,22 @@ test.afterEach(async () => {
 });
 
 /**
- * The command run as a person's script runs it: a plain program, with no
- * runner session and no crewmate's command folder on the path.
+ * The line Settings shows (`[data-inbox-line]`) run by `/bin/sh` as a person's
+ * script runs it. The line names the scratch data folder with `INFINITARY_DATA`,
+ * so the command reaches the launched app and never the runner's real folder.
  */
-function run(file: string, args: string[]): Promise<{ stdout: string; exitCode: number }> {
+function run(line: string, args: string[]): Promise<{ stdout: string; exitCode: number }> {
   const path = (process.env.PATH ?? "")
     .split(":")
     .filter((entry) => !entry.includes("Infinitary"))
     .join(":");
   return new Promise((done) => {
-    execFile(file, args, { env: { PATH: path, HOME: process.env.HOME } }, (error, stdout) =>
-      done({ stdout, exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0 }),
+    execFile(
+      "/bin/sh",
+      ["-c", `${line} ${args.join(" ")}`],
+      { env: { PATH: path, HOME: process.env.HOME } },
+      (error, stdout) =>
+        done({ stdout, exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0 }),
     );
   });
 }
@@ -69,13 +74,15 @@ test("the outside command runs a window command with the window open", async () 
   await pressKey(link, "Enter");
   const linked = join(linkDir, INFINITARY_COMMAND);
   await expect.poll(() => existsSync(linked)).toBe(true);
+  const line = (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
+  expect(line).toContain(INFINITARY_COMMAND);
 
   // The window is open: its commands list, and an outside run performs a command the list says is ready.
-  const listed = await run(linked, ["window", "commands"]);
+  const listed = await run(line, ["window", "commands"]);
   expect(listed.exitCode).toBe(0);
   expect(listed.stdout).toContain("cards.show-cards");
 
-  const ran = await run(linked, ["window", "run", "regions.next"]);
+  const ran = await run(line, ["window", "run", "regions.next"]);
   expect(ran.exitCode, ran.stdout).toBe(0);
   expect(ran.stdout).toContain("result: ran");
 

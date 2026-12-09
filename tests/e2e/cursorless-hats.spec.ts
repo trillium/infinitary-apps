@@ -1,49 +1,85 @@
-import { expect, type Page, test } from "@playwright/test";
-import { HAT_COLOR_KEYS, type HatColor } from "../../src/shared/hats";
+import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
+import { HAT_COLOR_KEYS, HAT_SHAPE_KEYS, parseHatStyle } from "../../src/shared/hats";
 import { launchApp } from "./launch";
+import { readInMain } from "./mainProcess";
 import { promptInput } from "./prompt";
-import { commandSearch, pressWindowKey } from "./windowKeys";
+import { commandSearch, focusOn, pressWindowKey } from "./windowKeys";
 
 /**
  * Cursorless hats (docs/hats.md; FORK-25's plan card): off until Settings →
- * Keyboard turns the Cursorless switch on, then a coloured hat over a letter
- * of each word the window shows, a Show or hide hats command that leaves
- * Cursorless on, and hat mode, where a hat's keys take or chuck a word.
+ * Keyboard turns the Cursorless switch on, then a hat over a letter of each
+ * word the window shows, a Show or hide hats command that leaves Cursorless
+ * on, and hat mode, where a hat's keys take, copy, bring, follow, chuck or
+ * change a word. Every key is a real window key (`pressWindowKey`) under the
+ * default Vim preset, never `page.keyboard`.
  */
 
 const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
 
-/** The hat over a letter of a word in the main message, as its colour and character. */
-async function hatOverWord(page: Page, word: string): Promise<{ color: string; char: string }> {
-  const found = await promptInput(page).evaluate((field, word) => {
-    const box = field.getBoundingClientRect();
-    for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
-      const at = hat.getBoundingClientRect();
-      if (
-        hat.dataset.hatWord === word &&
-        at.left >= box.left &&
-        at.right <= box.right &&
-        at.top >= box.top - 12 &&
-        at.bottom <= box.bottom
-      )
-        return hat.dataset.hat ?? "";
-    }
-    return "";
-  }, word);
+type Found = { style: string; char: string; word: string };
+
+/** The hat over a word, read from where it is drawn: in the main message, or on a button. */
+async function hatOver(
+  page: Page,
+  word: string,
+  where: "message" | "button",
+): Promise<Found | null> {
+  const found = await page.evaluate(
+    ({ word, where }) => {
+      const field = document.querySelector<HTMLElement>("[data-composer-field]");
+      const box = field?.getBoundingClientRect();
+      for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
+        if (hat.dataset.hatWord !== word) continue;
+        const at = hat.getBoundingClientRect();
+        const x = at.left + at.width / 2;
+        const y = at.bottom + 4;
+        if (where === "message") {
+          if (box && at.left >= box.left && at.right <= box.right && at.top >= box.top - 12)
+            return hat.dataset.hat ?? "";
+        } else if (document.elementFromPoint(x, y)?.closest("button, a[href], [role='button']")) {
+          return hat.dataset.hat ?? "";
+        }
+      }
+      return "";
+    },
+    { word, where },
+  );
   const split = found.lastIndexOf("-");
-  const color = found.slice(0, split);
-  const char = found.slice(split + 1);
-  if (!color || !char) throw new Error(`no hat over the main message: ${found}`);
-  return { color, char };
+  if (split < 1) return null;
+  return { style: found.slice(0, split), char: found.slice(split + 1), word };
 }
 
-test("hats are off until Settings turns Cursorless on, then hide, show and take words by keyboard", async () => {
-  test.setTimeout(120_000);
+/** The window keys that name a hat: its character alone when grey, else ⇧ with each colour and shape letter first. */
+async function pressHat(app: ElectronApplication, hat: Found): Promise<void> {
+  const style = parseHatStyle(hat.style);
+  if (!style) throw new Error(`unknown hat style ${hat.style}`);
+  if (style.color !== "default") await pressWindowKey(app, HAT_COLOR_KEYS[style.color], ["shift"]);
+  if (style.shape !== "default") await pressWindowKey(app, HAT_SHAPE_KEYS[style.shape], ["shift"]);
+  await pressWindowKey(app, hat.char);
+}
+
+async function untilHat(page: Page, word: string, where: "message" | "button"): Promise<Found> {
+  await expect.poll(async () => (await hatOver(page, word, where))?.char ?? "").not.toBe("");
+  const hat = await hatOver(page, word, where);
+  if (!hat) throw new Error(`no hat over ${word}`);
+  return hat;
+}
+
+const selected = (page: Page) =>
+  promptInput(page).evaluate((field) => {
+    const input = field as HTMLTextAreaElement;
+    return input.value.slice(input.selectionStart, input.selectionEnd);
+  });
+
+test("hats are off until Settings turns Cursorless on, then name words by real keys", async () => {
+  test.setTimeout(180_000);
   const { app, page, close } = await launchApp({ withMockProvider: true });
   try {
-    await test.step("start with no hats while the Cursorless switch is off", async () => {
+    await test.step("start with no hats and no recorded keys while the Cursorless switch is off", async () => {
       await promptInput(page).fill("alpha beta gamma");
       await expect(hats(page)).toHaveCount(0);
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await expect(page.locator("[data-hats-status]")).toHaveCount(0);
     });
 
     await test.step("turn Cursorless on in Settings, Keyboard: hats appear", async () => {
@@ -53,6 +89,7 @@ test("hats are off until Settings turns Cursorless on, then hide, show and take 
       await pressWindowKey(app, "Enter");
       const row = page.locator('[data-setting="cursorless"]');
       await expect(row).toBeVisible();
+      await expect(row.getByRole("switch")).not.toBeChecked();
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     });
@@ -63,49 +100,156 @@ test("hats are off until Settings turns Cursorless on, then hide, show and take 
       await expect(page.locator('[data-setting="cursorless"]').getByRole("switch")).toBeChecked();
       await pressWindowKey(app, "h", ["control", "alt"]);
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+      await pressWindowKey(app, "Escape");
+      await expect(promptInput(page)).toBeVisible();
+    });
+
+    await test.step("a grey hat is named by its character alone", async () => {
+      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+      await expect(
+        page.locator('[data-hats-overlay] [data-hat^="default-"]').first(),
+      ).toBeVisible();
     });
 
     await test.step("hat mode takes a word of the main message by its hat's keys", async () => {
-      await pressWindowKey(app, "Escape");
-      await expect(promptInput(page)).toBeVisible();
-      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
-      await expect
-        .poll(() =>
-          hatOverWord(page, "alpha").then(
-            () => true,
-            () => false,
-          ),
-        )
-        .toBe(true);
-      const { color, char } = await hatOverWord(page, "alpha");
+      const hat = await untilHat(page, "alpha", "message");
       await pressWindowKey(app, "h", ["control", "meta"]);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
-      await page.keyboard.press(HAT_COLOR_KEYS[color as HatColor]);
-      await page.keyboard.press(char);
+      await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
-      const taken = await promptInput(page).evaluate((field) => {
-        const input = field as HTMLTextAreaElement;
-        return input.value.slice(input.selectionStart, input.selectionEnd);
-      });
-      expect(taken).toBe("alpha");
+      await expect.poll(() => selected(page)).toBe("alpha");
     });
 
-    await test.step("chuck removes a word from the main message", async () => {
-      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+    await test.step("copy takes a word onto the clipboard and leaves hat mode", async () => {
+      const hat = await untilHat(page, "beta", "message");
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "c", ["control"]);
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect.poll(() => selected(page)).toBe("beta");
+      // The native clipboard is read only on the disposable Linux CI desktop, as the other copy journeys do.
+      if (process.platform === "linux" && process.env.CI === "true")
+        await expect
+          .poll(() => readInMain(() => app.evaluate(({ clipboard }) => clipboard.readText())))
+          .toBe("beta");
+    });
+
+    await test.step("bring writes a word of a button into the message box that had focus", async () => {
+      await promptInput(page).fill("");
+      await focusOn(promptInput(page));
+      const word = await page.evaluate(() => {
+        for (const hat of document.querySelectorAll<HTMLElement>(
+          "[data-hats-overlay] [data-hat]",
+        )) {
+          const at = hat.getBoundingClientRect();
+          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
+          if (
+            under?.closest("button, a[href], [role='button']") &&
+            !under.closest("[data-composer-field]")
+          )
+            return hat.dataset.hatWord ?? "";
+        }
+        return "";
+      });
+      expect(word).not.toBe("");
+      const hat = await untilHat(page, word, "button");
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "b", ["control"]);
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect(promptInput(page)).toHaveValue(word);
+    });
+
+    await test.step("chuck removes a word, change removes it and leaves the caret there", async () => {
+      await promptInput(page).fill("alpha beta gamma");
+      const chuck = await untilHat(page, "alpha", "message");
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "x", ["control"]);
+      await pressHat(app, chuck);
+      await expect(promptInput(page)).toHaveValue("beta gamma");
+      const change = await untilHat(page, "gamma", "message");
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "g", ["control"]);
+      await pressHat(app, change);
+      await expect(promptInput(page)).toHaveValue("beta ");
+    });
+
+    await test.step("chuck refuses in words on text that is not a message box", async () => {
+      const word = await page.evaluate(() => {
+        for (const hat of document.querySelectorAll<HTMLElement>(
+          "[data-hats-overlay] [data-hat]",
+        )) {
+          const at = hat.getBoundingClientRect();
+          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
+          if (
+            under?.closest("button, a[href], [role='button']") &&
+            !under.closest("[data-composer-field]")
+          )
+            return hat.dataset.hatWord ?? "";
+        }
+        return "";
+      });
+      expect(word).not.toBe("");
+      const hat = await untilHat(page, word, "button");
+      const before = await page.locator("body").innerText();
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "x", ["control"]);
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toHaveText(
+        "Chuck and change work only in the message boxes",
+      );
+      expect(await page.locator("body").innerText()).toContain(word);
+      expect(before).toContain(word);
+      await pressWindowKey(app, "Escape");
+    });
+
+    await test.step("follow clicks the button a word sits on", async () => {
+      await page.evaluate(() => {
+        const seen: string[] = [];
+        (window as unknown as { hatClicks: string[] }).hatClicks = seen;
+        document.addEventListener(
+          "click",
+          (event) => {
+            const control = (event.target as Element).closest("button, a[href], [role='button']");
+            if (control) seen.push((control.textContent ?? "").trim());
+          },
+          true,
+        );
+      });
+      const word = await page.evaluate(() => {
+        for (const hat of document.querySelectorAll<HTMLElement>(
+          "[data-hats-overlay] [data-hat]",
+        )) {
+          const at = hat.getBoundingClientRect();
+          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
+          const control = under?.closest("button, a[href], [role='button']");
+          if (
+            control &&
+            !control.closest("[data-hats-overlay]") &&
+            !control.hasAttribute("disabled")
+          )
+            return hat.dataset.hatWord ?? "";
+        }
+        return "";
+      });
+      expect(word).not.toBe("");
+      const hat = await untilHat(page, word, "button");
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "o", ["control"]);
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
       await expect
         .poll(() =>
-          hatOverWord(page, "alpha").then(
-            () => true,
-            () => false,
-          ),
+          page.evaluate(() => (window as unknown as { hatClicks: string[] }).hatClicks.length),
         )
-        .toBe(true);
-      const { color, char } = await hatOverWord(page, "alpha");
+        .toBeGreaterThan(0);
+    });
+
+    await test.step("Escape leaves hat mode and nothing is recorded after it", async () => {
       await pressWindowKey(app, "h", ["control", "meta"]);
-      await page.keyboard.press("Control+x");
-      await page.keyboard.press(HAT_COLOR_KEYS[color as HatColor]);
-      await page.keyboard.press(char);
-      await expect(promptInput(page)).toHaveValue("beta gamma");
+      await expect(page.locator("[data-hats-status]")).toBeVisible();
+      await pressWindowKey(app, "Escape");
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
     });
   } finally {
     await close();

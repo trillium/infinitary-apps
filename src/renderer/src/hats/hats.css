@@ -102,7 +102,7 @@
   inline-size: fit-content;
   max-inline-size: calc(100% - 2 * var(--space-4, 16px));
   margin-inline: auto;
-  bottom: var(--space-4, 16px);
+  top: var(--space-4, 16px);
   padding: var(--space-2, 8px) var(--space-4, 16px);
   background: var(--bg-3);
   color: var(--fg-1);

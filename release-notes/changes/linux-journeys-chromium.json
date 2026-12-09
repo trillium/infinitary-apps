@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "linux-journeys-chromium",
+      "reason": "The Linux journey jobs install Playwright's headless Chromium so the web view journey can launch its browser in CI; only how the project is checked changes."
+    }
+  ]
+}

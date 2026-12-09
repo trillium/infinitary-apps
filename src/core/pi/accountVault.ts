@@ -848,7 +848,7 @@ export class AccountVault {
       this.statusReadAt.delete(accountId);
     }
     const account = this.registry.accounts.find((entry) => entry.id === accountId);
-    const current = claudeReadLabel(access, identity?.label);
+    const current = claudeReadLabel(access, identity?.label, this.setupTokens.has(accountId));
     if (account?.providerId === CLAUDE_PROVIDER_ID && current && account.label !== current) {
       account.label = current;
       this.saveRegistry();

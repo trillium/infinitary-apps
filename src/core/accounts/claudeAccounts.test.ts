@@ -299,6 +299,22 @@ describe("an existing Claude account when Claude Code's settings set up access",
     expect(view?.identity).toBeUndefined();
   });
 
+  it("names an account on a run's token program for the access, at a reading and at Connect", async () => {
+    let read: ClaudeAccessRead = {};
+    const { vault: subject } = vault(async () => read);
+    const account = await subject.add(CLAUDE_PROVIDER_ID, "oauth", bridge());
+    expect(account.label).toBe("kun@example.com");
+
+    read = { access: { source: "setup-token", digest: "0123456789abcdef" } };
+    await subject.status(account.id, { refresh: true });
+    expect((await subject.views())[0]?.label).toBe(CLAUDE_ACCESS_ACCOUNT_LABEL);
+
+    const { vault: fresh } = vault(async () => read);
+    expect((await fresh.add(CLAUDE_PROVIDER_ID, "oauth", bridge())).label).toBe(
+      CLAUDE_ACCESS_ACCOUNT_LABEL,
+    );
+  });
+
   it("names a new account for the access when it connects on one", async () => {
     const { vault: subject } = vault(async () => ({
       access: { source: "claude-settings", digest: "0123456789abcdef" },

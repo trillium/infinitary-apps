@@ -22,9 +22,11 @@ In order:
 3. With `--seed-dev-from-release` it seeds the dev profile (below).
 4. It builds, then installs the bundle through a staged copy, keeping the old one as `<App>.app.bak-<time>` beside it.
 5. It checks every file in the manifest against the profile.
-   A file that is missing, or changed other than by the app's own writes, stops the run with exit status 3 and prints the exact `ditto` command that puts the snapshot back.
+   A file that is missing, or a setting (below) that changed, stops the run with exit status 3 and prints one `ditto` command per such file, which puts that file back from the snapshot.
+   It never prints a command that puts back the whole folder, which would also roll back the app's own records, such as a sign-in it renewed.
    Nothing is deleted, the snapshot included.
 6. `--verify <snapshot folder>` repeats that check later, after the app has been opened once.
+   The running app's own writes since the snapshot are listed as such and never stop it.
 
 `--dry-run` prints the plan, including what the seed would copy, and writes nothing.
 The script prints paths and counts, never a file's contents.
@@ -33,7 +35,13 @@ The script prints paths and counts, never a file's contents.
 
 `accounts`, `auth`, `devices` (keys, certificates, host trust), `secrets`, `forges`, `integrations`, `knowledge`, `phone-door`, `firstmate.db` with its write-ahead log, `saved-data-format.json`, `start-at-login.json`, `key-reminders.json` and `update-channel.json` (`CONFIG_ITEMS` in the script).
 Caches, locks, logs, sockets and the git working copies stay out.
-The app's own writes (`VOLATILE_PATHS`: the database files and the push records) are noted when they differ, never fatal.
+
+Of those files, only the settings stop the run when they change (`SETTINGS` in the script): the home's key and certificate, the paired list, the names and source-build choices for it, the inbox's key, `start-at-login.json` and `update-channel.json`.
+Only setup or the person's own choice writes them.
+Every other file is a record the running app rewrites on its own, such as an account's last use, the devices' seen times, a sign-in it renews, an appended log, a Secrets record or a database: a change there is noted, never fatal, and a stop never offers to put it back.
+A renewed sign-in put back from the snapshot carries a key its service already replaced, and an older Secrets rules record reads as tampered.
+
+A file that goes missing stops the run, except the ones the app removes itself (`APP_REMOVES`): SQLite's write-ahead files, which it drops on a clean close, the phone door's files and the inbox's address, which go when the app closes, and the MCP servers' no-resources mark.
 
 ## Seeding the dev profile
 

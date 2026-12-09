@@ -588,8 +588,9 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   The computer's existing account rule picks, Prefer for crew work first.
 - **Its allowance.**
   A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
-  The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, the reader's reading is the row, and a 429 asks it (`ownAllowance`, `src/core/accounts/ownAccounts.ts`).
-  Pointed at the person's own quota server, one reader per Mac gives every token account its allowance from one place, on this computer and, through the home's order, on a computer that runs work.
+  The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, shows a Reader tag and its reading's age, and a 429 asks it (`tokenReaderOf`, `ownAllowance`, `src/core/accounts/ownAccounts.ts`).
+  With a reader, its reading is the account's one row and a turn's reading adds no second one, unless a run's settings name a quota source that answers first (`docs/quota.md`, "A reading from outside").
+  A reader is saved per account row; one command pointed at the person's own quota server, saved on each token row, gives each its allowance from one place, and the home sends it to a computer that runs work.
 - **Disconnect.**
   Disconnecting an account made from a file keeps the person's file and renames it to `<file>.bak`, which the scan never matches, so the account does not come back.
   The token stays recoverable by the person; nothing is deleted.
@@ -634,12 +635,13 @@ They stay through every upstream merge until the captain retires them, and an up
 - **What guards them through a merge.**
   `src/main/claudeTokenPoolKept.test.ts` goes in the way a run does: a settings file names a pool and a quota snapshot, and the launch, the Claude account's `setup-token` access and the allowance row all land on the account with the most left.
   Run it, with `claudeTokenPool`, `claudeTokenFolder(s)` and `claudeSetupToken`, after each merge; a merge that keeps the modules but cuts their wiring fails it.
+  `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts` guard the token row's allowance reader the same way: run them after each merge, since a take-upstream resolution of the reader's files drops the hook and fails them.
 - **When they are retired.**
   Not before every computer runs the merged build and every Claude account on each Mac it serves has its own upstream login, signed in once in the browser.
   Retiring them also waits on a way to mint or send a login with no browser, which is the one thing the pool does that upstream's accounts do not.
   The captain makes the call; until then a merge keeps them working.
 - **What retiring removes.**
-  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests and `src/main/claudeTokenPoolKept.test.ts`; the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
+  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests, `src/main/claudeTokenPoolKept.test.ts`, `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts`, and the token hooks in `ownAccounts.ts`, `homeQuota.ts`, `helper/accounts.ts`, `accountRows.ts` and `offersReader`; the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
   Upstream's accounts take over, so the person signs each account in once in the browser and nothing else changes.
 
 ## The launch-shape canary

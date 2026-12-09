@@ -150,7 +150,7 @@ export type OwnAllowance = {
    */
   checkReader: (command: string) => Promise<AllowanceReaderCheck>;
   /**
-   * A turn on Claude Code access failed with a 429 and no typed cut-off
+   * A turn on Claude Code access or a setup-token file failed with a 429 and no typed cut-off
    * (`ClaudeTurnFailure.limitRefused`), or a custom connection's gateway
    * answered a turn with a 429 its transport translated (docs/custom-api.md,
    * "An allowance reader"): with an allowance reader set, it is
@@ -307,9 +307,7 @@ export function ownAllowance(
     }
     // A setup-token file is no store login: with a reader its allowance is
     // the reader's reading, with none the turn records it (`accounts` below).
-    const tokenReader = vault.setupTokens.has(accountId)
-      ? vault.allowanceReader(accountId)
-      : undefined;
+    const tokenReader = tokenReaderOf(vault, accountId);
     if (tokenReader) {
       unread.set(
         accountId,
@@ -373,8 +371,7 @@ export function ownAllowance(
               // A setup-token file is not asked of Anthropic: its allowance
               // comes from the reader the person saved on it, else from its turn.
               if (!entry?.sensed) return [];
-              if (vault.setupTokens.has(account.id) && !vault.allowanceReader(account.id))
-                return [];
+              if (vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id)) return [];
               return [
                 {
                   accountId: account.id,
@@ -462,10 +459,10 @@ export function ownAllowance(
       if (!command) return;
       const provider = vault.get(accountId)?.providerId;
       // A custom connection's refusal is its own hub's; a Claude account's
-      // counts only while it is on Claude Code access, whose hub sets it.
+      // counts only while it is on Claude Code access or a setup-token file with a reader.
       if (!provider || !isCustomApiProvider(provider)) {
         if (claudeFolderOf(vault, accountId, () => "") === undefined) return;
-        if (!vault.setupTokens.has(accountId) && !(await claude.access())) return;
+        if (!tokenReaderOf(vault, accountId) && !(await claude.access())) return;
       }
       const read = await readerRead(accountId, command, true);
       const hold = readerHold(read, refusedAt, now());
@@ -579,6 +576,15 @@ function customReaderOf(vault: AccountVault, accountId: string): string | undefi
   return providerId && isCustomApiProvider(providerId)
     ? vault.allowanceReader(accountId)
     : undefined;
+}
+
+/**
+ * The allowance reader of an account that runs on a setup-token file, when it
+ * has one. Such an account's reader is its row: the turn-reading rows
+ * (`homeQuota.ts`, `helper/accounts.ts`) leave it out so it has exactly one.
+ */
+export function tokenReaderOf(vault: AccountVault, accountId: string): string | undefined {
+  return vault.setupTokens.has(accountId) ? vault.allowanceReader(accountId) : undefined;
 }
 
 /** The row's line when an allowance reader gave no reading this time, by why. */

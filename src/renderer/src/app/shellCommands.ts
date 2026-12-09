@@ -623,7 +623,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "allowance.recheck": () => {
     void window.infinitary.quota.refresh().catch(() => {});
   },
-  // The sheet opens on the first Claude Code access row, with focus on its
+  // The sheet opens on the first Claude Code access or setup-token row, with focus on its
   // command; with no such row, Subscriptions opens on its rows.
   "allowance.reader": () => {
     void window.infinitary.accounts.list().then(

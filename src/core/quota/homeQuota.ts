@@ -19,7 +19,7 @@ import {
   type QuotaProviderView,
   type QuotaSnapshotView,
 } from "@shared/quota";
-import { claudeFolderOf, type OwnAccounts } from "../accounts/ownAccounts";
+import { claudeFolderOf, type OwnAccounts, tokenReaderOf } from "../accounts/ownAccounts";
 import { ANTIGRAVITY_MODELS } from "../antigravity/antigravityModels";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
@@ -73,7 +73,7 @@ export type HomeQuota = {
   /** A typed cut-off a session observed, recorded on its account (`recordCutOff`). */
   noteCutOff: (accountId: string, cutOff: CutOff) => void;
   /**
-   * A Claude Code access turn failed with a 429 and no typed cut-off, or a
+   * A Claude Code access or setup-token turn failed with a 429 and no typed cut-off, or a
    * custom connection's gateway answered one with a 429 its transport
    * translated: the account's allowance reader, if it has one, is asked at once
    * (`OwnAllowance.limitRefused`).
@@ -404,7 +404,12 @@ export function startHomeQuota(options: {
               vault.list().flatMap((account) => {
                 const entry = quotaEntryForPiProvider(account.providerId);
                 // A token file is not asked of Anthropic. Its turn's reading is the row.
-                if (!entry || (entry.sensed && !vault.setupTokens.has(account.id))) return [];
+                if (
+                  !entry ||
+                  (entry.sensed && !vault.setupTokens.has(account.id)) ||
+                  tokenReaderOf(vault, account.id)
+                )
+                  return [];
                 return [
                   {
                     accountId: account.id,

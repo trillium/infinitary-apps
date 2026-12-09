@@ -169,7 +169,9 @@ describe("the conversation's read", () => {
     message("ask-1", "chart my backlog?", "Both ways are on cards.");
     const weekly = crewCard("weekly", "A weekly backlog chart");
     const monthly = crewCard("monthly", "A monthly backlog chart");
-    const note = (kind: "card" | "work", ref: string) =>
+    const answered = crewCard("answered", "Which chart reads best?");
+    const refused = crewCard("refused", "A card the write never showed");
+    const note = (kind: "card" | "reply" | "close" | "work", ref: string) =>
       tasks.capture.noteDelivery(["ask-1"], {
         outcome: "action",
         kind,
@@ -179,10 +181,21 @@ describe("the conversation's read", () => {
       });
     note("card", weekly.id);
     note("card", monthly.id);
-    // A revision of a card already shown adds no second tile, and work
-    // started for the reply names a task, never a card.
+    // A revision or a close of a card already shown adds no second tile, and
+    // work started for the reply names a task, never a card.
     note("card", weekly.id);
+    note("close", weekly.id);
     note("work", "panel");
+    // An answer in a card's thread is a card the reply acted on; a refused
+    // write changed nothing, so the card it names keeps no tile.
+    note("reply", answered.id);
+    tasks.capture.noteDelivery(["ask-1"], {
+      outcome: "refused",
+      tool: "emit_card",
+      reason: "card-refused",
+      ref: refused.id,
+      at: tick(),
+    });
 
     const [round] = readConversation(db).rounds;
     expect(round).toMatchObject({
@@ -191,6 +204,7 @@ describe("the conversation's read", () => {
       cards: [
         { id: weekly.id, title: "A weekly backlog chart" },
         { id: monthly.id, title: "A monthly backlog chart" },
+        { id: answered.id, title: "Which chart reads best?" },
       ],
     });
   });

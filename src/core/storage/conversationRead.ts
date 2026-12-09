@@ -234,10 +234,6 @@ function roundOf(
         )
       : {};
     const card = row.typed_card_id ? cardOf(row.typed_card_id) : null;
-    // The cards this reply acted on, in the order it acted on them: showing,
-    // revising or closing a card, or answering in its thread. A fact about
-    // work, a setting or a record names no card, and a card deleted since
-    // leaves no tile.
     const actedOn = replyCards(facts.entries, cardOf);
     if (card && row.typed_card_id && row.typed_line !== null) {
       return {

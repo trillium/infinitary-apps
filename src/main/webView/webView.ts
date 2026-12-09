@@ -14,6 +14,7 @@ import {
   PROGRAM_ONLY_CHANNELS,
   type PushChannel,
 } from "@shared/ipc";
+import { phoneCodeModules } from "@shared/phoneCode";
 import {
   redactLogText,
   WEB_VIEW_KEY_HEADER,
@@ -28,6 +29,7 @@ import {
   webViewRequestFrame,
 } from "@shared/webView";
 import { type RawData, WebSocket, WebSocketServer } from "ws";
+import { terminalCode } from "../linkCommand";
 
 /**
  * The web view (docs/web-view.md): this Mac serves the window's own page over
@@ -217,18 +219,6 @@ export function tailnetAddress(chosen: string | undefined): string | undefined {
   );
 }
 
-/**
- * Whether a browser is a desk browser: a computer's or a tablet's. A phone's
- * browser names itself an iPhone, an iPod, a Windows Phone, or an Android or
- * Firefox that is Mobile; an iPad and an Android tablet do not.
- */
-export function deskBrowser(userAgent: string | undefined): boolean {
-  const agent = userAgent ?? "";
-  return !/\b(iPhone|iPod|Windows Phone)\b|\bAndroid\b.*\bMobile\b|\bMobile\b.*\bFirefox\b/i.test(
-    agent,
-  );
-}
-
 /** What a reach setting asks: `full` alone gives the captain's reach; anything else watches. */
 export function webViewReach(setting: string | undefined): WebViewReach {
   return setting?.trim().toLowerCase() === "full" ? "full" : "watch";
@@ -274,6 +264,23 @@ function digest(value: string): Buffer {
 /** Whether a presented token is the run's, in time that does not depend on how much of it matched. */
 export function tokenMatches(presented: string, expected: string): boolean {
   return timingSafeEqual(digest(presented), digest(expected));
+}
+
+/**
+ * What the link door answers when asked for a code: the links, then a
+ * terminal QR code of the tailnet link a phone opens, or a line saying none
+ * listens on the tailnet.
+ */
+export function linkAnswerWithCode(links: readonly string[], tailnet: string | undefined): string {
+  const lines = [
+    ...links,
+    "",
+    ...(tailnet
+      ? [...terminalCode(phoneCodeModules(tailnet)), "", tailnet]
+      : // i18n-exempt: an HTTP body a tool gets, not the app's own window
+        ["No tailnet address is listening, so there is no code for a phone."]),
+  ];
+  return `${lines.join("\n")}\n`;
 }
 
 export async function startWebView(options: WebViewOptions): Promise<WebView> {
@@ -351,9 +358,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       return plain(403, "Only this Mac and its tailnet reach the web view.");
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
     if (!hostIsOurs(request.headers.host)) return plain(421, "Unrecognized host.");
-    if (!deskBrowser(request.headers["user-agent"]))
-      // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
-      return plain(403, "Open the web view in a computer's or a tablet's browser.");
     if (!originIsOurs(request))
       // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
       return plain(403, "Another site's page cannot ask the web view.");
@@ -434,7 +438,20 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     linkShown = true;
     // i18n-exempt: a log line
     log("web view: the link was shown once, on demand");
-    return plain(200, `${linksOf().join("\n")}\n`);
+    const links = linksOf();
+    if (!asksForCode(request)) return plain(200, `${links.join("\n")}\n`);
+    // A phone reaches this Mac by its tailnet address alone.
+    const tailnet = links.find((_, i) => !peerIsLoopback(addresses[i]));
+    return plain(200, linkAnswerWithCode(links, tailnet));
+  }
+
+  /** Whether the link request asks for a terminal QR code of the tailnet link too (`?qr=1`). */
+  function asksForCode(request: IncomingMessage): boolean {
+    try {
+      return new URL(request.url ?? "/", "http://web-view.invalid").searchParams.get("qr") === "1";
+    } catch {
+      return false;
+    }
   }
 
   /** Whether a request carries no Origin, or the Origin of a page this door served at the address it was reached by. */
@@ -493,11 +510,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     if (!hostIsOurs(request.headers.host)) {
       // i18n-exempt: an HTTP status line a browser reads, not shown by the app
       refuse("421 Misdirected Request");
-      return;
-    }
-    if (!deskBrowser(request.headers["user-agent"])) {
-      // i18n-exempt: an HTTP status line a browser reads, not shown by the app
-      refuse("403 Forbidden");
       return;
     }
     const path = new URL(request.url ?? "/", "http://web-view.invalid").pathname;

@@ -25,14 +25,16 @@ The log names the command that shows the link, never the key or the link:
 `curl -sX POST -H @'<data folder>/web-view/key' http://127.0.0.1:<port>/web-view/link`
 
 It answers each link, one a line, once.
+Asked with `?qr=1` (`.../web-view/link?qr=1`), the same single showing also draws the tailnet link as a terminal QR code a phone's camera reads, or says no tailnet address is listening; the code is made in the run from the app's own phone-code maker and is never logged.
 The door answers it only from this Mac's loopback, only with no `Origin` (so no page can ask it), and only with the key; a second ask is refused (`410`): start Infinitary again for a new link and token.
 
 ## Who gets in
 
 - **The peer.**
   Every request and socket comes from loopback or the tailnet (`peerIsOurs`), or it is refused (`403`), whichever address it reached; a computer on the local network that routes to this Mac's Tailscale address is refused too.
-- **A desk browser.**
-  A phone's browser (an iPhone, an iPod, a Windows Phone, or an Android or Firefox that says Mobile) is refused the page and the socket (`deskBrowser`); an iPad and an Android tablet are answered.
+- **Any browser.**
+  The door looks at no user agent: a phone's browser, an iPad's and a computer's are answered the same, under every other check here.
+  The page is the desk layout, not fitted to a phone's width, and the companion app remains the phone's own way in (`docs/ios.md`).
 - **The token.**
   Each run makes a new 192-bit token, held in the run's memory and never written by this Mac.
   The page reads it from the address's fragment, which a browser sends nowhere, and sends it as the socket's first frame.
@@ -101,7 +103,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 ## Not done
 
 - A setting and a pairing flow in the app (the link is shown by a command, not in a screen).
-- Phones: the web view is for desk browsers.
+- A page fitted to a phone's width: a phone is let in, but gets the desk layout.
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.

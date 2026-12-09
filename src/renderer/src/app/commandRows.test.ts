@@ -491,6 +491,17 @@ describe("Settings sections in command search", () => {
     expect(exact).toBeGreaterThanOrEqual(0);
     expect(sectionAt).toBeGreaterThan(exact);
     expect(list("s t s i g e").map(idOf)[0]).toBe("subscriptions");
+    const crowded = searchRows(
+      "s t s i g e",
+      () => null,
+      DEFAULT_BINDINGS,
+      { devices: true },
+      [],
+      "mac",
+      { "whats-new.show": "Set a spending budget" },
+      offered,
+    );
+    expect("sectionId" in crowded[0] && crowded[0].sectionId).toBe("subscriptions");
     const fragment = searchRows(
       "intl",
       () => null,

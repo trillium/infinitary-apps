@@ -1660,6 +1660,39 @@
                         }
                       ]
                     },
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "presentation": {
+                            "type": "string",
+                            "enum": [
+                              "note",
+                              "decision",
+                              "attention"
+                            ]
+                          },
+                          "taskId": {
+                            "type": "string"
+                          },
+                          "taskKey": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "presentation"
+                        ]
+                      }
+                    },
                     "through": {
                       "anyOf": [
                         {

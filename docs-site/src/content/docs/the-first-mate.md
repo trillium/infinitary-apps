@@ -82,7 +82,7 @@ Press the lines above the message box to open the **Conversation** card.
 
 It reads like a chat, oldest at the top, with a line for each day:
 
-- your messages, and your first mate's whole replies;
+- your messages, and your first mate's whole replies, with a tile under a reply for each card that reply showed, changed or answered;
 - each card you chose on, as a small tile with the button you pressed;
 - each line you typed under a card, with its author's first answer.
 

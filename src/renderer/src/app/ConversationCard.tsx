@@ -194,6 +194,27 @@ function You({
   );
 }
 
+/**
+ * The cards the first mate showed, revised, closed or answered while it
+ * answered the message above, under that reply: each is the card's door, as
+ * the tiles of the captain's own acts are.
+ */
+function ReplyCards({
+  cards,
+  onOpen,
+}: {
+  cards: readonly RoundCard[];
+  onOpen: (cardId: string) => void;
+}) {
+  return (
+    <div className="conversation-reply-cards" data-conversation-reply-cards="">
+      {cards.map((card) => (
+        <CardTile key={card.id} card={card} onOpen={onOpen} />
+      ))}
+    </div>
+  );
+}
+
 function Mate({
   words,
   problem = false,
@@ -254,6 +275,7 @@ function RoundView({
         ) : working ? (
           <Mate words={null} working />
         ) : null}
+        {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
       </>
     );
   }

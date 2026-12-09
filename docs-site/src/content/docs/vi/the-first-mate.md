@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "263cf06d77e02559"
+    "9d4bc197d684bc89"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Nhấn vào các dòng phía trên ô tin nhắn để mở thẻ **Cuộc trò 
 
 Thẻ đọc như một cuộc chat, cũ nhất ở trên cùng, với một dòng cho mỗi ngày:
 
-- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó;
+- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó, kèm một ô nhỏ dưới câu trả lời cho mỗi thẻ mà câu trả lời đó đã hiển thị, thay đổi hoặc trả lời;
 - mỗi thẻ bạn đã chọn, dưới dạng một ô nhỏ kèm nút bạn đã nhấn;
 - mỗi dòng bạn đã gõ dưới một thẻ, kèm câu trả lời đầu tiên của người viết thẻ.
 

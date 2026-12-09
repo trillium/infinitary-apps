@@ -29,12 +29,6 @@
   list-style: none;
 }
 
-.conversation-rounds {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
 .conversation-round {
   display: flex;
   flex-direction: column;
@@ -226,6 +220,20 @@
   color: var(--fg-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+
+/* The cards a reply acted on sit under it, lined up with its words rather than its mark. */
+.conversation-reply-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-inline-start: calc(14px + var(--space-2));
+}
+
+.conversation-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .conversation-cards {

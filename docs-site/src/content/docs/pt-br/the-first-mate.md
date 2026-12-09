@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "263cf06d77e02559"
+    "9d4bc197d684bc89"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Pressione as linhas acima da caixa de mensagem para abrir o cartão **Conversa**
 
 Ela se lê como um chat, com o mais antigo no alto e uma linha para cada dia:
 
-- suas mensagens e as respostas inteiras do seu imediato;
+- suas mensagens e as respostas inteiras do seu imediato, com uma miniatura sob uma resposta para cada cartão que essa resposta mostrou, alterou ou respondeu;
 - cada cartão em que você escolheu, como uma miniatura com o botão que você pressionou;
 - cada linha que você digitou embaixo de um cartão, com a primeira resposta do autor.
 

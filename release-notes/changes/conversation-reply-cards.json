@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "conversation-reply-cards",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "A reply in the Conversation keeps a tile for each card it acted on",
+      "body": "Under your first mate's reply in the Conversation, a small tile now names each card that reply showed, changed or answered, on your computer and on your iPhone and iPad. Press a tile to open that card. A reply that only mentions a card in words keeps no tile, because its words name no card.",
+      "picture": {
+        "dark": "conversation-reply-cards-dark.webp",
+        "light": "conversation-reply-cards-light.webp",
+        "alt": "A reply in the Conversation with two card tiles under it, each naming a backlog chart"
+      },
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

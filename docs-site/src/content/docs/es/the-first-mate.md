@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "263cf06d77e02559"
+    "9d4bc197d684bc89"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Presiona las líneas que están encima del cuadro de mensaje para abrir la tarje
 
 Se lee como un chat, con lo más antiguo arriba y una línea para cada día:
 
-- tus mensajes y las respuestas completas de tu primer oficial;
+- tus mensajes y las respuestas completas de tu primer oficial, con una miniatura bajo una respuesta por cada tarjeta que esa respuesta mostró, cambió o contestó;
 - cada tarjeta en la que elegiste, como una miniatura con el botón que presionaste;
 - cada línea que escribiste debajo de una tarjeta, con la primera respuesta de su autor.
 

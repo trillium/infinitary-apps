@@ -80,6 +80,8 @@ try {
 
     message("ask-1", "can a panel track my backlog?", { text: "Yes. I started a plan for it." });
     const plan = crewCard("plan", "A panel that charts your backlog");
+    // What that reply did, as the turn saves it: the card it showed, so the phone draws a tile under the reply.
+    tasks.capture.noteDelivery(["ask-1"], { outcome: "action", kind: "card", tool: "emit_card", ref: plan.id, at: tick() });
     tick();
     cards.resolve(plan, "build", "build");
     const asked = crewCard("asked", "Which chart reads best?");

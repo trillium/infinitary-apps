@@ -280,6 +280,7 @@ private struct PhoneConversationRoundView: View {
                 mate(answer.text, problem: false, crewmate: answer.who == "crewmate")
             } else if let reply = round.reply {
                 mate(reply.whole, problem: reply.problem == true, crewmate: false)
+                replyCards
             } else if working {
                 mate(nil, problem: false, crewmate: false)
             }
@@ -330,6 +331,22 @@ private struct PhoneConversationRoundView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// The cards this reply acted on, under it, each opening its card: lined up with the answer's words rather than
+    /// the first mate's mark, as on the Mac.
+    @ViewBuilder private var replyCards: some View {
+        if !round.cards.isEmpty {
+            VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+                ForEach(round.cards, id: \.id) { card in
+                    PhoneConversationTile(id: card.id, title: card.title, presentation: card.presentation,
+                                          taskKey: card.taskKey, open: openCard)
+                }
+            }
+            .padding(.leading, PhoneTheme.space4)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("conversation-reply-cards")
         }
     }
 

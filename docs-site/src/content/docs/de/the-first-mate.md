@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "263cf06d77e02559"
+    "9d4bc197d684bc89"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Auch **Unterhaltung öffnen** in der Befehlssuche öffnet sie.
 
 Sie liest sich wie ein Chat, das Älteste oben, mit einer Zeile für jeden Tag:
 
-- deine Nachrichten und die ganzen Antworten deines ersten Offiziers;
+- deine Nachrichten und die ganzen Antworten deines ersten Offiziers, mit einer Kachel unter einer Antwort für jede Karte, die diese Antwort gezeigt, geändert oder beantwortet hat;
 - jede Karte, auf der du gewählt hast, als kleine Kachel mit der Schaltfläche, die du gedrückt hast;
 - jede Zeile, die du unter eine Karte geschrieben hast, mit der ersten Antwort ihres Verfassers.
 

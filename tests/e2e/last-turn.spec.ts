@@ -14,6 +14,7 @@ import {
   cardRound,
   conversation,
   conversationReplies,
+  conversationReplyTile,
   conversationTile,
   conversationView,
   conversationYou,
@@ -511,7 +512,14 @@ test("the conversation holds a card the captain answered, lists it under Cards, 
     await expect(page.locator("[data-last-turn]")).toHaveCount(0);
     await expect(conversationYou(page)).toHaveText([BACKLOG_ASK, chose, REMINDER_ASK]);
     await expect(conversationReplies(page)).toHaveText([BACKLOG_REPLY, REMINDER_REPLY]);
-    await expect(conversationTile(page)).toHaveText([new RegExp(BACKLOG_CARD_TITLE)]);
+    // The turn that answered the backlog question showed the card, so that
+    // reply keeps its own tile (FORK-17's first piece), beside the tile the
+    // captain's press has.
+    await expect(conversationReplyTile(page)).toHaveText([new RegExp(BACKLOG_CARD_TITLE)]);
+    await expect(conversationTile(page)).toHaveText([
+      new RegExp(BACKLOG_CARD_TITLE),
+      new RegExp(BACKLOG_CARD_TITLE),
+    ]);
     await regionShot(cardSurface(page), test.info().outputPath("everything.png"));
     if (process.env.FM_CONVERSATION_HERO === "1") {
       await heroShot(launched.app, page, {

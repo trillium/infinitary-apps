@@ -28,7 +28,7 @@ VS Code's other Cursorless settings stay at their defaults: penalties, stability
 `hats.toggle` is VS Code's `cursorless.toggleDecorations`.
 It hides the hats and leaves Cursorless on, so hat mode refuses while they are hidden and the Settings switch stays on.
 Turning the switch on shows the hats when Show hats at start is on.
-It has a key and a command search entry, and it refuses in words while the switch is off.
+It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; it refuses in words while the switch is off.
 `window run` runs it, since it only changes how the window looks.
 
 ## What wears a hat
@@ -42,15 +42,15 @@ A change the overlay itself makes (its hats, its mirror) never starts a scan.
 ## Allocation
 
 The allocator is Cursorless's own, vendored from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/hats/engine/` (`README.md` there names what was kept and changed).
-`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes.
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling or a line above changing length keeps every hat.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
-The engine gives each word the cheapest free style over a character other than its first, nearest the cursor first.
+The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
 The allocation is frozen while hat mode is on, so a hat does not move under the keys.
 
 ## Hat mode
 
-`hats.take` starts it.
+`hats.take` starts it, from ⌃⌘H on a Mac or from command search anywhere.
 It records the window's keys (`window.infinitary.keyboard.record`), so no key reaches the control under it and focus does not move, and it stops recording when the mode ends.
 
 1. Type the character a grey hat sits over.
@@ -71,7 +71,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
-`src/renderer/src/hats/hatAllocator.test.ts` holds the engine's behaviour through the adapter.
+`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck and change may write.
 `tests/e2e/cursorless-hats.spec.ts` turns Cursorless on in Settings, hides and shows hats by key, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.

@@ -1,52 +1,37 @@
-import { DEFAULT_HATS, hatStyleMap } from "@shared/hats";
+import { DEFAULT_HATS } from "@shared/hats";
 import { describe, expect, it } from "vitest";
-import { HatStability, Position, Range, type TextEditor } from "./engine/common";
-import { allocateHats } from "./engine/engine/allocateHats";
-import { TokenGraphemeSplitter } from "./engine/engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import type { TokenHat } from "./engine/common";
+import { allocateOver, forgetHats } from "./hatAllocator";
+import type { HatLine } from "./hatTargets";
 
-function editorOf(lines: string[]): TextEditor {
-  const starts: number[] = [];
-  let length = 0;
-  for (const line of lines) {
-    starts.push(length);
-    length += line.length + 1;
-  }
-  const text = lines.join("\n");
-  const offsetAt = (position: Position) => (starts[position.line] ?? 0) + position.character;
-  return {
-    id: "test",
-    document: {
-      languageId: "plaintext",
-      getText: (range) => (range ? text.slice(offsetAt(range.start), offsetAt(range.end)) : text),
-      offsetAt,
-      positionAt: (offset) => {
-        const line = starts.filter((start) => start <= offset).length - 1;
-        return new Position(line, offset - (starts[line] ?? 0));
-      },
-    },
-    visibleRanges: lines.map(
-      (line, at) => new Range(new Position(at, 0), new Position(at, line.length)),
-    ),
-    selections: [{ active: new Position(0, 0) }],
-  };
+/** Read-only lines as the scan makes them; `owner` stands for the text node the line is measured in. */
+function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): HatLine[] {
+  return texts.map((text, at) => ({
+    text,
+    base: 0,
+    node: owners[at] as Text,
+    field: null,
+    element: {} as Element,
+    fontPx: 16,
+    shown: { from: 0, to: text.length },
+    top: at * 20,
+    left: 0,
+    yShift: 0,
+    clip: null,
+  }));
+}
+
+function describeHats(hats: readonly TokenHat[]) {
+  return hats.map((hat) => `${hat.token.text}: ${hat.hatStyle} ${hat.grapheme}`);
 }
 
 function allocate(lines: string[], settings = DEFAULT_HATS) {
-  const editor = editorOf(lines);
-  return allocateHats({
-    ide: { configuration: { getOwnConfiguration: () => ["_"] } },
-    tokenGraphemeSplitter: new TokenGraphemeSplitter(),
-    enabledHatStyles: hatStyleMap(settings),
-    forceTokenHats: undefined,
-    oldTokenHats: [],
-    hatStability: HatStability.balanced,
-    activeTextEditor: editor,
-    visibleTextEditors: [editor],
-  }).map((hat) => `${hat.token.text}: ${hat.hatStyle} ${hat.grapheme}`);
+  forgetHats();
+  return describeHats(allocateOver(linesOf(lines), settings, { x: 0, y: 0 }));
 }
 
 /** Intent: hats match what a person sees in VS Code (FORK-25 plan card; FORK-70 review): the engine's allocator gives the word nearest the cursor the grey default hat. */
-describe("the vendored Cursorless allocator", () => {
+describe("the hat allocator, through the window adapter", () => {
   it("gives the grey hat to the word nearest the cursor, over a letter after its first, as Cursorless does", () => {
     expect(allocate(["bat bar"])).toEqual(["bat: default a", "bar: default r"]);
   });
@@ -72,5 +57,32 @@ describe("the vendored Cursorless allocator", () => {
       "yellow a",
     ]);
     expect(hats[6]).toBe("a: default-fox a");
+  });
+
+  it("keeps each word's hat when the view scrolls by a line", () => {
+    forgetHats();
+    const owners: [object, object, object] = [{}, {}, {}];
+    const first = allocateOver(
+      linesOf(["alpha beta", "gamma delta", "omega sigma"], owners),
+      DEFAULT_HATS,
+      { x: 0, y: 0 },
+    );
+    const scrolled = allocateOver(
+      linesOf(["gamma delta", "omega sigma", "theta kappa"], [owners[1], owners[2], {}]),
+      DEFAULT_HATS,
+      { x: 0, y: 0 },
+    );
+    const hatOf = (hats: readonly TokenHat[], word: string) =>
+      describeHats(hats).find((hat) => hat.startsWith(`${word}:`));
+    for (const word of ["gamma", "delta", "omega", "sigma"])
+      expect(hatOf(scrolled, word), word).toBe(hatOf(first, word));
+  });
+});
+
+/** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */
+describe("the letters a hat can sit over", () => {
+  it("folds accented Latin letters to their base and leaves Vietnamese dotted and horned letters unknown", () => {
+    expect(allocate(["café"]).join()).toBe("café: default a");
+    expect(allocate(["ạơư"])).toEqual(["ạơư: default [unk]"]);
   });
 });

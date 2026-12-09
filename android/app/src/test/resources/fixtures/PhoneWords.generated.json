@@ -5681,6 +5681,8 @@
   {"said":{"m":"shellCommandSearchLabel"},"words":"Search commands and cards"},
   {"said":{"m":"shellCommandSearchList"},"words":"Commands and cards"},
   {"said":{"m":"shellCommandSearchNoMatch"},"words":"No matches"},
+  {"said":{"m":"shellCommandSearchPanelRow","a":{"command":"‹command›","panel":"‹panel›"}},"words":"‹panel›: ‹command›"},
+  {"said":{"m":"shellCommandSearchSectionRow","a":{"section":"‹section›"}},"words":"Settings: ‹section›"},
   {"said":{"m":"shellComposerNoticeDismiss"},"words":"Dismiss notice"},
   {"said":{"m":"shellConversationAnswered"},"words":"Answered"},
   {"said":{"m":"shellConversationCards"},"words":"Cards"},

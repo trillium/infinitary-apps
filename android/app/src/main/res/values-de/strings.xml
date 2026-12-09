@@ -7182,6 +7182,8 @@
     <string name="shellCommandSearchLabel">Befehle und Karten suchen</string>
     <string name="shellCommandSearchList">Befehle und Karten</string>
     <string name="shellCommandSearchNoMatch">Keine Treffer</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Einstellungen: %1$s</string>
     <string name="shellComposerNoticeDismiss">Hinweis schließen</string>
     <string name="shellConversationAnswered">Beantwortet</string>
     <string name="shellConversationCards">Karten</string>

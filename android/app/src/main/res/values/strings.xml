@@ -7182,6 +7182,8 @@
     <string name="shellCommandSearchLabel">Search commands and cards</string>
     <string name="shellCommandSearchList">Commands and cards</string>
     <string name="shellCommandSearchNoMatch">No matches</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Settings: %1$s</string>
     <string name="shellComposerNoticeDismiss">Dismiss notice</string>
     <string name="shellConversationAnswered">Answered</string>
     <string name="shellConversationCards">Cards</string>

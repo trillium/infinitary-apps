@@ -6959,6 +6959,8 @@
     <string name="shellCommandSearchLabel">コマンドとカードを検索</string>
     <string name="shellCommandSearchList">コマンドとカード</string>
     <string name="shellCommandSearchNoMatch">一致する項目がありません</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">設定: %1$s</string>
     <string name="shellComposerNoticeDismiss">お知らせを閉じる</string>
     <string name="shellConversationAnswered">回答済み</string>
     <string name="shellConversationCards">カード</string>

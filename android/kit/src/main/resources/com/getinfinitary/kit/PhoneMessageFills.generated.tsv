@@ -6510,6 +6510,8 @@ shellCommandSearchHint
 shellCommandSearchLabel		
 shellCommandSearchList		
 shellCommandSearchNoMatch		
+shellCommandSearchPanelRow	command,panel	
+shellCommandSearchSectionRow	section	
 shellComposerNoticeDismiss		
 shellConversationAnswered		
 shellConversationCards		

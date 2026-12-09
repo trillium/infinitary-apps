@@ -6,6 +6,7 @@
       "title": "Allowance readers on setup-token accounts",
       "body": "A Claude account that runs on a setup-token file now offers Allowance reader in its row menu. Save a command that prints how much is left, such as one that asks your own quota server, and the row shows that reading, refreshes it every five minutes and asks it after a refused turn.",
       "area": "subscriptions",
+      "noPicture": "The only new thing is a row menu item that opens the existing Allowance reader sheet.",
       "noDocsSite": "The public docs site does not cover setup-token files. The app's own pages docs/claude-client.md and docs/quota.md do.",
       "provenance": { "origin": "change" }
     }

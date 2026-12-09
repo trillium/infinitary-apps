@@ -576,10 +576,6 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A second file for an email already served is left in the folder and not used, and the start log names it.
   A file that matches none is a new account.
   The home uses the same rule.
-- **Its allowance.**
-  A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
-  The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, the reader's reading is the row, and a 429 asks it (`ownAllowance`, `src/core/accounts/ownAccounts.ts`).
-  Pointed at the person's own quota server, one reader per Mac gives every token account its allowance from one place, on this computer and, through the home's order, on a computer that runs work.
   It does not pick one file for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
   A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
@@ -588,9 +584,12 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A program or pool token stays on `CLAUDE_CODE_OAUTH_TOKEN`.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
   No idle client starts for it, and nothing renews it.
-  Each turn's `rate_limit_event` is that account's reading.
-  Nothing asks Anthropic for it.
+  With no reader, each turn's `rate_limit_event` is that account's reading, and nothing asks Anthropic for it.
   The computer's existing account rule picks, Prefer for crew work first.
+- **Its allowance.**
+  A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
+  The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, the reader's reading is the row, and a 429 asks it (`ownAllowance`, `src/core/accounts/ownAccounts.ts`).
+  Pointed at the person's own quota server, one reader per Mac gives every token account its allowance from one place, on this computer and, through the home's order, on a computer that runs work.
 - **Disconnect.**
   Disconnecting an account made from a file keeps the person's file and renames it to `<file>.bak`, which the scan never matches, so the account does not come back.
   The token stays recoverable by the person; nothing is deleted.

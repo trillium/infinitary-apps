@@ -25,7 +25,7 @@ const TURN_TIMEOUT_MS = 60_000;
  * The installed client as a probe. None is started when it is not installed;
  * the client's place is looked up the way the app's other reads look it up,
  * through the login shell's path too. A probe that cannot start or runs past
- * its time limit answers nothing, so a slow or offline start never holds adoption.
+ * its time limit answers nothing, so a slow or offline start holds adoption for at most its time limits.
  */
 export const clientProbe: ClientProbe = async ({ token, configDir, turn, hold }) => {
   await primeClaudeExecutable();
@@ -64,6 +64,16 @@ export const clientProbe: ClientProbe = async ({ token, configDir, turn, hold })
   }
 };
 
+/**
+ * Whether a turn's closing result says Claude answered. The client also closes
+ * a failed turn (a sign-in refusal, or a connection lost after its retries)
+ * with subtype success and `is_error` true, so only a success that is not an
+ * error counts (`src/shared/authFailure.ts`).
+ */
+export function turnReachedClaude(result: { subtype: string; is_error?: boolean }): boolean {
+  return result.subtype === "success" && result.is_error !== true;
+}
+
 async function shortTurn(input: {
   token: string;
   configDir: string;
@@ -99,7 +109,7 @@ async function shortTurn(input: {
         let answered = false;
         for await (const message of query) {
           if (message.type !== "result") continue;
-          answered = message.subtype === "success";
+          answered = turnReachedClaude(message);
           break;
         }
         const info = await query.accountInfo();

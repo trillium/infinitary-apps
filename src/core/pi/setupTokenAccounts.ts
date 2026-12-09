@@ -85,8 +85,14 @@ export class SetupTokenAccounts {
    * can be started this is never called: files match by the email in their
    * name and every row starts on, as before logins were read.
    */
-  configure(input: { read: LoginReader; pauseNew: boolean }): void {
+  configure(input: {
+    read: LoginReader;
+    pauseNew: boolean;
+    /** Where the logins read so far are kept, by token fingerprint. */
+    loginsFile: string;
+  }): void {
     this.reader = input.read;
+    this.loginsFile = input.loginsFile;
     this.pauseNew = input.pauseNew;
   }
 

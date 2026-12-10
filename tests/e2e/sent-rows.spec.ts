@@ -256,7 +256,7 @@ test("a reply under a card shows its pictures small, opens and pages them by key
 test("a picture and a paste sent with Got it on a note show on its past card and in the conversation", async ({}) => {
   launched = await launchApp({ withMockProvider: true, scenarios: [conversationRounds] });
   const { app, page } = launched;
-  // The reply to the first ask now keeps a tile for its card, so the whole conversation is taller.
+  // The reply to the first ask keeps a tile for its card, so the whole conversation needs a taller window.
   await resizeWindow(app, page, { width: 1280, height: 1000 });
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, BACKLOG_ASK);

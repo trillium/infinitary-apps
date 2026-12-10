@@ -17,6 +17,7 @@ import {
   type WebView,
   webViewAddress,
   webViewAsked,
+  webViewLink,
   webViewReach,
 } from "./webView";
 
@@ -488,6 +489,14 @@ describe("the link, shown once on demand", () => {
     // The code lines are the link command's own drawing of the tailnet link.
     expect(out.slice(3, -3)).toEqual(terminalCode(phoneCodeModules(tail)));
     expect(out.at(-2)).toBe(tail);
+  });
+  // Source: an IPv6 Tailscale setting (fd7a:115c:a1e0::/48) gave the link
+  // http://fd7a:115c:a1e0::5:47624/#token=..., which no browser opens.
+  it("brackets an IPv6 tailnet address in its link, so a browser opens it", () => {
+    const link = webViewLink("fd7a:115c:a1e0::5", 47624, "t");
+    expect(link).toBe("http://[fd7a:115c:a1e0::5]:47624/#token=t");
+    expect(new URL(link).host).toBe("[fd7a:115c:a1e0::5]:47624");
+    expect(webViewLink("100.64.0.7", 47624, "t")).toBe("http://100.64.0.7:47624/#token=t");
   });
   it("serves no link when the run wrote no key", async () => {
     const { web } = await serve();

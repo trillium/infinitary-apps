@@ -25,6 +25,7 @@ The log names the command that shows the link, never the key or the link:
 `curl -sX POST -H @'<data folder>/web-view/key' 'http://127.0.0.1:<port>/web-view/link?qr=1'`
 
 It answers each link, one a line, once.
+A link names an IPv6 Tailscale address in brackets (`http://[fd7a:115c:a1e0::5]:47624/#token=...`), the only way a URL can carry one with a port.
 Asked with `?qr=1` (`.../web-view/link?qr=1`), the same single showing also draws the tailnet link as a terminal QR code a phone's camera reads, or says no tailnet address is listening; the code is made in the run from the app's own phone-code maker and is never logged.
 The door answers it only from this Mac's loopback, only with no `Origin` (so no page can ask it), and only with the key; a second ask is refused (`410`): start Infinitary again for a new link and token.
 

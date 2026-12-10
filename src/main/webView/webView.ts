@@ -163,7 +163,7 @@ export type ClientLogLine = {
 export type WebView = {
   /** The lines pages reported, oldest first; the newest `limit` of them. */
   clientLogs(limit?: number): ClientLogLine[];
-  /** Where it listens, as `host:port`. */
+  /** Where it listens, as a URL names it: `host:port`, an IPv6 address in brackets. */
   addresses: string[];
   /** The addresses a person opens, token included. Never logged: asked once at `WEB_VIEW_LINK_PATH`. */
   links: string[];
@@ -283,6 +283,19 @@ export function linkAnswerWithCode(links: readonly string[], tailnet: string | u
   return `${lines.join("\n")}\n`;
 }
 
+/**
+ * How a URL names one listening address and port. An IPv6 address goes in
+ * brackets: bare, its colons run into the port's and no browser opens it.
+ */
+function hostAndPort(address: string, port: number): string {
+  return isIP(address) === 6 ? `[${address}]:${port}` : `${address}:${port}`;
+}
+
+/** The link a person opens to one listening address, the run's token in its fragment. */
+export function webViewLink(address: string, port: number, token: string): string {
+  return `http://${hostAndPort(address, port)}/#${WEB_VIEW_TOKEN_KEY}=${token}`;
+}
+
 export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const log = options.log ?? (() => {});
   const token = options.token ?? randomBytes(24).toString("base64url");
@@ -307,6 +320,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
 
   const servers: Server[] = [];
   const bound: string[] = [];
+  const links: string[] = [];
   for (const address of addresses) {
     const server = createServer((request, response) => {
       void serve(request, response);
@@ -325,7 +339,9 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       throw caught;
     });
     servers.push(server);
-    bound.push(`${address}:${(server.address() as AddressInfo).port}`);
+    const port = (server.address() as AddressInfo).port;
+    bound.push(hostAndPort(address, port));
+    links.push(webViewLink(address, port, token));
   }
 
   if (options.linkKeyFile) {
@@ -438,7 +454,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     linkShown = true;
     // i18n-exempt: a log line
     log("web view: the link was shown once, on demand");
-    const links = linksOf();
     if (!asksForCode(request)) return plain(200, `${links.join("\n")}\n`);
     // A phone reaches this Mac by its tailnet address alone.
     const tailnet = links.find((_, i) => !peerIsLoopback(addresses[i]));
@@ -664,10 +679,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     ws.on("error", () => ws.terminate());
   }
 
-  function linksOf(): string[] {
-    return bound.map((where) => `http://${where}/#${WEB_VIEW_TOKEN_KEY}=${token}`);
-  }
-  const links = linksOf();
   // i18n-exempt: a log line
   log(
     `web view: listening at ${bound.join(", ")}, ${reach === "full" ? "with the captain's full reach" : "watching (read requests alone)"}`,

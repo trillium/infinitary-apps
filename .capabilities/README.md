@@ -43,7 +43,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 
 ## How it was checked
 
-For each fork-only commit (the commits reachable from the fork's tip but not from 5eb7f2a92 or upstream main, merges left out; 103 commits, the commits that touch only this folder or the release notes left out) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
+For each fork-only commit (the commits reachable from the fork's tip but not from 5eb7f2a92 or upstream main, merges and commits that touch only this folder or the release notes left out; the count is what verify.sh prints) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
 
 Run `.capabilities/verify.sh` (optionally with a later fork tip as its first argument) to check that every fork commit in the range is in exactly one entry, every hash named resolves, and each entry's absent and present paths match the working tree. It needs upstream's history fetched into the repository.
 

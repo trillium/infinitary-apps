@@ -3,6 +3,8 @@ import type { DeviceSignIns } from "@shared/signIns";
 import { useCallback, useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
+import { focusWithRing } from "../design/focus";
+import { ROW_GAP } from "./settingRows";
 
 /**
  * Add a token in a computer's group of Settings -> Intelligence
@@ -12,6 +14,28 @@ import { Button, Input } from "../design";
  * (`setup-token-mint-on-work`); the code goes back to it once and the token
  * never leaves it.
  */
+/** Scrolls a computer's group into view and puts focus on its sign-in step once that draws, as a card's landing does for an account. */
+function landOn(deviceId: string): void {
+  const group = document.querySelector<HTMLElement>(
+    `[data-device-sign-ins="${CSS.escape(deviceId)}"]`,
+  );
+  if (!group) return;
+  group.scrollIntoView?.({ block: "center" });
+  const place = () => {
+    const field = group.querySelector<HTMLElement>(
+      ".fm-sign-in-step :is(input, textarea, button):not([disabled])",
+    );
+    if (field) focusWithRing(field);
+    return field !== null;
+  };
+  if (place()) return;
+  const watch = new MutationObserver(() => {
+    if (place()) watch.disconnect();
+  });
+  watch.observe(group, { childList: true, subtree: true });
+  setTimeout(() => watch.disconnect(), 10_000);
+}
+
 export function DeviceTokenAdd({
   device,
   minting,
@@ -41,18 +65,23 @@ export function DeviceTokenAdd({
   );
 
   // A sign-in card's Use a setup token lands here with the name its file takes, and starts the mint.
-  const ready = device.signIns !== null;
+  const ready = device.signIns !== null && device.reach === "in-reach";
   useEffect(() => {
     if (!pending || pending.computer !== deviceId || !ready) return;
     useShellStore.getState().clearPendingMintToken();
     setName(pending.name);
     setOpen(true);
     start(pending.name);
+    landOn(deviceId);
   }, [pending, deviceId, ready, start]);
 
   if (!device.setupTokenMint || device.reach !== "in-reach" || minting) return null;
   return (
-    <div className="fm-device-token-add" data-device-add-token={device.deviceId}>
+    <div
+      className="fm-device-token-add"
+      data-device-add-token={device.deviceId}
+      style={{ marginTop: ROW_GAP }}
+    >
       {open ? (
         <form
           className="fm-code-step-actions"
@@ -75,12 +104,24 @@ export function DeviceTokenAdd({
           <Button variant="primary" size="sm" type="submit" disabled={!name.trim()}>
             {m.settingsDevicesTokenGo()}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setOpen(false);
+              requestAnimationFrame(() => {
+                const target = document.querySelector<HTMLElement>(
+                  `[data-device-add-token="${CSS.escape(deviceId)}"] [data-add-token-button]`,
+                );
+                if (target) focusWithRing(target);
+              });
+            }}
+          >
             {m.settingsDevicesCancel()}
           </Button>
         </form>
       ) : (
-        <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
+        <Button variant="secondary" size="sm" data-add-token-button onClick={() => setOpen(true)}>
           {m.settingsClaudeTokensAdd()}
         </Button>
       )}

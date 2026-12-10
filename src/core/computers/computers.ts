@@ -84,6 +84,8 @@ export type AccountNow = {
   spent: boolean;
   /** The organization a Claude account's client last named. */
   organization?: string;
+  /** The email the provider says this account signed in as, when it said (`AccountView.identity`); a rename leaves it. */
+  identity?: string;
   /** The login a setup-token row's token signs in as, in words (an email when known); absent for any other account. */
   tokenLogin?: string;
 };

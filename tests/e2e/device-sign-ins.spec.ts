@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import type { ClaudeAuthBackendOptions } from "../../src/core/claude/claudeAuth";
 import { NO_BROWSER } from "../../src/core/claude/claudeCli";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
+import type { MintDeps } from "../../src/core/claude/claudeTokenMint";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
@@ -388,6 +389,8 @@ async function homeAndComputer(
     sameVersion?: true;
     /** Lays out that computer's data folder before it starts, such as its saved accounts. */
     prepare?: (dataDir: string) => void;
+    /** That computer keeps this folder of setup tokens and makes them with this stand-in client. */
+    tokenMint?: { folder: string; source: NonNullable<MintDeps["source"]> };
   } = {},
 ) {
   process.env.PI_OFFLINE = "1";
@@ -435,9 +438,24 @@ async function homeAndComputer(
     signIns: (start) =>
       startSignIns({
         ...start,
+        ...(options.tokenMint
+          ? {
+              mints: {
+                claude: async () => "/standin/claude",
+                platform: "darwin" as const,
+                source: options.tokenMint.source,
+              },
+            }
+          : {}),
         accounts: (accountsOptions) =>
           startComputerAccounts({
             ...accountsOptions,
+            ...(options.tokenMint
+              ? {
+                  tokenDir: options.tokenMint.folder,
+                  tokenLoginProbe: async () => ({ email: "builder@example.com" }),
+                }
+              : {}),
             http: allowance,
             clock: false,
             // No Claude Code on that computer, unless the test puts its script there.
@@ -1646,4 +1664,62 @@ test("a connection from the connection file here is used on a computer, and a ne
     await api.close();
     await moved.close();
   }
+});
+
+// Review of INA-445 and docs/keyboard.md, "A new feature": Add a token in a computer's group is
+// driven by keys alone, its code goes to that computer once, and the token never leaves it.
+test("a computer makes a setup token from Settings here by keys, with the code pasted here and the token kept only there", async () => {
+  const TOKEN = "sk-ant-oat01-e2e-minted-not-a-real-token-7731";
+  const heard: string[] = [];
+  const folder = scratchDir("infinitary-e2e-computer-tokens-");
+  const { app, page, deviceId } = await homeAndComputer({
+    tokenMint: {
+      folder,
+      source: ({ input }) => ({
+        mint: ({ onUrl }) =>
+          new Promise<string>((resolve, reject) => {
+            const stop = input.subscribe((text) => {
+              stop();
+              heard.push(String(text).trim());
+              if (String(text).trim() === CLAUDE_CODE) resolve(TOKEN);
+              else reject(new Error("refused"));
+            });
+            onUrl(CLAUDE_CODE_PAGE);
+          }),
+      }),
+    },
+  });
+  await openIntelligence(page);
+  const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  const add = group.locator("[data-add-token-button]");
+  await expect(add).toBeVisible();
+
+  // Cancel hands focus back to the button that opened the form.
+  await pressKey(add, "Enter");
+  const name = group.getByLabel(m.settingsDevicesTokenNameLabel());
+  await untilFocused(name);
+  await pressKey(
+    group.getByRole("button", { name: m.settingsDevicesCancel(), exact: true }),
+    "Enter",
+  );
+  await untilFocused(add);
+
+  await pressKey(add, "Enter");
+  await untilFocused(name);
+  await typeInto(name, "builder@example.com");
+  await page.keyboard.press("Enter");
+  const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
+  await expect(aside.getByRole("button", { name: "Open the link", exact: true })).toBeVisible();
+  const code = aside.getByLabel(`The code for ${PLACE.who}`);
+  await typeInto(code, CLAUDE_CODE);
+  await page.keyboard.press("Enter");
+
+  const file = join(folder, "builder@example.com.token");
+  await expect.poll(() => existsSync(file)).toBe(true);
+  expect(statSync(file).mode & 0o777).toBe(0o600);
+  expect(readFileSync(file, "utf8").trim()).toBe(TOKEN);
+  expect(heard).toEqual([CLAUDE_CODE]);
+  // Neither the code nor the token is saved at home.
+  for (const secret of [CLAUDE_CODE, TOKEN])
+    expect(savedText(app.userDataDir).filter(({ text }) => text.includes(secret))).toEqual([]);
 });

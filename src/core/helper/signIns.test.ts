@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
+import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
 import { STARTER_SLOTS } from "@shared/modelSlots";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { KEYCHAIN_VALUE_FAILURE_THERE } from "@shared/quota";
@@ -988,7 +989,10 @@ describe("a computer that runs work makes a setup token from a code pasted at ho
     const { signInId } = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
     await world.signIns.answer(signInId, (await world.prompt(signInId)).promptId, "wrong");
     const ended = await world.ended(signInId);
-    expect(ended).toMatchObject({ outcome: "failed" });
+    expect(ended).toMatchObject({
+      outcome: "failed",
+      error: MINT_PROBLEM_WORDS.other(),
+    });
     expect(readdirSync(source.folder)).toEqual([]);
   });
 
@@ -1003,6 +1007,28 @@ describe("a computer that runs work makes a setup token from a code pasted at ho
     expect(await world.ended(signInId)).toMatchObject({ outcome: "cancelled" });
     expect(heard).toEqual([]);
     expect(readdirSync(source.folder)).toEqual([]);
+  });
+
+  // Review of INA-445: a cancel that lands while the client is being found must still stop the mint.
+  it("stops a mint the home cancelled while the client was still being found, and lets the next one start", async () => {
+    const { source, heard } = standInClient();
+    let found: () => void = () => {};
+    const gate = new Promise<void>((resolve) => {
+      found = resolve;
+    });
+    const world = await joined({
+      tokenMint: { ...source, claude: () => gate.then(() => "/standin/claude") },
+    });
+    world.signIns.read();
+    await expect.poll(() => world.group()?.setupTokenMint).toBe(true);
+    const { signInId } = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
+    await world.signIns.cancel(signInId);
+    expect(await world.ended(signInId)).toMatchObject({ outcome: "cancelled" });
+    found();
+    // The client the cancelled sign-in found is not left waiting: a new mint is not refused as busy.
+    const again = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
+    await world.prompt(again.signInId);
+    expect(heard).toEqual([]);
   });
 
   it("offers no token to a computer that adopts no token files, and refuses in words", async () => {

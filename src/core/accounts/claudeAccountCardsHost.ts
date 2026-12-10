@@ -3,7 +3,7 @@ import type { Said } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import { wordedPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
-import type { Computer, SignInsNow } from "../computers/computers";
+import type { AccountNow, Computer, SignInsNow } from "../computers/computers";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -118,6 +118,8 @@ export function startClaudeAccountCards(deps: {
   cards: ClaudeAccountCardsOptions["cards"];
   /** Whether a computer (null for the home) adopts setup-token files, so its sign-in card offers them. */
   adoptsSetupTokens?: (computer: string | null) => boolean;
+  /** Whether a computer (null for the home) can make a setup token itself, so its card offers to. */
+  mintsSetupTokens?: (computer: string | null) => boolean;
   /** The home's own name in a card's words ("Mac studio"), for a token row it holds. */
   homeWho?: () => string | undefined;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
@@ -165,17 +167,22 @@ export function startClaudeAccountCards(deps: {
   const target = claudeRunOutTarget({ ...deps, computers });
   /**
    * The name of another computer whose enabled setup-token row signs in as
-   * `email` (compared without case), or undefined. A token row carries only
-   * the login's email in words, so the email is what the logins are matched by.
+   * the card's account: the login's email (the account's own identity, its
+   * label when none), compared without case, and the organization when both
+   * rows name one. Or undefined. A token row says its login in words, so an
+   * unread one ("Claude account" and digits) matches nothing.
    */
-  const tokenElsewhere = (computer: string | null, email: string | undefined) => {
-    const wanted = email?.trim().toLowerCase();
+  const tokenElsewhere = (computer: string | null, mine: AccountNow | undefined) => {
+    const wanted = (mine?.identity ?? mine?.label)?.trim().toLowerCase();
     if (!wanted?.includes("@")) return undefined;
+    const org = mine?.organization?.trim().toLowerCase();
     for (const other of [null, ...deps.computerIds()]) {
       if (other === computer) continue;
-      const holds = claudeAccountsAt(computers(), other)?.some(
-        (row) => row.enabled && row.tokenLogin?.trim().toLowerCase() === wanted,
-      );
+      const holds = claudeAccountsAt(computers(), other)?.some((row) => {
+        if (!row.enabled || row.tokenLogin?.trim().toLowerCase() !== wanted) return false;
+        const theirs = row.organization?.trim().toLowerCase();
+        return !org || !theirs || org === theirs;
+      });
       if (!holds) continue;
       const place = computers().at(other).place;
       const who = other === null ? deps.homeWho?.() : place ? wordedPlace(place).who : undefined;
@@ -209,10 +216,11 @@ export function startClaudeAccountCards(deps: {
         return place ? wordedPlace(place).where : undefined;
       },
       organization: (key) => account(key)?.organization,
-      tokenElsewhere: (key) => tokenElsewhere(computer, account(key)?.label),
+      tokenElsewhere: (key) => tokenElsewhere(computer, account(key)),
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
       adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
+      mintsSetupTokens: () => deps.mintsSetupTokens?.(computer) === true,
       now: () => deps.ticker.now(),
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
@@ -343,13 +351,13 @@ export function startClaudeAccountCards(deps: {
     sync,
     /**
      * The name a token file for the card's account takes, and the computer
-     * that makes it (absent for the home): the account's email, or its label.
+     * that makes it (absent for the home): the account's login email, or its label when none is known.
      */
     mintFor: (key: string) => {
       const { deviceId } = accountOnKey(key);
       const row = cardAccountsAt(computers(), deviceId)?.find((entry) => entry.id === key);
       if (!row) return undefined;
-      return { name: row.label, computer: deviceId ?? undefined };
+      return { name: row.identity ?? row.label, computer: deviceId ?? undefined };
     },
     /**
      * A setup-token mint for `name` on a computer ended with no token kept:
@@ -359,7 +367,8 @@ export function startClaudeAccountCards(deps: {
       const wanted = name.trim().toLowerCase();
       const row = cardAccountsAt(computers(), computer)?.find(
         (entry) =>
-          entry.providerId === CLAUDE_PROVIDER_ID && entry.label.trim().toLowerCase() === wanted,
+          entry.providerId === CLAUDE_PROVIDER_ID &&
+          (entry.identity ?? entry.label).trim().toLowerCase() === wanted,
       );
       if (row) ended(row.id, (cards) => cards.tokenPathEnded(row.id));
     },

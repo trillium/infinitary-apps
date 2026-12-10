@@ -954,6 +954,8 @@ export function claudeOwnFolderCard(input: {
    * started (`setup-token-mint-on-work`).
    */
   tokenFrom?: string;
+  /** This computer can make a token itself, so with no `tokenFrom` the click opens its mint. */
+  mint?: boolean;
 }): HostCard {
   const account = input.label;
   const organization = input.organization;
@@ -990,7 +992,7 @@ export function claudeOwnFolderCard(input: {
               variant: "secondary" as const,
               effect: {
                 kind: "host" as const,
-                op: input.tokenFrom ? ("use-setup-token" as const) : ("mint-setup-token" as const),
+                op: !input.tokenFrom && input.mint ? ("mint-setup-token" as const) : ("use-setup-token" as const),
                 arg: input.accountId,
               },
             },

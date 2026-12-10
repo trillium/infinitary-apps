@@ -33,6 +33,7 @@ export function startHomeAccountCards({
   broadcastEvent,
   offerAnswers,
   adoptsSetupTokens,
+  mintsSetupTokens,
   homeWho,
   vault,
   homeQuota,
@@ -50,6 +51,7 @@ export function startHomeAccountCards({
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers: OfferAnswers;
   adoptsSetupTokens?: (computer: string | null) => boolean;
+  mintsSetupTokens?: (computer: string | null) => boolean;
   homeWho?: () => string | undefined;
   vault: Pick<
     AccountVault,
@@ -80,6 +82,7 @@ export function startHomeAccountCards({
     broadcastEvent,
     offerAnswers,
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
+    ...(mintsSetupTokens ? { mintsSetupTokens } : {}),
     ...(homeWho ? { homeWho } : {}),
   });
   const syncClaudeCards = claudeCards.sync;

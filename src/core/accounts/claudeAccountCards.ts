@@ -73,6 +73,8 @@ export type ClaudeAccountCardsOptions = {
    * here, and otherwise to make one on this computer.
    */
   tokenElsewhere?: (accountId: string) => string | undefined;
+  /** Whether the account's computer can make a setup token itself; its card's button then makes one where no other computer holds one. */
+  mintsSetupTokens?: () => boolean;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -188,6 +190,9 @@ export class ClaudeAccountCards {
               ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
               ...(this.options.adoptsSetupTokens?.() && this.options.tokenElsewhere?.(account.id)
                 ? { tokenFrom: this.options.tokenElsewhere(account.id) as string }
+                : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.mintsSetupTokens?.()
+                ? { mint: true }
                 : {}),
             }),
           );

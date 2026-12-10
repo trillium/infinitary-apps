@@ -1442,6 +1442,9 @@ export async function createServices(
     offerAnswers,
     // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
     homeWho: homeName,
+    // The home makes one where it adopts files; a computer, once it says it can (`setup-token-mint-on-work`).
+    mintsSetupTokens: (computer) =>
+      computer === null ? tokenDir !== undefined : deviceSignIns.canMintToken(computer),
     adoptsSetupTokens: (computer) =>
       computer === null
         ? tokenDir !== undefined

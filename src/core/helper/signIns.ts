@@ -479,8 +479,13 @@ export class SignInHost {
       async (bridge) => {
         const { mints } = this.options;
         if (!mints) throw new Error(m.settingsDevicesTokenNoFolder());
-        const started = await mints.start(token.name, token.replace === true);
+        const started = await mints.start(token.name, false);
         if (started.state === "failed") throw new Error(mintWords(started));
+        // A sign-in the home cancelled while the client was being found has no listener to hear it.
+        if (bridge.signal?.aborted) {
+          mints.cancel(started.id);
+          throw new Error("cancelled");
+        }
         // A sign-in the home cancels stops the client as well.
         const stop = () => mints.cancel(started.id);
         bridge.signal?.addEventListener("abort", stop, { once: true });

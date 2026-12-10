@@ -406,7 +406,12 @@ export async function joined(
      * A scratch token folder there and the stand-in client that makes its tokens;
      * without it the computer adopts no token files and can add none.
      */
-    tokenMint?: { folder: string; source: NonNullable<MintDeps["source"]> };
+    tokenMint?: {
+      folder: string;
+      source: NonNullable<MintDeps["source"]>;
+      /** Finds the stand-in client; a test holds it to cancel while the client is being found. */
+      claude?: MintDeps["claude"];
+    };
   } = {},
 ) {
   const homeDir = scratchDir("infinitary-signins-home-");
@@ -537,7 +542,7 @@ export async function joined(
         ...(options.tokenMint
           ? {
               mints: {
-                claude: async () => "/standin/claude",
+                claude: options.tokenMint.claude ?? (async () => "/standin/claude"),
                 platform: "darwin" as const,
                 source: options.tokenMint.source,
               },

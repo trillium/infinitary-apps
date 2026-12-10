@@ -82,10 +82,10 @@ Retry on the first mate's "Your first mate hit a problem" card lets go of an idl
 A sign-in that leaves the account on the Terminal's login, refused, cancelled or timed out, raises the card again, since the click answered it and nothing else offers that sign-in (`ClaudeAccountCards.signInEnded`).
 On a Mac app that adopts setup-token files (this fork, "A folder of setup tokens"), including a Mac that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
 The choice is the host operation `use-setup-token` (`setup-token-choice`; a view that does not list that change gets Sign in alone): `CardActions` closes the card and wakes the first mate with a `card-choice` wake whose title names the account and the computer and whose words (`SETUP_TOKEN_WORDS`, `captainWakes.ts`) say what to do in general terms.
-The click depends on whether another computer already holds a token for the account's login (`tokenElsewhere`, `startClaudeAccountCards`): an enabled token row whose login email equals the account's label, the home's own rows included.
+The click depends on whether another computer already holds a token for the account's login (`tokenElsewhere`, `startClaudeAccountCards`): an enabled token row whose login email equals the account's login email (its label when none is known), and whose organization matches when both rows name one, the home's own rows included.
 When one does, the button's label names that computer (`cardClaudeOwnFolderUseTokenFrom`) and the click is `use-setup-token` as above.
-When none does, the click is the host operation `mint-setup-token` (`setup-token-mint-on-work`): `HostOps` starts the same wait and returns an open effect with `mintToken` (`ShellEffect.mintToken`, the file name and the computer), which opens Settings → Intelligence on that computer's group, or the home's section, with Add a token filled in and started ("A token made on any computer").
-A view that does not list the change gets `use-setup-token` (`readsSetupTokenMint`, `taskAllow.ts`).
+When none does and that computer can make one itself (`mintsSetupTokens`: the home where it adopts files, a computer once it says `canAddToken`), the click is the host operation `mint-setup-token` (`setup-token-mint-on-work`): `HostOps` starts the same wait and returns an open effect with `mintToken` (`ShellEffect.mintToken`, the file name and the computer), which opens Settings → Intelligence on that computer's group, or the home's section, with Add a token filled in and started ("A token made on any computer").
+A view that does not list the change gets the card without that button (`readsSetupTokenMint`, `taskAllow.ts`), Sign in alone.
 A mint that ends with no token while the account still uses the Terminal's login returns the card at once (`ClaudeAccountCards.tokenPathEnded`, called by `mintEnded` from `TokenMints`' `onFailed` at the home and from a computer's ended sign-in); the ten-minute wait below stays for a path the first mate walks.
 The first mate gets the account a `<email>.token` file in the token folder on that computer: a crewmate in this repository copies one from another computer with `scripts/claude-token.ts send` or mints one with the captain's browser sign-in with `scripts/mint-setup-token.ts`; neither prints a token.
 Each computer adopts the folder again every minute, with no restart, and the file matches the account still on the Terminal's login by that login's email, so the card goes; a computer that runs work tells the home when that changed an account.
@@ -662,7 +662,7 @@ Each file is its own account row, and the row says which Claude login its token 
 A computer that runs work and adopts token files (an installed Mac app) makes a setup token itself, from a code pasted at the home: the same guided mint as above (`TokenMints`), driven as a sign-in so the home draws it with `SignInStep` (`src/core/helper/signIns.ts`, `SignInHost.mint`; contract change `setup-token-mint-on-work`).
 
 - **The order.**
-  `inf:sign-ins:start` carries `setupToken` (`{ name, replace? }`) in place of a provider's sign-in.
+  `inf:sign-ins:start` carries `setupToken` (`{ name }`) in place of a provider's sign-in.
   A computer lists `canAddToken` in its sign-ins only when it holds a token folder and its home lists the change; the home's group then shows Add a token (`DeviceTokenAdd`) and starts it through `inf:accounts:add` with `setupToken` and the computer (`DeviceSignIns.startSetupToken`).
   A computer that does not list the change is refused in words at the home, never asked: it would drop the field and sign an account in.
 - **The steps.**
@@ -672,7 +672,7 @@ A computer that runs work and adopts token files (an installed Mac app) makes a 
   After a kept token the computer adopts its folder at once and reports, so the account row appears without the minute's wait.
 - **Which login a card's token serves.**
   A token row says its login's email, or "Claude account" and eight digits; the card matches by that email, in any letter case.
-  The organization is not on a token row, so two logins that share an email and differ in organization are not told apart there.
+  A token row names an organization only when its client read one, so the card compares organizations only when both rows name one; two logins that share an email and differ in organization are otherwise not told apart.
 - **Not here.**
   Replacing an existing token file is not offered from a computer's group, and the home's own section keeps its own add.
 

@@ -253,10 +253,9 @@ export const signInStepSchema = z.discriminatedUnion("kind", [
 ]);
 export type SignInStep = z.infer<typeof signInStepSchema>;
 
-/** Which token to make: the name before `.token`, and whether a file of that name is replaced. */
+/** Which token to make: the name before `.token`; a file of that name is never replaced. */
 export const setupTokenMintSchema = z.object({
   name: z.string().min(1).max(200),
-  replace: z.literal(true).optional(),
 });
 export type SetupTokenMint = z.infer<typeof setupTokenMintSchema>;
 

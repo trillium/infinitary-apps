@@ -1,0 +1,25 @@
+# The phone app built as the fork's own alpha beside the App Store app
+
+- Status: kept (compared with upstream main c24fdfca9 and release v0.8.17 df7f49162)
+- Commits: `5a382286c`
+- Upstream change: none
+
+## What
+
+A build-time overlay, `ios/Infinitary/Alpha.xcconfig`, builds the iPhone and iPad app as "Infinitary α" with its own ids (`com.trillium.infinitary`), team, icon and link scheme (`infinitary-alpha`), so it installs beside the App Store app; `AlphaSimulator.xcconfig` is the same overlay as an unsigned simulator build. The project file's top level holds upstream's values as `INF_*` defaults, so a build without the overlay is the App Store app as before. Keychain groups and the link scheme come from each part's Info.plist through `PhoneVariant.current` instead of a typed team id. The alpha never asks for notifications or calls the push relay, and its Devices page says notifications come through the App Store app.
+
+## Why
+
+The fork's owner wants their own alpha of the fork's phone app on their phone, signed with their own team, beside the App Store app, while upstream merges stay small and the phone checks keep upstream's ids.
+
+## Where it lives
+
+ios/Infinitary/Alpha.xcconfig, ios/Infinitary/AlphaSimulator.xcconfig, ios/Infinitary/SimulatorAlpha*.entitlements, the AppIcon-Alpha icon set, ios/Infinitary/Infinitary.xcodeproj/project.pbxproj (the `INF_*` defaults), the Info.plist and entitlements files of the app, widget and notification parts, ios/Infinitary/InfinitaryKit/Sources/InfinitaryGlance/PhoneVariant.swift, PhoneGlance.swift and PhonePushSeal.swift (the groups), PhonePushApp.swift and PhoneSettingsSheet.swift (no pushes), the phone catalog's phoneSettingsNotificationsViaStore, scripts/render-phone-icon.mjs, scripts/phone-part-owners.ts, tests/phone-release-process.test.ts, tests/phone-test-plan.test.ts, docs/ios.md ("The fork's alpha variant")
+
+## Checked against upstream
+
+Upstream main and v0.8.17 have none of the overlay's settings, files or `PhoneVariant`, and upstream's project builds one app: id `com.getinfinitary.app`, team `Y44V95NP6K`, icon `AppIcon`, Debug and Release only. Its `PhoneGlanceStore.group` and `PhonePushStore.group` still type that team id. Upstream's alpha releases are a different feature that shares the word: the desktop app's alpha channel and its Homebrew and Linux package names. Upstream's phone project file, Info.plist files, entitlements and icon set are unchanged since the sync point.
+
+## For the merge
+
+Keep. Upstream changes after the carried commit edit files this feature also edits: docs/ios.md (36f46f08f, 5440d72e1, db2b6e040), scripts/phone-part-owners.ts (5440d72e1), tests/phone-test-plan.test.ts (db2b6e040) and the phone catalogs (b9bab8e07); a trial merge from the carried commit merges those cleanly. The generated phone message files conflict: regenerate them with their script. An upstream change to the project file's build settings, an Info.plist or an entitlements file must keep the `INF_*` references and defaults.

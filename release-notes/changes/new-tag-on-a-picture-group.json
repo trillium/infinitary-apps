@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "new-tag-on-a-picture-group",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A group of new pictures on a card shows its whole New tag",
+      "body": "When a card marks a group of pictures as new, the group now shows the same New tag in its corner as a single new picture does. Its first picture stands on a line of its own again, with the others in a row under it. Before, the tag shrank to a thin line with the word New spilling out under it, and the row moved up beside the first picture.",
+      "picture": {
+        "dark": "new-tag-on-a-picture-group-dark.webp",
+        "light": "new-tag-on-a-picture-group-light.webp",
+        "alt": "A card's group of three new phone screenshots: the New tag whole in the first picture's corner, and two thumbnails under it"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

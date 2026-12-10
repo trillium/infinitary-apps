@@ -28,9 +28,8 @@ async function packedApp(version: string): Promise<string> {
   return app;
 }
 
-// Guards the bug where the gate refused every real fork build as unreadable: it
-// read app.asar through an asar command the project does not install, whose
-// extract-file writes the member into the current folder instead of printing it.
+// The gate reads app.asar in its own process: run from any folder, it passes a
+// packed fork build and leaves that folder as it was.
 describe("the fork gate's command line on a packed app", () => {
   it("reads the version from app.asar and writes nothing where it runs", async () => {
     const app = await packedApp("0.8.17-fork.1");

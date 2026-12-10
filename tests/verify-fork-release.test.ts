@@ -52,8 +52,8 @@ describe("fork release gates", () => {
   });
 });
 
-// Guards the bug where a swallowed read error left only "unreadable", which
-// hid that the gate's asar reader could not run at all.
+// A refusal names why app.asar could not be read, so a reader that cannot run
+// is told apart from a build that is not the release's.
 describe("the fork gate on an app.asar it cannot read", () => {
   it("says why", () => {
     const app = join(scratchDir("fork-gate-app-"), "Infinitary.app");

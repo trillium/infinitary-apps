@@ -5727,6 +5727,18 @@
         <item quantity="many">%1$s de tareas eliminadas.</item>
         <item quantity="other">%1$s tareas eliminadas.</item>
     </plurals>
+    <string name="settingsGeneralWebView">Vista web</string>
+    <string name="settingsGeneralWebViewCode">Código del enlace de la vista web, para abrirla con la cámara del teléfono</string>
+    <string name="settingsGeneralWebViewCopied">Copiado</string>
+    <string name="settingsGeneralWebViewCopy">Copiar enlace</string>
+    <string name="settingsGeneralWebViewDescription">Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.</string>
+    <string name="settingsGeneralWebViewLaunch">Esta ejecución se inició con INFINITARY_WEB_VIEW, así que la vista web también se inicia cada vez que arranca Infinitary.</string>
+    <string name="settingsGeneralWebViewLinkFor">Enlace de %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">Cada inicio crea enlaces nuevos. Quien tenga un enlace puede abrir la vista web, así que compártelo solo con tus propios dispositivos.</string>
+    <string name="settingsGeneralWebViewListeningFull">Escuchando en %1$s. Una página actúa como tú.</string>
+    <string name="settingsGeneralWebViewListeningWatch">Escuchando en %1$s. Una página solo observa.</string>
+    <string name="settingsGeneralWebViewNoTailnet">Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.</string>
+    <string name="settingsGeneralWebViewProblem">La vista web no se inició: %1$s</string>
     <string name="settingsGeneralYourPanels">Tus paneles</string>
     <string name="settingsGeneralYourPanelsOn">Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.</string>

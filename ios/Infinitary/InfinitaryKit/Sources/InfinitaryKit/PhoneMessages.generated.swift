@@ -4998,6 +4998,18 @@ public enum PhoneMessages {
     public static func `settingsGeneralStartAtLogin`() -> String { PhoneWords.format("settingsGeneralStartAtLogin", []) }
     public static func `settingsGeneralStartAtLoginDescription`() -> String { PhoneWords.format("settingsGeneralStartAtLoginDescription", []) }
     public static func `settingsGeneralTasksPurged`(`count`: Int) -> String { PhoneWords.format("settingsGeneralTasksPurged", [`count`]) }
+    public static func `settingsGeneralWebView`() -> String { PhoneWords.format("settingsGeneralWebView", []) }
+    public static func `settingsGeneralWebViewCode`() -> String { PhoneWords.format("settingsGeneralWebViewCode", []) }
+    public static func `settingsGeneralWebViewCopied`() -> String { PhoneWords.format("settingsGeneralWebViewCopied", []) }
+    public static func `settingsGeneralWebViewCopy`() -> String { PhoneWords.format("settingsGeneralWebViewCopy", []) }
+    public static func `settingsGeneralWebViewDescription`() -> String { PhoneWords.format("settingsGeneralWebViewDescription", []) }
+    public static func `settingsGeneralWebViewLaunch`() -> String { PhoneWords.format("settingsGeneralWebViewLaunch", []) }
+    public static func `settingsGeneralWebViewLinkFor`(`address`: String) -> String { PhoneWords.format("settingsGeneralWebViewLinkFor", [`address`]) }
+    public static func `settingsGeneralWebViewLinksNote`() -> String { PhoneWords.format("settingsGeneralWebViewLinksNote", []) }
+    public static func `settingsGeneralWebViewListeningFull`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningFull", [`addresses`]) }
+    public static func `settingsGeneralWebViewListeningWatch`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningWatch", [`addresses`]) }
+    public static func `settingsGeneralWebViewNoTailnet`() -> String { PhoneWords.format("settingsGeneralWebViewNoTailnet", []) }
+    public static func `settingsGeneralWebViewProblem`(`reason`: String) -> String { PhoneWords.format("settingsGeneralWebViewProblem", [`reason`]) }
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
     public static func `settingsGeneralYourPanelsOn`() -> String { PhoneWords.format("settingsGeneralYourPanelsOn", []) }
     public static func `settingsGeneralYourPanelsSafeMode`() -> String { PhoneWords.format("settingsGeneralYourPanelsSafeMode", []) }
@@ -11847,6 +11859,18 @@ extension PhoneWords {
         "settingsGeneralStartAtLogin": [],
         "settingsGeneralStartAtLoginDescription": [],
         "settingsGeneralTasksPurged": ["count"],
+        "settingsGeneralWebView": [],
+        "settingsGeneralWebViewCode": [],
+        "settingsGeneralWebViewCopied": [],
+        "settingsGeneralWebViewCopy": [],
+        "settingsGeneralWebViewDescription": [],
+        "settingsGeneralWebViewLaunch": [],
+        "settingsGeneralWebViewLinkFor": ["address"],
+        "settingsGeneralWebViewLinksNote": [],
+        "settingsGeneralWebViewListeningFull": ["addresses"],
+        "settingsGeneralWebViewListeningWatch": ["addresses"],
+        "settingsGeneralWebViewNoTailnet": [],
+        "settingsGeneralWebViewProblem": ["reason"],
         "settingsGeneralYourPanels": [],
         "settingsGeneralYourPanelsOn": [],
         "settingsGeneralYourPanelsSafeMode": [],

@@ -4992,6 +4992,18 @@ settingsGeneralShowInDockDescription
 settingsGeneralStartAtLogin		
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
+settingsGeneralWebView		
+settingsGeneralWebViewCode		
+settingsGeneralWebViewCopied		
+settingsGeneralWebViewCopy		
+settingsGeneralWebViewDescription		
+settingsGeneralWebViewLaunch		
+settingsGeneralWebViewLinkFor	address	
+settingsGeneralWebViewLinksNote		
+settingsGeneralWebViewListeningFull	addresses	
+settingsGeneralWebViewListeningWatch	addresses	
+settingsGeneralWebViewNoTailnet		
+settingsGeneralWebViewProblem	reason	
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		

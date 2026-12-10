@@ -5544,6 +5544,18 @@
         <item quantity="one">%1$s Aufgabe endgültig gelöscht.</item>
         <item quantity="other">%1$s Aufgaben endgültig gelöscht.</item>
     </plurals>
+    <string name="settingsGeneralWebView">Webansicht</string>
+    <string name="settingsGeneralWebViewCode">Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons</string>
+    <string name="settingsGeneralWebViewCopied">Kopiert</string>
+    <string name="settingsGeneralWebViewCopy">Link kopieren</string>
+    <string name="settingsGeneralWebViewDescription">Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.</string>
+    <string name="settingsGeneralWebViewLaunch">Dieser Lauf wurde mit INFINITARY_WEB_VIEW gestartet, daher startet die Webansicht auch bei jedem Start von Infinitary.</string>
+    <string name="settingsGeneralWebViewLinkFor">Link für %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">Jeder Start erzeugt neue Links. Wer einen Link hat, kann die Webansicht öffnen – teile ihn nur mit deinen eigenen Geräten.</string>
+    <string name="settingsGeneralWebViewListeningFull">Hört auf %1$s. Eine Seite handelt wie du.</string>
+    <string name="settingsGeneralWebViewListeningWatch">Hört auf %1$s. Eine Seite sieht nur zu.</string>
+    <string name="settingsGeneralWebViewNoTailnet">Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.</string>
+    <string name="settingsGeneralWebViewProblem">Die Webansicht wurde nicht gestartet: %1$s</string>
     <string name="settingsGeneralYourPanels">Deine Panels</string>
     <string name="settingsGeneralYourPanelsOn">Die Panels, die dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast. Aus blendet sie alle aus, bis du sie wieder einschaltest.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Ausgeschaltet, weil die App zweimal direkt nach dem Start geschlossen wurde. Schalte sie wieder ein, wenn du so weit bist.</string>

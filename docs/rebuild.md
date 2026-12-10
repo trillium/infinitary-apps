@@ -33,7 +33,7 @@ The script prints paths and counts, never a file's contents.
 
 ## What counts as config
 
-`accounts`, `auth`, `devices` (keys, certificates, host trust), `secrets`, `forges`, `integrations`, `knowledge`, `phone-door`, `firstmate.db` with its write-ahead log, `saved-data-format.json`, `start-at-login.json`, `key-reminders.json` and `update-channel.json` (`CONFIG_ITEMS` in the script).
+`accounts`, `auth`, `devices` (keys, certificates, host trust), `secrets`, `forges`, `integrations`, `knowledge`, `phone-door`, `firstmate.db` with its write-ahead log, `saved-data-format.json`, `start-at-login.json`, `key-reminders.json`, `update-channel.json` and `web-view.json` (`CONFIG_ITEMS` in the script).
 Caches, locks, logs, sockets and the git working copies stay out.
 
 Of those files, only the settings stop the run when they change (`SETTINGS` in the script): the home's key and certificate, the paired list, the names and source-build choices for it, the inbox's key, `start-at-login.json` and `update-channel.json`.

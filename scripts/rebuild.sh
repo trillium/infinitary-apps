@@ -33,7 +33,7 @@ DEV_FOLDER="infinitary-dev"
 
 # What counts as the person's config: everything the app keeps that cannot be
 # made again. Caches, locks, logs, sockets and git working copies stay out.
-CONFIG_ITEMS="accounts auth devices secrets forges integrations knowledge phone-door firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json start-at-login.json key-reminders.json update-channel.json"
+CONFIG_ITEMS="accounts auth devices secrets forges integrations knowledge phone-door firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json start-at-login.json key-reminders.json update-channel.json web-view.json"
 # The seed copies only these, and only the ones the dev profile lacks.
 SEED_ITEMS="devices accounts auth"
 # Settings: files only setup or the person's own choice writes, matched as

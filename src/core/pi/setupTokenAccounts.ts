@@ -78,9 +78,10 @@ export class SetupTokenAccounts {
   private pauseNew = false;
   private loginsFile: string | undefined;
   private terminalFolder: string | undefined;
-  private readonly states = new Map<string, TokenFileState>();
+  private states = new Map<string, TokenFileState>();
   /** Adoptions run one at a time: two overlapping would read the same unread file twice. */
   private adopting: Promise<unknown> = Promise.resolve();
+  private queued = 0;
 
   constructor(private readonly host: Host) {}
 
@@ -137,9 +138,22 @@ export class SetupTokenAccounts {
     terminalFolder: string,
     files: { email: string; file: string }[],
   ): Promise<string[]> {
+    this.queued += 1;
     const run = this.adopting.then(() => this.adoptNow(tokenDir, terminalFolder, files));
-    this.adopting = run.catch(() => undefined);
+    this.adopting = run
+      .catch(() => undefined)
+      .finally(() => {
+        this.queued -= 1;
+      });
     return run;
+  }
+
+  /**
+   * An adoption is running or waiting. A periodic tick skips its own while one
+   * is, since an unread file's reads can outlast the tick and would stack.
+   */
+  busy(): boolean {
+    return this.queued > 0;
   }
 
   private async adoptNow(
@@ -167,7 +181,9 @@ export class SetupTokenAccounts {
     }
     const taken = new Set<string>();
     const served: { name: string; login: TokenLogin | undefined }[] = [];
-    this.states.clear();
+    // Built beside the shown states and swapped in at the end, so rows keep
+    // their name and login while the reads below run.
+    const states = new Map<string, TokenFileState>();
     // Every unread file is read at once, so adopting waits for one read at most.
     const read = await Promise.all(
       files.map((file) => {
@@ -191,7 +207,7 @@ export class SetupTokenAccounts {
       );
       if (duplicate) {
         skipped.push(file.file);
-        this.states.set(file.file, this.stateOf(file.email, login, undefined, true));
+        states.set(file.file, this.stateOf(file.email, login, undefined, true));
         continue;
       }
       const rows = this.host
@@ -221,7 +237,7 @@ export class SetupTokenAccounts {
       const id = account?.id ?? hashId;
       if (taken.has(id)) {
         skipped.push(file.file);
-        this.states.set(file.file, this.stateOf(file.email, login, undefined, true));
+        states.set(file.file, this.stateOf(file.email, login, undefined, true));
         continue;
       }
       served.push({ name: file.email, login });
@@ -260,8 +276,9 @@ export class SetupTokenAccounts {
           createdAt: this.host.now(),
         });
       }
-      this.states.set(file.file, this.stateOf(file.email, login, id, false));
+      states.set(file.file, this.stateOf(file.email, login, id, false));
     }
+    this.states = states;
     if (changed) this.host.save();
     return skipped;
   }

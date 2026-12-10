@@ -339,7 +339,9 @@ export async function startComputerAccounts(
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // A token file placed in the folder is an account within a minute, with no restart.
-      setInterval(() => void adoptTokenFiles(true), 60_000),
+      setInterval(() => {
+        if (!vault.setupTokens.busy()) void adoptTokenFiles(true);
+      }, 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
     ];

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ACCOUNT_A, ACCOUNT_B } from "../../../tests/helpers/policyAnswer";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CLAUDE_FOLDER_FILE } from "../claude/claudeAuth";
@@ -39,6 +39,8 @@ type World = {
   changed: (number | undefined)[];
   /** The most reads that were open at once. */
   widest: () => number;
+  /** A read waits on this while it is set, so a case can look at the state mid-adoption. */
+  hold: { until?: Promise<void> };
 };
 
 /** What the stand-in client answers; it ran unless a case says it did not start. */
@@ -56,6 +58,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
   const changed: (number | undefined)[] = [];
   let open = 0;
   let widest = 0;
+  const hold: { until?: Promise<void> } = {};
   const adopted = new SetupTokenAccounts({
     accounts: () => accounts,
     live: () => accounts,
@@ -79,6 +82,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
       open += 1;
       widest = Math.max(widest, open);
       await new Promise((resolve) => setTimeout(resolve, 5));
+      await hold.until;
       open -= 1;
       const answer = logins[token] ?? { turn: false };
       return { ...answer, ran: answer.ran ?? true };
@@ -94,6 +98,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
     starts,
     changed,
     widest: () => widest,
+    hold,
   };
 }
 
@@ -353,5 +358,31 @@ describe("first use", () => {
     file(w, "work-a", "tok-a");
     await w.adopted.adopt(w.tokens, w.terminal);
     expect(row.enabled).toBe(true);
+  });
+});
+
+describe("an adoption that is still reading a file's login", () => {
+  // Review FORK-106 at dde96d1: main's once-a-minute re-adoption repeats the reads.
+  it("keeps every shown row's name and login until it ends, and says it is busy", async () => {
+    const w = world({
+      "tok-a": { login: LOGIN(ACCOUNT_A), turn: false },
+      "tok-b": { login: LOGIN(ACCOUNT_B), turn: false },
+    });
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.busy()).toBe(false);
+    file(w, "work-b", "tok-b");
+    let release!: () => void;
+    w.hold.until = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const again = w.adopted.adopt(w.tokens, w.terminal);
+    await vi.waitFor(() => expect(w.reads).toEqual(["tok-a", "tok-b"]));
+    expect(w.adopted.busy()).toBe(true);
+    expect(w.adopted.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
+    release();
+    await again;
+    expect(w.adopted.busy()).toBe(false);
+    expect(w.adopted.fileState("work-b.token")?.login?.account).toBe(ACCOUNT_B.account);
   });
 });

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type ChatTagKind, type ConnectorAbility } from "@shared/connector";
+import type { ChatTagKind, ConnectorAbility } from "@shared/connector";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";

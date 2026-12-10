@@ -1379,6 +1379,7 @@ export async function createServices(
   // card's Use a setup token needs no restart.
   if (tokenDir) {
     ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
+      if (vault.setupTokens.busy()) return;
       await adoptTokenAccounts();
       syncClaudeCards();
     });

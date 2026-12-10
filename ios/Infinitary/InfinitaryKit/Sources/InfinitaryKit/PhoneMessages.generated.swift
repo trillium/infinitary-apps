@@ -4989,6 +4989,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesTokenNoFolder`() -> String { PhoneWords.format("settingsDevicesTokenNoFolder", []) }
     public static func `settingsDevicesTokenPaste`() -> String { PhoneWords.format("settingsDevicesTokenPaste", []) }
     public static func `settingsDevicesTokenProvider`() -> String { PhoneWords.format("settingsDevicesTokenProvider", []) }
+    public static func `settingsDevicesTokenTitle`(`where`: String) -> String { PhoneWords.format("settingsDevicesTokenTitle", [`where`]) }
     public static func `settingsDevicesTokenUnavailable`(`who`: String) -> String { PhoneWords.format("settingsDevicesTokenUnavailable", [`who`]) }
     public static func `settingsDevicesTokenUpdate`(`who`: String) -> String { PhoneWords.format("settingsDevicesTokenUpdate", [`who`]) }
     public static func `settingsDevicesTryAgain`() -> String { PhoneWords.format("settingsDevicesTryAgain", []) }
@@ -12203,6 +12204,7 @@ extension PhoneWords {
         "settingsDevicesTokenNoFolder": [],
         "settingsDevicesTokenPaste": [],
         "settingsDevicesTokenProvider": [],
+        "settingsDevicesTokenTitle": ["where"],
         "settingsDevicesTokenUnavailable": ["who"],
         "settingsDevicesTokenUpdate": ["who"],
         "settingsDevicesTryAgain": [],

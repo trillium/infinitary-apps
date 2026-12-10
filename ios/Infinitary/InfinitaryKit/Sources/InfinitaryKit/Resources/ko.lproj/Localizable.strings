@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "이 컴퓨터에는 설정 토큰 폴더가 없어서 추가할 수 없어요.";
 "settingsDevicesTokenPaste" = "Claude 페이지에 나온 코드를 붙여 넣으세요.";
 "settingsDevicesTokenProvider" = "설정 토큰";
+"settingsDevicesTokenTitle" = "설정 토큰 만들기 %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@에는 설정 토큰 폴더가 없어서 토큰을 추가할 수 없어요.";
 "settingsDevicesTokenUpdate" = "%1$@에서 토큰을 추가하려면 그곳의 Infinitary를 업데이트하세요.";
 "settingsDevicesTryAgain" = "다시 시도";

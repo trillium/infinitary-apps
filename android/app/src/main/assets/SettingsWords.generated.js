@@ -22445,8 +22445,7 @@ ${events}` : prompt;
     })
   ]);
   const setupTokenMintSchema = object({
-    name: string().min(1).max(200),
-    replace: literal(true).optional()
+    name: string().min(1).max(200)
   });
   ({
     "inf:sign-ins:list": {

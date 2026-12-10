@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.";
 "settingsDevicesTokenPaste" = "Füg den Code ein, den die Claude-Seite anzeigt.";
 "settingsDevicesTokenProvider" = "Setup-Token";
+"settingsDevicesTokenTitle" = "Einrichtungstoken erstellen %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.";
 "settingsDevicesTokenUpdate" = "Aktualisiere Infinitary auf %1$@, um dort ein Token hinzuzufügen.";
 "settingsDevicesTryAgain" = "Erneut versuchen";

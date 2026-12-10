@@ -992,7 +992,10 @@ export function claudeOwnFolderCard(input: {
               variant: "secondary" as const,
               effect: {
                 kind: "host" as const,
-                op: !input.tokenFrom && input.mint ? ("mint-setup-token" as const) : ("use-setup-token" as const),
+                op:
+                  !input.tokenFrom && input.mint
+                    ? ("mint-setup-token" as const)
+                    : ("use-setup-token" as const),
                 arg: input.accountId,
               },
             },

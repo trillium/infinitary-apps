@@ -5746,6 +5746,7 @@
     <string name="settingsDevicesTokenNoFolder">Cet ordinateur n\'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.</string>
     <string name="settingsDevicesTokenPaste">Collez le code affiché par la page de Claude.</string>
     <string name="settingsDevicesTokenProvider">Jeton de configuration</string>
+    <string name="settingsDevicesTokenTitle">Créer un jeton de configuration %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s n\'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.</string>
     <string name="settingsDevicesTokenUpdate">Mettez à jour Infinitary sur %1$s pour y ajouter un jeton.</string>
     <string name="settingsDevicesTryAgain">Réessayer</string>

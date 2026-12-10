@@ -925,6 +925,7 @@
   "settingsDevicesTokenNoFolder": "لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.",
   "settingsDevicesTokenPaste": "الصق الرمز الذي تعرضه صفحة Claude.",
   "settingsDevicesTokenProvider": "رمز الإعداد",
+  "settingsDevicesTokenTitle": "إنشاء رمز إعداد {where}",
   "settingsDevicesTokenUnavailable": "لا يحتفظ {who} بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.",
   "settingsDevicesTokenUpdate": "حدّث Infinitary على {who} لإضافة رمز هناك.",
   "settingsDevicesTryAgain": "المحاولة مجددًا",

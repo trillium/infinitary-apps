@@ -886,6 +886,7 @@
   "settingsDevicesTokenNoFolder": "Cet ordinateur n'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.",
   "settingsDevicesTokenPaste": "Collez le code affiché par la page de Claude.",
   "settingsDevicesTokenProvider": "Jeton de configuration",
+  "settingsDevicesTokenTitle": "Créer un jeton de configuration {where}",
   "settingsDevicesTokenUnavailable": "{who} n'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.",
   "settingsDevicesTokenUpdate": "Mettez à jour Infinitary sur {who} pour y ajouter un jeton.",
   "settingsDevicesTryAgain": "Réessayer",

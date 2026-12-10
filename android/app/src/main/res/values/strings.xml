@@ -5556,6 +5556,7 @@
     <string name="settingsDevicesTokenNoFolder">This computer keeps no folder of setup tokens, so it cannot add one.</string>
     <string name="settingsDevicesTokenPaste">Paste the code Claude\'s page shows.</string>
     <string name="settingsDevicesTokenProvider">Setup token</string>
+    <string name="settingsDevicesTokenTitle">Make a setup token %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s keeps no folder of setup tokens, so no token can be added there.</string>
     <string name="settingsDevicesTokenUpdate">Update Infinitary on %1$s to add a token there.</string>
     <string name="settingsDevicesTryAgain">Try again</string>

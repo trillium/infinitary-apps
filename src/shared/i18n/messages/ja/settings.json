@@ -860,6 +860,7 @@
   "settingsDevicesTokenNoFolder": "このコンピュータにはセットアップトークンのフォルダがないため、追加できません。",
   "settingsDevicesTokenPaste": "Claude のページに表示されたコードを貼り付けてください。",
   "settingsDevicesTokenProvider": "セットアップトークン",
+  "settingsDevicesTokenTitle": "セットアップトークンを作成 {where}",
   "settingsDevicesTokenUnavailable": "{who} にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。",
   "settingsDevicesTokenUpdate": "{who} の Infinitary を更新すると、そこにトークンを追加できます。",
   "settingsDevicesTryAgain": "再試行",

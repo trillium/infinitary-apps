@@ -4989,6 +4989,7 @@ object PhoneMessages {
     fun `settingsDevicesTokenNoFolder`(): String = PhoneWords.format("settingsDevicesTokenNoFolder", listOf())
     fun `settingsDevicesTokenPaste`(): String = PhoneWords.format("settingsDevicesTokenPaste", listOf())
     fun `settingsDevicesTokenProvider`(): String = PhoneWords.format("settingsDevicesTokenProvider", listOf())
+    fun `settingsDevicesTokenTitle`(`where`: String): String = PhoneWords.format("settingsDevicesTokenTitle", listOf(`where`))
     fun `settingsDevicesTokenUnavailable`(`who`: String): String = PhoneWords.format("settingsDevicesTokenUnavailable", listOf(`who`))
     fun `settingsDevicesTokenUpdate`(`who`: String): String = PhoneWords.format("settingsDevicesTokenUpdate", listOf(`who`))
     fun `settingsDevicesTryAgain`(): String = PhoneWords.format("settingsDevicesTryAgain", listOf())

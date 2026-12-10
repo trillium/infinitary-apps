@@ -899,6 +899,7 @@
   "settingsDevicesTokenNoFolder": "На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.",
   "settingsDevicesTokenPaste": "Вставьте код, который покажет страница Claude.",
   "settingsDevicesTokenProvider": "Токен настройки",
+  "settingsDevicesTokenTitle": "Создание токена настройки {where}",
   "settingsDevicesTokenUnavailable": "На {who} нет папки токенов настройки, поэтому добавить там токен нельзя.",
   "settingsDevicesTokenUpdate": "Обновите Infinitary на {who}, чтобы добавить там токен.",
   "settingsDevicesTryAgain": "Повторить",

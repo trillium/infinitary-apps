@@ -5556,6 +5556,7 @@
     <string name="settingsDevicesTokenNoFolder">Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.</string>
     <string name="settingsDevicesTokenPaste">Füg den Code ein, den die Claude-Seite anzeigt.</string>
     <string name="settingsDevicesTokenProvider">Setup-Token</string>
+    <string name="settingsDevicesTokenTitle">Einrichtungstoken erstellen %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.</string>
     <string name="settingsDevicesTokenUpdate">Aktualisiere Infinitary auf %1$s, um dort ein Token hinzuzufügen.</string>
     <string name="settingsDevicesTryAgain">Erneut versuchen</string>

@@ -10,7 +10,9 @@ import { DeviceTokenAdd } from "./DeviceTokenAdd";
 
 const mini = { deviceId: "mini", reach: "in-reach" as const, setupTokenMint: true, signIns: null };
 const draw = (device: Partial<typeof mini>, minting = false) =>
-  renderToStaticMarkup(<DeviceTokenAdd device={{ ...mini, ...device }} minting={minting} />);
+  renderToStaticMarkup(
+    <DeviceTokenAdd device={{ ...mini, ...device }} minting={minting} who="Mac mini" />,
+  );
 
 describe("Add a token in a computer's group", () => {
   it("offers it on a computer that can make a token and is in reach", () => {

@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "這台電腦沒有設定權杖資料夾，所以無法新增。";
 "settingsDevicesTokenPaste" = "貼上 Claude 頁面顯示的代碼。";
 "settingsDevicesTokenProvider" = "設定權杖";
+"settingsDevicesTokenTitle" = "建立設定權杖 %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ 沒有設定權杖資料夾，所以無法在那裡新增權杖。";
 "settingsDevicesTokenUpdate" = "請更新 %1$@ 上的 Infinitary，才能在那裡新增權杖。";
 "settingsDevicesTryAgain" = "再試一次";

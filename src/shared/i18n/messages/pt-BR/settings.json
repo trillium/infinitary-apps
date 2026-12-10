@@ -886,6 +886,7 @@
   "settingsDevicesTokenNoFolder": "Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.",
   "settingsDevicesTokenPaste": "Cole o código que a página do Claude mostra.",
   "settingsDevicesTokenProvider": "Token de configuração",
+  "settingsDevicesTokenTitle": "Criar um token de configuração {where}",
   "settingsDevicesTokenUnavailable": "{who} não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.",
   "settingsDevicesTokenUpdate": "Atualize o Infinitary em {who} para adicionar um token lá.",
   "settingsDevicesTryAgain": "Tentar de novo",

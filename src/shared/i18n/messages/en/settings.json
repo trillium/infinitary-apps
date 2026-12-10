@@ -873,6 +873,7 @@
   "settingsDevicesTokenNoFolder": "This computer keeps no folder of setup tokens, so it cannot add one.",
   "settingsDevicesTokenPaste": "Paste the code Claude's page shows.",
   "settingsDevicesTokenProvider": "Setup token",
+  "settingsDevicesTokenTitle": "Make a setup token {where}",
   "settingsDevicesTokenUnavailable": "{who} keeps no folder of setup tokens, so no token can be added there.",
   "settingsDevicesTokenUpdate": "Update Infinitary on {who} to add a token there.",
   "settingsDevicesTryAgain": "Try again",

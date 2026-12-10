@@ -4055,6 +4055,7 @@
   {"said":{"m":"settingsDevicesTokenNoFolder"},"words":"This computer keeps no folder of setup tokens, so it cannot add one."},
   {"said":{"m":"settingsDevicesTokenPaste"},"words":"Paste the code Claude's page shows."},
   {"said":{"m":"settingsDevicesTokenProvider"},"words":"Setup token"},
+  {"said":{"m":"settingsDevicesTokenTitle","a":{"where":"‹where›"}},"words":"Make a setup token ‹where›"},
   {"said":{"m":"settingsDevicesTokenUnavailable","a":{"who":"‹who›"}},"words":"‹who› keeps no folder of setup tokens, so no token can be added there."},
   {"said":{"m":"settingsDevicesTokenUpdate","a":{"who":"‹who›"}},"words":"Update Infinitary on ‹who› to add a token there."},
   {"said":{"m":"settingsDevicesTryAgain"},"words":"Try again"},

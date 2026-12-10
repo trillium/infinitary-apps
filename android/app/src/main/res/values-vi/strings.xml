@@ -5366,6 +5366,7 @@
     <string name="settingsDevicesTokenNoFolder">Máy này không có thư mục mã thiết lập nên không thể thêm mã.</string>
     <string name="settingsDevicesTokenPaste">Dán mã hiện ra trên trang của Claude.</string>
     <string name="settingsDevicesTokenProvider">Mã thiết lập</string>
+    <string name="settingsDevicesTokenTitle">Tạo mã thông báo thiết lập %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s không có thư mục mã thiết lập nên không thể thêm mã ở đó.</string>
     <string name="settingsDevicesTokenUpdate">Hãy cập nhật Infinitary trên %1$s để thêm mã ở đó.</string>
     <string name="settingsDevicesTryAgain">Thử lại</string>

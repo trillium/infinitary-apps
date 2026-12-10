@@ -5746,6 +5746,7 @@
     <string name="settingsDevicesTokenNoFolder">Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.</string>
     <string name="settingsDevicesTokenPaste">Cole o código que a página do Claude mostra.</string>
     <string name="settingsDevicesTokenProvider">Token de configuração</string>
+    <string name="settingsDevicesTokenTitle">Criar um token de configuração %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.</string>
     <string name="settingsDevicesTokenUpdate">Atualize o Infinitary em %1$s para adicionar um token lá.</string>
     <string name="settingsDevicesTryAgain">Tentar de novo</string>

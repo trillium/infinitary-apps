@@ -5936,6 +5936,7 @@
     <string name="settingsDevicesTokenNoFolder">На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.</string>
     <string name="settingsDevicesTokenPaste">Вставьте код, который покажет страница Claude.</string>
     <string name="settingsDevicesTokenProvider">Токен настройки</string>
+    <string name="settingsDevicesTokenTitle">Создание токена настройки %1$s</string>
     <string name="settingsDevicesTokenUnavailable">На %1$s нет папки токенов настройки, поэтому добавить там токен нельзя.</string>
     <string name="settingsDevicesTokenUpdate">Обновите Infinitary на %1$s, чтобы добавить там токен.</string>
     <string name="settingsDevicesTryAgain">Повторить</string>

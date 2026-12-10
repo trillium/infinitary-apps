@@ -5366,6 +5366,7 @@
     <string name="settingsDevicesTokenNoFolder">这台电脑没有设置令牌文件夹，所以无法添加。</string>
     <string name="settingsDevicesTokenPaste">粘贴 Claude 页面显示的代码。</string>
     <string name="settingsDevicesTokenProvider">设置令牌</string>
+    <string name="settingsDevicesTokenTitle">创建设置令牌 %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s 没有设置令牌文件夹，所以无法在那里添加令牌。</string>
     <string name="settingsDevicesTokenUpdate">请更新 %1$s 上的 Infinitary，才能在那里添加令牌。</string>
     <string name="settingsDevicesTryAgain">重试</string>

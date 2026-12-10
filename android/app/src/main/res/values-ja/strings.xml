@@ -5366,6 +5366,7 @@
     <string name="settingsDevicesTokenNoFolder">このコンピュータにはセットアップトークンのフォルダがないため、追加できません。</string>
     <string name="settingsDevicesTokenPaste">Claude のページに表示されたコードを貼り付けてください。</string>
     <string name="settingsDevicesTokenProvider">セットアップトークン</string>
+    <string name="settingsDevicesTokenTitle">セットアップトークンを作成 %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。</string>
     <string name="settingsDevicesTokenUpdate">%1$s の Infinitary を更新すると、そこにトークンを追加できます。</string>
     <string name="settingsDevicesTryAgain">再試行</string>

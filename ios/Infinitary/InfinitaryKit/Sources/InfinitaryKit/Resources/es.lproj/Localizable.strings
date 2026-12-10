@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.";
 "settingsDevicesTokenPaste" = "Pega el código que muestra la página de Claude.";
 "settingsDevicesTokenProvider" = "Token de configuración";
+"settingsDevicesTokenTitle" = "Crear un token de configuración %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.";
 "settingsDevicesTokenUpdate" = "Actualiza Infinitary en %1$@ para añadir un token allí.";
 "settingsDevicesTryAgain" = "Volver a intentar";

@@ -6316,6 +6316,7 @@
     <string name="settingsDevicesTokenNoFolder">لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.</string>
     <string name="settingsDevicesTokenPaste">الصق الرمز الذي تعرضه صفحة Claude.</string>
     <string name="settingsDevicesTokenProvider">رمز الإعداد</string>
+    <string name="settingsDevicesTokenTitle">إنشاء رمز إعداد %1$s</string>
     <string name="settingsDevicesTokenUnavailable">لا يحتفظ %1$s بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.</string>
     <string name="settingsDevicesTokenUpdate">حدّث Infinitary على %1$s لإضافة رمز هناك.</string>
     <string name="settingsDevicesTryAgain">المحاولة مجددًا</string>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
+import { ArrivalWait } from "./AccountGroup";
 import { ROW_GAP } from "./settingRows";
 
 /**
@@ -39,10 +40,13 @@ function landOn(deviceId: string): void {
 export function DeviceTokenAdd({
   device,
   minting,
+  who,
 }: {
   device: Pick<DeviceSignIns, "deviceId" | "reach" | "setupTokenMint" | "signIns">;
   /** A mint of this computer's is running or has ended and waits for Done: its step is drawn above. */
   minting: boolean;
+  /** How the computer is named in words ("Mac mini"). */
+  who: string;
 }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -75,6 +79,23 @@ export function DeviceTokenAdd({
     landOn(deviceId);
   }, [pending, deviceId, ready, start]);
 
+  // A card's request leaves with Settings, so it never starts a mint unasked on a later visit.
+  useEffect(
+    () => () => {
+      if (useShellStore.getState().pendingMintToken?.computer === deviceId)
+        useShellStore.getState().clearPendingMintToken();
+    },
+    [deviceId],
+  );
+
+  if (pending?.computer === deviceId && !ready)
+    return (
+      <ArrivalWait
+        reach={device.reach === "connecting" ? "connecting" : "away"}
+        who={who}
+        onCancel={() => useShellStore.getState().clearPendingMintToken()}
+      />
+    );
   if (!device.setupTokenMint || device.reach !== "in-reach" || minting) return null;
   return (
     <div

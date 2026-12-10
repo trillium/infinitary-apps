@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "Máy này không có thư mục mã thiết lập nên không thể thêm mã.";
 "settingsDevicesTokenPaste" = "Dán mã hiện ra trên trang của Claude.";
 "settingsDevicesTokenProvider" = "Mã thiết lập";
+"settingsDevicesTokenTitle" = "Tạo mã thông báo thiết lập %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ không có thư mục mã thiết lập nên không thể thêm mã ở đó.";
 "settingsDevicesTokenUpdate" = "Hãy cập nhật Infinitary trên %1$@ để thêm mã ở đó.";
 "settingsDevicesTryAgain" = "Thử lại";

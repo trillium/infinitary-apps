@@ -132435,6 +132435,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Setup token`;
   }
+  function settingsDevicesTokenTitle(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء رمز إعداد ${where}`;
+      case "de":
+        return `Einrichtungstoken erstellen ${where}`;
+      case "es":
+        return `Crear un token de configuración ${where}`;
+      case "fr":
+        return `Créer un jeton de configuration ${where}`;
+      case "ja":
+        return `セットアップトークンを作成 ${where}`;
+      case "ko":
+        return `설정 토큰 만들기 ${where}`;
+      case "pt-BR":
+        return `Criar um token de configuração ${where}`;
+      case "ru":
+        return `Создание токена настройки ${where}`;
+      case "vi":
+        return `Tạo mã thông báo thiết lập ${where}`;
+      case "zh-Hans":
+        return `创建设置令牌 ${where}`;
+      case "zh-Hant":
+        return `建立設定權杖 ${where}`;
+      case "en-XA":
+        return `[Ṁáķé á šéţûþ ţöķéñ ${where} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make a setup token ‬${where}`;
+    }
+    return `Make a setup token ${where}`;
+  }
   function settingsDevicesTokenUnavailable(input2) {
     const who = input2.who;
     switch (currentLanguage()) {
@@ -209864,6 +209896,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesTokenNoFolder,
     settingsDevicesTokenPaste,
     settingsDevicesTokenProvider,
+    settingsDevicesTokenTitle,
     settingsDevicesTokenUnavailable,
     settingsDevicesTokenUpdate,
     settingsDevicesTryAgain,
@@ -215789,6 +215822,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesTokenNoFolder": [],
     "settingsDevicesTokenPaste": [],
     "settingsDevicesTokenProvider": [],
+    "settingsDevicesTokenTitle": ["where"],
     "settingsDevicesTokenUnavailable": ["who"],
     "settingsDevicesTokenUpdate": ["who"],
     "settingsDevicesTryAgain": [],
@@ -230845,8 +230879,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     })
   ]);
   const setupTokenMintSchema = object({
-    name: string().min(1).max(200),
-    replace: literal(true).optional()
+    name: string().min(1).max(200)
   });
   ({
     "inf:sign-ins:list": {

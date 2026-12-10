@@ -5746,6 +5746,7 @@
     <string name="settingsDevicesTokenNoFolder">Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.</string>
     <string name="settingsDevicesTokenPaste">Pega el código que muestra la página de Claude.</string>
     <string name="settingsDevicesTokenProvider">Token de configuración</string>
+    <string name="settingsDevicesTokenTitle">Crear un token de configuración %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.</string>
     <string name="settingsDevicesTokenUpdate">Actualiza Infinitary en %1$s para añadir un token allí.</string>
     <string name="settingsDevicesTryAgain">Volver a intentar</string>

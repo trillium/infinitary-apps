@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "这台电脑没有设置令牌文件夹，所以无法添加。";
 "settingsDevicesTokenPaste" = "粘贴 Claude 页面显示的代码。";
 "settingsDevicesTokenProvider" = "设置令牌";
+"settingsDevicesTokenTitle" = "创建设置令牌 %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ 没有设置令牌文件夹，所以无法在那里添加令牌。";
 "settingsDevicesTokenUpdate" = "请更新 %1$@ 上的 Infinitary，才能在那里添加令牌。";
 "settingsDevicesTryAgain" = "重试";

@@ -4794,6 +4794,7 @@
 "settingsDevicesTokenNoFolder" = "このコンピュータにはセットアップトークンのフォルダがないため、追加できません。";
 "settingsDevicesTokenPaste" = "Claude のページに表示されたコードを貼り付けてください。";
 "settingsDevicesTokenProvider" = "セットアップトークン";
+"settingsDevicesTokenTitle" = "セットアップトークンを作成 %1$@";
 "settingsDevicesTokenUnavailable" = "%1$@ にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。";
 "settingsDevicesTokenUpdate" = "%1$@ の Infinitary を更新すると、そこにトークンを追加できます。";
 "settingsDevicesTryAgain" = "再試行";

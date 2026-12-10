@@ -5366,6 +5366,7 @@
     <string name="settingsDevicesTokenNoFolder">這台電腦沒有設定權杖資料夾，所以無法新增。</string>
     <string name="settingsDevicesTokenPaste">貼上 Claude 頁面顯示的代碼。</string>
     <string name="settingsDevicesTokenProvider">設定權杖</string>
+    <string name="settingsDevicesTokenTitle">建立設定權杖 %1$s</string>
     <string name="settingsDevicesTokenUnavailable">%1$s 沒有設定權杖資料夾，所以無法在那裡新增權杖。</string>
     <string name="settingsDevicesTokenUpdate">請更新 %1$s 上的 Infinitary，才能在那裡新增權杖。</string>
     <string name="settingsDevicesTryAgain">再試一次</string>

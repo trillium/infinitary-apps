@@ -773,6 +773,7 @@ The block sits directly in a `<figure>` with an `aria-label`:
   `from`, `to` (box ids), optional `label`, `dashed` and `sides` (`[fromSide, toSide]`, each `left`, `right`, `top` or `bottom`).
 
 `emit_card`'s body step (`src/core/pi/cardTool.ts`, after `verifyCardImages`) replaces each block with inline SVG in theme tokens through `drawCardDiagrams` (`src/shared/cardDiagram.ts`), so the shape lint and the size and 11 px checks read the drawing, every reader sees a still figure and a phone needs no update.
+A merge card's free-form part and free sections draw their diagram blocks the same way and refuse a fault as a part refusal (`src/core/pi/changePresentation.ts`).
 The layout is the pure module of `src/shared/glimmervoidLayout/`: text is budgeted in a mono face at 0.6 em a character, and a frame's edges are obstacles for wires and labels.
 
 Two kinds of finding come back from the layout:
@@ -780,7 +781,7 @@ Two kinds of finding come back from the layout:
 - **Faults refuse the card**, each with its fix: a box over a box, a box over a frame's title, a wire through a box, a frame title wider than its frame, a title cut mid-word, a wire label with no clear spot, and a drawing wider than 750 units, whose type would draw under 11 px.
   A box that overlaps another on purpose names it in `covers`.
   A block that is not JSON, names a box that is not there, reuses an id, or lights two boxes is refused the same way, with the field list.
-- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, a crowded side are named in the `emit_card` answer.
+- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, and a crowded side are named in the `emit_card` answer.
 
 Only a computer whose build lists the `card-diagrams` contract change (`src/shared/contract-changes/card-diagrams.md`) draws a block, and only a crewmate on such a computer is served the sentence that offers it (`CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS`).
 

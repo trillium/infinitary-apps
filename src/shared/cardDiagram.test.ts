@@ -293,6 +293,18 @@ describe("drawCardDiagrams", () => {
     );
   });
 
+  it("measures a frame title at the 11 px it is drawn at, so one that fits is not refused", () => {
+    // One default 220-wide box gives a 256-wide frame; 34 cells at 6.6 plus 24 inset is 248.4,
+    // which fits, where the 12.5 px measure (7.5 a cell) would call it 279.
+    const frameOf = (title: string) =>
+      figure({
+        boxes: [{ id: "a", title: "A", place: { at: [40, 40] } }],
+        frames: [{ id: "f", title, contains: ["a"] }],
+      });
+    expect(refusalOf(frameOf("x".repeat(34)))).toEqual([]);
+    expect(refusalOf(frameOf("x".repeat(36)))[0]).toMatch(/the title of frame f needs/);
+  });
+
   it("draws an idle state as an unfilled ring and the others as filled dots", () => {
     const { body } = drawCardDiagrams(
       figure({

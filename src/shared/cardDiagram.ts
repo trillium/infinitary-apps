@@ -2,6 +2,7 @@ import { parseDocument } from "htmlparser2";
 import { z } from "zod";
 import type { DomNode } from "./cardHeadings";
 import {
+  cellsOfText,
   DiagramInputError,
   type DiagramLayout,
   type LaidOutBox,
@@ -225,10 +226,12 @@ function purposeOf(diagram: Diagram): Set<string> {
 }
 
 const FRAME_TITLE_INSET = 12;
+/** A frame's title is drawn at 11 px in a mono face, 0.6 em a cell. */
+const FRAME_TITLE_CELL = 11 * 0.6;
 
 /** A frame's title is drawn this far in from its left edge; it must end this far in from the right. */
 function frameTitleWidthOf(title: string): number {
-  return lineWidthOf(title) + FRAME_TITLE_INSET * 2;
+  return cellsOfText(title) * FRAME_TITLE_CELL + FRAME_TITLE_INSET * 2;
 }
 
 function classified(label: string, diagram: Diagram, layout: DiagramLayout): DiagramReport {

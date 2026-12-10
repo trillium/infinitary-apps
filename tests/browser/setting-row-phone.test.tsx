@@ -44,7 +44,7 @@ test("at a Mac window's width the control stays beside the words", async () => {
       id="model"
       title="Model"
       description={<span data-words="">{WORDS}</span>}
-      control={<input data-field="" style={{ width: 288 }} />}
+      control={<input data-field="" style={{ width: 700 }} />}
     />,
   );
   const words = document.querySelector<HTMLElement>("[data-words]")?.getBoundingClientRect();

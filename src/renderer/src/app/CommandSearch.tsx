@@ -324,7 +324,7 @@ function SearchPanel({
               ? index === commands.length
                 ? m.commandFirstMatesGroup()
                 : undefined
-              : section
+              : section || typed
                 ? undefined
                 : command?.panel !== previousPanel
                   ? command?.panel

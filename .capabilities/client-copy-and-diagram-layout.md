@@ -1,0 +1,25 @@
+# Client copy export and Glimmervoid diagram layout
+
+- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Commits: `f118c3d8f` `503dfc859` `b75a901ec`
+- Upstream change: none
+
+## What
+
+One project's decisions and progress export as a read-only page by infinitary-client-copy-axi; pictures draw whole on the exported page. A pure layout module brings in Glimmervoid's wire router and box placement for diagrams.
+
+## Why
+
+The captain shows a client a read-only page of a project's decisions, and wants diagrams placed and wired without overlaps.
+
+## Where it lives
+
+src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
+
+## Checked against upstream
+
+git grep for clientCopy, client copy and glimmervoid over upstream main finds nothing.
+
+## For the merge
+
+Keep.

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-folder",
+      "reason": "Adds the fork's .capabilities folder, which lists each feature the fork changed from upstream with its reason, commits and upstream replacement; it changes no code a person runs."
+    }
+  ]
+}

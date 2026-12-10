@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "client-copy-pictures-full-size",
+      "reason": "Draws every picture of an exported client copy page whole and keeps folds from cutting them; the page is reached only through a crewmate's client copy command, which no person meets until a client copies runbook uses it, and its docs page is docs/client-copy.md."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cardBodyMarkup } from "@shared/cardBodyMarkup";
+import { SPELLINGS } from "@shared/codeNames";
 import { currentLanguage } from "@shared/i18n/current";
 import { formatDate } from "@shared/i18n/format";
 import { textDirection } from "@shared/i18n/languages";
@@ -11,23 +12,83 @@ import type { ClientCopy, ClientState, ClientTask } from "./projection";
  * the app's look. The page runs one script of its own, fixed text pinned by
  * its hash, that sizes each card's frame. Each card body sits in a sandboxed
  * frame that runs nothing and may fetch nothing, so the body the crew wrote
- * draws as it did in the app and can do no more than draw.
+ * draws as it did in the app and can do no more than draw: its pictures and
+ * proof logs, which a click opens in the app, are drawn for a page where no
+ * click opens anything (`PAGE_FRAME_STYLE`, `withLogLinesAsWords`).
  */
 
 const escapeText = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g, "&quot;");
 
-/** Fixed text, so the page's policy can name its hash and nothing else may run. */
+/**
+ * Fixed text, so the page's policy can name its hash and nothing else may run.
+ * A frame is as tall as its body, measured as the app's frame bridge measures
+ * it, and is measured again whenever the body's drawing changes size, such as
+ * a fold opening on a picture, since the body itself runs nothing to say so.
+ * The body is watched from the page: a frame's document may load before this
+ * script runs, and its load event then never reaches the listener.
+ *
+ * A watched frame stops scrolling. Where a browser draws scrollbars that take
+ * room, the first fit can find a scrollbar on the still-short frame and measure
+ * the body narrower than it draws once the scrollbar goes; the frame then keeps
+ * an empty scrollbar and every picture draws that much narrower.
+ */
 // i18n-exempt: page script, read by a browser
 const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
+  let watched = null;
   const fit = () => {
     const doc = frame.contentDocument;
-    if (doc?.documentElement) frame.style.height = doc.documentElement.scrollHeight + "px";
+    if (!doc?.body) return;
+    frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + "px";
+    if (watched === doc) return;
+    watched = doc;
+    doc.documentElement.style.overflow = "hidden";
+    new ResizeObserver(fit).observe(doc.documentElement);
   };
   frame.addEventListener("load", fit);
   fit();
 }`;
+
+const LOG_ATTRIBUTES = SPELLINGS.map((spelling) => `data-${spelling}-log`);
+
+/**
+ * The app's frame style, as a page with no picture viewer draws it. In the
+ * app a click opens a picture whole, so a group shows its first picture and
+ * thumbnails of the rest and any picture stops at 360 px tall; on the page no
+ * click opens anything, so every picture draws whole at the body's width, or
+ * its own when narrower: a group's pictures stack in order above its caption,
+ * none hides behind the "+N" tile, and nothing invites a click. Each selector
+ * is at least as specific as the app's group rule it overrides
+ * (`frameStylesheet.ts`) and comes after it, so it wins. The app's line break
+ * after the lead is a group's `::before`, which on a group marked
+ * `data-inf-new` is its New tag instead, so only an unmarked group loses it.
+ *
+ * A proof log's line is a button that opens the log's text in the app; that
+ * text is never on the page, so the line draws as its words
+ * (`withLogLinesAsWords`).
+ */
+// i18n-exempt: a stylesheet, not words
+const PAGE_FRAME_STYLE = `
+img { max-height: none; cursor: auto; }
+.inf-pictures { flex-direction: column; }
+.inf-pictures:not([data-inf-new])::before { content: none; }
+.inf-pictures > img:nth-of-type(n) {
+  position: static; width: auto; height: auto; max-width: 100%; margin: 0 0 var(--space-2);
+  object-fit: contain; border: 0; border-radius: 0; clip-path: none;
+}
+.inf-pictures:has(> img:nth-of-type(7))::after { content: none; }
+button:is(${LOG_ATTRIBUTES.map((name) => `[${name}]`).join(", ")}) {
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: auto;
+}`;
+
+/** A button tag that names a proof log, whatever its other attributes. */
+const LOG_BUTTON = new RegExp(`<button(?=\\s[^>]*\\b(?:${LOG_ATTRIBUTES.join("|")})=)`, "gi");
+
+/** Each proof log's button disabled, so a press or a Tab finds nothing there. */
+function withLogLinesAsWords(html: string): string {
+  return html.replace(LOG_BUTTON, "<button disabled");
+}
 
 const STATE_WORDS: Record<ClientState, () => string> = {
   planned: m.clientCopyStatePlanned,
@@ -45,12 +106,12 @@ const STEP_WORDS = {
 } as const;
 
 function frameDocument(body: string, style: string, language: string): string {
-  const { html } = cardBodyMarkup(body);
+  const html = withLogLinesAsWords(cardBodyMarkup(body).html);
   const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'";
   return (
     `<!doctype html><html lang="${escapeAttribute(language)}" dir="${textDirection(language)}"><head>` +
     `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">` +
-    `<base target="_blank"><style>${style}</style></head><body>${html}</body></html>`
+    `<base target="_blank"><style>${style}\n${PAGE_FRAME_STYLE}</style></head><body>${html}</body></html>`
   );
 }
 

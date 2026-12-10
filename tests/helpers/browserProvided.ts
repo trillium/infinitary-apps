@@ -7,6 +7,18 @@ import type { TaskBoard } from "@shared/tasks";
 import type { UpdateInstallOptions } from "@shared/update";
 import type { WriteAsk } from "@shared/writeAsk";
 
+/**
+ * A picture a test's card shows: where the crewmate writes it, its words and
+ * its size (./browserCardPictures.ts).
+ */
+export type SeedPicture = { path: string; alt: string; width: number; height: number };
+
+/**
+ * One closed card of a client copy page's task: its title, its body and the
+ * pictures its body names (./clientCopyPage.ts).
+ */
+export type ClientCopyCard = { title: string; body: string; pictures: SeedPicture[] };
+
 /** A Secrets use card's inputs, as the core's card builder takes them. */
 export type SecretUseCard = {
   use: SecretsView["uses"][number];
@@ -114,6 +126,7 @@ declare module "vitest/browser" {
     holdBootLine(milliseconds: number): Promise<void>;
     readerApprovalCardBody(asks: WriteAsk[], joined: string[]): Promise<string>;
     secretUseCardBody(card: SecretUseCard, offers?: "once" | "none"): Promise<string>;
+    clientCopyPage(cards: ClientCopyCard[]): Promise<string>;
     homeUpdateInstall(
       options?: UpdateInstallOptions,
     ): Promise<{ update: HomeUpdate; windowAsked: Record<string, unknown>[] }>;

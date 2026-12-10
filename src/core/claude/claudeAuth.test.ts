@@ -28,7 +28,7 @@ import {
 } from "../../../tests/helpers/claudeAuthClient";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { isNonTerminalFailureReason } from "../accounts/credentialHealth";
-import { asAView } from "../askedFromAView";
+import { asAView, asAWebPage } from "../askedFromAView";
 import type { HostKeychain } from "../host";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import { readClaudeAccess } from "./claudeAccess";
@@ -1088,6 +1088,16 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
     expect(client.seen.browser).toBe(NO_BROWSER);
     expect(opened).toEqual([CODE_PAGE]);
     expect(client.seen.pasted).toBe("good-code#s1");
+  });
+
+  it("opens no browser on the first mate's computer for a web view page, which shows the link and takes the code", async () => {
+    const client = pasteClient();
+    const { relay, notices } = pasting(async () => "good-code#s1");
+    relay.openExternal = vi.fn();
+    await asAWebPage(() => login(computer(accountDir("web-page"), client.run, false), relay));
+    expect([client.seen.browser, client.seen.pasted]).toEqual([NO_BROWSER, "good-code#s1"]);
+    expect(relay.openExternal).not.toHaveBeenCalled();
+    expect(notices).toContainEqual(expect.objectContaining({ kind: "auth_url", url: CODE_PAGE }));
   });
 
   it("lets the client open its browser for the first mate's own window", async () => {

@@ -67,6 +67,7 @@ export const STAGE_ONLY_EXPORTS: readonly string[] = [
  * The blocked-by and wait projections and the shared minute clock draw nothing themselves.
  * The pin button's Pin and Unpin words, and which pinned work is past the board's week, draw nothing.
  * The keys that walk a menu and a popover's open-and-close motion draw nothing either.
+ * A task key written with its project's name, the names a panel reads for it and the context that carries them are words, not a look.
  */
 export const HELPER_EXPORTS: readonly string[] = [
   "AUTOMATION_STATE_TONES",
@@ -115,6 +116,10 @@ export const HELPER_EXPORTS: readonly string[] = [
   "useRestLabel",
   "usePanelTaskKeys",
   "litTaskIn",
+  "displayTaskKey",
+  "KeyLabelsContext",
+  "useDrawnKey",
+  "usePanelKeyLabels",
   "PIN_LABEL",
   "PIN_WORDS",
   "UNPIN_LABEL",

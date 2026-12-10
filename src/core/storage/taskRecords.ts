@@ -989,8 +989,9 @@ export class TaskStore {
    * task by id or, failing that, by stored key, as `get` then an exact key read
    * resolve it: trimmed of what JavaScript's `trim` takes and upper-cased for
    * the key. A reference is recorded as the resolved task's key or id
-   * (`keyOrId`), never as a project's name written before a number, which
-   * this statement does not read.
+   * (`keyOrId`), or as its id where a new task's shape names it by id, never
+   * as a project's name written before a number, which this statement does
+   * not read.
    */
   heldByLiveWork(): Set<string> {
     const named = (ref: string) =>

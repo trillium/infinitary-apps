@@ -14,9 +14,11 @@ import {
   reachAllows,
   startWebView,
   tailnetAddress,
+  tailnetInterfaceAddresses,
   type WebView,
   webViewAddress,
   webViewAsked,
+  webViewAsksAllTailnet,
   webViewLink,
   webViewReach,
 } from "./webView";
@@ -363,6 +365,49 @@ describe("the tailnet alone", () => {
       expect(peerIsOurs(bad), String(bad)).toBe(false);
     expect(onTailnet("100.127.255.255")).toBe(true);
     expect(onTailnet("100.128.0.0")).toBe(false);
+  });
+});
+
+describe("every tailnet address", () => {
+  const entry = (address: string, internal = false) =>
+    ({ address, internal, family: address.includes(":") ? "IPv6" : "IPv4" }) as never;
+  const interfaces = {
+    lo0: [entry("127.0.0.1", true), entry("::1", true)],
+    en0: [entry("192.168.1.20"), entry("fe80::1")],
+    utun4: [entry("fd7a:115c:a1e0::5"), entry("100.101.102.103"), entry("fd7a:115c:a1e0::5")],
+    utun5: [entry("100.64.0.9")],
+  };
+  it("takes the word `tailnet` for every Tailscale address, not one", () => {
+    expect(webViewAsksAllTailnet("tailnet")).toBe(true);
+    expect(webViewAsksAllTailnet(" Tailnet ")).toBe(true);
+    expect(webViewAsksAllTailnet("1")).toBe(false);
+    expect(webViewAsksAllTailnet("100.101.102.103")).toBe(false);
+    expect(webViewAddress("tailnet")).toBeUndefined();
+  });
+  it("lists this Mac's Tailscale addresses once each, IPv4 before IPv6, and no other", () => {
+    expect(tailnetInterfaceAddresses(interfaces)).toEqual([
+      "100.101.102.103",
+      "100.64.0.9",
+      "fd7a:115c:a1e0::5",
+    ]);
+    expect(tailnetInterfaceAddresses({ en0: interfaces.en0, lo0: interfaces.lo0 })).toEqual([]);
+  });
+  it("starts on loopback and says which tailnet address would not bind, rather than refusing", async () => {
+    const { web, lines } = await serve({}, { setting: "tailnet", interfaces });
+    expect(web.addresses).toHaveLength(1);
+    expect(web.addresses[0]).toMatch(/^127\.0\.0\.1:/);
+    expect(web.phoneLink).toBeNull();
+    expect(lines.filter((line) => line.includes("could not listen at"))).toHaveLength(3);
+  });
+  it("listens on loopback alone when this Mac has no tailnet address", async () => {
+    const { web } = await serve({}, { setting: "tailnet", interfaces: {} });
+    expect(web.addresses).toHaveLength(1);
+    expect(web.phoneLink).toBeNull();
+  });
+  it("lets a Tailscale address name one address still, as before", async () => {
+    await expect(serve({}, { setting: "192.168.1.20", interfaces })).rejects.toThrow(
+      /not a Tailscale address/,
+    );
   });
 });
 

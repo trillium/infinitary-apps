@@ -524,6 +524,11 @@ export type FirstmateApi = {
    * The card overlay (docs/card-overlay.md): its switch and key, this
    * computer's own, and the calls only the overlay's own page makes.
    */
+  /** This computer's web view switch and the links it hands out (docs/web-view.md, "The setting"). */
+  webView: {
+    state: () => Promise<import("./webViewSetting").WebViewState>;
+    set: (on: boolean) => Promise<import("./webViewSetting").WebViewState>;
+  };
   cardOverlay: {
     settings: () => Promise<import("./cardOverlay").CardOverlay>;
     onSettings: (listener: (value: import("./cardOverlay").CardOverlay) => void) => () => void;

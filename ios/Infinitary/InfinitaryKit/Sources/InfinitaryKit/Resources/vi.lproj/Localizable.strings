@@ -2629,6 +2629,7 @@
 "panelChangeSideBySideViews" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";
 "panelChangeStartAtLogin" = "Khởi chạy khi đăng nhập";
 "panelChangeSummaryPoint" = "Thời điểm tóm tắt các cuộc trò chuyện dài";
+"panelChangeTaskKeyNames" = "Viết khóa tác vụ bằng tên dự án";
 "panelChangeTheme" = "Chủ đề";
 "panelChangeUpdateChannel" = "Loại bản cập nhật bạn nhận";
 "panelChangeUpdateCheck" = "Kiểm tra bản cập nhật";
@@ -4919,6 +4920,18 @@
 "settingsGeneralShowInDockDescription" = "Tắt để ẩn biểu tượng trên Dock trong khi cửa sổ vẫn mở.";
 "settingsGeneralStartAtLogin" = "Khởi chạy khi đăng nhập";
 "settingsGeneralStartAtLoginDescription" = "Mở Infinitary khi bạn đăng nhập vào máy tính.";
+"settingsGeneralWebView" = "Chế độ xem web";
+"settingsGeneralWebViewCode" = "Mã của liên kết chế độ xem web, để mở bằng camera điện thoại";
+"settingsGeneralWebViewCopied" = "Đã sao chép";
+"settingsGeneralWebViewCopy" = "Sao chép liên kết";
+"settingsGeneralWebViewDescription" = "Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.";
+"settingsGeneralWebViewLaunch" = "Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.";
+"settingsGeneralWebViewLinkFor" = "Liên kết cho %1$@";
+"settingsGeneralWebViewLinksNote" = "Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.";
+"settingsGeneralWebViewListeningFull" = "Đang lắng nghe tại %1$@. Một trang hành động như bạn.";
+"settingsGeneralWebViewListeningWatch" = "Đang lắng nghe tại %1$@. Một trang chỉ được xem.";
+"settingsGeneralWebViewNoTailnet" = "Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.";
+"settingsGeneralWebViewProblem" = "Chế độ xem web không bật được: %1$@";
 "settingsGeneralYourPanels" = "Bảng của bạn";
 "settingsGeneralYourPanelsOn" = "Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.";
 "settingsGeneralYourPanelsSafeMode" = "Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.";

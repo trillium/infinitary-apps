@@ -2629,6 +2629,7 @@
 "panelChangeSideBySideViews" = "在寬視窗中並排顯示檢視";
 "panelChangeStartAtLogin" = "登入時啟動";
 "panelChangeSummaryPoint" = "長對話何時摘要";
+"panelChangeTaskKeyNames" = "以專案名稱書寫任務鍵";
 "panelChangeTheme" = "主題";
 "panelChangeUpdateChannel" = "接收哪些更新";
 "panelChangeUpdateCheck" = "檢查更新";
@@ -4919,6 +4920,18 @@
 "settingsGeneralShowInDockDescription" = "關閉後會隱藏 Dock 圖像，視窗仍會保留。";
 "settingsGeneralStartAtLogin" = "登入時啟動";
 "settingsGeneralStartAtLoginDescription" = "登入時啟動 Infinitary。";
+"settingsGeneralWebView" = "網頁檢視";
+"settingsGeneralWebViewCode" = "網頁檢視連結的 QR 碼，用手機相機開啟";
+"settingsGeneralWebViewCopied" = "已拷貝";
+"settingsGeneralWebViewCopy" = "拷貝連結";
+"settingsGeneralWebViewDescription" = "在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。";
+"settingsGeneralWebViewLaunch" = "這次執行是以 INFINITARY_WEB_VIEW 啟動的，因此每次啟動 Infinitary 時網頁檢視也會啟動。";
+"settingsGeneralWebViewLinkFor" = "%1$@ 的連結";
+"settingsGeneralWebViewLinksNote" = "每次啟動都會產生新連結。任何拿到連結的人都能開啟網頁檢視，請只分享給你自己的裝置。";
+"settingsGeneralWebViewListeningFull" = "正在監聽 %1$@。網頁以你的身分操作。";
+"settingsGeneralWebViewListeningWatch" = "正在監聽 %1$@。網頁只能檢視。";
+"settingsGeneralWebViewNoTailnet" = "這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。";
+"settingsGeneralWebViewProblem" = "網頁檢視未能啟動：%1$@";
 "settingsGeneralYourPanels" = "你的面板";
 "settingsGeneralYourPanelsOn" = "你的大副為你製作的面板，以及你加入的面板。關閉後會把它們全部撤下，直到你重新開啟。";
 "settingsGeneralYourPanelsSafeMode" = "程式兩次在啟動後不久就關閉，所以已將它們關閉。準備好時再重新開啟。";

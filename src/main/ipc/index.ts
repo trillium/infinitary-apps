@@ -54,6 +54,7 @@ import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
+import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -106,6 +107,8 @@ export type IpcOptions = {
   keyReminders: KeyReminderStore;
   /** The card overlay's switch, key and panel (docs/card-overlay.md). */
   cardOverlay: CardOverlayHost;
+  /** The web view's switch (docs/web-view.md, "The setting"). */
+  webView: WebViewControl;
   host: HostCapabilities;
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
@@ -123,6 +126,7 @@ export function registerIpc(options: IpcOptions): void {
     shell,
     keyReminders,
     cardOverlay,
+    webView,
     host,
     frameMounts,
     fileViews,
@@ -245,6 +249,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:keyboard:reminders:set", rendererSource, (_event, next) =>
     keyReminders.change(next),
   );
+  // The web view's switch and where it listens, for this computer's own window alone (docs/web-view.md).
+  handleInvoke("inf:webview:state", rendererSource, () => webView.state());
+  handleInvoke("inf:webview:set", rendererSource, (_event, on) => webView.set(on));
   handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
   handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.

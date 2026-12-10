@@ -981,7 +981,11 @@ export class TaskService {
           this.writer,
           record,
           kind,
-          target ? keyOrId(target) : ref,
+          // Written as an id, a reference stays that id: some readers look their
+          // task up by id alone, such as a plan part's outside-event wait and a
+          // review's builder. Any other form saves as the stored key or id, so a
+          // project's name written before a number never outlives a rename.
+          target ? (ref.trim() === target.id ? target.id : keyOrId(target)) : ref,
           target,
           actor,
           at,

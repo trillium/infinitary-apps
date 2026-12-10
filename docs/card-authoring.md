@@ -685,7 +685,7 @@ A script is for behavior - drawing a `<canvas>`, toggling a view, wiring a contr
   A crewmate's card may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
-  There is no drawing helper: a script that wants a figure writes the SVG itself.
+  A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.
 - The card must still read without its script: the frame renders the markup first, and a script that fails leaves only the markup.
 - A script that moves a figure sits inside that `<figure>`, one per figure in its own scope (`document.currentScript.closest("figure")` finds it), and the card stays prose; a script anywhere else makes the card a preview (The preview is the decision, above).
   It moves on the captain's press or drag, one pass, never on arrival and never in a loop, and reads `--dur-med` or `--dur-slow`, which the frame zeroes under reduced motion, so every move is then a cut; a duration written into the script is not zeroed (Figures, below).
@@ -744,8 +744,46 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
   Its script sits inside the figure and its style in attributes: a `<style>` sheet makes the card a preview.
   `CARD_AUTHORING` carries the rule; the recipe is the design skill's Motion section.
 
-There is no helper to call.
-Every mark is ordinary SVG that any body - scripted or not - can carry.
+No figure has a helper except a box-and-wire figure, which may be written as data and drawn by the app ("Diagrams" below).
+Every other mark is ordinary SVG that any body - scripted or not - can carry.
+
+### Diagrams
+
+A figure of boxes and wires may be written as data and drawn by the app (FORK-99).
+It is for box-and-wire figures only and never a default shape: no figure shape is prescribed, and a chart, a timeline or a picture of the thing itself stays the author's own SVG.
+
+The block sits directly in a `<figure>` with an `aria-label`:
+
+```html
+<figure aria-label="How a card is drawn">
+  <script type="application/json" data-inf-diagram>
+    {"boxes":[{"id":"agent","title":"Agent","lines":["writes the data"],"place":{"at":[40,40]},"width":180},
+              {"id":"app","title":"App","place":{"near":{"of":"agent","side":"right","gap":90}},"width":180,"lit":true,"state":"ok"}],
+     "wires":[{"from":"agent","to":"app","label":"emit"}]}
+  </script>
+</figure>
+```
+
+- **Boxes.**
+  `id`, `title`, up to six `lines`, and `place`: `{"at":[x,y]}`, `{"near":{"of","side","gap"}}`, `"aside"` (to the right of the others) or `"step"` (a numbered band, ordered by the wires' dependencies).
+  Optional `width` (default 220), `lit` (on one box at most; it takes the figure's one accent), `state` (`ok`, `warn`, `danger` or `idle`, drawn as a status dot) and `covers` (ids of boxes or frames it overlaps on purpose).
+- **Frames.**
+  `id`, `title`, `contains` (box ids); the frame grows around its boxes and the wires that stay inside it.
+- **Wires.**
+  `from`, `to` (box ids), optional `label`, `dashed` and `sides` (`[fromSide, toSide]`, each `left`, `right`, `top` or `bottom`).
+
+`emit_card`'s body step (`src/core/pi/cardTool.ts`, after `verifyCardImages`) replaces each block with inline SVG in theme tokens through `drawCardDiagrams` (`src/shared/cardDiagram.ts`), so the shape lint and the size and 11 px checks read the drawing, every reader sees a still figure and a phone needs no update.
+A merge card's free-form part and free sections draw their diagram blocks the same way and refuse a fault as a part refusal (`src/core/pi/changePresentation.ts`).
+The layout is the pure module of `src/shared/glimmervoidLayout/`: text is budgeted in a mono face at 0.6 em a character, and a frame's edges are obstacles for wires and labels.
+
+Two kinds of finding come back from the layout:
+
+- **Faults refuse the card**, each with its fix: a box over a box, a box over a frame's title, a wire through a box, a frame title wider than its frame, a title cut mid-word, a wire label with no clear spot, and a drawing wider than 750 units, whose type would draw under 11 px.
+  A box that overlaps another on purpose names it in `covers`.
+  A block that is not JSON, names a box that is not there, reuses an id, or lights two boxes is refused the same way, with the field list.
+- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, and a crowded side are named in the `emit_card` answer.
+
+Only a computer whose build lists the `card-diagrams` contract change (`src/shared/contract-changes/card-diagrams.md`) draws a block, and only a crewmate on such a computer is served the sentence that offers it (`CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS`).
 
 ### Card width
 

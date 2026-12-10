@@ -73,3 +73,20 @@ export function askingViewActor():
     ...(from.changes !== undefined ? { viewChanges: from.changes } : {}),
   };
 }
+
+const askedByWebPage = new AsyncLocalStorage<true>();
+
+/**
+ * Runs a web view page's request (docs/web-view.md, "Signing in from a
+ * page"). A Claude sign-in asked from a page starts no browser here: the
+ * page opens the link it shows from the press. It is not a paired view: it
+ * has no device, and nothing else `asAView` changes applies to it. The
+ * marker holds only where this program's core answers the page directly.
+ */
+export function asAWebPage<T>(work: () => T): T {
+  return askedByWebPage.run(true, work);
+}
+
+export function askedFromAWebPage(): boolean {
+  return askedByWebPage.getStore() === true;
+}

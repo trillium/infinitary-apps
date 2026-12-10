@@ -2629,6 +2629,7 @@
 "panelChangeSideBySideViews" = "Mostrar as visualizações lado a lado em janelas largas";
 "panelChangeStartAtLogin" = "Abrir ao iniciar a sessão";
 "panelChangeSummaryPoint" = "Quando conversas longas são resumidas";
+"panelChangeTaskKeyNames" = "Escrever as chaves de tarefa com o nome do projeto";
 "panelChangeTheme" = "Tema";
 "panelChangeUpdateChannel" = "Quais atualizações você recebe";
 "panelChangeUpdateCheck" = "Verificar atualizações";
@@ -4919,6 +4920,18 @@
 "settingsGeneralShowInDockDescription" = "Desligado oculta o ícone do Dock, e a janela continua.";
 "settingsGeneralStartAtLogin" = "Abrir ao fazer login";
 "settingsGeneralStartAtLoginDescription" = "Abre o Infinitary quando você faz login.";
+"settingsGeneralWebView" = "Visualização web";
+"settingsGeneralWebViewCode" = "Código do link da visualização web, para abrir com a câmera do celular";
+"settingsGeneralWebViewCopied" = "Copiado";
+"settingsGeneralWebViewCopy" = "Copiar link";
+"settingsGeneralWebViewDescription" = "Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.";
+"settingsGeneralWebViewLaunch" = "Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.";
+"settingsGeneralWebViewLinkFor" = "Link de %1$@";
+"settingsGeneralWebViewLinksNote" = "Cada início cria novos links. Quem tiver um link pode abrir a visualização web, então compartilhe só com os seus próprios dispositivos.";
+"settingsGeneralWebViewListeningFull" = "Ouvindo em %1$@. Uma página age como você.";
+"settingsGeneralWebViewListeningWatch" = "Ouvindo em %1$@. Uma página só observa.";
+"settingsGeneralWebViewNoTailnet" = "Este computador não tem endereço Tailscale, então só ele pode abrir.";
+"settingsGeneralWebViewProblem" = "A visualização web não iniciou: %1$@";
 "settingsGeneralYourPanels" = "Seus painéis";
 "settingsGeneralYourPanelsOn" = "Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.";
 "settingsGeneralYourPanelsSafeMode" = "Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.";

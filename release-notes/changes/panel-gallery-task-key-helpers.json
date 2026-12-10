@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-gallery-task-key-helpers",
+      "reason": "Names the panel library's four task-key helpers as exports the design-fixture gallery leaves out because they draw nothing, so its coherence test passes again; nothing a person sees changes."
+    }
+  ]
+}

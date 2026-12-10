@@ -2629,6 +2629,7 @@
 "panelChangeSideBySideViews" = "Show views side by side on wide windows";
 "panelChangeStartAtLogin" = "Start at login";
 "panelChangeSummaryPoint" = "When long conversations are summarized";
+"panelChangeTaskKeyNames" = "Write task keys with the project's name";
 "panelChangeTheme" = "Theme";
 "panelChangeUpdateChannel" = "Which updates you get";
 "panelChangeUpdateCheck" = "Check for updates";
@@ -4919,6 +4920,18 @@
 "settingsGeneralShowInDockDescription" = "Off hides the dock icon while the window stays.";
 "settingsGeneralStartAtLogin" = "Start at login";
 "settingsGeneralStartAtLoginDescription" = "Launch Infinitary when you sign in.";
+"settingsGeneralWebView" = "Web view";
+"settingsGeneralWebViewCode" = "Code for the web view link, to open it from a phone's camera";
+"settingsGeneralWebViewCopied" = "Copied";
+"settingsGeneralWebViewCopy" = "Copy link";
+"settingsGeneralWebViewDescription" = "Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.";
+"settingsGeneralWebViewLaunch" = "This run was started with INFINITARY_WEB_VIEW, so the web view also starts whenever Infinitary starts.";
+"settingsGeneralWebViewLinkFor" = "Link for %1$@";
+"settingsGeneralWebViewLinksNote" = "Each start makes new links. Anyone who has a link can open the web view, so share it only with your own devices.";
+"settingsGeneralWebViewListeningFull" = "Listening at %1$@. A page acts as you.";
+"settingsGeneralWebViewListeningWatch" = "Listening at %1$@. A page only watches.";
+"settingsGeneralWebViewNoTailnet" = "This computer has no Tailscale address, so only this computer can open it.";
+"settingsGeneralWebViewProblem" = "The web view did not start: %1$@";
 "settingsGeneralYourPanels" = "Your panels";
 "settingsGeneralYourPanelsOn" = "The panels your first mate built for you and the ones you added. Off takes them all down until you turn them back on.";
 "settingsGeneralYourPanelsSafeMode" = "Turned off after the app closed twice just after starting. Turn them back on when you are ready.";

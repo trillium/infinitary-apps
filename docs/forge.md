@@ -2271,6 +2271,7 @@ In the pull request, which cannot run the part, the view's heading is its captio
 A story may carry a free-form part: the crewmate's own account of what changed, as HTML, which the merge card draws under What changed in place of the `whatChanged` bullets.
 It follows the card rules' picture-first default: a figure or picture of each change, one sentence beside each, and the rest folded in `<details>`.
 `whatChangedPart` names its file, in the task's card body folder or by an absolute path in its evidence folder; preparation reads it as emit_card reads a `body_file` and checks it as a card body, with the figure-type and escaped-markup checks.
+It draws a box-and-wire diagram block in the part, and in a free section, as emit_card does, and refuses the part when its drawing has a fault (`docs/card-authoring.md`, "Diagrams").
 It refuses a part with a question, field or button, since the merge card's only answer is the app's merge action, and a part that loads a font.
 Each picture or recording the part names by its path is checked and kept as a card body's are, saved among the story's media and named in the part by the story's own copy; the merge card names the card's copies instead.
 The saved part counts toward the story's 60,000-character limit, and a changed part is a new story revision.

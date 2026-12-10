@@ -20,6 +20,7 @@ import {
   voiceClipSchema,
   voiceStatusSchema,
 } from "../voice";
+import { webViewStateSchema } from "../webViewSetting";
 import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
@@ -196,6 +197,20 @@ export const shellChannels = {
     surface: "host",
     request: z.tuple([savedCardOverlaySchema]),
     response: cardOverlaySetSchema,
+  },
+  // The web view's switch and where it listens, with the links a person opens, for this computer's
+  // own window alone (docs/web-view.md, "The setting"): a link holds the run's token.
+  "inf:webview:state": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: webViewStateSchema,
+  },
+  "inf:webview:set": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
   },
   // The overlay's page starts: the card the newest notification was about, never taken from the
   // click, and this opening's message - the window's unsent one, words kept from an earlier overlay,

@@ -2629,6 +2629,7 @@
 "panelChangeSideBySideViews" = "広いウィンドウでビューを並べて表示";
 "panelChangeStartAtLogin" = "ログイン時に起動";
 "panelChangeSummaryPoint" = "長い会話を要約するタイミング";
+"panelChangeTaskKeyNames" = "タスクキーをプロジェクト名で表示";
 "panelChangeTheme" = "テーマ";
 "panelChangeUpdateChannel" = "受け取るアップデート";
 "panelChangeUpdateCheck" = "アップデートを確認";
@@ -4919,6 +4920,18 @@
 "settingsGeneralShowInDockDescription" = "オフにすると、ウインドウはそのままで Dock のアイコンが非表示になります。";
 "settingsGeneralStartAtLogin" = "サインイン時に起動";
 "settingsGeneralStartAtLoginDescription" = "サインインしたときに Infinitary を起動します。";
+"settingsGeneralWebView" = "Webビュー";
+"settingsGeneralWebViewCode" = "Webビューのリンクのコード。スマートフォンのカメラで開けます";
+"settingsGeneralWebViewCopied" = "コピーしました";
+"settingsGeneralWebViewCopy" = "リンクをコピー";
+"settingsGeneralWebViewDescription" = "このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。";
+"settingsGeneralWebViewLaunch" = "この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。";
+"settingsGeneralWebViewLinkFor" = "%1$@のリンク";
+"settingsGeneralWebViewLinksNote" = "起動のたびに新しいリンクになります。リンクを持つ人は誰でもWebビューを開けるので、自分のデバイスだけで共有してください。";
+"settingsGeneralWebViewListeningFull" = "%1$@で待ち受け中です。ページはあなたとして操作します。";
+"settingsGeneralWebViewListeningWatch" = "%1$@で待ち受け中です。ページは見るだけです。";
+"settingsGeneralWebViewNoTailnet" = "このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。";
+"settingsGeneralWebViewProblem" = "Webビューを開始できませんでした: %1$@";
 "settingsGeneralYourPanels" = "あなたのパネル";
 "settingsGeneralYourPanelsOn" = "一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。";
 "settingsGeneralYourPanelsSafeMode" = "起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。";

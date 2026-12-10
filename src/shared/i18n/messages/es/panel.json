@@ -69,6 +69,7 @@
   "panelChangeSideBySideViews": "Mostrar las vistas lado a lado en ventanas anchas",
   "panelChangeStartAtLogin": "Abrir al iniciar sesión",
   "panelChangeSummaryPoint": "Cuándo se resumen las conversaciones largas",
+  "panelChangeTaskKeyNames": "Escribir las claves de tareas con el nombre del proyecto",
   "panelChangeTheme": "Tema",
   "panelChangeUpdateChannel": "Qué actualizaciones recibes",
   "panelChangeUpdateCheck": "Buscar actualizaciones",

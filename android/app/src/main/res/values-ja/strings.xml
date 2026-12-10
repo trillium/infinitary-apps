@@ -2940,6 +2940,7 @@
     <string name="panelChangeSideBySideViews">広いウィンドウでビューを並べて表示</string>
     <string name="panelChangeStartAtLogin">ログイン時に起動</string>
     <string name="panelChangeSummaryPoint">長い会話を要約するタイミング</string>
+    <string name="panelChangeTaskKeyNames">タスクキーをプロジェクト名で表示</string>
     <string name="panelChangeTheme">テーマ</string>
     <string name="panelChangeUpdateChannel">受け取るアップデート</string>
     <string name="panelChangeUpdateCheck">アップデートを確認</string>
@@ -5506,6 +5507,18 @@
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">%1$s件のタスクを消去しました。</item>
     </plurals>
+    <string name="settingsGeneralWebView">Webビュー</string>
+    <string name="settingsGeneralWebViewCode">Webビューのリンクのコード。スマートフォンのカメラで開けます</string>
+    <string name="settingsGeneralWebViewCopied">コピーしました</string>
+    <string name="settingsGeneralWebViewCopy">リンクをコピー</string>
+    <string name="settingsGeneralWebViewDescription">このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。</string>
+    <string name="settingsGeneralWebViewLaunch">この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。</string>
+    <string name="settingsGeneralWebViewLinkFor">%1$sのリンク</string>
+    <string name="settingsGeneralWebViewLinksNote">起動のたびに新しいリンクになります。リンクを持つ人は誰でもWebビューを開けるので、自分のデバイスだけで共有してください。</string>
+    <string name="settingsGeneralWebViewListeningFull">%1$sで待ち受け中です。ページはあなたとして操作します。</string>
+    <string name="settingsGeneralWebViewListeningWatch">%1$sで待ち受け中です。ページは見るだけです。</string>
+    <string name="settingsGeneralWebViewNoTailnet">このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。</string>
+    <string name="settingsGeneralWebViewProblem">Webビューを開始できませんでした: %1$s</string>
     <string name="settingsGeneralYourPanels">あなたのパネル</string>
     <string name="settingsGeneralYourPanelsOn">一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。</string>
     <string name="settingsGeneralYourPanelsSafeMode">起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。</string>

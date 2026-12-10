@@ -32,6 +32,7 @@ import { UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
 import { useSignInsInSecrets, WebsiteSignInsSection } from "./WebsiteSignInsSection";
+import { WebViewSection } from "./WebViewSection";
 
 // Re-exported for the sections that grew up importing them from here.
 export { SectionLabel, SettingRow } from "./settingRows";
@@ -696,6 +697,8 @@ export function GeneralTab() {
       <OrganizationSection />
       <ClaudePolicySection />
       <SharingSection />
+      {/* This computer's own: a browser page's copy finds nothing to show. */}
+      <WebViewSection />
       {/* In Secrets wherever this window offers it (WebsiteSignInsSection.tsx). */}
       {!signInsInSecrets && <WebsiteSignInsSection />}
       <LocalSeatSection />

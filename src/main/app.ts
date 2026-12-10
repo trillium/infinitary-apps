@@ -134,7 +134,7 @@ import {
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
-import { startWebViewIfAsked } from "./webView/start";
+import { webViewControlFor } from "./webView/start";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
@@ -1307,19 +1307,30 @@ export async function startApp(
         ...(overlayMarks ? { mark: (line: string) => console.info(`[card overlay] ${line}`) } : {}),
       });
       cardOverlay.controller.subscribe((value) => broadcast("inf:overlay:settings", value));
+      const webView = webViewControlFor({
+        shell,
+        mainDir,
+        dataDir,
+        keyReminders: reminders,
+        cardOverlay,
+      });
       registerIpc({
         rendererSource,
         dataDir,
         shell,
         keyReminders: reminders,
         cardOverlay,
+        webView,
         host,
         frameMounts,
         fileViews,
         voice: { place: voicePlace, helper: voiceHelper },
         reset: resets.inApp(shell, secrets?.authentication),
       });
-      startWebViewIfAsked({ shell, mainDir, dataDir, keyReminders: reminders, cardOverlay });
+      webView
+        .open()
+        .catch((caught) => console.warn("[infinitary] web view did not start:", caught));
+      app.once("will-quit", () => void webView.close());
       handleVoiceModelProtocol(voiceModel);
       handleFrameProtocol({
         mounts: frameMounts,

@@ -2731,6 +2731,7 @@ panelChangeShowWhatsNew
 panelChangeSideBySideViews		
 panelChangeStartAtLogin		
 panelChangeSummaryPoint		
+panelChangeTaskKeyNames		
 panelChangeTheme		
 panelChangeUpdateChannel		
 panelChangeUpdateCheck		
@@ -5113,6 +5114,18 @@ settingsGeneralShowInDockDescription
 settingsGeneralStartAtLogin		
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
+settingsGeneralWebView		
+settingsGeneralWebViewCode		
+settingsGeneralWebViewCopied		
+settingsGeneralWebViewCopy		
+settingsGeneralWebViewDescription		
+settingsGeneralWebViewLaunch		
+settingsGeneralWebViewLinkFor	address	
+settingsGeneralWebViewLinksNote		
+settingsGeneralWebViewListeningFull	addresses	
+settingsGeneralWebViewListeningWatch	addresses	
+settingsGeneralWebViewNoTailnet		
+settingsGeneralWebViewProblem	reason	
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		

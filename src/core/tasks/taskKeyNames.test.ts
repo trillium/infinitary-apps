@@ -27,34 +27,31 @@ function setup(names: { id: string; name: string; key?: string }[]) {
 }
 
 describe("resolving a task by project name and number", () => {
-  const tasks = setup([{ id: "r1", name: "Interceptor", key: "INTE" }]);
+  const tasks = setup([{ id: "r1", name: "Lighthouse", key: "LIGH" }]);
   const one = tasks.create({ id: "a", title: "A", prompt: "p", repoId: "r1" });
   const two = tasks.create({ id: "b", title: "B", prompt: "p", repoId: "r1" });
 
   it("reads the stored key as before, in any case", () => {
-    expect([one.key, two.key]).toEqual(["INTE-1", "INTE-2"]);
-    expect(tasks.resolve("inte-2")?.id).toBe("b");
+    expect([one.key, two.key]).toEqual(["LIGH-1", "LIGH-2"]);
+    expect(tasks.resolve("ligh-2")?.id).toBe("b");
   });
 
-  it.each([
-    "interceptor-2",
-    "Interceptor-2",
-    "INTERCEPTOR – 2",
-    "interceptor 2",
-    "  interceptor-2 ",
-  ])("reads %s as INTE-2", (written) => {
-    expect(tasks.resolve(written)?.id).toBe("b");
-    expect(tasks.byKey(written)?.key).toBe("INTE-2");
-  });
+  it.each(["lighthouse-2", "Lighthouse-2", "LIGHTHOUSE – 2", "lighthouse 2", "  lighthouse-2 "])(
+    "reads %s as LIGH-2",
+    (written) => {
+      expect(tasks.resolve(written)?.id).toBe("b");
+      expect(tasks.byKey(written)?.key).toBe("LIGH-2");
+    },
+  );
 
   it("names no task for a name with no such number or no such project", () => {
-    expect(tasks.resolve("interceptor-9")).toBeUndefined();
+    expect(tasks.resolve("lighthouse-9")).toBeUndefined();
     expect(tasks.resolve("scratch-1")).toBeUndefined();
   });
 
   it("finds the project by its name part, a stored key first", () => {
-    expect(tasks.projects.byKeyOrName("Interceptor")?.key).toBe("INTE");
-    expect(tasks.projects.byKeyOrName("inte")?.key).toBe("INTE");
+    expect(tasks.projects.byKeyOrName("Lighthouse")?.key).toBe("LIGH");
+    expect(tasks.projects.byKeyOrName("ligh")?.key).toBe("LIGH");
     expect(tasks.projects.byKeyOrName("nothing")).toBeUndefined();
   });
 
@@ -68,14 +65,14 @@ describe("resolving a task by project name and number", () => {
         kind: "implement",
         rigor_ask: "standard",
         autonomy_ask: false,
-        basis: "interceptor-1",
+        basis: "lighthouse-1",
       },
     });
-    expect(tasks.get(build.id)?.shape).toMatchObject({ basis: "INTE-1" });
+    expect(tasks.get(build.id)?.shape).toMatchObject({ basis: "LIGH-1" });
   });
 
   it("leaves byKey exact, so a key being free is never confused with a name", () => {
-    expect(tasks.projects.byKey("interceptor")).toBeUndefined();
+    expect(tasks.projects.byKey("lighthouse")).toBeUndefined();
   });
 });
 

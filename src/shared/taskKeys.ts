@@ -75,7 +75,7 @@ export function splitTaskKey(key: string): TaskKeySplit | null {
 
 /**
  * The Task keys setting (descriptive task keys): the window may draw a
- * key's project part as its project's name, `interceptor-4` for `INTE-4`.
+ * key's project part as its project's name, `lighthouse-4` for `LIGH-4`.
  * Only the drawing changes. A stored key (`projects.key`, `tasks.key`, an
  * event, a saved reference) is never rewritten (D6), and every tool still
  * answers to it.
@@ -119,7 +119,7 @@ export function projectNameParts(projects: readonly NamedProject[]): ReadonlyMap
 
 /**
  * `key` as the window draws it: its project part replaced by the project's
- * name part when it has one, `interceptor-4`; the key as stored otherwise,
+ * name part when it has one, `lighthouse-4`; the key as stored otherwise,
  * and for anything that is not one whole key.
  */
 export function displayTaskKey(key: string, parts: ReadonlyMap<string, string>): string {

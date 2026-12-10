@@ -3911,7 +3911,7 @@
 "settingsAppearanceSizeDescriptionKey" = "Text und alles drumherum größer machen. %1$@ ändert dieselbe Größe.";
 "settingsAppearanceSizeDescriptionKeys" = "Text und alles drumherum größer machen. %1$@ und %2$@ ändern dieselbe Größe.";
 "settingsAppearanceTaskKeyNames" = "Aufgabenschlüssel mit Projektnamen schreiben";
-"settingsAppearanceTaskKeyNamesDescription" = "Aufgabenschlüssel lauten interceptor-4 statt INTE-4. Nur die Schreibweise ändert sich.";
+"settingsAppearanceTaskKeyNamesDescription" = "Aufgabenschlüssel lauten lighthouse-4 statt LIGH-4. Nur die Schreibweise ändert sich.";
 "settingsAppearanceTheme" = "Design";
 "settingsAppearanceThemeDark" = "Dunkel";
 "settingsAppearanceThemeDescription" = "Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.";

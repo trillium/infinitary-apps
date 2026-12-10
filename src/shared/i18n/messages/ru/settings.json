@@ -77,7 +77,7 @@
   "settingsAppearanceSizeDescriptionKey": "Увеличивает текст и всё вокруг него. Сочетание {key} меняет этот же размер.",
   "settingsAppearanceSizeDescriptionKeys": "Увеличивает текст и всё вокруг него. Сочетания {larger} и {smaller} меняют этот же размер.",
   "settingsAppearanceTaskKeyNames": "Писать ключи задач с названием проекта",
-  "settingsAppearanceTaskKeyNamesDescription": "Ключи задач выглядят как interceptor-4 вместо INTE-4. Меняется только написание.",
+  "settingsAppearanceTaskKeyNamesDescription": "Ключи задач выглядят как lighthouse-4 вместо LIGH-4. Меняется только написание.",
   "settingsAppearanceTheme": "Тема",
   "settingsAppearanceThemeDark": "Тёмная",
   "settingsAppearanceThemeDescription": "Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.",

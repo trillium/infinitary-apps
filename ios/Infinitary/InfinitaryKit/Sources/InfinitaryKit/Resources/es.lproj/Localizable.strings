@@ -3911,7 +3911,7 @@
 "settingsAppearanceSizeDescriptionKey" = "Agranda el texto y todo lo que lo rodea. %1$@ cambia el mismo tamaño.";
 "settingsAppearanceSizeDescriptionKeys" = "Agranda el texto y todo lo que lo rodea. %1$@ y %2$@ cambian el mismo tamaño.";
 "settingsAppearanceTaskKeyNames" = "Escribir las claves de tareas con el nombre del proyecto";
-"settingsAppearanceTaskKeyNamesDescription" = "Las claves de tareas dicen interceptor-4 en lugar de INTE-4. Solo cambia cómo se escriben.";
+"settingsAppearanceTaskKeyNamesDescription" = "Las claves de tareas dicen lighthouse-4 en lugar de LIGH-4. Solo cambia cómo se escriben.";
 "settingsAppearanceTheme" = "Tema";
 "settingsAppearanceThemeDark" = "Oscuro";
 "settingsAppearanceThemeDescription" = "Oscuro, Claro o un tema con el nombre que le dio su autor. Todos los colores de la ventana lo siguen.";

@@ -62,7 +62,7 @@ export type AppearanceSlice = {
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
-  /** Whether a task key is drawn with its project's name, `interceptor-4`. */
+  /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):

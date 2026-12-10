@@ -153,7 +153,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     var label = keys.named && keys.labels && Object.prototype.hasOwnProperty.call(keys.labels, key.slice(0, cut)) ? keys.labels[key.slice(0, cut)] : null;
     return label === null ? key.slice(0, cut) : label;
   }
-  // Links a name and number the words write, \`interceptor-4\`, as the key's
+  // Links a name and number the words write, \`lighthouse-4\`, as the key's
   // two links, for a key the host named; answers the text nodes left around.
   function linkNames(node) {
     if (!keys.known || !keys.nameRe) return [node];

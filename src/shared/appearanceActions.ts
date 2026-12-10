@@ -88,7 +88,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "How this window writes task keys, when asked: off (the default) writes the short code, INTE-4; on writes the project's name, interceptor-4, in lowercase with hyphens for spaces. It changes only how keys are drawn: write and read keys as before, the short code or the name with its number both name the task, and nothing stored changes.",
+    line: "How this window writes task keys, when asked: off (the default) writes the short code, LIGH-4; on writes the project's name, lighthouse-4, in lowercase with hyphens for spaces. It changes only how keys are drawn: write and read keys as before, the short code or the name with its number both name the task, and nothing stored changes.",
     toRequest: (v, current) => [{ ...(current as Appearance), taskKeyNames: v.on }],
     readValue: taskKeyNamesValue,
     // i18n-exempt: served to the first mate, a model, never shown

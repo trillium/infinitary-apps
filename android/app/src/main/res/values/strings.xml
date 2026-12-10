@@ -4577,7 +4577,7 @@
     <string name="settingsAppearanceSizeDescriptionKey">Make text and everything around it larger. %1$s changes the same size.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Make text and everything around it larger. %1$s and %2$s change the same size.</string>
     <string name="settingsAppearanceTaskKeyNames">Write task keys with project names</string>
-    <string name="settingsAppearanceTaskKeyNamesDescription">Task keys read interceptor-4 instead of INTE-4. Only how they are written changes.</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.</string>
     <string name="settingsAppearanceTheme">Theme</string>
     <string name="settingsAppearanceThemeDark">Dark</string>
     <string name="settingsAppearanceThemeDescription">Dark, Light, or a theme its maker named. Every color in the window follows.</string>

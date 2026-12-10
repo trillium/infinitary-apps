@@ -4743,7 +4743,7 @@
     <string name="settingsAppearanceSizeDescriptionKey">Agranda el texto y todo lo que lo rodea. %1$s cambia el mismo tamaño.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Agranda el texto y todo lo que lo rodea. %1$s y %2$s cambian el mismo tamaño.</string>
     <string name="settingsAppearanceTaskKeyNames">Escribir las claves de tareas con el nombre del proyecto</string>
-    <string name="settingsAppearanceTaskKeyNamesDescription">Las claves de tareas dicen interceptor-4 en lugar de INTE-4. Solo cambia cómo se escriben.</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">Las claves de tareas dicen lighthouse-4 en lugar de LIGH-4. Solo cambia cómo se escriben.</string>
     <string name="settingsAppearanceTheme">Tema</string>
     <string name="settingsAppearanceThemeDark">Oscuro</string>
     <string name="settingsAppearanceThemeDescription">Oscuro, Claro o un tema con el nombre que le dio su autor. Todos los colores de la ventana lo siguen.</string>

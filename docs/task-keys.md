@@ -1,6 +1,6 @@
 # Task keys
 
-A task's key is `<PROJECT_KEY>-<seq>`, such as `INTE-4`: the project's short code, a hyphen and the task's number.
+A task's key is `<PROJECT_KEY>-<seq>`, such as `LIGH-4`: the project's short code, a hyphen and the task's number.
 The stored key (`projects.key`, `tasks.key`, events, saved references, branch names and everything an agent is told) never changes; the window can draw it differently.
 
 ## The setting
@@ -29,6 +29,6 @@ With the setting on, every place that draws a key draws the name part and keeps 
 
 ## What is read
 
-A person's or an agent's `name-number` names the task `INTE-4` does, in any case, with a hyphen, an en dash or spaces: `TaskWriter.resolve` and `taskRecords.byKey` (`storedKeyOfNamed`), and the tasks tool's project filter, which also takes a project's name part.
+A person's or an agent's `name-number` names the task `LIGH-4` does, in any case, with a hyphen, an en dash or spaces: `TaskWriter.resolve` and `taskRecords.byKey` (`storedKeyOfNamed`), and the tasks tool's project filter, which also takes a project's name part.
 A stored key always wins over a name.
 In words, `taskKeysNamedIn` and `taskKeyParts` find both forms for recorded tasks only: a name-shaped word that names no recorded task stays text.

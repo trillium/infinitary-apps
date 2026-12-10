@@ -193,8 +193,8 @@ export class ProjectStore {
   }
 
   /**
-   * A project by its short key, or failing that by its name part (`interceptor`
-   * for INTE) in any case, for a person's or an agent's filter: a stored key
+   * A project by its short key, or failing that by its name part (`lighthouse`
+   * for LIGH) in any case, for a person's or an agent's filter: a stored key
    * always wins. Only a lookup that wants a person's words uses this; a
    * check that a key is free keeps `byKey`.
    */

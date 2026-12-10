@@ -102776,33 +102776,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceTaskKeyNamesDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `تظهر مفاتيح المهام هكذا interceptor-4 بدلًا من INTE-4. تتغير طريقة الكتابة فقط.`;
+        return `تظهر مفاتيح المهام هكذا lighthouse-4 بدلًا من LIGH-4. تتغير طريقة الكتابة فقط.`;
       case "de":
-        return `Aufgabenschlüssel lauten interceptor-4 statt INTE-4. Nur die Schreibweise ändert sich.`;
+        return `Aufgabenschlüssel lauten lighthouse-4 statt LIGH-4. Nur die Schreibweise ändert sich.`;
       case "es":
-        return `Las claves de tareas dicen interceptor-4 en lugar de INTE-4. Solo cambia cómo se escriben.`;
+        return `Las claves de tareas dicen lighthouse-4 en lugar de LIGH-4. Solo cambia cómo se escriben.`;
       case "fr":
-        return `Les clés de tâche s'écrivent interceptor-4 au lieu de INTE-4. Seule leur écriture change.`;
+        return `Les clés de tâche s'écrivent lighthouse-4 au lieu de LIGH-4. Seule leur écriture change.`;
       case "ja":
-        return `タスクキーが INTE-4 ではなく interceptor-4 と表示されます。変わるのは表記だけです。`;
+        return `タスクキーが LIGH-4 ではなく lighthouse-4 と表示されます。変わるのは表記だけです。`;
       case "ko":
-        return `작업 키가 INTE-4 대신 interceptor-4로 표시됩니다. 표기만 바뀝니다.`;
+        return `작업 키가 LIGH-4 대신 lighthouse-4로 표시됩니다. 표기만 바뀝니다.`;
       case "pt-BR":
-        return `As chaves de tarefa aparecem como interceptor-4 em vez de INTE-4. Só muda a forma de escrever.`;
+        return `As chaves de tarefa aparecem como lighthouse-4 em vez de LIGH-4. Só muda a forma de escrever.`;
       case "ru":
-        return `Ключи задач выглядят как interceptor-4 вместо INTE-4. Меняется только написание.`;
+        return `Ключи задач выглядят как lighthouse-4 вместо LIGH-4. Меняется только написание.`;
       case "vi":
-        return `Mã nhiệm vụ hiện là interceptor-4 thay vì INTE-4. Chỉ cách viết thay đổi.`;
+        return `Mã nhiệm vụ hiện là lighthouse-4 thay vì LIGH-4. Chỉ cách viết thay đổi.`;
       case "zh-Hans":
-        return `任务键显示为 interceptor-4,而不是 INTE-4。只改变写法。`;
+        return `任务键显示为 lighthouse-4,而不是 LIGH-4。只改变写法。`;
       case "zh-Hant":
-        return `工作鍵顯示為 interceptor-4,而不是 INTE-4。只改變寫法。`;
+        return `工作鍵顯示為 lighthouse-4,而不是 LIGH-4。只改變寫法。`;
       case "en-XA":
-        return `[Ţášķ ķéýš ŕéáð îñţéŕçéþţöŕ-4 îñšţéáð öƒ ÎÑŢÉ-4. Öñļý ĥöŵ ţĥéý áŕé ŵŕîţţéñ çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţášķ ķéýš ŕéáð ļîĝĥţĥöûšé-4 îñšţéáð öƒ ĻÎĜĤ-4. Öñļý ĥöŵ ţĥéý áŕé ŵŕîţţéñ çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Task keys read interceptor-4 instead of INTE-4. Only how they are written changes.‬`;
+        return `‮Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.‬`;
     }
-    return `Task keys read interceptor-4 instead of INTE-4. Only how they are written changes.`;
+    return `Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.`;
   }
   function settingsAppearanceTheme() {
     switch (currentLanguage()) {
@@ -208631,7 +208631,7 @@ ${FRAME_TAG_SCRIPT}
     var label = keys.named && keys.labels && Object.prototype.hasOwnProperty.call(keys.labels, key.slice(0, cut)) ? keys.labels[key.slice(0, cut)] : null;
     return label === null ? key.slice(0, cut) : label;
   }
-  // Links a name and number the words write, \`interceptor-4\`, as the key's
+  // Links a name and number the words write, \`lighthouse-4\`, as the key's
   // two links, for a key the host named; answers the text nodes left around.
   function linkNames(node) {
     if (!keys.known || !keys.nameRe) return [node];
@@ -210886,7 +210886,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-hxmcBge4irnLH/H9mEFfCmgKijDRLt4DYfybXinwBC8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-A7iyW10aNlvm1YlHrDqd4f9QD+BR4YqqNmVW97j+4tA=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

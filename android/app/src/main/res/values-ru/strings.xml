@@ -4909,7 +4909,7 @@
     <string name="settingsAppearanceSizeDescriptionKey">Увеличивает текст и всё вокруг него. Сочетание %1$s меняет этот же размер.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Увеличивает текст и всё вокруг него. Сочетания %1$s и %2$s меняют этот же размер.</string>
     <string name="settingsAppearanceTaskKeyNames">Писать ключи задач с названием проекта</string>
-    <string name="settingsAppearanceTaskKeyNamesDescription">Ключи задач выглядят как interceptor-4 вместо INTE-4. Меняется только написание.</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">Ключи задач выглядят как lighthouse-4 вместо LIGH-4. Меняется только написание.</string>
     <string name="settingsAppearanceTheme">Тема</string>
     <string name="settingsAppearanceThemeDark">Тёмная</string>
     <string name="settingsAppearanceThemeDescription">Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.</string>

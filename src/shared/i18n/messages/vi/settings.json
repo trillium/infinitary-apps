@@ -71,7 +71,7 @@
   "settingsAppearanceSizeDescriptionKey": "Làm chữ và mọi thành phần xung quanh lớn hơn. {key} cũng chỉnh cùng kích thước này.",
   "settingsAppearanceSizeDescriptionKeys": "Làm chữ và mọi thành phần xung quanh lớn hơn. {larger} và {smaller} cũng chỉnh cùng kích thước này.",
   "settingsAppearanceTaskKeyNames": "Viết mã nhiệm vụ bằng tên dự án",
-  "settingsAppearanceTaskKeyNamesDescription": "Mã nhiệm vụ hiện là interceptor-4 thay vì INTE-4. Chỉ cách viết thay đổi.",
+  "settingsAppearanceTaskKeyNamesDescription": "Mã nhiệm vụ hiện là lighthouse-4 thay vì LIGH-4. Chỉ cách viết thay đổi.",
   "settingsAppearanceTheme": "Chủ đề",
   "settingsAppearanceThemeDark": "Tối",
   "settingsAppearanceThemeDescription": "Tối, Sáng hoặc chủ đề do tác giả đặt tên. Mọi màu sắc trong cửa sổ đều theo đó.",

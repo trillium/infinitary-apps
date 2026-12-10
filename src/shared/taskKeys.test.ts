@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   displayTaskKey,
-  nameToPart,
   projectNameParts,
   splitTaskKey,
   storedKeyOfNamed,
@@ -89,7 +88,7 @@ describe("splitTaskKey", () => {
 // FORK-89's approved plan: the name part of a project's key, from its name.
 describe("projectNameParts", () => {
   const projects = [
-    { key: "INTE", name: "Interceptor" },
+    { key: "LIGH", name: "Lighthouse" },
     { key: "FORK", name: "infinitary apps fork" },
     { key: "SCR", name: "Scratch" },
   ];
@@ -97,7 +96,7 @@ describe("projectNameParts", () => {
   it("writes each name lowercase with whitespace as hyphens", () => {
     expect(projectNameParts(projects)).toEqual(
       new Map([
-        ["INTE", "interceptor"],
+        ["LIGH", "lighthouse"],
         ["FORK", "infinitary-apps-fork"],
         ["SCR", "scratch"],
       ]),
@@ -127,9 +126,9 @@ describe("projectNameParts", () => {
 });
 
 describe("displayTaskKey", () => {
-  const parts = new Map([["INTE", "interceptor"]]);
+  const parts = new Map([["LIGH", "lighthouse"]]);
   it("draws the name part before the number", () => {
-    expect(displayTaskKey("INTE-4", parts)).toBe("interceptor-4");
+    expect(displayTaskKey("LIGH-4", parts)).toBe("lighthouse-4");
   });
   it("keeps a key whose project has no name part, and anything that is not a key", () => {
     expect(displayTaskKey("SCR-1165", parts)).toBe("SCR-1165");
@@ -137,47 +136,44 @@ describe("displayTaskKey", () => {
   });
 });
 
-// The captain's own words: "interceptor – 4".
+// A name, an en dash and a number: the form a person types.
 describe("storedKeyOfNamed", () => {
   const parts = new Map([
-    ["INTE", "interceptor"],
+    ["LIGH", "lighthouse"],
     ["FORK", "infinitary-apps-fork"],
   ]);
-  it.each([
-    "interceptor-4",
-    "Interceptor-4",
-    "INTERCEPTOR – 4",
-    "interceptor 4",
-    "interceptor – 4",
-  ])("reads %s as INTE-4", (input) => {
-    expect(storedKeyOfNamed(input, parts)).toBe("INTE-4");
-  });
+  it.each(["lighthouse-4", "Lighthouse-4", "LIGHTHOUSE – 4", "lighthouse 4", "lighthouse – 4"])(
+    "reads %s as LIGH-4",
+    (input) => {
+      expect(storedKeyOfNamed(input, parts)).toBe("LIGH-4");
+    },
+  );
   it("reads a name with hyphens or spaces in it", () => {
     expect(storedKeyOfNamed("infinitary apps fork 89", parts)).toBe("FORK-89");
     expect(storedKeyOfNamed("infinitary-apps-fork-89", parts)).toBe("FORK-89");
   });
   it("names nothing for an unknown name or no number", () => {
     expect(storedKeyOfNamed("scratch-1", parts)).toBeNull();
-    expect(storedKeyOfNamed("interceptor", parts)).toBeNull();
+    expect(storedKeyOfNamed("lighthouse", parts)).toBeNull();
   });
 });
 
 describe("text with names in it", () => {
-  const parts = new Map([["INTE", "interceptor"]]);
+  const parts = new Map([["LIGH", "lighthouse"]]);
   it("finds a stored key and a name-number, each once, as the stored key", () => {
-    expect(taskKeysNamedIn("Interceptor-4 and INTE-4, then interceptor–5; inte-9", parts)).toEqual([
-      "INTE-4",
-      "INTE-5",
+    expect(taskKeysNamedIn("Lighthouse-4 and LIGH-4, then lighthouse–5; ligh-9", parts)).toEqual([
+      "LIGH-4",
+      "LIGH-5",
     ]);
   });
   it("cuts both forms out of the words, keeping what was written", () => {
-    expect(taskKeyParts("see interceptor-4.", () => true, parts)).toEqual([
+    expect(taskKeyParts("see lighthouse-4.", () => true, parts)).toEqual([
       { text: "see " },
-      { key: "INTE-4", written: "interceptor-4" },
+      { key: "LIGH-4", written: "lighthouse-4" },
       { text: "." },
     ]);
   });
   it("leaves a name that is part of a longer word", () => {
-    expect(taskKeysNamedIn("interceptor-4-plan xinterceptor-4", parts)).toEqual([]);
+    expect(taskKeysNamedIn("lighthouse-4-plan xlighthouse-4", parts)).toEqual([]);
   });
 });

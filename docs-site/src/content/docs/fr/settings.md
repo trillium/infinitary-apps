@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "8a50f40c5ccbe526"
+    "9a5d1181ac4eaed6"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -93,7 +93,7 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Garder les cartes agrandies** garde chaque carte agrandie après que vous en avez agrandi une, jusqu’à ce que vous en restauriez une.
 - **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
 - **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
-  Une fois activé, une clé de tâche s’écrit `interceptor-4` au lieu de `INTE-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
+  Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
 - **Noms des modèles de l’équipage** affiche le nom des modèles tant que vos équipiers n’utilisent qu’une seule orbite.
 - **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
   Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.

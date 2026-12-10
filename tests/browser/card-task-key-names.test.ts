@@ -14,8 +14,8 @@ import { commands } from "vitest/browser";
  */
 
 const BODY = `
-  <p id="stored">Done in INTE-4 and waits on SCR-7.</p>
-  <p id="written">See Interceptor-5, and interceptor–6 too, but not interceptor-9.</p>`;
+  <p id="stored">Done in LIGH-4 and waits on SCR-7.</p>
+  <p id="written">See Lighthouse-5, and lighthouse–6 too, but not lighthouse-9.</p>`;
 
 async function mount(name: string, tasks: Record<string, unknown>) {
   const frame = document.createElement("iframe");
@@ -63,56 +63,56 @@ function drawn(name: string) {
   );
 }
 
-const LABELS = { INTE: "interceptor", SCR: "scratch" };
+const LABELS = { LIGH: "lighthouse", SCR: "scratch" };
 
 test("a named setting draws each linked key's project part as the project's name and links written names", async () => {
   await mount("names-on", {
-    keys: ["INTE-4", "INTE-5", "INTE-6"],
+    keys: ["LIGH-4", "LIGH-5", "LIGH-6"],
     labels: LABELS,
     named: true,
   });
   await expect
     .poll(() => drawn("names-on"))
     .toEqual([
-      { stored: "INTE-4", project: "interceptor", number: "-4", heard: "interceptor-4" },
-      { stored: "INTE-5", project: "interceptor", number: "-5", heard: "interceptor-5" },
-      { stored: "INTE-6", project: "interceptor", number: "-6", heard: "interceptor-6" },
+      { stored: "LIGH-4", project: "lighthouse", number: "-4", heard: "lighthouse-4" },
+      { stored: "LIGH-5", project: "lighthouse", number: "-5", heard: "lighthouse-5" },
+      { stored: "LIGH-6", project: "lighthouse", number: "-6", heard: "lighthouse-6" },
     ]);
-  // SCR-7 is no recorded task of the body and interceptor-9 names none: both stay words.
+  // SCR-7 is no recorded task of the body and lighthouse-9 names none: both stay words.
   expect(await inFrame("names-on", () => document.getElementById("stored")?.textContent)).toBe(
-    "Done in interceptor-4 and waits on SCR-7.",
+    "Done in lighthouse-4 and waits on SCR-7.",
   );
   expect(await inFrame("names-on", () => document.getElementById("written")?.textContent)).toBe(
-    "See interceptor-5, and interceptor-6 too, but not interceptor-9.",
+    "See lighthouse-5, and lighthouse-6 too, but not lighthouse-9.",
   );
 });
 
 test("without named, keys keep their short codes though written names still link", async () => {
-  await mount("names-off", { keys: ["INTE-4", "INTE-5"], labels: LABELS });
+  await mount("names-off", { keys: ["LIGH-4", "LIGH-5"], labels: LABELS });
   await expect
     .poll(() => drawn("names-off"))
     .toEqual([
-      { stored: "INTE-4", project: "INTE", number: "-4", heard: "INTE-4" },
-      { stored: "INTE-5", project: "INTE", number: "-5", heard: "INTE-5" },
+      { stored: "LIGH-4", project: "LIGH", number: "-4", heard: "LIGH-4" },
+      { stored: "LIGH-5", project: "LIGH", number: "-5", heard: "LIGH-5" },
     ]);
 });
 
 test("turning the setting on redraws a key already linked, and off draws its short code again", async () => {
-  const frame = await mount("names-turn", { keys: ["INTE-4"], labels: LABELS });
+  const frame = await mount("names-turn", { keys: ["LIGH-4"], labels: LABELS });
   await expect
     .poll(() => drawn("names-turn"))
-    .toEqual([{ stored: "INTE-4", project: "INTE", number: "-4", heard: "INTE-4" }]);
+    .toEqual([{ stored: "LIGH-4", project: "LIGH", number: "-4", heard: "LIGH-4" }]);
   const tell = (message: Record<string, unknown>) =>
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "tasks", keys: ["INTE-4"], ...message },
+      { fm: FRAME_BRIDGE_VERSION, type: "tasks", keys: ["LIGH-4"], ...message },
       "*",
     );
   tell({ labels: LABELS, named: true });
   await expect
     .poll(() => drawn("names-turn"))
-    .toEqual([{ stored: "INTE-4", project: "interceptor", number: "-4", heard: "interceptor-4" }]);
+    .toEqual([{ stored: "LIGH-4", project: "lighthouse", number: "-4", heard: "lighthouse-4" }]);
   tell({ labels: LABELS });
   await expect
     .poll(() => drawn("names-turn"))
-    .toEqual([{ stored: "INTE-4", project: "INTE", number: "-4", heard: "INTE-4" }]);
+    .toEqual([{ stored: "LIGH-4", project: "LIGH", number: "-4", heard: "LIGH-4" }]);
 });

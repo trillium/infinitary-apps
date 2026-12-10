@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "8a50f40c5ccbe526"
+    "9a5d1181ac4eaed6"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -91,7 +91,7 @@ Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **T
 - **Giữ thẻ ở trạng thái phóng to** giữ mọi thẻ ở trạng thái phóng to sau khi bạn phóng to một thẻ, cho đến khi bạn thu nhỏ lại một thẻ.
 - **Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng** bật sẵn và hiển thị danh sách thẻ, thẻ và cuộc trò chuyện thành các cột trên cửa sổ rộng.
 - **Viết mã nhiệm vụ bằng tên dự án** tắt theo mặc định.
-  Khi bật, mã nhiệm vụ hiện là `interceptor-4` thay vì `INTE-4`; chỉ cách viết mã thay đổi, và cả hai dạng đều tìm ra nhiệm vụ.
+  Khi bật, mã nhiệm vụ hiện là `lighthouse-4` thay vì `LIGH-4`; chỉ cách viết mã thay đổi, và cả hai dạng đều tìm ra nhiệm vụ.
 - **Tên mô hình của thủy thủ đoàn** hiện tên mô hình khi các thủy thủ của bạn chỉ dùng một quỹ đạo.
 - **Nhóm hoạt ảnh thủy thủ đoàn theo dự án** xếp thủy thủ đoàn của mỗi dự án ngồi cùng nhau trong hoạt ảnh thủy thủ đoàn, dù máy tính nào đang chạy họ.
   Mặc định công tắc này tắt, và chỉ hiện khi bạn có từ hai dự án trở lên.

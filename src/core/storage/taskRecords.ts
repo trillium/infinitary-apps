@@ -852,8 +852,8 @@ export class TaskStore {
   /**
    * A card's walk resolves every reference saved by key here, on each snapshot
    * (INF-4464). A stored key (any case) always wins; failing that, a
-   * project's name and the number, `interceptor-4`, name the same task as
-   * `INTE-4` does (the Task keys setting), with a hyphen, an en dash or spaces.
+   * project's name and the number, `lighthouse-4`, name the same task as
+   * `LIGH-4` does (the Task keys setting), with a hyphen, an en dash or spaces.
    */
   byKey(key: string): TaskRecord | undefined {
     const exact = this.byStoredKey(key);

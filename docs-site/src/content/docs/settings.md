@@ -74,7 +74,7 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Keep cards maximized** keeps every card maximized after you maximize one, until you restore one.
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
 - **Write task keys with project names** is off by default.
-  Turn it on and a task key reads `interceptor-4` instead of `INTE-4`; only how keys are written changes, and either form finds the task.
+  Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
 - **Crew model names** shows model names while your crewmates use only one orbit.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.

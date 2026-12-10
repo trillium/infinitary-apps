@@ -267,7 +267,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: bottom;
-  /* The gap to the title: the monospace space the key drew before the cap needed it outside the clipped box. */
+  /* The gap to the title is one monospace space drawn as a margin, because the nowrap box drops the space in the row's text at its end. */
   margin-inline-end: 1ch;
 }
 .word {

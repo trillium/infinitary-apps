@@ -1171,7 +1171,7 @@ Each setting replaces a default the project file sets at its top level for the A
 | `INF_KEYCHAIN_PREFIX` | `$(AppIdentifierPrefix)` | the same |
 
 The build writes four of those into each part's Info.plist (`InfinitaryKeychainPrefix`, `InfinitaryBaseID`, `InfinitaryLinkScheme`, `InfinitaryPushes`), and `PhoneVariant.current` (`InfinitaryGlance`) reads them.
-`PhoneGlanceStore.group`, `PhonePushStore.group` and `PhoneGlanceLink`'s scheme come from it, so the app, the widget part and the notification part agree on one prefix, the signed app's own, and no team id is typed in the code.
+`PhoneGlanceStore.group`, `PhonePushStore.group` and `PhoneGlanceLink`'s scheme come from it, so the app, the widget part and the notification part agree on one prefix, the signed app's own, and the team id appears in the code only as `PhoneVariant.upstream`'s fallback.
 Where a part's Info.plist has no value, such as the package's tests on a Mac, or an unsigned simulator build whose `$(AppIdentifierPrefix)` is empty, `PhoneVariant.upstream` stands in; the simulator's embedded entitlements name the same team.
 The entitlements files build their groups from `$(AppIdentifierPrefix)$(INF_BASE_ID)`.
 

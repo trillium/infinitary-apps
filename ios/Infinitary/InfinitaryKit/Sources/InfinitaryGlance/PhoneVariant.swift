@@ -26,7 +26,7 @@ public struct PhoneVariant: Equatable, Sendable {
     // i18n-exempt: Info.plist key names, never shown
     public init(info: [String: Any]) {
         func text(_ key: String) -> String? {
-            guard let value = info[key] as? String, !value.isEmpty, !value.contains("$(") else { return nil }
+            guard let value = info[key] as? String, !value.isEmpty else { return nil }
             return value
         }
         let base = Self.upstream

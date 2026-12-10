@@ -3,7 +3,7 @@
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `ff38d322e` `3f5e450a1` `63c83120a` `b5aa1f524`
 - Upstream change: `63df9b21d` `2586070cc` `bf36e392b`
-- Absent from the tree: `scripts/prove-refused-clears.ts` `scripts/refused-clears.ts` `scripts/canary-claude-shape.ts` `src/core/claude/claudeRefusalRecovery.integration.test.ts` `tests/canary-claude-shape.test.ts` `tests/prove-refused-clears.integration.test.ts` `prove:refused-clears`
+- Absent from the tree: `scripts/prove-refused-clears.ts` `scripts/refused-clears.ts` `scripts/canary-claude-shape.ts` `src/core/claude/claudeRefusalRecovery.integration.test.ts` `tests/canary-claude-shape.test.ts` `tests/prove-refused-clears.integration.test.ts` `prove:refused-clears` `.pr-evidence/task-infinitary-claude-fix`
 
 ## What
 
@@ -21,7 +21,7 @@ Already out of the tree: scripts/prove-refused-clears.ts, scripts/refused-clears
 
 The fork's merge 93e2fdf2a says it took upstream's refusal handling. Upstream's own handling is in 63df9b21d (stop re-sending a rejected Claude sign-in) and 2586070cc (name a credits refusal as credits).
 
-The upstream merge also removed the leftovers that still sat at the fork's main: the `prove:refused-clears` script in package.json, and docs/claude-client.md's sections "The launch-shape canary" and "Proving a refusal clears", which described scripts and tests that no longer exist.
+The upstream merge also removed the leftovers that still sat at the fork's main: the `prove:refused-clears` script in package.json, and docs/claude-client.md's sections "The launch-shape canary" and "Proving a refusal clears", which described scripts and tests that no longer exist, and the `.pr-evidence/task-infinitary-claude-fix` folder with its proof picture.
 
 ## For the merge
 

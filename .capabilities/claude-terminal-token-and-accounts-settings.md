@@ -19,7 +19,7 @@ Already out of the tree: the reverts removed the code; the fork's merge 93e2fdf2
 
 ## Checked against upstream
 
-Compared the reverted commits' files with upstream main: none of them is present at upstream main. Two leftovers were still at the fork's main until the upstream merge: the `.pr-evidence/task-infinitary-token-keeping` folder the reverted commit 82357f31f added, now removed. Nothing else is left to drop.
+Compared the reverted commits' files with upstream main: none of them is present at upstream main. One leftover was still at the fork's main until the upstream merge: the `.pr-evidence/task-infinitary-token-keeping` folder the reverted commit 82357f31f added, which that merge removed. Nothing else is left to drop.
 
 ## For the merge
 

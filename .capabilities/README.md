@@ -8,7 +8,7 @@ Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced and left the tree before this folder (the terminal token with a Claude accounts list, and the refused-login fix); the catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left for the next step. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
+No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
 
 ## Statuses
 

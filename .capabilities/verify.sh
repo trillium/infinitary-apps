@@ -39,7 +39,7 @@ for f in $dir/*.md; do
   for p in $(grep '^- Absent from the tree:' "$f" | grep -o '`[^`]*`' | tr -d '`'); do
     case "$p" in
       */*) [ ! -e "$p" ] || { echo "$f: $p should be gone but exists"; fail=1; } ;;
-      *) if git grep -q -F -- "$p" -- src; then echo "$f: $p should be gone but is in src"; fail=1; fi ;;
+      *) if git grep -q -F -- "$p" -- . ':!.capabilities'; then echo "$f: $p should be gone but is in the tree"; fail=1; fi ;;
     esac
   done
   for p in $(grep '^- Present in the tree:' "$f" | grep -o '`[^`]*`' | tr -d '`'); do

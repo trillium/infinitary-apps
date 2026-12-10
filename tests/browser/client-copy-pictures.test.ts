@@ -48,7 +48,8 @@ async function openPage(): Promise<Document> {
   const html = await commands.clientCopyPage([
     {
       title: "Pick the booking form layout",
-      body: `<p>Eight screens of the form.</p><figure class="inf-pictures">${GROUP.map(img).join("")}<figcaption>Every screen</figcaption></figure>`,
+      // A group marked new, as a change's After shows a view that had no Before.
+      body: `<p>Eight screens of the new form.</p><figure class="inf-pictures" data-inf-new>${GROUP.map(img).join("")}<figcaption>Every screen</figcaption></figure>`,
       pictures: GROUP,
     },
     {
@@ -102,8 +103,10 @@ test("every picture a card shows draws whole at the card's width on an exported 
     below = box.bottom;
   }
   // Nothing hides the seventh and eighth behind a "+2" tile, and the caption follows them.
-  const style = group.body.defaultView?.getComputedStyle(figure, "::after");
-  expect(style?.content).toBe("none");
+  const drawn = group.body.defaultView as Window;
+  expect(drawn.getComputedStyle(figure, "::after").content).toBe("none");
+  // The group keeps its New tag, so it never reads as a view missing its Before.
+  expect(drawn.getComputedStyle(figure, "::before").content).toBe('"New"');
   const caption = figure.querySelector("figcaption") as HTMLElement;
   expect(caption.getBoundingClientRect().top).toBeGreaterThanOrEqual(below);
 

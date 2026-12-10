@@ -54,7 +54,9 @@ const LOG_ATTRIBUTES = SPELLINGS.map((spelling) => `data-${spelling}-log`);
  * its own when narrower: a group's pictures stack in order above its caption,
  * none hides behind the "+N" tile, and nothing invites a click. Each selector
  * is at least as specific as the app's group rule it overrides
- * (`frameStylesheet.ts`) and comes after it, so it wins.
+ * (`frameStylesheet.ts`) and comes after it, so it wins. The app's line break
+ * after the lead is a group's `::before`, which on a group marked
+ * `data-inf-new` is its New tag instead, so only an unmarked group loses it.
  *
  * A proof log's line is a button that opens the log's text in the app; that
  * text is never on the page, so the line draws as its words
@@ -64,7 +66,7 @@ const LOG_ATTRIBUTES = SPELLINGS.map((spelling) => `data-${spelling}-log`);
 const PAGE_FRAME_STYLE = `
 img { max-height: none; cursor: auto; }
 .inf-pictures { flex-direction: column; }
-.inf-pictures::before { content: none; }
+.inf-pictures:not([data-inf-new])::before { content: none; }
 .inf-pictures > img:nth-of-type(n) {
   position: static; width: auto; height: auto; max-width: 100%; margin: 0 0 var(--space-2);
   object-fit: contain; border: 0; border-radius: 0; clip-path: none;

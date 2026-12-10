@@ -74,4 +74,4 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck and change may write.
-`tests/e2e/cursorless-hats.spec.ts` turns Cursorless on in Settings, hides and shows hats by key, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
+`tests/e2e/cursorless-hats.spec.ts` turns Cursorless on in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // verify-fork-release.mjs - the gates a fork's release passes so it never
-// reads as upstream's (docs/alpha.md "Fork versions"). Plain Node: the release
-// workflow runs it on the signing runner, against the packaged app.
+// reads as upstream's (docs/alpha.md "Fork versions"). Plain Node with the
+// project's installed dependencies: the release workflow runs it on the signing
+// runner after pnpm install, against the packaged app.
 //
 //   verify-fork-release.mjs version <version>
 //     The version carries the fork's counter after upstream's number:
@@ -20,6 +21,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -71,22 +73,29 @@ function readJson(path) {
   }
 }
 
-/** The packaged app's package.json, read from its asar when it is packed there. */
+/**
+ * @electron/asar, the library electron-builder packs app.asar with. The project
+ * installs it only as electron-builder's own dependency, so it is reached
+ * through that package, from this script's folder rather than the current one.
+ * Its command line is no substitute: extract-file writes the member into the
+ * current folder instead of printing it, which from the checkout's root
+ * replaces the checkout's own package.json.
+ */
+function asarLibrary() {
+  const fromBuilder = createRequire(createRequire(import.meta.url).resolve("electron-builder"));
+  return createRequire(fromBuilder.resolve("app-builder-lib"))("@electron/asar");
+}
+
+/**
+ * The packaged app's package.json, read from its asar when it is packed there.
+ * Throws why when app.asar holds none that can be read.
+ */
 function readPackaged(resources) {
   const loose = join(resources, "app", "package.json");
   if (existsSync(loose)) return readJson(loose);
   const asar = join(resources, "app.asar");
   if (!existsSync(asar)) return null;
-  try {
-    return JSON.parse(
-      execFileSync("pnpm", ["exec", "asar", "extract-file", asar, "package.json"], {
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "ignore"],
-      }),
-    );
-  } catch {
-    return null;
-  }
+  return JSON.parse(asarLibrary().extractFile(asar, "package.json").toString("utf8"));
 }
 
 function gitContains(main, source) {
@@ -111,14 +120,22 @@ export function run(argv) {
     const source = flag(argv, "source");
     if (!version || !source) return ["usage: artifact <app> --version <v> --source <sha> [--main <sha>]"];
     const resources = join(subject, "Contents", "Resources");
-    return forkArtifactProblems({
+    let packaged = null;
+    let unread;
+    try {
+      packaged = readPackaged(resources);
+    } catch (error) {
+      unread = `the packaged app's package.json could not be read from app.asar: ${error.message}`;
+    }
+    const problems = forkArtifactProblems({
       version,
       source,
       main: flag(argv, "main"),
-      packaged: readPackaged(resources),
+      packaged,
       selfMap: readJson(join(resources, "self-map.json")),
       contains: gitContains,
     });
+    return unread === undefined ? problems : [...problems, unread];
   }
   return ["usage: verify-fork-release.mjs version <version> | artifact <app> --version <v> --source <sha> [--main <sha>]"];
 }

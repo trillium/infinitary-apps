@@ -1,5 +1,6 @@
 import type { KeyPress } from "@shared/keyboard";
 import { handleFrameCursorKey } from "../cards/cardVisual";
+import { isTouchOnly } from "../design/core/device";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { available, type Landing } from "./focusRecovery";
 import { typingTarget } from "./notTypingKeys";
@@ -104,9 +105,12 @@ export function landLostFocus(): void {
     waitingForCard = false;
     return;
   }
+  // A page with no keyboard of its own never lands in the message on its own: focus there raises the
+  // on-screen keyboard over the box and the card's buttons, and only a tap should do that.
+  const raisesKeyboard = !overlay && isTouchOnly();
   if (restedTyping && !overlay) {
     waitingForCard = false;
-    prompt?.focus({ preventScroll: true });
+    if (!raisesKeyboard) prompt?.focus({ preventScroll: true });
     return;
   }
   const area = stage();
@@ -126,7 +130,7 @@ export function landLostFocus(): void {
   // No card left, as when a key closed the last one: the main message, so
   // the words typed next reach it.
   waitingForCard = false;
-  prompt?.focus({ preventScroll: true });
+  if (!raisesKeyboard) prompt?.focus({ preventScroll: true });
 }
 
 export function focusLanding(): Landing & { stop: () => void } {

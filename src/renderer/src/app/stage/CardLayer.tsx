@@ -162,7 +162,7 @@ const LATEST_ROUNDS: ConversationEntry = {};
  * card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
 const maximizedHeight = (pager: boolean) =>
-  `calc(100vh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${pager ? ` - ${PAGER_LANE}px` : ""})`;
+  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${pager ? ` - ${PAGER_LANE}px` : ""})`;
 
 /**
  * How long the shown entry may wait to get ready, holding the previous

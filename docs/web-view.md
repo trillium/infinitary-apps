@@ -87,6 +87,10 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **A wide table scrolls inside its card.**
   On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.
   The rule is in the card stylesheet the iPhone and Android apps' card hosts also carry (`CardHost.generated.js`), so a table scrolls there too.
+- **The page never raises the keyboard.**
+  On such a device focus is not landed in the message box by the page itself (the window's first frame, a card's close, Settings' return, `landLostFocus` and `HomePrompt`'s focus request), because the on-screen keyboard then covers the box and the card's buttons; only a tap in the box does.
+- **A card's height follows the page that shows.**
+  The card's cap and the stage's squeeze read `100dvh`, not `100vh`: a phone's browser keeps `vh` at the page with its toolbars away, so a card ran under the view switch and the last turn while they showed.
 - **The rails take no room.**
   Below 640 px the panel rails are hidden: a browser draws no panels, and the create-your-own slot's 300 px left the first-run heading and every other line on the stage about a hundred pixels.
 - **The top bar** keeps 16 px at its start, not the 80 px a Mac keeps clear for its window buttons.

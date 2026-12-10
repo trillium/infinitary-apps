@@ -343,7 +343,11 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
             .length,
       );
     expect(await keyMarks()).toBe(0);
-    await expect(page.getByPlaceholder(m.shellPromptMessageFirstMate())).toBeVisible();
+    // The page never puts the caret in the message box itself: on a phone that raises the on-screen keyboard
+    // over the box and the card's buttons (Mobile Safari, FORK-119); only a tap does.
+    const messageBox = page.getByPlaceholder(m.shellPromptMessageFirstMate());
+    await expect(messageBox).toBeVisible();
+    await expect(messageBox).not.toBeFocused();
 
     // The table's card: the page does not grow, and the table scrolls inside the body.
     await expect(pager(page, 2)).toBeVisible();
@@ -372,11 +376,12 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       },
     );
     await expect(page.getByRole("button", { name: FIT_LABEL })).toHaveCount(0);
+    await expect(messageBox).not.toBeFocused();
     expect(await keyMarks()).toBe(0);
     await showCard(page, TABLE_CARD);
 
     // A message long enough to wrap raises the foot row's hint on a computer: a phone gets none.
-    const box = page.getByPlaceholder(m.shellPromptMessageFirstMate());
+    const box = messageBox;
     await box.fill(WRAPPING_MESSAGE);
     await expect(box).toHaveValue(/spare$/);
     const foot = page.locator("[data-voice-input-foot]");
@@ -429,6 +434,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     await expect(rows.first()).toBeVisible();
     await page.getByRole("button", { name: "Back" }).tap();
     await expect(page.locator("[data-settings-row]")).toHaveCount(0);
+    await expect(messageBox).not.toBeFocused();
     failures.toEqual([]);
   } finally {
     await phone.browser.close();

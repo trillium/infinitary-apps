@@ -20,7 +20,7 @@ import { useFileIntake } from "../attachments/useFileIntake";
 import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
-import { useTouchOnly } from "../design/core/device";
+import { isTouchOnly, useTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -206,8 +206,10 @@ export const HomePrompt = memo(function HomePrompt() {
   // frame and in every preset, so the first letters typed at launch are
   // words, never a command (docs/keyboard.md, "Where focus lands"). A card in
   // front, a recording, or a press that already put focus somewhere keeps it.
+  // A page with no keyboard of its own leaves it: focus raises the on-screen keyboard over the box.
   useLayoutEffect(() => {
     const s = useShellStore.getState();
+    if (isTouchOnly()) return;
     if (s.view !== "home" || s.recording || mainInputHeld(s) || shownEntry(s)) return;
     const active = document.activeElement;
     if (active && active !== document.body) return;
@@ -230,14 +232,14 @@ export const HomePrompt = memo(function HomePrompt() {
       )
         return;
       const input = inputRef.current;
-      input?.focus();
+      if (!touchOnly) input?.focus();
       // A transcript, a recalled turn or an inlined paste places the caret
       // after React renders the text; a card closing keeps the selection.
       if (input && focusCaret?.request === focusRequest) {
         input.setSelectionRange(focusCaret.at, focusCaret.at);
       }
     }
-  }, [focusRequest, focusCaret, focusYields, view, recording]);
+  }, [focusRequest, focusCaret, focusYields, view, recording, touchOnly]);
 
   // The input grows upward, never over the Firstmate's frame.
   const [windowHeight, setWindowHeight] = useState(() => window.innerHeight);

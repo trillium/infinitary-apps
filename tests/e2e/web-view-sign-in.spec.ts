@@ -53,7 +53,7 @@ const CLAUDE_CODE_PAGE =
   "https://claude.com/cai/oauth/authorize?code=true&redirect_uri=https%3A%2F%2Fplatform.claude.com%2Foauth%2Fcode%2Fcallback&state=s9921";
 const COMPUTER_CLAUDE = "e2e-claude-access-9921";
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
-/** An iPhone's width and agent: the desk layout is drawn at a phone's size. */
+/** An iPhone's width and agent: below 640 px the page draws the phone layout, Settings as a list of sections. */
 const PHONE = {
   viewport: { width: 390, height: 844 },
   userAgent:
@@ -274,13 +274,15 @@ async function phoneBrowser(link: string): Promise<{ context: BrowserContext; pa
   );
   const page = await context.newPage();
   await page.goto(link);
-  await expect(page.locator("#root")).toContainText("Activity", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
   return { context, page };
 }
 
 async function openIntelligence(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+  await page.locator("[data-settings-row]", { hasText: "Intelligence" }).click();
 }
 
 test.setTimeout(240_000);
@@ -344,6 +346,8 @@ test("the once-more card's Sign in pressed in a phone's browser lands on the com
   // Claude now refuses that login: the first mate's once-more card goes up for the computer's account.
   claude.refuse();
   await page.evaluate(() => window.infinitary.quota.refresh());
+  // On a phone one Escape leaves the section's page for the list, a second leaves Settings for the cards.
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   // The card's own button: the computer's row, closed above, offers a Sign in of its own.
   const title = needsReauthCopy("Claude", "builder@example.com", PLACE.where);

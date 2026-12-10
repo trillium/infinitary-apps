@@ -183,8 +183,35 @@ export function phoneSentRowControls(core: Core) {
           { answers: [], files: [{ text: SENT_ROWS_LOG }], images: two.slice(0, 1) },
         ]),
       );
+      // FORK-26's reply tiles: a card the conversation message's turn showed, answered before that message exists so
+      // the strip's newest round stays the message.
+      const tiled = { title: "Which caption goes under the cover?" };
+      const tiledId = core.services.supervisor.addFirstmateCard({
+        id: "phone-sent-tiled",
+        title: tiled.title,
+        body: "<p>The caption sits under the harbour entrance.</p>",
+        actions: [
+          { id: "short", label: "Short caption", default: true },
+          { id: "long", label: "Long caption" },
+        ],
+      });
+      cards.closeOut({ kind: "firstmate" }, "turn-end");
+      cards.flushBroadcast();
+      await firstmateTurn(() =>
+        core.dispatch("inf:cards:act", [tiledId, "short", "chrome", { answers: [] }]),
+      );
       const conversation = { words: "Both entrances, and the build log from this morning." };
       asks.words = await converse(conversation.words);
+      const capture = core.services.tasks.capture;
+      const read = capture.listAsks().find((ask) => ask.id === asks.words);
+      if (!read) throw new Error("The conversation message was not saved");
+      capture.setAskDelivery(asks.words, read.delivery, {
+        ...read.deliveryFacts,
+        entries: [
+          ...read.deliveryFacts.entries,
+          { outcome: "action", kind: "card", tool: "emit_card", ref: tiledId, at: Date.now() },
+        ],
+      });
       asks.alone = await converse("");
       const task = seedTask(core.services.tasks, {
         id: "phone-sent-task",
@@ -213,6 +240,7 @@ export function phoneSentRowControls(core: Core) {
         thread: { ...thread, id: threadId },
         past: { ...past, id: pastId },
         conversation,
+        tiled: { ...tiled, id: tiledId },
         task: { id: task.id, title: task.title },
         steer,
         logLine: "[build] step 42/160 compiling src/renderer/module-41.tsx ok",

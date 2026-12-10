@@ -93,8 +93,31 @@ extension PhoneJourney {
         let reads = try await home("sent-reads", body: sentRead("ask", 1, which: "alone", atLeast: 2))
         print("Reads of the picture alone that reached the computer: \(reads["reads"] ?? "none")")
         picture("3-picture-read-again-back-in-reach")
+        try await sentReplyTile(seeded, in: message)
         tapOnPhone(app.buttons["close-conversation"])
         XCTAssertTrue(app.buttons["close-conversation"].waitForAbsence(timeout: 10), app.debugDescription)
+    }
+
+    /// FORK-26's reply tiles (docs/composer.md, "The last turn"): the message's turn showed one card, so its
+    /// round keeps that card's tile under the words, and a press on it opens the card on Home, after which the
+    /// Conversation comes back as it was. Data: the test home's message with words, credited with the card it showed.
+    private func sentReplyTile(_ seeded: [String: Any], in message: XCUIElement) async throws {
+        let tiled = try XCTUnwrap(seeded["tiled"] as? [String: Any])
+        let id = try XCTUnwrap(tiled["id"] as? String)
+        let heading = cardHeading(try XCTUnwrap(tiled["title"] as? String))
+        let row = message.descendants(matching: .any).matching(identifier: "conversation-reply-cards").firstMatch
+        XCTAssertTrue(row.waitForPresence(timeout: 10), "The message's round keeps a row of tiles\n\(app.debugDescription)")
+        let tile = row.buttons["conversation-tile-\(id)"]
+        XCTAssertTrue(tile.exists, "The row holds the tile of the card the turn showed\n\(app.debugDescription)")
+        XCTAssertEqual(row.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'conversation-tile-'")).count, 1,
+                       "Only the one card the turn acted on has a tile")
+        picture("3b-reply-tile-under-the-message")
+        tapOnPhone(tile)
+        XCTAssertTrue(heading.waitForPresence(timeout: 10), "The tile opens its card on Home\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["put-aside-card"])
+        XCTAssertTrue(app.buttons["close-conversation"].waitForPresence(timeout: 10),
+                      "Once the card leaves, the Conversation comes back\n\(app.debugDescription)")
+        XCTAssertTrue(tile.waitForPresence(timeout: 10), "It comes back with its tile\n\(app.debugDescription)")
     }
 
     /// The card's thread: the reply shows its words, two pictures and the paste row. The viewer opens on the pressed

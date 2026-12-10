@@ -278,8 +278,8 @@ describe("the task export (task-system P5)", () => {
     expect(target.list()).toEqual([]);
   });
 
-  // FORK-89's review: a stored key is checked exactly, so a local project whose
-  // name is the imported key's prefix does not make the key "taken".
+  // A stored key is checked exactly, so a local project whose name is the
+  // imported key's prefix does not make the key "taken".
   it("does not read an imported key as a local project's name", () => {
     const bundle = parseTaskExport(exportTaskRecords(populated().tasks, 5_000));
     const db = openInMemoryDatabase();

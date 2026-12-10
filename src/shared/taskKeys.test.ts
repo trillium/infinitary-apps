@@ -89,7 +89,7 @@ describe("splitTaskKey", () => {
 describe("projectNameParts", () => {
   const projects = [
     { key: "LIGH", name: "Lighthouse" },
-    { key: "FORK", name: "infinitary apps fork" },
+    { key: "HARB", name: "Harbor lights" },
     { key: "SCR", name: "Scratch" },
   ];
 
@@ -97,7 +97,7 @@ describe("projectNameParts", () => {
     expect(projectNameParts(projects)).toEqual(
       new Map([
         ["LIGH", "lighthouse"],
-        ["FORK", "infinitary-apps-fork"],
+        ["HARB", "harbor-lights"],
         ["SCR", "scratch"],
       ]),
     );
@@ -118,10 +118,10 @@ describe("projectNameParts", () => {
 
   it("keeps the short key of a project whose name equals another project's short key", () => {
     const parts = projectNameParts([
-      { key: "VRMS", name: "Voice recorder" },
-      { key: "TK", name: "VRMS" },
+      { key: "NAV", name: "Voice recorder" },
+      { key: "TK", name: "NAV" },
     ]);
-    expect([...parts.keys()]).toEqual(["VRMS"]);
+    expect([...parts.keys()]).toEqual(["NAV"]);
   });
 });
 
@@ -140,7 +140,7 @@ describe("displayTaskKey", () => {
 describe("storedKeyOfNamed", () => {
   const parts = new Map([
     ["LIGH", "lighthouse"],
-    ["FORK", "infinitary-apps-fork"],
+    ["HARB", "harbor-lights"],
   ]);
   it.each(["lighthouse-4", "Lighthouse-4", "LIGHTHOUSE – 4", "lighthouse 4", "lighthouse – 4"])(
     "reads %s as LIGH-4",
@@ -149,8 +149,8 @@ describe("storedKeyOfNamed", () => {
     },
   );
   it("reads a name with hyphens or spaces in it", () => {
-    expect(storedKeyOfNamed("infinitary apps fork 89", parts)).toBe("FORK-89");
-    expect(storedKeyOfNamed("infinitary-apps-fork-89", parts)).toBe("FORK-89");
+    expect(storedKeyOfNamed("harbor lights 89", parts)).toBe("HARB-89");
+    expect(storedKeyOfNamed("harbor-lights-89", parts)).toBe("HARB-89");
   });
   it("names nothing for an unknown name or no number", () => {
     expect(storedKeyOfNamed("scratch-1", parts)).toBeNull();

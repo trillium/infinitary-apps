@@ -55,24 +55,43 @@ describe("resolving a task by project name and number", () => {
     expect(tasks.projects.byKeyOrName("nothing")).toBeUndefined();
   });
 
-  it("saves a basis written as a name as the task's stored key, so a rename cannot move it", () => {
-    const build = tasks.create({
-      id: "c",
-      title: "C",
-      prompt: "p",
-      repoId: "r1",
-      shape: {
-        kind: "implement",
-        rigor_ask: "standard",
-        autonomy_ask: false,
-        basis: "lighthouse-1",
-      },
-    });
-    expect(tasks.get(build.id)?.shape).toMatchObject({ basis: "LIGH-1" });
-  });
-
   it("leaves byKey exact, so a key being free is never confused with a name", () => {
     expect(tasks.projects.byKey("lighthouse")).toBeUndefined();
+  });
+});
+
+describe("a reference written as a project's name", () => {
+  // Retention reads a reference as an id or a stored key, so a reference saved as
+  // a name would let a closed task's files go while live work builds on it.
+  const shape = { kind: "implement", rigor_ask: "standard", autonomy_ask: false } as const;
+
+  it("holds the closed task a new task's basis names", () => {
+    const tasks = setup([{ id: "r1", name: "Lighthouse", key: "LIGH" }]);
+    const plan = tasks.create({ id: "plan", title: "Plan", prompt: "p", repoId: "r1" });
+    tasks.create({
+      id: "build",
+      title: "Build",
+      prompt: "p",
+      repoId: "r1",
+      shape: { ...shape, basis: "lighthouse-1" },
+    });
+    tasks.close(plan.id, { status: "done", reason: "settled", actor: "host" });
+    expect(tasks.heldByLiveWork().has(plan.id)).toBe(true);
+  });
+
+  it("saves an edited branch_from as the source's stored key, so a rename cannot move it", () => {
+    const tasks = setup([{ id: "r1", name: "Lighthouse", key: "LIGH" }]);
+    const source = tasks.create({ id: "source", title: "Source", prompt: "p", repoId: "r1" });
+    const build = tasks.create({
+      id: "build",
+      title: "Build",
+      prompt: "p",
+      repoId: "r1",
+      shape,
+    });
+    tasks.updateFields(build.id, { branchFrom: "lighthouse-1" }, "firstmate");
+    expect(source.key).toBe("LIGH-1");
+    expect(tasks.get(build.id)?.shape).toMatchObject({ branch_from: "LIGH-1" });
   });
 });
 

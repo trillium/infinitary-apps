@@ -16,6 +16,7 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 import { useShellStore } from "../app/store";
 import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
@@ -393,6 +394,8 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
 
 function DictationRow() {
   const desktop = thisDesktop();
+  // The key is picked by pressing it, and a device with no fine pointer and no hover has none to press.
+  const touchOnly = useTouchOnly();
   const key = useShellStore((s) => s.dictation?.key) ?? desktop.dictationKey;
   const dictation = useShellStore((s) => s.dictation);
   const picking = useShellStore((s) => s.pickingDictationKey);
@@ -452,22 +455,24 @@ function DictationRow() {
         <div
           style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexShrink: 0 }}
         >
-          <Button
-            variant="secondary"
-            size="sm"
-            aria-label={m.settingsGeneralDictationKey()}
-            disabled={!dictation?.enabled || save.saving}
-            onClick={() => useShellStore.setState({ pickingDictationKey: true })}
-          >
-            {picking ? (
-              DICTATION_KEY_PICKING
-            ) : (
-              <>
-                {m.settingsGeneralDictationRight()}{" "}
-                <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
-              </>
-            )}
-          </Button>
+          {touchOnly ? null : (
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-label={m.settingsGeneralDictationKey()}
+              disabled={!dictation?.enabled || save.saving}
+              onClick={() => useShellStore.setState({ pickingDictationKey: true })}
+            >
+              {picking ? (
+                DICTATION_KEY_PICKING
+              ) : (
+                <>
+                  {m.settingsGeneralDictationRight()}{" "}
+                  <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
+                </>
+              )}
+            </Button>
+          )}
           <Switch
             aria-label={m.settingsGeneralDictation()}
             checked={dictation?.enabled ?? true}

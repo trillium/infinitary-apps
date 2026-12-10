@@ -434,6 +434,8 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     const pageWidth = await page.evaluate(() => innerWidth);
     expect(((await section.boundingBox())?.width ?? 0) * 1.25).toBeGreaterThan(pageWidth);
     expect(await overflow()).toBeLessThanOrEqual(PHONE.width);
+    // General's Dictation row draws no key cap where no key can be pressed.
+    expect(await keyMarks()).toBe(0);
     await page.screenshot({ path: testInfo.outputPath("web-view-phone-settings-page.png") });
     await page.getByRole("button", { name: "Back" }).tap();
     await expect(rows.first()).toBeVisible();

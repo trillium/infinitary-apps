@@ -5,7 +5,9 @@ import {
   PanelExpandChevron,
   PinGlyph,
   pinActionLabel,
+  TaskPriorityMark,
   TaskStatusMark,
+  taskPriorityLabelPart,
   taskStatusLabel,
   taskStatusOf,
   useDrawnKey,
@@ -131,7 +133,7 @@ export const Row = memo(function Row({
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
   const partsWords = parts ? ` · ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
   const shutWords = shut ? ` · ${ROW_COLLAPSED_WORDS}` : "";
-  const label = `${drawn} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${waiting}${partsWords}${shutWords}`;
+  const label = `${drawn} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}`;
   const row = (
     <button
       type="button"
@@ -166,6 +168,7 @@ export const Row = memo(function Row({
         <TaskStatusMark reading={taskStatusOf(task)} nativeTitle={false} />
       </span>
       <span className="title" data-now-title="">
+        <TaskPriorityMark task={task} />
         <span className="title-key" data-now-title-key="">
           {`${drawn} `}
         </span>

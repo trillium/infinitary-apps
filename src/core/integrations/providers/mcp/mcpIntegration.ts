@@ -6,11 +6,8 @@ import {
   Client,
   extractWWWAuthenticateParams,
   type McpSubscription,
-  type ReadResourceResult,
-  type Resource,
   SdkHttpError,
   StreamableHTTPClientTransport,
-  type Tool,
   type Transport,
   UnauthorizedError,
 } from "@modelcontextprotocol/client";
@@ -23,33 +20,42 @@ import {
   mcpOwnAppReturn,
 } from "@shared/integrations";
 import { isSlackAddress, SLACK_USER_SCOPES } from "@shared/slack";
-import { cutText, cutTextEnd } from "@shared/textCut";
-import { z } from "zod";
+import { cutTextEnd } from "@shared/textCut";
 import { type HttpCredential, httpSecretBroker } from "../../../secrets/httpBroker";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
 import type { UseState } from "../../../secrets/requests";
-import type { SignInReturnTo } from "../../../signInReturns";
 import { findOnPath, isExecutable } from "../../../userBin";
 import {
-  type IntegrationActionSpec,
-  type IntegrationAnswer,
   type IntegrationBinding,
   type IntegrationConnection,
-  type IntegrationEventSpec,
   type IntegrationLook,
   IntegrationOutcomeUnknown,
   type IntegrationSignInHandle,
 } from "../../binding";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
 import {
+  followsLoopbackRule,
   guardedMcpFetch,
   guardedSignInFetch,
   holdMcpDestination,
   McpAddressError,
   type McpFetch,
-  type McpResolver,
   readMcpDestination,
 } from "./guardedFetch";
+import {
+  actionsOf,
+  clip,
+  clipStart,
+  eventsOf,
+  listed,
+  MCP_READ_RESOURCE,
+  MCP_RESOURCE_EVENT,
+  resourceAnswer,
+  savedLists,
+  titleOf,
+  toolAnswer,
+} from "./mcpActions";
+import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 import { addClient, exchangeForm, ownAppOf } from "./ownApp";
 import { type McpRuns, McpRunsError, parseRuns, runsWithKeys, STAYS_ON_LINE } from "./runs";
 import {
@@ -59,15 +65,9 @@ import {
   SIGN_IN_REQUEST_MS,
   signInToServer,
 } from "./signIn";
-import { SLACK_ABOUT, slackChannelScope, slackEffect, slackRateWaits, slackScoped } from "./slack";
-import {
-  type McpSavedResource,
-  type McpSavedServer,
-  type McpSavedSignIn,
-  type McpSavedTool,
-  McpServerStore,
-  McpSignInStore,
-} from "./store";
+import { SLACK_ABOUT, slackRateWaits } from "./slack";
+import { isSlackEvent, slackApiReach, slackEventLooks } from "./slackEvents";
+import { type McpSavedServer, type McpSavedSignIn, McpServerStore, McpSignInStore } from "./store";
 
 /**
  * MCP servers as integrations (docs/integrations.md, "MCP servers"; INF-775
@@ -106,54 +106,18 @@ import {
  * signed out until the person signs in again.
  */
 
-export type McpIntegrationOptions = {
-  /** The integrations' folder (`userData/integrations/`); the servers live in its `mcp.json`. */
-  root: string;
-  /** Every program's environment (`hostEnv()`). */
-  env: () => NodeJS.ProcessEnv;
-  /** The command to spawn so a program runs below the UI (`atUtilityQos`). */
-  belowUi: (file: string, args: readonly string[]) => { file: string; args: string[] };
-  cwd: () => string;
-  /** The app's version, which the client gives as its own. */
-  version: string;
-  /** Something a row shows changed: a server's tools, or its health. */
-  changed: () => void;
-  /** DNS for an address's checks; tests answer it themselves. */
-  resolve?: McpResolver;
-  /** How long a program may sit unused before it is stopped. */
-  idleMs?: number;
-  /** Where a server's keys are kept; a run without Secrets keeps a line's values as written. */
-  keys?: IntegrationKeys;
-  /**
-   * Opens a server's sign-in page in the person's browser, saying the port
-   * the browser comes back to and when the sign-in stops waiting; without
-   * it no server signs in.
-   */
-  open?: (url: string, to: SignInReturnTo) => Promise<void>;
-  now?: () => number;
-  /** The port the person's own app returns to; tests pass one of their own. */
-  ownAppPort?: number;
-  /**
-   * Where a server saved at Slack's address is reached instead: a stand-in
-   * Slack an unpackaged run names (`INFINITARY_SLACK_URL`). A packaged run
-   * names none and reaches Slack.
-   */
-  slackReach?: string;
-};
-
-export const MCP_RESOURCE_EVENT = "resource_changed";
-/** The action that reads a resource, beside the server's own tools. */
-export const MCP_READ_RESOURCE = "read_resource";
-/** What the read of a resource does, the same whatever the server offers. */
-// i18n-exempt: words served to the crew, which stay English
-export const READ_RESOURCE_DESCRIPTION = "Read one of the server's resources by its address.";
+export {
+  actionName,
+  MCP_READ_RESOURCE,
+  MCP_RESOURCE_EVENT,
+  READ_RESOURCE_DESCRIPTION,
+} from "./mcpActions";
+export type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 
 /** Five minutes unused stops a program; a rule that listens looks every minute, so it stays. */
 const IDLE_MS = 5 * 60_000;
 /** Changes kept for looks; a look whose cursor is older starts again from now. */
 const CHANGES_KEPT = 500;
-/** Resources the read action's offer names; the event's items name every one. */
-const RESOURCES_NAMED = 20;
 /** Lines of a failed program's own words shown when it stops before answering. */
 const STDERR_LINES = 4;
 /** The broker that starts a server with its kept keys, registered once with Secrets. */
@@ -201,8 +165,19 @@ export class McpSignedOutError extends McpConnectError {}
 
 export function mcpIntegration(
   options: McpIntegrationOptions,
-): IntegrationBinding & { moveKeys: () => Promise<void> } {
+): IntegrationBinding & { moveKeys: () => Promise<void>; policyChanged: () => Promise<void> } {
   const store = new McpServerStore(options.root);
+  const restrict = () => options.restrictLoopback?.() === true;
+  /** A saved server on this computer at an address the policy's rule refuses: listed, never started. */
+  const heldByPolicy = (server: Pick<McpSavedServer, "runs" | "network">): boolean => {
+    if (!restrict() || server.network !== "local") return false;
+    try {
+      const runs = parseRuns(server.runs);
+      return runs.kind === "address" && !followsLoopbackRule(new URL(runs.url));
+    } catch {
+      return false;
+    }
+  };
   // Undefined when the file is there but not read whole: then no key is
   // forgotten for seeming unnamed.
   const launched = store.read();
@@ -312,7 +287,11 @@ export function mcpIntegration(
   ): Transport => {
     const runs = parseRuns(server.runs);
     if (runs.kind === "address") {
-      const destination = holdMcpDestination(reachOf(runs.url), server.network ?? "public");
+      const destination = holdMcpDestination(
+        reachOf(runs.url),
+        server.network ?? "public",
+        restrict(),
+      );
       const reached = guardedMcpFetch(destination, options.resolve);
       if (isSlackAddress(runs.url)) link.slack = true;
       const guarded = link.slack ? slackWaits.watch(server.id, reached) : reached;
@@ -490,7 +469,11 @@ export function mcpIntegration(
           };
         },
         send: (url, init) =>
-          guardedSignInFetch(brokerNetworks.get(url) ?? "public", options.resolve)(url, {
+          guardedSignInFetch(
+            brokerNetworks.get(url) ?? "public",
+            options.resolve,
+            restrict(),
+          )(url, {
             ...init,
             signal: AbortSignal.timeout(SIGN_IN_REQUEST_MS),
           }),
@@ -648,7 +631,11 @@ export function mcpIntegration(
     const keys = options.keys;
     if (signIn.revoke) {
       if (token && signIn.clientAuth === "none")
-        await guardedSignInFetch(network, options.resolve)(signIn.revoke, {
+        await guardedSignInFetch(
+          network,
+          options.resolve,
+          restrict(),
+        )(signIn.revoke, {
           method: "POST",
           headers: { "content-type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({
@@ -721,6 +708,7 @@ export function mcpIntegration(
       signal: handle.signal,
       now,
       ...(options.resolve ? { resolve: options.resolve } : {}),
+      restrictLoopback: restrict(),
       ...(app ? { app } : {}),
       appPort: ownAppPort,
       ...(isSlackAddress(url) ? { declared: SLACK_USER_SCOPES } : {}),
@@ -922,6 +910,12 @@ export function mcpIntegration(
 
   const linkOf = async (id: string): Promise<() => Link> => {
     const server = serverOf(id);
+    // Held by the policy: refused with its words, and the row's health stays
+    // as it was, so turning the key off starts it again as before.
+    if (heldByPolicy(server)) {
+      await stop(id);
+      throw new McpConnectError(m.integrationsMcpLoopbackRule());
+    }
     // A signed-out row asks for nothing until the person signs in again.
     if (server.health === "needs_reauth" && signInOf(id)) {
       await stop(id);
@@ -1110,6 +1104,10 @@ export function mcpIntegration(
     return moving;
   };
 
+  const { look: slackLook } = slackEventLooks(now, nameOf, signedOut, {
+    reach: slackApiReach(options.slackReach, networkOf, options.resolve),
+    auth: (id) => (signInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined),
+  });
   const slackServer = (server: Pick<McpSavedServer, "runs">): boolean => {
     try {
       const runs = parseRuns(server.runs);
@@ -1123,12 +1121,13 @@ export function mcpIntegration(
     id: server.id,
     account: null,
     health: server.health,
+    ...(heldByPolicy(server) ? { held: "loopback-policy" as const } : {}),
     name: server.name,
     runs: server.runs,
     ...(!isAddress(server.runs) ? { canEditRuns: true as const } : {}),
     actions: actionsOf(server, slackServer(server)),
     ...(slackServer(server) ? { about: SLACK_ABOUT } : {}),
-    ...(server.subscribe && server.resources.length > 0 ? { events: [eventOf()] } : {}),
+    ...eventsOf(server, slackServer(server)),
     ...(signIns.some((entry) => entry.id === server.id) ? { signIn: true as const } : {}),
     ...(isAddress(server.runs) ? { fence: MCP_DATA_FENCE } : {}),
   });
@@ -1162,7 +1161,7 @@ export function mcpIntegration(
           );
         if (parsed.kind === "address") {
           address = parsed.url;
-          network = (await readMcpDestination(reachOf(address), options.resolve)).mode;
+          network = (await readMcpDestination(reachOf(address), options.resolve, restrict())).mode;
         }
       } catch (error) {
         throw new McpConnectError(wordsOf(error));
@@ -1433,8 +1432,9 @@ export function mcpIntegration(
       return toolAnswer(result);
     },
 
-    look: async (id, event, cursor): Promise<IntegrationLook> => {
+    look: async (id, event, cursor, filter): Promise<IntegrationLook> => {
       const server = serverOf(id);
+      if (slackServer(server) && isSlackEvent(event)) return slackLook(id, event, cursor, filter);
       if (event !== MCP_RESOURCE_EVENT || !server.subscribe || server.resources.length === 0)
         throw new McpConnectError(`${server.name} tells of nothing called ${event}.`);
       const linked = await linkOf(id);
@@ -1470,6 +1470,12 @@ export function mcpIntegration(
     },
 
     moveKeys,
+
+    /** The policy changed: a server it now holds stops at once, and every row says where it stands. */
+    policyChanged: async () => {
+      await Promise.all(servers.filter(heldByPolicy).map((server) => stop(server.id)));
+      options.changed();
+    },
   };
 }
 
@@ -1517,210 +1523,6 @@ function keptWords(state: UseState, name: string, keys: IntegrationKeys): string
     default:
       return `${name} did not start: a key or your decisions changed while it waited. Try again.`;
   }
-}
-
-async function listed(client: Client): Promise<{
-  tools: Tool[];
-  resources: Resource[];
-  /** The server declares resources (`capabilities.resources`), whether or not it lists any now. */
-  declared: boolean;
-  subscribe: boolean;
-}> {
-  const capabilities = client.getServerCapabilities() ?? {};
-  const tools: Tool[] = [];
-  if (capabilities.tools) {
-    let cursor: string | undefined;
-    do {
-      const page = await client.listTools(cursor ? { cursor } : undefined);
-      tools.push(...page.tools);
-      cursor = page.nextCursor;
-    } while (cursor);
-  }
-  const resources: Resource[] = [];
-  if (capabilities.resources) {
-    let cursor: string | undefined;
-    do {
-      const page = await client.listResources(cursor ? { cursor } : undefined);
-      resources.push(...page.resources);
-      cursor = page.nextCursor;
-    } while (cursor);
-  }
-  return {
-    tools,
-    resources,
-    declared: capabilities.resources !== undefined,
-    subscribe: capabilities.resources?.subscribe === true,
-  };
-}
-
-/**
- * The lists a row keeps: each tool with its action's name - the one it had
- * before, so an action turned off stays off - and each resource.
- */
-function savedLists(
-  lists: { tools: Tool[]; resources: Resource[]; declared: boolean; subscribe: boolean },
-  before?: McpSavedServer,
-): Pick<McpSavedServer, "tools" | "resources" | "subscribe" | "noResources"> {
-  const taken = new Set<string>(lists.declared ? [MCP_READ_RESOURCE] : []);
-  const earlier = new Map((before?.tools ?? []).map((tool) => [tool.tool, tool.action]));
-  const names = new Map<string, string>();
-  for (const tool of lists.tools) {
-    const name = earlier.get(tool.name);
-    if (name && !taken.has(name)) {
-      taken.add(name);
-      names.set(tool.name, name);
-    }
-  }
-  for (const tool of lists.tools)
-    if (!names.has(tool.name)) names.set(tool.name, actionName(tool.name, taken));
-  return {
-    tools: lists.tools.map(
-      (tool): McpSavedTool => ({
-        tool: tool.name,
-        action: names.get(tool.name) as string,
-        ...((tool.title ?? tool.annotations?.title)
-          ? { title: (tool.title ?? tool.annotations?.title) as string }
-          : {}),
-        ...(tool.description ? { description: tool.description } : {}),
-        readOnly: tool.annotations?.readOnlyHint === true,
-        schema: tool.inputSchema as Record<string, unknown>,
-      }),
-    ),
-    resources: lists.resources.map(
-      (resource): McpSavedResource => ({
-        uri: resource.uri,
-        name: resource.name,
-        ...(resource.title ? { title: resource.title } : {}),
-      }),
-    ),
-    subscribe: lists.subscribe,
-    // Set only while it says more than `resources` does: an empty list alone cannot tell
-    // a server that lists none from one that declares no resources.
-    noResources: lists.declared && lists.resources.length === 0 ? true : undefined,
-  };
-}
-
-/** A tool's name as an action's: lowercase words joined by underscores, never one already taken. */
-export function actionName(tool: string, taken: Set<string>): string {
-  let base = tool
-    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-  if (!/^[a-z]/.test(base)) base = `tool_${base}`.replace(/_+$/, "");
-  base = base.slice(0, 48).replace(/_+$/, "");
-  let name = base;
-  for (let count = 2; taken.has(name); count++) {
-    const suffix = `_${count}`;
-    name = `${base.slice(0, 48 - suffix.length)}${suffix}`;
-  }
-  taken.add(name);
-  return name;
-}
-
-const looseInput = z.record(z.string(), z.unknown());
-
-/**
- * The server's tools as actions: each reads when the server marks it
- * read-only and changes otherwise, except at Slack's address, where the
- * binding's own table says what each does and a send's yes covers one
- * conversation (`./slack.ts`).
- */
-function actionsOf(server: McpSavedServer, slack: boolean): IntegrationActionSpec[] {
-  const actions: IntegrationActionSpec[] = server.tools.map((tool) => ({
-    name: tool.action,
-    label: clip(tool.title ?? tool.tool, 64),
-    effect: slack ? slackEffect(tool.tool) : tool.readOnly ? "reads" : "changes",
-    description: tool.description ?? `The server's ${tool.tool} tool.`,
-    input: looseInput,
-    schema: tool.schema,
-    ...(slack && slackScoped(tool.tool) ? { scope: slackChannelScope } : {}),
-  }));
-  if (server.resources.length > 0 || server.noResources) {
-    const named = server.resources
-      .slice(0, RESOURCES_NAMED)
-      .map((resource) => `${resource.uri} (${titleOf(resource)})`);
-    const more = server.resources.length - named.length;
-    const list = `${named.join(", ")}${more > 0 ? `, and ${more} more` : ""}`;
-    actions.push({
-      name: MCP_READ_RESOURCE,
-      label: "Read a resource",
-      effect: "reads",
-      // The addresses stay out of the description, which every yes binds, so a
-      // resource the server adds or drops keeps Always allow (INF-8365 part 2).
-      description: READ_RESOURCE_DESCRIPTION,
-      // i18n-exempt: words served to the crew, which stay English
-      offers: `Its resources now: ${named.length > 0 ? list : "none"}.`,
-      // An earlier build offered no read while the server listed none.
-      ...(named.length > 0
-        ? {
-            // i18n-exempt: an earlier build's served words, matched against kept yeses
-            earlier: `Read one of the server's resources by its address: ${list}.`,
-          }
-        : {}),
-      input: z.strictObject({ uri: z.string().min(1).max(2048) }),
-    });
-  }
-  return actions;
-}
-
-function eventOf(): IntegrationEventSpec {
-  return {
-    name: MCP_RESOURCE_EVENT,
-    label: "A resource changed",
-    description: `Fires when the server says one of its resources changed; each item names the resource's address, and ${MCP_READ_RESOURCE} reads what it holds now.`,
-    every: 1,
-  };
-}
-
-function titleOf(resource: Pick<McpSavedResource, "name" | "title">): string {
-  return resource.title ?? resource.name;
-}
-
-/** The end of `text`, when what matters is how it ended. */
-function clipStart(text: string, length: number): string {
-  return text.length <= length ? text : `…${cutTextEnd(text, length - 1)}`;
-}
-
-function clip(text: string, length: number): string {
-  return text.length <= length ? text : `${cutText(text, length - 1)}…`;
-}
-
-function toolAnswer(result: CallToolResult | { toolResult: unknown }): IntegrationAnswer {
-  if ("toolResult" in result) return { text: JSON.stringify(result.toolResult) };
-  const parts = (result.content ?? []).map((block) => {
-    switch (block.type) {
-      case "text":
-        return block.text;
-      case "resource":
-        return "text" in block.resource
-          ? block.resource.text
-          : `[${block.resource.mimeType ?? "binary"} at ${block.resource.uri}]`;
-      case "resource_link":
-        return `[${block.name}: ${block.uri}]`;
-      case "image":
-      case "audio":
-        return `[${block.type} ${block.mimeType}, not shown]`;
-      default:
-        return `[${(block as { type: string }).type}]`;
-    }
-  });
-  const text =
-    parts.length > 0
-      ? parts.join("\n")
-      : result.structuredContent
-        ? JSON.stringify(result.structuredContent)
-        : "The tool answered with nothing.";
-  return result.isError ? { text: `The tool failed: ${text}`, refused: "refused" } : { text };
-}
-
-function resourceAnswer(result: ReadResourceResult): string {
-  const parts = result.contents.map((content) =>
-    "text" in content && typeof content.text === "string"
-      ? content.text
-      : `[${content.mimeType ?? "binary"} at ${content.uri}, not shown]`,
-  );
-  return parts.length > 0 ? parts.join("\n") : "The resource is empty.";
 }
 
 /**

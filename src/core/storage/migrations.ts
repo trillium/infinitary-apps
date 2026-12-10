@@ -1691,6 +1691,8 @@ export const MIGRATIONS: readonly Migration[] = [
   // keeps its interval as saved. `ScheduleStore` is the only writer; no
   // published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "schedules", "paced", "INTEGER"),
+  // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
+  (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
 ];
 
 export function addPluginKind(db: AppDatabase): void {

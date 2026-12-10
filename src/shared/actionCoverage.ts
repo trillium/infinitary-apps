@@ -57,7 +57,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:secrets:decide": [
     "consent",
-    "A phone's signed decision on one exact use, or its refusal; never a first mate operation",
+    "A device's signed decision on one exact use or on one shared card's exact signed list of uses, or its refusal; never a first mate operation",
   ],
   "inf:secrets:paired-copy": [
     "credential",
@@ -95,6 +95,16 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "The person's reporting connection carries header values typed into Settings and kept in Secrets; never a first mate operation, since no value may pass through an agent",
+  ],
+  "inf:settings:web-search:add": [
+    "credential",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "Adds a search service with the key the person typed into Settings, kept in Secrets; never a first mate operation, since no key may pass through an agent",
+  ],
+  "inf:settings:web-search:remove": [
+    "destructive",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "Removes a search service and forgets its kept key on the captain's click in Settings",
   ],
   "inf:settings:usage-connection:remove": [
     "destructive",
@@ -457,6 +467,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
   ],
+  "inf:settings:web-search:set": [
+    "consent",
+    "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
+  ],
   "inf:runbooks:folder": [
     "window",
     "The captain's click on a runbook's folder button; it makes the folder ready and answers its path, and nothing is set",
@@ -497,6 +511,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:secret-use": WORK_REQUEST,
   "inf:work:secret-take": WORK_REQUEST,
   "inf:work:secret-ask": WORK_REQUEST,
+  "inf:work:web-search-usage": WORK_REQUEST,
   "inf:work:secret-bring": WORK_REQUEST,
   "inf:work:sign-in": [
     "other-computer",
@@ -786,6 +801,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:keyboard:offer": [
     "window",
     "A key a panel's page offers, resolved only against a native press in that focused frame",
+  ],
+  "inf:keyboard:send": [
+    "window",
+    "A card question's send key, sent only against a native press in that focused frame",
   ],
   "inf:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
   "inf:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],

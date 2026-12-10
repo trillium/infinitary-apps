@@ -165,7 +165,7 @@ The strip is at most two parts, each the card's full width: the status line, and
   Words on rest ride the state's `title` for the pointer.
   For the keyboard a state with such words is a Tab stop, by itself or through the link its words hold, and while it holds focus the same words show on a line under the states (`data-rest`), which never moves the reference.
   At the line's far end stands the reference, in quiet mono: the project (or "Default workspace"), the PR number as a link for the change the card offers (its completion offer or merge review, else the task's current change), the lines the offered change adds and deletes (`+128 −42`, with `+128 added · −42 deleted` on rest, INF-820; omitted for a card whose target is not the task's current change so it never shows another change's counts), and the task's effective care only when it is not Default (`Quick care`, `Careful care`, including a per-task ask).
-  The reference wraps under the states as a whole when the card is narrow, and a state or a reference wider than the card is cut by an ellipsis, never widening the card.
+  The reference wraps under the states as a whole when they do not fit one line together, so no state is cut while the reference could move under it; only a state or a reference wider than the card is cut by an ellipsis, never widening the card.
   The strip names no model and no computer, because the card's top line shows both; the branch is deliberately not shown.
   The host reads the lines from git at the offered version: the head the last check reading saw, else the task's branch.
   It counts from the recorded batch version the change builds on, the approved version a stacked part still builds on, or the merge base with the branch work goes into, the project's working branch when set (`WorkspaceService.changeLines`).
@@ -1014,13 +1014,14 @@ INF-924 made that box and the reply row one field, on the captain's Approve and 
   It grows to five lines, then scrolls; it holds a reply's 4,000 characters (`CARD_REPLY_MAX_CHARS`), and its count shows from 80 percent of that (`docs/composer.md`, "The card reply row").
   In a card too short for both, the field gives way before the body: the middle keeps one `--space-4` of room so the body stays in sight (a frame out of sight never draws), and the field's row shrinks and scrolls (`ResponseCard`).
 - **Chat.**
-  A quiet ghost button with a speech bubble, `Chat` (`CARD_CHAT_LABEL`), sits at the right edge of the button row after the default, or alone on a card with no buttons.
-  It shows ⏎ as its key, because Enter in the field does the same; it takes no number key, so ⌘1 stays on the default.
+  A quiet ghost button with a speech bubble, Chat in the app's language (the catalog's `cardChat`), sits at the right edge of the button row after the default, or alone on a card with no buttons.
+  It shows ⏎ as its key, because Enter in the field does the same, and ⌘⏎ (Ctrl+Enter on Linux and Windows) while focus rests on one of the body's questions; it takes no number key, so ⌘1 stays on the default.
   It lights once the field holds something to send; with nothing typed it puts the caret in the field.
   It never closes the card.
   With the thread open beside the card, the field sits at the thread's foot and the buttons under it, Chat still last after the default, the two sharing the last line when the buttons wrap; where no buttons come under the field, Chat sits alone at the right edge of a row under it (`docs/card-threads.md`).
 - **The two sends.**
-  Enter or Chat sends the field's words, files and pictures to the author as a reply (`docs/card-threads.md`); a reply carries the body's picks among its settings, never the words as an answer beside them.
+  Enter or Chat sends the field's words, files and pictures to the author as a reply (`docs/card-threads.md`); a reply carries the body's picks among its settings, never the words as an answer beside them. ⌘Enter, or Ctrl+Enter, on a named question of the body is Chat's send from inside the body: it sends the same reply, and with the field empty it sends the answers alone, with no words, once the person picked one, a Recommended option included; it never chooses and never closes the card (`docs/keyboard.md`, "Moving between a card's questions").
+  A body's script that keeps that key for itself (`preventDefault`) keeps it, and an unnamed control sends nothing.
   Any other button carries the trimmed words as one more answer, `{ name: "anything_else", values: [], changed: true, written }` (`withAnythingElse`), on the path every answer takes: the author's wake, the card row, the task's `card_resolved` event, the first mate's resolutions line and a basis brief.
   On a merge or discard the app runs the click and the first mate reads the words on the card's resolutions line, because the crewmate's task closes.
   A note's own Done or Got it carries them the same way on `inf:cards:note-done`'s third argument, sent only when the field holds something; the core presses the note first and then sends the words as the captain's reply under it, to its author, or to the first mate when Done closed its task (`CardActions.replyWithNotePress`), because a reply waiting under the note would keep Done from closing the task.
@@ -1142,6 +1143,7 @@ A crewmate's sign-off (`reply` with `signs_off`, `docs/card-threads.md` "Signing
 A card with actions is a captain decision, so it is on the record the way every captain decision is (the owner's call 3 on the primitives review, 2026-09-26: "every card with actions places the captain gate on its task; host cards file an operation task").
 A card with actions and a task id - a crewmate's (`CrewmateCards.addCrewmateCard`), the first mate's (`addFirstmateCard`), or the host's own, including the stall card and the crewmate's sign-in card, which now carries its task - places the `captain` gate on that task with the card id as its ref, and a reviewer's question card places it on the builder it asks about too (`IdleLadder.syncCaptainGate`, INF-5004; `docs/task-graph.md` "Gates on active rows").
 A host card with actions and no task files an open `operation` row gated on the card (`TaskService.capture.fileHostCardTask`), so it has a row for "waiting on you" to count.
+A host card with no task that its owner says several tasks wait on, a Secrets card listing several tasks' uses, places the `captain` gate on each of them instead, counts as a card about each wherever `asksAbout` is read, and files no row (`TaskService.listedTasks`; `docs/secrets.md`, "Uses that wait together").
 A note places nothing on its own; its crewmate places the gate by declaring `waiting_on_captain` in its report, naming the note (`docs/report-sort.md`).
 
 A choice releases its gate with the action on the `card_resolved` event.

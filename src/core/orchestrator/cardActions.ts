@@ -37,7 +37,7 @@ import { heldMerges } from "@shared/mergeHeld";
 import { isTurnReferencedFile, type TurnFile } from "@shared/pictureSets";
 import { unknownOpenCardRefusal } from "@shared/refusalList";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
-import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
+import { SECRET_ASK_CARD_WORDS, SECRET_USE_CARD, secretRowsProblem } from "@shared/secrets";
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
@@ -245,8 +245,9 @@ export class CardActions {
     const typed = rawText.trim();
     const hasImages = Boolean(images?.length);
     if (notes) cardNotesSchema.parse(notes);
-    if (!typed && !hasImages && !files?.length && !attachedFiles?.length && !notes?.length)
-      throw new Error("A reply needs some words.");
+    const bare = !typed && !hasImages && !files?.length && !attachedFiles?.length;
+    // Answers alone are a reply: the send key from a card's question sends them.
+    if (bare && !notes?.length && !answers?.length) throw new Error("A reply needs some words.");
     if (typed.length > CARD_REPLY_MAX_CHARS) {
       throw new Error(`A reply is at most ${CARD_REPLY_MAX_CHARS} characters.`);
     }
@@ -500,6 +501,13 @@ export class CardActions {
         ? this.merges.mergeBehind(card, associated)
         : undefined;
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
+      // A Secrets card drawn again, as when a use joined or left its rows, offers
+      // new passes: a click on its older offer answers no row, and the card
+      // shows its current list (docs/secrets.md, "Uses that wait together").
+      if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
+        this.core.cards.showOpenCard(card.id);
+        throw new CardChoiceUnavailableError("action-changed");
+      }
       throw new CardChoiceUnavailableError("undeclared");
     }
     // A connected service presses a consent only on its named grant (docs/connector.md).
@@ -580,6 +588,16 @@ export class CardActions {
             card.taskId ? this.core.buildRows.offeredChoices(card.taskId, card.id) : () => [],
           )
         : [];
+    // A Secrets card's rows: a box read as no answer it offers runs nothing,
+    // and an allow with every row unticked allows nothing.
+    const rows =
+      card.author === "host" &&
+      chosen.effect?.kind === "host" &&
+      chosen.effect.op === "secrets-decision"
+        ? secretRowsProblem(answers, chosen.effect.arg)
+        : undefined;
+    if (rows === "nothing-ticked") throw new CardChoiceUnavailableError("nothing-ticked");
+    if (rows) unreadable.push(...rows.unreadable);
     if (unreadable.length > 0)
       throw new Error(
         `Nothing ran: the answer for ${unreadable.join(", ")} is not one this card offers. Read the card again and choose.`,
@@ -1193,6 +1211,7 @@ export class CardActions {
             ...(effect.remove ? { remove: effect.remove } : {}),
             ...(effect.add ? { add: effect.add } : {}),
             ...(effect.addressForm ? { addressForm: effect.addressForm } : {}),
+            ...(effect.addFormCan ? { addFormCan: effect.addFormCan } : {}),
             ...(effect.update ? { update: effect.update } : {}),
             ...(effect.ability ? { ability: effect.ability } : {}),
             ...(effect.updateNow ? { updateNow: effect.updateNow } : {}),

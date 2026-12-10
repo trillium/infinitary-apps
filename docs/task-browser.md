@@ -49,17 +49,20 @@ Callers drive every browser through `TaskBrowsers`, and import the shapes and wo
 
 The browser is for using a page, not for finding one: a search engine in it shows a window on the person's desktop and often meets a human check.
 Each provider's catalog entry names the web search its crewmate session has (`ProviderCatalogEntry.crewSearch`, `src/shared/providers.ts`): Claude's client's `WebSearch`, which ToolSearch loads by name (`docs/claude-client.md`), Antigravity's program's own `search_web`, the app's own `web_search` for Codex (below), and none for every other Pi provider.
+The Web search list in Settings > Intelligence decides what a session opening here is served in the end (`docs/web-search.md`): a crewmate whose own search is off, or whose provider has none, is served the app's routed `web_search` while any source in the list is on, and no search tool when none is.
 Every crewmate but an unsafe data reader, which has no web, reads one line built from that fact (`crewmateSearchLine`, `src/core/pi/piResources.ts`): find pages with that search tool and read them from the shell.
 A crewmate with a search tool whose task has a browser also reads that it opens the browser only to use a page, such as signing in, clicking or filling a form.
 A crewmate with no search tool whose task has a browser still searches with a search engine in it, since nothing else finds a page it does not know, and tries another search engine when one asks whether it is a person; when none answers, or its task has no browser, it uses addresses it knows and says in its report what it could not find.
 A Pi session reads the fact by its routed provider, and a Claude or Antigravity session by its backend, which serves one provider and still names it when a resumed session names no model (`crewSearchFor`).
 
-A Codex crewmate's `web_search` (`src/core/pi/codexSearch.ts`) is a tool of its Pi session, so it runs wherever that session runs, on the session's own Codex account.
+A Codex crewmate's search session (`src/core/pi/codexSearch.ts`) is the Codex row of the routed `web_search` (`docs/web-search.md`) and runs on the crewmate's own computer: at the home on the crewmate's own Codex account when the home holds it, and on a computer that runs work on that computer's own Codex account (`bindHere`).
+A crewmate on a computer whose app lists `codex-web-search` but not `web-search-list` keeps the older `web_search`, a tool of its Pi session that runs wherever that session runs, on the session's own Codex account.
 A crewmate on a computer that runs work whose app does not list the `codex-web-search` change has no such tool, so it reads the line for a crewmate with no search tool (`noAppSearch`, `crewSessions.ts`).
 Each call opens a one-shot session of its own through the same `SessionFactory`, whose only user words are the query, under a fixed search instruction, from the root folder of the working copy's drive, so no path of the working copy leaves with it.
 Its requests add the Codex backend's hosted `web_search` tool, required, with the sources it read included and nothing stored, the way the pi-web-access Pi package asks (`searchPayload`); the crewmate's own requests stay as they were.
 Pi drops the hosted search's items from what it hands back, so the sources are read from the provider's stream events, never from the model's words: the pages its answer cites first, each with its title, its address and the answer's words citing it as its excerpt (the sentence a citation closes, or the citation's own sentence up to it), then the pages the search only listed, by address alone, at most ten in all.
-The tool answers them between reader-data marks, and its result carries the search's usage, which the crew books on the task's account and model as for any turn (`tool_end`'s usage, `crewToolHooks.ts`).
+The tool answers them between reader-data marks.
+The routed search books its usage on the account and model it ran on (`recordUsage`), which a computer that runs work sends its home with `inf:work:web-search-usage`; the older `web_search` of a computer without `web-search-list` carries it in its result, which the crew books on the task's account and model as for any turn (`tool_end`'s usage, `crewToolHooks.ts`).
 A failed search, or an answer that never searched, says so and names no page.
 
 ## Where a page may go
@@ -98,6 +101,7 @@ So a page's connection to a task's server is held by the relay, never by the app
 WebRTC reaches its peers only through the guard (`disable_non_proxied_udp`), so it never goes around it.
 
 The guard listens on loopback alone, starts when its browser opens and stops when it does, and answers only its own browser: the session signs in with a secret made for that guard, and any other caller is refused before anything is resolved.
+The one exception is the open of an installed browser under the organization's policy key ("Under the organization's policy"): its Chrome's extension installer never answers the guard's sign-in challenge, so the core opens the guard to callers without the sign-in until that open settles, for at most 30 seconds (`admitUnsigned`, `UNSIGNED_INSTALL_MS`), every address check still holding and its sign-in host still asking for the sign-in.
 The browser never answers a sign-in challenge for a page's cross-origin picture, so the host signs the session in once before the page loads, by asking the guard for `GUARD_SIGN_IN_HOST`, which it answers at once and never resolves; every connection after carries the sign-in.
 An unpackaged run may stand in its own resolver with `INFINITARY_TASK_BROWSER_HOSTS`, a JSON map of names to addresses (`hostsLookup`); the guard still checks every answer, so the map can only narrow what a page reaches, and the end-to-end launcher gives every run an empty one, so no page reaches a real network.
 
@@ -362,6 +366,7 @@ The crewmate's next answer lists each finished file by its path and size and whe
 The task's timeline gets one line for each finished download.
 A download the captain makes while holding the page is saved and told the same way, since the file is now in the task's folder.
 A download still running when the browser stops is cancelled.
+Where an administrator's managed setup takes logs, each download's start and end, with the saved file's SHA-256, goes on the audit stream, except one the captain started while holding the page (`docs/audit-stream.md`).
 On a computer that runs work, the file lands in the task's evidence folder there, beside its pictures ("On another computer").
 
 ## A second page
@@ -588,6 +593,7 @@ Both are core requests every view may ask (`inf:browser:take`, `inf:browser:retu
 `BrowserControl.takeControl` (`src/core/browser/browserControl.ts`) marks the browser `taking` at once, so every crewmate command that starts from then on refuses, including one already queued behind the command running.
 The running command finishes, or fails within its 30-second bound, and its answer goes to the crewmate as usual; then the browser is `captain`.
 While it is `taking` the view's row reads `finishing the crewmate's current action…`.
+Nothing the captain opens or downloads while the browser is `captain` goes on the audit stream (`docs/audit-stream.md`, "The captain's hold").
 
 While the captain holds it:
 
@@ -870,6 +876,7 @@ The home names the browser in the crewmate's instructions and tells that compute
 Its pages are that computer's.
 A page a project serves on that computer's own loopback is the one the crewmate opens, its connection guard resolves and checks every address from there, so a name that leads to that computer or its private network is refused at the connection unless the captain listed it, and its pictures land in the task's evidence folder there, where the crewmate reads them.
 That computer's own `TaskBrowsers` owns it, with every rule on this page and the home's private sites list, and its crewmate reaches it through that computer's own task channel (`ComputerBrowsers`, `src/core/helper/browsers.ts`; `docs/axi-commands.md`).
+Its audit events go to that computer's own managed setup and cross to the home's (`docs/audit-stream.md`, "On a computer that runs work").
 
 The captain reads and drives it from the home as the captain does one here (`PlacedBrowsers` and `HomeBrowsers`, `src/core/placed/placedBrowsers.ts`):
 
@@ -966,6 +973,28 @@ It uses its installed browser identity and does not suppress its automation indi
 - The page commands both engines share - the outline, input at a point, a list's option, the pictures and the picture stream, the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`).
 - Chrome's protocol has no way to pick a client certificate, so Chrome asks in its own window, where nobody answers.
 
+### Under the organization's policy
+
+When the policy key `disableBuiltInBrowserEngine` is on in the task's effective policy, its home's or the computer the browser runs on (`docs/managed-policy.md`), the built-in engine never opens a task browser: `openInEngine` (`src/main/host/engineChoice.ts`) tries the installed Chrome and Edge in their order and, when neither opens, throws `HostEngineRefused` with the last one's reason instead of falling back.
+The core reads the key before each open, and a read that fails counts as on (`installedOnly`, `src/core/browser/taskBrowserOptions.ts`).
+A computer that runs work reads its own policy and asks its home for the home's key (`inf:work:browser-policy`) before each open, true winning; a home without the `managed-browser-engine` change has no such key.
+That computer keeps the home's last answer, off for an older home, in `home-browser-engine.json` in its data folder for the grant it joined with, its one writer `ComputerBrowsers`; while the home does not answer, and after a restart before the home is heard again, that saved answer stands, and only a home never heard counts as on.
+An older computer that runs work never asks, so its browsers keep the built-in engine until it updates.
+`disableBrowser` wins when both keys are set, since it refuses before any engine is asked.
+
+- Each browser outside the kept profile is its own Chrome or Edge with a fresh profile folder under the app's data (`task-browser-profiles/`), whose one proxy is the browser's connection guard (`--proxy-server`), so the browser's own managed policy reaches it whole, extensions and URL rules included.
+  The folder is removed once that Chrome exits, and every folder left there is removed when the app starts.
+  A kept profile started before the key was on restarts once no browser is open in it; while one is open, a browser that needs the key is refused.
+- Before it starts, the host reads that browser's own managed policy from where the browser reads it (`src/main/host/chrome/chromePolicy.ts`): its Mac configuration profiles, its Windows policy keys (with `reg`, or PowerShell where `reg` is blocked, as the app's own policy is read: `readRegistryKey`, `src/core/policy/readPolicy.ts`) or its Linux `policies/managed` folder.
+  `ExtensionSettings` is read from a JSON file or profile, or from the registry's string value holding JSON, and an entry naming several ids separated by commas forces each.
+  `RemoteDebuggingAllowed` set to `false` refuses at once, since the browser would never answer its pipe.
+  Each extension it force-installs (`ExtensionInstallForcelist`, or `ExtensionSettings` with `force_installed`) must be running or installed in the profile within 30 seconds before the browser's first page; past that the open is refused naming the extension, its Chrome and folder go, and no other installed browser is tried, so a page never opens without the organization's extension (the captain's answer to INF-10824's review).
+  Its installer reaches the update and download servers through the guard's unsigned window ("Where a page may go"), so an update server the guard refuses, such as one on a private network not on the captain's list, leaves the extension missing.
+  An extension's own pages and workers are let run and never driven or policed.
+- A download goes through the browser's own download handling (`Browser.setDownloadBehavior` `default`, with events), so the organization's download rules apply, and lands where the core says once it completes.
+- The refusal names the organization and the reason: the crewmate's tool answer says it in English (`src/core/browser/engineRefusal.ts`), and the browser view says it in the captain's language when they open the page again or open a project page.
+- A journey or test sets the browser's policy through `installed-browsers/<chrome|edge>/*.json` in its stand-in policy folder; a packaged app never reads it.
+
 ## The record and the evidence
 
 The task's timeline gets one line when its browser opens, with the origin, and one when it stops on its own (half an hour unused, or the page stopped working).
@@ -999,7 +1028,7 @@ It also holds a cut passage naming a ref, a wait reading past that cut, a time e
 `reading.test.ts` holds the snapshot's marks, which elements the window shows, the whole-page picture's width and the navigation-payload error left out of an answer.
 `taskBrowsers.reading.test.ts` holds a click on a link, and a button click, whose address changes after the click, answering with the new page, a full read of a cut line, a long page read from its top, from a line, around words and on screen after a scroll, and a wait answered with the part that holds its words.
 It also holds a ref from before a move refused for every action and a full read, with nothing sent to the page, while the element that took its place keeps its own ref, and a ref from a browser the task had before refused.
-`chromeEngine.integration.test.ts` (`src/main/host/chrome/`, a probe that skips where Chrome is not installed or a Linux computer has no display) starts the installed Chrome against a local site and the real connection guard: a page sites see as Chrome and not automation, sized as asked, real typing and clicks, a refused request, a public name reached only through the guard, a certificate that does not verify, a site's sign-in box, a dialog, a request for a file, a second page let in and one refused, a second page that closes itself told as closed, a download, a form never reloaded, a form whose answer opens in a second page sent once and never again on its reload, each browser's own empty site data, a site's notifications ask granted in Chrome on a yes and asked again once taken back, pictures of a long scrolled page, the visible part, the whole page from its top and one element, taken without the window ever showing and with the page's size and scroll put back, and a watched page made larger whose stream's pictures come at its new size.
+`chromeEngine.integration.test.ts` (`src/main/host/chrome/`, a probe that skips where Chrome is not installed or a Linux computer has no display) starts the installed Chrome against a local site and the real connection guard: a page sites see as Chrome and not automation, sized as asked, real typing and clicks, a refused request, a public name reached only through the guard, a certificate that does not verify, a site's sign-in box, a dialog, a request for a file, a second page let in and one refused, a second page that closes itself told as closed, a download, a form never reloaded, a form whose answer opens in a second page sent once and never again on its reload, each browser's own empty site data, a site's notifications ask granted in Chrome on a yes and asked again once taken back, pictures of a long scrolled page, the visible part, the whole page from its top and one element, taken without the window ever showing and with the page's size and scroll put back, and a watched page made larger whose stream's pictures come at its new size, and the real task browsers on it sending each top-level page, a redirect's hop, a refused page and a download with its hash to a local collector (`docs/audit-stream.md`).
 It also holds a page's move to another app in each of the eleven ways a page makes one - a link, a script's move, a form, a refresh tag, a timed move, a frame a script adds, the server's redirect of the page and of a frame, a frame written in the page, a new window and a link to a new tab - refused, told to the core, and leaving the page where it was and taking input; the blank page and back running once until new input and never in a loop, never when no app claims the address but on Linux, where Chrome asks anyway, and never from a form's answer, which is sent once.
 `pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine: the first PNG frame at the page's size is the picture, a watcher gets only JPEG frames at the page's own size, a whole page scrolls to its top before it takes its picture's size, and a size the core asked for meanwhile is kept; `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
 It also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.

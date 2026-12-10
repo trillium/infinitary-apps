@@ -101,8 +101,14 @@
   "phoneCardsSendReply": "傳送回覆",
   "phoneCardsSwipeAnswerFirst": "請先作答",
   "phoneCardsSwipeChoose": "選擇…",
+  "phoneCardsSwipeNotSentChanged": "未送出：卡片已變更",
+  "phoneCardsSwipeNotSentClosed": "未送出：卡片已關閉",
+  "phoneCardsSwipeNotSentOutOfReach": "未送出：連絡不上你的電腦",
   "phoneCardsSwipeOnComputer": "在電腦上完成",
   "phoneCardsSwipeOtherChoices": "其他選項",
+  "phoneCardsSwipeOutOfReach": "連絡不上",
+  "phoneCardsSwipeSending": "正在傳送",
+  "phoneCardsSwipeStillLoading": "仍在載入",
   "phoneCardsSwipeTakesATap": "需要點按",
   "phoneCardsSwipeUndo": "復原",
   "phoneCardsSwipeUndoChoice": "復原 · {choice}",
@@ -555,6 +561,14 @@
   "phoneSecretsAskPlaceholder": "貼上或輸入值",
   "phoneSecretsAskReplaces": "取代版本 {version}",
   "phoneSecretsGiveOnce": "將 {secrets} 提供給 {recipient} 一次",
+  "phoneSecretsGiveRows": {
+    "plural": "count",
+    "other": "向 {count} 個程式提供一次機密"
+  },
+  "phoneSecretsGiveTask": {
+    "plural": "count",
+    "other": "在各自任務中向 {count} 個程式提供機密"
+  },
   "phoneSecretsRefusedDenied": "這項要求已被拒絕。沒有允許任何事。",
   "phoneSecretsRefusedExpired": "這項要求已過期。你的決定沒有被接受。",
   "phoneSecretsRefusedGone": "這項要求已不存在。你的決定沒有被接受。",

@@ -18,6 +18,12 @@ import { computerName } from "@core/devices/computerName";
 import { dialHome } from "@core/devices/dial";
 import { HomeLink, type HomeLinkOptions, type HomeLinkState } from "@core/devices/homeLink";
 import type { Joined, JoinedHome } from "@core/devices/joinedHome";
+import {
+  answerReachAsk,
+  pinnedReach,
+  pinnedReachThrough,
+  type ReachDial,
+} from "@core/homeMove/reach";
 import type { HostNotifications } from "@core/host";
 import { hostPlatform } from "@core/platform";
 import type { FreshAuthentication } from "@core/secrets/approvals";
@@ -102,6 +108,8 @@ const HOME_RESET = contractChange("home-reset");
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
 const ANY_FILES = contractChange("message-any-files");
+/** A panel's setting change from a view (`panel-settings-from-a-view.md`). */
+const PANEL_SETTINGS = contractChange("panel-settings-from-a-view");
 /** The first mate takes >25 MB file references up to 1 GB (`message-file-references.md`). */
 const FILE_REFERENCES = contractChange("message-file-references");
 /** A project's name and tags changed from here (`paired-project-edits.md`). */
@@ -332,6 +340,12 @@ export type ViewBackendOptions = {
   find?: () => Promise<readonly string[]>;
   /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
   dialTailscale?: (target: string, timeoutMs: number) => Promise<Socket>;
+  /**
+   * How this window dials directly for your devices' check before a move
+   * (`inf:devices:reach`); `pinnedReach` unless a test stands in a network
+   * that does not route there.
+   */
+  reachDial?: ReachDial;
   /** This computer's built-in Tailscale controller, answered remotely when another controlling app toggles it. */
   localTailscale?: Pick<ClientTailscaleDialer, "status" | "setEnabled" | "logout" | "subscribe">;
   /**
@@ -398,6 +412,14 @@ const WORK_SETUP = contractChange("work-setup");
 const WORK_SETUP_NEWER = contractChange("work-setup-newer-work");
 /** An address the captain typed in a task's browser (`browser-typed-address.md`). */
 const TYPED_ADDRESS = contractChange("browser-typed-address");
+/** What a computer can do, chosen as it is added (`device-add-abilities.md`). */
+const ADD_ABILITIES = contractChange("device-add-abilities");
+
+/** Whether an add asks for what its form chose, which only a home with the change reads. */
+function formChoseAbilities(channel: string, rawArgs: readonly unknown[]): boolean {
+  const options = rawArgs[channel === "inf:devices:invite" ? 0 : 1];
+  return typeof options === "object" && options !== null && "abilities" in options;
+}
 /** The captain's Open over http in a task's browser (`browser-open-over-http.md`). */
 const OVER_HTTP = contractChange("browser-open-over-http");
 
@@ -652,9 +674,15 @@ export class ViewBackend {
             (asked, args) =>
               isLocalTailscaleWindowChannel(asked)
                 ? answerLocalTailscale(options.localTailscale, asked, args)
-                : WINDOW_ONLY_CHANNELS.has(asked)
-                  ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                  : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                : asked === "inf:devices:reach"
+                  ? answerReachAsk(
+                      args,
+                      options.reachDial ?? pinnedReach,
+                      options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
+                    )
+                  : WINDOW_ONLY_CHANNELS.has(asked)
+                    ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                    : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -799,6 +827,7 @@ export class ViewBackend {
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
+      ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),
       ...(listsChange(state.homeChanges, FILE_REFERENCES) ? { fileReferences: true as const } : {}),
       ...(listsChange(state.homeChanges, SIGN_IN_ATTEMPTS)
         ? { signInAttempts: true as const }
@@ -901,7 +930,7 @@ export class ViewBackend {
       typeof rawArgs[0] === "string" &&
       typeof rawArgs[1] === "string"
     ) {
-      const answered = await this.approver.act(rawArgs[0], rawArgs[1]);
+      const answered = await this.approver.act(rawArgs[0], rawArgs[1], rawArgs[3]);
       if (answered) return answered as InvokeResponse<C>;
     }
     // A bring that gives kept keys to its program goes with this Mac's own signed Allow.
@@ -964,6 +993,13 @@ export class ViewBackend {
         ok: false,
         text: m.viewBrowserHttpUpdateThere({ mac: this.homeName() }),
       } as InvokeResponse<C>;
+    // An older home reads an add strictly, and would refuse what its form chose unnamed.
+    if (
+      (channel === "inf:devices:invite" || channel === "inf:devices:add") &&
+      formChoseAbilities(channel, rawArgs) &&
+      !listsChange(this.link.state().homeChanges, ADD_ABILITIES)
+    )
+      throw new Error(m.viewDevicesAddAbilitiesUpdateThere({ mac: this.homeName() }));
     // An older home has no such request, and would refuse it unnamed.
     if (channel === "inf:models:check" && !listsChange(this.link.state().homeChanges, MODEL_CHECK))
       throw new Error(m.viewModelCheckUpdateThere({ mac: this.homeName() }));

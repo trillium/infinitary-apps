@@ -3,17 +3,17 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "708592d99e378612"
+    "825662c3f206eb1f"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "0e3838dbc6218dd8"
+    "67cce1561ba5ecb6"
   "#side-by-side-on-a-wide-window":
-    "087b2128119fb9d0"
+    "2de24cc20d9b6468"
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "bcfa5ef78ceec0be"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -22,6 +22,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
@@ -46,6 +48,7 @@ Karten erscheinen in der Mitte des Fensters, über deinem ersten Offizier.
 
 Wenn mehr als eine Karte wartet, bilden sie einen Stapel, und du siehst jeweils eine.
 Eine neue Karte kommt an, ohne die zur Seite zu schieben, die du gerade liest.
+Unter Karten derselben Art kommen die zu dringenderen Aufgaben zuerst, danach die ältesten; ändert sich die Priorität einer Aufgabe, ordnen sich die Karten neu, ohne die zu verschieben, die du gerade liest.
 
 - **Nächste Karte anzeigen**: ⇧⌘] (Ctrl+Shift+] unter Linux und Windows).
 - **Vorherige Karte anzeigen**: ⇧⌘[ (Ctrl+Shift+[ unter Linux und Windows).
@@ -72,6 +75,7 @@ Zeig auf ein Projekt oder geh mit Tab zu ihm, um seine Zusammenfassung zu sehen;
 
 Um alle wartenden Karten auf einmal zu sehen, drücke **Liste** im Ansichten-Umschalter links neben den Kartennummern oder ⇧⌘U (Ctrl+Shift+U unter Linux und Windows).
 Der Umschalter hat drei Teile, **Liste**, **Stapel** und **Unterhaltung**, und hebt die Ansicht hervor, die du siehst; ⌥⌘← und ⌥⌘→ zeigen die Ansicht links oder rechts davon.
+In Ruhe zeigt er nur die Ansicht, in der du bist; die anderen beiden erscheinen, sobald der Zeiger oder die Tastatur ihn erreicht.
 Jede Karte wird zu einer Zeile, in derselben Reihenfolge wie der Stapel, mit ihrer Art, ihrem Aufgabenschlüssel, ihrem Titel und wann sie ankam; ein blauer Punkt markiert eine Karte, die du noch nicht gelesen hast, und ein orangefarbener Punkt eine, an der gerade ein Crewmitglied arbeitet (er ersetzt den blauen Punkt, während der Titel hell und fett bleibt).
 Drücke eine Zeile oder geh mit ↑ und ↓ zu ihr und drücke Enter, um ihre Karte zu öffnen.
 Sobald du die Karte beantwortest oder beiseitelegst, kommt die Liste zurück, mit der nächsten Karte ausgewählt; Esc oder **Liste** im Umschalter kehrt zurück, ohne zu antworten.
@@ -87,7 +91,7 @@ Ist Platz für zwei, steht die Liste neben der Karte, und wenn du die Unterhaltu
 Immer nur eine Spalte nimmt ↑, ↓ und Enter an, und ihr Teil des Umschalters ist unterstrichen: ⌥⌘← und ⌥⌘→ wechseln zwischen den Spalten, und ⇧⌘U (Ctrl+Shift+U unter Linux und Windows) wechselt zwischen der Liste und der Karte.
 In der Liste zeigen ↑ und ↓ jede Karte gleich daneben, und Enter wechselt zur Karte.
 Esc kehrt zu der Spalte zurück, aus der du kamst; bei zwei Spalten schließt Esc in der Unterhaltung diese und bringt die Liste zurück.
-Eine maximierte Karte füllt weiterhin das Fenster, und Esc bringt die Spalten zurück.
+Eine maximierte Karte überdeckt weiterhin die Spalten, und Esc bringt sie zurück.
 Um immer nur eine Ansicht zu sehen, schalte **Ansichten in breiten Fenstern nebeneinander zeigen** unter Einstellungen, Erscheinungsbild aus.
 
 ## Notizen und Entscheidungen {#notes-and-decisions}
@@ -112,6 +116,7 @@ Drück eine Schaltfläche, um zu wählen.
 Manche Karten stellen in ihrem Text mehr als eine Frage, jeweils neben dem Teil, auf den sich die Frage bezieht.
 Wähl für jede eine Antwort und drück dann eine Schaltfläche, um alle zusammen zu senden.
 Ein Klick in die Karte sendet nie von selbst etwas.
+Um deine Antworten zu senden, ohne zu wählen, drück in einer Frage ⌘Enter (Ctrl+Enter unter Linux und Windows): Sie gehen als Antwort mit allem, was im Antwortfeld steht, und die Karte bleibt.
 
 - Nichts wird für dich vorgewählt.
   Die Möglichkeit, die ihr Verfasser empfiehlt, trägt das Etikett **Empfohlen**.
@@ -191,6 +196,13 @@ Bei einer Entscheidung bleibt die Arbeit, die auf diese Entscheidung wartet, ang
 - **Alle Karten beiseitelegen oder zurückholen**: ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows).
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
+
+## Eine Karte maximieren {#maximizing-a-card}
+
+**Karte maximieren**, die Pfeile direkt vor dem Minus in der Ecke einer Karte, gibt der Karte die volle Höhe des Fensters für einen langen Text; **Karte wiederherstellen** oder Esc gibt ihr die gewohnte Größe zurück.
+Das Nachrichtenfeld tritt zur Seite, solange eine Karte maximiert ist.
+Deine geöffneten Seitenpanels bleiben neben der Karte, solange der Platz zwischen ihnen noch für eine Karte in der Größe Voll reicht, und F6 erreicht sie weiterhin.
+In einem schmaleren Fenster treten sie zur Seite, und die Karte füllt das Fenster; klapp deine Panels ein, um ihr auch in einem breiten Fenster das ganze Fenster zu geben.
 
 ## Wenn eine Karte nicht mehr passt {#when-a-card-no-longer-fits}
 

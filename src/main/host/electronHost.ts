@@ -6,6 +6,7 @@ import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import { app, clipboard, dialog, Notification, shell } from "electron";
 import { hostDesktop, hostPlatform, hostPlatformProfile } from "../../core/platform";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
+import { followProcessesGone } from "../processesGone";
 import { packagedFlavor, packagedUpdatesOff, readPackageJsonAt } from "../userDataDir";
 import { appWindows, frontWindows } from "../windows";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
@@ -247,6 +248,9 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         : shell.openExternal(url),
     temporaryDir: () => app.getPath("temp"),
     clientCopyStyle,
+    processesGone: (hear) => {
+      followProcessesGone(app, hear);
+    },
     ...(hostPlatform() === "darwin" &&
     app.isPackaged &&
     !isolatedUserDataDir &&

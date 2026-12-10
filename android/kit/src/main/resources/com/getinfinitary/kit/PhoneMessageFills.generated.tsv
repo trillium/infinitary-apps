@@ -25,6 +25,7 @@ accountsAntigravityNoTools	here
 accountsAntigravityNotGemini	model	
 accountsAntigravityNotNow		
 accountsAntigravityOrchestrator	model	
+accountsAntigravityRepositorySkillsOff	here	
 accountsAntigravitySeatNotIsolated	here	
 accountsAntigravitySignInGo		
 accountsAntigravitySignedOut	here	
@@ -61,6 +62,8 @@ accountsClaudeSetupTokenRenew
 accountsCodeStepCopyAndOpen	site	
 accountsCodeStepEnter	site	
 accountsCodeStepWaiting	site	
+accountsComingSoonDetail	provider	
+accountsComingSoonNote		
 accountsConnectAddAnother	provider	
 accountsConnectAddressCopied		
 accountsConnectAntigravityLoginThere		
@@ -404,6 +407,7 @@ accountsTokenPaused
 accountsTokenUnused		
 accountsUseSavedResetsSignInFirst	account	
 activityPanelLinesLabel		
+activitySearchedWebWith	query,source	
 attachCancelled	name	
 automationEventsSkipped		
 automationKeptOffer	choice,offer,rule	
@@ -519,7 +523,12 @@ batchesPanelPause
 batchesPanelPausedFor	duration	
 batchesPanelPausedHeading		
 batchesPanelPausedLine	time	
+batchesPanelPracticeFits	count	count
 batchesPanelPracticeHeldNote	number	
+batchesPanelPracticeOnHeld		
+batchesPanelPracticeRebuilding	count	count
+batchesPanelPracticeUnchecked	count	count
+batchesPanelPracticeWaitingRepair	count	count
 batchesPanelRepairing	duration	
 batchesPanelRerunPassed		
 batchesPanelResume		
@@ -666,6 +675,11 @@ cardBrowserBlockedPrivate	site
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
 cardBrowserCrewmateCannotSee		
+cardBrowserEngineDebuggingOff	browser	
+cardBrowserEngineExtensionMissing	browser,extension	
+cardBrowserEngineNotInstalled		
+cardBrowserEngineTooOld	browser	
+cardBrowserEngineWouldNotStart	browser	
 cardBrowserFit		
 cardBrowserForward		
 cardBrowserHandFailed	place	
@@ -696,6 +710,7 @@ cardCaptainStepsLead
 cardCarriedNotes	count	count
 cardCarriedPictures	count	count
 cardCarriedWithChoice	count,items	count
+cardChat		
 cardCheckChangedBody		
 cardCheckChangedTitle		
 cardChosenAutomaticallyByProject	label	
@@ -730,6 +745,10 @@ cardClaudeSwitchRoom	to
 cardClaudeSwitchStopped	count	count
 cardClaudeSwitchThere	to,where	
 cardClaudeSwitchTitle	to	
+cardComingSoonBody	provider	
+cardComingSoonMove	provider	
+cardComingSoonOpen		
+cardComingSoonTitle	provider	
 cardConsentChanges		
 cardConsentChangesDetail		
 cardConsentChangesLine	setting	
@@ -968,11 +987,12 @@ cardSinceSeenSaw	when
 cardSoundUnplayable		
 cardSoundWord		
 cardSpentStartAgain		
+cardSpentStartAnswered		
+cardSpentStartBack		
 cardSpentStartBody	level,provider,where	
 cardSpentStartBodyNone	level,provider,where	
 cardSpentStartBudget	provider,spent	
 cardSpentStartHere		
-cardSpentStartLeave		
 cardSpentStartMeta		
 cardSpentStartNoRoom		
 cardSpentStartNoRoomUnread		
@@ -984,9 +1004,13 @@ cardSpentStartRoomAsk	models
 cardSpentStartRoomNext	models	
 cardSpentStartRoomUnread	models	
 cardSpentStartRun	model	
+cardSpentStartStarted		
 cardSpentStartTitle	where	
 cardSpentStartTitleNext	where	
 cardSpentStartTitleNoRoom	provider,where	
+cardSpentStartWait	provider	
+cardSpentStartWaitLine	provider,time	
+cardSpentStartWaitUnread	provider	
 cardSpentTryOnce	provider	
 cardStallCrashHeld		
 cardStallPullRequest	pullRequest	
@@ -1430,6 +1454,13 @@ devicesAbilityCardWorkOff
 devicesAbilityCardWorkOffTitle	device	
 devicesAbilityCardWorkOn		
 devicesAbilityCardWorkOnTitle	device	
+devicesAddControlOnlyResult	computer	
+devicesAddControlOnlyTitle		
+devicesAddControlOnlyTitleNamed	device	
+devicesAddOnlyOpen		
+devicesAddWorkOnlyResult	computer	
+devicesAddWorkOnlyTitle		
+devicesAddWorkOnlyTitleNamed	device	
 devicesAddressCardAdd		
 devicesAddressCardAsk		
 devicesAddressCardNoAccount	computer	
@@ -1541,6 +1572,7 @@ devicesJoinPasteHead	computer
 devicesJoinPasteSub		
 devicesJoinPickHint	computer	
 devicesJoinReaching	address,computer	
+devicesJoinRefusedWorkOnly	here	
 devicesJoinSetUpChip		
 devicesJoinSetUpCompare	address	
 devicesJoinSetUpCopy		
@@ -1560,13 +1592,21 @@ devicesJoinSetUpUnread
 devicesJoinSetUpWaiting		
 devicesJoinShows	computer,here	
 devicesJoinStaysBeside		
+devicesJoinTakeWork		
 devicesJoinTryAgain		
+devicesJoinWorkOnly	address,computer,here	
+devicesJoinWorkOnlySay		
 devicesJoinYourAccount		
 devicesKeepsOwnCopy		
+devicesMoveCheckAddress		
+devicesMoveGiveAddress		
+devicesMoveGivenAddressReached	address,name	
 devicesMoveLookOff		
 devicesMoveLookRoom	computer	
 devicesMoveLookStarted	computer	
 devicesMoveReachAt	address,why	
+devicesMoveReachDeviceNone	computer,device	
+devicesMoveReachDevices	computer,devices	
 devicesMoveReachFailed	computer	
 devicesMoveReachInUse	computer	
 devicesMoveReachLocalNetwork	computer	
@@ -1575,6 +1615,7 @@ devicesMoveReachNone	computer
 devicesMoveReachNotHere	computer	
 devicesMoveReachOtherKey		
 devicesMoveReachRefused		
+devicesMoveReachUnchecked	computer,devices	
 devicesMoveReached	address,computer	
 devicesMoveReachedTailscale	address,computer	
 devicesMoveSpace	computer,free,needs,short	
@@ -1676,6 +1717,9 @@ devicesSourceTooOld	device
 devicesSourceTooOldNext		
 devicesSourceWentBack	device	
 devicesTakesNoWork	device	
+devicesTerminalControlOnly	here	
+devicesTerminalJoinedControlOnly	here,home	
+devicesTerminalWorkOnly		
 devicesUpdateApp		
 devicesUpdateAppNamed	device	
 devicesUpdateLater		
@@ -1770,6 +1814,12 @@ feedChecksUpdated
 feedClaudeBypassWithheld		
 feedComputerControlOff	name,where	
 feedComputerControlOn	name,where	
+feedComputerJoinedControlOnly	computer,name	
+feedComputerJoinedControlOnlyLocal	computer,name	
+feedComputerJoinedControlOnlyPrivate	computer,name	
+feedComputerJoinedWorkOnly	name	
+feedComputerJoinedWorkOnlyLocal	computer,name	
+feedComputerJoinedWorkOnlyPrivate	computer,name	
 feedComputerLeft	name	
 feedComputerOtherFirstMate	here,name,projects	
 feedComputerOutOfReach	here,name,projects	
@@ -1778,6 +1828,7 @@ feedComputerWorkOff	name,where
 feedComputerWorkOn	name,where	
 feedContainerFinished		
 feedContainerStopped		
+feedCrewActionsAskFirst		
 feedDeliveryBatched		
 feedDeliveryInPlace		
 feedDeliveryLocal		
@@ -2062,6 +2113,10 @@ integrationsMcpEditTooLong
 integrationsMcpEditUnavailable		
 integrationsMcpGrantStale		
 integrationsMcpGrantUpdateView		
+integrationsMcpHeld		
+integrationsMcpHeldDetail		
+integrationsMcpLoopbackRule		
+integrationsMcpLoopbackSignIn	host	
 integrationsMcpNameTooLong	max	
 integrationsMcpNeedsSignIn		
 integrationsMcpNoRegistration	name	
@@ -2138,6 +2193,21 @@ keptQuestions
 keptQueueOwn		
 keptRefused	place	
 keptRepair		
+keptRepairBuilderBack		
+keptRepairOpenedBuilder		
+keptRepairOpenedNormal		
+keptRestingEnded		
+keptRestingNewsBaseEnded		
+keptRestingNewsChecks		
+keptRestingNewsDependencyClosed	task	
+keptRestingNewsJobBound		
+keptRestingNewsJobEnded		
+keptRestingNewsMergeLine		
+keptRestingNewsMergeRefused		
+keptRestingNewsRebuildCancelled		
+keptRestingNewsRunPassed	run	
+keptRestingNewsTrialNotStarted		
+keptRestingNoted	news	
 keptReview	who	
 keptReviewChanges	who	
 keptReviewChangesUnnamed		
@@ -2554,6 +2624,7 @@ nowPanelBoardWaitingNote
 nowPanelCloseSearch		
 nowPanelFilterLabel		
 nowPanelFilterPlaceholder		
+nowPanelGroupByPriority		
 nowPanelGroupByStatus		
 nowPanelGroupByTag		
 nowPanelGroupEarlier		
@@ -2626,6 +2697,7 @@ panelChangeFirstmateAccount
 panelChangeFirstmateModel		
 panelChangeFont		
 panelChangeHomeMoveCancel		
+panelChangeHomeOnly	setting	
 panelChangeInboxLink		
 panelChangeIntegrationCheck		
 panelChangeIntegrationSettings		
@@ -2638,6 +2710,7 @@ panelChangeNotAsked
 panelChangeNotGranted	setting	
 panelChangeNotifications		
 panelChangeOrigin		
+panelChangeOwnWindow	setting	
 panelChangePanel		
 panelChangePanelCollapse		
 panelChangePersonalResources		
@@ -2842,8 +2915,14 @@ phoneCardsRetryNote
 phoneCardsSendReply		
 phoneCardsSwipeAnswerFirst		
 phoneCardsSwipeChoose		
+phoneCardsSwipeNotSentChanged		
+phoneCardsSwipeNotSentClosed		
+phoneCardsSwipeNotSentOutOfReach		
 phoneCardsSwipeOnComputer		
 phoneCardsSwipeOtherChoices		
+phoneCardsSwipeOutOfReach		
+phoneCardsSwipeSending		
+phoneCardsSwipeStillLoading		
 phoneCardsSwipeTakesATap		
 phoneCardsSwipeUndo		
 phoneCardsSwipeUndoChoice	choice	
@@ -3245,6 +3324,8 @@ phoneSecretsAskPlace	place
 phoneSecretsAskPlaceholder		
 phoneSecretsAskReplaces	version	
 phoneSecretsGiveOnce	recipient,secrets	
+phoneSecretsGiveRows	count	count
+phoneSecretsGiveTask	count	count
 phoneSecretsRefusedDenied		
 phoneSecretsRefusedExpired		
 phoneSecretsRefusedGone		
@@ -3497,6 +3578,7 @@ phoneWorkStateWorking
 phoneWorkspaceShow		
 phoneWorkspaceTabs		
 placeAs	user	
+placeCrewActionsWait		
 placeHere		
 placeOn	computer	
 placeOnOther		
@@ -3896,6 +3978,7 @@ riskUndoHigh
 riskUndoLow		
 riskUndoMedium		
 secretsAllowAlways		
+secretsAllowEachTask		
 secretsAllowOnce		
 secretsAllowShort	minutes	minutes
 secretsAllowTask		
@@ -4014,7 +4097,10 @@ secretsKeyOpenTitle
 secretsKeySaveMessage		
 secretsKeySaveTitle		
 secretsMacConfirmBring	home	
+secretsMacConfirmRows	count,home	count
+secretsMacConfirmTask	count,home	count
 secretsMacHomeCannotConfirm	devices,home	
+secretsMacSaveOnHomeTask	home	
 secretsMoveReasonApprovers	device	
 secretsMoveReplaceReason		
 secretsMoveWaitingBody		
@@ -4025,6 +4111,25 @@ secretsPcNoHello	home
 secretsPcNotConfirmed		
 secretsPcNotSetUp	home	
 secretsPcSaveOnHome	home	
+secretsPcSaveOnHomeTask	home	
+secretsRowsAllow		
+secretsRowsAlways		
+secretsRowsAskedBy	task	
+secretsRowsConfirm		
+secretsRowsConfirmAlways	count	count
+secretsRowsConfirmElsewhere	devices	
+secretsRowsConfirmOnce	count	count
+secretsRowsConfirmTask	count	count
+secretsRowsDeny		
+secretsRowsEachTask		
+secretsRowsJoined		
+secretsRowsLead		
+secretsRowsNoneTicked		
+secretsRowsOf		
+secretsRowsOn	computer	
+secretsRowsOnce		
+secretsRowsTicked		
+secretsRowsTitle	count	count
 secretsWindowAdded	computer,secret	
 secretsWindowApprover	computer,device	
 secretsWindowCancelled	computer,secret	
@@ -4142,12 +4247,19 @@ settingsAutomationEnable
 settingsAutomationEventIn	event,integration	
 settingsAutomationEventNotConnected		
 settingsAutomationEventReleasePublished		
+settingsAutomationEventSlackMentioned		
+settingsAutomationEventSlackMessagePosted		
+settingsAutomationEventSlackThreadReplied		
 settingsAutomationEventTaskClosed		
 settingsAutomationEventTaskTagged		
 settingsAutomationEventsPreview		
 settingsAutomationFilterGmailSearch		
 settingsAutomationFilterReleaseAtLeast		
 settingsAutomationFilterReleaseRepository		
+settingsAutomationFilterSlackChannel		
+settingsAutomationFilterSlackFrom		
+settingsAutomationFilterSlackMentionChannel		
+settingsAutomationFilterSlackThread		
 settingsAutomationFilterTaggedTag		
 settingsAutomationFilterTaggedTasks		
 settingsAutomationFirstMateGets		
@@ -4431,6 +4543,12 @@ settingsCostLimitDescriptionRecent	asked,days,limit,tasks
 settingsCostLimitDescriptionUnread		
 settingsCostLimitSwitchLabel		
 settingsCostLimitTitle		
+settingsCrewActions		
+settingsCrewActionsAsk		
+settingsCrewActionsAuto		
+settingsCrewActionsDescription		
+settingsCrewActionsFull		
+settingsCrewActionsRunsAs	mode	
 settingsDecisionUseCardReaderChoice		
 settingsDecisionUseCardReaderCost		
 settingsDecisionUseCardReaderName		
@@ -4541,6 +4659,7 @@ settingsDevicesAddByCommand
 settingsDevicesAddByCommandWhen		
 settingsDevicesAddByLink		
 settingsDevicesAddByLinkWhen		
+settingsDevicesAddCanRunLater		
 settingsDevicesAddComputer		
 settingsDevicesAddFailed		
 settingsDevicesAddIt		
@@ -4688,6 +4807,7 @@ settingsDevicesOwnNamePart	name
 settingsDevicesPanelCommandLabel		
 settingsDevicesPanelCommandNetwork		
 settingsDevicesPanelCommandRun		
+settingsDevicesPanelControlOnly		
 settingsDevicesPanelCopyCommand		
 settingsDevicesPanelCopyLink		
 settingsDevicesPanelLinkLabel		
@@ -4704,6 +4824,7 @@ settingsDevicesPanelUserCommandLabel
 settingsDevicesPanelUserCommandLogIn		
 settingsDevicesPanelUserCommandLogInWindows		
 settingsDevicesPanelUserCommandSwitchBack		
+settingsDevicesPanelWorkOnly		
 settingsDevicesPhoneAppCodeLabel		
 settingsDevicesPhoneCodeLabel		
 settingsDevicesPhonePlayCodeLabel		
@@ -5127,6 +5248,8 @@ settingsLevelsAlwaysUseBannerTwo	first,second
 settingsLevelsAlwaysUseLabel	model	
 settingsLevelsAlwaysUseNote		
 settingsLevelsBoardHint	key	
+settingsLevelsCrewActionsHint	mode	
+settingsLevelsCrewActionsLeftOut	mode	
 settingsLevelsDefaultReasoning	reasoning	
 settingsLevelsDropAlready	level	
 settingsLevelsDropAlso	level	
@@ -5228,6 +5351,7 @@ settingsPanelsShown
 settingsPanelsTop		
 settingsPanelsWaitsForKnowledge		
 settingsPanelsWaitsForRule		
+settingsPersonalResourcesPolicyRefused		
 settingsPhoneAccountsThere	home	
 settingsPhoneAutomationLead		
 settingsPhoneAutomationsThere	home	
@@ -5246,24 +5370,67 @@ settingsPhoneSignInAction
 settingsPhoneStoppedThere	home,reason	
 settingsPhoneTodayPartial		
 settingsPhoneUsageThere	home	
+settingsPolicyAddress		
+settingsPolicyAddressAnswered	when	
+settingsPolicyAddressApplied		
+settingsPolicyAddressExpired		
+settingsPolicyAddressLocked		
+settingsPolicyAddressNoCopy		
+settingsPolicyAddressNotAnswered		
+settingsPolicyAddressNotPolicy		
+settingsPolicyAddressOlderSerial		
+settingsPolicyAddressRedirect		
+settingsPolicyAddressSerial	serial	
+settingsPolicyAddressSignature		
+settingsPolicyAddressUnreadable		
 settingsPolicyAllowed		
+settingsPolicyAutoReview		
+settingsPolicyAutoReviewOverLimit		
+settingsPolicyAutoReviewRules	allow,environment,hardDeny,softDeny	
 settingsPolicyBrowser		
+settingsPolicyBrowserEngine		
+settingsPolicyBrowserEngineOff		
+settingsPolicyBrowserEngineOffBrowserOff		
 settingsPolicyBrowserOff		
+settingsPolicyDiagnostics		
+settingsPolicyDiagnosticsOff		
 settingsPolicyFrom	sources	
 settingsPolicyHeading		
 settingsPolicyIntro		
+settingsPolicyLimited		
+settingsPolicyListAllowedNone		
+settingsPolicyListAllowedOnly	items	
+settingsPolicyListBlocked	items	
+settingsPolicyListBlockedNone		
+settingsPolicyLockedFrom	sources	
+settingsPolicyLoopbackMcp		
+settingsPolicyLoopbackMcpLimited		
 settingsPolicyOff		
 settingsPolicyOn		
+settingsPolicyPersonal		
+settingsPolicyPersonalOff		
+settingsPolicyPluginSkills		
+settingsPolicyPluginSkillsOff		
+settingsPolicyRefused	setting	
 settingsPolicyRemote		
 settingsPolicyRemoteOff		
+settingsPolicyReporting		
+settingsPolicyReportingTo	host	
+settingsPolicyRepositorySkills		
+settingsPolicyRepositorySkillsBehind	computer	
+settingsPolicyRepositorySkillsOff		
 settingsPolicySourceProfile		
 settingsPolicySourceProfileUser		
 settingsPolicySourceWindowsMachine		
 settingsPolicySourceWindowsUser		
 settingsPolicyUnknown		
 settingsPolicyUnknownDescription	keys	
+settingsPolicyUnknownValues		
+settingsPolicyUnknownValuesDescription	values	
 settingsPolicyUnreadable		
 settingsPolicyUnreadableDescription		
+settingsPolicyUsageConnection		
+settingsPolicyUsageConnectionOff		
 settingsPrivateSitesEmpty		
 settingsPrivateSitesLead		
 settingsPrivateSitesOpen		
@@ -5565,6 +5732,7 @@ settingsRunbooksMakeYourOwn
 settingsRunbooksOpenFailed		
 settingsRunbooksOpenFolder		
 settingsRunbooksPanels	panels	
+settingsRunbooksPersonalPolicy		
 settingsRunbooksReadFailed		
 settingsRunbooksReading		
 settingsRunbooksShowInFolder		
@@ -5640,6 +5808,7 @@ settingsSecretsKeptForProgram
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptSignIn		
 settingsSecretsKeptUsageReport		
+settingsSecretsKeptWebSearch		
 settingsSecretsKeyringChanged	mac	
 settingsSecretsKeyringDiffer		
 settingsSecretsKeyringPassword		
@@ -5705,10 +5874,12 @@ settingsSharingCatalogNote
 settingsSharingContribution		
 settingsSharingContributionDescription		
 settingsSharingDiagnostics		
+settingsSharingDiagnosticsLocked		
 settingsSharingDiagnosticsNowhere	summary	
 settingsSharingDiagnosticsSent	destination,summary	
 settingsSharingDiagnosticsSentTitle		
 settingsSharingDiagnosticsWaiting		
+settingsSharingEventIosSceneLevel		
 settingsSharingHeading		
 settingsSharingInstallId		
 settingsSharingInstallIdNote	place	
@@ -5975,6 +6146,8 @@ settingsUsageConnectionKeep
 settingsUsageConnectionLineRefused	host	
 settingsUsageConnectionLineSecure	host	
 settingsUsageConnectionLineUnreachable	host	
+settingsUsageConnectionLockedNone		
+settingsUsageConnectionLockedSaved	host	
 settingsUsageConnectionNone		
 settingsUsageConnectionProblemAddress		
 settingsUsageConnectionProblemDestination		
@@ -6128,6 +6301,9 @@ settingsUsageRecentReading
 settingsUsageRecentTokensLegend		
 settingsUsageRecentUsdLegend		
 settingsUsageRecordsOf	count,records	
+settingsUsageReportingManagedRefused	host	
+settingsUsageReportingManagedSecure	host	
+settingsUsageReportingManagedUnreachable	host	
 settingsUsageReportingRefused	host	
 settingsUsageReportingSecure	host	
 settingsUsageReportingUnreachable	host	
@@ -6212,6 +6388,40 @@ settingsVersionReleaseNotes
 settingsVersionRunning	name	
 settingsVersionShowMore		
 settingsVersionTitle		
+settingsWebSearchAdd		
+settingsWebSearchAddExaKey		
+settingsWebSearchAddFailed		
+settingsWebSearchAddHeading		
+settingsWebSearchAllow	source	
+settingsWebSearchBraveWhere		
+settingsWebSearchCancel		
+settingsWebSearchClaudeUses		
+settingsWebSearchClaudeWhere		
+settingsWebSearchCodexUses		
+settingsWebSearchCodexWhere		
+settingsWebSearchExaKeyWhere		
+settingsWebSearchExaName		
+settingsWebSearchExaUses		
+settingsWebSearchExaWhere		
+settingsWebSearchHeading		
+settingsWebSearchIntro		
+settingsWebSearchKeep		
+settingsWebSearchKeyField	service	
+settingsWebSearchKeyHint	service	
+settingsWebSearchKeyLabel	service	
+settingsWebSearchKeyUses		
+settingsWebSearchProblemEmpty		
+settingsWebSearchProblemNoSecrets		
+settingsWebSearchProblemSecretsLocked		
+settingsWebSearchRefused	service	
+settingsWebSearchRemove		
+settingsWebSearchRemoveConfirm		
+settingsWebSearchRemoveService	service	
+settingsWebSearchRemoveWarning	service	
+settingsWebSearchSaveFailed		
+settingsWebSearchUseOperation	service	
+settingsWebSearchUseReason	service	
+settingsWebSearchUseResult		
 settingsWebsiteSignInsAutomaticFailed	place	
 settingsWebsiteSignInsEmpty		
 settingsWebsiteSignInsHeading		
@@ -6660,6 +6870,7 @@ uiTaskFactsSkipped
 uiTaskFactsTask		
 uiTaskPriorityHigh		
 uiTaskPriorityLow		
+uiTaskPriorityNormal		
 uiTaskPriorityUrgent		
 uiTaskResourceRun		
 uiTaskResourceRunFree	memory,processors	processors
@@ -6713,6 +6924,7 @@ updateWindowsShutdownTimeout
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
 viewControlOnAgain	name	
+viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	

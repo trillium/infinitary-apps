@@ -150,7 +150,9 @@ export class HostOps {
     decline: (arg: string | undefined) => void;
     inspect: (repoId: string) => Promise<void>;
   } | null = null;
-  private secretsDecision: ((offer: string) => Promise<void>) | undefined;
+  private secretsDecision:
+    | ((offer: string, answers?: readonly CardAnswer[]) => Promise<void>)
+    | undefined;
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private setupTokenChosen: ((accountKey: string) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
@@ -180,7 +182,9 @@ export class HostOps {
   }
 
   /** Only an app-authored Secrets card can spend its private, one-use offer. */
-  setSecretsDecision(decide: (offer: string) => Promise<void>): void {
+  setSecretsDecision(
+    decide: (offer: string, answers?: readonly CardAnswer[]) => Promise<void>,
+  ): void {
     this.secretsDecision = decide;
   }
 
@@ -262,7 +266,8 @@ export class HostOps {
         void this.fseventsdOff?.start(effect.arg);
         return {};
       case "secrets-decision":
-        if (effect.arg) void this.secretsDecision?.(effect.arg);
+        // A use card's rows are read off the click's answers (docs/secrets.md, "Uses that wait together").
+        if (effect.arg) void this.secretsDecision?.(effect.arg, answers);
         return {};
       case "secrets-bring":
       case "secrets-keep":
@@ -425,7 +430,7 @@ export class HostOps {
       case "spent-start-answer": {
         // The spent-start card's choice (`SpentStarts`): `arg` is the
         // computer, the level and the model to run its work on until the
-        // reset, empty for Leave them.
+        // reset, empty for Wait.
         const [deviceId, bucket, model] = effect.arg?.split("|") ?? [];
         const level = slotSchema.safeParse(bucket);
         if (level.success) this.core.starts.spent.answer(deviceId ?? "", level.data, model ?? "");

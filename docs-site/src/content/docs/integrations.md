@@ -161,6 +161,14 @@ You can also ask your first mate to make the change; give it the new command wit
 If a save is interrupted, Infinitary restores the previous approvals on restart only when it can verify that the original command is still saved.
 If you use an older paired app to view Settings, update that app before granting **Always allow** for a local MCP command. You can still remove approvals without updating.
 
+### On a computer your organization manages
+
+Your organization can limit MCP servers on this computer to `localhost` or `127.0.0.1`, with a port from 1024 to 65535 written in the address, such as `http://localhost:3000/mcp`.
+**Settings**, **General** then lists **MCP servers on this computer** under **Set by your organization**.
+Another address on this computer, such as `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` or `http://localhost/mcp`, is refused, and the form says why.
+A server you added earlier at such an address stays listed, held, until you remove it or your organization lifts the limit.
+The same limit applies to a sign-in page on this computer.
+
 ### A server that asks you to sign in
 
 Some servers at an address ask for a sign-in, not a key.
@@ -290,6 +298,11 @@ An open row lists these marked **tells**.
 - Gmail: **A message arrives**.
 - Calendar: **A calendar event changes**.
 - An MCP server that offers it: **A resource changed**.
+- Slack: **Someone replies in a thread**, in a thread you name by its link; **A message is posted in a conversation**, in one you name by its ID or link; and **Someone mentions you**, anywhere or in one conversation, a direct message to you counting as a mention.
+
+A Slack automation looks every two minutes for a thread or a conversation and every five for mentions, and is never set off by your own messages, which your first mate's and crew's posts are too.
+For a thread or a conversation you can also name one person, so that only their messages set it off.
+It hears where, who, when and the message's link, never the words; reading the message is a step of its own, which asks you first like any other.
 
 A Gmail automation hears which conversation got new mail within about six minutes of its arrival, and later when several Gmail automations share Google's daily allowance; reading the mail is a step of its own, which Google may ask you about first.
 To hear only some mail, give it search words in Gmail's own form, such as `from:ada@example.com`: only new mail that matches sets it off, and Google does the matching, so nothing reads your mail to decide.

@@ -17,7 +17,9 @@ import {
   nowGroupOf,
   RowMenu,
   type RowMenuItem,
+  TaskPriorityMark,
   TaskStatusMark,
+  taskPriorityLabelPart,
   taskStatusLabel,
   taskStatusOf,
   taskWaitSummary,
@@ -1088,12 +1090,10 @@ export default function TaskBoardCard({
       <>
         <span className="fm-board-tile-head">
           <TaskStatusMark reading={reading} nativeTitle={false} />
+          <TaskPriorityMark task={task} />
           <span className="fm-board-tile-key">{displayTaskKey(task.key, keyLabels)}</span>
           {word && (
-            <span
-              className="fm-board-tile-word"
-              data-board-word={word === "urgent" ? "urgent" : word.split(" ")[0]}
-            >
+            <span className="fm-board-tile-word" data-board-word={word.split(" ")[0]}>
               {`· ${word}`}
             </span>
           )}
@@ -1189,7 +1189,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${displayTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}`}
+          aria-label={`${displayTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
               showsKanbanWait(task, row) ? `wait-${task.id}` : "",

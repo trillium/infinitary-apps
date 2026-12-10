@@ -289,6 +289,15 @@ A file saved before `protocol` existed reads as OTLP/HTTP, and only a connection
 A build without it ignores the field and posts OTLP/HTTP to the gRPC collector's origin, which turns it away, so its Settings → Usage warns that the crew's usage is not reaching that host; its next save drops the field, so going back to a newer build reads the connection as OTLP/HTTP until the person chooses OTLP/gRPC again.
 The format revision therefore stays at 1.
 
+## Web search services you add
+
+The Web search list keeps the plan rows' and Exa Free's switches under the settings key `web-search`, and each service added with the person's key under `web-search-services`: its name, its switch when off, whether its key was refused, and its key's Secrets reference, never the key (`docs/web-search.md`, "Services you add").
+A build without added services rewrites `web-search` whole and never reads `web-search-services`, so its switches leave the services as they are, and going back to a newer build shows them again.
+Each entry is read on its own: a service a newer build added, or an entry it wrote in another shape, is kept as written, left out of the list and of searches, and while any entry cannot be read no key is forgotten.
+A damaged `web-search-services` value reads as no service added, forgets no key and is never written over, so adding a service fails while it cannot be read.
+Each key's vault record carries `consumer: "web-search"` (`docs/secrets.md`, "App sign-ins"), which an older build's check refuses, so that build leaves the record out of Secrets, never forgets it, and makes no recovery archive while one exists.
+A recovery archive this build makes while such a key exists, the sealed copy for a computer that keeps one included, carries `consumer: "web-search"` too, and a build that knows only `usage-report` refuses that archive under its strict schema.
+
 ## An ask's how-to in waiting asks
 
 A waiting ask in `<userData>/secret-asks.json` may carry `how`, the how-to its card draws, already checked and drawn again (`docs/secrets.md`, "How to get it").
@@ -444,6 +453,14 @@ An older build refuses the profile on its migration history ("Before services st
 Dropping the column reverses it, and the rule keeps the interval it last reached.
 An older build refuses the profile on its migration history ("Before services start").
 
+## A task's conversations
+
+`task_execution.conversations_json` keeps a task's conversations once its approved builder rested: the builder's and the newest repair's resume token, level and version, which one worked last and what the next open is for (`ConversationLane`, `docs/forge.md` "A repair of an approved change").
+Null on every existing task and on every task whose builder never rested, which opens as before.
+`TaskExecutionStore` is its only writer, through `TaskTurns.setConversations`; no published view reads the column.
+Dropping the column reverses it: a task then reopens the conversation its record names at its newest routing row's level.
+An older build refuses the profile on its migration history ("Before services start").
+
 ## Grouping the crew animation by project
 
 Grouping the crew animation by project (`docs/crew-orbits.md`, "Grouping by project") is the `crew-grouping` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and groups by computer.
@@ -464,6 +481,14 @@ The appearance it hands a view carries `sideBySideViews` only for a view whose h
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
 The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 No stored key, event or reference changes.
+
+## Sizes below 100%
+
+Size's 80% and 90% (`docs/renderer.md`, "Whole-window size") live in the `smaller-size` settings row, written only while the size is below 100%, while the `appearance` row keeps 100%.
+An older build reads the `appearance` row strictly and knows no size below 100%, so meeting one there would reset its whole look; it reads 100% instead, and a profile with nothing below 100% needs no migration.
+The row counts only while the `appearance` row still holds the 100% this build left there, so a size an older build chose since wins (`joinSize`, `src/shared/preferences.ts`).
+A computer that controls another keeps its own look's size below 100% the same way, in `smaller-size.json` beside `appearance.json` (`docs/view.md`).
+The appearance it hands a view says 100% in place of a size below 100% unless the view's hello lists the `smaller-sizes` change (`unreadLook`), since an older view's strict look refuses a size it does not know.
 
 ## Self-reported merge-card risk
 
@@ -734,6 +759,10 @@ A task that ran on it, refused a resume while the provider was retired, resumes 
 Allowance readings pushed before the removal stay in `pushed_quota` and are shown with their age until the next reading replaces them.
 A build that still retires the id skips the account again, as before.
 
+While Antigravity is turned off for now (`COMING_SOON_PROVIDER_IDS`, `docs/antigravity-client.md`, "Off for now"), every live read skips the same row again, as it did while the id was retired, and nothing deletes or rewrites it: the registry row, the pin, the account's own agy folder and its token stay as saved.
+The card asking the person to move is a host card row (`card-coming-soon-google-antigravity`) the card store keeps like every other, so it goes up once per profile.
+When Antigravity is on again the row loads as it was saved, with no migration, and an older build that runs Antigravity reads it whole.
+
 The first mate can sit on an Antigravity account too (`docs/antigravity-client.md`, "The first mate's seat").
 Its conversation's id is a settings row of its own, `firstmate-antigravity-session`, beside the Claude seat's, and the program's agent file, tool server entry and conversation store live in the app's `firstmate/antigravity` folder.
 Forgetting the first mate clears both; nothing else writes them, and no migration or saved-data format revision is needed.
@@ -1002,3 +1031,10 @@ Each joined first mate's folder also keeps `own-list.json`, that first mate's li
 A project's `repos.batch_json` now keeps a held batch's state in one `repairSet` object (`BatchRepairSet`, `docs/forge.md`, "A held batch"): `held`, `members`, `sentBack`, `fixes` (each with `taskId`, `boundCommit`, `base`, `approved`, `trial` and `refusal`), `awaits` and `passed`.
 Records saved by earlier builds with the scattered fields (`fixes`, `fixHeads`, `fixBases`, `held`, `open.awaits`, `open.trial`, `open.passed` and `line[].fix`) map into `repairSet` on read (`normalizeBatchRecord` in `src/shared/batches.ts`, called by `RepoRegistry` on read and write) and strip those legacy fields on the next save.
 An older build's schema strips `repairSet`, and this build no longer writes the legacy fields, so an older build that opens a held batch still reads its `hold` and `members` but drops its declared fixes, bound commits, verified bases, early run, awaited fix and declared pass on its next save; no database migration or format revision change is needed, so the format revision stays at 1.
+
+## The home's saved browser engine key
+
+The work folder's optional `home-browser-engine.json` holds a version, the grant's device id and the home's last `disableBuiltInBrowserEngine` answer.
+An answer saved under another grant, a missing file or one that does not read counts as a home never heard.
+An older app never reads or writes it and leaves it in place; a newer one reads it only for its own grant.
+No database migration or saved-data format boundary changes.

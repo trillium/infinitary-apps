@@ -26,3 +26,5 @@ Upstream's 5722a7047 split services.ts along its owners. Its replacement for the
 ## For the merge
 
 The placed-session half of bcf640bd9 and the task card reader move (5c40db02c) are already dropped, by a80307f93. Nothing else here is replaced: keep homeClaude.ts and the connectors section move, and re-check the size lines of services.ts and IntegrationsTab.tsx after the next merge.
+
+The next upstream merge (7fdd090c2) took a5f147b70 as its base, because a80307f93 is a squash and git still names 5eb7f2a92 as the merge base, which makes hundreds of files conflict. The commit that records a5f147b70 as already carried changes no file; the merge after it resolved about 25 source files by keeping both sides and rebuilt every generated file with its script.

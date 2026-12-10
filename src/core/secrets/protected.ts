@@ -9,6 +9,7 @@ import {
   type LocalProof,
   RemoteApprovals,
   type RemoteDecision,
+  type RowsDecision,
 } from "./approvals";
 import { type Authority, type Evaluation, ProtectedAuthority } from "./authority";
 import type { SourceOutput } from "./bringOutput";
@@ -699,19 +700,27 @@ export class ProtectedSecrets implements SecretsBackend {
       broker?.description.shortReadEligible === true &&
       ready.local.consume(proof, `short-read:${request}`, this.shortReadDigest(digest));
     const script = this.described.get(request);
-    const forTask =
-      !shortRead && script?.forTask !== undefined
-        ? ready.local.consume(proof, `task-use:${request}`, this.taskUseDigest(request, digest))
-        : false;
-    const local = shortRead || forTask || ready.local.consume(proof, `use:${request}`, digest);
+    const eligible = !shortRead && script?.forTask !== undefined;
+    const localTask = eligible
+      ? ready.local.consume(proof, `task-use:${request}`, this.taskUseDigest(request, digest))
+      : false;
+    const local = shortRead || localTask || ready.local.consume(proof, `use:${request}`, digest);
+    // A device's signed task yes is the same grant as this computer's own
+    // (INF-10968's plan, part 3): only for a use the owner marked eligible.
+    let forTask = localTask;
     if (!local) {
       const authority = ready.authority.authority;
-      device = ready.remote.consume(proof, {
-        home: authority.home,
-        request,
-        digest,
-        devices: authority.devices,
-      });
+      const deviceTask = eligible ? ready.remote.spendTask(proof, request, digest) : undefined;
+      forTask = deviceTask !== undefined;
+      device =
+        deviceTask ??
+        ready.remote.spend(proof, request, digest) ??
+        ready.remote.consume(proof, {
+          home: authority.home,
+          request,
+          digest,
+          devices: authority.devices,
+        });
       if (!device) return false;
     }
     try {
@@ -926,6 +935,72 @@ export class ProtectedSecrets implements SecretsBackend {
     );
     const [usable, saving] = proofs ?? [];
     return usable && saving ? { use: usable, authority: saving } : undefined;
+  }
+
+  /**
+   * One confirmation for the ticked rows of a Secrets card listing several
+   * uses (docs/secrets.md, "Uses that wait together"): a proof for each use,
+   * in order, bound to that use's own digest as `confirmUse` binds it, or as
+   * `confirmTaskUse` does for `task`, and with `authority` one more for the
+   * exact next authority that saves them. Each is spent once by its own
+   * owner, and none is made unless every one is still live once the system
+   * confirmed the person. A use not eligible for its task's allowance makes
+   * nothing.
+   */
+  async confirmUses(
+    uses: readonly { request: string; digest: string; expires: number }[],
+    kind: "once" | "task",
+    reason: string,
+    authority?: { digest: string; expires: number },
+  ): Promise<{ uses: LocalProof[]; authority?: LocalProof } | undefined> {
+    if (uses.length === 0) return undefined;
+    if (
+      kind === "task" &&
+      uses.some(({ request }) => this.described.get(request)?.forTask === undefined)
+    )
+      return undefined;
+    const subjects = uses.map(({ request, digest, expires }) =>
+      kind === "task"
+        ? { subject: `task-use:${request}`, digest: this.taskUseDigest(request, digest), expires }
+        : { subject: `use:${request}`, digest, expires },
+    );
+    const proofs = await this.ready?.local.confirmEach(
+      authority ? [...subjects, { subject: "authority", ...authority }] : subjects,
+      reason,
+    );
+    if (!proofs) return undefined;
+    return {
+      uses: proofs.slice(0, uses.length),
+      ...(authority ? { authority: proofs[uses.length] } : {}),
+    };
+  }
+
+  /**
+   * One device's signature over several waiting uses (docs/secrets.md,
+   * "Remote decisions"): a proof for each, in order, that `approve` passes
+   * once for that use, granting its task's allowance too for a task yes, or
+   * none when the signature does not cover exactly these uses with their
+   * kept challenges; a device removed or set up again since it read them
+   * signs nothing that passes.
+   */
+  confirmRemoteUses(
+    decision: RowsDecision,
+    uses: readonly { request: string; digest: string }[],
+  ): object[] | undefined {
+    const ready = this.ready;
+    if (!ready || uses.some(({ request }) => !this.described.has(request))) return undefined;
+    // A task yes spends nothing unless every use may be allowed for its task, as `confirmUses`.
+    if (
+      decision.kind === "task" &&
+      uses.some(({ request }) => this.described.get(request)?.forTask === undefined)
+    )
+      return undefined;
+    const authority = ready.authority.authority;
+    return ready.remote.consumeRows(decision, {
+      home: authority.home,
+      uses,
+      devices: authority.devices,
+    })?.proofs;
   }
 
   /** The nonce an enrolled device signs with its decision on this use. */

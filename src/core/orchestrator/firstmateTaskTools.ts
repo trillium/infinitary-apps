@@ -20,7 +20,7 @@ import { servedNewestBody, servedResolutionForTask } from "./readerResolution";
 import { startedReply } from "./replyLine";
 import { RepositoryMoves } from "./repositoryMoves";
 import { intoChecker } from "./taskInto";
-import { handOffShape, UNSAFE_DATA_READER_ANSWERS } from "./workShape";
+import { handOffShape, mergeFromWaits, UNSAFE_DATA_READER_ANSWERS } from "./workShape";
 
 export type FirstmateTaskToolsHost = {
   readonly options: FirstmateAgentOptions;
@@ -28,9 +28,10 @@ export type FirstmateTaskToolsHost = {
   readonly asks: AskCapture;
   /**
    * Save one action that took effect for the messages the turn has read;
-   * with `under`, only for those typed under that card.
+   * with `under`, only for those typed under that card; `answers` adds the
+   * messages a thread line ended, once the turn holds their words.
    */
-  noteDelivery(entry: DeliveryNote, under?: string): void;
+  noteDelivery(entry: DeliveryNote, under?: string, answers?: readonly string[]): void;
 };
 
 /**
@@ -191,13 +192,21 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         const text = await (async () => {
           const record = resolve(input.task);
           about = record.id;
+          // A task that combines others also waits for each listed task still
+          // open or running (`mergeFromWaits`), as its filing does.
+          const combining = mergeFromWaits(tasks, input.mergeFrom);
           // Resolve before any write. An unknown prerequisite is a tool error,
           // and two references to one task count once. INF-416 piece I: add
           // what is not linked yet; never compare the list or remove a link.
           const declared =
-            input.declaredBlockers === undefined
+            input.declaredBlockers === undefined && combining.length === 0
               ? undefined
-              : [...new Set(input.declaredBlockers.map((ref) => resolve(ref).id))];
+              : [
+                  ...new Set([
+                    ...(input.declaredBlockers ?? []).map((ref) => resolve(ref).id),
+                    ...combining,
+                  ]),
+                ];
           host.asks.attach(record.id, "update_task", undefined, "tie");
           // The answer to a task stuck at its provider (docs/inbox.md): the
           // app's own pick, never a model named here.
@@ -243,6 +252,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
             if (
               input.resultSchema === undefined &&
               input.branchFrom === undefined &&
+              input.mergeFrom === undefined &&
               input.branch === undefined &&
               input.into === undefined
             )
@@ -254,6 +264,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
               {
                 ...(input.resultSchema ? { result_schema: input.resultSchema } : {}),
                 ...(input.branchFrom?.trim() ? { branch_from: input.branchFrom } : {}),
+                ...(input.mergeFrom?.length ? { merge_from: input.mergeFrom } : {}),
                 ...(input.branch?.trim() ? { branch: input.branch } : {}),
               },
               record.repoId,
@@ -265,6 +276,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ? { resultSchema: checked.result_schema ?? null }
                 : {}),
               ...(input.branchFrom !== undefined ? { branchFrom: checked.branch_from ?? "" } : {}),
+              ...(input.mergeFrom !== undefined ? { mergeFrom: checked.merge_from ?? [] } : {}),
               ...(input.branch !== undefined ? { branch: checked.branch ?? "" } : {}),
               // Checked where the project lives by the tool call (`checkTaskInto`).
               ...(input.into !== undefined ? { into: input.into.trim() } : {}),

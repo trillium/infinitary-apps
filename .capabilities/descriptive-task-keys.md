@@ -1,7 +1,7 @@
 # Task keys written with the project's name
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `1b3d454d7` `4f5ce2d05` `7709526fb` `ef4b3fb9d`
+- Commits: `1b3d454d7` `4f5ce2d05` `7709526fb`
 - Upstream change: none
 
 ## What
@@ -22,4 +22,4 @@ No upstream file handles project key names. Adjacent: 7b3df1d00 annotates a sele
 
 ## For the merge
 
-Keep. TaskKey.tsx is a conflict file. 4f5ce2d05 also raised crewPrograms.test.ts's whole-file timeout to 15 s; upstream's per-test COMBINE_BUDGET is the same fix, so the whole-file setting is dropped and docs/test-cohorts.md takes upstream's row.
+Keep. TaskKey.tsx is a conflict file. 4f5ce2d05 also raised crewPrograms.test.ts's whole-file timeout to 15 s; upstream's per-test COMBINE_BUDGET is the same fix, so the whole-file setting is dropped (by ef4b3fb9d, named in the catch-up entry) and docs/test-cohorts.md takes upstream's row.

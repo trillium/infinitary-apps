@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `87efad395` `eaa9d283a` `ba093c0af` `eeb7f6aef` `ec4c7310e`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `87efad395` `eaa9d283a` `ba093c0af` `eeb7f6aef` `ec4c7310e` `ef4b3fb9d`
 - Upstream change: `5722a7047` `9c0f2a891`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
@@ -25,7 +25,7 @@ Upstream's 5722a7047 split services.ts along its owners. Its replacement for the
 
 ## For the merge
 
-eeb7f6aef re-points the fork's card-diagram assertion in piResources.test.ts at the first mate's figures guide, where upstream moved the sentence; ec4c7310e counts the merged placement flag in the second-copies ledger. Drop both when upstream carries the diagram sentence itself.
+eeb7f6aef re-points the fork's card-diagram assertion in piResources.test.ts at the first mate's figures guide, where upstream moved the sentence; ec4c7310e counts the merged placement flag in the second-copies ledger. Drop both when upstream carries the diagram sentence itself. ef4b3fb9d drops the fork's whole-file 15 s timeout in crewPrograms.test.ts, which upstream's per-test COMBINE_BUDGET replaces.
 
 The placed-session half of bcf640bd9 and the task card reader move (5c40db02c) are already dropped, by a80307f93. Nothing else here is replaced: keep homeClaude.ts and the connectors section move, and re-check the size lines of services.ts and IntegrationsTab.tsx after the next merge.
 

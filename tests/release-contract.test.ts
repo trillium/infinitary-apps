@@ -489,6 +489,8 @@ describe("electron-builder configuration", () => {
       "infinitary-load-axi",
       // INF-2468's files command, which reads a file on another of the captain's computers.
       "infinitary-files-axi",
+      // The client copy command, which writes one project's read-only page for a client.
+      "infinitary-client-copy-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
       "infinitary-feedback-axi",
       // INF-1214's inbox command, now infinitary-axi's old name for one release (INF-1894).
@@ -521,6 +523,7 @@ describe("electron-builder configuration", () => {
       "infinitary-browser-axi",
       "infinitary-card-axi",
       "infinitary-change-axi",
+      "infinitary-client-copy-axi",
       "infinitary-feedback-axi",
       "infinitary-files-axi",
       "infinitary-forge-axi",

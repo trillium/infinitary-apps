@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "الإجابات: {answers}",
+  "clientCopyChange": "التغيير {number}",
+  "clientCopyChanges": "التغييرات المدمجة",
+  "clientCopyChosen": "تم اختيار: {choice}",
+  "clientCopyClosed": "أُغلقت في {date}",
+  "clientCopyDecisions": "القرارات",
+  "clientCopyEmpty": "لا يوجد ما يُعرض بعد.",
+  "clientCopyHeading": "مستجدات المشروع",
+  "clientCopyProgress": "التقدّم",
+  "clientCopyStateFinished": "مكتمل",
+  "clientCopyStateInProgress": "قيد التنفيذ",
+  "clientCopyStatePlanned": "مخطط له",
+  "clientCopyStateSetAside": "مؤجل",
+  "clientCopyStateWaiting": "بانتظار قرار",
+  "clientCopyStepCurrent": "الآن",
+  "clientCopyStepDone": "تم",
+  "clientCopyStepNext": "التالي",
+  "clientCopyStepSkipped": "تم التخطي"
+}

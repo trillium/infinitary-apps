@@ -43,6 +43,7 @@ const CREW_COMMANDS = [
   "infinitary-browser-axi",
   "infinitary-card-axi",
   "infinitary-change-axi",
+  "infinitary-client-copy-axi",
   "infinitary-feedback-axi",
   "infinitary-files-axi",
   "infinitary-forge-axi",
@@ -357,6 +358,7 @@ export async function verifyPowerShellTaskCommands(options: {
       list: async () => ({ data: { entries: [] } }),
       copy: async () => ({ text: "none", refused: "refused" }),
     },
+    clientCopy: { export: async () => ({ text: "none", refused: "refused" }) },
     feedback: {
       diagnostics: async () => ({ text: "ok" }),
       similar: async () => ({ text: "none" }),

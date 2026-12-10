@@ -622,6 +622,12 @@ export type HostCapabilities = {
    */
   temporaryDir?: () => string;
   /**
+   * The app's own look as one stylesheet, which a client copy page carries
+   * (docs/client-copy.md). The core imports no renderer file, so the host
+   * hands it over; absent, a client copy draws unstyled.
+   */
+  clientCopyStyle?: () => string;
+  /**
    * Opens a sign-in's already-vetted page whose provider sends the browser
    * back to this computer's loopback address, at the port `to` names
    * (docs/view.md, "A sign-in that returns to the first mate's computer").

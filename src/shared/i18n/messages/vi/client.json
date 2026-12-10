@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "Câu trả lời: {answers}",
+  "clientCopyChange": "Thay đổi {number}",
+  "clientCopyChanges": "Thay đổi đã hợp nhất",
+  "clientCopyChosen": "Đã chọn: {choice}",
+  "clientCopyClosed": "Đã đóng ngày {date}",
+  "clientCopyDecisions": "Quyết định",
+  "clientCopyEmpty": "Chưa có gì để hiển thị.",
+  "clientCopyHeading": "Cập nhật dự án",
+  "clientCopyProgress": "Tiến độ",
+  "clientCopyStateFinished": "Hoàn thành",
+  "clientCopyStateInProgress": "Đang thực hiện",
+  "clientCopyStatePlanned": "Đã lên kế hoạch",
+  "clientCopyStateSetAside": "Tạm gác",
+  "clientCopyStateWaiting": "Đang chờ quyết định",
+  "clientCopyStepCurrent": "Hiện tại",
+  "clientCopyStepDone": "Xong",
+  "clientCopyStepNext": "Tiếp theo",
+  "clientCopyStepSkipped": "Đã bỏ qua"
+}

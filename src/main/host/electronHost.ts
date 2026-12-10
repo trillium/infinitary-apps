@@ -10,6 +10,7 @@ import { packagedFlavor, packagedUpdatesOff, readPackageJsonAt } from "../userDa
 import { appWindows, frontWindows } from "../windows";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
 import { createAxiProcessSpawner } from "./axiProcess";
+import { clientCopyStyle } from "./clientCopyStyle";
 import { createDarwinSecretClipboard } from "./darwinSecretClipboard";
 import { diskDiscovery } from "./diskDiscovery";
 import { createDesktopKeychain } from "./electronKeychain";
@@ -245,6 +246,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         ? openExternalOnLinux(url)
         : shell.openExternal(url),
     temporaryDir: () => app.getPath("temp"),
+    clientCopyStyle,
     ...(hostPlatform() === "darwin" &&
     app.isPackaged &&
     !isolatedUserDataDir &&

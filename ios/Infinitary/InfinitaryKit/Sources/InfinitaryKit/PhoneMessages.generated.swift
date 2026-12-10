@@ -1032,6 +1032,24 @@ public enum PhoneMessages {
     public static func `cardUseSavedReset`() -> String { PhoneWords.format("cardUseSavedReset", []) }
     public static func `cardUseSavedResets`() -> String { PhoneWords.format("cardUseSavedResets", []) }
     public static func `cardWhyOnlyYou`(`reason`: String) -> String { PhoneWords.format("cardWhyOnlyYou", [`reason`]) }
+    public static func `clientCopyAnswers`(`answers`: String) -> String { PhoneWords.format("clientCopyAnswers", [`answers`]) }
+    public static func `clientCopyChange`(`number`: String) -> String { PhoneWords.format("clientCopyChange", [`number`]) }
+    public static func `clientCopyChanges`() -> String { PhoneWords.format("clientCopyChanges", []) }
+    public static func `clientCopyChosen`(`choice`: String) -> String { PhoneWords.format("clientCopyChosen", [`choice`]) }
+    public static func `clientCopyClosed`(`date`: String) -> String { PhoneWords.format("clientCopyClosed", [`date`]) }
+    public static func `clientCopyDecisions`() -> String { PhoneWords.format("clientCopyDecisions", []) }
+    public static func `clientCopyEmpty`() -> String { PhoneWords.format("clientCopyEmpty", []) }
+    public static func `clientCopyHeading`() -> String { PhoneWords.format("clientCopyHeading", []) }
+    public static func `clientCopyProgress`() -> String { PhoneWords.format("clientCopyProgress", []) }
+    public static func `clientCopyStateFinished`() -> String { PhoneWords.format("clientCopyStateFinished", []) }
+    public static func `clientCopyStateInProgress`() -> String { PhoneWords.format("clientCopyStateInProgress", []) }
+    public static func `clientCopyStatePlanned`() -> String { PhoneWords.format("clientCopyStatePlanned", []) }
+    public static func `clientCopyStateSetAside`() -> String { PhoneWords.format("clientCopyStateSetAside", []) }
+    public static func `clientCopyStateWaiting`() -> String { PhoneWords.format("clientCopyStateWaiting", []) }
+    public static func `clientCopyStepCurrent`() -> String { PhoneWords.format("clientCopyStepCurrent", []) }
+    public static func `clientCopyStepDone`() -> String { PhoneWords.format("clientCopyStepDone", []) }
+    public static func `clientCopyStepNext`() -> String { PhoneWords.format("clientCopyStepNext", []) }
+    public static func `clientCopyStepSkipped`() -> String { PhoneWords.format("clientCopyStepSkipped", []) }
     public static func `closeYourFirstMate`(`sentence`: String) -> String { PhoneWords.format("closeYourFirstMate", [`sentence`]) }
     public static func `closedDropped`(`key`: String) -> String { PhoneWords.format("closedDropped", [`key`]) }
     public static func `closedFinished`(`key`: String) -> String { PhoneWords.format("closedFinished", [`key`]) }
@@ -7853,6 +7871,24 @@ extension PhoneWords {
         "cardUseSavedReset": [],
         "cardUseSavedResets": [],
         "cardWhyOnlyYou": ["reason"],
+        "clientCopyAnswers": ["answers"],
+        "clientCopyChange": ["number"],
+        "clientCopyChanges": [],
+        "clientCopyChosen": ["choice"],
+        "clientCopyClosed": ["date"],
+        "clientCopyDecisions": [],
+        "clientCopyEmpty": [],
+        "clientCopyHeading": [],
+        "clientCopyProgress": [],
+        "clientCopyStateFinished": [],
+        "clientCopyStateInProgress": [],
+        "clientCopyStatePlanned": [],
+        "clientCopyStateSetAside": [],
+        "clientCopyStateWaiting": [],
+        "clientCopyStepCurrent": [],
+        "clientCopyStepDone": [],
+        "clientCopyStepNext": [],
+        "clientCopyStepSkipped": [],
         "closeYourFirstMate": ["sentence"],
         "closedDropped": ["key"],
         "closedFinished": ["key"],

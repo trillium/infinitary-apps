@@ -255,7 +255,7 @@ export const RULES: readonly Rule[] = [
   {
     class: "reader",
     why: "every task command, Firstmate 3000's among them, is a copy of the same launcher",
-    path: /^resources\/axi-bin\/(fm|infinitary)-[a-z]+-axi$/,
+    path: /^resources\/axi-bin\/(fm|infinitary)-[a-z-]+-axi$/,
   },
   {
     class: "reader",

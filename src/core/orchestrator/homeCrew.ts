@@ -10,6 +10,7 @@ import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
+import type { TaskClientCopy } from "../clientCopy/export";
 import { selectorsAttachment } from "../computers/accountChoice";
 import { quotaGateWhere } from "../computers/quotaGateWhere";
 import type { DecisionModels } from "../decisions/decisionModel";
@@ -138,6 +139,7 @@ export function startHomeCrew({
   browserDisabled,
   taskCommands,
   feedback,
+  clientCopy,
   leftBehind,
   loadLine,
   files,
@@ -210,6 +212,8 @@ export function startHomeCrew({
   taskCommands: Awaited<ReturnType<typeof openTaskChannel>>;
   /** What a /feedback report's command reaches (docs/feedback.md); absent, no crewmate has it. */
   feedback?: FeedbackHost;
+  /** What the client copy command writes (docs/client-copy.md); absent, no crewmate has it. */
+  clientCopy?: TaskClientCopy;
   leftBehind: ReturnType<LeftoverPrograms["leftBehind"]>;
   loadLine: HomeDevices["loadLine"];
   files: ReturnType<typeof startHomeFiles>;
@@ -462,6 +466,7 @@ export function startHomeCrew({
           ...(feedback
             ? { feedback: { forTask: (taskId: string) => taskFeedback(feedback, taskId) } }
             : {}),
+          ...(clientCopy ? { clientCopy } : {}),
           load: {
             forTask: (taskId: string) => loadLine.forTask(taskId),
             available: (machine: string) =>

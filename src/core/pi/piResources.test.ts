@@ -807,6 +807,7 @@ describe("the crewmate tool spec and the personas (contract v4.12, primitives P7
 // INF-680 adds the Anything else? box sentence for crewmates; INF-924 makes it the one field's.
 // INF-490 drops the sentences its refusals and the tool answers already say.
 it("keeps the full authoring and handoff sources word for word", () => {
+  // FORK-99's approved plan adds the one sentence offering a box-and-wire figure as data.
   // INF-1177 moves lesson voice into its runbook; fixed card mechanics and runbook precedence stay.
   // INF-2142's approved plan adds the crewmate's sentence keeping clock times out of a change story.
   // INF-2326's approved plan adds the two rules for a card's words (a project's own term, a change's effect).
@@ -835,7 +836,7 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-9858 (the captain's yes) opens a card finishing or resuming an ask on a later turn with that ask and when they made it.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "8805734800d95185c6d0048979427dcf969b502d6325f89cf93e2608d1e725f1",
+    "fab0e9a67c805ac3142b61c81ec7a093bc4ab1ebd6b8061951bc27fc789b3bfd",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

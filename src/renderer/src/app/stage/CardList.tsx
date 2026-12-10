@@ -4,7 +4,7 @@ import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
-import { useCardTask } from "../../cards/cardTask";
+import { cardTaskOf, useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { cardKindChip } from "../../design/cards/ResponseCard";
@@ -214,7 +214,14 @@ export function CardList({
         {
           width,
           maxWidth: "100%",
-          "--card-list-key": listKeyWidth([...entries, ...aside], labels),
+          "--card-list-key": listKeyWidth(
+            [...entries, ...aside].map((entry) => ({
+              ...entry,
+              // A row draws its task's key, which a card names by task rather than by key.
+              taskKey: isHeldEntry(entry) ? heldHeading(entry).key : cardTaskOf(entry)?.key,
+            })),
+            labels,
+          ),
         } as React.CSSProperties
       }
     >

@@ -45,11 +45,6 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 fakeCrewTimersEachTest();
 
-// Each case runs a program's child process and real git: five times the
-// slowest test's fastest measured run on the Linux check (2.05 s), rounded
-// up (docs/test-cohorts.md).
-vi.setConfig({ testTimeout: 15_000 });
-
 function gitIn(dir: string, ...args: string[]): string {
   return execFileSync(
     "git",

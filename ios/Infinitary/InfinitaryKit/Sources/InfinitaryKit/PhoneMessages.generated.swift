@@ -3302,6 +3302,7 @@ public enum PhoneMessages {
     public static func `phoneSettingsNotificationsOn`(`computer`: String, `device`: String) -> String { PhoneWords.format("phoneSettingsNotificationsOn", [`computer`, `device`]) }
     public static func `phoneSettingsNotificationsOpen`() -> String { PhoneWords.format("phoneSettingsNotificationsOpen", []) }
     public static func `phoneSettingsNotificationsUpdate`(`computer`: String) -> String { PhoneWords.format("phoneSettingsNotificationsUpdate", [`computer`]) }
+    public static func `phoneSettingsNotificationsViaStore`() -> String { PhoneWords.format("phoneSettingsNotificationsViaStore", []) }
     public static func `phoneSettingsPencilTop`() -> String { PhoneWords.format("phoneSettingsPencilTop", []) }
     public static func `phoneSettingsPencilTopScope`() -> String { PhoneWords.format("phoneSettingsPencilTopScope", []) }
     public static func `phoneSettingsPrivacy`() -> String { PhoneWords.format("phoneSettingsPrivacy", []) }
@@ -10164,6 +10165,7 @@ extension PhoneWords {
         "phoneSettingsNotificationsOn": ["computer", "device"],
         "phoneSettingsNotificationsOpen": [],
         "phoneSettingsNotificationsUpdate": ["computer"],
+        "phoneSettingsNotificationsViaStore": [],
         "phoneSettingsPencilTop": [],
         "phoneSettingsPencilTopScope": [],
         "phoneSettingsPrivacy": [],

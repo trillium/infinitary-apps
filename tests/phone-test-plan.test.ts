@@ -1240,7 +1240,11 @@ describe("a part's work", () => {
     ).split("\n");
     const app = project
       .filter((line) => line.includes("INFOPLIST_FILE = Info.plist;"))
-      .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]);
+      .map((line) => /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/.exec(line)?.[1]?.replace(/^"|"$/g, ""))
+      // The app's id is the project's base id, which only an overlay replaces.
+      .map((id) =>
+        id?.replace("$(INF_BASE_ID)", /INF_BASE_ID = ([^;]+);/.exec(project.join("\n"))?.[1] ?? ""),
+      );
     expect(app.length).toBeGreaterThan(0);
     expect(new Set(app)).toEqual(new Set([PHONE_APP]));
     expect(phoneWork(log.replaceAll(PHONE_APP, "com.example.other")).launches).toBe(0);

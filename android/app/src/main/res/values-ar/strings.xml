@@ -4146,6 +4146,7 @@
     <string name="phoneSettingsNotificationsOn">مشغّلة. تصل كل بطاقة ورد جديدين من %1$s إلى جهاز %2$s هذا وInfinitary مغلق.</string>
     <string name="phoneSettingsNotificationsOpen">التغيير في الإعدادات</string>
     <string name="phoneSettingsNotificationsUpdate">حدّث Infinitary على %1$s لتصلك هنا إشعارات لكل بطاقة.</string>
+    <string name="phoneSettingsNotificationsViaStore">لا يرسل هذا الإصدار إشعارات. تصل الإشعارات عبر تطبيق App Store.</string>
     <string name="phoneSettingsPencilTop">نقل مربع الرسالة من أجل Apple Pencil</string>
     <string name="phoneSettingsPencilTopScope">عند الكتابة بـ Apple Pencil، ينقل جهاز iPad هذا مربع الرسالة إلى الأعلى مع مساحة للكتابة. يعيده الإصبع أو لوحة المفاتيح إلى مكانه. مضبوط على جهاز iPad هذا فقط.</string>
     <string name="phoneSettingsPrivacy">سياسة الخصوصية</string>

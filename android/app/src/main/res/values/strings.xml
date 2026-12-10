@@ -3662,6 +3662,7 @@
     <string name="phoneSettingsNotificationsOn">On. Each new card and reply from %1$s reaches this %2$s while Infinitary is closed.</string>
     <string name="phoneSettingsNotificationsOpen">Change in Settings</string>
     <string name="phoneSettingsNotificationsUpdate">Update Infinitary on %1$s to get a notification here for each card.</string>
+    <string name="phoneSettingsNotificationsViaStore">This build sends no notifications. They come through the App Store app.</string>
     <string name="phoneSettingsPencilTop">Move the message box for Apple Pencil</string>
     <string name="phoneSettingsPencilTopScope">With Apple Pencil, this iPad moves the message box to the top with room to write. A finger or keyboard puts it back. Set on this iPad only.</string>
     <string name="phoneSettingsPrivacy">Privacy policy</string>

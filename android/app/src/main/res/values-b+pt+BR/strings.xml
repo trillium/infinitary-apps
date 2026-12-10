@@ -3783,6 +3783,7 @@
     <string name="phoneSettingsNotificationsOn">Ativadas. Cada cartão e resposta novos de %1$s chegam a este %2$s enquanto o Infinitary está fechado.</string>
     <string name="phoneSettingsNotificationsOpen">Mudar nos Ajustes</string>
     <string name="phoneSettingsNotificationsUpdate">Atualize o Infinitary em %1$s para receber aqui uma notificação para cada cartão.</string>
+    <string name="phoneSettingsNotificationsViaStore">Esta versão não envia notificações. Elas chegam pelo app da App Store.</string>
     <string name="phoneSettingsPencilTop">Mover a caixa de mensagem para o Apple Pencil</string>
     <string name="phoneSettingsPencilTopScope">Com o Apple Pencil, este iPad leva a caixa de mensagem para o topo, com espaço para escrever. Um dedo ou o teclado a devolve ao lugar. Definido só neste iPad.</string>
     <string name="phoneSettingsPrivacy">Política de privacidade</string>

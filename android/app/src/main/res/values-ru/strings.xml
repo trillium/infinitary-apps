@@ -3904,6 +3904,7 @@
     <string name="phoneSettingsNotificationsOn">Включены. Каждая новая карточка и ответ с компьютера %1$s приходят на этот %2$s, пока приложение Infinitary закрыто.</string>
     <string name="phoneSettingsNotificationsOpen">Изменить в Настройках</string>
     <string name="phoneSettingsNotificationsUpdate">Чтобы получать здесь уведомление о каждой карточке, обновите Infinitary на компьютере %1$s.</string>
+    <string name="phoneSettingsNotificationsViaStore">Эта сборка не отправляет уведомления. Они приходят через приложение из App Store.</string>
     <string name="phoneSettingsPencilTop">Перемещать поле сообщения для Apple Pencil</string>
     <string name="phoneSettingsPencilTopScope">С Apple Pencil этот iPad переносит поле сообщения наверх, оставляя место для письма. Касание пальцем или клавиатура возвращают его на место. Действует только на этом iPad.</string>
     <string name="phoneSettingsPrivacy">Политика конфиденциальности</string>

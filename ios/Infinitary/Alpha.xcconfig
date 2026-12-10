@@ -1,0 +1,11 @@
+// The fork's alpha variant, chosen at build time with `-xcconfig ios/Infinitary/Alpha.xcconfig` (docs/ios.md, "The fork's alpha variant").
+// It installs beside the App Store app: other ids, another URL scheme and the fork owner's own team. Every setting
+// here replaces a default the project sets for the App Store app, which a build without this file keeps.
+INF_BASE_ID = com.trillium.infinitary
+INF_TEAM = 85PWBA3B59
+INF_DISPLAY_NAME = Infinitary α
+INF_ICON = AppIcon-Alpha
+// The App Store app keeps infinitary:// for its own widget and notification links.
+INF_LINK_SCHEME = infinitary-alpha
+// The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
+INF_PUSHES = NO

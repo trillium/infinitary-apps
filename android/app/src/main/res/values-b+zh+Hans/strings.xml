@@ -3541,6 +3541,7 @@
     <string name="phoneSettingsNotificationsOn">已打开。即使 Infinitary 没有打开，来自 %1$s 的每张新卡片和回复也会送到这台 %2$s。</string>
     <string name="phoneSettingsNotificationsOpen">在设置中更改</string>
     <string name="phoneSettingsNotificationsUpdate">在 %1$s 上更新 Infinitary，才能在这里收到每张卡片的通知。</string>
+    <string name="phoneSettingsNotificationsViaStore">此版本不发送通知。通知通过 App Store 版应用送达。</string>
     <string name="phoneSettingsPencilTop">为 Apple Pencil 移动消息框</string>
     <string name="phoneSettingsPencilTopScope">使用 Apple Pencil 时，这台 iPad 会把消息框移到顶部并留出书写空间。用手指或键盘时会移回原处。仅在这台 iPad 上设置。</string>
     <string name="phoneSettingsPrivacy">隐私政策</string>

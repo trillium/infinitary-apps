@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<!-- Simulator-only metadata of the alpha variant for unsigned tests; no identity, provisioning or signing key. -->
+<key>application-identifier</key><string>85PWBA3B59.com.trillium.infinitary</string>
+<!-- INF-4794: lets the simulator give the push part a push address and deliver its stand-in pushes. -->
+<key>aps-environment</key><string>development</string>
+<key>keychain-access-groups</key><array><string>85PWBA3B59.com.trillium.infinitary</string><string>85PWBA3B59.com.trillium.infinitary.push</string><string>85PWBA3B59.com.trillium.infinitary.glance</string></array>
+</dict></plist>

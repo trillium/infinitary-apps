@@ -665,6 +665,7 @@
   "phoneSettingsNotificationsOn": "Включены. Каждая новая карточка и ответ с компьютера {computer} приходят на этот {device}, пока приложение Infinitary закрыто.",
   "phoneSettingsNotificationsOpen": "Изменить в Настройках",
   "phoneSettingsNotificationsUpdate": "Чтобы получать здесь уведомление о каждой карточке, обновите Infinitary на компьютере {computer}.",
+  "phoneSettingsNotificationsViaStore": "Эта сборка не отправляет уведомления. Они приходят через приложение из App Store.",
   "phoneSettingsPencilTop": "Перемещать поле сообщения для Apple Pencil",
   "phoneSettingsPencilTopScope": "С Apple Pencil этот iPad переносит поле сообщения наверх, оставляя место для письма. Касание пальцем или клавиатура возвращают его на место. Действует только на этом iPad.",
   "phoneSettingsPrivacy": "Политика конфиденциальности",

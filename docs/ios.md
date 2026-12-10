@@ -1152,6 +1152,41 @@ TestFlight installation, camera scanning and the real Local Network prompt are t
 Someone working on the phone app can still run it on their own iPhone or iPad from `ios/Infinitary/Infinitary.xcodeproj` with the Infinitary scheme and their own development sign-in.
 Release signing runs only in the separately dispatched TestFlight workflow below.
 
+## The fork's alpha variant
+
+The fork `trillium/infinitary-apps` builds the phone app a second way, as an alpha that installs beside the App Store app on one phone.
+It is a build-time overlay: nothing here goes upstream, and a build without the overlay is the App Store app exactly as before.
+
+`Alpha.xcconfig` is the overlay, passed as `-xcconfig ios/Infinitary/Alpha.xcconfig`.
+Each setting replaces a default the project file sets at its top level for the App Store app:
+
+| Setting | App Store app | Alpha |
+| --- | --- | --- |
+| `INF_BASE_ID` (the app, `.notifications`, `.widget`, `.tests` and `.uitests` ids derive from it) | `com.getinfinitary.app` | `com.trillium.infinitary` |
+| `INF_TEAM` | `Y44V95NP6K` | `85PWBA3B59` |
+| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | Infinitary α |
+| `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
+| `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
+| `INF_PUSHES` | `YES` | `NO` |
+| `INF_KEYCHAIN_PREFIX` | `$(AppIdentifierPrefix)` | the same |
+
+The build writes four of those into each part's Info.plist (`InfinitaryKeychainPrefix`, `InfinitaryBaseID`, `InfinitaryLinkScheme`, `InfinitaryPushes`), and `PhoneVariant.current` (`InfinitaryGlance`) reads them.
+`PhoneGlanceStore.group`, `PhonePushStore.group` and `PhoneGlanceLink`'s scheme come from it, so the app, the widget part and the notification part agree on one prefix, the signed app's own, and the team id appears in the code only as `PhoneVariant.upstream`'s fallback.
+Where a part's Info.plist has no value, such as the package's tests on a Mac, or an unsigned simulator build whose `$(AppIdentifierPrefix)` is empty, `PhoneVariant.upstream` stands in; the simulator's embedded entitlements name the same team.
+The entitlements files build their groups from `$(AppIdentifierPrefix)$(INF_BASE_ID)`.
+
+The alpha's two schemes never meet: `infinitary-alpha://open/...` opens the alpha and `infinitary://open/...` stays with the App Store app, which registers it.
+Scan and Paste in the alpha still read `infinitary://join` codes, since `JoinLink` parses the text, not the system's URL routing.
+
+The relay can push only to `com.getinfinitary.app`, so with `INF_PUSHES = NO` `PhonePushes.live()` returns nothing: the alpha never asks iOS for notifications, never registers and never calls the relay.
+Its Devices page shows Notifications with a line saying they come through the App Store app.
+
+`AlphaSimulator.xcconfig` is the same overlay as an unsigned simulator build: it includes `SimulatorTests.xcconfig` and `Alpha.xcconfig`, and embeds the `SimulatorAlpha*.entitlements`, which name team `85PWBA3B59` and the alpha's ids, so the alpha's Keychain stays apart from an upstream build in the same simulator.
+The phone checks keep using `SimulatorTests.xcconfig` and the upstream ids.
+
+The alpha shares none of the App Store app's connection details: its phone key, kept computers and secrets are locked to the other team's Keychain, so it joins a computer with its own scan.
+`INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
+
 ## TestFlight releases
 
 `.github/workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.

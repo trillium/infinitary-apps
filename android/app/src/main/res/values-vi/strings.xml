@@ -3541,6 +3541,7 @@
     <string name="phoneSettingsNotificationsOn">Đang bật. Từng thẻ mới và phản hồi từ %1$s sẽ đến %2$s này khi Infinitary đang đóng.</string>
     <string name="phoneSettingsNotificationsOpen">Thay đổi trong Cài đặt</string>
     <string name="phoneSettingsNotificationsUpdate">Cập nhật Infinitary trên %1$s để nhận thông báo tại đây cho mỗi thẻ.</string>
+    <string name="phoneSettingsNotificationsViaStore">Bản dựng này không gửi thông báo. Thông báo đến qua ứng dụng từ App Store.</string>
     <string name="phoneSettingsPencilTop">Di chuyển ô tin nhắn lên trên cho Apple Pencil</string>
     <string name="phoneSettingsPencilTopScope">Với Apple Pencil, iPad này sẽ chuyển ô tin nhắn lên trên cùng để có không gian viết. Chạm bằng ngón tay hoặc bàn phím sẽ đưa ô về chỗ cũ. Chỉ áp dụng trên iPad này.</string>
     <string name="phoneSettingsPrivacy">Chính sách quyền riêng tư</string>

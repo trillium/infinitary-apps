@@ -3176,6 +3176,7 @@
 "phoneSettingsNotificationsOn" = "켜져 있어요. Infinitary가 닫혀 있어도 %1$@의 새 카드와 답장이 이 %2$@에 도착해요.";
 "phoneSettingsNotificationsOpen" = "설정에서 변경";
 "phoneSettingsNotificationsUpdate" = "여기서 카드마다 알림을 받으려면 %1$@의 Infinitary를 업데이트하세요.";
+"phoneSettingsNotificationsViaStore" = "이 빌드는 알림을 보내지 않습니다. 알림은 App Store 앱으로 옵니다.";
 "phoneSettingsPencilTop" = "Apple Pencil용으로 메시지 상자 옮기기";
 "phoneSettingsPencilTopScope" = "Apple Pencil로 쓰면 이 iPad는 메시지 상자를 위쪽으로 옮기고 쓸 공간을 넓혀요. 손가락이나 키보드를 쓰면 제자리로 돌아가요. 이 iPad에서만 설정돼요.";
 "phoneSettingsPrivacy" = "개인정보 처리방침";

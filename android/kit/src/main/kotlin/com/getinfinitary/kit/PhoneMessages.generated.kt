@@ -3302,6 +3302,7 @@ object PhoneMessages {
     fun `phoneSettingsNotificationsOn`(`computer`: String, `device`: String): String = PhoneWords.format("phoneSettingsNotificationsOn", listOf(`computer`, `device`))
     fun `phoneSettingsNotificationsOpen`(): String = PhoneWords.format("phoneSettingsNotificationsOpen", listOf())
     fun `phoneSettingsNotificationsUpdate`(`computer`: String): String = PhoneWords.format("phoneSettingsNotificationsUpdate", listOf(`computer`))
+    fun `phoneSettingsNotificationsViaStore`(): String = PhoneWords.format("phoneSettingsNotificationsViaStore", listOf())
     fun `phoneSettingsPencilTop`(): String = PhoneWords.format("phoneSettingsPencilTop", listOf())
     fun `phoneSettingsPencilTopScope`(): String = PhoneWords.format("phoneSettingsPencilTopScope", listOf())
     fun `phoneSettingsPrivacy`(): String = PhoneWords.format("phoneSettingsPrivacy", listOf())

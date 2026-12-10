@@ -605,6 +605,7 @@
   "phoneSettingsNotificationsOn": "Đang bật. Từng thẻ mới và phản hồi từ {computer} sẽ đến {device} này khi Infinitary đang đóng.",
   "phoneSettingsNotificationsOpen": "Thay đổi trong Cài đặt",
   "phoneSettingsNotificationsUpdate": "Cập nhật Infinitary trên {computer} để nhận thông báo tại đây cho mỗi thẻ.",
+  "phoneSettingsNotificationsViaStore": "Bản dựng này không gửi thông báo. Thông báo đến qua ứng dụng từ App Store.",
   "phoneSettingsPencilTop": "Di chuyển ô tin nhắn lên trên cho Apple Pencil",
   "phoneSettingsPencilTopScope": "Với Apple Pencil, iPad này sẽ chuyển ô tin nhắn lên trên cùng để có không gian viết. Chạm bằng ngón tay hoặc bàn phím sẽ đưa ô về chỗ cũ. Chỉ áp dụng trên iPad này.",
   "phoneSettingsPrivacy": "Chính sách quyền riêng tư",

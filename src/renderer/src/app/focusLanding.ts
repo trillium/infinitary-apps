@@ -14,7 +14,9 @@ import { useShellStore } from "./store";
  * place focus rested - whether a person was typing there - and the
  * lost-focus fallback (`guardLostFocus`) lands by it: in the main message
  * while typing, else on the shown card, and in the main message once no card
- * is left, in every preset.
+ * is left, in every preset, except that a touch-only
+ * page lands no focus in the message itself, as that would raise the keyboard
+ * (docs/web-view.md, "A phone's width").
  *
  * Typing means focus rests in a text field, inside a frame (whose control
  * the window cannot see), or where a pointer put it. Only a key, or code

@@ -32,9 +32,7 @@ const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g,
  * A watched frame stops scrolling. Where a browser draws scrollbars that take
  * room, the first fit can find a scrollbar on the still-short frame and measure
  * the body narrower than it draws once the scrollbar goes; the frame then keeps
- * an empty scrollbar and every picture draws that much narrower. A browser
- * without ResizeObserver keeps the one fit at load and its scrolling, so
- * nothing a fold opens is cut off.
+ * an empty scrollbar and every picture draws that much narrower.
  */
 // i18n-exempt: page script, read by a browser
 const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
@@ -43,7 +41,7 @@ const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-
     const doc = frame.contentDocument;
     if (!doc?.body) return;
     frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + "px";
-    if (watched === doc || typeof ResizeObserver !== "function") return;
+    if (watched === doc) return;
     watched = doc;
     doc.documentElement.style.overflow = "hidden";
     new ResizeObserver(fit).observe(doc.documentElement);

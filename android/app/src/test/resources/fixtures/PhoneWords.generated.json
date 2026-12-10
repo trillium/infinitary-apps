@@ -627,6 +627,7 @@
   {"said":{"m":"cardClaudeOwnFolderSignIn"},"words":"Sign in"},
   {"said":{"m":"cardClaudeOwnFolderTitle","a":{"account":"‹account›"}},"words":"Sign in to ‹account› once more"},
   {"said":{"m":"cardClaudeOwnFolderTitleThere","a":{"account":"‹account›","where":"‹where›"}},"words":"Sign in to ‹account› ‹where› once more"},
+  {"said":{"m":"cardClaudeOwnFolderUseToken"},"words":"Use a setup token"},
   {"said":{"m":"cardClaudeOwnFolderWho","a":{"account":"‹account›","organization":"‹organization›"}},"words":"Sign in as ‹account› in ‹organization›, so the account keeps the same login."},
   {"said":{"m":"cardClaudeSwitchBody","a":{"from":"‹from›"}},"words":"‹from› ran out of allowance. This work runs on it."},
   {"said":{"m":"cardClaudeSwitchIdle","a":{"count":0}},"words":"0 idle tasks, which move with the click too:"},

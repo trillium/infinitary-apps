@@ -40,7 +40,7 @@ export function startHomeAccountCards({
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
   placed: Pick<PlacedSessions, "accountOf">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs">;
+  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs" | "hostOps">;
   ticker: Ticker;
   router: HomeRouting["router"];
   broadcastEvent: (event: FmEvent) => void;

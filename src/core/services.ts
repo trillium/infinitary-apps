@@ -1373,6 +1373,14 @@ export async function createServices(
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
   });
+  // A token file placed in the folder is adopted within a tick, so the sign-in
+  // card's Use a setup token needs no restart.
+  if (tokenDir) {
+    ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
+      await adoptTokenAccounts();
+      syncClaudeCards();
+    });
+  }
   // The sign-ins a computer that runs work names on its own are heard now; its
   // setup card reads them too, and a task waiting for a sign-in there
   // starts now rather than at the next tick.

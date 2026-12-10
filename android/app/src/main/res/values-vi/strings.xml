@@ -772,6 +772,7 @@
     <string name="cardClaudeOwnFolderSignIn">Đăng nhập</string>
     <string name="cardClaudeOwnFolderTitle">Đăng nhập vào %1$s một lần nữa</string>
     <string name="cardClaudeOwnFolderTitleThere">Đăng nhập vào %1$s %2$s một lần nữa</string>
+    <string name="cardClaudeOwnFolderUseToken">Dùng mã thiết lập</string>
     <string name="cardClaudeOwnFolderWho">Đăng nhập bằng %1$s trong %2$s, để tài khoản giữ nguyên thông tin đăng nhập cũ.</string>
     <string name="cardClaudeSwitchBody">%1$s đã hết hạn mức. Công việc này chạy trên tài khoản đó.</string>
     <plurals name="cardClaudeSwitchIdle">

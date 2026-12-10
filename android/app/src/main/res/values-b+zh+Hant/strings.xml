@@ -772,6 +772,7 @@
     <string name="cardClaudeOwnFolderSignIn">登入</string>
     <string name="cardClaudeOwnFolderTitle">再登入一次 %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">再次登入%2$s的 %1$s</string>
+    <string name="cardClaudeOwnFolderUseToken">使用設定權杖</string>
     <string name="cardClaudeOwnFolderWho">請以 %2$s 中的 %1$s 登入，讓該帳號保持同一登入。</string>
     <string name="cardClaudeSwitchBody">%1$s 的額度已用完。這些工作在它上面執行。</string>
     <plurals name="cardClaudeSwitchIdle">

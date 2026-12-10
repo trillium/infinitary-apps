@@ -859,6 +859,7 @@
     <string name="cardClaudeOwnFolderSignIn">Войти</string>
     <string name="cardClaudeOwnFolderTitle">Войдите в аккаунт %1$s ещё раз</string>
     <string name="cardClaudeOwnFolderTitleThere">Войдите в аккаунт %1$s %2$s ещё раз</string>
+    <string name="cardClaudeOwnFolderUseToken">Использовать токен настройки</string>
     <string name="cardClaudeOwnFolderWho">Войдите в аккаунт %1$s в организации %2$s, чтобы у аккаунта остался тот же вход.</string>
     <string name="cardClaudeSwitchBody">У аккаунта %1$s закончился лимит. Эта работа идёт на нём.</string>
     <plurals name="cardClaudeSwitchIdle">

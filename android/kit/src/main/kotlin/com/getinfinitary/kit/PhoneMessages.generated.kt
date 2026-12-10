@@ -717,6 +717,7 @@ object PhoneMessages {
     fun `cardClaudeOwnFolderSignIn`(): String = PhoneWords.format("cardClaudeOwnFolderSignIn", listOf())
     fun `cardClaudeOwnFolderTitle`(`account`: String): String = PhoneWords.format("cardClaudeOwnFolderTitle", listOf(`account`))
     fun `cardClaudeOwnFolderTitleThere`(`account`: String, `where`: String): String = PhoneWords.format("cardClaudeOwnFolderTitleThere", listOf(`account`, `where`))
+    fun `cardClaudeOwnFolderUseToken`(): String = PhoneWords.format("cardClaudeOwnFolderUseToken", listOf())
     fun `cardClaudeOwnFolderWho`(`account`: String, `organization`: String): String = PhoneWords.format("cardClaudeOwnFolderWho", listOf(`account`, `organization`))
     fun `cardClaudeSwitchBody`(`from`: String): String = PhoneWords.format("cardClaudeSwitchBody", listOf(`from`))
     fun `cardClaudeSwitchIdle`(`count`: Int): String = PhoneWords.format("cardClaudeSwitchIdle", listOf(`count`), count = `count`)

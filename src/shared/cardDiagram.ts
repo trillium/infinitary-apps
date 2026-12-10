@@ -425,8 +425,8 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
   for (const block of blocks) {
     const figure = block.parent;
     if (!figure || figure.name !== "figure" || !figure.attribs?.["aria-label"]?.trim()) {
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       refusals.push(
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         "A diagram block sits directly inside a <figure> that has an aria-label saying what it shows.",
       );
       continue;

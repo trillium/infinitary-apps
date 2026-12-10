@@ -83,13 +83,10 @@ extension PhoneJourney {
         XCTAssertTrue(sentPosition("2 of 2").waitForPresence(timeout: 10), app.debugDescription)
         sentViewerDone()
 
-        // Closing the viewer reads the Conversation's page again, and until it arrives the sheet stands in with the last
-        // turn's rounds, which hold no pictures; the picture alone is waited for, and scrolled to if the tiles under the
-        // rounds push it below the fold.
-        let back = NSPredicate { _, _ in self.sentTile(alone).exists }
-        XCTAssertEqual(waitForPhonePredicate(back, object: nil, timeout: 30), .completed,
-                       "The picture alone is back in the Conversation\n\(app.debugDescription)")
-        for _ in 0..<6 where !sentTile(alone).isHittable { app.scrollViews["conversation-scroll"].swipeUp() }
+        // The tiles under the rounds lengthen the sheet, and closing the viewer can leave the picture alone below the
+        // fold, so the sheet is scrolled to it before its read is cut off.
+        for _ in 0..<6 where !sentTile(alone).exists { app.scrollViews["conversation-scroll"].swipeUp() }
+        XCTAssertTrue(sentTile(alone).waitForPresence(timeout: 10), "The picture alone is in the Conversation\n\(app.debugDescription)")
         // The picture alone's read is cut off by the computer going out of reach, and read again once it is back.
         _ = try await home("offline")
         _ = try await sentGate("ask", 1, "release", which: "alone")

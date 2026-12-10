@@ -178,6 +178,7 @@ struct PhoneConversationSheet: View {
             guard let pending, ids.contains(pending) else { return }
             position = pending; self.pending = nil
         }
+        .accessibilityValue("read=\(model.read) partial=\(model.partial) rounds=\(model.rounds.count) more=\(model.more) contact=\(session.contact) turn=\(session.lastTurn == nil ? "nil" : "set")")
         .accessibilityIdentifier("conversation-scroll")
     }
 

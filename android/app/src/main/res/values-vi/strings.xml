@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>
     <string name="panelChangeStartAtLogin">Khởi chạy khi đăng nhập</string>
     <string name="panelChangeSummaryPoint">Thời điểm tóm tắt các cuộc trò chuyện dài</string>
+    <string name="panelChangeTaskKeyNames">Viết khóa tác vụ bằng tên dự án</string>
     <string name="panelChangeTheme">Chủ đề</string>
     <string name="panelChangeUpdateChannel">Loại bản cập nhật bạn nhận</string>
     <string name="panelChangeUpdateCheck">Kiểm tra bản cập nhật</string>
@@ -5361,6 +5362,18 @@
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">Đã xóa %1$s tác vụ.</item>
     </plurals>
+    <string name="settingsGeneralWebView">Chế độ xem web</string>
+    <string name="settingsGeneralWebViewCode">Mã của liên kết chế độ xem web, để mở bằng camera điện thoại</string>
+    <string name="settingsGeneralWebViewCopied">Đã sao chép</string>
+    <string name="settingsGeneralWebViewCopy">Sao chép liên kết</string>
+    <string name="settingsGeneralWebViewDescription">Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.</string>
+    <string name="settingsGeneralWebViewLaunch">Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.</string>
+    <string name="settingsGeneralWebViewLinkFor">Liên kết cho %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.</string>
+    <string name="settingsGeneralWebViewListeningFull">Đang lắng nghe tại %1$s. Một trang hành động như bạn.</string>
+    <string name="settingsGeneralWebViewListeningWatch">Đang lắng nghe tại %1$s. Một trang chỉ được xem.</string>
+    <string name="settingsGeneralWebViewNoTailnet">Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.</string>
+    <string name="settingsGeneralWebViewProblem">Chế độ xem web không bật được: %1$s</string>
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>
     <string name="settingsGeneralYourPanelsOn">Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.</string>

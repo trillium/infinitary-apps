@@ -2560,6 +2560,7 @@
 "panelChangeSideBySideViews" = "Mostrar las vistas lado a lado en ventanas anchas";
 "panelChangeStartAtLogin" = "Abrir al iniciar sesión";
 "panelChangeSummaryPoint" = "Cuándo se resumen las conversaciones largas";
+"panelChangeTaskKeyNames" = "Escribir las claves de tareas con el nombre del proyecto";
 "panelChangeTheme" = "Tema";
 "panelChangeUpdateChannel" = "Qué actualizaciones recibes";
 "panelChangeUpdateCheck" = "Buscar actualizaciones";
@@ -4810,6 +4811,18 @@
 "settingsGeneralShowInDockDescription" = "Desactivado oculta el icono del Dock y la ventana sigue abierta.";
 "settingsGeneralStartAtLogin" = "Abrir al iniciar sesión";
 "settingsGeneralStartAtLoginDescription" = "Abre Infinitary cuando inicias sesión.";
+"settingsGeneralWebView" = "Vista web";
+"settingsGeneralWebViewCode" = "Código del enlace de la vista web, para abrirla con la cámara del teléfono";
+"settingsGeneralWebViewCopied" = "Copiado";
+"settingsGeneralWebViewCopy" = "Copiar enlace";
+"settingsGeneralWebViewDescription" = "Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.";
+"settingsGeneralWebViewLaunch" = "Esta ejecución se inició con INFINITARY_WEB_VIEW, así que la vista web también se inicia cada vez que arranca Infinitary.";
+"settingsGeneralWebViewLinkFor" = "Enlace de %1$@";
+"settingsGeneralWebViewLinksNote" = "Cada inicio crea enlaces nuevos. Quien tenga un enlace puede abrir la vista web, así que compártelo solo con tus propios dispositivos.";
+"settingsGeneralWebViewListeningFull" = "Escuchando en %1$@. Una página actúa como tú.";
+"settingsGeneralWebViewListeningWatch" = "Escuchando en %1$@. Una página solo observa.";
+"settingsGeneralWebViewNoTailnet" = "Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.";
+"settingsGeneralWebViewProblem" = "La vista web no se inició: %1$@";
 "settingsGeneralYourPanels" = "Tus paneles";
 "settingsGeneralYourPanelsOn" = "Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.";
 "settingsGeneralYourPanelsSafeMode" = "Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.";

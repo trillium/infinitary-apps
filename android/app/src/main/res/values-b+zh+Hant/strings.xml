@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">在寬視窗中並排顯示檢視</string>
     <string name="panelChangeStartAtLogin">登入時啟動</string>
     <string name="panelChangeSummaryPoint">長對話何時摘要</string>
+    <string name="panelChangeTaskKeyNames">以專案名稱書寫任務鍵</string>
     <string name="panelChangeTheme">主題</string>
     <string name="panelChangeUpdateChannel">接收哪些更新</string>
     <string name="panelChangeUpdateCheck">檢查更新</string>
@@ -5361,6 +5362,18 @@
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">已清除 %1$s 項任務。</item>
     </plurals>
+    <string name="settingsGeneralWebView">網頁檢視</string>
+    <string name="settingsGeneralWebViewCode">網頁檢視連結的 QR 碼，用手機相機開啟</string>
+    <string name="settingsGeneralWebViewCopied">已拷貝</string>
+    <string name="settingsGeneralWebViewCopy">拷貝連結</string>
+    <string name="settingsGeneralWebViewDescription">在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。</string>
+    <string name="settingsGeneralWebViewLaunch">這次執行是以 INFINITARY_WEB_VIEW 啟動的，因此每次啟動 Infinitary 時網頁檢視也會啟動。</string>
+    <string name="settingsGeneralWebViewLinkFor">%1$s 的連結</string>
+    <string name="settingsGeneralWebViewLinksNote">每次啟動都會產生新連結。任何拿到連結的人都能開啟網頁檢視，請只分享給你自己的裝置。</string>
+    <string name="settingsGeneralWebViewListeningFull">正在監聽 %1$s。網頁以你的身分操作。</string>
+    <string name="settingsGeneralWebViewListeningWatch">正在監聽 %1$s。網頁只能檢視。</string>
+    <string name="settingsGeneralWebViewNoTailnet">這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。</string>
+    <string name="settingsGeneralWebViewProblem">網頁檢視未能啟動：%1$s</string>
     <string name="settingsGeneralYourPanels">你的面板</string>
     <string name="settingsGeneralYourPanelsOn">你的大副為你製作的面板，以及你加入的面板。關閉後會把它們全部撤下，直到你重新開啟。</string>
     <string name="settingsGeneralYourPanelsSafeMode">程式兩次在啟動後不久就關閉，所以已將它們關閉。準備好時再重新開啟。</string>

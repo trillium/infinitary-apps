@@ -3,10 +3,11 @@ import { createReadStream } from "node:fs";
 import { mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { type AddressInfo, BlockList, isIP } from "node:net";
+import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import type { Duplex } from "node:stream";
 import type { BrowserViewer } from "@core/browser/browserViews";
-import { listenAddresses } from "@core/connection/addresses";
+import { LOOPBACK_ADDRESS, listenAddresses } from "@core/connection/addresses";
 import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
@@ -132,8 +133,14 @@ export type WebViewOptions = {
   localChanges?: ReadonlySet<string>;
   /** The built renderer folder (the folder holding `index.html`). */
   rendererDir: string;
-  /** Names the setting: `1`, `true` or `loopback` for loopback, or this Mac's Tailscale address. */
+  /**
+   * Names the setting: `1`, `true` or `loopback` for loopback, `tailnet` for
+   * loopback and every Tailscale address this Mac has now, or one Tailscale
+   * address of this Mac's.
+   */
   setting: string;
+  /** This Mac's network interfaces; a test names its own. */
+  interfaces?: NodeJS.Dict<NetworkInterfaceInfo[]>;
   /** `watch` (the default) answers read requests alone; `full` answers the captain's every request. */
   reach?: WebViewReach;
   /**
@@ -167,17 +174,44 @@ export type WebView = {
   addresses: string[];
   /** The addresses a person opens, token included. Never logged: asked once at `WEB_VIEW_LINK_PATH`. */
   links: string[];
+  /** The link a phone opens as a code: the first tailnet address's, IPv4 before IPv6; null while none listens there. */
+  phoneLink: string | null;
   token: string;
   reach: WebViewReach;
   close(): Promise<void>;
 };
+
+/** The setting word that listens on every Tailscale address this Mac has. */
+export const WEB_VIEW_TAILNET_WORD = "tailnet";
+
+/** Whether a setting asks for every Tailscale address of this Mac's, not one. */
+export function webViewAsksAllTailnet(setting: string): boolean {
+  return setting.trim().toLowerCase() === WEB_VIEW_TAILNET_WORD;
+}
 
 /** The address a setting names, or an error saying why not. `undefined` is loopback. */
 export function webViewAddress(setting: string): string | undefined {
   const word = setting.trim().toLowerCase();
   if (word === "" || word === "1" || word === "true" || word === "on" || word === "loopback")
     return undefined;
+  if (word === WEB_VIEW_TAILNET_WORD) return undefined;
   return setting.trim();
+}
+
+/**
+ * Every Tailscale address this Mac's interfaces carry, IPv4 first: the ones
+ * a name on the tailnet resolves to, so a page opened by its short name finds
+ * a listener whichever family the browser tries.
+ */
+export function tailnetInterfaceAddresses(
+  interfaces: NodeJS.Dict<NetworkInterfaceInfo[]> = networkInterfaces(),
+): string[] {
+  const found = new Set<string>();
+  for (const entry of Object.values(interfaces).flat()) {
+    if (entry && !entry.internal && onTailnet(entry.address))
+      found.add(entry.address.toLowerCase());
+  }
+  return [...found].sort((a, b) => Number(isIP(a) === 6) - Number(isIP(b) === 6));
 }
 
 /**
@@ -300,9 +334,13 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const log = options.log ?? (() => {});
   const token = options.token ?? randomBytes(24).toString("base64url");
   const reach = options.reach ?? "watch";
-  const chosen = tailnetAddress(webViewAddress(options.setting));
-  // Loopback, plus this Mac's Tailscale address when the run names it.
-  const addresses = listenAddresses(chosen);
+  const allTailnet = webViewAsksAllTailnet(options.setting);
+  const chosen = allTailnet ? undefined : tailnetAddress(webViewAddress(options.setting));
+  // Loopback, plus this Mac's Tailscale address when the run names it, or
+  // every one it has when the run says `tailnet`.
+  const addresses = allTailnet
+    ? [LOOPBACK_ADDRESS, ...tailnetInterfaceAddresses(options.interfaces)]
+    : listenAddresses(chosen);
   // The key that asks for the link, and whether the link was shown.
   const linkKey = randomBytes(24).toString("base64url");
   let linkShown = false;
@@ -321,28 +359,47 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const servers: Server[] = [];
   const bound: string[] = [];
   const links: string[] = [];
+  /** The addresses that bound, in step with `bound` and `links`. */
+  const listening: string[] = [];
   for (const address of addresses) {
     const server = createServer((request, response) => {
       void serve(request, response);
     });
     server.on("upgrade", (request, socket, head) => upgrade(request, socket, head));
     server.requestTimeout = 30_000;
+    let failed: unknown;
     await new Promise<void>((resolve, reject) => {
       server.once("error", reject);
       server.listen({ host: address, port: options.port }, () => {
         server.off("error", reject);
         resolve();
       });
-    }).catch(async (caught) => {
+    }).catch((caught) => {
+      failed = caught;
+    });
+    if (failed !== undefined) {
+      // One tailnet address that will not bind (an interface coming up, a
+      // family this Mac lacks) leaves the others listening; loopback must bind.
+      if (allTailnet && !peerIsLoopback(address)) {
+        log(
+          // i18n-exempt: a log line
+          `web view: could not listen at ${hostAndPort(address, options.port)}: ${failed instanceof Error ? failed.message : String(failed)}`,
+        );
+        await close(server);
+        continue;
+      }
       stopPushes();
       await Promise.all(servers.map(close));
-      throw caught;
-    });
+      throw failed;
+    }
     servers.push(server);
     const port = (server.address() as AddressInfo).port;
+    listening.push(address);
     bound.push(hostAndPort(address, port));
     links.push(webViewLink(address, port, token));
   }
+  // The link a phone opens as a code: a tailnet address's, IPv4 before IPv6.
+  const phoneLink = links.find((_, i) => !peerIsLoopback(listening[i])) ?? null;
 
   if (options.linkKeyFile) {
     const file = options.linkKeyFile;
@@ -456,8 +513,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     log("web view: the link was shown once, on demand");
     if (!asksForCode(request)) return plain(200, `${links.join("\n")}\n`);
     // A phone reaches this Mac by its tailnet address alone.
-    const tailnet = links.find((_, i) => !peerIsLoopback(addresses[i]));
-    return plain(200, linkAnswerWithCode(links, tailnet));
+    return plain(200, linkAnswerWithCode(links, phoneLink ?? undefined));
   }
 
   /** Whether the link request asks for a terminal QR code of the tailnet link too (`?qr=1`). */
@@ -691,6 +747,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   return {
     addresses: bound,
     links,
+    phoneLink,
     token,
     reach,
     clientLogs,

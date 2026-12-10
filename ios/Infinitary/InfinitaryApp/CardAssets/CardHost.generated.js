@@ -78522,6 +78522,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When long conversations are summarized`;
   }
+  function panelChangeTaskKeyNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة مفاتيح المهام باسم المشروع`;
+      case "de":
+        return `Aufgabenschlüssel mit dem Namen des Projekts schreiben`;
+      case "es":
+        return `Escribir las claves de tareas con el nombre del proyecto`;
+      case "fr":
+        return `Écrire les clés de tâche avec le nom du projet`;
+      case "ja":
+        return `タスクキーをプロジェクト名で表示`;
+      case "ko":
+        return `작업 키를 프로젝트 이름으로 표시`;
+      case "pt-BR":
+        return `Escrever as chaves de tarefa com o nome do projeto`;
+      case "ru":
+        return `Писать ключи задач с названием проекта`;
+      case "vi":
+        return `Viết khóa tác vụ bằng tên dự án`;
+      case "zh-Hans":
+        return `用项目名称书写任务键`;
+      case "zh-Hant":
+        return `以專案名稱書寫任務鍵`;
+      case "en-XA":
+        return `[Ŵŕîţé ţášķ ķéýš ŵîţĥ ţĥé þŕöĵéçţ'š ñáɱé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write task keys with the project's name‬`;
+    }
+    return `Write task keys with the project's name`;
+  }
   function panelChangeTheme() {
     switch (currentLanguage()) {
       case "ar":
@@ -132855,6 +132886,382 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${count} tasks purged.`;
     }
+  }
+  function settingsGeneralWebView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الويب`;
+      case "de":
+        return `Webansicht`;
+      case "es":
+        return `Vista web`;
+      case "fr":
+        return `Vue web`;
+      case "ja":
+        return `Webビュー`;
+      case "ko":
+        return `웹 보기`;
+      case "pt-BR":
+        return `Visualização web`;
+      case "ru":
+        return `Веб-вид`;
+      case "vi":
+        return `Chế độ xem web`;
+      case "zh-Hans":
+        return `网页视图`;
+      case "zh-Hant":
+        return `網頁檢視`;
+      case "en-XA":
+        return `[Ŵéƀ ṽîéŵ ~~~]`;
+      case "ar-XB":
+        return `‮Web view‬`;
+    }
+    return `Web view`;
+  }
+  function settingsGeneralWebViewCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز رابط عرض الويب، لفتحه بكاميرا الهاتف`;
+      case "de":
+        return `Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons`;
+      case "es":
+        return `Código del enlace de la vista web, para abrirla con la cámara del teléfono`;
+      case "fr":
+        return `Code du lien de la vue web, à ouvrir avec l’appareil photo d’un téléphone`;
+      case "ja":
+        return `Webビューのリンクのコード。スマートフォンのカメラで開けます`;
+      case "ko":
+        return `웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다`;
+      case "pt-BR":
+        return `Código do link da visualização web, para abrir com a câmera do celular`;
+      case "ru":
+        return `Код ссылки веб-вида, чтобы открыть её камерой телефона`;
+      case "vi":
+        return `Mã của liên kết chế độ xem web, để mở bằng camera điện thoại`;
+      case "zh-Hans":
+        return `网页视图链接的二维码，用手机相机打开`;
+      case "zh-Hant":
+        return `網頁檢視連結的 QR 碼，用手機相機開啟`;
+      case "en-XA":
+        return `[Çöðé ƒöŕ ţĥé ŵéƀ ṽîéŵ ļîñķ, ţö öþéñ îţ ƒŕöɱ á þĥöñé'š çáɱéŕá ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Code for the web view link, to open it from a phone's camera‬`;
+    }
+    return `Code for the web view link, to open it from a phone's camera`;
+  }
+  function settingsGeneralWebViewCopied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم النسخ`;
+      case "de":
+        return `Kopiert`;
+      case "es":
+        return `Copiado`;
+      case "fr":
+        return `Copié`;
+      case "ja":
+        return `コピーしました`;
+      case "ko":
+        return `복사됨`;
+      case "pt-BR":
+        return `Copiado`;
+      case "ru":
+        return `Скопировано`;
+      case "vi":
+        return `Đã sao chép`;
+      case "zh-Hans":
+        return `已复制`;
+      case "zh-Hant":
+        return `已拷貝`;
+      case "en-XA":
+        return `[Çöþîéð ~~]`;
+      case "ar-XB":
+        return `‮Copied‬`;
+    }
+    return `Copied`;
+  }
+  function settingsGeneralWebViewCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ الرابط`;
+      case "de":
+        return `Link kopieren`;
+      case "es":
+        return `Copiar enlace`;
+      case "fr":
+        return `Copier le lien`;
+      case "ja":
+        return `リンクをコピー`;
+      case "ko":
+        return `링크 복사`;
+      case "pt-BR":
+        return `Copiar link`;
+      case "ru":
+        return `Скопировать ссылку`;
+      case "vi":
+        return `Sao chép liên kết`;
+      case "zh-Hans":
+        return `复制链接`;
+      case "zh-Hant":
+        return `拷貝連結`;
+      case "en-XA":
+        return `[Çöþý ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Copy link‬`;
+    }
+    return `Copy link`;
+  }
+  function settingsGeneralWebViewDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.`;
+      case "de":
+        return `Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.`;
+      case "es":
+        return `Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.`;
+      case "fr":
+        return `Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle démarre et s’arrête ici pendant que l’app continue de tourner.`;
+      case "ja":
+        return `このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。`;
+      case "ko":
+        return `이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.`;
+      case "pt-BR":
+        return `Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.`;
+      case "ru":
+        return `Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.`;
+      case "vi":
+        return `Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.`;
+      case "zh-Hans":
+        return `在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。应用保持运行，在这里即可开启或关闭。`;
+      case "zh-Hant":
+        return `在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。`;
+      case "en-XA":
+        return `[Öþéñ Îñƒîñîţáŕý îñ á ƀŕöŵšéŕ öñ ţĥîš çöɱþûţéŕ öŕ öñ áñöţĥéŕ ðéṽîçé öñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. Îţ šţáŕţš áñð šţöþš ĥéŕé ŵĥîļé ţĥé áþþ ķééþš ŕûññîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.‬`;
+    }
+    return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.`;
+  }
+  function settingsGeneralWebViewLaunch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.`;
+      case "de":
+        return `Dieser Lauf wurde mit INFINITARY_WEB_VIEW gestartet, daher startet die Webansicht auch bei jedem Start von Infinitary.`;
+      case "es":
+        return `Esta ejecución se inició con INFINITARY_WEB_VIEW, así que la vista web también se inicia cada vez que arranca Infinitary.`;
+      case "fr":
+        return `Cette exécution a été lancée avec INFINITARY_WEB_VIEW : la vue web démarre donc aussi à chaque démarrage d’Infinitary.`;
+      case "ja":
+        return `この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。`;
+      case "ko":
+        return `이번 실행은 INFINITARY_WEB_VIEW로 시작되었으므로 Infinitary가 시작될 때마다 웹 보기도 시작됩니다.`;
+      case "pt-BR":
+        return `Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.`;
+      case "ru":
+        return `Этот запуск начат с INFINITARY_WEB_VIEW, поэтому веб-вид включается и при каждом запуске Infinitary.`;
+      case "vi":
+        return `Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.`;
+      case "zh-Hans":
+        return `本次运行是用 INFINITARY_WEB_VIEW 启动的，因此每次启动 Infinitary 时网页视图也会启动。`;
+      case "zh-Hant":
+        return `這次執行是以 INFINITARY_WEB_VIEW 啟動的，因此每次啟動 Infinitary 時網頁檢視也會啟動。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵáš šţáŕţéð ŵîţĥ ÎÑƑÎÑÎŢÅŔÝ_ŴÉƁ_ṼÎÉŴ, šö ţĥé ŵéƀ ṽîéŵ áļšö šţáŕţš ŵĥéñéṽéŕ Îñƒîñîţáŕý šţáŕţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run was started with INFINITARY_WEB_VIEW, so the web view also starts whenever Infinitary starts.‬`;
+    }
+    return `This run was started with INFINITARY_WEB_VIEW, so the web view also starts whenever Infinitary starts.`;
+  }
+  function settingsGeneralWebViewLinkFor(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رابط ${address}`;
+      case "de":
+        return `Link für ${address}`;
+      case "es":
+        return `Enlace de ${address}`;
+      case "fr":
+        return `Lien pour ${address}`;
+      case "ja":
+        return `${address}のリンク`;
+      case "ko":
+        return `${address} 링크`;
+      case "pt-BR":
+        return `Link de ${address}`;
+      case "ru":
+        return `Ссылка для ${address}`;
+      case "vi":
+        return `Liên kết cho ${address}`;
+      case "zh-Hans":
+        return `${address} 的链接`;
+      case "zh-Hant":
+        return `${address} 的連結`;
+      case "en-XA":
+        return `[Ļîñķ ƒöŕ ${address} ~~~]`;
+      case "ar-XB":
+        return `‮Link for ‬${address}`;
+    }
+    return `Link for ${address}`;
+  }
+  function settingsGeneralWebViewLinksNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينشئ كل بدء روابط جديدة. يستطيع أي شخص لديه الرابط فتح عرض الويب، لذا شاركه مع أجهزتك أنت فقط.`;
+      case "de":
+        return `Jeder Start erzeugt neue Links. Wer einen Link hat, kann die Webansicht öffnen – teile ihn nur mit deinen eigenen Geräten.`;
+      case "es":
+        return `Cada inicio crea enlaces nuevos. Quien tenga un enlace puede abrir la vista web, así que compártelo solo con tus propios dispositivos.`;
+      case "fr":
+        return `Chaque démarrage crée de nouveaux liens. Toute personne qui a un lien peut ouvrir la vue web : ne le partagez qu’avec vos propres appareils.`;
+      case "ja":
+        return `起動のたびに新しいリンクになります。リンクを持つ人は誰でもWebビューを開けるので、自分のデバイスだけで共有してください。`;
+      case "ko":
+        return `시작할 때마다 새 링크가 만들어집니다. 링크가 있는 사람은 누구나 웹 보기를 열 수 있으니 내 기기에만 공유하세요.`;
+      case "pt-BR":
+        return `Cada início cria novos links. Quem tiver um link pode abrir a visualização web, então compartilhe só com os seus próprios dispositivos.`;
+      case "ru":
+        return `При каждом включении создаются новые ссылки. Любой, у кого есть ссылка, может открыть веб-вид, поэтому делитесь ею только со своими устройствами.`;
+      case "vi":
+        return `Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.`;
+      case "zh-Hans":
+        return `每次启动都会生成新链接。任何拿到链接的人都能打开网页视图，请只分享给你自己的设备。`;
+      case "zh-Hant":
+        return `每次啟動都會產生新連結。任何拿到連結的人都能開啟網頁檢視，請只分享給你自己的裝置。`;
+      case "en-XA":
+        return `[Éáçĥ šţáŕţ ɱáķéš ñéŵ ļîñķš. Åñýöñé ŵĥö ĥáš á ļîñķ çáñ öþéñ ţĥé ŵéƀ ṽîéŵ, šö šĥáŕé îţ öñļý ŵîţĥ ýöûŕ öŵñ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each start makes new links. Anyone who has a link can open the web view, so share it only with your own devices.‬`;
+    }
+    return `Each start makes new links. Anyone who has a link can open the web view, so share it only with your own devices.`;
+  }
+  function settingsGeneralWebViewListeningFull(input2) {
+    const addresses = input2.addresses;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع على ${addresses}. تتصرف الصفحة نيابةً عنك.`;
+      case "de":
+        return `Hört auf ${addresses}. Eine Seite handelt wie du.`;
+      case "es":
+        return `Escuchando en ${addresses}. Una página actúa como tú.`;
+      case "fr":
+        return `À l’écoute sur ${addresses}. Une page agit comme vous.`;
+      case "ja":
+        return `${addresses}で待ち受け中です。ページはあなたとして操作します。`;
+      case "ko":
+        return `${addresses}에서 대기 중입니다. 페이지는 나처럼 동작합니다.`;
+      case "pt-BR":
+        return `Ouvindo em ${addresses}. Uma página age como você.`;
+      case "ru":
+        return `Слушает на ${addresses}. Страница действует от вашего имени.`;
+      case "vi":
+        return `Đang lắng nghe tại ${addresses}. Một trang hành động như bạn.`;
+      case "zh-Hans":
+        return `正在监听 ${addresses}。网页以你的身份操作。`;
+      case "zh-Hant":
+        return `正在監聽 ${addresses}。網頁以你的身分操作。`;
+      case "en-XA":
+        return `[Ļîšţéñîñĝ áţ ${addresses}. Å þáĝé áçţš áš ýöû. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listening at ‬${addresses}‮. A page acts as you.‬`;
+    }
+    return `Listening at ${addresses}. A page acts as you.`;
+  }
+  function settingsGeneralWebViewListeningWatch(input2) {
+    const addresses = input2.addresses;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع على ${addresses}. تكتفي الصفحة بالمشاهدة.`;
+      case "de":
+        return `Hört auf ${addresses}. Eine Seite sieht nur zu.`;
+      case "es":
+        return `Escuchando en ${addresses}. Una página solo observa.`;
+      case "fr":
+        return `À l’écoute sur ${addresses}. Une page ne fait que regarder.`;
+      case "ja":
+        return `${addresses}で待ち受け中です。ページは見るだけです。`;
+      case "ko":
+        return `${addresses}에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.`;
+      case "pt-BR":
+        return `Ouvindo em ${addresses}. Uma página só observa.`;
+      case "ru":
+        return `Слушает на ${addresses}. Страница только наблюдает.`;
+      case "vi":
+        return `Đang lắng nghe tại ${addresses}. Một trang chỉ được xem.`;
+      case "zh-Hans":
+        return `正在监听 ${addresses}。网页只能查看。`;
+      case "zh-Hant":
+        return `正在監聽 ${addresses}。網頁只能檢視。`;
+      case "en-XA":
+        return `[Ļîšţéñîñĝ áţ ${addresses}. Å þáĝé öñļý ŵáţçĥéš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listening at ‬${addresses}‮. A page only watches.‬`;
+    }
+    return `Listening at ${addresses}. A page only watches.`;
+  }
+  function settingsGeneralWebViewNoTailnet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.`;
+      case "de":
+        return `Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.`;
+      case "es":
+        return `Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.`;
+      case "fr":
+        return `Cet ordinateur n’a pas d’adresse Tailscale : lui seul peut l’ouvrir.`;
+      case "ja":
+        return `このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。`;
+      case "ko":
+        return `이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.`;
+      case "pt-BR":
+        return `Este computador não tem endereço Tailscale, então só ele pode abrir.`;
+      case "ru":
+        return `У этого компьютера нет адреса Tailscale, поэтому открыть его можно только на нём.`;
+      case "vi":
+        return `Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.`;
+      case "zh-Hans":
+        return `这台电脑没有 Tailscale 地址，因此只有这台电脑能打开。`;
+      case "zh-Hant":
+        return `這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö Ţáîļšçáļé áððŕéšš, šö öñļý ţĥîš çöɱþûţéŕ çáñ öþéñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer has no Tailscale address, so only this computer can open it.‬`;
+    }
+    return `This computer has no Tailscale address, so only this computer can open it.`;
+  }
+  function settingsGeneralWebViewProblem(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ عرض الويب: ${reason}`;
+      case "de":
+        return `Die Webansicht wurde nicht gestartet: ${reason}`;
+      case "es":
+        return `La vista web no se inició: ${reason}`;
+      case "fr":
+        return `La vue web n’a pas démarré : ${reason}`;
+      case "ja":
+        return `Webビューを開始できませんでした: ${reason}`;
+      case "ko":
+        return `웹 보기를 시작하지 못했습니다: ${reason}`;
+      case "pt-BR":
+        return `A visualização web não iniciou: ${reason}`;
+      case "ru":
+        return `Веб-вид не включился: ${reason}`;
+      case "vi":
+        return `Chế độ xem web không bật được: ${reason}`;
+      case "zh-Hans":
+        return `网页视图未能启动：${reason}`;
+      case "zh-Hant":
+        return `網頁檢視未能啟動：${reason}`;
+      case "en-XA":
+        return `[Ţĥé ŵéƀ ṽîéŵ ðîð ñöţ šţáŕţ: ${reason} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The web view did not start: ‬${reason}`;
+    }
+    return `The web view did not start: ${reason}`;
   }
   function settingsGeneralYourPanels() {
     switch (currentLanguage()) {
@@ -196370,6 +196777,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeSideBySideViews,
     panelChangeStartAtLogin,
     panelChangeSummaryPoint,
+    panelChangeTaskKeyNames,
     panelChangeTheme,
     panelChangeUpdateChannel,
     panelChangeUpdateCheck,
@@ -197957,6 +198365,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralStartAtLogin,
     settingsGeneralStartAtLoginDescription,
     settingsGeneralTasksPurged,
+    settingsGeneralWebView,
+    settingsGeneralWebViewCode,
+    settingsGeneralWebViewCopied,
+    settingsGeneralWebViewCopy,
+    settingsGeneralWebViewDescription,
+    settingsGeneralWebViewLaunch,
+    settingsGeneralWebViewLinkFor,
+    settingsGeneralWebViewLinksNote,
+    settingsGeneralWebViewListeningFull,
+    settingsGeneralWebViewListeningWatch,
+    settingsGeneralWebViewNoTailnet,
+    settingsGeneralWebViewProblem,
     settingsGeneralYourPanels,
     settingsGeneralYourPanelsOn,
     settingsGeneralYourPanelsSafeMode,
@@ -201945,6 +202365,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeSideBySideViews": [],
     "panelChangeStartAtLogin": [],
     "panelChangeSummaryPoint": [],
+    "panelChangeTaskKeyNames": [],
     "panelChangeTheme": [],
     "panelChangeUpdateChannel": [],
     "panelChangeUpdateCheck": [],
@@ -203532,6 +203953,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralStartAtLogin": [],
     "settingsGeneralStartAtLoginDescription": [],
     "settingsGeneralTasksPurged": ["count"],
+    "settingsGeneralWebView": [],
+    "settingsGeneralWebViewCode": [],
+    "settingsGeneralWebViewCopied": [],
+    "settingsGeneralWebViewCopy": [],
+    "settingsGeneralWebViewDescription": [],
+    "settingsGeneralWebViewLaunch": [],
+    "settingsGeneralWebViewLinkFor": ["address"],
+    "settingsGeneralWebViewLinksNote": [],
+    "settingsGeneralWebViewListeningFull": ["addresses"],
+    "settingsGeneralWebViewListeningWatch": ["addresses"],
+    "settingsGeneralWebViewNoTailnet": [],
+    "settingsGeneralWebViewProblem": ["reason"],
     "settingsGeneralYourPanels": [],
     "settingsGeneralYourPanelsOn": [],
     "settingsGeneralYourPanelsSafeMode": [],

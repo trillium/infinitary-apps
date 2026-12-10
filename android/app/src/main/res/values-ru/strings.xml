@@ -3156,6 +3156,7 @@
     <string name="panelChangeSideBySideViews">Показывать виды рядом в широких окнах</string>
     <string name="panelChangeStartAtLogin">Запускать при входе в систему</string>
     <string name="panelChangeSummaryPoint">Когда длинные разговоры сжимаются в сводку</string>
+    <string name="panelChangeTaskKeyNames">Писать ключи задач с названием проекта</string>
     <string name="panelChangeTheme">Тема</string>
     <string name="panelChangeUpdateChannel">Какие обновления вы получаете</string>
     <string name="panelChangeUpdateCheck">Проверить наличие обновлений</string>
@@ -5910,6 +5911,18 @@
         <item quantity="many">%1$s задач удалено безвозвратно.</item>
         <item quantity="other">%1$s задачи удалены безвозвратно.</item>
     </plurals>
+    <string name="settingsGeneralWebView">Веб-вид</string>
+    <string name="settingsGeneralWebViewCode">Код ссылки веб-вида, чтобы открыть её камерой телефона</string>
+    <string name="settingsGeneralWebViewCopied">Скопировано</string>
+    <string name="settingsGeneralWebViewCopy">Скопировать ссылку</string>
+    <string name="settingsGeneralWebViewDescription">Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.</string>
+    <string name="settingsGeneralWebViewLaunch">Этот запуск начат с INFINITARY_WEB_VIEW, поэтому веб-вид включается и при каждом запуске Infinitary.</string>
+    <string name="settingsGeneralWebViewLinkFor">Ссылка для %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">При каждом включении создаются новые ссылки. Любой, у кого есть ссылка, может открыть веб-вид, поэтому делитесь ею только со своими устройствами.</string>
+    <string name="settingsGeneralWebViewListeningFull">Слушает на %1$s. Страница действует от вашего имени.</string>
+    <string name="settingsGeneralWebViewListeningWatch">Слушает на %1$s. Страница только наблюдает.</string>
+    <string name="settingsGeneralWebViewNoTailnet">У этого компьютера нет адреса Tailscale, поэтому открыть его можно только на нём.</string>
+    <string name="settingsGeneralWebViewProblem">Веб-вид не включился: %1$s</string>
     <string name="settingsGeneralYourPanels">Ваши панели</string>
     <string name="settingsGeneralYourPanelsOn">Панели, которые ваш старпом сделал для вас, и те, что вы добавили. Если выключить, все они убираются, пока вы не включите их снова.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Выключены, потому что приложение дважды закрылось сразу после запуска. Включите их снова, когда будете готовы.</string>

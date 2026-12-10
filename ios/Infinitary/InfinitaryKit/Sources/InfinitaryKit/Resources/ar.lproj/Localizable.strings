@@ -2560,6 +2560,7 @@
 "panelChangeSideBySideViews" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";
 "panelChangeStartAtLogin" = "التشغيل عند تسجيل الدخول";
 "panelChangeSummaryPoint" = "متى تُلخَّص المحادثات الطويلة";
+"panelChangeTaskKeyNames" = "كتابة مفاتيح المهام باسم المشروع";
 "panelChangeTheme" = "السمة";
 "panelChangeUpdateChannel" = "التحديثات التي تصلك";
 "panelChangeUpdateCheck" = "التحقق من التحديثات";
@@ -4810,6 +4811,18 @@
 "settingsGeneralShowInDockDescription" = "الإيقاف يخفي أيقونة Dock مع بقاء النافذة.";
 "settingsGeneralStartAtLogin" = "البدء عند تسجيل الدخول";
 "settingsGeneralStartAtLoginDescription" = "تشغيل Infinitary عند تسجيل دخولك.";
+"settingsGeneralWebView" = "عرض الويب";
+"settingsGeneralWebViewCode" = "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف";
+"settingsGeneralWebViewCopied" = "تم النسخ";
+"settingsGeneralWebViewCopy" = "نسخ الرابط";
+"settingsGeneralWebViewDescription" = "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.";
+"settingsGeneralWebViewLaunch" = "بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.";
+"settingsGeneralWebViewLinkFor" = "رابط %1$@";
+"settingsGeneralWebViewLinksNote" = "ينشئ كل بدء روابط جديدة. يستطيع أي شخص لديه الرابط فتح عرض الويب، لذا شاركه مع أجهزتك أنت فقط.";
+"settingsGeneralWebViewListeningFull" = "يستمع على %1$@. تتصرف الصفحة نيابةً عنك.";
+"settingsGeneralWebViewListeningWatch" = "يستمع على %1$@. تكتفي الصفحة بالمشاهدة.";
+"settingsGeneralWebViewNoTailnet" = "لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.";
+"settingsGeneralWebViewProblem" = "لم يبدأ عرض الويب: %1$@";
 "settingsGeneralYourPanels" = "لوحاتك";
 "settingsGeneralYourPanelsOn" = "اللوحات التي صنعها لك نائب القبطان والتي أضفتها بنفسك. الإيقاف يزيلها كلها حتى تعيد تشغيلها.";
 "settingsGeneralYourPanelsSafeMode" = "أُوقفت بعد أن أُغلق التطبيق مرتين بُعيد بدئه. أعد تشغيلها عندما تكون مستعدًا.";

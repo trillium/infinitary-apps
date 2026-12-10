@@ -5,8 +5,11 @@ It is a second transport for the window's API beside Electron's IPC: the same re
 
 ## Turning it on
 
-Off unless the run sets `INFINITARY_WEB_VIEW`:
+Off unless the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
 
+- Settings → General → Web view starts and stops it while the app keeps running ("The setting").
+- `tailnet` serves loopback and every Tailscale address on this Mac's interfaces, IPv4 and IPv6, so a short name such as `http://m1studio0:47624/` works whichever family it resolves to (`webViewAsksAllTailnet`, `tailnetInterfaceAddresses`).
+  An address that will not bind is logged and skipped; with no tailnet address it serves loopback alone.
 - `1` serves loopback (`127.0.0.1`) alone.
 - This Mac's Tailscale address (in `100.64.0.0/10` or `fd7a:115c:a1e0::/48`) serves loopback and that address.
   Any other address is refused and the web view does not start: a home or office range (`10.x`, `172.16.x`, `192.168.x`, `fc00::/7`), link-local, public, or a wildcard (`tailnetAddress`).
@@ -14,7 +17,16 @@ Off unless the run sets `INFINITARY_WEB_VIEW`:
 
 `INFINITARY_WEB_VIEW_PORT` names the port (47624 by default).
 `INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach; without it a page watches ("What a page may ask").
-There is no setting screen yet; see "Not done".
+The environment variable wins at launch and starts the web view with its own value; the switch then stops and restarts it with that value.
+
+## The setting
+
+Settings → General → Web view is a switch with, while it is on, each link with a Copy button and a QR code of the Tailscale link a phone reads.
+Turning it on starts the web view at once with `tailnet`, unless the run set `INFINITARY_WEB_VIEW`, whose value is used instead.
+Turning it off closes it, and every open page is dropped.
+The choice is saved in `<user data>/web-view.json` (`{"on": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
+The run token changes at every start, so the links change too; the section reads them again after each change.
+`inf:webview:state` and `inf:webview:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
 
 ## The link
 
@@ -103,7 +115,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## Not done
 
-- A setting and a pairing flow in the app (the link is shown by a command, not in a screen).
+- A pairing flow: the link and its code are shown in Settings, and nothing hands them to a phone on its own.
 - A page fitted to a phone's width: a phone is let in, but gets the desk layout.
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.

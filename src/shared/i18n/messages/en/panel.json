@@ -67,6 +67,7 @@
   "panelChangeSideBySideViews": "Show views side by side on wide windows",
   "panelChangeStartAtLogin": "Start at login",
   "panelChangeSummaryPoint": "When long conversations are summarized",
+  "panelChangeTaskKeyNames": "Write task keys with the project's name",
   "panelChangeTheme": "Theme",
   "panelChangeUpdateChannel": "Which updates you get",
   "panelChangeUpdateCheck": "Check for updates",

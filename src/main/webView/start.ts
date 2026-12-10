@@ -5,6 +5,7 @@ import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
+import { createWebViewControl, type WebViewControl } from "./control";
 import {
   startWebView,
   type WebView,
@@ -13,24 +14,25 @@ import {
   webViewReach,
 } from "./webView";
 
-/**
- * Opens the web view when the run asks for it (docs/web-view.md). The
- * setting is `INFINITARY_WEB_VIEW`: `1` serves loopback alone; this Mac's
- * Tailscale address serves loopback and that address, and any other address
- * is refused. Absent, nothing listens. `INFINITARY_WEB_VIEW_PORT` names a
- * port; `INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full
- * reach, which otherwise watches. The link is never logged: a command on
- * this Mac asks for it once with the key written under the data folder.
- */
-async function begin(options: {
+type WebViewHostOptions = {
   shell: Shell;
   mainDir: string;
   dataDir: string;
   keyReminders: KeyReminderStore;
   cardOverlay: CardOverlayHost;
-}): Promise<WebView | null> {
-  const setting = settingFrom(process.env, "WEB_VIEW");
-  if (!webViewAsked(setting)) return null;
+};
+
+/**
+ * Starts one web view for a setting word (docs/web-view.md). The run's
+ * `INFINITARY_WEB_VIEW` is one: `1` serves loopback alone; `tailnet` serves
+ * loopback and every Tailscale address this Mac has; one Tailscale address
+ * serves loopback and that address, and any other address is refused.
+ * `INFINITARY_WEB_VIEW_PORT` names a port; `INFINITARY_WEB_VIEW_REACH=full`
+ * gives a page the captain's full reach, which otherwise watches. The link
+ * is never logged: a command on this Mac asks for it once with the key
+ * written under the data folder, and this Mac's own window shows it.
+ */
+async function begin(options: WebViewHostOptions, setting: string): Promise<WebView> {
   const { shell, keyReminders, cardOverlay } = options;
   const none =
     (value: unknown): WebViewLocalAnswer =>
@@ -68,7 +70,7 @@ async function begin(options: {
     // Saves which panels are open on this Mac: a change a watching page may not make.
     localChanges: new Set(["inf:keyboard:panels"]),
     rendererDir: join(options.mainDir, "../renderer"),
-    setting: setting,
+    setting,
     reach: webViewReach(settingFrom(process.env, "WEB_VIEW_REACH")),
     linkKeyFile: join(options.dataDir, "web-view", "key"),
     port,
@@ -77,7 +79,18 @@ async function begin(options: {
   return web;
 }
 
-/** Off unless the run asks; a start that fails is said and the app goes on. */
-export function startWebViewIfAsked(options: Parameters<typeof begin>[0]): void {
-  begin(options).catch((caught) => console.warn("[infinitary] web view did not start:", caught));
+/**
+ * The web view's switch for this run. Its `open()` starts it at launch when
+ * the run asks (`INFINITARY_WEB_VIEW`) or the saved switch is on; a start
+ * that fails is said and the app goes on. The window turns it on and off from
+ * then on.
+ */
+export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
+  const asked = settingFrom(process.env, "WEB_VIEW");
+  return createWebViewControl({
+    file: join(options.dataDir, "web-view.json"),
+    launchSetting: webViewAsked(asked) ? asked : undefined,
+    start: (setting) => begin(options, setting),
+    log: (line) => console.info(`[infinitary] ${line}`),
+  });
 }

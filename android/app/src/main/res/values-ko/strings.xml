@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">넓은 창에서 보기를 나란히 표시</string>
     <string name="panelChangeStartAtLogin">로그인 시 시작</string>
     <string name="panelChangeSummaryPoint">긴 대화를 요약하는 시점</string>
+    <string name="panelChangeTaskKeyNames">작업 키를 프로젝트 이름으로 표시</string>
     <string name="panelChangeTheme">테마</string>
     <string name="panelChangeUpdateChannel">받을 업데이트</string>
     <string name="panelChangeUpdateCheck">업데이트 확인</string>
@@ -5361,6 +5362,18 @@
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">작업 %1$s개를 완전히 삭제했어요.</item>
     </plurals>
+    <string name="settingsGeneralWebView">웹 보기</string>
+    <string name="settingsGeneralWebViewCode">웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다</string>
+    <string name="settingsGeneralWebViewCopied">복사됨</string>
+    <string name="settingsGeneralWebViewCopy">링크 복사</string>
+    <string name="settingsGeneralWebViewDescription">이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.</string>
+    <string name="settingsGeneralWebViewLaunch">이번 실행은 INFINITARY_WEB_VIEW로 시작되었으므로 Infinitary가 시작될 때마다 웹 보기도 시작됩니다.</string>
+    <string name="settingsGeneralWebViewLinkFor">%1$s 링크</string>
+    <string name="settingsGeneralWebViewLinksNote">시작할 때마다 새 링크가 만들어집니다. 링크가 있는 사람은 누구나 웹 보기를 열 수 있으니 내 기기에만 공유하세요.</string>
+    <string name="settingsGeneralWebViewListeningFull">%1$s에서 대기 중입니다. 페이지는 나처럼 동작합니다.</string>
+    <string name="settingsGeneralWebViewListeningWatch">%1$s에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.</string>
+    <string name="settingsGeneralWebViewNoTailnet">이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.</string>
+    <string name="settingsGeneralWebViewProblem">웹 보기를 시작하지 못했습니다: %1$s</string>
     <string name="settingsGeneralYourPanels">내 패널</string>
     <string name="settingsGeneralYourPanelsOn">일등항해사가 만들어 준 패널과 직접 추가한 패널이에요. 끄면 다시 켤 때까지 모두 내려가요.</string>
     <string name="settingsGeneralYourPanelsSafeMode">앱이 시작 직후 두 번 닫혀서 꺼졌어요. 준비되면 다시 켜세요.</string>

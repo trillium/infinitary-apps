@@ -3354,6 +3354,7 @@
     <string name="panelChangeSideBySideViews">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>
     <string name="panelChangeStartAtLogin">التشغيل عند تسجيل الدخول</string>
     <string name="panelChangeSummaryPoint">متى تُلخَّص المحادثات الطويلة</string>
+    <string name="panelChangeTaskKeyNames">كتابة مفاتيح المهام باسم المشروع</string>
     <string name="panelChangeTheme">السمة</string>
     <string name="panelChangeUpdateChannel">التحديثات التي تصلك</string>
     <string name="panelChangeUpdateCheck">التحقق من التحديثات</string>
@@ -6276,6 +6277,18 @@
         <item quantity="many">مُحيت %1$s مهمةً.</item>
         <item quantity="other">مُحيت %1$s مهمة.</item>
     </plurals>
+    <string name="settingsGeneralWebView">عرض الويب</string>
+    <string name="settingsGeneralWebViewCode">رمز رابط عرض الويب، لفتحه بكاميرا الهاتف</string>
+    <string name="settingsGeneralWebViewCopied">تم النسخ</string>
+    <string name="settingsGeneralWebViewCopy">نسخ الرابط</string>
+    <string name="settingsGeneralWebViewDescription">افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.</string>
+    <string name="settingsGeneralWebViewLaunch">بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.</string>
+    <string name="settingsGeneralWebViewLinkFor">رابط %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">ينشئ كل بدء روابط جديدة. يستطيع أي شخص لديه الرابط فتح عرض الويب، لذا شاركه مع أجهزتك أنت فقط.</string>
+    <string name="settingsGeneralWebViewListeningFull">يستمع على %1$s. تتصرف الصفحة نيابةً عنك.</string>
+    <string name="settingsGeneralWebViewListeningWatch">يستمع على %1$s. تكتفي الصفحة بالمشاهدة.</string>
+    <string name="settingsGeneralWebViewNoTailnet">لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.</string>
+    <string name="settingsGeneralWebViewProblem">لم يبدأ عرض الويب: %1$s</string>
     <string name="settingsGeneralYourPanels">لوحاتك</string>
     <string name="settingsGeneralYourPanelsOn">اللوحات التي صنعها لك نائب القبطان والتي أضفتها بنفسك. الإيقاف يزيلها كلها حتى تعيد تشغيلها.</string>
     <string name="settingsGeneralYourPanelsSafeMode">أُوقفت بعد أن أُغلق التطبيق مرتين بُعيد بدئه. أعد تشغيلها عندما تكون مستعدًا.</string>

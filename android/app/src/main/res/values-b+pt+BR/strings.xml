@@ -3057,6 +3057,7 @@
     <string name="panelChangeSideBySideViews">Mostrar as visualizações lado a lado em janelas largas</string>
     <string name="panelChangeStartAtLogin">Abrir ao iniciar a sessão</string>
     <string name="panelChangeSummaryPoint">Quando conversas longas são resumidas</string>
+    <string name="panelChangeTaskKeyNames">Escrever as chaves de tarefa com o nome do projeto</string>
     <string name="panelChangeTheme">Tema</string>
     <string name="panelChangeUpdateChannel">Quais atualizações você recebe</string>
     <string name="panelChangeUpdateCheck">Verificar atualizações</string>
@@ -5727,6 +5728,18 @@
         <item quantity="many">%1$s tarefas excluídas.</item>
         <item quantity="other">%1$s tarefas excluídas.</item>
     </plurals>
+    <string name="settingsGeneralWebView">Visualização web</string>
+    <string name="settingsGeneralWebViewCode">Código do link da visualização web, para abrir com a câmera do celular</string>
+    <string name="settingsGeneralWebViewCopied">Copiado</string>
+    <string name="settingsGeneralWebViewCopy">Copiar link</string>
+    <string name="settingsGeneralWebViewDescription">Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.</string>
+    <string name="settingsGeneralWebViewLaunch">Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.</string>
+    <string name="settingsGeneralWebViewLinkFor">Link de %1$s</string>
+    <string name="settingsGeneralWebViewLinksNote">Cada início cria novos links. Quem tiver um link pode abrir a visualização web, então compartilhe só com os seus próprios dispositivos.</string>
+    <string name="settingsGeneralWebViewListeningFull">Ouvindo em %1$s. Uma página age como você.</string>
+    <string name="settingsGeneralWebViewListeningWatch">Ouvindo em %1$s. Uma página só observa.</string>
+    <string name="settingsGeneralWebViewNoTailnet">Este computador não tem endereço Tailscale, então só ele pode abrir.</string>
+    <string name="settingsGeneralWebViewProblem">A visualização web não iniciou: %1$s</string>
     <string name="settingsGeneralYourPanels">Seus painéis</string>
     <string name="settingsGeneralYourPanelsOn">Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.</string>

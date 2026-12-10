@@ -24177,10 +24177,8 @@ ${events}` : prompt;
     const kind = rowKind(account, row);
     const identity = account.identity ?? row?.account;
     const plan = account.plan ?? row?.plan;
-    const sub = account.setupToken ? accountsSetupTokenRow() : account.access ? [
-      CLAUDE_ACCESS_LABEL[account.access],
-      account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0
-    ].filter(Boolean).join(" · ") : [
+    const readerAge = account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0;
+    const sub = account.setupToken ? [accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ") : account.access ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
       identity,
       // A row signed out names no login; its state says what to do instead.
@@ -24200,7 +24198,7 @@ ${events}` : prompt;
       meters: [],
       signIn: false,
       retry: false,
-      ...account.access && account.allowanceReader ? { reader: true } : {}
+      ...(account.access || account.setupToken) && account.allowanceReader ? { reader: true } : {}
     };
     if (kind === "auth") {
       view.stateText = account.providerId === BEDROCK_PROVIDER_ID ? [settingsSubscriptionsSignInAgainState(), row?.detail].filter(Boolean).join(" ") : emptyQuotaText("auth_required");

@@ -438,7 +438,7 @@ export async function startConversations(options: {
             fileToken: (id) => Promise.resolve(accounts.vault.setupTokens.token(id)),
           });
         },
-        // A 429 on Claude Code access asks this computer's allowance reader for the account.
+        // A 429 on Claude Code access or a setup-token file asks this computer's allowance reader for the account.
         onLimitRefused: (accountId) => {
           void options.signedIn?.()?.then((accounts) => accounts.limitRefused?.(accountId));
         },

@@ -1531,7 +1531,7 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   A second file for the same email is left unused, and the start log names it.
   A home run from source or on Linux adopts none of these files, and Settings says token-file accounts need the Mac app.
   Nothing starts an idle client or renews it.
-  Each turn's rate limit event is that account's reading.
+  Each turn's rate limit event is that account's reading, unless the person saved an allowance reader on it, which then is its reading ("Claude's allowance, never asking").
   The same account rule picks, Prefer for crew work first.
   The same Claude account cannot connect twice: a sign-in another account here already holds is signed out and its folder removed.
   An account connected before accounts had folders here keeps the terminal's login and works as it did; a sign-in that moves it (`AccountLoginRequest.formerLogin`) must come back as the same login, and Disconnect then Add gives it a folder of its own.
@@ -1605,7 +1605,7 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   A task an earlier build started here may still name one of the home's accounts on its record, and the home reads nothing of that account for it.
 - **Claude's allowance, never asking.**
   While a token command is set up for Claude Code here, Claude's allowance is not measured and nothing below is read for it, as at the home (`docs/claude-client.md`, "Access a company set up").
-  An allowance reader the person saved for such an account here runs here, from this macOS user's home folder, on this computer's own ticks, and a 429 a turn here meets asks it here (`docs/quota.md`, "An allowance reader"); the home saves or removes it with the `inf:sign-ins:allowance-reader` order and runs Check now with `inf:sign-ins:allowance-reader-check`, through the computer port's `allowance-reader` change and `checkReader` as for its own accounts, sent only to a computer that lists the `allowance-reader` change, and the command is kept only in this computer's own store.
+  An allowance reader the person saved for such an account or for a setup-token account here runs here, from this macOS user's home folder, on this computer's own ticks, and a 429 a turn here meets asks it here (`docs/quota.md`, "An allowance reader"); the home saves or removes it with the `inf:sign-ins:allowance-reader` order and runs Check now with `inf:sign-ins:allowance-reader-check`, through the computer port's `allowance-reader` change and `checkReader` as for its own accounts, sent only to a computer that lists the `allowance-reader` change, and the command is kept only in this computer's own store.
   A computer that does not list it shows the row's Allowance reader item dimmed, with a line to update Infinitary there.
   Otherwise Claude's is read with this macOS user's own login, the way the home reads its own (`docs/quota.md`): its file, else the saved passwords through the app's child-process reader (`src/main/host/electronKeychain.ts`), which the work mode loads with the first read (`savedPasswords`, `src/main/work.ts`).
   Nothing here ever lets macOS ask: nobody may be at this screen to answer, and the read would wait on the dialog.

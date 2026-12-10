@@ -267,17 +267,14 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
   // names the organization address it sends through.
   // Access its allowance reader measured says how old that reading is, kept
   // on one line so a narrow column never splits "as of" from its age.
+  const readerAge =
+    account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
+      ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
+      : undefined;
   const sub = account.setupToken
-    ? m.accountsSetupTokenRow()
+    ? [m.accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ")
     : account.access
-      ? [
-          CLAUDE_ACCESS_LABEL[account.access],
-          account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
-            ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
-            : undefined,
-        ]
-          .filter(Boolean)
-          .join(" · ")
+      ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ")
       : [
           plan ?? kindCopy(account.kind),
           identity,
@@ -322,7 +319,9 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
     meters: [],
     signIn: false,
     retry: false,
-    ...(account.access && account.allowanceReader ? { reader: true as const } : {}),
+    ...((account.access || account.setupToken) && account.allowanceReader
+      ? { reader: true as const }
+      : {}),
   };
   if (kind === "auth") {
     view.stateText =

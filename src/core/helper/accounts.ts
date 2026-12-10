@@ -5,7 +5,7 @@ import type { CutOff } from "@shared/authFailure";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
-import { createOwnAccounts } from "../accounts/ownAccounts";
+import { createOwnAccounts, tokenReaderOf } from "../accounts/ownAccounts";
 import { providerViewsOf } from "../accounts/providerViews";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { readClaudeBedrockSetup } from "../claude/claudeAccess";
@@ -234,7 +234,11 @@ export async function startComputerAccounts(
         pushedProviderViews(
           [
             ...vault.list(ANTIGRAVITY_PROVIDER_ID),
-            ...vault.list().filter((account) => vault.setupTokens.has(account.id)),
+            ...vault
+              .list()
+              .filter(
+                (account) => vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id),
+              ),
           ].flatMap((account) => {
             const entry = quotaEntryForPiProvider(account.providerId);
             return entry
@@ -367,7 +371,7 @@ export async function startComputerAccounts(
     });
     const tokenRows = pushedProviderViews(
       vault.list().flatMap((account) => {
-        if (!vault.setupTokens.has(account.id)) return [];
+        if (!vault.setupTokens.has(account.id) || tokenReaderOf(vault, account.id)) return [];
         const entry = quotaEntryForPiProvider(account.providerId);
         return entry
           ? [

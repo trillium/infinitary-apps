@@ -1,9 +1,11 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { join } from "node:path";
+import { phoneCodeModules } from "@shared/phoneCode";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { terminalCode } from "../linkCommand";
 import {
   hostIsOurs,
   linkAnswerWithCode,
@@ -483,7 +485,8 @@ describe("the link, shown once on demand", () => {
     const tail = "http://100.64.0.7:9/#token=t";
     const out = linkAnswerWithCode([loop, tail], tail).split("\n");
     expect(out.slice(0, 3)).toEqual([loop, tail, ""]);
-    expect(out.some((line) => line.includes("\x1b[30;47m"))).toBe(true);
+    // The code lines are the link command's own drawing of the tailnet link.
+    expect(out.slice(3, -3)).toEqual(terminalCode(phoneCodeModules(tail)));
     expect(out.at(-2)).toBe(tail);
   });
   it("serves no link when the run wrote no key", async () => {

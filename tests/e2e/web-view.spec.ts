@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { type AddressInfo, connect, createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
-import { chromium, expect, test } from "@playwright/test";
+import { chromium, expect, type Page, test } from "@playwright/test";
 import { WEB_VIEW_NO_LINK_WORDS, WEB_VIEW_REFUSED_WORDS } from "@shared/webView";
 import { claimedPort } from "../helpers/claimedPort";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -74,6 +74,20 @@ async function askLink(app: LaunchedApp, port: number): Promise<Response> {
   throw new Error("The web view wrote no key for its link.");
 }
 
+/** What a page that works never does: throw, fetch a missing or refused file, or break the content policy. */
+function collectFailures(page: Page): string[] {
+  const failures: string[] = [];
+  page.on("pageerror", (error) => failures.push(error.message));
+  page.on("response", (response) => {
+    if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`);
+  });
+  page.on("console", (message) => {
+    if (message.text().includes("violates the following Content Security Policy"))
+      failures.push(message.text());
+  });
+  return failures;
+}
+
 async function linkOf(app: LaunchedApp, port: number): Promise<string> {
   const answer = await askLink(app, port);
   expect(answer.status).toBe(200);
@@ -108,15 +122,7 @@ test("a browser opens the window's page from the Mac and uses it", async ({}, te
       Object.defineProperty(crypto, "randomUUID", { value: undefined });
       Object.defineProperty(navigator, "clipboard", { value: undefined });
     });
-    const failures: string[] = [];
-    page.on("pageerror", (error) => failures.push(error.message));
-    page.on("response", (response) => {
-      if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`);
-    });
-    page.on("console", (message) => {
-      if (message.text().includes("violates the following Content Security Policy"))
-        failures.push(message.text());
-    });
+    const failures = collectFailures(page);
     await page.goto(link);
     // The stage's card is drawn from state the Mac answered over the socket.
     await expect(page.locator("#root")).toContainText("Activity", { timeout: 30_000 });
@@ -240,15 +246,12 @@ test("a phone's browser opens the page and is welcomed", async ({}, testInfo) =>
       Object.defineProperty(crypto, "randomUUID", { value: undefined });
       Object.defineProperty(navigator, "clipboard", { value: undefined });
     });
-    const refused: string[] = [];
-    page.on("response", (response) => {
-      if (response.status() === 403) refused.push(response.url());
-    });
+    const failures = collectFailures(page);
     await page.goto(link);
     // The stage is drawn from state the Mac answered over the socket the phone opened.
     await expect(page.locator("#root")).toContainText("Activity", { timeout: 30_000 });
     expect(page.url()).not.toContain("token");
-    expect(refused).toEqual([]);
+    expect(failures).toEqual([]);
     await page.screenshot({ path: testInfo.outputPath("web-view-phone.png") });
   } finally {
     await browser.close();

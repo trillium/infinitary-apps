@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { usePhoneWidth } from "../design/core/device";
 
 /** The Settings row primitives every section shares: a section's micro label and a labeled row with one control. */
 
@@ -69,6 +70,9 @@ export function SettingRow({
   controlOnTitle?: boolean;
   error?: string | null;
 }) {
+  // At phone width a control beside the words leaves them a 20 px column, so the control wraps below
+  // once the words would drop under this width (docs/web-view.md, "A phone's width").
+  const phone = usePhoneWidth();
   const titleText = (
     <div style={{ fontSize: "var(--text-base)", color: "var(--fg-1)", fontWeight: 500 }}>
       {title}
@@ -85,11 +89,12 @@ export function SettingRow({
         alignItems: "center",
         justifyContent: "space-between",
         columnGap: "var(--space-4)",
-        flexWrap: below ? "wrap" : undefined,
+        flexWrap: below || phone ? "wrap" : undefined,
+        rowGap: phone ? "var(--space-3)" : undefined,
         padding: "14px 18px",
       }}
     >
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ flex: phone ? "1 1 12rem" : 1, minWidth: 0 }}>
         {controlOnTitle ? (
           <div
             style={{

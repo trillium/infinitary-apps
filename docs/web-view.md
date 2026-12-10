@@ -81,6 +81,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   A row opens that section's page at the full width, and Back, the top bar's button and Escape, returns to the list before it leaves Settings (`settingsBack`, `settingsPage` in the shell store).
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.
+  A row's control wraps below its words at phone width, so the words keep a readable column (`SettingRow`).
 - **No key hints where there is no keyboard.**
   A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key and draws no key-cap hint in its foot row.
   `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.

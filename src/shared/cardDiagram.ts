@@ -235,6 +235,7 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
   const covered = purposeOf(diagram);
   const faults: string[] = [];
   const notes: string[] = [];
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
   const at = `Diagram "${label}"`;
   // Every warning, not the capped list: a fault listed after many crossings must still refuse.
   for (const warning of layout.allWarnings) {

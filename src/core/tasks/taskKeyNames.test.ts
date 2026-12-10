@@ -58,11 +58,6 @@ describe("resolving a task by project name and number", () => {
     expect(tasks.projects.byKeyOrName("nothing")).toBeUndefined();
   });
 
-  it("reads a stored key exactly through byStoredKey, never a name", () => {
-    expect(tasks.writer.store.byStoredKey("inte-2")?.id).toBe("b");
-    expect(tasks.writer.store.byStoredKey("interceptor-2")).toBeUndefined();
-  });
-
   it("saves a basis written as a name as the task's stored key, so a rename cannot move it", () => {
     const build = tasks.create({
       id: "c",

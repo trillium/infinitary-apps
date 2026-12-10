@@ -919,6 +919,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "as many as a link carries, since installed readers refuse more; the computer's own last addresses drop first and every Tailscale one stays",
     ),
   },
+  "src/shared/cardDiagram.ts": {
+    DIAGRAM_MAX_WIDTH: record(
+      "a full-width card figure is 750 units, and wider type would draw under 11 px; give boxes a smaller width, place them in rows or split the figure, as the refusal says",
+    ),
+    MAX_BOX_LINES: record(
+      "the approved plan gives a box a title and up to six lines; put the rest in the card's own words or split the box, as the refusal says",
+    ),
+  },
   "src/shared/devices.ts": {
     PAIRING_LINK_ALSO_MAX: outside("installed readers refuse more; a link carries the first, the welcome all"),
   },

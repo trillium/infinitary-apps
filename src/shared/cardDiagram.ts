@@ -1,5 +1,6 @@
 import { parseDocument } from "htmlparser2";
 import { z } from "zod";
+import type { DomNode } from "./cardHeadings";
 import {
   DiagramInputError,
   type DiagramLayout,
@@ -7,7 +8,6 @@ import {
   layoutDiagram,
   lineWidthOf,
 } from "./glimmervoidLayout/index";
-import type { DomNode } from "./cardHeadings";
 
 /**
  * A card's figure of boxes and wires, written as data and drawn by the app
@@ -27,32 +27,25 @@ const STATES = ["ok", "warn", "danger", "idle"] as const;
 
 /** A full-width figure is 750 units; a wider drawing would shrink its type under 11 px. */
 export const DIAGRAM_MAX_WIDTH = 750;
-const MAX_BOXES = 24;
-const MAX_WIRES = 40;
-const MAX_FRAMES = 6;
+/** The approved plan's box: a title and up to six lines. */
 const MAX_BOX_LINES = 6;
-const MAX_TEXT = 120;
-const MIN_BOX_WIDTH = 100;
-const MAX_BOX_WIDTH = 480;
-const MAX_AT = 4000;
 
-const idSchema = z
-  .string()
-  .regex(/^[A-Za-z0-9_-]{1,32}$/, "an id is 1 to 32 letters, digits, - or _");
-const textSchema = z.string().min(1).max(MAX_TEXT);
+// i18n-exempt: served to the agent that wrote the diagram, so it stays English
+const idSchema = z.string().regex(/^[A-Za-z0-9_-]+$/, "an id is letters, digits, - or _");
+const textSchema = z.string().min(1);
 const sideSchema = z.enum(SIDES);
 
 const placeSchema = z.union([
   z.literal("aside"),
   z.literal("step"),
   z.strictObject({
-    at: z.tuple([z.number().min(-MAX_AT).max(MAX_AT), z.number().min(-MAX_AT).max(MAX_AT)]),
+    at: z.tuple([z.number().finite(), z.number().finite()]),
   }),
   z.strictObject({
     near: z.strictObject({
       of: idSchema,
       side: sideSchema,
-      gap: z.number().min(0).max(400).optional(),
+      gap: z.number().min(0).optional(),
     }),
   }),
 ]);
@@ -62,16 +55,16 @@ const boxSchema = z.strictObject({
   title: textSchema,
   lines: z.array(textSchema).max(MAX_BOX_LINES).optional(),
   place: placeSchema,
-  width: z.number().min(MIN_BOX_WIDTH).max(MAX_BOX_WIDTH).optional(),
+  width: z.number().positive().optional(),
   lit: z.boolean().optional(),
   state: z.enum(STATES).optional(),
-  covers: z.array(idSchema).max(MAX_BOXES).optional(),
+  covers: z.array(idSchema).optional(),
 });
 
 const frameSchema = z.strictObject({
   id: idSchema,
   title: textSchema,
-  contains: z.array(idSchema).min(1).max(MAX_BOXES),
+  contains: z.array(idSchema).min(1),
 });
 
 const wireSchema = z.strictObject({
@@ -83,14 +76,15 @@ const wireSchema = z.strictObject({
 });
 
 const diagramSchema = z.strictObject({
-  boxes: z.array(boxSchema).min(1).max(MAX_BOXES),
-  frames: z.array(frameSchema).max(MAX_FRAMES).optional(),
-  wires: z.array(wireSchema).max(MAX_WIRES).optional(),
+  boxes: z.array(boxSchema).min(1),
+  frames: z.array(frameSchema).optional(),
+  wires: z.array(wireSchema).optional(),
 });
 
 type Diagram = z.infer<typeof diagramSchema>;
 
 /** The fields a diagram block takes, as a refusal quotes them. */
+// i18n-exempt: served to the agent that wrote the diagram, so it stays English
 const FIELD_LIST =
   'boxes (id, title, lines up to 6, place: {"at":[x,y]} or {"near":{"of","side","gap"}} or "aside" or "step", width, lit on at most one box, state ok|warn|danger|idle, covers), frames (id, title, contains), wires (from, to, label, dashed, sides [fromSide, toSide])';
 
@@ -143,12 +137,14 @@ function parsedDiagram(label: string, json: string): Diagram {
   try {
     raw = JSON.parse(json);
   } catch (error) {
+    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     throw new DiagramRefusedError([
       `Diagram "${label}" is not JSON (${(error as Error).message}); write one object with ${FIELD_LIST}.`,
     ]);
   }
   const parsed = diagramSchema.safeParse(raw);
   if (!parsed.success) {
+    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     throw new DiagramRefusedError(
       parsed.error.issues
         .slice(0, 6)
@@ -160,6 +156,7 @@ function parsedDiagram(label: string, json: string): Diagram {
   }
   const litCount = parsed.data.boxes.filter((box) => box.lit).length;
   if (litCount > 1)
+    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     throw new DiagramRefusedError([
       `Diagram "${label}" lights ${litCount} boxes; light one at most, the figure's one focal point.`,
     ]);
@@ -209,6 +206,7 @@ function layoutOf(label: string, diagram: Diagram, wireIds: readonly string[]): 
     });
   } catch (error) {
     if (error instanceof DiagramInputError)
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       throw new DiagramRefusedError([`Diagram "${label}": ${error.message}.`]);
     throw error;
   }
@@ -240,29 +238,35 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
     const cut = TITLE_CUT.exec(warning);
     if (overlap) {
       if (covered.has(`${overlap[1]}|${overlap[2]}`)) continue;
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       faults.push(
         `Diagram "${label}": box ${overlap[1]} overlaps box ${overlap[2]}. Move one with place near or at, or name the other in covers if the overlap is meant.`,
       );
     } else if (title) {
       if (covered.has(`${title[1]}|${title[2]}`)) continue;
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       faults.push(
         `Diagram "${label}": box ${title[1]} covers the title of frame ${title[2]}. Move the box, or add it to that frame's contains.`,
       );
     } else if (through) {
       if (covered.has(`${through[2]}|${through[1]}`)) continue;
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       faults.push(
         `Diagram "${label}": wire ${through[1]} runs through box ${through[2]}. Move that box off the line, or set the wire's sides.`,
       );
     } else if (cut) {
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       faults.push(
         `Diagram "${label}": box ${cut[1]}'s title is cut mid-word at width ${cut[2]}. ${cut[3] ? `Set width ${cut[3]}` : "Shorten the title"}.`,
       );
     } else {
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       notes.push(`Diagram "${label}": ${warning}.`);
     }
   }
   const width = extentOf(layout).width;
   if (width > DIAGRAM_MAX_WIDTH)
+    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     faults.push(
       `Diagram "${label}" is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
     );
@@ -301,6 +305,7 @@ function extentOf(layout: DiagramLayout): { x: number; y: number; width: number;
 }
 
 function labelOf(figure: Element, index: number): string {
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
   return figure.attribs?.["aria-label"]?.trim() || `figure ${index + 1}`;
 }
 
@@ -391,12 +396,14 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
     const figure = block.parent;
     figureCount += 1;
     if (!figure || figure.name !== "figure" || !figure.attribs?.["aria-label"]?.trim()) {
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       refusals.push(
         "A diagram block sits directly inside a <figure> that has an aria-label saying what it shows.",
       );
       continue;
     }
     if (block.attribs?.type !== "application/json") {
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       refusals.push(
         'A diagram block is <script type="application/json" data-inf-diagram>, so the app never runs it.',
       );

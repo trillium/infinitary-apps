@@ -764,11 +764,13 @@ The block sits directly in a `<figure>` with an `aria-label`:
 </figure>
 ```
 
-- **Boxes.** `id`, `title`, up to six `lines`, and `place`: `{"at":[x,y]}`, `{"near":{"of","side","gap"}}`, `"aside"` (to the right of the others) or `"step"` (a numbered band, ordered by the wires' dependencies).
-  Optional `width` (100 to 480, default 220), `lit` (on one box at most; it takes the figure's one accent), `state` (`ok`, `warn`, `danger` or `idle`, drawn as a status dot) and `covers` (ids of boxes or frames it overlaps on purpose).
-- **Frames.** `id`, `title`, `contains` (box ids); the frame grows around its boxes and the wires that stay inside it.
-- **Wires.** `from`, `to` (box ids), optional `label`, `dashed` and `sides` (`[fromSide, toSide]`, each `left`, `right`, `top` or `bottom`).
-- At most 24 boxes, 6 frames and 40 wires per figure.
+- **Boxes.**
+  `id`, `title`, up to six `lines`, and `place`: `{"at":[x,y]}`, `{"near":{"of","side","gap"}}`, `"aside"` (to the right of the others) or `"step"` (a numbered band, ordered by the wires' dependencies).
+  Optional `width` (default 220), `lit` (on one box at most; it takes the figure's one accent), `state` (`ok`, `warn`, `danger` or `idle`, drawn as a status dot) and `covers` (ids of boxes or frames it overlaps on purpose).
+- **Frames.**
+  `id`, `title`, `contains` (box ids); the frame grows around its boxes and the wires that stay inside it.
+- **Wires.**
+  `from`, `to` (box ids), optional `label`, `dashed` and `sides` (`[fromSide, toSide]`, each `left`, `right`, `top` or `bottom`).
 
 `emit_card`'s body step (`src/core/pi/cardTool.ts`, after `verifyCardImages`) replaces each block with inline SVG in theme tokens through `drawCardDiagrams` (`src/shared/cardDiagram.ts`), so the shape lint and the size and 11 px checks read the drawing, every reader sees a still figure and a phone needs no update.
 The layout is the pure module of `src/shared/glimmervoidLayout/`: text is budgeted in a mono face at 0.6 em a character, and a frame's edges are obstacles for wires and labels.

@@ -54,7 +54,7 @@ import { askWrapped } from "../settings/wrappedAsk";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
-import { commandOffered, commandRows } from "./commandRows";
+import { type CommandRow, commandOffered, searchRows } from "./commandRows";
 import { mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
@@ -962,7 +962,7 @@ export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
   const sections = { devices: s.devicesShown, secrets: s.secretsShown };
   if (ask.kind === "list")
     return {
-      commands: commandRows(
+      commands: searchRows(
         "",
         (id) => windowCommandRefusal(id),
         bindings,
@@ -971,6 +971,8 @@ export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
         thisDesktop().keys,
         windowCommandLabels(),
       )
+        // An empty query lists no Settings section row; the filter tells the type so.
+        .filter((row): row is CommandRow => "id" in row)
         .filter((row) => windowRunRefusal(row.id, panels) === null)
         .map((row) => ({
           id: row.id,

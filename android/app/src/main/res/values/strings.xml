@@ -422,6 +422,13 @@
     <string name="accountsSetupTokenClient">This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.</string>
     <string name="accountsSetupTokenMissing">The setup token file is missing.</string>
     <string name="accountsSetupTokenRow">Setup token</string>
+    <string name="accountsTokenLogin">Signs in as %1$s</string>
+    <string name="accountsTokenLoginAccount">Claude account</string>
+    <string name="accountsTokenLoginTurn">read by one short turn</string>
+    <string name="accountsTokenLoginUnread">Login not read yet</string>
+    <string name="accountsTokenLoginWarning">The name holds an email that is not this token\'s login (%1$s).</string>
+    <string name="accountsTokenPaused">Paused: check its login, then resume it</string>
+    <string name="accountsTokenUnused">Not used: another file already serves this login.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex is not signed in to %1$s yet, so Use saved resets on their own stays off. Turn it on from the account\'s row in Settings to sign Codex in.</string>
     <string name="activityPanelLinesLabel">Activity lines</string>
     <string name="attachCancelled">Cancelled %1$s</string>

@@ -430,6 +430,13 @@
     <string name="accountsSetupTokenClient">Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.</string>
     <string name="accountsSetupTokenMissing">O arquivo do token de configuração está ausente.</string>
     <string name="accountsSetupTokenRow">Token de configuração</string>
+    <string name="accountsTokenLogin">Entra como %1$s</string>
+    <string name="accountsTokenLoginAccount">Conta do Claude</string>
+    <string name="accountsTokenLoginTurn">lido por um turno curto</string>
+    <string name="accountsTokenLoginUnread">Login ainda não lido</string>
+    <string name="accountsTokenLoginWarning">O nome contém um e-mail que não é o login deste token (%1$s).</string>
+    <string name="accountsTokenPaused">Pausado: confira o login e depois retome</string>
+    <string name="accountsTokenUnused">Sem uso: outro arquivo já atende este login.</string>
     <string name="accountsUseSavedResetsSignInFirst">O Codex ainda não fez login em %1$s, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.</string>
     <string name="activityPanelLinesLabel">Linhas de atividade</string>
     <string name="attachCancelled">%1$s cancelado</string>

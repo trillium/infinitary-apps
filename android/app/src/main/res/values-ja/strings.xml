@@ -414,6 +414,13 @@
     <string name="accountsSetupTokenClient">この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。</string>
     <string name="accountsSetupTokenMissing">セットアップトークンのファイルがありません。</string>
     <string name="accountsSetupTokenRow">セットアップトークン</string>
+    <string name="accountsTokenLogin">%1$s としてサインインします</string>
+    <string name="accountsTokenLoginAccount">Claude アカウント</string>
+    <string name="accountsTokenLoginTurn">短いターン 1 回で読み取り</string>
+    <string name="accountsTokenLoginUnread">サインインはまだ読み取られていません</string>
+    <string name="accountsTokenLoginWarning">名前に、このトークンのサインイン (%1$s) とは異なるメールアドレスが含まれています。</string>
+    <string name="accountsTokenPaused">一時停止中: サインインを確認してから再開してください</string>
+    <string name="accountsTokenUnused">未使用: 別のファイルがすでにこのサインインに使われています。</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex はまだ %1$s にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。</string>
     <string name="activityPanelLinesLabel">アクティビティの行</string>
     <string name="attachCancelled">%1$s を取り消しました</string>

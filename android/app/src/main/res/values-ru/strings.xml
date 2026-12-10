@@ -438,6 +438,13 @@
     <string name="accountsSetupTokenClient">Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.</string>
     <string name="accountsSetupTokenMissing">Файл токена настройки отсутствует.</string>
     <string name="accountsSetupTokenRow">Токен настройки</string>
+    <string name="accountsTokenLogin">Входит как %1$s</string>
+    <string name="accountsTokenLoginAccount">Аккаунт Claude</string>
+    <string name="accountsTokenLoginTurn">прочитан за один короткий ход</string>
+    <string name="accountsTokenLoginUnread">Вход пока не прочитан</string>
+    <string name="accountsTokenLoginWarning">В имени указан адрес почты, который не совпадает со входом этого токена (%1$s).</string>
+    <string name="accountsTokenPaused">Приостановлен: проверьте вход, затем возобновите</string>
+    <string name="accountsTokenUnused">Не используется: этот вход уже обслуживает другой файл.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ещё не вошёл в аккаунт %1$s, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
     <string name="attachCancelled">Отменено: %1$s</string>

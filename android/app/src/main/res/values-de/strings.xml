@@ -422,6 +422,13 @@
     <string name="accountsSetupTokenClient">Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.</string>
     <string name="accountsSetupTokenMissing">Die Setup-Token-Datei fehlt.</string>
     <string name="accountsSetupTokenRow">Setup-Token</string>
+    <string name="accountsTokenLogin">Meldet sich an als %1$s</string>
+    <string name="accountsTokenLoginAccount">Claude-Konto</string>
+    <string name="accountsTokenLoginTurn">durch einen kurzen Durchgang gelesen</string>
+    <string name="accountsTokenLoginUnread">Anmeldung noch nicht gelesen</string>
+    <string name="accountsTokenLoginWarning">Der Name enthält eine E-Mail-Adresse, die nicht zur Anmeldung dieses Tokens gehört (%1$s).</string>
+    <string name="accountsTokenPaused">Pausiert: prüfe die Anmeldung, dann setze es fort</string>
+    <string name="accountsTokenUnused">Nicht verwendet: Eine andere Datei bedient diese Anmeldung bereits.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ist noch nicht bei %1$s angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.</string>
     <string name="activityPanelLinesLabel">Aktivitätszeilen</string>
     <string name="attachCancelled">%1$s abgebrochen</string>

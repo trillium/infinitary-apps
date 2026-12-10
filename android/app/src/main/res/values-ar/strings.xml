@@ -454,6 +454,13 @@
     <string name="accountsSetupTokenClient">عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.</string>
     <string name="accountsSetupTokenMissing">ملف رمز الإعداد مفقود.</string>
     <string name="accountsSetupTokenRow">رمز الإعداد</string>
+    <string name="accountsTokenLogin">يسجّل الدخول باسم %1$s</string>
+    <string name="accountsTokenLoginAccount">حساب Claude</string>
+    <string name="accountsTokenLoginTurn">قُرئت بدور قصير واحد</string>
+    <string name="accountsTokenLoginUnread">لم تُقرأ بيانات تسجيل الدخول بعد</string>
+    <string name="accountsTokenLoginWarning">يحتوي الاسم على بريد إلكتروني ليس تسجيل دخول هذا الرمز (%1$s).</string>
+    <string name="accountsTokenPaused">متوقف مؤقتًا: تحقق من تسجيل الدخول ثم استأنفه</string>
+    <string name="accountsTokenUnused">غير مستخدم: ملف آخر يخدم تسجيل الدخول هذا بالفعل.</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
     <string name="attachCancelled">أُلغي %1$s</string>

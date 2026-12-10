@@ -72,6 +72,11 @@ export type TokenFileState = {
  * A second file for an email already served is left in the folder and named
  * in the result.
  */
+/** One minute after the first unanswered check, doubling to 15 minutes, so a refused token costs one client start per 15 minutes. */
+function missRetryMs(misses: number): number {
+  return Math.min(2 ** (misses - 1), 15) * 60_000;
+}
+
 export class SetupTokenAccounts {
   private tokenDir: string | undefined;
   private reader: LoginReader | undefined;
@@ -82,6 +87,8 @@ export class SetupTokenAccounts {
   /** Adoptions run one at a time: two overlapping would read the same unread file twice. */
   private adopting: Promise<unknown> = Promise.resolve();
   private queued = 0;
+  /** Unanswered login checks by token fingerprint, so a start waits longer after each miss. Kept only until the app restarts. */
+  private misses = new Map<string, { at: number; count: number }>();
 
   constructor(private readonly host: Host) {}
 
@@ -308,14 +315,20 @@ export class SetupTokenAccounts {
     // The client starts in this folder, so it must exist before the first read.
     mkdirSync(configDir, { recursive: true, mode: 0o700 });
     const checked = logins.book.checkedWithoutLogin(token);
+    const missed = this.misses.get(token);
+    const waiting = missed !== undefined && this.host.now() - missed.at < missRetryMs(missed.count);
     let read: LoginRead;
     try {
       read = await logins.read(token, configDir, {
         fileChangedAt: statSync(source.file).mtimeMs,
-        start: !checked,
+        start: !checked && !waiting,
       });
     } catch {
       return undefined;
+    }
+    if (!checked && !waiting) {
+      if (read.login || read.ran) this.misses.delete(token);
+      else this.misses.set(token, { at: this.host.now(), count: (missed?.count ?? 0) + 1 });
     }
     const login = read.login ? withKnownEmail(read.login, await known()) : undefined;
     if (login || (read.ran && !checked)) {

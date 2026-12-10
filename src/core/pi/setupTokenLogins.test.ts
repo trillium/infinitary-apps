@@ -41,6 +41,8 @@ type World = {
   widest: () => number;
   /** A read waits on this while it is set, so a case can look at the state mid-adoption. */
   hold: { until?: Promise<void> };
+  /** The adoption's clock, in milliseconds. */
+  clock: { at: number };
 };
 
 /** What the stand-in client answers; it ran unless a case says it did not start. */
@@ -59,6 +61,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
   let open = 0;
   let widest = 0;
   const hold: { until?: Promise<void> } = {};
+  const clock = { at: 1_700_000_000_000 };
   const adopted = new SetupTokenAccounts({
     accounts: () => accounts,
     live: () => accounts,
@@ -68,7 +71,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
     },
     save: () => {},
     unread: () => false,
-    now: () => 1_700_000_000_000,
+    now: () => clock.at,
   });
   adopted.configure({
     pauseNew: true,
@@ -99,6 +102,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
     changed,
     widest: () => widest,
     hold,
+    clock,
   };
 }
 
@@ -212,12 +216,29 @@ describe("the login a token row shows", () => {
     expect(w.starts).toEqual([true, false]);
   });
 
-  it("is checked again when the client never started, since that was no check", async () => {
+  // The captain chose waits of 1, 2, 4 and 8 minutes, then every 15, after each unanswered check.
+  it("is checked again after waiting longer each time the client never answered", async () => {
     const w = world({ "tok-a": { turn: false, ran: false } });
     file(w, "work-a", "tok-a");
-    await w.adopted.adopt(w.tokens, w.terminal);
-    await w.adopted.adopt(w.tokens, w.terminal);
-    expect(w.starts).toEqual([true, true]);
+    const adoptAfter = async (minutes: number) => {
+      w.clock.at += minutes * 60_000;
+      await w.adopted.adopt(w.tokens, w.terminal);
+    };
+    // Minutes since the first adoption: 0, 0.5, 1, 2, 3, 5, 7, 11, 19, 33, 34.
+    for (const gap of [0, 0.5, 0.5, 1, 1, 2, 2, 4, 8, 14, 1]) await adoptAfter(gap);
+    expect(w.starts).toEqual([
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+    ]);
   });
 
   it("is not called a short turn's when the turn ran and read nothing", async () => {
@@ -362,7 +383,6 @@ describe("first use", () => {
 });
 
 describe("an adoption that is still reading a file's login", () => {
-  // Review FORK-106 at dde96d1: main's once-a-minute re-adoption repeats the reads.
   it("keeps every shown row's name and login until it ends, and says it is busy", async () => {
     const w = world({
       "tok-a": { login: LOGIN(ACCOUNT_A), turn: false },
@@ -379,6 +399,7 @@ describe("an adoption that is still reading a file's login", () => {
     const again = w.adopted.adopt(w.tokens, w.terminal);
     await vi.waitFor(() => expect(w.reads).toEqual(["tok-a", "tok-b"]));
     expect(w.adopted.busy()).toBe(true);
+    expect(w.adopted.fileState("work-a.token")?.name).toBe("work-a");
     expect(w.adopted.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
     release();
     await again;

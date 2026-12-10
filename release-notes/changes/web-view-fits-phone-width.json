@@ -8,13 +8,22 @@
       "area": "devices",
       "noPicture": "The change is a table scrolling inside a card, which a still picture cannot show.",
       "noDocsSite": "The iPhone and iPad page does not describe how a card's table is drawn.",
-      "provenance": { "origin": "change" }
-    }
-  ],
-  "exclusions": [
+      "provenance": {
+        "origin": "change"
+      }
+    },
     {
       "id": "web-view-fits-phone-width",
-      "reason": "Where a run sets INFINITARY_WEB_VIEW, a phone's browser now gets a page fitted to its width: Settings as a list then a page, no key hints on a device with no keyboard, and a welcome heading that wraps. The web view stays off unless that setting is made, with no screen a person meets, and the Mac window at 960 px and up is unchanged."
+      "kind": "improvement",
+      "title": "The web view fits a phone's width",
+      "body": "Opened in a phone's browser, Infinitary now fits the screen. Settings is a list that opens a full-width page with Back, a row's field wraps below its words, a welcome heading wraps, and the key hints that need a keyboard are gone. The Mac window is unchanged.",
+      "area": "settings",
+      "noPicture": "A phone-width page is taller than wide, and a hero picture must be wider than tall, so no pair of pictures can show it.",
+      "noDocsSite": "No docs site page describes the web view.",
+      "provenance": {
+        "origin": "change"
+      }
     }
-  ]
+  ],
+  "exclusions": []
 }

@@ -1199,6 +1199,7 @@ The alpha shares none of the App Store app's connection details: its phone key, 
 ### Building and updating the alpha on the phone
 
 The alpha is built on a Mac with Xcode that is signed in to the fork owner's Apple team, then installed over the network with `devicectl`; nothing is uploaded and no App Store Connect record is involved.
+The phone must first have been paired once with that Mac's Xcode, have Developer Mode on and be registered to the team (the first build with `-destination 'platform=iOS,id=<phone>'` and `-allowProvisioningDeviceRegistration` registers it); a `generic/platform=iOS` build registers no device, so the install of a phone not yet registered fails with a provisioning error.
 On that Mac, from a checkout of fork `main`:
 
 1. `xcodebuild -project ios/Infinitary/Infinitary.xcodeproj -scheme Infinitary -configuration Release -destination generic/platform=iOS -xcconfig ios/Infinitary/Alpha.xcconfig -allowProvisioningUpdates -derivedDataPath <folder> build` signs with development signing under team `85PWBA3B59`; Xcode registers the app, widget and notification ids the first time.
@@ -1206,7 +1207,7 @@ On that Mac, from a checkout of fork `main`:
 3. `xcrun devicectl device process launch --device <phone> com.trillium.infinitary` opens it once.
 
 Each later fork change under `ios/` is picked up by repeating the same three steps from the new `main`.
-A development-signed build stops opening after its profile expires, about a week; the same steps renew it.
+A development-signed build stops opening after its profile expires, about a year for a paid team; the same steps renew it.
 
 ## TestFlight releases
 

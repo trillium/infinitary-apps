@@ -89,7 +89,7 @@ function readFigure(): Read {
     boxes,
     hasLabel: svg.textContent?.includes("emit") === true,
     width: svg.getBoundingClientRect().width,
-    literalColors: svg.outerHTML.match(/(?:fill|stroke)="(?:#|rgb)/g)?.length ?? 0,
+    literalColors: svg.outerHTML.match(/(?:fill|stroke)(?:="|:\s*)(?:#|rgb)/g)?.length ?? 0,
   };
 }
 

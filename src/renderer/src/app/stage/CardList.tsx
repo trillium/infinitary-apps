@@ -3,7 +3,14 @@ import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
-import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { cardTaskOf, useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
@@ -148,6 +155,8 @@ export function CardList({
   onBringBack,
 }: CardListProps) {
   const { labels } = useTaskKeyNames();
+  // A row's task can reach the board after the list drew; its key then widens the column.
+  useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   const listRef = useRef<HTMLDivElement>(null);
   const [asideOpen, setAsideOpen] = useState(false);
   const rowId = useId();

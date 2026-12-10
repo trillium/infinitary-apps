@@ -260,6 +260,13 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
+  /* A drawn key is cut past 24 characters so a project's long name leaves the title room (design skill, TaskKey, "Long names"). */
+  display: inline-block;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 .word {
   color: var(--fg-3);
@@ -275,7 +282,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
-  max-width: 24ch;
 }
 /* The row's only words after its title: that its computer is out of reach,
    connecting, takes no new work or is catching up. The column is as wide as

@@ -142,13 +142,13 @@ let launched: LaunchedApp | undefined;
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 let run: HelperRun | undefined;
 let command: ChildProcess | undefined;
+/** Settles when the command has closed, made at its spawn so a command that already died is not waited for again. */
+let commandClosed: Promise<void> | undefined;
 test.afterEach(async () => {
-  if (command && command.exitCode === null) {
-    const ended = new Promise((resolve) => command?.once("close", resolve));
-    command.kill("SIGKILL");
-    await ended;
-  }
+  if (command && command.exitCode === null && command.signalCode === null) command.kill("SIGKILL");
+  await commandClosed;
   command = undefined;
+  commandClosed = undefined;
   await browser?.close();
   browser = undefined;
   await run?.stop();
@@ -413,6 +413,8 @@ test("the home's own Claude sign-in asked from a page served by the windowless c
     },
     cwd: scratchDir("web-view-command-cwd-"),
   });
+  const closing = command;
+  commandClosed = new Promise((resolve) => closing.once("close", () => resolve()));
   let printed = "";
   const started = new Promise<void>((resolve, reject) => {
     command?.stdout?.on("data", (chunk) => {

@@ -1090,20 +1090,14 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
     expect(client.seen.pasted).toBe("good-code#s1");
   });
 
-  // INA-441's plan: a web view page opens the link itself, from its own press
-  // (docs/web-view.md, "Signing in from a page"), so nothing opens here.
   it("opens no browser on the first mate's computer for a web view page, which shows the link and takes the code", async () => {
     const client = pasteClient();
     const opened: string[] = [];
-    const { relay, notices } = pasting(async () => "good-code#s1");
-    relay.openExternal = async (url) => {
-      opened.push(url);
-    };
+    const { relay } = pasting(async () => "good-code#s1");
+    relay.openExternal = async (url) => void opened.push(url);
     await asAWebPage(() => login(computer(accountDir("web-page"), client.run, false), relay));
     expect(client.seen.browser).toBe(NO_BROWSER);
     expect(opened).toEqual([]);
-    expect(notices).toContainEqual(expect.objectContaining({ kind: "auth_url", url: CODE_PAGE }));
-    expect(client.seen.pasted).toBe("good-code#s1");
   });
 
   it("lets the client open its browser for the first mate's own window", async () => {

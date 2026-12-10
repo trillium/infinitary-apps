@@ -511,6 +511,11 @@ jobs:
       # Playwright's window recorder is not part of an install; a journey
       # that records would otherwise fetch it in the middle of its test.
       - run: pnpm exec playwright install ffmpeg
+      # The web view sign-in journey opens a page in a browser of its own,
+      # Playwright's headless Chromium, which an install does not fetch.
+      - uses: ./Application Support/firstmate/.github/actions/browser-chromium
+        with:
+          working-directory: Application Support/firstmate
       # The pinned encoder a demo journey records with, from the Actions cache.
       - uses: ./Application Support/firstmate/.github/actions/demo-encoder
         with:

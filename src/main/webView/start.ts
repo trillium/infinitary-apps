@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { asAWebPage } from "@core/askedFromAView";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
 import type { CardOverlayHost } from "../cardOverlayWindow";
@@ -64,7 +65,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
   };
   const port = Number(settingFrom(process.env, "WEB_VIEW_PORT")) || WEB_VIEW_DEFAULT_PORT;
   const web = await startWebView({
-    dispatch: (channel, args, viewer) => shell.dispatch(channel, args, viewer),
+    dispatch: (channel, args, viewer) => asAWebPage(() => shell.dispatch(channel, args, viewer)),
     onPush,
     local,
     // Saves which panels are open on this Mac: a change a watching page may not make.

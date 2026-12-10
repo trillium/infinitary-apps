@@ -17,7 +17,7 @@ import {
   statusFromHealth,
 } from "../accounts/accountBackend";
 import type { CredentialHealth, RenewalOutcome, RenewReason } from "../accounts/credentialHealth";
-import { askedFromAView } from "../askedFromAView";
+import { askedFromAView, askedFromAWebPage } from "../askedFromAView";
 import { absentKeychain, type HostKeychain } from "../host";
 import { hostPlatform } from "../platform";
 import { type ClaudeAccess, type ClaudeAccessRead, readClaudeAccess } from "./claudeAccess";
@@ -597,7 +597,9 @@ export class ClaudeAuthBackend implements AccountBackend {
   /**
    * The vendor's own login on this computer. The client opens the browser,
    * but for a paired view's request, where no browser opens here and the
-   * link it prints opens on that view (docs/view.md, "Pages it would open").
+   * link it prints opens on that view (docs/view.md, "Pages it would open"),
+   * and for a web view page's, where no browser opens here and the page
+   * opens the link it shows itself (docs/web-view.md, "Signing in from a page").
    * The link it prints is kept, so the person can open that page again, and
    * a code the page shows can be pasted back: stdin stays open for that,
    * and cancelling the prompt stops the client. The whole wait, including
@@ -617,6 +619,7 @@ export class ClaudeAuthBackend implements AccountBackend {
     const started = Date.now();
     const { bridge } = request;
     const fromAView = askedFromAView();
+    const fromAWebPage = askedFromAWebPage();
     let pasted: (code: string) => void = () => {};
     let stopped: (reason: unknown) => void = () => {};
     const paste = new Promise<string>((resolve, reject) => {
@@ -651,7 +654,7 @@ export class ClaudeAuthBackend implements AccountBackend {
         try {
           ran = await this.run(["auth", "login", "--claudeai"], dir, {
             timeoutMs: left,
-            ...(fromAView ? { env: { BROWSER: NO_BROWSER } } : {}),
+            ...(fromAView || fromAWebPage ? { env: { BROWSER: NO_BROWSER } } : {}),
             paste,
             onStdout: (chunk) => {
               output += chunk;

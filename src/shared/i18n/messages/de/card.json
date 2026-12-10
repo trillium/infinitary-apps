@@ -153,6 +153,7 @@
   "cardClaudeOwnFolderSignIn": "Anmelden",
   "cardClaudeOwnFolderTitle": "Melde dich noch einmal bei {account} an",
   "cardClaudeOwnFolderTitleThere": "Melde dich {where} noch einmal bei {account} an",
+  "cardClaudeOwnFolderUseToken": "Setup-Token verwenden",
   "cardClaudeOwnFolderWho": "Melde dich als {account} in {organization} an, damit das Konto dieselbe Anmeldung behält.",
   "cardClaudeSwitchBody": "Das Kontingent von {from} ist aufgebraucht. Diese Arbeit läuft darauf.",
   "cardClaudeSwitchIdle": {

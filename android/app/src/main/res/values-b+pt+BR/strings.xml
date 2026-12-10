@@ -830,6 +830,7 @@
     <string name="cardClaudeOwnFolderSignIn">Entrar</string>
     <string name="cardClaudeOwnFolderTitle">Entre em %1$s mais uma vez</string>
     <string name="cardClaudeOwnFolderTitleThere">Entre em %1$s %2$s mais uma vez</string>
+    <string name="cardClaudeOwnFolderUseToken">Usar um token de configuração</string>
     <string name="cardClaudeOwnFolderWho">Entre como %1$s em %2$s, para que a conta mantenha o mesmo login.</string>
     <string name="cardClaudeSwitchBody">%1$s esgotou a franquia. Este trabalho roda nela.</string>
     <plurals name="cardClaudeSwitchIdle">

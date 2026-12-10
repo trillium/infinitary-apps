@@ -801,6 +801,7 @@
     <string name="cardClaudeOwnFolderSignIn">Sign in</string>
     <string name="cardClaudeOwnFolderTitle">Sign in to %1$s once more</string>
     <string name="cardClaudeOwnFolderTitleThere">Sign in to %1$s %2$s once more</string>
+    <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
     <string name="cardClaudeOwnFolderWho">Sign in as %1$s in %2$s, so the account keeps the same login.</string>
     <string name="cardClaudeSwitchBody">%1$s ran out of allowance. This work runs on it.</string>
     <plurals name="cardClaudeSwitchIdle">

@@ -54,6 +54,8 @@ export class SetupTokenAccounts {
    */
   async adopt(tokenDir: string, terminalFolder: string): Promise<string[]> {
     const scan = await scanTokenFolder(tokenDir);
+    // Adopting on every tick must not turn one failed read into the removal of every file-made account.
+    if (scan.unreadable) return [];
     return this.adoptFiles(
       tokenDir,
       terminalFolder,

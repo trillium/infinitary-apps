@@ -28,6 +28,9 @@ const MOVE_BACK_STAY = contractChange("move-back-stay");
 /** The connect card's host operations and the connector mark (`connector-services.md`). */
 export const CONNECTOR_SERVICES = contractChange("connector-services");
 
+/** A Claude sign-in card's Use a setup token button (`setup-token-choice.md`). */
+const SETUP_TOKEN_CHOICE = contractChange("setup-token-choice");
+
 /** Declining an app-raised offer (`offer-answers.md`). */
 const OFFER_ANSWERS = contractChange("offer-answers");
 
@@ -144,6 +147,14 @@ export function readsConnector(changes?: readonly string[]): boolean {
   return listsChange(changes, CONNECTOR_SERVICES);
 }
 
+/**
+ * Whether a view reads the Use a setup token button (`setup-token-choice.md`):
+ * a view that lists the change; one without it gets the card with Sign in alone.
+ */
+export function readsSetupTokenChoice(changes?: readonly string[]): boolean {
+  return listsChange(changes, SETUP_TOKEN_CHOICE);
+}
+
 /** Which card buttons an older view reads strictly, and so must not be sent. */
 export interface ActionReads {
   /** Allow for the rest of this task (`readsTaskAllow`). */
@@ -170,6 +181,8 @@ export interface ActionReads {
   offerAnswers?: boolean;
   /** The connect card's buttons and a service's mark (`readsConnector`); absent reads as true. */
   connector?: boolean;
+  /** Use a setup token on a Claude sign-in card (`readsSetupTokenChoice`); absent reads as true. */
+  setupTokenChoice?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -191,6 +204,7 @@ export function actionReadsFor(hello: {
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
     offerAnswers: readsOfferAnswers(hello.changes, hello.system),
     connector: readsConnector(hello.changes),
+    setupTokenChoice: readsSetupTokenChoice(hello.changes),
   };
 }
 
@@ -209,6 +223,7 @@ const OFFER_ANSWERS_MARK = '"op":"decline-offer"';
 const CONNECTOR_ALLOW_MARK = '"op":"connector-allow"';
 const CONNECTOR_DECLINE_MARK = '"op":"connector-decline"';
 const CONNECTOR_THROUGH_MARK = '"through":"connector:';
+const SETUP_TOKEN_MARK = '"op":"use-setup-token"';
 const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
 
 function effectOf(action: unknown): {
@@ -247,6 +262,8 @@ function unread(action: unknown, reads: ActionReads): boolean {
     CONNECTOR_OPS.has(effect.op)
   )
     return true;
+  if (reads.setupTokenChoice === false && effect.kind === "host" && effect.op === "use-setup-token")
+    return true;
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
 }
 
@@ -273,7 +290,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.openWrapped !== false &&
     reads.moveBackStay !== false &&
     reads.offerAnswers !== false &&
-    reads.connector !== false
+    reads.connector !== false &&
+    reads.setupTokenChoice !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -314,7 +332,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.moveBackStay === false && text.includes(MOVE_BACK_STAY_MARK)) ||
     (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK)) ||
     (reads.connector === false &&
-      (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK)));
+      (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK))) ||
+    (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 

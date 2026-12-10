@@ -711,6 +711,7 @@ cardClaudeOwnFolderMoved
 cardClaudeOwnFolderSignIn		
 cardClaudeOwnFolderTitle	account	
 cardClaudeOwnFolderTitleThere	account,where	
+cardClaudeOwnFolderUseToken		
 cardClaudeOwnFolderWho	account,organization	
 cardClaudeSwitchBody	from	
 cardClaudeSwitchIdle	count	count

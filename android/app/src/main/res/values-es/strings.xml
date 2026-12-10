@@ -830,6 +830,7 @@
     <string name="cardClaudeOwnFolderSignIn">Iniciar sesión</string>
     <string name="cardClaudeOwnFolderTitle">Inicia sesión en %1$s una vez más</string>
     <string name="cardClaudeOwnFolderTitleThere">Vuelve a iniciar sesión en %1$s %2$s</string>
+    <string name="cardClaudeOwnFolderUseToken">Usar un token de configuración</string>
     <string name="cardClaudeOwnFolderWho">Inicia sesión como %1$s en %2$s, para que la cuenta conserve el mismo inicio de sesión.</string>
     <string name="cardClaudeSwitchBody">%1$s agotó su asignación. Este trabajo se ejecuta en ella.</string>
     <plurals name="cardClaudeSwitchIdle">

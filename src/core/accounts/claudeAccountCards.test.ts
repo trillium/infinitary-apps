@@ -1,7 +1,7 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
-import { ClaudeAccountCards } from "./claudeAccountCards";
+import { ClaudeAccountCards, TOKEN_PATH_WAIT_MS } from "./claudeAccountCards";
 
 type Card = {
   id: string;
@@ -10,7 +10,8 @@ type Card = {
   actions?: { id: string; label?: string; default?: boolean; effect?: unknown }[];
 };
 
-function world() {
+function world(options: { tokens?: boolean } = {}) {
+  const clock = { now: 1_000_000 };
   const state = {
     accounts: [
       { id: "acct_max", label: "alex@example.com", enabled: true },
@@ -31,6 +32,8 @@ function world() {
     organization: (id) => state.organizations[id],
     onTerminalLogin: (id) => state.terminal.has(id),
     onAccess: (id) => state.access.has(id),
+    ...(options.tokens ? { adoptsSetupTokens: () => true } : {}),
+    now: () => clock.now,
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
     roomElsewhere: (from, project) => state.room.get(`${from}:${project}`),
@@ -44,7 +47,7 @@ function world() {
       },
     },
   });
-  return { state, cards };
+  return { state, cards, clock };
 }
 
 // The captain's claude-folder answer: an account connected before the update
@@ -90,6 +93,74 @@ describe("the card asking an older Claude account to sign in once more", () => {
     cards.signInEnded("acct_max");
     expect(state.up.has("card-claude-own-folder-acct_max")).toBe(false);
     expect(state.withdrawn).toContain("card-claude-own-folder-acct_max");
+  });
+
+  // INA-437 / card-setup-token-choice: a Mac that adopts setup-token files
+  // offers Use a setup token beside Sign in, with no host effect.
+  it("offers Use a setup token beside Sign in only where token files are adopted, and Antigravity never", () => {
+    const withTokens = world({ tokens: true });
+    withTokens.state.terminal.add("acct_max");
+    (
+      withTokens.state.accounts as {
+        id: string;
+        label: string;
+        enabled: boolean;
+        providerId?: string;
+      }[]
+    ).push({
+      id: "acct_agy",
+      label: "Antigravity",
+      enabled: true,
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+    });
+    withTokens.state.terminal.add("acct_agy");
+    withTokens.cards.sync();
+    const actions = withTokens.state.up.get("card-claude-own-folder-acct_max")?.actions ?? [];
+    expect(actions.map((a) => [a.id, a.label, a.default === true, a.effect])).toEqual([
+      ["sign-in", "Sign in", true, { kind: "host", op: "restore-account", arg: "acct_max" }],
+      [
+        "use-setup-token",
+        "Use a setup token",
+        false,
+        { kind: "host", op: "use-setup-token", arg: "acct_max" },
+      ],
+    ]);
+    expect(withTokens.state.up.get("card-antigravity-own-folder-acct_agy")?.actions).toHaveLength(
+      1,
+    );
+
+    const without = world();
+    without.state.terminal.add("acct_max");
+    without.cards.sync();
+    expect(without.state.up.get("card-claude-own-folder-acct_max")?.actions).toHaveLength(1);
+  });
+
+  // The captain's pick on INA-437's path-ended card: the host brings it back after a wait.
+  it("brings the card back after the wait when the chosen token path left the account on the Terminal's login", () => {
+    const { state, cards, clock } = world({ tokens: true });
+    state.terminal.add("acct_max");
+    cards.sync();
+    state.up.clear();
+    cards.tokenChosen("acct_max");
+    clock.now += TOKEN_PATH_WAIT_MS - 1;
+    cards.sync();
+    expect(state.up.size).toBe(0);
+    clock.now += 1;
+    cards.sync();
+    expect(state.up.has("card-claude-own-folder-acct_max")).toBe(true);
+  });
+
+  it("does not bring the card back once the account has moved", () => {
+    const { state, cards, clock } = world({ tokens: true });
+    state.terminal.add("acct_max");
+    cards.sync();
+    state.up.clear();
+    cards.tokenChosen("acct_max");
+    state.terminal.delete("acct_max");
+    cards.sync();
+    clock.now += TOKEN_PATH_WAIT_MS * 2;
+    cards.sync();
+    expect(state.up.size).toBe(0);
   });
 
   it("never asks an account that runs on access set up for Claude Code", () => {

@@ -5,6 +5,7 @@ import type { ComputerSignIns } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
 import { computerSelectors, computersSaying } from "../../../tests/helpers/accountSelectors";
 import type { TaskRecord } from "../storage/taskRecords";
+import { TOKEN_PATH_WAIT_MS } from "./claudeAccountCards";
 import { startClaudeAccountCards } from "./claudeAccountCardsHost";
 
 /**
@@ -67,6 +68,7 @@ function world(accounts: AccountView[]) {
       ),
     );
   let tick = () => {};
+  const clock = { now: NOW };
   const host = startClaudeAccountCards({
     computerIds: () => (state.listed ? [MINI] : []),
     computers: () => computersSaying(portSaid, { now: () => NOW, names: { [MINI]: "Mac mini" } }),
@@ -97,7 +99,9 @@ function world(accounts: AccountView[]) {
         state.withdrawn.push(id);
       },
     },
+    adoptsSetupTokens: () => true,
     ticker: {
+      now: () => clock.now,
       register: (_name, _cadence, run) => {
         tick = () => run(NOW);
         return () => {};
@@ -106,7 +110,8 @@ function world(accounts: AccountView[]) {
   });
   return {
     state,
-    cards: { sync: () => tick(), signInEnded: host.signInEnded },
+    clock,
+    cards: { sync: () => tick(), signInEnded: host.signInEnded, tokenChosen: host.tokenChosen },
     tasksChanged: host.tasksChanged,
   };
 }
@@ -176,6 +181,21 @@ describe("the card asking an older Claude account on a computer to sign in once 
     state.signIns = { providers: [], accounts: [claude("alex")], quota: null };
     cards.signInEnded(`alex@${MINI}`);
     expect(state.withdrawn).toEqual([id]);
+  });
+
+  // The captain's pick on INA-437's path-ended card: with no token placed, the host brings it back.
+  it("brings the card back ten minutes after Use a setup token there left the account on the Terminal's login", () => {
+    const { state, clock, cards } = world([claude("alex", { claudeLogin: "terminal" })]);
+    const id = `card-claude-own-folder-alex@${MINI}`;
+    cards.sync();
+    state.up.clear();
+    cards.tokenChosen(`alex@${MINI}`);
+    clock.now += TOKEN_PATH_WAIT_MS - 1;
+    cards.sync();
+    expect(state.up.size).toBe(0);
+    clock.now += 1;
+    cards.sync();
+    expect([...state.up.keys()]).toEqual([id]);
   });
 
   it("never asks an account set up with access for Claude Code, or one turned off", () => {
@@ -351,7 +371,7 @@ describe("one-active provider switch cards through startClaudeAccountCards", () 
           state.withdrawn.push([id, reason]);
         },
       },
-      ticker: { register: () => () => {} },
+      ticker: { register: () => () => {}, now: () => 0 },
     });
     return { state, cards };
   }

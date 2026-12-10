@@ -1,4 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { asksOwnFolderSignIn } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -196,6 +203,35 @@ describe("adopting setup-token files", () => {
     expect(host.accounts()).toHaveLength(1);
     expect(adopted.token(setupTokenAccountId(EMAIL))).toBe("first");
     expect(skipped).toEqual(["shared@example.com.token"]);
+  });
+
+  // INA-437 review: a computer adopts every minute, so one failed folder read
+  // must not remove the accounts its files made.
+  it("keeps every token account when the folder cannot be read, and drops one whose folder is gone", async () => {
+    const root = scratchDir("setup-token-unreadable-");
+    roots.push(root);
+    const tokens = join(root, "tokens");
+    const terminal = join(root, ".claude");
+    mkdirSync(tokens, { mode: 0o700 });
+    mkdirSync(terminal, { mode: 0o700 });
+    tokenFile(tokens, OTHER);
+    const host = hostOf([], root);
+    const adopted = new SetupTokenAccounts(host);
+    await adopted.adopt(tokens, terminal);
+    const id = setupTokenAccountId(OTHER);
+    expect(host.accounts().map((account) => account.id)).toEqual([id]);
+
+    chmodSync(tokens, 0o000);
+    try {
+      await adopted.adopt(tokens, terminal);
+    } finally {
+      chmodSync(tokens, 0o700);
+    }
+    expect(host.accounts().map((account) => account.id)).toEqual([id]);
+    expect(adopted.has(id)).toBe(true);
+
+    await adopted.adopt(join(root, "gone"), terminal);
+    expect(host.accounts()).toEqual([]);
   });
 
   it("sets the file aside on Disconnect, so the account does not come back", async () => {

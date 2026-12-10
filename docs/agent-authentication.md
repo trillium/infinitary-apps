@@ -7,7 +7,7 @@ This is a repo rule (how we work here), not an app change: the app reads the poo
 ## How accounts and tokens arrive
 
 - **The app's folder of token files.**
-  Each `<account>.token` in `~/.config/claude-tokens/`, or in the folder a run names with `claudeTokenFolder`, is its own Claude account the next time the installed Mac app starts; an account with no file signs in through Claude in the browser (`docs/claude-client.md`, "A folder of setup tokens").
+  Each `<account>.token` in `~/.config/claude-tokens/`, or in the folder a run names with `claudeTokenFolder`, is its own Claude account within a minute while the installed Mac app runs; an account with no file signs in through Claude in the browser (`docs/claude-client.md`, "A folder of setup tokens").
   Settings → Intelligence lists that folder, makes a file open to others private, and adds a token through a guided browser sign-in (`docs/claude-client.md`, "The Settings section").
   Settings takes no pasted token, and the app's protected secrets keep none (`docs/claude-client.md`, "A Claude setup token").
 - **A run's settings file.**
@@ -51,14 +51,14 @@ node scripts/mint-setup-token.ts --account <name> --pool-dir <full path> [--sett
 5. Confirm with `ls -l <file>`: the mode is `-rw-------`.
    Never `cat` the file or paste its contents anywhere.
 6. With `--settings`, restart the run so it reads the pool.
-   With `--pool-dir` set to the app's folder of token files instead, the token is its own account the next time the app starts (`docs/claude-client.md`, "A folder of setup tokens").
+   With `--pool-dir` set to the app's folder of token files instead, the token is its own account within a minute while the app runs (`docs/claude-client.md`, "A folder of setup tokens").
 
 Never put a token in a commit, a pull request, a log, a message or an argument list.
 If the command prints anything that looks like a token, stop and tell the person to revoke it.
 
 ## Runbook: a first mate keeps the tokens
 
-A first mate can place, check and send setup tokens with no Infinitary window, because the app already reads a folder of them (`docs/claude-client.md`, "A folder of setup tokens"): every `<account>.token` in `~/.config/claude-tokens/` that is the person's own, mode 600 and holds one token is its own account the next time the app starts.
+A first mate can place, check and send setup tokens with no Infinitary window, because the app already reads a folder of them (`docs/claude-client.md`, "A folder of setup tokens"): every `<account>.token` in `~/.config/claude-tokens/` that is the person's own, mode 600 and holds one token is its own account within a minute while the app runs.
 `scripts/claude-token.ts` is the command-line way to keep that folder.
 This is a repo rule (how we work here), not an app change.
 
@@ -81,7 +81,7 @@ node scripts/claude-token.ts send (<account> | --all) --to <host> [--to <host> .
   `tests/claude-token.test.ts` holds this listing to the same answers as the app's own scan (`scanTokenFolder`).
 - **check.**
   Says whether the running app will pick the token up and, when not, why: the file is passed over, the folder is not the app's (it reads the default unless its run settings name `claudeTokenFolder`), or `~/.infinitary-setup/run-settings.json` names a `claudeTokenPool` or `claudeSetupTokenCommand`, which comes before the folder (`scripts/setup-remote.sh` writes such a pool).
-  It also says whether Infinitary is running here: a file added this way is an account the next time the app starts.
+  It also says whether Infinitary is running here: a file added this way is an account within a minute while it runs.
   Exit 0 means picked up, 1 not.
 - **remove.**
   Deletes that one `<account>.token`; exit 1 when there was none.

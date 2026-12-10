@@ -917,6 +917,7 @@
     <string name="cardClaudeOwnFolderSignIn">تسجيل الدخول</string>
     <string name="cardClaudeOwnFolderTitle">سجّل الدخول إلى %1$s مرة أخرى</string>
     <string name="cardClaudeOwnFolderTitleThere">سجّل الدخول إلى %1$s %2$s مرة أخرى</string>
+    <string name="cardClaudeOwnFolderUseToken">استخدام رمز إعداد</string>
     <string name="cardClaudeOwnFolderWho">سجّل الدخول باسم %1$s في %2$s، ليبقى الحساب على تسجيل الدخول نفسه.</string>
     <string name="cardClaudeSwitchBody">نفدت حصة %1$s. هذا العمل يعمل عليها.</string>
     <plurals name="cardClaudeSwitchIdle">

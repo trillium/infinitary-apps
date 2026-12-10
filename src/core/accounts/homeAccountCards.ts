@@ -29,6 +29,7 @@ export function startHomeAccountCards({
   router,
   broadcastEvent,
   offerAnswers,
+  adoptsSetupTokens,
   vault,
   homeQuota,
   firstmate,
@@ -39,11 +40,12 @@ export function startHomeAccountCards({
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
   placed: Pick<PlacedSessions, "accountOf">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs">;
+  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs" | "hostOps">;
   ticker: Ticker;
   router: HomeRouting["router"];
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers: OfferAnswers;
+  adoptsSetupTokens?: (computer: string | null) => boolean;
   vault: Pick<
     AccountVault,
     "onCutOffChange" | "onLoginChange" | "onAllowanceReaderChange" | "onCustomLimitRefused"
@@ -68,6 +70,7 @@ export function startHomeAccountCards({
     ticker,
     broadcastEvent,
     offerAnswers,
+    ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).

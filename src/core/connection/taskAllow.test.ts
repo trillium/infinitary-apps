@@ -612,6 +612,54 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
   for (const one of [old, current]) await one.close();
 });
 
+// Intent: INA-437's Use a setup token button (`setup-token-choice.md`) - an
+// older desktop view decodes a host operation strictly, so the home leaves the
+// button off what it sends a view that does not list the change.
+it("leaves Use a setup token off a view that cannot read it", async () => {
+  const card = cardSchema.parse({
+    id: "card-claude-own-folder-acct_max",
+    author: "host",
+    priority: 30,
+    title: "Sign in to alex@example.com once more",
+    meta: "firstmate",
+    body: "<p>Sign in.</p>",
+    actions: [
+      {
+        id: "sign-in",
+        label: "Sign in",
+        effect: { kind: "host", op: "restore-account", arg: "acct_max" },
+      },
+      {
+        id: "use-setup-token",
+        label: "Use a setup token",
+        effect: { kind: "host", op: "use-setup-token", arg: "acct_max" },
+      },
+    ],
+    status: "ready",
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["setup-token-choice"],
+  });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["sign-in"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "sign-in",
+    "use-setup-token",
+  ]);
+  for (const one of [old, current]) await one.close();
+});
+
 it("drops a service's mark from a thread push and a captain-turn push for a view that cannot read it", async () => {
   const thread = cardThreadSchema.parse({
     cardId: "card-ask",

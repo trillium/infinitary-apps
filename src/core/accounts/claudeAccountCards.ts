@@ -61,6 +61,11 @@ export type ClaudeAccountCardsOptions = {
   organization: (accountId: string) => string | undefined;
   /** Whether the account still runs on the Terminal's login (`AccountBinding` `default-login`). */
   onTerminalLogin: (accountId: string) => boolean;
+  /**
+   * Whether this computer adopts setup-token files, so a Terminal-login
+   * Claude account's card also offers Use a setup token. Fork only.
+   */
+  adoptsSetupTokens?: () => boolean;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -100,11 +105,22 @@ export type ClaudeAccountCardsOptions = {
     raiseHostCard: (card: Omit<Card, "author" | "priority" | "status" | "createdAt">) => unknown;
     withdrawHostCard: (id: string, reason: string) => void;
   };
+  /** The clock the setup-token wait reads; absent, the wait never ends. */
+  now?: () => number;
   /** Persistent offer-decline record at the home (`OfferAnswers`, INF-9313 part 2). */
   offerAnswers?: Pick<OfferAnswers, "isDeclined" | "clear">;
 };
 
+/**
+ * How long a chosen setup-token path may leave the account on the Terminal's
+ * login before its card is raised again: long enough for the first mate to
+ * copy or mint a token, short enough that a failed path is not silent.
+ */
+export const TOKEN_PATH_WAIT_MS = 10 * 60_000;
+
 export class ClaudeAccountCards {
+  /** Account id -> when its Use a setup token was chosen, until it moved or the wait ended. */
+  private readonly tokenChosenAt = new Map<string, number>();
   /** Account id -> providerId (`ANTIGRAVITY_PROVIDER_ID` or Claude) for each raised own-folder card. */
   private readonly askedToMove = new Map<string, string>();
   /** Each offered account's offer as raised (`offerKey`), so a changed one is raised again. */
@@ -117,6 +133,7 @@ export class ClaudeAccountCards {
   /** Raise or withdraw each card as the accounts stand now. */
   sync(): void {
     const accounts = this.options.accounts();
+    this.endTokenPaths(accounts);
     const where = this.options.where?.();
     const label = (id: string) => accounts.find((account) => account.id === id)?.label ?? id;
     const removedGroups = this.options.removedWaiting?.() ?? [];
@@ -161,6 +178,7 @@ export class ClaudeAccountCards {
               label: account.label,
               ...(organization ? { organization } : {}),
               ...(where !== undefined ? { where } : {}),
+              ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
             }),
           );
         }
@@ -237,6 +255,7 @@ export class ClaudeAccountCards {
         m.cardClaudeAccountRemoved(),
       );
     this.askedToMove.clear();
+    this.tokenChosenAt.clear();
     this.offered.clear();
     this.providerOffers.clear();
   }
@@ -248,6 +267,33 @@ export class ClaudeAccountCards {
    * sign-in. One that moved it takes its card down.
    */
   signInEnded(accountId: string): void {
+    this.askAgainIfStillOnTerminalLogin(accountId);
+  }
+
+  /** The captain chose Use a setup token on the account's card: its path is now open. */
+  tokenChosen(accountId: string): void {
+    const now = this.options.now?.();
+    if (now !== undefined) this.tokenChosenAt.set(accountId, now);
+  }
+
+  /**
+   * A path whose account moved is done; one that waited out `TOKEN_PATH_WAIT_MS`
+   * with the account still on the Terminal's login has failed or stalled, and
+   * the card comes back.
+   */
+  private endTokenPaths(accounts: readonly { id: string; enabled: boolean }[]): void {
+    const now = this.options.now?.();
+    for (const [id, at] of [...this.tokenChosenAt]) {
+      const account = accounts.find((entry) => entry.id === id);
+      if (!account || !this.asksToMove(account)) this.tokenChosenAt.delete(id);
+      else if (now !== undefined && now - at >= TOKEN_PATH_WAIT_MS) {
+        this.tokenChosenAt.delete(id);
+        this.askedToMove.delete(id);
+      }
+    }
+  }
+
+  private askAgainIfStillOnTerminalLogin(accountId: string): void {
     const account = this.options.accounts().find((entry) => entry.id === accountId);
     if (account && this.asksToMove(account)) this.askedToMove.delete(accountId);
     this.sync();

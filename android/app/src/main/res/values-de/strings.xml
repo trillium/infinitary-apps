@@ -801,6 +801,7 @@
     <string name="cardClaudeOwnFolderSignIn">Anmelden</string>
     <string name="cardClaudeOwnFolderTitle">Melde dich noch einmal bei %1$s an</string>
     <string name="cardClaudeOwnFolderTitleThere">Melde dich %2$s noch einmal bei %1$s an</string>
+    <string name="cardClaudeOwnFolderUseToken">Setup-Token verwenden</string>
     <string name="cardClaudeOwnFolderWho">Melde dich als %1$s in %2$s an, damit das Konto dieselbe Anmeldung behält.</string>
     <string name="cardClaudeSwitchBody">Das Kontingent von %1$s ist aufgebraucht. Diese Arbeit läuft darauf.</string>
     <plurals name="cardClaudeSwitchIdle">

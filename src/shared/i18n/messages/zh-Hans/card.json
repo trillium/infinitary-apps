@@ -145,6 +145,7 @@
   "cardClaudeOwnFolderSignIn": "登录",
   "cardClaudeOwnFolderTitle": "再登录一次 {account}",
   "cardClaudeOwnFolderTitleThere": "再次登录{where}的 {account}",
+  "cardClaudeOwnFolderUseToken": "使用设置令牌",
   "cardClaudeOwnFolderWho": "请以 {organization} 中的 {account} 登录，让该账户保持同一登录。",
   "cardClaudeSwitchBody": "{from} 的额度已用完。这些工作在它上面运行。",
   "cardClaudeSwitchIdle": {

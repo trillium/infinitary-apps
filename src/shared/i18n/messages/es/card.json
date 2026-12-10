@@ -161,6 +161,7 @@
   "cardClaudeOwnFolderSignIn": "Iniciar sesión",
   "cardClaudeOwnFolderTitle": "Inicia sesión en {account} una vez más",
   "cardClaudeOwnFolderTitleThere": "Vuelve a iniciar sesión en {account} {where}",
+  "cardClaudeOwnFolderUseToken": "Usar un token de configuración",
   "cardClaudeOwnFolderWho": "Inicia sesión como {account} en {organization}, para que la cuenta conserve el mismo inicio de sesión.",
   "cardClaudeSwitchBody": "{from} agotó su asignación. Este trabajo se ejecuta en ella.",
   "cardClaudeSwitchIdle": {

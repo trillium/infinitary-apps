@@ -830,6 +830,7 @@
     <string name="cardClaudeOwnFolderSignIn">Se connecter</string>
     <string name="cardClaudeOwnFolderTitle">Connectez-vous encore une fois à %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">Reconnectez-vous une fois à %1$s %2$s</string>
+    <string name="cardClaudeOwnFolderUseToken">Utiliser un jeton de configuration</string>
     <string name="cardClaudeOwnFolderWho">Connectez-vous en tant que %1$s dans %2$s, pour que le compte garde la même connexion.</string>
     <string name="cardClaudeSwitchBody">%1$s a épuisé son allocation. Ce travail tourne dessus.</string>
     <plurals name="cardClaudeSwitchIdle">

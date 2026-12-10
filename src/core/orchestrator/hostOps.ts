@@ -152,11 +152,17 @@ export class HostOps {
   } | null = null;
   private secretsDecision: ((offer: string) => Promise<void>) | undefined;
   private eventScreen: ((arg: string | undefined) => void) | undefined;
+  private setupTokenChosen: ((accountKey: string) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
 
   /** The event screen's offer card turns the screen on (docs/automation.md, "Offering the screen"). */
   setEventScreen(turnOn: (arg: string | undefined) => void): void {
     this.eventScreen = turnOn;
+  }
+
+  /** A Claude sign-in card's Use a setup token opens that account's token path. */
+  setSetupTokenChosen(chosen: (accountKey: string) => void): void {
+    this.setupTokenChosen = chosen;
   }
 
   /** App-raised offer cards record a no across restarts (`OfferAnswers`, INF-9313 part 2). */
@@ -308,6 +314,10 @@ export class HostOps {
         if (this.core.hooks().turnOnSavedResets?.(effect.arg) === "ran") return {};
         return { effect: { kind: "open", target: "subscriptions", useSavedResets: effect.arg } };
       }
+      case "use-setup-token":
+        // The first mate is told in `CardActions`, which holds the clicked card.
+        if (effect.arg) this.setupTokenChosen?.(effect.arg);
+        return {};
       case "restore-account":
         return {
           effect: {

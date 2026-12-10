@@ -24,7 +24,8 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   The first mate and the crew keep writing short codes; the window draws them.
   Words written `name-number` link as the key does, with a hyphen or an en dash, in any case (`docs/task-keys.md`).
 - **Long names.**
-  In a dense row (a Tasks row, a board tile, the Cards list) a drawn key is cut with an ellipsis past 24 characters, and its accessible name keeps the whole key.
+  In a dense row (a Tasks row, a board tile, the Cards list, an Activity line) a drawn key is cut with an ellipsis past 24 characters, and its accessible name keeps the whole key.
+  An Activity line cuts it at half the line when that is shorter, so the line keeps its words.
   A column that sizes itself for keys sizes from the keys it lists, never from every project's name.
 - **Which words.**
   Only a key that is exactly a recorded task's key: a word shaped like a key that names no task (`F13-572` where no project F13 exists), a lowercase short code, or part of a longer word (`FI3-594-plan`) stays text.

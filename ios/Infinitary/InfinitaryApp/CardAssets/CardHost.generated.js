@@ -217434,8 +217434,14 @@ a:hover {
   }
   .inf-pictures > img { flex: none; margin: 0 0 var(--space-2); }
   .inf-pictures > img:first-of-type { order: -2; }
-  /* The line break after the lead: an empty line of its own. */
-  .inf-pictures::before { content: ""; order: -1; flex: 0 0 100%; height: 0; }
+  /* The line break after the lead: an empty line of its own. A group marked
+     data-inf-new draws its New tag as ::before, which this break's height
+     would flatten, so its break is ::after instead; from seven pictures on
+     ::after is the "+N" tile, and such a group has no break. */
+  .inf-pictures:not([data-inf-new])::before,
+  .inf-pictures[data-inf-new]:not(:has(> img:nth-of-type(7)))::after {
+    content: ""; order: -1; flex: 0 0 100%; height: 0;
+  }
   .inf-pictures > img:nth-of-type(n+2) {
     box-sizing: border-box; width: 88px; height: 60px; max-height: none;
     object-fit: cover; object-position: top;

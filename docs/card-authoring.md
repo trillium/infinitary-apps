@@ -489,6 +489,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   The first mate has no working copy, so a path in one of its cards is refused.
 - **Groups.**
   Several `<img>` inside `<figure class="inf-pictures">` are one group, laid out by the frame stylesheet alone (`FRAME_BASE_STYLE`): the first leads under the plain `img` rule (never past the body's width; over 360 px tall, shrunk to fit 360 px and letterboxed on `--bg-1`, whole), the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile counting the rest, and the author's `<figcaption>` is the group's caption.
+  The line break after the lead is the group's `::before`, or its `::after` when the group is marked `data-inf-new`, whose `::before` is the New tag; a marked group of seven or more pictures needs its `::after` for the `+N` tile, so it has no break and its first thumbnails sit beside a lead narrow enough to leave them room.
   A lone picture is a group of its own; a card holds as many groups as the answer needs.
   Because it is only the stylesheet, a body's own `data:` pictures in the same figure look identical.
 - **The viewer.**

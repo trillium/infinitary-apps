@@ -61,8 +61,9 @@ const LOG_ATTRIBUTES = SPELLINGS.map((spelling) => `data-${spelling}-log`);
  * none hides behind the "+N" tile, and nothing invites a click. Each selector
  * is at least as specific as the app's group rule it overrides
  * (`frameStylesheet.ts`) and comes after it, so it wins. The app's line break
- * after the lead is a group's `::before`, which on a group marked
- * `data-inf-new` is its New tag instead, so only an unmarked group loses it.
+ * after the lead is an unmarked group's `::before`, which the page drops; a
+ * group marked `data-inf-new` keeps `::before` for its New tag and breaks on
+ * its `::after` up to six pictures, a zero-size item in the page's column.
  *
  * A proof log's line is a button that opens the log's text in the app; that
  * text is never on the page, so the line draws as its words

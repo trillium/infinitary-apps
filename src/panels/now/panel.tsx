@@ -3,9 +3,11 @@ import {
   DEPENDENCY_VISUAL,
   focusWithRing,
   IconButton,
+  KeyLabelsContext,
   listEdges,
   MenuPanel,
   stepMenuFocus,
+  usePanelKeyLabels,
   usePopoverPresence,
 } from "@infinitary/ui";
 import {
@@ -149,6 +151,7 @@ export { Group } from "./group";
  */
 
 export default function TasksPanel({ reads, point, view, asks, rail, tasks, store }: PanelProps) {
+  const keyLabels = usePanelKeyLabels(reads);
   const [board, setBoard] = useState<PanelTaskBoard | null>(null);
   const [expanded, setExpanded] = useState<ReadonlySet<PanelGroup>>(() => new Set());
   const [found, setFound] = useState<{ query: string; tasks: PanelTaskRow[] }>({
@@ -914,7 +917,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   };
 
   return (
-    <>
+    <KeyLabelsContext.Provider value={keyLabels}>
       <style>{styles}</style>
       <div
         data-now=""
@@ -1109,7 +1112,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
             })}
         </div>
       </div>
-    </>
+    </KeyLabelsContext.Provider>
   );
 }
 

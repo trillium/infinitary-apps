@@ -58,6 +58,7 @@ export {
 // question in the task record's own sentences.
 export { feedRelativeAge } from "@shared/relativeAge";
 export { foldForSearch } from "@shared/searchText";
+export { displayTaskKey } from "@shared/taskKeys";
 // A task's pin (INF-3127): Pin and Unpin in the record's own words.
 export {
   PIN_LABEL,
@@ -115,6 +116,7 @@ export { Row, type RowProps } from "./panel/Row";
 // `tasks.board` and `tasks.search` links the keys its words write, and
 // resting on one or clicking it points at that task (`point`).
 export {
+  KeyLabelsContext,
   litTaskIn,
   type PanelTaskKeys,
   PanelTaskKeyText,
@@ -122,6 +124,8 @@ export {
   type TaskKeyLook,
   type TaskKeyProps,
   TaskKeyWords,
+  useDrawnKey,
+  usePanelKeyLabels,
   usePanelTaskKeys,
 } from "./panel/TaskKey";
 export { QuotaMeter, type QuotaMeterProps, type QuotaPace } from "./quota/QuotaMeter";

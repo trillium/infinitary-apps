@@ -89770,6 +89770,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "taskKeyNames": {
+            "type": "boolean"
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -102612,6 +102615,9 @@
               "sideBySideViews": {
                 "type": "boolean"
               },
+              "taskKeyNames": {
+                "type": "boolean"
+              },
               "ambientMusic": {
                 "type": "boolean"
               },
@@ -104592,6 +104598,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "taskKeyNames": {
+            "type": "boolean"
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -106473,7 +106482,7 @@
         "prefixItems": [
           {
             "minItems": 1,
-            "maxItems": 11,
+            "maxItems": 12,
             "type": "array",
             "items": {
               "type": "string",
@@ -106483,6 +106492,7 @@
                 "window-wash",
                 "window-size",
                 "crew-model-names",
+                "task-key-names",
                 "ambient-music",
                 "notifications",
                 "cost-limit",
@@ -107167,6 +107177,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "taskKeyNames": {
                 "type": "boolean"
               },
               "ambientMusic": {
@@ -126238,6 +126251,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -126925,6 +126939,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -156159,6 +156174,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -156846,6 +156862,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -157921,6 +157938,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "taskKeyNames": {
                 "type": "boolean"
               },
               "ambientMusic": {

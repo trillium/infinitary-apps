@@ -4595,6 +4595,8 @@
     <string name="settingsAppearanceSizeDescription">Text und alles drumherum größer machen.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Text und alles drumherum größer machen. %1$s ändert dieselbe Größe.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Text und alles drumherum größer machen. %1$s und %2$s ändern dieselbe Größe.</string>
+    <string name="settingsAppearanceTaskKeyNames">Aufgabenschlüssel mit Projektnamen schreiben</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">Aufgabenschlüssel lauten lighthouse-4 statt LIGH-4. Nur die Schreibweise ändert sich.</string>
     <string name="settingsAppearanceTheme">Design</string>
     <string name="settingsAppearanceThemeDark">Dunkel</string>
     <string name="settingsAppearanceThemeDescription">Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.</string>

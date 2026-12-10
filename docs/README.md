@@ -65,6 +65,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `live-prototype-security.md`: the sandbox review of agent-written HTML.
 - `task-board.md`: the task board, its lanes, tiles and keys.
 - `task-card-tabs.md`: the task card's tabs, the Crewmate tab's transcript and prompt, and Browser tabs.
+- `task-keys.md`: task keys, the Task keys setting that draws a project's name for its short code, and where the name is read back.
 - `project-focus.md`: the project focus, the top bar's project pill and what it narrows.
 
 ## The window

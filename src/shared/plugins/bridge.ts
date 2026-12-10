@@ -821,7 +821,15 @@ export type HostMessage =
    * control for the bridge's own question keys.
    */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "tasks";
+      keys: string[];
+      /** Each project's name part by short key: words written `name-number` link as the key. */
+      labels?: Record<string, string>;
+      /** Whether keys are drawn with their project's name part (the Task keys setting). */
+      named?: true;
+    }
   /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */

@@ -62,6 +62,8 @@ export type AppearanceSlice = {
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
+  /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
+  taskKeyNames: boolean;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
@@ -110,6 +112,7 @@ export type AppearanceSlice = {
   setCrewGrouping: (grouping: CrewGrouping) => void;
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
+  setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
   setAmbientVolume: (volume: number) => void;
@@ -137,6 +140,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     crewGrouping: appearance.crewGrouping ?? "computer",
     cardView: appearance.cardView ?? "stack",
     sideBySideViews: appearance.sideBySideViews ?? true,
+    taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -229,6 +233,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         crewGrouping: s.crewGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
+        taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -259,6 +264,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     crewGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
+    taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,
@@ -345,6 +351,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         ),
       }));
       saveAppearance("cardView", { cardView });
+    },
+    setTaskKeyNames: (taskKeyNames) => {
+      set({ taskKeyNames });
+      saveAppearance("taskKeyNames", { taskKeyNames });
     },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });

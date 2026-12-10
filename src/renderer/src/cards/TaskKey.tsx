@@ -4,6 +4,7 @@ import type { TaskView } from "@shared/tasks";
 import { useRef } from "react";
 import { useProjectFocus } from "../app/projectFocus";
 import { useShellStore } from "../app/store";
+import { useDrawnTaskKey, useProjectLabel, useTaskKeyNames } from "../app/taskKeyNames";
 import {
   ProjectKeyPart,
   SplitTaskKey,
@@ -99,9 +100,11 @@ function SplitKeyLink({
   const projectRest = useProjectRest(task.projectId);
   const lit = useLitTaskId() === task.id;
   const projectLit = useProjectLit(task.projectId);
+  const projectLabel = useProjectLabel(task.key);
   return (
     <SplitTaskKey
       {...(look ? { look } : {})}
+      projectLabel={projectLabel}
       lit={lit}
       projectLit={projectLit}
       numberText={numberText}
@@ -169,6 +172,11 @@ export function CardTaskKey({
   );
 }
 
+/** A task key as plain words, written as the window writes keys now (the Task keys setting). */
+export function DrawnTaskKey({ children }: { children: string }) {
+  return <>{useDrawnTaskKey(children)}</>;
+}
+
 /** How many of a first mate card's projects its head names before `+N` (#311). */
 export const HEAD_PROJECTS_SHOWN = 2;
 
@@ -176,9 +184,11 @@ export const HEAD_PROJECTS_SHOWN = 2;
 function CardProjectPart({ project, cardId }: { project: CardProject; cardId: string }) {
   const rest = useProjectRest(project.projectId);
   const lit = useProjectLit(project.projectId);
+  const shown = useTaskKeyNames().labels.get(project.key);
   return (
     <ProjectKeyPart
-      label={m.cardHeadProject({ key: project.key })}
+      shown={shown}
+      label={m.cardHeadProject({ key: shown ?? project.key })}
       lit={lit}
       onRest={rest}
       onOpen={(event) => {
@@ -267,9 +277,11 @@ export function KeyedText({
   look?: TaskKeyLook;
 }) {
   const links = useTaskLinks(text, own);
+  const { names } = useTaskKeyNames();
   return (
     <TaskKeyWords
       text={text}
+      names={names}
       linkFor={(key) => {
         const task = links.task(key);
         return task ? (

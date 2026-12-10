@@ -1,5 +1,6 @@
 import type { PanelFeedLine, PanelPoint, PanelProject, PanelProps } from "@infinitary/contracts";
 import {
+  displayTaskKey,
   feedRelativeAge,
   focusWithRing,
   litTaskIn,
@@ -184,6 +185,9 @@ const Row = memo(function Row({
   );
 });
 
+/** No name parts: keys are drawn as stored. */
+const NO_LABELS: ReadonlyMap<string, string> = new Map();
+
 export default function ActivityPanel({ reads, asks, rail, point, view }: PanelProps) {
   const [allLines, setLines] = useState<readonly PanelFeedLine[] | null>(null);
   // The board's projects, for the focused project's key; the key is a
@@ -250,13 +254,13 @@ export default function ActivityPanel({ reads, asks, rail, point, view }: PanelP
     rail.summarize([
       {
         line: newest.text.slice(0, SUMMARY_LINE_MAX),
-        lead: newest.taskKey,
+        lead: newest.taskKey && displayTaskKey(newest.taskKey, taskOf.labels ?? NO_LABELS),
         tone: newest.kind,
         feed: newest,
       },
       { text: feedRelativeAge(newest.at, now) },
     ]);
-  }, [rail, lines, newest, now]);
+  }, [rail, lines, newest, now, taskOf.labels]);
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { PINNED_MARK_LABEL } from "@shared/taskPin";
 import { taskStatusLabel } from "@shared/taskPresentation";
+import { useDrawnTaskKey } from "../../app/taskKeyNames";
 import { PinGlyph } from "../../design/core/PinGlyph";
 import { TaskFactRows } from "../../design/core/TaskFacts";
 import { TaskStatusMark } from "../../design/core/TaskStatusMark";
@@ -38,6 +39,7 @@ import "./summary.css";
  */
 export function CrewSummary({ taskId, facts }: { taskId: string; facts: CrewFacts }) {
   const shown = useCrewRecord(taskId, facts);
+  const shownKey = useDrawnTaskKey(shown.key);
   const dependencies = facts.task.waits?.filter((wait) => wait.kind === "dependency");
   const blocked = dependencies
     ? dependencies.flatMap((wait) => wait.taskKeys ?? [])
@@ -50,7 +52,7 @@ export function CrewSummary({ taskId, facts }: { taskId: string; facts: CrewFact
     <div className="fm-crew-summary" data-crew-summary={taskId} role="status">
       <div className="head">
         <span className="key" data-crew-summary-key="">
-          {shown.key}
+          {shownKey}
         </span>
         {facts.task.pinnedAt !== undefined && (
           <span
@@ -125,6 +127,22 @@ function FilingVerdict({ verdict }: { verdict: string | undefined }) {
   );
 }
 
+/** A task's key as a quiet link to its record, drawn as the window draws keys now (the Task keys setting). */
+function KeyLink({
+  task,
+  children,
+}: {
+  task: Parameters<typeof openTaskFromKey>[0];
+  children: string;
+}) {
+  const shown = useDrawnTaskKey(children);
+  return (
+    <TaskKey look="quiet" shown={shown} onRest={() => {}} onOpen={() => void openTaskFromKey(task)}>
+      {children}
+    </TaskKey>
+  );
+}
+
 /** The task a reviewer is reading, named whether or not the stage can draw its circle. */
 function Reviewing({ builderId }: { builderId: string }) {
   const builder = useBoardTasks().find((row) => row.id === builderId);
@@ -132,9 +150,7 @@ function Reviewing({ builderId }: { builderId: string }) {
     <div className="blocked" data-crew-reviewing="">
       <span className="label">{m.crewSummaryReviewing()}</span>
       {builder ? (
-        <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(builder)}>
-          {builder.key}
-        </TaskKey>
+        <KeyLink task={builder}>{builder.key}</KeyLink>
       ) : (
         <span className="key" data-crew-reviewing-key="">
           {m.crewSummaryAnotherTask()}
@@ -154,9 +170,7 @@ function PartOf({ parentId }: { parentId: string }) {
   return (
     <div className="blocked" data-crew-part-of="">
       <span className="label">{m.crewSummaryPartOf()}</span>
-      <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(program)}>
-        {program.key}
-      </TaskKey>
+      <KeyLink task={program}>{program.key}</KeyLink>
     </div>
   );
 }
@@ -193,9 +207,7 @@ function ProgramParts({ programId }: { programId: string }) {
           <div className="running" data-crew-program-running="">
             {running.map((part) => (
               <span key={part.id} className="part">
-                <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(part)}>
-                  {part.key}
-                </TaskKey>
+                <KeyLink task={part}>{part.key}</KeyLink>
                 {part.place?.where && <span className="where"> {part.place.where}</span>}
               </span>
             ))}
@@ -221,9 +233,7 @@ function BlockedBy({ keys }: { keys: readonly string[] }) {
         return (
           <span key={key} className="wait" data-crew-blocked-wait={key}>
             {task ? (
-              <TaskKey look="quiet" onRest={() => {}} onOpen={() => void openTaskFromKey(task)}>
-                {key}
-              </TaskKey>
+              <KeyLink task={task}>{key}</KeyLink>
             ) : (
               <span className="key" data-crew-blocked-key="">
                 {key}

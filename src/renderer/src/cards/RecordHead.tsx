@@ -6,6 +6,7 @@ import { partWordOf, recordAttentionOf, recordClosedLineOf } from "@shared/recor
 import { taskStatusOf } from "@shared/taskPresentation";
 import type { TaskDetail, TaskView } from "@shared/tasks";
 import { type ReactNode, useRef, useState } from "react";
+import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Age, useMinute } from "../design/core/TaskFacts";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { openTaskFromKey } from "../plugins/point/openTask";
@@ -277,6 +278,7 @@ function PartRow({ part }: { part: TaskView }) {
     rest(anchor);
   };
   const key = part.key || part.id;
+  const shownKey = useDrawnTaskKey(key);
   return (
     <li>
       <button
@@ -311,7 +313,7 @@ function PartRow({ part }: { part: TaskView }) {
       >
         <TaskStatusMark reading={taskStatusOf(part)} nativeTitle={false} />
         <span className="title">{part.title}</span>
-        <span className="key">{key}</span>
+        <span className="key">{shownKey}</span>
         <span className="word">{partWordOf(part)}</span>
       </button>
     </li>

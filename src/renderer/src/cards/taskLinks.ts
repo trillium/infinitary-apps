@@ -1,8 +1,9 @@
 import { TASK_KEYS_PER_READ } from "@shared/channels/tasks";
 import type { FrameTaskPoint } from "@shared/plugins/bridge";
-import { taskKeysIn } from "@shared/taskKeys";
+import { taskKeysNamedIn } from "@shared/taskKeys";
 import type { TaskBoard, TaskView } from "@shared/tasks";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useTaskKeyNames } from "../app/taskKeyNames";
 import { useLitTaskId } from "../plugins/point/litTask";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
@@ -19,6 +20,10 @@ export type TaskLinks = {
   keys: readonly string[];
   lit: string | null;
   task: (key: string) => TaskView | undefined;
+  /** Each project's name part by short key: the bridge links words written by name. */
+  labels?: Readonly<Record<string, string>>;
+  /** Whether keys are drawn with those names (the Task keys setting). */
+  named?: boolean;
 };
 
 const NO_KEYS: readonly string[] = [];
@@ -201,7 +206,8 @@ export function linkedKeys(
 
 /** Finds which of the keys `text` writes are recorded tasks, leaving out `own`'s on its record (`linkedKeys`). */
 export function useTaskLinks(text: string, own?: string): TaskLinks {
-  const wanted = useMemo(() => taskKeysIn(text).join(" "), [text]);
+  const { names, labels } = useTaskKeyNames();
+  const wanted = useMemo(() => taskKeysNamedIn(text, names).join(" "), [text, names]);
   useEffect(() => (wanted ? taskKeyIndex.watch(wanted.split(" ")) : undefined), [wanted]);
   const seen = useSyncExternalStore(
     taskKeyIndex.subscribe,
@@ -223,7 +229,12 @@ export function useTaskLinks(text: string, own?: string): TaskLinks {
   const litId = useLitTaskId();
   const litKey = litId === null ? undefined : taskKeyIndex.keyOf(litId);
   const lit = litKey !== undefined && keys.includes(litKey) ? litKey : null;
-  return useMemo(() => ({ keys, lit, task }), [keys, lit, task]);
+  const named = labels.size > 0;
+  const nameRecord = useMemo(() => Object.fromEntries(names), [names]);
+  return useMemo(
+    () => ({ keys, lit, task, labels: nameRecord, named }),
+    [keys, lit, task, nameRecord, named],
+  );
 }
 
 /** What a body's frame is shown in: its card, with a thread beside it when one is open. */

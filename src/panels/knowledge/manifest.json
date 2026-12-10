@@ -14,7 +14,8 @@
     "knowledge.directions",
     "knowledge.direction",
     "tasks.board",
-    "tasks.search"
+    "tasks.search",
+    "settings.current"
   ],
   "cards": {
     "browser": { "view": "browser", "title": "Knowledge", "width": "wide", "height": "fill" }

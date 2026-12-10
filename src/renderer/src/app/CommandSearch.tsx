@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { displayTaskKey } from "@shared/taskKeys";
 import type React from "react";
 import {
   Fragment,
@@ -28,6 +29,7 @@ import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchR
 import { useProjectFocus } from "./projectFocus";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
+import { useTaskKeyNames } from "./taskKeyNames";
 
 export function CommandSearch() {
   const open = useShellStore((s) => s.commandSearchOpen);
@@ -95,6 +97,7 @@ function SearchPanel({
   }
   const includeCards = cardsOnly || query.trim() !== "";
   const { projectNames } = useProjectFocus();
+  const { labels } = useTaskKeyNames();
   useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
 
@@ -116,7 +119,13 @@ function SearchPanel({
   const cards = includeCards
     ? cardSearchRows(shell, query, (card) => {
         const task = cardTaskOf(card);
-        return task ? { project: projectNames.get(task.projectId), key: task.key } : {};
+        return task
+          ? {
+              project: projectNames.get(task.projectId),
+              key: task.key,
+              shownKey: displayTaskKey(task.key, labels),
+            }
+          : {};
       })
     : [];
   // Each kept first mate by its computer's name, after the window's commands.

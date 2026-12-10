@@ -117,6 +117,13 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
+  /* A drawn key is cut past 24 characters or half the line, so a long project name leaves the line its words (design skill, TaskKey, "Long names"). */
+  display: inline-block;
+  max-width: min(24ch, 50%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 /* The keyboard reads every line whole, as the pointer reads one. The
    list fills the frame, which would cut a ring drawn outside it, and its

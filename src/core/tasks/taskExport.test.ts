@@ -278,6 +278,28 @@ describe("the task export (task-system P5)", () => {
     expect(target.list()).toEqual([]);
   });
 
+  // A stored key is checked exactly, so a local project whose name is the
+  // imported key's prefix does not make the key "taken".
+  it("does not read an imported key as a local project's name", () => {
+    const bundle = parseTaskExport(exportTaskRecords(populated().tasks, 5_000));
+    const db = openInMemoryDatabase();
+    seedProject(db, {
+      id: "local",
+      name: "Nia",
+      path: "/fleet/local",
+      delivery: "direct-pr",
+      addedAt: 1,
+      key: "LOC",
+    });
+    const target = new TaskService({
+      db,
+      repos: { get: () => ({ delivery: "direct-pr" as const }) },
+      strict: true,
+    });
+    target.create({ id: "mine", title: "Mine", prompt: "p", repoId: "local" });
+    expect(() => target.archive.importRecords(bundle)).not.toThrow();
+  });
+
   // Pinned before the task service splits into its owners (INF-2625's plan,
   // the task service row): every reference the bundle names must resolve,
   // and a refusal writes nothing.

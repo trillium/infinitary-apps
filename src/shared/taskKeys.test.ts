@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { splitTaskKey, TASK_KEYS_MAX, taskKeyParts, taskKeysIn } from "./taskKeys";
+import {
+  displayTaskKey,
+  projectNameParts,
+  splitTaskKey,
+  storedKeyOfNamed,
+  TASK_KEYS_MAX,
+  taskKeyParts,
+  taskKeysIn,
+  taskKeysNamedIn,
+} from "./taskKeys";
 
 describe("taskKeysIn", () => {
   it("finds every key, once each, in order", () => {
@@ -73,5 +82,98 @@ describe("splitTaskKey", () => {
     expect(splitTaskKey("inf-9854")).toBeNull();
     expect(splitTaskKey("INF-9854-plan")).toBeNull();
     expect(splitTaskKey("")).toBeNull();
+  });
+});
+
+// FORK-89's approved plan: the name part of a project's key, from its name.
+describe("projectNameParts", () => {
+  const projects = [
+    { key: "LIGH", name: "Lighthouse" },
+    { key: "HARB", name: "Harbor lights" },
+    { key: "SCR", name: "Scratch" },
+  ];
+
+  it("writes each name lowercase with whitespace as hyphens", () => {
+    expect(projectNameParts(projects)).toEqual(
+      new Map([
+        ["LIGH", "lighthouse"],
+        ["HARB", "harbor-lights"],
+        ["SCR", "scratch"],
+      ]),
+    );
+  });
+
+  it("keeps the short key of a project whose name is empty", () => {
+    expect([...projectNameParts([{ key: "AB", name: "   " }]).keys()]).toEqual([]);
+  });
+
+  it("keeps the short key of both projects that share a name, in any case", () => {
+    const parts = projectNameParts([
+      { key: "AA", name: "Web app" },
+      { key: "BB", name: "web  APP" },
+      { key: "CC", name: "Other" },
+    ]);
+    expect([...parts.keys()]).toEqual(["CC"]);
+  });
+
+  it("keeps the short key of a project whose name equals another project's short key", () => {
+    const parts = projectNameParts([
+      { key: "NAV", name: "Voice recorder" },
+      { key: "TK", name: "NAV" },
+    ]);
+    expect([...parts.keys()]).toEqual(["NAV"]);
+  });
+});
+
+describe("displayTaskKey", () => {
+  const parts = new Map([["LIGH", "lighthouse"]]);
+  it("draws the name part before the number", () => {
+    expect(displayTaskKey("LIGH-4", parts)).toBe("lighthouse-4");
+  });
+  it("keeps a key whose project has no name part, and anything that is not a key", () => {
+    expect(displayTaskKey("SCR-1165", parts)).toBe("SCR-1165");
+    expect(displayTaskKey("first mate", parts)).toBe("first mate");
+  });
+});
+
+// A name, an en dash and a number: the form a person types.
+describe("storedKeyOfNamed", () => {
+  const parts = new Map([
+    ["LIGH", "lighthouse"],
+    ["HARB", "harbor-lights"],
+  ]);
+  it.each(["lighthouse-4", "Lighthouse-4", "LIGHTHOUSE – 4", "lighthouse 4", "lighthouse – 4"])(
+    "reads %s as LIGH-4",
+    (input) => {
+      expect(storedKeyOfNamed(input, parts)).toBe("LIGH-4");
+    },
+  );
+  it("reads a name with hyphens or spaces in it", () => {
+    expect(storedKeyOfNamed("harbor lights 89", parts)).toBe("HARB-89");
+    expect(storedKeyOfNamed("harbor-lights-89", parts)).toBe("HARB-89");
+  });
+  it("names nothing for an unknown name or no number", () => {
+    expect(storedKeyOfNamed("scratch-1", parts)).toBeNull();
+    expect(storedKeyOfNamed("lighthouse", parts)).toBeNull();
+  });
+});
+
+describe("text with names in it", () => {
+  const parts = new Map([["LIGH", "lighthouse"]]);
+  it("finds a stored key and a name-number, each once, as the stored key", () => {
+    expect(taskKeysNamedIn("Lighthouse-4 and LIGH-4, then lighthouse–5; ligh-9", parts)).toEqual([
+      "LIGH-4",
+      "LIGH-5",
+    ]);
+  });
+  it("cuts both forms out of the words, keeping what was written", () => {
+    expect(taskKeyParts("see lighthouse-4.", () => true, parts)).toEqual([
+      { text: "see " },
+      { key: "LIGH-4", written: "lighthouse-4" },
+      { text: "." },
+    ]);
+  });
+  it("leaves a name that is part of a longer word", () => {
+    expect(taskKeysNamedIn("lighthouse-4-plan xlighthouse-4", parts)).toEqual([]);
   });
 });

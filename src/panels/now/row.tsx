@@ -1,11 +1,14 @@
 import type { PanelTaskRow } from "@infinitary/contracts";
 import {
+  displayTaskKey,
+  KeyLabelsContext,
   PanelExpandChevron,
   PinGlyph,
   pinActionLabel,
   TaskStatusMark,
   taskStatusLabel,
   taskStatusOf,
+  useDrawnKey,
   useRestLabel,
 } from "@infinitary/ui";
 import {
@@ -14,6 +17,7 @@ import {
   memo,
   type ReactNode,
   useCallback,
+  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -105,6 +109,8 @@ export const Row = memo(function Row({
   onFold?: ((ids: readonly string[], on: boolean) => void) | undefined;
 }) {
   painted.rows += 1;
+  const drawn = useDrawnKey(task.key);
+  const labels = useContext(KeyLabelsContext);
   const segments = bar ? barSegments(bar) : [];
   // The rest follows the pointer between the row and its bar's segments: a
   // segment that names a part rests on that part, the rest of the row, and
@@ -120,12 +126,12 @@ export const Row = memo(function Row({
   const place = task.place ? ` · ${task.place.where}` : "";
   const waiting =
     task.blockedBy.length > 0
-      ? ` · ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.join(", ") })}`
+      ? ` · ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.map((key) => displayTaskKey(key, labels)).join(", ") })}`
       : "";
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
   const partsWords = parts ? ` · ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
   const shutWords = shut ? ` · ${ROW_COLLAPSED_WORDS}` : "";
-  const label = `${task.key} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${waiting}${partsWords}${shutWords}`;
+  const label = `${drawn} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${waiting}${partsWords}${shutWords}`;
   const row = (
     <button
       type="button"
@@ -161,7 +167,7 @@ export const Row = memo(function Row({
       </span>
       <span className="title" data-now-title="">
         <span className="title-key" data-now-title-key="">
-          {`${task.key} `}
+          {`${drawn} `}
         </span>
         <span data-now-title-text="">{task.title}</span>
         {word && (
@@ -247,7 +253,7 @@ function RowFold({
     observer.observe(box);
     return () => observer.disconnect();
   }, [box]);
-  const label = foldLabel(shut, task.key);
+  const label = foldLabel(shut, useDrawnKey(task.key));
   const rest = useRestLabel(folds ? label : undefined);
   const restRef = rest.ref;
   // One stable ref, so a paint hands it no new element to set.
@@ -334,7 +340,7 @@ function RowPin({
   onBlurRow?: (row: HTMLElement) => void;
 }) {
   const pinned = isPinned(task);
-  const label = pinActionLabel(pinned, task.key);
+  const label = pinActionLabel(pinned, useDrawnKey(task.key));
   const rest = useRestLabel(label);
   return (
     <button
@@ -387,6 +393,7 @@ function RowStart({
   onFocusStart?: (start: HTMLElement, row: HTMLElement, task: PanelTaskRow) => void;
   onBlurRow?: (row: HTMLElement) => void;
 }) {
+  const drawnKey = useDrawnKey(task.key);
   const rest = useRestLabel(reason ?? undefined, { fact: true });
   const off = reason !== null || busy;
   return (
@@ -395,7 +402,7 @@ function RowStart({
       data-now-start={task.id}
       data-now-control=""
       tabIndex={-1}
-      aria-label={`${label} ${task.key}`}
+      aria-label={`${label} ${drawnKey}`}
       aria-disabled={off ? "true" : undefined}
       aria-description={reason ?? undefined}
       {...rest}

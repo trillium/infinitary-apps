@@ -957,7 +957,15 @@ export class TaskService {
       const targets = named.map(([kind, ref]) => [kind, ref, this.resolve(ref)] as const);
       this.writer.store.insert({ ...record, shape: stored });
       for (const [kind, ref, target] of targets)
-        recordReference(this.writer, record, kind, ref, target, actor, at);
+        recordReference(
+          this.writer,
+          record,
+          kind,
+          target ? keyOrId(target) : ref,
+          target,
+          actor,
+          at,
+        );
       this.writer.touch(record.id);
       // The insert writes the fixed columns; the computer rides the same
       // write as a patch, so one change carries the row and its placement.

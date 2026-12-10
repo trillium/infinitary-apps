@@ -103335,6 +103335,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make text and everything around it larger. ${larger} and ${smaller} change the same size.`;
   }
+  function settingsAppearanceTaskKeyNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة مفاتيح المهام باسم المشروع`;
+      case "de":
+        return `Aufgabenschlüssel mit Projektnamen schreiben`;
+      case "es":
+        return `Escribir las claves de tareas con el nombre del proyecto`;
+      case "fr":
+        return `Écrire les clés de tâche avec le nom du projet`;
+      case "ja":
+        return `タスクキーにプロジェクト名を使う`;
+      case "ko":
+        return `작업 키를 프로젝트 이름으로 표시`;
+      case "pt-BR":
+        return `Escrever as chaves de tarefa com o nome do projeto`;
+      case "ru":
+        return `Писать ключи задач с названием проекта`;
+      case "vi":
+        return `Viết mã nhiệm vụ bằng tên dự án`;
+      case "zh-Hans":
+        return `用项目名称书写任务键`;
+      case "zh-Hant":
+        return `用專案名稱書寫工作鍵`;
+      case "en-XA":
+        return `[Ŵŕîţé ţášķ ķéýš ŵîţĥ þŕöĵéçţ ñáɱéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write task keys with project names‬`;
+    }
+    return `Write task keys with project names`;
+  }
+  function settingsAppearanceTaskKeyNamesDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر مفاتيح المهام هكذا lighthouse-4 بدلًا من LIGH-4. تتغير طريقة الكتابة فقط.`;
+      case "de":
+        return `Aufgabenschlüssel lauten lighthouse-4 statt LIGH-4. Nur die Schreibweise ändert sich.`;
+      case "es":
+        return `Las claves de tareas dicen lighthouse-4 en lugar de LIGH-4. Solo cambia cómo se escriben.`;
+      case "fr":
+        return `Les clés de tâche s'écrivent lighthouse-4 au lieu de LIGH-4. Seule leur écriture change.`;
+      case "ja":
+        return `タスクキーが LIGH-4 ではなく lighthouse-4 と表示されます。変わるのは表記だけです。`;
+      case "ko":
+        return `작업 키가 LIGH-4 대신 lighthouse-4로 표시됩니다. 표기만 바뀝니다.`;
+      case "pt-BR":
+        return `As chaves de tarefa aparecem como lighthouse-4 em vez de LIGH-4. Só muda a forma de escrever.`;
+      case "ru":
+        return `Ключи задач выглядят как lighthouse-4 вместо LIGH-4. Меняется только написание.`;
+      case "vi":
+        return `Mã nhiệm vụ hiện là lighthouse-4 thay vì LIGH-4. Chỉ cách viết thay đổi.`;
+      case "zh-Hans":
+        return `任务键显示为 lighthouse-4,而不是 LIGH-4。只改变写法。`;
+      case "zh-Hant":
+        return `工作鍵顯示為 lighthouse-4,而不是 LIGH-4。只改變寫法。`;
+      case "en-XA":
+        return `[Ţášķ ķéýš ŕéáð ļîĝĥţĥöûšé-4 îñšţéáð öƒ ĻÎĜĤ-4. Öñļý ĥöŵ ţĥéý áŕé ŵŕîţţéñ çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.‬`;
+    }
+    return `Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.`;
+  }
   function settingsAppearanceTheme() {
     switch (currentLanguage()) {
       case "ar":
@@ -196778,6 +196840,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceSizeDescription,
     settingsAppearanceSizeDescriptionKey,
     settingsAppearanceSizeDescriptionKeys,
+    settingsAppearanceTaskKeyNames,
+    settingsAppearanceTaskKeyNamesDescription,
     settingsAppearanceTheme,
     settingsAppearanceThemeDark,
     settingsAppearanceThemeDescription,
@@ -202344,6 +202408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceSizeDescription": [],
     "settingsAppearanceSizeDescriptionKey": ["key"],
     "settingsAppearanceSizeDescriptionKeys": ["larger", "smaller"],
+    "settingsAppearanceTaskKeyNames": [],
+    "settingsAppearanceTaskKeyNamesDescription": [],
     "settingsAppearanceTheme": [],
     "settingsAppearanceThemeDark": [],
     "settingsAppearanceThemeDescription": [],
@@ -209190,19 +209256,65 @@ ${FRAME_TAG_SCRIPT}
     node.parentNode.replaceChild(parts, node);
     return true;
   }
+  // The words a key is drawn with: its project part as the project's name
+  // while the host says to (the Task keys setting), else the key as stored.
+  function drawnProject(key) {
+    var cut = key.indexOf("-");
+    var label = keys.named && keys.labels && Object.prototype.hasOwnProperty.call(keys.labels, key.slice(0, cut)) ? keys.labels[key.slice(0, cut)] : null;
+    return label === null ? key.slice(0, cut) : label;
+  }
+  // Links a name and number the words write, \`lighthouse-4\`, as the key's
+  // two links, for a key the host named; answers the text nodes left around.
+  function linkNames(node) {
+    if (!keys.known || !keys.nameRe) return [node];
+    var text = node.nodeValue;
+    var parts = null;
+    var rest = [];
+    var at = 0;
+    var match;
+    keys.nameRe.lastIndex = 0;
+    while ((match = keys.nameRe.exec(text))) {
+      var cut = Math.max(match[0].lastIndexOf("-"), match[0].lastIndexOf("–"));
+      var short = keys.byName[match[0].slice(0, cut).toLowerCase()];
+      var key = short ? short + "-" + Number(match[0].slice(cut + 1)) : null;
+      if (!key || !keys.known[key]) continue;
+      parts = parts || document.createDocumentFragment();
+      if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
+      parts.appendChild(keyParts(key));
+      at = match.index + match[0].length;
+    }
+    if (!parts) return [node];
+    if (at < text.length) rest.push(parts.appendChild(document.createTextNode(text.slice(at))));
+    node.parentNode.replaceChild(parts, node);
+    return rest;
+  }
+  // A key already linked is drawn as the setting says now.
+  function relabel() {
+    document.querySelectorAll("span[data-inf-key]").forEach(function (whole) {
+      var key = whole.getAttribute("data-inf-key");
+      var drawn = drawnProject(key) + key.slice(key.indexOf("-"));
+      whole.querySelectorAll("a[data-inf-key-part]").forEach(function (part) {
+        if (part.getAttribute("aria-label") !== drawn) part.setAttribute("aria-label", drawn);
+        if (part.getAttribute("data-inf-key-part") === "project" && part.textContent !== drawnProject(key)) part.textContent = drawnProject(key);
+      });
+    });
+    sizeWatch.takeRecords();
+    keyWatch.takeRecords();
+  }
   // A key as its two links (#311), each named by the whole key, so either
   // Tab stop reads as the key; the span keeps the parts on one line.
   function keyParts(key) {
     var whole = document.createElement("span");
     whole.setAttribute("data-inf-key", key);
     var cut = key.indexOf("-");
-    [["project", key.slice(0, cut)], ["number", key.slice(cut)]].forEach(function (pair) {
+    var drawn = drawnProject(key) + key.slice(cut);
+    [["project", drawnProject(key)], ["number", key.slice(cut)]].forEach(function (pair) {
       var part = document.createElement("a");
       part.setAttribute("data-inf-task", key);
       part.setAttribute("data-inf-key-part", pair[0]);
       part.setAttribute("role", "link");
       part.setAttribute("tabindex", "0");
-      part.setAttribute("aria-label", key);
+      part.setAttribute("aria-label", drawn);
       part.textContent = pair[1];
       whole.appendChild(part);
     });
@@ -209248,7 +209360,7 @@ ${FRAME_TAG_SCRIPT}
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var node = walker.nextNode(); node; node = walker.nextNode()) {
       var words = node.nodeValue;
-      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf("://") >= 0)) continue;
+      if (!(named && (words.indexOf("-") >= 0 || words.indexOf("–") >= 0)) && !(addresses.on && words.indexOf("://") >= 0)) continue;
       if (!node.parentElement || node.parentElement.closest(UNLINKED)) continue;
       found.push(node);
     }
@@ -209256,7 +209368,15 @@ ${FRAME_TAG_SCRIPT}
     found.forEach(function (text) {
       var rest = addresses.on ? linkAddresses(text) : [text];
       if (rest[0] !== text) linked = true;
-      if (named) rest.forEach(function (part) { if (linkText(part)) linked = true; });
+      if (named) {
+        var after = [];
+        rest.forEach(function (part) {
+          var around = linkNames(part);
+          if (around[0] !== part) linked = true;
+          after = after.concat(around);
+        });
+        after.forEach(function (part) { if (linkText(part)) linked = true; });
+      }
     });
     if (!linked) return;
     markLit();
@@ -210645,7 +210765,7 @@ ${FRAME_TAG_SCRIPT}
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
-  var keys = { known: null, rested: null, quiet: null, lit: null };
+  var keys = { known: null, rested: null, quiet: null, lit: null, labels: null, named: false, nameRe: null, byName: {} };
   var entries = { known: null };
   var addresses = { on: false };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
@@ -210898,8 +211018,33 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (typeof key === "string") { known[key] = true; any = true; }
       });
       keys.known = any ? known : null;
+      // Each project's name part by short key: written words link as the key, and
+      // \`named\` says whether the key is drawn with it.
+      keys.labels = null;
+      keys.nameRe = null;
+      keys.byName = {};
+      keys.named = data.named === true;
+      if (data.labels && typeof data.labels === "object") {
+        var wanted = [];
+        Object.keys(data.labels).forEach(function (project) {
+          var label = data.labels[project];
+          if (typeof label !== "string" || !label) return;
+          keys.labels = keys.labels || {};
+          keys.labels[project] = label;
+          keys.byName[label.toLowerCase()] = project;
+          // A character that is not a letter or digit is escaped, as a pattern needs it (no backslash is written here: this is a template).
+          wanted.push(label.toLowerCase().replace(/[^a-z0-9_-]/g, function (c) { return String.fromCharCode(92) + c; }));
+        });
+        if (wanted.length) {
+          wanted.sort(function (a, b) { return b.length - a.length; });
+          keys.nameRe = new RegExp("(?<![A-Za-z0-9_-])(?:" + wanted.join("|") + ")[-–][0-9]{1,9}(?![A-Za-z0-9_-])", "gi");
+        }
+      }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else linkWords();
+      else {
+        relabel();
+        linkWords();
+      }
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -211373,7 +211518,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-FgdToCGX21HV9gOs4Q1VhdsWmxGKBhTofU5lWTCglFM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-A7iyW10aNlvm1YlHrDqd4f9QD+BR4YqqNmVW97j+4tA=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
@@ -213452,6 +213597,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "crew-model-names": true,
     "crew-grouping": true,
     "side-by-side-views": true,
+    "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
     "ambient-own-style": true,
@@ -227623,6 +227769,7 @@ ${startersHtml()}`;
     "window-wash",
     "window-size",
     "crew-model-names",
+    "task-key-names",
     "ambient-music",
     "notifications",
     "cost-limit",

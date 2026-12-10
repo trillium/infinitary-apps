@@ -14,6 +14,7 @@ import type { ComputerMoveView, DropEffects, MoveDestination, MoveOptions } from
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
+import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
@@ -70,7 +71,8 @@ export function RecordPaneChrome({
   /** Title, tabs and body give way together while the top row stays pinned. */
   middle?: React.ReactNode;
 }) {
-  const keyCut = useCutWords(taskKey ?? undefined);
+  const shownKey = useDrawnTaskKey(taskKey ?? "");
+  const keyCut = useCutWords(taskKey ? shownKey : undefined);
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const heading = (
@@ -137,7 +139,7 @@ export function RecordPaneChrome({
         )}
         {!findField && taskKey && (
           <span data-record-key="" {...keyCut} style={{ ...keyText, flex: 1 }}>
-            {keyLink ?? taskKey}
+            {keyLink ?? shownKey}
           </span>
         )}
         {/* One wrapper whether or not the pin shows, so the corner's Hide is
@@ -145,7 +147,7 @@ export function RecordPaneChrome({
         <span style={{ display: "inline-flex", alignItems: "center", marginInlineStart: "auto" }}>
           {pin && taskKey ? (
             <IconButton
-              label={pinActionLabel(pin.pinned, taskKey)}
+              label={pinActionLabel(pin.pinned, shownKey)}
               size={28}
               data-record-pin={pin.pinned ? "pinned" : "unpinned"}
               aria-pressed={pin.pinned ? "true" : "false"}
@@ -268,6 +270,7 @@ export function RecordPaneFooter({
   move?: RecordMove;
   closeDone?: RecordCloseDone;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const [confirming, setConfirming] = useState<"drop" | "close-done" | null>(null);
   const [closingDone, setClosingDone] = useState(false);
   const [pending, setPending] = useState<TaskLifecycleOp | null>(null);
@@ -405,8 +408,8 @@ export function RecordPaneFooter({
   const asking = confirming === "drop" && end !== null;
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm(taskKey);
-  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
+  if (askingDone) confirmLine = closeDoneConfirm(drawnKey);
+  else if (asking) confirmLine = dropQuestionOf(drawnKey, end, effects);
 
   let endButton: React.ReactNode = null;
   let nextButton: React.ReactNode = null;
@@ -604,7 +607,7 @@ export function RecordPaneFooter({
           pending={pending === "answer-done"}
           data-answer-done-control=""
           {...doneKeys}
-          note={answerDoneRest(taskKey)}
+          note={answerDoneRest(drawnKey)}
           onClick={() => run("answer-done")}
         >
           {RECORD_NEXT_LABELS["answer-done"]}
@@ -714,6 +717,7 @@ function MovePicker({
   disabled: boolean;
   onChoose: (id: string) => void;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const group = useRef<HTMLDivElement>(null);
   const takers = destinations.filter((destination) => !destination.unavailable);
   const first = takers[0]?.id ?? destinations[0]?.id;
@@ -744,7 +748,7 @@ function MovePicker({
     <div
       ref={group}
       role="radiogroup"
-      aria-label={`${MOVE_LABELS.to} ${taskKey}`}
+      aria-label={`${MOVE_LABELS.to} ${drawnKey}`}
       onKeyDown={onKeyDown}
       style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}
     >

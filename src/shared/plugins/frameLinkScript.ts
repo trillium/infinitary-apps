@@ -146,19 +146,65 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     node.parentNode.replaceChild(parts, node);
     return true;
   }
+  // The words a key is drawn with: its project part as the project's name
+  // while the host says to (the Task keys setting), else the key as stored.
+  function drawnProject(key) {
+    var cut = key.indexOf("-");
+    var label = keys.named && keys.labels && Object.prototype.hasOwnProperty.call(keys.labels, key.slice(0, cut)) ? keys.labels[key.slice(0, cut)] : null;
+    return label === null ? key.slice(0, cut) : label;
+  }
+  // Links a name and number the words write, \`lighthouse-4\`, as the key's
+  // two links, for a key the host named; answers the text nodes left around.
+  function linkNames(node) {
+    if (!keys.known || !keys.nameRe) return [node];
+    var text = node.nodeValue;
+    var parts = null;
+    var rest = [];
+    var at = 0;
+    var match;
+    keys.nameRe.lastIndex = 0;
+    while ((match = keys.nameRe.exec(text))) {
+      var cut = Math.max(match[0].lastIndexOf("-"), match[0].lastIndexOf("\u2013"));
+      var short = keys.byName[match[0].slice(0, cut).toLowerCase()];
+      var key = short ? short + "-" + Number(match[0].slice(cut + 1)) : null;
+      if (!key || !keys.known[key]) continue;
+      parts = parts || document.createDocumentFragment();
+      if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
+      parts.appendChild(keyParts(key));
+      at = match.index + match[0].length;
+    }
+    if (!parts) return [node];
+    if (at < text.length) rest.push(parts.appendChild(document.createTextNode(text.slice(at))));
+    node.parentNode.replaceChild(parts, node);
+    return rest;
+  }
+  // A key already linked is drawn as the setting says now.
+  function relabel() {
+    document.querySelectorAll("span[data-inf-key]").forEach(function (whole) {
+      var key = whole.getAttribute("data-inf-key");
+      var drawn = drawnProject(key) + key.slice(key.indexOf("-"));
+      whole.querySelectorAll("a[data-inf-key-part]").forEach(function (part) {
+        if (part.getAttribute("aria-label") !== drawn) part.setAttribute("aria-label", drawn);
+        if (part.getAttribute("data-inf-key-part") === "project" && part.textContent !== drawnProject(key)) part.textContent = drawnProject(key);
+      });
+    });
+    sizeWatch.takeRecords();
+    keyWatch.takeRecords();
+  }
   // A key as its two links (#311), each named by the whole key, so either
   // Tab stop reads as the key; the span keeps the parts on one line.
   function keyParts(key) {
     var whole = document.createElement("span");
     whole.setAttribute("data-inf-key", key);
     var cut = key.indexOf("-");
-    [["project", key.slice(0, cut)], ["number", key.slice(cut)]].forEach(function (pair) {
+    var drawn = drawnProject(key) + key.slice(cut);
+    [["project", drawnProject(key)], ["number", key.slice(cut)]].forEach(function (pair) {
       var part = document.createElement("a");
       part.setAttribute("data-inf-task", key);
       part.setAttribute("data-inf-key-part", pair[0]);
       part.setAttribute("role", "link");
       part.setAttribute("tabindex", "0");
-      part.setAttribute("aria-label", key);
+      part.setAttribute("aria-label", drawn);
       part.textContent = pair[1];
       whole.appendChild(part);
     });
@@ -204,7 +250,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var node = walker.nextNode(); node; node = walker.nextNode()) {
       var words = node.nodeValue;
-      if (!(named && words.indexOf("-") >= 0) && !(addresses.on && words.indexOf("://") >= 0)) continue;
+      if (!(named && (words.indexOf("-") >= 0 || words.indexOf("\u2013") >= 0)) && !(addresses.on && words.indexOf("://") >= 0)) continue;
       if (!node.parentElement || node.parentElement.closest(UNLINKED)) continue;
       found.push(node);
     }
@@ -212,7 +258,15 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     found.forEach(function (text) {
       var rest = addresses.on ? linkAddresses(text) : [text];
       if (rest[0] !== text) linked = true;
-      if (named) rest.forEach(function (part) { if (linkText(part)) linked = true; });
+      if (named) {
+        var after = [];
+        rest.forEach(function (part) {
+          var around = linkNames(part);
+          if (around[0] !== part) linked = true;
+          after = after.concat(around);
+        });
+        after.forEach(function (part) { if (linkText(part)) linked = true; });
+      }
     });
     if (!linked) return;
     markLit();

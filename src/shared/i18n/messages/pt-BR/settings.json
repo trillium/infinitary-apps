@@ -74,6 +74,8 @@
   "settingsAppearanceSizeDescription": "Aumente o texto e tudo ao redor dele.",
   "settingsAppearanceSizeDescriptionKey": "Aumente o texto e tudo ao redor dele. {key} muda o mesmo tamanho.",
   "settingsAppearanceSizeDescriptionKeys": "Aumente o texto e tudo ao redor dele. {larger} e {smaller} mudam o mesmo tamanho.",
+  "settingsAppearanceTaskKeyNames": "Escrever as chaves de tarefa com o nome do projeto",
+  "settingsAppearanceTaskKeyNamesDescription": "As chaves de tarefa aparecem como lighthouse-4 em vez de LIGH-4. Só muda a forma de escrever.",
   "settingsAppearanceTheme": "Tema",
   "settingsAppearanceThemeDark": "Escuro",
   "settingsAppearanceThemeDescription": "Escuro, Claro ou um tema com o nome dado por quem o criou. Todas as cores da janela acompanham.",

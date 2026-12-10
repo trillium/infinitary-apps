@@ -4100,6 +4100,8 @@ object PhoneMessages {
     fun `settingsAppearanceSizeDescription`(): String = PhoneWords.format("settingsAppearanceSizeDescription", listOf())
     fun `settingsAppearanceSizeDescriptionKey`(`key`: String): String = PhoneWords.format("settingsAppearanceSizeDescriptionKey", listOf(`key`))
     fun `settingsAppearanceSizeDescriptionKeys`(`larger`: String, `smaller`: String): String = PhoneWords.format("settingsAppearanceSizeDescriptionKeys", listOf(`larger`, `smaller`))
+    fun `settingsAppearanceTaskKeyNames`(): String = PhoneWords.format("settingsAppearanceTaskKeyNames", listOf())
+    fun `settingsAppearanceTaskKeyNamesDescription`(): String = PhoneWords.format("settingsAppearanceTaskKeyNamesDescription", listOf())
     fun `settingsAppearanceTheme`(): String = PhoneWords.format("settingsAppearanceTheme", listOf())
     fun `settingsAppearanceThemeDark`(): String = PhoneWords.format("settingsAppearanceThemeDark", listOf())
     fun `settingsAppearanceThemeDescription`(): String = PhoneWords.format("settingsAppearanceThemeDescription", listOf())

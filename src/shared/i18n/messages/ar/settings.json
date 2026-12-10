@@ -80,6 +80,8 @@
   "settingsAppearanceSizeDescription": "تكبير النص وكل ما حوله.",
   "settingsAppearanceSizeDescriptionKey": "تكبير النص وكل ما حوله. {key} يغيّر الحجم نفسه.",
   "settingsAppearanceSizeDescriptionKeys": "تكبير النص وكل ما حوله. {larger} و{smaller} يغيّران الحجم نفسه.",
+  "settingsAppearanceTaskKeyNames": "كتابة مفاتيح المهام باسم المشروع",
+  "settingsAppearanceTaskKeyNamesDescription": "تظهر مفاتيح المهام هكذا lighthouse-4 بدلًا من LIGH-4. تتغير طريقة الكتابة فقط.",
   "settingsAppearanceTheme": "السمة",
   "settingsAppearanceThemeDark": "داكنة",
   "settingsAppearanceThemeDescription": "داكنة أو فاتحة أو سمة باسم صانعيها. تتبعها كل ألوان النافذة.",

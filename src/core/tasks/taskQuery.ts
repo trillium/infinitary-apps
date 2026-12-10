@@ -400,7 +400,7 @@ async function selectAndQuery(
   const [tasks, input, , , , reach] = args;
   if (!reach?.select || input.key || input.ids || input.projects) return queryTasks(...args);
   const project = input.project?.trim()
-    ? (tasks.projects.byKey(input.project) ?? tasks.projects.get(input.project))
+    ? (tasks.projects.byKeyOrName(input.project) ?? tasks.projects.get(input.project))
     : undefined;
   const parent = input.parent?.trim() ? tasks.resolve(input.parent) : undefined;
   if ((input.project?.trim() && !project) || (input.parent?.trim() && !parent))
@@ -448,7 +448,7 @@ export function queryTasks(
     Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT),
   );
   const project = input.project?.trim()
-    ? (tasks.projects.byKey(input.project) ?? tasks.projects.get(input.project))
+    ? (tasks.projects.byKeyOrName(input.project) ?? tasks.projects.get(input.project))
     : undefined;
   if (input.project?.trim() && !project) return { rows: [], total: 0 };
   const parent = input.parent?.trim() ? tasks.resolve(input.parent) : undefined;

@@ -526,6 +526,12 @@ export function cardNotifiers(options: {
   /** What the record knows about a card, for both notifiers' words. */
   facts?: CardNotifierOptions["facts"];
   /**
+   * Writes the task keys in a notice as the window draws them (the Task keys
+   * setting); only this computer's own notifications use it, since a phone
+   * draws its own words.
+   */
+  drawKeys?: (text: string) => string;
+  /**
    * The task board as a phone reads it, for the widget's facts each push
    * carries (`glanceOf`); without it a push carries none.
    */
@@ -543,7 +549,16 @@ export function cardNotifiers(options: {
   const mac = new CardNotifier({
     enabled: () => notifications.supported() && switchedOn(),
     focused: () => notifications.focused(),
-    show: (notice) => notifications.show(notice),
+    show: (notice) =>
+      notifications.show(
+        options.drawKeys
+          ? {
+              ...notice,
+              title: options.drawKeys(notice.title),
+              body: options.drawKeys(notice.body),
+            }
+          : notice,
+      ),
     ...(facts ? { facts } : {}),
   });
   const onProblem = (line: string) => console.warn(`[phone-push] ${line}`);

@@ -326,13 +326,13 @@ export function updateTaskFields(
       }
     }
     if (patch.branchFrom !== undefined) {
-      const branchFrom = patch.branchFrom.trim() || undefined;
+      const written = patch.branchFrom.trim() || undefined;
+      const source = written ? service.resolve(written) : undefined;
+      // Saved as the source's own key or id, as a basis is, so a project's name
+      // written before a number never outlives a rename.
+      const branchFrom = source ? keyOrId(source) : written;
       if (branchFrom !== record.shape?.branch_from) {
-        referenceEdits.push([
-          "branch-source",
-          branchFrom,
-          branchFrom ? service.resolve(branchFrom) : undefined,
-        ]);
+        referenceEdits.push(["branch-source", branchFrom, source]);
         changes.push(branchFrom ? `branches from ${branchFrom}` : "branch_from cleared");
       }
     }

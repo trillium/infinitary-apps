@@ -334,11 +334,15 @@ export function useFrameController(
 
   // Compared by content, like the reads: the card hands a fresh list on every render.
   const taskKeys = spec.taskKeys?.join(" ");
+  const taskLabels = spec.taskLabels ? JSON.stringify(spec.taskLabels) : undefined;
+  const taskNamed = spec.taskNamed === true;
   useEffect(() => {
     controllerRef.current?.setTaskKeys(
       taskKeys === undefined ? undefined : taskKeys.split(" ").filter(Boolean),
+      taskLabels === undefined ? undefined : JSON.parse(taskLabels),
+      taskNamed,
     );
-  }, [taskKeys]);
+  }, [taskKeys, taskLabels, taskNamed]);
 
   const litKey = spec.litKey ?? null;
   useEffect(() => {

@@ -55,6 +55,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { pressesSoFar } from "../app/presses";
 import { openSavedSignIns } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
+import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { useModelNames } from "../app/useModelNames";
 import { copyText } from "../clipboard";
 import { Button, IconButton, RowMenu, StatusDot } from "../design";
@@ -753,6 +754,7 @@ export function TaskBrowserView({
     | undefined;
 }) {
   const [detail, setDetail] = useState<TaskDetail | null>(null);
+  const shownKey = useDrawnTaskKey(detail?.key ?? "");
   const [unreadable, setUnreadable] = useState(false);
   const [fit, setFit] = useState(true);
   /** Why Open again could not open one now; cleared by the next try. */
@@ -1588,7 +1590,7 @@ export function TaskBrowserView({
                 flexShrink: 0,
               }}
             >
-              {detail?.key}
+              {detail ? shownKey : undefined}
             </span>
             {point.on ? (
               // While the picture is held, the line says how to mark it.

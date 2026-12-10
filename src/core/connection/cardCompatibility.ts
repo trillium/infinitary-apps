@@ -38,6 +38,8 @@ export const CREW_GROUPING = contractChange("crew-grouping");
 export const CARD_VIEW = contractChange("card-view");
 /** Side-by-side views on wide windows in the look (`side-by-side-views.md`). */
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
+/** Task keys drawn as project names in the look (`task-key-names.md`). */
+export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** A built-in color theme over Dark or Light in the look (`color-theme.md`). */
 export const COLOR_THEME = contractChange("color-theme");
 /** The person's own color themes in the look (`own-color-themes.md`). */

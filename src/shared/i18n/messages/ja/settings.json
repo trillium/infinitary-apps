@@ -70,6 +70,8 @@
   "settingsAppearanceSizeDescription": "テキストとその周りのすべてを大きくします。",
   "settingsAppearanceSizeDescriptionKey": "テキストとその周りのすべてを大きくします。{key} でも同じサイズを変更できます。",
   "settingsAppearanceSizeDescriptionKeys": "テキストとその周りのすべてを大きくします。{larger} と {smaller} でも同じサイズを変更できます。",
+  "settingsAppearanceTaskKeyNames": "タスクキーにプロジェクト名を使う",
+  "settingsAppearanceTaskKeyNamesDescription": "タスクキーが LIGH-4 ではなく lighthouse-4 と表示されます。変わるのは表記だけです。",
   "settingsAppearanceTheme": "テーマ",
   "settingsAppearanceThemeDark": "ダーク",
   "settingsAppearanceThemeDescription": "ダーク、ライト、または作者が名付けたテーマ。ウィンドウのすべての色が切り替わります。",

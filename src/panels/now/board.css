@@ -392,6 +392,11 @@
 .fm-board-tile-key {
   color: var(--fg-2);
   white-space: nowrap;
+  /* A drawn project name can be long: the key is cut here, the tile's accessible name keeps it whole. */
+  min-width: 0;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fm-board-tile-word {

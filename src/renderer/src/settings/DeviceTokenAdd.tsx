@@ -5,6 +5,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { ArrivalWait } from "./AccountGroup";
+import type { ArrivalReach } from "./accountArrival";
 import { ROW_GAP } from "./settingRows";
 
 /**
@@ -41,12 +42,15 @@ export function DeviceTokenAdd({
   device,
   minting,
   who,
+  waitReach,
 }: {
   device: Pick<DeviceSignIns, "deviceId" | "reach" | "setupTokenMint" | "signIns">;
   /** A mint of this computer's is running or has ended and waits for Done: its step is drawn above. */
   minting: boolean;
   /** How the computer is named in words ("Mac mini"). */
   who: string;
+  /** Where the computer stands for a landed request (the group's `reachOf`): in reach but unreported reads connecting. */
+  waitReach: ArrivalReach;
 }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -79,20 +83,12 @@ export function DeviceTokenAdd({
     landOn(deviceId);
   }, [pending, deviceId, ready, start]);
 
-  // A card's request leaves with Settings, so it never starts a mint unasked on a later visit.
-  useEffect(
-    () => () => {
-      if (useShellStore.getState().pendingMintToken?.computer === deviceId)
-        useShellStore.getState().clearPendingMintToken();
-    },
-    [deviceId],
-  );
-
   if (pending?.computer === deviceId && !ready)
     return (
       <ArrivalWait
-        reach={device.reach === "connecting" ? "connecting" : "away"}
+        reach={waitReach === "in-reach" ? "connecting" : waitReach}
         who={who}
+        land
         onCancel={() => useShellStore.getState().clearPendingMintToken()}
       />
     );

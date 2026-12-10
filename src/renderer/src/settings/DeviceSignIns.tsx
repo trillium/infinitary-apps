@@ -329,6 +329,7 @@ export function ComputerAccountGroups({
               device={device}
               minting={own.some((entry) => entry.setupToken !== undefined)}
               who={place.who}
+              waitReach={reachOf(device)}
             />
             {device.signIns && !device.flows && <SignInNeedsUpdate />}
             {customFor === device.deviceId && (

@@ -817,7 +817,9 @@ useShellStore.subscribe((state, previous) =>
 
 // A card's landed sign-in lives only while Settings stays open (INF-8749):
 // one left for a computer that never reported starts nothing on a later visit.
+// A card's landed setup-token mint (INA-445) leaves the same way.
 useShellStore.subscribe((state, previous) => {
-  if (previous.view === "settings" && state.view !== "settings" && state.accountArrival)
-    useShellStore.setState({ accountArrival: null });
+  if (previous.view !== "settings" || state.view === "settings") return;
+  if (state.accountArrival) useShellStore.setState({ accountArrival: null });
+  if (state.pendingMintToken) useShellStore.setState({ pendingMintToken: null });
 });

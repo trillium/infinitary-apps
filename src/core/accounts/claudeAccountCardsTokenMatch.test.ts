@@ -79,7 +79,12 @@ function cardFor(mini: AccountView, studioRow: AccountView) {
   return [...up.values()].flatMap((card) => card.actions ?? []).map((a) => a.effect?.op);
 }
 
-const mini = claude("alex", { claudeLogin: "terminal", identity: "alex@example.com" });
+// The label is a name the person chose, unlike the login: matching on it was the first-round defect.
+const mini = claude("alex", {
+  claudeLogin: "terminal",
+  label: "Alex at work",
+  identity: "alex@example.com",
+});
 const studio = (extra: Partial<AccountView>) =>
   claude("studio-token", {
     label: "my work token",

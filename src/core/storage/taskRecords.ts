@@ -858,13 +858,8 @@ export class TaskStore {
   byKey(key: string): TaskRecord | undefined {
     const exact = this.byStoredKey(key);
     if (exact) return exact;
-    const find = (stored: string) =>
-      prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(stored) as
-        | Row
-        | undefined;
     const stored = storedKeyOfNamed(key, projectNamePartsIn(this.db));
-    const named = stored === null ? undefined : find(stored);
-    return named ? this.record(named) : undefined;
+    return stored === null ? undefined : this.byStoredKey(stored);
   }
 
   /** The task whose stored key is `key` (any case), never one a project's name stands for. */

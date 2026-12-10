@@ -870,6 +870,7 @@
     <string name="cardClaudeOwnFolderTitle">Entre em %1$s mais uma vez</string>
     <string name="cardClaudeOwnFolderTitleThere">Entre em %1$s %2$s mais uma vez</string>
     <string name="cardClaudeOwnFolderUseToken">Usar um token de configuração</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Usar o token de configuração de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Entre como %1$s em %2$s, para que a conta mantenha o mesmo login.</string>
     <string name="cardClaudeSwitchBody">%1$s esgotou a franquia. Este trabalho roda nela.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5739,6 +5740,14 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Este computador</string>
     <string name="settingsDevicesThisComputerAloneDetail">Seus outros dispositivos aparecem quando %1$s responder.</string>
+    <string name="settingsDevicesTokenGo">Começar</string>
+    <string name="settingsDevicesTokenLink">Abra o link, faça login no Claude e copie o código que a página mostra.</string>
+    <string name="settingsDevicesTokenNameLabel">O e-mail da conta do Claude, que dá nome ao arquivo do token</string>
+    <string name="settingsDevicesTokenNoFolder">Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.</string>
+    <string name="settingsDevicesTokenPaste">Cole o código que a página do Claude mostra.</string>
+    <string name="settingsDevicesTokenProvider">Token de configuração</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.</string>
+    <string name="settingsDevicesTokenUpdate">Atualize o Infinitary em %1$s para adicionar um token lá.</string>
     <string name="settingsDevicesTryAgain">Tentar de novo</string>
     <string name="settingsDevicesTryAgainFailed">Não foi possível tentar de novo.</string>
     <string name="settingsDevicesTryAgainNamed">Tentar alcançar %1$s de novo</string>

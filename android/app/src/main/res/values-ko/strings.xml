@@ -804,6 +804,7 @@
     <string name="cardClaudeOwnFolderTitle">%1$s에 한 번 더 로그인하세요</string>
     <string name="cardClaudeOwnFolderTitleThere">%2$s %1$s에 한 번 더 로그인하세요</string>
     <string name="cardClaudeOwnFolderUseToken">설정 토큰 사용</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">%1$s의 설정 토큰 사용</string>
     <string name="cardClaudeOwnFolderWho">계정이 같은 로그인을 유지하도록 %2$s의 %1$s(으)로 로그인하세요.</string>
     <string name="cardClaudeSwitchBody">%1$s의 사용 한도를 다 썼어요. 이 작업은 그 계정에서 실행돼요.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5359,6 +5360,14 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">이 컴퓨터</string>
     <string name="settingsDevicesThisComputerAloneDetail">%1$s이(가) 응답하면 다른 기기가 표시돼요.</string>
+    <string name="settingsDevicesTokenGo">시작</string>
+    <string name="settingsDevicesTokenLink">링크를 열고 Claude에 로그인한 다음 페이지에 나온 코드를 복사하세요.</string>
+    <string name="settingsDevicesTokenNameLabel">Claude 계정의 이메일, 토큰 파일 이름이 돼요</string>
+    <string name="settingsDevicesTokenNoFolder">이 컴퓨터에는 설정 토큰 폴더가 없어서 추가할 수 없어요.</string>
+    <string name="settingsDevicesTokenPaste">Claude 페이지에 나온 코드를 붙여 넣으세요.</string>
+    <string name="settingsDevicesTokenProvider">설정 토큰</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s에는 설정 토큰 폴더가 없어서 토큰을 추가할 수 없어요.</string>
+    <string name="settingsDevicesTokenUpdate">%1$s에서 토큰을 추가하려면 그곳의 Infinitary를 업데이트하세요.</string>
     <string name="settingsDevicesTryAgain">다시 시도</string>
     <string name="settingsDevicesTryAgainFailed">다시 시도할 수 없어요.</string>
     <string name="settingsDevicesTryAgainNamed">%1$s에 다시 연락하기</string>

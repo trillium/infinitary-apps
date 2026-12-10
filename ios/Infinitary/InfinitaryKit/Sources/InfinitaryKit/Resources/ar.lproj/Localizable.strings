@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "سجّل الدخول إلى %1$@ مرة أخرى";
 "cardClaudeOwnFolderTitleThere" = "سجّل الدخول إلى %1$@ %2$@ مرة أخرى";
 "cardClaudeOwnFolderUseToken" = "استخدام رمز إعداد";
+"cardClaudeOwnFolderUseTokenFrom" = "استخدام رمز الإعداد من %1$@";
 "cardClaudeOwnFolderWho" = "سجّل الدخول باسم %1$@ في %2$@، ليبقى الحساب على تسجيل الدخول نفسه.";
 "cardClaudeSwitchBody" = "نفدت حصة %1$@. هذا العمل يعمل عليها.";
 "cardClaudeSwitchKeepWaiting" = "متابعة الانتظار";
@@ -4787,6 +4788,14 @@
 "settingsDevicesTakesWorkOnly" = "يأخذ العمل فقط";
 "settingsDevicesThisComputerAlone" = "هذا الحاسوب";
 "settingsDevicesThisComputerAloneDetail" = "تظهر أجهزتك الأخرى عندما يستجيب %1$@.";
+"settingsDevicesTokenGo" = "ابدأ";
+"settingsDevicesTokenLink" = "افتح الرابط وسجّل الدخول إلى Claude وانسخ الرمز الذي تعرضه صفحته.";
+"settingsDevicesTokenNameLabel" = "البريد الإلكتروني لحساب Claude الذي يسمّي ملف الرمز";
+"settingsDevicesTokenNoFolder" = "لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.";
+"settingsDevicesTokenPaste" = "الصق الرمز الذي تعرضه صفحة Claude.";
+"settingsDevicesTokenProvider" = "رمز الإعداد";
+"settingsDevicesTokenUnavailable" = "لا يحتفظ %1$@ بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.";
+"settingsDevicesTokenUpdate" = "حدّث Infinitary على %1$@ لإضافة رمز هناك.";
 "settingsDevicesTryAgain" = "المحاولة مجددًا";
 "settingsDevicesTryAgainFailed" = "تعذّرت المحاولة مجددًا.";
 "settingsDevicesTryAgainNamed" = "محاولة الوصول إلى %1$@ مجددًا";

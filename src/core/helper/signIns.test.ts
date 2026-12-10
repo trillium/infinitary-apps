@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { STARTER_SLOTS } from "@shared/modelSlots";
@@ -26,6 +26,7 @@ import {
   standInProviders,
   standInSavedPasswords,
 } from "../../../tests/helpers/helperSignIns";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { NO_BROWSER } from "../claude/claudeCli";
 import { type ClaudeModelRow, claudeServedModels } from "../claude/claudeModelCatalog";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
@@ -916,5 +917,101 @@ describe("a computer that runs work signs in to its own subscriptions from its h
     expect(() =>
       world.signIns.changed("another-device", { providers: [], accounts: [], quota: null }),
     ).toThrow("No computer that runs work has that id");
+  });
+});
+
+// INA-445 (setup-token-mint-on-work): a computer that adopts token files makes one from a
+// code pasted at home. Every client, code and token here is a made-up string; no real sign-in starts.
+describe("a computer that runs work makes a setup token from a code pasted at home", () => {
+  const TOKEN = "sk-ant-oat01-standin-minted-not-a-real-token-4242";
+  const LINK = "https://claude.example/setup-token?x=1";
+  const NAME = "builder@example.com";
+
+  /** A client that prints its link, then keeps the token only for the one right code. */
+  function standInClient() {
+    const heard: string[] = [];
+    const source: NonNullable<Parameters<typeof joined>[0]>["tokenMint"] = {
+      folder: scratchDir("infinitary-signins-tokens-"),
+      source: ({ input, signal }) => ({
+        mint: ({ onUrl }) =>
+          new Promise<string>((resolve, reject) => {
+            const stop = input.subscribe((text) => {
+              heard.push(String(text).trim());
+              stop();
+              if (String(text).trim() === CLAUDE_CODE) resolve(TOKEN);
+              else reject(new Error("Invalid authorization code"));
+            });
+            signal.addEventListener("abort", () => {
+              stop();
+              reject(new Error("aborted"));
+            });
+            onUrl(LINK);
+          }),
+      }),
+    };
+    return { source, heard };
+  }
+
+  it("sends the link home, takes the pasted code once, and keeps the token at mode 600 there only", async () => {
+    const { source, heard } = standInClient();
+    const world = await joined({ tokenMint: source });
+    await expect.poll(() => world.group()?.setupTokenMint).toBeUndefined();
+    world.signIns.read();
+    await expect.poll(() => world.group()?.setupTokenMint).toBe(true);
+    const { signInId } = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
+    await expect
+      .poll(() => world.steps(signInId).find((step) => step.kind === "notice" && step.notice.url))
+      .toMatchObject({ notice: { kind: "auth_url", url: LINK } });
+    const paste = await world.prompt(signInId);
+    expect(paste.kind).toBe("manual_code");
+    await world.signIns.answer(signInId, paste.promptId, CLAUDE_CODE);
+    expect(await world.ended(signInId)).toMatchObject({ outcome: "signed-in" });
+
+    expect(heard).toEqual([CLAUDE_CODE]);
+    const file = join(source.folder, `${NAME}.token`);
+    expect(statSync(file).mode & 0o777).toBe(0o600);
+    expect(readFileSync(file, "utf8").trim()).toBe(TOKEN);
+    // Neither the token nor the code is in anything the home said, pushed, logged or saved.
+    for (const secret of [TOKEN, CLAUDE_CODE]) {
+      expect(
+        JSON.stringify([world.emitted, world.events, world.signIns.view(), world.logs]),
+      ).not.toContain(secret);
+      expect(savedText(world.homeDir).filter(({ text }) => text.includes(secret))).toEqual([]);
+    }
+  });
+
+  it("keeps no token and says why when the code is refused", async () => {
+    const { source } = standInClient();
+    const world = await joined({ tokenMint: source });
+    world.signIns.read();
+    await expect.poll(() => world.group()?.setupTokenMint).toBe(true);
+    const { signInId } = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
+    await world.signIns.answer(signInId, (await world.prompt(signInId)).promptId, "wrong");
+    const ended = await world.ended(signInId);
+    expect(ended).toMatchObject({ outcome: "failed" });
+    expect(readdirSync(source.folder)).toEqual([]);
+  });
+
+  it("stops the client and keeps no token when the home stops the sign-in", async () => {
+    const { source, heard } = standInClient();
+    const world = await joined({ tokenMint: source });
+    world.signIns.read();
+    await expect.poll(() => world.group()?.setupTokenMint).toBe(true);
+    const { signInId } = await world.signIns.startSetupToken(world.deviceId, { name: NAME });
+    await world.prompt(signInId);
+    await world.signIns.cancel(signInId);
+    expect(await world.ended(signInId)).toMatchObject({ outcome: "cancelled" });
+    expect(heard).toEqual([]);
+    expect(readdirSync(source.folder)).toEqual([]);
+  });
+
+  it("offers no token to a computer that adopts no token files, and refuses in words", async () => {
+    const world = await joined();
+    world.signIns.read();
+    await expect.poll(() => world.group()?.signIns?.providers.length).toBeGreaterThan(0);
+    expect(world.group()?.setupTokenMint).not.toBe(true);
+    await expect(world.signIns.startSetupToken(world.deviceId, { name: NAME })).rejects.toThrow(
+      m.settingsDevicesTokenUnavailable({ who: "Builder" }),
+    );
   });
 });

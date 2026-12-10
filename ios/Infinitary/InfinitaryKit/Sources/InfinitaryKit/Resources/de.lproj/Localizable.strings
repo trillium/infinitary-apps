@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "Melde dich noch einmal bei %1$@ an";
 "cardClaudeOwnFolderTitleThere" = "Melde dich %2$@ noch einmal bei %1$@ an";
 "cardClaudeOwnFolderUseToken" = "Setup-Token verwenden";
+"cardClaudeOwnFolderUseTokenFrom" = "Setup-Token von %1$@ verwenden";
 "cardClaudeOwnFolderWho" = "Melde dich als %1$@ in %2$@ an, damit das Konto dieselbe Anmeldung behält.";
 "cardClaudeSwitchBody" = "Das Kontingent von %1$@ ist aufgebraucht. Diese Arbeit läuft darauf.";
 "cardClaudeSwitchKeepWaiting" = "Weiter warten";
@@ -4787,6 +4788,14 @@
 "settingsDevicesTakesWorkOnly" = "Übernimmt nur Arbeit";
 "settingsDevicesThisComputerAlone" = "Dieser Computer";
 "settingsDevicesThisComputerAloneDetail" = "Deine anderen Geräte erscheinen, sobald %1$@ antwortet.";
+"settingsDevicesTokenGo" = "Starten";
+"settingsDevicesTokenLink" = "Öffne den Link, melde dich bei Claude an und kopiere den Code, den die Seite anzeigt.";
+"settingsDevicesTokenNameLabel" = "Die E-Mail-Adresse des Claude-Kontos, nach der die Token-Datei benannt wird";
+"settingsDevicesTokenNoFolder" = "Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.";
+"settingsDevicesTokenPaste" = "Füg den Code ein, den die Claude-Seite anzeigt.";
+"settingsDevicesTokenProvider" = "Setup-Token";
+"settingsDevicesTokenUnavailable" = "%1$@ hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.";
+"settingsDevicesTokenUpdate" = "Aktualisiere Infinitary auf %1$@, um dort ein Token hinzuzufügen.";
 "settingsDevicesTryAgain" = "Erneut versuchen";
 "settingsDevicesTryAgainFailed" = "Erneuter Versuch nicht möglich.";
 "settingsDevicesTryAgainNamed" = "Erneut versuchen, %1$@ zu erreichen";

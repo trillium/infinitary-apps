@@ -870,6 +870,7 @@
     <string name="cardClaudeOwnFolderTitle">Inicia sesión en %1$s una vez más</string>
     <string name="cardClaudeOwnFolderTitleThere">Vuelve a iniciar sesión en %1$s %2$s</string>
     <string name="cardClaudeOwnFolderUseToken">Usar un token de configuración</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Usar el token de configuración de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Inicia sesión como %1$s en %2$s, para que la cuenta conserve el mismo inicio de sesión.</string>
     <string name="cardClaudeSwitchBody">%1$s agotó su asignación. Este trabajo se ejecuta en ella.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5739,6 +5740,14 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Esta computadora</string>
     <string name="settingsDevicesThisComputerAloneDetail">Tus otros dispositivos aparecen cuando %1$s responda.</string>
+    <string name="settingsDevicesTokenGo">Empezar</string>
+    <string name="settingsDevicesTokenLink">Abre el enlace, inicia sesión en Claude y copia el código que muestra su página.</string>
+    <string name="settingsDevicesTokenNameLabel">El correo de la cuenta de Claude, que da nombre al archivo del token</string>
+    <string name="settingsDevicesTokenNoFolder">Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.</string>
+    <string name="settingsDevicesTokenPaste">Pega el código que muestra la página de Claude.</string>
+    <string name="settingsDevicesTokenProvider">Token de configuración</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.</string>
+    <string name="settingsDevicesTokenUpdate">Actualiza Infinitary en %1$s para añadir un token allí.</string>
     <string name="settingsDevicesTryAgain">Volver a intentar</string>
     <string name="settingsDevicesTryAgainFailed">No se pudo volver a intentar.</string>
     <string name="settingsDevicesTryAgainNamed">Volver a intentar conectar con %1$s</string>

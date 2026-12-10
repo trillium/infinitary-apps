@@ -176,6 +176,7 @@
   "cardClaudeOwnFolderTitle": "Войдите в аккаунт {account} ещё раз",
   "cardClaudeOwnFolderTitleThere": "Войдите в аккаунт {account} {where} ещё раз",
   "cardClaudeOwnFolderUseToken": "Использовать токен настройки",
+  "cardClaudeOwnFolderUseTokenFrom": "Использовать токен настройки с {who}",
   "cardClaudeOwnFolderWho": "Войдите в аккаунт {account} в организации {organization}, чтобы у аккаунта остался тот же вход.",
   "cardClaudeSwitchBody": "У аккаунта {from} закончился лимит. Эта работа идёт на нём.",
   "cardClaudeSwitchIdle": {

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "setup-token-on-any-computer",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Make a Claude setup token on any of your computers from your phone",
+      "body": "In Settings → Intelligence, each computer that runs work now has Add a token. Open the link it shows on any device, sign in to Claude and paste the code back; the token is kept only on that computer. On a card asking an account to sign in once more, Use a setup token makes the token on that computer for you, or names the computer that already holds one to copy.",
+      "noPicture": "A computer's group in Settings gains a button and a step; the card's button reads differently.",
+      "noDocsSite": "No docs site page covers setup tokens, which only this fork reads; docs/claude-client.md is where they are written.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

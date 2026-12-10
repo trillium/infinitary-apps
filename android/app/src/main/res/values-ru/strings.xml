@@ -903,6 +903,7 @@
     <string name="cardClaudeOwnFolderTitle">Войдите в аккаунт %1$s ещё раз</string>
     <string name="cardClaudeOwnFolderTitleThere">Войдите в аккаунт %1$s %2$s ещё раз</string>
     <string name="cardClaudeOwnFolderUseToken">Использовать токен настройки</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Использовать токен настройки с %1$s</string>
     <string name="cardClaudeOwnFolderWho">Войдите в аккаунт %1$s в организации %2$s, чтобы у аккаунта остался тот же вход.</string>
     <string name="cardClaudeSwitchBody">У аккаунта %1$s закончился лимит. Эта работа идёт на нём.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5929,6 +5930,14 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Этот компьютер</string>
     <string name="settingsDevicesThisComputerAloneDetail">Другие ваши устройства появятся, когда компьютер %1$s ответит.</string>
+    <string name="settingsDevicesTokenGo">Начать</string>
+    <string name="settingsDevicesTokenLink">Откройте ссылку, войдите в Claude и скопируйте код, который покажет страница.</string>
+    <string name="settingsDevicesTokenNameLabel">Email аккаунта Claude, по которому называется файл токена</string>
+    <string name="settingsDevicesTokenNoFolder">На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.</string>
+    <string name="settingsDevicesTokenPaste">Вставьте код, который покажет страница Claude.</string>
+    <string name="settingsDevicesTokenProvider">Токен настройки</string>
+    <string name="settingsDevicesTokenUnavailable">На %1$s нет папки токенов настройки, поэтому добавить там токен нельзя.</string>
+    <string name="settingsDevicesTokenUpdate">Обновите Infinitary на %1$s, чтобы добавить там токен.</string>
     <string name="settingsDevicesTryAgain">Повторить</string>
     <string name="settingsDevicesTryAgainFailed">Не удалось повторить.</string>
     <string name="settingsDevicesTryAgainNamed">Снова попробовать связаться с компьютером %1$s</string>

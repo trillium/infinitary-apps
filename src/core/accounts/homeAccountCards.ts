@@ -33,6 +33,7 @@ export function startHomeAccountCards({
   broadcastEvent,
   offerAnswers,
   adoptsSetupTokens,
+  homeWho,
   vault,
   homeQuota,
   firstmate,
@@ -49,6 +50,7 @@ export function startHomeAccountCards({
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers: OfferAnswers;
   adoptsSetupTokens?: (computer: string | null) => boolean;
+  homeWho?: () => string | undefined;
   vault: Pick<
     AccountVault,
     | "onCutOffChange"
@@ -78,6 +80,7 @@ export function startHomeAccountCards({
     broadcastEvent,
     offerAnswers,
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
+    ...(homeWho ? { homeWho } : {}),
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).

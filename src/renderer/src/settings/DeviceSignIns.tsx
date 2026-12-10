@@ -25,6 +25,7 @@ import { type AccountActions, AccountGroup, ArrivalWait, LABEL_STYLE } from "./A
 import type { ArrivalReach } from "./accountArrival";
 import { awayNote, DEVICE_SIGN_INS_WORDS } from "./accountRows";
 import { DeviceSignInWait, deviceSignInWaitLine } from "./DeviceSignInWait";
+import { DeviceTokenAdd } from "./DeviceTokenAdd";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP } from "./settingRows";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
@@ -95,9 +96,14 @@ function computerActions(
     cancel: stop,
     close: stop,
     newCode: (flow) =>
-      flow.accountId
-        ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
-        : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
+      flow.setupToken
+        ? window.infinitary.accounts.add(flow.providerId, "oauth", {
+            deviceId,
+            setupToken: flow.setupToken,
+          })
+        : flow.accountId
+          ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
+          : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
     rename: (account, label) => window.infinitary.accounts.rename(account.id, label, deviceId),
     setEnabled: (account, enabled) =>
       window.infinitary.accounts.setEnabled(account.id, enabled, deviceId),
@@ -319,6 +325,10 @@ export function ComputerAccountGroups({
                 )}
               </AccountGroup>
             ) : null}
+            <DeviceTokenAdd
+              device={device}
+              minting={own.some((entry) => entry.setupToken !== undefined)}
+            />
             {device.signIns && !device.flows && <SignInNeedsUpdate />}
             {customFor === device.deviceId && (
               <CustomApiDialog

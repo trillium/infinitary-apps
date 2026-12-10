@@ -947,6 +947,13 @@ export function claudeOwnFolderCard(input: {
    * (docs/claude-client.md, "When the setup-token pool is retired").
    */
   setupToken?: boolean;
+  /**
+   * The computer whose setup-token row already signs in as this account's
+   * login: the card then copies that token here (Use the setup token from it);
+   * absent, its click opens this computer's own Add a token with the mint
+   * started (`setup-token-mint-on-work`).
+   */
+  tokenFrom?: string;
 }): HostCard {
   const account = input.label;
   const organization = input.organization;
@@ -977,11 +984,13 @@ export function claudeOwnFolderCard(input: {
         ? [
             {
               id: "use-setup-token",
-              label: m.cardClaudeOwnFolderUseToken(),
+              label: input.tokenFrom
+                ? m.cardClaudeOwnFolderUseTokenFrom({ who: input.tokenFrom })
+                : m.cardClaudeOwnFolderUseToken(),
               variant: "secondary" as const,
               effect: {
                 kind: "host" as const,
-                op: "use-setup-token" as const,
+                op: input.tokenFrom ? ("use-setup-token" as const) : ("mint-setup-token" as const),
                 arg: input.accountId,
               },
             },

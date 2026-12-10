@@ -11,6 +11,7 @@ import {
   type ClaudeModelRow,
 } from "../../src/core/claude/claudeModelCatalog";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
+import type { MintDeps } from "../../src/core/claude/claudeTokenMint";
 import { type HomeConnection, startConnection } from "../../src/core/connection/connection";
 import type { CoreServices } from "../../src/core/coreServices";
 import { DeviceSignIns } from "../../src/core/devices/deviceSignIns";
@@ -401,6 +402,11 @@ export async function joined(
     onStep?: (signInId: string, step: SignInStep) => void;
     /** The Codex CLI there; none by default, so no test starts the real one. */
     codex?: ReturnType<typeof standInCodex>;
+    /**
+     * A scratch token folder there and the stand-in client that makes its tokens;
+     * without it the computer adopts no token files and can add none.
+     */
+    tokenMint?: { folder: string; source: NonNullable<MintDeps["source"]> };
   } = {},
 ) {
   const homeDir = scratchDir("infinitary-signins-home-");
@@ -528,6 +534,15 @@ export async function joined(
     signIns: (start) => {
       held = startSignIns({
         ...start,
+        ...(options.tokenMint
+          ? {
+              mints: {
+                claude: async () => "/standin/claude",
+                platform: "darwin" as const,
+                source: options.tokenMint.source,
+              },
+            }
+          : {}),
         codex: options.codex
           ? {
               check: async () => ({
@@ -556,6 +571,13 @@ export async function joined(
         accounts: async (accountsOptions) => {
           const accounts = await startComputerAccounts({
             ...accountsOptions,
+            ...(options.tokenMint
+              ? {
+                  tokenDir: options.tokenMint.folder,
+                  // Reads the minted token's login with no client started.
+                  tokenLoginProbe: async () => ({ email: "builder@example.com" }),
+                }
+              : {}),
             http: allowance.http,
             clock: false,
             claudeList: {

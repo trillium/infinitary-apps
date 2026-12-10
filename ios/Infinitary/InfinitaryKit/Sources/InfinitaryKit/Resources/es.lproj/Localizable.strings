@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "Inicia sesión en %1$@ una vez más";
 "cardClaudeOwnFolderTitleThere" = "Vuelve a iniciar sesión en %1$@ %2$@";
 "cardClaudeOwnFolderUseToken" = "Usar un token de configuración";
+"cardClaudeOwnFolderUseTokenFrom" = "Usar el token de configuración de %1$@";
 "cardClaudeOwnFolderWho" = "Inicia sesión como %1$@ en %2$@, para que la cuenta conserve el mismo inicio de sesión.";
 "cardClaudeSwitchBody" = "%1$@ agotó su asignación. Este trabajo se ejecuta en ella.";
 "cardClaudeSwitchKeepWaiting" = "Seguir esperando";
@@ -4787,6 +4788,14 @@
 "settingsDevicesTakesWorkOnly" = "Solo acepta trabajo";
 "settingsDevicesThisComputerAlone" = "Esta computadora";
 "settingsDevicesThisComputerAloneDetail" = "Tus otros dispositivos aparecen cuando %1$@ responda.";
+"settingsDevicesTokenGo" = "Empezar";
+"settingsDevicesTokenLink" = "Abre el enlace, inicia sesión en Claude y copia el código que muestra su página.";
+"settingsDevicesTokenNameLabel" = "El correo de la cuenta de Claude, que da nombre al archivo del token";
+"settingsDevicesTokenNoFolder" = "Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.";
+"settingsDevicesTokenPaste" = "Pega el código que muestra la página de Claude.";
+"settingsDevicesTokenProvider" = "Token de configuración";
+"settingsDevicesTokenUnavailable" = "%1$@ no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.";
+"settingsDevicesTokenUpdate" = "Actualiza Infinitary en %1$@ para añadir un token allí.";
 "settingsDevicesTryAgain" = "Volver a intentar";
 "settingsDevicesTryAgainFailed" = "No se pudo volver a intentar.";
 "settingsDevicesTryAgainNamed" = "Volver a intentar conectar con %1$@";

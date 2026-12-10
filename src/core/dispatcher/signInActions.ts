@@ -66,8 +66,11 @@ export function signInActionHandlers(
       at(deviceId).custom.save(draftId, paused, { reapplyCustomFile: helpers.reapplyCustomFile }),
     "inf:accounts:custom:recheck": (accountId, deviceId) => at(deviceId).custom.recheck(accountId),
 
-    "inf:accounts:add": async (providerId, type, options) =>
-      at(options?.deviceId).add(
+    "inf:accounts:add": async (providerId, type, options) => {
+      // A setup token is made on a computer that runs work; this Mac's own add is Settings' token section.
+      if (options?.setupToken)
+        return services.deviceSignIns.startSetupToken(options.deviceId, options.setupToken);
+      return at(options?.deviceId).add(
         providerId,
         type,
         {
@@ -81,7 +84,8 @@ export function signInActionHandlers(
             : {}),
         },
         bridge,
-      ),
+      );
+    },
     "inf:accounts:sign-in": (accountId, options) =>
       at(options?.deviceId).signIn(accountId, { another: options?.another }, bridge),
 

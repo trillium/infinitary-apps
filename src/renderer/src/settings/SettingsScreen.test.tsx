@@ -6,6 +6,7 @@ import {
   SETTINGS_COLUMN_PX,
   SettingsScreen,
   sectionsFor,
+  sectionsOnAPhone,
   settingsColumnStyle,
   tabStep,
 } from "./SettingsScreen";
@@ -53,6 +54,52 @@ describe("Settings column", () => {
     } finally {
       remove();
     }
+  });
+});
+
+// Source: the captain's ask that phones be fine (FORK-30, part fit-phone-width): below 640 px
+// Settings is the iPhone app's list, in its names and order.
+describe("Settings' list at a phone's width", () => {
+  const ids = [
+    "general",
+    "appearance",
+    "panels",
+    "keyboard",
+    "projects",
+    "subscriptions",
+    "runbooks",
+    "usage",
+    "automation",
+    "integrations",
+    "secrets",
+    "devices",
+    "observe",
+  ].map((id) => ({ id }));
+
+  it("leaves out the panels' arrangement, Secrets and Observe, and the keys where there is no keyboard", () => {
+    expect(sectionsOnAPhone(ids, false).map((section) => section.id)).toEqual([
+      "general",
+      "appearance",
+      "keyboard",
+      "projects",
+      "subscriptions",
+      "runbooks",
+      "usage",
+      "automation",
+      "integrations",
+      "devices",
+    ]);
+    expect(sectionsOnAPhone(ids, true).map((section) => section.id)).toEqual([
+      "general",
+      "appearance",
+      "projects",
+      "subscriptions",
+      "runbooks",
+      "usage",
+      "automation",
+      "integrations",
+      "devices",
+    ]);
   });
 });
 

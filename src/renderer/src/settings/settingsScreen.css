@@ -138,3 +138,43 @@
   white-space: nowrap;
   font-size: var(--text-sm);
 }
+
+/* Settings at a phone's width (docs/web-view.md, "A phone's width"): the list
+   of sections, one row each at least 44px tall, name at the start and a
+   chevron at the end, parted by hairlines. */
+[data-settings-row] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-bottom: 1px solid var(--line-1);
+  background: transparent;
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  text-align: start;
+  cursor: pointer;
+}
+[data-settings-row]:active {
+  background: var(--bg-1);
+}
+[data-settings-row-label] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-settings-row-chevron] {
+  flex: none;
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir="rtl"] [data-settings-row-chevron] {
+  transform: scaleX(-1);
+}

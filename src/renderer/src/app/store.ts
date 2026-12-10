@@ -124,6 +124,13 @@ type ShellCore = {
    */
   settingsSection: string | null;
   /**
+   * A phone-width page (docs/web-view.md, "A phone's width"): whether Settings
+   * shows the chosen section's page rather than the list of sections. Back
+   * returns to the list before it leaves Settings (`settingsBack`).
+   */
+  settingsPage: boolean;
+  setSettingsPage: (open: boolean) => void;
+  /**
    * What a Settings section shows on arrival, named by a panel's
    * `point.openSettings` (docs/ui-plugins.md, "Pointing and the view"): an
    * id the section itself reads, such as an automation rule's, consumed
@@ -371,6 +378,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   cardsSnapshotLoaded: false,
   bootCardId: null,
   settingsSection: null,
+  settingsPage: false,
   settingsItem: null,
   accountArrival: null,
   pendingUseSavedReset: null,
@@ -641,7 +649,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       .then((firstRun) => set({ firstRun }))
       .catch(() => {});
   },
-  setView: (view) => set({ view }),
+  setView: (view) => set({ view, settingsPage: false }),
+  setSettingsPage: (settingsPage) => set({ settingsPage }),
   commandSearchOpen: false,
   commandSearchCardsOnly: false,
   setCommandSearchOpen: (commandSearchOpen, cardsOnly) =>

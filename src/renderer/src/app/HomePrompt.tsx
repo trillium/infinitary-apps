@@ -20,6 +20,7 @@ import { useFileIntake } from "../attachments/useFileIntake";
 import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { useTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -63,6 +64,8 @@ export function inputPlaceholder(input: {
   dictation?: DictationSettings | null;
   transcribing: boolean;
   returnToMessageKey?: string;
+  /** A device with no keyboard to press the dictation key (`useTouchOnly`): the words say nothing of it. */
+  touchOnly?: boolean;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
@@ -72,7 +75,8 @@ export function inputPlaceholder(input: {
   const noVoice =
     input.voiceSupported === false ||
     input.dictation === null ||
-    input.dictation?.enabled === false;
+    input.dictation?.enabled === false ||
+    input.touchOnly === true;
   const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
@@ -159,6 +163,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const held = useShellStore(mainInputHeld);
   const typingMark = useTypingMark(!held && !focused);
   const returnToMessageKey = useReturnToMessageKey(focused, held);
+  const touchOnly = useTouchOnly();
   const view = useShellStore((s) => s.view);
   const recording = useShellStore((s) => s.recording);
   const recordingHere = useShellStore(recordingIntoMain);
@@ -338,6 +343,7 @@ export const HomePrompt = memo(function HomePrompt() {
             dictation,
             transcribing,
             returnToMessageKey,
+            touchOnly,
           })}
           attachments={attachments}
           onAttach={attachImages}

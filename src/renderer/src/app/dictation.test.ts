@@ -83,6 +83,20 @@ describe("dictation off", () => {
     ]);
   });
 
+  // Source: the captain's ask that phones be fine (FORK-30): a device with no keyboard is told no key.
+  it("says only the message box's words on a device with no keyboard", () => {
+    const base = {
+      firstRun: null,
+      voiceSupported: true,
+      dictation: { enabled: true, key: "AltRight" } as const,
+      transcribing: false,
+    };
+    expect(inputPlaceholder({ ...base, touchOnly: true })).toEqual(["message your first mate"]);
+    expect(inputPlaceholder({ ...base, touchOnly: true, transcribing: true })).toEqual(
+      inputPlaceholder({ ...base, transcribing: true }),
+    );
+  });
+
   // Review regression: an unfocused not-typing layer must not hide dictation's status.
   it("keeps transcription status above the return hint and restores the hint afterward", () => {
     const returnToMessageKey = keyHint("focus.main-message");

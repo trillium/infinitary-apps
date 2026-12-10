@@ -298,3 +298,11 @@ Home's row of cards pages sideways with the Compose pager and the same 8 dp neig
 A card's picture or diagram, and a part that opens live such as the map, opens in a full-screen dialog and its recording and proof log in bottom sheets, each headed by its title with Done at the trailing edge; Back or Escape closes each as Done does.
 A sound clip's strip and a recording's controls use the Material slider in the accent, with the time in JetBrains Mono, and a caption or log takes its direction from its own first letter, so English words stay left to right in Arabic.
 The one soft haptic is Android's confirm feedback (`HapticFeedbackConstants.CONFIRM`), played on the same moments as the iPhone's, and nothing else taps.
+
+## In a browser
+
+The web view draws the window's own page in a phone's browser (`docs/web-view.md`, "A phone's width"), so it follows this page's rules for what the app shows and adds none of its own features.
+Below 640 px, narrower than any Mac window, Settings is the list above, without Your computer, Panels, Secrets and Observe, and Keyboard where there is no keyboard; a row opens its page at the full width and Back, in the top bar and on Esc, returns to the list.
+The top bar keeps 16 points at its start and the panel rails take no room.
+A device with no fine pointer and no hover draws no key hint, key reminder or dictation key, and the message box says "message your first mate"; keys still work wherever a keyboard is attached.
+A table in a card's body scrolls sideways inside the body.

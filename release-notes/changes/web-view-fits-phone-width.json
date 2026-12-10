@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-fits-phone-width",
+      "reason": "Where a run sets INFINITARY_WEB_VIEW, a phone's browser now gets a page fitted to its width: Settings as a list then a page, no key hints on a device with no keyboard, wide card tables that scroll, and a welcome heading that wraps. The web view stays off unless that setting is made, with no screen a person meets, and the Mac window at 960 px and up is unchanged."
+    }
+  ]
+}

@@ -231,6 +231,8 @@ const IPHONE_AGENT =
 const PHONE = { width: 402, height: 874 } as const;
 const TABLE_HEADS = ["Part", "Owner", "State", "Branch", "Checks", "Review", "Notes"];
 const TABLE_CARD = "Every part and where it stands";
+const WRAPPING_MESSAGE =
+  "A message long enough to wrap onto a second line at the width of a phone, with words to spare";
 const FIT_LABEL = "Fit the phone";
 const CHOICE_CARD = "Which way should the page fit?";
 
@@ -375,9 +377,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
 
     // A message long enough to wrap raises the foot row's hint on a computer: a phone gets none.
     const box = page.getByPlaceholder(m.shellPromptMessageFirstMate());
-    await box.fill(
-      "A message long enough to wrap onto a second line at the width of a phone, with words to spare",
-    );
+    await box.fill(WRAPPING_MESSAGE);
     await expect(box).toHaveValue(/spare$/);
     const foot = page.locator("[data-voice-input-foot]");
     await expect(foot).toBeVisible();
@@ -392,8 +392,12 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     expect((sendBox?.x ?? 0) + (sendBox?.width ?? 0) / 2).toBeGreaterThan(
       (footBox?.x ?? 0) + (footBox?.width ?? 0) / 2,
     );
-    // A tap on the send button sends it: the field empties.
+    // A tap on the send button sends it: the first mate's core records the typed words as the captain's last message.
+    // The field empties as soon as send is pressed and refills if the core refuses, so it proves nothing alone.
     await foot.locator("button").last().tap();
+    await expect
+      .poll(() => page.evaluate(async () => (await window.infinitary.conversation.lastTurn())?.you))
+      .toBe(WRAPPING_MESSAGE);
     await expect(box).toHaveValue("");
     expect(await keyMarks()).toBe(0);
 

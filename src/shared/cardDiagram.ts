@@ -242,33 +242,33 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
     switch (warning.fault) {
       case "box-overlap":
         if (covered.has(`${first}|${second}`)) break;
-        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         faults.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `${at}: box ${first} overlaps box ${second}. Move one with place near or at, or name the other in covers if the overlap is meant.`,
         );
         break;
       case "title-covered":
         if (covered.has(`${first}|${second}`)) break;
-        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         faults.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `${at}: box ${first} covers the title of frame ${second}. Move the box, or add it to that frame's contains.`,
         );
         break;
       case "wire-through-box":
-        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         faults.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `${at}: wire ${first} runs through box ${second}. Move that box off the line, or set the wire's sides.`,
         );
         break;
       case "title-cut":
-        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         faults.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `${at}: box ${first}'s title is cut mid-word. ${warning.fitWidth ? `Set width ${warning.fitWidth}` : "Shorten the title or break it with a space"}.`,
         );
         break;
       case "label-no-spot":
-        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         faults.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `${at}: the label of wire ${first} has no clear spot and would draw over a box, a wire or another label. Shorten the label, drop it, or give the wire's boxes more room between them.`,
         );
         break;
@@ -279,15 +279,15 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
   for (const frame of layout.frames) {
     const needed = frameTitleWidthOf(frame.title);
     if (needed > frame.width)
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       faults.push(
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         `${at}: the title of frame ${frame.id} needs ${Math.ceil(needed)} units and its frame is ${Math.ceil(frame.width)}. Shorten the title, or put a wider box in the frame.`,
       );
   }
   const width = extentOf(layout).width;
   if (width > DIAGRAM_MAX_WIDTH)
-    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     faults.push(
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       `${at} is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
     );
   const shown = notes.slice(0, WHITEBOARD_LIMITS.layoutWarnings);
@@ -432,8 +432,8 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
       continue;
     }
     if (block.attribs?.type !== "application/json") {
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       refusals.push(
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
         'A diagram block is <script type="application/json" data-inf-diagram>, so the app never runs it.',
       );
       continue;

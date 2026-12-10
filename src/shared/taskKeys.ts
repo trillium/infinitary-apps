@@ -84,17 +84,12 @@ export function splitTaskKey(key: string): TaskKeySplit | null {
 /** A project as a name part is derived from it: its short key and its name. */
 export type NamedProject = { key: string; name: string };
 
-/** The case a name part is written in: lowercase, or as the project is named. */
-export type NamePartCase = "lower" | "named";
-
 /**
  * `name` as a key's project part: trimmed, every run of whitespace one
- * hyphen, in the chosen case (lowercase unless told otherwise); empty when
- * the name has nothing in it.
+ * hyphen, in lowercase; empty when the name has nothing in it.
  */
-export function nameToPart(name: string, nameCase: NamePartCase = "lower"): string {
-  const part = name.trim().replace(/\s+/g, "-");
-  return nameCase === "lower" ? part.toLowerCase() : part;
+export function nameToPart(name: string): string {
+  return name.trim().replace(/\s+/g, "-").toLowerCase();
 }
 
 /**
@@ -103,13 +98,10 @@ export function nameToPart(name: string, nameCase: NamePartCase = "lower"): stri
  * name part, or equals another project's short key: a name part that could
  * mean two projects would make a key resolve to the wrong task.
  */
-export function projectNameParts(
-  projects: readonly NamedProject[],
-  nameCase: NamePartCase = "lower",
-): ReadonlyMap<string, string> {
+export function projectNameParts(projects: readonly NamedProject[]): ReadonlyMap<string, string> {
   const wanted = projects.map((project) => ({
     key: project.key,
-    part: nameToPart(project.name, nameCase),
+    part: nameToPart(project.name),
   }));
   const parts = new Map<string, string>();
   for (const { key, part } of wanted) {

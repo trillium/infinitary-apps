@@ -174,7 +174,8 @@ export class TaskArchive {
       ]);
       for (const record of bundle.tasks) {
         if (known.has(record.id)) refuse(`task "${record.id}" already exists.`);
-        if (this.writer.store.byKey(record.key)) refuse(`task key ${record.key} is already taken.`);
+        if (this.writer.store.byStoredKey(record.key))
+          refuse(`task key ${record.key} is already taken.`);
         if (!projectIds.has(record.projectId)) {
           refuse(`task ${record.key} names an unknown project "${record.projectId}".`);
         }

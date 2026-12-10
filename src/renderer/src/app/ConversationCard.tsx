@@ -39,6 +39,7 @@ import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFoc
 import type { ConversationEntry, ConversationView } from "./stack";
 import { useShellStore } from "./store";
 import { replyText } from "./takeBack";
+import { useDrawnTaskKey } from "./taskKeyNames";
 import "./conversation.css";
 
 /**
@@ -154,6 +155,7 @@ function CardTile({
   onOpen: (cardId: string) => void;
 }) {
   const chip = CHIP[card.presentation];
+  const key = useDrawnTaskKey(card.taskKey ?? "");
   return (
     <button
       type="button"
@@ -166,7 +168,7 @@ function CardTile({
         {chip.label()}
       </Badge>
       <span className="conversation-tile-title">{card.title}</span>
-      {card.taskKey && <span className="conversation-tile-key">{card.taskKey}</span>}
+      {card.taskKey && <span className="conversation-tile-key">{key}</span>}
     </button>
   );
 }

@@ -404,7 +404,7 @@ const NO_NAMES: ReadonlyMap<string, string> = new Map();
  */
 export function usePanelKeyLabels(reads: PanelReads): ReadonlyMap<string, string> {
   const [names, setNames] = useState<ReadonlyMap<string, string>>(NO_NAMES);
-  const [shown, setShown] = useState(false);
+  const shown = useTaskKeyNamesOn(reads);
   useEffect(
     () =>
       reads.subscribe("tasks.board", { closed: false }, (value) => {
@@ -413,6 +413,15 @@ export function usePanelKeyLabels(reads: PanelReads): ReadonlyMap<string, string
       }),
     [reads],
   );
+  return shown ? names : NO_NAMES;
+}
+
+/**
+ * Whether the Task keys setting is on. A panel whose manifest does not
+ * declare `settings.current` cannot read it, and its keys stay as stored.
+ */
+function useTaskKeyNamesOn(reads: PanelReads): boolean {
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     try {
       return reads.subscribe("settings.current", { names: ["task-key-names"] }, (value) =>
@@ -422,7 +431,7 @@ export function usePanelKeyLabels(reads: PanelReads): ReadonlyMap<string, string
       return undefined;
     }
   }, [reads]);
-  return shown ? names : NO_NAMES;
+  return shown;
 }
 
 /** The name parts a panel's plain-text keys are drawn with (`usePanelKeyLabels`). */
@@ -431,17 +440,6 @@ export const KeyLabelsContext = createContext<ReadonlyMap<string, string>>(NO_NA
 /** `key` as the panel draws it: with its project's name while the setting is on, else as stored. */
 export function useDrawnKey(key: string): string {
   return displayTaskKey(key, useContext(KeyLabelsContext));
-}
-
-/** `key` drawn with the name parts `usePanelKeyLabels` read, for a panel that holds them itself. */
-export function drawTaskKey(key: string, labels: ReadonlyMap<string, string>): string {
-  return displayTaskKey(key, labels);
-}
-
-/** `useDrawnKey` for several keys, such as the keys a task waits on. */
-export function useDrawKey(): (key: string) => string {
-  const labels = useContext(KeyLabelsContext);
-  return (key) => displayTaskKey(key, labels);
 }
 
 /**
@@ -453,7 +451,7 @@ export function useDrawKey(): (key: string) => string {
  */
 export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): PanelTaskKeys {
   const [names, setNames] = useState<ReadonlyMap<string, string>>(NO_NAMES);
-  const [shown, setShown] = useState(false);
+  const shown = useTaskKeyNamesOn(reads);
   const wanted = useMemo(
     () => [...new Set(texts.flatMap((text) => taskKeysNamedIn(text, names)))].join(" "),
     [texts, names],
@@ -476,16 +474,6 @@ export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): P
       }),
     [reads, wantsClosed],
   );
-  useEffect(() => {
-    try {
-      return reads.subscribe("settings.current", { names: ["task-key-names"] }, (value) =>
-        setShown(value["task-key-names"]?.on === true),
-      );
-    } catch {
-      // A home built before the setting reads none: keys stay as stored.
-      return undefined;
-    }
-  }, [reads]);
   useEffect(() => {
     if (!board || !wanted) return;
     for (const key of wanted.split(" ")) {

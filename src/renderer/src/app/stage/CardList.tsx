@@ -2,7 +2,7 @@ import { CARD_LEAVE } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { splitTaskKey } from "@shared/taskKeys";
+import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
@@ -373,6 +373,9 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
   );
 }
 
+/** The most characters a drawn key takes in a dense row; a longer one is cut with an ellipsis. */
+const KEY_NAME_MAX = 24;
+
 /** The key column's width when every key is a task's: `INF-9854` and First mate fit it. */
 const KEY_WIDTH = 72;
 
@@ -393,11 +396,17 @@ function projectsLead(projects: readonly string[]): string {
  * small mono: that extra room is what keeps a wide CJK word for First mate whole.
  */
 export function listKeyWidth(
-  cards: readonly { projects?: Card["projects"] }[],
+  cards: readonly { projects?: Card["projects"]; taskKey?: string | undefined }[],
   labels: ReadonlyMap<string, string> = new Map(),
 ): string {
-  // A task's key drawn with its project's name: the longest name and a five-digit number, up to 24 characters.
-  const named = Math.min(24, Math.max(0, ...[...labels.values()].map((name) => name.length + 5)));
+  // The longest key these cards draw, a task's key with its project's name included, up to the dense-row cap (design skill, TaskKey, "Long names").
+  const named = Math.min(
+    KEY_NAME_MAX,
+    Math.max(
+      0,
+      ...cards.map((card) => (card.taskKey ? displayTaskKey(card.taskKey, labels).length : 0)),
+    ),
+  );
   const longest = Math.max(
     named,
     ...cards.flatMap((card) =>

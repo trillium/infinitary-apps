@@ -856,15 +856,23 @@ export class TaskStore {
    * `INTE-4` does (the Task keys setting), with a hyphen, an en dash or spaces.
    */
   byKey(key: string): TaskRecord | undefined {
+    const exact = this.byStoredKey(key);
+    if (exact) return exact;
     const find = (stored: string) =>
       prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(stored) as
         | Row
         | undefined;
-    const row = find(key.toUpperCase());
-    if (row) return this.record(row);
     const stored = storedKeyOfNamed(key, projectNamePartsIn(this.db));
     const named = stored === null ? undefined : find(stored);
     return named ? this.record(named) : undefined;
+  }
+
+  /** The task whose stored key is `key` (any case), never one a project's name stands for. */
+  byStoredKey(key: string): TaskRecord | undefined {
+    const row = prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(
+      key.toUpperCase(),
+    ) as Row | undefined;
+    return row ? this.record(row) : undefined;
   }
 
   list(): TaskRecord[] {
@@ -983,8 +991,11 @@ export class TaskStore {
    * on (`blocks`, `replaced-by`), its basis and the attempt it retries
    * (`retry-of`, read only on a task with a shape, as its record reads
    * them) and the attempts its `escalated` rows name. A reference names a
-   * task by id or, failing that, by key, as `get` then `byKey` resolve it:
-   * trimmed of what JavaScript's `trim` takes and upper-cased for the key.
+   * task by id or, failing that, by stored key, as `get` then an exact key read
+   * resolve it: trimmed of what JavaScript's `trim` takes and upper-cased for
+   * the key. A reference is recorded as the resolved task's key or id
+   * (`keyOrId`), never as a project's name written before a number, which
+   * this statement does not read.
    */
   heldByLiveWork(): Set<string> {
     const named = (ref: string) =>

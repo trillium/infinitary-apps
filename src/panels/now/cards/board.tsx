@@ -11,7 +11,7 @@ import type {
 import {
   Button,
   DROP_TASK_LABEL,
-  drawTaskKey,
+  displayTaskKey,
   focusWithRing,
   KeyCap,
   nowGroupOf,
@@ -1088,7 +1088,7 @@ export default function TaskBoardCard({
       <>
         <span className="fm-board-tile-head">
           <TaskStatusMark reading={reading} nativeTitle={false} />
-          <span className="fm-board-tile-key">{drawTaskKey(task.key, keyLabels)}</span>
+          <span className="fm-board-tile-key">{displayTaskKey(task.key, keyLabels)}</span>
           {word && (
             <span
               className="fm-board-tile-word"
@@ -1189,7 +1189,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${drawTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}`}
+          aria-label={`${displayTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}`}
           aria-describedby={
             [
               showsKanbanWait(task, row) ? `wait-${task.id}` : "",
@@ -1250,7 +1250,7 @@ export default function TaskBoardCard({
         {items.length > 0 && (
           <span className="fm-board-more" data-board-more={task.id}>
             <RowMenu
-              label={m.nowPanelBoardTileActions({ key: drawTaskKey(task.key, keyLabels) })}
+              label={m.nowPanelBoardTileActions({ key: displayTaskKey(task.key, keyLabels) })}
               {...keys["board-move"]}
               items={items}
               size={24}

@@ -270,6 +270,7 @@ export function RecordPaneFooter({
   move?: RecordMove;
   closeDone?: RecordCloseDone;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const [confirming, setConfirming] = useState<"drop" | "close-done" | null>(null);
   const [closingDone, setClosingDone] = useState(false);
   const [pending, setPending] = useState<TaskLifecycleOp | null>(null);
@@ -407,8 +408,8 @@ export function RecordPaneFooter({
   const asking = confirming === "drop" && end !== null;
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm(taskKey);
-  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
+  if (askingDone) confirmLine = closeDoneConfirm(drawnKey);
+  else if (asking) confirmLine = dropQuestionOf(drawnKey, end, effects);
 
   let endButton: React.ReactNode = null;
   let nextButton: React.ReactNode = null;
@@ -606,7 +607,7 @@ export function RecordPaneFooter({
           pending={pending === "answer-done"}
           data-answer-done-control=""
           {...doneKeys}
-          note={answerDoneRest(taskKey)}
+          note={answerDoneRest(drawnKey)}
           onClick={() => run("answer-done")}
         >
           {RECORD_NEXT_LABELS["answer-done"]}
@@ -716,6 +717,7 @@ function MovePicker({
   disabled: boolean;
   onChoose: (id: string) => void;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const group = useRef<HTMLDivElement>(null);
   const takers = destinations.filter((destination) => !destination.unavailable);
   const first = takers[0]?.id ?? destinations[0]?.id;
@@ -746,7 +748,7 @@ function MovePicker({
     <div
       ref={group}
       role="radiogroup"
-      aria-label={`${MOVE_LABELS.to} ${taskKey}`}
+      aria-label={`${MOVE_LABELS.to} ${drawnKey}`}
       onKeyDown={onKeyDown}
       style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}
     >

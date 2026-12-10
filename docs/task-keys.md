@@ -12,7 +12,7 @@ The first mate sets it as any asked setting, and panels read it through `setting
 ## The name part
 
 `src/shared/taskKeys.ts` is the one place a name part is made.
-`projectNameParts` gives each project's name part by short code: its name, trimmed, with each run of whitespace as one hyphen, in lowercase (`nameToPart`; the case a project is named in is the other choice).
+`projectNameParts` gives each project's name part by short code: its name, trimmed, with each run of whitespace as one hyphen, in lowercase (`nameToPart`).
 A project keeps its short code, and is absent from the map, when its name part is empty, is another project's name part, or equals another project's short code, since a part that could mean two projects would resolve to the wrong task.
 `displayTaskKey` draws a key from that map.
 The map comes from the board's projects, so a rename redraws every key.

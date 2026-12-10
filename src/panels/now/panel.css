@@ -275,6 +275,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
+  max-width: 24ch;
 }
 /* The row's only words after its title: that its computer is out of reach,
    connecting, takes no new work or is catching up. The column is as wide as

@@ -1,12 +1,13 @@
 import type { PanelTaskRow } from "@infinitary/contracts";
 import {
+  displayTaskKey,
+  KeyLabelsContext,
   PanelExpandChevron,
   PinGlyph,
   pinActionLabel,
   TaskStatusMark,
   taskStatusLabel,
   taskStatusOf,
-  useDrawKey,
   useDrawnKey,
   useRestLabel,
 } from "@infinitary/ui";
@@ -16,6 +17,7 @@ import {
   memo,
   type ReactNode,
   useCallback,
+  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -108,7 +110,7 @@ export const Row = memo(function Row({
 }) {
   painted.rows += 1;
   const drawn = useDrawnKey(task.key);
-  const drawKey = useDrawKey();
+  const labels = useContext(KeyLabelsContext);
   const segments = bar ? barSegments(bar) : [];
   // The rest follows the pointer between the row and its bar's segments: a
   // segment that names a part rests on that part, the rest of the row, and
@@ -124,7 +126,7 @@ export const Row = memo(function Row({
   const place = task.place ? ` · ${task.place.where}` : "";
   const waiting =
     task.blockedBy.length > 0
-      ? ` · ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.map(drawKey).join(", ") })}`
+      ? ` · ${m.nowPanelRowBlockedBy({ keys: task.blockedBy.map((key) => displayTaskKey(key, labels)).join(", ") })}`
       : "";
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
   const partsWords = parts ? ` · ${partsCountWords(Number(closedParts), Number(allParts))}` : "";

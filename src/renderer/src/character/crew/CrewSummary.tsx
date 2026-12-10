@@ -39,6 +39,7 @@ import "./summary.css";
  */
 export function CrewSummary({ taskId, facts }: { taskId: string; facts: CrewFacts }) {
   const shown = useCrewRecord(taskId, facts);
+  const shownKey = useDrawnTaskKey(shown.key);
   const dependencies = facts.task.waits?.filter((wait) => wait.kind === "dependency");
   const blocked = dependencies
     ? dependencies.flatMap((wait) => wait.taskKeys ?? [])
@@ -51,7 +52,7 @@ export function CrewSummary({ taskId, facts }: { taskId: string; facts: CrewFact
     <div className="fm-crew-summary" data-crew-summary={taskId} role="status">
       <div className="head">
         <span className="key" data-crew-summary-key="">
-          {shown.key}
+          {shownKey}
         </span>
         {facts.task.pinnedAt !== undefined && (
           <span

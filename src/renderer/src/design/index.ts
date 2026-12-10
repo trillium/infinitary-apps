@@ -58,6 +58,10 @@ export {
 // question in the task record's own sentences.
 export { feedRelativeAge } from "@shared/relativeAge";
 export { foldForSearch } from "@shared/searchText";
+// A task key as a link, the app's own way (FI3-1271): a panel that reads
+// `tasks.board` and `tasks.search` links the keys its words write, and
+// resting on one or clicking it points at that task (`point`).
+export { displayTaskKey } from "@shared/taskKeys";
 // A task's pin (INF-3127): Pin and Unpin in the record's own words.
 export {
   PIN_LABEL,
@@ -111,11 +115,7 @@ export { FeedLine, type FeedLineProps, type FeedLineTone } from "./panel/FeedLin
 export { MicroLabel, type MicroLabelProps } from "./panel/MicroLabel";
 export { PanelExpandChevron } from "./panel/PanelExpandChevron";
 export { Row, type RowProps } from "./panel/Row";
-// A task key as a link, the app's own way (FI3-1271): a panel that reads
-// `tasks.board` and `tasks.search` links the keys its words write, and
-// resting on one or clicking it points at that task (`point`).
 export {
-  drawTaskKey,
   KeyLabelsContext,
   litTaskIn,
   type PanelTaskKeys,
@@ -124,7 +124,6 @@ export {
   type TaskKeyLook,
   type TaskKeyProps,
   TaskKeyWords,
-  useDrawKey,
   useDrawnKey,
   usePanelKeyLabels,
   usePanelTaskKeys,

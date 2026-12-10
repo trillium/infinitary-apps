@@ -82,12 +82,6 @@ export function useProjectLabel(key: string): string | undefined {
   return labels.get(splitTaskKey(key)?.project ?? "");
 }
 
-/** The key as the window draws it now (`displayTaskKey`), outside React. */
-export function drawnTaskKey(key: string): string {
-  start();
-  return displayTaskKey(key, snapshot.labels);
-}
-
 /** The key as the window draws it now, for words a component writes. */
 export function useDrawnTaskKey(key: string): string {
   return displayTaskKey(key, useTaskKeyNames().labels);

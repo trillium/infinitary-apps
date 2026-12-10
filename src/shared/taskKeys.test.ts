@@ -104,10 +104,6 @@ describe("projectNameParts", () => {
     );
   });
 
-  it("keeps the name's own case when asked", () => {
-    expect(nameToPart("  Tiny   Keyboard ", "named")).toBe("Tiny-Keyboard");
-  });
-
   it("keeps the short key of a project whose name is empty", () => {
     expect([...projectNameParts([{ key: "AB", name: "   " }]).keys()]).toEqual([]);
   });

@@ -41,9 +41,9 @@ import { createTaskTools } from "./taskTools";
  * piResources.crewmate.test.ts.
  */
 describe("continuation instructions served at the seven moments", () => {
-  it("serves the card diagram sentence to both prompts, and not to a crewmate on a computer without the change (FORK-99)", () => {
+  it("serves the card diagram sentence to the crewmate prompt and the first mate's figures guide, and not to a crewmate on a computer without the change (FORK-99)", () => {
     expect(buildCrewmateSystemPrompt()).toContain("data-inf-diagram");
-    expect(buildFirstmateSystemPrompt()).toContain("data-inf-diagram");
+    expect(FIRSTMATE_GUIDES.figures).toContain("data-inf-diagram");
     expect(
       buildCrewmateSystemPrompt(
         undefined,

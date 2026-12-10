@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-ipv6-link",
+      "reason": "Where a run sets INFINITARY_WEB_VIEW to an IPv6 Tailscale address, the web view's link and its terminal QR code now put that address in brackets, so a browser opens it; the web view stays off unless that setting is made, with no screen a person meets."
+    }
+  ]
+}

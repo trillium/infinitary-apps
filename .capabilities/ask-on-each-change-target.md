@@ -14,7 +14,7 @@ A fork's change may belong in the fork or upstream, and the captain decides each
 
 ## Where it lives
 
-src/core/orchestrator/starts.ts, hostOps.ts, firstmateContext.ts, src/core/pi/taskTools.ts, docs/forge.md
+src/core/orchestrator (starts.ts, hostOps.ts, firstmateContext.ts), src/core/pi/taskTools.ts, docs/forge.md
 
 ## Checked against upstream
 

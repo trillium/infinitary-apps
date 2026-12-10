@@ -14,11 +14,11 @@ Quiet automations should not spend runs and allowance.
 
 ## Where it lives
 
-src/core/orchestrator/quietPace.ts, scheduler.ts, scheduleStore.ts, src/shared/automation.ts, docs/automation.md
+src/core/orchestrator/quietPace.ts, src/core/orchestrator/scheduler.ts, src/core/storage/scheduleStore.ts, src/shared/automation.ts, docs/automation.md
 
 ## Checked against upstream
 
-Upstream's scheduler.ts shares 1 of 28 of the fork's added lines and has no quiet pacing; no upstream commit touches src/core/automation.
+Upstream's scheduler.ts shares 1 of 28 of the fork's added lines and has no quiet pacing. Upstream's scheduler commits since the sync point, fb92094fc and df7f49162, do not add pacing.
 
 ## For the merge
 

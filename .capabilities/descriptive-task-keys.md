@@ -6,7 +6,7 @@
 
 ## What
 
-Task keys are written with the project's name, such as FORK-135, with a chosen key name per project.
+An Appearance switch in Settings, off by default, draws every task key with the project's name, such as lighthouse-4 instead of LIGH-4. Stored keys never change, and either form finds its task.
 
 ## Why
 
@@ -14,7 +14,7 @@ The captain tells tasks of several projects apart at a glance.
 
 ## Where it lives
 
-src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md
+src/shared/taskKeys.ts, src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/design/panel/TaskKey.tsx, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md
 
 ## Checked against upstream
 

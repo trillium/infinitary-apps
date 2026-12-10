@@ -3,6 +3,7 @@
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `ff38d322e` `3f5e450a1` `63c83120a` `b5aa1f524`
 - Upstream change: `63df9b21d` `2586070cc` `bf36e392b`
+- Absent from the tree: `scripts/prove-refused-clears.ts` `scripts/refused-clears.ts` `scripts/canary-claude-shape.ts` `src/core/claude/claudeRefusalRecovery.integration.test.ts`
 
 ## What
 

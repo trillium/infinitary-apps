@@ -2,11 +2,13 @@
 # Checks that every fork-only commit in the range below is named by exactly one entry,
 # that no entry names a commit outside it, and that every upstream commit an entry names
 # resolves. Needs upstream's history fetched, since the upstream hashes live there.
+# For each entry that names paths or text absent from or present in the tree, checks the
+# working tree. Pass a commit as the first argument to check a later fork tip.
 # Prints each upstream change with whether upstream release v0.8.17 contains it.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 BASE=5eb7f2a92
-TIP=9320bcaec
+TIP=${1:-7661670cb}
 RELEASE=df7f49162
 dir=.capabilities
 fail=0
@@ -29,6 +31,15 @@ for f in $dir/*.md; do
     else
       echo "$f: upstream $u does not resolve (fetch upstream first)"; fail=1
     fi
+  done
+  for p in $(grep '^- Absent from the tree:' "$f" | grep -o '`[^`]*`' | tr -d '`'); do
+    case "$p" in
+      */*) [ ! -e "$p" ] || { echo "$f: $p should be gone but exists"; fail=1; } ;;
+      *) if git grep -q -F -- "$p" -- src; then echo "$f: $p should be gone but is in src"; fail=1; fi ;;
+    esac
+  done
+  for p in $(grep '^- Present in the tree:' "$f" | grep -o '`[^`]*`' | tr -d '`'); do
+    [ -e "$p" ] || { echo "$f: $p should exist but does not"; fail=1; }
   done
 done
 echo "fork commits: $(printf '%s\n' "$range" | wc -l | tr -d ' '), named: $(printf '%s\n' "$named" | sort -u | wc -l | tr -d ' ')"

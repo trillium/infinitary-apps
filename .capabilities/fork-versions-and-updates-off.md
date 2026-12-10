@@ -18,8 +18,8 @@ electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, 
 
 ## Checked against upstream
 
-Upstream has no commit touching src/core/update or scripts/rebuild.sh since the sync point; its release.yml changes (cf92de2a1, 4d28adedc, 9a9ad14e5, 39ee5548d) are CI lane changes. Upstream's batch rebuild notes are a different feature that shares the word.
+Upstream has no commit touching src/core/update or scripts/rebuild.sh since the sync point; its release.yml changes (cf92de2a1, 4d28adedc, 9a9ad14e5, 39ee5548d, 86238d130, 7d0baf1fa) are CI lane changes. Upstream's batch rebuild notes are a different feature that shares the word.
 
 ## For the merge
 
-Keep. .github/workflows/release.yml is a conflict file: keep the fork's version gate and take upstream's lane changes.
+Keep. The fork's squashed catch-up a80307f93 already carries release.yml changes cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 (their added lines are present). Still outstanding are 86238d130 (3 of 6 added release.yml lines present) and 7d0baf1fa (none present); take them at the merge and keep the fork's version gate.

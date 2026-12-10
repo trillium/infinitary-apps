@@ -14,7 +14,7 @@ A crewmate or script needs to drive the window's own commands without the captai
 
 ## Where it lives
 
-src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi (cardWords, commands), tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
+src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi/cardWords.ts, tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
 
 ## Checked against upstream
 

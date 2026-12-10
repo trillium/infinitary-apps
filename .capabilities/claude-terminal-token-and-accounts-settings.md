@@ -3,6 +3,7 @@
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `b47d65f96` `5d71c2dc3` `82357f31f` `3c7f748cc` `fdc8bd29b` `a47b08bfe` `d03828583` `cce72044d` `0af9dc691`
 - Upstream change: `2198f4f73` `b8266b83c` `66bb79797` `27ae84bbc`
+- Absent from the tree: `src/renderer/src/settings/ClaudeAccountsSection.tsx` `docs/claude-accounts.md`
 
 ## What
 

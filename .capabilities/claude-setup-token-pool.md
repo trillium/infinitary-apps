@@ -14,12 +14,12 @@ The captain runs Claude work across several computers on subscription logins and
 
 ## Where it lives
 
-src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, claudeAccounts, setupTokens), src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/renderer/src/settings (ClaudeTokenFolderSection, ClaudeAccountsSection), scripts/setup-token-*.ts, scripts/claude-token.ts, docs/agent-authentication.md, docs/claude-accounts.md
+src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupTokens), src/shared/claudeTokenFolder.ts, src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/renderer/src/settings/ClaudeTokenFolderSection.tsx, the setup-token scripts in scripts/, scripts/claude-token.ts, docs/agent-authentication.md
 
 ## Checked against upstream
 
-No upstream file or commit mentions a setup-token folder or pool: git grep over src, scripts and docs finds only src/core/workspace/projectSetups.ts, which is unrelated. Upstream's Claude commits since the sync point are 045341690 (Claude crews under a Claude Code policy), 2481e9c4c (local allowance reset times), 33f502d85 and f931a8f2d; none replaces the token pool, and 2481e9c4c touches the quota code the pool wraps, so the merge must keep the pool's source wired in.
+No upstream file or commit mentions a setup-token folder or pool: git grep over src, scripts and docs finds only src/core/workspace/projectSetups.ts, which is unrelated. Upstream's Claude commits since the sync point are 045341690 (Claude crews under a Claude Code policy), 2481e9c4c (local allowance reset times), 33f502d85 and f931a8f2d; none replaces the token pool. The fork's squashed catch-up a80307f93 already carries 045341690 and 2481e9c4c (their added lines are present in the fork's files), and the pool is already wired onto the reworked quota files.
 
 ## For the merge
 
-Keep. At the merge, take upstream's quota rework and re-wire the token source onto it, as 343e42a36 did once before.
+Keep. Nothing to re-wire for 2481e9c4c, already in the fork; re-wire the token source only if a later upstream merge changes the quota files again, as 343e42a36 did once before.

@@ -4,6 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
 import { claudeLoginIdentity } from "../claude/claudeQuota";
+import { setupTokenDigest } from "../claude/claudeSetupToken";
 import { scanTokenFolder } from "../claude/claudeTokenFolder";
 import type { LoginRead } from "../claude/claudeTokenLoginRead";
 import { OWN_FOLDER_PREFIX } from "../claude/claudeTranscript";
@@ -61,6 +62,11 @@ export type TokenFileState = {
   paused: boolean;
 };
 
+/** One minute after the first unanswered check, doubling to 15 minutes, so a refused token costs one check per 15 minutes. */
+function missRetryMs(misses: number): number {
+  return Math.min(2 ** (misses - 1), 15) * 60_000;
+}
+
 /**
  * Claude accounts a computer adopts from the setup-token files already in its
  * own folder, with no sign-in. An account's store holds only the file's name.
@@ -72,11 +78,6 @@ export type TokenFileState = {
  * A second file for an email already served is left in the folder and named
  * in the result.
  */
-/** One minute after the first unanswered check, doubling to 15 minutes, so a refused token costs one client start per 15 minutes. */
-function missRetryMs(misses: number): number {
-  return Math.min(2 ** (misses - 1), 15) * 60_000;
-}
-
 export class SetupTokenAccounts {
   private tokenDir: string | undefined;
   private reader: LoginReader | undefined;
@@ -315,7 +316,8 @@ export class SetupTokenAccounts {
     // The client starts in this folder, so it must exist before the first read.
     mkdirSync(configDir, { recursive: true, mode: 0o700 });
     const checked = logins.book.checkedWithoutLogin(token);
-    const missed = this.misses.get(token);
+    const digest = setupTokenDigest(token);
+    const missed = this.misses.get(digest);
     const waiting = missed !== undefined && this.host.now() - missed.at < missRetryMs(missed.count);
     let read: LoginRead;
     try {
@@ -327,8 +329,8 @@ export class SetupTokenAccounts {
       return undefined;
     }
     if (!checked && !waiting) {
-      if (read.login || read.ran) this.misses.delete(token);
-      else this.misses.set(token, { at: this.host.now(), count: (missed?.count ?? 0) + 1 });
+      if (read.login || read.ran) this.misses.delete(digest);
+      else this.misses.set(digest, { at: this.host.now(), count: (missed?.count ?? 0) + 1 });
     }
     const login = read.login ? withKnownEmail(read.login, await known()) : undefined;
     if (login || (read.ran && !checked)) {

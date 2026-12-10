@@ -744,8 +744,8 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
   Its script sits inside the figure and its style in attributes: a `<style>` sheet makes the card a preview.
   `CARD_AUTHORING` carries the rule; the recipe is the design skill's Motion section.
 
-There is no helper to call.
-Every mark is ordinary SVG that any body - scripted or not - can carry.
+No figure has a helper except a box-and-wire figure, which may be written as data and drawn by the app ("Diagrams" below).
+Every other mark is ordinary SVG that any body - scripted or not - can carry.
 
 ### Diagrams
 
@@ -777,10 +777,10 @@ The layout is the pure module of `src/shared/glimmervoidLayout/`: text is budget
 
 Two kinds of finding come back from the layout:
 
-- **Faults refuse the card**, each with its fix: a box over a box, a box over a frame's title, a wire through a box, a title cut mid-word, and a drawing wider than 750 units, whose type would draw under 11 px.
+- **Faults refuse the card**, each with its fix: a box over a box, a box over a frame's title, a wire through a box, a frame title wider than its frame, a title cut mid-word, a wire label with no clear spot, and a drawing wider than 750 units, whose type would draw under 11 px.
   A box that overlaps another on purpose names it in `covers`.
   A block that is not JSON, names a box that is not there, reuses an id, or lights two boxes is refused the same way, with the field list.
-- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, a crowded side and a label with no clear spot are named in the `emit_card` answer.
+- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, a crowded side are named in the `emit_card` answer.
 
 Only a computer whose build lists the `card-diagrams` contract change (`src/shared/contract-changes/card-diagrams.md`) draws a block, and only a crewmate on such a computer is served the sentence that offers it (`CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS`).
 

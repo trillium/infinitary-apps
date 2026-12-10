@@ -7,6 +7,7 @@ import {
   type LaidOutBox,
   layoutDiagram,
   lineWidthOf,
+  WHITEBOARD_LIMITS,
 } from "./glimmervoidLayout/index";
 
 /**
@@ -213,11 +214,6 @@ function layoutOf(label: string, diagram: Diagram, wireIds: readonly string[]): 
   }
 }
 
-const BOX_OVERLAP = /^box (\S+) overlaps box (\S+)$/;
-const TITLE_COVERED = /^box (\S+) covers the title of frame (\S+)$/;
-const WIRE_THROUGH_BOX = /^wire (\S+) runs through box (\S+)$/;
-const TITLE_CUT = /^box (\S+) title is cut mid-word at width (\d+)(?:; set width (\d+))?$/;
-
 function purposeOf(diagram: Diagram): Set<string> {
   const covered = new Set<string>();
   for (const box of diagram.boxes)
@@ -228,50 +224,81 @@ function purposeOf(diagram: Diagram): Set<string> {
   return covered;
 }
 
+const FRAME_TITLE_INSET = 12;
+
+/** A frame's title is drawn this far in from its left edge; it must end this far in from the right. */
+function frameTitleWidthOf(title: string): number {
+  return lineWidthOf(title) + FRAME_TITLE_INSET * 2;
+}
+
 function classified(label: string, diagram: Diagram, layout: DiagramLayout): DiagramReport {
   const covered = purposeOf(diagram);
   const faults: string[] = [];
   const notes: string[] = [];
-  for (const warning of layout.warnings) {
-    const overlap = BOX_OVERLAP.exec(warning);
-    const title = TITLE_COVERED.exec(warning);
-    const through = WIRE_THROUGH_BOX.exec(warning);
-    const cut = TITLE_CUT.exec(warning);
-    if (overlap) {
-      if (covered.has(`${overlap[1]}|${overlap[2]}`)) continue;
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      faults.push(
-        `Diagram "${label}": box ${overlap[1]} overlaps box ${overlap[2]}. Move one with place near or at, or name the other in covers if the overlap is meant.`,
-      );
-    } else if (title) {
-      if (covered.has(`${title[1]}|${title[2]}`)) continue;
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      faults.push(
-        `Diagram "${label}": box ${title[1]} covers the title of frame ${title[2]}. Move the box, or add it to that frame's contains.`,
-      );
-    } else if (through) {
-      if (covered.has(`${through[2]}|${through[1]}`)) continue;
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      faults.push(
-        `Diagram "${label}": wire ${through[1]} runs through box ${through[2]}. Move that box off the line, or set the wire's sides.`,
-      );
-    } else if (cut) {
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      faults.push(
-        `Diagram "${label}": box ${cut[1]}'s title is cut mid-word at width ${cut[2]}. ${cut[3] ? `Set width ${cut[3]}` : "Shorten the title"}.`,
-      );
-    } else {
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      notes.push(`Diagram "${label}": ${warning}.`);
+  const at = `Diagram "${label}"`;
+  // Every warning, not the capped list: a fault listed after many crossings must still refuse.
+  for (const warning of layout.allWarnings) {
+    const [first = "", second = ""] = warning.elementIds;
+    switch (warning.fault) {
+      case "box-overlap":
+        if (covered.has(`${first}|${second}`)) break;
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+        faults.push(
+          `${at}: box ${first} overlaps box ${second}. Move one with place near or at, or name the other in covers if the overlap is meant.`,
+        );
+        break;
+      case "title-covered":
+        if (covered.has(`${first}|${second}`)) break;
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+        faults.push(
+          `${at}: box ${first} covers the title of frame ${second}. Move the box, or add it to that frame's contains.`,
+        );
+        break;
+      case "wire-through-box":
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+        faults.push(
+          `${at}: wire ${first} runs through box ${second}. Move that box off the line, or set the wire's sides.`,
+        );
+        break;
+      case "title-cut":
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+        faults.push(
+          `${at}: box ${first}'s title is cut mid-word. ${warning.fitWidth ? `Set width ${warning.fitWidth}` : "Shorten the title or break it with a space"}.`,
+        );
+        break;
+      case "label-no-spot":
+        // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+        faults.push(
+          `${at}: the label of wire ${first} has no clear spot and would draw over a box, a wire or another label. Shorten the label, drop it, or give the wire's boxes more room between them.`,
+        );
+        break;
+      default:
+        notes.push(warning.text);
     }
+  }
+  for (const frame of layout.frames) {
+    const needed = frameTitleWidthOf(frame.title);
+    if (needed > frame.width)
+      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+      faults.push(
+        `${at}: the title of frame ${frame.id} needs ${Math.ceil(needed)} units and its frame is ${Math.ceil(frame.width)}. Shorten the title, or put a wider box in the frame.`,
+      );
   }
   const width = extentOf(layout).width;
   if (width > DIAGRAM_MAX_WIDTH)
     // i18n-exempt: served to the agent that wrote the diagram, so it stays English
     faults.push(
-      `Diagram "${label}" is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
+      `${at} is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
     );
-  return { faults, notes };
+  const shown = notes.slice(0, WHITEBOARD_LIMITS.layoutWarnings);
+  return {
+    faults,
+    // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+    notes: [
+      ...shown.map((note) => `${at}: ${note}.`),
+      ...(notes.length > shown.length ? [`${at}: and ${notes.length - shown.length} more.`] : []),
+    ],
+  };
 }
 
 const VIEW_PADDING = 12;
@@ -280,6 +307,10 @@ const VIEW_PADDING = 12;
 function extentOf(layout: DiagramLayout): { x: number; y: number; width: number; height: number } {
   const xs: number[] = [];
   const ys: number[] = [];
+  for (const frame of layout.frames) {
+    // A title wider than its frame is a fault; the drawing still counts it, so nothing is clipped.
+    xs.push(frame.x + frameTitleWidthOf(frame.title) - FRAME_TITLE_INSET);
+  }
   for (const rect of [...layout.boxes, ...layout.frames]) {
     xs.push(rect.x, rect.x + rect.width);
     ys.push(rect.y, rect.y + rect.height);
@@ -303,11 +334,6 @@ function extentOf(layout: DiagramLayout): { x: number; y: number; width: number;
     width: Math.ceil(Math.max(...xs)) + VIEW_PADDING - left,
     height: Math.ceil(Math.max(...ys)) + VIEW_PADDING - top,
   };
-}
-
-function labelOf(figure: Element, index: number): string {
-  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-  return figure.attribs?.["aria-label"]?.trim() || `figure ${index + 1}`;
 }
 
 const STATE_FILL: Record<(typeof STATES)[number], string> = {
@@ -337,8 +363,13 @@ function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
         `<text x="${box.x + 12}" y="${bodyTop + 13 + index * 18}" style="font:12.5px var(--font-mono);fill:var(--fg-2)">${escapeText(line)}</text>`,
     )
     .join("");
+  // The design skill draws idle as an unfilled --idle ring and every other state as a filled dot.
+  const dotStyle =
+    spec.state === "idle"
+      ? "fill:none;stroke:var(--idle)"
+      : `fill:${spec.state ? STATE_FILL[spec.state] : "none"}`;
   const dot = spec.state
-    ? `<circle cx="${box.x + box.width - 14}" cy="${box.y + 14}" r="4.5" style="fill:${STATE_FILL[spec.state]}"/>`
+    ? `<circle cx="${box.x + box.width - 14}" cy="${box.y + 14}" r="4.5" style="${dotStyle}"${spec.state === "idle" ? ' stroke-width="1.5"' : ""}/>`
     : "";
   return `<g data-box="${escapeAttribute(box.id)}">${rect}${step}${titles}${lines}${dot}</g>`;
 }
@@ -346,7 +377,6 @@ function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
 function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
   const { x, y, width, height } = extentOf(layout);
   const specById = new Map(diagram.boxes.map((box) => [box.id, box]));
-  const drawnWidth = width;
   const frames = layout.frames
     .map(
       (frame) =>
@@ -370,8 +400,8 @@ function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
     .join("");
   const arrow =
     '<defs><marker id="diagram-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg-3)"/></marker></defs>';
-  const size = drawnWidth >= DIAGRAM_MAX_WIDTH ? "100%" : String(drawnWidth);
-  return `<svg viewBox="${x} ${y} ${drawnWidth} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
+  const size = width >= DIAGRAM_MAX_WIDTH ? "100%" : String(width);
+  return `<svg viewBox="${x} ${y} ${width} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
 }
 
 /**
@@ -392,10 +422,8 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
   const refusals: string[] = [];
   const notes: string[] = [];
   const drawn: { start: number; end: number; svg: string }[] = [];
-  let figureCount = 0;
   for (const block of blocks) {
     const figure = block.parent;
-    figureCount += 1;
     if (!figure || figure.name !== "figure" || !figure.attribs?.["aria-label"]?.trim()) {
       // i18n-exempt: served to the agent that wrote the diagram, so it stays English
       refusals.push(
@@ -410,7 +438,7 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
       );
       continue;
     }
-    const label = labelOf(figure, figureCount - 1);
+    const label = (figure.attribs["aria-label"] ?? "").trim();
     try {
       const diagram = parsedDiagram(label, textOf(block));
       const layout = layoutOf(label, diagram, wireIdsOf(diagram));

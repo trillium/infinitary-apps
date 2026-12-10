@@ -139,7 +139,7 @@ describe("drawCardDiagrams", () => {
         ],
       }),
     );
-    expect(refusals[0]).toMatch(/box a's title is cut mid-word at width 100\. Set width \d+/);
+    expect(refusals[0]).toMatch(/box a's title is cut mid-word\. Set width \d+\./);
   });
 
   it("refuses a drawing wider than 750 units so its type never draws under 11 px", () => {
@@ -222,6 +222,20 @@ describe("drawCardDiagrams", () => {
     ).toMatch(/type="application\/json"/);
   });
 
+  it("refuses a wire label the router finds no clear spot for, and names the fix", () => {
+    const refusals = refusalOf(
+      figure({
+        boxes: [
+          { id: "a", title: "A", place: { at: [40, 40] } },
+          { id: "b", title: "B", place: { near: { of: "a", side: "right", gap: 30 } } },
+        ],
+        wires: [{ from: "a", to: "b", label: "a label far too long for this gap" }],
+      }),
+    );
+    expect(refusals).toHaveLength(1);
+    expect(refusals[0]).toMatch(/label of wire a->b has no clear spot.*Shorten the label/);
+  });
+
   it("draws two diagrams in one card and names each fault with its figure's label", () => {
     const good = figure({ boxes: [{ id: "a", title: "A", place: { at: [40, 40] } }] }, "First");
     const bad = figure(
@@ -235,5 +249,60 @@ describe("drawCardDiagrams", () => {
     );
     expect(drawCardDiagrams(good + good).body.match(/<svg /g)).toHaveLength(2);
     expect(refusalOf(good + bad)[0]).toMatch(/^Diagram "Second": box a overlaps box b/);
+  });
+
+  it("refuses a box over a box even when more than twenty crossings come first", () => {
+    const count = 8;
+    const left = Array.from({ length: count }, (_, index) => ({
+      id: `l${index}`,
+      title: `L${index}`,
+      place: { at: [40, 40 + index * 60] },
+      width: 120,
+    }));
+    const right = Array.from({ length: count }, (_, index) => ({
+      id: `r${index}`,
+      title: `R${index}`,
+      place: { at: [400, 40 + index * 60] },
+      width: 120,
+    }));
+    const wires = left.map((box, index) => ({
+      from: box.id,
+      to: `r${count - 1 - index}`,
+      sides: ["right", "left"],
+    }));
+    const stray = { id: "stray", title: "Stray", place: { at: [450, 60] }, width: 120 };
+    const refusals = refusalOf(figure({ boxes: [...left, ...right, stray], wires }));
+    expect(refusals.join(" ")).toMatch(/box r0 overlaps box stray|box stray overlaps box r0/);
+    const { notes } = drawCardDiagrams(figure({ boxes: [...left, ...right], wires }));
+    expect(notes.at(-1)).toMatch(/^Diagram "Flow": and \d+ more\.$/);
+    expect(notes.length).toBeLessThanOrEqual(21);
+  });
+
+  it("refuses a frame title wider than its frame and counts it in the drawing's size", () => {
+    const refusals = refusalOf(
+      figure({
+        boxes: [{ id: "a", title: "A", place: { at: [40, 40] }, width: 100 }],
+        frames: [
+          { id: "f", title: "A frame title far wider than the one box it holds", contains: ["a"] },
+        ],
+      }),
+    );
+    expect(refusals).toHaveLength(1);
+    expect(refusals[0]).toMatch(
+      /the title of frame f needs \d+ units and its frame is \d+\. Shorten the title/,
+    );
+  });
+
+  it("draws an idle state as an unfilled ring and the others as filled dots", () => {
+    const { body } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "A", place: { at: [40, 40] }, width: 140, state: "idle" },
+          { id: "b", title: "B", place: { at: [260, 40] }, width: 140, state: "danger" },
+        ],
+      }),
+    );
+    expect(body).toContain('style="fill:none;stroke:var(--idle)"');
+    expect(body).toContain('style="fill:var(--danger)"');
   });
 });

@@ -1225,6 +1225,9 @@ async function emitCard(
   const verified = await verifyCardImages(sourceBody, options.pictures);
   // A diagram block is drawn here, before the lint and the size checks read the body.
   const { body, notes: diagramNotes } = drawnDiagramsOf(verified.body);
+  // The drawing is longer than its data, so the size is measured again on what the window receives.
+  const drawnTooLarge = body === verified.body ? undefined : cardSizeRefusal(body);
+  if (drawnTooLarge) throw new Error(drawnTooLarge);
   const { pictures } = verified;
   // Files for the captain are kept where the crewmate runs; the card holds their references.
   const files = firstmate ? [] : await keepCardFiles(params.files ?? [], options.files);

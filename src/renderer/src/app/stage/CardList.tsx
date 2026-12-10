@@ -2,6 +2,7 @@ import { CARD_LEAVE } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { splitTaskKey } from "@shared/taskKeys";
 import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
@@ -14,6 +15,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
 import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
+import { useTaskKeyNames } from "../taskKeyNames";
 import "./cardList.css";
 
 /**
@@ -145,6 +147,7 @@ export function CardList({
   onDone,
   onBringBack,
 }: CardListProps) {
+  const { labels } = useTaskKeyNames();
   const listRef = useRef<HTMLDivElement>(null);
   const [asideOpen, setAsideOpen] = useState(false);
   const rowId = useId();
@@ -211,7 +214,7 @@ export function CardList({
         {
           width,
           maxWidth: "100%",
-          "--card-list-key": listKeyWidth([...entries, ...aside]),
+          "--card-list-key": listKeyWidth([...entries, ...aside], labels),
         } as React.CSSProperties
       }
     >
@@ -344,7 +347,14 @@ function useCardRow(card: Card): RowFacts {
  * head reads them (`CardProjectParts`), then First mate.
  */
 function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
-  if (!facts.projects) return <TaskKeyText>{facts.key}</TaskKeyText>;
+  const { labels } = useTaskKeyNames();
+  if (!facts.projects) {
+    return (
+      <TaskKeyText projectLabel={labels.get(splitTaskKey(facts.key)?.project ?? "")}>
+        {facts.key}
+      </TaskKeyText>
+    );
+  }
   const shown = facts.projects.slice(0, HEAD_PROJECTS_SHOWN);
   const strong = { color: "var(--fg-1)", fontWeight: 500 } as const;
   return (
@@ -353,7 +363,7 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
         <span key={key}>
           {index > 0 && " · "}
           <span data-project-key-part={key} style={strong}>
-            {key}
+            {labels.get(key) ?? key}
           </span>
         </span>
       ))}
@@ -382,13 +392,18 @@ function projectsLead(projects: readonly string[]): string {
  * row's grid, so `ch` is measured in the row's UI font, wider than the key's
  * small mono: that extra room is what keeps a wide CJK word for First mate whole.
  */
-export function listKeyWidth(cards: readonly { projects?: Card["projects"] }[]): string {
+export function listKeyWidth(
+  cards: readonly { projects?: Card["projects"] }[],
+  labels: ReadonlyMap<string, string> = new Map(),
+): string {
+  // A task's key drawn with its project's name: the longest name and a five-digit number, up to 24 characters.
+  const named = Math.min(24, Math.max(0, ...[...labels.values()].map((name) => name.length + 5)));
   const longest = Math.max(
-    0,
+    named,
     ...cards.flatMap((card) =>
       card.projects
         ? [
-            `${projectsLead(card.projects.map((project) => project.key))} · ${m.crewmateFirstmate()}`
+            `${projectsLead(card.projects.map((project) => labels.get(project.key) ?? project.key))} · ${m.crewmateFirstmate()}`
               .length,
           ]
         : [],

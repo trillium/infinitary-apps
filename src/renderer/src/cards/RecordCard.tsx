@@ -587,6 +587,8 @@ export function RecordCard({
                   );
               },
               taskKeys: links.keys,
+              taskLabels: links.labels,
+              taskNamed: links.named,
               litKey: links.lit,
               onTask: (point, frame) => {
                 const run = () =>

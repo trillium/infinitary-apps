@@ -3910,6 +3910,8 @@
 "settingsAppearanceSizeDescription" = "Make text and everything around it larger.";
 "settingsAppearanceSizeDescriptionKey" = "Make text and everything around it larger. %1$@ changes the same size.";
 "settingsAppearanceSizeDescriptionKeys" = "Make text and everything around it larger. %1$@ and %2$@ change the same size.";
+"settingsAppearanceTaskKeyNames" = "Write task keys with project names";
+"settingsAppearanceTaskKeyNamesDescription" = "Task keys read interceptor-4 instead of INTE-4. Only how they are written changes.";
 "settingsAppearanceTheme" = "Theme";
 "settingsAppearanceThemeDark" = "Dark";
 "settingsAppearanceThemeDescription" = "Dark, Light, or a theme its maker named. Every color in the window follows.";

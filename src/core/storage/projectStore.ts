@@ -5,6 +5,7 @@ import {
   projectKeyInUseWords,
 } from "../tasks/projectKey";
 import type { AppDatabase } from "./db";
+import { projectKeyOfName } from "./projectKeyNames";
 import { ProjectTagStore } from "./projectTagStore";
 
 /**
@@ -189,6 +190,19 @@ export class ProjectStore {
       | Row
       | undefined;
     return row ? fromRow(row) : undefined;
+  }
+
+  /**
+   * A project by its short key, or failing that by its name part (`interceptor`
+   * for INTE) in any case, for a person's or an agent's filter: a stored key
+   * always wins. Only a lookup that wants a person's words uses this; a
+   * check that a key is free keeps `byKey`.
+   */
+  byKeyOrName(input: string): ProjectRecord | undefined {
+    const byKey = this.byKey(input.trim());
+    if (byKey) return byKey;
+    const key = projectKeyOfName(this.db, input);
+    return key === undefined ? undefined : this.byKey(key);
   }
 
   /**

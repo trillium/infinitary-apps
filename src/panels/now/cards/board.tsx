@@ -11,6 +11,7 @@ import type {
 import {
   Button,
   DROP_TASK_LABEL,
+  drawTaskKey,
   focusWithRing,
   KeyCap,
   nowGroupOf,
@@ -21,6 +22,7 @@ import {
   taskStatusOf,
   taskWaitSummary,
   useMinute,
+  usePanelKeyLabels,
   waitChainWords,
   waitRecordedTime,
   waitStopsOf,
@@ -339,6 +341,7 @@ export default function TaskBoardCard({
   view: windowView,
   keys,
 }: PanelProps) {
+  const keyLabels = usePanelKeyLabels(reads);
   const [board, setBoard] = useState<PanelTaskBoard | null>(null);
   // The place this page was born with, then the board's own as it moves.
   const born = useMemo(() => placeOf(card?.kept ?? null), [card?.kept]);
@@ -1085,7 +1088,7 @@ export default function TaskBoardCard({
       <>
         <span className="fm-board-tile-head">
           <TaskStatusMark reading={reading} nativeTitle={false} />
-          <span className="fm-board-tile-key">{task.key}</span>
+          <span className="fm-board-tile-key">{drawTaskKey(task.key, keyLabels)}</span>
           {word && (
             <span
               className="fm-board-tile-word"
@@ -1186,7 +1189,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}`}
+          aria-label={`${drawTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}`}
           aria-describedby={
             [
               showsKanbanWait(task, row) ? `wait-${task.id}` : "",
@@ -1247,7 +1250,7 @@ export default function TaskBoardCard({
         {items.length > 0 && (
           <span className="fm-board-more" data-board-more={task.id}>
             <RowMenu
-              label={m.nowPanelBoardTileActions({ key: task.key })}
+              label={m.nowPanelBoardTileActions({ key: drawTaskKey(task.key, keyLabels) })}
               {...keys["board-move"]}
               items={items}
               size={24}

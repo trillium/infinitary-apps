@@ -72,6 +72,8 @@
   "settingsAppearanceSizeDescription": "Text und alles drumherum größer machen.",
   "settingsAppearanceSizeDescriptionKey": "Text und alles drumherum größer machen. {key} ändert dieselbe Größe.",
   "settingsAppearanceSizeDescriptionKeys": "Text und alles drumherum größer machen. {larger} und {smaller} ändern dieselbe Größe.",
+  "settingsAppearanceTaskKeyNames": "Aufgabenschlüssel mit Projektnamen schreiben",
+  "settingsAppearanceTaskKeyNamesDescription": "Aufgabenschlüssel lauten interceptor-4 statt INTE-4. Nur die Schreibweise ändert sich.",
   "settingsAppearanceTheme": "Design",
   "settingsAppearanceThemeDark": "Dunkel",
   "settingsAppearanceThemeDescription": "Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.",

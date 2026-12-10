@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { splitTaskKey, TASK_KEYS_MAX, taskKeyParts, taskKeysIn } from "./taskKeys";
+import {
+  displayTaskKey,
+  nameToPart,
+  projectNameParts,
+  splitTaskKey,
+  storedKeyOfNamed,
+  TASK_KEYS_MAX,
+  taskKeyParts,
+  taskKeysIn,
+  taskKeysNamedIn,
+} from "./taskKeys";
 
 describe("taskKeysIn", () => {
   it("finds every key, once each, in order", () => {
@@ -73,5 +83,105 @@ describe("splitTaskKey", () => {
     expect(splitTaskKey("inf-9854")).toBeNull();
     expect(splitTaskKey("INF-9854-plan")).toBeNull();
     expect(splitTaskKey("")).toBeNull();
+  });
+});
+
+// FORK-89's approved plan: the name part of a project's key, from its name.
+describe("projectNameParts", () => {
+  const projects = [
+    { key: "INTE", name: "Interceptor" },
+    { key: "FORK", name: "infinitary apps fork" },
+    { key: "SCR", name: "Scratch" },
+  ];
+
+  it("writes each name lowercase with whitespace as hyphens", () => {
+    expect(projectNameParts(projects)).toEqual(
+      new Map([
+        ["INTE", "interceptor"],
+        ["FORK", "infinitary-apps-fork"],
+        ["SCR", "scratch"],
+      ]),
+    );
+  });
+
+  it("keeps the name's own case when asked", () => {
+    expect(nameToPart("  Tiny   Keyboard ", "named")).toBe("Tiny-Keyboard");
+  });
+
+  it("keeps the short key of a project whose name is empty", () => {
+    expect([...projectNameParts([{ key: "AB", name: "   " }]).keys()]).toEqual([]);
+  });
+
+  it("keeps the short key of both projects that share a name, in any case", () => {
+    const parts = projectNameParts([
+      { key: "AA", name: "Web app" },
+      { key: "BB", name: "web  APP" },
+      { key: "CC", name: "Other" },
+    ]);
+    expect([...parts.keys()]).toEqual(["CC"]);
+  });
+
+  it("keeps the short key of a project whose name equals another project's short key", () => {
+    const parts = projectNameParts([
+      { key: "VRMS", name: "Voice recorder" },
+      { key: "TK", name: "VRMS" },
+    ]);
+    expect([...parts.keys()]).toEqual(["VRMS"]);
+  });
+});
+
+describe("displayTaskKey", () => {
+  const parts = new Map([["INTE", "interceptor"]]);
+  it("draws the name part before the number", () => {
+    expect(displayTaskKey("INTE-4", parts)).toBe("interceptor-4");
+  });
+  it("keeps a key whose project has no name part, and anything that is not a key", () => {
+    expect(displayTaskKey("SCR-1165", parts)).toBe("SCR-1165");
+    expect(displayTaskKey("first mate", parts)).toBe("first mate");
+  });
+});
+
+// The captain's own words: "interceptor – 4".
+describe("storedKeyOfNamed", () => {
+  const parts = new Map([
+    ["INTE", "interceptor"],
+    ["FORK", "infinitary-apps-fork"],
+  ]);
+  it.each([
+    "interceptor-4",
+    "Interceptor-4",
+    "INTERCEPTOR – 4",
+    "interceptor 4",
+    "interceptor – 4",
+  ])("reads %s as INTE-4", (input) => {
+    expect(storedKeyOfNamed(input, parts)).toBe("INTE-4");
+  });
+  it("reads a name with hyphens or spaces in it", () => {
+    expect(storedKeyOfNamed("infinitary apps fork 89", parts)).toBe("FORK-89");
+    expect(storedKeyOfNamed("infinitary-apps-fork-89", parts)).toBe("FORK-89");
+  });
+  it("names nothing for an unknown name or no number", () => {
+    expect(storedKeyOfNamed("scratch-1", parts)).toBeNull();
+    expect(storedKeyOfNamed("interceptor", parts)).toBeNull();
+  });
+});
+
+describe("text with names in it", () => {
+  const parts = new Map([["INTE", "interceptor"]]);
+  it("finds a stored key and a name-number, each once, as the stored key", () => {
+    expect(taskKeysNamedIn("Interceptor-4 and INTE-4, then interceptor–5; inte-9", parts)).toEqual([
+      "INTE-4",
+      "INTE-5",
+    ]);
+  });
+  it("cuts both forms out of the words, keeping what was written", () => {
+    expect(taskKeyParts("see interceptor-4.", () => true, parts)).toEqual([
+      { text: "see " },
+      { key: "INTE-4", written: "interceptor-4" },
+      { text: "." },
+    ]);
+  });
+  it("leaves a name that is part of a longer word", () => {
+    expect(taskKeysNamedIn("interceptor-4-plan xinterceptor-4", parts)).toEqual([]);
   });
 });

@@ -74,6 +74,8 @@
   "settingsAppearanceSizeDescription": "Agrandir le texte et tout ce qui l’entoure.",
   "settingsAppearanceSizeDescriptionKey": "Agrandir le texte et tout ce qui l’entoure. {key} modifie la même taille.",
   "settingsAppearanceSizeDescriptionKeys": "Agrandir le texte et tout ce qui l’entoure. {larger} et {smaller} modifient la même taille.",
+  "settingsAppearanceTaskKeyNames": "Écrire les clés de tâche avec le nom du projet",
+  "settingsAppearanceTaskKeyNamesDescription": "Les clés de tâche s'écrivent interceptor-4 au lieu de INTE-4. Seule leur écriture change.",
   "settingsAppearanceTheme": "Thème",
   "settingsAppearanceThemeDark": "Sombre",
   "settingsAppearanceThemeDescription": "Sombre, Clair ou un thème sous le nom donné par ses auteurs. Toutes les couleurs de la fenêtre suivent.",

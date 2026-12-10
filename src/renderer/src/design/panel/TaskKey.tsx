@@ -1,13 +1,21 @@
 import type { PanelPoint, PanelReads } from "@shared/personal/contracts";
-import { splitTaskKey, taskKeyParts, taskKeysIn } from "@shared/taskKeys";
+import {
+  displayTaskKey,
+  projectNameParts,
+  splitTaskKey,
+  taskKeyParts,
+  taskKeysNamedIn,
+} from "@shared/taskKeys";
 import {
   type CSSProperties,
+  createContext,
   type FocusEvent,
   Fragment,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -24,6 +32,8 @@ export type TaskKeyLook = "prose" | "quiet";
 
 export type TaskKeyProps = {
   children: string;
+  /** The words drawn instead of the key (the Task keys setting); the key stays its identity. */
+  shown?: string | undefined;
   look?: TaskKeyLook;
   /**
    * The pointer or the keyboard rests on the key - its element, where the
@@ -116,7 +126,14 @@ const UNDERLINED: CSSProperties = {
  * rest opens the task's summary and whose click or Enter opens the task.
  * It moves no words: it is the key, where the words write it.
  */
-export function TaskKey({ children, look = "prose", onRest, onOpen, lit = false }: TaskKeyProps) {
+export function TaskKey({
+  children,
+  shown,
+  look = "prose",
+  onRest,
+  onOpen,
+  lit = false,
+}: TaskKeyProps) {
   const { hot: resting, handlers } = useKeyLink(onRest, onOpen);
   const hot = resting || lit;
   return (
@@ -131,7 +148,7 @@ export function TaskKey({ children, look = "prose", onRest, onOpen, lit = false 
         background: look === "prose" && hot ? "var(--bg-3)" : undefined,
       }}
     >
-      {children}
+      {shown ?? children}
     </a>
   );
 }
@@ -153,6 +170,12 @@ export type SplitTaskKeyProps = {
   projectLit?: boolean;
   /** The number part is text: the key is on its own task's record. */
   numberText?: boolean;
+  /**
+   * The words the project part is drawn with instead of its short key, the
+   * project's name (the Task keys setting): the key stays `children`, the
+   * identity every handler and attribute names.
+   */
+  projectLabel?: string | undefined;
 };
 
 /**
@@ -172,6 +195,7 @@ export function SplitTaskKey({
   lit = false,
   projectLit = false,
   numberText = false,
+  projectLabel,
 }: SplitTaskKeyProps) {
   const split = splitTaskKey(children);
   const project = useKeyLink(
@@ -206,6 +230,7 @@ export function SplitTaskKey({
         : rest),
   });
   const projectHot = project.hot || projectLit;
+  const drawn = projectLabel === undefined ? children : `${projectLabel}${split.number}`;
   const numberHot = number.hot || lit;
   return (
     <span
@@ -222,10 +247,10 @@ export function SplitTaskKey({
         data-task-key-part="project"
         data-task-key-lit={projectLit ? "" : undefined}
         role="link"
-        aria-label={children}
+        aria-label={drawn}
         style={partStyle(projectHot, { color: "var(--fg-1)", fontWeight: 500 })}
       >
-        {split.project}
+        {projectLabel ?? split.project}
       </a>
       {numberText ? (
         <span data-task-key-part="number">{split.number}</span>
@@ -235,7 +260,7 @@ export function SplitTaskKey({
           data-task-key-part="number"
           data-task-key-lit={lit ? "" : undefined}
           role="link"
-          aria-label={children}
+          aria-label={drawn}
           style={partStyle(numberHot, { color: "inherit" })}
         >
           {split.number}
@@ -254,6 +279,7 @@ export function SplitTaskKey({
  */
 export function ProjectKeyPart({
   children,
+  shown,
   label,
   onRest,
   onOpen,
@@ -261,6 +287,8 @@ export function ProjectKeyPart({
 }: {
   /** The project's key, `INF`. */
   children: string;
+  /** The project's name part drawn instead of its key (the Task keys setting). */
+  shown?: string | undefined;
   label: string;
   onRest: (key: HTMLElement | null) => void;
   onOpen: (event: KeyEvent) => void;
@@ -281,7 +309,7 @@ export function ProjectKeyPart({
         fontWeight: 500,
       }}
     >
-      {children}
+      {shown ?? children}
     </a>
   );
 }
@@ -292,13 +320,20 @@ export function ProjectKeyPart({
  * yet its project reads at a glance as on the card's own head. Anything
  * that is not one whole key, such as "first mate", stays as written.
  */
-export function TaskKeyText({ children }: { children: string }) {
+export function TaskKeyText({
+  children,
+  projectLabel,
+}: {
+  children: string;
+  /** The project's name part drawn instead of its short key (the Task keys setting). */
+  projectLabel?: string | undefined;
+}) {
   const split = splitTaskKey(children);
   if (!split) return <>{children}</>;
   return (
     <span data-task-key-text={children}>
       <span data-task-key-part="project" style={{ color: "var(--fg-1)", fontWeight: 500 }}>
-        {split.project}
+        {projectLabel ?? split.project}
       </span>
       <span data-task-key-part="number">{split.number}</span>
     </span>
@@ -313,24 +348,31 @@ export function TaskKeyText({ children }: { children: string }) {
 export function TaskKeyWords({
   text,
   linkFor,
+  names,
 }: {
   text: string;
   linkFor: (key: string) => ReactNode | undefined;
+  /** Each project's name part by short key: a `name-number` written in the words links too. */
+  names?: ReadonlyMap<string, string>;
 }) {
   const links = new Map<string, ReactNode>();
-  const parts = taskKeyParts(text, (key) => {
-    const link = links.get(key) ?? linkFor(key);
-    if (link === undefined) return false;
-    links.set(key, link);
-    return true;
-  });
+  const parts = taskKeyParts(
+    text,
+    (key) => {
+      const link = links.get(key) ?? linkFor(key);
+      if (link === undefined) return false;
+      links.set(key, link);
+      return true;
+    },
+    names,
+  );
   let at = 0;
   return (
     <>
       {parts.map((part) => {
         const from = at;
         if ("key" in part) {
-          at += part.key.length;
+          at += (part.written ?? part.key).length;
           return <Fragment key={from}>{links.get(part.key)}</Fragment>;
         }
         at += part.text.length;
@@ -340,19 +382,81 @@ export function TaskKeyWords({
   );
 }
 
-/** Each key's task, by the id the panel's reads gave it. */
-export type PanelTaskKeys = (key: string) => string | undefined;
+/**
+ * Each key's task, by the id the panel's reads gave it, with the names the
+ * panel's words may be written with: `names` is each project's name part by
+ * short key (a `name-number` links as its key does), and `labels` the same
+ * while the Task keys setting is on and empty while it is off, the words a
+ * key's project part is drawn with.
+ */
+export type PanelTaskKeys = ((key: string) => string | undefined) & {
+  names?: ReadonlyMap<string, string>;
+  labels?: ReadonlyMap<string, string>;
+};
+
+const NO_NAMES: ReadonlyMap<string, string> = new Map();
+
+/**
+ * The name parts a panel draws keys with, by short key (the Task keys
+ * setting): the board's project names while the setting is on, none while it
+ * is off or on a home built before it. A panel that writes keys in plain
+ * text reads this once and gives it to `KeyLabelsContext`.
+ */
+export function usePanelKeyLabels(reads: PanelReads): ReadonlyMap<string, string> {
+  const [names, setNames] = useState<ReadonlyMap<string, string>>(NO_NAMES);
+  const [shown, setShown] = useState(false);
+  useEffect(
+    () =>
+      reads.subscribe("tasks.board", { closed: false }, (value) => {
+        const next = projectNameParts(value.projects);
+        setNames((now) => ([...now].join("\n") === [...next].join("\n") ? now : next));
+      }),
+    [reads],
+  );
+  useEffect(() => {
+    try {
+      return reads.subscribe("settings.current", { names: ["task-key-names"] }, (value) =>
+        setShown(value["task-key-names"]?.on === true),
+      );
+    } catch {
+      return undefined;
+    }
+  }, [reads]);
+  return shown ? names : NO_NAMES;
+}
+
+/** The name parts a panel's plain-text keys are drawn with (`usePanelKeyLabels`). */
+export const KeyLabelsContext = createContext<ReadonlyMap<string, string>>(NO_NAMES);
+
+/** `key` as the panel draws it: with its project's name while the setting is on, else as stored. */
+export function useDrawnKey(key: string): string {
+  return displayTaskKey(key, useContext(KeyLabelsContext));
+}
+
+/** `key` drawn with the name parts `usePanelKeyLabels` read, for a panel that holds them itself. */
+export function drawTaskKey(key: string, labels: ReadonlyMap<string, string>): string {
+  return displayTaskKey(key, labels);
+}
+
+/** `useDrawnKey` for several keys, such as the keys a task waits on. */
+export function useDrawKey(): (key: string) => string {
+  const labels = useContext(KeyLabelsContext);
+  return (key) => displayTaskKey(key, labels);
+}
 
 /**
  * Which of the keys `texts` write name tasks, for a panel that reads
  * `tasks.board` and `tasks.search` (FI3-1271): the board's own rows, and
  * for a key the board does not list, one exact search of earlier work.
  * Nothing is guessed: a key-shaped word that names no task stays text.
+ * A word written as a project's name and a number reads as that key.
  */
 export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): PanelTaskKeys {
+  const [names, setNames] = useState<ReadonlyMap<string, string>>(NO_NAMES);
+  const [shown, setShown] = useState(false);
   const wanted = useMemo(
-    () => [...new Set(texts.flatMap((text) => taskKeysIn(text)))].join(" "),
-    [texts],
+    () => [...new Set(texts.flatMap((text) => taskKeysNamedIn(text, names)))].join(" "),
+    [texts, names],
   );
   const [board, setBoard] = useState<ReadonlyMap<string, string> | null>(null);
   const [found, setFound] = useState<ReadonlyMap<string, string>>(new Map());
@@ -366,9 +470,22 @@ export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): P
       reads.subscribe("tasks.board", wantsClosed ? {} : { closed: false }, (value) => {
         lesser.current = value.closedLeftOut !== undefined;
         setBoard(new Map(value.tasks.map((task) => [task.key, task.id])));
+        // Compared by content: a board push that moves no name changes nothing.
+        const next = projectNameParts(value.projects);
+        setNames((now) => ([...now].join("\n") === [...next].join("\n") ? now : next));
       }),
     [reads, wantsClosed],
   );
+  useEffect(() => {
+    try {
+      return reads.subscribe("settings.current", { names: ["task-key-names"] }, (value) =>
+        setShown(value["task-key-names"]?.on === true),
+      );
+    } catch {
+      // A home built before the setting reads none: keys stay as stored.
+      return undefined;
+    }
+  }, [reads]);
   useEffect(() => {
     if (!board || !wanted) return;
     for (const key of wanted.split(" ")) {
@@ -411,8 +528,11 @@ export function usePanelTaskKeys(reads: PanelReads, texts: readonly string[]): P
     const ids = new Map(
       named ? named.split("\n").map((pair) => JSON.parse(pair) as [string, string]) : [],
     );
-    return (key: string) => ids.get(key);
-  }, [named]);
+    return Object.assign((key: string) => ids.get(key), {
+      names,
+      labels: shown ? names : NO_NAMES,
+    });
+  }, [named, names, shown]);
 }
 
 /**
@@ -426,7 +546,9 @@ export function litTaskIn(
   litTaskId: string | null,
 ): string | null {
   if (litTaskId === null) return null;
-  return texts.some((text) => taskKeysIn(text).some((key) => taskOf(key) === litTaskId))
+  return texts.some((text) =>
+    taskKeysNamedIn(text, taskOf.names ?? NO_NAMES).some((key) => taskOf(key) === litTaskId),
+  )
     ? litTaskId
     : null;
 }
@@ -461,12 +583,14 @@ export function PanelTaskKeyText({
   return (
     <TaskKeyWords
       text={text}
+      names={taskOf.names ?? NO_NAMES}
       linkFor={(key) => {
         const taskId = taskOf(key);
         if (taskId === undefined) return undefined;
         return (
           <SplitTaskKey
             {...(look ? { look } : {})}
+            projectLabel={taskOf.labels?.get(splitTaskKey(key)?.project ?? "")}
             lit={litTaskId === taskId}
             onRest={(part, at) => point.peekTask(at ? { taskId, box: boxOf(at), part } : null)}
             onOpen={() => void point.openRecord(taskId).catch(() => {})}

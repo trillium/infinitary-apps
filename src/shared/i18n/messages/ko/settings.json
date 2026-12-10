@@ -70,6 +70,8 @@
   "settingsAppearanceSizeDescription": "글자와 그 주변의 모든 것을 크게 해요.",
   "settingsAppearanceSizeDescriptionKey": "글자와 그 주변의 모든 것을 크게 해요. {key} 키로도 같은 크기를 바꿀 수 있어요.",
   "settingsAppearanceSizeDescriptionKeys": "글자와 그 주변의 모든 것을 크게 해요. {larger}, {smaller} 키로도 같은 크기를 바꿀 수 있어요.",
+  "settingsAppearanceTaskKeyNames": "작업 키를 프로젝트 이름으로 표시",
+  "settingsAppearanceTaskKeyNamesDescription": "작업 키가 INTE-4 대신 interceptor-4로 표시됩니다. 표기만 바뀝니다.",
   "settingsAppearanceTheme": "테마",
   "settingsAppearanceThemeDark": "다크",
   "settingsAppearanceThemeDescription": "다크, 라이트, 또는 제작자가 이름 붙인 테마. 창의 모든 색이 따라 바뀝니다.",

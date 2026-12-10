@@ -231,7 +231,7 @@ export const FRAME_BRIDGE_SCRIPT = `(function () {
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
-  var keys = { known: null, rested: null, quiet: null, lit: null };
+  var keys = { known: null, rested: null, quiet: null, lit: null, labels: null, named: false, nameRe: null, byName: {} };
   var entries = { known: null };
   var addresses = { on: false };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
@@ -484,8 +484,33 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (typeof key === "string") { known[key] = true; any = true; }
       });
       keys.known = any ? known : null;
+      // Each project's name part by short key: written words link as the key, and
+      // \`named\` says whether the key is drawn with it.
+      keys.labels = null;
+      keys.nameRe = null;
+      keys.byName = {};
+      keys.named = data.named === true;
+      if (data.labels && typeof data.labels === "object") {
+        var wanted = [];
+        Object.keys(data.labels).forEach(function (project) {
+          var label = data.labels[project];
+          if (typeof label !== "string" || !label) return;
+          keys.labels = keys.labels || {};
+          keys.labels[project] = label;
+          keys.byName[label.toLowerCase()] = project;
+          // A character that is not a letter or digit is escaped, as a pattern needs it (no backslash is written here: this is a template).
+          wanted.push(label.toLowerCase().replace(/[^a-z0-9_-]/g, function (c) { return String.fromCharCode(92) + c; }));
+        });
+        if (wanted.length) {
+          wanted.sort(function (a, b) { return b.length - a.length; });
+          keys.nameRe = new RegExp("(?<![A-Za-z0-9_-])(?:" + wanted.join("|") + ")[-\u2013][0-9]{1,9}(?![A-Za-z0-9_-])", "gi");
+        }
+      }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else linkWords();
+      else {
+        relabel();
+        linkWords();
+      }
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -966,4 +991,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-FgdToCGX21HV9gOs4Q1VhdsWmxGKBhTofU5lWTCglFM=";
+export const FRAME_BRIDGE_SHA256 = "sha256-hxmcBge4irnLH/H9mEFfCmgKijDRLt4DYfybXinwBC8=";

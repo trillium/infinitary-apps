@@ -5240,6 +5240,8 @@
     <string name="settingsAppearanceSizeDescription">تكبير النص وكل ما حوله.</string>
     <string name="settingsAppearanceSizeDescriptionKey">تكبير النص وكل ما حوله. %1$s يغيّر الحجم نفسه.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">تكبير النص وكل ما حوله. %1$s و%2$s يغيّران الحجم نفسه.</string>
+    <string name="settingsAppearanceTaskKeyNames">كتابة مفاتيح المهام باسم المشروع</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">تظهر مفاتيح المهام هكذا interceptor-4 بدلًا من INTE-4. تتغير طريقة الكتابة فقط.</string>
     <string name="settingsAppearanceTheme">السمة</string>
     <string name="settingsAppearanceThemeDark">داكنة</string>
     <string name="settingsAppearanceThemeDescription">داكنة أو فاتحة أو سمة باسم صانعيها. تتبعها كل ألوان النافذة.</string>

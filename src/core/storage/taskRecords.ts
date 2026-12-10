@@ -1,6 +1,7 @@
 import { type HoldOverride, type OverridableHold, overridePasses } from "@shared/holds";
 import type { CommittedPlacement } from "@shared/placement";
 import type { WorkShape } from "@shared/routingPolicy";
+import { storedKeyOfNamed } from "@shared/taskKeys";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import type {
   PartCounts,
@@ -21,6 +22,7 @@ import { ChangeStore } from "./changeStore";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
+import { projectNamePartsIn } from "./projectKeyNames";
 import { prepared } from "./statements";
 import {
   deliverySaveMoves,
@@ -847,12 +849,22 @@ export class TaskStore {
       .map((row) => row.id);
   }
 
-  /** A card's walk resolves every reference saved by key here, on each snapshot (INF-4464). */
+  /**
+   * A card's walk resolves every reference saved by key here, on each snapshot
+   * (INF-4464). A stored key (any case) always wins; failing that, a
+   * project's name and the number, `interceptor-4`, name the same task as
+   * `INTE-4` does (the Task keys setting), with a hyphen, an en dash or spaces.
+   */
   byKey(key: string): TaskRecord | undefined {
-    const row = prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(
-      key.toUpperCase(),
-    ) as Row | undefined;
-    return row ? this.record(row) : undefined;
+    const find = (stored: string) =>
+      prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(stored) as
+        | Row
+        | undefined;
+    const row = find(key.toUpperCase());
+    if (row) return this.record(row);
+    const stored = storedKeyOfNamed(key, projectNamePartsIn(this.db));
+    const named = stored === null ? undefined : find(stored);
+    return named ? this.record(named) : undefined;
   }
 
   list(): TaskRecord[] {

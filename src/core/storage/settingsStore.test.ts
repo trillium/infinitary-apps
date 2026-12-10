@@ -166,6 +166,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sideBySideViews).toBeUndefined();
   });
 
+  // FORK-89's approved plan: Task keys is off by default, and its on is kept
+  // in its own row, which an older build's stricter look never meets.
+  it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().taskKeyNames).toBeUndefined();
+    settings.setAppearance({ theme: "dark", taskKeyNames: true });
+    expect(readRow("task-key-names")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "taskKeyNames",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBe(true);
+    settings.setAppearance({ theme: "light", taskKeyNames: false });
+    expect(readRow("task-key-names")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBeUndefined();
+  });
+
   // INF-8704's plan: "the app reopens in List" once List is chosen; a saved
   // look without the choice reads as the stack, and the choice lives in its
   // own row, which an older build's stricter look never meets.

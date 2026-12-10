@@ -14,6 +14,7 @@ export const PANEL_SETTING_NAMES = [
   "window-wash",
   "window-size",
   "crew-model-names",
+  "task-key-names",
   "ambient-music",
   "notifications",
   "cost-limit",

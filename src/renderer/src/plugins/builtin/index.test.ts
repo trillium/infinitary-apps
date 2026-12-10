@@ -188,7 +188,8 @@ describe("the built-in plugin", () => {
       "knowledge.entry",
       "knowledge.findings",
       "knowledge.graph",
-      // Its task keys link to their tasks (FI3-1271).
+      // Its task keys link to their tasks (FI3-1271), drawn as the Task keys setting says.
+      "settings.current",
       "tasks.board",
       "tasks.search",
     ]);

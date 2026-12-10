@@ -5,7 +5,7 @@
   "order": 10,
   "size": "content",
   "presence": { "code": true },
-  "reads": ["tasks.board", "tasks.detail", "tasks.search"],
+  "reads": ["tasks.board", "tasks.detail", "tasks.search", "settings.current"],
   "moves": true,
   "cards": {
     "board": { "view": "board", "title": "Tasks", "width": "wide", "height": "fill" }

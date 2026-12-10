@@ -30,7 +30,8 @@ export function cardSearchRefusal(card: Card, mac: ShellState["thisMac"]): strin
 export function cardSearchRows(
   shell: CardSearchState,
   query: string,
-  facts: (card: Card) => { project?: string; key?: string },
+  /** `shownKey` is the key as the window draws it (the Task keys setting); `key` is the stored one, which still matches. */
+  facts: (card: Card) => { project?: string; key?: string; shownKey?: string },
 ): CardSearchRow[] {
   const { cards, heldBackCardIds, unreadCardIds, thisMac } = shell;
   const shown = shownEntry(shell)?.id;
@@ -51,7 +52,7 @@ export function cardSearchRows(
   };
   const rows = (group: readonly Card[], stateOf: (card: Card) => State): CardSearchRow[] =>
     group.flatMap((card) => {
-      const { project, key } = facts(card);
+      const { project, key, shownKey } = facts(card);
       const author =
         card.author === "firstmate"
           ? m.crewmateFirstmate()
@@ -59,13 +60,14 @@ export function cardSearchRows(
             ? m.shellConversationCrewmate()
             : "";
       const place = firstmateOwnCard(card) ? author : project;
-      if (!commandMatches(card.title, query, [project ?? "", key ?? "", author])) return [];
+      if (!commandMatches(card.title, query, [project ?? "", key ?? "", shownKey ?? "", author]))
+        return [];
       const state = stateOf(card);
       return [
         {
           cardId: card.id,
           label: card.title,
-          context: [place, key, states[state]].filter(Boolean).join(" · "),
+          context: [place, shownKey ?? key, states[state]].filter(Boolean).join(" · "),
           refusal: cardSearchRefusal(card, thisMac),
         },
       ];

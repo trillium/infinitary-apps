@@ -170,6 +170,11 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     walks: ["SCAN projects USING COVERING INDEX sqlite_autoindex_projects_2"],
     reason: "one row per project the captain adds",
   },
+  "SELECT key, name FROM projects": {
+    walks: ["SCAN projects"],
+    reason:
+      "one row per project the captain adds, read only when a key matches no stored key and may be a project's name",
+  },
   "SELECT p.name, p.archived_at, q.name AS combined FROM projects p LEFT JOIN projects q ON q.id = p.combined_into WHERE UPPER(p.key) = ?":
     {
       walks: ["SCAN p"],

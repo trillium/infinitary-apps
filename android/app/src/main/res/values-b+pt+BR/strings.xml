@@ -4742,6 +4742,8 @@
     <string name="settingsAppearanceSizeDescription">Aumente o texto e tudo ao redor dele.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Aumente o texto e tudo ao redor dele. %1$s muda o mesmo tamanho.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Aumente o texto e tudo ao redor dele. %1$s e %2$s mudam o mesmo tamanho.</string>
+    <string name="settingsAppearanceTaskKeyNames">Escrever as chaves de tarefa com o nome do projeto</string>
+    <string name="settingsAppearanceTaskKeyNamesDescription">As chaves de tarefa aparecem como interceptor-4 em vez de INTE-4. Só muda a forma de escrever.</string>
     <string name="settingsAppearanceTheme">Tema</string>
     <string name="settingsAppearanceThemeDark">Escuro</string>
     <string name="settingsAppearanceThemeDescription">Escuro, Claro ou um tema com o nome dado por quem o criou. Todas as cores da janela acompanham.</string>

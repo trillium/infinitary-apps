@@ -986,6 +986,8 @@ declare module "@infinitary/contracts" {
     "window-wash": { strength: number };
     "window-size": { size: number };
     "crew-model-names": { visible: boolean };
+    /** Whether the window draws a task key's project part as the project's name. */
+    "task-key-names": { on: boolean };
     /** Whether the ambient music is on, paused by the captain, its style and its volume in percent. */
     "ambient-music": { on: boolean; paused: boolean; style: string; volume: number };
     notifications: { enabled: boolean };
@@ -1526,6 +1528,7 @@ declare module "@infinitary/contracts" {
     | "side-by-side-views"
     | "start-at-login"
     | "summary-point"
+    | "task-key-names"
     | "theme"
     | "update-channel"
     | "update-check"

@@ -16,8 +16,15 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   A card body's frame says only which key and which part a gesture was on; the window reads the task and its project itself, so a body can name no project the window has not read (`../cards/ResponseCard`, "Task keys in a body").
   A key an author wrote as their own `data-inf-task` link, and a gesture from a body built before keys split, are the number part.
 
+- **The Task keys setting.**
+  Settings, Appearance, "Write task keys with project names" (off by default) draws each key's project part as the project's name, lowercase with hyphens for spaces: `INTE-4` reads `interceptor-4`.
+  Only the project part's words change: the number, the two parts, the links, the looks and the keyboard stay as above, and a screen reader hears the drawn key on either part.
+  A project whose name is empty, shared with another project, or equal to another project's short code keeps its short code.
+  The stored key is the task's identity wherever a name is drawn, and Settings, Projects keeps showing the short code.
+  The first mate and the crew keep writing short codes; the window draws them.
+  Words written `name-number` link as the key does, with a hyphen or an en dash, in any case (`docs/task-keys.md`).
 - **Which words.**
-  Only a key that is exactly a recorded task's key: a word shaped like a key that names no task (`F13-572` where no project F13 exists), a lowercase key, or part of a longer word (`FI3-594-plan`) stays text.
+  Only a key that is exactly a recorded task's key: a word shaped like a key that names no task (`F13-572` where no project F13 exists), a lowercase short code, or part of a longer word (`FI3-594-plan`) stays text.
   Nothing near is guessed.
   A task's own key on its own summary or task browser stays text, and on its own record only its number part does, while its project part still links to the project's summary: opening the task would only bring the same task forward.
   On a card every key links, the card's own task's included - in its head (next), its title, its body and its thread - so the same key never reads as a link in one place and as text in another.

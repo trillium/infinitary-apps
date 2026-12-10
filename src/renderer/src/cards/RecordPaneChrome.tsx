@@ -14,6 +14,7 @@ import type { ComputerMoveView, DropEffects, MoveDestination, MoveOptions } from
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
+import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
@@ -70,7 +71,8 @@ export function RecordPaneChrome({
   /** Title, tabs and body give way together while the top row stays pinned. */
   middle?: React.ReactNode;
 }) {
-  const keyCut = useCutWords(taskKey ?? undefined);
+  const shownKey = useDrawnTaskKey(taskKey ?? "");
+  const keyCut = useCutWords(taskKey ? shownKey : undefined);
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const heading = (
@@ -137,7 +139,7 @@ export function RecordPaneChrome({
         )}
         {!findField && taskKey && (
           <span data-record-key="" {...keyCut} style={{ ...keyText, flex: 1 }}>
-            {keyLink ?? taskKey}
+            {keyLink ?? shownKey}
           </span>
         )}
         {/* One wrapper whether or not the pin shows, so the corner's Hide is
@@ -145,7 +147,7 @@ export function RecordPaneChrome({
         <span style={{ display: "inline-flex", alignItems: "center", marginInlineStart: "auto" }}>
           {pin && taskKey ? (
             <IconButton
-              label={pinActionLabel(pin.pinned, taskKey)}
+              label={pinActionLabel(pin.pinned, shownKey)}
               size={28}
               data-record-pin={pin.pinned ? "pinned" : "unpinned"}
               aria-pressed={pin.pinned ? "true" : "false"}

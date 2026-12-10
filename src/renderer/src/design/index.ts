@@ -115,6 +115,8 @@ export { Row, type RowProps } from "./panel/Row";
 // `tasks.board` and `tasks.search` links the keys its words write, and
 // resting on one or clicking it points at that task (`point`).
 export {
+  drawTaskKey,
+  KeyLabelsContext,
   litTaskIn,
   type PanelTaskKeys,
   PanelTaskKeyText,
@@ -122,6 +124,9 @@ export {
   type TaskKeyLook,
   type TaskKeyProps,
   TaskKeyWords,
+  useDrawKey,
+  useDrawnKey,
+  usePanelKeyLabels,
   usePanelTaskKeys,
 } from "./panel/TaskKey";
 export { QuotaMeter, type QuotaMeterProps, type QuotaPace } from "./quota/QuotaMeter";

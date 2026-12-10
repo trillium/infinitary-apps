@@ -4081,6 +4081,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceSizeDescription`() -> String { PhoneWords.format("settingsAppearanceSizeDescription", []) }
     public static func `settingsAppearanceSizeDescriptionKey`(`key`: String) -> String { PhoneWords.format("settingsAppearanceSizeDescriptionKey", [`key`]) }
     public static func `settingsAppearanceSizeDescriptionKeys`(`larger`: String, `smaller`: String) -> String { PhoneWords.format("settingsAppearanceSizeDescriptionKeys", [`larger`, `smaller`]) }
+    public static func `settingsAppearanceTaskKeyNames`() -> String { PhoneWords.format("settingsAppearanceTaskKeyNames", []) }
+    public static func `settingsAppearanceTaskKeyNamesDescription`() -> String { PhoneWords.format("settingsAppearanceTaskKeyNamesDescription", []) }
     public static func `settingsAppearanceTheme`() -> String { PhoneWords.format("settingsAppearanceTheme", []) }
     public static func `settingsAppearanceThemeDark`() -> String { PhoneWords.format("settingsAppearanceThemeDark", []) }
     public static func `settingsAppearanceThemeDescription`() -> String { PhoneWords.format("settingsAppearanceThemeDescription", []) }
@@ -10902,6 +10904,8 @@ extension PhoneWords {
         "settingsAppearanceSizeDescription": [],
         "settingsAppearanceSizeDescriptionKey": ["key"],
         "settingsAppearanceSizeDescriptionKeys": ["larger", "smaller"],
+        "settingsAppearanceTaskKeyNames": [],
+        "settingsAppearanceTaskKeyNamesDescription": [],
         "settingsAppearanceTheme": [],
         "settingsAppearanceThemeDark": [],
         "settingsAppearanceThemeDescription": [],

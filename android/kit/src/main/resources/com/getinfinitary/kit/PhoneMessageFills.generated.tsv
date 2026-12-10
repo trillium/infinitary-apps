@@ -4075,6 +4075,8 @@ settingsAppearanceSize
 settingsAppearanceSizeDescription		
 settingsAppearanceSizeDescriptionKey	key	
 settingsAppearanceSizeDescriptionKeys	larger,smaller	
+settingsAppearanceTaskKeyNames		
+settingsAppearanceTaskKeyNamesDescription		
 settingsAppearanceTheme		
 settingsAppearanceThemeDark		
 settingsAppearanceThemeDescription		

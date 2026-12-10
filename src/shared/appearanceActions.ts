@@ -15,6 +15,7 @@ import {
   crewModelNamesValue,
   sideBySideValue,
   sizeValue,
+  taskKeyNamesValue,
   washValue,
 } from "./settingValues";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
@@ -78,6 +79,20 @@ export const appearanceLines = {
     toRequest: (v, current) => [{ ...(current as Appearance), sideBySideViews: v.on }],
     readValue: sideBySideValue,
     done: (v) => `side-by-side views ${v.on ? "on" : "off"}`,
+  },
+  "task-key-names": {
+    fields: ["taskKeyNames"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "How this window writes task keys, when asked: off (the default) writes the short code, INTE-4; on writes the project's name, interceptor-4, in lowercase with hyphens for spaces. It changes only how keys are drawn: write and read keys as before, the short code or the name with its number both name the task, and nothing stored changes.",
+    toRequest: (v, current) => [{ ...(current as Appearance), taskKeyNames: v.on }],
+    readValue: taskKeyNamesValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `task keys ${v.on ? "as project names" : "as short codes"}`,
   },
   "crew-grouping": {
     fields: ["crewGrouping"],

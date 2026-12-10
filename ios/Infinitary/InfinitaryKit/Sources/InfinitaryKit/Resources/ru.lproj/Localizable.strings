@@ -3910,6 +3910,8 @@
 "settingsAppearanceSizeDescription" = "Увеличивает текст и всё вокруг него.";
 "settingsAppearanceSizeDescriptionKey" = "Увеличивает текст и всё вокруг него. Сочетание %1$@ меняет этот же размер.";
 "settingsAppearanceSizeDescriptionKeys" = "Увеличивает текст и всё вокруг него. Сочетания %1$@ и %2$@ меняют этот же размер.";
+"settingsAppearanceTaskKeyNames" = "Писать ключи задач с названием проекта";
+"settingsAppearanceTaskKeyNamesDescription" = "Ключи задач выглядят как interceptor-4 вместо INTE-4. Меняется только написание.";
 "settingsAppearanceTheme" = "Тема";
 "settingsAppearanceThemeDark" = "Тёмная";
 "settingsAppearanceThemeDescription" = "Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.";

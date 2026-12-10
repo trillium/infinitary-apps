@@ -154,6 +154,13 @@ export const appearanceSchema = z.strictObject({
    */
   sideBySideViews: z.boolean().optional(),
   /**
+   * Whether the window draws a task key's project part as the project's
+   * name, `interceptor-4` for `INTE-4` (docs/task-keys.md). Missing means
+   * off, on a fresh install and an older one. The core keeps it in a row of
+   * its own, written only while on, so an older build never meets it.
+   */
+  taskKeyNames: z.boolean().optional(),
+  /**
    * Whether the ambient music plays in this window (docs/ambient-music.md);
    * missing means off, as on a fresh install. The core keeps it and
    * `ambientVolume` in a row of their own, so an older build never meets them.

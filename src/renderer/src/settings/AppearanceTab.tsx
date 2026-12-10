@@ -161,6 +161,8 @@ export function AppearanceTab() {
   const washStrength = useShellStore((s) => s.washStrength);
   const setWashStrength = useShellStore((s) => s.setWashStrength);
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
+  const taskKeyNames = useShellStore((s) => s.taskKeyNames);
+  const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const showCrewModelNames = useShellStore((s) => s.showCrewModelNames);
   const setShowCrewModelNames = useShellStore((s) => s.setShowCrewModelNames);
@@ -252,6 +254,19 @@ export function AppearanceTab() {
               checked={sideBySideViews}
               aria-label={m.settingsAppearanceSideBySide()}
               onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
+          id="task-key-names"
+          error={errorFor("taskKeyNames")}
+          title={m.settingsAppearanceTaskKeyNames()}
+          description={m.settingsAppearanceTaskKeyNamesDescription()}
+          control={
+            <Switch
+              checked={taskKeyNames}
+              aria-label={m.settingsAppearanceTaskKeyNames()}
+              onChange={setTaskKeyNames}
             />
           }
         />

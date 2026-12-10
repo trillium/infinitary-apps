@@ -750,6 +750,8 @@ function cardFrameSpec(
     ...(props.links
       ? {
           taskKeys: props.links.keys,
+          taskLabels: props.links.labels,
+          taskNamed: props.links.named,
           litKey: props.links.lit,
           onTask: (point) => {
             const links = props.links;

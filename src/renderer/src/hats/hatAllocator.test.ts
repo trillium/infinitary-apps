@@ -82,7 +82,8 @@ describe("the hat allocator, through the window adapter", () => {
 /** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */
 describe("the letters a hat can sit over", () => {
   it("folds accented Latin letters to their base and leaves Vietnamese dotted and horned letters unknown", () => {
-    expect(allocate(["café"]).join()).toBe("café: default a");
+    expect(allocate(["xé"])).toEqual(["xé: default e"]);
+    expect(allocate(["xŋ"])).toEqual(["xŋ: default n"]);
     expect(allocate(["ạơư"])).toEqual(["ạơư: default [unk]"]);
   });
 });

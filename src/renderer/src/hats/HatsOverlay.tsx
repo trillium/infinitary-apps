@@ -93,8 +93,6 @@ export function HatsOverlay() {
   takingRef.current = taking;
 
   useEffect(() => {
-    // Hat mode freezes the hats, so a key never meets a hat that moved.
-    if (isTaking) return;
     if (!active) {
       forgetHats();
       setHats([]);
@@ -115,6 +113,13 @@ export function HatsOverlay() {
         scan.release();
       }
     };
+    if (isTaking) {
+      // Hat mode freezes the hats, so a key never meets a hat that moved. It
+      // freezes the page as it is now, not as the last scan, up to a rescan
+      // delay ago, saw it.
+      measure();
+      return;
+    }
     const soon = () => {
       if (timer === undefined) timer = window.setTimeout(measure, RESCAN_MS);
     };

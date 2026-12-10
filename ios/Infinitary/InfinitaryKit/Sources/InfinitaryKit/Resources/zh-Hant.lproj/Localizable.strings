@@ -3150,6 +3150,7 @@
 "phoneSettingsNotificationsOn" = "已開啟。即使 Infinitary 沒有開著，來自 %1$@ 的每張新卡片和回覆也會送到這台 %2$@。";
 "phoneSettingsNotificationsOpen" = "在設定中更改";
 "phoneSettingsNotificationsUpdate" = "在 %1$@ 上更新 Infinitary，才能在這裡收到每張卡片的通知。";
+"phoneSettingsNotificationsViaStore" = "此版本不會傳送通知。通知會透過 App Store 版 App 送達。";
 "phoneSettingsPencilTop" = "為 Apple Pencil 移動訊息框";
 "phoneSettingsPencilTopScope" = "使用 Apple Pencil 時，這台 iPad 會把訊息框移到頂端並留出書寫空間。用手指或鍵盤時會移回原處。只套用在這台 iPad 上。";
 "phoneSettingsPrivacy" = "隱私權政策";

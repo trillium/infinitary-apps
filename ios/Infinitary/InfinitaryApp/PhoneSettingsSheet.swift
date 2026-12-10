@@ -224,6 +224,13 @@ struct PhoneSettingsSheet: View {
                 if let secrets, secrets.standing != .unavailable { approvals(secrets) }
                 // The sample asks for no notifications (docs/ios.md, "The sample").
                 if !session.isSample, let pushes { PhonePushSection(session: session, pushes: pushes).padding(.top, PhoneTheme.space3) }
+                if !session.isSample, !PhoneVariant.current.pushes {
+                    VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+                        Text(PhoneMessages.phoneSettingsNotifications()).font(PhoneFont.headline)
+                        Text(PhoneMessages.phoneSettingsNotificationsViaStore()).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
+                            .accessibilityIdentifier("push-via-store")
+                    }.padding(.top, PhoneTheme.space3)
+                }
                 if !session.isSample { PhoneTailscaleSection(tailscale: model.tailscale).padding(.top, PhoneTheme.space3) }
             }
         case .projects, .intelligence, .runbooks, .usage, .automation:

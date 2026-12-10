@@ -3515,6 +3515,7 @@
     <string name="phoneSettingsNotificationsOn">オンです。Infinitary を閉じている間も、%1$s からの新しいカードと返信がこの %2$s に届きます。</string>
     <string name="phoneSettingsNotificationsOpen">設定で変更</string>
     <string name="phoneSettingsNotificationsUpdate">ここでカードごとに通知を受け取るには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="phoneSettingsNotificationsViaStore">このビルドは通知を送りません。通知は App Store のアプリから届きます。</string>
     <string name="phoneSettingsPencilTop">Apple Pencil 用にメッセージ欄を移動</string>
     <string name="phoneSettingsPencilTopScope">Apple Pencil で書くと、この iPad はメッセージ欄を上部に移動し、書くための余白を空けます。指やキーボードを使うと元に戻ります。この iPad でのみ設定されます。</string>
     <string name="phoneSettingsPrivacy">プライバシーポリシー</string>

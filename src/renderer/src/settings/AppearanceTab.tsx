@@ -245,32 +245,6 @@ export function AppearanceTab() {
           }
         />
         <SettingRow
-          id="side-by-side-views"
-          error={errorFor("sideBySideViews")}
-          title={m.settingsAppearanceSideBySide()}
-          description={m.settingsAppearanceSideBySideDescription()}
-          control={
-            <Switch
-              checked={sideBySideViews}
-              aria-label={m.settingsAppearanceSideBySide()}
-              onChange={setSideBySideViews}
-            />
-          }
-        />
-        <SettingRow
-          id="task-key-names"
-          error={errorFor("taskKeyNames")}
-          title={m.settingsAppearanceTaskKeyNames()}
-          description={m.settingsAppearanceTaskKeyNamesDescription()}
-          control={
-            <Switch
-              checked={taskKeyNames}
-              aria-label={m.settingsAppearanceTaskKeyNames()}
-              onChange={setTaskKeyNames}
-            />
-          }
-        />
-        <SettingRow
           id="crew-model-names"
           error={errorFor("showCrewModelNames")}
           title={m.settingsAppearanceCrewModelNames()}
@@ -335,7 +309,8 @@ export function AppearanceTab() {
             }
           />
         )}
-        {/* The tiles are tall: below the rows above, so they stay on screen in the smallest window. */}
+        {/* The tiles are tall: only the first rows sit above them, so the tiles still show in the
+            smallest window. A new row goes below them, as the view switches here do. */}
         <SettingRow
           id="theme"
           error={errorFor("theme")}
@@ -343,6 +318,32 @@ export function AppearanceTab() {
           description={m.settingsAppearanceThemeDescription()}
           detail={<ThemeTiles />}
           control={null}
+        />
+        <SettingRow
+          id="side-by-side-views"
+          error={errorFor("sideBySideViews")}
+          title={m.settingsAppearanceSideBySide()}
+          description={m.settingsAppearanceSideBySideDescription()}
+          control={
+            <Switch
+              checked={sideBySideViews}
+              aria-label={m.settingsAppearanceSideBySide()}
+              onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
+          id="task-key-names"
+          error={errorFor("taskKeyNames")}
+          title={m.settingsAppearanceTaskKeyNames()}
+          description={m.settingsAppearanceTaskKeyNamesDescription()}
+          control={
+            <Switch
+              checked={taskKeyNames}
+              aria-label={m.settingsAppearanceTaskKeyNames()}
+              onChange={setTaskKeyNames}
+            />
+          }
         />
         {/* Below the rows above, so they stay on screen in the smallest window. */}
         <FontRows />

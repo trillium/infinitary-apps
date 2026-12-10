@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "f1b29547f2427ce8"
+    "7de590329809f243"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -91,9 +91,6 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Tamanho padrão dos cartões** escolhe como os cartões se abrem: **Normal**, **Largo**, **Completo** ou **Maximizado**.
   Você ainda pode redimensionar cada cartão.
 - **Manter os cartões maximizados** mantém todos os cartões maximizados depois que você maximiza um, até você restaurar um.
-- **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
-- **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
-  Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
 - **Nomes dos modelos da tripulação** mostra os nomes dos modelos enquanto seus tripulantes usam só uma órbita.
 - **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
   Vem desligado e aparece enquanto você tiver dois projetos ou mais.
@@ -105,6 +102,9 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
   Para ter um tema seu, descreva-o ao seu imediato, como "um terminal verde antigo": ele salva o tema em **Seus** e o aplica na hora, e o Infinitary mantém todas as cores fáceis de ler.
   **Descrever o seu** começa essa mensagem, e **Remover** apaga o tema seu que está em uso.
   Seus temas estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o usava volta para **Escuro** ou **Claro**.
+- **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
+- **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
+  Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
 
 ### Fontes {#fonts}
 

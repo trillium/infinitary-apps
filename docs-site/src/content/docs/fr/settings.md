@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "f1b29547f2427ce8"
+    "7de590329809f243"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -91,9 +91,6 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Taille des cartes par défaut** choisit comment les cartes s’ouvrent : **Habituelle**, **Large**, **Pleine** ou **Agrandie**.
   Vous pouvez toujours redimensionner chaque carte.
 - **Garder les cartes agrandies** garde chaque carte agrandie après que vous en avez agrandi une, jusqu’à ce que vous en restauriez une.
-- **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
-- **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
-  Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
 - **Noms des modèles de l’équipage** affiche le nom des modèles tant que vos équipiers n’utilisent qu’une seule orbite.
 - **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
   Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
@@ -105,6 +102,9 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
   Pour avoir votre propre thème, décrivez-le à votre second, par exemple « un vieux terminal vert » : il l’enregistre sous **Les vôtres** et l’applique aussitôt, et Infinitary garde chaque couleur facile à lire.
   **Décrire le vôtre** commence ce message, et **Supprimer** retire le thème à vous que vous portez.
   Vos thèmes sont sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le portait revient à **Sombre** ou **Clair**.
+- **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
+- **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
+  Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
 
 ### Polices {#fonts}
 

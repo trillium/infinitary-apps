@@ -72,9 +72,6 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Default card size** chooses how cards open: **Usual**, **Wide**, **Full** or **Maximized**.
   You can still resize each card.
 - **Keep cards maximized** keeps every card maximized after you maximize one, until you restore one.
-- **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
-- **Write task keys with project names** is off by default.
-  Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
 - **Crew model names** shows model names while your crewmates use only one orbit.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.
@@ -86,6 +83,9 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
   To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Infinitary keeps every color easy to read.
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
   Your themes are on every computer, so **Remove** takes one off all of them, and a computer that had it on goes back to **Dark** or **Light**.
+- **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
+- **Write task keys with project names** is off by default.
+  Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
 
 ### Fonts
 

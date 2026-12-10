@@ -115,6 +115,55 @@ describe("createEmitCardTool", () => {
     await tool.execute("t2", { title: "Diagram", body: body(750) });
     expect(onCard).toHaveBeenCalledOnce();
   });
+  it("draws a diagram block before the lint reads the card, names its crossings and refuses its faults (FORK-99)", async () => {
+    const onCard = vi.fn((card: DeclaredCardInput) => `card-${card.title}`);
+    const tool = piToolOf(createEmitCardTool(onCard, lintCrewmateCard)) as unknown as AnyTool;
+    const block = (boxes: unknown[], wires: unknown[] = []) =>
+      `<p>A flow.</p><figure aria-label="Flow"><script type="application/json" data-inf-diagram>${JSON.stringify({ boxes, wires })}</script></figure>`;
+    const apart = [
+      { id: "a", title: "A", place: { at: [40, 40] }, width: 200 },
+      { id: "b", title: "B", place: { at: [300, 40] }, width: 200 },
+    ];
+    const shown = await tool.execute("t1", {
+      title: "Flow",
+      body: block(apart, [{ from: "a", to: "b", label: "go" }]),
+    });
+    const card = onCard.mock.calls[0]?.[0];
+    expect(card?.body).toMatch(/<figure aria-label="Flow"><svg viewBox=/);
+    expect(card?.body).not.toContain("data-inf-diagram");
+    expect(JSON.stringify(shown)).not.toContain("Diagram ");
+
+    const crossing = await tool.execute("t2", {
+      title: "Crossing",
+      body: block(
+        [
+          { id: "a", title: "A", place: { at: [40, 40] }, width: 120 },
+          { id: "b", title: "B", place: { at: [400, 200] }, width: 120 },
+          { id: "c", title: "C", place: { at: [400, 40] }, width: 120 },
+          { id: "d", title: "D", place: { at: [40, 200] }, width: 120 },
+        ],
+        [
+          { from: "a", to: "b", sides: ["right", "top"] },
+          { from: "c", to: "d", sides: ["left", "right"] },
+        ],
+      ),
+    });
+    expect(JSON.stringify(crossing)).toContain('Diagram \\"Flow\\": wire a->b crosses wire c->d');
+    expect(onCard).toHaveBeenCalledTimes(2);
+
+    await expect(
+      tool.execute("t3", {
+        title: "Overlap",
+        body: block([
+          { id: "a", title: "A", place: { at: [40, 40] }, width: 200 },
+          { id: "b", title: "B", place: { at: [80, 50] }, width: 200 },
+        ]),
+      }),
+    ).rejects.toThrow(
+      /Card refused: Diagram "Flow": box a overlaps box b\. Move one with place near/,
+    );
+    expect(onCard).toHaveBeenCalledTimes(2);
+  });
   it("asks the Firstmate for every label, and refuses an action no host words (FI3-249)", async () => {
     // Only a crewmate's completion buttons are the host's to word; the
     // Firstmate's schema still asks each action for its own.

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-diagrams",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Cards draw box-and-wire figures without overlaps",
+      "body": "Your first mate and crew can now describe a figure of boxes and wires as data, and the app places the boxes, routes the wires and draws it in your theme. A drawing with a box over another box, a wire through a box or a cut title goes back to the author to fix before you see the card.",
+      "noDocsSite": "No docs site page covers how cards are drawn or authored; the authoring rules live in the project docs.",
+      "noPicture": "A card figure is drawn by the app from data; the card itself looks as any card with a figure does.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

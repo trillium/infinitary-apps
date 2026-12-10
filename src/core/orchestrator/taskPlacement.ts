@@ -668,8 +668,15 @@ export class TaskPlacement {
         : machines.nameOf(machineId);
     // An older computer's emit_card has no files, so its crewmate is not told to use them.
     const cardFiles = home || machines.takesCardFiles?.(machineId) === true;
+    // The same for diagrams: only a computer that lists the change draws them.
+    const diagrams = home || machines.takesCardDiagrams?.(machineId) === true;
     return {
-      computers: { workers, ...(here ? { here } : {}), ...(cardFiles ? {} : { cardFiles: false }) },
+      computers: {
+        workers,
+        ...(here ? { here } : {}),
+        ...(cardFiles ? {} : { cardFiles: false }),
+        ...(diagrams ? {} : { diagrams: false }),
+      },
     };
   }
 

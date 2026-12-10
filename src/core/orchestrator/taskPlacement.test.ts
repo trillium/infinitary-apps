@@ -374,6 +374,22 @@ describe("where a task runs", () => {
     expect(supervisor.placement.everyComputerTakesCardFiles()).toBe(true);
   });
 
+  it("offers a crewmate card diagrams only where its computer lists the change (FORK-99)", () => {
+    const takes = { now: false };
+    const machines = {
+      ...oneComputer().machines,
+      takesCardFiles: () => true,
+      takesCardDiagrams: () => takes.now,
+    } as unknown as CrewMachines;
+    const { supervisor } = setup(fakeCrewmate(), { machines });
+    expect(supervisor.placement.computersFor(MINI).computers?.diagrams).toBe(false);
+    expect(supervisor.placement.computersFor(LOCAL_MACHINE_ID).computers).not.toHaveProperty(
+      "diagrams",
+    );
+    takes.now = true;
+    expect(supervisor.placement.computersFor(MINI).computers).not.toHaveProperty("diagrams");
+  });
+
   // Intent: INF-7554, piece 1 of the approved plan - a crewmate on the first
   // mate's computer learns which computers that computer reaches with the
   // captain's own SSH, so it carries out a brief that acts there instead of

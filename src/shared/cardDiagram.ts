@@ -1,0 +1,428 @@
+import { parseDocument } from "htmlparser2";
+import { z } from "zod";
+import {
+  DiagramInputError,
+  type DiagramLayout,
+  type LaidOutBox,
+  layoutDiagram,
+  lineWidthOf,
+} from "./glimmervoidLayout/index";
+import type { DomNode } from "./cardHeadings";
+
+/**
+ * A card's figure of boxes and wires, written as data and drawn by the app
+ * (docs/card-authoring.md, "Diagrams"). The author writes
+ * `<script type="application/json" data-inf-diagram>` inside a `<figure>` with an
+ * `aria-label`; emit_card's body step replaces the block with inline SVG in theme
+ * tokens, before the shape lint and the size checks read the body, so every reader
+ * gets a still drawing and no reader needs a new part.
+ *
+ * Faults - a drawing a person would call wrong - refuse the card with each fault and
+ * its fix. Notes - crossings, bends, crowded sides - never refuse; the emit answer
+ * names them so the author can move a box.
+ */
+
+const SIDES = ["left", "right", "top", "bottom"] as const;
+const STATES = ["ok", "warn", "danger", "idle"] as const;
+
+/** A full-width figure is 750 units; a wider drawing would shrink its type under 11 px. */
+export const DIAGRAM_MAX_WIDTH = 750;
+const MAX_BOXES = 24;
+const MAX_WIRES = 40;
+const MAX_FRAMES = 6;
+const MAX_BOX_LINES = 6;
+const MAX_TEXT = 120;
+const MIN_BOX_WIDTH = 100;
+const MAX_BOX_WIDTH = 480;
+const MAX_AT = 4000;
+
+const idSchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{1,32}$/, "an id is 1 to 32 letters, digits, - or _");
+const textSchema = z.string().min(1).max(MAX_TEXT);
+const sideSchema = z.enum(SIDES);
+
+const placeSchema = z.union([
+  z.literal("aside"),
+  z.literal("step"),
+  z.strictObject({
+    at: z.tuple([z.number().min(-MAX_AT).max(MAX_AT), z.number().min(-MAX_AT).max(MAX_AT)]),
+  }),
+  z.strictObject({
+    near: z.strictObject({
+      of: idSchema,
+      side: sideSchema,
+      gap: z.number().min(0).max(400).optional(),
+    }),
+  }),
+]);
+
+const boxSchema = z.strictObject({
+  id: idSchema,
+  title: textSchema,
+  lines: z.array(textSchema).max(MAX_BOX_LINES).optional(),
+  place: placeSchema,
+  width: z.number().min(MIN_BOX_WIDTH).max(MAX_BOX_WIDTH).optional(),
+  lit: z.boolean().optional(),
+  state: z.enum(STATES).optional(),
+  covers: z.array(idSchema).max(MAX_BOXES).optional(),
+});
+
+const frameSchema = z.strictObject({
+  id: idSchema,
+  title: textSchema,
+  contains: z.array(idSchema).min(1).max(MAX_BOXES),
+});
+
+const wireSchema = z.strictObject({
+  from: idSchema,
+  to: idSchema,
+  label: textSchema.optional(),
+  dashed: z.boolean().optional(),
+  sides: z.tuple([sideSchema, sideSchema]).optional(),
+});
+
+const diagramSchema = z.strictObject({
+  boxes: z.array(boxSchema).min(1).max(MAX_BOXES),
+  frames: z.array(frameSchema).max(MAX_FRAMES).optional(),
+  wires: z.array(wireSchema).max(MAX_WIRES).optional(),
+});
+
+type Diagram = z.infer<typeof diagramSchema>;
+
+/** The fields a diagram block takes, as a refusal quotes them. */
+const FIELD_LIST =
+  'boxes (id, title, lines up to 6, place: {"at":[x,y]} or {"near":{"of","side","gap"}} or "aside" or "step", width, lit on at most one box, state ok|warn|danger|idle, covers), frames (id, title, contains), wires (from, to, label, dashed, sides [fromSide, toSide])';
+
+export interface DiagramReport {
+  /** What a person would call wrong; each refuses the card. */
+  faults: string[];
+  /** Crossings, bends and crowded sides; named in the emit answer, never refused. */
+  notes: string[];
+}
+
+/** The body with each diagram block drawn, and what the drawings' layouts found. */
+export interface DrawnDiagrams {
+  body: string;
+  notes: string[];
+}
+
+/** A diagram block the app cannot draw: carries every refusal, ready to say. */
+export class DiagramRefusedError extends Error {
+  constructor(readonly refusals: string[]) {
+    super(refusals.join(" "));
+    this.name = "DiagramRefusedError";
+  }
+}
+
+type Element = DomNode & {
+  attribs?: Record<string, string>;
+  parent?: Element | null;
+  startIndex?: number | null;
+  endIndex?: number | null;
+};
+
+function textOf(node: Element): string {
+  return (node.children ?? []).map((child) => (child as { data?: string }).data ?? "").join("");
+}
+
+function escapeText(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function escapeAttribute(text: string): string {
+  return escapeText(text).replaceAll('"', "&quot;");
+}
+
+function pathOf(error: z.core.$ZodIssue): string {
+  return error.path.length > 0 ? error.path.join(".") : "the block";
+}
+
+function parsedDiagram(label: string, json: string): Diagram {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(json);
+  } catch (error) {
+    throw new DiagramRefusedError([
+      `Diagram "${label}" is not JSON (${(error as Error).message}); write one object with ${FIELD_LIST}.`,
+    ]);
+  }
+  const parsed = diagramSchema.safeParse(raw);
+  if (!parsed.success) {
+    throw new DiagramRefusedError(
+      parsed.error.issues
+        .slice(0, 6)
+        .map(
+          (issue) =>
+            `Diagram "${label}" ${pathOf(issue)}: ${issue.message}. Fields: ${FIELD_LIST}.`,
+        ),
+    );
+  }
+  const litCount = parsed.data.boxes.filter((box) => box.lit).length;
+  if (litCount > 1)
+    throw new DiagramRefusedError([
+      `Diagram "${label}" lights ${litCount} boxes; light one at most, the figure's one focal point.`,
+    ]);
+  return parsed.data;
+}
+
+// Wires are named by their ends in a warning, so the author can find the one it means.
+function wireIdsOf(diagram: Diagram): string[] {
+  const taken = new Set([
+    ...diagram.boxes.map((box) => box.id),
+    ...(diagram.frames ?? []).map((frame) => frame.id),
+  ]);
+  return (diagram.wires ?? []).map((wire) => {
+    let id = `${wire.from}->${wire.to}`;
+    while (taken.has(id)) id += "'";
+    taken.add(id);
+    return id;
+  });
+}
+
+function layoutOf(label: string, diagram: Diagram, wireIds: readonly string[]): DiagramLayout {
+  try {
+    return layoutDiagram({
+      boxes: diagram.boxes.map((box) => ({
+        id: box.id,
+        title: box.title,
+        ...(box.lines ? { lines: box.lines } : {}),
+        ...(box.width ? { width: box.width } : {}),
+        place:
+          typeof box.place === "string"
+            ? box.place === "step"
+              ? "plan"
+              : "aside"
+            : "at" in box.place
+              ? { at: { x: box.place.at[0], y: box.place.at[1] } }
+              : { near: box.place.near },
+      })),
+      ...(diagram.frames ? { frames: diagram.frames } : {}),
+      wires: (diagram.wires ?? []).map((wire, index) => ({
+        id: wireIds[index] ?? `wire-${index}`,
+        from: wire.from,
+        to: wire.to,
+        ...(wire.label ? { label: wire.label } : {}),
+        ...(wire.dashed ? { dashed: true } : {}),
+        ...(wire.sides ? { fromSide: wire.sides[0], toSide: wire.sides[1] } : {}),
+      })),
+    });
+  } catch (error) {
+    if (error instanceof DiagramInputError)
+      throw new DiagramRefusedError([`Diagram "${label}": ${error.message}.`]);
+    throw error;
+  }
+}
+
+const BOX_OVERLAP = /^box (\S+) overlaps box (\S+)$/;
+const TITLE_COVERED = /^box (\S+) covers the title of frame (\S+)$/;
+const WIRE_THROUGH_BOX = /^wire (\S+) runs through box (\S+)$/;
+const TITLE_CUT = /^box (\S+) title is cut mid-word at width (\d+)(?:; set width (\d+))?$/;
+
+function purposeOf(diagram: Diagram): Set<string> {
+  const covered = new Set<string>();
+  for (const box of diagram.boxes)
+    for (const other of box.covers ?? []) {
+      covered.add(`${box.id}|${other}`);
+      covered.add(`${other}|${box.id}`);
+    }
+  return covered;
+}
+
+function classified(label: string, diagram: Diagram, layout: DiagramLayout): DiagramReport {
+  const covered = purposeOf(diagram);
+  const faults: string[] = [];
+  const notes: string[] = [];
+  for (const warning of layout.warnings) {
+    const overlap = BOX_OVERLAP.exec(warning);
+    const title = TITLE_COVERED.exec(warning);
+    const through = WIRE_THROUGH_BOX.exec(warning);
+    const cut = TITLE_CUT.exec(warning);
+    if (overlap) {
+      if (covered.has(`${overlap[1]}|${overlap[2]}`)) continue;
+      faults.push(
+        `Diagram "${label}": box ${overlap[1]} overlaps box ${overlap[2]}. Move one with place near or at, or name the other in covers if the overlap is meant.`,
+      );
+    } else if (title) {
+      if (covered.has(`${title[1]}|${title[2]}`)) continue;
+      faults.push(
+        `Diagram "${label}": box ${title[1]} covers the title of frame ${title[2]}. Move the box, or add it to that frame's contains.`,
+      );
+    } else if (through) {
+      if (covered.has(`${through[2]}|${through[1]}`)) continue;
+      faults.push(
+        `Diagram "${label}": wire ${through[1]} runs through box ${through[2]}. Move that box off the line, or set the wire's sides.`,
+      );
+    } else if (cut) {
+      faults.push(
+        `Diagram "${label}": box ${cut[1]}'s title is cut mid-word at width ${cut[2]}. ${cut[3] ? `Set width ${cut[3]}` : "Shorten the title"}.`,
+      );
+    } else {
+      notes.push(`Diagram "${label}": ${warning}.`);
+    }
+  }
+  const width = extentOf(layout).width;
+  if (width > DIAGRAM_MAX_WIDTH)
+    faults.push(
+      `Diagram "${label}" is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
+    );
+  return { faults, notes };
+}
+
+const VIEW_PADDING = 12;
+
+/** The drawing's own extent plus a margin, not the layout's canvas bounds, which reach back to the origin. */
+function extentOf(layout: DiagramLayout): { x: number; y: number; width: number; height: number } {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const rect of [...layout.boxes, ...layout.frames]) {
+    xs.push(rect.x, rect.x + rect.width);
+    ys.push(rect.y, rect.y + rect.height);
+  }
+  for (const wire of layout.wires) {
+    for (const point of [wire.start, wire.end, ...wire.bends]) {
+      xs.push(point.x);
+      ys.push(point.y);
+    }
+    if (wire.label) {
+      const half = lineWidthOf(wire.label) / 2;
+      xs.push(wire.labelAt.x - half, wire.labelAt.x + half);
+      ys.push(wire.labelAt.y - 12, wire.labelAt.y + 4);
+    }
+  }
+  const left = Math.floor(Math.min(...xs)) - VIEW_PADDING;
+  const top = Math.floor(Math.min(...ys)) - VIEW_PADDING;
+  return {
+    x: left,
+    y: top,
+    width: Math.ceil(Math.max(...xs)) + VIEW_PADDING - left,
+    height: Math.ceil(Math.max(...ys)) + VIEW_PADDING - top,
+  };
+}
+
+function labelOf(figure: Element, index: number): string {
+  return figure.attribs?.["aria-label"]?.trim() || `figure ${index + 1}`;
+}
+
+const STATE_FILL: Record<(typeof STATES)[number], string> = {
+  ok: "var(--ok)",
+  warn: "var(--warn)",
+  danger: "var(--danger)",
+  idle: "var(--idle)",
+};
+
+function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
+  const lit = spec.lit === true;
+  const rect = `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" rx="6" style="fill:${lit ? "var(--accent-dim)" : "var(--bg-2)"};stroke:${lit ? "var(--accent)" : "var(--line-2)"}" stroke-width="${lit ? 1.5 : 1}"/>`;
+  const stepY = box.stepLabel ? 18 : 0;
+  const step = box.stepLabel
+    ? `<text x="${box.x + 12}" y="${box.y + 20}" style="font:11px var(--font-mono);fill:var(--fg-3)">${escapeText(box.stepLabel)}</text>`
+    : "";
+  const titles = box.titleLines
+    .map(
+      (line, index) =>
+        `<text x="${box.x + 12}" y="${box.y + 12 + stepY + 15 + index * 20}" style="font:600 14px var(--font-mono);fill:var(--fg-1)">${escapeText(line)}</text>`,
+    )
+    .join("");
+  const bodyTop = box.y + 12 + stepY + box.titleLines.length * 20;
+  const lines = box.bodyLines
+    .map(
+      (line, index) =>
+        `<text x="${box.x + 12}" y="${bodyTop + 13 + index * 18}" style="font:12.5px var(--font-mono);fill:var(--fg-2)">${escapeText(line)}</text>`,
+    )
+    .join("");
+  const dot = spec.state
+    ? `<circle cx="${box.x + box.width - 14}" cy="${box.y + 14}" r="4.5" style="fill:${STATE_FILL[spec.state]}"/>`
+    : "";
+  return `<g data-box="${escapeAttribute(box.id)}">${rect}${step}${titles}${lines}${dot}</g>`;
+}
+
+function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
+  const { x, y, width, height } = extentOf(layout);
+  const specById = new Map(diagram.boxes.map((box) => [box.id, box]));
+  const drawnWidth = width;
+  const frames = layout.frames
+    .map(
+      (frame) =>
+        `<g><rect x="${frame.x}" y="${frame.y}" width="${frame.width}" height="${frame.height}" rx="8" fill="none" style="stroke:var(--line-1)" stroke-dasharray="4 4"/><text x="${frame.x + 12}" y="${frame.y + 17}" style="font:11px var(--font-mono);fill:var(--fg-3)">${escapeText(frame.title)}</text></g>`,
+    )
+    .join("");
+  const wires = layout.wires
+    .map((wire) => {
+      const path = `<path d="${wire.path}" fill="none" style="stroke:var(--fg-3)" stroke-width="1.5"${wire.isDashed ? ' stroke-dasharray="5 4"' : ""}${wire.hasArrowhead ? ' marker-end="url(#diagram-arrow)"' : ""}/>`;
+      const text = wire.label
+        ? `<text x="${wire.labelAt.x}" y="${wire.labelAt.y}" text-anchor="middle" style="font:12.5px var(--font-mono);fill:var(--fg-2);stroke:var(--bg-0);stroke-width:3px;paint-order:stroke">${escapeText(wire.label)}</text>`
+        : "";
+      return path + text;
+    })
+    .join("");
+  const boxes = layout.boxes
+    .map((box) => {
+      const spec = specById.get(box.id);
+      return spec ? boxSvg(box, spec) : "";
+    })
+    .join("");
+  const arrow =
+    '<defs><marker id="diagram-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg-3)"/></marker></defs>';
+  const size = drawnWidth >= DIAGRAM_MAX_WIDTH ? "100%" : String(drawnWidth);
+  return `<svg viewBox="${x} ${y} ${drawnWidth} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
+}
+
+/**
+ * Draws every `<script type="application/json" data-inf-diagram>` block of the body
+ * as inline SVG. A block outside a `<figure>` with an `aria-label`, malformed data,
+ * or a drawing with a fault refuses with every refusal at once.
+ */
+export function drawCardDiagrams(body: string): DrawnDiagrams {
+  if (!body.includes("data-inf-diagram")) return { body, notes: [] };
+  const document = parseDocument(body, { withStartIndices: true, withEndIndices: true });
+  const blocks: Element[] = [];
+  const walk = (node: Element) => {
+    if (node.type === "script" && node.attribs !== undefined && "data-inf-diagram" in node.attribs)
+      blocks.push(node);
+    for (const child of (node.children ?? []) as Element[]) walk(child);
+  };
+  walk(document as unknown as Element);
+  const refusals: string[] = [];
+  const notes: string[] = [];
+  const drawn: { start: number; end: number; svg: string }[] = [];
+  let figureCount = 0;
+  for (const block of blocks) {
+    const figure = block.parent;
+    figureCount += 1;
+    if (!figure || figure.name !== "figure" || !figure.attribs?.["aria-label"]?.trim()) {
+      refusals.push(
+        "A diagram block sits directly inside a <figure> that has an aria-label saying what it shows.",
+      );
+      continue;
+    }
+    if (block.attribs?.type !== "application/json") {
+      refusals.push(
+        'A diagram block is <script type="application/json" data-inf-diagram>, so the app never runs it.',
+      );
+      continue;
+    }
+    const label = labelOf(figure, figureCount - 1);
+    try {
+      const diagram = parsedDiagram(label, textOf(block));
+      const layout = layoutOf(label, diagram, wireIdsOf(diagram));
+      const report = classified(label, diagram, layout);
+      refusals.push(...report.faults);
+      notes.push(...report.notes);
+      if (block.startIndex != null && block.endIndex != null)
+        drawn.push({
+          start: block.startIndex,
+          end: block.endIndex + 1,
+          svg: svgOf(label, diagram, layout),
+        });
+    } catch (error) {
+      if (error instanceof DiagramRefusedError) refusals.push(...error.refusals);
+      else throw error;
+    }
+  }
+  if (refusals.length > 0) throw new DiagramRefusedError(refusals);
+  let result = body;
+  for (const part of drawn.sort((first, second) => second.start - first.start))
+    result = result.slice(0, part.start) + part.svg + result.slice(part.end);
+  return { body: result, notes };
+}

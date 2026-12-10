@@ -461,6 +461,8 @@ test("the GitHub code can be copied by keyboard, with honest feedback scoped to 
   await page.evaluate(() => {
     const probe: CopyProbe = { writes: [] };
     (window as unknown as { __fmCopy: CopyProbe }).__fmCopy = probe;
+    // copyText's fallback once navigator.clipboard is gone (docs/web-view.md), refused too.
+    document.execCommand = () => false;
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: {

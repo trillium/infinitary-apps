@@ -1,9 +1,20 @@
 {
-  "entries": [],
+  "entries": [
+    {
+      "id": "phone-card-tables-scroll",
+      "kind": "fix",
+      "title": "Wide tables in a card scroll sideways on the iPhone and Android apps",
+      "body": "A table wider than a card's body was cut off at the edge on a phone. It now keeps the width of its columns and scrolls sideways inside the card.",
+      "area": "devices",
+      "noPicture": "The change is a table scrolling inside a card, which a still picture cannot show.",
+      "noDocsSite": "The iPhone and iPad page does not describe how a card's table is drawn.",
+      "provenance": { "origin": "change" }
+    }
+  ],
   "exclusions": [
     {
       "id": "web-view-fits-phone-width",
-      "reason": "Where a run sets INFINITARY_WEB_VIEW, a phone's browser now gets a page fitted to its width: Settings as a list then a page, no key hints on a device with no keyboard, wide card tables that scroll, and a welcome heading that wraps. The web view stays off unless that setting is made, with no screen a person meets, and the Mac window at 960 px and up is unchanged."
+      "reason": "Where a run sets INFINITARY_WEB_VIEW, a phone's browser now gets a page fitted to its width: Settings as a list then a page, no key hints on a device with no keyboard, and a welcome heading that wraps. The web view stays off unless that setting is made, with no screen a person meets, and the Mac window at 960 px and up is unchanged."
     }
   ]
 }

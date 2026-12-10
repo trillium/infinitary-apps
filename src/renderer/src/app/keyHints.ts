@@ -33,8 +33,7 @@ export function commandKeys(
   bindings: Bindings,
   system: KeySystem = "mac",
 ): CommandKeys {
-  // No key hint, and no reminder of one, on a device with no keyboard to press it;
-  // the keys still work wherever one is attached (docs/web-view.md, "A phone's width").
+  // No key hint, and no reminder of one, on a device with no fine pointer and no hover (docs/web-view.md, "A phone's width").
   const keys = isTouchOnly() ? undefined : keyHint(id, bindings, system);
   return {
     keys,

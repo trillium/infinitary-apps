@@ -35,6 +35,9 @@ test("at a phone's width Settings is a list, then a page at the full width, with
     expect(box.right, `${row.textContent} stays in the page`).toBeLessThanOrEqual(402);
   }
 
+  // A list is one Tab stop (docs/keyboard.md, "A new feature"): the first row until a page was opened.
+  expect(rows.map((row) => row.tabIndex)).toEqual([0, ...rows.slice(1).map(() => -1)]);
+
   await userEvent.click(page.getByRole("button", { name: "Appearance", exact: true }));
   const section = document.querySelector<HTMLElement>('[data-settings-section="appearance"]');
   if (!section) throw new Error("The Appearance page did not open");
@@ -46,6 +49,13 @@ test("at a phone's width Settings is a list, then a page at the full width, with
   // Back, as the top bar's button and as Escape, returns to the list before it leaves Settings.
   await userEvent.click(page.getByRole("button", { name: "Back" }));
   await expect.element(page.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
+  // Back removed the control that held focus: it lands on the row of the page just left, now the Tab stop.
+  expect(document.activeElement?.getAttribute("data-settings-row")).toBe("appearance");
+  expect(
+    [...document.querySelectorAll<HTMLElement>("[data-settings-row]")]
+      .filter((row) => row.tabIndex === 0)
+      .map((row) => row.getAttribute("data-settings-row")),
+  ).toEqual(["appearance"]);
   await userEvent.click(page.getByRole("button", { name: "Appearance", exact: true }));
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();

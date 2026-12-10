@@ -25,6 +25,7 @@ import {
   type ImageAttachment,
 } from "../core/ComposerField";
 import { thisDesktop } from "../core/desktop";
+import { useTouchOnly } from "../core/device";
 import {
   AddFilesButton,
   type FileIntake,
@@ -255,6 +256,10 @@ function firstWords(text: string): string {
 }
 
 function HintLine({ id, hint }: { id: string; hint: ComposerHint }) {
+  const touchOnly = useTouchOnly();
+  const parts = composerHint(hint, thisDesktop().keys);
+  // A hint made of keys has no words to keep once the keys go: a device with no keyboard draws none.
+  if (touchOnly && parts.some((part) => "key" in part)) return null;
   return (
     <span
       id={id}
@@ -271,7 +276,7 @@ function HintLine({ id, hint }: { id: string; hint: ComposerHint }) {
         color: hint === "too-long" ? "var(--fg-2)" : "var(--fg-3)",
       }}
     >
-      {composerHint(hint, thisDesktop().keys).map((part, i) =>
+      {parts.map((part, i) =>
         "key" in part ? (
           // biome-ignore lint/suspicious/noArrayIndexKey: a fixed sentence, never reordered
           <KeyCap key={i}>{part.key}</KeyCap>

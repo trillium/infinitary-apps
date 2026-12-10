@@ -92,8 +92,8 @@ describe("dictation off", () => {
       transcribing: false,
     };
     expect(inputPlaceholder({ ...base, touchOnly: true })).toEqual(["message your first mate"]);
-    expect(inputPlaceholder({ ...base, touchOnly: true, transcribing: true })).toEqual(
-      inputPlaceholder({ ...base, transcribing: true }),
+    expect([m.shellPromptTranscribing(), m.shellPromptTranscribingShort()]).toContain(
+      inputPlaceholder({ ...base, touchOnly: true, transcribing: true })[0],
     );
   });
 

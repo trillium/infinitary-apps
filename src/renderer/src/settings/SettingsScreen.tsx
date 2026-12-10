@@ -6,6 +6,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
 import { usePhoneWidth, useTouchOnly } from "../design/core/device";
+import { focusWithRing } from "../design/focus";
 import { hasShellPainted } from "../design/reveals";
 import { sectionWaitsForUpdate, showsSection, updateThereWords } from "../devices/viewWords";
 import type { SettingsSectionContribution } from "../plugins/contributions";
@@ -171,6 +172,7 @@ export function SettingsScreen() {
     return (
       <SettingsList
         sections={sectionsOnAPhone(offered, touchOnly)}
+        current={tabId}
         onPick={(id) => {
           setTabId(id);
           useShellStore.getState().setSettingsPage(true);
@@ -280,12 +282,24 @@ export function SettingsScreen() {
  */
 function SettingsList({
   sections,
+  current,
   onPick,
 }: {
   sections: readonly SettingsSectionContribution[];
+  /** The section whose page was last open: the one Tab stop, and where focus lands on coming back. */
+  current: string | null;
   onPick: (id: string) => void;
 }) {
   const list = useRef<HTMLElement>(null);
+  const stop = sections.some((section) => section.id === current) ? current : sections[0]?.id;
+  // Back from a page removed the control that held focus: it lands on that page's row (docs/keyboard.md, "Where focus lands").
+  useEffect(() => {
+    if (current === null) return;
+    const row = list.current?.querySelector<HTMLElement>(
+      `[data-settings-row="${CSS.escape(current)}"]`,
+    );
+    if (row) focusWithRing(row);
+  }, [current]);
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const rows = [...(list.current?.querySelectorAll<HTMLElement>("[data-settings-row]") ?? [])];
@@ -310,17 +324,13 @@ function SettingsList({
       }}
     >
       <SharingAsk />
-      <nav
-        ref={list}
-        aria-label={m.settingsScreenSections()}
-        data-window-region="settings-tabs"
-        onKeyDown={onKey}
-      >
+      <nav ref={list} aria-label={m.settingsScreenSections()} onKeyDown={onKey}>
         {sections.map((section) => (
           <button
             key={section.id}
             type="button"
             data-settings-row={section.id}
+            tabIndex={section.id === stop ? 0 : -1}
             onClick={() => onPick(section.id)}
           >
             <span data-settings-row-label="">{section.label}</span>

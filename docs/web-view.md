@@ -82,10 +82,11 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.
 - **No key hints where there is no keyboard.**
-  A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key.
-  `commandKeys` and `Button` hold this once, so a control that names its key needs no check of its own; the keys still work wherever a keyboard is attached, and a control still names them to assistive technology.
+  A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key and draws no key-cap hint in its foot row.
+  `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.
 - **A wide table scrolls inside its card.**
   On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.
+  The rule is in the card stylesheet the iPhone and Android apps' card hosts also carry (`CardHost.generated.js`), so a table scrolls there too.
 - **The rails take no room.**
   Below 640 px the panel rails are hidden: a browser draws no panels, and the create-your-own slot's 300 px left the first-run heading and every other line on the stage about a hundred pixels.
 - **The top bar** keeps 16 px at its start, not the 80 px a Mac keeps clear for its window buttons.

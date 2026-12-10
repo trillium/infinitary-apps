@@ -11,6 +11,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { pager, showCard, shownCard } from "./stack";
 
 /**
  * The web view (docs/web-view.md): the Mac that runs Infinitary serves the
@@ -276,7 +277,6 @@ function seedPhoneCards(userDataDir: string): void {
 }
 
 async function openedPage(
-  port: number,
   link: string,
   contextOptions: Parameters<Awaited<ReturnType<typeof chromium.launch>>["newContext"]>[0],
 ) {
@@ -288,7 +288,6 @@ async function openedPage(
     Object.defineProperty(navigator, "clipboard", { value: undefined });
   });
   await page.goto(link);
-  expect(port).toBeGreaterThan(0);
   return { browser, page };
 }
 
@@ -312,7 +311,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     },
   });
   const link = await linkOf(launched, port);
-  const phone = await openedPage(port, link, {
+  const phone = await openedPage(link, {
     viewport: PHONE,
     isMobile: true,
     hasTouch: true,
@@ -327,7 +326,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       toEqual: (none: string[]) =>
         expect(everyFailure.filter((line) => !line.includes("app-frame://"))).toEqual(none),
     };
-    await expect(page.locator("#root")).toContainText(CHOICE_CARD, { timeout: 30_000 });
+    await expect(shownCard(page, CHOICE_CARD)).toBeVisible({ timeout: 30_000 });
     expect(page.url()).not.toContain("token");
     failures.toEqual([]);
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth);
@@ -342,14 +341,12 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
             .length,
       );
     expect(await keyMarks()).toBe(0);
-    await expect(page.getByPlaceholder("message your first mate")).toBeVisible();
+    await expect(page.getByPlaceholder(m.shellPromptMessageFirstMate())).toBeVisible();
 
     // The table's card: the page does not grow, and the table scrolls inside the body.
-    await page
-      .getByRole("button", { name: /show the next card|next/i })
-      .first()
-      .tap();
-    await expect(page.locator("#root")).toContainText(TABLE_CARD);
+    await expect(pager(page, 2)).toBeVisible();
+    await showCard(page, TABLE_CARD);
+    expect(await keyMarks()).toBe(0);
     const bodyWithTable = cardBody(page, TABLE_CARD).locator("[data-phone-table]");
     await expect(bodyWithTable).toBeVisible();
     const scroll = await bodyWithTable.evaluate((table) => {
@@ -360,11 +357,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     expect(scroll).toEqual({ wider: true, moved: true });
     expect(await overflow()).toBeLessThanOrEqual(PHONE.width);
     await page.screenshot({ path: testInfo.outputPath("web-view-phone-table.png") });
-    await page
-      .getByRole("button", { name: /show the previous card|previous/i })
-      .first()
-      .tap();
-    await expect(page.locator("#root")).toContainText(CHOICE_CARD);
+    await showCard(page, CHOICE_CARD);
 
     // A tap answers the decision: the page says which choice the Mac took, and the note stays.
     await page.getByRole("button", { name: FIT_LABEL }).tap();
@@ -375,7 +368,18 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       },
     );
     await expect(page.getByRole("button", { name: FIT_LABEL })).toHaveCount(0);
-    await expect(page.locator("#root")).toContainText(TABLE_CARD);
+    expect(await keyMarks()).toBe(0);
+    await showCard(page, TABLE_CARD);
+
+    // A message long enough to wrap raises the foot row's hint on a computer: a phone gets none.
+    const box = page.getByPlaceholder(m.shellPromptMessageFirstMate());
+    await box.fill(
+      "A message long enough to wrap onto a second line at the width of a phone, with words to spare",
+    );
+    await expect(box).toHaveValue(/spare$/);
+    await expect(page.locator("[data-voice-input-hint]")).toHaveCount(0);
+    expect(await keyMarks()).toBe(0);
+    await box.fill("");
 
     // Settings: the list in the iPhone app's names and order, then a page at the full width, then Back.
     await page.getByRole("button", { name: "Settings", exact: true }).tap();
@@ -411,9 +415,9 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
   }
 
   // The same page in a computer's browser at the smallest Mac window keeps its keys and its tabs.
-  const desk = await openedPage(port, link, { viewport: { width: 960, height: 640 } });
+  const desk = await openedPage(link, { viewport: { width: 960, height: 640 } });
   try {
-    await expect(desk.page.locator("#root")).toContainText(TABLE_CARD, { timeout: 30_000 });
+    await expect(shownCard(desk.page, TABLE_CARD)).toBeVisible({ timeout: 30_000 });
     expect(await desk.page.locator("kbd, [data-button-key]").count()).toBeGreaterThan(0);
     await desk.page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(desk.page.getByRole("tablist", { name: "Settings sections" })).toBeVisible();
@@ -436,7 +440,7 @@ test("a phone's browser draws the welcome heading within its width", async ({}, 
     },
   });
   const link = await linkOf(launched, port);
-  const phone = await openedPage(port, link, {
+  const phone = await openedPage(link, {
     viewport: PHONE,
     isMobile: true,
     hasTouch: true,

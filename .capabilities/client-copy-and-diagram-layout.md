@@ -6,7 +6,7 @@
 
 ## What
 
-One project's decisions and progress export as a read-only page by infinitary-client-copy-axi; pictures draw whole on the exported page, and a picture group marked new shows the same whole New tag as a single new picture on cards in the desktop and phone apps and on exported pages. A pure layout module brings in Glimmervoid's wire router and box placement for diagrams.
+One project's decisions and progress export as a read-only page by infinitary-client-copy-axi; pictures draw whole on the exported page, and a picture group marked new shows the same whole New tag as a single new picture on cards in the desktop and phone apps and on exported pages. A pure layout module brings in Glimmervoid's wire router and box placement for diagrams. A card's box-and-wire figure is written as data (a script of type application/json marked data-inf-diagram in the figure) that the app draws in theme tokens, and a card whose drawing has a box over a box, a wire through a box or a cut title is refused with each fault named.
 
 ## Why
 
@@ -22,4 +22,4 @@ git grep for clientCopy, client copy and glimmervoid over upstream main finds no
 
 ## For the merge
 
-Keep.
+Keep. src/core/prompts/cardContract.ts conflicts with upstream's move of figure-drawing rules into the first mate's figures guide: keep the diagram sentence as its own part read by the crewmate and the figures guide, served only where the drawing computer has diagrams. src/core/orchestrator/taskPlacement.ts carries a `diagrams` flag that scripts/second-copies-ledger.ts counts (17 uses).

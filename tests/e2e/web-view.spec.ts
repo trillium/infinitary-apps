@@ -404,7 +404,12 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       .poll(() => page.evaluate(async () => (await window.infinitary.conversation.lastTurn())?.you))
       .toBe(WRAPPING_MESSAGE);
     await expect(box).toHaveValue("");
+    // A tap on send is the person's own gesture: the caret, and so the keyboard, stays in the box.
+    await expect(box).toBeFocused();
     expect(await keyMarks()).toBe(0);
+
+    // The person taps away from the box; what Settings leaves behind must not put the caret back.
+    await box.blur();
 
     // Settings: the list in the iPhone app's names and order, then a page at the full width, then Back.
     await page.getByRole("button", { name: "Settings", exact: true }).tap();

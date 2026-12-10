@@ -365,7 +365,12 @@ export const HomePrompt = memo(function HomePrompt() {
           onKeystroke={keystroke}
           onAbandon={abandonRecording}
           onAccept={() => acceptRecording()}
-          onSubmit={submit}
+          onSubmit={() => {
+            submit();
+            // Sending by a tap is the person's own gesture: the caret stays, as in a chat app, so the keyboard does
+            // too. Only focus the page lands by itself is left out on a touch-only device (docs/web-view.md).
+            if (touchOnly) inputRef.current?.focus({ preventScroll: true });
+          }}
           inputRef={inputRef}
           shellRef={shellRef}
           maxHeight={promptShellMax(windowHeight) - laneRise - footLift}

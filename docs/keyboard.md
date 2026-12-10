@@ -739,6 +739,7 @@ The phone has no cursor or visual mode.
 ## Where focus lands
 
 The window opens with the caret in the main message, in every preset: `HomePrompt` focuses it before its first frame is drawn, with no card in front, no recording and no control already holding focus, so the first letters typed at launch are words, never a command or the first of two keys.
+A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
 It takes the keys before the first mate is ready too, since only a send waits for that (`docs/composer.md`, "At launch").
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
@@ -757,10 +758,11 @@ Command search is left out of the fact, because it gives focus back itself.
 
 When the control holding focus goes away, as when the shown card pages, is answered or is put aside, the lost-focus fallback (`guardLostFocus` in `src/renderer/src/app/focusRecovery.ts`) lands by that fact:
 
-1. Typing: the main message, its words and caret as they were.
+1. Typing: the main message, its words and caret as they were, except on a device with no fine pointer and no hover, which lands no focus in the message itself (`docs/web-view.md`, "A phone's width").
 2. Not typing: the shown card, whole and ringed, never one of its buttons, so a held Enter cannot answer it.
    While the card that takes its place is drawn but not ready, focus waits on the card area (`[data-stage]`), out of every field, and lands on the card once it is.
 3. Not typing and no card left, as when a key answers or puts aside the last card: the main message, in every preset, plain keys installed or not.
+   A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
    Escape in the main message still leaves it for the empty card area, where plain keys work ("Keys used when not typing").
 
 The card overlay's panel runs the same fallback (`docs/card-overlay.md`): focus lands on the shown card whole, typing or not, and its message box takes focus when no card is left, its caret at the end of its words, or when the panel opened with no card.

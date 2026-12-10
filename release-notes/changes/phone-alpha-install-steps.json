@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alpha-install-steps",
+      "reason": "Documents how the fork builds and updates its own phone alpha; only how the project is built changes."
+    }
+  ]
+}

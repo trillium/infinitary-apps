@@ -1196,6 +1196,18 @@ The phone checks keep using `SimulatorTests.xcconfig` and the upstream ids.
 The alpha shares none of the App Store app's connection details: its phone key, kept computers and secrets are locked to the other team's Keychain, so it joins a computer with its own scan.
 `INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
 
+### Building and updating the alpha on the phone
+
+The alpha is built on a Mac with Xcode that is signed in to the fork owner's Apple team, then installed over the network with `devicectl`; nothing is uploaded and no App Store Connect record is involved.
+On that Mac, from a checkout of fork `main`:
+
+1. `xcodebuild -project ios/Infinitary/Infinitary.xcodeproj -scheme Infinitary -configuration Release -destination generic/platform=iOS -xcconfig ios/Infinitary/Alpha.xcconfig -allowProvisioningUpdates -derivedDataPath <folder> build` signs with development signing under team `85PWBA3B59`; Xcode registers the app, widget and notification ids the first time.
+2. With the phone unlocked and on the same network, `xcrun devicectl device install app --device <phone> <folder>/Build/Products/Release-iphoneos/Infinitary.app` installs or replaces the alpha, keeping its saved joins.
+3. `xcrun devicectl device process launch --device <phone> com.trillium.infinitary` opens it once.
+
+Each later fork change under `ios/` is picked up by repeating the same three steps from the new `main`.
+A development-signed build stops opening after its profile expires, about a week; the same steps renew it.
+
 ## TestFlight releases
 
 `.github/workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.

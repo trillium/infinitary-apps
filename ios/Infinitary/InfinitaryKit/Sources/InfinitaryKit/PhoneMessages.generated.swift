@@ -2664,6 +2664,7 @@ public enum PhoneMessages {
     public static func `panelChangeSideBySideViews`() -> String { PhoneWords.format("panelChangeSideBySideViews", []) }
     public static func `panelChangeStartAtLogin`() -> String { PhoneWords.format("panelChangeStartAtLogin", []) }
     public static func `panelChangeSummaryPoint`() -> String { PhoneWords.format("panelChangeSummaryPoint", []) }
+    public static func `panelChangeTaskKeyNames`() -> String { PhoneWords.format("panelChangeTaskKeyNames", []) }
     public static func `panelChangeTheme`() -> String { PhoneWords.format("panelChangeTheme", []) }
     public static func `panelChangeUpdateChannel`() -> String { PhoneWords.format("panelChangeUpdateChannel", []) }
     public static func `panelChangeUpdateCheck`() -> String { PhoneWords.format("panelChangeUpdateCheck", []) }
@@ -9525,6 +9526,7 @@ extension PhoneWords {
         "panelChangeSideBySideViews": [],
         "panelChangeStartAtLogin": [],
         "panelChangeSummaryPoint": [],
+        "panelChangeTaskKeyNames": [],
         "panelChangeTheme": [],
         "panelChangeUpdateChannel": [],
         "panelChangeUpdateCheck": [],

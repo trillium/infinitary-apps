@@ -2560,6 +2560,7 @@
 "panelChangeSideBySideViews" = "広いウィンドウでビューを並べて表示";
 "panelChangeStartAtLogin" = "ログイン時に起動";
 "panelChangeSummaryPoint" = "長い会話を要約するタイミング";
+"panelChangeTaskKeyNames" = "タスクキーをプロジェクト名で表示";
 "panelChangeTheme" = "テーマ";
 "panelChangeUpdateChannel" = "受け取るアップデート";
 "panelChangeUpdateCheck" = "アップデートを確認";

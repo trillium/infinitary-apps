@@ -3057,6 +3057,7 @@
     <string name="panelChangeSideBySideViews">Mostrar as visualizações lado a lado em janelas largas</string>
     <string name="panelChangeStartAtLogin">Abrir ao iniciar a sessão</string>
     <string name="panelChangeSummaryPoint">Quando conversas longas são resumidas</string>
+    <string name="panelChangeTaskKeyNames">Escrever as chaves de tarefa com o nome do projeto</string>
     <string name="panelChangeTheme">Tema</string>
     <string name="panelChangeUpdateChannel">Quais atualizações você recebe</string>
     <string name="panelChangeUpdateCheck">Verificar atualizações</string>

@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>
     <string name="panelChangeStartAtLogin">Khởi chạy khi đăng nhập</string>
     <string name="panelChangeSummaryPoint">Thời điểm tóm tắt các cuộc trò chuyện dài</string>
+    <string name="panelChangeTaskKeyNames">Viết khóa tác vụ bằng tên dự án</string>
     <string name="panelChangeTheme">Chủ đề</string>
     <string name="panelChangeUpdateChannel">Loại bản cập nhật bạn nhận</string>
     <string name="panelChangeUpdateCheck">Kiểm tra bản cập nhật</string>

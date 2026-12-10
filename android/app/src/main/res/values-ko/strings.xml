@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">넓은 창에서 보기를 나란히 표시</string>
     <string name="panelChangeStartAtLogin">로그인 시 시작</string>
     <string name="panelChangeSummaryPoint">긴 대화를 요약하는 시점</string>
+    <string name="panelChangeTaskKeyNames">작업 키를 프로젝트 이름으로 표시</string>
     <string name="panelChangeTheme">테마</string>
     <string name="panelChangeUpdateChannel">받을 업데이트</string>
     <string name="panelChangeUpdateCheck">업데이트 확인</string>

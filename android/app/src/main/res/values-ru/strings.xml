@@ -3156,6 +3156,7 @@
     <string name="panelChangeSideBySideViews">Показывать виды рядом в широких окнах</string>
     <string name="panelChangeStartAtLogin">Запускать при входе в систему</string>
     <string name="panelChangeSummaryPoint">Когда длинные разговоры сжимаются в сводку</string>
+    <string name="panelChangeTaskKeyNames">Писать ключи задач с названием проекта</string>
     <string name="panelChangeTheme">Тема</string>
     <string name="panelChangeUpdateChannel">Какие обновления вы получаете</string>
     <string name="panelChangeUpdateCheck">Проверить наличие обновлений</string>

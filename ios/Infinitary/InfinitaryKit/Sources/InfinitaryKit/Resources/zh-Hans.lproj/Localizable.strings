@@ -2560,6 +2560,7 @@
 "panelChangeSideBySideViews" = "在宽窗口中并排显示视图";
 "panelChangeStartAtLogin" = "登录时启动";
 "panelChangeSummaryPoint" = "长对话何时总结";
+"panelChangeTaskKeyNames" = "用项目名称书写任务键";
 "panelChangeTheme" = "主题";
 "panelChangeUpdateChannel" = "接收哪些更新";
 "panelChangeUpdateCheck" = "检查更新";

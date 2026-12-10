@@ -2560,6 +2560,7 @@
 "panelChangeSideBySideViews" = "넓은 창에서 보기를 나란히 표시";
 "panelChangeStartAtLogin" = "로그인 시 시작";
 "panelChangeSummaryPoint" = "긴 대화를 요약하는 시점";
+"panelChangeTaskKeyNames" = "작업 키를 프로젝트 이름으로 표시";
 "panelChangeTheme" = "테마";
 "panelChangeUpdateChannel" = "받을 업데이트";
 "panelChangeUpdateCheck" = "업데이트 확인";

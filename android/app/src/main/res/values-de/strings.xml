@@ -2958,6 +2958,7 @@
     <string name="panelChangeSideBySideViews">Ansichten in breiten Fenstern nebeneinander zeigen</string>
     <string name="panelChangeStartAtLogin">Beim Anmelden starten</string>
     <string name="panelChangeSummaryPoint">Wann lange Unterhaltungen zusammengefasst werden</string>
+    <string name="panelChangeTaskKeyNames">Aufgabenschlüssel mit dem Namen des Projekts schreiben</string>
     <string name="panelChangeTheme">Design</string>
     <string name="panelChangeUpdateChannel">Welche Updates du bekommst</string>
     <string name="panelChangeUpdateCheck">Nach Updates suchen</string>

@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">広いウィンドウでビューを並べて表示</string>
     <string name="panelChangeStartAtLogin">ログイン時に起動</string>
     <string name="panelChangeSummaryPoint">長い会話を要約するタイミング</string>
+    <string name="panelChangeTaskKeyNames">タスクキーをプロジェクト名で表示</string>
     <string name="panelChangeTheme">テーマ</string>
     <string name="panelChangeUpdateChannel">受け取るアップデート</string>
     <string name="panelChangeUpdateCheck">アップデートを確認</string>

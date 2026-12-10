@@ -2859,6 +2859,7 @@
     <string name="panelChangeSideBySideViews">在宽窗口中并排显示视图</string>
     <string name="panelChangeStartAtLogin">登录时启动</string>
     <string name="panelChangeSummaryPoint">长对话何时总结</string>
+    <string name="panelChangeTaskKeyNames">用项目名称书写任务键</string>
     <string name="panelChangeTheme">主题</string>
     <string name="panelChangeUpdateChannel">接收哪些更新</string>
     <string name="panelChangeUpdateCheck">检查更新</string>

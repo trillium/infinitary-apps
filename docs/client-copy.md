@@ -29,9 +29,8 @@ A card is listed when a crewmate or the first mate wrote it and it ended in a ch
 A task the host raised for delivery machinery is not listed.
 
 The projection has no field for a model, provider, account, computer, folder path, cost, usage, thread line, report, evidence or another project's key or tasks, so the host never writes one.
-A card body's own words are the crew's and pass as written, so a body can name any of them; the Client copies runbook's read of the bodies is what checks those words before a copy is sent.
+A card body's own words are the crew's and pass as written (no scrubbing reads them), so a body can name any of them; the Client copies runbook's read of the bodies is what checks those words before a copy is sent.
 The captain's own words are not on it either: an answer shows the labels of the options picked, never a value typed into a question, the words written under Something else or the card's own field.
-A card body is the crew's own and passes as written: no scrubbing reads it, so the card's author is responsible for what it says, as for any card.
 
 ## On a computer that runs work
 

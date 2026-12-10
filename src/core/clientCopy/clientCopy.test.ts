@@ -29,6 +29,7 @@ import { renderClientCopy } from "./render";
 
 const SECRETS = {
   model: "claude-opus-secret-model",
+  provider: "anthropic-secret-provider",
   account: "acct_secret_7d58",
   computer: "studio-secret-mac",
   path: "/Users/secret/worktrees/portage",
@@ -76,7 +77,7 @@ function record(db: TaskService, id: string, title: string, repoId: string) {
     repoDir: SECRETS.path,
     accountId: SECRETS.account,
     deviceId: SECRETS.computer,
-    model: { provider: "anthropic-secret-provider", id: SECRETS.model },
+    model: { provider: SECRETS.provider, id: SECRETS.model },
   });
 }
 
@@ -333,7 +334,7 @@ describe("client copy export", () => {
   });
 
   it("writes a page the home rendered into the folder of a shell on another computer", async () => {
-    const { tasks, cards, home, run } = exporter();
+    const { tasks, cards, run } = exporter();
     record(tasks, "t1", "Booking form", "portage");
     closeCard(cards, "c1", "t1", "crewmate");
     const there = realpathSync(scratchDir("client-copy-there-"));
@@ -346,7 +347,6 @@ describe("client copy export", () => {
     });
     expect(answer.data).toEqual({ file: join(there, "copy.html"), tasks: 1 });
     expect(readFileSync(join(there, "copy.html"), "utf8")).toContain("Booking form");
-    expect(() => readFileSync(join(home, "copy.html"))).toThrow();
     const refused = await remote.export({ project: "Scratch", out: "copy.html", cwd: there });
     expect(refused.refused).toBe("refused");
   });

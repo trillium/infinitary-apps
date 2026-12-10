@@ -162,7 +162,7 @@ export type TaskTools = {
   feedback?: TaskFeedback;
   /**
    * One project's client copy (`infinitary-client-copy-axi`,
-   * docs/client-copy.md), for a task on this Mac.
+   * docs/client-copy.md), for any task granted the command: on this Mac it reads the stores, on a computer that runs work it asks the home for the page.
    */
   clientCopy?: TaskClientCopy;
   /**

@@ -83,6 +83,10 @@ extension PhoneJourney {
         XCTAssertTrue(sentPosition("2 of 2").waitForPresence(timeout: 10), app.debugDescription)
         sentViewerDone()
 
+        // The tiles under the rounds lengthen the sheet, and closing the viewer can leave the picture alone below the
+        // fold, so the sheet is scrolled to it before its read is cut off.
+        for _ in 0..<6 where !sentTile(alone).exists { app.scrollViews["conversation-scroll"].swipeUp() }
+        XCTAssertTrue(sentTile(alone).waitForPresence(timeout: 10), "The picture alone is in the Conversation\n\(app.debugDescription)")
         // The picture alone's read is cut off by the computer going out of reach, and read again once it is back.
         _ = try await home("offline")
         _ = try await sentGate("ask", 1, "release", which: "alone")

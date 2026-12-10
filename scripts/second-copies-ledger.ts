@@ -341,7 +341,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/startSettle.ts": [stands("link", "a start on another computer waits for that computer and its sign-in over the connection", 4)],
     "src/core/orchestrator/starts.ts": [stands("owns", "a task on a computer that runs work has its working copy made there, so a flag set from where it runs steers each step of its start", 10)],
     "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 3)],
-    "src/core/orchestrator/taskPlacement.ts": [stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 16)],
+    "src/core/orchestrator/taskPlacement.ts": [stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 17)],
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 2)],
     "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 5)],
     "src/renderer/src/design/core/TaskStatusMark.tsx": [stands("link", OUT_OF_REACH, 4)],

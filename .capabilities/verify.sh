@@ -13,10 +13,10 @@ RELEASE=df7f49162
 dir=.capabilities
 fail=0
 # Fork-only commits: reachable from TIP, not from BASE and not from upstream main, so a merged
-# upstream does not count as fork work. A commit that edits only this folder describes work and
-# is not itself a feature, so it needs no entry.
+# upstream does not count as fork work. A commit that edits only this folder or the release notes
+# describes work and is not itself a feature, so it needs no entry.
 UP=$(git rev-parse --verify -q upstream/main || git rev-parse --verify -q refs/remotes/upstream/main || echo "$BASE")
-range=$(git log --no-merges --format=%h "$TIP" "^$BASE" "^$UP" -- . ':!.capabilities' | cut -c1-9 | sort)
+range=$(git log --no-merges --format=%h "$TIP" --full-history "^$BASE" "^$UP" -- . ':!.capabilities' ':!release-notes' | cut -c1-9 | sort)
 named=$(grep -h '^- Commits:' $dir/*.md | grep -o '`[0-9a-f]\{9\}`' | tr -d '`' | sort)
 for c in $range; do
   n=$(printf '%s\n' "$named" | grep -c "^$c\$")

@@ -196,6 +196,11 @@ async function answerInWords(
       const files = callbacks?.files ?? missing();
       return input.op === "computers" ? await files.computers() : await files.list(input.target);
     }
+    // The client copy command there: the page rendered here, written there (docs/client-copy.md).
+    case "inf:work:client-copy": {
+      const { input } = request as InvokeRequest<"inf:work:client-copy">[0];
+      return await (callbacks?.clientCopyPage ?? missing()).page(input);
+    }
     case "inf:work:copy-file": {
       const { input } = request as InvokeRequest<"inf:work:copy-file">[0];
       return await (callbacks?.files ?? missing()).copy(input.target);

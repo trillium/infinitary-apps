@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "回答：{answers}",
+  "clientCopyChange": "更改 {number}",
+  "clientCopyChanges": "已合并的更改",
+  "clientCopyChosen": "已选择：{choice}",
+  "clientCopyClosed": "{date}关闭",
+  "clientCopyDecisions": "决定",
+  "clientCopyEmpty": "暂无内容可显示。",
+  "clientCopyHeading": "项目动态",
+  "clientCopyProgress": "进度",
+  "clientCopyStateFinished": "已完成",
+  "clientCopyStateInProgress": "进行中",
+  "clientCopyStatePlanned": "已计划",
+  "clientCopyStateSetAside": "已搁置",
+  "clientCopyStateWaiting": "等待决定",
+  "clientCopyStepCurrent": "当前",
+  "clientCopyStepDone": "已完成",
+  "clientCopyStepNext": "下一步",
+  "clientCopyStepSkipped": "已跳过"
+}

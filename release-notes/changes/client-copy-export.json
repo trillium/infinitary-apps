@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "client-copy-export",
+      "reason": "A crewmate command and host export that no person meets until the client copies runbook uses it; the page's words are catalog entries and its docs page is docs/client-copy.md."
+    }
+  ]
+}

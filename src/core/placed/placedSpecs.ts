@@ -41,6 +41,7 @@ export type OpenTakes = {
   takesKeeps(machine: string): boolean | undefined;
   takesIntegrations(machine: string): boolean;
   takesFiles(machine: string): boolean;
+  takesClientCopy(machine: string): boolean;
   takesSecrets(machine: string): boolean;
   takesSecretUses(machine: string): boolean;
   takesSecretAsks(machine: string): boolean;
@@ -112,6 +113,10 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       : {}),
     // Its files on the captain's other computers, asked of this Mac (docs/files.md).
     ...(spec.callbacks?.files && takes.takesFiles(deviceId) ? { files: true } : {}),
+    // Its client copy page, rendered here and written there (docs/client-copy.md).
+    ...(spec.callbacks?.clientCopyPage && takes.takesClientCopy(deviceId)
+      ? { clientCopy: true }
+      : {}),
     ...(spec.callbacks?.secretsCatalog && takes.takesSecrets(deviceId) ? { secrets: true } : {}),
     // Its uses, decided here and run there (docs/secrets.md, "On a computer that runs work").
     ...(spec.callbacks?.secretUses && takes.takesSecretUses(deviceId) ? { secretUses: true } : {}),
@@ -220,7 +225,7 @@ export async function openWithBrowserPolicy(
   const browserless = spec.fresh === true && !spec.reattach && !spec.browser;
   const issuesBrowser = spec.browser === true && !spec.reattach;
   const requestsShell = Boolean(
-    spec.integrations || spec.load || spec.files || spec.secrets || spec.stops,
+    spec.integrations || spec.load || spec.files || spec.clientCopy || spec.secrets || spec.stops,
   );
   for (;;) {
     await browser?.beforeWork?.(device, task, browserless, issuesBrowser);

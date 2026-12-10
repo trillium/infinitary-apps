@@ -38109,6 +38109,568 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why only you: ${reason}`;
   }
+  function clientCopyAnswers(input2) {
+    const answers = input2.answers;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإجابات: ${answers}`;
+      case "de":
+        return `Antworten: ${answers}`;
+      case "es":
+        return `Respuestas: ${answers}`;
+      case "fr":
+        return `Réponses : ${answers}`;
+      case "ja":
+        return `回答: ${answers}`;
+      case "ko":
+        return `답변: ${answers}`;
+      case "pt-BR":
+        return `Respostas: ${answers}`;
+      case "ru":
+        return `Ответы: ${answers}`;
+      case "vi":
+        return `Câu trả lời: ${answers}`;
+      case "zh-Hans":
+        return `回答：${answers}`;
+      case "zh-Hant":
+        return `回答：${answers}`;
+      case "en-XA":
+        return `[Åñšŵéŕš: ${answers} ~~~]`;
+      case "ar-XB":
+        return `‮Answers: ‬${answers}`;
+    }
+    return `Answers: ${answers}`;
+  }
+  function clientCopyChange(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغيير ${number2}`;
+      case "de":
+        return `Änderung ${number2}`;
+      case "es":
+        return `Cambio ${number2}`;
+      case "fr":
+        return `Changement ${number2}`;
+      case "ja":
+        return `変更 ${number2}`;
+      case "ko":
+        return `변경 ${number2}`;
+      case "pt-BR":
+        return `Alteração ${number2}`;
+      case "ru":
+        return `Изменение ${number2}`;
+      case "vi":
+        return `Thay đổi ${number2}`;
+      case "zh-Hans":
+        return `更改 ${number2}`;
+      case "zh-Hant":
+        return `變更 ${number2}`;
+      case "en-XA":
+        return `[Çĥáñĝé ${number2} ~~~]`;
+      case "ar-XB":
+        return `‮Change ‬${number2}`;
+    }
+    return `Change ${number2}`;
+  }
+  function clientCopyChanges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغييرات المدمجة`;
+      case "de":
+        return `Übernommene Änderungen`;
+      case "es":
+        return `Cambios integrados`;
+      case "fr":
+        return `Changements fusionnés`;
+      case "ja":
+        return `マージ済みの変更`;
+      case "ko":
+        return `병합된 변경`;
+      case "pt-BR":
+        return `Alterações incorporadas`;
+      case "ru":
+        return `Внесённые изменения`;
+      case "vi":
+        return `Thay đổi đã hợp nhất`;
+      case "zh-Hans":
+        return `已合并的更改`;
+      case "zh-Hant":
+        return `已合併的變更`;
+      case "en-XA":
+        return `[Ṁéŕĝéð çĥáñĝéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Merged changes‬`;
+    }
+    return `Merged changes`;
+  }
+  function clientCopyChosen(input2) {
+    const choice = input2.choice;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم اختيار: ${choice}`;
+      case "de":
+        return `Gewählt: ${choice}`;
+      case "es":
+        return `Elegido: ${choice}`;
+      case "fr":
+        return `Choix : ${choice}`;
+      case "ja":
+        return `選択: ${choice}`;
+      case "ko":
+        return `선택: ${choice}`;
+      case "pt-BR":
+        return `Escolhido: ${choice}`;
+      case "ru":
+        return `Выбрано: ${choice}`;
+      case "vi":
+        return `Đã chọn: ${choice}`;
+      case "zh-Hans":
+        return `已选择：${choice}`;
+      case "zh-Hant":
+        return `已選擇：${choice}`;
+      case "en-XA":
+        return `[Çĥöšéñ: ${choice} ~~~]`;
+      case "ar-XB":
+        return `‮Chosen: ‬${choice}`;
+    }
+    return `Chosen: ${choice}`;
+  }
+  function clientCopyClosed(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت في ${date2}`;
+      case "de":
+        return `Abgeschlossen am ${date2}`;
+      case "es":
+        return `Cerrada el ${date2}`;
+      case "fr":
+        return `Clôturée le ${date2}`;
+      case "ja":
+        return `${date2}にクローズ`;
+      case "ko":
+        return `${date2}에 종료`;
+      case "pt-BR":
+        return `Encerrada em ${date2}`;
+      case "ru":
+        return `Закрыто ${date2}`;
+      case "vi":
+        return `Đã đóng ngày ${date2}`;
+      case "zh-Hans":
+        return `${date2}关闭`;
+      case "zh-Hant":
+        return `${date2}關閉`;
+      case "en-XA":
+        return `[Çļöšéð ${date2} ~~~]`;
+      case "ar-XB":
+        return `‮Closed ‬${date2}`;
+    }
+    return `Closed ${date2}`;
+  }
+  function clientCopyDecisions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرارات`;
+      case "de":
+        return `Entscheidungen`;
+      case "es":
+        return `Decisiones`;
+      case "fr":
+        return `Décisions`;
+      case "ja":
+        return `決定事項`;
+      case "ko":
+        return `결정 사항`;
+      case "pt-BR":
+        return `Decisões`;
+      case "ru":
+        return `Решения`;
+      case "vi":
+        return `Quyết định`;
+      case "zh-Hans":
+        return `决定`;
+      case "zh-Hant":
+        return `決定`;
+      case "en-XA":
+        return `[Ðéçîšîöñš ~~~]`;
+      case "ar-XB":
+        return `‮Decisions‬`;
+    }
+    return `Decisions`;
+  }
+  function clientCopyEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد ما يُعرض بعد.`;
+      case "de":
+        return `Noch nichts zu zeigen.`;
+      case "es":
+        return `Aún no hay nada que mostrar.`;
+      case "fr":
+        return `Rien à montrer pour l’instant.`;
+      case "ja":
+        return `まだ表示するものはありません。`;
+      case "ko":
+        return `아직 보여 드릴 내용이 없습니다.`;
+      case "pt-BR":
+        return `Ainda não há nada para mostrar.`;
+      case "ru":
+        return `Пока нечего показывать.`;
+      case "vi":
+        return `Chưa có gì để hiển thị.`;
+      case "zh-Hans":
+        return `暂无内容可显示。`;
+      case "zh-Hant":
+        return `目前沒有可顯示的內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö šĥöŵ ýéţ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to show yet.‬`;
+    }
+    return `Nothing to show yet.`;
+  }
+  function clientCopyHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مستجدات المشروع`;
+      case "de":
+        return `Projektstand`;
+      case "es":
+        return `Novedades del proyecto`;
+      case "fr":
+        return `Point sur le projet`;
+      case "ja":
+        return `プロジェクトの最新状況`;
+      case "ko":
+        return `프로젝트 현황`;
+      case "pt-BR":
+        return `Atualização do projeto`;
+      case "ru":
+        return `Ход проекта`;
+      case "vi":
+        return `Cập nhật dự án`;
+      case "zh-Hans":
+        return `项目动态`;
+      case "zh-Hant":
+        return `專案動態`;
+      case "en-XA":
+        return `[Þŕöĵéçţ ûþðáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Project update‬`;
+    }
+    return `Project update`;
+  }
+  function clientCopyProgress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التقدّم`;
+      case "de":
+        return `Fortschritt`;
+      case "es":
+        return `Progreso`;
+      case "fr":
+        return `Avancement`;
+      case "ja":
+        return `進捗`;
+      case "ko":
+        return `진행 상황`;
+      case "pt-BR":
+        return `Progresso`;
+      case "ru":
+        return `Ход работы`;
+      case "vi":
+        return `Tiến độ`;
+      case "zh-Hans":
+        return `进度`;
+      case "zh-Hant":
+        return `進度`;
+      case "en-XA":
+        return `[Þŕöĝŕéšš ~~~]`;
+      case "ar-XB":
+        return `‮Progress‬`;
+    }
+    return `Progress`;
+  }
+  function clientCopyStateFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مكتمل`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Terminada`;
+      case "fr":
+        return `Terminée`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `Concluída`;
+      case "ru":
+        return `Завершено`;
+      case "vi":
+        return `Hoàn thành`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[Ƒîñîšĥéð ~~~]`;
+      case "ar-XB":
+        return `‮Finished‬`;
+    }
+    return `Finished`;
+  }
+  function clientCopyStateInProgress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد التنفيذ`;
+      case "de":
+        return `In Arbeit`;
+      case "es":
+        return `En curso`;
+      case "fr":
+        return `En cours`;
+      case "ja":
+        return `進行中`;
+      case "ko":
+        return `진행 중`;
+      case "pt-BR":
+        return `Em andamento`;
+      case "ru":
+        return `В работе`;
+      case "vi":
+        return `Đang thực hiện`;
+      case "zh-Hans":
+        return `进行中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[Îñ þŕöĝŕéšš ~~~~]`;
+      case "ar-XB":
+        return `‮In progress‬`;
+    }
+    return `In progress`;
+  }
+  function clientCopyStatePlanned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مخطط له`;
+      case "de":
+        return `Geplant`;
+      case "es":
+        return `Planificada`;
+      case "fr":
+        return `Prévue`;
+      case "ja":
+        return `計画済み`;
+      case "ko":
+        return `예정`;
+      case "pt-BR":
+        return `Planejada`;
+      case "ru":
+        return `Запланировано`;
+      case "vi":
+        return `Đã lên kế hoạch`;
+      case "zh-Hans":
+        return `已计划`;
+      case "zh-Hant":
+        return `已規劃`;
+      case "en-XA":
+        return `[Þļáññéð ~~~]`;
+      case "ar-XB":
+        return `‮Planned‬`;
+    }
+    return `Planned`;
+  }
+  function clientCopyStateSetAside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مؤجل`;
+      case "de":
+        return `Zurückgestellt`;
+      case "es":
+        return `Descartada`;
+      case "fr":
+        return `Mise de côté`;
+      case "ja":
+        return `保留`;
+      case "ko":
+        return `보류`;
+      case "pt-BR":
+        return `Deixada de lado`;
+      case "ru":
+        return `Отложено`;
+      case "vi":
+        return `Tạm gác`;
+      case "zh-Hans":
+        return `已搁置`;
+      case "zh-Hant":
+        return `已擱置`;
+      case "en-XA":
+        return `[Šéţ ášîðé ~~~]`;
+      case "ar-XB":
+        return `‮Set aside‬`;
+    }
+    return `Set aside`;
+  }
+  function clientCopyStateWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار قرار`;
+      case "de":
+        return `Wartet auf eine Entscheidung`;
+      case "es":
+        return `A la espera de una decisión`;
+      case "fr":
+        return `En attente d’une décision`;
+      case "ja":
+        return `決定待ち`;
+      case "ko":
+        return `결정 대기 중`;
+      case "pt-BR":
+        return `Aguardando uma decisão`;
+      case "ru":
+        return `Ждёт решения`;
+      case "vi":
+        return `Đang chờ quyết định`;
+      case "zh-Hans":
+        return `等待决定`;
+      case "zh-Hant":
+        return `等待決定`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á ðéçîšîöñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a decision‬`;
+    }
+    return `Waiting for a decision`;
+  }
+  function clientCopyStepCurrent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الآن`;
+      case "de":
+        return `Aktuell`;
+      case "es":
+        return `Ahora`;
+      case "fr":
+        return `En cours maintenant`;
+      case "ja":
+        return `現在`;
+      case "ko":
+        return `현재`;
+      case "pt-BR":
+        return `Agora`;
+      case "ru":
+        return `Сейчас`;
+      case "vi":
+        return `Hiện tại`;
+      case "zh-Hans":
+        return `当前`;
+      case "zh-Hant":
+        return `目前`;
+      case "en-XA":
+        return `[Ñöŵ ~]`;
+      case "ar-XB":
+        return `‮Now‬`;
+    }
+    return `Now`;
+  }
+  function clientCopyStepDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "de":
+        return `Erledigt`;
+      case "es":
+        return `Hecho`;
+      case "fr":
+        return `Fait`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `Feito`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function clientCopyStepNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي`;
+      case "de":
+        return `Als Nächstes`;
+      case "es":
+        return `Siguiente`;
+      case "fr":
+        return `Ensuite`;
+      case "ja":
+        return `次`;
+      case "ko":
+        return `다음`;
+      case "pt-BR":
+        return `Próximo`;
+      case "ru":
+        return `Далее`;
+      case "vi":
+        return `Tiếp theo`;
+      case "zh-Hans":
+        return `下一步`;
+      case "zh-Hant":
+        return `下一步`;
+      case "en-XA":
+        return `[Ñéẋţ ~~]`;
+      case "ar-XB":
+        return `‮Next‬`;
+    }
+    return `Next`;
+  }
+  function clientCopyStepSkipped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التخطي`;
+      case "de":
+        return `Übersprungen`;
+      case "es":
+        return `Omitido`;
+      case "fr":
+        return `Ignoré`;
+      case "ja":
+        return `スキップ`;
+      case "ko":
+        return `건너뜀`;
+      case "pt-BR":
+        return `Ignorado`;
+      case "ru":
+        return `Пропущено`;
+      case "vi":
+        return `Đã bỏ qua`;
+      case "zh-Hans":
+        return `已跳过`;
+      case "zh-Hant":
+        return `已略過`;
+      case "en-XA":
+        return `[Šķîþþéð ~~~]`;
+      case "ar-XB":
+        return `‮Skipped‬`;
+    }
+    return `Skipped`;
+  }
   function closeYourFirstMate(input2) {
     const sentence = input2.sentence;
     switch (currentLanguage()) {
@@ -194519,6 +195081,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardUseSavedReset,
     cardUseSavedResets,
     cardWhyOnlyYou,
+    clientCopyAnswers,
+    clientCopyChange,
+    clientCopyChanges,
+    clientCopyChosen,
+    clientCopyClosed,
+    clientCopyDecisions,
+    clientCopyEmpty,
+    clientCopyHeading,
+    clientCopyProgress,
+    clientCopyStateFinished,
+    clientCopyStateInProgress,
+    clientCopyStatePlanned,
+    clientCopyStateSetAside,
+    clientCopyStateWaiting,
+    clientCopyStepCurrent,
+    clientCopyStepDone,
+    clientCopyStepNext,
+    clientCopyStepSkipped,
     closeYourFirstMate,
     closedDropped,
     closedFinished,
@@ -200067,6 +200647,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardUseSavedReset": [],
     "cardUseSavedResets": [],
     "cardWhyOnlyYou": ["reason"],
+    "clientCopyAnswers": ["answers"],
+    "clientCopyChange": ["number"],
+    "clientCopyChanges": [],
+    "clientCopyChosen": ["choice"],
+    "clientCopyClosed": ["date"],
+    "clientCopyDecisions": [],
+    "clientCopyEmpty": [],
+    "clientCopyHeading": [],
+    "clientCopyProgress": [],
+    "clientCopyStateFinished": [],
+    "clientCopyStateInProgress": [],
+    "clientCopyStatePlanned": [],
+    "clientCopyStateSetAside": [],
+    "clientCopyStateWaiting": [],
+    "clientCopyStepCurrent": [],
+    "clientCopyStepDone": [],
+    "clientCopyStepNext": [],
+    "clientCopyStepSkipped": [],
     "closeYourFirstMate": ["sentence"],
     "closedDropped": ["key"],
     "closedFinished": ["key"],

@@ -15,6 +15,7 @@ const CREW_COMMANDS = [
   "infinitary-browser-axi",
   "infinitary-card-axi",
   "infinitary-change-axi",
+  "infinitary-client-copy-axi",
   "infinitary-feedback-axi",
   "infinitary-files-axi",
   "infinitary-forge-axi",

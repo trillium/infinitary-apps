@@ -398,6 +398,11 @@ export type CrewMachines = {
    */
   takesFiles?(machine: string): boolean;
   /**
+   * Whether the computer gives its crewmates `infinitary-client-copy-axi`, the
+   * page asked of the home (docs/client-copy.md); false while the home cannot tell.
+   */
+  takesClientCopy?(machine: string): boolean;
+  /**
    * Whether the computer gives its crewmates `infinitary-stops-axi` and runs
    * their stops at the close (docs/leftover-programs.md); false while the home
    * cannot tell.

@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "Respostas: {answers}",
+  "clientCopyChange": "Alteração {number}",
+  "clientCopyChanges": "Alterações incorporadas",
+  "clientCopyChosen": "Escolhido: {choice}",
+  "clientCopyClosed": "Encerrada em {date}",
+  "clientCopyDecisions": "Decisões",
+  "clientCopyEmpty": "Ainda não há nada para mostrar.",
+  "clientCopyHeading": "Atualização do projeto",
+  "clientCopyProgress": "Progresso",
+  "clientCopyStateFinished": "Concluída",
+  "clientCopyStateInProgress": "Em andamento",
+  "clientCopyStatePlanned": "Planejada",
+  "clientCopyStateSetAside": "Deixada de lado",
+  "clientCopyStateWaiting": "Aguardando uma decisão",
+  "clientCopyStepCurrent": "Agora",
+  "clientCopyStepDone": "Feito",
+  "clientCopyStepNext": "Próximo",
+  "clientCopyStepSkipped": "Ignorado"
+}

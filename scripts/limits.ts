@@ -1089,6 +1089,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/work.ts": {
     PLACED_EVENTS_MAX_PER_REQUEST: physical("batched: the rest go in the next request"),
     PICTURE_DATA_MAX_CHARS: physical("none needed: the card tool refuses pictures over 8 MiB first"),
+    CLIENT_COPY_PAGE_MAX_CHARS: physical(
+      "the page is refused at the home, naming the cause: export a project with fewer pictures",
+    ),
     RECORDING_PIECE_MAX_CHARS: physical("none needed: the sender cuts recordings into 1 MiB pieces"),
     RECORDING_MAX_BYTES: physical("the card tool refuses first, naming 16MB: shorten or lower quality"),
     SESSION_COPY_FROM_MAX: physical(

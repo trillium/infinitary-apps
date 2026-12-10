@@ -914,6 +914,18 @@ export class CardStore {
     });
   }
 
+  /** The ids of a task's closed cards, the oldest closed first (docs/client-copy.md). Pure read. */
+  closedIdsForTask(taskId: string): string[] {
+    return (
+      this.db
+        .prepare(
+          // i18n-exempt: SQL
+          "SELECT id FROM cards WHERE task_id = ? AND resolved_at IS NOT NULL ORDER BY resolved_at, id",
+        )
+        .all(taskId) as { id: string }[]
+    ).map((row) => row.id);
+  }
+
   get(cardId: string): Card | undefined {
     const row = this.row(cardId);
     return row ? fromRow(row) : undefined;

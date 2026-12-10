@@ -131,6 +131,7 @@ it("asks a computer for Max only when it lists the change, and Extra high otherw
     takesKeeps: () => undefined,
     takesIntegrations: () => false,
     takesFiles: () => false,
+    takesClientCopy: () => false,
     takesSecrets: () => false,
     takesSecretUses: () => false,
     takesSecretAsks: () => false,
@@ -166,6 +167,7 @@ it("names the task's project on the spec a computer opens, and keeps it when the
     takesKeeps: () => undefined,
     takesIntegrations: () => false,
     takesFiles: () => false,
+    takesClientCopy: () => false,
     takesSecrets: () => false,
     takesSecretUses: () => false,
     takesSecretAsks: () => false,
@@ -208,6 +210,7 @@ it("asks a computer to bind a crewmate's commands for its shell alone when it is
     takesKeeps: () => undefined,
     takesIntegrations: () => false,
     takesFiles: () => false,
+    takesClientCopy: () => false,
     takesSecrets: () => false,
     takesSecretUses: () => false,
     takesSecretAsks: () => false,
@@ -227,4 +230,39 @@ it("asks a computer to bind a crewmate's commands for its shell alone when it is
   expect(opened.appCommands).toBe(true);
   const { appCommands: _, ...asTools } = held;
   expect(askedSpec("pi", asTools as HeldSpec, there).appCommands).toBeUndefined();
+});
+
+// The client copy command on a computer that runs work (docs/client-copy.md): the home asks for it
+// only of a computer that takes it, so an older computer is never sent the flag.
+it("asks a computer for the client copy command only when it takes it", () => {
+  const held = {
+    binding: { backend: "pi", runtime: {} },
+    model: STARTER,
+    thinking: { level: "medium" },
+    instructions: { base: "Write the client copy." },
+    tools: [{ name: "report" }],
+    callbacks: { clientCopyPage: { page: async () => ({}) } },
+    shape: { turns: "rolling", record: {} },
+  } as unknown as HeldSpec;
+  const there = (takesClientCopy: boolean) => ({
+    deviceId: "mac",
+    resume: undefined,
+    speed: false,
+    roster: { browsers: false },
+    project: null,
+    takes: {
+      takesStops: () => false,
+      takesKeeps: () => undefined,
+      takesIntegrations: () => true,
+      takesFiles: () => false,
+      takesClientCopy: () => takesClientCopy,
+      takesSecrets: () => false,
+      takesSecretUses: () => false,
+      takesSecretAsks: () => false,
+      takesSecretBrings: () => false,
+      listsChange: () => false,
+    },
+  });
+  expect(askedSpec("pi", held, there(true)).clientCopy).toBe(true);
+  expect(askedSpec("pi", held, there(false)).clientCopy).toBeUndefined();
 });

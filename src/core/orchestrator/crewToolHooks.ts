@@ -317,6 +317,7 @@ export class CrewToolHooks {
     | "integrations"
     | "load"
     | "files"
+    | "clientCopyPage"
     | "secrets"
     | "secretsCatalog"
     | "secretUses"
@@ -332,6 +333,7 @@ export class CrewToolHooks {
       secrets,
       stops,
       feedback,
+      clientCopy,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
@@ -351,6 +353,10 @@ export class CrewToolHooks {
           ? { integrations: integrations.forTask(task.id) }
           : {}),
         ...(files && machines?.takesFiles?.(machine) ? { files: files.forTask(task.id) } : {}),
+        // Its page is rendered here and written there (docs/client-copy.md).
+        ...(clientCopy && machines?.takesClientCopy?.(machine)
+          ? { clientCopyPage: clientCopy }
+          : {}),
         ...(command ? { secretsCatalog: { list: () => command.list() } } : {}),
         // Its uses are decided here and run there (docs/secrets.md, "On a computer that runs work").
         ...(command && secrets?.elsewhere && machines?.takesSecretUses?.(machine)
@@ -377,7 +383,8 @@ export class CrewToolHooks {
       !otherFiles &&
       !secretRequests &&
       !taskStops &&
-      !taskFeedback
+      !taskFeedback &&
+      !clientCopy
     )
       return {};
     return {
@@ -395,6 +402,7 @@ export class CrewToolHooks {
         ...(secretRequests ? { secrets: secretRequests } : {}),
         ...(taskStops ? { stops: taskStops } : {}),
         ...(taskFeedback ? { feedback: taskFeedback } : {}),
+        ...(clientCopy ? { clientCopy } : {}),
       }),
     };
   }

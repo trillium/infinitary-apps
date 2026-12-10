@@ -21,6 +21,7 @@ import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { startHomeClaude } from "./claude/homeClaude";
+import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import { Connector } from "./connector/connector";
@@ -892,6 +893,13 @@ export async function createServices(
     timeline,
     githubGateway,
   });
+  // What the client copy command writes (docs/client-copy.md).
+  const clientCopy = clientCopyExport({
+    tasks,
+    cards: cardStore,
+    paths,
+    style: () => host.clientCopyStyle?.() ?? "",
+  });
   const cardDrafts = new CardDrafts(db, (draft) => emit("inf:cards:draft", draft));
   const supervisor: CrewSupervisor = startHomeCrew({
     captainPlaces,
@@ -949,6 +957,7 @@ export async function createServices(
     browserDisabled,
     taskCommands,
     feedback: feedbackHost,
+    clientCopy,
     leftBehind,
     loadLine,
     files,

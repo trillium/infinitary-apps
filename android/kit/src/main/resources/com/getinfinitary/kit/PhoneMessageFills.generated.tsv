@@ -1027,6 +1027,24 @@ cardTradeoffTable
 cardUseSavedReset		
 cardUseSavedResets		
 cardWhyOnlyYou	reason	
+clientCopyAnswers	answers	
+clientCopyChange	number	
+clientCopyChanges		
+clientCopyChosen	choice	
+clientCopyClosed	date	
+clientCopyDecisions		
+clientCopyEmpty		
+clientCopyHeading		
+clientCopyProgress		
+clientCopyStateFinished		
+clientCopyStateInProgress		
+clientCopyStatePlanned		
+clientCopyStateSetAside		
+clientCopyStateWaiting		
+clientCopyStepCurrent		
+clientCopyStepDone		
+clientCopyStepNext		
+clientCopyStepSkipped		
 closeYourFirstMate	sentence	
 closedDropped	key	
 closedFinished	key	

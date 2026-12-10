@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "回答：{answers}",
+  "clientCopyChange": "變更 {number}",
+  "clientCopyChanges": "已合併的變更",
+  "clientCopyChosen": "已選擇：{choice}",
+  "clientCopyClosed": "{date}關閉",
+  "clientCopyDecisions": "決定",
+  "clientCopyEmpty": "目前沒有可顯示的內容。",
+  "clientCopyHeading": "專案動態",
+  "clientCopyProgress": "進度",
+  "clientCopyStateFinished": "已完成",
+  "clientCopyStateInProgress": "進行中",
+  "clientCopyStatePlanned": "已規劃",
+  "clientCopyStateSetAside": "已擱置",
+  "clientCopyStateWaiting": "等待決定",
+  "clientCopyStepCurrent": "目前",
+  "clientCopyStepDone": "已完成",
+  "clientCopyStepNext": "下一步",
+  "clientCopyStepSkipped": "已略過"
+}

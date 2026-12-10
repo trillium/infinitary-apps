@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "Ответы: {answers}",
+  "clientCopyChange": "Изменение {number}",
+  "clientCopyChanges": "Внесённые изменения",
+  "clientCopyChosen": "Выбрано: {choice}",
+  "clientCopyClosed": "Закрыто {date}",
+  "clientCopyDecisions": "Решения",
+  "clientCopyEmpty": "Пока нечего показывать.",
+  "clientCopyHeading": "Ход проекта",
+  "clientCopyProgress": "Ход работы",
+  "clientCopyStateFinished": "Завершено",
+  "clientCopyStateInProgress": "В работе",
+  "clientCopyStatePlanned": "Запланировано",
+  "clientCopyStateSetAside": "Отложено",
+  "clientCopyStateWaiting": "Ждёт решения",
+  "clientCopyStepCurrent": "Сейчас",
+  "clientCopyStepDone": "Готово",
+  "clientCopyStepNext": "Далее",
+  "clientCopyStepSkipped": "Пропущено"
+}

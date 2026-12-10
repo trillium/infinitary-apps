@@ -35,6 +35,7 @@ import {
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
+import { clientCopyAskedOfHome } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -95,6 +96,7 @@ import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
 import {
+  clientCopyCommand,
   filesCommand,
   integrationsCommand,
   secretsCommand,
@@ -222,6 +224,7 @@ type Held = {
         load: boolean;
         stops: boolean;
         files: boolean;
+        clientCopy: boolean;
         secrets: boolean;
       }
     | undefined;
@@ -778,7 +781,13 @@ export class SessionHost {
       // one, and its integrations and the files on the captain's other
       // computers, asked of the home, when it says it reaches them.
       const granted =
-        spec.browser || spec.integrations || spec.load || spec.files || spec.secrets || spec.stops
+        spec.browser ||
+        spec.integrations ||
+        spec.load ||
+        spec.files ||
+        spec.clientCopy ||
+        spec.secrets ||
+        spec.stops
           ? this.options.commands?.grant(held.task, {
               browser: spec.browser === true,
               ...(spec.load ? { load: true } : {}),
@@ -787,6 +796,9 @@ export class SessionHost {
                 ? { integrations: integrationsCommand(this.asks(held), this.options.homeChanges) }
                 : {}),
               ...(spec.files ? { files: filesCommand(this.asks(held)) } : {}),
+              ...(spec.clientCopy
+                ? { clientCopy: clientCopyAskedOfHome(clientCopyCommand(this.asks(held))) }
+                : {}),
               ...(spec.secrets ? { secretsCatalog: secretsCommand(this.asks(held)) } : {}),
               // Its uses, decided by the home and run here (docs/secrets.md, "On a computer that runs work").
               ...(spec.secrets && spec.secretUses && this.options.secretRunsDir
@@ -906,6 +918,7 @@ export class SessionHost {
           load: spec.load === true,
           stops: spec.stops === true,
           files: spec.files === true,
+          clientCopy: spec.clientCopy === true,
           secrets: spec.secrets === true,
         };
         held.spec = spec;
@@ -1016,6 +1029,7 @@ export class SessionHost {
       opened.load !== (spec.load === true) ||
       opened.stops !== (spec.stops === true) ||
       opened.files !== (spec.files === true) ||
+      opened.clientCopy !== (spec.clientCopy === true) ||
       opened.secrets !== (spec.secrets === true)
     );
   }

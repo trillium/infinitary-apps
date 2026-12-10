@@ -117,6 +117,7 @@ const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
 /** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
+const CLIENT_COPY_COMMAND = contractChange("client-copy-command");
 
 /** How long a computer with work is out of reach before the feed says so. */
 const OUT_OF_REACH_LINE_MS = 60_000;
@@ -461,6 +462,17 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    */
   takesFiles(machine: string): boolean {
     return this.takesIntegrations(machine) && this.answersFiles(machine);
+  }
+
+  /**
+   * The client copy command rides the computer's task channel too, and only a
+   * computer that lists its request is asked for the page (docs/client-copy.md).
+   */
+  takesClientCopy(machine: string): boolean {
+    return (
+      this.takesIntegrations(machine) &&
+      listsChange(this.options.devices.version(machine)?.changes, CLIENT_COPY_COMMAND)
+    );
   }
 
   /**

@@ -488,6 +488,11 @@ export class TaskService {
     return this.writer.store.list();
   }
 
+  /** Every row of one project, live or closed, by the project's id (docs/client-copy.md). */
+  inProject(projectId: string): TaskRecord[] {
+    return this.writer.store.listInProject(projectId);
+  }
+
   /** Every row's id and status, without composing a record. */
   statuses(): Map<string, TaskStatus> {
     return this.writer.store.statuses();

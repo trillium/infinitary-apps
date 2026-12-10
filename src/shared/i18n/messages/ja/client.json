@@ -1,0 +1,20 @@
+{
+  "clientCopyAnswers": "回答: {answers}",
+  "clientCopyChange": "変更 {number}",
+  "clientCopyChanges": "マージ済みの変更",
+  "clientCopyChosen": "選択: {choice}",
+  "clientCopyClosed": "{date}にクローズ",
+  "clientCopyDecisions": "決定事項",
+  "clientCopyEmpty": "まだ表示するものはありません。",
+  "clientCopyHeading": "プロジェクトの最新状況",
+  "clientCopyProgress": "進捗",
+  "clientCopyStateFinished": "完了",
+  "clientCopyStateInProgress": "進行中",
+  "clientCopyStatePlanned": "計画済み",
+  "clientCopyStateSetAside": "保留",
+  "clientCopyStateWaiting": "決定待ち",
+  "clientCopyStepCurrent": "現在",
+  "clientCopyStepDone": "完了",
+  "clientCopyStepNext": "次",
+  "clientCopyStepSkipped": "スキップ"
+}

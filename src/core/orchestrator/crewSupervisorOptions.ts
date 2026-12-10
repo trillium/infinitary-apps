@@ -760,6 +760,7 @@ export type CrewSupervisorOptions = {
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;
+        clientCopy?: import("../clientCopy/export").TaskClientCopy;
       },
     ) => TaskShell;
     grantAppTools?: (
@@ -774,6 +775,12 @@ export type CrewSupervisorOptions = {
    * Feedback runbook's skill tells it how to use. Absent, none does.
    */
   feedback?: { forTask: (taskId: string) => import("../feedback/feedbackCommand").TaskFeedback };
+  /**
+   * One project's client copy (docs/client-copy.md): every crewmate on this
+   * Mac with a task channel gets `infinitary-client-copy-axi`. Absent, none does.
+   */
+  clientCopy?: import("../clientCopy/export").TaskClientCopy &
+    import("../clientCopy/export").ClientCopyPageOfHome;
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `infinitary-stops-axi`. Absent, none does.

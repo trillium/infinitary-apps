@@ -11,6 +11,7 @@ import {
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { isAbsolute, join, resolve } from "node:path";
+import { CLIENT_COPY_COMMAND } from "@shared/clientCopy";
 import { FEEDBACK_COMMAND, GITHUB_ISSUE_BODY_MAX } from "@shared/feedback";
 import { FILES_COMMAND, type FilesAnswer } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
@@ -20,6 +21,7 @@ import { HERE } from "../../shared/deviceNames";
 import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { ClientCopyAnswer, TaskClientCopy } from "../clientCopy/export";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
 import type { HostChildProcess, HostChildSpawner } from "../host";
@@ -64,6 +66,7 @@ import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
 import { type AppToolWordsMode, appToolWordsChosen, withAppToolWords } from "./appToolWords";
 import { answerTaskAxiCommand } from "./cli";
+import type { ClientCopyOpInput } from "./clientCopyCommands";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
 import { type LoadConnection, loadAxi } from "./loadCommands";
@@ -158,6 +161,11 @@ export type TaskTools = {
    */
   feedback?: TaskFeedback;
   /**
+   * One project's client copy (`infinitary-client-copy-axi`,
+   * docs/client-copy.md), for any task granted the command: on this Mac it reads the stores, on a computer that runs work it asks the home for the page.
+   */
+  clientCopy?: TaskClientCopy;
+  /**
    * The Secrets catalog alone, for a task on another computer: its command
    * lists and shows, and every use answers unavailable (docs/secrets.md).
    */
@@ -197,6 +205,7 @@ type OpAnswer =
   | FilesAnswer
   | TaskStopsAnswer
   | FeedbackAnswer
+  | ClientCopyAnswer
   | AppToolAnswer;
 
 export type AxiChannelOptions = {
@@ -666,6 +675,7 @@ export class AxiChannel {
       (tool === FILES_COMMAND && grant.tools.files !== undefined) ||
       (tool === STOPS_COMMAND && grant.tools.stops !== undefined) ||
       (tool === FEEDBACK_COMMAND && grant.tools.feedback !== undefined) ||
+      (tool === CLIENT_COPY_COMMAND && grant.tools.clientCopy !== undefined) ||
       (appSpecs !== undefined && appSpecs.length > 0);
     if (!has) {
       answer(
@@ -912,9 +922,11 @@ export class AxiChannel {
                   ? this.stops(grant, message, command.cwd)
                   : tool === FEEDBACK_COMMAND
                     ? this.feedback(grant, message, command.cwd)
-                    : isAppToolCommand(tool)
-                      ? this.appTool(grant, tool, message)
-                      : this.operate(grant, message, command.cwd),
+                    : tool === CLIENT_COPY_COMMAND
+                      ? this.clientCopy(grant, message, command.cwd)
+                      : isAppToolCommand(tool)
+                        ? this.appTool(grant, tool, message)
+                        : this.operate(grant, message, command.cwd),
     );
     // A copy or bridged app-tool verb may outlast the command's process: park it
     // before the 60-second process bound even on shells with no cap (such as
@@ -1087,6 +1099,34 @@ export class AxiChannel {
       const reason = error instanceof Error ? error.message : String(error);
       return {
         text: `The files command could not do that: ${reason.replace(/\.$/, "")}.`,
+        refused: "refused",
+      };
+    }
+  }
+
+  /** The client copy command's one operation: the page is written inside the folder the shell was in. */
+  private async clientCopy(
+    grant: Grant,
+    message: AxiCallMessage,
+    cwd: string,
+  ): Promise<ClientCopyAnswer> {
+    const clientCopy = grant.tools.clientCopy;
+    // i18n-exempt: the client copy command's answers are read by a crewmate, in English
+    if (!clientCopy) return { text: "This task has no client copy command.", refused: "refused" };
+    if (message.op !== "clientCopy.export")
+      // i18n-exempt: the client copy command's answers are read by a crewmate, in English
+      return { text: "The client copy command does not do that.", refused: "invalid" };
+    const input = (message.input ?? {}) as Partial<ClientCopyOpInput["clientCopy.export"]>;
+    try {
+      return await clientCopy.export({
+        project: String(input.project ?? ""),
+        out: String(input.out ?? ""),
+        cwd: cwd || ".",
+        ...(typeof input.title === "string" ? { title: input.title } : {}),
+      });
+    } catch (caught) {
+      return {
+        text: caught instanceof Error ? caught.message : String(caught),
         refused: "refused",
       };
     }

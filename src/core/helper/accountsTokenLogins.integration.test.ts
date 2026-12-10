@@ -5,6 +5,7 @@ import { expect, it } from "vitest";
 import { ACCOUNT_A, policyAnswerFile } from "../../../tests/helpers/policyAnswer";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { POLICY_ANSWER_FILE } from "../claude/tokenLogin";
+import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { startComputerAccounts } from "./accounts";
 
 /**
@@ -19,16 +20,10 @@ it("adds a token file's row paused and reads its login on a computer that runs w
   mkdirSync(tokens, { mode: 0o700 });
   mkdirSync(terminal, { mode: 0o700 });
   writeFileSync(join(tokens, "work-a.token"), "sk-ant-oat01-helper-test\n", { mode: 0o600 });
-  // The startup allowance read runs on after start, and writes its answer
-  // into the data folder; the test ends only once that answer is pushed.
-  let allowanceRead!: () => void;
-  const allowancePushed = new Promise<void>((resolve) => {
-    allowanceRead = resolve;
-  });
   const accounts = await startComputerAccounts({
     dataDir: join(root, "data"),
     clock: false,
-    onAllowance: () => allowanceRead(),
+    onAllowance: () => {},
     tokenDir: tokens,
     claude: { configDir: () => terminal },
     tokenLoginProbe: async ({ configDir }) => {
@@ -45,7 +40,8 @@ it("adds a token file's row paused and reads its login on a computer that runs w
       ACCOUNT_A.account,
     );
   } finally {
-    await allowancePushed;
     accounts.close();
+    // A late catalog write would put the scratch folder back after its removal.
+    await catalogRefreshesSettled();
   }
 });

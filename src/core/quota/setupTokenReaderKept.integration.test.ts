@@ -177,6 +177,8 @@ describe("an allowance reader on a setup-token account on a computer that runs w
       clock: false,
       onAllowance: () => {},
       tokenDir: tokens,
+      // This test is about the reader's row, not the token's login: no client starts.
+      tokenLoginProbe: async () => ({}),
       claude: {
         available: () => true,
         configDir: () => terminal,
@@ -186,6 +188,8 @@ describe("an allowance reader on a setup-token account on a computer that runs w
     try {
       const account = accounts.vault.list("anthropic-claude")[0];
       if (!account) throw new Error("the token file was not adopted");
+      // A new file's row starts paused until resumed, and a paused row is not read.
+      accounts.vault.setEnabled(account.id, true);
       const resetsAt = Date.now() + 24 * 3600_000;
       const answer = join(root, "quota-server.json");
       writeFileSync(answer, JSON.stringify(reading(62, resetsAt)));

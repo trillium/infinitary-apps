@@ -179,7 +179,7 @@ export async function checkPickup(folder: string, account: string, deps: PickupD
   }
   const running = await deps.appRunning?.();
   if (running === true) {
-    lines.push("Infinitary is running here; a file added this way is an account the next time it starts");
+    lines.push("Infinitary is running here; a file added this way is an account within a minute");
   } else if (running === false) lines.push("Infinitary is not running here; it reads the folder when it starts");
   return { willPickUp, lines };
 }
@@ -323,7 +323,7 @@ export async function sendToken(
     ok = false;
     lines.push(`${host}: not used yet: ${said.get("OVERRIDE")} names a claudeTokenPool or claudeSetupTokenCommand, which comes before the folder`);
   } else if (said.has("RUNNING")) {
-    lines.push(`${host}: Infinitary is running; a file added this way is an account the next time it starts`);
+    lines.push(`${host}: Infinitary is running; a file added this way is an account within a minute`);
   } else {
     lines.push(`${host}: Infinitary is not running there; it reads the folder when it starts`);
   }

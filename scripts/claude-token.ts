@@ -161,7 +161,7 @@ async function add(folder: string, account: string | undefined, file: string | u
   for (const line of pickup.lines.slice(1)) io.out(line);
   io.out(
     pickup.willPickUp
-      ? "the app uses it as its own account the next time it starts"
+      ? "the app uses it as its own account within a minute while it runs"
       : "the app will not use it yet (see above)",
   );
   return 0;

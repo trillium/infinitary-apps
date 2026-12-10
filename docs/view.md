@@ -450,6 +450,7 @@ The first mate also serves a phone the app's own panels it shows now, so the pho
 A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' Infinitary opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`ViewBackend.openPage`).
 A page the first mate's own window asks for opens on that computer, as a command's first mate has none and sends all of them to its views (`docs/run.md`, "Control from another computer").
 A Claude sign-in asked from a view runs the client with no browser on the first mate's computer, and the link the client prints opens on the view instead (`loginWithBrowser`, `src/core/claude/claudeAuth.ts`).
+A web view's page is not a paired view, but a Claude sign-in it asks runs the same way and the page opens the link itself (`docs/web-view.md`, "Signing in from a page").
 A sign-in that shows a code or asks for a pasted answer shows it on this computer as in the window.
 A sign-in whose page sends the browser back to the first mate's own loopback address, as Google's does, comes back through this computer ("A sign-in that returns to the first mate's computer" below).
 

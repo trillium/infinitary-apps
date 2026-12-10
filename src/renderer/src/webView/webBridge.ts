@@ -1,3 +1,4 @@
+import { isAllowedOpenExternalUrl } from "@shared/openExternal";
 import {
   WEB_VIEW_NO_LINK_WORDS,
   WEB_VIEW_REFUSED_WORDS,
@@ -100,6 +101,25 @@ async function firstSocket(token: string): Promise<WebSocket> {
   }
 }
 
+/**
+ * `inf:app:open-external` in a page: the address opens in this page's own
+ * browser, in a new tab, never on the computer serving the page. It runs
+ * before the request's first await, inside the press that made it, because
+ * Mobile Safari blocks a tab opened after the press's gesture has passed.
+ */
+export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; refused: true } {
+  if (typeof url !== "string" || !isAllowedOpenExternalUrl(url))
+    return { ok: false, refused: true };
+  const tab = window.open(url, "_blank");
+  // A tab the browser refused to open: the caller offers the address to copy.
+  if (!tab)
+    // i18n-exempt: read by the caller, which shows its own words
+    throw new Error("The browser did not open a new tab.");
+  // The opened page gets no handle back to this one, which holds the token.
+  tab.opener = null;
+  return { ok: true };
+}
+
 export async function connectWebBridge(token: string, log?: ClientLog): Promise<BridgeIpc> {
   const socket = await firstSocket(token);
   const listeners = new Map<string, Set<Handler>>();
@@ -163,6 +183,13 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
   return {
     invoke: (channel, ...args) =>
       new Promise((resolve, reject) => {
+        if (channel === "inf:app:open-external") {
+          try {
+            return resolve(openInThisBrowser(args[0]));
+          } catch (caught) {
+            return reject(caught);
+          }
+        }
         if (socket.readyState !== WebSocket.OPEN)
           return reject(new Error("The connection to the computer is closed."));
         const id = next++;

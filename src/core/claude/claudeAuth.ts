@@ -17,7 +17,7 @@ import {
   statusFromHealth,
 } from "../accounts/accountBackend";
 import type { CredentialHealth, RenewalOutcome, RenewReason } from "../accounts/credentialHealth";
-import { askedFromAView } from "../askedFromAView";
+import { askedFromAView, askedFromAWebPage } from "../askedFromAView";
 import { absentKeychain, type HostKeychain } from "../host";
 import { hostPlatform } from "../platform";
 import { type ClaudeAccess, type ClaudeAccessRead, readClaudeAccess } from "./claudeAccess";
@@ -616,7 +616,8 @@ export class ClaudeAuthBackend implements AccountBackend {
   ): Promise<void> {
     const started = Date.now();
     const { bridge } = request;
-    const fromAView = askedFromAView();
+    // A web view's page opens the link itself; no browser starts on this computer.
+    const fromAView = askedFromAView() || askedFromAWebPage();
     let pasted: (code: string) => void = () => {};
     let stopped: (reason: unknown) => void = () => {};
     const paste = new Promise<string>((resolve, reject) => {
@@ -667,7 +668,7 @@ export class ClaudeAuthBackend implements AccountBackend {
                 url: link,
               };
               bridge.notify(notice);
-              if (fromAView) {
+              if (fromAView && !askedFromAWebPage()) {
                 void bridge.openExternal(link).catch(() => {
                   bridge.notify({ ...notice, openFailed: true });
                 });

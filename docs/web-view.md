@@ -104,9 +104,30 @@ To read them, send the run's token as a bearer:
 `?refresh=1` first asks every open page, with a `logs-wanted` frame, to send again what it still holds, and waits under a second, so a line the rate limit dropped can still be read.
 It answers `401` without the token, and sets no CORS header, so a page of another site cannot read it.
 
+## Signing in from a page
+
+A sign-in that sends the person to a provider's page works from a phone's browser with no visit to the Mac and no remote desktop (INA-441's plan, "web-view-sign-in").
+
+- **Open link opens in the page's own browser.**
+  `inf:app:open-external` is a window-only request (`surface: "host"`), so the server never answers it.
+  The page's bridge (`openInThisBrowser`, `src/renderer/src/webView/webBridge.ts`) answers it itself: after the same allowed-address check the window uses (`isAllowedOpenExternalUrl`, `src/shared/openExternal.ts`) it calls `window.open(address, "_blank")` and cuts the new tab's `opener`, so the tab has no handle on the page that holds the token.
+  It runs before the request's first await, inside the press that made it, because Mobile Safari blocks a tab opened after the press's gesture has passed.
+  An address the check refuses answers `{ ok: false, refused: true }`; a tab the browser blocked rejects, and the sign-in step then offers the address to copy.
+  Nothing opens on the Mac serving the page, and a page that only watches may do it, since it changes nothing there.
+- **A Claude sign-in asked from a page runs with no browser on the Mac.**
+  The server runs each page's request under `asAWebPage` (`src/core/askedFromAView.ts`), a marker narrower than `asAView`: it has no paired device, and nothing else `asAView` changes applies.
+  `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link; the host's `openExternal` does nothing for a page's request (`src/core/index.ts`).
+  This holds for the home's own account as well as another computer's, as for a paired view's request (`docs/view.md`, "Pages it would open").
+- **A card's Sign in lands on the row.**
+  The once-more card's Sign in (`restore-account`) answers with the open effect that names the account, and the page lands on that computer's row with its sign-in started, as a window does (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`).
+- **The code travels once.**
+  The pasted code is sent only inside the sign-in's answer (`inf:sign-ins:answer` for a computer that runs work, the prompt's reply for the home's own) as a frame on the page's socket.
+  The server logs no request's arguments, a page's console line is cut and redacted before it leaves the page, and no record keeps the code (`tests/e2e/web-view-sign-in.spec.ts` searches the web view's client logs, the run's output, the sign-in views and the saved folder).
+- **A sign-in that returns to the Mac's loopback** (Google's, `docs/view.md`, "A sign-in that returns to the first mate's computer") is not made to work from a page: it still opens on the Mac.
+
 ## How it is built
 
-- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file and answers the window-only channels.
+- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file, answers the window-only channels and runs each page's request under `asAWebPage`.
 - `src/main/ipc/index.ts`: `onPush` gives the server every push a window hears.
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
@@ -117,6 +138,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 - A pairing flow: the link and its code are shown in Settings, and nothing hands them to a phone on its own.
 - A page fitted to a phone's width: a phone is let in, but gets the desk layout.
+- A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.

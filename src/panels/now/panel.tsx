@@ -7,8 +7,8 @@ import {
   listEdges,
   MenuPanel,
   stepMenuFocus,
-  usePanelKeyLabels,
   taskPriorityGroupWords,
+  usePanelKeyLabels,
   usePopoverPresence,
 } from "@infinitary/ui";
 import {

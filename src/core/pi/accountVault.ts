@@ -90,18 +90,16 @@ import { SetupTokenAccounts } from "./setupTokenAccounts";
  *       Claude accounts: bookkeeping only - the credential is the machine's
  *                        default `claude login`, not this directory (CD-1=B)
  *
- * Infinitary owns the matrix - how many accounts exist, where each store
- * lives, isolation, and which run sees which. The harness owns each store's
- * contents (Pi's login()/getAuth refresh; Claude's own client). Infinitary code
- * never reads, parses, or forwards a token; removing an account deletes its
- * directory and structurally cannot touch a sibling. The vault is the sole
- * account-to-store mapper, so least exposure at spawn is enforced in one
- * place: a session bound to account A is handed exactly A's store.
+ * Infinitary owns the matrix - how many accounts exist, where each store lives, isolation, and
+ * which run sees which. The harness owns each store's contents (Pi's login()/getAuth refresh;
+ * Claude's own client). Infinitary code never reads, parses, or forwards a token; removing an
+ * account deletes its directory and structurally cannot touch a sibling. The vault is the sole
+ * account-to-store mapper, so least exposure at spawn is enforced in one place: a session bound to
+ * account A is handed exactly A's store.
  *
- * Which harness owns a store is the backend's business, not the vault's
- * (account-broker phase 7): the vault holds a backend per id and delegates
- * login, logout, health, renew, status and binding. Adding a subscription
- * that needs its own first-party client is a registration, not a change here.
+ * Which harness owns a store is the backend's business, not the vault's (account-broker phase 7):
+ * the vault holds a backend per id and delegates login, logout, health, renew, status and binding.
+ * Adding a subscription that needs its own first-party client is a registration, not a change here.
  */
 
 const REGISTRY_VERSION = 1;
@@ -424,10 +422,9 @@ export class AccountVault {
   }
 
   /**
-   * A saved connection's one fresh check (`CustomApiAccountOwner.recheck`).
-   * Warm-up skipped the runtime while its checks did not count, so the
-   * connection that comes back fully checked gets it here, as a checked
-   * replacement does, and its models are offered again.
+   * A saved connection's one fresh check (`CustomApiAccountOwner.recheck`). Warm-up skipped the
+   * runtime while its checks did not count, so the connection that comes back fully checked gets it
+   * here, as a checked replacement does, and its models are offered again.
    */
   async customRecheck(accountId: string, only?: readonly string[]) {
     const account = this.requireAccount(accountId);
@@ -458,10 +455,9 @@ export class AccountVault {
   }
 
   /**
-   * Applies what the home last sent again, such as once a connection from it
-   * is saved. A connection that send does not name is left as it is: one just
-   * approved from the home's may be newer, and the home's next send says
-   * whether it is gone.
+   * Applies what the home last sent again, such as once a connection from it is saved. A connection
+   * that send does not name is left as it is: one just approved from the home's may be newer, and
+   * the home's next send says whether it is gone.
    */
   reapplyCustomHome(): Promise<void>[] {
     return this.homeDefinitions ? this.applyFollowed("home", this.homeDefinitions, true) : [];
@@ -585,14 +581,12 @@ export class AccountVault {
   }
 
   /**
-   * Sign an EXISTING account in again, into the store it already owns: the
-   * row's inline "Sign in" after the vendor rejected a credential that a
-   * renewal could not fix, or after a store lost its credential. Same
-   * provider flow as `add`, same bridge tagging, but the registry row, its
-   * label, its pin and its siblings all stay exactly where they are - only
-   * the store's contents change, and only the harness writes them. The
-   * backend hears `again` and `another`: it does not reuse a refused login
-   * (Antigravity asks its program live first, docs/antigravity-client.md).
+   * Sign an EXISTING account in again, into the store it already owns: the row's inline "Sign in"
+   * after the vendor rejected a credential that a renewal could not fix, or after a store lost its
+   * credential. Same provider flow as `add`, same bridge tagging, but the registry row, its label,
+   * its pin and its siblings all stay exactly where they are - only the store's contents change,
+   * and only the harness writes them. The backend hears `again` and `another`: it does not reuse a
+   * refused login (Antigravity asks its program live first, docs/antigravity-client.md).
    */
   async signIn(accountId: string, bridge: AuthInteractionBridge, another = false): Promise<void> {
     const account = this.requireAccount(accountId);
@@ -687,10 +681,9 @@ export class AccountVault {
   }
 
   /**
-   * Whether the account serves models, from the last status read: the one
-   * serveability predicate (`servesModels`) the routing pool, the flagship
-   * and crew delivery read. undefined = not yet checked, which stays
-   * eligible where eligibility is asked.
+   * Whether the account serves models, from the last status read: the one serveability predicate
+   * (`servesModels`) the routing pool, the flagship and crew delivery read. undefined = not yet
+   * checked, which stays eligible where eligibility is asked.
    */
   servesSync(accountId: string): boolean | undefined {
     const account = this.get(accountId);

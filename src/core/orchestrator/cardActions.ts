@@ -501,32 +501,15 @@ export class CardActions {
         ? this.merges.mergeBehind(card, associated)
         : undefined;
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
-      // A Secrets card drawn again, as when a use joined or left its rows, offers
-      // new passes: a click on its older offer answers no row, and the card
-      // shows its current list (docs/secrets.md, "Uses that wait together").
+      // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
+      // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
       if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }
       throw new CardChoiceUnavailableError("undeclared");
     }
-    // A connected service presses a consent only on its named grant (docs/connector.md).
-    connectorCardGate(card, chosen, actionId, source, () => ({
-      allowsMarked:
-        card.taskId !== undefined &&
-        card.author === "crewmate" &&
-        this.core.options.tasks.delivery.allowanceOffer(
-          card.taskId,
-          card.id,
-          card.offerId,
-          actionId,
-        ) !== undefined,
-      validationRow:
-        associated?.delivery?.liveValidation?.permissions.some(
-          (item) => item.state === "requested" && item.decision?.card === card.id,
-        ) === true,
-      stepCard: Boolean(card.taskId && associated?.delivery?.captainAction),
-    }));
+    connectorCardGate(card, chosen, actionId, source, associated, this.core.options.tasks.delivery);
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");
@@ -588,8 +571,7 @@ export class CardActions {
             card.taskId ? this.core.buildRows.offeredChoices(card.taskId, card.id) : () => [],
           )
         : [];
-    // A Secrets card's rows: a box read as no answer it offers runs nothing,
-    // and an allow with every row unticked allows nothing.
+    // A Secrets card's rows: a box read as no answer runs nothing; an allow with no row ticked allows nothing.
     const rows =
       card.author === "host" &&
       chosen.effect?.kind === "host" &&
@@ -1289,10 +1271,9 @@ export class CardActions {
       // choice is the builder's to act on, with no first mate turn between.
       this.reviewChoice(card, card.taskId, source, choice, kept);
     } else if (card.taskId && !closedAnswer && card.author !== "host") {
-      // The action round-trip: a declared choice on a crewmate's card
-      // reaches its still-running session as a steering message. A host
-      // card's choice with no effect only closes that card. The minus
-      // instead keeps it pending.
+      // The action round-trip: a declared choice on a crewmate's card reaches its
+      // running session as a steering message. A host card's choice with no effect
+      // only closes it; the minus keeps it pending.
       this.steerChoice(card.taskId, card, source, choice, undefined, kept);
     } else tellFirstmate();
     return {};

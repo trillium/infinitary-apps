@@ -29,7 +29,7 @@ describe("a page opening an address in its own browser", () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  it("throws when the browser blocks the tab, so the caller offers the address to copy", () => {
+  it("throws when the browser blocks the tab, so the sign-in step that asked can say so", () => {
     open.mockReturnValue(null);
     expect(() => openInThisBrowser("https://claude.com/x")).toThrow();
   });

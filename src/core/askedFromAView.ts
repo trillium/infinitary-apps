@@ -61,10 +61,10 @@ const askedByWebPage = new AsyncLocalStorage<true>();
 
 /**
  * Runs a web view page's request (docs/web-view.md, "Signing in from a
- * page"). A page is a browser on someone's phone or computer, so a page the
- * work would open belongs to that browser, which opens it itself from the
- * press, and never to this computer's screen. It is not a paired view: it
- * has no device, and nothing else `asAView` changes applies to it.
+ * page"). A Claude sign-in asked from a page starts no browser here: the
+ * page opens the link it shows from the press. It is not a paired view: it
+ * has no device, and nothing else `asAView` changes applies to it. The
+ * marker holds only where this program's core answers the page directly.
  */
 export function asAWebPage<T>(work: () => T): T {
   return askedByWebPage.run(true, work);

@@ -1,5 +1,4 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { type BrowserContext, chromium, expect, type Page, test } from "@playwright/test";
 import type { ClaudeAuthBackendOptions } from "../../src/core/claude/claudeAuth";
@@ -16,11 +15,10 @@ import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import { signInPlace } from "../../src/shared/signIns";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
+import { BUILDER } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
-import { askFirstmate } from "./lastTurn";
-import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { savedText } from "./savedText";
 import { expectNoCard, shownCard } from "./stack";
 
@@ -43,7 +41,6 @@ const CLAUDE_CODE = "e2e-claude-code#state-9921";
 const CLAUDE_CODE_PAGE =
   "https://claude.com/cai/oauth/authorize?code=true&redirect_uri=https%3A%2F%2Fplatform.claude.com%2Foauth%2Fcode%2Fcallback&state=s9921";
 const COMPUTER_CLAUDE = "e2e-claude-access-9921";
-const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
 /** An iPhone's width and agent: the desk layout is drawn at a phone's size. */
 const PHONE = {
@@ -66,7 +63,7 @@ const allowance: QuotaHttp = async (url, init) =>
           },
         },
       }
-    : { status: 404 };
+    : { status: 401 };
 
 /** Claude's client on the computer: it prints Claude's page, then waits for the code on stdin. */
 function scriptedClaude() {
@@ -100,24 +97,34 @@ function scriptedClaude() {
       return { code: 0, stdout: JSON.stringify({ loggedIn: signedIn.has(folder) }), stderr: "" };
     },
   };
-  const login = JSON.stringify({
-    claudeAiOauth: {
-      accessToken: COMPUTER_CLAUDE,
-      expiresAt: Date.now() + 3_600_000,
-      refreshTokenExpiresAt: Date.now() + 30 * 86_400_000,
-    },
-  });
+  // The login Claude refuses once `refuse` ran: every renewal writes another one it still refuses.
+  let generation = 0;
+  options.usageRead = async () => {
+    if (generation > 0) generation++;
+  };
+  const login = () =>
+    JSON.stringify({
+      claudeAiOauth: {
+        accessToken: generation === 0 ? COMPUTER_CLAUDE : `${COMPUTER_CLAUDE}-${generation}`,
+        expiresAt: Date.now() + 3_600_000,
+        refreshTokenExpiresAt: Date.now() + 30 * 86_400_000,
+      },
+    });
   const holds = (service: string) =>
     [...signedIn].some((folder) => keychainServiceFor(folder) === service);
   const keychain: HostKeychain = {
     findGenericPassword: async (query) =>
       holds(query.service)
-        ? { kind: "found", modifiedAt: "20261004120000Z", locked: false }
+        ? {
+            kind: "found",
+            modifiedAt: `202610041200${String(generation).padStart(2, "0")}Z`,
+            locked: false,
+          }
         : { kind: "absent" },
     readGenericPassword: async (query) =>
-      holds(query.service) ? { kind: "value", value: login } : { kind: "absent" },
+      holds(query.service) ? { kind: "value", value: login() } : { kind: "absent" },
   };
-  return { options, seen, keychain };
+  return { options, seen, keychain, refuse: () => generation++ };
 }
 
 let launched: LaunchedApp | undefined;
@@ -187,11 +194,19 @@ async function homeAndComputer() {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
+  // What the computer says and logs while the code passes through it.
+  let computerSaid = "";
   const started = startHelper({
     dataDir,
-    say: () => {},
+    say: (lines) => {
+      computerSaid += `${[lines].flat().join("\n")}\n`;
+    },
     retryMs: [50],
-    log: () => {},
+    log: (line) => {
+      computerSaid += `${String(line)}\n`;
+    },
+    // The built app's own version, so the computer takes the orders that read its allowance.
+    appVersion: JSON.parse(readFileSync(join(builtAppDir(), "package.json"), "utf8")).version,
     keychain: claude.keychain,
     signIns: (start) =>
       startSignIns({
@@ -225,6 +240,8 @@ async function homeAndComputer() {
     port,
     deviceId: joined.grant.deviceId,
     printed: () => printed,
+    computerSaid: () => computerSaid,
+    dataDir,
     opened: () =>
       app.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
   };
@@ -250,7 +267,8 @@ async function openIntelligence(page: Page) {
 
 test.setTimeout(240_000);
 test("a phone's browser finishes a computer's Claude sign-in: Open link opens a new tab there, and the pasted code stays out of every log", async () => {
-  const { app, claude, port, deviceId, printed, opened } = await homeAndComputer();
+  const { app, claude, port, deviceId, printed, opened, computerSaid, dataDir } =
+    await homeAndComputer();
   const link = await linkOf(app, port);
   const { context, page } = await phoneBrowser(link);
   const token = /#token=(\S+)/.exec(link)?.[1] ?? "";
@@ -284,6 +302,8 @@ test("a phone's browser finishes a computer's Claude sign-in: Open link opens a 
   const readable = [
     await logs.text(),
     printed(),
+    computerSaid(),
+    ...savedText(dataDir).map(({ text }) => text),
     JSON.stringify(await app.page.evaluate(() => window.infinitary.devices.signIns())),
     JSON.stringify(await app.page.evaluate(() => window.infinitary.cards.list())),
     ...savedText(app.userDataDir).map(({ text }) => text),
@@ -292,24 +312,25 @@ test("a phone's browser finishes a computer's Claude sign-in: Open link opens a 
   expect(await opened()).toEqual([]);
 });
 
-test("a card's Sign in pressed in a phone's browser lands on the computer's row with its sign-in started", async () => {
-  const { app, port, deviceId } = await homeAndComputer();
+test("the once-more card's Sign in pressed in a phone's browser lands on the computer's row with its sign-in started", async () => {
+  const { app, claude, port, deviceId } = await homeAndComputer();
   const { page } = await phoneBrowser(await linkOf(app, port));
-  await askFirstmate(
-    app.page,
-    APP_CATALOG_PROMPT_MARKER +
-      JSON.stringify({
-        action: "device-sign-in",
-        value: { deviceId, provider: "anthropic-claude" },
-      }),
-  );
-  // The card is on the phone's page too; its Sign in is pressed there.
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await openIntelligence(page);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
-  await expect(group.locator('[data-sign-in-step="anthropic-claude"]')).toBeVisible();
-  await expect(
-    group
-      .locator('[data-sign-in-step="anthropic-claude"]')
-      .getByRole("button", { name: "Open the link", exact: true }),
-  ).toBeVisible();
+  await group.locator('[data-connect-provider="anthropic-claude"]').click();
+  const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
+  await aside.getByLabel(`The code for ${PLACE.who}`).fill(CLAUDE_CODE);
+  await aside.getByRole("button", { name: `Send to ${PLACE.who}`, exact: true }).click();
+  await expect(group.locator('[data-account-row]:has-text("Claude")')).toHaveCount(1);
+
+  // Claude now refuses that login: the first mate's once-more card goes up for the computer's account.
+  claude.refuse();
+  await page.evaluate(() => window.infinitary.quota.refresh());
+  await page.keyboard.press("Escape");
+  const signIn = page.getByRole("button", { name: "Sign in", exact: true });
+  await expect(signIn).toBeVisible({ timeout: 60_000 });
+  await signIn.click();
+  // It lands on that computer's row, with a new sign-in already started there.
+  await expect(aside.getByRole("button", { name: "Open the link", exact: true })).toBeVisible();
+  await expect(aside.getByLabel(`The code for ${PLACE.who}`)).toBeVisible();
 });

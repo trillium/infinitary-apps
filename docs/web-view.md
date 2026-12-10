@@ -112,17 +112,20 @@ A sign-in that sends the person to a provider's page works from a phone's browse
   `inf:app:open-external` is a window-only request (`surface: "host"`), so the server never answers it.
   The page's bridge (`openInThisBrowser`, `src/renderer/src/webView/webBridge.ts`) answers it itself: after the same allowed-address check the window uses (`isAllowedOpenExternalUrl`, `src/shared/openExternal.ts`) it calls `window.open(address, "_blank")` and cuts the new tab's `opener`, so the tab has no handle on the page that holds the token.
   It runs before the request's first await, inside the press that made it, because Mobile Safari blocks a tab opened after the press's gesture has passed.
-  An address the check refuses answers `{ ok: false, refused: true }`; a tab the browser blocked rejects, and the sign-in step then offers the address to copy.
+  An address the check refuses answers `{ ok: false, refused: true }`; a tab the browser blocked rejects, which the home's own sign-in step answers by offering the address to copy; a computer's Open the link shows nothing then.
   Nothing opens on the Mac serving the page, and a page that only watches may do it, since it changes nothing there.
 - **A Claude sign-in asked from a page runs with no browser on the Mac.**
   The server runs each page's request under `asAWebPage` (`src/core/askedFromAView.ts`), a marker narrower than `asAView`: it has no paired device, and nothing else `asAView` changes applies.
-  `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link; the host's `openExternal` does nothing for a page's request (`src/core/index.ts`).
-  This holds for the home's own account as well as another computer's, as for a paired view's request (`docs/view.md`, "Pages it would open").
+  `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link.
+  A computer that runs work signs in over its own order, so its link always opens in the page.
+  For the home's own account the marker holds only where this program's core answers the page directly, as the windowless command a run agent starts does.
+  In a program with a window, `shell.dispatch` forwards the page's request to the core over the local door or a link, where `AsyncLocalStorage` does not travel and the door's actor carries no view, so the client there still opens a browser on the Mac.
+  Other sign-ins asked from a page keep opening on the Mac as before.
 - **A card's Sign in lands on the row.**
   The once-more card's Sign in (`restore-account`) answers with the open effect that names the account, and the page lands on that computer's row with its sign-in started, as a window does (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`).
 - **The code travels once.**
   The pasted code is sent only inside the sign-in's answer (`inf:sign-ins:answer` for a computer that runs work, the prompt's reply for the home's own) as a frame on the page's socket.
-  The server logs no request's arguments, a page's console line is cut and redacted before it leaves the page, and no record keeps the code (`tests/e2e/web-view-sign-in.spec.ts` searches the web view's client logs, the run's output, the sign-in views and the saved folder).
+  The server logs no request's arguments, a page's console line is cut and redacted before it leaves the page, and no record keeps the code (`tests/e2e/web-view-sign-in.spec.ts` searches the web view's client logs, the run's output, the computer's own log and say lines and data folder, the sign-in views and the home's saved folder).
 - **A sign-in that returns to the Mac's loopback** (Google's, `docs/view.md`, "A sign-in that returns to the first mate's computer") is not made to work from a page: it still opens on the Mac.
 
 ## How it is built

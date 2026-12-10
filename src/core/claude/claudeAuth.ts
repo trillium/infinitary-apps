@@ -597,7 +597,9 @@ export class ClaudeAuthBackend implements AccountBackend {
   /**
    * The vendor's own login on this computer. The client opens the browser,
    * but for a paired view's request, where no browser opens here and the
-   * link it prints opens on that view (docs/view.md, "Pages it would open").
+   * link it prints opens on that view (docs/view.md, "Pages it would open"),
+   * and for a web view page's, where no browser opens here and the page
+   * opens the link it shows itself (docs/web-view.md, "Signing in from a page").
    * The link it prints is kept, so the person can open that page again, and
    * a code the page shows can be pasted back: stdin stays open for that,
    * and cancelling the prompt stops the client. The whole wait, including
@@ -616,8 +618,8 @@ export class ClaudeAuthBackend implements AccountBackend {
   ): Promise<void> {
     const started = Date.now();
     const { bridge } = request;
-    // A web view's page opens the link itself; no browser starts on this computer.
-    const fromAView = askedFromAView() || askedFromAWebPage();
+    const fromAView = askedFromAView();
+    const fromAWebPage = askedFromAWebPage();
     let pasted: (code: string) => void = () => {};
     let stopped: (reason: unknown) => void = () => {};
     const paste = new Promise<string>((resolve, reject) => {
@@ -652,7 +654,7 @@ export class ClaudeAuthBackend implements AccountBackend {
         try {
           ran = await this.run(["auth", "login", "--claudeai"], dir, {
             timeoutMs: left,
-            ...(fromAView ? { env: { BROWSER: NO_BROWSER } } : {}),
+            ...(fromAView || fromAWebPage ? { env: { BROWSER: NO_BROWSER } } : {}),
             paste,
             onStdout: (chunk) => {
               output += chunk;
@@ -668,7 +670,7 @@ export class ClaudeAuthBackend implements AccountBackend {
                 url: link,
               };
               bridge.notify(notice);
-              if (fromAView && !askedFromAWebPage()) {
+              if (fromAView) {
                 void bridge.openExternal(link).catch(() => {
                   bridge.notify({ ...notice, openFailed: true });
                 });

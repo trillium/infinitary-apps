@@ -1,5 +1,5 @@
 import { customHomeDefinition } from "@shared/customApiFile";
-import { askedFromAView, askedFromAWebPage, askingViewHas } from "./askedFromAView";
+import { askedFromAView, askingViewHas } from "./askedFromAView";
 import type { CoreServices } from "./coreServices";
 import { ownComputerName } from "./devices/computerName";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
@@ -108,11 +108,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         }
       : {}),
     openExternal: async (url) =>
-      askedFromAWebPage()
-        ? undefined // the page opens its own link from the press (docs/web-view.md)
-        : elsewhere()
-          ? events.emit("inf:app:open-page", { url })
-          : given.openExternal(url),
+      elsewhere() ? events.emit("inf:app:open-page", { url }) : given.openExternal(url),
     // A sign-in page whose browser comes back to this computer's loopback
     // address goes to the computers that control it with its port, so the
     // one the person is at catches the return and hands it here (docs/view.md,

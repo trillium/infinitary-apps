@@ -111,7 +111,7 @@ export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; ref
   if (typeof url !== "string" || !isAllowedOpenExternalUrl(url))
     return { ok: false, refused: true };
   const tab = window.open(url, "_blank");
-  // A tab the browser refused to open: the caller offers the address to copy.
+  // A tab the browser refused to open rejects. The home's own sign-in step then offers the address to copy; a computer's Open the link shows nothing.
   if (!tab)
     // i18n-exempt: read by the caller, which shows its own words
     throw new Error("The browser did not open a new tab.");

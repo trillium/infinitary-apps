@@ -1092,12 +1092,12 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
 
   it("opens no browser on the first mate's computer for a web view page, which shows the link and takes the code", async () => {
     const client = pasteClient();
-    const opened: string[] = [];
-    const { relay } = pasting(async () => "good-code#s1");
-    relay.openExternal = async (url) => void opened.push(url);
+    const { relay, notices } = pasting(async () => "good-code#s1");
+    relay.openExternal = vi.fn();
     await asAWebPage(() => login(computer(accountDir("web-page"), client.run, false), relay));
-    expect(client.seen.browser).toBe(NO_BROWSER);
-    expect(opened).toEqual([]);
+    expect([client.seen.browser, client.seen.pasted]).toEqual([NO_BROWSER, "good-code#s1"]);
+    expect(relay.openExternal).not.toHaveBeenCalled();
+    expect(notices).toContainEqual(expect.objectContaining({ kind: "auth_url", url: CODE_PAGE }));
   });
 
   it("lets the client open its browser for the first mate's own window", async () => {

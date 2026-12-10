@@ -23,6 +23,7 @@ import { parseWithZodRefusal, zodRefusal } from "@shared/zodRefusal";
 import { type Static, type TObject, type TUnsafe, Type } from "typebox";
 import { z } from "zod";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { ClientCopyPageOfHome } from "../clientCopy/export";
 import type { TaskFiles } from "../files/taskFiles";
 import type {
   DownloadArtifactInput,
@@ -560,6 +561,12 @@ export type CrewmateToolDelegate = {
    * own, which asks the home each time.
    */
   files?: TaskFiles;
+  /**
+   * The home's client copy page for this task's crewmate (docs/client-copy.md):
+   * on a computer that runs work, its command asks the home for the page and
+   * writes it there.
+   */
+  clientCopyPage?: ClientCopyPageOfHome;
   /** Metadata only, asked of the home; never a value or use. */
   secretsCatalog?: SecretsCatalog;
   /**

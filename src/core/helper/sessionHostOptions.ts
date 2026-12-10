@@ -110,6 +110,7 @@ export type SessionHostOptions = {
         integrations?: TaskIntegrations;
         load?: boolean;
         files?: TaskFiles;
+        clientCopy?: import("../clientCopy/export").TaskClientCopy;
         secretsCatalog?: SecretsCatalog;
         secrets?: SecretsCommand;
         stops?: boolean;

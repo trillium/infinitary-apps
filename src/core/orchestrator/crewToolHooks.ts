@@ -317,6 +317,7 @@ export class CrewToolHooks {
     | "integrations"
     | "load"
     | "files"
+    | "clientCopyPage"
     | "secrets"
     | "secretsCatalog"
     | "secretUses"
@@ -352,6 +353,10 @@ export class CrewToolHooks {
           ? { integrations: integrations.forTask(task.id) }
           : {}),
         ...(files && machines?.takesFiles?.(machine) ? { files: files.forTask(task.id) } : {}),
+        // Its page is rendered here and written there (docs/client-copy.md).
+        ...(clientCopy && machines?.takesClientCopy?.(machine)
+          ? { clientCopyPage: clientCopy }
+          : {}),
         ...(command ? { secretsCatalog: { list: () => command.list() } } : {}),
         // Its uses are decided here and run there (docs/secrets.md, "On a computer that runs work").
         ...(command && secrets?.elsewhere && machines?.takesSecretUses?.(machine)

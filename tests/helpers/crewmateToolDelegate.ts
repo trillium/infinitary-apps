@@ -135,5 +135,8 @@ export function crewmateToolDelegate(): Required<
       list: async (target) => ({ text: answer("files.list", "folder listed")(target) }),
       copy: async (target) => ({ text: answer("files.copy", "file copied")(target) }),
     },
+    clientCopyPage: {
+      page: async (input) => ({ text: answer("clientCopy.page", "page made")(input) }),
+    },
   };
 }

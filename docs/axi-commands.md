@@ -182,7 +182,7 @@ It never sends anything itself.
 
 ## The client copy command
 
-`infinitary-client-copy-axi` (`src/core/axi/clientCopyCommands.ts`) goes to every task on this Mac and writes one project's client copy (`docs/client-copy.md`).
+`infinitary-client-copy-axi` (`src/core/axi/clientCopyCommands.ts`) goes to every task on this Mac, and to every task on a computer that runs work and lists the `client-copy-command` change, and writes one project's client copy (`docs/client-copy.md`).
 `export "<project name>" --out <file>.html [--title "<heading>"]` answers the file written and the number of tasks on it; the file stays inside the folder the shell was in.
 A missing name or `--out`, a file that is not `.html`, and an unknown or ambiguous project exit 2 (`VALIDATION_ERROR`); Scratch, the personal workspace and a path out of the shell's folder exit 1 (`REFUSED`).
 

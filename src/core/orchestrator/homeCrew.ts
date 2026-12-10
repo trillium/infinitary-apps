@@ -10,7 +10,7 @@ import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
-import type { TaskClientCopy } from "../clientCopy/export";
+import type { ClientCopyPageOfHome, TaskClientCopy } from "../clientCopy/export";
 import { selectorsAttachment } from "../computers/accountChoice";
 import { quotaGateWhere } from "../computers/quotaGateWhere";
 import type { DecisionModels } from "../decisions/decisionModel";
@@ -213,7 +213,7 @@ export function startHomeCrew({
   /** What a /feedback report's command reaches (docs/feedback.md); absent, no crewmate has it. */
   feedback?: FeedbackHost;
   /** What the client copy command writes (docs/client-copy.md); absent, no crewmate has it. */
-  clientCopy?: TaskClientCopy;
+  clientCopy?: TaskClientCopy & ClientCopyPageOfHome;
   leftBehind: ReturnType<LeftoverPrograms["leftBehind"]>;
   loadLine: HomeDevices["loadLine"];
   files: ReturnType<typeof startHomeFiles>;

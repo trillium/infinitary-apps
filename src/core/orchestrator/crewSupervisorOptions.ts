@@ -779,7 +779,8 @@ export type CrewSupervisorOptions = {
    * One project's client copy (docs/client-copy.md): every crewmate on this
    * Mac with a task channel gets `infinitary-client-copy-axi`. Absent, none does.
    */
-  clientCopy?: import("../clientCopy/export").TaskClientCopy;
+  clientCopy?: import("../clientCopy/export").TaskClientCopy &
+    import("../clientCopy/export").ClientCopyPageOfHome;
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `infinitary-stops-axi`. Absent, none does.

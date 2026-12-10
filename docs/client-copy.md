@@ -7,7 +7,7 @@ It is never a plugin read, because `primitives/live-reads.md` keeps no card-cont
 ## The command
 
 `infinitary-client-copy-axi export "<project name>" --out <file>.html [--title "<heading>"]` writes the page and answers the file and the number of tasks it holds (`docs/axi-commands.md`, "The client copy command").
-Every crewmate on this Mac has it.
+Every crewmate has it, on this Mac and on a computer that runs work ("On a computer that runs work" below).
 The project is named by its name or key; Scratch and the personal workspace are refused (exit 1), and an unknown or ambiguous name, a missing `--out` or a file that is not `.html` exits 2.
 The file lands inside the folder the crewmate's shell was in: a path out of it, or through a link out of it, is refused, and an existing file is replaced only when it is a plain file.
 `--title` is the page's heading; without it the heading is the catalog's "Project update", so the page never names the project unless the caller does.
@@ -28,9 +28,16 @@ Every task of the project with at least one closed card of the crew's own is lis
 A card is listed when a crewmate or the first mate wrote it and it ended in a choice or a dismissal; a card the host raised (a stall, an integration or secret approval) and a card its author withdrew are not.
 A task the host raised for delivery machinery is not listed.
 
-The page never carries a model, provider, account, computer, folder path, cost, usage, thread line, report, evidence or another project's key or tasks, and the projection has no field for any of them.
+The projection has no field for a model, provider, account, computer, folder path, cost, usage, thread line, report, evidence or another project's key or tasks, so the host never writes one.
+A card body's own words are the crew's and pass as written, so a body can name any of them; the Client copies runbook's read of the bodies is what checks those words before a copy is sent.
 The captain's own words are not on it either: an answer shows the labels of the options picked, never a value typed into a question, the words written under Something else or the card's own field.
 A card body is the crew's own and passes as written: no scrubbing reads it, so the card's author is responsible for what it says, as for any card.
+
+## On a computer that runs work
+
+A crewmate on another computer has the command when that computer lists the `client-copy-command` contract change; an older one has none, and its crewmate hears the command is missing.
+The command checks the target file where the shell is, asks the home for the page with the work request `inf:work:client-copy`, and writes the answer there.
+The home renders the page from its own stores, so the pictures and tasks never leave it except inside the page, and a task on any computer exports the same copy.
 
 ## The page
 
@@ -43,4 +50,4 @@ The page is worded in the app's language and direction, and its dates in that la
 
 ## Tests
 
-`src/core/clientCopy/clientCopy.test.ts` holds the never-list (each forbidden value is seeded in a field the projection must not read and is absent from the page), the schema refusing an outside field, the author and ending filters, the labels-only answers, picture inlining, the page's policy and the export's refusals.
+`src/core/clientCopy/clientCopy.test.ts` holds the never-list (a model, provider, account, computer, folder path, report, thread line, other project's task and the captain's written-in words are each seeded in the real field a leak would read, and are absent from the page), the schema refusing an outside field, the author and ending filters, the labels-only answers, picture inlining, the page's policy and the export's refusals.

@@ -9,7 +9,7 @@ import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { clientCopyExport } from "./export";
+import { clientCopyAskedOfHome, clientCopyExport } from "./export";
 import {
   buildClientCopy,
   type ClientCopySource,
@@ -32,7 +32,6 @@ const SECRETS = {
   account: "acct_secret_7d58",
   computer: "studio-secret-mac",
   path: "/Users/secret/worktrees/portage",
-  cost: "USD 41.07",
   thread: "thread-line-secret",
   report: "report-secret-text",
   otherProject: "OTHER-9",
@@ -66,7 +65,19 @@ function pastCard(over: Partial<PastCard> & { id: string }): PastCard {
 }
 
 function record(db: TaskService, id: string, title: string, repoId: string) {
-  return seedTask(db, { id, title, repoId, status: "running", outcome: SECRETS.report });
+  // Each never-list value lives in the real field a leak would read it from.
+  return seedTask(db, {
+    id,
+    title,
+    repoId,
+    status: "running",
+    outcome: SECRETS.report,
+    worktreeDir: SECRETS.path,
+    repoDir: SECRETS.path,
+    accountId: SECRETS.account,
+    deviceId: SECRETS.computer,
+    model: { provider: "anthropic-secret-provider", id: SECRETS.model },
+  });
 }
 
 function sourceOf(tasks: TaskService, cards: Record<string, PastCard[]>, open: string[] = []) {
@@ -264,7 +275,7 @@ describe("client copy export", () => {
     db.prepare(
       "INSERT INTO repos (id, path, name, added_at, setup_kind, delivery, autonomy, kind) VALUES ('mine', '/w', 'mine', 1, 'adopt', 'local-only', 0, 'personal')",
     ).run();
-    return { db, tasks, cards, home, run, paths };
+    return { db, tasks, cards, home, run };
   }
 
   function closeCard(
@@ -290,7 +301,7 @@ describe("client copy export", () => {
   }
 
   it("writes the project's closed-card tasks, newest first, inlining a kept picture", async () => {
-    const { tasks, cards, home, run, paths } = exporter();
+    const { tasks, cards, home, run } = exporter();
     record(tasks, "t1", "Booking form", "portage");
     record(tasks, "t2", "Itinerary page", "portage");
     seedTask(tasks, { id: "o1", title: "Other client task", repoId: "other", status: "running" });
@@ -304,7 +315,6 @@ describe("client copy export", () => {
     closeCard(cards, "c2", "t2", "firstmate");
     closeCard(cards, "c3", "o1", "crewmate");
     closeCard(cards, "c4", "t2", "host");
-    expect(paths).toBeDefined();
     const answer = await run.export({
       project: "portage forward",
       out: "copy.html",
@@ -320,6 +330,25 @@ describe("client copy export", () => {
     expect(page).not.toContain("Card c4");
     expect(page).toContain("data:image/png;base64,iVBORw==");
     expect(page).not.toContain("app-frame:");
+  });
+
+  it("writes a page the home rendered into the folder of a shell on another computer", async () => {
+    const { tasks, cards, home, run } = exporter();
+    record(tasks, "t1", "Booking form", "portage");
+    closeCard(cards, "c1", "t1", "crewmate");
+    const there = realpathSync(scratchDir("client-copy-there-"));
+    // The other computer holds no stores: it only asks the home for the page.
+    const remote = clientCopyAskedOfHome(run);
+    const answer = await remote.export({
+      project: "Portage Forward",
+      out: "copy.html",
+      cwd: there,
+    });
+    expect(answer.data).toEqual({ file: join(there, "copy.html"), tasks: 1 });
+    expect(readFileSync(join(there, "copy.html"), "utf8")).toContain("Booking form");
+    expect(() => readFileSync(join(home, "copy.html"))).toThrow();
+    const refused = await remote.export({ project: "Scratch", out: "copy.html", cwd: there });
+    expect(refused.refused).toBe("refused");
   });
 
   it("refuses Scratch, the personal workspace, an unknown project and unsafe targets", async () => {

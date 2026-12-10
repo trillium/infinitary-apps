@@ -123,6 +123,9 @@ export const SESSION_COPY_FROM_MAX = 1024;
 /** A card picture's or project font's bytes, base64: room for the card tool's 8 MiB cap. */
 const PICTURE_DATA_MAX_CHARS = 11_200_000;
 
+/** A client copy page's HTML, inside the connection's 64 MiB frame with room for its envelope. */
+export const CLIENT_COPY_PAGE_MAX_CHARS = 48_000_000;
+
 /** One piece of a demo recording, base64: room for `CARD_MEDIA_PIECE_BYTES`. */
 const RECORDING_PIECE_MAX_CHARS = Math.ceil(CARD_MEDIA_PIECE_BYTES / 3) * 4;
 /** A demo recording's whole size: the card tool's 16 MiB cap. */
@@ -285,6 +288,13 @@ export const placedSpecSchema = z.object({
    * channel.
    */
   files: z.boolean().optional(),
+  /**
+   * The task's crewmate writes a client copy through
+   * `infinitary-client-copy-axi` in its shell there, the page rendered by the
+   * home (`inf:work:client-copy`; docs/client-copy.md). The home sends it only
+   * to a computer that lists `client-copy-command`.
+   */
+  clientCopy: z.boolean().optional(),
   /** The home grants this computer's load command (docs/heavy-runs.md). */
   load: z.boolean().optional(),
   stops: z.boolean().optional(), // infinitary-stops-axi there (docs/leftover-programs.md)
@@ -525,6 +535,26 @@ export const workRequests = {
     repeats: "safe",
     request: asked({ input: z.object({ target: z.string().min(1).max(4200) }) }),
     response: filesAnswerSchema,
+  },
+  /**
+   * The client copy command's page (docs/client-copy.md): the home renders one
+   * project's client copy and answers its HTML, which the computer writes into
+   * the crewmate's folder. Nothing changes at the home.
+   */
+  "inf:work:client-copy": {
+    effect: "read",
+    request: asked({
+      input: z.object({
+        project: z.string().min(1).max(200),
+        title: z.string().max(200).optional(),
+      }),
+    }),
+    response: z.object({
+      html: z.string().max(CLIENT_COPY_PAGE_MAX_CHARS).optional(),
+      tasks: z.number().int().nonnegative().optional(),
+      text: z.string().optional(),
+      refused: z.enum(["refused", "invalid"]).optional(),
+    }),
   },
   // The Secrets command's requests there (docs/secrets.md, "On a computer that runs work").
   ...secretWorkRequests,

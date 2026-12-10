@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `87efad395` `eaa9d283a` `ba093c0af` `eeb7f6aef` `ec4c7310e` `ef4b3fb9d`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c`
 - Upstream change: `5722a7047` `9c0f2a891`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
@@ -25,10 +25,10 @@ Upstream's 5722a7047 split services.ts along its owners. Its replacement for the
 
 ## For the merge
 
-eeb7f6aef re-points the fork's card-diagram assertion in piResources.test.ts at the first mate's figures guide, where upstream moved the sentence; ec4c7310e counts the merged placement flag in the second-copies ledger. Drop both when upstream carries the diagram sentence itself. ef4b3fb9d drops the fork's whole-file 15 s timeout in crewPrograms.test.ts, which upstream's per-test COMBINE_BUDGET replaces.
+c8823ea9c, the squash-landed merge of upstream 7fdd090c2, re-points the fork's card-diagram assertion in piResources.test.ts at the first mate's figures guide, where upstream moved the sentence, and counts the merged placement flag in the second-copies ledger. Drop both when upstream carries the diagram sentence itself. It also drops the fork's whole-file 15 s timeout in crewPrograms.test.ts, which upstream's per-test COMBINE_BUDGET replaces.
 
 The placed-session half of bcf640bd9 and the task card reader move (5c40db02c) are already dropped, by a80307f93. Nothing else here is replaced: keep homeClaude.ts and the connectors section move, and re-check the size lines of services.ts and IntegrationsTab.tsx after the next merge.
 
-The next upstream merge (7fdd090c2) took a5f147b70 as its base, because a80307f93 is a squash and git still names 5eb7f2a92 as the merge base, which makes hundreds of files conflict. The commit that records a5f147b70 as already carried changes no file; the merge after it resolved about 25 source files by keeping both sides and rebuilt every generated file with its script.
+The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is a squash and git still names 5eb7f2a92 as the merge base, which makes hundreds of files conflict. The commit that recorded a5f147b70 as already carried changed no file; the merge after it resolved about 25 source files by keeping both sides and rebuilt every generated file with its script. The squash flattened both merges, so upstream-sync.md records the upstream commit the fork carries.
 
-87efad395 (after the merge of upstream 7fdd090c2) keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
+c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.

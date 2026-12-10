@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-squash-commit",
+      "reason": "Names the squash-landed upstream merge in the fork's .capabilities folder in place of its branch's own commits, which the squash left off main; it changes no code a person runs."
+    }
+  ]
+}

@@ -45,8 +45,8 @@ function lineWidthOf(text: string): number {
   return cellsOfText(text) * LINE_CELL_PX;
 }
 
-// A tiny epsilon keeps 196 / 8.4 = 23.33 and 196 / 7.5 = 26.13 from losing a
-// cell to binary rounding when the quotient is a whole number.
+// A tiny epsilon keeps a width that holds a whole number of cells from losing one to
+// binary rounding: 512.4 / 8.4 is 60.99999999999999, which floors to 60 cells, not 61.
 function cellsThatFit(widthPx: number, cellPx: number): number {
   return Math.max(1, Math.floor(widthPx / cellPx + 1e-9));
 }

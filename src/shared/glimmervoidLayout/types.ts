@@ -1,6 +1,29 @@
-// The shapes the copied wire router reads and writes. Glimmervoid declares them
-// as zod contracts beside its board model; this module keeps only the fields
-// the router touches, as plain types, so it needs no schema library.
+/*
+ * Third-party material, adapted: the shapes the copied wire router reads and writes, as plain
+ * types. Glimmervoid (https://github.com/johncwaters/glimmervoid, commit 4daa9bdb4) declares them
+ * as zod contracts: LaidOutWire, RememberedRoute and LayoutWarning in
+ * shared/contracts/whiteboard-tiles.ts, Wire in shared/contracts/whiteboard.ts, and the warning
+ * cap in shared/whiteboard-constants.ts. Only the fields the router touches are kept.
+ * MIT License, Copyright (c) 2026 John C. Waters
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 
 interface Rect {
   x: number;
@@ -79,7 +102,7 @@ interface LayoutWarning {
 
 // The one limit the router reads: how many warnings it lists before
 // summarising the rest.
-const ROUTER_SETTINGS = Object.freeze({ layoutWarnings: 20 });
+const WHITEBOARD_LIMITS = Object.freeze({ layoutWarnings: 20 });
 
 export type {
   LaidOutWire,
@@ -93,4 +116,4 @@ export type {
   WirePoint,
   WireTone,
 };
-export { ROUTER_SETTINGS };
+export { WHITEBOARD_LIMITS };

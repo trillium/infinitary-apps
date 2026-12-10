@@ -1,6 +1,6 @@
 /*
  * Third-party material: copied from Glimmervoid (https://github.com/johncwaters/glimmervoid),
- * commit 4daa9bdb4, src/shared/generator-steps.ts
+ * commit 4daa9bdb4, shared/generator-steps.ts
  * MIT License, Copyright (c) 2026 John C. Waters
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-// Edited here: import paths only; the file is otherwise as copied.
+// Copied unchanged.
 function drained<Value>(steps: Generator<void, Value>): Value {
   let step = steps.next();
   while (!step.done) step = steps.next();

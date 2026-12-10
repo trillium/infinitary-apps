@@ -1,9 +1,8 @@
 /*
- * Third-party material, adapted: the placement and plan parts of Glimmervoid's
- * whiteboard-layout-core.ts and whiteboard-plan-core.ts (https://github.com/johncwaters/glimmervoid,
- * commit 4daa9bdb4, src/shared/). Rewritten here to take plain data instead of a
- * stored board, to budget text in a mono face, to place a box near another, and
- * to treat frame edges as obstacles.
+ * Third-party material, adapted: the step-band planning of Glimmervoid's
+ * whiteboard-plan-core.ts (https://github.com/johncwaters/glimmervoid, commit 4daa9bdb4,
+ * shared/whiteboard-plan-core.ts): dependency levels, row order by barycenter and step labels.
+ * Rewritten here to read wires and plain step boxes instead of a stored board.
  * MIT License, Copyright (c) 2026 John C. Waters
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy

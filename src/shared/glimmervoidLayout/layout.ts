@@ -1,9 +1,9 @@
 /*
- * Third-party material, adapted: the placement and plan parts of Glimmervoid's
- * whiteboard-layout-core.ts and whiteboard-plan-core.ts (https://github.com/johncwaters/glimmervoid,
- * commit 4daa9bdb4, src/shared/). Rewritten here to take plain data instead of a
- * stored board, to budget text in a mono face, to place a box near another, and
- * to treat frame edges as obstacles.
+ * Third-party material, adapted: the placement parts of Glimmervoid's
+ * whiteboard-layout-core.ts (https://github.com/johncwaters/glimmervoid, commit 4daa9bdb4,
+ * shared/whiteboard-layout-core.ts), with the step band of shared/whiteboard-plan-core.ts in plan.ts.
+ * Rewritten here to take plain data instead of a stored board, to budget text in a mono face,
+ * to treat frame edges as obstacles and to place a box near another in the same pass.
  * MIT License, Copyright (c) 2026 John C. Waters
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -69,8 +69,7 @@ const OVERLAP_CELL_SIZE = 256;
 const SOFT_BREAK_CHARS = "_./:,-";
 const DEFAULT_NEAR_GAP = 60;
 const FITTED_BOX_WIDTH_STEP = 20;
-const LAST_WIDTH_TRIED_FOR_TITLE = 960;
-const FRAME_ROUTING_PASSES = 2;
+const TITLE_FIT_WIDTH_MAX = 960;
 
 type DiagramPlace =
   | { at: WirePoint }
@@ -273,7 +272,7 @@ function titleCutWarningOf(sized: SizedBox): LayoutWarning | null {
   let fittingWidth: number | null = null;
   for (
     let candidate = width + FITTED_BOX_WIDTH_STEP;
-    candidate <= LAST_WIDTH_TRIED_FOR_TITLE;
+    candidate <= TITLE_FIT_WIDTH_MAX;
     candidate += FITTED_BOX_WIDTH_STEP
   ) {
     if (!boxTextAt(box, candidate).isTitleCutMidWord) {
@@ -324,8 +323,9 @@ function nearPosition(
   }
 }
 
-function byOrderThenId(left: SizedBox, right: SizedBox): number {
-  return (left.box.order ?? 0) - (right.box.order ?? 0) || left.box.id.localeCompare(right.box.id);
+// Array sort is stable, so boxes with no order or the same order keep the order they were written in.
+function byOrder(left: SizedBox, right: SizedBox): number {
+  return (left.box.order ?? 0) - (right.box.order ?? 0);
 }
 
 interface StepBand {
@@ -369,32 +369,14 @@ function rightmostEdgeOf(boxesById: ReadonlyMap<string, LaidOutBox>): number {
   );
 }
 
-// The step band first, then boxes at a point (shifted down below the band), then
-// boxes near another, then the aside stack to the right of everything.
-function placedBoxesOf(
-  sizedById: ReadonlyMap<string, SizedBox>,
-  band: StepBand,
-): Map<string, LaidOutBox> {
-  const boxesById = new Map<string, LaidOutBox>();
-  const pinnedOffsetY = band.bottom - MARGIN;
-  const sizedBoxes = [...sizedById.values()].sort(byOrderThenId);
-  for (const sized of sizedBoxes) {
-    const bandPosition = band.positionById.get(sized.box.id);
-    if (bandPosition)
-      boxesById.set(
-        sized.box.id,
-        placedAt(sized, bandPosition.x, bandPosition.y, band.labelById.get(sized.box.id) ?? null),
-      );
-    if (typeof sized.box.place === "object" && "at" in sized.box.place) {
-      boxesById.set(
-        sized.box.id,
-        placedAt(sized, sized.box.place.at.x, sized.box.place.at.y + pinnedOffsetY, null),
-      );
-    }
-  }
-  let pending = sizedBoxes.filter(
-    (sized) => typeof sized.box.place === "object" && "near" in sized.box.place,
-  );
+// Places each box beside its target once the target is placed, so a chain of boxes
+// near boxes that are near others resolves in any written order. Returns the boxes
+// whose targets never got placed; the aside column may place some of those targets.
+function placedNear(
+  pendingBoxes: readonly SizedBox[],
+  boxesById: Map<string, LaidOutBox>,
+): SizedBox[] {
+  let pending = pendingBoxes;
   while (pending.length > 0) {
     const stillPending: SizedBox[] = [];
     for (const sized of pending) {
@@ -415,19 +397,52 @@ function placedBoxesOf(
         placedAt(sized, Math.round(position.x), Math.round(position.y), null),
       );
     }
-    if (stillPending.length === pending.length) {
-      throw new DiagramInputError(
-        `boxes ${stillPending.map((sized) => sized.box.id).join(", ")} are placed near boxes that are never placed, or near each other in a circle`,
-      );
-    }
+    if (stillPending.length === pending.length) return stillPending;
     pending = stillPending;
   }
+  return [];
+}
+
+// The step band first, then boxes at a point (shifted down below the band), then
+// boxes near another, then the aside stack to the right of everything, then any box
+// near an aside box.
+function placedBoxesOf(
+  sizedById: ReadonlyMap<string, SizedBox>,
+  band: StepBand,
+): Map<string, LaidOutBox> {
+  const boxesById = new Map<string, LaidOutBox>();
+  const pinnedOffsetY = band.bottom - MARGIN;
+  const sizedBoxes = [...sizedById.values()].sort(byOrder);
+  for (const sized of sizedBoxes) {
+    const bandPosition = band.positionById.get(sized.box.id);
+    if (bandPosition)
+      boxesById.set(
+        sized.box.id,
+        placedAt(sized, bandPosition.x, bandPosition.y, band.labelById.get(sized.box.id) ?? null),
+      );
+    if (typeof sized.box.place === "object" && "at" in sized.box.place) {
+      boxesById.set(
+        sized.box.id,
+        placedAt(sized, sized.box.place.at.x, sized.box.place.at.y + pinnedOffsetY, null),
+      );
+    }
+  }
+  const stuck = placedNear(
+    sizedBoxes.filter((sized) => typeof sized.box.place === "object" && "near" in sized.box.place),
+    boxesById,
+  );
   const asideBoxes = sizedBoxes.filter((sized) => sized.box.place === "aside");
   const stackX = boxesById.size > 0 ? Math.round(rightmostEdgeOf(boxesById) + FREE_GAP) : MARGIN;
   let nextY = band.bottom;
   for (const sized of asideBoxes) {
     boxesById.set(sized.box.id, placedAt(sized, stackX, nextY, null));
     nextY += sized.height + BOX_GAP;
+  }
+  const leftover = placedNear(stuck, boxesById);
+  if (leftover.length > 0) {
+    throw new DiagramInputError(
+      `boxes ${leftover.map((sized) => sized.box.id).join(", ")} are placed near boxes that are never placed, or near each other in a circle`,
+    );
   }
   return boxesById;
 }
@@ -497,7 +512,6 @@ function wireExtentsByFrameId(
   frames: readonly DiagramFrame[],
   wires: readonly Wire[],
   laidOutWires: readonly LaidOutWire[],
-  wireExtentOf: (wire: LaidOutWire) => Rect | null,
 ): Map<string, Rect[]> {
   const wireById = new Map(wires.map((wire) => [wire.id, wire]));
   const extentsByFrameId = new Map<string, Rect[]>();
@@ -664,31 +678,8 @@ function layoutDiagram(input: DiagramInput): DiagramLayout {
   const edgeObstaclesOf = (frames: readonly LaidOutFrame[]): SoftObstacle[] =>
     frames.flatMap(frameEdgesOf).map((edge) => ({ ...edge, innerBoxIds: new Set<string>() }));
 
-  // Frames grow around the wires that stay inside them, so a first routing only
-  // knows the edges around the boxes. A second routing treats the grown edges as
-  // obstacles, so no wire label sits on a frame line.
-  let edgeFrames = framesAroundBoxes;
-  let routing = drained(
-    routingWires(
-      {
-        wires,
-        boxesById,
-        softObstacles: [...titleObstacles, ...edgeObstaclesOf(edgeFrames)],
-        contentTop,
-      },
-      null,
-    ),
-  );
-  let frames = framesAround(diagramFrames, wires, boxesById, routing.wires);
-  for (
-    let pass = 1;
-    pass < FRAME_ROUTING_PASSES &&
-    frames.length > 0 &&
-    frames.some((frame, index) => !sameRect(frame, edgeFrames[index] ?? frame));
-    pass += 1
-  ) {
-    edgeFrames = frames;
-    routing = drained(
+  const routedAround = (edgeFrames: readonly LaidOutFrame[]) =>
+    drained(
       routingWires(
         {
           wires,
@@ -699,14 +690,21 @@ function layoutDiagram(input: DiagramInput): DiagramLayout {
         null,
       ),
     );
-    frames = framesAround(diagramFrames, wires, boxesById, routing.wires);
+
+  // Frames grow around the wires that stay inside them, so the first routing only
+  // knows the edges around the boxes. When a frame did grow, route once more with its
+  // grown edges as obstacles. That second routing can move a wire and grow a frame
+  // again, so a label can still meet a final edge; the edges drawn are the last ones.
+  let routing = routedAround(framesAroundBoxes);
+  let frames = framesAround(routing.wires);
+  if (frames.some((frame, index) => !sameRect(frame, framesAroundBoxes[index] ?? frame))) {
+    routing = routedAround(frames);
+    frames = framesAround(routing.wires);
   }
   const boxes = [...boxesById.values()];
   const placementWarnings = [
     ...overlapWarnings(boxesById, frames, diagramFrames),
-    ...[...sizedById.values()].flatMap((sized) =>
-      boxesById.has(sized.box.id) ? (titleCutWarningOf(sized) ?? []) : [],
-    ),
+    ...[...sizedById.values()].flatMap((sized) => titleCutWarningOf(sized) ?? []),
   ];
   const warningLists: WarningList[] = [
     ...routing.collectWarnings(),
@@ -720,15 +718,10 @@ function layoutDiagram(input: DiagramInput): DiagramLayout {
     warnings: cappedWarningLists(warningLists),
   };
 
-  function framesAround(
-    frameList: readonly DiagramFrame[],
-    wireList: readonly Wire[],
-    boxMap: ReadonlyMap<string, LaidOutBox>,
-    laidOutWires: readonly LaidOutWire[],
-  ): LaidOutFrame[] {
-    const extents = wireExtentsByFrameId(frameList, wireList, laidOutWires, wireExtentOf);
-    return frameList.flatMap(
-      (frame) => laidOutFrameOf(frame, boxMap, extents.get(frame.id) ?? []) ?? [],
+  function framesAround(laidOutWires: readonly LaidOutWire[]): LaidOutFrame[] {
+    const extents = wireExtentsByFrameId(diagramFrames, wires, laidOutWires);
+    return diagramFrames.flatMap(
+      (frame) => laidOutFrameOf(frame, boxesById, extents.get(frame.id) ?? []) ?? [],
     );
   }
 }

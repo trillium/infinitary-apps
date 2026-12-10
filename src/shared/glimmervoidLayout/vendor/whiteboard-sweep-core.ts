@@ -1,6 +1,6 @@
 /*
  * Third-party material: copied from Glimmervoid (https://github.com/johncwaters/glimmervoid),
- * commit 4daa9bdb4, src/shared/whiteboard-sweep-core.ts
+ * commit 4daa9bdb4, shared/whiteboard-sweep-core.ts
  * MIT License, Copyright (c) 2026 John C. Waters
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy

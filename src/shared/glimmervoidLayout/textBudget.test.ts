@@ -24,8 +24,9 @@ describe("the mono text budget", () => {
     expect(cellsThatFit(196, lineWidthOf("a"))).toBe(26);
   });
 
-  it("keeps a cell that a whole-number quotient would lose to rounding", () => {
-    expect(cellsThatFit(75, 7.5)).toBe(10);
+  it("keeps a cell that binary rounding would lose", () => {
+    // 512.4 / 8.4 evaluates to 60.99999999999999, which floors to 60 without the epsilon.
+    expect(cellsThatFit(512.4, 8.4)).toBe(61);
     expect(cellsThatFit(1, 7.5)).toBe(1);
   });
 });

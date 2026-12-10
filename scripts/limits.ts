@@ -931,9 +931,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MIN_TRACK_SPACING: physical(
       "wires sharing a lane are spread only when they can sit at least 2 pixels apart; a lane too tight keeps them together",
     ),
-    MAX_GAP_REACH: physical(
-      "a shared lane is nudged only within 160 pixels of its line, so it stays in its own corridor; the wire stays where the router put it",
-    ),
   },
   "src/shared/glimmervoidLayout/vendor/whiteboard-route-core.ts": {
     MAX_WIRES_FOR_LOCAL_ROUTING: physical(
@@ -944,9 +941,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     MAX_RECTS_FOR_DIRECT_SCAN: physical(
       "past 64 changed rects the router finds the touched wire pieces with a sweep instead of a pairwise scan; the answer is the same, only faster",
-    ),
-    SIDE_PORT_MAX_DROP: physical(
-      "a side's first wire port sits at most 31 pixels below the top of a tall box, so wires stay near its title; a taller box still takes its wires",
     ),
   },
   "src/shared/glimmervoidLayout/vendor/whiteboard-visibility-core.ts": {
@@ -1154,8 +1148,18 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
 
 /** Each limit that rests on a number the app made up, by file, with its way out ("none yet" when it has none). */
 export const BASELINE: Record<string, Record<string, string>> = {
+  "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {
+    MAX_GAP_REACH: "a shared lane is nudged only within 160 pixels of its line; the wire stays where the router put it",
+  },
   "src/shared/glimmervoidLayout/vendor/whiteboard-route-core.ts": {
     MAX_BENDS: "a wire bent more than 6 times is warned in words naming its bend count; move the boxes or give the wire a side",
+    SIDE_PORT_MAX_DROP: "a side's first wire port sits at most 31 pixels below the top of a tall box; a taller box still takes its wires",
+  },
+  "src/shared/glimmervoidLayout/layout.ts": {
+    TITLE_FIT_WIDTH_MAX: "the warning for a cut title names a fitting width up to 960; past that it says only that the title is cut, so shorten it",
+  },
+  "src/shared/glimmervoidLayout/types.ts": {
+    WHITEBOARD_LIMITS: "past 20 warnings the list ends with a count of the rest; fix the first and draw again",
   },
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",

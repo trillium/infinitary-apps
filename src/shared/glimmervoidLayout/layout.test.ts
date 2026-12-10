@@ -165,6 +165,32 @@ describe("placing boxes aside", () => {
     });
   });
 
+  it("stacks boxes with no order in the order they were written, not by id", () => {
+    const layout = layoutDiagram({
+      boxes: [
+        { id: "zebra", title: "Zebra", place: "aside" },
+        { id: "apple", title: "Apple", place: "aside" },
+      ],
+    });
+    expect(boxNamed(layout, "zebra").y).toBe(40);
+    expect(boxNamed(layout, "apple").y).toBe(40 + 44 + 30);
+  });
+
+  it("places a box near an aside box beside it", () => {
+    const layout = layoutDiagram({
+      boxes: [
+        { id: "main", title: "Main", place: at(40, 40) },
+        { id: "remark", title: "Remark", place: "aside" },
+        { id: "reply", title: "Reply", place: { near: { of: "remark", side: "bottom", gap: 30 } } },
+      ],
+    });
+    const remark = boxNamed(layout, "remark");
+    expect({ x: boxNamed(layout, "reply").x, y: boxNamed(layout, "reply").y }).toEqual({
+      x: remark.x,
+      y: remark.y + remark.height + 30,
+    });
+  });
+
   it("starts at the margin when there is nothing else", () => {
     const layout = layoutDiagram({ boxes: [{ id: "only", title: "Only note", place: "aside" }] });
     expect({ x: boxNamed(layout, "only").x, y: boxNamed(layout, "only").y }).toEqual({
@@ -388,9 +414,20 @@ describe("text in boxes", () => {
     expect(layout.warnings).toEqual([]);
   });
 
-  it("measures a wire label in the same budget, 7.5px a cell, so a wide label needs more room", () => {
-    expect(lineWidthOf("写入")).toBe(30);
-    expect(lineWidthOf("write")).toBe(37.5);
+  it("measures a wire label at 7.5px a cell, so eight cells need 60 of a 56 wide gap that 6.6px would hold", () => {
+    const labelled = (label: string) =>
+      layoutDiagram({
+        boxes: [
+          { id: "a", title: "A", place: at(40, 40) },
+          { id: "b", title: "B", place: { near: { of: "a", side: "right", gap: 56 } } },
+        ],
+        wires: [{ id: "w", from: "a", to: "b", label }],
+      }).warnings;
+    // "write-up" is 8 cells: 60px here, 53px at 6.6px a character.
+    expect(labelled("write-up")).toEqual(['wire w label "write-up" has no clear spot']);
+    // Four wide characters are also 8 cells, where four Latin letters are 4.
+    expect(labelled("写入写入")).toEqual(['wire w label "写入写入" has no clear spot']);
+    expect(labelled("abcd")).toEqual([]);
   });
 });
 
@@ -456,6 +493,28 @@ describe("warnings", () => {
       ],
     });
     expect(layout.warnings).toEqual(["wire ad crosses wire bc"]);
+  });
+
+  it("says wires overlap when two dependencies share a lane between rows", () => {
+    const grid = Array.from(
+      { length: 9 },
+      (_, index): DiagramBox => ({
+        id: `b${index}`,
+        title: `Box ${index}`,
+        place: at(40 + (index % 3) * 320, 40 + Math.floor(index / 3) * 140),
+      }),
+    );
+    const layout = layoutDiagram({
+      boxes: grid,
+      wires: [
+        { id: "w0", from: "b8", to: "b0", dashed: true, tone: "fail" },
+        { id: "w1", from: "b6", to: "b4", dashed: true },
+        { id: "w2", from: "b6", to: "b4", tone: "fail" },
+        { id: "w3", from: "b3", to: "b1" },
+      ],
+    });
+    // w1 and w3 both turn at x 310, over y 195 to 202.
+    expect(layout.warnings).toContain("wire w1 overlaps wire w3");
   });
 
   it("says a wire found no clear route when boxes are piled on each other", () => {

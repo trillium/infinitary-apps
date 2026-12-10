@@ -1,6 +1,6 @@
 /*
  * Third-party material: copied from Glimmervoid (https://github.com/johncwaters/glimmervoid),
- * commit 4daa9bdb4, src/shared/whiteboard-route-core.ts
+ * commit 4daa9bdb4, shared/whiteboard-route-core.ts
  * MIT License, Copyright (c) 2026 John C. Waters
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,10 +21,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-// Edited here: import paths, the WHITEBOARD_LIMITS object renamed ROUTER_SETTINGS, i18n-exempt
-// notes on warning text, and labelWidthOf measures a label in the mono text budget
-// (textBudget.ts) instead of 6.6px a character. Otherwise as copied.
-import { ROUTER_SETTINGS } from '../types.ts';
+// Edited here: import paths, i18n-exempt notes on warning text, and labelWidthOf measures a
+// label in the mono text budget (textBudget.ts) instead of 6.6px a character. Otherwise as copied.
+import { WHITEBOARD_LIMITS } from '../types.ts';
 import type { Wire, WireEnd } from '../types.ts';
 import type { LayoutWarning, RememberedRoute } from '../types.ts';
 import type { PlacedBox, LaidOutWire, Rect } from '../types.ts';
@@ -350,7 +349,7 @@ function warningListOf(warnings: readonly LayoutWarning[]): WarningList {
 
 function cappedWarningLists(lists: readonly WarningList[]): string[] {
   const total = lists.reduce((sum, list) => sum + list.count, 0);
-  const shownCount = total <= ROUTER_SETTINGS.layoutWarnings ? total : ROUTER_SETTINGS.layoutWarnings - 1;
+  const shownCount = total <= WHITEBOARD_LIMITS.layoutWarnings ? total : WHITEBOARD_LIMITS.layoutWarnings - 1;
   const shown: string[] = [];
   for (const list of lists) {
     for (let index = 0; index < list.count && shown.length < shownCount; index += 1) shown.push(list.warningAt(index).text);

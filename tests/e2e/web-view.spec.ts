@@ -392,7 +392,10 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     expect((sendBox?.x ?? 0) + (sendBox?.width ?? 0) / 2).toBeGreaterThan(
       (footBox?.x ?? 0) + (footBox?.width ?? 0) / 2,
     );
-    await box.fill("");
+    // A tap on the send button sends it: the field empties.
+    await foot.locator("button").last().tap();
+    await expect(box).toHaveValue("");
+    expect(await keyMarks()).toBe(0);
 
     // Settings: the list in the iPhone app's names and order, then a page at the full width, then Back.
     await page.getByRole("button", { name: "Settings", exact: true }).tap();

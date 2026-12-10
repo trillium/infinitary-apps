@@ -168,7 +168,7 @@ export const Row = memo(function Row({
       <span className="title" data-now-title="">
         <span className="title-key" data-now-title-key="">
           {drawn}
-        </span>{" "}
+        </span>
         <span data-now-title-text="">{task.title}</span>
         {word && (
           <span className="word" data-now-word={word}>

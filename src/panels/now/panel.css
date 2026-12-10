@@ -267,6 +267,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: bottom;
+  /* The gap to the title: the monospace space the key drew before the cap needed it outside the clipped box. */
+  margin-inline-end: 1ch;
 }
 .word {
   color: var(--fg-3);

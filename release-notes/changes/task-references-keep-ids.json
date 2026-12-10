@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "task-references-keep-ids",
+      "reason": "Repairs an unreleased regression from writing task keys with the project's name: a new task's reference written as a task id stays that id again, so by-id readers and their tests pass; also updates a core settings test for the new task-key-names line. Nobody running a release met the regression."
+    }
+  ]
+}

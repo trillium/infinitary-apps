@@ -8,7 +8,7 @@
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 BASE=5eb7f2a92
-TIP=${1:-7661670cb}
+TIP=${1:-86aa6e7ec}
 RELEASE=df7f49162
 dir=.capabilities
 fail=0

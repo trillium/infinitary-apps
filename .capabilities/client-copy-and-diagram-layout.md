@@ -1,12 +1,12 @@
 # Client copy export and Glimmervoid diagram layout
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `f118c3d8f` `503dfc859` `b75a901ec`
+- Commits: `f118c3d8f` `503dfc859` `b75a901ec` `86aa6e7ec`
 - Upstream change: none
 
 ## What
 
-One project's decisions and progress export as a read-only page by infinitary-client-copy-axi; pictures draw whole on the exported page. A pure layout module brings in Glimmervoid's wire router and box placement for diagrams.
+One project's decisions and progress export as a read-only page by infinitary-client-copy-axi; pictures draw whole on the exported page, and a picture group marked new shows the same whole New tag as a single new picture on cards in the desktop and phone apps and on exported pages. A pure layout module brings in Glimmervoid's wire router and box placement for diagrams.
 
 ## Why
 
@@ -18,7 +18,7 @@ src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, res
 
 ## Checked against upstream
 
-git grep for clientCopy, client copy and glimmervoid over upstream main finds nothing.
+git grep for clientCopy, client copy and glimmervoid over upstream main finds nothing. Upstream main has no release note for the New tag on a picture group (86aa6e7ec is fork-only).
 
 ## For the merge
 

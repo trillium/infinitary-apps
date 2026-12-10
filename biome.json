@@ -741,6 +741,7 @@
         "!tests/release-workflows-windows-actions.test.ts",
         "!tests/release-publication.test.ts",
         "!tests/release-notes.test.ts",
+        "!tests/verify-fork-release-cli.test.ts",
         "!tests/requested-version.test.ts",
         "!tests/replay-captain-session.test.ts",
         "!tests/replay-synthetic-recordings.test.ts",

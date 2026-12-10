@@ -1,5 +1,8 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { forkArtifactProblems, forkVersionProblems } from "../scripts/verify-fork-release.mjs";
+import { forkArtifactProblems, forkVersionProblems, run } from "../scripts/verify-fork-release.mjs";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 const SOURCE = "a".repeat(40);
 const MAIN = "b".repeat(40);
@@ -46,5 +49,23 @@ describe("fork release gates", () => {
 
   it("refuses an unreadable package", () => {
     expect(forkArtifactProblems({ ...good, packaged: null, selfMap: null })).toHaveLength(2);
+  });
+});
+
+// A refusal names why app.asar could not be read, so a reader that cannot run
+// is told apart from a build that is not the release's.
+describe("the fork gate on an app.asar it cannot read", () => {
+  it("says why", () => {
+    const app = join(scratchDir("fork-gate-app-"), "Infinitary.app");
+    const resources = join(app, "Contents", "Resources");
+    mkdirSync(resources, { recursive: true });
+    writeFileSync(join(resources, "app.asar"), "not an archive");
+
+    const problems = run(["artifact", app, "--version", "0.8.17-fork.1", "--source", SOURCE]).join(
+      "\n",
+    );
+
+    expect(problems).toMatch(/packaged app's version is unreadable/);
+    expect(problems).toMatch(/package\.json could not be read from app\.asar: \S/);
   });
 });

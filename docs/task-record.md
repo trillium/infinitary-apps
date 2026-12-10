@@ -330,6 +330,14 @@ Both fields change only on open work that has not started, like `basis`, and bot
 `update_task` clears either one with an empty value, `{}` or an empty string.
 The tools serve both parameters bare, with no description, and the served sequences guide's preamble says their rule once, to keep the first mate's fixed context inside its boundary (`tests/firstmate-fixed-context.test.ts`).
 
+`merge_from` names, by key in the order given, two or more tasks whose work a new task combines, as a program part whose `from` lists two or more labels does (`docs/programs.md`, "Parts that combine"); `spawn_crewmate`, `create_task` and `update_task` take it as a bare list beside `branch_from`, and the sequences guide's preamble says its rule in the same sentence.
+The host refuses as tool text a list of one, an unknown or repeated task, the task itself, a task in another project, and `merge_from` beside `branch_from` in one call or on one record (`handOffShape`, `mergeFromShape`), and keeps the list in the shape with no reference row and no migration.
+Each listed task still open or running becomes a `blocks` wait of the new task when it is filed or `update_task` sets the list (`mergeFromWaits`); a closed one needs none.
+A task that combines others never starts at a listed task's merge approval, even on batched pull requests (`docs/task-graph.md`, "A part that starts at approval"): its start reads only closed work.
+It starts at the branch work goes into, waits for each listed task's work to come home, has each carried to a computer that runs work once per task, and its brief names each saved commit to bring in as one commit of its own and each task left out, in the words "task" where a program part reads "part" (`renderMergeFromLine`).
+Closing a listed task saves its work that has not landed, and a change squash-merged into the branch work goes into reads as not landed, so the brief names a merged task's saved commit too; its line to skip a task whose changes are already on the branch covers it.
+`update_task` changes the list only on open work that has not started, and an empty list clears it without removing a wait, which `link_tasks` removes.
+
 ## The unified timeline
 
 `TaskTimeline` (`src/core/tasks/taskTimeline.ts`) reads every durable entry of one task in one versioned shape (`TimelineEntry`, `src/shared/timeline.ts`): the task's events and the events that concern it, its cards' evidence and thread lines, and its crewmate's actions from the kept sessions (INF-1296 piece 1).
@@ -456,6 +464,8 @@ The captain's own gate, and any gate on underway work, keeps the paused box abov
 ## The plan a crewmate reports
 
 A crewmate's `note_progress` takes an optional `plan` beside its line (FI3-734, the captain's Build it on the steps-view preview): the whole list of what the task takes, each item a label, a short label for its dot, and a state the crewmate declares - done, current, next or skipped (`src/shared/taskPlan.ts`).
+The short label is the step's own name in a word or two, such as Tests or Push: it stays the same while the step moves, differs from the other steps' words, and never names a state, since the dot's shape and color already show it (#413).
+The tool's description says the captain sees one dot per item with its word under it.
 The tool and the persona prompt ask for a short, high-level list of under eight items, sent with the brief, sent whole with every later note, unchanged if nothing moved, with finished items folded into one to make room, and every item done or skipped at the final report.
 They ask for a note as soon as an item finishes or the work moves to the next one, in the middle of the turn, so the plan moves while the crewmate works rather than with its brief and its report alone (INF-1464; `scripts/evals/progressCadence.ts` measures it, `docs/account-evaluation.md` "Progress cadence").
 How long and how many is the crewmate's call (INF-484 move 5: clip and show, never refuse a shape): the host keeps every word and every item, the record lists them whole, and the summary's line cuts what it cannot hold - a short label by its width, with the full name on hover, and past twelve dots the items after the current one, folded into one (`clipPlanLine`).

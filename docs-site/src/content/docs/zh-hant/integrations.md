@@ -10,6 +10,8 @@ source:
     "c18e5e1e9d926033"
   "#mcp-servers":
     "c0484ebbf4f55513"
+  "#on-a-computer-your-organization-manages":
+    "f9ae5a5fa215678d"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
@@ -21,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "58b5aace04982033"
+    "f9bc5aa28ccae671"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
@@ -192,6 +194,14 @@ Infinitary 會保留已儲存的金鑰、檢查新程式的動作，並在新程
 如果儲存中斷，Infinitary 只有在能驗證原始指令仍已儲存時，才會在重新啟動後還原先前的核准。
 如果您在舊版配對應用程式中檢視設定，請先更新該應用程式，再為本機 MCP 指令選擇**一律允許**。撤銷核准不需要更新。
 
+### 在你的組織管理的電腦上 {#on-a-computer-your-organization-manages}
+
+你的組織可以把這台電腦上的 MCP 伺服器限制為 `localhost` 或 `127.0.0.1`，並在位址中寫明 1024 到 65535 之間的連接埠，例如 `http://localhost:3000/mcp`。
+這時 **設定**、**一般** 會在 **由你的組織設定** 下列出 **這台電腦上的 MCP 伺服器**。
+這台電腦上的其他位址，例如 `http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp` 或 `http://localhost/mcp`，會被拒絕，表單會說明原因。
+你之前用這類位址加入的伺服器會留在清單中並處於暫停狀態，直到你移除它或你的組織取消限制。
+同樣的限制也適用於這台電腦上的登入頁面。
+
 ### 要求你登入的伺服器 {#a-server-that-asks-you-to-sign-in}
 
 有些以位址連結的伺服器，要的是登入，不是金鑰。
@@ -321,6 +331,11 @@ Infinitary 會把 App 的用戶端密碼保存在 [機密](/zh-hant/secrets/) �
 - Gmail：**收到郵件**。
 - 日曆：**日曆活動有變更**。
 - 有提供這項功能的 MCP 伺服器：**資源有變更**。
+- Slack：在你用連結指定的討論串中「**有人在討論串中回覆**」，在你用 ID 或連結指定的對話中「**有訊息發布到對話中**」，以及在任何地方或某個對話中「**有人提及你**」，傳給你的私訊也算作提及。
+
+Slack 自動化每兩分鐘查看一次討論串或對話，每五分鐘查看一次提及，你自己的訊息永遠不會觸發它，你的大副和船員發布的訊息也算你的訊息。
+對於討論串或對話，你還可以指定一個人，讓只有他的訊息才會觸發它。
+它只知道在哪裡、是誰、什麼時間和訊息連結，從不知道訊息內容；讀取訊息是單獨的一步，和其他操作一樣會先問你。
 
 Gmail 自動化會在郵件抵達後約六分鐘內得知哪個對話收到了新郵件，多個 Gmail 自動化共用 Google 的每日額度時會更晚；讀取郵件本身是單獨的一步，Google 可能會先就此詢問你。
 若只想接收部分郵件，可以給它 Gmail 自己格式的搜尋字詞，例如 `from:ada@example.com`：只有符合的新郵件才會觸發它，比對由 Google 完成，因此不會為了判斷而讀取你的郵件。

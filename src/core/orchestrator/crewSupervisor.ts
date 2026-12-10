@@ -529,6 +529,13 @@ export class CrewSupervisor {
       ...(runbooks ? { namingRule: () => runbooks.naming() } : {}),
       ...(options.validateLocalStory ? { validateLocalStory: options.validateLocalStory } : {}),
       ...(options.mergeReview ? { mergeReview: options.mergeReview } : {}),
+      keptStopped: (taskId, wake) => {
+        const still = this.options.tasks.get(taskId);
+        if (!still || TaskService.isClosed(still)) return;
+        void this.steer.steerInternal(taskId, wake, SUPERVISOR_STEER).catch((caught: unknown) => {
+          console.warn("[crew] kept merge stop not delivered:", caught);
+        });
+      },
       mergeContinued: (taskId, review, outcome, named) => {
         if (outcome.ok) void this.watch.sweepGates(this.now());
         const still = this.options.tasks.get(taskId);
@@ -811,6 +818,7 @@ export class CrewSupervisor {
       outOfReach: (taskId) => this.facts.outOfReach(taskId),
       waitsForUpdate: (taskId) => this.updates.waitsForUpdateThere(taskId),
       deliverLane: (taskId) => this.watch.deliverLane(taskId),
+      restBuilder: (taskId) => this.sessions.restBuilder(taskId),
       accountBack: (taskId) => this.cards.hostCards.clearAuthDecisionCard(crewSignInCardId(taskId)),
       ...(options.quotaGateCleared ? { quotaGateCleared: options.quotaGateCleared } : {}),
       heldOnItsLevel: (record) => this.starts.reasoning.heldOnItsLevel(record),

@@ -199,6 +199,12 @@ export const turnFailedSchema = z.object({
    */
   bypassWithheld: z.literal(true).optional(),
   /**
+   * With `bypassWithheld`: it was the crew's own Crew actions, Ask first, not
+   * a Claude Code policy, that left the client in ask-first mode
+   * (docs/managed-policy.md, "Approval modes"). Absent on an older side.
+   */
+  askFirst: z.literal(true).optional(),
+  /**
    * The computer that ran the turn stopped or crashed before it ended, as
    * the home's own quit cuts one: no provider failed it, so its messages go
    * again with their attempt given back (`InboxStore.releaseCut`). Set by
@@ -387,6 +393,12 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     again: z.boolean().optional(),
     /** Where it reached this computer, when the socket says. */
     reachedOn: z.enum(["local", "private"]).optional(),
+    /**
+     * The one switch a computer with both parts joined with alone, when its
+     * link's add form turned the other off (docs/devices.md, "Choosing what
+     * it can do").
+     */
+    can: deviceAbilitySchema.optional(),
   }),
   /**
    * A step of adding a Mac by its address, updating Firstmate there, or
@@ -663,6 +675,19 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     askId: z.string().optional(),
   }),
   /**
+   * The Firstmate's words so far in the running model request of the turn
+   * that read the captain's newest message, emote marks taken out, each
+   * time more arrive (docs/composer.md "The last turn"). `text` is the
+   * whole of them, so a view that missed one draws the next whole. The
+   * reply line (`firstmate_reply`) replaces them when the turn ends; a view
+   * draws them only beside the message `askId` names, and never keeps them.
+   */
+  z.object({
+    type: z.literal("firstmate_writing"),
+    askId: z.string(),
+    text: z.string(),
+  }),
+  /**
    * A task record changed (task-system P3): per-task invalidation for
    * `tasks.detail`. `seq` is the board sequence the change committed
    * under, the same one the next board push carries (`inf:tasks` first and
@@ -777,6 +802,7 @@ export function isStreamedEvent(
     case "assistant_delta":
     case "thinking_delta":
     case "tool_start":
+    case "firstmate_writing":
       return true;
     case "tool_end":
       return event.usage === undefined && event.observed === undefined;

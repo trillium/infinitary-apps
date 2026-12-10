@@ -30,7 +30,8 @@ import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { diskPausesAt } from "../placed/diskPauses";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
-import type { SessionBinding } from "../session/session";
+import { exaFreeUrl } from "../search/exaSearch";
+import type { SessionBinding, SessionFactories } from "../session/session";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
@@ -246,7 +247,7 @@ export type Conversations = {
  */
 export type ComputerBrowserParts = Pick<
   ComputerBrowsersOptions,
-  "host" | "spawner" | "binDir" | "version" | "lookup" | "relay"
+  "host" | "spawner" | "binDir" | "version" | "lookup" | "relay" | "installedOnly" | "homeDevice"
 >;
 
 export async function startConversations(options: {
@@ -259,6 +260,8 @@ export async function startConversations(options: {
   tasks: PlacedTasks;
   /** A disposable policy payload, supplied only by unpackaged work helpers. */
   placedClaudePolicy?: string;
+  /** This computer's own session factories, each failed turn heard (`OrgTelemetry.factories`). */
+  watchFactories?: (factories: Partial<SessionFactories>) => Partial<SessionFactories>;
   load?: import("../placed/loadLine").LoadLine;
   /** What this computer's finished tasks left, which a cleanup look acts on (docs/leftover-programs.md). */
   leftBehind?: import("../tasks/leftBehind").LeftBehindHere;
@@ -284,6 +287,8 @@ export async function startConversations(options: {
   homeVersion?: () => string | null;
   /** The contract changes its home listed, while known (`handover-files.md`). */
   homeChanges?: () => readonly string[] | null;
+  /** This computer's sender of the organization's audit events (`ComputerBrowsersOptions.audit`). */
+  audit?: ComputerBrowsersOptions["audit"];
   /** The last run of the work here ended without its stop (src/core/runNote.ts). */
   lastRunEndedUnexpectedly?: true;
   /**
@@ -291,6 +296,8 @@ export async function startConversations(options: {
    * home's own Mac, whose window draws the character (`separateMac`).
    */
   belowUi: boolean;
+  /** Whether it runs from a packaged app: an unpackaged one may name its own Exa Free (`exaFreeUrl`). */
+  packaged?: boolean;
   log?: (line: string) => void;
 }): Promise<Conversations> {
   // The person's search path for the crewmate's shell and the Claude client.
@@ -345,6 +352,8 @@ export async function startConversations(options: {
           ...(options.policy ? { policy: options.policy } : {}),
           // The signed-in sites this computer keeps for this home (docs/task-browser.md, "Signed-in sites").
           signInsDir: join(options.dataDir, "web-sign-ins"),
+          // The home's last disableBuiltInBrowserEngine answer, kept for when it is out of reach.
+          homeKeyFile: join(options.dataDir, "home-browser-engine.json"),
           ...(options.load ? { load: options.load } : {}),
           ...(options.leftBehind ? { leftBehind: options.leftBehind } : {}),
           evidenceDir: (task) => tasks.folders(task).evidence,
@@ -357,6 +366,7 @@ export async function startConversations(options: {
           ask: options.ask,
           log: (line) => log(`browser: ${line}`),
           ...(options.homeChanges ? { homeChanges: options.homeChanges } : {}),
+          ...(options.audit ? { audit: options.audit } : {}),
         }).catch((error: unknown) => {
           log(`no task channel, so no crewmate here has a browser: ${messageOf(error)}`);
           return undefined;
@@ -382,7 +392,7 @@ export async function startConversations(options: {
     personal: new PersonalCopy(join(options.dataDir, "personal")),
     ...(options.source ? { source: options.source } : {}),
     ask: options.ask,
-    factories: {
+    factories: (options.watchFactories ?? ((factories) => factories))({
       antigravity: {
         backend: "antigravity",
         controlProfile: ANTIGRAVITY_CONTROL_PROFILE,
@@ -463,7 +473,7 @@ export async function startConversations(options: {
           : {}),
         ...claudeReportingDeps(),
       }),
-    },
+    }),
     bind: async (binding, model) =>
       bindHere(
         binding,
@@ -472,6 +482,12 @@ export async function startConversations(options: {
       ),
     // Bound to an account of its own, a conversation's sign-ins are loaded.
     accounts: ownAccounts(async () => options.signedIn?.(), log),
+    // A crewmate's routed searches run here, on this computer's own accounts (docs/web-search.md).
+    webSearch: {
+      accounts: async (providerId) => (await options.signedIn?.())?.vault.list(providerId) ?? [],
+      claudeLoginHere: CLAUDE_LOGIN_HERE,
+      exaUrl: exaFreeUrl(options.packaged ?? false),
+    },
     runningJobCount: (task) => jobs.runningJobCount(task),
     oldestRunningJob: (task) => jobs.oldestRunningJob(task),
     killJobs: (task) => jobs.killForOwner(task),
@@ -485,6 +501,7 @@ export async function startConversations(options: {
     ...(options.typefaceProbe ? { typefaceProbe: options.typefaceProbe } : {}),
     ...(options.homeVersion ? { homeVersion: options.homeVersion } : {}),
     ...(options.homeChanges ? { homeChanges: options.homeChanges } : {}),
+    ...(options.policy ? { policy: () => options.policy?.current().effective } : {}),
     ...(options.lastRunEndedUnexpectedly ? { lastRunEndedUnexpectedly: true as const } : {}),
     ...(browsers
       ? {

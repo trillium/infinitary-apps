@@ -3,6 +3,7 @@ import {
   type Options,
   SYSTEM_PROMPT_DYNAMIC_BOUNDARY,
 } from "@anthropic-ai/claude-agent-sdk";
+import type { AutoReviewRules } from "@shared/approvalMode";
 import { hostPlatform } from "../platform";
 import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { SessionCompaction, SessionSpec } from "../session/session";
@@ -17,8 +18,11 @@ import {
 } from "./claudeClientProcess";
 import {
   CLAUDE_REMOVED_CLIENT_TOOLS,
+  CLAUDE_WEB_SEARCH_TOOL,
   claudeKeptClientSkills,
   claudeSkillHooksGate,
+  claudeWebSearchGate,
+  claudeWebSearchResults,
 } from "./claudeClientTools";
 import { CLAUDE_FENCED_TOOLS, claudeFenceHook } from "./claudeFence";
 import {
@@ -246,6 +250,13 @@ type ClaudeSessionOptionsInput = {
    */
   setupTokenHandoff?: "env" | "descriptor";
   /**
+   * The administrator's review rules for the client's own auto-mode
+   * reviewer (docs/managed-policy.md, "Approval modes"), passed as the flag
+   * settings' `autoMode`, the shape the client reads them in; only a
+   * session asking for auto mode carries them.
+   */
+  autoReview?: AutoReviewRules;
+  /**
    * A rolling session's client attachment: the model it asks for (never
    * one the client swapped in), the captain's text served right now, and
    * whether it resumes the recorded session or starts one under the
@@ -275,6 +286,16 @@ type ClaudeSessionOptionsInput = {
  * auto mode instead (`claudeRequestedMode`).
  */
 export const CLAUDE_TOOL_SERVER_RULE = `mcp__${CLAUDE_SEAT_TOOL_SERVER}`;
+
+/**
+ * The review rules as the client's `autoMode` setting: each list the policy
+ * set, and none it left empty, so the client's own defaults stay for those.
+ */
+function autoModeSettings(rules: AutoReviewRules): { autoMode: Partial<AutoReviewRules> } {
+  return {
+    autoMode: Object.fromEntries(Object.entries(rules).filter(([, list]) => list.length > 0)),
+  };
+}
 
 /**
  * The mode a session asks for, and what goes with it: bypass needs the
@@ -320,10 +341,12 @@ function sessionHooks(
   fence?: HookCallback,
   shellFolder?: HookCallback,
   skillHooks?: HookCallback,
+  searchGate?: HookCallback,
 ): Pick<Options, "hooks"> {
   const gates = [
     ...(fence ? [fence] : []),
     ...(skillHooks ? [skillHooks] : []),
+    ...(searchGate ? [searchGate] : []),
     ...(toolGate ? [toolGate] : []),
     ...(shellFolder ? [shellFolder] : []),
   ];
@@ -438,7 +461,12 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       ...(fenced ? { tools: [...CLAUDE_FENCED_TOOLS] } : coding ? {} : { tools: [] }),
       ...(coding && !fenced
         ? {
-            disallowedTools: [...CLAUDE_REMOVED_CLIENT_TOOLS],
+            // Off with Claude's row of the Web search list, or where the
+            // app's routed `web_search` serves the session (docs/web-search.md).
+            disallowedTools: [
+              ...CLAUDE_REMOVED_CLIENT_TOOLS,
+              ...(spec.providerSearch === false ? [CLAUDE_WEB_SEARCH_TOOL] : []),
+            ],
             // Every staged project, personal, plugin and runbook skill plus the
             // two bundled client skills crewmates use, so every other bundled
             // skill and any new one stays off (`claudeClientTools.ts`); omitted
@@ -481,6 +509,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...claudeCompactionSettings(compactionNow(spec.compaction) ?? SESSION_COMPACTION),
         ...(coding ? CLAUDE_CODING_SETTINGS : {}),
         ...(hooksOff ? { disableAllHooks: true } : {}),
+        ...(input.mode === "auto" && input.autoReview ? autoModeSettings(input.autoReview) : {}),
       },
       // The app's tools are its own and typed, and a coding session works
       // alone in its own worktree - the isolation Pi's has (docs/architecture.md
@@ -507,6 +536,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         fenced ? claudeFenceHook(spec.cwd) : undefined,
         attachment.shellFolder,
         staged && !hooksOff ? claudeSkillHooksGate(skillPlugins) : undefined,
+        coding && !fenced && typeof spec.providerSearch === "function"
+          ? claudeWebSearchGate(spec.providerSearch)
+          : undefined,
       ),
       ...("resume" in attachment.session
         ? { resume: attachment.session.resume }
@@ -555,6 +587,19 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         }
       : {}),
     ...sessionHooks(spec.tools),
+    // A search for the app: the client's WebSearch is its one tool, and each
+    // search's pages are read off the tool's output (docs/web-search.md).
+    ...(spec.clientSearch
+      ? {
+          tools: [CLAUDE_WEB_SEARCH_TOOL],
+          allowedTools: [CLAUDE_WEB_SEARCH_TOOL],
+          permissionMode: "bypassPermissions" as const,
+          allowDangerouslySkipPermissions: true,
+          hooks: {
+            PostToolUse: [{ hooks: [claudeWebSearchResults(spec.clientSearch.onResult)] }],
+          },
+        }
+      : {}),
     strictMcpConfig: true,
     ...(request?.maxModelTurns !== undefined ? { maxTurns: request.maxModelTurns } : {}),
     ...(level !== "off" ? { effort: level } : {}),

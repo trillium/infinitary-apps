@@ -36,6 +36,7 @@ import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panel
 import { TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
 import { WEB_READ_TOOL } from "./webReadTool";
+import { WEB_SEARCH_TOOL } from "./webSearchTool";
 
 /**
  * The crewmate's record-facing tools (task-system P2, design section 7):
@@ -156,7 +157,7 @@ export const NOTE_PROGRESS_TOOL_DESCRIPTION = [
   "It is never a card or a feed line; the captain reads it on the task's record.",
   "Call it at real milestones, as soon as a plan item finishes or the work moves on, mid-turn, never held to the end or instead of your final report.",
   "Pass plan to show where the work stands: the whole list of what the task takes.",
-  "The captain sees dots and a list: under eight items, one current at a time.",
+  "The captain sees one dot per item with its word under it, and the whole list: under eight items, one current at a time.",
   "Send the first list with your brief and the whole list with every later note, unchanged if nothing moved; fold finished items into one to make room; the final report leaves every item done or skipped.",
 ].join(" ");
 
@@ -524,7 +525,8 @@ export const NOTE_PROGRESS_TOOL = crewmateTool({
             description: "What the item is, in a few words",
           }),
           short: Type.String({
-            description: "A word or two under its dot",
+            description:
+              "The step's own name in a word or two, such as Tests or Push. It stays the same while the step moves and differs from the other steps' words. Its dot already shows done, current or next, so it never names a state, nor a form like Reviewing or Confirmed.",
           }),
           state: stringEnum(["done", "current", "next", "skipped"]),
         }),
@@ -704,6 +706,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     READER_INTEGRATIONS_TOOL,
     READER_USE_INTEGRATION_TOOL,
     WEB_READ_TOOL,
+    WEB_SEARCH_TOOL,
   ] as const satisfies readonly CrewmateTool[];
 }
 
@@ -718,8 +721,9 @@ type CrewmateToolName = (typeof CREWMATE_TOOLS)[number]["name"];
 
 /**
  * The crewmate tools a computer that runs work never serves, each with why;
- * every other tool is declared in `WORK_TOOL_REQUESTS` (src/shared/workTools.ts),
- * which is how a conversation there serves it by asking its home.
+ * every other tool is either declared in `WORK_TOOL_REQUESTS`
+ * (src/shared/workTools.ts), which is how a conversation there serves it by
+ * asking its home, or listed in `RUN_THERE_TOOLS`.
  */
 export const HOME_ONLY_TOOLS = {
   lint_panel: "the personal workspace and its live panel are the home's own",
@@ -728,6 +732,15 @@ export const HOME_ONLY_TOOLS = {
   integrations: "an unsafe data reader runs only at the home",
   use_integration: "an unsafe data reader runs only at the home",
   web_read: "an unsafe data reader runs only at the home",
+} as const satisfies Partial<Record<CrewmateToolName, string>>;
+
+/**
+ * The crewmate tools a computer that runs work serves by running them
+ * itself, each with why (`SessionHost`).
+ */
+export const RUN_THERE_TOOLS = {
+  web_search:
+    "a search runs beside the crewmate on that computer's own accounts, asking the home only its Web search list",
 } as const satisfies Partial<Record<CrewmateToolName, string>>;
 
 /** Fails the build when `T` names anything: each name is a tool to declare. */
@@ -739,9 +752,13 @@ type None<T extends never> = T;
  * no crewmate tool, or when a tool is both (INF-8661's plan, part 8).
  */
 export type CrewmateToolPlaces = None<
-  | Exclude<CrewmateToolName, WorkTool | keyof typeof HOME_ONLY_TOOLS>
+  | Exclude<
+      CrewmateToolName,
+      WorkTool | keyof typeof HOME_ONLY_TOOLS | keyof typeof RUN_THERE_TOOLS
+    >
   | Exclude<WorkTool, CrewmateToolName>
   | Extract<keyof typeof HOME_ONLY_TOOLS, WorkTool>
+  | Extract<keyof typeof RUN_THERE_TOOLS, WorkTool | keyof typeof HOME_ONLY_TOOLS>
 >;
 
 /** This module, as the self-source map names where a crewmate tool is defined. */

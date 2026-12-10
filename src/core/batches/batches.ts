@@ -105,7 +105,7 @@ import {
 import { BatchMerges } from "./merge";
 import { BATCH_NO_CHECKS_WAKE_MS, batchRunsNoChecks, noneStartedOn } from "./noChecks";
 import { BatchPractice, type BatchPracticeSnapshot } from "./practice";
-import { BatchRebuilds, stacked } from "./rebuild";
+import { BatchRebuilds, untoldStack } from "./rebuild";
 import { type StackDisposition, stackReady } from "./stackPractice";
 import { BatchStories, batchTitle, trialMark } from "./stories";
 import {
@@ -118,6 +118,7 @@ import {
   trialStartTarget,
 } from "./trial";
 import { BATCH_WORDS } from "./words";
+import { awaitingWorkflows, workflowsRan } from "./workflows";
 
 export { BATCH_WORDS, type BatchPassedRefusal, batchTitle, NO_DECLARED_FIX_REFUSAL };
 
@@ -922,7 +923,10 @@ export class Batches {
     if (
       ((record.open?.members.length && !record.open.hold) || record.rebuilds?.length) &&
       record.line.some(
-        (entry) => !entry.onBatch && declarationsOf(record, entry).length === 0 && !stacked(entry),
+        (entry) =>
+          !entry.onBatch &&
+          declarationsOf(record, entry).length === 0 &&
+          !untoldStack(record, entry),
       )
     )
       record = await this.rebuilds.markRebuilt(repo, record);
@@ -1170,11 +1174,21 @@ export class Batches {
     // counts.
     const answered =
       record.repairSet?.passed?.head === open.head ? record.repairSet.passed.checks : [];
-    const items = checks.items.map((item) =>
-      isRedCheckState(item.state) && answered.includes(item.name)
-        ? { ...item, state: "success" as const }
-        : item,
+    // A workflow the project's last finished batch ran, missing from this version's reading,
+    // holds it pending for a while after its push (docs/forge.md, "A batch's own workflows").
+    const items = awaitingWorkflows(
+      checks.items.map((item) =>
+        isRedCheckState(item.state) && answered.includes(item.name)
+          ? { ...item, state: "success" as const }
+          : item,
+      ),
+      record.workflows,
+      open.pushed ?? open.since,
+      this.options.now(),
     );
+    const workflows = workflowsRan(checks, items);
+    if (workflows && JSON.stringify(workflows) !== JSON.stringify(record.workflows))
+      record = this.save(repo.id, { ...record, workflows });
     const summary = checkSnapshotSummary({
       headSha: open.head,
       items,

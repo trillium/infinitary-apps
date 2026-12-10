@@ -107,8 +107,14 @@
   "phoneCardsSendReply": "Envoyer la réponse",
   "phoneCardsSwipeAnswerFirst": "Répondez d’abord",
   "phoneCardsSwipeChoose": "Choisir…",
+  "phoneCardsSwipeNotSentChanged": "Non envoyé : la carte a changé",
+  "phoneCardsSwipeNotSentClosed": "Non envoyé : la carte a été fermée",
+  "phoneCardsSwipeNotSentOutOfReach": "Non envoyé : votre ordinateur est hors de portée",
   "phoneCardsSwipeOnComputer": "Sur votre ordinateur",
   "phoneCardsSwipeOtherChoices": "Autres choix",
+  "phoneCardsSwipeOutOfReach": "Hors de portée",
+  "phoneCardsSwipeSending": "Envoi",
+  "phoneCardsSwipeStillLoading": "Chargement en cours",
   "phoneCardsSwipeTakesATap": "Demande un toucher",
   "phoneCardsSwipeUndo": "Annuler",
   "phoneCardsSwipeUndoChoice": "Annuler · {choice}",
@@ -595,6 +601,18 @@
   "phoneSecretsAskPlaceholder": "Collez ou saisissez la valeur",
   "phoneSecretsAskReplaces": "Remplace la version {version}",
   "phoneSecretsGiveOnce": "Donner {secrets} à {recipient} une fois",
+  "phoneSecretsGiveRows": {
+    "plural": "count",
+    "one": "Donner des secrets à {count} programme une fois",
+    "many": "Donner des secrets à {count} programmes une fois",
+    "other": "Donner des secrets à {count} programmes une fois"
+  },
+  "phoneSecretsGiveTask": {
+    "plural": "count",
+    "one": "Donner des secrets à {count} programme pour sa tâche",
+    "many": "Donner des secrets à {count} programmes pour leurs tâches",
+    "other": "Donner des secrets à {count} programmes pour leurs tâches"
+  },
   "phoneSecretsRefusedDenied": "Cette demande a été refusée. Rien n’a été autorisé.",
   "phoneSecretsRefusedExpired": "Cette demande a expiré. Votre décision n’a pas été acceptée.",
   "phoneSecretsRefusedGone": "Cette demande n’est plus disponible. Votre décision n’a pas été acceptée.",

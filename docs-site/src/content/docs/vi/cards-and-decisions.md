@@ -3,17 +3,17 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "708592d99e378612"
+    "825662c3f206eb1f"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "0e3838dbc6218dd8"
+    "67cce1561ba5ecb6"
   "#side-by-side-on-a-wide-window":
-    "087b2128119fb9d0"
+    "2de24cc20d9b6468"
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "bcfa5ef78ceec0be"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -22,6 +22,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
@@ -46,6 +48,7 @@ Thẻ hiện lên ở giữa cửa sổ, phía trên thuyền phó của bạn.
 
 Khi có nhiều hơn một thẻ đang chờ, chúng xếp thành một chồng, và bạn thấy từng thẻ một.
 Một thẻ mới đến mà không đẩy thẻ bạn đang đọc sang một bên.
+Trong các thẻ cùng loại, thẻ về tác vụ khẩn cấp hơn đứng trước, rồi đến thẻ cũ nhất; khi mức ưu tiên của một tác vụ thay đổi, các thẻ được sắp xếp lại mà không di chuyển thẻ bạn đang đọc.
 
 - **Hiện thẻ tiếp theo**: ⇧⌘] (Ctrl+Shift+] trên Linux và Windows).
 - **Hiện thẻ trước đó**: ⇧⌘[ (Ctrl+Shift+[ trên Linux và Windows).
@@ -72,6 +75,7 @@ Chỉ vào một dự án, hoặc chuyển tới nó bằng Tab, để xem tóm 
 
 Để xem mọi thẻ đang chờ cùng lúc, hãy nhấn **Danh sách** trong bộ chuyển chế độ xem ở bên trái các số thứ tự thẻ, hoặc ⇧⌘U (Ctrl+Shift+U trên Linux và Windows).
 Bộ chuyển có ba phần, **Danh sách**, **Xếp chồng** và **Cuộc trò chuyện**, và làm sáng chế độ xem bạn đang thấy; ⌥⌘← và ⌥⌘→ hiện chế độ xem ở bên trái hoặc bên phải của nó.
+Khi không dùng tới, nó chỉ hiện chế độ xem bạn đang ở; hai phần còn lại hiện ra khi con trỏ hoặc bàn phím đến nó.
 Mỗi thẻ trở thành một hàng, theo cùng thứ tự với chồng thẻ, với loại thẻ, mã tác vụ, tiêu đề và thời điểm thẻ đến; một chấm xanh lam đánh dấu thẻ bạn chưa đọc, và một chấm cam đánh dấu thẻ có thủy thủ đang làm việc lúc này (thay cho chấm xanh lam trong khi tiêu đề vẫn sáng và in đậm).
 Nhấn vào một hàng, hoặc di chuyển tới nó bằng ↑ và ↓ rồi nhấn Enter, để mở thẻ của hàng đó.
 Khi bạn trả lời hoặc đặt thẻ sang một bên, danh sách trở lại với thẻ tiếp theo được chọn; Esc hoặc **Danh sách** trong bộ chuyển quay về mà không trả lời.
@@ -87,7 +91,7 @@ Khi đủ chỗ cho hai cột, danh sách nằm cạnh thẻ, và khi mở cuộ
 Mỗi lúc chỉ một cột nhận ↑, ↓ và Enter, và phần của cột đó trên nút chuyển được gạch chân: ⌥⌘← và ⌥⌘→ chuyển giữa các cột, còn ⇧⌘U (Ctrl+Shift+U trên Linux và Windows) chuyển giữa danh sách và thẻ.
 Trong danh sách, ↑ và ↓ hiện ngay từng thẻ bên cạnh, và Enter chuyển sang thẻ.
 Esc quay lại cột bạn vừa rời; khi có hai cột, Esc trong cuộc trò chuyện sẽ đóng nó và đưa danh sách trở lại.
-Một thẻ phóng to vẫn chiếm cả cửa sổ, và Esc đưa các cột trở lại.
+Một thẻ phóng to vẫn che các cột, và Esc đưa các cột trở lại.
 Để chỉ xem một chế độ mỗi lúc, hãy tắt **Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng** trong Cài đặt, Giao diện.
 
 ## Ghi chú và quyết định {#notes-and-decisions}
@@ -112,6 +116,7 @@ Nhấn một nút để chọn.
 Một số thẻ hỏi nhiều hơn một câu hỏi trong phần thân, đặt cạnh phần mà mỗi câu hỏi nói tới.
 Chọn một câu trả lời cho từng câu, rồi nhấn một nút để gửi tất cả cùng lúc.
 Nhấp vào bên trong thẻ không bao giờ tự gửi đi điều gì.
+Để gửi câu trả lời mà không chọn, nhấn ⌘Enter (Ctrl+Enter trên Linux và Windows) trong một câu hỏi: chúng được gửi như một phản hồi, kèm những gì đã gõ trong ô phản hồi, và thẻ vẫn ở lại.
 
 - Không có gì được chọn sẵn cho bạn.
   Lựa chọn mà người viết đề xuất mang nhãn **Đề xuất**.
@@ -127,13 +132,13 @@ Nhấp vào bên trong thẻ không bao giờ tự gửi đi điều gì.
 Mọi thẻ đều có một ô dưới phần thân ghi “có gì muốn thêm không?”, trừ thẻ chào mừng.
 Câu trả lời dưới một thẻ được hiển thị khi thuyền phó của bạn đang ngừng hoạt động sẽ chờ đến khi thuyền phó trở lại, và thẻ vẫn ở đó cho đến khi thuyền phó trả lời tại đó.
 
-- Gõ vào ô và nhấn **Chat** để gửi câu trả lời mà không chọn.
+- Gõ vào ô và nhấn **TrÃ² chuyá»n** để gửi câu trả lời mà không chọn.
 - Gõ vào ô và nhấn một lựa chọn để gửi lời của bạn kèm lựa chọn đó.
 
 Câu trả lời được gửi tới người đã viết thẻ.
 Trên một thẻ do chính Infinitary đưa ra, câu trả lời được gửi tới thủy thủ đã yêu cầu thẻ đó, hoặc nếu không thì tới thuyền phó của bạn.
 Câu trả lời đầu tiên mở một chuỗi trao đổi bên cạnh thẻ, và người viết trả lời tại đó.
-Ô trả lời và các nút của thẻ chuyển xuống cuối chuỗi trao đổi, với **Chat** vẫn ở cuối, sau lựa chọn chính.
+Ô trả lời và các nút của thẻ chuyển xuống cuối chuỗi trao đổi, với **TrÃ² chuyá»n** vẫn ở cuối, sau lựa chọn chính.
 Khi người viết thay đổi thẻ để trả lời, thẻ được sửa ngay tại chỗ, và chuỗi trao đổi ghi lại điều đó.
 Để gấp chuỗi trao đổi trở lại vào thẻ, hãy nhấn ⌘\ (Ctrl+\ trên Linux và Windows).
 
@@ -163,7 +168,7 @@ Một dải ở cuối cửa sổ liệt kê các phím đang dùng được cho
 
 Mỗi ghi chú chờ trong chuỗi trao đổi, được ghi **Chưa gửi**, với **Sửa** và **Gỡ bỏ**.
 **Chỉ vào** tắt sau mỗi ghi chú, nên hãy nhấn lại cho phần tiếp theo.
-Khi có hai ghi chú đang chờ, **Chat** đổi thành **Gửi 2 ghi chú**, và gửi chúng cùng nhau thành một câu trả lời.
+Khi có hai ghi chú đang chờ, **TrÃ² chuyá»n** đổi thành **Gửi 2 ghi chú**, và gửi chúng cùng nhau thành một câu trả lời.
 Người viết thẻ đọc từng ghi chú cùng với phần mà nó chỉ vào.
 
 ### Chỉ vào một bức ảnh {#pointing-at-a-picture}
@@ -192,6 +197,13 @@ Với một quyết định, công việc đang chờ quyết định đó vẫn
 
 Để đưa một thẻ trở lại, hãy nhấp vào tác vụ của nó trong Tác vụ.
 
+## Phóng to một thẻ {#maximizing-a-card}
+
+**Phóng to thẻ**, mũi tên ngay trước dấu trừ ở góc thẻ, cho thẻ toàn bộ chiều cao của cửa sổ để đọc nội dung dài; **Khôi phục kích thước thẻ** hoặc Esc trả thẻ về kích thước thường.
+Ô tin nhắn lùi sang một bên khi một thẻ đang phóng to.
+Các bảng bên đang mở vẫn ở cạnh thẻ chừng nào khoảng trống giữa chúng còn vừa một thẻ cỡ Đầy đủ, và F6 vẫn tới được chúng.
+Trong cửa sổ hẹp hơn, các bảng lùi sang một bên và thẻ chiếm cả cửa sổ; hãy thu gọn các bảng để thẻ chiếm cả cửa sổ trên cửa sổ rộng.
+
 ## Khi một thẻ không còn phù hợp {#when-a-card-no-longer-fits}
 
 Mỗi lý do khiến bạn muốn một thẻ biến mất có một cách riêng:
@@ -200,7 +212,7 @@ Mỗi lý do khiến bạn muốn một thẻ biến mất có một cách riên
 - **Đã giải quyết ở nơi khác**: gõ nơi việc đó đã được giải quyết rồi nhấn **Từ chối**. Thẻ đóng lại, và người viết đọc công việc đó rồi tiếp tục từ đó mà không làm lại hay hoàn tác nó.
 - **Không còn áp dụng**: gõ lý do rồi nhấn **Từ chối**. Thẻ đóng lại, và người viết bỏ câu hỏi đó.
 - **Chưa phải lúc**: nhấn **Đặt sang một bên**. Thẻ được ẩn đi, và công việc của nó vẫn chờ bạn.
-- **Muốn trao đổi thêm**: gõ lời của bạn rồi nhấn **Chat**. Thẻ vẫn mở trong khi người viết trả lời, sửa lại hoặc rút lại thẻ.
+- **Muốn trao đổi thêm**: gõ lời của bạn rồi nhấn **TrÃ² chuyá»n**. Thẻ vẫn mở trong khi người viết trả lời, sửa lại hoặc rút lại thẻ.
 - **Đã xem và xong**: nhấn **Đóng** trên một thẻ đã kết thúc, hoặc **Đã hiểu** trên một ghi chú. Thẻ rời khỏi màn hình của bạn và hồ sơ vẫn giữ nguyên.
 
 ## Tìm từ trong thẻ {#finding-words-in-a-card}

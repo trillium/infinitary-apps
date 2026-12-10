@@ -928,6 +928,7 @@ export class CrewStarts {
       throw new StartFailure(reason ?? message, { cause: caught });
     }
     this.lostAt.delete(taskId);
+    this.spent.started(taskId);
     this.core.options.broadcastEvent({
       type: "task_started",
       taskId,
@@ -1517,6 +1518,7 @@ export class CrewStarts {
           blocker: { id: dead.id, key: dead.key || dead.id, title: dead.title },
           edgeGeneration: generation,
           closed: dead.closedReason ?? "dropped",
+          ...(record.shape?.side_effect ? { sideEffect: true } : {}),
         },
       },
       "agent",

@@ -3,17 +3,17 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "708592d99e378612"
+    "825662c3f206eb1f"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "0e3838dbc6218dd8"
+    "67cce1561ba5ecb6"
   "#side-by-side-on-a-wide-window":
-    "087b2128119fb9d0"
+    "2de24cc20d9b6468"
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "1a7c11089dffd9a4"
+    "bcfa5ef78ceec0be"
   "#the-reply-field-and-the-thread":
     "f631f5ce0887530a"
   "#pointing-at-part-of-a-card":
@@ -22,6 +22,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
@@ -46,6 +48,7 @@ Las tarjetas aparecen en el centro de la ventana, sobre tu primer oficial.
 
 Cuando hay más de una tarjeta esperando, forman una pila, y ves una a la vez.
 Una tarjeta nueva llega sin apartar la que estás leyendo.
+Entre las tarjetas del mismo tipo, las de tareas más urgentes van primero y luego las más antiguas; cuando cambia la prioridad de una tarea, las tarjetas se reordenan sin mover la que estás leyendo.
 
 - **Mostrar la tarjeta siguiente**: ⇧⌘] (Ctrl+Shift+] en Linux y Windows).
 - **Mostrar la tarjeta anterior**: ⇧⌘[ (Ctrl+Shift+[ en Linux y Windows).
@@ -72,6 +75,7 @@ Señala un proyecto, o llega a él con Tab, para ver su resumen; hacer clic en �
 
 Para ver todas las tarjetas en espera a la vez, pulsa **Lista** en el selector de vistas a la izquierda de los números de tarjeta, o ⇧⌘U (Ctrl+Shift+U en Linux y Windows).
 El selector tiene tres partes, **Lista**, **Pila** y **Conversación**, y resalta la vista que ves; ⌥⌘← y ⌥⌘→ muestran la vista de su izquierda o de su derecha.
+En reposo solo muestra la vista en la que estás; las otras dos aparecen cuando el puntero o el teclado llegan a él.
 Cada tarjeta se convierte en una fila, en el mismo orden que la pila, con su tipo, la clave de su tarea, su título y cuándo llegó; un punto azul marca una tarjeta que no has leído y un punto naranja marca una en la que su tripulante está trabajando ahora (sustituye al punto azul mientras el título sigue brillante y en negrita).
 Pulsa una fila, o ve a ella con ↑ y ↓ y pulsa Enter, para abrir su tarjeta.
 Cuando respondes o apartas la tarjeta, vuelve la lista con la siguiente tarjeta seleccionada; Esc o **Lista** en el selector vuelve sin responder.
@@ -87,7 +91,7 @@ Con espacio para dos, la lista está junto a la tarjeta, y al abrir la conversac
 Solo una columna a la vez recibe ↑, ↓ y Enter, y su parte del selector aparece subrayada: ⌥⌘← y ⌥⌘→ pasan de una columna a otra, y ⇧⌘U (Ctrl+Shift+U en Linux y Windows) pasa entre la lista y la tarjeta.
 En la lista, ↑ y ↓ muestran cada tarjeta a su lado a medida que avanzas, y Enter pasa a la tarjeta.
 Esc vuelve a la columna de la que viniste; con dos columnas, Esc en la conversación la cierra y trae de vuelta la lista.
-Una tarjeta maximizada sigue ocupando toda la ventana, y Esc trae de vuelta las columnas.
+Una tarjeta maximizada sigue cubriendo las columnas, y Esc las trae de vuelta.
 Para ver una sola vista a la vez, desactiva **Mostrar las vistas lado a lado en ventanas anchas** en Configuración, Apariencia.
 
 ## Notas y decisiones {#notes-and-decisions}
@@ -112,6 +116,7 @@ Presiona un botón para elegir.
 Algunas tarjetas hacen más de una pregunta en su cuerpo, junto a la parte a la que se refiere cada pregunta.
 Elige una respuesta para cada una y luego presiona un botón para enviarlas todas juntas.
 Hacer clic dentro de la tarjeta nunca envía nada por sí solo.
+Para enviar tus respuestas sin elegir, presiona ⌘Enter (Ctrl+Enter en Linux y Windows) en una pregunta: van como respuesta, con lo que hayas escrito en el campo de respuesta, y la tarjeta se queda.
 
 - No se elige nada por ti.
   La opción que recomienda su autor lleva la etiqueta **Recomendada**.
@@ -192,6 +197,13 @@ En una decisión, el trabajo que espera esa decisión sigue detenido hasta que r
 
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
 
+## Maximizar una tarjeta {#maximizing-a-card}
+
+**Maximizar la tarjeta**, las flechas justo antes del menos en la esquina de una tarjeta, le da a la tarjeta toda la altura de la ventana para una lectura larga; **Restaurar la tarjeta** o Esc le devuelve su tamaño habitual.
+El cuadro de mensaje se aparta mientras una tarjeta está maximizada.
+Tus paneles laterales abiertos se quedan junto a la tarjeta mientras entre ellos aún quepa una tarjeta de tamaño Completa, y F6 sigue llegando a ellos.
+En una ventana más estrecha se apartan y la tarjeta ocupa toda la ventana; pliega tus paneles para darle toda la ventana también en una ventana ancha.
+
 ## Cuando una tarjeta ya no encaja {#when-a-card-no-longer-fits}
 
 Cada motivo por el que quieres quitar una tarjeta tiene una forma:
@@ -200,7 +212,7 @@ Cada motivo por el que quieres quitar una tarjeta tiene una forma:
 - **Resuelto en otro sitio**: escribe dónde se resolvió y pulsa **Rechazar**. La tarjeta se cierra y su autor lee ese trabajo y sigue desde ahí sin rehacerlo ni deshacerlo.
 - **Ya no aplica**: escribe por qué y pulsa **Rechazar**. La tarjeta se cierra y su autor descarta la pregunta.
 - **Todavía no**: pulsa **Apartar**. La tarjeta se oculta y su trabajo sigue esperándote.
-- **Hablarlo**: escribe tus palabras y pulsa **Chat**. La tarjeta sigue abierta mientras su autor responde, la corrige o la retira.
+- **Hablarlo**: escribe tus palabras y pulsa **Conversar**. La tarjeta sigue abierta mientras su autor responde, la corrige o la retira.
 - **Visto y listo**: pulsa **Cerrar** en una tarjeta terminada o **Entendido** en una nota. La tarjeta sale de tu pantalla y el registro no cambia.
 
 ## Buscar palabras en una tarjeta {#finding-words-in-a-card}

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { awayWord } from "@shared/devices";
+import * as m from "@shared/i18n/messages.generated";
 import { catalogEntry } from "@shared/providers";
 import type { PlacedSpec, WorkOrderChannel, WorkOrderResponse } from "@shared/work";
 import { DeviceOutOfReachError } from "../connection/connection";
@@ -28,12 +29,16 @@ import type { PlacedCopies } from "./placedCopies";
 import { PlacedSession } from "./placedSession";
 import type { PlacedSessionsOptions } from "./placedSessions";
 import {
+  approvalNow,
+  approvalRefusal,
   askedSpec,
   askReopen,
+  CREW_APPROVAL,
   confirmedSpec,
   type HeldSpec,
   type OpenTakes,
   openWithBrowserPolicy,
+  POLICY_SKILL_SWITCHES,
   type ReopenProgress,
   readyPlacedPrompt,
   reopenedSpec,
@@ -124,6 +129,7 @@ export class PlacedOpens {
       roster: device.roster,
       takes: this.reach.takes,
       project: this.options.tasks.get(spec.owner)?.projectId ?? null,
+      taskKey: this.options.tasks.get(spec.owner)?.key,
     });
     // The home's set reaches it before a conversation that reads it opens (a failed send keeps it).
     if (spec.personalResources) await this.reach.personal?.bring(deviceId);
@@ -176,6 +182,15 @@ export class PlacedOpens {
           const words = channel === "inf:session:prompt" || channel === "inf:session:steer";
           if (words && (await placed.reopening) === false) throw new NotOpenThere(task);
           if (channel === "inf:session:prompt") {
+            // A computer that would serve the working copy's skills anyway
+            // takes no words: the task waits, open, for its update and carries
+            // on by itself once it lists the change (docs/managed-policy.md).
+            if (spec.noRepositorySkills && !this.reach.listsChange(deviceId, POLICY_SKILL_SWITCHES))
+              throw new ComputerBehindError(
+                m.settingsPolicyRepositorySkillsBehind({ computer: this.reach.nameOf(deviceId) }),
+                deviceId,
+                POLICY_SKILL_SWITCHES,
+              );
             if (state.backend === "claude") {
               if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();
               if (!this.reach.listsChange(deviceId, JOINED_CREW_PROMPT))
@@ -185,6 +200,10 @@ export class PlacedOpens {
                   JOINED_CREW_PROMPT,
                 );
             }
+            const behind = approvalRefusal(spec, deviceId, () =>
+              this.reach.listsChange(deviceId, CREW_APPROVAL),
+            );
+            if (behind) throw behind;
             turnOrigin = await this.reach.copies.followProject(deviceId, task, turnOrigin);
             // A reopen that began while the project was followed is waited for too.
             if ((await placed.reopening) === false) throw new NotOpenThere(task);
@@ -215,6 +234,9 @@ export class PlacedOpens {
         // The home's summary rule as it is now, so a changed Settings
         // choice reaches the conversation at its next message (`summary-point.md`).
         compaction: () => compactionNow(spec.compaction),
+        // Never sent to a computer without the change, which `order` refuses first.
+        approval: () =>
+          this.reach.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined,
         inReach: () => this.options.devices.inReach(deviceId),
         takesIdleLetGo: () => this.reach.listsChange(deviceId, IDLE_LET_GO),
         copy: () => placed.record.copy(),

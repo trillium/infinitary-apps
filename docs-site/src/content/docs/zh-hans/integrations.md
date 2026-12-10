@@ -10,6 +10,8 @@ source:
     "c18e5e1e9d926033"
   "#mcp-servers":
     "c0484ebbf4f55513"
+  "#on-a-computer-your-organization-manages":
+    "f9ae5a5fa215678d"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
@@ -21,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "58b5aace04982033"
+    "f9bc5aa28ccae671"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
@@ -192,6 +194,14 @@ Infinitary 会保留已保存的密钥，检查新程序的操作，并在新程
 如果保存中断，Infinitary 仅在能验证原命令仍然保留时，才会在重启后恢复先前的批准。
 如果您在较旧的配对应用中查看设置，请先更新该应用，再为本地 MCP 命令选择**始终允许**。撤销批准无需更新。
 
+### 在你的组织管理的电脑上 {#on-a-computer-your-organization-manages}
+
+你的组织可以把这台电脑上的 MCP 服务器限制为 `localhost` 或 `127.0.0.1`，并在地址中写明 1024 到 65535 之间的端口，例如 `http://localhost:3000/mcp`。
+这时 **设置**、**通用** 会在 **由你的组织设置** 下列出 **这台电脑上的 MCP 服务器**。
+这台电脑上的其他地址，例如 `http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp` 或 `http://localhost/mcp`，会被拒绝，表单会说明原因。
+你之前用这类地址添加的服务器会保留在列表中并处于暂停状态，直到你移除它或你的组织取消限制。
+同样的限制也适用于这台电脑上的登录页面。
+
 ### 要求你登录的服务器 {#a-server-that-asks-you-to-sign-in}
 
 有些通过地址连接的服务器要求的是登录，而不是密钥。
@@ -321,6 +331,11 @@ Infinitary 把应用的密钥保存在[机密](/zh-hans/secrets/)中，“**重�
 - Gmail：“**收到邮件**”。
 - Calendar：“**日历日程有变化**”。
 - 提供此功能的 MCP 服务器：“**资源已更改**”。
+- Slack：在你用链接指定的帖子中“**有人在帖子中回复**”，在你用 ID 或链接指定的对话中“**有消息发布到对话中**”，以及在任何地方或某个对话中“**有人提及你**”，发给你的私信也算作提及。
+
+Slack 自动化每两分钟查看一次帖子或对话，每五分钟查看一次提及，你自己的消息永远不会触发它，你的大副和船员发布的消息也算你的消息。
+对于帖子或对话，你还可以指定一个人，让只有他的消息才会触发它。
+它只知道在哪里、是谁、什么时间和消息链接，从不知道消息内容；读取消息是单独的一步，和其他操作一样会先问你。
 
 Gmail 自动化会在邮件到达后约六分钟内得知哪个会话收到了新邮件，多个 Gmail 自动化共用 Google 的每日额度时会更晚；读取邮件本身是单独的一步，Google 可能会先就此询问你。
 若只想接收部分邮件，可以给它 Gmail 自己格式的搜索词，例如 `from:ada@example.com`：只有匹配的新邮件才会触发它，匹配由 Google 完成，因此不会为了判断而读取你的邮件。

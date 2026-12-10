@@ -444,6 +444,7 @@ public enum PhoneDiagnosticEvent: String, Sendable, CaseIterable {
     case `ftueFirstMessage` = "ios_ftue_first_message"
     case `messageSent` = "ios_message_sent"
     case `cardAnswered` = "ios_card_answered"
+    case `sceneLevel` = "ios_scene_level"
     public static let request = "inf:settings:sharing:phone"
     public static let change = "phone-diagnostics"
 }
@@ -460,9 +461,22 @@ public enum PhoneDecision {
     public static let allow = "decision:allow"
     public static let allowWords = PhoneMessages.`secretsAllowOnce`()
     public static let denyWords = PhoneMessages.`secretsDeny`()
+    /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`.
+    public static let rowField = "inf-secret-allow-"
+    public static let rowValue = "allow"
     /// The exact bytes the home's verifier checks, one binding per line in its order.
     public static func message(home: String, device: String, generation: Int, request: String, digest: String, nonce: String, expires: Int64) -> String {
         [format, "home:\(home)", "device:\(device)", "generation:\(generation)", "request:\(request)", "digest:\(digest)", "nonce:\(nonce)", "expires:\(expires)", allow].joined(separator: "\n")
+    }
+    /// The first line of one signature over a shared card's ticked rows.
+    public static let rowsFormat = "infinitary-secrets-decision/2"
+    /// What the computer lists beside `rowsFormat` when it reads the same list signed as Allow for this task.
+    public static let taskFormat = "infinitary-secrets-decision/2:allow-task"
+    /// The last line of a list signed as Allow for this task: each use runs and its task holds the allowance.
+    public static let allowTask = "decision:allow-task"
+    /// The exact bytes the home's verifier checks for several uses: the head's lines, their count, then each use's lines in order, then `allow`, or `allowTask` with `task`.
+    public static func rowsMessage(home: String, device: String, generation: Int, uses: [(request: String, digest: String, nonce: String, expires: Int64)], task: Bool = false) -> String {
+        ([rowsFormat, "home:\(home)", "device:\(device)", "generation:\(generation)", "uses:\(uses.count)"] + uses.flatMap { ["request:\($0.request)", "digest:\($0.digest)", "nonce:\($0.nonce)", "expires:\($0.expires)"] } + [task ? allowTask : allow]).joined(separator: "\n")
     }
 }
 

@@ -3,7 +3,7 @@
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `b47d65f96` `5d71c2dc3` `82357f31f` `3c7f748cc` `fdc8bd29b` `a47b08bfe` `d03828583` `cce72044d` `0af9dc691`
 - Upstream change: `2198f4f73` `b8266b83c` `66bb79797` `27ae84bbc`
-- Absent from the tree: `src/renderer/src/settings/ClaudeAccountsSection.tsx` `docs/claude-accounts.md`
+- Absent from the tree: `src/renderer/src/settings/ClaudeAccountsSection.tsx` `docs/claude-accounts.md` `.pr-evidence/task-infinitary-token-keeping`
 
 ## What
 
@@ -19,7 +19,7 @@ Already out of the tree: the reverts removed the code; the fork's merge 93e2fdf2
 
 ## Checked against upstream
 
-Compared the reverted commits' files with upstream main: none of them is present at upstream main or at the fork's main.
+Compared the reverted commits' files with upstream main: none of them is present at upstream main. One leftover was still at the fork's main until the upstream merge: the `.pr-evidence/task-infinitary-token-keeping` folder the reverted commit 82357f31f added, which that merge removed. Nothing else is left to drop.
 
 ## For the merge
 

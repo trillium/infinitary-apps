@@ -185,6 +185,11 @@ try {
   // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
   const planStepsInBodyChange = "plan-steps-in-body";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${planStepsInBodyChange}.md`))) throw new Error(`No contract change ${planStepsInBodyChange}`);
+  // The Android phone hands its scene's settled level only to a home that lists both: the Android device kinds and the event.
+  const androidSystemChange = "android-system";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${androidSystemChange}.md`))) throw new Error(`No contract change ${androidSystemChange}`);
+  const phoneSceneLevelChange = "phone-scene-level";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${phoneSceneLevelChange}.md`))) throw new Error(`No contract change ${phoneSceneLevelChange}`);
   // The phone asks the own themes' read only of a home that lists this change, and keeps the last list it read.
   const ownThemesChange = "own-themes-worked";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${ownThemesChange}.md`))) throw new Error(`No contract change ${ownThemesChange}`);
@@ -300,15 +305,20 @@ try {
     if (readFileSync(wordsPath, "utf8") !== cardWords) throw staleGeneratedFile(relative(REPO_ROOT, wordsPath), "node scripts/generate-phone-contract.ts");
   } else writeFileSync(wordsPath, cardWords);
   // The bytes a phone signs come from the verifier's own layout, so the order has one owner.
-  const { DECISION_FORMAT, DECISION_BINDINGS, DECISION_ALLOW } = await runner.import<typeof import("../src/core/secrets/approvals.ts")>(join(REPO_ROOT, "src/core/secrets/approvals.ts"));
+  const { DECISION_FORMAT, DECISION_BINDINGS, DECISION_ALLOW, DECISION_ALLOW_TASK, ROWS_DECISION_FORMAT, ROWS_DECISION_TASK, ROWS_DECISION_HEAD, ROWS_DECISION_USE } = await runner.import<typeof import("../src/core/secrets/approvals.ts")>(join(REPO_ROOT, "src/core/secrets/approvals.ts"));
   const decisionTypes: Record<(typeof DECISION_BINDINGS)[number], string> = {
     home: "String", device: "String", generation: "Int", request: "String", digest: "String", nonce: "String", expires: "Int64",
   };
   const decisionParameters = DECISION_BINDINGS.map((binding) => `${binding}: ${decisionTypes[binding]}`).join(", ");
   const decisionLines = DECISION_BINDINGS.map((binding) => `${JSON.stringify(`${binding}:`).slice(0, -1)}\\(${binding})"`).join(", ");
+  // One signature over a shared card's ticked rows (INF-10968's plan, part 2): the same owner's head and per-use layout.
+  const rowsHead = ROWS_DECISION_HEAD.map((binding) => `${JSON.stringify(`${binding}:`).slice(0, -1)}\\(${binding})"`).join(", ");
+  const rowsUse = ROWS_DECISION_USE.map((binding) => `${JSON.stringify(`${binding}:`).slice(0, -1)}\\($0.${binding})"`).join(", ");
+  const rowsTuple = ROWS_DECISION_USE.map((binding) => `${binding}: ${decisionTypes[binding]}`).join(", ");
+  const rowsHeadParameters = ROWS_DECISION_HEAD.map((binding) => `${binding}: ${decisionTypes[binding]}`).join(", ");
   // The approval card's own words, so the phone's Allow and Deny read as the Mac's.
-  const { SECRETS_WORDS } = await runner.import<typeof import("../src/shared/secrets.ts")>(join(REPO_ROOT, "src/shared/secrets.ts"));
-  const decision = `\npublic enum PhoneDecision {\n    public static let format = ${JSON.stringify(DECISION_FORMAT)}\n    public static let allow = ${JSON.stringify(DECISION_ALLOW)}\n    public static let allowWords = ${swiftWords(SECRETS_WORDS.once)}\n    public static let denyWords = ${swiftWords(SECRETS_WORDS.deny)}\n    /// The exact bytes the home's verifier checks, one binding per line in its order.\n    public static func message(${decisionParameters}) -> String {\n        [format, ${decisionLines}, allow].joined(separator: "\\n")\n    }\n}\n`;
+  const { SECRETS_WORDS, SECRET_ROW_FIELD, SECRET_ROW_VALUE } = await runner.import<typeof import("../src/shared/secrets.ts")>(join(REPO_ROOT, "src/shared/secrets.ts"));
+  const decision = `\npublic enum PhoneDecision {\n    public static let format = ${JSON.stringify(DECISION_FORMAT)}\n    public static let allow = ${JSON.stringify(DECISION_ALLOW)}\n    public static let allowWords = ${swiftWords(SECRETS_WORDS.once)}\n    public static let denyWords = ${swiftWords(SECRETS_WORDS.deny)}\n    /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds \`rowValue\`.\n    public static let rowField = ${JSON.stringify(SECRET_ROW_FIELD)}\n    public static let rowValue = ${JSON.stringify(SECRET_ROW_VALUE)}\n    /// The exact bytes the home's verifier checks, one binding per line in its order.\n    public static func message(${decisionParameters}) -> String {\n        [format, ${decisionLines}, allow].joined(separator: "\\n")\n    }\n    /// The first line of one signature over a shared card's ticked rows.\n    public static let rowsFormat = ${JSON.stringify(ROWS_DECISION_FORMAT)}\n    /// What the computer lists beside \`rowsFormat\` when it reads the same list signed as Allow for this task.\n    public static let taskFormat = ${JSON.stringify(ROWS_DECISION_TASK)}\n    /// The last line of a list signed as Allow for this task: each use runs and its task holds the allowance.\n    public static let allowTask = ${JSON.stringify(DECISION_ALLOW_TASK)}\n    /// The exact bytes the home's verifier checks for several uses: the head's lines, their count, then each use's lines in order, then \`allow\`, or \`allowTask\` with \`task\`.\n    public static func rowsMessage(${rowsHeadParameters}, uses: [(${rowsTuple})], task: Bool = false) -> String {\n        ([rowsFormat, ${rowsHead}, "uses:\\(uses.count)"] + uses.flatMap { [${rowsUse}] } + [task ? allowTask : allow]).joined(separator: "\\n")\n    }\n}\n`;
   // INF-3454's phone part: Google's notice, its waiting words and the pasted return say what the Mac's Settings says,
   // and the phone lists the same contract change before a sign-in's return may cross (docs/ios.md, "Google in Settings").
   for (const push of ["inf:app:sign-in-page", "inf:app:sign-in-ended"]) {
@@ -418,6 +428,7 @@ try {
       crewmateTranscriptHeld: crewmateTranscriptHeldChange, crewmateTranscriptTails: crewmateTranscriptTailsChange,
       pastCardFiles: pastCardFilesChange,
       planStepsInBody: planStepsInBodyChange,
+      androidSystem: androidSystemChange, phoneSceneLevel: phoneSceneLevelChange,
     }).map(([name, value]) => ktConst(name, value)),
     `    const val takeBackWindowMs: Double = ${ktDouble(TAKE_BACK_WINDOW_MS)}`,
     ktConst("cards", reads.cards),

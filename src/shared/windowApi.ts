@@ -1,5 +1,6 @@
 import type { AccountView } from "./accounts";
 import type { AllowanceReaderCheck } from "./allowanceReader";
+import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
 import type {
   AutomationList,
@@ -234,6 +235,7 @@ import type {
   UsageConnectionView,
 } from "./usageConnection";
 import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
+import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 
 /** The one frozen API surface the preload exposes as `window.infinitary`. */
@@ -497,6 +499,12 @@ export type FirstmateApi = {
     setPanels: (panels: PanelCommand[]) => Promise<KeymapSnapshot>;
     /** Offers an unused key from the native focused document, never a command. */
     offer: (press: import("./keyboard").KeyPress, frame?: string) => Promise<{ ok: true }>;
+    /** Offers back a card body's send key, and hears whether it sends (`asked` and the person's own press). */
+    send: (
+      press: import("./keyboard").KeyPress,
+      frame: string,
+      asked: boolean,
+    ) => Promise<{ sent: boolean }>;
     letterCommandRan: () => Promise<{ ok: true }>;
     /** Records keys in Keyboard settings: the window's keys pass to it until it stops. */
     record: (recording: boolean) => Promise<{ ok: true }>;
@@ -633,10 +641,14 @@ export type FirstmateApi = {
     /** Moving the first mate to a computer that runs work (docs/devices.md, "Moving the first mate"). */
     homeMove: {
       /** The Ready list: each gap on that computer before the move. */
-      ready: (deviceId: string, leave?: MoveLeave) => Promise<HomeMoveReady>;
+      ready: (deviceId: string, leave?: MoveLeave, address?: string) => Promise<HomeMoveReady>;
       /** The captain's click: answers at once, and progress pushes say the rest. */
       /** `leave` is what this computer keeps on once the first mate left (`MoveLeave`); both when absent. */
-      start: (deviceId: string, leave?: MoveLeave) => Promise<{ ok: boolean; text: string }>;
+      start: (
+        deviceId: string,
+        leave?: MoveLeave,
+        address?: string,
+      ) => Promise<{ ok: boolean; text: string }>;
       /** Stops a move that has not stopped the first mate yet. */
       cancel: () => Promise<{ ok: boolean; text: string }>;
       /** Starts the first mate here again once the computer it moves to stayed out of reach. */
@@ -1050,9 +1062,17 @@ export type FirstmateApi = {
     getUsageConnection: () => Promise<UsageConnectionView>;
     saveUsageConnection: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
     removeUsageConnection: () => Promise<UsageConnectionView>;
+    /** The person's Crew actions pick and what the policy allows (docs/managed-policy.md). */
+    getCrewActions: () => Promise<CrewActionsView>;
+    setCrewActions: (pick: ApprovalMode) => Promise<CrewActionsView>;
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
+    getWebSearch: () => Promise<WebSearchView>;
+    setWebSearch: (row: WebSearchRow, allowed: boolean) => Promise<WebSearchView>;
+    /** Keeps the key in Secrets and adds the service to the Web search list. */
+    addWebSearchService: (service: SearchService, key: string) => Promise<WebSearchAdded>;
+    removeWebSearchService: (service: SearchService) => Promise<WebSearchView>;
     getNotifications: () => Promise<boolean>;
     setNotifications: (enabled: boolean) => Promise<boolean>;
     getAppearance: () => Promise<Appearance>;

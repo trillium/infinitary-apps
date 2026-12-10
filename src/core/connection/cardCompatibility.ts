@@ -40,6 +40,14 @@ export const CARD_VIEW = contractChange("card-view");
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
+/** Sizes below 100 in the look (`smaller-sizes.md`). */
+export const SMALLER_SIZES = contractChange("smaller-sizes");
+/**
+ * What `unreadLook` names for a view without `smaller-sizes`: values of a
+ * field rather than a field, so `lookFor` sends it 100 for a size below 100
+ * and keeps every other size.
+ */
+export const SIZES_BELOW_100 = "sizesBelow100";
 /** A built-in color theme over Dark or Light in the look (`color-theme.md`). */
 export const COLOR_THEME = contractChange("color-theme");
 /** The person's own color themes in the look (`own-color-themes.md`). */
@@ -335,8 +343,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       ...value,
       signIns: value.signIns.map((row) => without(row, ["commitIdentity", "identityRevision"])),
     };
-  if (channel === "inf:settings:appearance:get" || ADDRESS_CHANNELS.has(channel))
-    return without(value, unread);
+  if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
+  if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
     // An update's question for the address carries the line by hand, and a
@@ -383,7 +391,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   }
   if (channel !== "inf:shell:preferences") return value;
   const look = value as Record<string, unknown>;
-  return { ...look, appearance: without(look.appearance, unread) };
+  return { ...look, appearance: appearanceFor(look.appearance, unread) };
 }
 
 function panelsWithoutSettingsRead(value: object): unknown {
@@ -444,6 +452,14 @@ function without(appearance: unknown, unread: readonly string[]): unknown {
   return Object.fromEntries(
     Object.entries(appearance as Record<string, unknown>).filter(([key]) => !unread.includes(key)),
   );
+}
+
+/** The look a view reads: without the choices it cannot read, and 100 for a size below 100 it does not know. */
+function appearanceFor(appearance: unknown, unread: readonly string[]): unknown {
+  const kept = without(appearance, unread);
+  if (!unread.includes(SIZES_BELOW_100) || !kept || typeof kept !== "object") return kept;
+  const { size } = kept as { size?: unknown };
+  return typeof size === "number" && size < 100 ? { ...kept, size: 100 } : kept;
 }
 
 export const FSEVENTSD_RESOURCE_READING = contractChange("fseventsd-resource-reading");

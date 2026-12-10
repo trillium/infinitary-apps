@@ -13047,6 +13047,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your runbooks folder is on ${computer}. Open and view runbooks there.`;
   }
+  function settingsRunbooksPersonalPolicy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.`;
+      case "de":
+        return `Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.`;
+      case "es":
+        return `Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.`;
+      case "fr":
+        return `Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.`;
+      case "ja":
+        return `使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。`;
+      case "ko":
+        return `사용 안 함: 조직이 내 런북을 껐어요. 기본 제공 런북의 사본도 포함돼요. 사본이 대신하던 기본 제공 런북이 대신 사용돼요.`;
+      case "pt-BR":
+        return `Não usado: sua organização desativou seus próprios manuais, incluindo suas cópias de manuais incluídos. O manual incluído que sua cópia substituía é usado no lugar dela.`;
+      case "ru":
+        return `Не используется: ваша организация отключила ваши собственные руководства, включая копии встроенных руководств. Вместо копии используется встроенное руководство, которое она заменяла.`;
+      case "vi":
+        return `Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.`;
+      case "zh-Hans":
+        return `未使用：你的组织关闭了你自己的操作手册，包括你复制的内置操作手册。被你的副本替换的内置操作手册会代替它使用。`;
+      case "zh-Hant":
+        return `未使用：你的組織關閉了你自己的作業手冊，包括你複製的內建作業手冊。被你的副本取代的內建作業手冊會代替它使用。`;
+      case "en-XA":
+        return `[Ñöţ ûšéð: ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ ýöûŕ öŵñ ŕûñƀööķš, ýöûŕ çöþîéš öƒ ƀûîļţ-îñ ŕûñƀööķš îñçļûðéð. Å ƀûîļţ-îñ ŕûñƀööķ ýöûŕ çöþý ŕéþļáçéð îš ûšéð îñ îţš þļáçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.‬`;
+    }
+    return `Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.`;
+  }
   function settingsRunbooksYours() {
     switch (currentLanguage()) {
       case "ar":
@@ -17455,10 +17486,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     m: string(),
     a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
   });
-  function saidPart(m, ...args) {
-    const [a] = args;
-    return a && Object.keys(a).length ? { m, a } : { m };
-  }
   array(strictObject({ text: string(), said: saidSchema }));
   const rigorSchema = _enum(["quick", "standard", "reviewed"]);
   _enum(["pass", "findings", "blocked"]);
@@ -17525,7 +17552,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     scope: string().trim().min(1).max(4e3).optional(),
     rigor: rigorSchema.optional(),
     requireChecks: boolean().optional(),
-    workingBranch: workingBranchSchema.optional()
+    workingBranch: workingBranchSchema.optional(),
+    ownPlaceCommands: array(string().trim().min(1)).optional()
   });
   const PROJECT_FILE_SETTING_KEYS = [
     "scope",
@@ -18031,10 +18059,6 @@ ${events}` : prompt;
   function hereAs(text, name) {
     return name === null ? text : text.replaceAll(HERE.This, name).replaceAll(HERE.this, name);
   }
-  ({
-    this: saidPart("placeThisComputer"),
-    here: saidPart("placeHere")
-  });
   const COMPUTER = {
     one: "computer"
   };
@@ -18094,7 +18118,14 @@ ${events}` : prompt;
     note: string(),
     detail: string(),
     link: object({ label: string(), url: string() }).optional(),
-    appFound: boolean().optional()
+    appFound: boolean().optional(),
+    /**
+     * The provider is off for now (`isComingSoonProvider`), not missing a
+     * program: the window says the computer's own words, never an install
+     * sentence of its own. A computer built before it
+     * (`unavailable-coming-soon.md`) sends none.
+     */
+    comingSoon: literal(true).optional()
   });
   const providerViewSchema = object({
     id: string(),
@@ -18347,7 +18378,13 @@ ${events}` : prompt;
      */
     isNew: boolean().optional(),
     /** The computer the model runs on, when it is not this Mac's. */
-    place: string().min(1).max(64).optional()
+    place: string().min(1).max(64).optional(),
+    /**
+     * The crew's approval mode on the first mate's computer, when it leaves
+     * this model out of the crew's routing: outside Full access only Claude
+     * runs crewmates (docs/managed-policy.md, "Approval modes").
+     */
+    crewActions: _enum(["auto", "ask"]).optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */
@@ -19392,6 +19429,13 @@ ${events}` : prompt;
      */
     regenerated: number().optional(),
     /**
+     * The workflows the project's last finished batch reading ran, each by the host's id for
+     * it and the event that started it (docs/forge.md, "A batch's own workflows"): a later
+     * batch version stays pending until each has a run there, or `BATCH_WORKFLOWS_WAIT_MS`
+     * after its push. An older app ignores it.
+     */
+    workflows: array(object({ workflow: number(), event: string(), name: string() })).optional(),
+    /**
      * The refs, outside the project's branches, where the app published a
      * practice version for a crewmate to rebuild on, until it deletes each
      * once no told rebuild names it.
@@ -19750,6 +19794,7 @@ ${events}` : prompt;
     control: abilitySwitchSchema,
     work: abilitySwitchSchema
   });
+  const abilityGrantSchema = strictObject({ control: boolean(), work: boolean() }).refine((grant) => grant.control || grant.work);
   const abilityRefusalSchema = _enum(["last", "fixed", "unknown", "unreadable"]);
   union([
     strictObject({ ok: literal(true) }),
@@ -20150,6 +20195,13 @@ ${events}` : prompt;
        */
       anyFiles: literal(true).optional(),
       /**
+       * The first mate's computer takes a panel's setting change from this
+       * window (the `panel-settings-from-a-view` contract change), so its
+       * panels get the settings they were granted (docs/ui-plugins.md,
+       * "Changing settings").
+       */
+      panelSettings: literal(true).optional(),
+      /**
        * The first mate takes >25 MB file references in one message (the
        * `message-file-references` contract change), so a computer that runs work
        * may attach files up to 1 GB by reference without copying them at send
@@ -20320,7 +20372,14 @@ ${events}` : prompt;
      * The other addresses to try, after `at`, when the first does not answer.
      * One optional part, so a link without it reads as before.
      */
-    also: array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX).optional()
+    also: array(dialAddressSchema).max(PAIRING_LINK_ALSO_MAX).optional(),
+    /**
+     * The one switch the link grants alone, when its add form turned the
+     * other off (docs/devices.md, "Choosing what it can do"); absent, both.
+     * Only words read it: the home keeps what the form allowed with the link
+     * and grants no more, whatever a device says.
+     */
+    can: deviceAbilitySchema.optional()
   });
   const deviceUserNameSchema = string().min(1).max(64).regex(/^[A-Za-z0-9_](?:[A-Za-z0-9_.@ -]*[A-Za-z0-9_.@-])?$/);
   const deviceRemovalStageSchema = _enum(["when-back", "bringing-work", "cleaning-up"]);
@@ -20642,7 +20701,13 @@ ${events}` : prompt;
      * Wrap the link in the command for one: `another-mac` for kind `mac`,
      * `another-user` for kind `work`, which only a command adds.
      */
-    command: deviceCommandForSchema.optional()
+    command: deviceCommandForSchema.optional(),
+    /**
+     * What the add form allowed the computer this link adds, only for kind
+     * `mac` and never for a phone (docs/devices.md, "Choosing what it can
+     * do"); absent, both. The home keeps it with the link.
+     */
+    abilities: abilityGrantSchema.optional()
   });
   strictObject({
     /** The link's own handle, which Stop it names; not a secret, and not the link. */
@@ -22899,7 +22964,12 @@ ${events}` : prompt;
      * Firstmate types it only to let its own key in, after the check line, and
      * keeps none of it.
      */
-    password: string().min(1).max(1024).optional()
+    password: string().min(1).max(1024).optional(),
+    /**
+     * What the add form allowed the computer (docs/devices.md, "Choosing what
+     * it can do"); absent, both. The home keeps it with the link it makes there.
+     */
+    abilities: abilityGrantSchema.optional()
   });
   const remoteLoginPasswordQuestionSchema = strictObject({
     asks: literal("password"),
@@ -23155,6 +23225,12 @@ ${events}` : prompt;
      */
     bypassWithheld: literal(true).optional(),
     /**
+     * With `bypassWithheld`: it was the crew's own Crew actions, Ask first, not
+     * a Claude Code policy, that left the client in ask-first mode
+     * (docs/managed-policy.md, "Approval modes"). Absent on an older side.
+     */
+    askFirst: literal(true).optional(),
+    /**
      * The computer that ran the turn stopped or crashed before it ended, as
      * the home's own quit cuts one: no provider failed it, so its messages go
      * again with their attempt given back (`InboxStore.releaseCut`). Set by
@@ -23341,7 +23417,13 @@ ${events}` : prompt;
       found: foundToolsSchema.optional(),
       again: boolean().optional(),
       /** Where it reached this computer, when the socket says. */
-      reachedOn: _enum(["local", "private"]).optional()
+      reachedOn: _enum(["local", "private"]).optional(),
+      /**
+       * The one switch a computer with both parts joined with alone, when its
+       * link's add form turned the other off (docs/devices.md, "Choosing what
+       * it can do").
+       */
+      can: deviceAbilitySchema.optional()
     }),
     /**
      * A step of adding a Mac by its address, updating Firstmate there, or
@@ -23615,6 +23697,19 @@ ${events}` : prompt;
       askId: string().optional()
     }),
     /**
+     * The Firstmate's words so far in the running model request of the turn
+     * that read the captain's newest message, emote marks taken out, each
+     * time more arrive (docs/composer.md "The last turn"). `text` is the
+     * whole of them, so a view that missed one draws the next whole. The
+     * reply line (`firstmate_reply`) replaces them when the turn ends; a view
+     * draws them only beside the message `askId` names, and never keeps them.
+     */
+    object({
+      type: literal("firstmate_writing"),
+      askId: string(),
+      text: string()
+    }),
+    /**
      * A task record changed (task-system P3): per-task invalidation for
      * `tasks.detail`. `seq` is the board sequence the change committed
      * under, the same one the next board push carries (`inf:tasks` first and
@@ -23821,6 +23916,7 @@ ${events}` : prompt;
   object({
     host: string().nullable(),
     claudeOnly: literal(true).optional(),
+    managed: literal(true).optional(),
     refusal: object({ host: string(), reason: usageReportingRefusalReasonSchema }).optional(),
     /** The host of the reporting connection the person added, which gets every model's work. */
     connection: string().optional(),
@@ -25636,7 +25732,9 @@ ${events}` : prompt;
       name: book.name,
       description: book.description,
       enabled: book.enabled,
-      ...book.error ? { error: book.error } : {}
+      ...book.error ? { error: book.error } : {},
+      // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
+      ...book.policyOff && !book.error ? { error: settingsRunbooksPersonalPolicy() } : {}
     });
     const builtin = books.filter((book) => book.source === "builtin");
     const yours = books.filter((book) => book.source !== "builtin");

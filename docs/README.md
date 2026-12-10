@@ -86,6 +86,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `agent-authentication.md`: how an agent mints a Claude setup token for the pool (`scripts/mint-setup-token.ts`) while the person signs in in the browser, and the runbook for it.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
 - `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
+- `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
 - `freeze-recorder.md`: the freeze recorder, its watchdog thread and the freeze journey.
 
 ## Accounts, models and quota
@@ -98,6 +99,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `claude-renew-probe.md`: Claude's idle renewal through the client's own usage read.
 - `antigravity-client.md`: crewmates and the first mate on a Google AI plan through the Antigravity program the person installed: its sign-in, Google's terms, models and allowance.
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
+- `web-search.md`: the Web search list, which source a crewmate's search uses, and what each source receives.
 - `account-evaluation.md`: signed-in account evaluations, a developer tool.
 
 ## Devices and other computers

@@ -1,3 +1,4 @@
+import { KEEP_BOTH } from "@shared/firstMateRoles";
 import {
   type CoreInvokeChannel,
   type InvokeChannel,
@@ -292,6 +293,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           })),
         ),
       offer: (press, frame) => invoke("inf:keyboard:offer", press, frame),
+      send: (press, frame, asked) => invoke("inf:keyboard:send", press, frame, asked),
       letterCommandRan: () => invoke("inf:keyboard:letter-ran"),
       record: (recording) => invoke("inf:keyboard:record", recording),
       onRecorded: (listener) => subscribe("inf:keyboard:recorded", listener),
@@ -346,14 +348,18 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       restart: (deviceId) => invoke("inf:devices:restart", deviceId),
       carryOn: (from, to) => invoke("inf:devices:carry-on", from, to),
       homeMove: {
-        ready: (deviceId, leave) =>
-          leave
-            ? invoke("inf:home-move:ready", deviceId, leave)
-            : invoke("inf:home-move:ready", deviceId),
-        start: (deviceId, leave) =>
-          leave
-            ? invoke("inf:home-move:start", deviceId, leave)
-            : invoke("inf:home-move:start", deviceId),
+        ready: (deviceId, leave, address) =>
+          address
+            ? invoke("inf:home-move:ready", deviceId, leave ?? KEEP_BOTH, address)
+            : leave
+              ? invoke("inf:home-move:ready", deviceId, leave)
+              : invoke("inf:home-move:ready", deviceId),
+        start: (deviceId, leave, address) =>
+          address
+            ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
+            : leave
+              ? invoke("inf:home-move:start", deviceId, leave)
+              : invoke("inf:home-move:start", deviceId),
         cancel: () => invoke("inf:home-move:cancel"),
         startHere: () => invoke("inf:home-move:start-here"),
         lookForSpace: (deviceId, line) => invoke("inf:home-move:look-for-space", deviceId, line),
@@ -612,8 +618,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:personal-resources:set", () =>
           invoke("inf:settings:personal-resources:set", enabled),
         ),
+      getCrewActions: () => invoke("inf:settings:crew-actions:get"),
+      setCrewActions: (pick) => invoke("inf:settings:crew-actions:set", pick),
       getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
+      getWebSearch: () => invoke("inf:settings:web-search:get"),
+      setWebSearch: (row, allowed) => invoke("inf:settings:web-search:set", row, allowed),
+      addWebSearchService: (service, key) => invoke("inf:settings:web-search:add", service, key),
+      removeWebSearchService: (service) => invoke("inf:settings:web-search:remove", service),
       getCostLimit: () => invoke("inf:settings:cost-limit:get"),
       setCostLimit: (limit) =>
         readableRequest("inf:settings:cost-limit:set", () =>

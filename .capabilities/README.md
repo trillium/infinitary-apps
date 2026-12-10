@@ -2,13 +2,13 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main at 86aa6e7ec, upstream's sync point 5eb7f2a92 (the last common commit), upstream main 9eb601623 and release v0.8.17 df7f49162. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc).
+Basis: the fork's main with upstream main 7fdd090c2 merged in (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc).
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced and left the tree before this folder (the terminal token with a Claude accounts list, and the refused-login fix); the catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left for the next step. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
+No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
 
 ## Statuses
 
@@ -43,10 +43,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 
 ## How it was checked
 
-For each fork-only commit (git log --no-merges 5eb7f2a92..86aa6e7ec, 102 commits) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
+For each fork-only commit (the commits reachable from the fork's tip but not from 5eb7f2a92 or upstream main, merges and commits that touch only this folder or the release notes left out; the count is what verify.sh prints) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
 
 Run `.capabilities/verify.sh` (optionally with a later fork tip as its first argument) to check that every fork commit in the range is in exactly one entry, every hash named resolves, and each entry's absent and present paths match the working tree. It needs upstream's history fetched into the repository.
 
 ## Keeping it current
+
+[upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
 
 When the fork changes a feature, add or edit its entry in the same change. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.

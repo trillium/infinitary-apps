@@ -34,6 +34,7 @@ import type { PiAuthService } from "../pi/piAuth";
 import { accountLimits } from "../placed/accountLimits";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
 import type { PlacedSessions } from "../placed/placedSessions";
+import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
@@ -84,6 +85,7 @@ import type { WorkflowEvidenceService } from "./workflowEvidence";
  * late-binds what the crew's own presence lets it build afterwards.
  */
 export function startHomeCrew({
+  webSearch,
   captainPlaces,
   decisions,
   tasks,
@@ -137,6 +139,7 @@ export function startHomeCrew({
   homePersonal,
   readBrowsers,
   browserDisabled,
+  crewApproval,
   taskCommands,
   feedback,
   clientCopy,
@@ -155,6 +158,8 @@ export function startHomeCrew({
   onCardPlaced,
   later,
 }: {
+  /** The app's routed web search (docs/web-search.md). */
+  webSearch?: import("../search/webSearchService").HomeWebSearch;
   captainPlaces: CaptainPlaces;
   decisions: DecisionModels;
   tasks: TaskService;
@@ -209,6 +214,8 @@ export function startHomeCrew({
   homePersonal: Pick<HomePersonal, "live">;
   readBrowsers: () => ReturnType<typeof startTaskBrowsers>;
   browserDisabled: (taskId: string) => boolean;
+  /** The crew's approval mode on a computer (`crewApprovals`, docs/managed-policy.md). */
+  crewApproval: (machineId: string) => import("@shared/approvalMode").CrewApproval;
   taskCommands: Awaited<ReturnType<typeof openTaskChannel>>;
   /** What a /feedback report's command reaches (docs/feedback.md); absent, no crewmate has it. */
   feedback?: FeedbackHost;
@@ -287,8 +294,11 @@ export function startHomeCrew({
     crewSpeed: (model) => slots.speed(model),
     modelName: (model) => slots.nameOf(model),
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
+    policyOf: (taskId) => taskPolicy(later.port(), tasks.get(taskId)?.deviceId ?? null),
     summaryPoint: () => settings.getSummaryPoint(),
-    personalVersion: async () => (await homePersonalSet.current()).version,
+    crewApproval,
+    ...(webSearch ? { webSearch } : {}),
+    personalVersion: async (plugins) => (await homePersonalSet.current(plugins)).version,
     runbooks,
     build: host.app.version,
     // Each runtime's switch, read at each crewmate's open (docs/axi-commands.md, "The switch").

@@ -411,6 +411,9 @@ const WAKE_WORDS: KindWords<WakeFacts> = {
   ...NOTICE_WORDS,
 };
 
+/** Every wake kind, read off the map the compiler holds complete (`WAKE_WORDS`). */
+export const WAKE_KINDS = Object.keys(WAKE_WORDS) as WakeFacts["kind"][];
+
 function renderFacts(
   facts: WakeFacts,
   wake: Pick<WakeEnvelope, "ways" | "text">,
@@ -490,7 +493,11 @@ export function laneText(rows: readonly InboxRow[]): string {
 }
 
 /** The rows a lane's turn opens with: why its conversation is new, then why its last turn stopped. */
-const LEADING_KINDS: readonly string[] = ["conversation-restart", "turn-resumed"];
+const LEADING_KINDS: readonly string[] = [
+  "conversation-restart",
+  "turn-resumed",
+  "repair-returned",
+];
 
 /** A lane's rows in the order its turn reads them: the `LEADING_KINDS` first, the rest as they came. */
 export function leadingFirst<Row extends Pick<InboxRow, "facts">>(rows: readonly Row[]): Row[] {

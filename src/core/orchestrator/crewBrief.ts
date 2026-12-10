@@ -5,6 +5,7 @@ import { alreadyAllowedWords } from "@shared/captainAllowances";
 import type { TurnImage } from "@shared/cards";
 import { hasChangeRequests } from "@shared/forge";
 import { inheritedOverrideWords } from "@shared/holds";
+import { NO_POLICY } from "@shared/managedPolicy";
 import { ridingAndMore } from "@shared/pictureSets";
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
@@ -301,11 +302,12 @@ export class CrewBrief {
   }
 
   /**
-   * The brief line of a part that combines others (`merge_from`): each
-   * listed part closed done with saved work, in order, at its saved commit
-   * here, or on a computer that runs work at the ref the home carried it
-   * to there, one ref per part (`PlacedCopies.sourceRef`); the rest named
-   * as left out. The start already waited for each part's work to come home.
+   * The brief line of a task that combines others (`merge_from`), a
+   * program's part or the first mate's own: each listed task closed done
+   * with saved work, in order, at its saved commit here, or on a computer
+   * that runs work at the ref the home carried it to there, one ref per
+   * task (`PlacedCopies.sourceRef`); the rest named as left out. The start
+   * already waited for each listed task's work to come home.
    */
   private async mergeFromLine(
     taskId: string,
@@ -370,6 +372,7 @@ export class CrewBrief {
           title: part.task.title,
           why: part.why,
         })),
+      record.shape?.program_part ? "part" : "task",
     );
   }
 
@@ -921,6 +924,15 @@ export class CrewBrief {
   }
 
   /**
+   * Whether the person's own runbooks serve this task, as its crewmate's
+   * open read them (`disablePersonalResources`, docs/managed-policy.md), so
+   * a policy notice adds nothing its dispatch kept out.
+   */
+  private personalRunbooks(taskId: string): boolean {
+    return !(this.options.policyOf?.(taskId) ?? NO_POLICY).disablePersonalResources;
+  }
+
+  /**
    * The runbook sections the changed policies select that the earlier ones
    * did not (INF-1868, piece 5): a crewmate's instructions were served at
    * its dispatch, so the policy notice carries what the change adds, such
@@ -934,13 +946,16 @@ export class CrewBrief {
   ): string[] {
     if (!this.options.runbooks) return [];
     const backend = this.host.backendOf(taskId) ?? "";
+    const personal = this.personalRunbooks(taskId);
     const now = this.options.runbooks.crewSections(
       this.runbookFacts(taskId, crewmateProcedureFor(policies), backend),
+      personal,
     );
     const earlier = new Set(
       before
         ? this.options.runbooks.crewSections(
             this.runbookFacts(taskId, crewmateProcedureFor(before), backend),
+            personal,
           )
         : now,
     );
@@ -961,9 +976,12 @@ export class CrewBrief {
   ): void {
     if (!this.options.runbooks || !before) return;
     const backend = this.host.backendOf(taskId) ?? "";
+    const personal = this.personalRunbooks(taskId);
     const wakesFor = (chosen: EffectiveTaskPolicies) =>
-      this.options.runbooks?.crew(this.runbookFacts(taskId, crewmateProcedureFor(chosen), backend))
-        .wakes ?? [];
+      this.options.runbooks?.crew(
+        this.runbookFacts(taskId, crewmateProcedureFor(chosen), backend),
+        { personal },
+      ).wakes ?? [];
     const earlier = new Set(wakesFor(before));
     const added = wakesFor(policies).filter((wake) => !earlier.has(wake));
     const told = this.options.tasks.get(taskId)?.delivery?.servedWakes ?? [];

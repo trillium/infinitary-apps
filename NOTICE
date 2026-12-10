@@ -88,6 +88,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+The diagram layout module (src/shared/glimmervoidLayout/) includes code copied
+and adapted from Glimmervoid (https://github.com/johncwaters/glimmervoid, commit
+4daa9bdb4), Copyright (c) 2026 John C. Waters, licensed under the MIT License
+under the terms above. Each copied file keeps that notice at its head.
+
 -------------------------------------------------------------------------------
 
 libtailscale / TailscaleKit (https://github.com/tailscale/libtailscale)

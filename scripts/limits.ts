@@ -922,6 +922,38 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/devices.ts": {
     PAIRING_LINK_ALSO_MAX: outside("installed readers refuse more; a link carries the first, the welcome all"),
   },
+  "src/shared/glimmervoidLayout/vendor/spatial-grid-core.ts": {
+    MAX_CELLS_PER_RECT: physical(
+      "a rect spanning more than 256 grid cells is kept on an overflow list instead of in every cell; the answer is the same, only slower",
+    ),
+  },
+  "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {
+    MIN_TRACK_SPACING: physical(
+      "wires sharing a lane are spread only when they can sit at least 2 pixels apart; a lane too tight keeps them together",
+    ),
+    MAX_GAP_REACH: physical(
+      "a shared lane is nudged only within 160 pixels of its line, so it stays in its own corridor; the wire stays where the router put it",
+    ),
+  },
+  "src/shared/glimmervoidLayout/vendor/whiteboard-route-core.ts": {
+    MAX_WIRES_FOR_LOCAL_ROUTING: physical(
+      "past 200 changed wires the router routes the whole diagram again instead of reusing remembered routes; the drawing is the same, only slower",
+    ),
+    MAX_AREA_WINDOW_SOLIDS: physical(
+      "a window holding more than 3000 boxes is not searched with boxes as hard walls; the router falls through to a wider window and then to soft boxes",
+    ),
+    MAX_RECTS_FOR_DIRECT_SCAN: physical(
+      "past 64 changed rects the router finds the touched wire pieces with a sweep instead of a pairwise scan; the answer is the same, only faster",
+    ),
+    SIDE_PORT_MAX_DROP: physical(
+      "a side's first wire port sits at most 31 pixels below the top of a tall box, so wires stay near its title; a taller box still takes its wires",
+    ),
+  },
+  "src/shared/glimmervoidLayout/vendor/whiteboard-visibility-core.ts": {
+    MAX_RAY_BLOCKER_PAIRS_FOR_SCAN: physical(
+      "past 4096 ray and blocker pairs the router finds the first blocker with a sweep instead of a pairwise scan; the answer is the same, only faster",
+    ),
+  },
   "src/shared/homeAddresses.ts": {
     // The approved plan's "at most two added addresses" (INF-10489, part reach-another-address).
     ADDED_ADDRESSES_MAX: record(
@@ -1122,6 +1154,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
 
 /** Each limit that rests on a number the app made up, by file, with its way out ("none yet" when it has none). */
 export const BASELINE: Record<string, Record<string, string>> = {
+  "src/shared/glimmervoidLayout/vendor/whiteboard-route-core.ts": {
+    MAX_BENDS: "a wire bent more than 6 times is warned in words naming its bend count; move the boxes or give the wire a side",
+  },
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
   },

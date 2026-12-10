@@ -1,9 +1,16 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
 import { HAT_COLOR_KEYS, HAT_SHAPE_KEYS, parseHatStyle } from "../../src/shared/hats";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import { promptInput } from "./prompt";
-import { commandSearch, focusOn, pressWindowKey } from "./windowKeys";
+import { showCard } from "./stack";
+import { MAC_ONLY_TAG } from "./tags";
+import { commandSearch, focusOn, frameHoldsWindowFocus, pressWindowKey } from "./windowKeys";
 
 /**
  * Cursorless hats (docs/hats.md; FORK-25's plan card): off until Settings →
@@ -131,6 +138,34 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
+    await test.step("a word keeps its hat when the message scrolls by a line", async () => {
+      const lines = Array.from({ length: 14 }, (_, n) => `row${n} river${n} stone${n}`);
+      await promptInput(page).fill(lines.join("\n"));
+      const hatsByWord = () =>
+        page.evaluate(() =>
+          Object.fromEntries(
+            [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")]
+              .filter((hat) => hat.dataset.hatWord?.match(/^(row|river|stone)\d+$/))
+              .map((hat) => [hat.dataset.hatWord ?? "", hat.dataset.hat ?? ""]),
+          ),
+        );
+      await expect.poll(async () => Object.keys(await hatsByWord()).length).toBeGreaterThan(3);
+      const before = await hatsByWord();
+      await promptInput(page).evaluate((field) => {
+        const box = field as HTMLTextAreaElement;
+        box.scrollTop -= Number.parseFloat(getComputedStyle(box).lineHeight) || 20;
+      });
+      // A rescan after the scroll shows a word that was out of view before it.
+      await expect
+        .poll(async () => Object.keys(await hatsByWord()).some((word) => !(word in before)))
+        .toBe(true);
+      const after = await hatsByWord();
+      const kept = Object.keys(before).filter((word) => word in after);
+      expect(kept.length).toBeGreaterThan(2);
+      for (const word of kept) expect(after[word], word).toBe(before[word]);
+      await promptInput(page).fill("alpha beta gamma");
+    });
+
     await test.step("a grey hat is named by its character alone", async () => {
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
       await expect(
@@ -228,9 +263,7 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       const hat = await untilHat(page, word, "button");
       await pressWindowKey(app, "x", ["control"]);
       await pressHat(app, hat);
-      await expect(page.locator("[data-hats-status]")).toHaveText(
-        "Chuck and change work only in the message boxes",
-      );
+      await expect(page.locator("[data-hats-status]")).toHaveText(m.hatsNotEditable());
       expect(await page.locator("body").innerText()).toContain(word);
       expect(before).toContain(word);
       await pressWindowKey(app, "Escape");
@@ -285,6 +318,67 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       await pressWindowKey(app, "Escape");
       await expect(page.locator("[data-hats-status]")).toBeHidden();
     });
+  } finally {
+    await close();
+  }
+});
+
+const CARD_TITLE = "Name the export file";
+
+test("hat mode started with focus in a card's frame still takes the window's word by its keys", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
+  // Show or hide hats and Take a word by its hat have keys only on a Mac, and command search would take the frame's focus away.
+  test.skip(
+    process.platform !== "darwin",
+    "only the key chord starts hat mode with a frame focused",
+  );
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-hats-frame-");
+  const db = openDatabase(userDataDir);
+  try {
+    new CardStore(db).upsert({
+      id: "card-hats-frame",
+      author: "firstmate",
+      meta: "firstmate",
+      title: CARD_TITLE,
+      body: `<p>Which name should the file take?</p><input type="text" name="file" aria-label="File name">`,
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 30,
+      status: "ready",
+      createdAt: Date.now(),
+    });
+  } finally {
+    db.close();
+  }
+  const { app, page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    keys: "vim",
+  });
+  try {
+    await pressWindowKey(app, "k", ["meta"]);
+    const search = commandSearch(page);
+    await search.field.fill("keyboard");
+    await pressWindowKey(app, "Enter");
+    await page.locator('[data-setting="cursorless"]').getByRole("switch").click();
+    await pressWindowKey(app, "Escape");
+    await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
+    await showCard(page, CARD_TITLE);
+    await promptInput(page).fill("alpha beta gamma");
+    const field = cardBody(page, CARD_TITLE).getByLabel("File name");
+    await focusOn(field);
+    await frameHoldsWindowFocus(field);
+    await expect(field).toBeFocused();
+
+    await pressWindowKey(app, "h", ["control", "meta"]);
+    await expect(page.locator("[data-hats-status]")).toBeVisible();
+    const hat = await untilHat(page, "beta", "message");
+    await pressHat(app, hat);
+    await expect(page.locator("[data-hats-status]")).toBeHidden();
+    await expect.poll(() => selected(page)).toBe("beta");
+    // The frame's field heard no key, and Vim's g then b did not run behind the mode.
+    await expect(cardBody(page, CARD_TITLE).getByLabel("File name")).toHaveValue("");
   } finally {
     await close();
   }

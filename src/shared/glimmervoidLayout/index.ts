@@ -13,4 +13,5 @@ export type {
 } from "./layout.ts";
 export { DiagramInputError, layoutDiagram } from "./layout.ts";
 export { cellsOfText, lineWidthOf, titleWidthOf } from "./textBudget.ts";
-export type { LaidOutWire, Rect, Side } from "./types.ts";
+export type { LaidOutWire, LayoutFault, LayoutWarning, Rect, Side } from "./types.ts";
+export { WHITEBOARD_LIMITS } from "./types.ts";

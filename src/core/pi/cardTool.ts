@@ -3,6 +3,7 @@ import {
   allowanceReaderCommandSchema,
   readerSheetItem,
 } from "@shared/allowanceReader";
+import { DiagramRefusedError, type DrawnDiagrams, drawCardDiagrams } from "@shared/cardDiagram";
 import type { CardFile } from "@shared/cardFiles";
 import { cardSizeRefusal } from "@shared/cardSize";
 import {
@@ -1221,7 +1222,13 @@ async function emitCard(
   // Pictures are markup (card pictures, phase 2): every <img> naming a
   // working-copy path is verified, copied under the task and rewritten
   // before the lint reads the card, so the lint never sees a path.
-  const { body, pictures } = await verifyCardImages(sourceBody, options.pictures);
+  const verified = await verifyCardImages(sourceBody, options.pictures);
+  // A diagram block is drawn here, before the lint and the size checks read the body.
+  const { body, notes: diagramNotes } = drawnDiagramsOf(verified.body);
+  // The drawing is longer than its data, so the size is measured again on what the window receives.
+  const drawnTooLarge = body === verified.body ? undefined : cardSizeRefusal(body);
+  if (drawnTooLarge) throw new Error(drawnTooLarge);
+  const { pictures } = verified;
   // Files for the captain are kept where the crewmate runs; the card holds their references.
   const files = firstmate ? [] : await keepCardFiles(params.files ?? [], options.files);
   const planParts =
@@ -1303,13 +1310,25 @@ async function emitCard(
     ...(params.answers_message !== undefined ? { answersMessage: params.answers_message } : {}),
   };
   const shown = await options.onCard(card);
+  // Crossings, bends and crowded sides refuse nothing; the author reads them here.
+  const diagramNote = diagramNotes.length > 0 ? ` ${diagramNotes.join(" ")}` : "";
   // A write on someone else's card answers what the host saved, typed.
   if (typeof shown === "object" && "line" in shown)
-    return `Card shown: ${params.title} (${shown.shown}). ${shown.line}`;
-  if (typeof shown === "object") return cardMutationText(shown);
+    return `Card shown: ${params.title} (${shown.shown}). ${shown.line}${diagramNote}`;
+  if (typeof shown === "object") return `${cardMutationText(shown)}${diagramNote}`;
   return typeof shown === "string" && shown
-    ? `Card shown: ${params.title} (${shown})`
-    : `Card shown: ${params.title}`;
+    ? `Card shown: ${params.title} (${shown})${diagramNote}`
+    : `Card shown: ${params.title}${diagramNote}`;
+}
+
+function drawnDiagramsOf(body: string): DrawnDiagrams {
+  try {
+    return drawCardDiagrams(body);
+  } catch (error) {
+    if (!(error instanceof DiagramRefusedError)) throw error;
+    const text = error.refusals.join(" ");
+    throw new CardRefusedError(`Card refused: ${text}`, "shape", text);
+  }
 }
 
 function relatedOf(refs: string[] | undefined): string[] {

@@ -3,6 +3,7 @@ import { readFile, realpath, rm, stat } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 import { deflateRawSync } from "node:zlib";
 import { AFTER_MERGE_TITLE_PREFIX } from "@shared/afterMerge";
+import { DiagramRefusedError, drawCardDiagrams } from "@shared/cardDiagram";
 import { CARD_PICTURE_TYPES, CARD_TYPEFACE_HOST } from "@shared/cardPictures";
 import type { StagedCardSection } from "@shared/cardSections";
 import type { CardPicture } from "@shared/cards";
@@ -111,6 +112,17 @@ async function readPart(
   const refusal = storyPartRefusal(part, title);
   if (refusal) throw new Error(`${PART_REFUSED}: ${refusal}`);
   return part;
+}
+
+/** A story part's diagram blocks drawn as a card body's are; a fault refuses the part. */
+function drawnPart(body: string): string {
+  try {
+    return drawCardDiagrams(body).body;
+  } catch (error) {
+    if (error instanceof DiagramRefusedError)
+      throw new Error(`${PART_REFUSED}: ${error.refusals.join(" ")}`);
+    throw error;
+  }
 }
 
 /**
@@ -288,6 +300,7 @@ export async function stageChangePresentation(
         root,
         (file) => copies.add(file),
       );
+      verifiedPart.body = drawnPart(verifiedPart.body);
       if (verifiedPart.body.includes(`${APP_FRAME_SCHEME}://${CARD_TYPEFACE_HOST}/`))
         throw new Error(
           `${PART_REFUSED}: the part draws in the card's own type and cannot load a font.`,
@@ -308,6 +321,7 @@ export async function stageChangePresentation(
         root,
         (file) => copies.add(file),
       );
+      verifiedSection.body = drawnPart(verifiedSection.body);
       if (verifiedSection.body.includes(`${APP_FRAME_SCHEME}://${CARD_TYPEFACE_HOST}/`))
         throw new Error(
           `${PART_REFUSED}: the ${section.title} section draws in the card's own type and cannot load a font.`,

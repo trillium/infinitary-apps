@@ -137,7 +137,10 @@ interface DiagramLayout {
   frames: LaidOutFrame[];
   wires: LaidOutWire[];
   bounds: Rect;
+  /** At most twenty, as Glimmervoid lists them, ending in "and N more". */
   warnings: string[];
+  /** Every warning, uncapped; a caller that must not miss a fault reads these. */
+  allWarnings: LayoutWarning[];
 }
 
 /** The diagram's own data cannot be laid out: a duplicate id, a wire to a box that is not there, a frame around nothing, or boxes placed near each other in a circle. */
@@ -282,10 +285,11 @@ function titleCutWarningOf(sized: SizedBox): LayoutWarning | null {
   }
   const cutText = `box ${box.id} title is cut mid-word at width ${width}`;
   // i18n-exempt: warning text is served to the agent that drew the diagram and stays English
-  return warningOf(
-    fittingWidth === null ? cutText : `${cutText}; set width ${fittingWidth}`,
-    box.id,
-  );
+  return {
+    ...warningOf(fittingWidth === null ? cutText : `${cutText}; set width ${fittingWidth}`, box.id),
+    fault: "title-cut",
+    ...(fittingWidth === null ? {} : { fitWidth: fittingWidth }),
+  };
 }
 
 function placedAt(sized: SizedBox, x: number, y: number, stepLabel: string | null): LaidOutBox {
@@ -529,12 +533,15 @@ function wireExtentsByFrameId(
 }
 
 function boxOverlapWarning(firstBoxId: string, secondBoxId: string): LayoutWarning {
-  return pairWarningOf("box", firstBoxId, "overlaps", secondBoxId);
+  return { ...pairWarningOf("box", firstBoxId, "overlaps", secondBoxId), fault: "box-overlap" };
 }
 
 function coveredTitleWarning(boxId: string, frameId: string): LayoutWarning {
   // i18n-exempt: warning text is served to the agent that drew the diagram and stays English
-  return warningOf(`box ${boxId} covers the title of frame ${frameId}`, boxId, frameId);
+  return {
+    ...warningOf(`box ${boxId} covers the title of frame ${frameId}`, boxId, frameId),
+    fault: "title-covered",
+  };
 }
 
 function overlapWarnings(
@@ -716,6 +723,9 @@ function layoutDiagram(input: DiagramInput): DiagramLayout {
     wires: routing.wires,
     bounds: boundsOf([...frames, ...boxes], routing.extent, band.bottom),
     warnings: cappedWarningLists(warningLists),
+    allWarnings: warningLists.flatMap((list) =>
+      Array.from({ length: list.count }, (_, index) => list.warningAt(index)),
+    ),
   };
 
   function framesAround(laidOutWires: readonly LaidOutWire[]): LaidOutFrame[] {

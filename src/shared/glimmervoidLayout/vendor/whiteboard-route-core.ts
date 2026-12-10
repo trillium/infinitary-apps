@@ -22,7 +22,8 @@
  * SOFTWARE.
  */
 // Edited here: import paths, i18n-exempt notes on warning text, and labelWidthOf measures a
-// label in the mono text budget (textBudget.ts) instead of 6.6px a character. Otherwise as copied.
+// label in the mono text budget (textBudget.ts) instead of 6.6px a character, and a wire that runs
+// through a box or a label with no clear spot carries a fault ('wire-through-box', 'label-no-spot'). Otherwise as copied.
 import { WHITEBOARD_LIMITS } from '../types.ts';
 import type { Wire, WireEnd } from '../types.ts';
 import type { LayoutWarning, RememberedRoute } from '../types.ts';
@@ -1280,7 +1281,7 @@ function placeLabels(drawn: readonly DrawnWire[], input: RouteInput, warnings: L
     const clearSpot = candidates.find(isClearBy(LABEL_BOX_CLEARANCE)) ?? candidates.find(isClearBy(0));
     const at = clearSpot ?? candidates[0] ?? centerOf(wire.plan.from);
     // i18n-exempt: warning text is served to the agent that drew the diagram and stays English
-    if (!clearSpot) warnings.push(warningOf(`wire ${wire.plan.wire.id} label "${label}" has no clear spot`, wire.plan.wire.id));
+    if (!clearSpot) warnings.push({ ...warningOf(`wire ${wire.plan.wire.id} label "${label}" has no clear spot`, wire.plan.wire.id), fault: 'label-no-spot' as const });
     const placedLabelBounds = labelBoundsAt(at, width);
     placedById.set(wire.plan.wire.id, { at: { x: Math.round(at.x), y: Math.round(at.y) }, bounds: placedLabelBounds });
     placeSlot(placedGrid, placedBounds.length, placedLabelBounds);
@@ -1512,7 +1513,7 @@ function crossingWarningsOf(drawn: readonly DrawnWire[], input: RouteInput, chan
   const wireIdAt = (index: number) => drawn[index]?.plan.wire.id ?? '';
   return [
     // i18n-exempt: warning text is served to the agent that drew the diagram and stays English
-    orderedWarningList(runsThroughPairs, drawn.length, solids.length, (wireIndex, solidIndex) => warningOf(`wire ${wireIdAt(wireIndex)} runs through ${solids[solidIndex]?.kind} ${solids[solidIndex]?.id}`, wireIdAt(wireIndex), solids[solidIndex]?.id ?? '')),
+    orderedWarningList(runsThroughPairs, drawn.length, solids.length, (wireIndex, solidIndex) => ({ ...warningOf(`wire ${wireIdAt(wireIndex)} runs through ${solids[solidIndex]?.kind} ${solids[solidIndex]?.id}`, wireIdAt(wireIndex), solids[solidIndex]?.id ?? ''), fault: 'wire-through-box' as const })),
     orderedWarningList(wirePairs, drawn.length, drawn.length, (first, second, isCrossing) => pairWarningOf('wire', wireIdAt(first), isCrossing ? 'crosses' : 'overlaps', wireIdAt(second))),
   ];
 }

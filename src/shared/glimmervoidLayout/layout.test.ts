@@ -442,6 +442,40 @@ describe("warnings", () => {
     expect(layout.warnings).toEqual(["box a overlaps box b"]);
   });
 
+  it("types each fault and keeps every warning past the twenty its list shows", () => {
+    const count = 8;
+    const boxes = [
+      ...Array.from({ length: count }, (_, index) => ({
+        id: `l${index}`,
+        title: `L${index}`,
+        width: 120,
+        place: at(40, 40 + index * 60),
+      })),
+      ...Array.from({ length: count }, (_, index) => ({
+        id: `r${index}`,
+        title: `R${index}`,
+        width: 120,
+        place: at(400, 40 + index * 60),
+      })),
+      { id: "stray", title: "Stray", width: 120, place: at(450, 60) },
+    ];
+    const layout = layoutDiagram({
+      boxes,
+      wires: Array.from({ length: count }, (_, index) => ({
+        id: `w${index}`,
+        from: `l${index}`,
+        to: `r${count - 1 - index}`,
+        fromSide: "right" as const,
+        toSide: "left" as const,
+      })),
+    });
+    expect(layout.warnings.at(-1)).toMatch(/^and \d+ more$/);
+    expect(layout.warnings.some((text) => text.includes("overlaps box"))).toBe(false);
+    const overlap = layout.allWarnings.find((warning) => warning.fault === "box-overlap");
+    expect(overlap?.elementIds.toSorted()).toEqual(["r0", "stray"]);
+    expect(layout.allWarnings.length).toBeGreaterThan(20);
+  });
+
   it("says a box covers the title of a frame it is not in", () => {
     const layout = layoutDiagram({
       boxes: [

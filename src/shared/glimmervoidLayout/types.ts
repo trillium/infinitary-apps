@@ -93,11 +93,23 @@ interface RememberedRoute {
   isRouted: boolean;
 }
 
+/** The problems a person would call wrong in the drawing, as opposed to a crossing or a bend. */
+type LayoutFault =
+  | "box-overlap"
+  | "title-covered"
+  | "wire-through-box"
+  | "title-cut"
+  | "label-no-spot";
+
 interface LayoutWarning {
   text: string;
   elementIds: string[];
   kind: "plain" | "pair" | "crowded-side";
   mirrorText: string | null;
+  /** Set on a warning that is a fault; its elementIds are the boxes, frame or wire it names, in the order the text names them. */
+  fault?: LayoutFault;
+  /** A cut title's fix: the narrowest box width, in the same steps the router tries, that holds the title whole. */
+  fitWidth?: number;
 }
 
 // The one limit the router reads: how many warnings it lists before
@@ -106,6 +118,7 @@ const WHITEBOARD_LIMITS = Object.freeze({ layoutWarnings: 20 });
 
 export type {
   LaidOutWire,
+  LayoutFault,
   LayoutWarning,
   PlacedBox,
   Rect,

@@ -72,7 +72,14 @@ export const ORDINARY_NOTE_READ_GUIDANCE = ordinaryNoteReadGuidance("tools");
  * hold, so moving a part between readers never rewrites it.
  */
 type InstructionReader = "firstmate" | "crewmate" | "answer" | "basis";
-type InstructionPart = string | { readers: readonly InstructionReader[]; text: string };
+type InstructionPart =
+  | string
+  | {
+      readers: readonly InstructionReader[];
+      text: string;
+      /** Served only where the computer that draws the card has this change, so an older build is not told. */
+      needs?: "diagrams";
+    };
 const PROMPT_READERS: readonly InstructionReader[] = ["firstmate", "crewmate"];
 const readBy = (readers: readonly InstructionReader[], text: string): InstructionPart => ({
   readers,
@@ -81,11 +88,16 @@ const readBy = (readers: readonly InstructionReader[], text: string): Instructio
 const crewOnly = (text: string): InstructionPart => readBy(["crewmate"], text);
 const firstmateOnly = (text: string): InstructionPart => readBy(["firstmate"], text);
 
-function renderInstructions(parts: readonly InstructionPart[], reader?: InstructionReader): string {
+function renderInstructions(
+  parts: readonly InstructionPart[],
+  reader?: InstructionReader,
+  options: { diagrams?: boolean } = {},
+): string {
   return parts
     .filter(
       (part) =>
-        !reader || (typeof part === "string" ? PROMPT_READERS : part.readers).includes(reader),
+        (!reader || (typeof part === "string" ? PROMPT_READERS : part.readers).includes(reader)) &&
+        (typeof part === "string" || part.needs !== "diagrams" || options.diagrams !== false),
     )
     .map((part) => (typeof part === "string" ? part : part.text))
     .join(" ");
@@ -124,6 +136,12 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     "A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut.",
   ),
   "An answer explaining how something works, comparing options, or showing state, shape or layout is drawn: that sentence, then the figures carrying it. Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its names and numbers, the deciding one at display size.",
+  // Card diagrams (FORK-99): offered for a box-and-wire figure only, never as the default shape.
+  {
+    readers: PROMPT_READERS,
+    needs: "diagrams",
+    text: 'A figure of boxes and wires, and no other figure, may be written as data instead of SVG, which the app draws in theme tokens: <script type="application/json" data-inf-diagram> inside the <figure>, holding boxes (id, title, lines up to 6, place: {"at":[x,y]}, {"near":{"of","side","gap"}}, "aside" or "step"; width; lit on one box at most; state ok, warn, danger or idle; covers), frames (id, title, contains) and wires (from, to, label, dashed, sides); it refuses a card whose drawing has a box over a box, a wire through a box or a cut title, naming each fault and its fix.',
+  },
   crewOnly("Crewmate answers, plans, decisions and notes may include demos."),
   "The open body holds the answer, figures, one sentence beside each, and questions; the rest - reasons, steps, caveats, a builder's spec, evidence, paths - folds in <details> whose <summary> names it.",
   'Draw figures as inline <svg> with a viewBox, width="100%" at full width, in <figure> with an aria-label. Use design-system theme tokens (--fg-1..3, --bg-0..3, --line-1..2, --idle, and --accent, --ok, --warn and --danger with -dim fills) for light and dark. Use --accent for the lit or current element, one accent per figure, not per card; use ok/warn/danger for real state. Literal colors are fine where a token says no more. Draw whatever figure the explanation calls for.',
@@ -164,6 +182,12 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
 export const CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS);
 /** What both crewmate runtimes' prompts carry: everything but an answer's preview rules. */
 export const CREWMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "crewmate");
+/** The same for a crewmate on a computer whose emit_card does not draw diagrams. */
+export const CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS = renderInstructions(
+  CARD_AUTHORING_PARTS,
+  "crewmate",
+  { diagrams: false },
+);
 /** An answer task's preview rules, served in its answer-shape section. */
 export const ANSWER_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "answer");
 /** Firstmate authors static SVG, not previews, motion, demos or working-copy pictures. */

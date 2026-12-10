@@ -117,6 +117,7 @@ const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
 /** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
+const CARD_DIAGRAMS = contractChange("card-diagrams");
 const CLIENT_COPY_COMMAND = contractChange("client-copy-command");
 
 /** How long a computer with work is out of reach before the feed says so. */
@@ -507,6 +508,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   /** Whether the computer's emit_card takes files for the captain (docs/card-authoring.md). */
   takesCardFiles(machine: string): boolean {
     return this.options.devices.takesCurrentWork(machine);
+  }
+
+  /** Whether the computer's emit_card draws a figure written as data (docs/card-authoring.md, "Diagrams"). */
+  takesCardDiagrams(machine: string): boolean {
+    return listsChange(this.options.devices.version(machine)?.changes, CARD_DIAGRAMS);
   }
 
   /** Whether the computer's close order runs the task's stops and answers its report. */

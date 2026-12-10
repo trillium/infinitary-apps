@@ -22,6 +22,7 @@ import { CREWMATE_INTEGRATIONS_LINE, INFINITARY_COMMAND } from "../integrations"
 import {
   CARD_REPLY,
   CREWMATE_CARD_AUTHORING,
+  CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS,
   CREWMATE_HANDOFF,
   cardReply,
   FIRSTMATE_CARD_AUTHORING,
@@ -174,6 +175,8 @@ export type CrewmateComputers = {
   files?: boolean;
   /** False when this task's computer is on another contract major, so its emit_card has no files. */
   cardFiles?: false;
+  /** False when this task's computer does not list the card-diagrams change, so its emit_card draws none. */
+  diagrams?: false;
 };
 
 /**
@@ -410,7 +413,9 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
             : []),
         ]
       : [runbookText]),
-    CREWMATE_CARD_AUTHORING,
+    computers?.diagrams === false
+      ? CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS
+      : CREWMATE_CARD_AUTHORING,
     cardReply(),
     CREWMATE_HANDOFF,
     ...(backend ? [crewmateBackendNote(backend)] : []),

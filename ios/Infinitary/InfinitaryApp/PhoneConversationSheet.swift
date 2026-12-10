@@ -283,7 +283,7 @@ private struct PhoneConversationRoundView: View {
             } else if working {
                 mate(nil, problem: false, crewmate: false)
             }
-            replyCards
+            if round.kind == .message { replyCards }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("conversation-round-\(round.id)")

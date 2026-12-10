@@ -1007,6 +1007,7 @@ jobs:
         if: matrix.chromium
         with:
           working-directory: Application Support/firstmate
+          webkit: "true"
       # A requested source may predate this action. Keep the test checkout pinned
       # and fetch only the prerequisites from the version that owns this workflow.
       - id: linux-test-tools-checkout

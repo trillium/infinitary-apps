@@ -449,3 +449,21 @@ describe("stack order", () => {
     ]);
   });
 });
+
+// FORK-116: the one style a diagram's figure carries is the host's size rule, not a style sheet.
+describe("isPreviewBody and the host's diagram style", () => {
+  const RULE = "<style data-inf-host-style>@media (max-width:642px){svg{display:none}}</style>";
+
+  it("reads a style that only names the mark in an attribute value as a preview", () => {
+    expect(isPreviewBody('<style title=" data-inf-host-style ">.a{}</style>')).toBe(true);
+  });
+
+  it("ignores the host-marked style and still reads any other style as a preview", () => {
+    expect(
+      isPreviewBody(`<p>Two drawings.</p><figure aria-label="F"><svg></svg>${RULE}</figure>`),
+    ).toBe(false);
+    expect(
+      isPreviewBody(`<figure aria-label="F">${RULE}<style>.a{color:red}</style></figure>`),
+    ).toBe(true);
+  });
+});

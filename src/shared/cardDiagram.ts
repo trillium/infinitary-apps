@@ -10,6 +10,7 @@ import {
   lineWidthOf,
   WHITEBOARD_LIMITS,
 } from "./glimmervoidLayout/index";
+import { HOST_STYLE_ATTRIBUTE, HOST_STYLE_AUTHORED, HOST_STYLE_OPENING } from "./hostStyle";
 
 /**
  * A card's figure of boxes and wires, written as data and drawn by the app
@@ -29,6 +30,15 @@ const STATES = ["ok", "warn", "danger", "idle"] as const;
 
 /** A full-width figure is 750 units; a wider drawing would shrink its type under 11 px. */
 export const DIAGRAM_MAX_WIDTH = 750;
+/**
+ * A wide drawing past this many units is also drawn top to bottom. It is 288 / 0.88: the
+ * widest drawing whose 12.5 px labels stay at 11 px in the narrowest phone column, 288 px.
+ */
+export const DIAGRAM_TALL_FROM_WIDTH = 327;
+/** The top-to-bottom drawing's own cap, so its labels stay readable in a 288 px column. */
+export const DIAGRAM_TALL_MAX_WIDTH = 320;
+/** The tall drawing shows when the frame is narrower than this share of the wide drawing's width: 11 / 12.5. */
+const TALL_SHOWS_BELOW = 0.88;
 /** The approved plan's box: a title and up to six lines. */
 const MAX_BOX_LINES = 6;
 
@@ -180,9 +190,16 @@ function wireIdsOf(diagram: Diagram): string[] {
   });
 }
 
-function layoutOf(label: string, diagram: Diagram, wireIds: readonly string[]): DiagramLayout {
+function layoutOf(
+  label: string,
+  diagram: Diagram,
+  wireIds: readonly string[],
+  tall: boolean,
+): DiagramLayout {
+  const named = tall ? "down" : "single";
   try {
     return layoutDiagram({
+      direction: tall ? "down" : "across",
       boxes: diagram.boxes.map((box) => ({
         id: box.id,
         title: box.title,
@@ -204,13 +221,14 @@ function layoutOf(label: string, diagram: Diagram, wireIds: readonly string[]): 
         to: wire.to,
         ...(wire.label ? { label: wire.label } : {}),
         ...(wire.dashed ? { dashed: true } : {}),
-        ...(wire.sides ? { fromSide: wire.sides[0], toSide: wire.sides[1] } : {}),
+        // Sides written for the wide drawing point the wrong way in the tall one.
+        ...(wire.sides && !tall ? { fromSide: wire.sides[0], toSide: wire.sides[1] } : {}),
       })),
     });
   } catch (error) {
     if (error instanceof DiagramInputError)
       // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      throw new DiagramRefusedError([`Diagram "${label}": ${error.message}.`]);
+      throw new DiagramRefusedError([`${nameOf(label, named)}: ${error.message}.`]);
     throw error;
   }
 }
@@ -234,12 +252,29 @@ function frameTitleWidthOf(title: string): number {
   return cellsOfText(title) * FRAME_TITLE_CELL + FRAME_TITLE_INSET * 2;
 }
 
-function classified(label: string, diagram: Diagram, layout: DiagramLayout): DiagramReport {
+/** How a fault names its diagram; a figure with two drawings says which one the fault is in. */
+function nameOf(label: string, drawing: "across" | "down" | "single"): string {
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+  const base = `Diagram "${label}"`;
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+  if (drawing === "across") return `${base} (left-to-right drawing)`;
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+  if (drawing === "down") return `${base} (top-to-bottom drawing)`;
+  return base;
+}
+
+function classified(
+  label: string,
+  diagram: Diagram,
+  layout: DiagramLayout,
+  named: "across" | "down" | "single",
+  maxWidth: number,
+): DiagramReport {
   const covered = purposeOf(diagram);
   const faults: string[] = [];
   const notes: string[] = [];
-  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-  const at = `Diagram "${label}"`;
+  const tall = named === "down";
+  const at = nameOf(label, named);
   // Every warning, not the capped list: a fault listed after many crossings must still refuse.
   for (const warning of layout.allWarnings) {
     const [first = "", second = ""] = warning.elementIds;
@@ -267,7 +302,7 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
       case "title-cut":
         faults.push(
           // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-          `${at}: box ${first}'s title is cut mid-word. ${warning.fitWidth ? `Set width ${warning.fitWidth}` : "Shorten the title or break it with a space"}.`,
+          `${at}: box ${first}'s title is cut mid-word. ${warning.fitWidth && !tall ? `Set width ${warning.fitWidth}` : "Shorten the title or break it with a space"}.`,
         );
         break;
       case "label-no-spot":
@@ -289,10 +324,13 @@ function classified(label: string, diagram: Diagram, layout: DiagramLayout): Dia
       );
   }
   const width = extentOf(layout).width;
-  if (width > DIAGRAM_MAX_WIDTH)
+  if (width > maxWidth)
     faults.push(
-      // i18n-exempt: served to the agent that wrote the diagram, so it stays English
-      `${at} is ${width} units wide; past ${DIAGRAM_MAX_WIDTH} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
+      tall
+        ? // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+          `${at} is ${width} units wide; past ${maxWidth} its text would draw under 11 px on a phone. Shorten wire labels or titles, or split the figure.`
+        : // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+          `${at} is ${width} units wide; past ${maxWidth} its text would draw under 11 px. Give boxes a smaller width, place them closer or in rows, or split the figure.`,
     );
   const shown = notes.slice(0, WHITEBOARD_LIMITS.layoutWarnings);
   return {
@@ -378,7 +416,12 @@ function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
   return `<g data-box="${escapeAttribute(box.id)}">${rect}${step}${titles}${lines}${dot}</g>`;
 }
 
-function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
+function svgOf(
+  label: string,
+  diagram: Diagram,
+  layout: DiagramLayout,
+  extra: { attributes: string; maxWidth: number; markerId: string },
+): string {
   const { x, y, width, height } = extentOf(layout);
   const specById = new Map(diagram.boxes.map((box) => [box.id, box]));
   const frames = layout.frames
@@ -389,7 +432,7 @@ function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
     .join("");
   const wires = layout.wires
     .map((wire) => {
-      const path = `<path d="${wire.path}" fill="none" style="stroke:var(--fg-3)" stroke-width="1.5"${wire.isDashed ? ' stroke-dasharray="5 4"' : ""}${wire.hasArrowhead ? ' marker-end="url(#diagram-arrow)"' : ""}/>`;
+      const path = `<path d="${wire.path}" fill="none" style="stroke:var(--fg-3)" stroke-width="1.5"${wire.isDashed ? ' stroke-dasharray="5 4"' : ""}${wire.hasArrowhead ? ` marker-end="url(#${extra.markerId})"` : ""}/>`;
       const text = wire.label
         ? `<text x="${wire.labelAt.x}" y="${wire.labelAt.y}" text-anchor="middle" style="font:12.5px var(--font-mono);fill:var(--fg-2);stroke:var(--bg-0);stroke-width:3px;paint-order:stroke">${escapeText(wire.label)}</text>`
         : "";
@@ -402,18 +445,62 @@ function svgOf(label: string, diagram: Diagram, layout: DiagramLayout): string {
       return spec ? boxSvg(box, spec) : "";
     })
     .join("");
-  const arrow =
-    '<defs><marker id="diagram-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg-3)"/></marker></defs>';
-  const size = width >= DIAGRAM_MAX_WIDTH ? "100%" : String(width);
-  return `<svg viewBox="${x} ${y} ${width} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
+  const arrow = `<defs><marker id="${extra.markerId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg-3)"/></marker></defs>`;
+  const size = width >= extra.maxWidth ? "100%" : String(width);
+  // A drawing hidden with display:none cannot lend its marker to another, so each drawing of a pair has its own id.
+  return `<svg${extra.attributes} viewBox="${x} ${y} ${width} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
+}
+
+/** Whether every box is a step or an aside: the only diagrams that have a top-to-bottom drawing. */
+function hasTallDrawing(diagram: Diagram): boolean {
+  return diagram.boxes.every((box) => box.place === "step" || box.place === "aside");
+}
+
+/**
+ * Names a figure's two drawings for the size rule from the figure's own words and data, so
+ * two diagrams drawn by separate calls into one card (a merge card's parts) never share one.
+ */
+function pairOf(label: string, diagram: Diagram): string {
+  let hash = 2166136261;
+  for (const char of `${label}\n${JSON.stringify(diagram)}`)
+    hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 16777619) >>> 0;
+  return hash.toString(36);
+}
+
+/**
+ * The size rule for a figure's two drawings, written by the host inside the figure: below
+ * 0.88 of the wide drawing's width its 12.5 px labels would draw under 11 px, so the tall
+ * drawing shows. The inline display:none on the tall drawing keeps a reader without the rule
+ * (a mail client, a stripped copy) showing the wide drawing alone.
+ */
+function sizeRuleOf(pair: string, wideWidth: number): string {
+  const below = Math.floor(wideWidth * TALL_SHOWS_BELOW * 100) / 100;
+  const tall = `svg[data-inf-pair="${pair}"][data-inf-drawing="tall"]`;
+  const wide = `svg[data-inf-pair="${pair}"][data-inf-drawing="wide"]`;
+  return `${HOST_STYLE_OPENING}@media (max-width:${below}px){${tall}{display:block!important}${wide}{display:none!important}}</style>`;
+}
+
+/** An author-written host style would pass isPreviewBody; only the host writes one. */
+function authorHostStyleRefusal(body: string): string | null {
+  return HOST_STYLE_AUTHORED.test(body)
+    ? // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+      `A <style ${HOST_STYLE_ATTRIBUTE}> is the app's own: it writes one beside a diagram's two drawings, so leave it out of the body.`
+    : null;
 }
 
 /**
  * Draws every `<script type="application/json" data-inf-diagram>` block of the body
  * as inline SVG. A block outside a `<figure>` with an `aria-label`, malformed data,
  * or a drawing with a fault refuses with every refusal at once.
+ *
+ * A diagram whose boxes are all steps or asides and whose wide drawing is past
+ * DIAGRAM_TALL_FROM_WIDTH units is also drawn top to bottom, hidden, beside the wide one,
+ * with one host-marked style that shows it in a narrow frame. A fault in either drawing
+ * refuses the card and names which drawing.
  */
 export function drawCardDiagrams(body: string): DrawnDiagrams {
+  const authored = authorHostStyleRefusal(body);
+  if (authored) throw new DiagramRefusedError([authored]);
   if (!body.includes("data-inf-diagram")) return { body, notes: [] };
   const document = parseDocument(body, { withStartIndices: true, withEndIndices: true });
   const blocks: Element[] = [];
@@ -445,16 +532,55 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
     const label = (figure.attribs["aria-label"] ?? "").trim();
     try {
       const diagram = parsedDiagram(label, textOf(block));
-      const layout = layoutOf(label, diagram, wireIdsOf(diagram));
-      const report = classified(label, diagram, layout);
-      refusals.push(...report.faults);
-      notes.push(...report.notes);
-      if (block.startIndex != null && block.endIndex != null)
-        drawn.push({
-          start: block.startIndex,
-          end: block.endIndex + 1,
-          svg: svgOf(label, diagram, layout),
+      const wireIds = wireIdsOf(diagram);
+      const wideSingle = layoutOf(label, diagram, wireIds, false);
+      const wideWidth = extentOf(wideSingle).width;
+      const needsTall = wideWidth > DIAGRAM_TALL_FROM_WIDTH && hasTallDrawing(diagram);
+      const wideLayout = wideSingle;
+      const wideReport = classified(
+        label,
+        diagram,
+        wideLayout,
+        needsTall ? "across" : "single",
+        DIAGRAM_MAX_WIDTH,
+      );
+      refusals.push(...wideReport.faults);
+      notes.push(...wideReport.notes);
+      if (wideWidth > DIAGRAM_TALL_FROM_WIDTH && !needsTall)
+        notes.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+          `Diagram "${label}" keeps one drawing: only boxes placed "step" or "aside" also draw top to bottom, so on a phone this one shows shrunk. Place every box "step" or "aside" if it should read on a narrow card.`,
+        );
+      if (block.startIndex == null || block.endIndex == null) continue;
+      let svg: string;
+      if (needsTall) {
+        const pair = pairOf(label, diagram);
+        const tallLayout = layoutOf(label, diagram, wireIds, true);
+        const tallReport = classified(label, diagram, tallLayout, "down", DIAGRAM_TALL_MAX_WIDTH);
+        refusals.push(...tallReport.faults);
+        notes.push(...tallReport.notes);
+        svg =
+          svgOf(label, diagram, wideLayout, {
+            // i18n-exempt: markup attributes, never read as words
+            attributes: ` data-inf-drawing="wide" data-inf-pair="${pair}"`,
+            maxWidth: DIAGRAM_MAX_WIDTH,
+            markerId: `diagram-arrow-wide-${pair}`,
+          }) +
+          svgOf(label, diagram, tallLayout, {
+            // i18n-exempt: markup attributes, never read as words
+            attributes: ` data-inf-drawing="tall" data-inf-pair="${pair}" style="display:none"`,
+            maxWidth: Number.POSITIVE_INFINITY,
+            markerId: `diagram-arrow-tall-${pair}`,
+          }) +
+          sizeRuleOf(pair, wideWidth);
+      } else {
+        svg = svgOf(label, diagram, wideLayout, {
+          attributes: "",
+          maxWidth: DIAGRAM_MAX_WIDTH,
+          markerId: "diagram-arrow",
         });
+      }
+      drawn.push({ start: block.startIndex, end: block.endIndex + 1, svg });
     } catch (error) {
       if (error instanceof DiagramRefusedError) refusals.push(...error.refusals);
       else throw error;

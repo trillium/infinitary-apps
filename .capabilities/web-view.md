@@ -6,7 +6,7 @@
 
 ## What
 
-The host serves the window's page to a browser, so a person can use the app in a browser on the tailnet, including a phone's, from a link shown once and offered as a terminal QR code; an IPv6 Tailscale address is bracketed in the link, a tab stays connected through a reload, and the page works where it is not a secure context. A journey's clipboard stand-in refuses the copy fallback the web page cannot use.
+The host serves the window's page to a browser, so a person can use the app in a browser on the tailnet, including a phone's, from a link shown once and offered as a terminal QR code; an IPv6 Tailscale address is bracketed in the link, a tab stays connected through a reload, and the page works where it is not a secure context. The web page's copyText falls back to execCommand("copy"); a journey's private clipboard stand-in refuses that fallback so its missing-clipboard step leaves no way to copy.
 
 ## Why
 

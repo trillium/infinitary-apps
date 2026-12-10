@@ -20,6 +20,8 @@ src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupToke
 
 No upstream file or commit mentions a setup-token folder or pool: git grep over src, scripts and docs finds only src/core/workspace/projectSetups.ts, which is unrelated. Upstream's Claude commits since the sync point are 045341690 (Claude crews under a Claude Code policy), 2481e9c4c (local allowance reset times), 33f502d85 and f931a8f2d; none replaces the token pool. The fork's squashed catch-up a80307f93 already carries 045341690 and 2481e9c4c (their added lines are present in the fork's files), and the pool is already wired onto the reworked quota files.
 
+Note: c25447ea1 also added src/core/pi/accountCutOffRecord.ts. Upstream's src/core/pi/accountRecord.ts replaced it, and it left the tree at merge 93e2fdf2a; the file is gone and nothing of it is kept.
+
 ## For the merge
 
 Keep. Nothing to re-wire for 2481e9c4c, already in the fork; re-wire the token source only if a later upstream merge changes the quota files again, as 343e42a36 did once before.

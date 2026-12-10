@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main at 7661670cb, upstream's sync point 5eb7f2a92 (the last common commit), upstream main 9eb601623 and release v0.8.17 df7f49162. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0).
+Basis: the fork's main at 7661670cb, upstream's sync point 5eb7f2a92 (the last common commit), upstream main 9eb601623 and release v0.8.17 df7f49162. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc).
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -45,7 +45,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 
 For each fork-only commit (git log --no-merges 5eb7f2a92..7661670cb, 101 commits) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
 
-Run `.capabilities/verify.sh` to check that every fork commit in the range is in exactly one entry and every hash named resolves. It needs upstream's history fetched into the repository.
+Run `.capabilities/verify.sh` (optionally with a later fork tip as its first argument) to check that every fork commit in the range is in exactly one entry, every hash named resolves, and each entry's absent and present paths match the working tree. It needs upstream's history fetched into the repository.
 
 ## Keeping it current
 

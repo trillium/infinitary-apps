@@ -78522,6 +78522,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When long conversations are summarized`;
   }
+  function panelChangeTaskKeyNames() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة مفاتيح المهام باسم المشروع`;
+      case "de":
+        return `Aufgabenschlüssel mit dem Namen des Projekts schreiben`;
+      case "es":
+        return `Escribir las claves de tareas con el nombre del proyecto`;
+      case "fr":
+        return `Écrire les clés de tâche avec le nom du projet`;
+      case "ja":
+        return `タスクキーをプロジェクト名で表示`;
+      case "ko":
+        return `작업 키를 프로젝트 이름으로 표시`;
+      case "pt-BR":
+        return `Escrever as chaves de tarefa com o nome do projeto`;
+      case "ru":
+        return `Писать ключи задач с названием проекта`;
+      case "vi":
+        return `Viết khóa tác vụ bằng tên dự án`;
+      case "zh-Hans":
+        return `用项目名称书写任务键`;
+      case "zh-Hant":
+        return `以專案名稱書寫任務鍵`;
+      case "en-XA":
+        return `[Ŵŕîţé ţášķ ķéýš ŵîţĥ ţĥé þŕöĵéçţ'š ñáɱé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Write task keys with the project's name‬`;
+    }
+    return `Write task keys with the project's name`;
+  }
   function panelChangeTheme() {
     switch (currentLanguage()) {
       case "ar":
@@ -196746,6 +196777,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeSideBySideViews,
     panelChangeStartAtLogin,
     panelChangeSummaryPoint,
+    panelChangeTaskKeyNames,
     panelChangeTheme,
     panelChangeUpdateChannel,
     panelChangeUpdateCheck,
@@ -202333,6 +202365,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeSideBySideViews": [],
     "panelChangeStartAtLogin": [],
     "panelChangeSummaryPoint": [],
+    "panelChangeTaskKeyNames": [],
     "panelChangeTheme": [],
     "panelChangeUpdateChannel": [],
     "panelChangeUpdateCheck": [],

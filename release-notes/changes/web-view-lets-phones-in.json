@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-lets-phones-in",
+      "reason": "Where a run sets INFINITARY_WEB_VIEW, the web view now answers a phone's browser like any other, and the link door can draw the tailnet link as a terminal QR code with ?qr=1; the web view stays off unless that setting is made, with no screen a person meets."
+    }
+  ]
+}

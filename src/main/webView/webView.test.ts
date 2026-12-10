@@ -1,12 +1,14 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { join } from "node:path";
+import { phoneCodeModules } from "@shared/phoneCode";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { terminalCode } from "../linkCommand";
 import {
-  deskBrowser,
   hostIsOurs,
+  linkAnswerWithCode,
   onTailnet,
   peerIsOurs,
   reachAllows,
@@ -217,8 +219,8 @@ it("listens on loopback only unless an address is named", async () => {
   expect(port).toBeGreaterThan(0);
 });
 
-async function welcomed(web: WebView) {
-  const ws = connect(web);
+async function welcomed(web: WebView, headers: Record<string, string> = {}) {
+  const ws = connect(web, headers);
   await opened(ws);
   ws.send(JSON.stringify({ kind: "hello", token: "secret-token" }));
   await next(ws);
@@ -363,22 +365,48 @@ describe("the tailnet alone", () => {
   });
 });
 
-describe("desk browsers alone", () => {
-  it("tells a phone's browser from a computer's or a tablet's", () => {
-    for (const phone of [IPHONE, ANDROID_PHONE, FIREFOX_PHONE])
-      expect(deskBrowser(phone), phone).toBe(false);
-    for (const desk of [IPAD, ANDROID_TABLET, undefined, "curl/8.7.1"])
-      expect(deskBrowser(desk), String(desk)).toBe(true);
-  });
-  it("refuses a phone the page and the socket", async () => {
+// Source: the captain's ask that phones be fine in the web view (FORK-30): a
+// phone's browser is answered like any other; the other checks still apply.
+describe("phones are let in", () => {
+  it("answers a phone's browser the page and the socket", async () => {
     const { web } = await serve();
     const host = web.addresses[0];
-    expect((await fetch(`http://${host}/`, { headers: { "user-agent": IPHONE } })).status).toBe(
-      403,
-    );
-    expect((await fetch(`http://${host}/`, { headers: { "user-agent": IPAD } })).status).toBe(200);
-    const ws = connect(web, { "user-agent": ANDROID_PHONE });
+    for (const phone of [IPHONE, ANDROID_PHONE, FIREFOX_PHONE, IPAD, ANDROID_TABLET]) {
+      expect(
+        (await fetch(`http://${host}/`, { headers: { "user-agent": phone } })).status,
+        phone,
+      ).toBe(200);
+      const ws = await welcomed(web, { "user-agent": phone });
+      ws.close();
+    }
+  });
+  it("still refuses a phone a page of another site and a Host of another name", async () => {
+    const { web } = await serve();
+    const host = web.addresses[0];
+    const other = await fetch(`http://${host}/`, {
+      headers: { "user-agent": IPHONE, origin: "http://evil.example.com" },
+    });
+    expect(other.status).toBe(403);
+    const ws = connect(web, { "user-agent": IPHONE, origin: "http://evil.example.com" });
     await expect(opened(ws)).rejects.toThrow("403");
+    const [address, port] = (host as string).split(":");
+    const status = await new Promise<number | undefined>((resolve, reject) => {
+      const request = httpRequest(
+        {
+          host: address,
+          port: Number(port),
+          path: "/",
+          headers: { host: "evil.example.com", "user-agent": IPHONE },
+        },
+        (response) => {
+          response.resume();
+          resolve(response.statusCode);
+        },
+      );
+      request.on("error", reject);
+      request.end();
+    });
+    expect(status).toBe(421);
   });
 });
 
@@ -430,6 +458,36 @@ describe("the link, shown once on demand", () => {
     ).toBe(405);
     await web.close();
     expect(existsSync(file)).toBe(false);
+  });
+  // Source: the approved FORK-30 plan's way to get the link onto a phone.
+  it("answers ?qr=1 once, says no code can be made when no tailnet address listens, and logs no token", async () => {
+    const file = join(scratchDir("web-view-key-"), "web-view", "key");
+    const { web, lines } = await serve({}, { reach: "full", linkKeyFile: file });
+    const asked = await fetch(`http://${web.addresses[0]}/web-view/link?qr=1`, {
+      method: "POST",
+      headers: keyOf(file),
+    });
+    expect(asked.status).toBe(200);
+    // Loopback alone listens here, so the answer says no code can be made.
+    expect(await asked.text()).toContain("No tailnet address is listening");
+    expect(
+      (
+        await fetch(`http://${web.addresses[0]}/web-view/link?qr=1`, {
+          method: "POST",
+          headers: keyOf(file),
+        })
+      ).status,
+    ).toBe(410);
+    expect(lines.join("\n")).not.toContain("secret-token");
+  });
+  it("draws the tailnet link as a code under the links", () => {
+    const loop = "http://127.0.0.1:9/#token=t";
+    const tail = "http://100.64.0.7:9/#token=t";
+    const out = linkAnswerWithCode([loop, tail], tail).split("\n");
+    expect(out.slice(0, 3)).toEqual([loop, tail, ""]);
+    // The code lines are the link command's own drawing of the tailnet link.
+    expect(out.slice(3, -3)).toEqual(terminalCode(phoneCodeModules(tail)));
+    expect(out.at(-2)).toBe(tail);
   });
   it("serves no link when the run wrote no key", async () => {
     const { web } = await serve();

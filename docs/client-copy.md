@@ -41,12 +41,15 @@ The home renders the page from its own stores, so the pictures and tasks never l
 ## The page
 
 The page is one self-contained HTML file in the app's look: the design tokens and the card frame's base style, handed to the core by `HostCapabilities.clientCopyStyle` because the core imports no renderer file.
-It loads nothing: its policy is `default-src 'none'` with inline styles, `data:` pictures, and the one script of its own pinned by its hash, which sizes each card's frame.
+It loads nothing: its policy is `default-src 'none'` with inline styles, `data:` pictures, and the one script of its own pinned by its hash, which sizes each card's frame to its body, and again whenever the body's drawing changes size, such as a fold opening.
 Each card body draws in a sandboxed frame with a policy of its own that allows no script and no network, so a body the crew wrote can draw and do no more.
 Pictures a card kept are inlined as `data:` addresses (a picture is read only from its own task's folder); every other address of the app's frame scheme is emptied.
+The page has no picture viewer, so every picture draws whole at the card's width, or its own when narrower: a picture group's pictures stack in order above its caption instead of a lead and thumbnails, and no picture stops at 360 px tall (`PAGE_FRAME_STYLE`, `src/core/clientCopy/render.ts`).
+A proof log's line keeps its words and size as plain words, its button disabled, since the log's text is not on the page.
 A link on the page opens in a new tab with `rel="noopener noreferrer"`.
 The page is worded in the app's language and direction, and its dates in that language's form.
 
 ## Tests
 
 `src/core/clientCopy/clientCopy.test.ts` holds the never-list (a model, provider, account, computer, folder path, report, thread line, other project's task and the captain's written-in words are each seeded in the real field a leak would read, and are absent from the page), the schema refusing an outside field, the author and ending filters, the labels-only answers, picture inlining, the page's policy and the export's refusals.
+`tests/browser/client-copy-pictures.test.ts` draws an exported page in Chromium at a phone's width: every picture of a group and of an opened fold whole at the card's width, the frame growing and shrinking with the fold, and the proof log's line taking no focus.

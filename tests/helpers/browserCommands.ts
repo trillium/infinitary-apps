@@ -9,8 +9,9 @@ import type { BrowserCommand, TestProject } from "vitest/node";
 import type { readerApprovalCard as ReaderApprovalCard } from "../../src/core/orchestrator/forgeApprovalCard";
 import type * as SecretApprovalCard from "../../src/core/secrets/approvalCard";
 import type { HomeRead, HomeSeed, holdLine, readHome } from "./browserFreshHome";
-import type { LoadReading, ReducedMotion, SecretUseCard } from "./browserProvided";
+import type { ClientCopyCard, LoadReading, ReducedMotion, SecretUseCard } from "./browserProvided";
 import { GRADES_BUDGETS } from "./budgets";
+import type * as ClientCopyPage from "./clientCopyPage";
 import type { WindowAsk, wiredHomeUpdates as WiredHomeUpdates } from "./homeUpdateWired";
 import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
 import type * as LetGoCardTrace from "./letGoCardTrace";
@@ -337,6 +338,18 @@ const readerApprovalCardBody: BrowserCommand<[asks: WriteAsk[], joined: string[]
 };
 
 /**
+ * A client copy page drawn by the host's own export in this process
+ * (./clientCopyPage.ts): the page pins its script by a hash Node computes, and
+ * the export reads real stores and verified picture files.
+ */
+const clientCopyPage: BrowserCommand<[cards: ClientCopyCard[]]> = async ({ project }, cards) => {
+  const made = await project.import<typeof ClientCopyPage>(
+    join(project.config.root, "tests/helpers/clientCopyPage.ts"),
+  );
+  return made.clientCopyPage(cards);
+};
+
+/**
  * The body of a Secrets use card for this computer's task ask, built by the
  * core's own builder in this process for the same reason, followed by the
  * rule another Mac's window adds when it offers less (`macApprover.ts`).
@@ -460,6 +473,7 @@ export const browserCommands = {
   holdBootLine,
   readerApprovalCardBody,
   secretUseCardBody,
+  clientCopyPage,
   homeUpdateInstall,
   letGoCardTrace,
   ubuntuNowTrace,

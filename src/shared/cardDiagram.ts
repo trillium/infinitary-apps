@@ -129,6 +129,7 @@ function escapeAttribute(text: string): string {
 }
 
 function pathOf(error: z.core.$ZodIssue): string {
+  // i18n-exempt: served to the agent that wrote the diagram, so it stays English
   return error.path.length > 0 ? error.path.join(".") : "the block";
 }
 

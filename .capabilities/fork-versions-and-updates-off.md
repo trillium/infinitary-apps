@@ -1,0 +1,25 @@
+# Fork versions and builds that take no upstream updates
+
+- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df`
+- Upstream change: none
+
+## What
+
+A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings.
+
+## Why
+
+The fork's builds must not be replaced by upstream's updater, and a fork release must be traceable to the upstream version it is built on.
+
+## Where it lives
+
+electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, src/core/update, .github/workflows/release.yml, docs/rebuild.md
+
+## Checked against upstream
+
+Upstream has no commit touching src/core/update or scripts/rebuild.sh since the sync point; its release.yml changes (cf92de2a1, 4d28adedc, 9a9ad14e5, 39ee5548d, 86238d130, 7d0baf1fa) are CI lane changes. Upstream's batch rebuild notes are a different feature that shares the word.
+
+## For the merge
+
+Keep. The fork's squashed catch-up a80307f93 already carries release.yml changes cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 (their added lines are present). Still outstanding are 86238d130 (3 of 6 added release.yml lines present) and 7d0baf1fa (none present); take them at the merge and keep the fork's version gate.

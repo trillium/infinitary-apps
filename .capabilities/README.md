@@ -1,0 +1,52 @@
+# What this fork changed from upstream
+
+One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
+
+Basis: the fork's main at 86aa6e7ec, upstream's sync point 5eb7f2a92 (the last common commit), upstream main 9eb601623 and release v0.8.17 df7f49162. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc).
+
+Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
+
+## Result
+
+No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced and left the tree before this folder (the terminal token with a Claude accounts list, and the refused-login fix); the catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left for the next step. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
+
+## Statuses
+
+- kept: upstream has nothing that does what this does; carry it through the merge.
+- partly superseded: upstream replaces part of it; the entry says which part to drop.
+- superseded: upstream replaces all of it; drop it (or it is already gone).
+
+## Entries
+
+| Entry | Status | Upstream change |
+| --- | --- | --- |
+| [Claude setup tokens and the pool](claude-setup-token-pool.md) | kept | none |
+| [Mint a setup token from a script an agent can run](claude-setup-token-mint.md) | kept | none |
+| [Terminal token and a Claude accounts list in Settings (reverted)](claude-terminal-token-and-accounts-settings.md) | superseded | `2198f4f73` `b8266b83c` `66bb79797` `27ae84bbc` |
+| [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
+| [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
+| [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
+| [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
+| [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
+| [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
+| [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
+| [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
+| [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
+| [Russian and Vietnamese for the fork's own words](russian-and-vietnamese-for-fork-words.md) | kept | none |
+| [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
+| [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
+| [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
+| [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
+| [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
+| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
+
+## How it was checked
+
+For each fork-only commit (git log --no-merges 5eb7f2a92..86aa6e7ec, 102 commits) the files it adds or edits were looked up at upstream main; added lines were compared with upstream's file; upstream's commits since the sync point were read for the same areas. A kept mark means no upstream path or commit does the same job. It is not a hunk-by-hunk review: the merge still decides every conflict.
+
+Run `.capabilities/verify.sh` (optionally with a later fork tip as its first argument) to check that every fork commit in the range is in exactly one entry, every hash named resolves, and each entry's absent and present paths match the working tree. It needs upstream's history fetched into the repository.
+
+## Keeping it current
+
+When the fork changes a feature, add or edit its entry in the same change. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.

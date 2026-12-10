@@ -9,7 +9,12 @@ import type {
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { primeClaudeExecutable } from "./claudeCli";
-import { adoptedTokenFolder, describeTokenFolder, makeTokenFilePrivate } from "./claudeTokenFolder";
+import {
+  adoptedTokenFolder,
+  describeTokenFolder,
+  makeTokenFilePrivate,
+  type TokenRowFacts,
+} from "./claudeTokenFolder";
 import { type MintDeps, TokenMints } from "./claudeTokenMint";
 
 /**
@@ -32,6 +37,8 @@ export type TokenFoldersDeps = {
   uid?: number | undefined;
   /** Adopts the folder again after a file is added or made private, so the account appears without a restart. */
   onAccounts?: () => Promise<void>;
+  /** What the row serving a file says, so the view lists each file with its row's name and login. */
+  rowOf?: (file: string) => TokenRowFacts | undefined;
 };
 
 export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolders {
@@ -52,6 +59,7 @@ export function claudeTokenFoldersFor(deps: TokenFoldersDeps): ClaudeTokenFolder
     describeTokenFolder({
       ...("uid" in deps ? { uid: deps.uid } : {}),
       ...(deps.env ? { env: deps.env } : {}),
+      ...(deps.rowOf ? { rowOf: deps.rowOf } : {}),
       canAdd: (deps.mint?.platform ?? hostPlatform()) !== "win32" && (await claude()) !== undefined,
     });
   return {

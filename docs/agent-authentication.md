@@ -107,5 +107,6 @@ Never put a token in an argument list, a commit, a log or a message.
 - It does not type a password or drive the browser: a browser sign-in is the person's step.
   Driving it through a password vault is a larger design, left for the captain to choose.
 - It does not call Claude's OAuth endpoints directly; the client's own `setup-token` stays the only issuer.
-- It does not refresh, rotate or test tokens, and neither the app nor these scripts test one against Claude before a turn uses it.
+- It does not refresh or rotate tokens, and these scripts do not test one against Claude.
+  The app reads which login a token file signs in as, only through the installed Claude client and never with a request of its own; it does not test that the token is accepted before a turn uses it (`docs/claude-client.md`).
   Settings marks a file that holds no token as not usable (`docs/claude-client.md`, "The Settings section"), and `scripts/claude-token.ts check` says only whether the app will pick a file up.

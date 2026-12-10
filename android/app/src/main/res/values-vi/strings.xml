@@ -414,6 +414,13 @@
     <string name="accountsSetupTokenClient">Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.</string>
     <string name="accountsSetupTokenMissing">Thiếu tệp mã thiết lập.</string>
     <string name="accountsSetupTokenRow">Mã thiết lập</string>
+    <string name="accountsTokenLogin">Đăng nhập là %1$s</string>
+    <string name="accountsTokenLoginAccount">Tài khoản Claude</string>
+    <string name="accountsTokenLoginTurn">đọc bằng một lượt ngắn</string>
+    <string name="accountsTokenLoginUnread">Chưa đọc được thông tin đăng nhập</string>
+    <string name="accountsTokenLoginWarning">Tên chứa một email không phải đăng nhập của token này (%1$s).</string>
+    <string name="accountsTokenPaused">Tạm dừng: kiểm tra thông tin đăng nhập rồi tiếp tục</string>
+    <string name="accountsTokenUnused">Không dùng: một tệp khác đã phục vụ đăng nhập này.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex chưa đăng nhập vào %1$s, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.</string>
     <string name="activityPanelLinesLabel">Các dòng hoạt động</string>
     <string name="attachCancelled">Đã hủy %1$s</string>

@@ -186,7 +186,20 @@ export function ClaudeTokenFolderSection() {
                   className="fm-claude-tokens-item"
                   data-claude-token={token.account}
                 >
-                  <span className="fm-claude-tokens-account">{token.account}</span>
+                  <span className="fm-claude-tokens-account">{token.name ?? token.account}</span>
+                  <span className="fm-claude-tokens-login" data-claude-token-login="">
+                    {token.login
+                      ? m.accountsTokenLogin({ login: token.login })
+                      : m.accountsTokenLoginUnread()}
+                    {token.viaTurn ? ` · ${m.accountsTokenLoginTurn()}` : ""}
+                  </span>
+                  {token.paused ? <Badge tone="warn">{m.accountsTokenPaused()}</Badge> : null}
+                  {token.unused ? <Badge tone="warn">{m.accountsTokenUnused()}</Badge> : null}
+                  {token.warning ? (
+                    <Badge tone="warn">
+                      {m.accountsTokenLoginWarning({ login: token.login ?? "" })}
+                    </Badge>
+                  ) : null}
                   {token.digest ? (
                     <span className="fm-claude-tokens-digest">
                       {m.settingsClaudeTokensDigest({ digest: token.digest })}

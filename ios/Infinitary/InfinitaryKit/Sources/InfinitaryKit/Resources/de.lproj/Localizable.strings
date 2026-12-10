@@ -388,6 +388,13 @@
 "accountsSetupTokenClient" = "Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.";
 "accountsSetupTokenMissing" = "Die Setup-Token-Datei fehlt.";
 "accountsSetupTokenRow" = "Setup-Token";
+"accountsTokenLogin" = "Meldet sich an als %1$@";
+"accountsTokenLoginAccount" = "Claude-Konto";
+"accountsTokenLoginTurn" = "durch einen kurzen Durchgang gelesen";
+"accountsTokenLoginUnread" = "Anmeldung noch nicht gelesen";
+"accountsTokenLoginWarning" = "Der Name enthält eine E-Mail-Adresse, die nicht zur Anmeldung dieses Tokens gehört (%1$@).";
+"accountsTokenPaused" = "Pausiert: prüfe die Anmeldung, dann setze es fort";
+"accountsTokenUnused" = "Nicht verwendet: Eine andere Datei bedient diese Anmeldung bereits.";
 "accountsUseSavedResetsSignInFirst" = "Codex ist noch nicht bei %1$@ angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
 "attachCancelled" = "%1$@ abgebrochen";

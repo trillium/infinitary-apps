@@ -6785,6 +6785,163 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Setup token`;
   }
+  function accountsTokenLogin(input) {
+    const login = input.login;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسجّل الدخول باسم ${login}`;
+      case "de":
+        return `Meldet sich an als ${login}`;
+      case "es":
+        return `Inicia sesión como ${login}`;
+      case "fr":
+        return `Se connecte en tant que ${login}`;
+      case "ja":
+        return `${login} としてサインインします`;
+      case "ko":
+        return `${login}(으)로 로그인합니다`;
+      case "pt-BR":
+        return `Entra como ${login}`;
+      case "ru":
+        return `Входит как ${login}`;
+      case "vi":
+        return `Đăng nhập là ${login}`;
+      case "zh-Hans":
+        return `以 ${login} 登录`;
+      case "zh-Hant":
+        return `以 ${login} 登入`;
+      case "en-XA":
+        return `[Šîĝñš îñ áš ${login} ~~~~]`;
+      case "ar-XB":
+        return `‮Signs in as ‬${login}`;
+    }
+    return `Signs in as ${login}`;
+  }
+  function accountsTokenLoginTurn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قُرئت بدور قصير واحد`;
+      case "de":
+        return `durch einen kurzen Durchgang gelesen`;
+      case "es":
+        return `leído con un turno corto`;
+      case "fr":
+        return `lu par un court tour`;
+      case "ja":
+        return `短いターン 1 回で読み取り`;
+      case "ko":
+        return `짧은 턴 한 번으로 읽음`;
+      case "pt-BR":
+        return `lido por um turno curto`;
+      case "ru":
+        return `прочитан за один короткий ход`;
+      case "vi":
+        return `đọc bằng một lượt ngắn`;
+      case "zh-Hans":
+        return `通过一次简短对话读取`;
+      case "zh-Hant":
+        return `透過一次簡短對話讀取`;
+      case "en-XA":
+        return `[ŕéáð ƀý öñé šĥöŕţ ţûŕñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮read by one short turn‬`;
+    }
+    return `read by one short turn`;
+  }
+  function accountsTokenLoginUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ بيانات تسجيل الدخول بعد`;
+      case "de":
+        return `Anmeldung noch nicht gelesen`;
+      case "es":
+        return `Inicio de sesión aún sin leer`;
+      case "fr":
+        return `Connexion pas encore lue`;
+      case "ja":
+        return `サインインはまだ読み取られていません`;
+      case "ko":
+        return `로그인을 아직 읽지 않았습니다`;
+      case "pt-BR":
+        return `Login ainda não lido`;
+      case "ru":
+        return `Вход пока не прочитан`;
+      case "vi":
+        return `Chưa đọc được thông tin đăng nhập`;
+      case "zh-Hans":
+        return `尚未读取登录信息`;
+      case "zh-Hant":
+        return `尚未讀取登入資訊`;
+      case "en-XA":
+        return `[Ļöĝîñ ñöţ ŕéáð ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Login not read yet‬`;
+    }
+    return `Login not read yet`;
+  }
+  function accountsTokenLoginWarning(input) {
+    const login = input.login;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتوي الاسم على بريد إلكتروني ليس تسجيل دخول هذا الرمز (${login}).`;
+      case "de":
+        return `Der Name enthält eine E-Mail-Adresse, die nicht zur Anmeldung dieses Tokens gehört (${login}).`;
+      case "es":
+        return `El nombre contiene un correo que no es el inicio de sesión de este token (${login}).`;
+      case "fr":
+        return `Le nom contient une adresse e-mail qui n'est pas la connexion de ce jeton (${login}).`;
+      case "ja":
+        return `名前に、このトークンのサインイン (${login}) とは異なるメールアドレスが含まれています。`;
+      case "ko":
+        return `이름에 이 토큰의 로그인(${login})과 다른 이메일이 들어 있습니다.`;
+      case "pt-BR":
+        return `O nome contém um e-mail que não é o login deste token (${login}).`;
+      case "ru":
+        return `В имени указан адрес почты, который не совпадает со входом этого токена (${login}).`;
+      case "vi":
+        return `Tên chứa một email không phải đăng nhập của token này (${login}).`;
+      case "zh-Hans":
+        return `名称中包含的电子邮件与此令牌的登录（${login}）不一致。`;
+      case "zh-Hant":
+        return `名稱中的電子郵件與此權杖的登入（${login}）不一致。`;
+      case "en-XA":
+        return `[Ţĥé ñáɱé ĥöļðš áñ éɱáîļ ţĥáţ îš ñöţ ţĥîš ţöķéñ'š ļöĝîñ (${login}). ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The name holds an email that is not this token's login (‬${login}‮).‬`;
+    }
+    return `The name holds an email that is not this token's login (${login}).`;
+  }
+  function accountsTokenPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا: تحقق من تسجيل الدخول ثم استأنفه`;
+      case "de":
+        return `Pausiert: prüfe die Anmeldung, dann setze es fort`;
+      case "es":
+        return `En pausa: comprueba su inicio de sesión y luego reanúdala`;
+      case "fr":
+        return `En pause : vérifiez sa connexion, puis reprenez-la`;
+      case "ja":
+        return `一時停止中: サインインを確認してから再開してください`;
+      case "ko":
+        return `일시 중지됨: 로그인을 확인한 다음 다시 시작하세요`;
+      case "pt-BR":
+        return `Pausado: confira o login e depois retome`;
+      case "ru":
+        return `Приостановлен: проверьте вход, затем возобновите`;
+      case "vi":
+        return `Tạm dừng: kiểm tra thông tin đăng nhập rồi tiếp tục`;
+      case "zh-Hans":
+        return `已暂停：先检查其登录信息，再恢复`;
+      case "zh-Hant":
+        return `已暫停：先檢查其登入資訊，再恢復`;
+      case "en-XA":
+        return `[Þáûšéð: çĥéçķ îţš ļöĝîñ, ţĥéñ ŕéšûɱé îţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paused: check its login, then resume it‬`;
+    }
+    return `Paused: check its login, then resume it`;
+  }
   function automationEventsSkipped() {
     switch (currentLanguage()) {
       case "ar":
@@ -21165,6 +21322,17 @@ ${events}` : prompt;
      */
     setupToken: boolean().optional(),
     /**
+     * The Claude login a setup-token row's token signs in as, said in words
+     * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
+     * one short turn read it. `warning`: the row's name holds an email that is
+     * not the login's.
+     */
+    tokenLogin: object({
+      login: string().optional(),
+      viaTurn: boolean().optional(),
+      warning: boolean().optional()
+    }).optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -24178,7 +24346,14 @@ ${events}` : prompt;
     const identity = account.identity ?? row?.account;
     const plan = account.plan ?? row?.plan;
     const readerAge = account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0;
-    const sub = account.setupToken ? [accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ") : account.access ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ") : [
+    const sub = account.setupToken ? [
+      accountsSetupTokenRow(),
+      account.tokenLogin?.login ? accountsTokenLogin({ login: account.tokenLogin.login }) : accountsTokenLoginUnread(),
+      account.tokenLogin?.viaTurn ? accountsTokenLoginTurn() : void 0,
+      account.tokenLogin?.warning ? accountsTokenLoginWarning({ login: account.tokenLogin.login ?? "" }) : void 0,
+      account.enabled ? void 0 : accountsTokenPaused(),
+      readerAge
+    ].filter(Boolean).join(" · ") : account.access ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
       identity,
       // A row signed out names no login; its state says what to do instead.

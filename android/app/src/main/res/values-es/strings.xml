@@ -430,6 +430,13 @@
     <string name="accountsSetupTokenClient">Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.</string>
     <string name="accountsSetupTokenMissing">Falta el archivo del token de configuración.</string>
     <string name="accountsSetupTokenRow">Token de configuración</string>
+    <string name="accountsTokenLogin">Inicia sesión como %1$s</string>
+    <string name="accountsTokenLoginAccount">Cuenta de Claude</string>
+    <string name="accountsTokenLoginTurn">leído con un turno corto</string>
+    <string name="accountsTokenLoginUnread">Inicio de sesión aún sin leer</string>
+    <string name="accountsTokenLoginWarning">El nombre contiene un correo que no es el inicio de sesión de este token (%1$s).</string>
+    <string name="accountsTokenPaused">En pausa: comprueba su inicio de sesión y luego reanúdala</string>
+    <string name="accountsTokenUnused">Sin usar: otro archivo ya atiende este inicio de sesión.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex todavía no inició sesión en %1$s, así que «Usar restablecimientos guardados por sí solo» sigue desactivado. Actívalo en la fila de la cuenta en Ajustes para iniciar sesión en Codex.</string>
     <string name="activityPanelLinesLabel">Líneas de actividad</string>
     <string name="attachCancelled">Se canceló %1$s</string>

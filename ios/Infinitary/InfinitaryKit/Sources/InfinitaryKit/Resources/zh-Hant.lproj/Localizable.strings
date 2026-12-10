@@ -388,6 +388,13 @@
 "accountsSetupTokenClient" = "此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。";
 "accountsSetupTokenMissing" = "設定權杖檔案缺失。";
 "accountsSetupTokenRow" = "設定權杖";
+"accountsTokenLogin" = "以 %1$@ 登入";
+"accountsTokenLoginAccount" = "Claude 帳號";
+"accountsTokenLoginTurn" = "透過一次簡短對話讀取";
+"accountsTokenLoginUnread" = "尚未讀取登入資訊";
+"accountsTokenLoginWarning" = "名稱中的電子郵件與此權杖的登入（%1$@）不一致。";
+"accountsTokenPaused" = "已暫停：先檢查其登入資訊，再恢復";
+"accountsTokenUnused" = "未使用：另一個檔案已在使用此登入。";
 "accountsUseSavedResetsSignInFirst" = "Codex 尚未登入 %1$@，因此「自動使用已儲存的重設」保持關閉。請在設定中該帳號那一列開啟它，讓 Codex 登入。";
 "activityPanelLinesLabel" = "動態項目";
 "attachCancelled" = "已取消 %1$@";

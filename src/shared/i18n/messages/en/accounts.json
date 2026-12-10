@@ -428,5 +428,12 @@
   "accountsSetupTokenClient": "This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.",
   "accountsSetupTokenMissing": "The setup token file is missing.",
   "accountsSetupTokenRow": "Setup token",
+  "accountsTokenLogin": "Signs in as {login}",
+  "accountsTokenLoginAccount": "Claude account",
+  "accountsTokenLoginTurn": "read by one short turn",
+  "accountsTokenLoginUnread": "Login not read yet",
+  "accountsTokenLoginWarning": "The name holds an email that is not this token's login ({login}).",
+  "accountsTokenPaused": "Paused: check its login, then resume it",
+  "accountsTokenUnused": "Not used: another file already serves this login.",
   "accountsUseSavedResetsSignInFirst": "Codex is not signed in to {account} yet, so Use saved resets on their own stays off. Turn it on from the account's row in Settings to sign Codex in."
 }

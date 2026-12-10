@@ -388,6 +388,13 @@
 "accountsSetupTokenClient" = "この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。";
 "accountsSetupTokenMissing" = "セットアップトークンのファイルがありません。";
 "accountsSetupTokenRow" = "セットアップトークン";
+"accountsTokenLogin" = "%1$@ としてサインインします";
+"accountsTokenLoginAccount" = "Claude アカウント";
+"accountsTokenLoginTurn" = "短いターン 1 回で読み取り";
+"accountsTokenLoginUnread" = "サインインはまだ読み取られていません";
+"accountsTokenLoginWarning" = "名前に、このトークンのサインイン (%1$@) とは異なるメールアドレスが含まれています。";
+"accountsTokenPaused" = "一時停止中: サインインを確認してから再開してください";
+"accountsTokenUnused" = "未使用: 別のファイルがすでにこのサインインに使われています。";
 "accountsUseSavedResetsSignInFirst" = "Codex はまだ %1$@ にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。";
 "activityPanelLinesLabel" = "アクティビティの行";
 "attachCancelled" = "%1$@ を取り消しました";

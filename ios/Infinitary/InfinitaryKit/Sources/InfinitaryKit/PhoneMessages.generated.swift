@@ -401,6 +401,13 @@ public enum PhoneMessages {
     public static func `accountsSetupTokenClient`() -> String { PhoneWords.format("accountsSetupTokenClient", []) }
     public static func `accountsSetupTokenMissing`() -> String { PhoneWords.format("accountsSetupTokenMissing", []) }
     public static func `accountsSetupTokenRow`() -> String { PhoneWords.format("accountsSetupTokenRow", []) }
+    public static func `accountsTokenLogin`(`login`: String) -> String { PhoneWords.format("accountsTokenLogin", [`login`]) }
+    public static func `accountsTokenLoginAccount`() -> String { PhoneWords.format("accountsTokenLoginAccount", []) }
+    public static func `accountsTokenLoginTurn`() -> String { PhoneWords.format("accountsTokenLoginTurn", []) }
+    public static func `accountsTokenLoginUnread`() -> String { PhoneWords.format("accountsTokenLoginUnread", []) }
+    public static func `accountsTokenLoginWarning`(`login`: String) -> String { PhoneWords.format("accountsTokenLoginWarning", [`login`]) }
+    public static func `accountsTokenPaused`() -> String { PhoneWords.format("accountsTokenPaused", []) }
+    public static func `accountsTokenUnused`() -> String { PhoneWords.format("accountsTokenUnused", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
@@ -7243,6 +7250,13 @@ extension PhoneWords {
         "accountsSetupTokenClient": [],
         "accountsSetupTokenMissing": [],
         "accountsSetupTokenRow": [],
+        "accountsTokenLogin": ["login"],
+        "accountsTokenLoginAccount": [],
+        "accountsTokenLoginTurn": [],
+        "accountsTokenLoginUnread": [],
+        "accountsTokenLoginWarning": ["login"],
+        "accountsTokenPaused": [],
+        "accountsTokenUnused": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityPanelLinesLabel": [],
         "attachCancelled": ["name"],

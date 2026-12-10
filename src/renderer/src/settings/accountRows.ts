@@ -272,7 +272,20 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
       ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
       : undefined;
   const sub = account.setupToken
-    ? [m.accountsSetupTokenRow(), readerAge].filter(Boolean).join(" · ")
+    ? [
+        m.accountsSetupTokenRow(),
+        account.tokenLogin?.login
+          ? m.accountsTokenLogin({ login: account.tokenLogin.login })
+          : m.accountsTokenLoginUnread(),
+        account.tokenLogin?.viaTurn ? m.accountsTokenLoginTurn() : undefined,
+        account.tokenLogin?.warning
+          ? m.accountsTokenLoginWarning({ login: account.tokenLogin.login ?? "" })
+          : undefined,
+        account.enabled ? undefined : m.accountsTokenPaused(),
+        readerAge,
+      ]
+        .filter(Boolean)
+        .join(" · ")
     : account.access
       ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ")
       : [

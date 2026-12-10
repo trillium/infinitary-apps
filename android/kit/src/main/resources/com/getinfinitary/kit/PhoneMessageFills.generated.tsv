@@ -395,6 +395,13 @@ accountsSavedResetUsedChecking	account
 accountsSetupTokenClient		
 accountsSetupTokenMissing		
 accountsSetupTokenRow		
+accountsTokenLogin	login	
+accountsTokenLoginAccount		
+accountsTokenLoginTurn		
+accountsTokenLoginUnread		
+accountsTokenLoginWarning	login	
+accountsTokenPaused		
+accountsTokenUnused		
 accountsUseSavedResetsSignInFirst	account	
 activityPanelLinesLabel		
 attachCancelled	name	

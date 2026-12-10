@@ -420,5 +420,12 @@
   "accountsSetupTokenClient": "이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.",
   "accountsSetupTokenMissing": "설정 토큰 파일이 없습니다.",
   "accountsSetupTokenRow": "설정 토큰",
+  "accountsTokenLogin": "{login}(으)로 로그인합니다",
+  "accountsTokenLoginAccount": "Claude 계정",
+  "accountsTokenLoginTurn": "짧은 턴 한 번으로 읽음",
+  "accountsTokenLoginUnread": "로그인을 아직 읽지 않았습니다",
+  "accountsTokenLoginWarning": "이름에 이 토큰의 로그인({login})과 다른 이메일이 들어 있습니다.",
+  "accountsTokenPaused": "일시 중지됨: 로그인을 확인한 다음 다시 시작하세요",
+  "accountsTokenUnused": "사용 안 함: 다른 파일이 이미 이 로그인을 사용하고 있습니다.",
   "accountsUseSavedResetsSignInFirst": "Codex가 아직 {account}에 로그인하지 않아 ‘저장된 재설정 자동 사용’은 꺼져 있어요. 설정에서 계정 행에서 켜면 Codex에 로그인해요."
 }

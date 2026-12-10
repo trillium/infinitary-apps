@@ -73,6 +73,7 @@ async function computer(name: string, accountId: string, rail: "home" | "own") {
       rail: rail === "home" ? "home" : { protectedIds: () => [] },
     },
     claude: { access: async () => undefined, keychain: absentKeychain, mayAsk: false },
+    tokenLogins: undefined,
     antigravity: {
       program: () => ({ command: process.execPath, args: [STAND_IN, scenarioPath, logPath] }),
       checkTimeoutMs: 10_000,

@@ -24,6 +24,18 @@ export const claudeTokenRowSchema = z.object({
   /** Equal tokens, equal digests; nothing of the value. Absent for a file that holds no token. */
   digest: z.string().optional(),
   health: tokenHealthSchema,
+  /** The name of the row serving this file, which the person may rename. */
+  name: z.string().optional(),
+  /** The Claude login this file's token signs in as, in words; absent while unread. */
+  login: z.string().optional(),
+  /** One short turn read the login. */
+  viaTurn: z.boolean().optional(),
+  /** The name holds an email that is not the login's. */
+  warning: z.boolean().optional(),
+  /** Another file already serves this login, so this one is left unused. */
+  unused: z.boolean().optional(),
+  /** The row waits paused until the person resumes it. */
+  paused: z.boolean().optional(),
   /** Published shape kept for older views; each file is its own account, so no row is ever in use. */
   inUse: z.boolean(),
   /** Published shape kept for older views; this view keeps no pin, so it is always false. */

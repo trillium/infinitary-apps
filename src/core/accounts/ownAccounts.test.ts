@@ -90,6 +90,7 @@ describe.each([
     });
     const own = createOwnAccounts({
       paths: { accountsDir: join(dataDir, "accounts") },
+      tokenLogins: undefined,
       store: {
         pi: new PiAccountBackend({
           modelsPath: join(dataDir, "pi-base", "models.json"),

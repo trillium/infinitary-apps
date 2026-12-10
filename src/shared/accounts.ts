@@ -115,6 +115,19 @@ export const accountViewSchema = z.object({
    */
   setupToken: z.boolean().optional(),
   /**
+   * The Claude login a setup-token row's token signs in as, said in words
+   * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
+   * one short turn read it. `warning`: the row's name holds an email that is
+   * not the login's.
+   */
+  tokenLogin: z
+    .object({
+      login: z.string().optional(),
+      viaTurn: z.boolean().optional(),
+      warning: z.boolean().optional(),
+    })
+    .optional(),
+  /**
    * Who set the address a Claude subscription's requests go to, when Claude
    * Code's settings name an address and no token command. Absent otherwise.
    */

@@ -20,6 +20,7 @@ import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
 import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
+import { clientProbe } from "./claude/claudeTokenLoginClient";
 import { startHomeClaude } from "./claude/homeClaude";
 import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
@@ -220,6 +221,7 @@ export async function createServices(
   const own = createOwnAccounts({
     paths,
     clientVersion: host.app.version,
+    tokenLogins: tokenDir ? { probe: clientProbe, pauseNew: true } : undefined,
     store: {
       pi: piBackend,
       backends: [claudeBackend],
@@ -242,7 +244,7 @@ export async function createServices(
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         console.warn(
-          `[accounts] a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+          `[accounts] a later setup-token file for the same login was left unused: ${skipped.join(", ")}`,
         );
       }
     } catch (error) {
@@ -1386,6 +1388,7 @@ export async function createServices(
   // card's Use a setup token needs no restart.
   if (tokenDir) {
     ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
+      if (vault.setupTokens.busy()) return;
       await adoptTokenAccounts();
       syncClaudeCards();
     });
@@ -1616,7 +1619,10 @@ export async function createServices(
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
-    claudeTokens: claudeTokenFoldersFor({ onAccounts: adoptTokenAccounts }),
+    claudeTokens: claudeTokenFoldersFor({
+      onAccounts: adoptTokenAccounts,
+      rowOf: (file) => vault.setupTokens.fileFacts(file),
+    }),
     costLimit: {
       view: () => appCostLimitView(),
       set: (limit) => {

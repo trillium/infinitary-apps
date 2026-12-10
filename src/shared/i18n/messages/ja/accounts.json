@@ -420,5 +420,12 @@
   "accountsSetupTokenClient": "この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。",
   "accountsSetupTokenMissing": "セットアップトークンのファイルがありません。",
   "accountsSetupTokenRow": "セットアップトークン",
+  "accountsTokenLogin": "{login} としてサインインします",
+  "accountsTokenLoginAccount": "Claude アカウント",
+  "accountsTokenLoginTurn": "短いターン 1 回で読み取り",
+  "accountsTokenLoginUnread": "サインインはまだ読み取られていません",
+  "accountsTokenLoginWarning": "名前に、このトークンのサインイン ({login}) とは異なるメールアドレスが含まれています。",
+  "accountsTokenPaused": "一時停止中: サインインを確認してから再開してください",
+  "accountsTokenUnused": "未使用: 別のファイルがすでにこのサインインに使われています。",
   "accountsUseSavedResetsSignInFirst": "Codex はまだ {account} にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。"
 }

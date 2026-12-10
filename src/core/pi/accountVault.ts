@@ -275,7 +275,7 @@ export class AccountVault {
           createdAt: account.createdAt,
           ...(account.lastConnectedAt ? { lastConnectedAt: account.lastConnectedAt } : {}),
           ...accountViewStatusFields(status),
-          ...(this.setupTokens.has(account.id) ? { setupToken: true as const } : {}),
+          ...this.setupTokens.rowFacts(account.id),
           ...(status.detail && isClientIssueReason(status.reason) ? { detail: status.detail } : {}),
           ...(cutOff
             ? {

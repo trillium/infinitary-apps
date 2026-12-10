@@ -25499,6 +25499,20 @@
                           "setupToken": {
                             "type": "boolean"
                           },
+                          "tokenLogin": {
+                            "type": "object",
+                            "properties": {
+                              "login": {
+                                "type": "string"
+                              },
+                              "viaTurn": {
+                                "type": "boolean"
+                              },
+                              "warning": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -47154,6 +47168,20 @@
             "setupToken": {
               "type": "boolean"
             },
+            "tokenLogin": {
+              "type": "object",
+              "properties": {
+                "login": {
+                  "type": "string"
+                },
+                "viaTurn": {
+                  "type": "boolean"
+                },
+                "warning": {
+                  "type": "boolean"
+                }
+              }
+            },
             "gateway": {
               "type": "string",
               "enum": [
@@ -47386,6 +47414,20 @@
               },
               "setupToken": {
                 "type": "boolean"
+              },
+              "tokenLogin": {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string"
+                  },
+                  "viaTurn": {
+                    "type": "boolean"
+                  },
+                  "warning": {
+                    "type": "boolean"
+                  }
+                }
               },
               "gateway": {
                 "type": "string",
@@ -47624,6 +47666,20 @@
               },
               "setupToken": {
                 "type": "boolean"
+              },
+              "tokenLogin": {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string"
+                  },
+                  "viaTurn": {
+                    "type": "boolean"
+                  },
+                  "warning": {
+                    "type": "boolean"
+                  }
+                }
               },
               "gateway": {
                 "type": "string",
@@ -111351,6 +111407,24 @@
                     "unusable"
                   ]
                 },
+                "name": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": "string"
+                },
+                "viaTurn": {
+                  "type": "boolean"
+                },
+                "warning": {
+                  "type": "boolean"
+                },
+                "unused": {
+                  "type": "boolean"
+                },
+                "paused": {
+                  "type": "boolean"
+                },
                 "inUse": {
                   "type": "boolean"
                 },
@@ -111519,6 +111593,24 @@
                         "usable",
                         "unusable"
                       ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "viaTurn": {
+                      "type": "boolean"
+                    },
+                    "warning": {
+                      "type": "boolean"
+                    },
+                    "unused": {
+                      "type": "boolean"
+                    },
+                    "paused": {
+                      "type": "boolean"
                     },
                     "inUse": {
                       "type": "boolean"
@@ -111777,6 +111869,24 @@
                         "usable",
                         "unusable"
                       ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "viaTurn": {
+                      "type": "boolean"
+                    },
+                    "warning": {
+                      "type": "boolean"
+                    },
+                    "unused": {
+                      "type": "boolean"
+                    },
+                    "paused": {
+                      "type": "boolean"
                     },
                     "inUse": {
                       "type": "boolean"
@@ -144716,6 +144826,20 @@
                     "setupToken": {
                       "type": "boolean"
                     },
+                    "tokenLogin": {
+                      "type": "object",
+                      "properties": {
+                        "login": {
+                          "type": "string"
+                        },
+                        "viaTurn": {
+                          "type": "boolean"
+                        },
+                        "warning": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
                     "gateway": {
                       "type": "string",
                       "enum": [
@@ -163510,6 +163634,20 @@
                           "setupToken": {
                             "type": "boolean"
                           },
+                          "tokenLogin": {
+                            "type": "object",
+                            "properties": {
+                              "login": {
+                                "type": "string"
+                              },
+                              "viaTurn": {
+                                "type": "boolean"
+                              },
+                              "warning": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -165699,6 +165837,20 @@
                           },
                           "setupToken": {
                             "type": "boolean"
+                          },
+                          "tokenLogin": {
+                            "type": "object",
+                            "properties": {
+                              "login": {
+                                "type": "string"
+                              },
+                              "viaTurn": {
+                                "type": "boolean"
+                              },
+                              "warning": {
+                                "type": "boolean"
+                              }
+                            }
                           },
                           "gateway": {
                             "type": "string",
@@ -170647,6 +170799,20 @@
                   },
                   "setupToken": {
                     "type": "boolean"
+                  },
+                  "tokenLogin": {
+                    "type": "object",
+                    "properties": {
+                      "login": {
+                        "type": "string"
+                      },
+                      "viaTurn": {
+                        "type": "boolean"
+                      },
+                      "warning": {
+                        "type": "boolean"
+                      }
+                    }
                   },
                   "gateway": {
                     "type": "string",

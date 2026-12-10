@@ -71,6 +71,7 @@ async function heldHome(options: { held?: boolean; plan?: string } = {}) {
   let onSettled = () => {};
   const store = createOwnAccounts({
     paths: { accountsDir: join(dir, "accounts") },
+    tokenLogins: undefined,
     store: {
       backends: [claude],
       packaged: false,

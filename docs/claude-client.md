@@ -573,12 +573,13 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A file that fails these is passed over and named in Settings, never read.
 - **When.**
   An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
+  A tick adopts nothing while an adoption is running or waiting, and until the new reads land the rows keep the names and logins they showed.
   A file added or made private in Settings becomes an account then.
   A file placed in the folder another way is an account within a minute, with no restart.
   A run's program or pool still keeps its answer for thirty seconds (`SETUP_TOKEN_CACHE_MS`).
 - **Which token a launch uses.**
   In order: a run's `claudeSetupTokenCommand` or `claudeTokenPool`; then a token command set up for Claude Code; then each file here as its own account; and Claude's own browser sign-in when that account has no file.
-  A file is matched to the account whose own client reported that email, in any letter case, or to the account already created from that email.
+  A file is matched to the account whose login is the token's login ("Which login a token file is"), or, while that login is unread, to the account whose own client reported the email in the file's name, in any letter case, or to the account already created from it.
   An account that still uses the Terminal's login has no folder of its own, so that email is read from the Terminal's Claude folder.
   A display name is not a match, so renaming an account does not add a second one, and naming an account after an email does not take that file.
   A second file for an email already served is left in the folder and not used, and the start log names it.
@@ -609,13 +610,45 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
 
 `src/core/claude/claudeTokenFolder.test.ts` holds the scan and the order; every token in it is made up.
 
+### Which login a token file is
+
+Each file is its own account row, and the row says which Claude login its token really signs in as (`src/core/claude/tokenLogin.ts`, `claudeTokenLoginRead.ts`, `claudeTokenLoginClient.ts`).
+
+- **The name.**
+  A row starts with its file's name without `.token`, which need not be an email.
+  Rename changes it.
+  A health read never replaces a token row's name: `AccountVault.noteCredentialRead` leaves a row with a setup-token marker alone.
+- **The login is read only through the installed client.**
+  The app never sends a request with the token (`docs/architecture.md`, 16.1).
+  The client starts in a folder of its own for the file, which is made before the first read.
+  In order: the signed policy answer the client already kept in that folder (`policy-limits.json.signature.json`: the account is `sub`, the organization `aud`), accepted only when the client received it after the token file last changed, so a replaced file is read again; else one client start with no prompt, whose SDK account info names the account when it can, then the answer the start writes while it runs; else one short turn, which the row says only when it read the login.
+  A login is kept by the token's fingerprint, so a token is read once, and a token whose one check found no login is not started again once Claude answered that check (a policy answer arrived, or the short turn ended in success): only the answer in its folder is read after that.
+  A check that never reached Claude, offline included, is made again at a later adoption: one minute after the first miss, then 2, 4 and 8 minutes, then every 15 minutes, counted in memory by fingerprint and forgotten at app start.
+  Files are read at the same time, one adoption at a time, on the home and on every computer that runs work (`createOwnAccounts`).
+- **How it is named.**
+  By email when a login file on this computer names the same account (and organization), else "Claude account" and eight hex digits of the account id.
+- **Which row a file joins.**
+  A file joins a signed-in account only when its login is that account's, account and organization both.
+  A different login splits it into its own row, whatever the file is named, including a file that had joined an account by its name while its login was unread.
+  A second file for a login already served stays unused and is named, in the log and in Settings.
+  A file whose login is unread falls back to the email in its name, as before.
+- **A warning.**
+  A name that holds an email which differs from the login's known email gets a warning on the row and in Settings.
+- **First use.**
+  A file new to a computer adds its row paused (the row's Pause and Resume) until the person resumes it, so no turn lands on it before its login shows; every computer that runs work does this for its own files, so a new file needs one Resume per computer.
+  A row that already exists keeps its state.
+- **Settings.**
+  The folder section lists each file with its row's name, login, whether one short turn read it, and whether it is paused, unused or carries the warning.
+
+`src/core/pi/setupTokenLogins.test.ts` holds the matching and first-use rules, `src/core/helper/accountsTokenLogins.integration.test.ts` the same rule on a computer that runs work, and `claudeTokenLoginRead.test.ts` the order, against a stand-in client and a policy answer in the client's own shape with made-up ids.
+
 ### The Settings section
 
 Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/renderer/src/settings/`), read through `inf:settings:claude-tokens:get` (`describeTokenFolder`, `claudeTokenFolder.ts`).
 
 - **What it shows.**
   The folder's full path, and whether a run's settings named it.
-  Each token by account with a fingerprint (`setupTokenDigest`: equal tokens, equal fingerprints, nothing of the value) and its health.
+  Each token by its row's name and login with a fingerprint (`setupTokenDigest`: equal tokens, equal fingerprints, nothing of the value) and its health.
   The account row says Setup token.
   Prefer for crew work on that row chooses which account the crew uses first.
   Each file passed over with its plain reason: open to others, owned by another user, a link, not a plain file, or a hidden name ending in `.token`; a `.bak`, `.new` or `.meta` copy is left unsaid.
@@ -649,7 +682,7 @@ They stay through every upstream merge until the captain retires them, and an up
   Retiring them also waits on a way to mint or send a login with no browser, which is the one thing the pool does that upstream's accounts do not.
   The captain makes the call; until then a merge keeps them working.
 - **What retiring removes.**
-  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests, `src/main/claudeTokenPoolKept.test.ts`, `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts`, and the token hooks in `ownAccounts.ts`, `homeQuota.ts`, `helper/accounts.ts`, `accountRows.ts` and `offersReader`; the Use a setup token choice on the once-more sign-in card (`setupToken` on `claudeOwnFolderCard`, `adoptsSetupTokens`, the wait `tokenChosen`, `TOKEN_PATH_WAIT_MS` and `setSetupTokenChosen`, the `use-setup-token` host operation in `HOST_OPS`, `HOST_OP_PLACE`, `HostOps` and the `CardActions` branch, `readsSetupTokenChoice` in `src/core/connection/taskAllow.ts`, and `SETUP_TOKEN_WORDS` with the `setupToken` wake fact in `src/core/orchestrator/captainWakes.ts`; the operation and its `setup-token-choice` contract change name stay until a major, as `src/shared/contract-changes/README.md` requires) and the tick re-adoption of token files (`setup-token-adopt` in `src/core/services.ts`, `adoptTokenFiles` in `src/core/helper/accounts.ts`); the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
+  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `claudeTokenLoginRead`, `claudeTokenLoginClient`, `tokenLogin`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests, `src/main/claudeTokenPoolKept.test.ts`, `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts`, and the token hooks in `ownAccounts.ts`, `homeQuota.ts`, `helper/accounts.ts`, `accountRows.ts` and `offersReader`; the Use a setup token choice on the once-more sign-in card (`setupToken` on `claudeOwnFolderCard`, `adoptsSetupTokens`, the wait `tokenChosen`, `TOKEN_PATH_WAIT_MS` and `setSetupTokenChosen`, the `use-setup-token` host operation in `HOST_OPS`, `HOST_OP_PLACE`, `HostOps` and the `CardActions` branch, `readsSetupTokenChoice` in `src/core/connection/taskAllow.ts`, and `SETUP_TOKEN_WORDS` with the `setupToken` wake fact in `src/core/orchestrator/captainWakes.ts`; the operation and its `setup-token-choice` contract change name stay until a major, as `src/shared/contract-changes/README.md` requires) and the tick re-adoption of token files (`setup-token-adopt` in `src/core/services.ts`, `adoptTokenFiles` in `src/core/helper/accounts.ts`); the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section; `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
   Upstream's accounts take over, so the person signs each account in once in the browser and nothing else changes.
 
 ## The launch-shape canary

@@ -436,5 +436,12 @@
   "accountsSetupTokenClient": "Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.",
   "accountsSetupTokenMissing": "Le fichier du jeton de configuration est absent.",
   "accountsSetupTokenRow": "Jeton de configuration",
+  "accountsTokenLogin": "Se connecte en tant que {login}",
+  "accountsTokenLoginAccount": "Compte Claude",
+  "accountsTokenLoginTurn": "lu par un court tour",
+  "accountsTokenLoginUnread": "Connexion pas encore lue",
+  "accountsTokenLoginWarning": "Le nom contient une adresse e-mail qui n'est pas la connexion de ce jeton ({login}).",
+  "accountsTokenPaused": "En pause : vérifiez sa connexion, puis reprenez-la",
+  "accountsTokenUnused": "Inutilisé : un autre fichier sert déjà cette connexion.",
   "accountsUseSavedResetsSignInFirst": "Codex n’est pas encore connecté à {account}, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex."
 }

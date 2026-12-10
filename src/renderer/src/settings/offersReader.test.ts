@@ -44,7 +44,7 @@ describe("a setup-token row and the allowance reader", () => {
     const view = rowView(token, read, now);
     expect(view.reader).toBe(true);
     expect(view.sub).toBe(
-      `${m.accountsSetupTokenRow()} · ${m.settingsSubscriptionsAsOfMinutes({ minutes: "3" }).replaceAll(" ", " ")}`,
+      `${m.accountsSetupTokenRow()} · ${m.accountsTokenLoginUnread()} · ${m.settingsSubscriptionsAsOfMinutes({ minutes: "3" }).replaceAll(" ", " ")}`,
     );
     expect(view.meters.map((meter) => meter.percent)).toEqual([62]);
   });

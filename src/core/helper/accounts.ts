@@ -13,6 +13,8 @@ import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { adoptedTokenFolder } from "../claude/claudeTokenFolder";
+import { clientProbe } from "../claude/claudeTokenLoginClient";
+import type { ClientProbe } from "../claude/claudeTokenLoginRead";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -144,6 +146,8 @@ export type ComputerAccountsOptions = {
    * macOS when the app is installed. A test names a scratch folder.
    */
   tokenDir?: string;
+  /** A test's stand-in for the installed client that reads a token file's login. */
+  tokenLoginProbe?: ClientProbe;
   /** Signs Codex out of an account's Codex home before the account is removed (`AccountVaultOptions.signOutCodex`). */
   signOutCodex?: (home: string) => Promise<void>;
 };
@@ -198,6 +202,9 @@ export async function startComputerAccounts(
   // again: with no Retry here, a refusal is never held.
   const own = createOwnAccounts({
     paths: { accountsDir },
+    tokenLogins: tokenDir
+      ? { probe: options.tokenLoginProbe ?? clientProbe, pauseNew: true }
+      : undefined,
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
     ...(options.antigravity ? { antigravity: options.antigravity } : {}),
     store: {
@@ -332,7 +339,9 @@ export async function startComputerAccounts(
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // A token file placed in the folder is an account within a minute, with no restart.
-      setInterval(() => void adoptTokenFiles(true), 60_000),
+      setInterval(() => {
+        if (!vault.setupTokens.busy()) void adoptTokenFiles(true);
+      }, 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
     ];
@@ -354,7 +363,7 @@ export async function startComputerAccounts(
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         options.log?.(
-          `a later setup-token file for the same email was left unused: ${skipped.join(", ")}`,
+          `a later setup-token file for the same login was left unused: ${skipped.join(", ")}`,
         );
       }
     } catch (error) {

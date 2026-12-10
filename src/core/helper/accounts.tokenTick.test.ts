@@ -31,6 +31,8 @@ describe("a setup-token file placed on a computer that runs work", () => {
       dataDir: join(root, "data"),
       tokenDir: tokens,
       claude: { configDir: () => terminal },
+      // This test is about when the file is adopted, not its login: no client starts.
+      tokenLoginProbe: async () => ({}),
       onAllowance: () => told.push("allowance"),
       log: (line) => logged.push(line),
     });

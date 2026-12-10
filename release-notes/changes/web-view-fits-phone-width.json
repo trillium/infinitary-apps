@@ -16,7 +16,7 @@
       "id": "web-view-fits-phone-width",
       "kind": "improvement",
       "title": "The web view fits a phone's width",
-      "body": "Opened in a phone's browser, Infinitary now fits the screen. Settings is a list that opens a full-width page with Back, a row's field wraps below its words, a welcome heading wraps, and the key hints that need a keyboard are gone. The Mac window is unchanged.",
+      "body": "Opened in a phone's browser, Infinitary now fits the screen. Settings is a list that opens a full-width page with Back, a row's field wraps below its words, the welcome heading wraps, and a wide table in a card scrolls sideways inside the card. Key hints that need a keyboard are gone, and the keyboard opens only after you tap the message box. The Mac window is unchanged.",
       "area": "settings",
       "noPicture": "A phone-width page is taller than wide, and a hero picture must be wider than tall, so no pair of pictures can show it.",
       "noDocsSite": "No docs site page describes the web view.",

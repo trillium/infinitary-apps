@@ -257,9 +257,10 @@ function firstWords(text: string): string {
 
 function HintLine({ id, hint }: { id: string; hint: ComposerHint }) {
   const touchOnly = useTouchOnly();
-  const parts = composerHint(hint, thisDesktop().keys);
-  // A hint made of keys has no words to keep once the keys go: a device with no keyboard draws none.
-  if (touchOnly && parts.some((part) => "key" in part)) return null;
+  // A device with no keyboard draws a keys-only hint as nothing, since its words name the keys; the span
+  // stays, as the row's filler that holds the send button at its end.
+  const all = composerHint(hint, thisDesktop().keys);
+  const parts = touchOnly && all.some((part) => "key" in part) ? [] : all;
   return (
     <span
       id={id}

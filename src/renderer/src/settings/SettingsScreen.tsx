@@ -6,7 +6,6 @@ import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
 import { usePhoneWidth, useTouchOnly } from "../design/core/device";
-import { focusWithRing } from "../design/focus";
 import { hasShellPainted } from "../design/reveals";
 import { sectionWaitsForUpdate, showsSection, updateThereWords } from "../devices/viewWords";
 import type { SettingsSectionContribution } from "../plugins/contributions";
@@ -291,14 +290,18 @@ function SettingsList({
   onPick: (id: string) => void;
 }) {
   const list = useRef<HTMLElement>(null);
-  const stop = sections.some((section) => section.id === current) ? current : sections[0]?.id;
+  const first = sections.some((section) => section.id === current) ? current : sections[0]?.id;
+  // The one Tab stop is the row that last took focus, so Shift+Tab leaves the list after the arrows moved within it.
+  const [taken, setTaken] = useState<string | undefined>(undefined);
+  const stop = sections.some((section) => section.id === taken) ? taken : first;
   // Back from a page removed the control that held focus: it lands on that page's row (docs/keyboard.md, "Where focus lands").
+  // A plain focus: the list draws on a phone, where a tap on Back would otherwise ring the row.
   useEffect(() => {
     if (current === null) return;
     const row = list.current?.querySelector<HTMLElement>(
       `[data-settings-row="${CSS.escape(current)}"]`,
     );
-    if (row) focusWithRing(row);
+    row?.focus();
   }, [current]);
   const onKey = (event: KeyboardEvent<HTMLElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -331,6 +334,7 @@ function SettingsList({
             type="button"
             data-settings-row={section.id}
             tabIndex={section.id === stop ? 0 : -1}
+            onFocus={() => setTaken(section.id)}
             onClick={() => onPick(section.id)}
           >
             <span data-settings-row-label="">{section.label}</span>

@@ -11,7 +11,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-import { pager, showCard, shownCard } from "./stack";
+import { pager, showCard, shownCard, stagePrepared } from "./stack";
 
 /**
  * The web view (docs/web-view.md): the Mac that runs Infinitary serves the
@@ -358,6 +358,8 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
     expect(await overflow()).toBeLessThanOrEqual(PHONE.width);
     await page.screenshot({ path: testInfo.outputPath("web-view-phone-table.png") });
     await showCard(page, CHOICE_CARD);
+    // A tap while the stage is still changing cards lands on the card that is leaving.
+    await stagePrepared(page);
 
     // A tap answers the decision: the page says which choice the Mac took, and the note stays.
     await page.getByRole("button", { name: FIT_LABEL }).tap();
@@ -377,8 +379,19 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       "A message long enough to wrap onto a second line at the width of a phone, with words to spare",
     );
     await expect(box).toHaveValue(/spare$/);
-    await expect(page.locator("[data-voice-input-hint]")).toHaveCount(0);
+    const foot = page.locator("[data-voice-input-foot]");
+    await expect(foot).toBeVisible();
+    await page
+      .locator("[data-voice-input-shell]")
+      .screenshot({ path: testInfo.outputPath("web-view-phone-wrapped-message.png") });
+    await expect(foot.locator("kbd")).toHaveCount(0);
     expect(await keyMarks()).toBe(0);
+    // Without the hint the send button stays at the row's end, where a computer's keeps it.
+    const footBox = await foot.boundingBox();
+    const sendBox = await foot.locator("button").last().boundingBox();
+    expect((sendBox?.x ?? 0) + (sendBox?.width ?? 0) / 2).toBeGreaterThan(
+      (footBox?.x ?? 0) + (footBox?.width ?? 0) / 2,
+    );
     await box.fill("");
 
     // Settings: the list in the iPhone app's names and order, then a page at the full width, then Back.

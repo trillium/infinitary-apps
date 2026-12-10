@@ -56,6 +56,15 @@ test("at a phone's width Settings is a list, then a page at the full width, with
       .filter((row) => row.tabIndex === 0)
       .map((row) => row.getAttribute("data-settings-row")),
   ).toEqual(["appearance"]);
+  // The arrows move within the list and the stop follows, so Shift+Tab leaves the list rather than landing in it.
+  await userEvent.keyboard("{ArrowDown}");
+  const moved = document.activeElement as HTMLElement | null;
+  expect(moved?.getAttribute("data-settings-row")).not.toBe("appearance");
+  expect(moved?.tabIndex).toBe(0);
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  expect(document.querySelector("[data-settings-list] nav")?.contains(document.activeElement)).toBe(
+    false,
+  );
   await userEvent.click(page.getByRole("button", { name: "Appearance", exact: true }));
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();

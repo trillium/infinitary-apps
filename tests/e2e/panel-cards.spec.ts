@@ -156,12 +156,14 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
     await test.step("command search finds them by the panel's title, with the key it gave", async () => {
       const search = commandSearch(page);
       await pressWindowKey(app, "k", ["meta"]);
+      await expect(search.dialog.locator(`[data-command-panel="Reading list"]`)).toHaveCount(1);
       await search.field.fill("reading list");
       await expect(search.row(panelCommandId(PANEL, "open"))).toContainText(
         keyWords({ key: "e", meta: true }),
       );
+      await expect(search.row(panelCommandId(PANEL, "open"))).toContainText("Reading list: ");
       await expect(search.row(panelCommandId(PANEL, "find"))).toBeVisible();
-      await expect(search.dialog.locator(`[data-command-panel="Reading list"]`)).toHaveCount(1);
+      await expect(search.dialog.locator("[data-command-panel]")).toHaveCount(0);
       await page.keyboard.press("Escape");
     });
 

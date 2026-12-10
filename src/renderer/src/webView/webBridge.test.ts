@@ -31,6 +31,6 @@ describe("a page opening an address in its own browser", () => {
 
   it("throws when the browser blocks the tab, so the sign-in step that asked can say so", () => {
     open.mockReturnValue(null);
-    expect(() => openInThisBrowser("https://claude.com/x")).toThrow();
+    expect(() => openInThisBrowser("https://claude.com/x")).toThrow("did not open a new tab");
   });
 });

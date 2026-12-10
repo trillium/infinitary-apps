@@ -1,6 +1,8 @@
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type BrowserContext, chromium, expect, type Page, test } from "@playwright/test";
+import electronPath from "electron";
 import type { ClaudeAuthBackendOptions } from "../../src/core/claude/claudeAuth";
 import { NO_BROWSER } from "../../src/core/claude/claudeCli";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
@@ -10,7 +12,9 @@ import { startSignIns } from "../../src/core/helper/signIns";
 import type { HostKeychain } from "../../src/core/host";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import type { QuotaHttp } from "../../src/core/quota/http";
+import { RUN_WORDS } from "../../src/main/runCommand";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
+import { needsReauthCopy } from "../../src/shared/credentialHealth";
 import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import { signInPlace } from "../../src/shared/signIns";
 import { claimedPort } from "../helpers/claimedPort";
@@ -18,9 +22,16 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
-import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
+import {
+  builtAppDir,
+  defaultClaudeStubDir,
+  hermeticEnv,
+  type LaunchedApp,
+  launchApp,
+} from "./launch";
+import { writeMockClaudeClient } from "./mockClaudeClient";
 import { savedText } from "./savedText";
-import { expectNoCard, shownCard } from "./stack";
+import { expectNoCard, showCard, shownCard } from "./stack";
 
 /**
  * A computer that runs work signs in to Claude from a phone's browser, with
@@ -130,7 +141,14 @@ function scriptedClaude() {
 let launched: LaunchedApp | undefined;
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 let run: HelperRun | undefined;
+let command: ChildProcess | undefined;
 test.afterEach(async () => {
+  if (command && command.exitCode === null) {
+    const ended = new Promise((resolve) => command?.once("close", resolve));
+    command.kill("SIGKILL");
+    await ended;
+  }
+  command = undefined;
   await browser?.close();
   browser = undefined;
   await run?.stop();
@@ -141,8 +159,8 @@ test.afterEach(async () => {
 });
 
 /** The link the run shows once to a command, asked as that command does. */
-async function linkOf(app: LaunchedApp, port: number): Promise<string> {
-  const keyFile = join(app.userDataDir, "web-view", "key");
+async function linkOf(userDataDir: string, port: number): Promise<string> {
+  const keyFile = join(userDataDir, "web-view", "key");
   for (let attempt = 0; attempt < 200 && !existsSync(keyFile); attempt++)
     await new Promise((resolve) => setTimeout(resolve, 100));
   const [name, value] = readFileSync(keyFile, "utf8").trim().split(": ");
@@ -269,7 +287,7 @@ test.setTimeout(240_000);
 test("a phone's browser finishes a computer's Claude sign-in: Open link opens a new tab there, and the pasted code stays out of every log", async () => {
   const { app, claude, port, deviceId, printed, opened, computerSaid, dataDir } =
     await homeAndComputer();
-  const link = await linkOf(app, port);
+  const link = await linkOf(app.userDataDir, port);
   const { context, page } = await phoneBrowser(link);
   const token = /#token=(\S+)/.exec(link)?.[1] ?? "";
 
@@ -314,7 +332,7 @@ test("a phone's browser finishes a computer's Claude sign-in: Open link opens a 
 
 test("the once-more card's Sign in pressed in a phone's browser lands on the computer's row with its sign-in started", async () => {
   const { app, claude, port, deviceId } = await homeAndComputer();
-  const { page } = await phoneBrowser(await linkOf(app, port));
+  const { page } = await phoneBrowser(await linkOf(app.userDataDir, port));
   await openIntelligence(page);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
@@ -327,10 +345,108 @@ test("the once-more card's Sign in pressed in a phone's browser lands on the com
   claude.refuse();
   await page.evaluate(() => window.infinitary.quota.refresh());
   await page.keyboard.press("Escape");
-  const signIn = page.getByRole("button", { name: "Sign in", exact: true });
-  await expect(signIn).toBeVisible({ timeout: 60_000 });
-  await signIn.click();
+  // The card's own button: the computer's row, closed above, offers a Sign in of its own.
+  const title = needsReauthCopy("Claude", "builder@example.com", PLACE.where);
+  await showCard(page, title);
+  await shownCard(page, title).getByRole("button", { name: "Sign in", exact: true }).click();
   // It lands on that computer's row, with a new sign-in already started there.
   await expect(aside.getByRole("button", { name: "Open the link", exact: true })).toBeVisible();
   await expect(aside.getByLabel(`The code for ${PLACE.who}`)).toBeVisible();
+});
+
+/**
+ * Claude's client for the home's own sign-in: it records the BROWSER it was
+ * given, prints Claude's page, waits for the code on stdin, and only a right
+ * code finishes the login, which the shared stand-in then writes. Only whether
+ * the code matched is recorded, never the code.
+ */
+function writeLoginClient(dir: string, stub: string, record: string): string {
+  mkdirSync(dir, { recursive: true });
+  const path = join(dir, "claude-login.mjs");
+  writeFileSync(
+    path,
+    `#!/usr/bin/env node
+import { appendFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { createInterface } from "node:readline";
+const args = process.argv.slice(2);
+const finish = () => process.exit(spawnSync(process.execPath, [${JSON.stringify(stub)}, ...args], { stdio: "inherit" }).status ?? 1);
+if (args[0] === "auth" && args[1] === "login") {
+  appendFileSync(${JSON.stringify(record)}, JSON.stringify({ browser: process.env.BROWSER ?? null }) + "\\n");
+  process.stdout.write("If the browser didn't open, visit: ${CLAUDE_CODE_PAGE}\\n");
+  process.stdout.write("Paste code here if prompted > ");
+  createInterface({ input: process.stdin }).once("line", (line) => {
+    appendFileSync(${JSON.stringify(record)}, JSON.stringify({ matched: line.trim() === ${JSON.stringify(CLAUDE_CODE)} }) + "\\n");
+    if (line.trim() === ${JSON.stringify(CLAUDE_CODE)}) finish();
+    else process.exit(1);
+  });
+} else finish();
+`,
+    { mode: 0o755 },
+  );
+  return path;
+}
+
+test("the home's own Claude sign-in asked from a page served by the windowless command starts no browser there", async () => {
+  test.setTimeout(240_000);
+  const data = scratchDir("web-view-command-data-");
+  const record = join(scratchDir("web-view-command-record-"), "login.jsonl");
+  const stub = writeMockClaudeClient(defaultClaudeStubDir(data));
+  const client = writeLoginClient(scratchDir("web-view-command-client-"), stub, record);
+  const port = await claimedPort();
+  const {
+    DISPLAY: _display,
+    WAYLAND_DISPLAY: _wayland,
+    ...base
+  } = hermeticEnv({
+    userDataDir: data,
+    homeDir: scratchDir("web-view-command-home-"),
+    loopbackPort: String(await claimedPort()),
+  });
+  command = spawn(electronPath as unknown as string, [builtAppDir(), "run"], {
+    env: {
+      ...base,
+      INFINITARY_CLAUDE_CLI: client,
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "full",
+    },
+    cwd: scratchDir("web-view-command-cwd-"),
+  });
+  let printed = "";
+  const started = new Promise<void>((resolve, reject) => {
+    command?.stdout?.on("data", (chunk) => {
+      printed += String(chunk);
+      if (printed.split("\n").includes(RUN_WORDS.started)) resolve();
+    });
+    command?.once("close", (code) => reject(new Error(`The command ended (${code}):\n${printed}`)));
+  });
+  command.stderr?.on("data", (chunk) => {
+    printed += String(chunk);
+  });
+  await started;
+
+  const { context, page } = await phoneBrowser(await linkOf(data, port));
+  await openIntelligence(page);
+  await page.locator('[data-connect-provider="anthropic-claude"]').first().click();
+  const aside = page.locator('[data-sign-in-step="anthropic-claude"]');
+  const [tab] = await Promise.all([
+    context.waitForEvent("page"),
+    aside.getByRole("button", { name: "Open the sign-in page", exact: true }).click(),
+  ]);
+  await tab.waitForLoadState("domcontentloaded");
+  expect(tab.url()).toBe(CLAUDE_CODE_PAGE);
+  await aside.getByPlaceholder("paste the code").fill(CLAUDE_CODE);
+  await aside.getByRole("button", { name: "Submit", exact: true }).click();
+  await expect(page.locator('[data-account-row]:has-text("Claude")')).toHaveCount(1);
+
+  // The client was told to open no browser here, and the code stayed out of what the run printed and kept.
+  expect(
+    readFileSync(record, "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line)),
+  ).toEqual([{ browser: NO_BROWSER }, { matched: true }]);
+  for (const text of [printed, ...savedText(data).map(({ text }) => text)])
+    expect(text).not.toContain(CLAUDE_CODE);
 });

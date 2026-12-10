@@ -49,4 +49,6 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 ## Keeping it current
 
+[upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
+
 When the fork changes a feature, add or edit its entry in the same change. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.

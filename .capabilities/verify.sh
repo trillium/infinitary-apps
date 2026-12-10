@@ -27,6 +27,7 @@ for c in $(printf '%s\n' "$named" | sort -u); do
 done
 for f in $dir/*.md; do
   [ "$f" = "$dir/README.md" ] && continue
+  [ "$f" = "$dir/upstream-sync.md" ] && continue
   grep -q '^- Status: \(kept\|partly superseded\|superseded\) ' "$f" || { echo "$f has no status"; fail=1; }
   for u in $(grep '^- Upstream change:' "$f" | grep -o '`[0-9a-f]\{9\}`' | tr -d '`'); do
     if git cat-file -e "$u^{commit}" 2>/dev/null; then
@@ -46,5 +47,9 @@ for f in $dir/*.md; do
     [ -e "$p" ] || { echo "$f: $p should exist but does not"; fail=1; }
   done
 done
+synced=$(grep -o '`[0-9a-f]\{40\}`' $dir/upstream-sync.md | head -1 | tr -d '`')
+if [ -z "$synced" ] || ! git merge-base --is-ancestor "$synced" "$UP" 2>/dev/null; then
+  echo "$dir/upstream-sync.md: the recorded upstream commit is missing or not in upstream main"; fail=1
+fi
 echo "fork commits: $(printf '%s\n' "$range" | wc -l | tr -d ' '), named: $(printf '%s\n' "$named" | sort -u | wc -l | tr -d ' ')"
 exit $fail

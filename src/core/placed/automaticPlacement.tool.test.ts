@@ -97,7 +97,7 @@ describe("Automatic placement with every account on a computer under the tool co
     vi.useRealTimers();
   });
 
-  async function placed(answer: string) {
+  async function placed(answer: string, delays = { toolMs: 0, computerMs: 0 }) {
     const bodies: unknown[] = [];
     const server = createServer((request, response) => {
       let text = "";
@@ -106,7 +106,7 @@ describe("Automatic placement with every account on a computer under the tool co
       });
       request.on("end", () => {
         bodies.push(JSON.parse(text));
-        response.end(answer);
+        setTimeout(() => response.end(answer), delays.toolMs);
       });
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -131,14 +131,17 @@ describe("Automatic placement with every account on a computer under the tool co
       onWorkDevice: () => () => {},
       inReach: () => true,
       version: () => ({ contract: PLACEMENT_FACTS_SINCE }),
-      ask: async () => ({
-        system: "macos",
-        chip: "arm64",
-        physicalComputerId: "d".repeat(64),
-        tools: { git: "available" },
-        projectAccess: "available",
-        signIns,
-      }),
+      ask: async () => {
+        await new Promise((resolve) => setTimeout(resolve, delays.computerMs));
+        return {
+          system: "macos",
+          chip: "arm64",
+          physicalComputerId: "d".repeat(64),
+          tools: { git: "available" },
+          projectAccess: "available",
+          signIns,
+        };
+      },
     } as unknown as WorkDevices;
     const resource = {
       status: "fresh" as const,
@@ -236,4 +239,11 @@ describe("Automatic placement with every account on a computer under the tool co
     const there = pools.find((pool) => pool?.deviceId === "mini");
     expect(there?.available).toEqual([]);
   });
+
+  // The facts read gives up at 5 seconds; the tool's ask (up to 2 seconds) is outside that limit.
+  it("still reads a computer that answers late when the tool takes nearly its full 2 seconds", async () => {
+    const { pools } = await placed('["seat@mini"]', { toolMs: 1_900, computerMs: 3_500 });
+    const there = pools.find((pool) => pool?.deviceId === "mini");
+    expect(there?.modelAccounts?.get("anthropic-claude/claude-opus-5-5")).toBe("seat");
+  }, 20_000);
 });

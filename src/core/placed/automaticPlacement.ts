@@ -833,30 +833,9 @@ export class AutomaticPlacement {
     const request = { tools, ...(origin ? { origin } : {}) };
     const ending = new AbortController();
     const reading = id
-      ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then(async (raw) => {
+      ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then((raw) => {
           const answer = placementFactsAnswerSchema.parse(raw);
-          const signIns = narrowServedThere(
-            this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
-            this.options.protectedIds,
-          );
-          const selector = this.options.selectors().over(id, () => signIns);
-          // The person's Recommendation tool is asked before the pool reads its
-          // condition. No task is named here, so every account counts, whatever its Use on.
-          await selector.askConditioned();
-          const pool = actualComputerPool(
-            id,
-            signIns,
-            this.options.catalog(),
-            Date.now(),
-            choiceThere(selector, signIns),
-          );
-          return {
-            facts: answer,
-            signIns: answer.signIns,
-            pool: pool && { ...pool, deviceId: id },
-            started,
-            generation,
-          };
+          return { facts: answer, signIns: answer.signIns, started, generation };
         })
       : (this.options.localFacts ?? readPlacementFacts)(request, cwd, {
           signal: ending.signal,
@@ -868,8 +847,29 @@ export class AutomaticPlacement {
         }));
     // Keep the ask single-flight even when it times out. A reconnect invalidates it.
     let done!: (value: Facts | null) => void;
-    const result = new Promise<Facts | null>((resolve) => {
+    const read = new Promise<Facts | null>((resolve) => {
       done = resolve;
+    });
+    // The pool is built after the timed read, since the person's Recommendation
+    // tool is asked before it reads its condition and that ask, up to 2 seconds,
+    // must not count against the computer's own answer time. No task is named
+    // here, so every account counts, whatever its Use on.
+    const result = read.then(async (value) => {
+      if (!value || !id || !value.signIns) return value;
+      const signIns = narrowServedThere(
+        this.options.laid ? this.options.laid(value.signIns) : value.signIns,
+        this.options.protectedIds,
+      );
+      const selector = this.options.selectors().over(id, () => signIns);
+      await selector.askConditioned();
+      const pool = actualComputerPool(
+        id,
+        signIns,
+        this.options.catalog(),
+        Date.now(),
+        choiceThere(selector, signIns),
+      );
+      return { ...value, pool: pool && { ...pool, deviceId: id } };
     });
     // At the limit this computer's read answers with what it has, a check
     // still waiting reading unknown on its own (`readPlacementFacts`); a

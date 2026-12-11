@@ -361,7 +361,9 @@ export class AccountSelector {
         )
         .map((account) => account.providerId),
     );
-    for (const provider of providers) await this.askTool(provider, {}, undefined, taskId);
+    await Promise.all(
+      [...providers].map((provider) => this.askTool(provider, {}, undefined, taskId)),
+    );
   }
 
   /** The tool's order as account ids among `candidates`, and the record's words for what it said. */

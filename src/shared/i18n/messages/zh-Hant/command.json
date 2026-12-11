@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "標籤, 標記, 分類, 類別, 紀錄, 任務",
   "commandTaskMoveComputer": "把任務移到另一台電腦",
   "commandTaskMoveComputerWords": "電腦, 機器, 移動, 裝置, 紀錄",
+  "commandTrailExport": "匯出操作軌跡",
+  "commandTrailExportWords": "軌跡, 操作, 點按, 錯誤, 重現, 診斷, 匯出, 議題",
   "commandUpdatesCheck": "檢查更新",
   "commandUpdatesCheckWords": "更新, 版本, 發布, 新版",
   "commandUpdatesLater": "稍後更新",

@@ -1431,6 +1431,8 @@
     <string name="commandTaskEditTagsWords">タグ, ラベル, 分類, 種類, 記録, タスク</string>
     <string name="commandTaskMoveComputer">タスクを別のコンピューターへ移す</string>
     <string name="commandTaskMoveComputerWords">コンピューター, マック, マシン, 移動, デバイス, 記録</string>
+    <string name="commandTrailExport">操作履歴を書き出す</string>
+    <string name="commandTrailExportWords">履歴, 操作, クリック, バグ, 再現, 診断, 書き出し, Issue</string>
     <string name="commandUpdatesCheck">アップデートを確認</string>
     <string name="commandUpdatesCheckWords">アップデート, バージョン, リリース, 新しい</string>
     <string name="commandUpdatesLater">後でアップデート</string>
@@ -1880,11 +1882,17 @@
     <string name="dialogChoose">選択</string>
     <string name="dialogExport">書き出す</string>
     <string name="dialogLeaveIt">そのままにする</string>
+    <string name="dialogOk">OK</string>
     <string name="dialogOnceClosedDetail">そのウインドウを使ってください。ウインドウが前面に出てこない場合は、まだ作業を終えている途中かもしれません。閉じたあとに、ここで Infinitary を開けます。</string>
     <string name="dialogOpenInDock">Infinitary はすでに開いています。</string>
     <string name="dialogOpenInDockDetail">Dock の Infinitary をクリックすると、ウインドウが表示されます。</string>
     <string name="dialogOpenOnceClosed">閉じたらここで開く</string>
     <string name="dialogSandboxOffPackageDetail">サンドボックスは、Web ページとカードをコンピューターのほかの部分から切り離します。このシステムでは、コンテナーの中のように Infinitary がサンドボックスを作れないため、Infinitary はサンドボックスなしで動きます。</string>
+    <string name="dialogShowInFolder">フォルダで表示</string>
+    <string name="dialogTrailNotSaved">操作履歴を保存できませんでした。</string>
+    <string name="dialogTrailSaved">操作履歴を「ダウンロード」に %1$s として保存しました。</string>
+    <string name="dialogTrailSavedDetail">このウインドウでの最近の操作と、それぞれが一等航海士に求めたこと、その結果が入っています。何が起きたかを示すには、Issue に添付してください。</string>
+    <string name="dialogTrailSavedWithoutFirstMate">このウインドウでの最近の操作とその結果は入っていますが、一等航海士側の分は入っていません：%1$s</string>
     <string name="displayXvfbFailed">このコンピューターには Xvfb がインストールされていますが、起動できませんでした。Infinitary を画面なしで実行するには Xvfb が必要です。</string>
     <string name="displayXvfbFix">Xvfb が起動できない原因を解消してから、このコマンドをもう一度実行してください。</string>
     <string name="displayXvfbSaid">Xvfb のメッセージ: %1$s</string>
@@ -2644,6 +2652,7 @@
     <string name="menuBrowserSelectAll">すべてを選択</string>
     <string name="menuCheckUpdates">アップデートを確認…</string>
     <string name="menuEditCut">カット</string>
+    <string name="menuExportTrail">操作履歴を書き出す…</string>
     <string name="menuHelp">ヘルプ</string>
     <string name="menuKeyboardSettings">キーボード設定…</string>
     <string name="menuResetAllKeys">すべてのキーをリセット…</string>
@@ -4221,6 +4230,7 @@
     <string name="refuseNoPageToPointAt">指し示せるページが表示されていません</string>
     <string name="refuseNoPictureIsOpen">まずカードの画像かファイルを開いてください</string>
     <string name="refuseNoReleaseNotesYet">リリースノートはまだありません</string>
+    <string name="refuseNoTrailInABrowser">操作履歴を残すのは Infinitary のウインドウだけです</string>
     <string name="refuseNoUpdateIsAvailable">利用可能なアップデートはありません</string>
     <string name="refuseNoUpdateIsSavingWorkNow">作業を保存中のアップデートはありません</string>
     <string name="refuseNoUpdateWasLetGo">見送られたアップデートはありません</string>
@@ -7468,6 +7478,7 @@
     <string name="viewReturnPasteSend">%1$s に送信</string>
     <string name="viewSecretsUpdateThere">ここからシークレットを管理するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewSignInAnotherUpdateThere">ここから別のコンピューターの Google アカウントを切り替えるには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewTrailUpdateThere">ここから操作履歴を読むには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewWorkAppPlace">このコンピューターは %1$s の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。</string>
     <string name="viewWorkBackgroundOff">このコンピューターは %1$s の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。</string>
     <string name="viewWorkFolded">このコンピューターの作業: 理由を見る</string>

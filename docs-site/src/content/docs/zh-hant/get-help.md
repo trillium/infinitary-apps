@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ description: 在哪裡詢問 Infinitary 的問題、回報問題，或回報安�
 
 回報內容不包含你的名字、資料夾、專案和登入。
 請參閱[哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#feedback-you-send)。
+
+## 說明一次點按做了什麼 {#show-what-a-press-did}
+
+當某個按鈕看起來沒有反應時，Infinitary 可以儲存一份記錄，讓你附在回報裡。
+請在十分鐘內選擇「說明」選單中的 **匯出操作軌跡…**，或指令搜尋中的 **匯出操作軌跡**。
+
+Infinitary 會把它視窗裡最近十分鐘的點按儲存到你的「下載項目」檔案夾，檔名以 `infinitary-trail-` 開頭。
+每次點按，它都會用 App 自己的 ID 記下你點按的是哪個控制項、哪張卡片，這次點按向你的大副要求了什麼，以及結果是成功、沒有反應還是失敗。
+當視窗控制的是另一台電腦上的大副時，檔案裡也會有那台電腦一側的記錄，以及兩台電腦的版本。
+
+檔案裡絕不會有按鈕上的文字、卡片的內文或你輸入的任何內容，你的個人資料夾會寫成 `~`。
+在你親自附上檔案之前，沒有任何東西會離開你的電腦。
 
 ## 追蹤最新消息 {#follow-the-news}
 

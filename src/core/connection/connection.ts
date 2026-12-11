@@ -839,7 +839,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     const answer = async (client: Client, asked: Extract<ClientFrame, { t: "invoke" }>) => {
       // Read in this home's own spelling, whichever the device wrote, with each string sent ahead in place.
       const { frame, refused } = readRequest(client, asked, ownChannel, CORE_CHANNELS);
+      // A request a press in a view's window started is kept under that press (docs/interaction-trail.md).
+      const pressed = asked.trail;
+      if (pressed) options.trail?.asked(pressed, frame.channel);
       const reply = (outcome: { ok: true; value: unknown } | { ok: false; error: string }) => {
+        if (pressed) options.trail?.answered(pressed, frame.channel, outcome);
         let text: string;
         let wholeBytes: number;
         try {

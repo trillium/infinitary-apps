@@ -81,7 +81,7 @@ export const WINDOW_RUN_WORDS = {
 
 /**
  * Commands that change saved or running state, or write a file, as soon as
- * they run, with no confirm after them: five the catalog marks navigate, and
+ * they run, with no confirm after them: six the catalog marks navigate, and
  * `message.take-back`, which it marks close though no card closes. A command
  * from outside the window moves what the person sees, and never does these.
  * Only a card's own buttons get the words that point to `card act`.
@@ -94,6 +94,7 @@ const STATE_CHANGES: Readonly<Record<string, string>> = {
   "browser.control": "takes or hands back the control of the task's browser",
   "viewer.save-picture": "writes the open picture to a file",
   "message.take-back": "takes back the last message you sent",
+  "trail.export": "writes the interaction trail to a file in Downloads",
 };
 
 /**

@@ -26,6 +26,7 @@ const api = createApi(
     off: (channel, handler) => ipcRenderer.off(channel, handler),
   },
   { pathForFile: (file) => webUtils.getPathForFile(file) },
+  { trail: true },
 );
 
 function deepFreeze<T extends object>(value: T): T {

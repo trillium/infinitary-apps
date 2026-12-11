@@ -331,6 +331,12 @@
       "group": "The app's upkeep"
     },
     {
+      "name": "interactionTrail",
+      "path": "src/core/interactionTrail",
+      "about": "Each press's one id across the window, the app and the first mate, and the files that keep its trail",
+      "group": "The app's upkeep"
+    },
+    {
       "name": "observe",
       "path": "src/core/observe",
       "about": "Transcripts and decisions in development builds",
@@ -1909,9 +1915,19 @@
       "why": "pairs and dials them"
     },
     {
+      "from": "devices",
+      "to": "interactionTrail",
+      "why": "carries a press's id to the first mate"
+    },
+    {
       "from": "connection",
       "to": "other computers",
       "why": "speaks the contract with them"
+    },
+    {
+      "from": "connection",
+      "to": "interactionTrail",
+      "why": "keeps the first mate's side of a press made on another computer"
     },
     {
       "from": "helper",
@@ -2257,6 +2273,11 @@
       "from": "dispatcher",
       "to": "policy",
       "why": "answers the policy read and hears a computer's policy"
+    },
+    {
+      "from": "dispatcher",
+      "to": "interactionTrail",
+      "why": "reads the first mate's trail for an export"
     }
   ],
   "machines": [

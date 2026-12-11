@@ -14,6 +14,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
+import { traceFrameAction } from "../../app/interactionTrail";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
@@ -209,8 +210,11 @@ export function useFrameController(
             reportFrameTyping(frame, typing);
           }
         },
+        // Each action is a handler of the press it came with (docs/interaction-trail.md).
         onAction: (id, value) =>
-          specRef.current.onAction(id, value, frameRef.current?.getBoundingClientRect()),
+          traceFrameAction(frameRef.current, specRef.current.pluginId, id, value, () =>
+            specRef.current.onAction(id, value, frameRef.current?.getBoundingClientRect()),
+          ),
         onResize: (height) => specRef.current.onResize?.(height),
         onDrawn: (height, width, held) => specRef.current.onDrawn?.(height, width, held),
         onBorn: () => specRef.current.onBorn?.(),

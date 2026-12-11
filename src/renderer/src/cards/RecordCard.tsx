@@ -42,6 +42,7 @@ import { RecordCost } from "./RecordCost";
 import { RecordAttention, RecordDelivered, RecordGoal, RecordRelations } from "./RecordHead";
 import { RecordPaneChrome, RecordPaneFooter } from "./RecordPaneChrome";
 import { RecordTags } from "./RecordTags";
+import { RECORD_OPEN_CARD, RECORD_OPEN_KNOWLEDGE, RECORD_SECTIONS } from "./recordBodyActions";
 import { recordPillToneOf } from "./recordFooter";
 import { useStageRole } from "./SurfaceReveal";
 import { TaskFilesView } from "./TaskFilesView";
@@ -59,8 +60,8 @@ export const RECORD_CARD_KIND = "task-record";
  * 4), never the body's; the task keys it writes are links the bridge draws
  * (FI3-1271).
  */
-const BODY_ACTIONS: readonly string[] = ["open-card", "record-sections"];
-const KNOWLEDGE_BODY_ACTIONS: readonly string[] = [...BODY_ACTIONS, "open-knowledge"];
+const BODY_ACTIONS: readonly string[] = [RECORD_OPEN_CARD, RECORD_SECTIONS];
+const KNOWLEDGE_BODY_ACTIONS: readonly string[] = [...BODY_ACTIONS, RECORD_OPEN_KNOWLEDGE];
 /** Full intrinsic document height; ResponseCard owns the only scroll surface. */
 const MAX_BODY_HEIGHT = Number.POSITIVE_INFINITY;
 /** The frame may be all but empty on Info, where the window draws the body above it. */
@@ -256,14 +257,14 @@ export function RecordCard({
   // card. Only a card the task's own record lists, so a frame cannot ask for
   // any other. Nothing is written.
   const openCard = async (id: string, value: unknown) => {
-    if (id === "open-knowledge") {
+    if (id === RECORD_OPEN_KNOWLEDGE) {
       // A Knowledge used row: that revision in the Knowledge browser's
       // inspector. It reads; the record and the use stay as they were.
       const entry = knowledgeOpenSchema.safeParse(value);
       if (entry.success) openKnowledgeEntry(entry.data, focusPanelCard);
       return;
     }
-    if (id === "record-sections") {
+    if (id === RECORD_SECTIONS) {
       const open = (value as { open?: unknown } | null)?.open;
       if (Array.isArray(open)) {
         // The frame names its own rows; the folds under the goal and of the parts are the window's.
@@ -278,7 +279,7 @@ export function RecordCard({
       return;
     }
     const cardId = (value as { id?: unknown } | null)?.id;
-    if (id !== "open-card" || typeof cardId !== "string") return;
+    if (id !== RECORD_OPEN_CARD || typeof cardId !== "string") return;
     await openListedCard(cardId);
   };
   const openListedCard = async (cardId: string) => {

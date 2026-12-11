@@ -102,6 +102,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | intake round (a docs site guide) | 受理輪次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations | 整合 | Standard. |
 | Intelligence (Settings tab) | 智慧等級 | 智慧 is Taiwan's word for intelligence; 等級 says it is a level, not reasoning. |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作軌跡 | Not 日誌, which names a check's kept output. |
 | issue (where the project lives) | 議題 | |
 | join (the phone joins a computer) | 加入 |  |
 | key (an integration's key) | 金鑰 | Taiwan's word; 密鑰 reads as mainland. |

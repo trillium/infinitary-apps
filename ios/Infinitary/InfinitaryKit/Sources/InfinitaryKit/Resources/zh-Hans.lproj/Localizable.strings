@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "标签, 标记, 分类, 类别, 记录, 任务";
 "commandTaskMoveComputer" = "将任务移到另一台电脑";
 "commandTaskMoveComputerWords" = "电脑, 计算机, 设备, 移动, 迁移, 记录";
+"commandTrailExport" = "导出操作轨迹";
+"commandTrailExportWords" = "轨迹, 操作, 点击, 错误, 重现, 诊断, 导出, 议题";
 "commandUpdatesCheck" = "检查更新";
 "commandUpdatesCheckWords" = "更新, 版本, 发布, 新版";
 "commandUpdatesLater" = "稍后更新";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "选择";
 "dialogExport" = "导出";
 "dialogLeaveIt" = "保持不变";
+"dialogOk" = "好";
 "dialogOnceClosedDetail" = "请使用它的窗口。如果没有窗口出现，它可能仍在完成工作；它关闭后，你可以在这里打开 Infinitary。";
 "dialogOpenInDock" = "Infinitary 已经打开。";
 "dialogOpenInDockDetail" = "点按程序坞中的 Infinitary 以显示它的窗口。";
 "dialogOpenOnceClosed" = "关闭后在这里打开";
 "dialogSandboxOffPackageDetail" = "沙盒让网页和卡片与电脑的其余部分隔开。这个系统不允许 Infinitary 创建沙盒，比如在容器中，所以 Infinitary 会在没有沙盒的情况下运行。";
+"dialogShowInFolder" = "在文件夹中显示";
+"dialogTrailNotSaved" = "无法保存操作轨迹。";
+"dialogTrailSaved" = "操作轨迹已保存到“下载”，名为 %1$@。";
+"dialogTrailSavedDetail" = "其中包含你最近在此窗口中的点击、每次点击向大副发出的请求，以及每次的结果。把它附到议题上，即可展示发生了什么。";
+"dialogTrailSavedWithoutFirstMate" = "其中包含你最近在此窗口中的点击及其结果，但不含大副那一侧：%1$@";
 "displayXvfbFailed" = "这台电脑已安装 Xvfb，但它无法启动，而 Infinitary 需要它才能在没有屏幕的情况下运行。";
 "displayXvfbFix" = "请解决导致 Xvfb 无法启动的问题，然后再次运行此命令。";
 "displayXvfbSaid" = "Xvfb 提示：%1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "全选";
 "menuCheckUpdates" = "检查更新…";
 "menuEditCut" = "剪切";
+"menuExportTrail" = "导出操作轨迹…";
 "menuHelp" = "帮助";
 "menuKeyboardSettings" = "键盘设置…";
 "menuResetAllKeys" = "重置所有按键…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "没有可指向的页面";
 "refuseNoPictureIsOpen" = "请先打开卡片中的图片或文件";
 "refuseNoReleaseNotesYet" = "还没有发布说明";
+"refuseNoTrailInABrowser" = "只有 Infinitary 的窗口会保留操作轨迹";
 "refuseNoUpdateIsAvailable" = "没有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前没有更新在保存工作";
 "refuseNoUpdateWasLetGo" = "没有被放弃的更新";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "发送到 %1$@";
 "viewSecretsUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里管理机密。";
 "viewSignInAnotherUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里切换其他电脑的 Google 账户。";
+"viewTrailUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里读取它的操作轨迹。";
 "viewWorkAppPlace" = "这台电脑无法为 %1$@ 运行工作：Infinitary 是从磁盘映像或下载文件夹打开的。请把它移到“应用程序”，从那里打开，然后重试。";
 "viewWorkBackgroundOff" = "这台电脑无法为 %1$@ 运行工作：Infinitary 不允许在后台运行。在 Mac 上，请在“系统设置” › “通用” › “登录项”中打开它，然后重试。";
 "viewWorkFolded" = "这台电脑的工作：查看原因";

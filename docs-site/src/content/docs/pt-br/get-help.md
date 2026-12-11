@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ Ele abre o formulário de issue do GitHub com o relatório preenchido, para voc�
 
 O relatório deixa de fora seus nomes, suas pastas, seus projetos e seus logins.
 Veja [O que sai do seu computador](/pt-br/what-leaves-your-computer/#feedback-you-send).
+
+## Mostrar o que um clique fez {#show-what-a-press-did}
+
+Quando um botão parece não fazer nada, o Infinitary pode salvar um registro disso para o seu relato.
+Em até dez minutos, escolha **Exportar histórico de interações…** no menu Ajuda, ou **Exportar o histórico de interações** na busca de comandos.
+
+O Infinitary salva os últimos dez minutos de cliques na janela dele na sua pasta Downloads, em um arquivo cujo nome começa com `infinitary-trail-`.
+De cada clique, ele anota qual controle e qual cartão você clicou, pelos identificadores do próprio app, o que o clique pediu ao seu imediato e se funcionou, não fez nada ou falhou.
+Quando a janela controla um imediato em outro computador, o arquivo também traz o lado desse computador e as versões dos dois computadores.
+
+O arquivo nunca traz as palavras de um botão, o texto de um cartão nem nada que você digitou, e escreve a sua pasta pessoal como `~`.
+Nada sai do seu computador até você mesmo anexar o arquivo.
 
 ## Acompanhe as novidades {#follow-the-news}
 

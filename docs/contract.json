@@ -292,6 +292,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "trail": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{16}$"
                 }
               },
               "required": [
@@ -794,6 +798,10 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 64
+            },
+            "trail": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
             }
           },
           "required": [
@@ -70569,6 +70577,790 @@
             "tasks"
           ]
         }
+      }
+    },
+    "inf:trail:records": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "maxItems": 4000,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "interaction"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "press",
+                        "frame"
+                      ]
+                    },
+                    "element": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@#=[\\]]{1,240}$"
+                    },
+                    "card": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "task": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "panel": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "region": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "state": {
+                      "type": "object",
+                      "properties": {
+                        "view": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "settings": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "center": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "shown": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "cards": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "listOpen": {
+                          "type": "boolean"
+                        },
+                        "target": {
+                          "type": "string",
+                          "enum": [
+                            "in-window",
+                            "not-in-window"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "view",
+                        "cards",
+                        "listOpen"
+                      ]
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "window",
+                        "app",
+                        "home"
+                      ]
+                    },
+                    "env": {
+                      "type": "object",
+                      "properties": {
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "build": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "os": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "controlled": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "app": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "contract": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                },
+                                "platform": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                }
+                              },
+                              "required": [
+                                "app",
+                                "contract",
+                                "platform"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "unread": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "unread"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "app",
+                        "build",
+                        "os",
+                        "controlled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "at",
+                    "via",
+                    "element",
+                    "state",
+                    "side",
+                    "env"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "handler"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "call",
+                        "frame"
+                      ]
+                    },
+                    "action": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "card": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "task": {
+                      "type": "string",
+                      "pattern": "^[\\w.:\\-/@]{1,128}$"
+                    },
+                    "state": {
+                      "type": "object",
+                      "properties": {
+                        "view": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "settings": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "center": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "shown": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "cards": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "listOpen": {
+                          "type": "boolean"
+                        },
+                        "target": {
+                          "type": "string",
+                          "enum": [
+                            "in-window",
+                            "not-in-window"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "view",
+                        "cards",
+                        "listOpen"
+                      ]
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "window",
+                        "app",
+                        "home"
+                      ]
+                    },
+                    "env": {
+                      "type": "object",
+                      "properties": {
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "build": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "os": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "controlled": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "app": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "contract": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                },
+                                "platform": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                }
+                              },
+                              "required": [
+                                "app",
+                                "contract",
+                                "platform"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "unread": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "unread"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "app",
+                        "build",
+                        "os",
+                        "controlled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "at",
+                    "via",
+                    "action",
+                    "side",
+                    "env"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "outcome"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "result": {
+                      "type": "string",
+                      "enum": [
+                        "success",
+                        "no-op",
+                        "error"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "state": {
+                      "type": "object",
+                      "properties": {
+                        "view": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "settings": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "center": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "shown": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "cards": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "listOpen": {
+                          "type": "boolean"
+                        },
+                        "target": {
+                          "type": "string",
+                          "enum": [
+                            "in-window",
+                            "not-in-window"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "view",
+                        "cards",
+                        "listOpen"
+                      ]
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "window",
+                        "app",
+                        "home"
+                      ]
+                    },
+                    "env": {
+                      "type": "object",
+                      "properties": {
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "build": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "os": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "controlled": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "app": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "contract": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                },
+                                "platform": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                }
+                              },
+                              "required": [
+                                "app",
+                                "contract",
+                                "platform"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "unread": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "unread"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "app",
+                        "build",
+                        "os",
+                        "controlled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "at",
+                    "result",
+                    "message",
+                    "calls",
+                    "side",
+                    "env"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "error"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "stack": {
+                      "type": "string",
+                      "maxLength": 4000
+                    },
+                    "sinceLastPressMs": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "window",
+                        "app",
+                        "home"
+                      ]
+                    },
+                    "env": {
+                      "type": "object",
+                      "properties": {
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "build": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "os": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "controlled": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "app": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "contract": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                },
+                                "platform": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                }
+                              },
+                              "required": [
+                                "app",
+                                "contract",
+                                "platform"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "unread": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "unread"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "app",
+                        "build",
+                        "os",
+                        "controlled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "at",
+                    "message",
+                    "side",
+                    "env"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "snapshot"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "card": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "task": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        }
+                      }
+                    },
+                    "home": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "card": {
+                              "type": "string",
+                              "enum": [
+                                "present",
+                                "absent"
+                              ]
+                            },
+                            "task": {
+                              "type": "string",
+                              "const": "present"
+                            },
+                            "taskUnread": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "taskCards": {
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[\\w.:\\-/@]{1,128}$"
+                              }
+                            },
+                            "waitingCard": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[\\w.:\\-/@]{1,128}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "waitingCardPresent": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unread": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "unread"
+                          ]
+                        }
+                      ]
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "window",
+                        "app",
+                        "home"
+                      ]
+                    },
+                    "env": {
+                      "type": "object",
+                      "properties": {
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "build": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "os": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "controlled": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "app": {
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
+                                "contract": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                },
+                                "platform": {
+                                  "type": "string",
+                                  "maxLength": 32
+                                }
+                              },
+                              "required": [
+                                "app",
+                                "contract",
+                                "platform"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "unread": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              },
+                              "required": [
+                                "unread"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "app",
+                        "build",
+                        "os",
+                        "controlled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "at",
+                    "target",
+                    "home",
+                    "side",
+                    "env"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "records"
+        ]
       }
     },
     "inf:knowledge:enabled": {

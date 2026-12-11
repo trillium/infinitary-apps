@@ -108,6 +108,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | intake round (a docs site guide) | جولة الاستقبال | A scheduled task that reads new issues and pull requests and drafts replies; الاستقبال as a desk receives what arrives. |
 | Integrations | التكاملات | |
 | Intelligence | الذكاء | |
+| interaction trail (presses in the window and how each ended, exported to a file) | سجل التفاعلات | Always with التفاعلات, never سجل alone, which reads as the task's record. |
 | issue (where the project lives) | بلاغ | |
 | job (one a computer's scheduler keeps running) | عملية | Plural "عمليات"; kept apart from "مهمة", a task. |
 | key (an integration's key) | مفتاح | Also a keyboard key; the sentence makes it clear. |

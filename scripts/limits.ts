@@ -55,6 +55,20 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  // The interaction trail (docs/interaction-trail.md): what one side keeps on
+  // disk, what one record holds, and what an export carries.
+  "src/core/interactionTrail/trailLog.ts": {
+    TRAIL_LOG_MAX_BYTES: physical(
+      "the full file moves aside and the trail goes on; an export reads both files, so only the oldest records past twice 2 MiB are gone",
+    ),
+  },
+  "src/shared/interactionTrail.ts": {
+    TRAIL_EXPORT_MAX_RECORDS: physical(
+      "an export holds the newest 4,000 records of both sides together; export again soon after the press to keep it",
+    ),
+    TRAIL_MESSAGE_MAX: physical("a longer message is cut at 500 characters, its start kept"),
+    TRAIL_STACK_MAX: physical("a longer stack is cut at 4,000 characters, its innermost frames kept"),
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",

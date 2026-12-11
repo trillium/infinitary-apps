@@ -10,12 +10,10 @@ import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
 import {
   type CoreInvokeChannel,
-  HOME_CAPABILITIES,
   type InvokeRequest,
   type InvokeResponse,
   invokeContract,
   isWorkInvokeChannel,
-  PROTOCOL_VERSION,
   parseInvokeRequest,
   type WorkInvokeChannel,
 } from "@shared/ipc";
@@ -40,7 +38,7 @@ import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browser
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { privateSiteChannels } from "./browser/privateSites";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
+import { contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
@@ -52,6 +50,7 @@ import { automationHandlers } from "./dispatcher/automationHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
+import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -364,14 +363,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
 
   const handlers: CoreHandlers = {
-    "inf:app:healthcheck": () => ({
-      ok: true as const,
-      version: host.app.version,
-      platform: host.app.platform,
-      protocolVersion: PROTOCOL_VERSION,
-      capabilities: [...HOME_CAPABILITIES],
-      changes: [...CONTRACT_CHANGES.names],
-    }),
+    ...homeSelfHandlers(host, services.paths),
     "inf:converse": async (turn) => {
       // Acceptance (including thread replies) stamps first-run state inside Firstmate.
       const projectFilter = projectFilterOf(turn, services.captainPlaces.fromPhone());

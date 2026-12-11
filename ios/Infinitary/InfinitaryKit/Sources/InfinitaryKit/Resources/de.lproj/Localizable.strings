@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "Tags, Tag, Label, Etikett, Kategorie, Art, Protokoll, Aufgabe";
 "commandTaskMoveComputer" = "Aufgabe auf einen anderen Computer verschieben";
 "commandTaskMoveComputerWords" = "Computer, Mac, Rechner, verschieben, Gerät, Protokoll";
+"commandTrailExport" = "Interaktionsverlauf exportieren";
+"commandTrailExportWords" = "Verlauf, Interaktionen, Klicks, Fehler, nachstellen, Diagnose, exportieren, Issue";
 "commandUpdatesCheck" = "Nach Updates suchen";
 "commandUpdatesCheckWords" = "Update, Aktualisierung, Version, neu";
 "commandUpdatesLater" = "Später aktualisieren";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Wählen";
 "dialogExport" = "Exportieren";
 "dialogLeaveIt" = "So lassen";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "Nutze sein Fenster. Wenn kein Fenster nach vorn kam, beendet es vielleicht noch seine Arbeit, und du kannst Infinitary hier öffnen, sobald es geschlossen ist.";
 "dialogOpenInDock" = "Infinitary ist bereits geöffnet.";
 "dialogOpenInDockDetail" = "Klick im Dock auf Infinitary, um sein Fenster zu zeigen.";
 "dialogOpenOnceClosed" = "Hier öffnen, sobald es geschlossen ist";
 "dialogSandboxOffPackageDetail" = "Die Sandbox hält Webseiten und Karten vom Rest deines Computers getrennt. Dieses System lässt Infinitary sie nicht einrichten, etwa in einem Container, deshalb läuft Infinitary ohne sie.";
+"dialogShowInFolder" = "Im Ordner zeigen";
+"dialogTrailNotSaved" = "Der Interaktionsverlauf konnte nicht gesichert werden.";
+"dialogTrailSaved" = "Der Interaktionsverlauf ist in „Downloads“ als %1$@ gesichert.";
+"dialogTrailSavedDetail" = "Er enthält, was du zuletzt in diesem Fenster gedrückt hast, was jeder Klick von deinem ersten Offizier wollte und wie er endete. Häng ihn an ein Issue an, um zu zeigen, was passiert ist.";
+"dialogTrailSavedWithoutFirstMate" = "Er enthält, was du zuletzt in diesem Fenster gedrückt hast und wie es endete, aber nicht die Seite deines ersten Offiziers: %1$@";
 "displayXvfbFailed" = "Xvfb ist auf diesem Computer installiert, ließ sich aber nicht starten, und Infinitary braucht es, um ohne Bildschirm zu laufen.";
 "displayXvfbFix" = "Behebe, was Xvfb am Starten hindert, und führ diesen Befehl dann erneut aus.";
 "displayXvfbSaid" = "Xvfb meldete: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Alles auswählen";
 "menuCheckUpdates" = "Nach Updates suchen …";
 "menuEditCut" = "Ausschneiden";
+"menuExportTrail" = "Interaktionsverlauf exportieren …";
 "menuHelp" = "Hilfe";
 "menuKeyboardSettings" = "Tastatureinstellungen …";
 "menuResetAllKeys" = "Alle Tasten zurücksetzen …";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "Es wird keine Seite angezeigt, auf die du zeigen kannst";
 "refuseNoPictureIsOpen" = "Öffne zuerst ein Bild oder eine Datei in einer Karte";
 "refuseNoReleaseNotesYet" = "Noch keine Versionshinweise";
+"refuseNoTrailInABrowser" = "Nur das Fenster von Infinitary führt einen Interaktionsverlauf";
 "refuseNoUpdateIsAvailable" = "Kein Update verfügbar";
 "refuseNoUpdateIsSavingWorkNow" = "Gerade sichert kein Update Arbeit";
 "refuseNoUpdateWasLetGo" = "Kein Update wurde zurückgestellt";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "An %1$@ senden";
 "viewSecretsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um Geheimnisse von hier aus zu verwalten.";
 "viewSignInAnotherUpdateThere" = "Aktualisiere Infinitary auf %1$@, um von hier aus das Google-Konto eines anderen Computers zu wechseln.";
+"viewTrailUpdateThere" = "Aktualisiere Infinitary auf %1$@, um seinen Interaktionsverlauf von hier aus zu lesen.";
 "viewWorkAppPlace" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.";
 "viewWorkBackgroundOff" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.";
 "viewWorkFolded" = "Arbeit dieses Computers: Grund ansehen";

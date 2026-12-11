@@ -98,6 +98,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Infinitary | Infinitary | Never translated; masculine article: "o Infinitary". |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
 | Intelligence | Inteligência | |
+| interaction trail (presses in the window and how each ended, exported to a file) | histórico de interações | Masculine: “o histórico”; not “o log”, which names a check's kept output. |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
 | join (the phone joins a computer) | conectar-se a |  |
 | key (an integration's key) | chave | "chave do Linear", "chave de API". |

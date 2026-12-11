@@ -2,6 +2,7 @@ import { z } from "zod";
 import { decisionModelIdSchema, decisionsSettingsSchema, decisionsViewSchema } from "../decisions";
 import { decisionUseRequestSchema } from "../decisionUses";
 import { homeUpdateSchema } from "../homeUpdate";
+import { trailRecordsSchema } from "../interactionTrail";
 import { keptFilesComputersSchema, keptFilesLengthSchema, keptFilesViewSchema } from "../keptFiles";
 import { releaseNotesViewSchema, shownReleaseNoteSchema } from "../releaseTracking";
 import { resetScopeSchema } from "../reset";
@@ -303,5 +304,16 @@ export const upkeepChannels = {
     reach: "views",
     request: z.tuple([]),
     response: keptFilesComputersSchema,
+  },
+  /**
+   * The home's own interaction trail records written since a moment, in ms
+   * since the epoch, for a window's export (docs/interaction-trail.md).
+   */
+  "inf:trail:records": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.number().int().nonnegative()]),
+    response: trailRecordsSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

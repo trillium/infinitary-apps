@@ -113,6 +113,7 @@ describe("the command catalog", () => {
       "updates.home", // INF-4012: the first mate's computer's update row is chosen by name.
       "whats-new.show",
       "feedback.start", // INF-6172: /feedback in the message box, chosen by name or from the Help menu.
+      "trail.export", // The interaction trail's export, chosen by name or from the Help menu.
       "firstmate.reply",
       "message.take-back", // INF-6763: taking back the newest message is chosen by name; its icon sits beside the message.
       // INF-1988: the approved Runbooks tab and folder are chosen by name.
@@ -247,6 +248,7 @@ describe("the command catalog", () => {
       "updates.home",
       "whats-new.show",
       "feedback.start",
+      "trail.export",
       "firstmate.reply",
       "message.take-back", // INF-6763: the shell takes back the newest message.
       // INF-1988: the shell opens the approved Runbooks tab and folder.

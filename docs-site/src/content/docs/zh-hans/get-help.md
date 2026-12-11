@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ description: 在哪里询问关于 Infinitary 的问题、报告问题或报告�
 
 报告中不包含你的名字、文件夹、项目和登录。
 请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#feedback-you-send)。
+
+## 说明一次点击做了什么 {#show-what-a-press-did}
+
+当某个按钮看起来没有反应时，Infinitary 可以保存一份记录，供你附在报告里。
+请在十分钟内选择“帮助”菜单中的 **导出操作轨迹…**，或命令搜索中的 **导出操作轨迹**。
+
+Infinitary 会把它窗口里最近十分钟的点击保存到你的“下载”文件夹，文件名以 `infinitary-trail-` 开头。
+对每次点击，它会用应用自己的 ID 记下你点击的是哪个控件、哪张卡片，这次点击向你的大副请求了什么，以及结果是成功、没有反应还是失败。
+当窗口控制的是另一台电脑上的大副时，文件里还会有那台电脑一侧的记录，以及两台电脑的版本。
+
+文件里绝不会有按钮上的文字、卡片的正文或你输入的任何内容，你的主文件夹会写成 `~`。
+在你亲自附上文件之前，没有任何东西会离开你的电脑。
 
 ## 关注最新消息 {#follow-the-news}
 

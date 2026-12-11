@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "nhãn, danh mục, loại, hồ sơ, tác vụ",
   "commandTaskMoveComputer": "Chuyển tác vụ sang máy tính khác",
   "commandTaskMoveComputerWords": "máy tính, mac, di chuyển, thiết bị, hồ sơ",
+  "commandTrailExport": "Xuất lịch sử thao tác",
+  "commandTrailExportWords": "lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề",
   "commandUpdatesCheck": "Kiểm tra bản cập nhật",
   "commandUpdatesCheckWords": "cập nhật, phiên bản, phát hành, mới",
   "commandUpdatesLater": "Cập nhật sau",

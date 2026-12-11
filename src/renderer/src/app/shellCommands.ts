@@ -594,6 +594,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  // The main process says where the file went, or why it could not write
+  // it, in a box of its own, so a refusal needs nothing more here.
+  "trail.export": () => void window.infinitary.trail.export().catch(() => {}),
   "firstmate.reply": () => {
     const s = useShellStore.getState();
     if (s.view !== "home") s.setView("home");
@@ -804,6 +807,7 @@ function windowFacts(s: ShellState): WindowFacts {
     dialogOpen: modalOpen(),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
+    trailKept: window.infinitary.trail.kept,
     browserPointAt: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPointAt(id) !== null;

@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "étiquettes, étiquette, tag, catégorie, genre, fiche, tâche";
 "commandTaskMoveComputer" = "Déplacer la tâche vers un autre ordinateur";
 "commandTaskMoveComputerWords" = "ordinateur, déplacer, appareil, fiche";
+"commandTrailExport" = "Exporter l’historique des interactions";
+"commandTrailExportWords" = "historique, interactions, clics, bug, reproduire, diagnostic, exporter, ticket";
 "commandUpdatesCheck" = "Rechercher les mises à jour";
 "commandUpdatesCheckWords" = "mise à jour, version, publication, nouveau";
 "commandUpdatesLater" = "Mettre à jour plus tard";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Choisir";
 "dialogExport" = "Exporter";
 "dialogLeaveIt" = "Laisser ainsi";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "Utilisez sa fenêtre. Si aucune fenêtre n’est apparue, il termine peut-être encore son travail, et vous pouvez ouvrir Infinitary ici une fois qu’il sera fermé.";
 "dialogOpenInDock" = "Infinitary est déjà ouvert.";
 "dialogOpenInDockDetail" = "Cliquez sur Infinitary dans le Dock pour afficher sa fenêtre.";
 "dialogOpenOnceClosed" = "Ouvrir ici une fois fermé";
 "dialogSandboxOffPackageDetail" = "Le bac à sable sépare les pages web et les cartes du reste de votre ordinateur. Ce système ne permet pas à Infinitary de le créer, comme dans un conteneur, donc Infinitary fonctionne sans lui.";
+"dialogShowInFolder" = "Afficher dans le dossier";
+"dialogTrailNotSaved" = "L’historique des interactions n’a pas pu être enregistré.";
+"dialogTrailSaved" = "L’historique des interactions est enregistré dans Téléchargements sous le nom %1$@.";
+"dialogTrailSavedDetail" = "Il contient vos derniers clics dans cette fenêtre, ce que chacun a demandé à votre second et comment chacun s’est terminé. Joignez-le à un ticket pour montrer ce qui s’est passé.";
+"dialogTrailSavedWithoutFirstMate" = "Il contient vos derniers clics dans cette fenêtre et leur issue, mais pas la partie de votre second : %1$@";
 "displayXvfbFailed" = "Xvfb est installé sur cet ordinateur, mais il n’a pas pu démarrer, et Infinitary en a besoin pour fonctionner sans écran.";
 "displayXvfbFix" = "Corrigez ce qui empêche Xvfb de démarrer, puis relancez cette commande.";
 "displayXvfbSaid" = "Xvfb a dit : %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Tout sélectionner";
 "menuCheckUpdates" = "Rechercher les mises à jour…";
 "menuEditCut" = "Couper";
+"menuExportTrail" = "Exporter l’historique des interactions…";
 "menuHelp" = "Aide";
 "menuKeyboardSettings" = "Réglages du clavier…";
 "menuResetAllKeys" = "Réinitialiser tous les raccourcis…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "Aucune page n’est affichée à désigner";
 "refuseNoPictureIsOpen" = "Ouvre d’abord une image ou un fichier d’une carte";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
+"refuseNoTrailInABrowser" = "Seule la fenêtre d’Infinitary garde un historique des interactions";
 "refuseNoUpdateIsAvailable" = "Aucune mise à jour n’est disponible";
 "refuseNoUpdateIsSavingWorkNow" = "Aucune mise à jour n’enregistre de travail en ce moment";
 "refuseNoUpdateWasLetGo" = "Aucune mise à jour n’a été abandonnée";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "Envoyer à %1$@";
 "viewSecretsUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour gérer Secrets d’ici.";
 "viewSignInAnotherUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour changer d’ici le compte Google d’un autre ordinateur.";
+"viewTrailUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour lire son historique des interactions d’ici.";
 "viewWorkAppPlace" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.";
 "viewWorkBackgroundOff" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.";
 "viewWorkFolded" = "Travail de cet ordinateur : voir pourquoi";

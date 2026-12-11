@@ -5,9 +5,15 @@
   "dialogChoose": "Chọn",
   "dialogExport": "Xuất",
   "dialogLeaveIt": "Giữ nguyên",
+  "dialogOk": "OK",
   "dialogOnceClosedDetail": "Hãy dùng cửa sổ đó. Nếu không có cửa sổ nào hiện lên, ứng dụng có thể vẫn đang hoàn tất công việc, và bạn có thể mở Infinitary ở đây sau khi cửa sổ kia đóng lại.",
   "dialogOpenInDock": "Infinitary đã mở sẵn.",
   "dialogOpenInDockDetail": "Nhấn vào Infinitary trên Dock để hiện cửa sổ của ứng dụng.",
   "dialogOpenOnceClosed": "Mở ở đây sau khi đóng",
-  "dialogSandboxOffPackageDetail": "Hộp cát (sandbox) giữ các trang web và thẻ tách biệt khỏi phần còn lại của máy tính bạn. Hệ thống này không cho phép Infinitary tạo hộp cát, như trong container, nên Infinitary sẽ chạy mà không có hộp cát."
+  "dialogSandboxOffPackageDetail": "Hộp cát (sandbox) giữ các trang web và thẻ tách biệt khỏi phần còn lại của máy tính bạn. Hệ thống này không cho phép Infinitary tạo hộp cát, như trong container, nên Infinitary sẽ chạy mà không có hộp cát.",
+  "dialogShowInFolder": "Hiện trong thư mục",
+  "dialogTrailNotSaved": "Không thể lưu lịch sử thao tác.",
+  "dialogTrailSaved": "Đã lưu lịch sử thao tác trong thư mục Downloads với tên {name}.",
+  "dialogTrailSavedDetail": "Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này, mỗi lần đã yêu cầu thuyền phó điều gì và kết thúc ra sao. Hãy đính kèm vào một vấn đề để cho thấy điều đã xảy ra.",
+  "dialogTrailSavedWithoutFirstMate": "Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này và kết quả của chúng, nhưng không có phần của thuyền phó: {reason}"
 }

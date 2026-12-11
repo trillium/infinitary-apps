@@ -118,6 +118,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Интеграции | The Settings section; one of them is "интеграция". |
 | Intelligence | Интеллект | |
+| interaction trail (presses in the window and how each ended, exported to a file) | история действий | Feminine; not «лог», which names a check's kept output. |
 | issue (where the project lives) | issue | Kept in Latin letters as Russian developers say it, masculine: "новый issue". |
 | job (what a task is allowed to run, or a kept job) | задание | Kept apart from "задача"; "Продолжают работать" for kept running jobs. |
 | join (the phone joins a computer) | подключиться к | "Подключиться к компьютеру {computer}?", "Подключиться снова". |

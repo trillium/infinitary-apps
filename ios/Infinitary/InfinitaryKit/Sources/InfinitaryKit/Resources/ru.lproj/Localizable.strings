@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача";
 "commandTaskMoveComputer" = "Перенести задачу на другой компьютер";
 "commandTaskMoveComputerWords" = "компьютер, mac, машина, перенести, устройство, журнал";
+"commandTrailExport" = "Экспортировать историю действий";
+"commandTrailExportWords" = "история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue";
 "commandUpdatesCheck" = "Проверить обновления";
 "commandUpdatesCheckWords" = "обновление, версия, выпуск, новое";
 "commandUpdatesLater" = "Обновить позже";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Выбрать";
 "dialogExport" = "Экспортировать";
 "dialogLeaveIt" = "Оставить";
+"dialogOk" = "ОК";
 "dialogOnceClosedDetail" = "Используйте его окно. Если окно не появилось, приложение, возможно, ещё завершает работу — тогда откройте Infinitary здесь, когда оно закроется.";
 "dialogOpenInDock" = "Приложение Infinitary уже открыто.";
 "dialogOpenInDockDetail" = "Нажмите значок Infinitary в Dock, чтобы показать его окно.";
 "dialogOpenOnceClosed" = "Открыть здесь после закрытия";
 "dialogSandboxOffPackageDetail" = "Песочница отделяет веб-страницы и карточки от остального компьютера. Эта система не позволяет Infinitary создать её, например в контейнере, поэтому Infinitary работает без неё.";
+"dialogShowInFolder" = "Показать в папке";
+"dialogTrailNotSaved" = "Не удалось сохранить историю действий.";
+"dialogTrailSaved" = "История действий сохранена в «Загрузках» как %1$@.";
+"dialogTrailSavedDetail" = "В ней ваши недавние нажатия в этом окне, что каждое попросило у старпома и чем закончилось. Приложите её к issue, чтобы показать, что произошло.";
+"dialogTrailSavedWithoutFirstMate" = "В ней ваши недавние нажатия в этом окне и чем они закончились, но нет стороны старпома: %1$@";
 "displayXvfbFailed" = "Xvfb установлен на этом компьютере, но не запустился, а без него Infinitary не может работать без экрана.";
 "displayXvfbFix" = "Устраните то, что мешает Xvfb запуститься, и запустите эту команду снова.";
 "displayXvfbSaid" = "Xvfb сообщил: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Выбрать все";
 "menuCheckUpdates" = "Проверить обновления…";
 "menuEditCut" = "Вырезать";
+"menuExportTrail" = "Экспортировать историю действий…";
 "menuHelp" = "Справка";
 "menuKeyboardSettings" = "Настройки клавиатуры…";
 "menuResetAllKeys" = "Сбросить все сочетания…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "Не показана страница, на которую можно указать";
 "refuseNoPictureIsOpen" = "Сначала откройте изображение или файл в карточке";
 "refuseNoReleaseNotesYet" = "Примечаний к выпуску пока нет";
+"refuseNoTrailInABrowser" = "Историю действий ведёт только окно Infinitary";
 "refuseNoUpdateIsAvailable" = "Обновлений нет";
 "refuseNoUpdateIsSavingWorkNow" = "Сейчас никакое обновление не сохраняет работу";
 "refuseNoUpdateWasLetGo" = "Нет прерванного обновления";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "Отправить на компьютер %1$@";
 "viewSecretsUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы управлять Секретами отсюда.";
 "viewSignInAnotherUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы отсюда менять аккаунт Google другого компьютера.";
+"viewTrailUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы читать его историю действий отсюда.";
 "viewWorkAppPlace" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.";
 "viewWorkBackgroundOff" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.";
 "viewWorkFolded" = "Работа этого компьютера: узнать почему";

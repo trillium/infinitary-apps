@@ -24,6 +24,7 @@ import {
   frameRail,
   frameView,
 } from "./panelProps";
+import { followTrailClicks } from "./trailClicks";
 
 /**
  * The frame realm's runtime (one plugin vehicle, Phase A item 4; captain's
@@ -79,8 +80,10 @@ export async function bootPanel(
   }
   const props = framePanelProps(config, bridge);
   // A mouse click on a control marked with one of its commands names that
-  // command's key at the bottom of the window.
+  // command's key at the bottom of the window; any click on a control joins
+  // the window's interaction trail.
   followKeyClicks(doc, bridge);
+  followTrailClicks(doc, bridge);
   // A card's page starts from the place the card kept, which rides the
   // first view state the host pushes it.
   if (config.card) await firstState(bridge);

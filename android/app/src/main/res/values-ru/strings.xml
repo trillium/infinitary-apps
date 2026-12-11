@@ -1605,6 +1605,8 @@
     <string name="commandTaskEditTagsWords">метки, метка, ярлык, ярлыки, категория, вид, журнал, задача</string>
     <string name="commandTaskMoveComputer">Перенести задачу на другой компьютер</string>
     <string name="commandTaskMoveComputerWords">компьютер, mac, машина, перенести, устройство, журнал</string>
+    <string name="commandTrailExport">Экспортировать историю действий</string>
+    <string name="commandTrailExportWords">история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue</string>
     <string name="commandUpdatesCheck">Проверить обновления</string>
     <string name="commandUpdatesCheckWords">обновление, версия, выпуск, новое</string>
     <string name="commandUpdatesLater">Обновить позже</string>
@@ -2078,11 +2080,17 @@
     <string name="dialogChoose">Выбрать</string>
     <string name="dialogExport">Экспортировать</string>
     <string name="dialogLeaveIt">Оставить</string>
+    <string name="dialogOk">ОК</string>
     <string name="dialogOnceClosedDetail">Используйте его окно. Если окно не появилось, приложение, возможно, ещё завершает работу — тогда откройте Infinitary здесь, когда оно закроется.</string>
     <string name="dialogOpenInDock">Приложение Infinitary уже открыто.</string>
     <string name="dialogOpenInDockDetail">Нажмите значок Infinitary в Dock, чтобы показать его окно.</string>
     <string name="dialogOpenOnceClosed">Открыть здесь после закрытия</string>
     <string name="dialogSandboxOffPackageDetail">Песочница отделяет веб-страницы и карточки от остального компьютера. Эта система не позволяет Infinitary создать её, например в контейнере, поэтому Infinitary работает без неё.</string>
+    <string name="dialogShowInFolder">Показать в папке</string>
+    <string name="dialogTrailNotSaved">Не удалось сохранить историю действий.</string>
+    <string name="dialogTrailSaved">История действий сохранена в «Загрузках» как %1$s.</string>
+    <string name="dialogTrailSavedDetail">В ней ваши недавние нажатия в этом окне, что каждое попросило у старпома и чем закончилось. Приложите её к issue, чтобы показать, что произошло.</string>
+    <string name="dialogTrailSavedWithoutFirstMate">В ней ваши недавние нажатия в этом окне и чем они закончились, но нет стороны старпома: %1$s</string>
     <string name="displayXvfbFailed">Xvfb установлен на этом компьютере, но не запустился, а без него Infinitary не может работать без экрана.</string>
     <string name="displayXvfbFix">Устраните то, что мешает Xvfb запуститься, и запустите эту команду снова.</string>
     <string name="displayXvfbSaid">Xvfb сообщил: %1$s</string>
@@ -2920,6 +2928,7 @@
     <string name="menuBrowserSelectAll">Выбрать все</string>
     <string name="menuCheckUpdates">Проверить обновления…</string>
     <string name="menuEditCut">Вырезать</string>
+    <string name="menuExportTrail">Экспортировать историю действий…</string>
     <string name="menuHelp">Справка</string>
     <string name="menuKeyboardSettings">Настройки клавиатуры…</string>
     <string name="menuResetAllKeys">Сбросить все сочетания…</string>
@@ -4716,6 +4725,7 @@
     <string name="refuseNoPageToPointAt">Не показана страница, на которую можно указать</string>
     <string name="refuseNoPictureIsOpen">Сначала откройте изображение или файл в карточке</string>
     <string name="refuseNoReleaseNotesYet">Примечаний к выпуску пока нет</string>
+    <string name="refuseNoTrailInABrowser">Историю действий ведёт только окно Infinitary</string>
     <string name="refuseNoUpdateIsAvailable">Обновлений нет</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>
     <string name="refuseNoUpdateWasLetGo">Нет прерванного обновления</string>
@@ -8182,6 +8192,7 @@
     <string name="viewReturnPasteSend">Отправить на компьютер %1$s</string>
     <string name="viewSecretsUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы управлять Секретами отсюда.</string>
     <string name="viewSignInAnotherUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы отсюда менять аккаунт Google другого компьютера.</string>
+    <string name="viewTrailUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы читать его историю действий отсюда.</string>
     <string name="viewWorkAppPlace">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.</string>
     <string name="viewWorkBackgroundOff">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.</string>
     <string name="viewWorkFolded">Работа этого компьютера: узнать почему</string>

@@ -770,6 +770,51 @@ extension UIApplication {
     @objc fileprivate func infinitaryPageCard(_ command: UIKeyCommand) { PhonePagerKeys.Anchor.shown?.press(command) }
 }
 
+/// Command-backslash turns the shown card over, as the latest line and Card at the back's head do. It is a UIKit key
+/// command on the root view controller, like the pager's chords, because a SwiftUI shortcut on those two buttons dropped
+/// out of the window's published key commands once a reading had started from ⌥⌘S and the app came back from a browser.
+struct PhoneTurnKey: UIViewRepresentable {
+    let turn: (() -> Void)?
+
+    func makeUIView(context: Context) -> Anchor { Anchor() }
+    func updateUIView(_ anchor: Anchor, context: Context) { anchor.turn = turn; anchor.sync() }
+
+    final class Anchor: UIView {
+        fileprivate static weak var active: Anchor?
+        var turn: (() -> Void)?
+        private weak var owner: UIViewController?
+        private var registered = false
+        private let command: UIKeyCommand = {
+            let command = UIKeyCommand(title: PhoneCardWords.threadCard, action: #selector(UIApplication.infinitaryTurnCard(_:)),
+                                       input: "\\", modifierFlags: [.command])
+            if #available(iOS 26, *) { command.repeatBehavior = .nonRepeatable }
+            return command
+        }()
+        func sync() {
+            let want = turn != nil && owner != nil
+            if want { Self.active = self } else if Self.active === self { Self.active = nil }
+            guard want != registered, let owner else { return }
+            if want { owner.addKeyCommand(command) } else { owner.removeKeyCommand(command) }
+            registered = want
+        }
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if registered { owner?.removeKeyCommand(command); registered = false }
+            owner = window?.rootViewController
+            sync()
+        }
+        fileprivate func press() {
+            // A sheet keeps the card's chord from the stage behind it.
+            guard owner?.presentedViewController == nil else { return }
+            turn?()
+        }
+    }
+}
+
+extension UIApplication {
+    @objc fileprivate func infinitaryTurnCard(_ command: UIKeyCommand) { PhoneTurnKey.Anchor.active?.press() }
+}
+
 /// What a card's pane keeps across a revision that builds it again (INF-2565): the side it shows, how much of its thread
 /// the captain has read, and the offer the face last showed, so the back marks a revision that came while it showed.
 /// A Keep that could not finish raises its card again with new passes, which builds the pane again, so the words saying
@@ -1107,6 +1152,10 @@ struct PhoneCardPane: View {
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
         .onDisappear { CardSound.shared.stop(card: card.id) }
         .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, start: startWaitingReading))
+        .background {
+            PhoneTurnKey(turn: shown && (showsBack || !messages.isEmpty) ? { turnOver(back: !showsBack) } : nil)
+                .frame(width: 0, height: 0)
+        }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
@@ -1364,7 +1413,6 @@ struct PhoneCardPane: View {
                     }
                     .foregroundStyle(PhoneTheme.secondary)
                     .accessibilityValue(updatedBehind ? PhoneCardWords.threadCardUpdated : "")
-                    .keyboardShortcut(shown && showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
                     .accessibilityIdentifier("thread-return")
                     Spacer(minLength: PhoneTheme.space2)
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
@@ -1442,7 +1490,6 @@ struct PhoneCardPane: View {
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .keyboardShortcut(shown && !showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
         .accessibilityLabel(PhoneCardWords.threadCount(messages.count))
         .accessibilityValue(state)
         .accessibilityIdentifier("thread-cue")

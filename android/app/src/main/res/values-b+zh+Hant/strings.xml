@@ -210,6 +210,7 @@
     <string name="accountsCustomApiFileNotRead">未讀取</string>
     <string name="accountsCustomApiFilePathOn">%1$s 上檔案的完整路徑</string>
     <string name="accountsCustomApiFilePickerFailed">檔案選擇器沒有開啟。請再試一次。</string>
+    <string name="accountsCustomApiFilePickerWebView">網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="other">已從這個檔案讀取 %1$s 個連線。</item>
     </plurals>
@@ -5972,6 +5973,7 @@
     <string name="settingsProjectsFolderLabel">專案資料夾</string>
     <string name="settingsProjectsFolderLine">新專案存放在</string>
     <string name="settingsProjectsFolderPickerFailed">無法開啟資料夾選擇器。請再試一次。</string>
+    <string name="settingsProjectsFolderPickerWebView">網頁檢視中無法使用資料夾選擇器。請在提供它的電腦上使用 Infinitary。</string>
     <string name="settingsProjectsFolderSave">儲存</string>
     <string name="settingsProjectsFolderUseDefault">使用預設</string>
     <string name="settingsProjectsGroupNameDescription">你的專案會保留它的任務編號前綴 %1$s 和歷史。每個存放庫保留自己的名稱。</string>

@@ -459,7 +459,7 @@ Pi's own reader ignores that object, so one file serves both.
 Comments and trailing commas are read as Pi reads them.
 A limit the file leaves out is unknown (0), for the server's model list or this computer's own typed number to fill, never Pi's defaults.
 
-The file is chosen on the **Connection file** row of Settings → Intelligence (app action `custom-connection-file`), with the system's file picker on this computer or a typed full path from a view window.
+The file is chosen on the **Connection file** row of Settings → Intelligence (app action `custom-connection-file`), with the system's file picker on this computer or a typed full path from a view window; in the web view the row says the file picker is not available there (`docs/web-view.md`).
 `CustomApiFileSource` (`src/core/pi/customApiFileSource.ts`) keeps the path in Settings, reads the file at launch, on choice and whenever its folder changes (after 250 ms of quiet), and never writes it.
 A folder that cannot be watched, such as one not there yet, is tried again every 10 seconds.
 A read that fails (missing, unreadable, over 1 MB or not valid) is shown on the row and keeps the last good reading, so a half-synced file pauses nothing and forgets nothing.

@@ -205,6 +205,7 @@ accountsCustomApiFileNone
 accountsCustomApiFileNotRead		
 accountsCustomApiFilePathOn	computer	
 accountsCustomApiFilePickerFailed		
+accountsCustomApiFilePickerWebView		
 accountsCustomApiFileRead	count	count
 accountsCustomApiFileReadFailed		
 accountsCustomApiFileReadThis		
@@ -5561,6 +5562,7 @@ settingsProjectsFolderDescription
 settingsProjectsFolderLabel		
 settingsProjectsFolderLine		
 settingsProjectsFolderPickerFailed		
+settingsProjectsFolderPickerWebView		
 settingsProjectsFolderSave		
 settingsProjectsFolderUseDefault		
 settingsProjectsGroupNameDescription	key	

@@ -210,6 +210,7 @@
     <string name="accountsCustomApiFileNotRead">읽지 않음</string>
     <string name="accountsCustomApiFilePathOn">%1$s에 있는 파일의 전체 경로</string>
     <string name="accountsCustomApiFilePickerFailed">파일 선택 창이 열리지 않았어요. 다시 시도하세요.</string>
+    <string name="accountsCustomApiFilePickerWebView">웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="other">이 파일에서 연결 %1$s개를 읽었어요.</item>
     </plurals>
@@ -5972,6 +5973,7 @@
     <string name="settingsProjectsFolderLabel">프로젝트 폴더</string>
     <string name="settingsProjectsFolderLine">새 프로젝트 위치</string>
     <string name="settingsProjectsFolderPickerFailed">폴더 선택 창을 열 수 없어요. 다시 시도해 주세요.</string>
+    <string name="settingsProjectsFolderPickerWebView">웹 보기에서는 폴더 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.</string>
     <string name="settingsProjectsFolderSave">저장</string>
     <string name="settingsProjectsFolderUseDefault">기본값 사용</string>
     <string name="settingsProjectsGroupNameDescription">프로젝트는 작업 키 %1$s와 기록을 그대로 유지해요. 각 저장소는 자기 이름을 유지해요.</string>

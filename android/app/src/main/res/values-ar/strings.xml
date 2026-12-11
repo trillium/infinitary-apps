@@ -215,6 +215,7 @@
     <string name="accountsCustomApiFileNotRead">لم يُقرأ</string>
     <string name="accountsCustomApiFilePathOn">المسار الكامل للملف على %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">لم يُفتح منتقي الملفات. حاول مجددًا.</string>
+    <string name="accountsCustomApiFilePickerWebView">منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="zero">قُرئ %1$s اتصال من هذا الملف.</item>
         <item quantity="one">قُرئ اتصال واحد من هذا الملف.</item>
@@ -6992,6 +6993,7 @@
     <string name="settingsProjectsFolderLabel">مجلد المشروع</string>
     <string name="settingsProjectsFolderLine">توضع المشاريع الجديدة في</string>
     <string name="settingsProjectsFolderPickerFailed">تعذّر فتح منتقي المجلدات. يُرجى المحاولة مجددًا.</string>
+    <string name="settingsProjectsFolderPickerWebView">نافذة اختيار المجلد غير متاحة في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.</string>
     <string name="settingsProjectsFolderSave">حفظ</string>
     <string name="settingsProjectsFolderUseDefault">استخدام الافتراضي</string>
     <string name="settingsProjectsGroupNameDescription">يحتفظ مشروعك برمزه %1$s وسجله. ويحتفظ كل مستودع باسمه.</string>

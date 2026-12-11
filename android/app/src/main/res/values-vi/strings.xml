@@ -210,6 +210,7 @@
     <string name="accountsCustomApiFileNotRead">Không được đọc</string>
     <string name="accountsCustomApiFilePathOn">Đường dẫn đầy đủ của tệp trên %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">Không thể mở trình chọn tệp. Hãy thử lại.</string>
+    <string name="accountsCustomApiFilePickerWebView">Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="other">Đã đọc %1$s kết nối từ tệp này.</item>
     </plurals>
@@ -5972,6 +5973,7 @@
     <string name="settingsProjectsFolderLabel">Thư mục dự án</string>
     <string name="settingsProjectsFolderLine">Các dự án mới nằm trong</string>
     <string name="settingsProjectsFolderPickerFailed">Không thể mở trình chọn thư mục. Vui lòng thử lại.</string>
+    <string name="settingsProjectsFolderPickerWebView">Trình chọn thư mục không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.</string>
     <string name="settingsProjectsFolderSave">Lưu</string>
     <string name="settingsProjectsFolderUseDefault">Dùng mặc định</string>
     <string name="settingsProjectsGroupNameDescription">Dự án của bạn vẫn giữ mã %1$s và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.</string>

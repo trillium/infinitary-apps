@@ -211,6 +211,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | user (another user account on this computer) | usuário | "as {user}" is "como {user}", as in "Rodando como outro usuário". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
+| web view | visualização web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
 | window wash | véu da janela | The theme color laid over the blurred background. |
 | working copy | cópia de trabalho | |

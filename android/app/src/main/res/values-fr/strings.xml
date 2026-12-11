@@ -212,6 +212,7 @@
     <string name="accountsCustomApiFileNotRead">Non lue</string>
     <string name="accountsCustomApiFilePathOn">Le chemin complet du fichier sur %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">Le sélecteur de fichiers ne s’est pas ouvert. Réessayez.</string>
+    <string name="accountsCustomApiFilePickerWebView">Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="one">%1$s connexion lue depuis ce fichier.</item>
         <item quantity="many">%1$s connexions lues depuis ce fichier.</item>
@@ -6380,6 +6381,7 @@
     <string name="settingsProjectsFolderLabel">Dossier du projet</string>
     <string name="settingsProjectsFolderLine">Les nouveaux projets vont dans</string>
     <string name="settingsProjectsFolderPickerFailed">Impossible d’ouvrir le sélecteur de dossier. Veuillez réessayer.</string>
+    <string name="settingsProjectsFolderPickerWebView">Le sélecteur de dossier n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.</string>
     <string name="settingsProjectsFolderSave">Enregistrer</string>
     <string name="settingsProjectsFolderUseDefault">Utiliser le dossier par défaut</string>
     <string name="settingsProjectsGroupNameDescription">Votre projet garde sa clé %1$s et son historique. Chaque dépôt garde son propre nom.</string>

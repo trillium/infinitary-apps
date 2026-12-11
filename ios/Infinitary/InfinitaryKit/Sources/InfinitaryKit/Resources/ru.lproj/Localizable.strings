@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "Не прочитано";
 "accountsCustomApiFilePathOn" = "Полный путь к файлу на компьютере %1$@";
 "accountsCustomApiFilePickerFailed" = "Окно выбора файла не открылось. Попробуйте снова.";
+"accountsCustomApiFilePickerWebView" = "Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.";
 "accountsCustomApiFileReadFailed" = "Infinitary не смог прочитать этот файл. Попробуйте снова.";
 "accountsCustomApiFileReadThis" = "Читать этот файл";
 "accountsCustomApiFileReasoning" = "Задано в вашем файле";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "Папка проекта";
 "settingsProjectsFolderLine" = "Новые проекты создаются в";
 "settingsProjectsFolderPickerFailed" = "Не удалось открыть окно выбора папки. Попробуйте снова.";
+"settingsProjectsFolderPickerWebView" = "Окно выбора папки недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.";
 "settingsProjectsFolderSave" = "Сохранить";
 "settingsProjectsFolderUseDefault" = "Использовать по умолчанию";
 "settingsProjectsGroupNameDescription" = "Ваш проект сохраняет префикс задач %1$@ и свою историю. Каждый репозиторий сохраняет своё имя.";

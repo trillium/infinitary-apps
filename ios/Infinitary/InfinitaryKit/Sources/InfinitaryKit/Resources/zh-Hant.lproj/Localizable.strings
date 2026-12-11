@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "未讀取";
 "accountsCustomApiFilePathOn" = "%1$@ 上檔案的完整路徑";
 "accountsCustomApiFilePickerFailed" = "檔案選擇器沒有開啟。請再試一次。";
+"accountsCustomApiFilePickerWebView" = "網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。";
 "accountsCustomApiFileReadFailed" = "Infinitary 無法讀取該檔案。請再試一次。";
 "accountsCustomApiFileReadThis" = "讀取這個檔案";
 "accountsCustomApiFileReasoning" = "在你的檔案中設定";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "專案資料夾";
 "settingsProjectsFolderLine" = "新專案存放在";
 "settingsProjectsFolderPickerFailed" = "無法開啟資料夾選擇器。請再試一次。";
+"settingsProjectsFolderPickerWebView" = "網頁檢視中無法使用資料夾選擇器。請在提供它的電腦上使用 Infinitary。";
 "settingsProjectsFolderSave" = "儲存";
 "settingsProjectsFolderUseDefault" = "使用預設";
 "settingsProjectsGroupNameDescription" = "你的專案會保留它的任務編號前綴 %1$@ 和歷史。每個存放庫保留自己的名稱。";

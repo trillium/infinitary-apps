@@ -210,6 +210,7 @@
     <string name="accountsCustomApiFileNotRead">読み込みなし</string>
     <string name="accountsCustomApiFilePathOn">%1$s 上のファイルのフルパス</string>
     <string name="accountsCustomApiFilePickerFailed">ファイル選択が開きませんでした。もう一度お試しください。</string>
+    <string name="accountsCustomApiFilePickerWebView">ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="other">このファイルから %1$s 件の接続を読み込みました。</item>
     </plurals>
@@ -5972,6 +5973,7 @@
     <string name="settingsProjectsFolderLabel">プロジェクトのフォルダ</string>
     <string name="settingsProjectsFolderLine">新しいプロジェクトの保存先</string>
     <string name="settingsProjectsFolderPickerFailed">フォルダの選択画面を開けませんでした。もう一度お試しください。</string>
+    <string name="settingsProjectsFolderPickerWebView">フォルダの選択画面はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。</string>
     <string name="settingsProjectsFolderSave">保存</string>
     <string name="settingsProjectsFolderUseDefault">既定を使う</string>
     <string name="settingsProjectsGroupNameDescription">プロジェクトのタスクキー %1$s と履歴はそのまま残ります。各リポジトリは自分の名前を保ちます。</string>

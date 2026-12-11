@@ -209,6 +209,7 @@
   "accountsCustomApiFileNotRead": "Không được đọc",
   "accountsCustomApiFilePathOn": "Đường dẫn đầy đủ của tệp trên {computer}",
   "accountsCustomApiFilePickerFailed": "Không thể mở trình chọn tệp. Hãy thử lại.",
+  "accountsCustomApiFilePickerWebView": "Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "other": "Đã đọc {count} kết nối từ tệp này."

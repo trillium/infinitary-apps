@@ -1529,6 +1529,7 @@
   "settingsProjectsFolderLabel": "Projektordner",
   "settingsProjectsFolderLine": "Neue Projekte kommen in",
   "settingsProjectsFolderPickerFailed": "Die Ordnerauswahl konnte nicht geöffnet werden. Bitte versuch es erneut.",
+  "settingsProjectsFolderPickerWebView": "Die Ordnerauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.",
   "settingsProjectsFolderSave": "Speichern",
   "settingsProjectsFolderUseDefault": "Standard verwenden",
   "settingsProjectsGroupNameDescription": "Dein Projekt behält sein Kürzel {key} und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.",

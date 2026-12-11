@@ -7,6 +7,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useCutWords } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import { AddProject } from "./AddProject";
 import { FOLDER_THERE_WORDS } from "./addProjectWords";
 import { ProjectPage, type ProjectPageActions } from "./ProjectPage";
@@ -629,6 +630,10 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
   const choose = () => {
     if (there) {
       setTyped(folder.value?.path ?? "");
+      return;
+    }
+    if (isWebViewPage()) {
+      setPickError(m.settingsProjectsFolderPickerWebView());
       return;
     }
     setChoosing(true);

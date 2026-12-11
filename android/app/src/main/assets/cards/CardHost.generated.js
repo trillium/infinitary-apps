@@ -13065,6 +13065,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The file picker did not open. Try again.`;
   }
+  function accountsCustomApiFilePickerWebView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.`;
+      case "de":
+        return `Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.`;
+      case "es":
+        return `El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.`;
+      case "fr":
+        return `Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.`;
+      case "ja":
+        return `ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。`;
+      case "ko":
+        return `웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.`;
+      case "pt-BR":
+        return `O seletor de arquivos não está disponível na visualização web. Use o Infinitary no computador que a fornece.`;
+      case "ru":
+        return `Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.`;
+      case "vi":
+        return `Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.`;
+      case "zh-Hans":
+        return `网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。`;
+      case "zh-Hant":
+        return `網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。`;
+      case "en-XA":
+        return `[Ţĥé ƒîļé þîçķéŕ îš ñöţ áṽáîļáƀļé îñ ţĥé ŵéƀ ṽîéŵ. Ûšé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ţĥáţ šéŕṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The file picker is not available in the web view. Use Infinitary on the computer that serves it.‬`;
+    }
+    return `The file picker is not available in the web view. Use Infinitary on the computer that serves it.`;
+  }
   function accountsCustomApiFileRead(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -151438,6 +151469,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Could not open the folder picker. Please try again.`;
   }
+  function settingsProjectsFolderPickerWebView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نافذة اختيار المجلد غير متاحة في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.`;
+      case "de":
+        return `Die Ordnerauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.`;
+      case "es":
+        return `El selector de carpetas no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.`;
+      case "fr":
+        return `Le sélecteur de dossier n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.`;
+      case "ja":
+        return `フォルダの選択画面はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。`;
+      case "ko":
+        return `웹 보기에서는 폴더 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.`;
+      case "pt-BR":
+        return `O seletor de pastas não está disponível na visualização web. Use o Infinitary no computador que a fornece.`;
+      case "ru":
+        return `Окно выбора папки недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.`;
+      case "vi":
+        return `Trình chọn thư mục không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.`;
+      case "zh-Hans":
+        return `网页视图中无法使用文件夹选择器。请在提供它的电脑上使用 Infinitary。`;
+      case "zh-Hant":
+        return `網頁檢視中無法使用資料夾選擇器。請在提供它的電腦上使用 Infinitary。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ þîçķéŕ îš ñöţ áṽáîļáƀļé îñ ţĥé ŵéƀ ṽîéŵ. Ûšé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ţĥáţ šéŕṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder picker is not available in the web view. Use Infinitary on the computer that serves it.‬`;
+    }
+    return `The folder picker is not available in the web view. Use Infinitary on the computer that serves it.`;
+  }
   function settingsProjectsFolderSave() {
     switch (currentLanguage()) {
       case "ar":
@@ -201549,6 +201611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiFileNotRead,
     accountsCustomApiFilePathOn,
     accountsCustomApiFilePickerFailed,
+    accountsCustomApiFilePickerWebView,
     accountsCustomApiFileRead,
     accountsCustomApiFileReadFailed,
     accountsCustomApiFileReadThis,
@@ -205619,6 +205682,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsFolderLabel,
     settingsProjectsFolderLine,
     settingsProjectsFolderPickerFailed,
+    settingsProjectsFolderPickerWebView,
     settingsProjectsFolderSave,
     settingsProjectsFolderUseDefault,
     settingsProjectsGroupNameDescription,
@@ -207335,6 +207399,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiFileNotRead": [],
     "accountsCustomApiFilePathOn": ["computer"],
     "accountsCustomApiFilePickerFailed": [],
+    "accountsCustomApiFilePickerWebView": [],
     "accountsCustomApiFileRead": ["count"],
     "accountsCustomApiFileReadFailed": [],
     "accountsCustomApiFileReadThis": [],
@@ -211405,6 +211470,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsFolderLabel": [],
     "settingsProjectsFolderLine": [],
     "settingsProjectsFolderPickerFailed": [],
+    "settingsProjectsFolderPickerWebView": [],
     "settingsProjectsFolderSave": [],
     "settingsProjectsFolderUseDefault": [],
     "settingsProjectsGroupNameDescription": ["key"],

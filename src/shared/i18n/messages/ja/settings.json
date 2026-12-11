@@ -1501,6 +1501,7 @@
   "settingsProjectsFolderLabel": "プロジェクトのフォルダ",
   "settingsProjectsFolderLine": "新しいプロジェクトの保存先",
   "settingsProjectsFolderPickerFailed": "フォルダの選択画面を開けませんでした。もう一度お試しください。",
+  "settingsProjectsFolderPickerWebView": "フォルダの選択画面はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。",
   "settingsProjectsFolderSave": "保存",
   "settingsProjectsFolderUseDefault": "既定を使う",
   "settingsProjectsGroupNameDescription": "プロジェクトのタスクキー {key} と履歴はそのまま残ります。各リポジトリは自分の名前を保ちます。",

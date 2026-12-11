@@ -210,6 +210,7 @@
   "accountsCustomApiFileNotRead": "Nicht gelesen",
   "accountsCustomApiFilePathOn": "Der vollständige Pfad der Datei auf {computer}",
   "accountsCustomApiFilePickerFailed": "Die Dateiauswahl hat sich nicht geöffnet. Versuch es noch einmal.",
+  "accountsCustomApiFilePickerWebView": "Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "one": "{count} Verbindung aus dieser Datei gelesen.",

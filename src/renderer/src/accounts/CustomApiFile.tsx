@@ -6,6 +6,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useCutWords } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
 
 /** Why the newest read of the file failed; the last good reading still stands. */
@@ -59,6 +60,10 @@ export function CustomApiFileRow({
   const choose = () => {
     if (there) {
       setTyped(file?.path ?? "");
+      return;
+    }
+    if (isWebViewPage()) {
+      setError(m.accountsCustomApiFilePickerWebView());
       return;
     }
     setBusy(true);

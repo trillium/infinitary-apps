@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "Not read";
 "accountsCustomApiFilePathOn" = "The file's full path on %1$@";
 "accountsCustomApiFilePickerFailed" = "The file picker did not open. Try again.";
+"accountsCustomApiFilePickerWebView" = "The file picker is not available in the web view. Use Infinitary on the computer that serves it.";
 "accountsCustomApiFileReadFailed" = "Infinitary couldn't read that file. Try again.";
 "accountsCustomApiFileReadThis" = "Read this file";
 "accountsCustomApiFileReasoning" = "Set in your file";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "Project folder";
 "settingsProjectsFolderLine" = "New projects go in";
 "settingsProjectsFolderPickerFailed" = "Could not open the folder picker. Please try again.";
+"settingsProjectsFolderPickerWebView" = "The folder picker is not available in the web view. Use Infinitary on the computer that serves it.";
 "settingsProjectsFolderSave" = "Save";
 "settingsProjectsFolderUseDefault" = "Use default";
 "settingsProjectsGroupNameDescription" = "Your project keeps its key %1$@ and its history. Each repository keeps its own name.";

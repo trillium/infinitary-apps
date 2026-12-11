@@ -247,6 +247,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | waiting on others (sub-line under Working) | ждёт других | |
 | Waiting on you (board lane) | Ждёт вас | |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
+| web view | веб-вид | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |
 | working copy | рабочая копия | Replaces worktree. |

@@ -1585,6 +1585,7 @@
   "settingsProjectsFolderLabel": "Папка проекта",
   "settingsProjectsFolderLine": "Новые проекты создаются в",
   "settingsProjectsFolderPickerFailed": "Не удалось открыть окно выбора папки. Попробуйте снова.",
+  "settingsProjectsFolderPickerWebView": "Окно выбора папки недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.",
   "settingsProjectsFolderSave": "Сохранить",
   "settingsProjectsFolderUseDefault": "Использовать по умолчанию",
   "settingsProjectsGroupNameDescription": "Ваш проект сохраняет префикс задач {key} и свою историю. Каждый репозиторий сохраняет своё имя.",

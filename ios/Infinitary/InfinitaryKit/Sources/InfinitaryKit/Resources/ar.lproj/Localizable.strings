@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "لم يُقرأ";
 "accountsCustomApiFilePathOn" = "المسار الكامل للملف على %1$@";
 "accountsCustomApiFilePickerFailed" = "لم يُفتح منتقي الملفات. حاول مجددًا.";
+"accountsCustomApiFilePickerWebView" = "منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.";
 "accountsCustomApiFileReadFailed" = "تعذّر على Infinitary قراءة هذا الملف. حاول مجددًا.";
 "accountsCustomApiFileReadThis" = "قراءة هذا الملف";
 "accountsCustomApiFileReasoning" = "محدَّد في ملفك";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "مجلد المشروع";
 "settingsProjectsFolderLine" = "توضع المشاريع الجديدة في";
 "settingsProjectsFolderPickerFailed" = "تعذّر فتح منتقي المجلدات. يُرجى المحاولة مجددًا.";
+"settingsProjectsFolderPickerWebView" = "نافذة اختيار المجلد غير متاحة في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.";
 "settingsProjectsFolderSave" = "حفظ";
 "settingsProjectsFolderUseDefault" = "استخدام الافتراضي";
 "settingsProjectsGroupNameDescription" = "يحتفظ مشروعك برمزه %1$@ وسجله. ويحتفظ كل مستودع باسمه.";

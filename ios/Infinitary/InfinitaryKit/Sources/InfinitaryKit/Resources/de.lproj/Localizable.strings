@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "Nicht gelesen";
 "accountsCustomApiFilePathOn" = "Der vollständige Pfad der Datei auf %1$@";
 "accountsCustomApiFilePickerFailed" = "Die Dateiauswahl hat sich nicht geöffnet. Versuch es noch einmal.";
+"accountsCustomApiFilePickerWebView" = "Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.";
 "accountsCustomApiFileReadFailed" = "Infinitary konnte diese Datei nicht lesen. Versuch es noch einmal.";
 "accountsCustomApiFileReadThis" = "Diese Datei lesen";
 "accountsCustomApiFileReasoning" = "In deiner Datei festgelegt";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "Projektordner";
 "settingsProjectsFolderLine" = "Neue Projekte kommen in";
 "settingsProjectsFolderPickerFailed" = "Die Ordnerauswahl konnte nicht geöffnet werden. Bitte versuch es erneut.";
+"settingsProjectsFolderPickerWebView" = "Die Ordnerauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.";
 "settingsProjectsFolderSave" = "Speichern";
 "settingsProjectsFolderUseDefault" = "Standard verwenden";
 "settingsProjectsGroupNameDescription" = "Dein Projekt behält sein Kürzel %1$@ und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.";

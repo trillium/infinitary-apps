@@ -209,6 +209,7 @@
   "accountsCustomApiFileNotRead": "읽지 않음",
   "accountsCustomApiFilePathOn": "{computer}에 있는 파일의 전체 경로",
   "accountsCustomApiFilePickerFailed": "파일 선택 창이 열리지 않았어요. 다시 시도하세요.",
+  "accountsCustomApiFilePickerWebView": "웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "other": "이 파일에서 연결 {count}개를 읽었어요."

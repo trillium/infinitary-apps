@@ -212,6 +212,7 @@
   "accountsCustomApiFileNotRead": "Не прочитано",
   "accountsCustomApiFilePathOn": "Полный путь к файлу на компьютере {computer}",
   "accountsCustomApiFilePickerFailed": "Окно выбора файла не открылось. Попробуйте снова.",
+  "accountsCustomApiFilePickerWebView": "Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "one": "Из этого файла прочитано {count} подключение.",

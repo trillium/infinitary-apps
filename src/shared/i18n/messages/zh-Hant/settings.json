@@ -1501,6 +1501,7 @@
   "settingsProjectsFolderLabel": "專案資料夾",
   "settingsProjectsFolderLine": "新專案存放在",
   "settingsProjectsFolderPickerFailed": "無法開啟資料夾選擇器。請再試一次。",
+  "settingsProjectsFolderPickerWebView": "網頁檢視中無法使用資料夾選擇器。請在提供它的電腦上使用 Infinitary。",
   "settingsProjectsFolderSave": "儲存",
   "settingsProjectsFolderUseDefault": "使用預設",
   "settingsProjectsGroupNameDescription": "你的專案會保留它的任務編號前綴 {key} 和歷史。每個存放庫保留自己的名稱。",

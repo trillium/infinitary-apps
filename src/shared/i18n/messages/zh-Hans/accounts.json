@@ -209,6 +209,7 @@
   "accountsCustomApiFileNotRead": "未读取",
   "accountsCustomApiFilePathOn": "{computer} 上文件的完整路径",
   "accountsCustomApiFilePickerFailed": "文件选择器没有打开。请重试。",
+  "accountsCustomApiFilePickerWebView": "网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "other": "已从此文件读取 {count} 个连接。"

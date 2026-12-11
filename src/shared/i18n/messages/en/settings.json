@@ -1529,6 +1529,7 @@
   "settingsProjectsFolderLabel": "Project folder",
   "settingsProjectsFolderLine": "New projects go in",
   "settingsProjectsFolderPickerFailed": "Could not open the folder picker. Please try again.",
+  "settingsProjectsFolderPickerWebView": "The folder picker is not available in the web view. Use Infinitary on the computer that serves it.",
   "settingsProjectsFolderSave": "Save",
   "settingsProjectsFolderUseDefault": "Use default",
   "settingsProjectsGroupNameDescription": "Your project keeps its key {key} and its history. Each repository keeps its own name.",

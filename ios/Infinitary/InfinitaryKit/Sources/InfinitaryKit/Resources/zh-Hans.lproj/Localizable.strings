@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "未读取";
 "accountsCustomApiFilePathOn" = "%1$@ 上文件的完整路径";
 "accountsCustomApiFilePickerFailed" = "文件选择器没有打开。请重试。";
+"accountsCustomApiFilePickerWebView" = "网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。";
 "accountsCustomApiFileReadFailed" = "Infinitary 无法读取该文件。请重试。";
 "accountsCustomApiFileReadThis" = "读取此文件";
 "accountsCustomApiFileReasoning" = "在你的文件中设定";
@@ -5358,6 +5359,7 @@
 "settingsProjectsFolderLabel" = "项目文件夹";
 "settingsProjectsFolderLine" = "新项目存放在";
 "settingsProjectsFolderPickerFailed" = "无法打开文件夹选择器。请重试。";
+"settingsProjectsFolderPickerWebView" = "网页视图中无法使用文件夹选择器。请在提供它的电脑上使用 Infinitary。";
 "settingsProjectsFolderSave" = "保存";
 "settingsProjectsFolderUseDefault" = "使用默认";
 "settingsProjectsGroupNameDescription" = "你的项目会保留它的任务编号前缀 %1$@ 和历史。每个仓库保留自己的名称。";

@@ -75,7 +75,7 @@ describe("the spoken words: the noun first, then the verb", () => {
   });
 
   it("names only commands the app has", () => {
-    const ids = new Set(keyboard.allCommandIds(ownPanelCommands(modules)));
+    const ids = new Set<string>(keyboard.allCommandIds(ownPanelCommands(modules)));
     expect(Object.keys(SPOKEN).filter((id) => !ids.has(id))).toEqual([]);
   });
 });
@@ -85,12 +85,20 @@ describe("the Vim preset as Talon commands", () => {
   const byId = new Map(commands.map((c) => [c.id, c]));
 
   it("presses a key that works while typing when the command has one", () => {
-    expect(byId.get("focus.main-message")).toMatchObject({ how: "keys", keys: "cmd-l", spoken: "message focus" });
+    expect(byId.get("focus.main-message")).toMatchObject({
+      how: "keys",
+      keys: "cmd-l",
+      spoken: "message focus",
+    });
     expect(byId.get("cards.next")).toMatchObject({ spoken: "card next" });
   });
 
   it("never sends a key that works only when not typing: such a command opens command search with its label", () => {
-    expect(byId.get("move.left")).toMatchObject({ how: "search", label: "Move left", spoken: "item left" });
+    expect(byId.get("move.left")).toMatchObject({
+      how: "search",
+      label: "Move left",
+      spoken: "item left",
+    });
     const file = talonFile(modules, extra);
     expect(file).toContain('item left:\n    user.command_search("Move left")');
     expect(file).not.toMatch(/^ {4}key\(h\)$/m);

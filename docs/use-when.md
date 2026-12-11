@@ -9,10 +9,13 @@ The pure rule is `src/shared/accountUseWhen.ts` (`evaluateUseWhen`); the facts i
 An account is By the rules (`use: "rules"`, the default: with no condition it always serves) or Only when I say (`use: "say"`).
 The conditions of a By the rules account must all hold:
 
-- **Hours**: from an hour to an hour on every day, weekdays or weekends, in the first mate's computer's time. A stretch past midnight belongs to the day it starts, so weekday nights 10 PM to 6 AM include Saturday's small hours and leave out Monday's.
+- **Hours**: from an hour to an hour on every day, weekdays or weekends, in the first mate's computer's time.
+  A stretch past midnight belongs to the day it starts, so weekday nights 10 PM to 6 AM include Saturday's small hours and leave out Monday's.
 - **Keep**: more than N% of the account's longest window left (`longestWindowLeft`).
-- **Stretch**: at most N points of that window used per stretch of the rule's hours, or per day when it has none, counted from the stretch's first reading. The first reading of a stretch is kept at the home (`stretchBaselines`); a window that resets inside a stretch starts the count again.
-- **Agents at once**: at most N agents working on the account on every computer, counted from the placed-work list the pick already reads (`PlacedWorkData.work`): an active task whose activity is starting or running and whose bound account key is the account's. A running task keeps its slot until it finishes or waits on the captain, and a pick or reopen for a task never counts that task itself.
+- **Stretch**: at most N points of that window used per stretch of the rule's hours, or per day when it has none, counted from the stretch's first reading.
+  The first reading of a stretch is kept at the home (`stretchBaselines`); a window that resets inside a stretch starts the count again.
+- **Agents at once**: at most N agents working on the account on every computer, counted from the placed-work list the pick already reads (`PlacedWorkData.work`): an active task whose activity is starting or running and whose bound account key is the account's.
+  A running task keeps its slot until it finishes or waits on the captain, and a pick or reopen for a task never counts that task itself.
 - **Nobody here**: nobody at the captain's computers for M minutes (`SomeoneHere.any` and `lastHereAt`).
 - **Who**: only crew work, or only the first mate.
 

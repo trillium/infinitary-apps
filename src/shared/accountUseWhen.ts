@@ -167,16 +167,22 @@ export function stretchStart(rule: AccountUseWhen, now: Date): number | undefine
 export function conditionWords(condition: UseWhenCondition): string {
   switch (condition.k) {
     case "hours":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return `hours ${condition.from}:00-${condition.to}:00 ${condition.days}`;
     case "keep":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return `keep ${condition.pct}% left`;
     case "stretch":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return `at most ${condition.points} points per stretch`;
     case "agents":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return `at most ${condition.max} agents at once`;
     case "away":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return `nobody here for ${condition.minutes} minutes`;
     case "only":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return condition.who === "crew" ? "only crew work" : "only the first mate";
   }
 }
@@ -241,6 +247,7 @@ export function evaluateUseWhen(
           const stretch = hours ? stretchAt(hours, facts.now) : undefined;
           const until = stretch ? stretch.end.getTime() : startOfDay(facts.now).getTime() + DAY_MS;
           const next = hours ? nextOpening(hours, new Date(until - 1)) : until;
+          // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
           return {
             ok: false,
             why: `${Math.round(used)}% used this stretch, at most ${condition.points}`,

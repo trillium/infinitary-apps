@@ -117,6 +117,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the same command-line cap, shared with the rest of what the session passes; merged rules past 16,000 characters leave Automatic review not allowed rather than cut, and the administrator trims their rules",
     ),
   },
+  "src/shared/accountUseWhen.ts": {
+    USE_WHEN_MAX_CONDITIONS: physical(
+      "a rule saved with more than 8 conditions is refused, never cut, so the saved rule is the one the person made; the person splits the rule or drops a condition",
+    ),
+    USE_WHEN_MAX_AGENTS: physical(
+      "an agent cap above 20 is refused, never cut; the cap is a count of agents on one subscription, which its provider's own limits keep far below this",
+    ),
+  },
   "src/shared/zodRefusal.ts": {
     MAX_ENUM_LISTED: physical(
       "lists above 12 enum values print the total count and the first 8 values so a tool refusal stays readable",

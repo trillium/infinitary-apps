@@ -161,7 +161,10 @@ test("a press on a Mac that controls the first mate is kept on both computers un
       );
       expect(home?.env.controlled).toMatchObject({ app: home?.env.app });
       expect(own?.env.controlled).toEqual(home?.env.controlled);
-      expect(own?.env.os).toMatch(/^\w+ \S+ \w+$/);
+      // Linux names its system's version as its kernel's release, "kernel 6.8.0-1018-aws".
+      expect(own?.env.os).toMatch(
+        new RegExp(`^${process.platform} (kernel )?\\S+ ${process.arch}$`),
+      );
     });
   } finally {
     await air?.close();

@@ -26,6 +26,8 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "ac29510c2836849e"
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
@@ -179,6 +181,20 @@ Tiện ích hiển thị những gì Infinitary thấy gần nhất, kèm thời
 Tiện ích cập nhật trong khi Infinitary đang mở trên điện thoại; khi Infinitary đóng, tiện ích cập nhật mỗi lần máy tính của bạn gửi hoặc xóa thông báo của một thẻ.
 Tên thẻ và tác vụ hiển thị khi điện thoại của bạn đang mở khóa.
 Khi bạn rời khỏi hoặc quên máy tính đang hiển thị, tiện ích được xóa trống và nhắc bạn mở Infinitary.
+
+## Đọc to một thẻ {#read-a-card-aloud}
+
+Bật **Đọc to thẻ** trong Cài đặt của điện thoại để nghe một thẻ thay vì đọc nó.
+Công tắc này ban đầu tắt, và khi nó tắt thì không có gì trong số này xuất hiện.
+
+- Một nút loa trên mỗi thẻ, hoặc `⌥⌘S` với bàn phím, đọc thẻ bằng giọng của chính điện thoại bạn: tiêu đề, rồi nội dung như được hiển thị, rồi các lựa chọn, kèm tên lựa chọn mặc định.
+- Một thanh dưới thẻ hiển thị dòng đang đọc, Tạm dừng hoặc Phát, Dừng, dòng trước và dòng sau, và tốc độ. Khi đang đọc, chạm vào một đoạn trong nội dung để nhảy tới đó.
+- Chạm vào nút loa bên cạnh một câu trả lời của thuyền phó hoặc một tin nhắn trong cuộc trò chuyện của thẻ để chỉ nghe riêng mục đó. Dừng sẽ kết thúc việc đọc.
+- Nói với Siri "Read my Infinitary card" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
+
+Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
+Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
+Việc đọc không bao giờ đánh dấu một thẻ là đã xem.
 
 ## Phím tắt và Siri {#shortcuts-and-siri}
 

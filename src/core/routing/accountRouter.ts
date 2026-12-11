@@ -311,7 +311,7 @@ export class AccountSelector {
     piProviderId: string,
     crew: { model: string; passing?: readonly string[] } | undefined,
     placed: PlacedWorkData | undefined,
-    taskId: string,
+    taskId: string | undefined,
   ): Promise<void> {
     const tool = this.options.recommendation;
     if (!tool?.configured() || isOneActiveProvider(piProviderId)) return;
@@ -335,6 +335,25 @@ export class AccountSelector {
       accounts: allowed.map((row) => ({ label: row.label, key: this.keyOf(row.accountId) })),
       work: who.kind,
     });
+  }
+
+  /**
+   * Asks the tool for each provider with an account that holds the condition
+   * Only when my tool recommends it, before routing reads the condition, so a
+   * gate that lets a model through and the pick after it read one answer.
+   */
+  async askConditioned(taskId?: string): Promise<void> {
+    const source = this.options.useWhen;
+    if (!source || !this.options.recommendation?.configured()) return;
+    const providers = new Set(
+      this.options.pool
+        .list()
+        .filter((account) =>
+          source.rule(this.keyOf(account.id))?.when.some((condition) => condition.k === "tool"),
+        )
+        .map((account) => account.providerId),
+    );
+    for (const provider of providers) await this.askTool(provider, undefined, undefined, taskId);
   }
 
   /** The tool's order as account ids among `candidates`, and the record's words for what it said. */
@@ -552,8 +571,8 @@ export class AccountSelector {
       this.options.quota.latest()?.providers ?? [],
     );
     await this.askTool(piProviderId, crew, placed, taskId);
-    this.picking = true;
     const decision = this.readFacts(() => {
+      this.picking = true;
       try {
         return this.decide(piProviderId, crew, placed, taskId);
       } finally {

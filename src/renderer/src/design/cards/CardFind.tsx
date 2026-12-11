@@ -35,10 +35,11 @@ export function useCardFindField(): React.ReactNode | null {
 }
 
 /**
- * The room in px the find field asks for beside a card head's chips before
- * it moves under them onto a line of its own. Its icon, count and three
- * buttons take about 164 px with a count such as `1 of 2`, which leaves
- * about 76 px for the words: a field asking for less would sit beside a
+ * The room in px the find field asks for beside a card head's chips, or a
+ * task record head's status pill, before it moves under them onto a line of
+ * its own. Its icon, count and three buttons take about 164 px with a count
+ * such as `1 of 2`, which leaves about 76 px for the words: a field asking
+ * for less would sit beside a
  * conversation's heading and pills at a phone's width with no room to type,
  * its buttons drawn over the corner's.
  */

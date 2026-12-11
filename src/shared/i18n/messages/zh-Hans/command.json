@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "标签, 标记, 分类, 类别, 记录, 任务",
   "commandTaskMoveComputer": "将任务移到另一台电脑",
   "commandTaskMoveComputerWords": "电脑, 计算机, 设备, 移动, 迁移, 记录",
+  "commandTrailExport": "导出操作轨迹",
+  "commandTrailExportWords": "轨迹, 操作, 点击, 错误, 重现, 诊断, 导出, 议题",
   "commandUpdatesCheck": "检查更新",
   "commandUpdatesCheckWords": "更新, 版本, 发布, 新版",
   "commandUpdatesLater": "稍后更新",

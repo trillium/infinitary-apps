@@ -21,6 +21,7 @@
   "refuseNoPageToPointAt": "没有可指向的页面",
   "refuseNoPictureIsOpen": "请先打开卡片中的图片或文件",
   "refuseNoReleaseNotesYet": "还没有发布说明",
+  "refuseNoTrailInABrowser": "只有 Infinitary 的窗口会保留操作轨迹",
   "refuseNoUpdateIsAvailable": "没有可用的更新",
   "refuseNoUpdateIsSavingWorkNow": "目前没有更新在保存工作",
   "refuseNoUpdateWasLetGo": "没有被放弃的更新",

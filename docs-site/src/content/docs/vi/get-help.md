@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ Liên kết mở biểu mẫu issue của GitHub với báo cáo đã được �
 
 Báo cáo không chứa tên, thư mục, dự án và thông tin đăng nhập của bạn.
 Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#feedback-you-send).
+
+## Cho thấy một lần nhấn đã làm gì {#show-what-a-press-did}
+
+Khi một nút có vẻ không làm gì, Infinitary có thể lưu lại một bản ghi về việc đó cho báo cáo của bạn.
+Trong vòng mười phút, hãy chọn **Xuất lịch sử thao tác…** trong menu Trợ giúp, hoặc **Xuất lịch sử thao tác** trong tìm kiếm lệnh.
+
+Infinitary lưu mười phút nhấn gần nhất trong cửa sổ của nó vào thư mục Tải về của bạn, trong một tệp có tên bắt đầu bằng `infinitary-trail-`.
+Với mỗi lần nhấn, nó ghi lại bạn đã nhấn điều khiển nào và trên thẻ nào, bằng mã riêng của ứng dụng, lần nhấn đó đã yêu cầu thuyền phó của bạn làm gì, và nó đã thành công, không làm gì hay thất bại.
+Khi cửa sổ điều khiển một thuyền phó trên máy tính khác, tệp còn chứa phần của máy tính đó và phiên bản của cả hai máy tính.
+
+Tệp không bao giờ chứa chữ trên một nút, nội dung của một thẻ hay bất cứ thứ gì bạn đã gõ, và ghi thư mục chính của bạn thành `~`.
+Không có gì rời khỏi máy tính của bạn cho đến khi chính bạn đính kèm tệp.
 
 ## Theo dõi tin tức {#follow-the-news}
 

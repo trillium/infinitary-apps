@@ -20,9 +20,10 @@ describe("which window commands run from outside the window", () => {
     "browser.control",
     "viewer.save-picture",
     "message.take-back",
+    "trail.export",
   ];
 
-  it("refuses the commands whose catalog risk is close or edit and the six that change state, and runs the rest", () => {
+  it("refuses the commands whose catalog risk is close or edit and the seven that change state, and runs the rest", () => {
     for (const id of searched) {
       const risk = KEYBOARD_COMMANDS[id].risk;
       const refusal = windowRunRefusal(id);
@@ -52,6 +53,10 @@ describe("which window commands run from outside the window", () => {
     const refusal = windowRunRefusal("message.take-back");
     expect(refusal).toContain("takes back the last message you sent");
     expect(refusal).not.toContain("card act");
+  });
+
+  it("refuses Export interaction trail, which writes a file in Downloads", () => {
+    expect(windowRunRefusal("trail.export")).toContain("writes the interaction trail to a file");
   });
 
   it("refuses Update later, which saves that the update waits", () => {

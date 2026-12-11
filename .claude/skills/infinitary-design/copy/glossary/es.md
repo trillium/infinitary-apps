@@ -95,6 +95,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | intake round (a docs site guide) | ronda de recepción | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations, an integration | Integraciones, una integración | A Settings tab and each connection in it. |
 | Intelligence | Inteligencia | |
+| interaction trail (presses in the window and how each ended, exported to a file) | historial de interacciones | Masculine: «el historial»; not «el log», which names a check's kept output. |
 | iOS Settings (the phone's own app) | Ajustes | Apple's name; the app's own Settings stays "Configuración". |
 | issue (where the project lives) | incidencia | |
 | join (the phone joins a computer) | unirse a | "Unirse a tu computadora", "Volver a unirse". |

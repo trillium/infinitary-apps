@@ -1318,6 +1318,8 @@ public enum PhoneMessages {
     public static func `commandTaskEditTagsWords`() -> String { PhoneWords.format("commandTaskEditTagsWords", []) }
     public static func `commandTaskMoveComputer`() -> String { PhoneWords.format("commandTaskMoveComputer", []) }
     public static func `commandTaskMoveComputerWords`() -> String { PhoneWords.format("commandTaskMoveComputerWords", []) }
+    public static func `commandTrailExport`() -> String { PhoneWords.format("commandTrailExport", []) }
+    public static func `commandTrailExportWords`() -> String { PhoneWords.format("commandTrailExportWords", []) }
     public static func `commandUpdatesCheck`() -> String { PhoneWords.format("commandUpdatesCheck", []) }
     public static func `commandUpdatesCheckWords`() -> String { PhoneWords.format("commandUpdatesCheckWords", []) }
     public static func `commandUpdatesLater`() -> String { PhoneWords.format("commandUpdatesLater", []) }
@@ -1751,11 +1753,17 @@ public enum PhoneMessages {
     public static func `dialogChoose`() -> String { PhoneWords.format("dialogChoose", []) }
     public static func `dialogExport`() -> String { PhoneWords.format("dialogExport", []) }
     public static func `dialogLeaveIt`() -> String { PhoneWords.format("dialogLeaveIt", []) }
+    public static func `dialogOk`() -> String { PhoneWords.format("dialogOk", []) }
     public static func `dialogOnceClosedDetail`() -> String { PhoneWords.format("dialogOnceClosedDetail", []) }
     public static func `dialogOpenInDock`() -> String { PhoneWords.format("dialogOpenInDock", []) }
     public static func `dialogOpenInDockDetail`() -> String { PhoneWords.format("dialogOpenInDockDetail", []) }
     public static func `dialogOpenOnceClosed`() -> String { PhoneWords.format("dialogOpenOnceClosed", []) }
     public static func `dialogSandboxOffPackageDetail`() -> String { PhoneWords.format("dialogSandboxOffPackageDetail", []) }
+    public static func `dialogShowInFolder`() -> String { PhoneWords.format("dialogShowInFolder", []) }
+    public static func `dialogTrailNotSaved`() -> String { PhoneWords.format("dialogTrailNotSaved", []) }
+    public static func `dialogTrailSaved`(`name`: String) -> String { PhoneWords.format("dialogTrailSaved", [`name`]) }
+    public static func `dialogTrailSavedDetail`() -> String { PhoneWords.format("dialogTrailSavedDetail", []) }
+    public static func `dialogTrailSavedWithoutFirstMate`(`reason`: String) -> String { PhoneWords.format("dialogTrailSavedWithoutFirstMate", [`reason`]) }
     public static func `displayXvfbFailed`() -> String { PhoneWords.format("displayXvfbFailed", []) }
     public static func `displayXvfbFix`() -> String { PhoneWords.format("displayXvfbFix", []) }
     public static func `displayXvfbSaid`(`said`: String) -> String { PhoneWords.format("displayXvfbSaid", [`said`]) }
@@ -2463,6 +2471,7 @@ public enum PhoneMessages {
     public static func `menuBrowserSelectAll`() -> String { PhoneWords.format("menuBrowserSelectAll", []) }
     public static func `menuCheckUpdates`() -> String { PhoneWords.format("menuCheckUpdates", []) }
     public static func `menuEditCut`() -> String { PhoneWords.format("menuEditCut", []) }
+    public static func `menuExportTrail`() -> String { PhoneWords.format("menuExportTrail", []) }
     public static func `menuHelp`() -> String { PhoneWords.format("menuHelp", []) }
     public static func `menuKeyboardSettings`() -> String { PhoneWords.format("menuKeyboardSettings", []) }
     public static func `menuResetAllKeys`() -> String { PhoneWords.format("menuResetAllKeys", []) }
@@ -3894,6 +3903,7 @@ public enum PhoneMessages {
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
+    public static func `refuseNoTrailInABrowser`() -> String { PhoneWords.format("refuseNoTrailInABrowser", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
     public static func `refuseNoUpdateIsSavingWorkNow`() -> String { PhoneWords.format("refuseNoUpdateIsSavingWorkNow", []) }
     public static func `refuseNoUpdateWasLetGo`() -> String { PhoneWords.format("refuseNoUpdateWasLetGo", []) }
@@ -6995,6 +7005,7 @@ public enum PhoneMessages {
     public static func `viewReturnPasteSend`(`mac`: String) -> String { PhoneWords.format("viewReturnPasteSend", [`mac`]) }
     public static func `viewSecretsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSecretsUpdateThere", [`mac`]) }
     public static func `viewSignInAnotherUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSignInAnotherUpdateThere", [`mac`]) }
+    public static func `viewTrailUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewTrailUpdateThere", [`mac`]) }
     public static func `viewWorkAppPlace`(`home`: String) -> String { PhoneWords.format("viewWorkAppPlace", [`home`]) }
     public static func `viewWorkBackgroundOff`(`home`: String) -> String { PhoneWords.format("viewWorkBackgroundOff", [`home`]) }
     public static func `viewWorkFolded`() -> String { PhoneWords.format("viewWorkFolded", []) }
@@ -8400,6 +8411,8 @@ extension PhoneWords {
         "commandTaskEditTagsWords": [],
         "commandTaskMoveComputer": [],
         "commandTaskMoveComputerWords": [],
+        "commandTrailExport": [],
+        "commandTrailExportWords": [],
         "commandUpdatesCheck": [],
         "commandUpdatesCheckWords": [],
         "commandUpdatesLater": [],
@@ -8833,11 +8846,17 @@ extension PhoneWords {
         "dialogChoose": [],
         "dialogExport": [],
         "dialogLeaveIt": [],
+        "dialogOk": [],
         "dialogOnceClosedDetail": [],
         "dialogOpenInDock": [],
         "dialogOpenInDockDetail": [],
         "dialogOpenOnceClosed": [],
         "dialogSandboxOffPackageDetail": [],
+        "dialogShowInFolder": [],
+        "dialogTrailNotSaved": [],
+        "dialogTrailSaved": ["name"],
+        "dialogTrailSavedDetail": [],
+        "dialogTrailSavedWithoutFirstMate": ["reason"],
         "displayXvfbFailed": [],
         "displayXvfbFix": [],
         "displayXvfbSaid": ["said"],
@@ -9545,6 +9564,7 @@ extension PhoneWords {
         "menuBrowserSelectAll": [],
         "menuCheckUpdates": [],
         "menuEditCut": [],
+        "menuExportTrail": [],
         "menuHelp": [],
         "menuKeyboardSettings": [],
         "menuResetAllKeys": [],
@@ -10976,6 +10996,7 @@ extension PhoneWords {
         "refuseNoPageToPointAt": [],
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
+        "refuseNoTrailInABrowser": [],
         "refuseNoUpdateIsAvailable": [],
         "refuseNoUpdateIsSavingWorkNow": [],
         "refuseNoUpdateWasLetGo": [],
@@ -14077,6 +14098,7 @@ extension PhoneWords {
         "viewReturnPasteSend": ["mac"],
         "viewSecretsUpdateThere": ["mac"],
         "viewSignInAnotherUpdateThere": ["mac"],
+        "viewTrailUpdateThere": ["mac"],
         "viewWorkAppPlace": ["home"],
         "viewWorkBackgroundOff": ["home"],
         "viewWorkFolded": [],

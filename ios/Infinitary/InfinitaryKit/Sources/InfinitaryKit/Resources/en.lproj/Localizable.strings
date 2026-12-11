@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "tags, tag, label, labels, category, kind, record, task";
 "commandTaskMoveComputer" = "Move the task to another computer";
 "commandTaskMoveComputerWords" = "computer, mac, machine, move, device, record";
+"commandTrailExport" = "Export interaction trail";
+"commandTrailExportWords" = "trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue";
 "commandUpdatesCheck" = "Check for updates";
 "commandUpdatesCheckWords" = "update, version, release, new";
 "commandUpdatesLater" = "Update later";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Choose";
 "dialogExport" = "Export";
 "dialogLeaveIt" = "Leave it";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "Use its window. If no window came forward, it may still be finishing its work, and you can open Infinitary here once it closes.";
 "dialogOpenInDock" = "Infinitary is already open.";
 "dialogOpenInDockDetail" = "Click Infinitary in the Dock to show its window.";
 "dialogOpenOnceClosed" = "Open here once it closes";
 "dialogSandboxOffPackageDetail" = "The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.";
+"dialogShowInFolder" = "Show in folder";
+"dialogTrailNotSaved" = "The interaction trail could not be saved.";
+"dialogTrailSaved" = "The interaction trail is saved in Downloads as %1$@.";
+"dialogTrailSavedDetail" = "It holds your recent presses in this window, what each asked of your first mate and how each ended. Attach it to an issue to show what happened.";
+"dialogTrailSavedWithoutFirstMate" = "It holds your recent presses in this window and how each ended, but not your first mate's side: %1$@";
 "displayXvfbFailed" = "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.";
 "displayXvfbFix" = "Fix what keeps Xvfb from starting, then run this again.";
 "displayXvfbSaid" = "Xvfb said: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Select All";
 "menuCheckUpdates" = "Check for Updates…";
 "menuEditCut" = "Cut";
+"menuExportTrail" = "Export Interaction Trail…";
 "menuHelp" = "Help";
 "menuKeyboardSettings" = "Keyboard Settings…";
 "menuResetAllKeys" = "Reset All Keys…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "No page is shown to point at";
 "refuseNoPictureIsOpen" = "Open a picture or a file in a card first";
 "refuseNoReleaseNotesYet" = "No release notes yet";
+"refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
 "refuseNoUpdateIsAvailable" = "No update is available";
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";
 "refuseNoUpdateWasLetGo" = "No update was let go";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "Send to %1$@";
 "viewSecretsUpdateThere" = "Update Infinitary on %1$@ to manage Secrets from here.";
 "viewSignInAnotherUpdateThere" = "Update Infinitary on %1$@ to switch another computer's Google account from here.";
+"viewTrailUpdateThere" = "Update Infinitary on %1$@ to read its interaction trail from here.";
 "viewWorkAppPlace" = "This computer cannot run work for %1$@: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.";
 "viewWorkBackgroundOff" = "This computer cannot run work for %1$@: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.";
 "viewWorkFolded" = "This computer's work: see why";

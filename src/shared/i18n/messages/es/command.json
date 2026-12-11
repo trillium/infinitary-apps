@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "etiquetas, etiqueta, tag, categoría, tipo, registro, tarea",
   "commandTaskMoveComputer": "Mover la tarea a otra computadora",
   "commandTaskMoveComputerWords": "computadora, equipo, mover, dispositivo, registro",
+  "commandTrailExport": "Exportar el historial de interacciones",
+  "commandTrailExportWords": "historial, interacciones, clics, error, reproducir, diagnóstico, exportar, incidencia",
   "commandUpdatesCheck": "Buscar actualizaciones",
   "commandUpdatesCheckWords": "actualizar, versión, lanzamiento, nueva",
   "commandUpdatesLater": "Actualizar más tarde",

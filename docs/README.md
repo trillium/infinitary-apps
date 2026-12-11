@@ -148,6 +148,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 
 - `sharing.md`: Diagnostics and contribution, and what leaves the computer.
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
+- `interaction-trail.md`: the trail of each press in the window, the requests it started and how it ended, its one id across the window, the app and the first mate, and its export.
 - `client-copy.md`: the client copy, one project's decisions and progress as a read-only page the captain can send a client.
 - `dev-observe.md`: Observe, development observability in development and alpha builds.
 - `provenance-capture.md`: prospective provenance capture on the task record.

@@ -5,9 +5,15 @@
   "dialogChoose": "Elegir",
   "dialogExport": "Exportar",
   "dialogLeaveIt": "Dejarlo así",
+  "dialogOk": "Aceptar",
   "dialogOnceClosedDetail": "Usa su ventana. Si no apareció ninguna ventana, puede que aún esté terminando su trabajo, y puedes abrir Infinitary aquí cuando se cierre.",
   "dialogOpenInDock": "Infinitary ya está abierto.",
   "dialogOpenInDockDetail": "Haz clic en Infinitary en el Dock para mostrar su ventana.",
   "dialogOpenOnceClosed": "Abrir aquí cuando se cierre",
-  "dialogSandboxOffPackageDetail": "El sandbox mantiene las páginas web y las tarjetas separadas del resto de tu computadora. Este sistema no deja que Infinitary lo cree, como ocurre en un contenedor, así que Infinitary funciona sin él."
+  "dialogSandboxOffPackageDetail": "El sandbox mantiene las páginas web y las tarjetas separadas del resto de tu computadora. Este sistema no deja que Infinitary lo cree, como ocurre en un contenedor, así que Infinitary funciona sin él.",
+  "dialogShowInFolder": "Mostrar en la carpeta",
+  "dialogTrailNotSaved": "No se pudo guardar el historial de interacciones.",
+  "dialogTrailSaved": "El historial de interacciones se guardó en Descargas como {name}.",
+  "dialogTrailSavedDetail": "Contiene lo que presionaste hace poco en esta ventana, lo que cada acción le pidió a tu primer oficial y cómo terminó. Adjúntalo a una incidencia para mostrar lo que pasó.",
+  "dialogTrailSavedWithoutFirstMate": "Contiene lo que presionaste hace poco en esta ventana y cómo terminó, pero no la parte de tu primer oficial: {reason}"
 }

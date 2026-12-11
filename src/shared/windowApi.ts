@@ -111,6 +111,7 @@ import type {
   IntegrationSignInConsent,
   IntegrationsView,
 } from "./integrations";
+import type { TrailExported, TrailNote, TrailTarget, TrailWindowState } from "./interactionTrail";
 import type { AppInfo, InvokeResponse, RecordedKey } from "./ipc";
 import type { JoinAtAnswer, JoinAtOptions, SetUpHere, SetUpReads } from "./joinByAddress";
 import type { KeptFilesComputers, KeptFilesLength, KeptFilesView } from "./keptFiles";
@@ -239,8 +240,38 @@ import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } f
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 
+/** A press in the window as the page reads it (docs/interaction-trail.md). */
+export type TrailPress = Omit<Extract<TrailNote, { kind: "interaction" }>, "kind" | "id" | "at">;
+
+/**
+ * The window's interaction trail (docs/interaction-trail.md): the page
+ * reports each press and what it saw after it; the bridge ties the requests
+ * the press started to it and writes its outcome.
+ */
+export type WindowTrail = {
+  /** Whether this window keeps a trail: the app's own windows do, a browser page does not. */
+  kept: boolean;
+  /** A press came: its correlation id. */
+  begin: (press: TrailPress) => string;
+  /** The press whose settle window is open now, if any. */
+  pressing: () => string | null;
+  /** The press's settle window passed: whether the window changed, and what it showed then. */
+  settle: (id: string, seen: { changed: boolean; state: TrailWindowState }) => void;
+  /** A frame raised an action under the press: a token to say how it ended, or null when the press is over. */
+  frameStep: (id: string, action: string, target?: TrailTarget) => string | null;
+  frameDone: (
+    token: string,
+    answer: { ok: true; declined?: boolean } | { ok: false; error: string },
+  ) => void;
+  /** The window raised an error: tied to the press settling now, if one is. */
+  error: (message: string, stack?: string) => void;
+  /** The last minutes of the trail as one file in Downloads. */
+  export: () => Promise<TrailExported>;
+};
+
 /** The one frozen API surface the preload exposes as `window.infinitary`. */
 export type FirstmateApi = {
+  trail: WindowTrail;
   secrets: {
     /**
      * Whether this build keeps protected storage; without it Settings offers no Secrets tab.

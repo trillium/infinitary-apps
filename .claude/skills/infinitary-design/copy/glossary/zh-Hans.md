@@ -103,6 +103,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | intake round (a docs site guide) | 受理轮次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations / integration | 集成 | |
 | Intelligence | 智能 | |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作轨迹 | Not 日志, which names a check's kept output. |
 | issue (where the project lives) | 议题 | |
 | join (the phone joins a computer) | 连接 |  |
 | key (an integration's key) | 密钥 | Named by its place, such as Linear 密钥, instead of token or secret. |

@@ -1230,6 +1230,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandFeedbackStartWords());
     },
   },
+  // Saves the last minutes of presses, the calls they made and how each
+  // ended to Downloads (docs/interaction-trail.md): chosen by name, and from
+  // the Help menu's Export Interaction Trail; a person may give it a key.
+  "trail.export": {
+    get label() {
+      return m.commandTrailExport();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandTrailExportWords());
+    },
+  },
   // The conversation at the front, at its newest round (docs/composer.md
   // "The conversation"): chosen by name, so it opens after the line above
   // the input has faded too. Its id is the one the reply note had, so a key

@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача",
   "commandTaskMoveComputer": "Перенести задачу на другой компьютер",
   "commandTaskMoveComputerWords": "компьютер, mac, машина, перенести, устройство, журнал",
+  "commandTrailExport": "Экспортировать историю действий",
+  "commandTrailExportWords": "история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue",
   "commandUpdatesCheck": "Проверить обновления",
   "commandUpdatesCheckWords": "обновление, версия, выпуск, новое",
   "commandUpdatesLater": "Обновить позже",

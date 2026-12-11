@@ -46815,6 +46815,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `computer, mac, machine, move, device, record`;
   }
+  function commandTrailExport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصدير سجل التفاعلات`;
+      case "de":
+        return `Interaktionsverlauf exportieren`;
+      case "es":
+        return `Exportar el historial de interacciones`;
+      case "fr":
+        return `Exporter l’historique des interactions`;
+      case "ja":
+        return `操作履歴を書き出す`;
+      case "ko":
+        return `조작 내역 내보내기`;
+      case "pt-BR":
+        return `Exportar o histórico de interações`;
+      case "ru":
+        return `Экспортировать историю действий`;
+      case "vi":
+        return `Xuất lịch sử thao tác`;
+      case "zh-Hans":
+        return `导出操作轨迹`;
+      case "zh-Hant":
+        return `匯出操作軌跡`;
+      case "en-XA":
+        return `[Éẋþöŕţ îñţéŕáçţîöñ ţŕáîļ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Export interaction trail‬`;
+    }
+    return `Export interaction trail`;
+  }
+  function commandTrailExportWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ`;
+      case "de":
+        return `Verlauf, Interaktionen, Klicks, Fehler, nachstellen, Diagnose, exportieren, Issue`;
+      case "es":
+        return `historial, interacciones, clics, error, reproducir, diagnóstico, exportar, incidencia`;
+      case "fr":
+        return `historique, interactions, clics, bug, reproduire, diagnostic, exporter, ticket`;
+      case "ja":
+        return `履歴, 操作, クリック, バグ, 再現, 診断, 書き出し, Issue`;
+      case "ko":
+        return `내역, 조작, 클릭, 버그, 재현, 진단, 내보내기, 이슈`;
+      case "pt-BR":
+        return `histórico, interações, cliques, bug, reproduzir, diagnóstico, exportar, issue`;
+      case "ru":
+        return `история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue`;
+      case "vi":
+        return `lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề`;
+      case "zh-Hans":
+        return `轨迹, 操作, 点击, 错误, 重现, 诊断, 导出, 议题`;
+      case "zh-Hant":
+        return `軌跡, 操作, 點按, 錯誤, 重現, 診斷, 匯出, 議題`;
+      case "en-XA":
+        return `[ţŕáîļ, îñţéŕáçţîöñ, þŕéššéš, çļîçķš, ƀûĝ, ŕéþļáý, ðîáĝñöšţîçš, éẋþöŕţ, îššûé ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue‬`;
+    }
+    return `trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue`;
+  }
   function commandUpdatesCheck() {
     switch (currentLanguage()) {
       case "ar":
@@ -61097,6 +61159,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Leave it`;
   }
+  function dialogOk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسنًا`;
+      case "de":
+        return `OK`;
+      case "es":
+        return `Aceptar`;
+      case "fr":
+        return `OK`;
+      case "ja":
+        return `OK`;
+      case "ko":
+        return `확인`;
+      case "pt-BR":
+        return `OK`;
+      case "ru":
+        return `ОК`;
+      case "vi":
+        return `OK`;
+      case "zh-Hans":
+        return `好`;
+      case "zh-Hant":
+        return `好`;
+      case "en-XA":
+        return `[ÖĶ ~]`;
+      case "ar-XB":
+        return `‮OK‬`;
+    }
+    return `OK`;
+  }
   function dialogOnceClosedDetail() {
     switch (currentLanguage()) {
       case "ar":
@@ -61251,6 +61344,163 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.‬`;
     }
     return `The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.`;
+  }
+  function dialogShowInFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار في المجلد`;
+      case "de":
+        return `Im Ordner zeigen`;
+      case "es":
+        return `Mostrar en la carpeta`;
+      case "fr":
+        return `Afficher dans le dossier`;
+      case "ja":
+        return `フォルダで表示`;
+      case "ko":
+        return `폴더에서 보기`;
+      case "pt-BR":
+        return `Mostrar na pasta`;
+      case "ru":
+        return `Показать в папке`;
+      case "vi":
+        return `Hiện trong thư mục`;
+      case "zh-Hans":
+        return `在文件夹中显示`;
+      case "zh-Hant":
+        return `在資料夾中顯示`;
+      case "en-XA":
+        return `[Šĥöŵ îñ ƒöļðéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Show in folder‬`;
+    }
+    return `Show in folder`;
+  }
+  function dialogTrailNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ سجل التفاعلات.`;
+      case "de":
+        return `Der Interaktionsverlauf konnte nicht gesichert werden.`;
+      case "es":
+        return `No se pudo guardar el historial de interacciones.`;
+      case "fr":
+        return `L’historique des interactions n’a pas pu être enregistré.`;
+      case "ja":
+        return `操作履歴を保存できませんでした。`;
+      case "ko":
+        return `조작 내역을 저장하지 못했어요.`;
+      case "pt-BR":
+        return `Não foi possível salvar o histórico de interações.`;
+      case "ru":
+        return `Не удалось сохранить историю действий.`;
+      case "vi":
+        return `Không thể lưu lịch sử thao tác.`;
+      case "zh-Hans":
+        return `无法保存操作轨迹。`;
+      case "zh-Hant":
+        return `無法儲存操作軌跡。`;
+      case "en-XA":
+        return `[Ţĥé îñţéŕáçţîöñ ţŕáîļ çöûļð ñöţ ƀé šáṽéð. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The interaction trail could not be saved.‬`;
+    }
+    return `The interaction trail could not be saved.`;
+  }
+  function dialogTrailSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ سجل التفاعلات في التنزيلات باسم ${name}.`;
+      case "de":
+        return `Der Interaktionsverlauf ist in „Downloads“ als ${name} gesichert.`;
+      case "es":
+        return `El historial de interacciones se guardó en Descargas como ${name}.`;
+      case "fr":
+        return `L’historique des interactions est enregistré dans Téléchargements sous le nom ${name}.`;
+      case "ja":
+        return `操作履歴を「ダウンロード」に ${name} として保存しました。`;
+      case "ko":
+        return `조작 내역을 다운로드에 ${name}(으)로 저장했어요.`;
+      case "pt-BR":
+        return `O histórico de interações foi salvo em Downloads como ${name}.`;
+      case "ru":
+        return `История действий сохранена в «Загрузках» как ${name}.`;
+      case "vi":
+        return `Đã lưu lịch sử thao tác trong thư mục Downloads với tên ${name}.`;
+      case "zh-Hans":
+        return `操作轨迹已保存到“下载”，名为 ${name}。`;
+      case "zh-Hant":
+        return `操作軌跡已儲存到「下載」，名稱為 ${name}。`;
+      case "en-XA":
+        return `[Ţĥé îñţéŕáçţîöñ ţŕáîļ îš šáṽéð îñ Ðöŵñļöáðš áš ${name}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The interaction trail is saved in Downloads as ‬${name}‮.‬`;
+    }
+    return `The interaction trail is saved in Downloads as ${name}.`;
+  }
+  function dialogTrailSavedDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضم ما ضغطت عليه مؤخرًا في هذه النافذة، وما طلبه كل ضغط من نائب القبطان، وكيف انتهى. أرفقه ببلاغ لتُظهر ما حدث.`;
+      case "de":
+        return `Er enthält, was du zuletzt in diesem Fenster gedrückt hast, was jeder Klick von deinem ersten Offizier wollte und wie er endete. Häng ihn an ein Issue an, um zu zeigen, was passiert ist.`;
+      case "es":
+        return `Contiene lo que presionaste hace poco en esta ventana, lo que cada acción le pidió a tu primer oficial y cómo terminó. Adjúntalo a una incidencia para mostrar lo que pasó.`;
+      case "fr":
+        return `Il contient vos derniers clics dans cette fenêtre, ce que chacun a demandé à votre second et comment chacun s’est terminé. Joignez-le à un ticket pour montrer ce qui s’est passé.`;
+      case "ja":
+        return `このウインドウでの最近の操作と、それぞれが一等航海士に求めたこと、その結果が入っています。何が起きたかを示すには、Issue に添付してください。`;
+      case "ko":
+        return `이 창에서 최근에 누른 것, 각각이 일등항해사에게 요청한 내용과 그 결과가 담겨 있어요. 무슨 일이 있었는지 보여 주려면 이슈에 첨부하세요.`;
+      case "pt-BR":
+        return `Ele traz o que você pressionou há pouco nesta janela, o que cada ação pediu ao seu imediato e como terminou. Anexe-o a uma issue para mostrar o que aconteceu.`;
+      case "ru":
+        return `В ней ваши недавние нажатия в этом окне, что каждое попросило у старпома и чем закончилось. Приложите её к issue, чтобы показать, что произошло.`;
+      case "vi":
+        return `Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này, mỗi lần đã yêu cầu thuyền phó điều gì và kết thúc ra sao. Hãy đính kèm vào một vấn đề để cho thấy điều đã xảy ra.`;
+      case "zh-Hans":
+        return `其中包含你最近在此窗口中的点击、每次点击向大副发出的请求，以及每次的结果。把它附到议题上，即可展示发生了什么。`;
+      case "zh-Hant":
+        return `其中包含你最近在此視窗中的點按、每次點按向大副發出的請求，以及每次的結果。把它附加到議題上，即可呈現發生了什麼。`;
+      case "en-XA":
+        return `[Îţ ĥöļðš ýöûŕ ŕéçéñţ þŕéššéš îñ ţĥîš ŵîñðöŵ, ŵĥáţ éáçĥ ášķéð öƒ ýöûŕ ƒîŕšţ ɱáţé áñð ĥöŵ éáçĥ éñðéð. Åţţáçĥ îţ ţö áñ îššûé ţö šĥöŵ ŵĥáţ ĥáþþéñéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It holds your recent presses in this window, what each asked of your first mate and how each ended. Attach it to an issue to show what happened.‬`;
+    }
+    return `It holds your recent presses in this window, what each asked of your first mate and how each ended. Attach it to an issue to show what happened.`;
+  }
+  function dialogTrailSavedWithoutFirstMate(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضم ما ضغطت عليه مؤخرًا في هذه النافذة وكيف انتهى، دون جانب نائب القبطان: ${reason}`;
+      case "de":
+        return `Er enthält, was du zuletzt in diesem Fenster gedrückt hast und wie es endete, aber nicht die Seite deines ersten Offiziers: ${reason}`;
+      case "es":
+        return `Contiene lo que presionaste hace poco en esta ventana y cómo terminó, pero no la parte de tu primer oficial: ${reason}`;
+      case "fr":
+        return `Il contient vos derniers clics dans cette fenêtre et leur issue, mais pas la partie de votre second : ${reason}`;
+      case "ja":
+        return `このウインドウでの最近の操作とその結果は入っていますが、一等航海士側の分は入っていません：${reason}`;
+      case "ko":
+        return `이 창에서 최근에 누른 것과 그 결과는 담겨 있지만 일등항해사 쪽 내용은 없어요: ${reason}`;
+      case "pt-BR":
+        return `Ele traz o que você pressionou há pouco nesta janela e como terminou, mas não a parte do seu imediato: ${reason}`;
+      case "ru":
+        return `В ней ваши недавние нажатия в этом окне и чем они закончились, но нет стороны старпома: ${reason}`;
+      case "vi":
+        return `Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này và kết quả của chúng, nhưng không có phần của thuyền phó: ${reason}`;
+      case "zh-Hans":
+        return `其中包含你最近在此窗口中的点击及其结果，但不含大副那一侧：${reason}`;
+      case "zh-Hant":
+        return `其中包含你最近在此視窗中的點按及其結果，但不含大副那一側：${reason}`;
+      case "en-XA":
+        return `[Îţ ĥöļðš ýöûŕ ŕéçéñţ þŕéššéš îñ ţĥîš ŵîñðöŵ áñð ĥöŵ éáçĥ éñðéð, ƀûţ ñöţ ýöûŕ ƒîŕšţ ɱáţé'š šîðé: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It holds your recent presses in this window and how each ended, but not your first mate's side: ‬${reason}`;
+    }
+    return `It holds your recent presses in this window and how each ended, but not your first mate's side: ${reason}`;
   }
   function displayXvfbFailed() {
     switch (currentLanguage()) {
@@ -77065,6 +77315,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cut‬`;
     }
     return `Cut`;
+  }
+  function menuExportTrail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصدير سجل التفاعلات…`;
+      case "de":
+        return `Interaktionsverlauf exportieren …`;
+      case "es":
+        return `Exportar historial de interacciones…`;
+      case "fr":
+        return `Exporter l’historique des interactions…`;
+      case "ja":
+        return `操作履歴を書き出す…`;
+      case "ko":
+        return `조작 내역 내보내기…`;
+      case "pt-BR":
+        return `Exportar histórico de interações…`;
+      case "ru":
+        return `Экспортировать историю действий…`;
+      case "vi":
+        return `Xuất lịch sử thao tác…`;
+      case "zh-Hans":
+        return `导出操作轨迹…`;
+      case "zh-Hant":
+        return `匯出操作軌跡…`;
+      case "en-XA":
+        return `[Éẋþöŕţ Îñţéŕáçţîöñ Ţŕáîļ… ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Export Interaction Trail…‬`;
+    }
+    return `Export Interaction Trail…`;
   }
   function menuHelp() {
     switch (currentLanguage()) {
@@ -96126,6 +96407,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No release notes yet‬`;
     }
     return `No release notes yet`;
+  }
+  function refuseNoTrailInABrowser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نافذة Infinitary وحدها تحتفظ بسجل التفاعلات`;
+      case "de":
+        return `Nur das Fenster von Infinitary führt einen Interaktionsverlauf`;
+      case "es":
+        return `Solo la ventana de Infinitary guarda un historial de interacciones`;
+      case "fr":
+        return `Seule la fenêtre d’Infinitary garde un historique des interactions`;
+      case "ja":
+        return `操作履歴を残すのは Infinitary のウインドウだけです`;
+      case "ko":
+        return `조작 내역은 Infinitary 창에만 남아요`;
+      case "pt-BR":
+        return `Só a janela do Infinitary guarda um histórico de interações`;
+      case "ru":
+        return `Историю действий ведёт только окно Infinitary`;
+      case "vi":
+        return `Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác`;
+      case "zh-Hans":
+        return `只有 Infinitary 的窗口会保留操作轨迹`;
+      case "zh-Hant":
+        return `只有 Infinitary 的視窗會保留操作軌跡`;
+      case "en-XA":
+        return `[Öñļý Îñƒîñîţáŕý'š ŵîñðöŵ ķééþš áñ îñţéŕáçţîöñ ţŕáîļ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only Infinitary's window keeps an interaction trail‬`;
+    }
+    return `Only Infinitary's window keeps an interaction trail`;
   }
   function refuseNoUpdateIsAvailable() {
     switch (currentLanguage()) {
@@ -199102,6 +199414,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to switch another computer's Google account from here.`;
   }
+  function viewTrailUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لقراءة سجل تفاعلاته من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um seinen Interaktionsverlauf von hier aus zu lesen.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para leer su historial de interacciones desde aquí.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour lire son historique des interactions d’ici.`;
+      case "ja":
+        return `ここから操作履歴を読むには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 조작 내역을 읽으려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para ler o histórico de interações dele daqui.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы читать его историю действий отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để đọc lịch sử thao tác của nó từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里读取它的操作轨迹。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡讀取它的操作軌跡。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð îţš îñţéŕáçţîöñ ţŕáîļ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read its interaction trail from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read its interaction trail from here.`;
+  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -203045,6 +203389,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskEditTagsWords,
     commandTaskMoveComputer,
     commandTaskMoveComputerWords,
+    commandTrailExport,
+    commandTrailExportWords,
     commandUpdatesCheck,
     commandUpdatesCheckWords,
     commandUpdatesLater,
@@ -203478,11 +203824,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     dialogChoose,
     dialogExport,
     dialogLeaveIt,
+    dialogOk,
     dialogOnceClosedDetail,
     dialogOpenInDock,
     dialogOpenInDockDetail,
     dialogOpenOnceClosed,
     dialogSandboxOffPackageDetail,
+    dialogShowInFolder,
+    dialogTrailNotSaved,
+    dialogTrailSaved,
+    dialogTrailSavedDetail,
+    dialogTrailSavedWithoutFirstMate,
     displayXvfbFailed,
     displayXvfbFix,
     displayXvfbSaid,
@@ -203956,6 +204308,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     menuBrowserSelectAll,
     menuCheckUpdates,
     menuEditCut,
+    menuExportTrail,
     menuHelp,
     menuKeyboardSettings,
     menuResetAllKeys,
@@ -204479,6 +204832,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoPageToPointAt,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
+    refuseNoTrailInABrowser,
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
     refuseNoUpdateWasLetGo,
@@ -207580,6 +207934,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewReturnPasteSend,
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
+    viewTrailUpdateThere,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -208838,6 +209193,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskEditTagsWords": [],
     "commandTaskMoveComputer": [],
     "commandTaskMoveComputerWords": [],
+    "commandTrailExport": [],
+    "commandTrailExportWords": [],
     "commandUpdatesCheck": [],
     "commandUpdatesCheckWords": [],
     "commandUpdatesLater": [],
@@ -209271,11 +209628,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "dialogChoose": [],
     "dialogExport": [],
     "dialogLeaveIt": [],
+    "dialogOk": [],
     "dialogOnceClosedDetail": [],
     "dialogOpenInDock": [],
     "dialogOpenInDockDetail": [],
     "dialogOpenOnceClosed": [],
     "dialogSandboxOffPackageDetail": [],
+    "dialogShowInFolder": [],
+    "dialogTrailNotSaved": [],
+    "dialogTrailSaved": ["name"],
+    "dialogTrailSavedDetail": [],
+    "dialogTrailSavedWithoutFirstMate": ["reason"],
     "displayXvfbFailed": [],
     "displayXvfbFix": [],
     "displayXvfbSaid": ["said"],
@@ -209749,6 +210112,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "menuBrowserSelectAll": [],
     "menuCheckUpdates": [],
     "menuEditCut": [],
+    "menuExportTrail": [],
     "menuHelp": [],
     "menuKeyboardSettings": [],
     "menuResetAllKeys": [],
@@ -210272,6 +210636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoPageToPointAt": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
+    "refuseNoTrailInABrowser": [],
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
     "refuseNoUpdateWasLetGo": [],
@@ -213373,6 +213738,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewReturnPasteSend": ["mac"],
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
+    "viewTrailUpdateThere": ["mac"],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],
@@ -214579,6 +214945,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandFeedbackStartWords());
+      }
+    },
+    // Saves the last minutes of presses, the calls they made and how each
+    // ended to Downloads (docs/interaction-trail.md): chosen by name, and from
+    // the Help menu's Export Interaction Trail; a person may give it a key.
+    "trail.export": {
+      get label() {
+        return commandTrailExport();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandTrailExportWords());
       }
     },
     // The conversation at the front, at its newest round (docs/composer.md
@@ -229268,6 +229650,131 @@ ${FRAME_KEYBOARD_SCRIPT}
       tasks: number().optional()
     })
   });
+  const TRAIL_EXPORT_MAX_RECORDS = 4e3;
+  const TRAIL_MESSAGE_MAX = 500;
+  const TRAIL_STACK_MAX = 4e3;
+  const trailIdSchema = string().regex(/^[a-f0-9]{16}$/);
+  const trailHookSchema = string().regex(/^[\w.:\-/@]{1,128}$/);
+  const trailElementSchema = string().regex(/^[\w.:\-/@#=[\]]{1,240}$/);
+  const atSchema = number().int().nonnegative();
+  const messageSchema = string().max(TRAIL_MESSAGE_MAX);
+  const trailWindowStateSchema = strictObject({
+    view: trailHookSchema,
+    settings: trailHookSchema.optional(),
+    /** The stage's view: the stack, the list or the conversation. */
+    center: trailHookSchema.optional(),
+    shown: trailHookSchema.optional(),
+    cards: number().int().nonnegative(),
+    listOpen: boolean(),
+    target: _enum(["in-window", "not-in-window"]).optional()
+  });
+  const trailTargetSchema = strictObject({
+    card: trailHookSchema.optional(),
+    task: trailHookSchema.optional()
+  });
+  const TRAIL_RESULTS = ["success", "no-op", "error"];
+  const interactionNote = strictObject({
+    kind: literal("interaction"),
+    id: trailIdSchema,
+    at: atSchema,
+    /** A press in the window's own page, or a gesture a panel's or card's frame sent. */
+    via: _enum(["press", "frame"]),
+    element: trailElementSchema,
+    card: trailHookSchema.optional(),
+    task: trailHookSchema.optional(),
+    panel: trailHookSchema.optional(),
+    region: trailHookSchema.optional(),
+    state: trailWindowStateSchema
+  });
+  const handlerNote = strictObject({
+    kind: literal("handler"),
+    id: trailIdSchema,
+    at: atSchema,
+    /** A request the window sent the app (`call`), or an action a frame raised (`frame`). */
+    via: _enum(["call", "frame"]),
+    action: string().min(1).max(128),
+    /** The card or task a frame's action names, which the app asks the home about. */
+    card: trailHookSchema.optional(),
+    task: trailHookSchema.optional()
+  });
+  const outcomeNote = strictObject({
+    kind: literal("outcome"),
+    id: trailIdSchema,
+    at: atSchema,
+    result: _enum(TRAIL_RESULTS),
+    message: messageSchema,
+    calls: number().int().nonnegative(),
+    state: trailWindowStateSchema.optional()
+  });
+  const errorNote = strictObject({
+    kind: literal("error"),
+    id: trailIdSchema.optional(),
+    at: atSchema,
+    message: messageSchema,
+    stack: string().max(TRAIL_STACK_MAX).optional(),
+    /** For an error that came while no press was settling: how long after the last one. */
+    sinceLastPressMs: number().int().nonnegative().optional()
+  });
+  discriminatedUnion("kind", [
+    interactionNote,
+    handlerNote,
+    outcomeNote,
+    errorNote
+  ]);
+  const trailControlledSchema = union([
+    strictObject({
+      app: string().max(64),
+      contract: string().max(32),
+      platform: string().max(32)
+    }),
+    strictObject({ unread: messageSchema })
+  ]);
+  const trailEnvSchema = strictObject({
+    app: string().max(64),
+    /** A release's commit, `source` or `source <commit>` for a run from source, or `unknown`. */
+    build: string().max(80),
+    /** The system and its version, such as `darwin 26.1 arm64`. */
+    os: string().max(80),
+    controlled: trailControlledSchema
+  });
+  const trailProbeSchema = union([
+    strictObject({
+      card: _enum(["present", "absent"]).optional(),
+      /** The home knows the task; when it could not read it, `taskUnread` says why. */
+      task: literal("present").optional(),
+      taskUnread: messageSchema.optional(),
+      taskCards: array(trailHookSchema).max(20).optional(),
+      waitingCard: trailHookSchema.nullable().optional(),
+      waitingCardPresent: boolean().optional()
+    }),
+    strictObject({ unread: messageSchema })
+  ]);
+  const TRAIL_SIDES = ["window", "app", "home"];
+  const stamped = { side: _enum(TRAIL_SIDES), env: trailEnvSchema };
+  const trailRecordSchema = discriminatedUnion("kind", [
+    interactionNote.extend(stamped),
+    handlerNote.extend(stamped),
+    outcomeNote.extend(stamped),
+    errorNote.extend(stamped),
+    /** What the home said of a press's target, which the app asked when the press came. */
+    strictObject({
+      kind: literal("snapshot"),
+      id: trailIdSchema,
+      at: atSchema,
+      target: trailTargetSchema,
+      home: trailProbeSchema,
+      ...stamped
+    })
+  ]);
+  object({
+    records: array(trailRecordSchema).max(TRAIL_EXPORT_MAX_RECORDS)
+  });
+  strictObject({
+    savedAs: string().min(1).max(256),
+    records: number().int().nonnegative(),
+    /** Why the home's records are missing from the file, when they are. */
+    homeMissing: messageSchema.optional()
+  });
   const phoneStandbySchema = object({
     deviceId: string().min(1).max(64),
     name: deviceNameSchema,
@@ -229446,7 +229953,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * A view's read names the digest of the answer it holds to the same read (`held-answers`;
      * docs/connection.md, "A read the view already holds"). Absent, the home answers whole.
      */
-    held: string().min(1).max(64).optional()
+    held: string().min(1).max(64).optional(),
+    /**
+     * The correlation id of the press in a view's window that started the
+     * request (`interaction-trail`; docs/interaction-trail.md). Absent, the
+     * home keeps no trail of it.
+     */
+    trail: trailIdSchema.optional()
   });
   const resultFrameSchemas = [
     object({

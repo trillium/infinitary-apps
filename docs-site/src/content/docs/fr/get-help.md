@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ Il ouvre le formulaire de ticket de GitHub avec le rapport déjà rempli, pour q
 
 Le rapport laisse de côté vos noms, vos dossiers, vos projets et vos connexions.
 Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#feedback-you-send).
+
+## Montrer ce qu’un clic a fait {#show-what-a-press-did}
+
+Quand un bouton semble ne rien faire, Infinitary peut en enregistrer une trace pour votre signalement.
+Dans les dix minutes, choisissez **Exporter l’historique des interactions…** dans le menu Aide, ou **Exporter l’historique des interactions** dans la recherche de commandes.
+
+Infinitary enregistre les dix dernières minutes de clics dans sa fenêtre dans votre dossier Téléchargements, dans un fichier dont le nom commence par `infinitary-trail-`.
+Pour chaque clic, il note quelle commande et quelle carte vous avez cliquées, par les identifiants propres à l’app, ce que le clic a demandé à votre second, et s’il a abouti, n’a rien fait ou a échoué.
+Quand la fenêtre contrôle un second sur un autre ordinateur, le fichier contient aussi la part de cet ordinateur et les versions des deux ordinateurs.
+
+Le fichier ne contient jamais les mots d’un bouton, le texte d’une carte ni rien de ce que vous avez tapé, et il écrit votre dossier personnel sous la forme `~`.
+Rien ne quitte votre ordinateur tant que vous ne joignez pas le fichier vous-même.
 
 ## Suivre l’actualité {#follow-the-news}
 

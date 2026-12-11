@@ -1,0 +1,212 @@
+import {
+  TRAIL_SETTLE_MS,
+  type TrailTarget,
+  type TrailWindowState,
+  trailElementSchema,
+} from "@shared/interactionTrail";
+import { PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION } from "@shared/plugins/panelActionIds";
+import { centerView, shownEntry, stackOf } from "./stack";
+import { useShellStore } from "./store";
+import {
+  controlOf,
+  describeControl,
+  hookOf,
+  placeOf,
+  type TrailElement,
+  targetOfValue,
+} from "./trailElement";
+
+/**
+ * The window page's half of the interaction trail (docs/interaction-trail.md):
+ * it hears each press on a control, says what the window showed then, and a
+ * second later whether anything changed; the bridge ties the requests the
+ * press started to it. A gesture a panel's or card's frame raised joins the
+ * press it came with, or begins one of its own.
+ */
+
+/** A frame's gestures that only tell the window about a press, which no handler answers. */
+const ONLY_TELLS = new Set<string>([PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION]);
+
+type Followed = { watch: (id: string, target: TrailTarget) => void };
+let followed: Followed | null = null;
+
+/** The bridge's trail, when this window keeps one: a browser page's does not. */
+function trailOf() {
+  const trail = typeof window === "undefined" ? undefined : window.infinitary?.trail;
+  return trail?.kept ? trail : undefined;
+}
+
+/** The task of a card the window holds, when it names one. */
+function taskOfCard(card: string | undefined): string | undefined {
+  if (!card) return undefined;
+  return hookOf(useShellStore.getState().cards.find((held) => held.id === card)?.taskId);
+}
+
+/** What the window shows now, and whether a press's target is in it. */
+export function windowState(target: TrailTarget = {}): TrailWindowState {
+  const state = useShellStore.getState();
+  const entry = shownEntry(state);
+  const settings = state.view === "settings" ? hookOf(state.settingsSection) : undefined;
+  const shown = hookOf(entry?.id);
+  const aimed = target.card !== undefined || target.task !== undefined;
+  const held =
+    aimed &&
+    (state.cards.some(
+      (card) =>
+        card.id === target.card || (target.task !== undefined && card.taskId === target.task),
+    ) ||
+      state.records.some((record) => "taskId" in record && record.taskId === target.task));
+  return {
+    view: state.view,
+    ...(settings ? { settings } : {}),
+    center: centerView(state),
+    ...(shown ? { shown } : {}),
+    cards: stackOf(state).length,
+    listOpen: Boolean(state.listOpen),
+    ...(aimed ? { target: held ? ("in-window" as const) : ("not-in-window" as const) } : {}),
+  };
+}
+
+/**
+ * Hears presses and errors in the window's page from now on. Returns how
+ * to stop. A window whose bridge keeps no trail hears nothing.
+ */
+export function followInteractions(doc: Document = document): () => void {
+  const trail = trailOf();
+  if (!trail) return () => {};
+  // Elements coming or going: a menu opened, a view drawn. Words that tick, such as a time, are no change.
+  let moved = 0;
+  const observer = new MutationObserver((records) => {
+    for (const record of records)
+      for (const node of [...record.addedNodes, ...record.removedNodes])
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          moved += 1;
+          return;
+        }
+  });
+  observer.observe(doc.body ?? doc.documentElement, { childList: true, subtree: true });
+  const watch = (id: string, target: TrailTarget) => {
+    const before = JSON.stringify(windowState(target));
+    const movedBefore = moved;
+    window.setTimeout(() => {
+      const state = windowState(target);
+      trail.settle(id, {
+        changed: moved !== movedBefore || JSON.stringify(state) !== before,
+        state,
+      });
+    }, TRAIL_SETTLE_MS);
+  };
+  followed = { watch };
+  const onClick = (event: MouseEvent) => {
+    // A script's click is no press of the captain's.
+    if (!event.isTrusted) return;
+    const control = controlOf(event.target instanceof Element ? event.target : null);
+    if (!control) return;
+    const place = placeOf(control);
+    const task = place.task ?? taskOfCard(place.card);
+    const target: TrailTarget = {
+      ...(place.card ? { card: place.card } : {}),
+      ...(task ? { task } : {}),
+    };
+    const id = trail.begin({
+      via: "press",
+      element: describeControl(control),
+      ...place,
+      ...target,
+      state: windowState(target),
+    });
+    if (id) watch(id, target);
+  };
+  const onError = (event: ErrorEvent) => {
+    const error: unknown = event.error;
+    trail.error(event.message || String(error), error instanceof Error ? error.stack : undefined);
+  };
+  const onRejection = (event: PromiseRejectionEvent) => {
+    const reason: unknown = event.reason;
+    trail.error(
+      reason instanceof Error ? reason.message : String(reason),
+      reason instanceof Error ? reason.stack : undefined,
+    );
+  };
+  // Heard at capture, since a control may go with its own click.
+  doc.addEventListener("click", onClick, true);
+  window.addEventListener("error", onError);
+  window.addEventListener("unhandledrejection", onRejection);
+  return () => {
+    followed = null;
+    observer.disconnect();
+    doc.removeEventListener("click", onClick, true);
+    window.removeEventListener("error", onError);
+    window.removeEventListener("unhandledrejection", onRejection);
+  };
+}
+
+/**
+ * A press inside a panel's frame, which the window's page does not hear:
+ * the panel's page names the control it pressed (`PANEL_TRAIL_CLICK_ACTION`),
+ * and the press begins here, placed by the frame around it.
+ */
+export function framePressed(frame: TrailElement | null, element: string, panel: string): void {
+  const trail = trailOf();
+  if (!trail || !trailElementSchema.safeParse(element).success) return;
+  const place = frame ? placeOf(frame) : {};
+  const named = hookOf(panel);
+  const target: TrailTarget = {
+    ...(place.card ? { card: place.card } : {}),
+    ...(place.task ? { task: place.task } : {}),
+  };
+  const id = trail.begin({
+    via: "frame",
+    element,
+    ...place,
+    ...(named ? { panel: named } : {}),
+    state: windowState(target),
+  });
+  if (id) followed?.watch(id, target);
+}
+
+/**
+ * Runs a frame's action as a handler of the press it came with, keeping
+ * how it ended: answered, answered `false` (it declined, as a pointing
+ * whose target is gone does), or refused. A gesture no press came before,
+ * such as a card's own button inside its frame, begins its own press.
+ */
+export async function traceFrameAction<T>(
+  frame: TrailElement | null,
+  plugin: string,
+  action: string,
+  value: unknown,
+  run: () => T | Promise<T>,
+): Promise<T> {
+  const trail = trailOf();
+  if (!trail || ONLY_TELLS.has(action)) return run();
+  const target = targetOfValue(value);
+  let id = trail.pressing();
+  if (!id) {
+    const place = frame ? placeOf(frame) : {};
+    const panel = place.panel ?? (plugin === "host" ? undefined : hookOf(plugin));
+    const aimed = { ...place, ...target };
+    id = trail.begin({
+      via: "frame",
+      element: `frame-action[action=${hookOf(action) ?? "unnamed"}]`,
+      ...aimed,
+      ...(panel ? { panel } : {}),
+      state: windowState(aimed),
+    });
+    if (id) followed?.watch(id, aimed);
+  }
+  const token = id ? trail.frameStep(id, action, target) : null;
+  try {
+    const answer = await run();
+    if (token)
+      trail.frameDone(token, answer === false ? { ok: true, declined: true } : { ok: true });
+    return answer;
+  } catch (error) {
+    if (token)
+      trail.frameDone(token, {
+        ok: false,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    throw error;
+  }
+}

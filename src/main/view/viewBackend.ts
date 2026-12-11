@@ -16,7 +16,12 @@ import {
 } from "@core/connection/viewHello";
 import { computerName } from "@core/devices/computerName";
 import { dialHome } from "@core/devices/dial";
-import { HomeLink, type HomeLinkOptions, type HomeLinkState } from "@core/devices/homeLink";
+import {
+  HomeLink,
+  type HomeLinkOptions,
+  type HomeLinkState,
+  INTERACTION_TRAIL,
+} from "@core/devices/homeLink";
 import type { Joined, JoinedHome } from "@core/devices/joinedHome";
 import {
   answerReachAsk,
@@ -924,6 +929,12 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
+    // A home without the change keeps no trail to read (docs/interaction-trail.md).
+    if (
+      channel === "inf:trail:records" &&
+      !listsChange(this.link.state().homeChanges, INTERACTION_TRAIL)
+    )
+      throw new Error(m.viewTrailUpdateThere({ mac: this.homeName() }));
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.
     if (
       channel === "inf:cards:act" &&

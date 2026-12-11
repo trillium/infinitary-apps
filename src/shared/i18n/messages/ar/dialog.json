@@ -5,9 +5,15 @@
   "dialogChoose": "اختيار",
   "dialogExport": "تصدير",
   "dialogLeaveIt": "اتركه كما هو",
+  "dialogOk": "حسنًا",
   "dialogOnceClosedDetail": "استخدم نافذته. إذا لم تظهر أي نافذة، فقد يكون لا يزال ينهي عمله، ويمكنك فتح Infinitary هنا بعد إغلاقه.",
   "dialogOpenInDock": "Infinitary مفتوح بالفعل.",
   "dialogOpenInDockDetail": "انقر على Infinitary في شريط Dock لإظهار نافذته.",
   "dialogOpenOnceClosed": "افتحه هنا بعد إغلاقه",
-  "dialogSandboxOffPackageDetail": "يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ Infinitary بإنشائه، كما في الحاوية، لذا يعمل Infinitary بدونه."
+  "dialogSandboxOffPackageDetail": "يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ Infinitary بإنشائه، كما في الحاوية، لذا يعمل Infinitary بدونه.",
+  "dialogShowInFolder": "إظهار في المجلد",
+  "dialogTrailNotSaved": "تعذّر حفظ سجل التفاعلات.",
+  "dialogTrailSaved": "حُفظ سجل التفاعلات في التنزيلات باسم {name}.",
+  "dialogTrailSavedDetail": "يضم ما ضغطت عليه مؤخرًا في هذه النافذة، وما طلبه كل ضغط من نائب القبطان، وكيف انتهى. أرفقه ببلاغ لتُظهر ما حدث.",
+  "dialogTrailSavedWithoutFirstMate": "يضم ما ضغطت عليه مؤخرًا في هذه النافذة وكيف انتهى، دون جانب نائب القبطان: {reason}"
 }

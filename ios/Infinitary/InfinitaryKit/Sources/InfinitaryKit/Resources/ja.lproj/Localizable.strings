@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "タグ, ラベル, 分類, 種類, 記録, タスク";
 "commandTaskMoveComputer" = "タスクを別のコンピューターへ移す";
 "commandTaskMoveComputerWords" = "コンピューター, マック, マシン, 移動, デバイス, 記録";
+"commandTrailExport" = "操作履歴を書き出す";
+"commandTrailExportWords" = "履歴, 操作, クリック, バグ, 再現, 診断, 書き出し, Issue";
 "commandUpdatesCheck" = "アップデートを確認";
 "commandUpdatesCheckWords" = "アップデート, バージョン, リリース, 新しい";
 "commandUpdatesLater" = "後でアップデート";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "選択";
 "dialogExport" = "書き出す";
 "dialogLeaveIt" = "そのままにする";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "そのウインドウを使ってください。ウインドウが前面に出てこない場合は、まだ作業を終えている途中かもしれません。閉じたあとに、ここで Infinitary を開けます。";
 "dialogOpenInDock" = "Infinitary はすでに開いています。";
 "dialogOpenInDockDetail" = "Dock の Infinitary をクリックすると、ウインドウが表示されます。";
 "dialogOpenOnceClosed" = "閉じたらここで開く";
 "dialogSandboxOffPackageDetail" = "サンドボックスは、Web ページとカードをコンピューターのほかの部分から切り離します。このシステムでは、コンテナーの中のように Infinitary がサンドボックスを作れないため、Infinitary はサンドボックスなしで動きます。";
+"dialogShowInFolder" = "フォルダで表示";
+"dialogTrailNotSaved" = "操作履歴を保存できませんでした。";
+"dialogTrailSaved" = "操作履歴を「ダウンロード」に %1$@ として保存しました。";
+"dialogTrailSavedDetail" = "このウインドウでの最近の操作と、それぞれが一等航海士に求めたこと、その結果が入っています。何が起きたかを示すには、Issue に添付してください。";
+"dialogTrailSavedWithoutFirstMate" = "このウインドウでの最近の操作とその結果は入っていますが、一等航海士側の分は入っていません：%1$@";
 "displayXvfbFailed" = "このコンピューターには Xvfb がインストールされていますが、起動できませんでした。Infinitary を画面なしで実行するには Xvfb が必要です。";
 "displayXvfbFix" = "Xvfb が起動できない原因を解消してから、このコマンドをもう一度実行してください。";
 "displayXvfbSaid" = "Xvfb のメッセージ: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "すべてを選択";
 "menuCheckUpdates" = "アップデートを確認…";
 "menuEditCut" = "カット";
+"menuExportTrail" = "操作履歴を書き出す…";
 "menuHelp" = "ヘルプ";
 "menuKeyboardSettings" = "キーボード設定…";
 "menuResetAllKeys" = "すべてのキーをリセット…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "指し示せるページが表示されていません";
 "refuseNoPictureIsOpen" = "まずカードの画像かファイルを開いてください";
 "refuseNoReleaseNotesYet" = "リリースノートはまだありません";
+"refuseNoTrailInABrowser" = "操作履歴を残すのは Infinitary のウインドウだけです";
 "refuseNoUpdateIsAvailable" = "利用可能なアップデートはありません";
 "refuseNoUpdateIsSavingWorkNow" = "作業を保存中のアップデートはありません";
 "refuseNoUpdateWasLetGo" = "見送られたアップデートはありません";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "%1$@ に送信";
 "viewSecretsUpdateThere" = "ここからシークレットを管理するには、%1$@ の Infinitary をアップデートしてください。";
 "viewSignInAnotherUpdateThere" = "ここから別のコンピューターの Google アカウントを切り替えるには、%1$@ の Infinitary をアップデートしてください。";
+"viewTrailUpdateThere" = "ここから操作履歴を読むには、%1$@ の Infinitary をアップデートしてください。";
 "viewWorkAppPlace" = "このコンピューターは %1$@ の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。";
 "viewWorkBackgroundOff" = "このコンピューターは %1$@ の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。";
 "viewWorkFolded" = "このコンピューターの作業: 理由を見る";

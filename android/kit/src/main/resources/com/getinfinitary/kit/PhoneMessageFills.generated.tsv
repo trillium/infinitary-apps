@@ -1312,6 +1312,8 @@ commandTaskEditTags
 commandTaskEditTagsWords		
 commandTaskMoveComputer		
 commandTaskMoveComputerWords		
+commandTrailExport		
+commandTrailExportWords		
 commandUpdatesCheck		
 commandUpdatesCheckWords		
 commandUpdatesLater		
@@ -1745,11 +1747,17 @@ dialogCancel
 dialogChoose		
 dialogExport		
 dialogLeaveIt		
+dialogOk		
 dialogOnceClosedDetail		
 dialogOpenInDock		
 dialogOpenInDockDetail		
 dialogOpenOnceClosed		
 dialogSandboxOffPackageDetail		
+dialogShowInFolder		
+dialogTrailNotSaved		
+dialogTrailSaved	name	
+dialogTrailSavedDetail		
+dialogTrailSavedWithoutFirstMate	reason	
 displayXvfbFailed		
 displayXvfbFix		
 displayXvfbSaid	said	
@@ -2457,6 +2465,7 @@ menuBrowserPaste
 menuBrowserSelectAll		
 menuCheckUpdates		
 menuEditCut		
+menuExportTrail		
 menuHelp		
 menuKeyboardSettings		
 menuResetAllKeys		
@@ -3888,6 +3897,7 @@ refuseNoOtherCardIsNew
 refuseNoPageToPointAt		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
+refuseNoTrailInABrowser		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
 refuseNoUpdateWasLetGo		
@@ -6989,6 +6999,7 @@ viewReturnPasteRefused
 viewReturnPasteSend	mac	
 viewSecretsUpdateThere	mac	
 viewSignInAnotherUpdateThere	mac	
+viewTrailUpdateThere	mac	
 viewWorkAppPlace	home	
 viewWorkBackgroundOff	home	
 viewWorkFolded		

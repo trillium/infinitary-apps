@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "interaction-trail-export",
+      "kind": "feature",
+      "title": "Export a trail of what your presses did",
+      "body": "Infinitary now keeps a trail of each press in its window: the control you pressed, the requests it started, how it ended, and the versions of the app and of the first mate it controls. Export Interaction Trail… in the Help menu, or Export interaction trail in command search, saves the last ten minutes to Downloads, to attach to an issue when a button seems to do nothing.",
+      "area": "other",
+      "picture": {
+        "dark": "interaction-trail-export-dark.webp",
+        "light": "interaction-trail-export-light.webp",
+        "alt": "Command search with trail typed, listing Export interaction trail"
+      },
+      "docsSite": [
+        "get-help"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

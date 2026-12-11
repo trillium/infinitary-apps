@@ -7,6 +7,7 @@ import {
   savedCardOverlaySchema,
 } from "../cardOverlay";
 import { crewWordSchema, firstRunViewSchema } from "../firstRun";
+import { trailExportedSchema, trailNoteSchema } from "../interactionTrail";
 import { MAIN_COMMAND_IDS, type MainCommandId } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
 import { keymapSnapshotSchema, panelCommandsSchema, savedKeymapSchema } from "../keymap";
@@ -497,5 +498,22 @@ export const shellChannels = {
     surface: "host",
     request: z.tuple([voiceClipSchema]),
     response: z.object({ text: z.string() }),
+  },
+  // The window's half of the interaction trail (docs/interaction-trail.md):
+  // a press, a handler it led to, its outcome or an error, which the app
+  // stamps and keeps in this computer's logs.
+  "inf:trail:note": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([trailNoteSchema]),
+    response: okSchema,
+  },
+  // The trail's last minutes from the window, this app and the controlled
+  // home as one JSON file in Downloads, shown in its folder.
+  "inf:trail:export": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([]),
+    response: trailExportedSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

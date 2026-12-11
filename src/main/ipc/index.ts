@@ -1,4 +1,5 @@
 import { writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
@@ -10,6 +11,7 @@ import {
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { appPathsFor } from "@core/paths";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
 import { writePrivateFile } from "@core/secrets/custody";
@@ -31,6 +33,7 @@ import {
   app,
   BrowserWindow,
   dialog,
+  type MessageBoxOptions,
   type OpenDialogOptions,
   shell as systemShell,
   type WebContents,
@@ -60,8 +63,10 @@ import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
 import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
-import { forwardInvoke, handleInvoke } from "./registry";
+import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
 import { SavedCardFileStore } from "./savedCardFiles";
+import { AppTrail } from "./trail";
+import { ownTrailSelf } from "./trailSelf";
 
 /**
  * The Electron transport adapter (daemon study D1). Core-surface channels
@@ -161,6 +166,59 @@ export function registerIpc(options: IpcOptions): void {
     viewers.set(sender, viewer);
     return viewer;
   };
+  // The interaction trail (docs/interaction-trail.md): it follows every
+  // request registered below, so it is in place before the first.
+  const trail = new AppTrail({
+    path: appPathsFor(dataDir).trailLogPath,
+    self: ownTrailSelf(),
+    dispatch: (channel, args) => shell.dispatch(channel, args),
+    save: (name, data) =>
+      saveBytesIntoDownloads({ folder: app.getPath("downloads"), name, data, mark: markDownload }),
+    homeFolder: homedir(),
+    shown: () => shell.shownId(),
+  });
+  followInvokes(trail);
+  handleInvoke("inf:trail:note", rendererSource, (event, note) => {
+    trail.note(event.sender.id, note);
+    return { ok: true as const };
+  });
+  // Help -> Export Interaction Trail, or its command: the file in Downloads,
+  // and a box that says so with its folder one press away. The answer goes
+  // before the box closes, so the export's own press ends as it is written.
+  handleInvoke("inf:trail:export", rendererSource, async (event) => {
+    const owner = BrowserWindow.fromWebContents(event.sender);
+    const box = (options: MessageBoxOptions) =>
+      (owner ? dialog.showMessageBox(owner, options) : dialog.showMessageBox(options)).catch(
+        () => ({ response: -1 }),
+      );
+    let saved: Awaited<ReturnType<AppTrail["export"]>>;
+    try {
+      saved = await trail.export();
+    } catch (error) {
+      void box({
+        type: "warning",
+        message: m.dialogTrailNotSaved(),
+        detail: error instanceof Error ? error.message : String(error),
+        buttons: [m.dialogOk()],
+      });
+      throw error;
+    }
+    const { path, ...exported } = saved;
+    void box({
+      type: "info",
+      message: m.dialogTrailSaved({ name: exported.savedAs }),
+      detail: exported.homeMissing
+        ? m.dialogTrailSavedWithoutFirstMate({ reason: exported.homeMissing })
+        : m.dialogTrailSavedDetail(),
+      buttons: [m.dialogOk(), m.dialogShowInFolder()],
+      defaultId: 0,
+      cancelId: 0,
+    }).then(({ response }) => {
+      if (response === 1) systemShell.showItemInFolder(path);
+    });
+    return exported;
+  });
+
   for (const channel of CORE_INVOKE_CHANNELS) {
     // What only this program asks of the first mate, such as a held link, never reaches the page.
     if (PROGRAM_ONLY_CHANNELS.has(channel)) continue;

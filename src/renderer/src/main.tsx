@@ -4,6 +4,7 @@ import { followAmbientMusic } from "./ambient/ambient";
 import { followCaretBlink } from "./app/caretBlink";
 import { followColorTheme } from "./app/colorTheme";
 import { followFonts } from "./app/fonts";
+import { followInteractions } from "./app/interactionTrail";
 import { LanguageRoot } from "./app/LanguageRoot";
 import { documentLanguage, followLanguage } from "./app/language";
 import { hydratePreferences } from "./app/preferences";
@@ -28,6 +29,8 @@ if (!container) throw new Error("Renderer root element missing");
 countPresses();
 // The text cursor blinks only for a while after the last key or press (app/caretBlink.ts).
 followCaretBlink();
+// Each press, what it led to and how it ended, for proving a press that did nothing (app/interactionTrail.ts).
+followInteractions();
 
 // The app's own UI is the first plugin (docs/ui-plugins.md); it registers
 // before the first render so every registry is populated when read.

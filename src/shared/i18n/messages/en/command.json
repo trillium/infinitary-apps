@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "tags, tag, label, labels, category, kind, record, task",
   "commandTaskMoveComputer": "Move the task to another computer",
   "commandTaskMoveComputerWords": "computer, mac, machine, move, device, record",
+  "commandTrailExport": "Export interaction trail",
+  "commandTrailExportWords": "trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue",
   "commandUpdatesCheck": "Check for updates",
   "commandUpdatesCheckWords": "update, version, release, new",
   "commandUpdatesLater": "Update later",

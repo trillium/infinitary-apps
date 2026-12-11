@@ -21,6 +21,7 @@
   "refuseNoPageToPointAt": "Не показана страница, на которую можно указать",
   "refuseNoPictureIsOpen": "Сначала откройте изображение или файл в карточке",
   "refuseNoReleaseNotesYet": "Примечаний к выпуску пока нет",
+  "refuseNoTrailInABrowser": "Историю действий ведёт только окно Infinitary",
   "refuseNoUpdateIsAvailable": "Обновлений нет",
   "refuseNoUpdateIsSavingWorkNow": "Сейчас никакое обновление не сохраняет работу",
   "refuseNoUpdateWasLetGo": "Нет прерванного обновления",

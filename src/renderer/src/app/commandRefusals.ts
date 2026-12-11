@@ -92,6 +92,8 @@ export type WindowFacts = {
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
   viewerOpen?: boolean;
+  /** This window keeps an interaction trail to export: the app's own windows do, a browser page does not. */
+  trailKept?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -537,6 +539,8 @@ const REFUSALS: Readonly<
     s.releaseNotes && s.releaseNotes.notes.length > 0 ? null : m.refuseNoReleaseNotesYet(),
   // Only while the main message box takes words.
   "feedback.start": mainMessageRefusal,
+  // From anywhere in the app's own window, Settings included.
+  "trail.export": (_s, facts) => (facts.trailKept ? null : m.refuseNoTrailInABrowser()),
   // From anywhere, Settings included: it goes home to the conversation,
   // which says so while it holds nothing yet.
   "firstmate.reply": () => null,

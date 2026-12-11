@@ -106,6 +106,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Infinitary | Infinitary | Never translated. |
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Intelligence | Trí tuệ | |
+| interaction trail (presses in the window and how each ended, exported to a file) | lịch sử thao tác | Not “nhật ký”, which names a check's kept output. |
 | issue (where the project lives) | vấn đề (issue) | Or "vấn đề" in plain UI; "issue" where GitHub's own term is clearer. |
 | join (the phone joins a computer) | tham gia | "Tham gia máy tính của bạn"; "In reach" is "Trong tầm với". |
 | key (an integration's key) | khóa | "khóa Linear"; also "khóa khôi phục" for Secrets. |

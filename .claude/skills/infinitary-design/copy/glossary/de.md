@@ -107,6 +107,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
 | Integrations | Integrationen | The Settings section; one of them is "eine Integration". |
 | Intelligence | Intelligenz | |
+| interaction trail (presses in the window and how each ended, exported to a file) | Interaktionsverlauf | Masculine: „der Interaktionsverlauf“; not „das Log“, which names a check's kept output. |
 | issue (where the project lives) | Issue | As GitHub's German pages keep it. |
 | join (the phone joins a computer) | sich mit … verbinden | "Mit {computer} verbinden?", "Erneut verbinden"; reads more naturally than "beitreten". |
 | key (an integration's key) | Schlüssel | "Linear-Schlüssel", "API-Schlüssel". |

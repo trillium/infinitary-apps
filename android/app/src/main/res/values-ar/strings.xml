@@ -1721,6 +1721,8 @@
     <string name="commandTaskEditTagsWords">وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة</string>
     <string name="commandTaskMoveComputer">نقل المهمة إلى حاسوب آخر</string>
     <string name="commandTaskMoveComputerWords">حاسوب, جهاز, نقل, سجل</string>
+    <string name="commandTrailExport">تصدير سجل التفاعلات</string>
+    <string name="commandTrailExportWords">سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ</string>
     <string name="commandUpdatesCheck">التحقق من وجود تحديثات</string>
     <string name="commandUpdatesCheckWords">تحديث, نسخة, إصدار, جديد</string>
     <string name="commandUpdatesLater">التحديث لاحقًا</string>
@@ -2210,11 +2212,17 @@
     <string name="dialogChoose">اختيار</string>
     <string name="dialogExport">تصدير</string>
     <string name="dialogLeaveIt">اتركه كما هو</string>
+    <string name="dialogOk">حسنًا</string>
     <string name="dialogOnceClosedDetail">استخدم نافذته. إذا لم تظهر أي نافذة، فقد يكون لا يزال ينهي عمله، ويمكنك فتح Infinitary هنا بعد إغلاقه.</string>
     <string name="dialogOpenInDock">Infinitary مفتوح بالفعل.</string>
     <string name="dialogOpenInDockDetail">انقر على Infinitary في شريط Dock لإظهار نافذته.</string>
     <string name="dialogOpenOnceClosed">افتحه هنا بعد إغلاقه</string>
     <string name="dialogSandboxOffPackageDetail">يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ Infinitary بإنشائه، كما في الحاوية، لذا يعمل Infinitary بدونه.</string>
+    <string name="dialogShowInFolder">إظهار في المجلد</string>
+    <string name="dialogTrailNotSaved">تعذّر حفظ سجل التفاعلات.</string>
+    <string name="dialogTrailSaved">حُفظ سجل التفاعلات في التنزيلات باسم %1$s.</string>
+    <string name="dialogTrailSavedDetail">يضم ما ضغطت عليه مؤخرًا في هذه النافذة، وما طلبه كل ضغط من نائب القبطان، وكيف انتهى. أرفقه ببلاغ لتُظهر ما حدث.</string>
+    <string name="dialogTrailSavedWithoutFirstMate">يضم ما ضغطت عليه مؤخرًا في هذه النافذة وكيف انتهى، دون جانب نائب القبطان: %1$s</string>
     <string name="displayXvfbFailed">Xvfb مثبّت على هذا الحاسوب، لكنه لم يبدأ، ويحتاج إليه Infinitary ليعمل من دون شاشة.</string>
     <string name="displayXvfbFix">أصلح ما يمنع Xvfb من البدء، ثم شغّل هذا الأمر مرة أخرى.</string>
     <string name="displayXvfbSaid">قال Xvfb: %1$s</string>
@@ -3104,6 +3112,7 @@
     <string name="menuBrowserSelectAll">تحديد الكل</string>
     <string name="menuCheckUpdates">التحقق من وجود تحديثات…</string>
     <string name="menuEditCut">قص</string>
+    <string name="menuExportTrail">تصدير سجل التفاعلات…</string>
     <string name="menuHelp">المساعدة</string>
     <string name="menuKeyboardSettings">إعدادات لوحة المفاتيح…</string>
     <string name="menuResetAllKeys">إعادة تعيين كل المفاتيح…</string>
@@ -5046,6 +5055,7 @@
     <string name="refuseNoPageToPointAt">لا توجد صفحة معروضة للإشارة إليها</string>
     <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
+    <string name="refuseNoTrailInABrowser">نافذة Infinitary وحدها تحتفظ بسجل التفاعلات</string>
     <string name="refuseNoUpdateIsAvailable">لا يوجد تحديث متاح</string>
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>
     <string name="refuseNoUpdateWasLetGo">لم يُترك أي تحديث</string>
@@ -8658,6 +8668,7 @@
     <string name="viewReturnPasteSend">إرسال إلى %1$s</string>
     <string name="viewSecretsUpdateThere">حدّث Infinitary على %1$s لإدارة الأسرار من هنا.</string>
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
+    <string name="viewTrailUpdateThere">حدّث Infinitary على %1$s لقراءة سجل تفاعلاته من هنا.</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">عمل هذا الحاسوب: اعرف السبب</string>

@@ -1431,6 +1431,8 @@
     <string name="commandTaskEditTagsWords">标签, 标记, 分类, 类别, 记录, 任务</string>
     <string name="commandTaskMoveComputer">将任务移到另一台电脑</string>
     <string name="commandTaskMoveComputerWords">电脑, 计算机, 设备, 移动, 迁移, 记录</string>
+    <string name="commandTrailExport">导出操作轨迹</string>
+    <string name="commandTrailExportWords">轨迹, 操作, 点击, 错误, 重现, 诊断, 导出, 议题</string>
     <string name="commandUpdatesCheck">检查更新</string>
     <string name="commandUpdatesCheckWords">更新, 版本, 发布, 新版</string>
     <string name="commandUpdatesLater">稍后更新</string>
@@ -1880,11 +1882,17 @@
     <string name="dialogChoose">选择</string>
     <string name="dialogExport">导出</string>
     <string name="dialogLeaveIt">保持不变</string>
+    <string name="dialogOk">好</string>
     <string name="dialogOnceClosedDetail">请使用它的窗口。如果没有窗口出现，它可能仍在完成工作；它关闭后，你可以在这里打开 Infinitary。</string>
     <string name="dialogOpenInDock">Infinitary 已经打开。</string>
     <string name="dialogOpenInDockDetail">点按程序坞中的 Infinitary 以显示它的窗口。</string>
     <string name="dialogOpenOnceClosed">关闭后在这里打开</string>
     <string name="dialogSandboxOffPackageDetail">沙盒让网页和卡片与电脑的其余部分隔开。这个系统不允许 Infinitary 创建沙盒，比如在容器中，所以 Infinitary 会在没有沙盒的情况下运行。</string>
+    <string name="dialogShowInFolder">在文件夹中显示</string>
+    <string name="dialogTrailNotSaved">无法保存操作轨迹。</string>
+    <string name="dialogTrailSaved">操作轨迹已保存到“下载”，名为 %1$s。</string>
+    <string name="dialogTrailSavedDetail">其中包含你最近在此窗口中的点击、每次点击向大副发出的请求，以及每次的结果。把它附到议题上，即可展示发生了什么。</string>
+    <string name="dialogTrailSavedWithoutFirstMate">其中包含你最近在此窗口中的点击及其结果，但不含大副那一侧：%1$s</string>
     <string name="displayXvfbFailed">这台电脑已安装 Xvfb，但它无法启动，而 Infinitary 需要它才能在没有屏幕的情况下运行。</string>
     <string name="displayXvfbFix">请解决导致 Xvfb 无法启动的问题，然后再次运行此命令。</string>
     <string name="displayXvfbSaid">Xvfb 提示：%1$s</string>
@@ -2644,6 +2652,7 @@
     <string name="menuBrowserSelectAll">全选</string>
     <string name="menuCheckUpdates">检查更新…</string>
     <string name="menuEditCut">剪切</string>
+    <string name="menuExportTrail">导出操作轨迹…</string>
     <string name="menuHelp">帮助</string>
     <string name="menuKeyboardSettings">键盘设置…</string>
     <string name="menuResetAllKeys">重置所有按键…</string>
@@ -4221,6 +4230,7 @@
     <string name="refuseNoPageToPointAt">没有可指向的页面</string>
     <string name="refuseNoPictureIsOpen">请先打开卡片中的图片或文件</string>
     <string name="refuseNoReleaseNotesYet">还没有发布说明</string>
+    <string name="refuseNoTrailInABrowser">只有 Infinitary 的窗口会保留操作轨迹</string>
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>
     <string name="refuseNoUpdateWasLetGo">没有被放弃的更新</string>
@@ -7468,6 +7478,7 @@
     <string name="viewReturnPasteSend">发送到 %1$s</string>
     <string name="viewSecretsUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里管理机密。</string>
     <string name="viewSignInAnotherUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里切换其他电脑的 Google 账户。</string>
+    <string name="viewTrailUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里读取它的操作轨迹。</string>
     <string name="viewWorkAppPlace">这台电脑无法为 %1$s 运行工作：Infinitary 是从磁盘映像或下载文件夹打开的。请把它移到“应用程序”，从那里打开，然后重试。</string>
     <string name="viewWorkBackgroundOff">这台电脑无法为 %1$s 运行工作：Infinitary 不允许在后台运行。在 Mac 上，请在“系统设置” › “通用” › “登录项”中打开它，然后重试。</string>
     <string name="viewWorkFolded">这台电脑的工作：查看原因</string>

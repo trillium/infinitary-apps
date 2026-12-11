@@ -102,6 +102,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | intake round (a docs site guide) | 접수 라운드 | A scheduled task that reads new issues and pull requests and drafts replies; 접수 as a desk takes in what arrives |
 | Integrations | 연동 | |
 | Intelligence | 지능 | |
+| interaction trail (presses in the window and how each ended, exported to a file) | 조작 내역 | Not 로그 or 기록, which name a check's output and a Usage record. |
 | issue (where the project lives) | 이슈 | |
 | join (the phone joins a computer) | 연결하다 | Pairs with 나가기 for Leave. |
 | key (an integration's key) | 키 | Named by its place, e.g. "Linear 키" |

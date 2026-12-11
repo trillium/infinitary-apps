@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "nhãn, danh mục, loại, hồ sơ, tác vụ";
 "commandTaskMoveComputer" = "Chuyển tác vụ sang máy tính khác";
 "commandTaskMoveComputerWords" = "máy tính, mac, di chuyển, thiết bị, hồ sơ";
+"commandTrailExport" = "Xuất lịch sử thao tác";
+"commandTrailExportWords" = "lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề";
 "commandUpdatesCheck" = "Kiểm tra bản cập nhật";
 "commandUpdatesCheckWords" = "cập nhật, phiên bản, phát hành, mới";
 "commandUpdatesLater" = "Cập nhật sau";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Chọn";
 "dialogExport" = "Xuất";
 "dialogLeaveIt" = "Giữ nguyên";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "Hãy dùng cửa sổ đó. Nếu không có cửa sổ nào hiện lên, ứng dụng có thể vẫn đang hoàn tất công việc, và bạn có thể mở Infinitary ở đây sau khi cửa sổ kia đóng lại.";
 "dialogOpenInDock" = "Infinitary đã mở sẵn.";
 "dialogOpenInDockDetail" = "Nhấn vào Infinitary trên Dock để hiện cửa sổ của ứng dụng.";
 "dialogOpenOnceClosed" = "Mở ở đây sau khi đóng";
 "dialogSandboxOffPackageDetail" = "Hộp cát (sandbox) giữ các trang web và thẻ tách biệt khỏi phần còn lại của máy tính bạn. Hệ thống này không cho phép Infinitary tạo hộp cát, như trong container, nên Infinitary sẽ chạy mà không có hộp cát.";
+"dialogShowInFolder" = "Hiện trong thư mục";
+"dialogTrailNotSaved" = "Không thể lưu lịch sử thao tác.";
+"dialogTrailSaved" = "Đã lưu lịch sử thao tác trong thư mục Downloads với tên %1$@.";
+"dialogTrailSavedDetail" = "Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này, mỗi lần đã yêu cầu thuyền phó điều gì và kết thúc ra sao. Hãy đính kèm vào một vấn đề để cho thấy điều đã xảy ra.";
+"dialogTrailSavedWithoutFirstMate" = "Tệp chứa các lần bấm gần đây của bạn trong cửa sổ này và kết quả của chúng, nhưng không có phần của thuyền phó: %1$@";
 "displayXvfbFailed" = "Xvfb đã được cài trên máy tính này nhưng không khởi chạy được, mà Infinitary cần nó để chạy khi không có màn hình.";
 "displayXvfbFix" = "Hãy khắc phục nguyên nhân khiến Xvfb không khởi chạy được, rồi chạy lại lệnh này.";
 "displayXvfbSaid" = "Xvfb báo: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Chọn tất cả";
 "menuCheckUpdates" = "Kiểm tra bản cập nhật…";
 "menuEditCut" = "Cắt";
+"menuExportTrail" = "Xuất lịch sử thao tác…";
 "menuHelp" = "Trợ giúp";
 "menuKeyboardSettings" = "Cài đặt bàn phím…";
 "menuResetAllKeys" = "Đặt lại tất cả phím tắt…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "Không có trang nào đang hiển thị để chỉ vào";
 "refuseNoPictureIsOpen" = "Hãy mở một ảnh hoặc tệp trong thẻ trước";
 "refuseNoReleaseNotesYet" = "Chưa có ghi chú phát hành";
+"refuseNoTrailInABrowser" = "Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác";
 "refuseNoUpdateIsAvailable" = "Không có bản cập nhật nào";
 "refuseNoUpdateIsSavingWorkNow" = "Hiện không có bản cập nhật nào đang lưu công việc";
 "refuseNoUpdateWasLetGo" = "Không có bản cập nhật nào bị bỏ qua";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "Gửi tới %1$@";
 "viewSecretsUpdateThere" = "Cập nhật Infinitary trên %1$@ để quản lý Bí mật từ đây.";
 "viewSignInAnotherUpdateThere" = "Cập nhật Infinitary trên %1$@ để đổi tài khoản Google của máy tính khác từ đây.";
+"viewTrailUpdateThere" = "Cập nhật Infinitary trên %1$@ để đọc lịch sử thao tác của nó từ đây.";
 "viewWorkAppPlace" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.";
 "viewWorkBackgroundOff" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.";
 "viewWorkFolded" = "Công việc của máy tính này: xem lý do";

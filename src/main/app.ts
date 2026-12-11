@@ -15,6 +15,7 @@ import { startInBackground } from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
 import { hostPath } from "@core/hostEnv";
 import { type Core, startCore } from "@core/index";
+import { HomeTrail } from "@core/interactionTrail/homeTrail";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
@@ -48,6 +49,7 @@ import {
   languageOverride,
   startLanguage,
 } from "@shared/i18n/start";
+import { PROTOCOL_VERSION } from "@shared/ipc";
 import { platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -88,6 +90,7 @@ import {
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
+import { ownTrailSelf } from "./ipc/trailSelf";
 import { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
 import { deferCoreDisposal } from "./lifecycle";
@@ -1128,6 +1131,13 @@ export async function startApp(
             ...(changes ? { changes } : {}),
             ...(standInSpelling ? { speaks: standInSpelling } : {}),
             ...(commandDoor ? { command: commandDoor.serve } : {}),
+            // A request a press in a window started, kept under that press (docs/interaction-trail.md).
+            trail: new HomeTrail(
+              core.paths.homeTrailLogPath,
+              ownTrailSelf(),
+              standInContract ?? PROTOCOL_VERSION,
+              hostPlatform(),
+            ),
           });
           core.services.tailscale.onIncomingSocket((socket) => connection.acceptSocket?.(socket));
           return {

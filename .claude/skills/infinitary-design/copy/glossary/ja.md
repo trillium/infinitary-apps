@@ -109,6 +109,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | intake round (a docs site guide) | 受付ラウンド | A scheduled task that reads new issues and pull requests and drafts replies; 受付 as a front desk takes in what arrives. |
 | Integrations | 連携 | Settings section name. |
 | Intelligence | インテリジェンス | Settings section name. |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作履歴 | Not ログ, which names a check's kept output. |
 | issue (where the project lives) | Issue | As GitHub's Japanese pages keep it. |
 | join (the phone joins a computer) | 接続する | 「{computer} に接続しますか？」 |
 | key (an integration's key) | キー | 「Linear キー」; never シークレット or トークン. |

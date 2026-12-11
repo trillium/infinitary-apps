@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة",
   "commandTaskMoveComputer": "نقل المهمة إلى حاسوب آخر",
   "commandTaskMoveComputerWords": "حاسوب, جهاز, نقل, سجل",
+  "commandTrailExport": "تصدير سجل التفاعلات",
+  "commandTrailExportWords": "سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ",
   "commandUpdatesCheck": "التحقق من وجود تحديثات",
   "commandUpdatesCheckWords": "تحديث, نسخة, إصدار, جديد",
   "commandUpdatesLater": "التحديث لاحقًا",

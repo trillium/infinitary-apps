@@ -6,6 +6,8 @@ source:
     "92b38c460f7a2f93"
   "#send-feedback-from-the-app":
     "58ebcfa3f4b193ef"
+  "#show-what-a-press-did":
+    "26f8a0b3d3efa083"
   "#follow-the-news":
     "2ce12bfdc0be7500"
   "#report-a-security-issue":
@@ -39,6 +41,18 @@ Er öffnet das Issue-Formular von GitHub mit dem ausgefüllten Bericht, damit du
 
 Der Bericht lässt deine Namen, Ordner, Projekte und Anmeldungen weg.
 Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#feedback-you-send).
+
+## Zeigen, was ein Klick bewirkt hat {#show-what-a-press-did}
+
+Wenn eine Schaltfläche scheinbar nichts tut, kann Infinitary eine Aufzeichnung davon für deinen Bericht sichern.
+Wähle innerhalb von zehn Minuten **Interaktionsverlauf exportieren …** im Menü „Hilfe“ oder **Interaktionsverlauf exportieren** in der Befehlssuche.
+
+Infinitary sichert die letzten zehn Minuten an Klicks in seinem Fenster in deinen Ordner Downloads, in eine Datei, deren Name mit `infinitary-trail-` beginnt.
+Zu jedem Klick hält Infinitary fest, welches Bedienelement und welche Karte du angeklickt hast, anhand der eigenen IDs der App, was der Klick von deinem ersten Offizier verlangt hat und ob er geklappt, nichts bewirkt oder einen Fehler ergeben hat.
+Steuert das Fenster einen ersten Offizier auf einem anderen Computer, enthält die Datei auch dessen Seite und die Versionen beider Computer.
+
+Die Datei enthält nie die Wörter auf einer Schaltfläche, den Text einer Karte oder etwas, das du getippt hast, und sie schreibt deinen Benutzerordner als `~`.
+Nichts verlässt deinen Computer, bis du die Datei selbst anhängst.
 
 ## Neuigkeiten verfolgen {#follow-the-news}
 

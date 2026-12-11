@@ -1547,6 +1547,8 @@
     <string name="commandTaskEditTagsWords">etiquetas, etiqueta, tag, categoria, tipo, registro, tarefa</string>
     <string name="commandTaskMoveComputer">Mover a tarefa para outro computador</string>
     <string name="commandTaskMoveComputerWords">computador, máquina, mover, dispositivo, registro</string>
+    <string name="commandTrailExport">Exportar o histórico de interações</string>
+    <string name="commandTrailExportWords">histórico, interações, cliques, bug, reproduzir, diagnóstico, exportar, issue</string>
     <string name="commandUpdatesCheck">Verificar atualizações</string>
     <string name="commandUpdatesCheckWords">atualização, versão, lançamento, novo</string>
     <string name="commandUpdatesLater">Atualizar mais tarde</string>
@@ -2012,11 +2014,17 @@
     <string name="dialogChoose">Escolher</string>
     <string name="dialogExport">Exportar</string>
     <string name="dialogLeaveIt">Deixar assim</string>
+    <string name="dialogOk">OK</string>
     <string name="dialogOnceClosedDetail">Use a janela dele. Se nenhuma janela apareceu, ele ainda pode estar terminando o trabalho, e você pode abrir o Infinitary aqui quando ele fechar.</string>
     <string name="dialogOpenInDock">O Infinitary já está aberto.</string>
     <string name="dialogOpenInDockDetail">Clique no Infinitary no Dock para mostrar a janela dele.</string>
     <string name="dialogOpenOnceClosed">Abrir aqui quando fechar</string>
     <string name="dialogSandboxOffPackageDetail">O sandbox mantém as páginas da web e os cartões separados do resto do seu computador. Este sistema não deixa o Infinitary criá-lo, como acontece em um contêiner, então o Infinitary roda sem ele.</string>
+    <string name="dialogShowInFolder">Mostrar na pasta</string>
+    <string name="dialogTrailNotSaved">Não foi possível salvar o histórico de interações.</string>
+    <string name="dialogTrailSaved">O histórico de interações foi salvo em Downloads como %1$s.</string>
+    <string name="dialogTrailSavedDetail">Ele traz o que você pressionou há pouco nesta janela, o que cada ação pediu ao seu imediato e como terminou. Anexe-o a uma issue para mostrar o que aconteceu.</string>
+    <string name="dialogTrailSavedWithoutFirstMate">Ele traz o que você pressionou há pouco nesta janela e como terminou, mas não a parte do seu imediato: %1$s</string>
     <string name="displayXvfbFailed">O Xvfb está instalado neste computador, mas não conseguiu iniciar, e o Infinitary precisa dele para funcionar sem tela.</string>
     <string name="displayXvfbFix">Corrija o que impede o Xvfb de iniciar e depois execute este comando de novo.</string>
     <string name="displayXvfbSaid">O Xvfb disse: %1$s</string>
@@ -2828,6 +2836,7 @@
     <string name="menuBrowserSelectAll">Selecionar Tudo</string>
     <string name="menuCheckUpdates">Verificar atualizações…</string>
     <string name="menuEditCut">Recortar</string>
+    <string name="menuExportTrail">Exportar histórico de interações…</string>
     <string name="menuHelp">Ajuda</string>
     <string name="menuKeyboardSettings">Ajustes do teclado…</string>
     <string name="menuResetAllKeys">Redefinir todas as teclas…</string>
@@ -4551,6 +4560,7 @@
     <string name="refuseNoPageToPointAt">Nenhuma página está sendo mostrada para apontar</string>
     <string name="refuseNoPictureIsOpen">Abra primeiro uma imagem ou um arquivo de um cartão</string>
     <string name="refuseNoReleaseNotesYet">Ainda não há notas de versão</string>
+    <string name="refuseNoTrailInABrowser">Só a janela do Infinitary guarda um histórico de interações</string>
     <string name="refuseNoUpdateIsAvailable">Nenhuma atualização disponível</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Nenhuma atualização está salvando trabalho agora</string>
     <string name="refuseNoUpdateWasLetGo">Nenhuma atualização foi deixada de lado</string>
@@ -7944,6 +7954,7 @@
     <string name="viewReturnPasteSend">Enviar para %1$s</string>
     <string name="viewSecretsUpdateThere">Atualize o Infinitary em %1$s para gerenciar Segredos daqui.</string>
     <string name="viewSignInAnotherUpdateThere">Atualize o Infinitary em %1$s para trocar daqui a conta do Google de outro computador.</string>
+    <string name="viewTrailUpdateThere">Atualize o Infinitary em %1$s para ler o histórico de interações dele daqui.</string>
     <string name="viewWorkAppPlace">Este computador não pode fazer trabalho para %1$s: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.</string>
     <string name="viewWorkBackgroundOff">Este computador não pode fazer trabalho para %1$s: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.</string>
     <string name="viewWorkFolded">Trabalho deste computador: ver por quê</string>

@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة";
 "commandTaskMoveComputer" = "نقل المهمة إلى حاسوب آخر";
 "commandTaskMoveComputerWords" = "حاسوب, جهاز, نقل, سجل";
+"commandTrailExport" = "تصدير سجل التفاعلات";
+"commandTrailExportWords" = "سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ";
 "commandUpdatesCheck" = "التحقق من وجود تحديثات";
 "commandUpdatesCheckWords" = "تحديث, نسخة, إصدار, جديد";
 "commandUpdatesLater" = "التحديث لاحقًا";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "اختيار";
 "dialogExport" = "تصدير";
 "dialogLeaveIt" = "اتركه كما هو";
+"dialogOk" = "حسنًا";
 "dialogOnceClosedDetail" = "استخدم نافذته. إذا لم تظهر أي نافذة، فقد يكون لا يزال ينهي عمله، ويمكنك فتح Infinitary هنا بعد إغلاقه.";
 "dialogOpenInDock" = "Infinitary مفتوح بالفعل.";
 "dialogOpenInDockDetail" = "انقر على Infinitary في شريط Dock لإظهار نافذته.";
 "dialogOpenOnceClosed" = "افتحه هنا بعد إغلاقه";
 "dialogSandboxOffPackageDetail" = "يفصل وضع الحماية صفحات الويب والبطاقات عن بقية حاسوبك. لا يسمح هذا النظام لـ Infinitary بإنشائه، كما في الحاوية، لذا يعمل Infinitary بدونه.";
+"dialogShowInFolder" = "إظهار في المجلد";
+"dialogTrailNotSaved" = "تعذّر حفظ سجل التفاعلات.";
+"dialogTrailSaved" = "حُفظ سجل التفاعلات في التنزيلات باسم %1$@.";
+"dialogTrailSavedDetail" = "يضم ما ضغطت عليه مؤخرًا في هذه النافذة، وما طلبه كل ضغط من نائب القبطان، وكيف انتهى. أرفقه ببلاغ لتُظهر ما حدث.";
+"dialogTrailSavedWithoutFirstMate" = "يضم ما ضغطت عليه مؤخرًا في هذه النافذة وكيف انتهى، دون جانب نائب القبطان: %1$@";
 "displayXvfbFailed" = "Xvfb مثبّت على هذا الحاسوب، لكنه لم يبدأ، ويحتاج إليه Infinitary ليعمل من دون شاشة.";
 "displayXvfbFix" = "أصلح ما يمنع Xvfb من البدء، ثم شغّل هذا الأمر مرة أخرى.";
 "displayXvfbSaid" = "قال Xvfb: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "تحديد الكل";
 "menuCheckUpdates" = "التحقق من وجود تحديثات…";
 "menuEditCut" = "قص";
+"menuExportTrail" = "تصدير سجل التفاعلات…";
 "menuHelp" = "المساعدة";
 "menuKeyboardSettings" = "إعدادات لوحة المفاتيح…";
 "menuResetAllKeys" = "إعادة تعيين كل المفاتيح…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "لا توجد صفحة معروضة للإشارة إليها";
 "refuseNoPictureIsOpen" = "افتح صورة أو ملفًا في بطاقة أولًا";
 "refuseNoReleaseNotesYet" = "لا توجد ملاحظات إصدار بعد";
+"refuseNoTrailInABrowser" = "نافذة Infinitary وحدها تحتفظ بسجل التفاعلات";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
 "refuseNoUpdateWasLetGo" = "لم يُترك أي تحديث";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "إرسال إلى %1$@";
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
+"viewTrailUpdateThere" = "حدّث Infinitary على %1$@ لقراءة سجل تفاعلاته من هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "عمل هذا الحاسوب: اعرف السبب";

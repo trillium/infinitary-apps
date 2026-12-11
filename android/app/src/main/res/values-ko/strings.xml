@@ -1431,6 +1431,8 @@
     <string name="commandTaskEditTagsWords">태그, 라벨, 분류, 종류, 기록, 작업</string>
     <string name="commandTaskMoveComputer">작업을 다른 컴퓨터로 옮기기</string>
     <string name="commandTaskMoveComputerWords">컴퓨터, 맥, 옮기기, 기기, 기록</string>
+    <string name="commandTrailExport">조작 내역 내보내기</string>
+    <string name="commandTrailExportWords">내역, 조작, 클릭, 버그, 재현, 진단, 내보내기, 이슈</string>
     <string name="commandUpdatesCheck">업데이트 확인</string>
     <string name="commandUpdatesCheckWords">업데이트, 버전, 릴리스, 새로운</string>
     <string name="commandUpdatesLater">나중에 업데이트</string>
@@ -1880,11 +1882,17 @@
     <string name="dialogChoose">선택</string>
     <string name="dialogExport">내보내기</string>
     <string name="dialogLeaveIt">그대로 두기</string>
+    <string name="dialogOk">확인</string>
     <string name="dialogOnceClosedDetail">해당 창을 사용하세요. 창이 앞으로 나오지 않았다면 아직 작업을 마무리하는 중일 수 있으며, 닫힌 후 여기에서 Infinitary를 열 수 있습니다.</string>
     <string name="dialogOpenInDock">Infinitary가 이미 열려 있습니다.</string>
     <string name="dialogOpenInDockDetail">Dock에서 Infinitary를 클릭하면 창이 표시됩니다.</string>
     <string name="dialogOpenOnceClosed">닫히면 여기에서 열기</string>
     <string name="dialogSandboxOffPackageDetail">샌드박스는 웹 페이지와 카드를 컴퓨터의 나머지 부분과 분리합니다. 이 시스템에서는 컨테이너 안처럼 Infinitary가 샌드박스를 만들 수 없어서, Infinitary는 샌드박스 없이 실행됩니다.</string>
+    <string name="dialogShowInFolder">폴더에서 보기</string>
+    <string name="dialogTrailNotSaved">조작 내역을 저장하지 못했어요.</string>
+    <string name="dialogTrailSaved">조작 내역을 다운로드에 %1$s(으)로 저장했어요.</string>
+    <string name="dialogTrailSavedDetail">이 창에서 최근에 누른 것, 각각이 일등항해사에게 요청한 내용과 그 결과가 담겨 있어요. 무슨 일이 있었는지 보여 주려면 이슈에 첨부하세요.</string>
+    <string name="dialogTrailSavedWithoutFirstMate">이 창에서 최근에 누른 것과 그 결과는 담겨 있지만 일등항해사 쪽 내용은 없어요: %1$s</string>
     <string name="displayXvfbFailed">이 컴퓨터에 Xvfb가 설치되어 있지만 시작되지 않았어요. Infinitary를 화면 없이 실행하려면 Xvfb가 필요해요.</string>
     <string name="displayXvfbFix">Xvfb가 시작되지 않는 원인을 해결한 다음 이 명령을 다시 실행하세요.</string>
     <string name="displayXvfbSaid">Xvfb 메시지: %1$s</string>
@@ -2644,6 +2652,7 @@
     <string name="menuBrowserSelectAll">전체 선택</string>
     <string name="menuCheckUpdates">업데이트 확인…</string>
     <string name="menuEditCut">오려두기</string>
+    <string name="menuExportTrail">조작 내역 내보내기…</string>
     <string name="menuHelp">도움말</string>
     <string name="menuKeyboardSettings">키보드 설정…</string>
     <string name="menuResetAllKeys">모든 키 재설정…</string>
@@ -4221,6 +4230,7 @@
     <string name="refuseNoPageToPointAt">가리킬 페이지가 표시되어 있지 않아요</string>
     <string name="refuseNoPictureIsOpen">먼저 카드의 사진이나 파일을 여세요</string>
     <string name="refuseNoReleaseNotesYet">아직 릴리스 노트가 없어요</string>
+    <string name="refuseNoTrailInABrowser">조작 내역은 Infinitary 창에만 남아요</string>
     <string name="refuseNoUpdateIsAvailable">사용 가능한 업데이트가 없어요</string>
     <string name="refuseNoUpdateIsSavingWorkNow">지금 작업을 저장 중인 업데이트가 없어요</string>
     <string name="refuseNoUpdateWasLetGo">미뤄진 업데이트가 없어요</string>
@@ -7468,6 +7478,7 @@
     <string name="viewReturnPasteSend">%1$s(으)로 보내기</string>
     <string name="viewSecretsUpdateThere">여기서 비밀 정보를 관리하려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewSignInAnotherUpdateThere">여기서 다른 컴퓨터의 Google 계정을 바꾸려면 %1$s의 Infinitary를 업데이트하세요.</string>
+    <string name="viewTrailUpdateThere">여기서 조작 내역을 읽으려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewWorkAppPlace">이 컴퓨터는 %1$s의 작업을 실행할 수 없어요. Infinitary가 디스크 이미지나 다운로드 폴더에서 열려 있어요. 응용 프로그램 폴더로 옮기고 거기서 연 다음 다시 시도하세요.</string>
     <string name="viewWorkBackgroundOff">이 컴퓨터는 %1$s의 작업을 실행할 수 없어요. Infinitary가 백그라운드에서 실행되도록 허용되지 않았어요. Mac에서는 시스템 설정 › 일반 › 로그인 항목에서 켠 다음 다시 시도하세요.</string>
     <string name="viewWorkFolded">이 컴퓨터의 작업: 이유 보기</string>

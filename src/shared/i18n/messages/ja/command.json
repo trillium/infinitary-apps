@@ -229,6 +229,8 @@
   "commandTaskEditTagsWords": "タグ, ラベル, 分類, 種類, 記録, タスク",
   "commandTaskMoveComputer": "タスクを別のコンピューターへ移す",
   "commandTaskMoveComputerWords": "コンピューター, マック, マシン, 移動, デバイス, 記録",
+  "commandTrailExport": "操作履歴を書き出す",
+  "commandTrailExportWords": "履歴, 操作, クリック, バグ, 再現, 診断, 書き出し, Issue",
   "commandUpdatesCheck": "アップデートを確認",
   "commandUpdatesCheckWords": "アップデート, バージョン, リリース, 新しい",
   "commandUpdatesLater": "後でアップデート",

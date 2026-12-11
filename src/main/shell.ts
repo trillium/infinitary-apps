@@ -235,6 +235,11 @@ export class Shell {
     return null;
   }
 
+  /** Which first mate the window shows: a kept one's id, or `OWN` for this computer's own. */
+  shownId(): string {
+    return this.shownView()?.id ?? OWN;
+  }
+
   /** Whether the window shows another first mate than this computer's own running here. */
   showsAnother(): boolean {
     return this.mode?.kind === "home" && this.mode.shown !== null;

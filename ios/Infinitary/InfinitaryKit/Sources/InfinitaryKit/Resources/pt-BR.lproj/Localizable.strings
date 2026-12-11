@@ -1255,6 +1255,8 @@
 "commandTaskEditTagsWords" = "etiquetas, etiqueta, tag, categoria, tipo, registro, tarefa";
 "commandTaskMoveComputer" = "Mover a tarefa para outro computador";
 "commandTaskMoveComputerWords" = "computador, máquina, mover, dispositivo, registro";
+"commandTrailExport" = "Exportar o histórico de interações";
+"commandTrailExportWords" = "histórico, interações, cliques, bug, reproduzir, diagnóstico, exportar, issue";
 "commandUpdatesCheck" = "Verificar atualizações";
 "commandUpdatesCheckWords" = "atualização, versão, lançamento, novo";
 "commandUpdatesLater" = "Atualizar mais tarde";
@@ -1680,11 +1682,17 @@
 "dialogChoose" = "Escolher";
 "dialogExport" = "Exportar";
 "dialogLeaveIt" = "Deixar assim";
+"dialogOk" = "OK";
 "dialogOnceClosedDetail" = "Use a janela dele. Se nenhuma janela apareceu, ele ainda pode estar terminando o trabalho, e você pode abrir o Infinitary aqui quando ele fechar.";
 "dialogOpenInDock" = "O Infinitary já está aberto.";
 "dialogOpenInDockDetail" = "Clique no Infinitary no Dock para mostrar a janela dele.";
 "dialogOpenOnceClosed" = "Abrir aqui quando fechar";
 "dialogSandboxOffPackageDetail" = "O sandbox mantém as páginas da web e os cartões separados do resto do seu computador. Este sistema não deixa o Infinitary criá-lo, como acontece em um contêiner, então o Infinitary roda sem ele.";
+"dialogShowInFolder" = "Mostrar na pasta";
+"dialogTrailNotSaved" = "Não foi possível salvar o histórico de interações.";
+"dialogTrailSaved" = "O histórico de interações foi salvo em Downloads como %1$@.";
+"dialogTrailSavedDetail" = "Ele traz o que você pressionou há pouco nesta janela, o que cada ação pediu ao seu imediato e como terminou. Anexe-o a uma issue para mostrar o que aconteceu.";
+"dialogTrailSavedWithoutFirstMate" = "Ele traz o que você pressionou há pouco nesta janela e como terminou, mas não a parte do seu imediato: %1$@";
 "displayXvfbFailed" = "O Xvfb está instalado neste computador, mas não conseguiu iniciar, e o Infinitary precisa dele para funcionar sem tela.";
 "displayXvfbFix" = "Corrija o que impede o Xvfb de iniciar e depois execute este comando de novo.";
 "displayXvfbSaid" = "O Xvfb disse: %1$@";
@@ -2366,6 +2374,7 @@
 "menuBrowserSelectAll" = "Selecionar Tudo";
 "menuCheckUpdates" = "Verificar atualizações…";
 "menuEditCut" = "Recortar";
+"menuExportTrail" = "Exportar histórico de interações…";
 "menuHelp" = "Ajuda";
 "menuKeyboardSettings" = "Ajustes do teclado…";
 "menuResetAllKeys" = "Redefinir todas as teclas…";
@@ -3724,6 +3733,7 @@
 "refuseNoPageToPointAt" = "Nenhuma página está sendo mostrada para apontar";
 "refuseNoPictureIsOpen" = "Abra primeiro uma imagem ou um arquivo de um cartão";
 "refuseNoReleaseNotesYet" = "Ainda não há notas de versão";
+"refuseNoTrailInABrowser" = "Só a janela do Infinitary guarda um histórico de interações";
 "refuseNoUpdateIsAvailable" = "Nenhuma atualização disponível";
 "refuseNoUpdateIsSavingWorkNow" = "Nenhuma atualização está salvando trabalho agora";
 "refuseNoUpdateWasLetGo" = "Nenhuma atualização foi deixada de lado";
@@ -6752,6 +6762,7 @@
 "viewReturnPasteSend" = "Enviar para %1$@";
 "viewSecretsUpdateThere" = "Atualize o Infinitary em %1$@ para gerenciar Segredos daqui.";
 "viewSignInAnotherUpdateThere" = "Atualize o Infinitary em %1$@ para trocar daqui a conta do Google de outro computador.";
+"viewTrailUpdateThere" = "Atualize o Infinitary em %1$@ para ler o histórico de interações dele daqui.";
 "viewWorkAppPlace" = "Este computador não pode fazer trabalho para %1$@: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.";
 "viewWorkBackgroundOff" = "Este computador não pode fazer trabalho para %1$@: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.";
 "viewWorkFolded" = "Trabalho deste computador: ver por quê";

@@ -1,0 +1,26 @@
+# An interaction trail of each press, exported from the Help menu
+
+- Status: kept (compared with upstream main bfa628bf0)
+- Commits: none yet; the commit that lands this change is named here once it lands
+- Upstream change: none
+- Present in the tree: `src/core/interactionTrail` `docs/interaction-trail.md`
+
+## What
+
+The window records each press: the control by its markup hooks, where it sits, what the window showed, each request it started, and whether it ended in success, a no-op or an error, with errors and their stacks tied to the press. One 16-character id follows the press from the window through the app's process to the first mate on another computer, which keeps its own side when it lists the `interaction-trail` contract change. Every record carries the app's version, build and system and the controlled first mate's version, and the app asks the first mate whether the pressed card and task exist there. Export Interaction Trail… in the Help menu, and the `trail.export` command, save the last ten minutes of both sides as one JSON file in Downloads.
+
+## Why
+
+A press that does nothing in a window controlling a first mate on another computer (Show the card on a Waiting-on-you card) left no record that could prove where it stopped or whether the two versions differed.
+
+## Where it lives
+
+src/core/interactionTrail, src/main/ipc/trail.ts, src/main/ipc/trailSelf.ts, src/preload/trail.ts, src/renderer/src/app/interactionTrail.ts, src/renderer/src/app/trailElement.ts, src/renderer/src/frameRealm/trailClicks.ts, src/shared/interactionTrail.ts, src/shared/contract-changes/interaction-trail.md, src/core/dispatcher/homeSelfHandlers.ts, docs/interaction-trail.md, the docs site's Get help page in every language; it also edits files shared with upstream: src/main/ipc/registry.ts (the invoke follower), src/main/ipc/index.ts, src/main/shell.ts (`shownId`), src/main/app.ts, src/main/appMenu.ts, src/main/view/viewBackend.ts, src/core/connection (connection.ts, connectionTypes.ts, stagedText.ts), src/core/devices/homeLink.ts, src/core/dispatcher.ts (its `inf:app:healthcheck` handler moved to `homeSelfHandlers.ts`, so the file stays under the size warning line), src/core/paths.ts, scripts/limits.ts, src/shared/connection.ts, src/shared/channels (shell.ts, upkeep.ts), src/shared/keyboardCommands.ts, src/shared/windowRun.ts, src/shared/windowApi.ts, src/shared/actionCoverage.ts, src/preload (api.ts, index.ts), src/renderer/src/main.tsx, src/renderer/src/frameRealm/runtime.tsx, src/renderer/src/plugins (panelActions.ts, frames/FrameMount.tsx), src/renderer/src/app (shellCommands.ts, commandRefusals.ts), and the catalogs and glossaries
+
+## Checked against upstream
+
+Upstream main bfa628bf0 has no path that records presses, ties a request to the press that started it, or exports such a record; its only correlation ids are the panel bridge's request ids.
+
+## For the merge
+
+Keep. Upstream changes to the invoke registry, `HomeLink.send`, the connection's `answer` or `packInvokeFrames` meet this change: keep the follower, the `trail` field and the contract change gate. An upstream edit to the `inf:app:healthcheck` handler in `src/core/dispatcher.ts` lands in `src/core/dispatcher/homeSelfHandlers.ts`.

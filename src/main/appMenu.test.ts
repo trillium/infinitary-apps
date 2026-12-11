@@ -67,6 +67,7 @@ describe("the Help menu", () => {
         accelerator: undefined,
       }),
       expect.objectContaining({ id: "feedback-start", label: "Send Feedback…" }),
+      expect.objectContaining({ id: "trail-export", label: "Export Interaction Trail…" }),
     ]);
     expect(submenu(menu[0]).map((entry) => entry.id ?? entry.role)).toEqual([
       "about",
@@ -103,6 +104,18 @@ describe("the Help menu", () => {
     expect(shell).toHaveBeenCalledWith("feedback.start");
   });
 
+  // The interaction trail's request: one press saves the last minutes of it to attach to an issue.
+  it("tells the page to export the interaction trail from Export Interaction Trail", () => {
+    const { shell, menuActions } = actions(false);
+    const [, , trail] = submenu(
+      appMenuTemplate(ELECTRON_MENU, DEFAULT_BINDINGS, menuActions).at(-1),
+    );
+    const click = trail?.click as (() => void) | undefined;
+    if (!click) throw new Error("Export Interaction Trail runs nothing");
+    click();
+    expect(shell).toHaveBeenCalledWith("trail.export");
+  });
+
   it("shows a key a person gave it in Keyboard settings", () => {
     const bindings = resolveBindings({
       ...DEFAULT_SAVED_KEYMAP,
@@ -126,6 +139,7 @@ describe("the Help menu", () => {
     expect(submenu(menu.at(-1)).map((entry) => entry.id ?? entry.type ?? entry.label)).toEqual([
       "whats-new",
       "feedback-start",
+      "trail-export",
       "separator",
       "normal",
     ]);

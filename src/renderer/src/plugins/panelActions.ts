@@ -1,3 +1,4 @@
+import { trailElementSchema } from "@shared/interactionTrail";
 import { PANEL_COMMAND_ID_MAX } from "@shared/keyboard";
 import { PANEL_KEPT_FILE_ID } from "@shared/personal/keptFiles";
 import {
@@ -11,8 +12,9 @@ import {
   PANEL_SERVER_ACTION,
   type PanelBodySaid,
 } from "@shared/plugins/frameDocument";
-import { PANEL_KEY_CLICK_ACTION } from "@shared/plugins/panelActionIds";
+import { PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION } from "@shared/plugins/panelActionIds";
 import { z } from "zod";
+import { framePressed } from "../app/interactionTrail";
 import { remindOfPanelClick } from "../app/keyReminderState";
 import { frameHoldsFocus } from "./frames/frameFocus";
 import { framePanelCardAction, PANEL_CARD_ACTIONS, PANEL_CARD_VIEW_ACTIONS } from "./panelCards";
@@ -40,7 +42,9 @@ import { frameTasksAction, PANEL_TASKS_ACTIONS, panelTasks } from "./panelTasks"
  * `integrations` for a panel the captain added or made, whose calls the core
  * checks against its own manifest, and `keys.clicked`, a mouse click on one
  * of its controls marked with one of its own commands, for the key reminder
- * (docs/keyboard.md, "The key reminder"). The frame's
+ * (docs/keyboard.md, "The key reminder"), and `trail.clicked`, a mouse click
+ * on any of its controls, for the interaction trail
+ * (docs/interaction-trail.md). The frame's
  * controller refuses any other id, and each handler checks its value like
  * any input from a panel.
  *
@@ -153,7 +157,7 @@ export function framePanelActions(page: FramePanelPage): {
     ...(showFile ? [PANEL_FILES_SHOW_ACTION] : []),
     ...(integrations ? [PANEL_INTEGRATIONS_ACTION] : []),
     // A draft is out of the captain's sight: no click of the captain's is ever on it.
-    ...(draft ? [] : [PANEL_KEY_CLICK_ACTION]),
+    ...(draft ? [] : [PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION]),
   ];
   return {
     actions,
@@ -175,6 +179,10 @@ export function framePanelActions(page: FramePanelPage): {
         const command = keyClickSchema.parse(value);
         // The click was the captain's own only while the page's frame holds the window's focus.
         if (await gate()) remindOfPanelClick(panel.id, command);
+        return undefined;
+      }
+      if (id === PANEL_TRAIL_CLICK_ACTION && !draft) {
+        framePressed(frame(), trailElementSchema.parse(value), panel.id);
         return undefined;
       }
       if (id === PANEL_BODY_ACTION && onBody) {

@@ -771,8 +771,8 @@ extension UIApplication {
 }
 
 /// Command-backslash turns the shown card over, as the latest line and Card at the back's head do. It is a UIKit key
-/// command on the root view controller, like the pager's chords, because a SwiftUI shortcut on those two buttons dropped
-/// out of the window's published key commands once a reading had started from ⌥⌘S and the app came back from a browser.
+/// command on the root view controller, like the pager's chords, because a SwiftUI shortcut there drops out of the
+/// window's published key commands once a reading starts from ⌥⌘S and the app comes back from another app.
 struct PhoneTurnKey: UIViewRepresentable {
     let turn: (() -> Void)?
 

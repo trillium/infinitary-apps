@@ -623,12 +623,7 @@ export function createCatalogDispatch({
               to: current,
             },
           );
-        // Use when reads its rules, not the account list, so it takes the setting trail below.
-      } else if (
-        name.startsWith("account-") &&
-        name !== "account-use-when" &&
-        ACTIONS[name].change
-      ) {
+      } else if (name.startsWith("account-") && ACTIONS[name].change) {
         const { value: said, step } = accountTrail(
           name,
           args,

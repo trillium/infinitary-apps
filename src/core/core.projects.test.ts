@@ -114,15 +114,15 @@ describe("the core, driven with no Electron in the process", () => {
       (await run("account-use-on", { accountId: account.id, projects: null })).accounts,
     ).toContainEqual({ id: account.id, useOn: null });
     const rule = { use: "rules", when: [{ k: "agents", max: 2 }] };
-    const ask = (value: unknown) =>
-      change.run({ action: "account-use-when", value, evidence: "captain asked" });
+    const ask = (value: object) => change.run({ action: "account-use-when", value, evidence: "x" });
+    await run("account-use-when", { accountId: account.id, rule: null });
     await run("account-use-when", { accountId: account.id, rule });
-    expect(core.services.settings.accountUseWhen()[account.id]).toEqual(rule);
-    expect((await ask({ accountId: "acct_x", rule, deviceId: "nowhere" })).text).toMatch(
-      /^No account/,
-    );
+    const titles = core.services.tasks.list().map((t) => t.title);
+    expect(titles).toContain(`account ${account.id} used by the rules, always`);
+    expect(titles).toContain(`account ${account.id} used by its rule`);
+    expect((await ask({ accountId: "acct_x", rule, deviceId: "d" })).text).toContain("No account");
     await ask({ accountId: account.id, rule: { use: "rules", when: [{ k: "agents", max: 21 }] } });
-    expect(core.services.settings.accountUseWhen()[account.id]).toEqual(rule);
+    expect(core.services.settings.accountUseWhen()).toEqual({ [account.id]: rule });
     await run("account-prefer", { provider: "xai", accountId: account.id, end: "hour" });
     expect(Object.keys(core.services.settings.preferEnds())).toEqual([account.id]);
     await run("account-prefer", { provider: "xai", accountId: null });

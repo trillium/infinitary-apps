@@ -1,6 +1,7 @@
 import type { TrailTarget, TrailWindowState } from "@shared/interactionTrail";
 import type { TrailPress } from "@shared/windowApi";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { traceFrameAction, windowMoved } from "./interactionTrail";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
@@ -98,7 +99,7 @@ describe("a frame's action and the press it belongs to", () => {
     const { begun, steps } = bridgeTrail(null);
     const answer = await traceFrameAction(
       null,
-      "tasks",
+      BUILTIN_PLUGIN_ID,
       "point.peekTask",
       { taskId: "FORK-104" },
       () => true,
@@ -115,6 +116,30 @@ describe("a frame's action and the press it belongs to", () => {
       expect.objectContaining({ via: "frame", element: "frame-action[action=approve]" }),
     ]);
     expect(steps).toEqual([{ id: CARD_BODY_PRESS, action: "approve", target: {} }]);
+  });
+
+  // A fixed bug: opening a card from a task record's Cards tab went unrecorded,
+  // since the record's body names no click of its own.
+  it("begins a press for a card opened from a task record's body", async () => {
+    const { begun, steps } = bridgeTrail(null);
+    await traceFrameAction(null, BUILTIN_PLUGIN_ID, "open-card", { id: "c-81d2" }, () => undefined);
+    expect(begun).toEqual([
+      expect.objectContaining({ via: "frame", element: "frame-action[action=open-card]" }),
+    ]);
+    expect(steps).toEqual([{ id: CARD_BODY_PRESS, action: "open-card", target: {} }]);
+  });
+
+  it("records nothing for a record body's disclosure toggle that no press came before", async () => {
+    const { begun, steps } = bridgeTrail(null);
+    await traceFrameAction(
+      null,
+      BUILTIN_PLUGIN_ID,
+      "record-sections",
+      { open: ["goal"] },
+      () => undefined,
+    );
+    expect(begun).toEqual([]);
+    expect(steps).toEqual([]);
   });
 
   // Item 7: whether the target card exists. A press on the board knows only

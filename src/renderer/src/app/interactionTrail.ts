@@ -5,6 +5,8 @@ import {
   trailElementSchema,
 } from "@shared/interactionTrail";
 import { PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION } from "@shared/plugins/panelActionIds";
+import { RECORD_BODY_PRESSES } from "../cards/recordBodyActions";
+import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { centerView, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
 import {
@@ -191,8 +193,10 @@ export function framePressed(frame: TrailElement | null, element: string, panel:
  * how it ended: answered, answered `false` (it declined, as a pointing
  * whose target is gone does), or refused. A panel's page names its own
  * presses (`framePressed`), so its actions only join one: a hover's peek,
- * a kept place or a drawn body is no press. A card body's frame names none,
- * so one of its declared actions with no press before it begins its own.
+ * a kept place or a drawn body is no press. A card body's frame and a task
+ * record's body name none, so a card body's declared action, or a record
+ * body's action only a click raises (`RECORD_BODY_PRESSES`), with no press
+ * before it begins its own.
  */
 export async function traceFrameAction<T>(
   frame: TrailElement | null,
@@ -210,7 +214,9 @@ export async function traceFrameAction<T>(
   // or task its action names is in the window.
   const state = id && aimed ? windowState(target) : undefined;
   // Only a card body's frame mounts as the host's own (`cards/PrototypeBody.tsx`).
-  if (!id && plugin === "host") {
+  const begins =
+    plugin === "host" || (plugin === BUILTIN_PLUGIN_ID && RECORD_BODY_PRESSES.has(action));
+  if (!id && begins) {
     const place = frame ? placeOf(frame) : {};
     const placed = { ...place, ...target };
     id = trail.begin({

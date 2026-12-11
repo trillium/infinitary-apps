@@ -1106,7 +1106,7 @@ struct PhoneCardPane: View {
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
         .onDisappear { CardSound.shared.stop(card: card.id) }
-        .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, readCardsAloud: readCardsAloud, start: startWaitingReading))
+        .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, start: startWaitingReading))
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.

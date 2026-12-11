@@ -74,7 +74,6 @@ struct PhoneCardReadingFollows: ViewModifier {
     let card: PhoneCard
     let shown: Bool
     let host: CardWebHost
-    let readCardsAloud: Bool
     let start: () -> Void
 
     func body(content: Content) -> some View {

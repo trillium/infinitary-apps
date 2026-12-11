@@ -7,7 +7,7 @@ import Testing
 struct CardReadingTests {
     // MARK: What is read
 
-    /// The review's finding: the strip's speed is written in the phone's own decimal mark (docs/i18n.md).
+    /// The strip's speed is written in the phone's own decimal mark (docs/i18n.md).
     @Test func theReadingSpeedUsesThePhonesDecimalMark() {
         #expect(PhoneFormats.decimal(1.25, locale: Locale(identifier: "de_DE")) == "1,25")
         #expect(PhoneFormats.decimal(1.25, locale: Locale(identifier: "en_US")) == "1.25")

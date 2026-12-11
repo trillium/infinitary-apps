@@ -16,7 +16,7 @@ import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
-import { usePhoneWidth } from "../../design/core/device";
+import { usePhoneWidth, useTouchOnly } from "../../design/core/device";
 import { IconButton } from "../../design/core/IconButton";
 import { useRestLabel } from "../../design/core/restLabel";
 import { StatusDot } from "../../design/core/StatusDot";
@@ -159,6 +159,7 @@ export function CardList({
 }: CardListProps) {
   const { labels } = useTaskKeyNames();
   const phone = usePhoneWidth();
+  const touchOnly = useTouchOnly();
   // A row's task can reach the board after the list drew; its key then widens the column.
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   const listRef = useRef<HTMLDivElement>(null);
@@ -219,6 +220,8 @@ export function CardList({
     <div
       data-card-list=""
       data-card-list-resting={resting ? "" : undefined}
+      // A touch-only device's rows show their quick actions at rest (`cardList.css`).
+      data-card-list-touch={touchOnly ? "" : undefined}
       inert={!resting && !column}
       aria-hidden={resting || column ? undefined : true}
       // The stage's depth wrapper moves the list (`CardLayer`); this only
@@ -598,7 +601,7 @@ function ListRow({
     : (entry.corner?.label ?? CARD_LEAVE[cardPresentation(entry)].label);
   return (
     // The listbox holds the keyboard (`aria-activedescendant`); the pointer
-    // presses a row, and its quick actions are the pointer's alone - the
+    // or a finger presses a row, and its quick actions are theirs alone - the
     // window's commands do the same from the keyboard on the lit row.
     // biome-ignore lint/a11y/useKeyWithClickEvents: the listbox above takes the keys.
     <div

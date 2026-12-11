@@ -88,6 +88,8 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.
 - **The view switch rests open.**
   On such a device the card view switch beside the pager shows every view it offers, its track and the lit view on its circle at all times (`ViewSegments` in `CardStack.tsx`), where a computer shows only the lit view until the pointer or the keyboard comes to it: a finger enters the switch only while it is down, so the other views would show only during a tap.
+- **A list row's quick actions rest shown.**
+  On such a device a card list row shows its Put aside minus, and a note's check, in place of the time it arrived at all times (`data-card-list-touch` in `CardList.tsx`, `cardList.css`), where a computer shows them only under the pointer: no pointer rests on a row there, and buttons hidden under the time would still take a tap where it reads, putting a card aside or marking a note done unseen.
 - **A wide table scrolls inside its card.**
   On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.
   The rule is in the card stylesheet the iPhone and Android apps' card hosts also carry (`CardHost.generated.js`), so a table scrolls there too.
@@ -105,7 +107,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The find field takes a line of its own.**
   Beside the conversation's heading and pills, or a card's kind chip, a head at 402 px has less than the 240 px the find field asks for, so Find in this card puts the field under them at the head line's whole width, with room for the words and its buttons clear of Maximize and Hide (design skill `components/cards/ResponseCard.prompt.md`, "Find in this card").
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/card-list-phone.test.tsx` the card list's rows, and `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest under touch emulation.
 
 ## A page that is not a secure context
 

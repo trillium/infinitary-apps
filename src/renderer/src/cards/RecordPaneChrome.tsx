@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
-import { useCardFindField } from "../design/cards/CardFind";
+import { FIND_FIELD_ROOM, useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
 import { ICON_BUTTON_SIZE } from "../design/core/IconButton";
 import { useCutWords } from "../design/core/overflowTitle";
@@ -159,7 +159,18 @@ export function RecordPaneChrome({
               {reading?.word ?? m.cardRecordLoading()}
             </Badge>
           </span>
-          {findField}
+          {findField && (
+            <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                minWidth: 0,
+                flex: `1 1 ${FIND_FIELD_ROOM}px`,
+              }}
+            >
+              {findField}
+            </span>
+          )}
           {!findField && reading?.reason && (
             <span
               data-record-status-reason=""

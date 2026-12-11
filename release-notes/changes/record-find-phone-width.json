@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "record-find-phone-width",
+      "kind": "fix",
+      "title": "Find in a task's record has room to type in a phone's browser",
+      "body": "In a phone's browser, Find in this card on a task's record or its Crewmate tab left the typed words no room beside the status pill, and drew its buttons over the pin and the card's own buttons. Where the head has too little room beside the status pill, the find field now takes a line of its own under it.",
+      "area": "cards",
+      "picture": {
+        "dark": "record-find-phone-width-dark.webp",
+        "light": "record-find-phone-width-light.webp",
+        "alt": "A task's record in a phone's browser with Find open: the status pill on the first line beside the pin and the card's buttons, and under it the find field with the typed word, its count and its buttons inside it"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

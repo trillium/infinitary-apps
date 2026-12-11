@@ -38,6 +38,9 @@ function setup(options: {
   active?: Active[];
   here?: boolean;
   pinned?: boolean;
+  /** Model ids an account's own Use when rule holds on this Mac, and when it next allows them. */
+  accountHeld?: string[];
+  accountUntil?: number;
 }) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
@@ -74,6 +77,13 @@ function setup(options: {
     quota,
     availableModels: () => [OPUS, GPT],
     modelRules: rules,
+    ...(options.accountHeld
+      ? {
+          servesRules: (_provider: string, _task?: string, id?: string) =>
+            !options.accountHeld?.includes(id ?? ""),
+          ruleWaitUntil: () => options.accountUntil,
+        }
+      : {}),
   });
   const preview = (shape: WorkShape, more: Partial<RouteOptions> = {}) =>
     router.preview("trim the log", shape, {
@@ -84,6 +94,7 @@ function setup(options: {
   return { preview, rules };
 }
 
+const at = (hour: number) => new Date(2026, 11, 9, hour, 0).getTime();
 const NIGHTS: ModelUseWhen = { when: [{ k: "hours", from: 23, to: 7, days: "every" }] };
 const key = (model: { provider: string; id: string }) => `${model.provider}/${model.id}`;
 
@@ -184,12 +195,17 @@ describe("a model's own Use when rule in routing", () => {
     expect(result.preferPassed).toBe("its Use when rule (hours 23:00-7:00 every)");
   });
 
-  it("reads no moment from other models' rules when the task names its model", () => {
-    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+  it("reads no moment from other models' rules when the task names a model its account holds", () => {
+    const { preview } = setup({
+      rules: { [key(OPUS)]: { when: [{ k: "hours", from: 15, to: 16, days: "every" }] } },
+      accountHeld: [GPT.id],
+      accountUntil: at(17),
+    });
     const { result } = preview(named(GPT.id));
-    expect(result.choice).toEqual(GPT);
-    expect(result.useWhenOnly).toBeUndefined();
-    expect(result.useWhenUntil).toBeUndefined();
+    expect(result.useWhenOnly).toBe(true);
+    // Opus opens at 15:00, but only Gpt was asked for, so the account's 17:00 is the wait.
+    expect(result.useWhenUntil).toBe(at(17));
+    expect(result.useWhenCause).toBeUndefined();
   });
 
   it("says a model set to Try first is preferred, so its rule is passed over", () => {
@@ -203,14 +219,38 @@ describe("a model's own Use when rule in routing", () => {
     expect(rules.state(OPUS)).toMatchObject({ ok: false, preferred: false });
   });
 
-  it("passes over a held model on a move, which routes among the models left", () => {
+  it("keeps a model a move already passed out, so the held one left waits", () => {
     const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
-    const { result } = preview(UNCLEAR, { only: () => true });
-    expect(result.choice).toEqual(GPT);
+    const { result } = preview(UNCLEAR, { only: (model) => model.id !== GPT.id });
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenCause).toBe("models");
+    expect(result.useWhenUntil).toBe(at(23));
   });
 
-  it("waits for the later of an account's and a model's moment on a computer's pool", () => {
-    const at = (hour: number) => new Date(2026, 11, 9, hour, 0).getTime();
+  it("waits for the later of an account's and a model's moment on this Mac", () => {
+    const { preview } = setup({
+      rules: {
+        [key(OPUS)]: NIGHTS,
+        [key(GPT)]: { when: [{ k: "hours", from: 21, to: 22, days: "every" }] },
+      },
+      accountHeld: [OPUS.id, GPT.id],
+      accountUntil: at(15),
+    });
+    const { result } = preview(UNCLEAR);
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenCause).toBe("both");
+    // Opus waits for 23:00, Gpt for 21:00: the account's 15:00 passes before either model opens.
+    expect(result.useWhenUntil).toBe(at(21));
+  });
+
+  it("says an account's rule alone when no model's own rule holds the task", () => {
+    const { preview } = setup({ rules: {}, accountHeld: [OPUS.id, GPT.id], accountUntil: at(15) });
+    const { result } = preview(UNCLEAR);
+    expect(result.useWhenUntil).toBe(at(15));
+    expect(result.useWhenCause).toBeUndefined();
+  });
+
+  it("waits for the later moment on a computer's pool, which lists held models as ruled out only", () => {
     const { preview } = setup({
       rules: {
         [key(OPUS)]: NIGHTS,
@@ -218,7 +258,7 @@ describe("a model's own Use when rule in routing", () => {
       },
     });
     const pool = {
-      available: [OPUS, GPT],
+      available: [],
       catalog: quota.latestModels()?.models ?? [],
       note: "a computer",
       leftOut: [OPUS, GPT],
@@ -227,9 +267,7 @@ describe("a model's own Use when rule in routing", () => {
     } as unknown as RouteOptions["pool"];
     const { result } = preview(UNCLEAR, { pool });
     expect(result.choice).toBeUndefined();
-    expect(result.useWhenOnly).toBe(true);
     expect(result.useWhenCause).toBe("both");
-    // Opus waits for 23:00, Gpt for 21:00: the account's 15:00 passes before either model opens.
     expect(result.useWhenUntil).toBe(at(21));
   });
 });

@@ -599,7 +599,7 @@ export class Router {
       : this.options.ruleWaitUntil?.(options.taskId);
     const releaseOf = (model: { provider: string; id: string }): number | undefined => {
       const byAccount = ruledOut.some((held) => sameOffering(held, model));
-      const byModel = modelRuledOut.some((held) => sameOffering(held, model));
+      const byModel = modelRuled(model);
       const moments = [
         ...(byAccount ? [accountUntil] : []),
         ...(byModel ? [modelUntil(model)] : []),
@@ -608,17 +608,18 @@ export class Router {
         ? undefined
         : Math.max(...(moments as number[]));
     };
-    const untils = modelId
-      ? ruledOut.length > 0
-        ? [accountUntil]
-        : []
-      : ruledOutAll.filter(pickable).map(releaseOf);
+    // A model an account's rule holds can hold its own rule too, so each is read for both.
+    const counted = modelId ? [] : ruledOutAll.filter(pickable);
+    const untils = modelId ? (ruledOut.length > 0 ? [accountUntil] : []) : counted.map(releaseOf);
     const useWhenUntil =
       useWhenOnly && untils.length > 0 && !untils.some((until) => until === undefined)
         ? Math.min(...(untils as number[]))
         : undefined;
-    const useWhenCause: RouteResult["useWhenCause"] =
-      modelRuledOut.length === 0 ? undefined : ruledOut.length === 0 ? "models" : "both";
+    const useWhenCause: RouteResult["useWhenCause"] = !counted.some(modelRuled)
+      ? undefined
+      : counted.some((model) => ruledOut.some((held) => sameOffering(held, model)))
+        ? "both"
+        : "models";
     const modelRuleReasons = modelRuledOut.flatMap((model) => {
       const verdict = modelVerdict(model);
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.

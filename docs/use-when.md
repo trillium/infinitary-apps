@@ -109,7 +109,7 @@ Agents at once counts the active tasks whose record names the model, across all 
 `Router.inputFor` reads it for every start, review and move, on this Mac's pool and on a computer's, beside Use on and an account's rules: a model whose rule does not hold is left out of the models routing may place and out of the levels' models, so the level steps as it does for a held model.
 A model the task names (`override_model_id`) or a Settings pin names still runs whatever its rule says (`named` in `inputFor`).
 Each model it leaves out is recorded in the routing reasons: `skipped <provider>/<id>: its Use when rule (<condition>)`.
-When rules (an account's, a model's, or both) leave no model, the result says `useWhenOnly`, with `useWhenUntil` only when every cause names a moment (the later of an account's and a model's when one model is held by both; a full cap names none) and `useWhenCause` naming `models` or `both` when a model's own rule is part of it, so the wait says no model, or no account or model, instead of no account.
+When rules (an account's, a model's, or both) leave no model, the result says `useWhenOnly`, with `useWhenUntil` only when every cause names a moment (the later of an account's and a model's moment when one model is held by both, each read from the model's own rule; a full cap names none) and `useWhenCause` naming `models` or `both` when a model's own rule is part of it, so the wait says no model, or no account or model, instead of no account.
 A task that names its model reads no moment from other models' rules; a review's preferred model held by a rule says so in `preferPassed`.
 `Router.routingState` reads each model's verdict, so a waiting task tries again once a rule holds.
 

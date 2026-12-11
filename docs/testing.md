@@ -140,6 +140,8 @@ Each browser session runs its files one after another in one page of one origin,
 It also collects the page's garbage, because each earlier file's window holds the browser's shared memory until a collection, and on Linux that memory is files in the temp folder that otherwise fill the disk.
 The page's pointer stays where the last file left it, so a test that reads a state the pointer changes, such as a hover, moves the pointer first.
 A test that changes the page in any other way, such as a device-metrics override through `cdp()`, puts it back before it ends.
+Chromium's touch emulation through `cdp()` cannot be put back: turning it off restores the browser's own pointer and hover, not the fine pointer and hover Playwright's headless launch sets, and a Linux runner with no mouse has neither, so every later file in the page reads as a phone's.
+A test of a device with no fine pointer and no hover answers the page's `matchMedia` in its own window instead (`tests/browser/view-switch-quiet.test.tsx`).
 The window talks to one shared fake of the bridge, `fakeBridge` (`tests/browser/bridge.ts`), built with the preload's own `createApi` (`src/preload/api.ts`), so the page holds the very API Electron exposes.
 Every request the window sends is read against the published contract's request schema, every answer and push a test gives against its answer or payload schema, and a shape the contract refuses fails the test.
 A request with no answer rejects and is listed in `unanswered`, so a test names every answer the screen it draws needs; so does a read with arguments the home did not read, such as a card's thread its seed's `asked` does not name.

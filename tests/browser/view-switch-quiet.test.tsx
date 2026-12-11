@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, expect, test } from "vitest";
-import { cdp, userEvent } from "vitest/browser";
+import { afterEach, expect, test, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import { CardStack, type CardStageView } from "../../src/renderer/src/design/cards/CardStack";
 
 /**
@@ -153,14 +153,29 @@ test("side by side every view on screen shows at rest, and the focused one carri
 // and taps them. A finger enters the switch just before it presses and leaves
 // just after it lifts, so a switch that opened only under a pointer showed the
 // other views only while a finger was down.
+//
+// The page answers its media as a phone's browser does instead of turning on
+// Chromium's touch emulation: turning that off again restores the browser's own
+// pointer and hover, not the fine pointer and hover Playwright's headless launch
+// sets, so on a Linux runner with no mouse every later file in the page read as
+// a phone's.
+const FINE_POINTER_OR_HOVER = /^\(\s*(any-)?(pointer:\s*fine|hover:\s*hover)\s*\)$/;
+
+/** The page's media as a device with no fine pointer and no hover answers them. */
+function readAsPhone() {
+  const own = window.matchMedia.bind(window);
+  return vi
+    .spyOn(window, "matchMedia")
+    .mockImplementation((query) =>
+      query.split(",").every((part) => FINE_POINTER_OR_HOVER.test(part.trim()))
+        ? own("not all")
+        : own(query),
+    );
+}
+
 test("on a device with no fine pointer and no hover the switch rests open, the view on screen marked, and stays open after a tap", async () => {
-  const session = cdp();
-  await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  const media = readAsPhone();
   try {
-    expect(
-      matchMedia("(any-pointer: fine), (any-hover: hover)").matches,
-      "the page reads as a phone's",
-    ).toBe(false);
     mount("stack");
     expect(look("stack")).toEqual({
       shown: true,
@@ -178,6 +193,6 @@ test("on a device with no fine pointer and no hover the switch rests open, the v
     expect(look("conversation").shown).toBe(true);
     expect(track()).toBe(TOKENS["--line-1"]);
   } finally {
-    await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+    media.mockRestore();
   }
 });

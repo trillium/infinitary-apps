@@ -57,4 +57,5 @@ The pool needs a Claude Code client on the target: the script warns when it find
 The app's login agent starts only in a logged-in session; where nobody is logged in the process check reports exit 3 and the app starts at the next login.
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
-`scripts/setup-remote.sh --dry-run` and `shellcheck` need no target. `tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0.
+`scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
+`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0.

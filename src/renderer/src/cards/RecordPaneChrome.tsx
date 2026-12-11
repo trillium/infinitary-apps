@@ -18,10 +18,22 @@ import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
+import { ICON_BUTTON_SIZE } from "../design/core/IconButton";
 import { useCutWords } from "../design/core/overflowTitle";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import type { RecordPillTone } from "./recordFooter";
 import { KeyedText } from "./TaskKey";
+
+/** The room between the head's pill, the words beside it and the corner. */
+const RECORD_HEAD_GAP = 10;
+
+/**
+ * The room in px a status reason asks for beside the pill when it is longer
+ * than one line there: a column of about 35 characters at `--text-sm`. With
+ * less room beside the pill, as at a phone's width, it moves under the pill
+ * onto a row of its own instead of wrapping a word or two a line.
+ */
+const STATUS_REASON_ROOM = 240;
 
 const keyText: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
@@ -37,11 +49,15 @@ const keyText: React.CSSProperties = {
 
 /**
  * Host chrome for the task record card. The status pill, its reason and the
- * task key share the top row: the pill's mark is the Tasks rail's own
- * lifecycle mark for the task, and the key gives way when the row is tight.
- * The title sits alone beneath, at the decision card's title size. Both
- * start on the card's one left edge, 20px in, where its facts, sections and
- * buttons start and where a decision card starts its own (FI3-1159). The
+ * task key share the line beside the corner: the pill's mark is the Tasks
+ * rail's own lifecycle mark for the task. The line wraps: the reason stays
+ * beside the pill where it fits there whole, or where the pill leaves it
+ * room to wrap (`STATUS_REASON_ROOM`), and otherwise takes the line under
+ * it, as at a phone's width; the key follows the reason where it fits whole,
+ * else it takes the next line, and gives way only on a line narrower than
+ * itself. The title sits alone beneath, at the decision card's title size.
+ * Both start on the card's one left edge, 20px in, where its facts, sections
+ * and buttons start and where a decision card starts its own (FI3-1159). The
  * model is not here: it is in the fact strip just above the action bar
  * (FI3-565 piece 2), read the way the crew summary reads it.
  */
@@ -100,48 +116,78 @@ export function RecordPaneChrome({
         data-record-chrome=""
         style={{
           display: "flex",
-          alignItems: "center",
-          gap: 10,
+          // The corner keeps the top right; the line beside it lines its
+          // first row up with the corner's buttons (below).
+          alignItems: "flex-start",
+          gap: RECORD_HEAD_GAP,
           // The card's one left edge, the decision card's own (FI3-1159).
           padding: "12px 10px 0 20px",
           flexShrink: 0,
           minWidth: 0,
         }}
       >
+        {/* The line beside the corner. The reason asks for its whole width
+            up to STATUS_REASON_ROOM and the key for its whole width, so one
+            with less room left on a row moves to the next row instead of
+            being squeezed: the reason into a column a word wide, the key to
+            nothing. */}
         <span
-          data-record-status={pillTone}
-          data-task-fact="status"
-          style={{ display: "inline-flex", flexShrink: 0 }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            columnGap: RECORD_HEAD_GAP,
+            rowGap: "var(--space-1)",
+            flex: 1,
+            minWidth: 0,
+          }}
         >
-          <Badge tone={pillTone} dot={false}>
-            {reading && <TaskStatusMark reading={reading} nativeTitle={false} />}
-            {reading?.word ?? m.cardRecordLoading()}
-          </Badge>
-        </span>
-        {findField}
-        {!findField && reading?.reason && (
+          {/* As tall as the corner's buttons, so the pill stays level with
+              them whatever the rows under it hold; only a reason that wraps
+              beside it makes its row taller. */}
           <span
-            data-record-status-reason=""
-            style={{
-              color:
-                reading.reason === "Checking whether it started" ||
-                reading.reason === "Still starting. You can keep working."
-                  ? "var(--fg-2)"
-                  : "var(--fg-3)",
-              fontSize: "var(--text-sm)",
-              minWidth: 0,
-              whiteSpace: "normal",
-              overflowWrap: "anywhere",
-            }}
+            aria-hidden="true"
+            style={{ height: ICON_BUTTON_SIZE, marginInlineEnd: -RECORD_HEAD_GAP }}
+          />
+          <span
+            data-record-status={pillTone}
+            data-task-fact="status"
+            style={{ display: "inline-flex", flexShrink: 0 }}
           >
-            {reading.reason}
+            <Badge tone={pillTone} dot={false}>
+              {reading && <TaskStatusMark reading={reading} nativeTitle={false} />}
+              {reading?.word ?? m.cardRecordLoading()}
+            </Badge>
           </span>
-        )}
-        {!findField && taskKey && (
-          <span data-record-key="" {...keyCut} style={{ ...keyText, flex: 1 }}>
-            {keyLink ?? shownKey}
-          </span>
-        )}
+          {findField}
+          {!findField && reading?.reason && (
+            <span
+              data-record-status-reason=""
+              style={{
+                color:
+                  reading.reason === "Checking whether it started" ||
+                  reading.reason === "Still starting. You can keep working."
+                    ? "var(--fg-2)"
+                    : "var(--fg-3)",
+                fontSize: "var(--text-sm)",
+                // It grows into the rest of its row, never past its words, so
+                // the key after it keeps its place where the words are short.
+                flex: `1 1 ${STATUS_REASON_ROOM}px`,
+                maxWidth: "max-content",
+                minWidth: 0,
+                whiteSpace: "normal",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {reading.reason}
+            </span>
+          )}
+          {!findField && taskKey && (
+            <span data-record-key="" {...keyCut} style={keyText}>
+              {keyLink ?? shownKey}
+            </span>
+          )}
+        </span>
         {/* One wrapper whether or not the pin shows, so the corner's Hide is
             never remounted when the record's facts load and a press holds. */}
         <span style={{ display: "inline-flex", alignItems: "center", marginInlineStart: "auto" }}>

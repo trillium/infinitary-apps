@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-version-card-phone-width",
+      "reason": "At a phone's width General's Version row puts its update buttons under its title when the two do not fit on one line, so the row ends with the other rows; it fixes the not yet released phone-width fit of the web view, whose own note web-view-fits-phone-width covers it."
+    }
+  ]
+}

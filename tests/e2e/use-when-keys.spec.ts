@@ -154,7 +154,7 @@ test("an account held by its agents rule reads full, stays skipped when preferre
     await expect(page.locator(`[data-use-when-preferred="${CLAUDE_CREW_ACCOUNT}"]`)).toBeVisible();
     await menuItem("why-account");
     const why = page.locator(`[data-use-when-why="${CLAUDE_CREW_ACCOUNT}"]`);
-    await expect(why).toContainText("its limit of 1 agent at once is reached");
+    await expect(why).toContainText(m.settingsUseWhenWhyAgents({ max: 1 }));
     await expect(why).not.toContainText(m.settingsUseWhenWhyPreferred());
 
     const listed = await page.evaluate(() => window.infinitary.accounts.list());

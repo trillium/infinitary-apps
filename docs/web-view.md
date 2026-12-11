@@ -95,10 +95,12 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The rails take no room.**
   Below 640 px the panel rails are hidden: a browser draws no panels, and the create-your-own slot's 300 px left the first-run heading and every other line on the stage about a hundred pixels.
 - **The top bar** keeps 16 px at its start, not the 80 px a Mac keeps clear for its window buttons.
+- **A card list row is two lines.**
+  The row's dot, kind chip, task key and time leave its title about 50 px at 402 px, one word and an ellipsis, so below 640 px they keep the first line and the whole title wraps on a line of its own under them, from the chip's edge to the row's end (`CardList.tsx`).
 - **The conversation's head** draws its heading and its Everything and Cards pills as the head line's own items, not one pair (`conversation.css`).
   Beside the card's corner buttons the line has about 220 px at 402 px, less than the pair needs, so the heading stays level with the corner and the pills move under it whole, on one line.
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, and `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, and `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, and `tests/browser/card-list-phone.test.tsx` the card list's rows.
 
 ## A page that is not a secure context
 
@@ -174,6 +176,6 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
-- Two phone-width faults the fit left: card list titles cut to one word, and General's Version card ending a few points past the other cards.
+- One phone-width fault the fit left: General's Version card ending a few points past the other cards.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

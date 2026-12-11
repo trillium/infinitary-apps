@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "web-view-phone-card-list-titles",
+      "kind": "fix",
+      "title": "The card list shows whole titles in a phone's browser",
+      "body": "In the web view on a phone, the card list cut each card's title to one word. Each row now keeps its kind, task and time on its first line and shows the whole title under them, wrapping onto more lines when it is long. The Mac window's list is unchanged.",
+      "area": "cards",
+      "picture": {
+        "dark": "web-view-phone-card-list-titles-dark.webp",
+        "light": "web-view-phone-card-list-titles-light.webp",
+        "alt": "Two rows of the card list in a phone's browser, each with its decision chip, task key and time on one line and its whole title wrapped onto two lines below"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

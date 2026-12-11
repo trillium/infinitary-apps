@@ -16,6 +16,7 @@ import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
+import { usePhoneWidth } from "../../design/core/device";
 import { IconButton } from "../../design/core/IconButton";
 import { useRestLabel } from "../../design/core/restLabel";
 import { StatusDot } from "../../design/core/StatusDot";
@@ -29,8 +30,8 @@ import "./cardList.css";
 /**
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
- * (one 44 px row each in the pager's order), and the cards put aside folded
- * at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
+ * (one row each in the pager's order: 44 px in a window, two lines below
+ * 640 px), and the cards put aside folded at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
  * the listbox's lit row (`cardIndex`), so the window's card commands act on
  * it, and opening a row shows that entry in front of the list.
  */
@@ -157,6 +158,7 @@ export function CardList({
   onBringBack,
 }: CardListProps) {
   const { labels } = useTaskKeyNames();
+  const phone = usePhoneWidth();
   // A row's task can reach the board after the list drew; its key then widens the column.
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   const listRef = useRef<HTMLDivElement>(null);
@@ -273,6 +275,7 @@ export function CardList({
               lit={index === litIndex}
               fresh={unreadIds.includes(entry.id)}
               working={workingIds.includes(entry.id)}
+              phone={phone}
               onPress={() => onOpen(index)}
               onPutAside={() => onPutAside(entry)}
               onDone={onDone}
@@ -322,6 +325,7 @@ export function CardList({
                   key={card.id}
                   card={card}
                   working={workingIds.includes(card.id)}
+                  phone={phone}
                   onPress={() => onBringBack(card)}
                 />
               ))}
@@ -468,11 +472,31 @@ const rowGrid: React.CSSProperties = {
   transition: "background-color var(--dur-fast) var(--ease-out)",
 };
 
+/**
+ * A row below 640 px (docs/web-view.md, "A phone's width"): the columns
+ * above leave a 402 px page's title about 50 px, one word, so the dot, chip,
+ * key and time keep the first line and the title wraps whole on the next,
+ * from the chip's edge to the row's end. Only the title cell is placed
+ * (`titleLine`); the others fill the first line in their order.
+ */
+const phoneRowGrid: React.CSSProperties = {
+  ...rowGrid,
+  gridTemplateColumns: `6px ${CHIP_WIDTH}px minmax(0, 1fr) ${QUICK_WIDTH}px`,
+  rowGap: "var(--space-1)",
+  height: "auto",
+  minHeight: ROW_HEIGHT,
+  padding: "var(--space-2) var(--space-3) var(--space-2) var(--space-4)",
+};
+
 const ellipsis: React.CSSProperties = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 };
+
+/** The title cell's line: one cut line beside the key, or its own wrapped line on a phone. */
+const titleLine = (phone: boolean): React.CSSProperties =>
+  phone ? { gridColumn: "2 / -1", gridRow: 2, overflowWrap: "anywhere" } : ellipsis;
 
 export function CardListHead({
   minimizeAllKeys,
@@ -543,6 +567,7 @@ function ListRow({
   lit,
   fresh,
   working,
+  phone,
   onPress,
   onPutAside,
   onDone,
@@ -553,6 +578,7 @@ function ListRow({
   lit: boolean;
   fresh: boolean;
   working: boolean;
+  phone: boolean;
   onPress: () => void;
   onPutAside: () => void;
   onDone: (card: Card) => void;
@@ -587,7 +613,7 @@ function ListRow({
       data-list-row-working={working ? "" : undefined}
       data-list-row-lit={lit ? "" : undefined}
       onClick={onPress}
-      style={rowGrid}
+      style={phone ? phoneRowGrid : rowGrid}
     >
       {mark === "working" ? (
         <WorkingDot id={workingId} />
@@ -622,7 +648,7 @@ function ListRow({
         <RowPriority facts={facts} />
         <RowKey facts={facts} />
       </span>
-      <span style={{ ...ellipsis, fontSize: "var(--text-sm)" }}>
+      <span style={{ ...titleLine(phone), fontSize: "var(--text-sm)" }}>
         <span
           data-list-row-title=""
           style={{
@@ -708,10 +734,12 @@ function ListRow({
 function AsideRow({
   card,
   working,
+  phone,
   onPress,
 }: {
   card: Card;
   working: boolean;
+  phone: boolean;
   onPress: () => void;
 }) {
   const row = useCardRow(card);
@@ -727,7 +755,7 @@ function AsideRow({
         all: "unset",
         boxSizing: "border-box",
         width: "100%",
-        ...rowGrid,
+        ...(phone ? phoneRowGrid : rowGrid),
         opacity: 0.72,
       }}
     >
@@ -749,7 +777,7 @@ function AsideRow({
         <RowPriority facts={row} />
         <RowKey facts={row} />
       </span>
-      <span style={{ ...ellipsis, fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
+      <span style={{ ...titleLine(phone), fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
         {row.title}
         {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
       </span>

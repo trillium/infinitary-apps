@@ -815,7 +815,7 @@ Copy the file into `~/.talon/user/`.
 - **Cards.**
   A card's own buttons (`cards.choice-1` to `-4`, `cards.done`, `cards.decline`) get no spoken name, so a misheard word never answers a card.
 - **Language.**
-  Command search matches the app's words in its own language, so the by-name commands serve an app set to English.
+  Command search also finds a command by its English words, so the by-name commands work in every language the app is set to.
 
 ## From outside the window
 

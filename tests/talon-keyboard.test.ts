@@ -7,12 +7,6 @@ import * as presets from "../src/shared/keyPresets";
 import * as panelCards from "../src/shared/plugins/panelCards";
 import * as windowRun from "../src/shared/windowRun";
 
-/**
- * Talon voice commands from the Vim preset (the captain's ask on FORK-198's
- * card): spoken names from the app's own command list, "when not typing"
- * handled, scoped so the fork build's bundle id matches too.
- */
-
 const modules = { keyboard, keymap, presets, panelCards } as unknown as KeyboardModules;
 // The Node project's typecheck does not list the renderer, so the command search rows load by a computed path.
 const rowsPath = "../src/renderer/src/app/commandRows";

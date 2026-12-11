@@ -30,6 +30,7 @@ Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot
 1. Reaches the target over ssh and refuses, with the reason, if it cannot, or if it does not run macOS on arm64 or x86_64.
 2. Chooses the build and refuses a build that lacks the target's architecture.
 3. Copies it to the config folder's `incoming/` over ssh (`rsync`, or a pipe for a zip).
+   The remote path is quoted for the target's shell, so a space in the config folder's path, the target's home or the bundle's name breaks nothing, with macOS's own rsync (openrsync) or rsync 3.
 4. Installs it into the apps folder.
    A copy that is already the same build (same `Info.plist` and `app.asar`) is left alone, so a second run changes nothing.
    Otherwise the existing bundle becomes `<name>.app.bak`, replacing an older `.bak`.
@@ -58,4 +59,4 @@ The app's login agent starts only in a logged-in session; where nobody is logged
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
-`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0.
+`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, and with a config folder whose path holds a space.

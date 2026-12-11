@@ -215,8 +215,13 @@ conf="$(remote "d=$(sq "$conf_expr"); [ -n \"\$d\" ] || d=\"\$HOME/.infinitary-s
 say "config folder on $host: $conf"
 if [ -d "$app" ]; then
   command -v rsync >/dev/null 2>&1 || die "rsync is not installed here"
-  rsync -a --delete -e "ssh -o BatchMode=yes -o ConnectTimeout=10 ${ssh_extra[*]+"${ssh_extra[*]}"}" \
-    "$app/" "$host:$conf/incoming/$app_name/" || die "copying the build to $host failed"
+  # macOS's rsync (openrsync, which has no --protect-args) hands the remote path
+  # to the target's shell as written, so it is quoted like every other remote
+  # path. RSYNC_OLD_ARGS=1 stops rsync 3.2.4 and later from escaping those quotes
+  # as well, which copies into a folder named after them; RSYNC_PROTECT_ARGS=0
+  # keeps an older rsync 3 from sending -s, which openrsync refuses.
+  RSYNC_OLD_ARGS=1 RSYNC_PROTECT_ARGS=0 rsync -a --delete -e "ssh -o BatchMode=yes -o ConnectTimeout=10 ${ssh_extra[*]+"${ssh_extra[*]}"}" \
+    "$app/" "$host:$(sq "$conf/incoming/$app_name/")" || die "copying the build to $host failed"
 else
   "${ssh_cmd[@]}" -- "$host" "rm -rf $(sq "$conf/incoming/unzipped") && mkdir -p $(sq "$conf/incoming/unzipped")" || die "cannot prepare the incoming folder"
   "${ssh_cmd[@]}" -- "$host" "cat > $(sq "$conf/incoming/build.zip")" <"$app" || die "copying the build to $host failed"

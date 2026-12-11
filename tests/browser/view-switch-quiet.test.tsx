@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { cdp, userEvent } from "vitest/browser";
 import { CardStack, type CardStageView } from "../../src/renderer/src/design/cards/CardStack";
 
 /**
@@ -147,4 +147,37 @@ test("side by side every view on screen shows at rest, and the focused one carri
   expect(look("list")).toEqual({ shown: true, color: TOKENS["--fg-1"], ground: TOKENS["--bg-3"] });
   expect(getComputedStyle(line()).backgroundColor).toBe(TOKENS["--fg-1"]);
   expect(accentFree()).toEqual([]);
+});
+
+// Source: the goal that a phone's browser finds List and Conversation by sight
+// and taps them. A finger enters the switch just before it presses and leaves
+// just after it lifts, so a switch that opened only under a pointer showed the
+// other views only while a finger was down.
+test("on a device with no fine pointer and no hover the switch rests open, the view on screen marked, and stays open after a tap", async () => {
+  const session = cdp();
+  await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  try {
+    expect(
+      matchMedia("(any-pointer: fine), (any-hover: hover)").matches,
+      "the page reads as a phone's",
+    ).toBe(false);
+    mount("stack");
+    expect(look("stack")).toEqual({
+      shown: true,
+      color: TOKENS["--fg-1"],
+      ground: TOKENS["--bg-3"],
+    });
+    expect(look("list")).toMatchObject({ shown: true, color: TOKENS["--fg-3"] });
+    expect(look("conversation")).toMatchObject({ shown: true, color: TOKENS["--fg-3"] });
+    expect(track()).toBe(TOKENS["--line-1"]);
+    expect(accentFree()).toEqual([]);
+
+    await userEvent.click(button("list"));
+    await userEvent.unhover(group());
+    expect(look("list").shown).toBe(true);
+    expect(look("conversation").shown).toBe(true);
+    expect(track()).toBe(TOKENS["--line-1"]);
+  } finally {
+    await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  }
 });

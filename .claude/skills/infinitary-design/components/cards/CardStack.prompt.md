@@ -137,6 +137,7 @@ The switch is a quiet control hung left of the centred pager, `--space-2` from i
 Nothing in it draws in `--accent`, which the row keeps for a new card.
 At rest it shows only the lit segment, the view on the stage, `--fg-3` and pressed (`aria-pressed`), with no outline or fill; the others keep their room unseen, so nothing moves.
 The pointer over the switch, or the keyboard's focus in it, brings the others in at `--fg-3` over `--dur-fast`, draws a 1 px `--line-1` hairline track at `--radius-pill` with 1 px inside it, and turns the lit segment `--fg-1` on a `--bg-3` circle; a press with the pointer leaves it closed once the pointer goes.
+On a device with no fine pointer and no hover, such as a phone's browser (`useTouchOnly`), it rests open, as under the pointer: a finger is over the switch only while it is down, so the other views could not be found by sight.
 Each icon is drawn on a 16-unit grid in 1 px round-ended lines on half-unit coordinates, so every line fills whole pixels at one device pixel per point: a dotted list, a card with one behind it, and a chat bubble with its tail at the bottom middle.
 The floating card window draws no switch: it always shows the stack, and ⇧⌘U does nothing there.
 Each segment's label is its view's name; an unlit List or Stack segment carries ⇧⌘U where that key goes, and Conversation carries Open the conversation's key.

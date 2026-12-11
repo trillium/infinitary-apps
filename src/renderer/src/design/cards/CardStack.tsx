@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Badge } from "../core/Badge";
+import { useTouchOnly } from "../core/device";
 import { IconButton } from "../core/IconButton";
 import { useRestLabel } from "../core/restLabel";
 import { motionEase, motionToken } from "../motion";
@@ -103,11 +104,16 @@ const FOCUSED_LINE: React.CSSProperties = {
  * over the switch or the keyboard in it brings in the others, the hairline
  * track and the lit views' fill. The hidden ones keep their room, so nothing
  * moves as they come in.
+ *
+ * A device with no fine pointer and no hover, such as a phone's browser,
+ * keeps it open: a finger enters just before it presses and leaves just
+ * after it lifts, so the others would show only while a finger is down.
  */
 function ViewSegments({ viewSwitch }: { viewSwitch: CardViewSwitch }) {
+  const touchOnly = useTouchOnly();
   const [pointer, setPointer] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
-  const open = pointer || keyboard;
+  const open = touchOnly || pointer || keyboard;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a row of toggle buttons, not a form's fieldset
     <span

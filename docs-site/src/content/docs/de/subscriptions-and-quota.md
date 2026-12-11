@@ -250,7 +250,7 @@ Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** od
 
 Jedes Modell in **Modelle** hat in seinem Fenster, das sich von seiner Schaltfläche aus öffnet, eine Zeile **Verwenden wenn**.
 Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten und Tage**, **Agenten gleichzeitig** und **Niemand da**.
-**Agenten gleichzeitig** zählt jedes Crewmitglied und jede Prüfung, die auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
+**Agenten gleichzeitig** zählt jedes Crewmitglied und jedes Review, das auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
 Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
 Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
 Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.

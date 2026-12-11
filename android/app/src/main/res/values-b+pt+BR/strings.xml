@@ -4154,12 +4154,28 @@
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseWhenWait">Aguardando: até %1$s, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <string name="placeUseWhenWaitAny">Aguardando: até %1$s, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitAnyOpen">Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModels">Aguardando: até %1$s, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModelsOpen">Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
     <string name="planNeedEvent">%1$s chegar</string>
     <string name="planNeedPartApproved">a parte %1$s for aprovada para mesclagem</string>
@@ -7398,10 +7414,11 @@
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
-    <string name="settingsUseWhenModelEditNone">Sem condições: o roteamento pode atribuir trabalho a ele sempre que estiver pronto.</string>
+    <string name="settingsUseWhenModelEditNone">Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.</string>
     <string name="settingsUseWhenModelHintAgents">Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.</string>
     <string name="settingsUseWhenModelNotSaved">Não foi possível salvar a regra. Tente novamente.</string>
     <string name="settingsUseWhenModelWhyAllowed">A regra dele o permite agora.</string>
+    <string name="settingsUseWhenModelWhyPinned">Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.</string>
     <string name="settingsUseWhenModelWhyTitle">Por que este modelo</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>

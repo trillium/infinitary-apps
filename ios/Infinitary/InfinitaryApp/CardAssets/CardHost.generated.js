@@ -84769,6 +84769,211 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
   }
+  function placeUseWhenWaitAny(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى ${time2} لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis ${time2} darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta ${time2}, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à ${time2}, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: ${time2} まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+      case "ko":
+        return `대기 중: ${time2}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até ${time2}, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+      case "ru":
+        return `Ожидание: до ${time2} ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến ${time2}, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在 ${time2} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在 ${time2} 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮. It starts by itself then.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
+  }
+  function placeUseWhenWaitAnyDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
+  function placeUseWhenWaitAnyLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى يوم لاحق لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta otro día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: 後日になるまで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。`;
+      case "ko":
+        return `대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.`;
+      case "ru":
+        return `Ожидание: до другого дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在之後的某一天之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ á ļáţéŕ ðáý. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitAnyOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: لا يُسمح الآن لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.`;
+      case "de":
+        return `Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.`;
+      case "es":
+        return `Esperando: ahora mismo, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.`;
+      case "fr":
+        return `En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.`;
+      case "ja":
+        return `待機中: 現在、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントかモデルが出たら自動で始まります。`;
+      case "ko":
+        return `대기 중: 지금은 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.`;
+      case "ru":
+        return `Ожидание: сейчас ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт или такая модель появится.`;
+      case "vi":
+        return `Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.`;
+      case "zh-Hans":
+        return `等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。`;
+      case "zh-Hant":
+        return `等待中：目前可用的帳號和模型依「使用時機」規則都不允許執行此任務。一旦有帳號或模型允許，會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ŕîĝĥţ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
+  }
   function placeUseWhenWaitDays(input2) {
     const count = formatNumber(input2.count);
     const time2 = input2.time;
@@ -84910,6 +85115,211 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModels(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى ${time2} لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis ${time2} darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta ${time2}, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à ${time2}, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: ${time2} まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+      case "ko":
+        return `대기 중: ${time2}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até ${time2}, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+      case "ru":
+        return `Ожидание: до ${time2} ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến ${time2}, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在 ${time2} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在 ${time2} 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮. It starts by itself then.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModelsDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
+  function placeUseWhenWaitModelsLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: 後日になるまで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。`;
+      case "ko":
+        return `대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.`;
+      case "ru":
+        return `Ожидание: до другого дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ á ļáţéŕ ðáý. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModelsOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.`;
+      case "de":
+        return `Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.`;
+      case "es":
+        return `Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.`;
+      case "fr":
+        return `En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.`;
+      case "ja":
+        return `待機中: 現在、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるモデルが出たら自動で始まります。`;
+      case "ko":
+        return `대기 중: 지금은 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.`;
+      case "ru":
+        return `Ожидание: сейчас ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такая модель появится.`;
+      case "vi":
+        return `Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.`;
+      case "zh-Hans":
+        return `等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。`;
+      case "zh-Hant":
+        return `等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ŕîĝĥţ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
   }
   function placeUseWhenWaitOpen() {
     switch (currentLanguage()) {
@@ -182284,58 +182694,58 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUseWhenModelEditNone() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا شروط: يجوز للتوجيه إسناد العمل إليه متى كان جاهزًا.`;
+        return `لا شروط: يجوز إسناد العمل إليه متى كان جاهزًا.`;
       case "de":
-        return `Keine Bedingungen: Das Routing darf Arbeit darauf legen, sobald es bereit ist.`;
+        return `Keine Bedingungen: Arbeit darf darauf verteilt werden, sobald es bereit ist.`;
       case "es":
-        return `Sin condiciones: el enrutamiento puede asignarle trabajo siempre que esté listo.`;
+        return `Sin condiciones: se le puede asignar trabajo siempre que esté listo.`;
       case "fr":
-        return `Aucune condition : le routage peut lui confier du travail dès qu'il est prêt.`;
+        return `Aucune condition : du travail peut lui être confié dès qu'il est prêt.`;
       case "ja":
-        return `条件なし：準備ができ次第、ルーティングが作業を割り当てられます。`;
+        return `条件なし：準備ができ次第、作業を割り当てられます。`;
       case "ko":
-        return `조건 없음: 준비되면 언제든 라우팅이 작업을 배정할 수 있습니다.`;
+        return `조건 없음: 준비되면 언제든 작업을 배정할 수 있습니다.`;
       case "pt-BR":
-        return `Sem condições: o roteamento pode atribuir trabalho a ele sempre que estiver pronto.`;
+        return `Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.`;
       case "ru":
-        return `Без условий: маршрутизация может отдавать ей работу, когда она готова.`;
+        return `Без условий: ей можно отдавать работу, когда она готова.`;
       case "vi":
-        return `Không có điều kiện: định tuyến có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.`;
+        return `Không có điều kiện: có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.`;
       case "zh-Hans":
-        return `没有条件：只要准备就绪，路由就可以把工作分给它。`;
+        return `没有条件：只要准备就绪，就可以把工作分配给它。`;
       case "zh-Hant":
-        return `沒有條件：只要準備就緒，路由就可以把工作分給它。`;
+        return `沒有條件：只要準備就緒，就可以把工作分配給它。`;
       case "en-XA":
-        return `[Ñö çöñðîţîöñš: ŕöûţîñĝ ɱáý þļáçé ŵöŕķ öñ îţ ŵĥéñéṽéŕ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö çöñðîţîöñš: áĝéñţš ɱáý ƀé þļáçéð öñ îţ ŵĥéñéṽéŕ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No conditions: routing may place work on it whenever it is ready.‬`;
+        return `‮No conditions: agents may be placed on it whenever it is ready.‬`;
     }
-    return `No conditions: routing may place work on it whenever it is ready.`;
+    return `No conditions: agents may be placed on it whenever it is ready.`;
   }
   function settingsUseWhenModelHintAgents() {
     switch (currentLanguage()) {
       case "ar":
         return `يحسب أفراد الطاقم وعمليات المراجعة العاملة على هذا النموذج عبر جميع حساباته. تحتفظ المهمة الجارية بمكانها.`;
       case "de":
-        return `Zählt Crewmitglieder und Prüfungen, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.`;
+        return `Zählt Crewmitglieder und Reviews, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.`;
       case "es":
         return `Cuenta los tripulantes y las revisiones que trabajan en este modelo, en todas sus cuentas. Una tarea en curso conserva su plaza.`;
       case "fr":
         return `Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.`;
       case "ja":
-        return `このモデルで作業中のクルーとレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。`;
+        return `このモデルで作業中の乗組員とレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。`;
       case "ko":
-        return `이 모델에서 작업 중인 크루원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.`;
+        return `이 모델에서 작업 중인 선원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.`;
       case "pt-BR":
         return `Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.`;
       case "ru":
-        return `Считает участников экипажа и проверки, работающие на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.`;
+        return `Считает членов экипажа и ревью, работающих на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.`;
       case "vi":
-        return `Đếm các thành viên phi hành đoàn và lượt đánh giá đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.`;
+        return `Đếm các thủy thủ và lượt rà soát đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.`;
       case "zh-Hans":
-        return `统计在此模型上工作的船员和审阅数量，涵盖它的所有账号。正在运行的任务保留其名额。`;
+        return `统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。`;
       case "zh-Hant":
-        return `統計在此模型上工作的船員與審閱數量，涵蓋它的所有帳號。執行中的任務保留其名額。`;
+        return `統計在此模型上工作的船員與審查數量，涵蓋它的所有帳號。執行中的任務保留其名額。`;
       case "en-XA":
         return `[Çöûñţš çŕéŵɱáţéš áñð ŕéṽîéŵš ŵöŕķîñĝ öñ ţĥîš ɱöðéļ, áçŕöšš áļļ îţš áççöûñţš. Å ŕûññîñĝ ţášķ ķééþš îţš šļöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -182404,6 +182814,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its rule allows it now.‬`;
     }
     return `Its rule allows it now.`;
+  }
+  function settingsUseWhenModelWhyPinned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبطتَه على «جرّب أولاً»، فلا تُطبَّق قواعده.`;
+      case "de":
+        return `Du hast es auf „Zuerst versuchen“ gesetzt, daher werden seine Regeln übergangen.`;
+      case "es":
+        return `Lo marcaste como «Probar primero», así que se pasan por alto sus reglas.`;
+      case "fr":
+        return `Vous l'avez réglé sur « Essayer en priorité », donc ses règles sont ignorées.`;
+      case "ja":
+        return `「優先して試す」に設定しているため、このモデルのルールは見送られます。`;
+      case "ko":
+        return `'먼저 시도'로 설정했으므로 이 모델의 규칙은 건너뜁니다.`;
+      case "pt-BR":
+        return `Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.`;
+      case "ru":
+        return `Вы выбрали для неё «Пробовать первой», поэтому её правила пропускаются.`;
+      case "vi":
+        return `Bạn đã đặt nó là “Thử trước”, nên quy tắc của nó được bỏ qua.`;
+      case "zh-Hans":
+        return `你把它设为“优先尝试”，所以它的规则会被跳过。`;
+      case "zh-Hant":
+        return `你把它設為「優先嘗試」，所以它的規則會被略過。`;
+      case "en-XA":
+        return `[Ýöû šéţ îţ ţö Ţŕý ƒîŕšţ, šö îţš ŕûļéš áŕé þáššéð öṽéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You set it to Try first, so its rules are passed over.‬`;
+    }
+    return `You set it to Try first, so its rules are passed over.`;
   }
   function settingsUseWhenModelWhyTitle() {
     switch (currentLanguage()) {
@@ -209134,8 +209575,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseOnNoneHere,
     placeUseOnWait,
     placeUseWhenWait,
+    placeUseWhenWaitAny,
+    placeUseWhenWaitAnyDays,
+    placeUseWhenWaitAnyLater,
+    placeUseWhenWaitAnyOpen,
     placeUseWhenWaitDays,
     placeUseWhenWaitLater,
+    placeUseWhenWaitModels,
+    placeUseWhenWaitModelsDays,
+    placeUseWhenWaitModelsLater,
+    placeUseWhenWaitModelsOpen,
     placeUseWhenWaitOpen,
     planNeedEvent,
     planNeedPartApproved,
@@ -212022,6 +212471,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenModelHintAgents,
     settingsUseWhenModelNotSaved,
     settingsUseWhenModelWhyAllowed,
+    settingsUseWhenModelWhyPinned,
     settingsUseWhenModelWhyTitle,
     settingsUseWhenPreferHour,
     settingsUseWhenPreferSwitched,
@@ -215087,8 +215537,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
     "placeUseWhenWait": ["time"],
+    "placeUseWhenWaitAny": ["time"],
+    "placeUseWhenWaitAnyDays": ["count", "time"],
+    "placeUseWhenWaitAnyLater": [],
+    "placeUseWhenWaitAnyOpen": [],
     "placeUseWhenWaitDays": ["count", "time"],
     "placeUseWhenWaitLater": [],
+    "placeUseWhenWaitModels": ["time"],
+    "placeUseWhenWaitModelsDays": ["count", "time"],
+    "placeUseWhenWaitModelsLater": [],
+    "placeUseWhenWaitModelsOpen": [],
     "placeUseWhenWaitOpen": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
@@ -217975,6 +218433,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenModelHintAgents": [],
     "settingsUseWhenModelNotSaved": [],
     "settingsUseWhenModelWhyAllowed": [],
+    "settingsUseWhenModelWhyPinned": [],
     "settingsUseWhenModelWhyTitle": [],
     "settingsUseWhenPreferHour": ["time"],
     "settingsUseWhenPreferSwitched": [],

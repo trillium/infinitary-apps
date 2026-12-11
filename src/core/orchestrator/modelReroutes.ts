@@ -349,7 +349,7 @@ export class ModelReroutes {
         !passed.has(offeringKey(model)) &&
         failed?.has(offeringKey(model)) !== true;
       let useOnOnly = false; // The newest look found none as Use on alone keeps them out.
-      let useWhen: { until?: number } | undefined; // Or as Use when alone does.
+      let useWhen: { until?: number; cause?: "models" | "both" } | undefined; // Or as Use when alone does.
       let approvalOnly: RouteResult["approvalOnly"]; // Or as the crew's approval mode alone does.
       const look = (on = prepared) => {
         const preview = router.preview(record.prompt, shape, { ...on, only, taskId });
@@ -361,6 +361,7 @@ export class ModelReroutes {
                 ...(preview.result.useWhenUntil !== undefined
                   ? { until: preview.result.useWhenUntil }
                   : {}),
+                ...(preview.result.useWhenCause ? { cause: preview.result.useWhenCause } : {}),
               }
             : undefined;
         approvalOnly = choice ? undefined : preview.result.approvalOnly;
@@ -505,6 +506,7 @@ export class ModelReroutes {
               ? {
                   useWhenOnly: true as const,
                   ...(useWhen.until !== undefined ? { useWhenUntil: useWhen.until } : {}),
+                  ...(useWhen.cause ? { useWhenCause: useWhen.cause } : {}),
                 }
               : {}),
             ...(approvalOnly ? { approvalOnly } : {}),

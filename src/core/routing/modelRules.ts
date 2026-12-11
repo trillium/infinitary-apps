@@ -19,6 +19,8 @@ export type ModelRuleSource = {
   hereNow(): boolean;
   lastHereAt(): number | undefined;
   now(): number;
+  /** Whether the captain set the model to Try first, which passes over its rule. */
+  pinned?(model: { provider: string; id: string }): boolean;
 };
 
 type ModelRef = { provider: string; id: string };
@@ -59,6 +61,10 @@ export class ModelRules {
 
   /** What a row says of the model now: its verdict and the agents working on it. */
   state(model: ModelRef): ModelRuleState {
+    // A model set to Try first runs whatever its rule says, as routing reads it.
+    if (this.source.pinned?.(model)) {
+      return { ok: true, agents: this.agentsOn(model), preferred: true };
+    }
     const verdict = this.verdict(model);
     return {
       ok: verdict.ok,

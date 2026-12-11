@@ -27,13 +27,17 @@ export function limitWaitFor(
   core: Pick<CrewCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
   routed:
-    | Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">
+    | Pick<
+        RouteResult,
+        "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
+      >
     | undefined,
   now: number,
 ): PlacementWait | undefined {
   // Only Claude takes a crewmate outside Full access (`RouteResult.approvalOnly`).
   if (routed?.approvalOnly) return placementCrewActionsWait();
-  if (routed?.useWhenOnly) return placementUseWhenWait(routed.useWhenUntil, now);
+  if (routed?.useWhenOnly)
+    return placementUseWhenWait(routed.useWhenUntil, now, routed.useWhenCause);
   if (!routed?.useOnOnly) return undefined;
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : undefined;
@@ -52,7 +56,10 @@ export function heldWithNoModel(
   core: CrewCore,
   before: TaskRecord,
   routed:
-    | Pick<RouteResult, "useOnOnly" | "approvalOnly" | "choice" | "useWhenOnly" | "useWhenUntil">
+    | Pick<
+        RouteResult,
+        "useOnOnly" | "approvalOnly" | "choice" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
+      >
     | undefined,
   ignoreAsk: boolean,
 ): boolean {
@@ -69,7 +76,10 @@ export function heldWithNoModel(
 export function heldForUseOn(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">,
+  routed: Pick<
+    RouteResult,
+    "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
+  >,
   ignoreAsk: boolean,
 ): boolean {
   const wait = limitWaitFor(core, before, routed, core.now());

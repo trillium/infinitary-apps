@@ -4020,11 +4020,25 @@
     <string name="placeUseOnNoneHere">Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseOnWait">Wartet: Kein Konto, das sie nutzen könnte, darf %1$s ausführen. Füge %1$s unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseWhenWait">Wartet: Bis %1$s darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitAny">Wartet: Bis %1$s darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+        <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitAnyOpen">Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
         <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitModels">Wartet: Bis %1$s darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+        <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitModelsOpen">Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="placeUseWhenWaitOpen">Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="planNeedEvent">%1$s da ist</string>
     <string name="planNeedPartApproved">Teil %1$s zum Zusammenführen freigegeben ist</string>
@@ -7174,10 +7188,11 @@
     <string name="settingsUseWhenMenuPreferHour">Eine Stunde für Crew-Arbeit bevorzugen</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
-    <string name="settingsUseWhenModelEditNone">Keine Bedingungen: Das Routing darf Arbeit darauf legen, sobald es bereit ist.</string>
-    <string name="settingsUseWhenModelHintAgents">Zählt Crewmitglieder und Prüfungen, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.</string>
+    <string name="settingsUseWhenModelEditNone">Keine Bedingungen: Arbeit darf darauf verteilt werden, sobald es bereit ist.</string>
+    <string name="settingsUseWhenModelHintAgents">Zählt Crewmitglieder und Reviews, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.</string>
     <string name="settingsUseWhenModelNotSaved">Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
     <string name="settingsUseWhenModelWhyAllowed">Seine Regel erlaubt es jetzt.</string>
+    <string name="settingsUseWhenModelWhyPinned">Du hast es auf „Zuerst versuchen“ gesetzt, daher werden seine Regeln übergangen.</string>
     <string name="settingsUseWhenModelWhyTitle">Warum dieses Modell</string>
     <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest.</string>

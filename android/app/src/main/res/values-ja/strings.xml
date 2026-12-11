@@ -3886,10 +3886,22 @@
     <string name="placeUseOnNoneHere">このコンピュータには、このプロジェクトの作業を実行できるアカウントがありません。設定 → インテリジェンス で、どれかのアカウントの使用先にこのプロジェクトを加えてください。</string>
     <string name="placeUseOnWait">待機中: 使えるアカウントのうち %1$s を実行できるものがありません。設定 → インテリジェンス で、どれかのアカウントの使用先に %1$s を加えてください。</string>
     <string name="placeUseWhenWait">待機中: %1$s まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</string>
+    <string name="placeUseWhenWaitAny">待機中: %1$s まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">待機中: %1$s日後の%2$s まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">待機中: 後日になるまで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。</string>
+    <string name="placeUseWhenWaitAnyOpen">待機中: 現在、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントかモデルが出たら自動で始まります。</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">待機中: %1$s日後の%2$s まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</item>
     </plurals>
     <string name="placeUseWhenWaitLater">待機中: 後日になるまで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。</string>
+    <string name="placeUseWhenWaitModels">待機中: %1$s まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">待機中: %1$s日後の%2$s まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">待機中: 後日になるまで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。</string>
+    <string name="placeUseWhenWaitModelsOpen">待機中: 現在、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるモデルが出たら自動で始まります。</string>
     <string name="placeUseWhenWaitOpen">待機中: 現在、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントが出たら自動で始まります。</string>
     <string name="planNeedEvent">%1$sが届く</string>
     <string name="planNeedPartApproved">パート%1$sのマージが承認される</string>
@@ -6950,10 +6962,11 @@
     <string name="settingsUseWhenMenuPreferHour">乗組員の作業で1時間優先</string>
     <string name="settingsUseWhenMenuUseWhen">使用条件…</string>
     <string name="settingsUseWhenMenuWhy">このアカウントの理由</string>
-    <string name="settingsUseWhenModelEditNone">条件なし：準備ができ次第、ルーティングが作業を割り当てられます。</string>
-    <string name="settingsUseWhenModelHintAgents">このモデルで作業中のクルーとレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。</string>
+    <string name="settingsUseWhenModelEditNone">条件なし：準備ができ次第、作業を割り当てられます。</string>
+    <string name="settingsUseWhenModelHintAgents">このモデルで作業中の乗組員とレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。</string>
     <string name="settingsUseWhenModelNotSaved">ルールを保存できませんでした。もう一度お試しください。</string>
     <string name="settingsUseWhenModelWhyAllowed">このルールでは今は使えます。</string>
+    <string name="settingsUseWhenModelWhyPinned">「優先して試す」に設定しているため、このモデルのルールは見送られます。</string>
     <string name="settingsUseWhenModelWhyTitle">このモデルが選ばれた理由</string>
     <string name="settingsUseWhenPreferHour">%1$sまで、乗組員の作業はここで始まります。</string>
     <string name="settingsUseWhenPreferSwitched">元に戻すまで、乗組員の作業はここで始まります。</string>

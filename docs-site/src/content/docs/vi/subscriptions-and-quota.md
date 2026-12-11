@@ -250,7 +250,7 @@ Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm
 
 Mỗi mô hình trong **Mô hình** có một dòng **Dùng khi** trong bảng của nó, mở ra từ nút của nó.
 Dòng này đặt lúc nào định tuyến được giao việc cho mô hình đó: **Giờ và ngày**, **Tác tử cùng lúc** và **Không có ai ở đây**.
-**Tác tử cùng lúc** đếm mọi thành viên phi hành đoàn và lượt đánh giá đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
+**Tác tử cùng lúc** đếm mọi thủy thủ và lượt rà soát đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
 Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
 Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
 Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.

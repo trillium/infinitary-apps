@@ -1,4 +1,6 @@
 import type { ModelUseWhen } from "@shared/modelUseWhen";
+import { placementUseWhenWait } from "@shared/placement";
+import { servedModelKey } from "@shared/quota";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { QuotaService } from "../quota/quotaService";
@@ -61,6 +63,10 @@ function setup(options: {
     hereNow: () => options.here ?? false,
     lastHereAt: () => undefined,
     now: () => now.getTime(),
+    pinned: (model) =>
+      settings
+        .getRoutingSettings()
+        .pins.some((pin) => servedModelKey(pin) === servedModelKey(model)),
   });
   const router = new Router({
     decisions: new DecisionStore(db),
@@ -111,6 +117,11 @@ describe("a model's own Use when rule in routing", () => {
     expect(result.choice).toBeUndefined();
     expect(result.useWhenOnly).toBe(true);
     expect(result.useWhenUntil).toBe(new Date(2026, 11, 9, 21, 0).getTime());
+    expect(result.useWhenCause).toBe("models");
+    expect(
+      placementUseWhenWait(result.useWhenUntil, new Date(2026, 11, 9, 14, 0).getTime(), "models")
+        .words,
+    ).toContain("no model it could use");
   });
 
   it("holds a model with a full agent cap, counting every task on it but the one being placed", () => {
@@ -163,5 +174,31 @@ describe("a model's own Use when rule in routing", () => {
       pinned: true,
     });
     expect(preview(UNCLEAR).result.choice).toEqual(GPT);
+  });
+
+  it("names a held review model's rule when it passes over the preferred model", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+    const { result } = preview({ ...UNCLEAR, review_model: key(OPUS) });
+    expect(result.choice).toEqual(GPT);
+    expect(result.preferPassed).toBe("its Use when rule (hours 23:00-7:00 every)");
+  });
+
+  it("reads no moment from other models' rules when the task names its model", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+    const { result } = preview(named(GPT.id));
+    expect(result.choice).toEqual(GPT);
+    expect(result.useWhenOnly).toBeUndefined();
+    expect(result.useWhenUntil).toBeUndefined();
+  });
+
+  it("says a model set to Try first is preferred, so its rule is passed over", () => {
+    const rule = { when: [{ k: "away", minutes: 10 }] } as ModelUseWhen;
+    const { rules } = setup({
+      rules: { [key(GPT)]: rule, [key(OPUS)]: rule },
+      here: true,
+      pinned: true,
+    });
+    expect(rules.state(GPT)).toMatchObject({ ok: true, preferred: true });
+    expect(rules.state(OPUS)).toMatchObject({ ok: false, preferred: false });
   });
 });

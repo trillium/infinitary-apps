@@ -3482,7 +3482,13 @@
 "placeUseOnNoneHere" = "Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.";
 "placeUseOnWait" = "Aguardando: nenhuma conta que ela poderia usar pode rodar %1$@. Adicione %1$@ ao “Usar em” de uma conta em Ajustes → Inteligência.";
 "placeUseWhenWait" = "Aguardando: até %1$@, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.";
+"placeUseWhenWaitAny" = "Aguardando: até %1$@, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.";
+"placeUseWhenWaitAnyLater" = "Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.";
+"placeUseWhenWaitAnyOpen" = "Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.";
 "placeUseWhenWaitLater" = "Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.";
+"placeUseWhenWaitModels" = "Aguardando: até %1$@, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.";
+"placeUseWhenWaitModelsLater" = "Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.";
+"placeUseWhenWaitModelsOpen" = "Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.";
 "placeUseWhenWaitOpen" = "Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.";
 "planNeedEvent" = "%1$@ chegar";
 "planNeedPartApproved" = "a parte %1$@ for aprovada para mesclagem";
@@ -6276,10 +6282,11 @@
 "settingsUseWhenMenuPreferHour" = "Preferir para o trabalho da tripulação por uma hora";
 "settingsUseWhenMenuUseWhen" = "Usar quando…";
 "settingsUseWhenMenuWhy" = "Por que esta conta";
-"settingsUseWhenModelEditNone" = "Sem condições: o roteamento pode atribuir trabalho a ele sempre que estiver pronto.";
+"settingsUseWhenModelEditNone" = "Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.";
 "settingsUseWhenModelHintAgents" = "Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.";
 "settingsUseWhenModelNotSaved" = "Não foi possível salvar a regra. Tente novamente.";
 "settingsUseWhenModelWhyAllowed" = "A regra dele o permite agora.";
+"settingsUseWhenModelWhyPinned" = "Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.";
 "settingsUseWhenModelWhyTitle" = "Por que este modelo";
 "settingsUseWhenPreferHour" = "O trabalho da tripulação começa aqui até %1$@.";
 "settingsUseWhenPreferSwitched" = "O trabalho da tripulação começa aqui até você voltar.";

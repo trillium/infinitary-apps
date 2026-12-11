@@ -2,7 +2,7 @@ import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { servedProviderOf } from "@shared/quota";
+import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
@@ -129,6 +129,10 @@ export function startHomeRouting(options: {
     hereNow: () => someone()?.any() ?? false,
     lastHereAt: () => someone()?.lastHereAt(ticker.now()),
     now: ticker.now,
+    pinned: (model) =>
+      settings
+        .getRoutingSettings()
+        .pins.some((pin) => servedModelKey(pin) === servedModelKey(model)),
   });
   const slots = new ModelSlots({
     modelRules,

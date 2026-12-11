@@ -4154,12 +4154,28 @@
     <string name="placeUseOnNoneHere">Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.</string>
     <string name="placeUseOnWait">Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar %1$s. Añade %1$s al «Usar en» de una cuenta en Configuración → Inteligencia.</string>
     <string name="placeUseWhenWait">Esperando: hasta %1$s, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <string name="placeUseWhenWaitAny">Esperando: hasta %1$s, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Esperando: hasta %2$s, dentro de %1$s día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+        <item quantity="many">Esperando: hasta %2$s, dentro de %1$s de días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+        <item quantity="other">Esperando: hasta %2$s, dentro de %1$s días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Esperando: hasta otro día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <string name="placeUseWhenWaitAnyOpen">Esperando: ahora mismo, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Esperando: hasta %2$s, dentro de %1$s día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
         <item quantity="many">Esperando: hasta %2$s, dentro de %1$s de días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
         <item quantity="other">Esperando: hasta %2$s, dentro de %1$s días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Esperando: hasta otro día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <string name="placeUseWhenWaitModels">Esperando: hasta %1$s, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Esperando: hasta %2$s, dentro de %1$s día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+        <item quantity="many">Esperando: hasta %2$s, dentro de %1$s de días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+        <item quantity="other">Esperando: hasta %2$s, dentro de %1$s días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <string name="placeUseWhenWaitModelsOpen">Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.</string>
     <string name="placeUseWhenWaitOpen">Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.</string>
     <string name="planNeedEvent">llegue %1$s</string>
     <string name="planNeedPartApproved">la parte %1$s se apruebe para fusionar</string>
@@ -7398,10 +7414,11 @@
     <string name="settingsUseWhenMenuPreferHour">Preferir para el trabajo de la tripulación durante una hora</string>
     <string name="settingsUseWhenMenuUseWhen">Usar cuando…</string>
     <string name="settingsUseWhenMenuWhy">Por qué esta cuenta</string>
-    <string name="settingsUseWhenModelEditNone">Sin condiciones: el enrutamiento puede asignarle trabajo siempre que esté listo.</string>
+    <string name="settingsUseWhenModelEditNone">Sin condiciones: se le puede asignar trabajo siempre que esté listo.</string>
     <string name="settingsUseWhenModelHintAgents">Cuenta los tripulantes y las revisiones que trabajan en este modelo, en todas sus cuentas. Una tarea en curso conserva su plaza.</string>
     <string name="settingsUseWhenModelNotSaved">No se pudo guardar la regla. Inténtalo de nuevo.</string>
     <string name="settingsUseWhenModelWhyAllowed">Su regla lo permite ahora.</string>
+    <string name="settingsUseWhenModelWhyPinned">Lo marcaste como «Probar primero», así que se pasan por alto sus reglas.</string>
     <string name="settingsUseWhenModelWhyTitle">Por qué este modelo</string>
     <string name="settingsUseWhenPreferHour">El trabajo de la tripulación empieza aquí hasta %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">El trabajo de la tripulación empieza aquí hasta que vuelvas atrás.</string>

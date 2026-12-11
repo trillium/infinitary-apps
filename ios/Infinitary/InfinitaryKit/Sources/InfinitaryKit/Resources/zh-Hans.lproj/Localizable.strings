@@ -3482,7 +3482,13 @@
 "placeUseOnNoneHere" = "这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。";
 "placeUseOnWait" = "等待中：可用的账户都不能运行 %1$@。在 设置 → 智能 中把 %1$@ 加入某个账户的“用于”。";
 "placeUseWhenWait" = "等待中：在 %1$@ 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAny" = "等待中：在 %1$@ 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyLater" = "等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyOpen" = "等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。";
 "placeUseWhenWaitLater" = "等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModels" = "等待中：在 %1$@ 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsLater" = "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。";
 "planNeedEvent" = "%1$@到来";
 "planNeedPartApproved" = "第 %1$@ 部分获准合并";
@@ -6276,10 +6282,11 @@
 "settingsUseWhenMenuPreferHour" = "优先用于船员工作一小时";
 "settingsUseWhenMenuUseWhen" = "使用时机…";
 "settingsUseWhenMenuWhy" = "为何用这个账户";
-"settingsUseWhenModelEditNone" = "没有条件：只要准备就绪，路由就可以把工作分给它。";
-"settingsUseWhenModelHintAgents" = "统计在此模型上工作的船员和审阅数量，涵盖它的所有账号。正在运行的任务保留其名额。";
+"settingsUseWhenModelEditNone" = "没有条件：只要准备就绪，就可以把工作分配给它。";
+"settingsUseWhenModelHintAgents" = "统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。";
 "settingsUseWhenModelNotSaved" = "无法保存规则。请重试。";
 "settingsUseWhenModelWhyAllowed" = "它的规则现在允许使用。";
+"settingsUseWhenModelWhyPinned" = "你把它设为“优先尝试”，所以它的规则会被跳过。";
 "settingsUseWhenModelWhyTitle" = "为什么选这个模型";
 "settingsUseWhenPreferHour" = "到 %1$@ 为止，船员工作都从这里开始。";
 "settingsUseWhenPreferSwitched" = "直到你切换回来，船员工作都从这里开始。";

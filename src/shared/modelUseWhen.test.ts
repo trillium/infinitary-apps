@@ -26,7 +26,7 @@ describe("a model's Use when rule", () => {
     expect(verdict).toMatchObject({ ok: false, until: new Date(2026, 11, 9, 23, 0).getTime() });
   });
 
-  it("stops at its cap of agents and never reads a preference", () => {
+  it("stops at its cap of agents", () => {
     const rule = { when: [{ k: "agents" as const, max: 2 }] };
     expect(evaluateModelRule(rule, { ...facts, agents: 1 }).ok).toBe(true);
     expect(evaluateModelRule(rule, { ...facts, agents: 2 }).ok).toBe(false);

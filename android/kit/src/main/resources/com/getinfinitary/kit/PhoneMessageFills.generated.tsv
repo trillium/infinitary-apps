@@ -3615,8 +3615,16 @@ placeThisComputer
 placeUseOnNoneHere		
 placeUseOnWait	project	
 placeUseWhenWait	time	
+placeUseWhenWaitAny	time	
+placeUseWhenWaitAnyDays	count,time	count
+placeUseWhenWaitAnyLater		
+placeUseWhenWaitAnyOpen		
 placeUseWhenWaitDays	count,time	count
 placeUseWhenWaitLater		
+placeUseWhenWaitModels	time	
+placeUseWhenWaitModelsDays	count,time	count
+placeUseWhenWaitModelsLater		
+placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	
@@ -6503,6 +6511,7 @@ settingsUseWhenModelEditNone
 settingsUseWhenModelHintAgents		
 settingsUseWhenModelNotSaved		
 settingsUseWhenModelWhyAllowed		
+settingsUseWhenModelWhyPinned		
 settingsUseWhenModelWhyTitle		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		

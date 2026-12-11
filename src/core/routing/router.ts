@@ -81,6 +81,8 @@ export type RouteResult = {
    */
   useWhenOnly?: true;
   useWhenUntil?: number;
+  /** Which rules hold the task, when its models' own rules do: unset means its accounts' alone. */
+  useWhenCause?: "models" | "both";
   /**
    * Set when the crew's approval mode alone (`Router` option `crewMode`)
    * keeps from the task every model it could take where it runs, or the one
@@ -482,6 +484,10 @@ export class Router {
       }
       return verdict;
     };
+    const sameOffering = (
+      a: { provider: string; id: string },
+      b: { provider: string; id: string },
+    ) => offeringKey(a) === offeringKey(b);
     const modelRuled = (model: { provider: string; id: string }) => !modelVerdict(model).ok;
     const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
@@ -520,7 +526,7 @@ export class Router {
     const available = kept(pooled);
     // What Use on alone keeps from this task: the models it would route among but for that.
     const leftOut = options.pool
-      ? kept(options.pool.leftOut ?? [])
+      ? keptBeyondRules(options.pool.leftOut ?? [])
       : forTask
         ? pooled.filter(
             (model) =>
@@ -543,7 +549,7 @@ export class Router {
     const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
     // What Use when alone keeps out: Use on allows the model, its rules do not.
     const ruledOut = options.pool
-      ? kept(options.pool.ruledOut ?? [])
+      ? keptBeyondRules(options.pool.ruledOut ?? [])
       : leftOut.filter((model) => useOnAllows?.(model) !== false);
     const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
     // R0's tier is whichever slot the named model sits in; a model in no
@@ -571,7 +577,10 @@ export class Router {
       : noneLeft && useOnLeft.some(pickable);
     // What a model's own rule alone keeps out: everything else would serve it.
     const modelRuledOut = modelRules ? keptBeyondRules(pooled).filter(modelRuled) : [];
-    const ruledOutAll = [...ruledOut, ...modelRuledOut];
+    const ruledOutAll = [
+      ...ruledOut,
+      ...modelRuledOut.filter((model) => !ruledOut.some((held) => sameOffering(held, model))),
+    ];
     const useWhenOnly =
       !useOnOnly &&
       (modelId
@@ -582,23 +591,34 @@ export class Router {
       const verdict = modelVerdict(model);
       return verdict.ok ? undefined : verdict.until;
     };
-    // Every cause must name a moment, or no clock decides when work may start.
-    const untils = [
-      ...(ruledOut.length > 0
-        ? [options.pool ? options.pool.ruleUntil : this.options.ruleWaitUntil?.(options.taskId)]
-        : []),
-      ...(modelRuledOut.some(pickable)
-        ? [
-            modelRuledOut.filter(pickable).every((model) => modelUntil(model) !== undefined)
-              ? Math.min(...modelRuledOut.filter(pickable).map((model) => modelUntil(model) as number))
-              : undefined,
-          ]
-        : []),
-    ];
+    // A model held by its account's rule and its own waits for the later moment.
+    // Without a named model, only the models a pick can reach count: the others
+    // never take this turn, so their rules say nothing about when it may start.
+    const accountUntil = options.pool
+      ? options.pool.ruleUntil
+      : this.options.ruleWaitUntil?.(options.taskId);
+    const releaseOf = (model: { provider: string; id: string }): number | undefined => {
+      const byAccount = ruledOut.some((held) => sameOffering(held, model));
+      const byModel = modelRuledOut.some((held) => sameOffering(held, model));
+      const moments = [
+        ...(byAccount ? [accountUntil] : []),
+        ...(byModel ? [modelUntil(model)] : []),
+      ];
+      return moments.length === 0 || moments.some((moment) => moment === undefined)
+        ? undefined
+        : Math.max(...(moments as number[]));
+    };
+    const untils = modelId
+      ? ruledOut.length > 0
+        ? [accountUntil]
+        : []
+      : ruledOutAll.filter(pickable).map(releaseOf);
     const useWhenUntil =
       useWhenOnly && untils.length > 0 && !untils.some((until) => until === undefined)
         ? Math.min(...(untils as number[]))
         : undefined;
+    const useWhenCause: RouteResult["useWhenCause"] =
+      modelRuledOut.length === 0 ? undefined : ruledOut.length === 0 ? "models" : "both";
     const modelRuleReasons = modelRuledOut.flatMap((model) => {
       const verdict = modelVerdict(model);
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
@@ -668,9 +688,14 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      useWhenCause,
       modelRuleReasons,
       approvalOnly,
       preferMissing: Boolean(shape.review_model && !prefer),
+      preferHeld: shape.review_model
+        ? ruledOutAll.find((model) => offeringKey(model) === shape.review_model)
+        : undefined,
+      modelVerdict,
       pooled,
     };
   }
@@ -689,15 +714,24 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      useWhenCause,
       modelRuleReasons,
       approvalOnly,
       preferMissing,
+      preferHeld,
+      modelVerdict,
       pooled,
     } = this.inputFor(prompt, shape, options);
     const decision = route(input);
     decision.reasons.push(...modelRuleReasons);
     if (preferMissing) {
-      decision.preferPassed = "no sign-in serves it here";
+      const held = preferHeld ? modelVerdict(preferHeld) : undefined;
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      decision.preferPassed = preferHeld
+        ? held && !held.ok
+          ? `its Use when rule (${held.why})`
+          : "its account's Use when rule"
+        : "no sign-in serves it here";
       decision.reasons.push(
         `passed over the preferred ${shape.review_model}: ${decision.preferPassed}`,
       );
@@ -770,6 +804,7 @@ export class Router {
         ? {
             useWhenOnly: true as const,
             ...(useWhenUntil !== undefined ? { useWhenUntil } : {}),
+            ...(useWhenCause ? { useWhenCause } : {}),
           }
         : {}),
       ...(approvalOnly ? { approvalOnly } : {}),

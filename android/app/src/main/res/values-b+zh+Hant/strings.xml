@@ -3886,10 +3886,22 @@
     <string name="placeUseOnNoneHere">這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → 智慧等級 中把這個專案加入某個帳號的「用於」。</string>
     <string name="placeUseOnWait">等待中：可用的帳號都不能執行 %1$s。在 設定 → 智慧等級 中把 %1$s 加入某個帳號的「用於」。</string>
     <string name="placeUseWhenWait">等待中：在 %1$s 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <string name="placeUseWhenWaitAny">等待中：在 %1$s 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">等待中：在 %1$s天後的%2$s 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">等待中：在之後的某一天之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <string name="placeUseWhenWaitAnyOpen">等待中：目前可用的帳號和模型依「使用時機」規則都不允許執行此任務。一旦有帳號或模型允許，會自動開始。</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">等待中：在 %1$s天後的%2$s 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</item>
     </plurals>
     <string name="placeUseWhenWaitLater">等待中：在之後的某一天之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <string name="placeUseWhenWaitModels">等待中：在 %1$s 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">等待中：在 %1$s天後的%2$s 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <string name="placeUseWhenWaitModelsOpen">等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。</string>
     <string name="placeUseWhenWaitOpen">等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。</string>
     <string name="planNeedEvent">%1$s到來</string>
     <string name="planNeedPartApproved">第 %1$s 部分獲准合併</string>
@@ -6950,10 +6962,11 @@
     <string name="settingsUseWhenMenuPreferHour">優先用於船員工作一小時</string>
     <string name="settingsUseWhenMenuUseWhen">使用時機…</string>
     <string name="settingsUseWhenMenuWhy">為何用這個帳號</string>
-    <string name="settingsUseWhenModelEditNone">沒有條件：只要準備就緒，路由就可以把工作分給它。</string>
-    <string name="settingsUseWhenModelHintAgents">統計在此模型上工作的船員與審閱數量，涵蓋它的所有帳號。執行中的任務保留其名額。</string>
+    <string name="settingsUseWhenModelEditNone">沒有條件：只要準備就緒，就可以把工作分配給它。</string>
+    <string name="settingsUseWhenModelHintAgents">統計在此模型上工作的船員與審查數量，涵蓋它的所有帳號。執行中的任務保留其名額。</string>
     <string name="settingsUseWhenModelNotSaved">無法儲存規則。請再試一次。</string>
     <string name="settingsUseWhenModelWhyAllowed">它的規則現在允許使用。</string>
+    <string name="settingsUseWhenModelWhyPinned">你把它設為「優先嘗試」，所以它的規則會被略過。</string>
     <string name="settingsUseWhenModelWhyTitle">為什麼選這個模型</string>
     <string name="settingsUseWhenPreferHour">到 %1$s 為止，船員工作都從這裡開始。</string>
     <string name="settingsUseWhenPreferSwitched">直到你切換回來，船員工作都從這裡開始。</string>

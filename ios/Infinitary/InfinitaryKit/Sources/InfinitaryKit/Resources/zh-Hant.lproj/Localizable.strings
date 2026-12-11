@@ -3482,7 +3482,13 @@
 "placeUseOnNoneHere" = "這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → 智慧等級 中把這個專案加入某個帳號的「用於」。";
 "placeUseOnWait" = "等待中：可用的帳號都不能執行 %1$@。在 設定 → 智慧等級 中把 %1$@ 加入某個帳號的「用於」。";
 "placeUseWhenWait" = "等待中：在 %1$@ 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitAny" = "等待中：在 %1$@ 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitAnyLater" = "等待中：在之後的某一天之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitAnyOpen" = "等待中：目前可用的帳號和模型依「使用時機」規則都不允許執行此任務。一旦有帳號或模型允許，會自動開始。";
 "placeUseWhenWaitLater" = "等待中：在之後的某一天之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitModels" = "等待中：在 %1$@ 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitModelsLater" = "等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
+"placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。";
 "planNeedEvent" = "%1$@到來";
 "planNeedPartApproved" = "第 %1$@ 部分獲准合併";
@@ -6276,10 +6282,11 @@
 "settingsUseWhenMenuPreferHour" = "優先用於船員工作一小時";
 "settingsUseWhenMenuUseWhen" = "使用時機…";
 "settingsUseWhenMenuWhy" = "為何用這個帳號";
-"settingsUseWhenModelEditNone" = "沒有條件：只要準備就緒，路由就可以把工作分給它。";
-"settingsUseWhenModelHintAgents" = "統計在此模型上工作的船員與審閱數量，涵蓋它的所有帳號。執行中的任務保留其名額。";
+"settingsUseWhenModelEditNone" = "沒有條件：只要準備就緒，就可以把工作分配給它。";
+"settingsUseWhenModelHintAgents" = "統計在此模型上工作的船員與審查數量，涵蓋它的所有帳號。執行中的任務保留其名額。";
 "settingsUseWhenModelNotSaved" = "無法儲存規則。請再試一次。";
 "settingsUseWhenModelWhyAllowed" = "它的規則現在允許使用。";
+"settingsUseWhenModelWhyPinned" = "你把它設為「優先嘗試」，所以它的規則會被略過。";
 "settingsUseWhenModelWhyTitle" = "為什麼選這個模型";
 "settingsUseWhenPreferHour" = "到 %1$@ 為止，船員工作都從這裡開始。";
 "settingsUseWhenPreferSwitched" = "直到你切換回來，船員工作都從這裡開始。";

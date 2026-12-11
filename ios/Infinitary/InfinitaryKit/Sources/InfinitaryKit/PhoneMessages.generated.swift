@@ -3621,8 +3621,16 @@ public enum PhoneMessages {
     public static func `placeUseOnNoneHere`() -> String { PhoneWords.format("placeUseOnNoneHere", []) }
     public static func `placeUseOnWait`(`project`: String) -> String { PhoneWords.format("placeUseOnWait", [`project`]) }
     public static func `placeUseWhenWait`(`time`: String) -> String { PhoneWords.format("placeUseWhenWait", [`time`]) }
+    public static func `placeUseWhenWaitAny`(`time`: String) -> String { PhoneWords.format("placeUseWhenWaitAny", [`time`]) }
+    public static func `placeUseWhenWaitAnyDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitAnyDays", [`count`, `time`]) }
+    public static func `placeUseWhenWaitAnyLater`() -> String { PhoneWords.format("placeUseWhenWaitAnyLater", []) }
+    public static func `placeUseWhenWaitAnyOpen`() -> String { PhoneWords.format("placeUseWhenWaitAnyOpen", []) }
     public static func `placeUseWhenWaitDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitDays", [`count`, `time`]) }
     public static func `placeUseWhenWaitLater`() -> String { PhoneWords.format("placeUseWhenWaitLater", []) }
+    public static func `placeUseWhenWaitModels`(`time`: String) -> String { PhoneWords.format("placeUseWhenWaitModels", [`time`]) }
+    public static func `placeUseWhenWaitModelsDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitModelsDays", [`count`, `time`]) }
+    public static func `placeUseWhenWaitModelsLater`() -> String { PhoneWords.format("placeUseWhenWaitModelsLater", []) }
+    public static func `placeUseWhenWaitModelsOpen`() -> String { PhoneWords.format("placeUseWhenWaitModelsOpen", []) }
     public static func `placeUseWhenWaitOpen`() -> String { PhoneWords.format("placeUseWhenWaitOpen", []) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
     public static func `planNeedPartApproved`(`part`: String) -> String { PhoneWords.format("planNeedPartApproved", [`part`]) }
@@ -6509,6 +6517,7 @@ public enum PhoneMessages {
     public static func `settingsUseWhenModelHintAgents`() -> String { PhoneWords.format("settingsUseWhenModelHintAgents", []) }
     public static func `settingsUseWhenModelNotSaved`() -> String { PhoneWords.format("settingsUseWhenModelNotSaved", []) }
     public static func `settingsUseWhenModelWhyAllowed`() -> String { PhoneWords.format("settingsUseWhenModelWhyAllowed", []) }
+    public static func `settingsUseWhenModelWhyPinned`() -> String { PhoneWords.format("settingsUseWhenModelWhyPinned", []) }
     public static func `settingsUseWhenModelWhyTitle`() -> String { PhoneWords.format("settingsUseWhenModelWhyTitle", []) }
     public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
     public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
@@ -10865,8 +10874,16 @@ extension PhoneWords {
         "placeUseOnNoneHere": [],
         "placeUseOnWait": ["project"],
         "placeUseWhenWait": ["time"],
+        "placeUseWhenWaitAny": ["time"],
+        "placeUseWhenWaitAnyDays": ["count", "time"],
+        "placeUseWhenWaitAnyLater": [],
+        "placeUseWhenWaitAnyOpen": [],
         "placeUseWhenWaitDays": ["count", "time"],
         "placeUseWhenWaitLater": [],
+        "placeUseWhenWaitModels": ["time"],
+        "placeUseWhenWaitModelsDays": ["count", "time"],
+        "placeUseWhenWaitModelsLater": [],
+        "placeUseWhenWaitModelsOpen": [],
         "placeUseWhenWaitOpen": [],
         "planNeedEvent": ["event"],
         "planNeedPartApproved": ["part"],
@@ -13753,6 +13770,7 @@ extension PhoneWords {
         "settingsUseWhenModelHintAgents": [],
         "settingsUseWhenModelNotSaved": [],
         "settingsUseWhenModelWhyAllowed": [],
+        "settingsUseWhenModelWhyPinned": [],
         "settingsUseWhenModelWhyTitle": [],
         "settingsUseWhenPreferHour": ["time"],
         "settingsUseWhenPreferSwitched": [],
@@ -14625,7 +14643,9 @@ extension PhoneWords {
         "phoneTaskFactsWaitingOnTasks": "count",
         "phoneWidgetMore": "count",
         "phoneWidgetWorking": "count",
+        "placeUseWhenWaitAnyDays": "count",
         "placeUseWhenWaitDays": "count",
+        "placeUseWhenWaitModelsDays": "count",
         "projectSummaryIdle": "count",
         "projectSummaryWaiting": "count",
         "projectSummaryWorking": "count",

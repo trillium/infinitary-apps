@@ -54,9 +54,11 @@ export function ModelUseWhenLine({
       </div>
       {why && (
         <p data-use-when-why="" style={{ margin: "var(--space-1) 0 0" }}>
-          {state && !state.ok
-            ? whyWords(state, asAccount, false)
-            : m.settingsUseWhenModelWhyAllowed()}
+          {state?.preferred
+            ? m.settingsUseWhenModelWhyPinned()
+            : state && !state.ok
+              ? whyWords(state, asAccount, false)
+              : m.settingsUseWhenModelWhyAllowed()}
         </p>
       )}
       {open && (

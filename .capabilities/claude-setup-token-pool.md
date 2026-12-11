@@ -1,7 +1,7 @@
 # Claude setup tokens and the pool
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `c25447ea1` `f1c4fcf1d` `041dbc569` `a8360ea8e` `e3138f3f6` `3901ab1ca` `3938ac44f` `fb8973805` `43e8308ac` `8b4df9cb0` `1aea94717` `5e1f989e7` `343e42a36` `af6396fa7` `c6f35a0bd` `5cb19b253` `7e6d13be1` `5e02ff2ec` `9320bcaec` `76f341009`
+- Commits: `c25447ea1` `f1c4fcf1d` `041dbc569` `a8360ea8e` `e3138f3f6` `3901ab1ca` `3938ac44f` `fb8973805` `43e8308ac` `8b4df9cb0` `1aea94717` `5e1f989e7` `343e42a36` `af6396fa7` `c6f35a0bd` `5cb19b253` `7e6d13be1` `5e02ff2ec` `9320bcaec` `76f341009` `eb819d049`
 - Upstream change: none
 
 ## What

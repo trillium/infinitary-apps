@@ -12,6 +12,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 
+Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -19,6 +21,8 @@ The fork's CI failed on these without them.
 A pass before the first commit skipped the release-notes step, and the run after the commit let that pass stand, so a missing note showed only in the branch check after the push.
 
 On a busy phone runner the load clock counted under 3 seconds in 60, so each of those checks ran to its 60-second wall cap reading the screen hundreds of times, and the gate warned that both parts were past their recorded reads.
+
+A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
 ## Where it lives
 
@@ -28,6 +32,8 @@ scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts,
 
 ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, docs/ios.md
 
+vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -36,8 +42,12 @@ Upstream main bfa628bf0 has the same check:changed defect: its recordProof keeps
 
 Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney+PanelFiles.swift from feat(panels) 0289fd0b9, PhoneJourney+Homes.swift from feat(phone) 0111c55cc) and the same recorded reads; the fix can be offered upstream.
 
+Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
+
 ## For the merge
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
 check:changed's main block changed upstream (its own hold's payload, `say`); keep the release-notes re-check beside those lines.
+
+Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.

@@ -44,6 +44,7 @@ for (const file of PROBE_FILES) {
 }
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
+// The shared projects refuse a module mock, naming this list (tests/helpers/pureProject.ts).
 const isolatedUnit = [
   // Sets Node's process-wide TLS key exchange default.
   "src/main/hybridKeyExchange.test.ts",
@@ -250,6 +251,38 @@ const isolatedUnit = [
   "src/core/orchestrator/crewSteer.frameEnvelope.test.ts",
   // Its utilityQos mock must reach the seat, and the first mate's harness loads the Claude SDK.
   "src/core/orchestrator/firstmateRunout.test.ts",
+  // Each mocks a module with vi.mock: electron, node:fs, node:child_process,
+  // ../utilityQos or one of the app's own modules, which a shared worker may
+  // already hold unmocked, or would hand on mocked to a later file.
+  "src/core/helper/windowsTask.test.ts",
+  "src/core/helper/workRecordHeld.test.ts",
+  "src/core/integrations/providers/mcp/loopbackPolicy.test.ts",
+  "src/core/integrations/providers/mcp/ownApp.test.ts",
+  "src/core/integrations/providers/mcp/readResource.test.ts",
+  "src/core/integrations/providers/mcp/slack.test.ts",
+  "src/core/integrations/providers/mcp/slackEvents.test.ts",
+  "src/core/integrations/providers/signInEnded.test.ts",
+  "src/core/orchestrator/cardProjects.test.ts",
+  "src/core/orchestrator/changeMerge.reviewDraft.test.ts",
+  "src/core/orchestrator/changePublication.outsidePull.test.ts",
+  "src/core/orchestrator/firstmateAgent.answerCount.test.ts",
+  "src/core/orchestrator/firstmateAgent.captainPlace.test.ts",
+  "src/core/orchestrator/firstmateAgent.crewStarted.test.ts",
+  "src/core/orchestrator/firstmateAgent.mcpOffers.test.ts",
+  "src/core/orchestrator/firstmateAgent.projectFilter.test.ts",
+  "src/core/orchestrator/firstmateAgent.steeredThreadAnswer.test.ts",
+  "src/core/orchestrator/firstmatePictures.test.ts",
+  "src/core/orchestrator/idleLadder.answers.test.ts",
+  "src/core/orchestrator/listedTasks.gate.test.ts",
+  "src/core/orchestrator/workingBranchPublication.test.ts",
+  "src/core/tasks/crewTranscriptTails.test.ts",
+  "src/main/appMenu.test.ts",
+  "src/main/browserMenu.test.ts",
+  "src/main/host/electronKeychain.test.ts",
+  "src/main/host/pageClipboard.test.ts",
+  "src/main/presence.test.ts",
+  "src/main/windows.test.ts",
+  "tests/phone-caret-outcome.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but
@@ -297,6 +330,8 @@ export default defineConfig({
           name: "pure",
           maxWorkers: inMemory,
           include: ["src/shared/**/*.test.ts"],
+          // A shared contract test that mocks a module moves to unit-isolated by this list too.
+          exclude: isolatedUnit,
           isolate: false,
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",

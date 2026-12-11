@@ -42,7 +42,7 @@ while [ $# -gt 0 ]; do
 done
 shift
 if [ -n "\${SSH_STANDIN_CALLS:-}" ]; then
-  { printf '%s' "\${1:-}"; printf '\\t%s' "\${options[@]}"; printf '\\n'; } >>"$SSH_STANDIN_CALLS"
+  { printf '%s' "\${1%% *}"; printf '\\t%s' "\${options[@]}"; printf '\\n'; } >>"$SSH_STANDIN_CALLS"
 fi
 cmd="$*"
 if [ -n "\${SSH_STANDIN_SILENT:-}" ]; then

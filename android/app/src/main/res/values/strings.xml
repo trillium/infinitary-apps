@@ -7118,7 +7118,10 @@
     <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back.</string>
     <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>
     <string name="settingsUseWhenSay">only when I say</string>
-    <string name="settingsUseWhenSumAgents">agents: at most %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">agent: at most %1$s</item>
+        <item quantity="other">agents: at most %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">away %1$s min</string>
     <string name="settingsUseWhenSumCrew">crew only</string>
     <string name="settingsUseWhenSumFirstMate">first mate only</string>
@@ -7141,7 +7144,10 @@
     <string name="settingsUseWhenTagWaitsFor">waits for %1$s</string>
     <string name="settingsUseWhenWhoCrew">crew work</string>
     <string name="settingsUseWhenWhoFirstMate">the first mate</string>
-    <string name="settingsUseWhenWhyAgents">its limit of %1$s agents at once is reached</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">its limit of %1$s agent at once is reached</item>
+        <item quantity="other">its limit of %1$s agents at once is reached</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Its rules allow it now.</string>
     <string name="settingsUseWhenWhyAway">it waits until nobody has been at your computers for %1$s min</string>
     <string name="settingsUseWhenWhyFirstMate">it is kept for the first mate</string>

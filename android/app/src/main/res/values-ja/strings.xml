@@ -6894,7 +6894,9 @@
     <string name="settingsUseWhenPreferSwitched">元に戻すまで、乗組員の作業はここで始まります。</string>
     <string name="settingsUseWhenRemoveNamed">この条件を削除: %1$s</string>
     <string name="settingsUseWhenSay">私が指示したときだけ</string>
-    <string name="settingsUseWhenSumAgents">エージェント: 最大%1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="other">エージェント: 最大%1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">不在%1$s分</string>
     <string name="settingsUseWhenSumCrew">乗組員のみ</string>
     <string name="settingsUseWhenSumFirstMate">一等航海士のみ</string>
@@ -6917,7 +6919,9 @@
     <string name="settingsUseWhenTagWaitsFor">%1$sまで待機</string>
     <string name="settingsUseWhenWhoCrew">乗組員の作業</string>
     <string name="settingsUseWhenWhoFirstMate">一等航海士</string>
-    <string name="settingsUseWhenWhyAgents">同時%1$sエージェントの上限に達しています</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="other">同時%1$sエージェントの上限に達しています</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">今はルール上、使えます。</string>
     <string name="settingsUseWhenWhyAway">あなたのコンピュータの前に%1$s分間誰もいなくなるまで待ちます</string>
     <string name="settingsUseWhenWhyFirstMate">一等航海士用に取ってあります</string>

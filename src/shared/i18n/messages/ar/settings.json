@@ -2670,7 +2670,15 @@
   "settingsUseWhenPreferSwitched": "يبدأ عمل الطاقم هنا حتى تعود.",
   "settingsUseWhenRemoveNamed": "إزالة هذا الشرط: {condition}",
   "settingsUseWhenSay": "فقط عندما أقول",
-  "settingsUseWhenSumAgents": "الوكلاء: {count} كحد أقصى",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "zero": "الوكلاء: {count} كحد أقصى",
+    "one": "وكيل: {count} كحد أقصى",
+    "two": "وكيلان: {count} كحد أقصى",
+    "few": "الوكلاء: {count} كحد أقصى",
+    "many": "الوكلاء: {count} كحد أقصى",
+    "other": "الوكلاء: {count} كحد أقصى"
+  },
   "settingsUseWhenSumAway": "غياب {minutes} دقيقة",
   "settingsUseWhenSumCrew": "للطاقم فقط",
   "settingsUseWhenSumFirstMate": "نائب القبطان فقط",
@@ -2693,7 +2701,15 @@
   "settingsUseWhenTagWaitsFor": "ينتظر حتى {time}",
   "settingsUseWhenWhoCrew": "عمل الطاقم",
   "settingsUseWhenWhoFirstMate": "نائب القبطان",
-  "settingsUseWhenWhyAgents": "بلغ حدّه البالغ {max} وكلاء في آن واحد",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "zero": "بلغ حدّه البالغ {max} وكيل في آن واحد",
+    "one": "بلغ حدّه البالغ {max} وكيل في آن واحد",
+    "two": "بلغ حدّه البالغ {max} وكيلين في آن واحد",
+    "few": "بلغ حدّه البالغ {max} وكلاء في آن واحد",
+    "many": "بلغ حدّه البالغ {max} وكيلًا في آن واحد",
+    "other": "بلغ حدّه البالغ {max} وكيل في آن واحد"
+  },
   "settingsUseWhenWhyAllowed": "تسمح قواعده به الآن.",
   "settingsUseWhenWhyAway": "ينتظر حتى لا يكون أحد عند حواسيبك لمدة {minutes} دقيقة",
   "settingsUseWhenWhyFirstMate": "محجوز لنائب القبطان",

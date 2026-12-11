@@ -5379,6 +5379,54 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
     </dict>
   </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>one</key>
+      <string>وكيل: %1$ld كحد أقصى</string>
+      <key>two</key>
+      <string>وكيلان: %1$ld كحد أقصى</string>
+      <key>few</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>many</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>other</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
+      <key>one</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
+      <key>two</key>
+      <string>بلغ حدّه البالغ %1$ld وكيلين في آن واحد</string>
+      <key>few</key>
+      <string>بلغ حدّه البالغ %1$ld وكلاء في آن واحد</string>
+      <key>many</key>
+      <string>بلغ حدّه البالغ %1$ld وكيلًا في آن واحد</string>
+      <key>other</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

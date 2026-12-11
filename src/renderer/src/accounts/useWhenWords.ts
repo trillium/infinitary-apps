@@ -54,7 +54,7 @@ function conditionSummary(condition: UseWhenCondition, rule: AccountUseWhen): st
         ? m.settingsUseWhenSumStretchNight({ points: String(condition.points) })
         : m.settingsUseWhenSumStretchDay({ points: String(condition.points) });
     case "agents":
-      return m.settingsUseWhenSumAgents({ count: String(condition.max) });
+      return m.settingsUseWhenSumAgents({ count: condition.max });
     case "away":
       return m.settingsUseWhenSumAway({ minutes: String(condition.minutes) });
     case "only":
@@ -138,7 +138,7 @@ function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): st
           ? m.settingsUseWhenWhyStretchNight({ points: String(by.points) })
           : m.settingsUseWhenWhyStretchDay({ points: String(by.points) });
       case "agents":
-        return m.settingsUseWhenWhyAgents({ max: String(by.max) });
+        return m.settingsUseWhenWhyAgents({ max: by.max });
       case "away":
         return m.settingsUseWhenWhyAway({ minutes: String(by.minutes) });
       case "only":

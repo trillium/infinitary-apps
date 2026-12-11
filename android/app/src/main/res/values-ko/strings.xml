@@ -6894,7 +6894,9 @@
     <string name="settingsUseWhenPreferSwitched">되돌리기 전까지 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenRemoveNamed">이 조건 삭제: %1$s</string>
     <string name="settingsUseWhenSay">내가 말할 때만</string>
-    <string name="settingsUseWhenSumAgents">에이전트: 최대 %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="other">에이전트: 최대 %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">자리 비움 %1$s분</string>
     <string name="settingsUseWhenSumCrew">선원만</string>
     <string name="settingsUseWhenSumFirstMate">일등항해사만</string>
@@ -6917,7 +6919,9 @@
     <string name="settingsUseWhenTagWaitsFor">%1$s까지 대기</string>
     <string name="settingsUseWhenWhoCrew">선원 작업</string>
     <string name="settingsUseWhenWhoFirstMate">일등항해사</string>
-    <string name="settingsUseWhenWhyAgents">동시 에이전트 %1$s개 한도에 도달했습니다</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="other">동시 에이전트 %1$s개 한도에 도달했습니다</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">지금은 규칙상 사용할 수 있습니다.</string>
     <string name="settingsUseWhenWhyAway">컴퓨터 앞에 %1$s분 동안 아무도 없을 때까지 기다립니다</string>
     <string name="settingsUseWhenWhyFirstMate">일등항해사용으로 남겨 두었습니다</string>

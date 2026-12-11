@@ -7118,7 +7118,10 @@
     <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest.</string>
     <string name="settingsUseWhenRemoveNamed">Diese Bedingung entfernen: %1$s</string>
     <string name="settingsUseWhenSay">nur wenn ich es sage</string>
-    <string name="settingsUseWhenSumAgents">Agenten: höchstens %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">Agent: höchstens %1$s</item>
+        <item quantity="other">Agenten: höchstens %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">%1$s Min. abwesend</string>
     <string name="settingsUseWhenSumCrew">nur Crew</string>
     <string name="settingsUseWhenSumFirstMate">nur erster Offizier</string>
@@ -7141,7 +7144,10 @@
     <string name="settingsUseWhenTagWaitsFor">wartet bis %1$s</string>
     <string name="settingsUseWhenWhoCrew">Crew-Arbeit</string>
     <string name="settingsUseWhenWhoFirstMate">der erste Offizier</string>
-    <string name="settingsUseWhenWhyAgents">sein Limit von %1$s Agenten gleichzeitig ist erreicht</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">sein Limit von %1$s Agent gleichzeitig ist erreicht</item>
+        <item quantity="other">sein Limit von %1$s Agenten gleichzeitig ist erreicht</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Seine Regeln erlauben es jetzt.</string>
     <string name="settingsUseWhenWhyAway">es wartet, bis %1$s Min. lang niemand an deinen Computern war</string>
     <string name="settingsUseWhenWhyFirstMate">es ist für den ersten Offizier reserviert</string>

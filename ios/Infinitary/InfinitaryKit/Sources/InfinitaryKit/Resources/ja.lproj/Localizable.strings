@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "元に戻すまで、乗組員の作業はここで始まります。";
 "settingsUseWhenRemoveNamed" = "この条件を削除: %1$@";
 "settingsUseWhenSay" = "私が指示したときだけ";
-"settingsUseWhenSumAgents" = "エージェント: 最大%1$@";
 "settingsUseWhenSumAway" = "不在%1$@分";
 "settingsUseWhenSumCrew" = "乗組員のみ";
 "settingsUseWhenSumFirstMate" = "一等航海士のみ";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "%1$@まで待機";
 "settingsUseWhenWhoCrew" = "乗組員の作業";
 "settingsUseWhenWhoFirstMate" = "一等航海士";
-"settingsUseWhenWhyAgents" = "同時%1$@エージェントの上限に達しています";
 "settingsUseWhenWhyAllowed" = "今はルール上、使えます。";
 "settingsUseWhenWhyAway" = "あなたのコンピュータの前に%1$@分間誰もいなくなるまで待ちます";
 "settingsUseWhenWhyFirstMate" = "一等航海士用に取ってあります";

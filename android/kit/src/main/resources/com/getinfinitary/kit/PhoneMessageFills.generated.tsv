@@ -6443,7 +6443,7 @@ settingsUseWhenPreferHour	time
 settingsUseWhenPreferSwitched		
 settingsUseWhenRemoveNamed	condition	
 settingsUseWhenSay		
-settingsUseWhenSumAgents	count	
+settingsUseWhenSumAgents	count	count
 settingsUseWhenSumAway	minutes	
 settingsUseWhenSumCrew		
 settingsUseWhenSumFirstMate		
@@ -6466,7 +6466,7 @@ settingsUseWhenTagUsedNight	used
 settingsUseWhenTagWaitsFor	time	
 settingsUseWhenWhoCrew		
 settingsUseWhenWhoFirstMate		
-settingsUseWhenWhyAgents	max	
+settingsUseWhenWhyAgents	max	max
 settingsUseWhenWhyAllowed		
 settingsUseWhenWhyAway	minutes	
 settingsUseWhenWhyFirstMate		

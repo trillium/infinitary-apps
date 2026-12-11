@@ -7566,7 +7566,12 @@
     <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenRemoveNamed">Удалить это условие: %1$s</string>
     <string name="settingsUseWhenSay">только когда я скажу</string>
-    <string name="settingsUseWhenSumAgents">агентов: не более %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">агент: не более %1$s</item>
+        <item quantity="few">агента: не более %1$s</item>
+        <item quantity="many">агентов: не более %1$s</item>
+        <item quantity="other">агентов: не более %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">отсутствие %1$s мин</string>
     <string name="settingsUseWhenSumCrew">только экипаж</string>
     <string name="settingsUseWhenSumFirstMate">только старпом</string>
@@ -7589,7 +7594,12 @@
     <string name="settingsUseWhenTagWaitsFor">ждёт до %1$s</string>
     <string name="settingsUseWhenWhoCrew">работа экипажа</string>
     <string name="settingsUseWhenWhoFirstMate">старпом</string>
-    <string name="settingsUseWhenWhyAgents">достигнут его предел в %1$s агентов одновременно</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">достигнут его предел в %1$s агент одновременно</item>
+        <item quantity="few">достигнут его предел в %1$s агента одновременно</item>
+        <item quantity="many">достигнут его предел в %1$s агентов одновременно</item>
+        <item quantity="other">достигнут его предел в %1$s агентов одновременно</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Сейчас правила его разрешают.</string>
     <string name="settingsUseWhenWhyAway">он ждёт, пока %1$s мин никого не будет за вашими компьютерами</string>
     <string name="settingsUseWhenWhyFirstMate">он оставлен для старпома</string>

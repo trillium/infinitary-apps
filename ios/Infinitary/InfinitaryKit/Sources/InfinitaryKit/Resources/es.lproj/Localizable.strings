@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "El trabajo de la tripulación empieza aquí hasta que vuelvas atrás.";
 "settingsUseWhenRemoveNamed" = "Quitar esta condición: %1$@";
 "settingsUseWhenSay" = "solo cuando yo lo diga";
-"settingsUseWhenSumAgents" = "agentes: como máximo %1$@";
 "settingsUseWhenSumAway" = "ausente %1$@ min";
 "settingsUseWhenSumCrew" = "solo tripulación";
 "settingsUseWhenSumFirstMate" = "solo primer oficial";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "espera hasta %1$@";
 "settingsUseWhenWhoCrew" = "trabajo de la tripulación";
 "settingsUseWhenWhoFirstMate" = "el primer oficial";
-"settingsUseWhenWhyAgents" = "alcanzó su límite de %1$@ agentes a la vez";
 "settingsUseWhenWhyAllowed" = "Sus reglas lo permiten ahora.";
 "settingsUseWhenWhyAway" = "espera a que nadie haya estado en tus ordenadores durante %1$@ min";
 "settingsUseWhenWhyFirstMate" = "está reservada para el primer oficial";

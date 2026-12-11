@@ -2482,7 +2482,11 @@
   "settingsUseWhenPreferSwitched": "Crew-Arbeit startet hier, bis du zurückschaltest.",
   "settingsUseWhenRemoveNamed": "Diese Bedingung entfernen: {condition}",
   "settingsUseWhenSay": "nur wenn ich es sage",
-  "settingsUseWhenSumAgents": "Agenten: höchstens {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "one": "Agent: höchstens {count}",
+    "other": "Agenten: höchstens {count}"
+  },
   "settingsUseWhenSumAway": "{minutes} Min. abwesend",
   "settingsUseWhenSumCrew": "nur Crew",
   "settingsUseWhenSumFirstMate": "nur erster Offizier",
@@ -2505,7 +2509,11 @@
   "settingsUseWhenTagWaitsFor": "wartet bis {time}",
   "settingsUseWhenWhoCrew": "Crew-Arbeit",
   "settingsUseWhenWhoFirstMate": "der erste Offizier",
-  "settingsUseWhenWhyAgents": "sein Limit von {max} Agenten gleichzeitig ist erreicht",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "one": "sein Limit von {max} Agent gleichzeitig ist erreicht",
+    "other": "sein Limit von {max} Agenten gleichzeitig ist erreicht"
+  },
   "settingsUseWhenWhyAllowed": "Seine Regeln erlauben es jetzt.",
   "settingsUseWhenWhyAway": "es wartet, bis {minutes} Min. lang niemand an deinen Computern war",
   "settingsUseWhenWhyFirstMate": "es ist für den ersten Offizier reserviert",

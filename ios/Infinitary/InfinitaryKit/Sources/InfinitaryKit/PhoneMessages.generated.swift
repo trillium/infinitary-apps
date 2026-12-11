@@ -6449,7 +6449,7 @@ public enum PhoneMessages {
     public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
     public static func `settingsUseWhenRemoveNamed`(`condition`: String) -> String { PhoneWords.format("settingsUseWhenRemoveNamed", [`condition`]) }
     public static func `settingsUseWhenSay`() -> String { PhoneWords.format("settingsUseWhenSay", []) }
-    public static func `settingsUseWhenSumAgents`(`count`: String) -> String { PhoneWords.format("settingsUseWhenSumAgents", [`count`]) }
+    public static func `settingsUseWhenSumAgents`(`count`: Int) -> String { PhoneWords.format("settingsUseWhenSumAgents", [`count`]) }
     public static func `settingsUseWhenSumAway`(`minutes`: String) -> String { PhoneWords.format("settingsUseWhenSumAway", [`minutes`]) }
     public static func `settingsUseWhenSumCrew`() -> String { PhoneWords.format("settingsUseWhenSumCrew", []) }
     public static func `settingsUseWhenSumFirstMate`() -> String { PhoneWords.format("settingsUseWhenSumFirstMate", []) }
@@ -6472,7 +6472,7 @@ public enum PhoneMessages {
     public static func `settingsUseWhenTagWaitsFor`(`time`: String) -> String { PhoneWords.format("settingsUseWhenTagWaitsFor", [`time`]) }
     public static func `settingsUseWhenWhoCrew`() -> String { PhoneWords.format("settingsUseWhenWhoCrew", []) }
     public static func `settingsUseWhenWhoFirstMate`() -> String { PhoneWords.format("settingsUseWhenWhoFirstMate", []) }
-    public static func `settingsUseWhenWhyAgents`(`max`: String) -> String { PhoneWords.format("settingsUseWhenWhyAgents", [`max`]) }
+    public static func `settingsUseWhenWhyAgents`(`max`: Int) -> String { PhoneWords.format("settingsUseWhenWhyAgents", [`max`]) }
     public static func `settingsUseWhenWhyAllowed`() -> String { PhoneWords.format("settingsUseWhenWhyAllowed", []) }
     public static func `settingsUseWhenWhyAway`(`minutes`: String) -> String { PhoneWords.format("settingsUseWhenWhyAway", [`minutes`]) }
     public static func `settingsUseWhenWhyFirstMate`() -> String { PhoneWords.format("settingsUseWhenWhyFirstMate", []) }
@@ -14549,6 +14549,8 @@ extension PhoneWords {
         "settingsUsageCostPointTooFew": "count",
         "settingsUsageWrappedRoom": "count",
         "settingsUsageWrappedRoomOrbit": "count",
+        "settingsUseWhenSumAgents": "count",
+        "settingsUseWhenWhyAgents": "max",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "taskLeftoversEvidenceAnd": "count",

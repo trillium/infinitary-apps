@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "Crew-Arbeit startet hier, bis du zurückschaltest.";
 "settingsUseWhenRemoveNamed" = "Diese Bedingung entfernen: %1$@";
 "settingsUseWhenSay" = "nur wenn ich es sage";
-"settingsUseWhenSumAgents" = "Agenten: höchstens %1$@";
 "settingsUseWhenSumAway" = "%1$@ Min. abwesend";
 "settingsUseWhenSumCrew" = "nur Crew";
 "settingsUseWhenSumFirstMate" = "nur erster Offizier";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "wartet bis %1$@";
 "settingsUseWhenWhoCrew" = "Crew-Arbeit";
 "settingsUseWhenWhoFirstMate" = "der erste Offizier";
-"settingsUseWhenWhyAgents" = "sein Limit von %1$@ Agenten gleichzeitig ist erreicht";
 "settingsUseWhenWhyAllowed" = "Seine Regeln erlauben es jetzt.";
 "settingsUseWhenWhyAway" = "es wartet, bis %1$@ Min. lang niemand an deinen Computern war";
 "settingsUseWhenWhyFirstMate" = "es ist für den ersten Offizier reserviert";

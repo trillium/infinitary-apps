@@ -2529,7 +2529,12 @@
   "settingsUseWhenPreferSwitched": "O trabalho da tripulação começa aqui até você voltar.",
   "settingsUseWhenRemoveNamed": "Remover esta condição: {condition}",
   "settingsUseWhenSay": "só quando eu disser",
-  "settingsUseWhenSumAgents": "agentes: no máximo {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "one": "agente: no máximo {count}",
+    "many": "agentes: no máximo {count}",
+    "other": "agentes: no máximo {count}"
+  },
   "settingsUseWhenSumAway": "ausente {minutes} min",
   "settingsUseWhenSumCrew": "só tripulação",
   "settingsUseWhenSumFirstMate": "só imediato",
@@ -2552,7 +2557,12 @@
   "settingsUseWhenTagWaitsFor": "espera até {time}",
   "settingsUseWhenWhoCrew": "trabalho da tripulação",
   "settingsUseWhenWhoFirstMate": "o imediato",
-  "settingsUseWhenWhyAgents": "ela atingiu o limite de {max} agentes ao mesmo tempo",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "one": "ela atingiu o limite de {max} agente ao mesmo tempo",
+    "many": "ela atingiu o limite de {max} agentes ao mesmo tempo",
+    "other": "ela atingiu o limite de {max} agentes ao mesmo tempo"
+  },
   "settingsUseWhenWhyAllowed": "As regras dela permitem agora.",
   "settingsUseWhenWhyAway": "ela espera até ninguém estar nos seus computadores por {minutes} min",
   "settingsUseWhenWhyFirstMate": "ela está reservada para o imediato",

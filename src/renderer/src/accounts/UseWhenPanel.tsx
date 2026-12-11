@@ -15,7 +15,7 @@ import { create } from "zustand";
 import { Button } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { focusWithRing } from "../design/focus";
-import { daysWords, hoursOf, hourWords, ruleSummary, stateTag, whyWords } from "./useWhenWords";
+import { daysWords, hoursOf, hourWords, stateTag, whyWords } from "./useWhenWords";
 
 /**
  * Use when on an account row (docs/use-when.md, "In Settings"): the line under

@@ -6894,7 +6894,9 @@
     <string name="settingsUseWhenPreferSwitched">直到你切换回来，船员工作都从这里开始。</string>
     <string name="settingsUseWhenRemoveNamed">删除此条件：%1$s</string>
     <string name="settingsUseWhenSay">仅在我指定时</string>
-    <string name="settingsUseWhenSumAgents">智能体：最多 %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="other">智能体：最多 %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">离开 %1$s 分钟</string>
     <string name="settingsUseWhenSumCrew">仅船员</string>
     <string name="settingsUseWhenSumFirstMate">仅大副</string>
@@ -6917,7 +6919,9 @@
     <string name="settingsUseWhenTagWaitsFor">等到 %1$s</string>
     <string name="settingsUseWhenWhoCrew">船员工作</string>
     <string name="settingsUseWhenWhoFirstMate">大副</string>
-    <string name="settingsUseWhenWhyAgents">已达到同时 %1$s 个智能体的上限</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="other">已达到同时 %1$s 个智能体的上限</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">按其规则，现在允许使用。</string>
     <string name="settingsUseWhenWhyAway">它要等你的电脑前连续 %1$s 分钟无人</string>
     <string name="settingsUseWhenWhyFirstMate">它留给大副使用</string>

@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.";
 "settingsUseWhenRemoveNamed" = "Удалить это условие: %1$@";
 "settingsUseWhenSay" = "только когда я скажу";
-"settingsUseWhenSumAgents" = "агентов: не более %1$@";
 "settingsUseWhenSumAway" = "отсутствие %1$@ мин";
 "settingsUseWhenSumCrew" = "только экипаж";
 "settingsUseWhenSumFirstMate" = "только старпом";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "ждёт до %1$@";
 "settingsUseWhenWhoCrew" = "работа экипажа";
 "settingsUseWhenWhoFirstMate" = "старпом";
-"settingsUseWhenWhyAgents" = "достигнут его предел в %1$@ агентов одновременно";
 "settingsUseWhenWhyAllowed" = "Сейчас правила его разрешают.";
 "settingsUseWhenWhyAway" = "он ждёт, пока %1$@ мин никого не будет за вашими компьютерами";
 "settingsUseWhenWhyFirstMate" = "он оставлен для старпома";

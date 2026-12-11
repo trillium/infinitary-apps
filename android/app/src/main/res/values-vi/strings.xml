@@ -6894,7 +6894,9 @@
     <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.</string>
     <string name="settingsUseWhenRemoveNamed">Xóa điều kiện này: %1$s</string>
     <string name="settingsUseWhenSay">chỉ khi tôi nói</string>
-    <string name="settingsUseWhenSumAgents">tác tử: tối đa %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="other">tác tử: tối đa %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">vắng mặt %1$s phút</string>
     <string name="settingsUseWhenSumCrew">chỉ thủy thủ đoàn</string>
     <string name="settingsUseWhenSumFirstMate">chỉ thuyền phó</string>
@@ -6917,7 +6919,9 @@
     <string name="settingsUseWhenTagWaitsFor">chờ đến %1$s</string>
     <string name="settingsUseWhenWhoCrew">công việc của thủy thủ đoàn</string>
     <string name="settingsUseWhenWhoFirstMate">thuyền phó</string>
-    <string name="settingsUseWhenWhyAgents">nó đã đạt giới hạn %1$s tác tử cùng lúc</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="other">nó đã đạt giới hạn %1$s tác tử cùng lúc</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Quy tắc của nó cho phép ngay bây giờ.</string>
     <string name="settingsUseWhenWhyAway">nó chờ đến khi không ai ở máy tính của bạn trong %1$s phút</string>
     <string name="settingsUseWhenWhyFirstMate">nó được dành cho thuyền phó</string>

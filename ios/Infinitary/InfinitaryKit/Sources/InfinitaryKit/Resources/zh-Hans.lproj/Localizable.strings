@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "直到你切换回来，船员工作都从这里开始。";
 "settingsUseWhenRemoveNamed" = "删除此条件：%1$@";
 "settingsUseWhenSay" = "仅在我指定时";
-"settingsUseWhenSumAgents" = "智能体：最多 %1$@";
 "settingsUseWhenSumAway" = "离开 %1$@ 分钟";
 "settingsUseWhenSumCrew" = "仅船员";
 "settingsUseWhenSumFirstMate" = "仅大副";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "等到 %1$@";
 "settingsUseWhenWhoCrew" = "船员工作";
 "settingsUseWhenWhoFirstMate" = "大副";
-"settingsUseWhenWhyAgents" = "已达到同时 %1$@ 个智能体的上限";
 "settingsUseWhenWhyAllowed" = "按其规则，现在允许使用。";
 "settingsUseWhenWhyAway" = "它要等你的电脑前连续 %1$@ 分钟无人";
 "settingsUseWhenWhyFirstMate" = "它留给大副使用";

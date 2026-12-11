@@ -55,6 +55,15 @@ describe("a row's Use when words", () => {
         false,
       ),
     ).toBe("Skipped: its limit of 3 agents at once is reached.");
+    // A limit of one agent reads in the singular, in the sentence and in the rule's summary.
+    expect(
+      whyWords(
+        { ok: false, by: { k: "agents", max: 1 }, agents: 1, preferred: false },
+        night,
+        false,
+      ),
+    ).toBe("Skipped: its limit of 1 agent at once is reached.");
+    expect(ruleSummary({ use: "rules", when: [{ k: "agents", max: 1 }] })).toBe("agent: at most 1");
     expect(whyWords({ ok: true, agents: 0, preferred: true }, night, true)).not.toMatch(/Skipped/);
   });
 

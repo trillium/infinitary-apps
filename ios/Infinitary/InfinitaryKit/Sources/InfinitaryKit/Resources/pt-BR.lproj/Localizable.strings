@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "O trabalho da tripulação começa aqui até você voltar.";
 "settingsUseWhenRemoveNamed" = "Remover esta condição: %1$@";
 "settingsUseWhenSay" = "só quando eu disser";
-"settingsUseWhenSumAgents" = "agentes: no máximo %1$@";
 "settingsUseWhenSumAway" = "ausente %1$@ min";
 "settingsUseWhenSumCrew" = "só tripulação";
 "settingsUseWhenSumFirstMate" = "só imediato";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "espera até %1$@";
 "settingsUseWhenWhoCrew" = "trabalho da tripulação";
 "settingsUseWhenWhoFirstMate" = "o imediato";
-"settingsUseWhenWhyAgents" = "ela atingiu o limite de %1$@ agentes ao mesmo tempo";
 "settingsUseWhenWhyAllowed" = "As regras dela permitem agora.";
 "settingsUseWhenWhyAway" = "ela espera até ninguém estar nos seus computadores por %1$@ min";
 "settingsUseWhenWhyFirstMate" = "ela está reservada para o imediato";

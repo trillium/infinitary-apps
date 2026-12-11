@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "يبدأ عمل الطاقم هنا حتى تعود.";
 "settingsUseWhenRemoveNamed" = "إزالة هذا الشرط: %1$@";
 "settingsUseWhenSay" = "فقط عندما أقول";
-"settingsUseWhenSumAgents" = "الوكلاء: %1$@ كحد أقصى";
 "settingsUseWhenSumAway" = "غياب %1$@ دقيقة";
 "settingsUseWhenSumCrew" = "للطاقم فقط";
 "settingsUseWhenSumFirstMate" = "نائب القبطان فقط";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "ينتظر حتى %1$@";
 "settingsUseWhenWhoCrew" = "عمل الطاقم";
 "settingsUseWhenWhoFirstMate" = "نائب القبطان";
-"settingsUseWhenWhyAgents" = "بلغ حدّه البالغ %1$@ وكلاء في آن واحد";
 "settingsUseWhenWhyAllowed" = "تسمح قواعده به الآن.";
 "settingsUseWhenWhyAway" = "ينتظر حتى لا يكون أحد عند حواسيبك لمدة %1$@ دقيقة";
 "settingsUseWhenWhyFirstMate" = "محجوز لنائب القبطان";

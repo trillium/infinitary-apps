@@ -2529,7 +2529,12 @@
   "settingsUseWhenPreferSwitched": "Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.",
   "settingsUseWhenRemoveNamed": "Retirer cette condition : {condition}",
   "settingsUseWhenSay": "seulement quand je le dis",
-  "settingsUseWhenSumAgents": "agents : au plus {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "one": "agent : au plus {count}",
+    "many": "agents : au plus {count}",
+    "other": "agents : au plus {count}"
+  },
   "settingsUseWhenSumAway": "absent {minutes} min",
   "settingsUseWhenSumCrew": "équipage seulement",
   "settingsUseWhenSumFirstMate": "second seulement",
@@ -2552,7 +2557,12 @@
   "settingsUseWhenTagWaitsFor": "attend {time}",
   "settingsUseWhenWhoCrew": "travail de l’équipage",
   "settingsUseWhenWhoFirstMate": "le second",
-  "settingsUseWhenWhyAgents": "sa limite de {max} agents à la fois est atteinte",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "one": "sa limite de {max} agent à la fois est atteinte",
+    "many": "sa limite de {max} agents à la fois est atteinte",
+    "other": "sa limite de {max} agents à la fois est atteinte"
+  },
   "settingsUseWhenWhyAllowed": "Ses règles l’autorisent maintenant.",
   "settingsUseWhenWhyAway": "il attend que personne ne soit à vos ordinateurs depuis {minutes} min",
   "settingsUseWhenWhyFirstMate": "il est réservé au second",

@@ -8014,7 +8014,14 @@
     <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود.</string>
     <string name="settingsUseWhenRemoveNamed">إزالة هذا الشرط: %1$s</string>
     <string name="settingsUseWhenSay">فقط عندما أقول</string>
-    <string name="settingsUseWhenSumAgents">الوكلاء: %1$s كحد أقصى</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="zero">الوكلاء: %1$s كحد أقصى</item>
+        <item quantity="one">وكيل: %1$s كحد أقصى</item>
+        <item quantity="two">وكيلان: %1$s كحد أقصى</item>
+        <item quantity="few">الوكلاء: %1$s كحد أقصى</item>
+        <item quantity="many">الوكلاء: %1$s كحد أقصى</item>
+        <item quantity="other">الوكلاء: %1$s كحد أقصى</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">غياب %1$s دقيقة</string>
     <string name="settingsUseWhenSumCrew">للطاقم فقط</string>
     <string name="settingsUseWhenSumFirstMate">نائب القبطان فقط</string>
@@ -8037,7 +8044,14 @@
     <string name="settingsUseWhenTagWaitsFor">ينتظر حتى %1$s</string>
     <string name="settingsUseWhenWhoCrew">عمل الطاقم</string>
     <string name="settingsUseWhenWhoFirstMate">نائب القبطان</string>
-    <string name="settingsUseWhenWhyAgents">بلغ حدّه البالغ %1$s وكلاء في آن واحد</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="zero">بلغ حدّه البالغ %1$s وكيل في آن واحد</item>
+        <item quantity="one">بلغ حدّه البالغ %1$s وكيل في آن واحد</item>
+        <item quantity="two">بلغ حدّه البالغ %1$s وكيلين في آن واحد</item>
+        <item quantity="few">بلغ حدّه البالغ %1$s وكلاء في آن واحد</item>
+        <item quantity="many">بلغ حدّه البالغ %1$s وكيلًا في آن واحد</item>
+        <item quantity="other">بلغ حدّه البالغ %1$s وكيل في آن واحد</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">تسمح قواعده به الآن.</string>
     <string name="settingsUseWhenWhyAway">ينتظر حتى لا يكون أحد عند حواسيبك لمدة %1$s دقيقة</string>
     <string name="settingsUseWhenWhyFirstMate">محجوز لنائب القبطان</string>

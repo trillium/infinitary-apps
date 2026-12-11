@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "直到你切換回來，船員工作都從這裡開始。";
 "settingsUseWhenRemoveNamed" = "移除此條件：%1$@";
 "settingsUseWhenSay" = "僅在我指定時";
-"settingsUseWhenSumAgents" = "代理：最多 %1$@";
 "settingsUseWhenSumAway" = "離開 %1$@ 分鐘";
 "settingsUseWhenSumCrew" = "僅船員";
 "settingsUseWhenSumFirstMate" = "僅大副";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "等到 %1$@";
 "settingsUseWhenWhoCrew" = "船員工作";
 "settingsUseWhenWhoFirstMate" = "大副";
-"settingsUseWhenWhyAgents" = "已達到同時 %1$@ 個代理的上限";
 "settingsUseWhenWhyAllowed" = "依其規則，現在允許使用。";
 "settingsUseWhenWhyAway" = "它要等你的電腦前連續 %1$@ 分鐘無人";
 "settingsUseWhenWhyFirstMate" = "它留給大副使用";

@@ -2435,7 +2435,10 @@
   "settingsUseWhenPreferSwitched": "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.",
   "settingsUseWhenRemoveNamed": "Xóa điều kiện này: {condition}",
   "settingsUseWhenSay": "chỉ khi tôi nói",
-  "settingsUseWhenSumAgents": "tác tử: tối đa {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "other": "tác tử: tối đa {count}"
+  },
   "settingsUseWhenSumAway": "vắng mặt {minutes} phút",
   "settingsUseWhenSumCrew": "chỉ thủy thủ đoàn",
   "settingsUseWhenSumFirstMate": "chỉ thuyền phó",
@@ -2458,7 +2461,10 @@
   "settingsUseWhenTagWaitsFor": "chờ đến {time}",
   "settingsUseWhenWhoCrew": "công việc của thủy thủ đoàn",
   "settingsUseWhenWhoFirstMate": "thuyền phó",
-  "settingsUseWhenWhyAgents": "nó đã đạt giới hạn {max} tác tử cùng lúc",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "other": "nó đã đạt giới hạn {max} tác tử cùng lúc"
+  },
   "settingsUseWhenWhyAllowed": "Quy tắc của nó cho phép ngay bây giờ.",
   "settingsUseWhenWhyAway": "nó chờ đến khi không ai ở máy tính của bạn trong {minutes} phút",
   "settingsUseWhenWhyFirstMate": "nó được dành cho thuyền phó",

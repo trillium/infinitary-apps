@@ -7342,7 +7342,11 @@
     <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.</string>
     <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>
     <string name="settingsUseWhenSay">seulement quand je le dis</string>
-    <string name="settingsUseWhenSumAgents">agents : au plus %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">agent : au plus %1$s</item>
+        <item quantity="many">agents : au plus %1$s</item>
+        <item quantity="other">agents : au plus %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">absent %1$s min</string>
     <string name="settingsUseWhenSumCrew">équipage seulement</string>
     <string name="settingsUseWhenSumFirstMate">second seulement</string>
@@ -7365,7 +7369,11 @@
     <string name="settingsUseWhenTagWaitsFor">attend %1$s</string>
     <string name="settingsUseWhenWhoCrew">travail de l’équipage</string>
     <string name="settingsUseWhenWhoFirstMate">le second</string>
-    <string name="settingsUseWhenWhyAgents">sa limite de %1$s agents à la fois est atteinte</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">sa limite de %1$s agent à la fois est atteinte</item>
+        <item quantity="many">sa limite de %1$s agents à la fois est atteinte</item>
+        <item quantity="other">sa limite de %1$s agents à la fois est atteinte</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Ses règles l’autorisent maintenant.</string>
     <string name="settingsUseWhenWhyAway">il attend que personne ne soit à vos ordinateurs depuis %1$s min</string>
     <string name="settingsUseWhenWhyFirstMate">il est réservé au second</string>

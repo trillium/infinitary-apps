@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back.";
 "settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";
 "settingsUseWhenSay" = "only when I say";
-"settingsUseWhenSumAgents" = "agents: at most %1$@";
 "settingsUseWhenSumAway" = "away %1$@ min";
 "settingsUseWhenSumCrew" = "crew only";
 "settingsUseWhenSumFirstMate" = "first mate only";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "waits for %1$@";
 "settingsUseWhenWhoCrew" = "crew work";
 "settingsUseWhenWhoFirstMate" = "the first mate";
-"settingsUseWhenWhyAgents" = "its limit of %1$@ agents at once is reached";
 "settingsUseWhenWhyAllowed" = "Its rules allow it now.";
 "settingsUseWhenWhyAway" = "it waits until nobody has been at your computers for %1$@ min";
 "settingsUseWhenWhyFirstMate" = "it is kept for the first mate";

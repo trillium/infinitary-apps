@@ -7342,7 +7342,11 @@
     <string name="settingsUseWhenPreferSwitched">El trabajo de la tripulación empieza aquí hasta que vuelvas atrás.</string>
     <string name="settingsUseWhenRemoveNamed">Quitar esta condición: %1$s</string>
     <string name="settingsUseWhenSay">solo cuando yo lo diga</string>
-    <string name="settingsUseWhenSumAgents">agentes: como máximo %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">agente: como máximo %1$s</item>
+        <item quantity="many">agentes: como máximo %1$s</item>
+        <item quantity="other">agentes: como máximo %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">ausente %1$s min</string>
     <string name="settingsUseWhenSumCrew">solo tripulación</string>
     <string name="settingsUseWhenSumFirstMate">solo primer oficial</string>
@@ -7365,7 +7369,11 @@
     <string name="settingsUseWhenTagWaitsFor">espera hasta %1$s</string>
     <string name="settingsUseWhenWhoCrew">trabajo de la tripulación</string>
     <string name="settingsUseWhenWhoFirstMate">el primer oficial</string>
-    <string name="settingsUseWhenWhyAgents">alcanzó su límite de %1$s agentes a la vez</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">alcanzó su límite de %1$s agente a la vez</item>
+        <item quantity="many">alcanzó su límite de %1$s agentes a la vez</item>
+        <item quantity="other">alcanzó su límite de %1$s agentes a la vez</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">Sus reglas lo permiten ahora.</string>
     <string name="settingsUseWhenWhyAway">espera a que nadie haya estado en tus ordenadores durante %1$s min</string>
     <string name="settingsUseWhenWhyFirstMate">está reservada para el primer oficial</string>

@@ -17664,36 +17664,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `only when I say`;
   }
   function settingsUseWhenSumAgents(input) {
-    const count = input.count;
+    const count = formatNumber(input.count);
     switch (currentLanguage()) {
       case "ar":
-        return `الوكلاء: ${count} كحد أقصى`;
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "one":
+            return `وكيل: ${count} كحد أقصى`;
+          case "two":
+            return `وكيلان: ${count} كحد أقصى`;
+          case "few":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "many":
+            return `الوكلاء: ${count} كحد أقصى`;
+          default:
+            return `الوكلاء: ${count} كحد أقصى`;
+        }
       case "de":
-        return `Agenten: höchstens ${count}`;
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Agent: höchstens ${count}`;
+          default:
+            return `Agenten: höchstens ${count}`;
+        }
       case "es":
-        return `agentes: como máximo ${count}`;
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: como máximo ${count}`;
+          case "many":
+            return `agentes: como máximo ${count}`;
+          default:
+            return `agentes: como máximo ${count}`;
+        }
       case "fr":
-        return `agents : au plus ${count}`;
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agent : au plus ${count}`;
+          case "many":
+            return `agents : au plus ${count}`;
+          default:
+            return `agents : au plus ${count}`;
+        }
       case "ja":
-        return `エージェント: 最大${count}`;
+        switch (pluralCategory(input.count)) {
+          default:
+            return `エージェント: 最大${count}`;
+        }
       case "ko":
-        return `에이전트: 최대 ${count}`;
+        switch (pluralCategory(input.count)) {
+          default:
+            return `에이전트: 최대 ${count}`;
+        }
       case "pt-BR":
-        return `agentes: no máximo ${count}`;
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: no máximo ${count}`;
+          case "many":
+            return `agentes: no máximo ${count}`;
+          default:
+            return `agentes: no máximo ${count}`;
+        }
       case "ru":
-        return `агентов: не более ${count}`;
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `агент: не более ${count}`;
+          case "few":
+            return `агента: не более ${count}`;
+          case "many":
+            return `агентов: не более ${count}`;
+          default:
+            return `агентов: не более ${count}`;
+        }
       case "vi":
-        return `tác tử: tối đa ${count}`;
+        switch (pluralCategory(input.count)) {
+          default:
+            return `tác tử: tối đa ${count}`;
+        }
       case "zh-Hans":
-        return `智能体：最多 ${count}`;
+        switch (pluralCategory(input.count)) {
+          default:
+            return `智能体：最多 ${count}`;
+        }
       case "zh-Hant":
-        return `代理：最多 ${count}`;
+        switch (pluralCategory(input.count)) {
+          default:
+            return `代理：最多 ${count}`;
+        }
       case "en-XA":
-        return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[áĝéñţ: áţ ɱöšţ ${count} ~~~~~]`;
+          default:
+            return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        }
       case "ar-XB":
-        return `‮agents: at most ‬${count}`;
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮agent: at most ‬${count}`;
+          default:
+            return `‮agents: at most ‬${count}`;
+        }
     }
-    return `agents: at most ${count}`;
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `agent: at most ${count}`;
+      default:
+        return `agents: at most ${count}`;
+    }
   }
   function settingsUseWhenSumAway(input) {
     const minutes = input.minutes;
@@ -24577,7 +24655,7 @@ ${events}` : prompt;
       case "stretch":
         return hoursOf(rule) ? settingsUseWhenSumStretchNight({ points: String(condition.points) }) : settingsUseWhenSumStretchDay({ points: String(condition.points) });
       case "agents":
-        return settingsUseWhenSumAgents({ count: String(condition.max) });
+        return settingsUseWhenSumAgents({ count: condition.max });
       case "away":
         return settingsUseWhenSumAway({ minutes: String(condition.minutes) });
       case "only":

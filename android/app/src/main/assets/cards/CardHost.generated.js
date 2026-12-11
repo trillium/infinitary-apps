@@ -180598,36 +180598,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `only when I say`;
   }
   function settingsUseWhenSumAgents(input2) {
-    const count = input2.count;
+    const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
-        return `الوكلاء: ${count} كحد أقصى`;
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "one":
+            return `وكيل: ${count} كحد أقصى`;
+          case "two":
+            return `وكيلان: ${count} كحد أقصى`;
+          case "few":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "many":
+            return `الوكلاء: ${count} كحد أقصى`;
+          default:
+            return `الوكلاء: ${count} كحد أقصى`;
+        }
       case "de":
-        return `Agenten: höchstens ${count}`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Agent: höchstens ${count}`;
+          default:
+            return `Agenten: höchstens ${count}`;
+        }
       case "es":
-        return `agentes: como máximo ${count}`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `agente: como máximo ${count}`;
+          case "many":
+            return `agentes: como máximo ${count}`;
+          default:
+            return `agentes: como máximo ${count}`;
+        }
       case "fr":
-        return `agents : au plus ${count}`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `agent : au plus ${count}`;
+          case "many":
+            return `agents : au plus ${count}`;
+          default:
+            return `agents : au plus ${count}`;
+        }
       case "ja":
-        return `エージェント: 最大${count}`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `エージェント: 最大${count}`;
+        }
       case "ko":
-        return `에이전트: 최대 ${count}`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `에이전트: 최대 ${count}`;
+        }
       case "pt-BR":
-        return `agentes: no máximo ${count}`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `agente: no máximo ${count}`;
+          case "many":
+            return `agentes: no máximo ${count}`;
+          default:
+            return `agentes: no máximo ${count}`;
+        }
       case "ru":
-        return `агентов: не более ${count}`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `агент: не более ${count}`;
+          case "few":
+            return `агента: не более ${count}`;
+          case "many":
+            return `агентов: не более ${count}`;
+          default:
+            return `агентов: не более ${count}`;
+        }
       case "vi":
-        return `tác tử: tối đa ${count}`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `tác tử: tối đa ${count}`;
+        }
       case "zh-Hans":
-        return `智能体：最多 ${count}`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `智能体：最多 ${count}`;
+        }
       case "zh-Hant":
-        return `代理：最多 ${count}`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `代理：最多 ${count}`;
+        }
       case "en-XA":
-        return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[áĝéñţ: áţ ɱöšţ ${count} ~~~~~]`;
+          default:
+            return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        }
       case "ar-XB":
-        return `‮agents: at most ‬${count}`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮agent: at most ‬${count}`;
+          default:
+            return `‮agents: at most ‬${count}`;
+        }
     }
-    return `agents: at most ${count}`;
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `agent: at most ${count}`;
+      default:
+        return `agents: at most ${count}`;
+    }
   }
   function settingsUseWhenSumAway(input2) {
     const minutes = input2.minutes;
@@ -181329,36 +181407,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `the first mate`;
   }
   function settingsUseWhenWhyAgents(input2) {
-    const max = input2.max;
+    const max = formatNumber(input2.max);
     switch (currentLanguage()) {
       case "ar":
-        return `بلغ حدّه البالغ ${max} وكلاء في آن واحد`;
+        switch (pluralCategory(input2.max)) {
+          case "zero":
+            return `بلغ حدّه البالغ ${max} وكيل في آن واحد`;
+          case "one":
+            return `بلغ حدّه البالغ ${max} وكيل في آن واحد`;
+          case "two":
+            return `بلغ حدّه البالغ ${max} وكيلين في آن واحد`;
+          case "few":
+            return `بلغ حدّه البالغ ${max} وكلاء في آن واحد`;
+          case "many":
+            return `بلغ حدّه البالغ ${max} وكيلًا في آن واحد`;
+          default:
+            return `بلغ حدّه البالغ ${max} وكيل في آن واحد`;
+        }
       case "de":
-        return `sein Limit von ${max} Agenten gleichzeitig ist erreicht`;
+        switch (pluralCategory(input2.max)) {
+          case "one":
+            return `sein Limit von ${max} Agent gleichzeitig ist erreicht`;
+          default:
+            return `sein Limit von ${max} Agenten gleichzeitig ist erreicht`;
+        }
       case "es":
-        return `alcanzó su límite de ${max} agentes a la vez`;
+        switch (pluralCategory(input2.max)) {
+          case "one":
+            return `alcanzó su límite de ${max} agente a la vez`;
+          case "many":
+            return `alcanzó su límite de ${max} agentes a la vez`;
+          default:
+            return `alcanzó su límite de ${max} agentes a la vez`;
+        }
       case "fr":
-        return `sa limite de ${max} agents à la fois est atteinte`;
+        switch (pluralCategory(input2.max)) {
+          case "one":
+            return `sa limite de ${max} agent à la fois est atteinte`;
+          case "many":
+            return `sa limite de ${max} agents à la fois est atteinte`;
+          default:
+            return `sa limite de ${max} agents à la fois est atteinte`;
+        }
       case "ja":
-        return `同時${max}エージェントの上限に達しています`;
+        switch (pluralCategory(input2.max)) {
+          default:
+            return `同時${max}エージェントの上限に達しています`;
+        }
       case "ko":
-        return `동시 에이전트 ${max}개 한도에 도달했습니다`;
+        switch (pluralCategory(input2.max)) {
+          default:
+            return `동시 에이전트 ${max}개 한도에 도달했습니다`;
+        }
       case "pt-BR":
-        return `ela atingiu o limite de ${max} agentes ao mesmo tempo`;
+        switch (pluralCategory(input2.max)) {
+          case "one":
+            return `ela atingiu o limite de ${max} agente ao mesmo tempo`;
+          case "many":
+            return `ela atingiu o limite de ${max} agentes ao mesmo tempo`;
+          default:
+            return `ela atingiu o limite de ${max} agentes ao mesmo tempo`;
+        }
       case "ru":
-        return `достигнут его предел в ${max} агентов одновременно`;
+        switch (pluralCategory(input2.max)) {
+          case "one":
+            return `достигнут его предел в ${max} агент одновременно`;
+          case "few":
+            return `достигнут его предел в ${max} агента одновременно`;
+          case "many":
+            return `достигнут его предел в ${max} агентов одновременно`;
+          default:
+            return `достигнут его предел в ${max} агентов одновременно`;
+        }
       case "vi":
-        return `nó đã đạt giới hạn ${max} tác tử cùng lúc`;
+        switch (pluralCategory(input2.max)) {
+          default:
+            return `nó đã đạt giới hạn ${max} tác tử cùng lúc`;
+        }
       case "zh-Hans":
-        return `已达到同时 ${max} 个智能体的上限`;
+        switch (pluralCategory(input2.max)) {
+          default:
+            return `已达到同时 ${max} 个智能体的上限`;
+        }
       case "zh-Hant":
-        return `已達到同時 ${max} 個代理的上限`;
+        switch (pluralCategory(input2.max)) {
+          default:
+            return `已達到同時 ${max} 個代理的上限`;
+        }
       case "en-XA":
-        return `[îţš ļîɱîţ öƒ ${max} áĝéñţš áţ öñçé îš ŕéáçĥéð ~~~~~~~~~~~~~]`;
+        switch (pluralCategory(input2.max, "en")) {
+          case "one":
+            return `[îţš ļîɱîţ öƒ ${max} áĝéñţ áţ öñçé îš ŕéáçĥéð ~~~~~~~~~~~~~]`;
+          default:
+            return `[îţš ļîɱîţ öƒ ${max} áĝéñţš áţ öñçé îš ŕéáçĥéð ~~~~~~~~~~~~~]`;
+        }
       case "ar-XB":
-        return `‮its limit of ‬${max}‮ agents at once is reached‬`;
+        switch (pluralCategory(input2.max, "en")) {
+          case "one":
+            return `‮its limit of ‬${max}‮ agent at once is reached‬`;
+          default:
+            return `‮its limit of ‬${max}‮ agents at once is reached‬`;
+        }
     }
-    return `its limit of ${max} agents at once is reached`;
+    switch (pluralCategory(input2.max)) {
+      case "one":
+        return `its limit of ${max} agent at once is reached`;
+      default:
+        return `its limit of ${max} agents at once is reached`;
+    }
   }
   function settingsUseWhenWhyAllowed() {
     switch (currentLanguage()) {

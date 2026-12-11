@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { scratchDir } from "../helpers/scratchDirs";
 import { CLAUDE_CREW_ACCOUNT, launchClaudeCrew } from "./claudeCrew";
 import type { LaunchedApp } from "./launch";
 import { pressKey, typeToOption } from "./windowKeys";
@@ -95,6 +99,69 @@ test("an account's Use when line is edited and saved from the keyboard", async (
     await expect(why).toBeVisible();
     await pressKey(why.getByRole("button"), "Enter");
     await expect(why).toHaveCount(0);
+  } finally {
+    await launched?.close();
+  }
+});
+
+/**
+ * A crewmate working on the account holds it against an agents rule: the row
+ * says how many work on it and that it is full, Prefer does not pass the cap,
+ * and the home's account list carries the rule (docs/use-when.md, "In
+ * Settings").
+ */
+test("an account held by its agents rule reads full, stays skipped when preferred, and the list carries its rule", async () => {
+  test.setTimeout(3 * 60_000);
+  const userDataDir = scratchDir("infinitary-use-when-agents-");
+  const db = openDatabase(userDataDir);
+  seedTask(new TaskService({ db, strict: true }), {
+    id: "on-the-crew-account",
+    title: "A crewmate working on the crew's account",
+    status: "idle",
+    accountId: CLAUDE_CREW_ACCOUNT,
+  });
+  db.close();
+  let launched: LaunchedApp | undefined;
+  try {
+    launched = await launchClaudeCrew({ userDataDir });
+    const { page } = launched;
+    await page.evaluate(
+      (account) =>
+        window.infinitary.accounts.setUseWhen(account, {
+          use: "rules",
+          when: [{ k: "agents", max: 1 }],
+        }),
+      CLAUDE_CREW_ACCOUNT,
+    );
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    const row = page.locator(`[data-account-row="${CLAUDE_CREW_ACCOUNT}"]`);
+    await expect(row.locator("[data-use-when-tag]")).toHaveAttribute("aria-label", /full · 1 of 1/);
+    const line = page.locator(`[data-use-when-line="${CLAUDE_CREW_ACCOUNT}"]`);
+    await expect(line).toContainText("Agents working: 1");
+
+    const actions = row.getByRole("button", {
+      name: m.settingsSubscriptionsRowActions({ account: "Personal" }),
+    });
+    const menuItem = async (item: string) => {
+      await pressKey(actions, "Enter");
+      const entry = page.locator(`[data-menu-item="${item}"]`);
+      for (let i = 0; i < 30 && !(await entry.evaluate((e) => e === document.activeElement)); i++)
+        await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+    };
+    await menuItem("prefer-hour");
+    await expect(page.locator(`[data-use-when-preferred="${CLAUDE_CREW_ACCOUNT}"]`)).toBeVisible();
+    await menuItem("why-account");
+    const why = page.locator(`[data-use-when-why="${CLAUDE_CREW_ACCOUNT}"]`);
+    await expect(why).toContainText("its limit of 1 agent at once is reached");
+    await expect(why).not.toContainText(m.settingsUseWhenWhyPreferred());
+
+    const listed = await page.evaluate(() => window.infinitary.accounts.list());
+    expect(listed.find((account) => account.id === CLAUDE_CREW_ACCOUNT)?.useWhen).toMatchObject({
+      use: "rules",
+      when: [{ k: "agents", max: 1 }],
+    });
   } finally {
     await launched?.close();
   }

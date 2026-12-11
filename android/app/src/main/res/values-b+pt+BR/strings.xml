@@ -7342,7 +7342,11 @@
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>
     <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>
     <string name="settingsUseWhenSay">só quando eu disser</string>
-    <string name="settingsUseWhenSumAgents">agentes: no máximo %1$s</string>
+    <plurals name="settingsUseWhenSumAgents">
+        <item quantity="one">agente: no máximo %1$s</item>
+        <item quantity="many">agentes: no máximo %1$s</item>
+        <item quantity="other">agentes: no máximo %1$s</item>
+    </plurals>
     <string name="settingsUseWhenSumAway">ausente %1$s min</string>
     <string name="settingsUseWhenSumCrew">só tripulação</string>
     <string name="settingsUseWhenSumFirstMate">só imediato</string>
@@ -7365,7 +7369,11 @@
     <string name="settingsUseWhenTagWaitsFor">espera até %1$s</string>
     <string name="settingsUseWhenWhoCrew">trabalho da tripulação</string>
     <string name="settingsUseWhenWhoFirstMate">o imediato</string>
-    <string name="settingsUseWhenWhyAgents">ela atingiu o limite de %1$s agentes ao mesmo tempo</string>
+    <plurals name="settingsUseWhenWhyAgents">
+        <item quantity="one">ela atingiu o limite de %1$s agente ao mesmo tempo</item>
+        <item quantity="many">ela atingiu o limite de %1$s agentes ao mesmo tempo</item>
+        <item quantity="other">ela atingiu o limite de %1$s agentes ao mesmo tempo</item>
+    </plurals>
     <string name="settingsUseWhenWhyAllowed">As regras dela permitem agora.</string>
     <string name="settingsUseWhenWhyAway">ela espera até ninguém estar nos seus computadores por %1$s min</string>
     <string name="settingsUseWhenWhyFirstMate">ela está reservada para o imediato</string>

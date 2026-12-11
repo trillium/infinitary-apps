@@ -2435,7 +2435,10 @@
   "settingsUseWhenPreferSwitched": "直到你切換回來，船員工作都從這裡開始。",
   "settingsUseWhenRemoveNamed": "移除此條件：{condition}",
   "settingsUseWhenSay": "僅在我指定時",
-  "settingsUseWhenSumAgents": "代理：最多 {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "other": "代理：最多 {count}"
+  },
   "settingsUseWhenSumAway": "離開 {minutes} 分鐘",
   "settingsUseWhenSumCrew": "僅船員",
   "settingsUseWhenSumFirstMate": "僅大副",
@@ -2458,7 +2461,10 @@
   "settingsUseWhenTagWaitsFor": "等到 {time}",
   "settingsUseWhenWhoCrew": "船員工作",
   "settingsUseWhenWhoFirstMate": "大副",
-  "settingsUseWhenWhyAgents": "已達到同時 {max} 個代理的上限",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "other": "已達到同時 {max} 個代理的上限"
+  },
   "settingsUseWhenWhyAllowed": "依其規則，現在允許使用。",
   "settingsUseWhenWhyAway": "它要等你的電腦前連續 {minutes} 分鐘無人",
   "settingsUseWhenWhyFirstMate": "它留給大副使用",

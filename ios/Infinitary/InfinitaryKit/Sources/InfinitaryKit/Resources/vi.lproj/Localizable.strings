@@ -6220,7 +6220,6 @@
 "settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.";
 "settingsUseWhenRemoveNamed" = "Xóa điều kiện này: %1$@";
 "settingsUseWhenSay" = "chỉ khi tôi nói";
-"settingsUseWhenSumAgents" = "tác tử: tối đa %1$@";
 "settingsUseWhenSumAway" = "vắng mặt %1$@ phút";
 "settingsUseWhenSumCrew" = "chỉ thủy thủ đoàn";
 "settingsUseWhenSumFirstMate" = "chỉ thuyền phó";
@@ -6243,7 +6242,6 @@
 "settingsUseWhenTagWaitsFor" = "chờ đến %1$@";
 "settingsUseWhenWhoCrew" = "công việc của thủy thủ đoàn";
 "settingsUseWhenWhoFirstMate" = "thuyền phó";
-"settingsUseWhenWhyAgents" = "nó đã đạt giới hạn %1$@ tác tử cùng lúc";
 "settingsUseWhenWhyAllowed" = "Quy tắc của nó cho phép ngay bây giờ.";
 "settingsUseWhenWhyAway" = "nó chờ đến khi không ai ở máy tính của bạn trong %1$@ phút";
 "settingsUseWhenWhyFirstMate" = "nó được dành cho thuyền phó";

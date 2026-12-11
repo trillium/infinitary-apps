@@ -2576,7 +2576,13 @@
   "settingsUseWhenPreferSwitched": "Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.",
   "settingsUseWhenRemoveNamed": "Удалить это условие: {condition}",
   "settingsUseWhenSay": "только когда я скажу",
-  "settingsUseWhenSumAgents": "агентов: не более {count}",
+  "settingsUseWhenSumAgents": {
+    "plural": "count",
+    "one": "агент: не более {count}",
+    "few": "агента: не более {count}",
+    "many": "агентов: не более {count}",
+    "other": "агентов: не более {count}"
+  },
   "settingsUseWhenSumAway": "отсутствие {minutes} мин",
   "settingsUseWhenSumCrew": "только экипаж",
   "settingsUseWhenSumFirstMate": "только старпом",
@@ -2599,7 +2605,13 @@
   "settingsUseWhenTagWaitsFor": "ждёт до {time}",
   "settingsUseWhenWhoCrew": "работа экипажа",
   "settingsUseWhenWhoFirstMate": "старпом",
-  "settingsUseWhenWhyAgents": "достигнут его предел в {max} агентов одновременно",
+  "settingsUseWhenWhyAgents": {
+    "plural": "max",
+    "one": "достигнут его предел в {max} агент одновременно",
+    "few": "достигнут его предел в {max} агента одновременно",
+    "many": "достигнут его предел в {max} агентов одновременно",
+    "other": "достигнут его предел в {max} агентов одновременно"
+  },
   "settingsUseWhenWhyAllowed": "Сейчас правила его разрешают.",
   "settingsUseWhenWhyAway": "он ждёт, пока {minutes} мин никого не будет за вашими компьютерами",
   "settingsUseWhenWhyFirstMate": "он оставлен для старпома",

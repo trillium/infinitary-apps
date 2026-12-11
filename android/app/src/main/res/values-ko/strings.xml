@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">먼저 쓸 계정</string>
     <string name="panelChangeAccountRename">계정 이름</string>
     <string name="panelChangeAccountUseOn">계정을 사용할 프로젝트</string>
+    <string name="panelChangeAccountUseWhen">계정이 작업할 수 있는 조건</string>
     <string name="panelChangeAmbientAway">자리를 비운 동안의 음악</string>
     <string name="panelChangeAmbientMusic">배경 음악</string>
     <string name="panelChangeAmbientOwnStyle">나만의 배경 음악 스타일</string>

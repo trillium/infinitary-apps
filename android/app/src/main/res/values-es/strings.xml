@@ -3085,6 +3085,7 @@
     <string name="panelChangeAccountPrefer">Qué cuenta va primero</string>
     <string name="panelChangeAccountRename">El nombre de una cuenta</string>
     <string name="panelChangeAccountUseOn">En qué proyectos se usa una cuenta</string>
+    <string name="panelChangeAccountUseWhen">Cuándo puede trabajar una cuenta</string>
     <string name="panelChangeAmbientAway">Música mientras no estás</string>
     <string name="panelChangeAmbientMusic">Música ambiental</string>
     <string name="panelChangeAmbientOwnStyle">Tus propios estilos de música ambiental</string>

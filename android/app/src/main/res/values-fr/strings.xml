@@ -3085,6 +3085,7 @@
     <string name="panelChangeAccountPrefer">Le compte utilisé en premier</string>
     <string name="panelChangeAccountRename">Le nom d’un compte</string>
     <string name="panelChangeAccountUseOn">Les projets sur lesquels un compte est utilisé</string>
+    <string name="panelChangeAccountUseWhen">Quand un compte peut travailler</string>
     <string name="panelChangeAmbientAway">Musique pendant votre absence</string>
     <string name="panelChangeAmbientMusic">Musique d’ambiance</string>
     <string name="panelChangeAmbientOwnStyle">Vos propres styles de musique d’ambiance</string>

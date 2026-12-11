@@ -2676,6 +2676,7 @@ object PhoneMessages {
     fun `panelChangeAccountPrefer`(): String = PhoneWords.format("panelChangeAccountPrefer", listOf())
     fun `panelChangeAccountRename`(): String = PhoneWords.format("panelChangeAccountRename", listOf())
     fun `panelChangeAccountUseOn`(): String = PhoneWords.format("panelChangeAccountUseOn", listOf())
+    fun `panelChangeAccountUseWhen`(): String = PhoneWords.format("panelChangeAccountUseWhen", listOf())
     fun `panelChangeAmbientAway`(): String = PhoneWords.format("panelChangeAmbientAway", listOf())
     fun `panelChangeAmbientMusic`(): String = PhoneWords.format("panelChangeAmbientMusic", listOf())
     fun `panelChangeAmbientOwnStyle`(): String = PhoneWords.format("panelChangeAmbientOwnStyle", listOf())

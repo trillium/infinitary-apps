@@ -3188,6 +3188,7 @@
     <string name="panelChangeAccountPrefer">Какой аккаунт идёт первым</string>
     <string name="panelChangeAccountRename">Название аккаунта</string>
     <string name="panelChangeAccountUseOn">В каких проектах используется аккаунт</string>
+    <string name="panelChangeAccountUseWhen">Когда аккаунт может работать</string>
     <string name="panelChangeAmbientAway">Музыка, пока вас нет</string>
     <string name="panelChangeAmbientMusic">Фоновая музыка</string>
     <string name="panelChangeAmbientOwnStyle">Ваши стили фоновой музыки</string>

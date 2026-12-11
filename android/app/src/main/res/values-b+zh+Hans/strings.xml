@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">优先使用的账号</string>
     <string name="panelChangeAccountRename">账号的名称</string>
     <string name="panelChangeAccountUseOn">账号用于哪些项目</string>
+    <string name="panelChangeAccountUseWhen">账号何时可以工作</string>
     <string name="panelChangeAmbientAway">离开时的音乐</string>
     <string name="panelChangeAmbientMusic">环境音乐</string>
     <string name="panelChangeAmbientOwnStyle">你自己的环境音乐风格</string>

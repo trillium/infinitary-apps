@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">Tài khoản nào được ưu tiên dùng trước</string>
     <string name="panelChangeAccountRename">Tên của một tài khoản</string>
     <string name="panelChangeAccountUseOn">Những dự án mà một tài khoản được dùng cho</string>
+    <string name="panelChangeAccountUseWhen">Khi nào một tài khoản được làm việc</string>
     <string name="panelChangeAmbientAway">Nhạc khi bạn vắng mặt</string>
     <string name="panelChangeAmbientMusic">Nhạc nền</string>
     <string name="panelChangeAmbientOwnStyle">Phong cách nhạc nền của riêng bạn</string>

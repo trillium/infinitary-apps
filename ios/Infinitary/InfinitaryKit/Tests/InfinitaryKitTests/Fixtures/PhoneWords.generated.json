@@ -2324,6 +2324,7 @@
   {"said":{"m":"panelChangeAccountPrefer"},"words":"Which account goes first"},
   {"said":{"m":"panelChangeAccountRename"},"words":"An account's name"},
   {"said":{"m":"panelChangeAccountUseOn"},"words":"Which projects an account is used on"},
+  {"said":{"m":"panelChangeAccountUseWhen"},"words":"When an account may serve"},
   {"said":{"m":"panelChangeAmbientAway"},"words":"Music while you're away"},
   {"said":{"m":"panelChangeAmbientMusic"},"words":"Ambient music"},
   {"said":{"m":"panelChangeAmbientOwnStyle"},"words":"Your own ambient styles"},

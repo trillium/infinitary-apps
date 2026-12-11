@@ -2982,6 +2982,7 @@
     <string name="panelChangeAccountPrefer">Which account goes first</string>
     <string name="panelChangeAccountRename">An account\'s name</string>
     <string name="panelChangeAccountUseOn">Which projects an account is used on</string>
+    <string name="panelChangeAccountUseWhen">When an account may serve</string>
     <string name="panelChangeAmbientAway">Music while you\'re away</string>
     <string name="panelChangeAmbientMusic">Ambient music</string>
     <string name="panelChangeAmbientOwnStyle">Your own ambient styles</string>

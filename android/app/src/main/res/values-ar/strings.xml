@@ -3394,6 +3394,7 @@
     <string name="panelChangeAccountPrefer">الحساب الذي يُستخدم أولًا</string>
     <string name="panelChangeAccountRename">اسم حساب</string>
     <string name="panelChangeAccountUseOn">المشاريع التي يُستخدم فيها الحساب</string>
+    <string name="panelChangeAccountUseWhen">متى يجوز للحساب أن يعمل</string>
     <string name="panelChangeAmbientAway">الموسيقى أثناء غيابك</string>
     <string name="panelChangeAmbientMusic">الموسيقى المحيطة</string>
     <string name="panelChangeAmbientOwnStyle">أنماطك الخاصة من الموسيقى المحيطة</string>

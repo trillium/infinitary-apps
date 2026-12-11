@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">最初に使うアカウント</string>
     <string name="panelChangeAccountRename">アカウントの名前</string>
     <string name="panelChangeAccountUseOn">アカウントを使うプロジェクト</string>
+    <string name="panelChangeAccountUseWhen">アカウントが働いてよい条件</string>
     <string name="panelChangeAmbientAway">不在中の音楽</string>
     <string name="panelChangeAmbientMusic">環境音楽</string>
     <string name="panelChangeAmbientOwnStyle">自分の環境音楽スタイル</string>

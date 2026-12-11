@@ -78757,6 +78757,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which projects an account is used on`;
   }
+  function panelChangeAccountUseWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يجوز للحساب أن يعمل`;
+      case "de":
+        return `Wann ein Konto arbeiten darf`;
+      case "es":
+        return `Cuándo puede trabajar una cuenta`;
+      case "fr":
+        return `Quand un compte peut travailler`;
+      case "ja":
+        return `アカウントが働いてよい条件`;
+      case "ko":
+        return `계정이 작업할 수 있는 조건`;
+      case "pt-BR":
+        return `Quando uma conta pode trabalhar`;
+      case "ru":
+        return `Когда аккаунт может работать`;
+      case "vi":
+        return `Khi nào một tài khoản được làm việc`;
+      case "zh-Hans":
+        return `账号何时可以工作`;
+      case "zh-Hant":
+        return `帳號何時可以工作`;
+      case "en-XA":
+        return `[Ŵĥéñ áñ áççöûñţ ɱáý šéŕṽé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When an account may serve‬`;
+    }
+    return `When an account may serve`;
+  }
   function panelChangeAmbientAway() {
     switch (currentLanguage()) {
       case "ar":
@@ -203689,6 +203720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAccountPrefer,
     panelChangeAccountRename,
     panelChangeAccountUseOn,
+    panelChangeAccountUseWhen,
     panelChangeAmbientAway,
     panelChangeAmbientMusic,
     panelChangeAmbientOwnStyle,
@@ -209479,6 +209511,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAccountPrefer": [],
     "panelChangeAccountRename": [],
     "panelChangeAccountUseOn": [],
+    "panelChangeAccountUseWhen": [],
     "panelChangeAmbientAway": [],
     "panelChangeAmbientMusic": [],
     "panelChangeAmbientOwnStyle": [],

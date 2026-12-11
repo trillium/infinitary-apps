@@ -1571,6 +1571,7 @@
     <string name="commandWhatsNewShowWords">version, notes, nouveautés, modifications</string>
     <string name="composerContinueWriting">Continuer à écrire</string>
     <string name="composerFileOver1gb">Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.</string>
+    <string name="composerFilePickerWebView">Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.</string>
     <string name="composerFilesBudget">Un message porte jusqu’à %1$s Mo de fichiers au total.</string>
     <string name="composerFolderNotProject">Impossible d’ajouter ce dossier comme projet.</string>
     <string name="composerFolderProject">Ce dossier fait déjà partie de vos projets.</string>

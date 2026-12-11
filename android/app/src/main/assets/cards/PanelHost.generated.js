@@ -47559,6 +47559,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That file is over 1 GB, the most a crewmate can copy.`;
   }
+  function composerFilePickerWebView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.`;
+      case "de":
+        return `Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.`;
+      case "es":
+        return `El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.`;
+      case "fr":
+        return `Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.`;
+      case "ja":
+        return `ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。`;
+      case "ko":
+        return `웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.`;
+      case "pt-BR":
+        return `O seletor de arquivos não está disponível na visualização web. Use o Infinitary no computador que a fornece.`;
+      case "ru":
+        return `Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.`;
+      case "vi":
+        return `Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.`;
+      case "zh-Hans":
+        return `网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。`;
+      case "zh-Hant":
+        return `網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。`;
+      case "en-XA":
+        return `[Ţĥé ƒîļé þîçķéŕ îš ñöţ áṽáîļáƀļé îñ ţĥé ŵéƀ ṽîéŵ. Ûšé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ţĥáţ šéŕṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The file picker is not available in the web view. Use Infinitary on the computer that serves it.‬`;
+    }
+    return `The file picker is not available in the web view. Use Infinitary on the computer that serves it.`;
+  }
   function composerFilesBudget(input2) {
     const max = input2.max;
     switch (currentLanguage()) {
@@ -206083,6 +206114,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandWhatsNewShowWords,
     composerContinueWriting,
     composerFileOver1gb,
+    composerFilePickerWebView,
     composerFilesBudget,
     composerFolderNotProject,
     composerFolderProject,
@@ -211967,6 +211999,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandWhatsNewShowWords": [],
     "composerContinueWriting": [],
     "composerFileOver1gb": [],
+    "composerFilePickerWebView": [],
     "composerFilesBudget": ["max"],
     "composerFolderNotProject": [],
     "composerFolderProject": [],

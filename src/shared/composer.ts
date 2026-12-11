@@ -30,6 +30,7 @@ export type ComposerNotice =
   | "file-shortcut"
   | "file-not-local"
   | "file-other-mac"
+  | "file-picker-web-view"
   | "files-preparing"
   | "words-only"
   | "too-large-for-home";
@@ -65,6 +66,10 @@ export const COMPOSER_NOTICE_WORDS: Record<ComposerNotice, string> = {
   // Firstmate on another Mac (docs/view.md): that Mac cannot open a file on
   // this one. The window names that Mac when it knows it.
   "file-other-mac": `Only pictures and text files can go to the other ${COMPUTER.one}. Other files were not added.`,
+  // Add files in a page the web view serves, which has no system file picker (docs/web-view.md).
+  get "file-picker-web-view"() {
+    return m.composerFilePickerWebView();
+  },
   "files-preparing": "A file is still being prepared. Send when it is ready.",
   // A view reading only from a first mate on another version sends it
   // plain words alone (docs/view.md, "Read only").

@@ -1279,6 +1279,7 @@
 "commandWhatsNewShowWords" = "release, notes, changes, version";
 "composerContinueWriting" = "Continue writing";
 "composerFileOver1gb" = "That file is over 1 GB, the most a crewmate can copy.";
+"composerFilePickerWebView" = "The file picker is not available in the web view. Use Infinitary on the computer that serves it.";
 "composerFilesBudget" = "A message takes up to %1$@ MB of files together.";
 "composerFolderNotProject" = "That folder could not be added as a project.";
 "composerFolderProject" = "That folder is already one of your projects.";

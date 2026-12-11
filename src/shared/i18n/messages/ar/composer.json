@@ -1,6 +1,7 @@
 {
   "composerContinueWriting": "متابعة الكتابة",
   "composerFileOver1gb": "يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.",
+  "composerFilePickerWebView": "منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.",
   "composerFilesBudget": "تحمل الرسالة حتى {max} ميغابايت من الملفات معًا.",
   "composerFolderNotProject": "تعذّرت إضافة هذا المجلد كمشروع.",
   "composerFolderProject": "هذا المجلد من مشاريعك بالفعل.",

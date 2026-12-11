@@ -1,6 +1,7 @@
 {
   "composerContinueWriting": "入力を続ける",
   "composerFileOver1gb": "このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。",
+  "composerFilePickerWebView": "ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。",
   "composerFilesBudget": "1 件のメッセージに付けられるファイルは合計 {max} MB までです。",
   "composerFolderNotProject": "そのフォルダをプロジェクトとして追加できませんでした。",
   "composerFolderProject": "そのフォルダはすでにプロジェクトに入っています。",

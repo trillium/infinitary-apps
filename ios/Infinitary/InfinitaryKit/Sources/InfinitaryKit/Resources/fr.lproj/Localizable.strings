@@ -1279,6 +1279,7 @@
 "commandWhatsNewShowWords" = "version, notes, nouveautés, modifications";
 "composerContinueWriting" = "Continuer à écrire";
 "composerFileOver1gb" = "Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.";
+"composerFilePickerWebView" = "Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.";
 "composerFilesBudget" = "Un message porte jusqu’à %1$@ Mo de fichiers au total.";
 "composerFolderNotProject" = "Impossible d’ajouter ce dossier comme projet.";
 "composerFolderProject" = "Ce dossier fait déjà partie de vos projets.";

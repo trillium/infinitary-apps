@@ -1336,6 +1336,7 @@ commandWhatsNewShow
 commandWhatsNewShowWords		
 composerContinueWriting		
 composerFileOver1gb		
+composerFilePickerWebView		
 composerFilesBudget	max	
 composerFolderNotProject		
 composerFolderProject		

@@ -1455,6 +1455,7 @@
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
     <string name="composerContinueWriting">Tiếp tục viết</string>
     <string name="composerFileOver1gb">Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.</string>
+    <string name="composerFilePickerWebView">Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.</string>
     <string name="composerFilesBudget">Một tin nhắn nhận tối đa tổng cộng %1$s MB tệp.</string>
     <string name="composerFolderNotProject">Không thể thêm thư mục đó làm dự án.</string>
     <string name="composerFolderProject">Thư mục đó đã là một trong các dự án của bạn.</string>

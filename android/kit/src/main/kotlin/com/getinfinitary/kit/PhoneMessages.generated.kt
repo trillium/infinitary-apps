@@ -1342,6 +1342,7 @@ object PhoneMessages {
     fun `commandWhatsNewShowWords`(): String = PhoneWords.format("commandWhatsNewShowWords", listOf())
     fun `composerContinueWriting`(): String = PhoneWords.format("composerContinueWriting", listOf())
     fun `composerFileOver1gb`(): String = PhoneWords.format("composerFileOver1gb", listOf())
+    fun `composerFilePickerWebView`(): String = PhoneWords.format("composerFilePickerWebView", listOf())
     fun `composerFilesBudget`(`max`: String): String = PhoneWords.format("composerFilesBudget", listOf(`max`))
     fun `composerFolderNotProject`(): String = PhoneWords.format("composerFolderNotProject", listOf())
     fun `composerFolderProject`(): String = PhoneWords.format("composerFolderProject", listOf())

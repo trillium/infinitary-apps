@@ -1745,6 +1745,7 @@
     <string name="commandWhatsNewShowWords">إصدار, ملاحظات, تغييرات, نسخة</string>
     <string name="composerContinueWriting">متابعة الكتابة</string>
     <string name="composerFileOver1gb">يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.</string>
+    <string name="composerFilePickerWebView">منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.</string>
     <string name="composerFilesBudget">تحمل الرسالة حتى %1$s ميغابايت من الملفات معًا.</string>
     <string name="composerFolderNotProject">تعذّرت إضافة هذا المجلد كمشروع.</string>
     <string name="composerFolderProject">هذا المجلد من مشاريعك بالفعل.</string>

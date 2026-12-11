@@ -282,6 +282,7 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
 - **Drop and choose.**
   The drop target is the whole input shell, chips included, and only the input under the pointer lights (`--accent` border).
   **Add files** opens the system picker (`inf:files:choose`: `openFile` with `multiSelections`, every file type) and is the keyboard path to everything a drop does.
+  In a page the web view serves, which has no system picker, it asks for none and shows `file-picker-web-view` under its input instead (`docs/web-view.md`, "Who gets in").
   A file dropped anywhere else is ignored (`guardStrayFileDrops`): the window never navigates to it or opens it.
   A disabled input (the first-launch gate) and a reply that is sending take no files.
 - **What a file is** is decided from its content: PNG, JPEG, GIF and WebP by their leading bytes, text by strict UTF-8 up to 5 MB (a BOM is kept; NUL and other binary control bytes are not text), and any other file — including text over 5 MB or text that is not strict UTF-8 — as a kept file chip — never by extension or the browser's MIME type.

@@ -1513,6 +1513,7 @@
     <string name="commandWhatsNewShowWords">release, notes, changes, version</string>
     <string name="composerContinueWriting">Continue writing</string>
     <string name="composerFileOver1gb">That file is over 1 GB, the most a crewmate can copy.</string>
+    <string name="composerFilePickerWebView">The file picker is not available in the web view. Use Infinitary on the computer that serves it.</string>
     <string name="composerFilesBudget">A message takes up to %1$s MB of files together.</string>
     <string name="composerFolderNotProject">That folder could not be added as a project.</string>
     <string name="composerFolderProject">That folder is already one of your projects.</string>

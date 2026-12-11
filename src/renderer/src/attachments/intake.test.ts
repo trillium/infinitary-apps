@@ -9,6 +9,7 @@ import type { ComposerNotice } from "@shared/composer";
 import { MESSAGE_FILES_MAX_BYTES } from "@shared/pictureSets";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ImageAttachment } from "../design/core/ComposerField";
+import { WEB_VIEW_PAGE_ATTRIBUTE } from "../webView/webViewPage";
 import {
   cancelPending,
   type FileDestination,
@@ -385,6 +386,29 @@ describe("choosing files in the picker", () => {
     const { dest, log } = destination();
     await pickFiles(dest, { choose: async () => null });
     expect(log).toEqual({ images: [], texts: [], files: [], notices: [], paths: [] });
+  });
+
+  // Source: in the web view, Add files sent a picker request the serving computer refuses and
+  // showed nothing (FORK-190): the page says the file picker is not there and never asks for it.
+  it("says the file picker is not available in a web view page and never asks for it", async () => {
+    vi.stubGlobal("document", {
+      documentElement: { hasAttribute: (name: string) => name === WEB_VIEW_PAGE_ATTRIBUTE },
+    });
+    try {
+      const choose = vi.fn(async (): Promise<ChosenFile[] | null> => null);
+      const { dest, log } = destination();
+      await pickFiles(dest, { choose });
+      expect(log).toEqual({
+        images: [],
+        texts: [],
+        files: [],
+        notices: ["file-picker-web-view"],
+        paths: [],
+      });
+      expect(choose).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("follows the same rule: chips for pictures, text and files, errors by name", async () => {

@@ -1,7 +1,7 @@
 # The card list's waiting rows show the keyboard's focus whole
 
 - Status: kept (compared with upstream main 4bd512887 and release v0.8.17 df7f49162)
-- Commits: none yet; the squash commit is named here once it lands
+- Commits: `51105ec1b`
 - Upstream change: none
 
 ## What

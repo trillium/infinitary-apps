@@ -323,11 +323,24 @@ describe("the update a click on the computer's card runs", () => {
     h.nudge.clicked("mac-mini", false);
     await tick();
     const card = h.raised.get(deviceUpdateCardId("mac-mini"));
-    expect(card?.body).toContain("this computer");
+    expect(card?.body).toContain("can only be given on");
     expect(card?.actions[0]?.effect).toEqual({
       kind: "open",
       target: "devices",
       update: "mac-mini",
+    });
+  });
+
+  it("raises the card again with Update now when the click's save was let go", async () => {
+    const letGo = { ...mini, updateLetGo: { tasks: ["Fix the footer"] } } as DeviceView;
+    const h = clickHome(async () => ({ restarts: false }), letGo);
+    h.nudge.clicked("mac-mini", false);
+    await tick();
+    const card = h.raised.get(deviceUpdateCardId("mac-mini"));
+    expect(card?.actions[0]?.effect).toEqual({
+      kind: "host",
+      op: "update-computer",
+      arg: "now:mac-mini",
     });
   });
 

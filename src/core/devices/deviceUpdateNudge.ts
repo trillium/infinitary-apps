@@ -413,7 +413,11 @@ export class DeviceUpdateNudge {
         );
       if (asked) this.askedHere.add(deviceId);
       // A click's card is already answered, so only a forced card comes back after it.
-      this.refresh(deviceId, refusal !== undefined || asked);
+      // A click whose save was let go left the computer behind with nothing to press
+      // but this card's Update now, so that comes back too.
+      const letGo =
+        clicked && this.options.devices().find((entry) => entry.id === deviceId)?.updateLetGo;
+      this.refresh(deviceId, refusal !== undefined || asked || letGo !== undefined);
     };
     this.options.update(deviceId, options).then(
       (answer) => settled(undefined, clicked && "asks" in answer),

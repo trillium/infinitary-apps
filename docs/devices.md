@@ -1511,7 +1511,7 @@ One that takes no work is still connected, so it reads "seen just now" and "no n
 
 ### Updating
 
-`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card:
+`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card, from any view (`update-computer`, below, "From any view"):
 
 - **Added by its address**: over Remote Login, as above ("Adding a computer by its address", "Updating").
 - **Joined Linux worker**: the hello determines the update route.
@@ -1583,7 +1583,7 @@ Every route of `Computers.update` - over Remote Login, over the connection and M
   An update this Mac starts by itself (below, "Updating by itself") is let go the same way and never cuts; the computer's card then says why and offers Update now (`DeviceUpdateNudge`).
   A restart's minute (`RESTART_SAVE_MS`) goes on at its limit instead.
 - **Update now.**
-  Update now on the row (which `devices.update-now` in command search focuses) or on that card updates that one computer with no wait (`inf:devices:update` with `now: true`): this Mac stops the turns there from here, as for a computer without `work-update-saving`, and they carry on after as below.
+  Update now on the row (which `devices.update-now` in command search focuses) updates that one computer with no wait (`inf:devices:update` with `now: true`); on that card it is the home's `update-computer` op with Update now, which calls `Computers.update` with `now: true` the same way: this Mac stops the turns there from here, as for a computer without `work-update-saving`, and they carry on after as below.
   Its offer is taken at the save itself, after every question the update asks first - an address, a host to confirm, a password - so each reply carries Update now to that save (`ComputerWorkSaves.save`).
   For a Linux package worker that advertised a kept copy, the home checks eligibility before saving.
   If it has already lost eligibility, the package route asks for the password before taking the offer.

@@ -235,6 +235,23 @@ import Testing
         #expect(PhoneSwipeDecision.resolve(card, side: .towardOther, state: PhoneSwipeCardState()) == .pressAction(notNow))
     }
 
+    /// The update card's Update it is the home's `update-computer` op, which the phone sends as a
+    /// choice; the open form it takes once the update asked for a password stays on the computer.
+    @Test func updateComputerIsPressedHereAndItsOpenFormStaysOnTheComputer() throws {
+        let notNow = action("not-now", label: "Not now", declines: true)
+        let update = action("update", label: "Update it", default: true,
+                            effect: .object(["kind": .string("host"), "op": .string("update-computer"),
+                                             "arg": .string("now:m1studio1")]))
+        let card = try makeCard(author: "host", actions: [notNow, update])
+        #expect(!PhoneSwipeDecision.onMac(update, on: card))
+        #expect(PhoneSwipeDecision.resolve(card, side: .towardMain, state: PhoneSwipeCardState()) == .pressAction(update))
+
+        let asked = action("update", label: "Update it", default: true,
+                           effect: .object(["kind": .string("open"), "target": .string("devices"),
+                                            "update": .string("m1studio1")]))
+        #expect(PhoneSwipeDecision.onMac(asked, on: try makeCard(author: "host", actions: [notNow, asked])))
+    }
+
     @Test func menuPlacesDangerFirstThenMiddleThenNo() throws {
         let no = action("not-now", label: "Not now", declines: true)
         let middle = action("review", label: "Review carefully")

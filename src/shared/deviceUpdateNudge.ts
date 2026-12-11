@@ -83,10 +83,10 @@ function slug(id: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** The card's id; the Firstmate's own offer for the same computer is the same card. */
 /** The line that opens a card's account of an update the computer refused. */
 export const UPDATE_REFUSED_HEAD = "The last update was refused.";
 
+/** The card's id; the Firstmate's own offer for the same computer is the same card. */
 export function deviceUpdateCardId(deviceId: string): string {
   return `card-device-update-${slug(deviceId)}`;
 }

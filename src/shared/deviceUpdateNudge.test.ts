@@ -54,7 +54,9 @@ describe("the computer's update card, from any view", () => {
   });
 
   it("names this computer, where the answer is given, once the click's update asked something", () => {
-    expect(deviceUpdateBody(facts({ askedHere: true }))).toContain("this computer");
+    const asked = "can only be given on";
+    expect(deviceUpdateBody(facts({ askedHere: true }))).toContain(asked);
+    expect(deviceUpdateBody(facts())).not.toContain(asked);
   });
 
   it("carries Match as the host op, and the open form once its update asked something", () => {

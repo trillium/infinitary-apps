@@ -53,9 +53,8 @@ export async function pressUpdateNow(
       .getByRole("region", { name: card.title, exact: true })
       .getByRole("button", { name: "Update now", exact: true }),
   );
-  await expect
-    .poll(() => bridge.requests("inf:devices:update"))
-    .toEqual([[deviceId, { now: true }]]);
+  // The press is the card's own host op, run by the home; this window opens the
+  // computer's row and asks no update of its own.
   // The retry's mode is read the moment its save arrives, so a retry that lost
   // Update now fails on that mode rather than waiting out a finish it never reaches.
   await expect
@@ -67,5 +66,6 @@ export async function pressUpdateNow(
   await expect
     .poll(() => commands.letGoCardTrace("observed"), { timeout: 10_000 })
     .toEqual({ saves: [null, true], given: given.after, behind: false, cardUp: false });
+  expect(bridge.requests("inf:devices:update")).toEqual([]);
   expect(unansweredOf(bridge)).toEqual([]);
 }

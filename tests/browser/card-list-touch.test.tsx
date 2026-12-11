@@ -1,6 +1,6 @@
 import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack } from "./stack";
@@ -19,6 +19,30 @@ const ROWS = [
 ] as const;
 
 const FINE_OR_HOVER = "(any-pointer: fine), (any-hover: hover)";
+
+/**
+ * The device's answer to `FINE_OR_HOVER`, the query `useTouchOnly` asks. It is
+ * set here rather than by Chromium's touch emulation: on a Linux runner a page
+ * whose touch emulation is turned off goes on answering that no fine pointer
+ * or hover exists, and the run's files share that one page, so every later
+ * file lost its key strips. This answer lives in this file's own frame and
+ * leaves with it.
+ */
+class DeviceAnswer extends EventTarget {
+  readonly media = FINE_OR_HOVER;
+  onchange = null;
+  matches = false;
+  addListener(listener: () => void) {
+    this.addEventListener("change", listener);
+  }
+  removeListener(listener: () => void) {
+    this.removeEventListener("change", listener);
+  }
+  answer(fineOrHover: boolean) {
+    this.matches = fineOrHover;
+    this.dispatchEvent(new Event("change"));
+  }
+}
 
 const rows = () => [
   ...document.querySelectorAll<HTMLElement>('[data-card-list-resting] [role="option"]'),
@@ -52,10 +76,13 @@ function endOf(row: HTMLElement) {
 }
 
 test("on a device with no fine pointer and no hover a list row shows Put aside and Done at rest", async () => {
-  const session = cdp();
-  await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  const device = new DeviceAnswer();
+  const browserMatchMedia = globalThis.matchMedia;
+  globalThis.matchMedia = (query: string) =>
+    query === FINE_OR_HOVER
+      ? (device as unknown as MediaQueryList)
+      : browserMatchMedia.call(globalThis, query);
   try {
-    expect(matchMedia(FINE_OR_HOVER).matches, "the page reads as a phone's").toBe(false);
     await page.viewport(402, 874);
     const seeded = subscribed(await seededHome({ rows: ROWS }));
     const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
@@ -83,9 +110,8 @@ test("on a device with no fine pointer and no hover a list row shows Put aside a
         { quick: "1", time: "0", pressed: "a quick action", pressedSeen: 1, doneSeen: 1 },
       ]);
 
-    // A computer's pointer brings them in itself: with touch off the rows rest quiet again.
-    await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
-    await expect.poll(() => matchMedia(FINE_OR_HOVER).matches).toBe(true);
+    // A computer's pointer brings them in itself: with a fine pointer or hover the rows rest quiet again.
+    device.answer(true);
     await expect
       .poll(() => rows().map((row) => ({ quick: endOf(row).quick, time: endOf(row).time })))
       .toEqual([
@@ -94,6 +120,6 @@ test("on a device with no fine pointer and no hover a list row shows Put aside a
       ]);
     expect([...new Set(bridge.unanswered)]).toEqual([]);
   } finally {
-    await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+    globalThis.matchMedia = browserMatchMedia;
   }
 });

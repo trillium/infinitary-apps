@@ -42,8 +42,12 @@ Upstream main bfa628bf0 has the same check:changed defect: its recordProof keeps
 
 Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney+PanelFiles.swift from feat(panels) 0289fd0b9, PhoneJourney+Homes.swift from feat(phone) 0111c55cc) and the same recorded reads; the fix can be offered upstream.
 
+Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
+
 ## For the merge
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
 check:changed's main block changed upstream (its own hold's payload, `say`); keep the release-notes re-check beside those lines.
+
+Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.

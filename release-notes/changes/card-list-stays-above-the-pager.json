@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-list-stays-above-the-pager",
+      "kind": "fix",
+      "title": "The card list stays above the pager",
+      "body": "With many cards waiting, or the put-aside cards opened, the card list grew taller than the room a card has: the pager drew over its last rows, and in a short window its head ran under the buttons at the top. The list now stays in that room in a window and in a phone's browser, and its waiting rows and put-aside rows scroll instead.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-list-stays-above-the-pager-dark.webp",
+        "light": "card-list-stays-above-the-pager-light.webp",
+        "alt": "The card list in the smallest window with five waiting rows and three put-aside rows in sight, its foot clear of the pager's card count below it"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

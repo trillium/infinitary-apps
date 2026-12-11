@@ -14,7 +14,7 @@ import {
 import { cardTaskOf, useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
-import { cardKindChip } from "../../design/cards/ResponseCard";
+import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
 import { usePhoneWidth, useTouchOnly } from "../../design/core/device";
 import { IconButton } from "../../design/core/IconButton";
@@ -31,9 +31,11 @@ import "./cardList.css";
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
  * (one row each in the pager's order: 44 px in a window, two lines below
- * 640 px), and the cards put aside folded at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
- * the listbox's lit row (`cardIndex`), so the window's card commands act on
- * it, and opening a row shows that entry in front of the list.
+ * 640 px), and the cards put aside folded at its foot, all within the room
+ * the stage gives a card (`CARD_MAX_HEIGHT`). The head's minus is a Tab stop
+ * before the listbox; F6 lands on the listbox's lit row (`cardIndex`), so the
+ * window's card commands act on it, and opening a row shows that entry in
+ * front of the list.
  */
 export type CardListProps = {
   entries: readonly StackEntry[];
@@ -61,6 +63,15 @@ export type CardListProps = {
 
 const HEAD_HEIGHT = 48;
 const ROW_HEIGHT = 44;
+/** The put-aside fold's own line, "N put aside". */
+const FOLD_HEIGHT = 36;
+/**
+ * The most the opened put-aside rows take: half the room the head and the
+ * fold's line leave (the 4 px are the surface's border and the two 1 px
+ * hairlines under the head and over the fold), so the waiting rows always
+ * keep the other half, and a short list of either takes only what it needs.
+ */
+const ASIDE_ROOM = `calc((${CARD_MAX_HEIGHT} - ${HEAD_HEIGHT + FOLD_HEIGHT + 4}px) / 2)`;
 /** Two 28 px buttons and their gap: the time and the quick actions share it, so nothing moves. */
 const QUICK_WIDTH = 28 * 2 + 4;
 
@@ -243,6 +254,14 @@ export function CardList({
     >
       <div
         style={{
+          // The stack centres the list in the card's envelope with the pager
+          // under it (`CardStack`), so a taller list ran its foot under the
+          // pager and its head under the top bar. The head and the fold's
+          // line keep their height; the rows under each give way and scroll.
+          display: "flex",
+          flexDirection: "column",
+          boxSizing: "border-box",
+          maxHeight: CARD_MAX_HEIGHT,
           background: "var(--acrylic-bg)",
           border: "1px solid var(--acrylic-border)",
           borderRadius: "var(--radius-l)",
@@ -286,7 +305,10 @@ export function CardList({
           ))}
         </div>
         {aside.length > 0 && (
-          <div data-card-list-aside="" style={{ borderTop: "1px solid var(--line-1)" }}>
+          <div
+            data-card-list-aside=""
+            style={{ flexShrink: 0, borderTop: "1px solid var(--line-1)" }}
+          >
             <button
               type="button"
               aria-expanded={asideOpen}
@@ -298,7 +320,7 @@ export function CardList({
                 alignItems: "center",
                 gap: "var(--space-2)",
                 width: "100%",
-                height: 36,
+                height: FOLD_HEIGHT,
                 padding: "0 var(--space-4)",
                 cursor: "pointer",
                 fontSize: "var(--text-xs)",
@@ -322,16 +344,22 @@ export function CardList({
               </svg>
               {m.uiCardListAside({ count: aside.length })}
             </button>
-            {asideOpen &&
-              aside.map((card) => (
-                <AsideRow
-                  key={card.id}
-                  card={card}
-                  working={workingIds.includes(card.id)}
-                  phone={phone}
-                  onPress={() => onBringBack(card)}
-                />
-              ))}
+            {asideOpen && (
+              <div
+                data-card-list-aside-rows=""
+                style={{ maxHeight: ASIDE_ROOM, overflowY: "auto" }}
+              >
+                {aside.map((card) => (
+                  <AsideRow
+                    key={card.id}
+                    card={card}
+                    working={workingIds.includes(card.id)}
+                    phone={phone}
+                    onPress={() => onBringBack(card)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -512,6 +540,7 @@ export function CardListHead({
     <div
       data-card-list-head=""
       style={{
+        flexShrink: 0,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",

@@ -807,6 +807,7 @@ Copy both into one folder under `~/.talon/user/`.
   The words are not the app's labels, so rewording a label never changes what a person says.
   The generator fails on a generated command with no entry, two entries with the same words, an entry that starts with a verb (go, show, open, move, focus, find and the like), ends in cancel, canceled or castle (the abort hook's words in the captain's setup), or is a key word Talon already presses (page up, escape, tab).
   A command that opens a field and has a key that works while typing takes the words said after it, typed with no Enter: "card find <words>".
+  The four choice keys are spoken as the captain's setup already speaks a menu's items, "choose <number>" or "choosing <number>" (`user.infinitary_choose`, ⌘1 to ⌘4); a number past four does nothing.
   The catch-all is the community's "please <words>", which opens command search with the words typed (`tag(): user.command_search`, whose action `infinitary.py` gives the app: ⌘K, then the text).
 - **Detecting the window.**
   Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the context both files hold is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the fork's packaged `.dev` build.
@@ -816,7 +817,7 @@ Copy both into one folder under `~/.talon/user/`.
   A command with a key that works anywhere presses it (⌘ and ⌃ keys of the Vim preset included), and a movement command presses its own arrow, Home, End or page key where focus is (`MOVE_KEYS`), as the window does.
   One without opens command search and types its label, and the person picks the row; nothing is sent after the label, so a search that did not open never sends a message.
 - **Left out.**
-  Done and Decline (a misheard word never closes a card; the four choice keys are spoken), the commands `infinitary-axi window run` refuses when they have no key that works while typing, the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
+  Done and Decline (a misheard word never closes a card), the commands `infinitary-axi window run` refuses when they have no key that works while typing, the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
   The file's header lists each one.
 - **Language.**
   Command search also finds a command by its English words, so the by-name commands work in every language the app is set to.

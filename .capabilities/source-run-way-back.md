@@ -1,7 +1,7 @@
 # Going back from a run from source deletes the record files first
 
 - Status: kept (compared with upstream main 529cddca9 and release v0.8.17 df7f49162)
-- Commits: `b5b735636`
+- Commits: `b5b735636` `be23ad908`
 - Upstream change: none
 
 ## What

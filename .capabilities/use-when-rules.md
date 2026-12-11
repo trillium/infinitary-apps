@@ -1,7 +1,7 @@
 # Use when rules in the one account pick
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0b50cddef`
+- Commits: `0b50cddef` `42e5102b0`
 - Upstream change: none
 
 ## What

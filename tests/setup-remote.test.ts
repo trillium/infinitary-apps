@@ -24,7 +24,8 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 const script = resolve("scripts/setup-remote.sh");
 const onMac = process.platform === "darwin";
 
-// Runs the remote command in a zsh on this Mac, as sshd runs it in the login shell.
+// Runs the remote command in a zsh on this Mac, its words joined with spaces into one command
+// line, as sshd runs it in the login shell.
 // SSH_STANDIN_STATUS=zero makes every call's exit status read 0. SSH_STANDIN_SILENT
 // answers nothing, with exit 0, for a remote script that matches the pattern.
 const STANDIN_SSH = `#!/bin/bash
@@ -95,11 +96,11 @@ beforeAll(() => {
   }
 });
 
-type Target = { root: string; build: string; apps: string; settings: string };
+type Target = { root: string; build: string; apps: string; conf: string; settings: string };
 const targets: Target[] = [];
 
 /** A scratch target with an empty config folder and a stand-in build to send. */
-function target(): Target {
+function target(confName = "conf"): Target {
   // As the script names it: the target resolves its config folder with pwd -P.
   const root = realpathSync(scratchDir("setup-remote-"));
   const build = join(root, "build", "Infinitary.app");
@@ -110,12 +111,13 @@ function target(): Target {
   writeFileSync(join(build, "Contents", "MacOS", "Infinitary"), STANDIN_APP);
   chmodSync(join(build, "Contents", "MacOS", "Infinitary"), 0o755);
   mkdirSync(join(root, "apps"));
-  mkdirSync(join(root, "conf"));
+  mkdirSync(join(root, confName));
   const t = {
     root,
     build,
     apps: join(root, "apps"),
-    settings: join(root, "conf", "run-settings.json"),
+    conf: join(root, confName),
+    settings: join(root, confName, "run-settings.json"),
   };
   targets.push(t);
   return t;
@@ -133,7 +135,8 @@ function startAtBootAnswersAsTheApp(t: Target) {
   return words;
 }
 
-function setUp(t: Target, transport: NodeJS.ProcessEnv) {
+/** Runs the script against t; a configDir of null leaves --config-dir out, so the target's home picks the folder. */
+function setUp(t: Target, env: NodeJS.ProcessEnv, configDir: string | null = t.conf) {
   return spawnSync(
     "bash",
     [
@@ -142,8 +145,7 @@ function setUp(t: Target, transport: NodeJS.ProcessEnv) {
       t.build,
       "--apps-dir",
       t.apps,
-      "--config-dir",
-      join(t.root, "conf"),
+      ...(configDir === null ? [] : ["--config-dir", configDir]),
       "target",
     ],
     {
@@ -152,7 +154,7 @@ function setUp(t: Target, transport: NodeJS.ProcessEnv) {
         ...process.env,
         PATH: `${tools}:${process.env.PATH ?? "/usr/bin:/bin"}`,
         SSH_STANDIN_PATH: `${tools}:/usr/bin:/bin:/usr/sbin:/sbin`,
-        ...transport,
+        ...env,
       },
     },
   );
@@ -242,5 +244,35 @@ describe.skipIf(!onMac)("a check that gets no answer", () => {
     );
     expect(startAtBootRuns(t)).toBe("");
     expect(run.status).toBe(1);
+  });
+});
+
+// Intent (FORK-301): the build is copied to a config folder whose path holds a space, named by
+// --config-dir or under the target's home, as every other step already quotes that path. Before,
+// such a run stopped at step 3 with rsync's "server receiver mode requires two argument": macOS's
+// rsync handed the folder to the target's shell unquoted.
+describe.skipIf(!onMac)("a config folder whose path holds a space", () => {
+  it("copies the build into a --config-dir whose path holds a space", () => {
+    const t = target("set up folder");
+
+    const run = setUp(t, {});
+
+    expect(run.stdout).toContain(`config folder on target: ${t.conf}\n   copied\n`);
+    expect(readFileSync(installed(t, "Info.plist"), "utf8")).toBe(INFO_PLIST);
+    expect(run.status).toBe(0);
+  });
+
+  it("copies the build into the default config folder of a home whose path holds a space", () => {
+    const t = target();
+    const home = join(t.root, "home folder");
+    mkdirSync(home);
+
+    const run = setUp(t, { HOME: home }, null);
+
+    expect(run.stdout).toContain(
+      `config folder on target: ${join(home, ".infinitary-setup")}\n   copied\n`,
+    );
+    expect(readFileSync(installed(t, "Info.plist"), "utf8")).toBe(INFO_PLIST);
+    expect(run.status).toBe(0);
   });
 });

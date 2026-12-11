@@ -8,7 +8,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { ModelRules } from "./modelRules";
-import { Router } from "./router";
+import { type RouteOptions, Router } from "./router";
 
 // FORK-245, the captain's Use when on a model: routing passes over a model
 // whose rule does not hold as it passes over a held one, and a model named for
@@ -75,10 +75,11 @@ function setup(options: {
     availableModels: () => [OPUS, GPT],
     modelRules: rules,
   });
-  const preview = (shape: WorkShape) =>
+  const preview = (shape: WorkShape, more: Partial<RouteOptions> = {}) =>
     router.preview("trim the log", shape, {
       taskId: "task-9",
       placed: { work: [], samples: [], charges: {} },
+      ...more,
     });
   return { preview, rules };
 }
@@ -200,5 +201,35 @@ describe("a model's own Use when rule in routing", () => {
     });
     expect(rules.state(GPT)).toMatchObject({ ok: true, preferred: true });
     expect(rules.state(OPUS)).toMatchObject({ ok: false, preferred: false });
+  });
+
+  it("passes over a held model on a move, which routes among the models left", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+    const { result } = preview(UNCLEAR, { only: () => true });
+    expect(result.choice).toEqual(GPT);
+  });
+
+  it("waits for the later of an account's and a model's moment on a computer's pool", () => {
+    const at = (hour: number) => new Date(2026, 11, 9, hour, 0).getTime();
+    const { preview } = setup({
+      rules: {
+        [key(OPUS)]: NIGHTS,
+        [key(GPT)]: { when: [{ k: "hours", from: 21, to: 22, days: "every" }] },
+      },
+    });
+    const pool = {
+      available: [OPUS, GPT],
+      catalog: quota.latestModels()?.models ?? [],
+      note: "a computer",
+      leftOut: [OPUS, GPT],
+      ruledOut: [OPUS, GPT],
+      ruleUntil: at(15),
+    } as unknown as RouteOptions["pool"];
+    const { result } = preview(UNCLEAR, { pool });
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenOnly).toBe(true);
+    expect(result.useWhenCause).toBe("both");
+    // Opus waits for 23:00, Gpt for 21:00: the account's 15:00 passes before either model opens.
+    expect(result.useWhenUntil).toBe(at(21));
   });
 });

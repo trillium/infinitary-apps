@@ -129,6 +129,7 @@ The web view is opened over plain `http` at a private address, so on another dev
   The policy is not widened.
 - The tab's icon a browser asks for (`/favicon.ico`) is answered `204`, not `404`.
 - A new renderer call to a browser API that a secure context gates needs a guard of this kind.
+  `pnpm check` refuses a direct `crypto.randomUUID` or `navigator.clipboard.writeText` in `src/renderer` outside `clipboard.ts` (`tests/lint/renderer-secure-context.grit`), so code brought in from elsewhere cannot bring one back unseen.
 
 ## What the page tells the host
 

@@ -1,7 +1,7 @@
 # An older desktop window keeps its cards when first mate cards name projects
 
 - Status: kept (compared with upstream main bfa628bf0 and release v0.8.17 df7f49162)
-- Commits: none yet; the squash commit is named here once it lands
+- Commits: `54845484c`
 - Upstream change: none
 
 ## What

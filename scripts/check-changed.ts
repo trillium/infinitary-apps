@@ -281,9 +281,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       `check:changed: this branch is built on the batch or practice version ${batch.slice(0, 10)}, so every step measures from it, as the branch check does`,
     );
   const tree = workingTree();
+  // Read beside the working copy, so a commit made while this run waits for
+  // its place is left for the next run to check, never kept as read.
+  const head = git(["rev-parse", "HEAD"]);
   const recheck = process.argv.includes("--full")
     ? ({ kind: "full", reason: "--full asked for it" } as const)
-    : rebaseRecheck(base, tree);
+    : rebaseRecheck(base, tree, undefined, head);
   const scope = recheck.kind === "rebase" ? recheckSteps(recheck) : "full";
   // The full check runs the release-notes step whenever the branch has a commit.
   const notes = recheck.kind === "rebase" && scope !== "full" ? recheck.notes : undefined;
@@ -350,7 +353,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       // branch's first one; before that there is nothing to push. The pass
       // keeps the commit it read (`recordProof`), so a later run checks again
       // when the commits change and the working copy does not.
-      if (base !== git(["rev-parse", "HEAD"])) steps.push(releaseNotes);
+      if (base !== head) steps.push(releaseNotes);
       else console.log("check:changed: no commit since the base yet, so the release-notes check waits");
       // The branch check's size headroom, against the same base, uncommitted
       // edits included.
@@ -390,7 +393,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     // Only a pass is kept, so a failure always leaves the last pass to compare with.
     if (passed)
       try {
-        recordProof(base, tree);
+        recordProof(base, tree, undefined, head);
       } catch (error) {
         console.log(
           `check:changed: passed, but could not keep this pass for a later re-check: ${String(error)}`,

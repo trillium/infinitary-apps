@@ -167,6 +167,24 @@ describe("check:changed after a rebase", () => {
     expect(recheck.kind === "rebase" && recheckSteps(recheck)).toBe("none");
   });
 
+  // FORK-221's review: check:changed can wait for its place, so a commit made
+  // meanwhile must not be kept as the commit its release-notes check read.
+  it("keeps the HEAD read beside the working copy, not a commit made while the run waited", () => {
+    const repo = repository();
+    repo.git("checkout", "-q", "-b", "fresh", repo.start);
+    repo.write("docs/testing.md", "# Testing\n\nThe swept batch.\n\nA pushed branch, rebased.\n");
+    const tree = workingTree(repo.dir);
+    const head = repo.git("rev-parse", "HEAD");
+    repo.commit("docs(testing): say a branch is rebased");
+    recordProof(repo.start, tree, repo.dir, head);
+    expect(rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir)).toMatchObject({
+      kind: "rebase",
+      moved: false,
+      changed: [],
+      notes: "unread",
+    });
+  });
+
   it("runs the release-notes check after a rebase when the pass held uncommitted files", () => {
     const repo = repository();
     repo.write(

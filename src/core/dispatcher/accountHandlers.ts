@@ -3,7 +3,7 @@ import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/i
 import { isOneActiveProvider } from "@shared/providers";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
-import { accountKeyOn } from "../placed/placedAccounts";
+import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 
 type AccountHandlers = {
   [C in Extract<
@@ -112,10 +112,22 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
     "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
       const target = deviceId ?? undefined;
       // Prefer for crew work gains an end: an hour from now, or until switched back.
-      // An end is read only while its account is the pin, so a stale one for an account
-      // no longer preferred is harmless; each new pin replaces its own account's end.
-      const setEnd = (id: string | null) => {
-        if (id === null || isOneActiveProvider(providerId)) return;
+      // Each new pin replaces its own account's end, and clearing the preference drops the
+      // ends of that provider's accounts there, so a later pin by any route never meets a stale one.
+      const providerOf = (id: string) =>
+        (target
+          ? services.deviceSignIns.lastSaid(target)?.accounts.find((row) => row.id === id)
+          : services.vault.get(id)
+        )?.providerId;
+      const clearEnds = () => {
+        for (const key of Object.keys(services.settings.preferEnds())) {
+          const { deviceId: on, accountId: id } = accountOnKey(key);
+          if (on === (target ?? null) && providerOf(id) === providerId)
+            services.settings.setPreferEnd(key, null);
+        }
+      };
+      const setEnd = (id: string) => {
+        if (isOneActiveProvider(providerId)) return;
         const key = accountKeyOn(target ?? null, id);
         services.settings.setPreferEnd(
           key,
@@ -139,7 +151,8 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         return { ok: true as const };
       }
       await at(target).set({ kind: "pin", providerId, accountId });
-      setEnd(accountId);
+      if (accountId === null) clearEnds();
+      else setEnd(accountId);
       return { ok: true as const };
     },
   };

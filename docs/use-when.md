@@ -31,6 +31,7 @@ Prefer (`account-prefer`) gains an end: `hour` or `switched` (until switched bac
 While it holds, its account serves crew work outside its own Use when rules, but never past pause, spent allowance, a withhold, Use on or its agent cap.
 An Only when I say account serves only while it holds.
 The end is kept at the home by account key (`account-prefer-ends`).
+Clearing the preference drops the ends of that provider's accounts there.
 An ended Prefer is no longer preferred (`AccountSelector.livePrefer`), and a tick (`endPreferences`) unpins it so the star and the first mate's read stop showing it.
 It forgets the end only once the pin is known gone, so a computer that has not reported yet is tried again next tick, and one computer failing never holds back another's.
 A one-active provider's pin is its active account, not a Prefer, and never ends.

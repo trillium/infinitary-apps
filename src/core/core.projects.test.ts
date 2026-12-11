@@ -113,6 +113,20 @@ describe("the core, driven with no Electron in the process", () => {
     expect(
       (await run("account-use-on", { accountId: account.id, projects: null })).accounts,
     ).toContainEqual({ id: account.id, useOn: null });
+    const rule = { use: "rules", when: [{ k: "agents", max: 2 }] };
+    const ask = (value: unknown) =>
+      change.run({ action: "account-use-when", value, evidence: "captain asked" });
+    await run("account-use-when", { accountId: account.id, rule });
+    expect(core.services.settings.accountUseWhen()[account.id]).toEqual(rule);
+    expect((await ask({ accountId: "acct_x", rule, deviceId: "nowhere" })).text).toMatch(
+      /^No account/,
+    );
+    await ask({ accountId: account.id, rule: { use: "rules", when: [{ k: "agents", max: 21 }] } });
+    expect(core.services.settings.accountUseWhen()[account.id]).toEqual(rule);
+    await run("account-prefer", { provider: "xai", accountId: account.id, end: "hour" });
+    expect(Object.keys(core.services.settings.preferEnds())).toEqual([account.id]);
+    await run("account-prefer", { provider: "xai", accountId: null });
+    expect(core.services.settings.preferEnds()).toEqual({});
     // Firstmate's own account is its own action, apart from crew work's
     // preference, and its line names the account by label, never by id.
     const seatBefore = core.services.settings.getFirstmateAccount();

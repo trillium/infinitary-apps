@@ -1,4 +1,4 @@
-import { afterAll, afterEach, expect } from "vitest";
+import { afterAll, afterEach, expect, vi } from "vitest";
 
 // Shared-code unit and contract/math tests are allowed to reuse module loading, not mutate
 // process state. Report changed names only: environment values can be secrets.
@@ -22,3 +22,18 @@ function assertNoLeaks() {
 afterEach(assertNoLeaks);
 // Registered before the file hooks, so this also checks mutations in teardown.
 afterAll(assertNoLeaks);
+
+// A module mock reaches only the modules its worker has not loaded yet, and a module that loads
+// its target while it stands keeps the stand-in for every later file. In a shared module cache,
+// whether a mock applies and which file it leaks into depend on which file the worker ran first,
+// so a file that mocks a module runs in unit-isolated instead. Vitest hoists vi.mock above the
+// file's imports, so the refusal fails the file before it loads anything.
+function refuseModuleMock(method: "mock" | "doMock") {
+  return (path: unknown): never => {
+    throw new Error(
+      `vi.${method}(${JSON.stringify(String(path))}) in a project that shares loaded modules (isolate: false): list this test file in vitest.config.ts's isolatedUnit, so it runs in unit-isolated (docs/test-cohorts.md).`,
+    );
+  };
+}
+vi.mock = refuseModuleMock("mock");
+vi.doMock = refuseModuleMock("doMock");

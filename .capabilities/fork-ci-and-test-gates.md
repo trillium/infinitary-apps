@@ -12,6 +12,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 
+Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -20,6 +22,8 @@ A pass before the first commit skipped the release-notes step, and the run after
 
 On a busy phone runner the load clock counted under 3 seconds in 60, so each of those checks ran to its 60-second wall cap reading the screen hundreds of times, and the gate warned that both parts were past their recorded reads.
 
+A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -27,6 +31,8 @@ On a busy phone runner the load clock counted under 3 seconds in 60, so each of 
 scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts, tests/rebase-recheck.test.ts, docs/testing.md ("After a rebase")
 
 ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, docs/ios.md
+
+vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
 ## Checked against upstream
 

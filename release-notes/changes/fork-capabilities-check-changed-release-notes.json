@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-check-changed-release-notes",
+      "reason": "Names the squash-landed check:changed release-notes fix in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

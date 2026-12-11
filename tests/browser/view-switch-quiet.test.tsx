@@ -154,11 +154,9 @@ test("side by side every view on screen shows at rest, and the focused one carri
 // just after it lifts, so a switch that opened only under a pointer showed the
 // other views only while a finger was down.
 //
-// The page answers its media as a phone's browser does instead of turning on
-// Chromium's touch emulation: turning that off again restores the browser's own
-// pointer and hover, not the fine pointer and hover Playwright's headless launch
-// sets, so on a Linux runner with no mouse every later file in the page read as
-// a phone's.
+// It answers the page's media as a phone's browser does instead of turning on
+// Chromium's touch emulation, which cannot be put back (docs/testing.md, "The
+// browser layer").
 const FINE_POINTER_OR_HOVER = /^\(\s*(any-)?(pointer:\s*fine|hover:\s*hover)\s*\)$/;
 
 /** The page's media as a device with no fine pointer and no hover answers them. */

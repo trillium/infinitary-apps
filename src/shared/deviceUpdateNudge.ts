@@ -84,6 +84,9 @@ function slug(id: string): string {
 }
 
 /** The card's id; the Firstmate's own offer for the same computer is the same card. */
+/** The line that opens a card's account of an update the computer refused. */
+export const UPDATE_REFUSED_HEAD = "The last update was refused.";
+
 export function deviceUpdateCardId(deviceId: string): string {
   return `card-device-update-${slug(deviceId)}`;
 }
@@ -294,10 +297,7 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
     );
   if (facts.refusal && facts.refusal.length > 0)
     paragraphs.push(
-      bodyHtml([
-        "The last update was refused.",
-        ...facts.refusal.map((line) => line.said ?? line.text),
-      ]),
+      bodyHtml([UPDATE_REFUSED_HEAD, ...facts.refusal.map((line) => line.said ?? line.text)]),
     );
   if (facts.letGo) {
     const minutes = String(UPDATE_SAVE_LIMIT_MS / 60_000);

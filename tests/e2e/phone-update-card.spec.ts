@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { chromium, expect, test } from "@playwright/test";
-import { deviceUpdateCardId } from "@shared/deviceUpdateNudge";
+import { deviceUpdateCardId, UPDATE_REFUSED_HEAD } from "@shared/deviceUpdateNudge";
 import { joinHome } from "../../src/core/helper/join";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { claimedPort } from "../helpers/claimedPort";
@@ -26,7 +26,7 @@ const IPHONE_AGENT =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const PHONE = { width: 402, height: 874 } as const;
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
-const REFUSED = "The last update was refused.";
+const REFUSED = UPDATE_REFUSED_HEAD;
 
 let launched: LaunchedApp | undefined;
 let run: HelperRun | undefined;

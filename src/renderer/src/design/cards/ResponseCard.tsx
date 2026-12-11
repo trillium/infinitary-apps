@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Badge, type BadgeTone } from "../core/Badge";
 import { ICON_BUTTON_SIZE } from "../core/IconButton";
 import { ModelChip } from "../core/ModelChip";
-import { useCardFindField } from "./CardFind";
+import { FIND_FIELD_ROOM, useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
 
 /**
@@ -288,7 +288,8 @@ export function ResponseCard({
 }: ResponseCardProps) {
   const k = cardKinds[kind] || cardKinds.note;
   // While the find field is open it stands where the meta line, the task's
-  // key and the model chip were, so nothing under the head moves.
+  // key and the model chip were, so nothing under the head moves while the
+  // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
   // The title and the revised line give way to the chrome beside them.
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
@@ -379,7 +380,16 @@ export function ResponseCard({
                 )}
                 {headExtra}
                 {findField ? (
-                  <span style={{ display: "flex", alignItems: "center", minWidth: 0, flex: 1 }}>
+                  // Beside the chips while the line has its room; under them
+                  // whole, on a line of its own, where it has less.
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      minWidth: 0,
+                      flex: `1 1 ${FIND_FIELD_ROOM}px`,
+                    }}
+                  >
                     {findField}
                   </span>
                 ) : (

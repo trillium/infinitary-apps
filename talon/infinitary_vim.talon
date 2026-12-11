@@ -3,7 +3,7 @@
 #
 # A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.
 # Such a command is said to command search instead, which runs it wherever focus is.
-# Command search matches the app's words in its own language, so this file serves an app set to English.
+# Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.
 #
 # Left out:
 #   Press the recommended choice (cards.choice-1): it presses a card's button, which a spoken word never does
@@ -12,12 +12,12 @@
 #   Press the fourth choice (cards.choice-4): it presses a card's button, which a spoken word never does
 #   Press the note's Done or Got it (cards.done): it presses a card's button, which a spoken word never does
 #   End the card with none of its choices (cards.decline): it presses a card's button, which a spoken word never does
-#   Take or return browser control (browser.control): its risk is not one a spoken word runs, and no key of it works while typing
+#   Take or return browser control (browser.control): `window run` refuses it, and no key of it works while typing
 #   Back to the card (browser.card): command search finds cards.minimize-all first for its name
-#   Update later (updates.later): its risk is not one a spoken word runs, and no key of it works while typing
-#   Update now (updates.now): its risk is not one a spoken word runs, and no key of it works while typing
-#   Revert your last message (message.take-back): its risk is not one a spoken word runs, and no key of it works while typing
-#   Pause all automations (automation.pause-all): its risk is not one a spoken word runs, and no key of it works while typing
+#   Update later (updates.later): `window run` refuses it, and no key of it works while typing
+#   Update now (updates.now): `window run` refuses it, and no key of it works while typing
+#   Revert your last message (message.take-back): `window run` refuses it, and no key of it works while typing
+#   Pause all automations (automation.pause-all): `window run` refuses it, and no key of it works while typing
 #   Go to a card (cards.go-to): command search finds focus.card-reply first for its name
 app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
 os: mac

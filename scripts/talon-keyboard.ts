@@ -21,8 +21,8 @@ const PRESET = "vim";
 
 /**
  * Talon matches the frontmost app by its macOS bundle id. The release build
- * is `com.getinfinitary.infinitary` and the fork's build (`pnpm dev`, the
- * fork's own package) adds `.dev`, so the pattern holds both and nothing
+ * is `com.getinfinitary.infinitary` and the fork's packaged build adds
+ * `.dev`, so the pattern holds both and nothing
  * longer such as `com.getinfinitary.infinitaryx`.
  */
 export const BUNDLE_PATTERN = String.raw`/^com\.getinfinitary\.infinitary(\.dev)?$/`;
@@ -157,7 +157,7 @@ export function talonCommands(
     if (catalog && catalog.scope !== "window") continue;
     if (catalog?.section) continue;
 
-    // The same refusal `infinitary-axi window run` gives: a command that edits, closes or changes saved or running state is not run by a spoken word.
+    // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.
     const refusal = extra.windowRun.windowRunRefusal(id, panels);
     if (CARD_BUTTONS.has(id)) {
       skipped.push({ id, label, why: "it presses a card's button, which a spoken word never does" });
@@ -169,7 +169,7 @@ export function talonCommands(
       continue;
     }
     if (refusal !== null) {
-      skipped.push({ id, label, why: "its risk is not one a spoken word runs, and no key of it works while typing" });
+      skipped.push({ id, label, why: "`window run` refuses it, and no key of it works while typing" });
       continue;
     }
     // Command search lists every window command by name, first match first, so a name another command's words also hold would run that one.
@@ -200,7 +200,7 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "#",
     "# A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.",
     "# Such a command is said to command search instead, which runs it wherever focus is.",
-    "# Command search matches the app's words in its own language, so this file serves an app set to English.",
+    "# Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.",
     ...(skipped.length
       ? ["#", "# Left out:", ...skipped.map((s) => `#   ${s.label} (${s.id}): ${s.why}`)]
       : []),

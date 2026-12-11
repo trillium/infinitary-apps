@@ -9,7 +9,7 @@
       "picture": {
         "dark": "web-view-list-row-actions-shown-dark.webp",
         "light": "web-view-list-row-actions-shown-light.webp",
-        "alt": "The card list in a phone's browser: under the Waiting on you head, four rows each end in a minus, and the note's row shows a check before its minus"
+        "alt": "The card list in a phone's browser: under the Waiting on you head, three rows each end in a minus, and the note's row shows a check before its minus"
       },
       "provenance": {
         "origin": "change"

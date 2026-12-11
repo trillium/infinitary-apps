@@ -251,8 +251,9 @@ const COMMUNITY_HAS = new Map([
 
 /**
  * Every command the Vim preset gives a window command or an app panel's
- * command, as a Talon command: its first key that works while typing, else
- * command search opened with its label typed, for the person to pick.
+ * command, as a Talon command: a movement command's own key (`MOVE_KEYS`),
+ * else its first key that works while typing, else command search opened
+ * with its label typed, for the person to pick.
  *
  * "When not typing" has no Talon equivalent, since Talon cannot see whether
  * a text field has focus, so a key that works only when not typing is never
@@ -347,6 +348,7 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "# Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.",
     "# A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.",
     "# Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.",
+    "# The movement commands (item left, item top and the like) press their own arrow, Home, End or page key where focus is instead.",
     "# Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.",
     ...(skipped.length ? ["#", "# Left out:", ...skipped.map((s) => `#   ${s.label} (${s.id}): ${s.why}`)] : []),
     ...CONTEXT_LINES,

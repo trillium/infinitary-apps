@@ -3119,6 +3119,21 @@ phoneReachOutOfReach
 phoneReachReaching		
 phoneReachReadingAgain		
 phoneReachSince	time	
+phoneReadAloud		
+phoneReadChoices		
+phoneReadDefault	label	
+phoneReadLines	count,current	
+phoneReadNext		
+phoneReadNone		
+phoneReadOff		
+phoneReadPrevious		
+phoneReadRecommended		
+phoneReadSays	who	
+phoneReadSetting		
+phoneReadSettingHint		
+phoneReadSpeed	rate	
+phoneReadStop		
+phoneReadWord		
 phoneRecordAttentionBlockedGuidance		
 phoneRecordAttentionDependencyDropped		
 phoneRecordAttentionDependencyDroppedGuidance		
@@ -3431,7 +3446,10 @@ phoneShortcutPhraseCheck	app
 phoneShortcutPhraseMessage	app	
 phoneShortcutPhraseMyCard	app	
 phoneShortcutPhraseOpen	app	
+phoneShortcutPhraseRead	app	
 phoneShortcutPhraseWaiting	app	
+phoneShortcutReadDescription		
+phoneShortcutReadTitle		
 phoneShortcutSent	computer	
 phoneShortcutUnconfirmed	computer	
 phoneShortcutWaiting	computer,count	count

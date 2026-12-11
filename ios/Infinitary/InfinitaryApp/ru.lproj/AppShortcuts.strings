@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "Написать старпому в ${applicationName}";
 "Open my ${applicationName} card" = "Открыть мою карточку в ${applicationName}";
 "Open a waiting card in ${applicationName}" = "Открыть ожидающую карточку в ${applicationName}";
+"Read my ${applicationName} card" = "Прочитай мою карточку ${applicationName}";
 "What’s waiting in ${applicationName}" = "Что ждёт в ${applicationName}";

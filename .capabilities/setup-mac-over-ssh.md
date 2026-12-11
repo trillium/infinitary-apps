@@ -1,7 +1,7 @@
 # Set up a Mac over ssh with one script
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0fd7fee49` `e75b38c99`
+- Commits: `0fd7fee49` `e75b38c99` `c1146f3cd`
 - Upstream change: none
 
 ## What

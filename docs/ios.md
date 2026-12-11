@@ -296,7 +296,7 @@ Ordinary arrivals keep the shown card in place; a new `holdsPlace` card comes fo
 On Home, unread cards besides the shown one are counted beside the pager in the Mac's badge look ("1 NEW": accent mono capitals on the accent's dim fill, still 44 points tall to press), and a press shows the first of them in the pager's order, so each later press shows the next, passing over the cards earlier presses left or showed while one they have not shown waits, as the Mac's does; the new-card pill shows only on the other tabs, while a reply's pill shows on every tab.
 A card's picks, the words in its field and its queued notes are its draft, which survives paging and follows the captain to every other screen through a computer that keeps drafts ("Unsent picks on the phone" below); with a computer that does not, it lives only in the phone's memory.
 Native controls own the head, footer choices and reply field; a body cannot draw over or press them.
-The head draws the Mac's, in two parts: the top bar holds the kind (Attention in the danger color), Review finding, the task's key in mono and where the task runs, which shortens first on a narrow line, then the size control and the minus, all centred on one line; under it, scrolling with the body, come the model chip and the risk, the title, the revised line and the asked lines; it names no sender.
+The head draws the Mac's, in two parts: the top bar holds the kind (Attention in the danger color), Review finding, the task's key in mono and where the task runs, which shortens first on a narrow line, then, with the Read cards aloud switch on, the speaker button ("Reading a card aloud" below), then the size control and the minus, all centred on one line; under it, scrolling with the body, come the model chip and the risk, the title, the revised line and the asked lines; it names no sender.
 The task's key opens its record on Tasks, or in the sidebar beside the stage.
 A merge card's risk, on a merge card, a past merge card or a self-merge note, is a row of seven dots in the levels' colors, and a press opens a sheet naming each dimension, its level's words and the crewmate's why.
 The card has one minimize minus, after Maximize card wherever a side panel shares the window (below), with ⇧⌘M from a keyboard; its label and rest words come from the core’s optional `corner` (`src/shared/cardLeave.ts`).
@@ -520,7 +520,7 @@ With no update offered, Return opens the privacy policy with nothing ringed; Tab
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
 On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets do: Back is the chevron alone, still speaking where it goes, and the sheet closes with the system's X (`Button(role: .close)`), since each choice saves as it is made; iOS 18 keeps the chevron with the place's name and the word Done.
 Each row has its name, one current-state line and a chevron, with no icon, and opens its page inside the same sheet on iPhone and iPad alike.
-General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
+General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide, Read cards aloud ("Reading a card aloud" below) and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
@@ -1056,7 +1056,7 @@ The gallery draws a sample card until the phone joins a computer.
 
 ## Shortcuts
 
-Infinitary offers three actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2; `InfinitaryApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting and Open a waiting card.
+Infinitary offers four actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2, and the read-aloud plan's Siri phrase; `InfinitaryApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting, Open a waiting card and Read my card ("Reading a card aloud" below).
 Their phrases are the plan's: "Message my first mate in Infinitary", "What's waiting in Infinitary" and "Open my Infinitary card", beside "Check what's waiting in Infinitary" and "Open a waiting card in Infinitary".
 The app target compiles the widget part's folder for the medium widget's view, its `@main` file excepted, so the snippet draws what the widget draws.
 The snippet draws it with `glanceOpens` off, so its rows hold no `Link` and no `widgetURL`: iOS draws nothing of an action's view that holds either.
@@ -1095,7 +1095,7 @@ While it is off there is no speaker button, no ⌥⌘S, no speaker button beside
   A late end callback of a line already left is let go by a turn token.
   There is no background audio mode, and no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
-- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings.
+- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
   It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
 

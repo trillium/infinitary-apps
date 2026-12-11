@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "ac29510c2836849e"
+    "f86648d46ab1ae60"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "31142f48722d4659"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -190,15 +190,16 @@ Der Schalter ist zuerst aus, und solange er aus ist, erscheint nichts davon.
 - Eine Lautsprecher-Taste auf jeder Karte, oder `⌥⌘S` mit Tastatur, liest die Karte mit der Stimme deines Telefons vor: ihren Titel, dann ihren Text, wie er gezeichnet ist, dann ihre Auswahl und nennt die Vorgabe.
 - Eine Leiste unter der Karte zeigt die Zeile, Pause oder Wiedergabe, Stopp, die vorige und nächste Zeile und das Tempo. Während des Vorlesens springst du mit einem Tipp auf einen Absatz im Text dorthin.
 - Tippe auf die Lautsprecher-Taste neben einer Antwort des ersten Maats oder einer Nachricht im Verlauf einer Karte, um nur diese zu hören. Stopp beendet das Vorlesen.
-- Sag zu Siri „Read my Infinitary card“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
+- Sag zu Siri „Lies meine Infinitary-Karte vor“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
 
+Weitere Stimmen lädst du in iOS unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.
 Das Vorlesen endet, wenn du Stopp drückst, das Ende erreichst, die Karte beantwortest oder schließt, eine andere Karte öffnest, einen Tonclip abspielst oder die Karte überarbeitet wird.
 Ein Anruf, abgezogene Kopfhörer, das Sperren des Telefons oder das Verlassen von Infinitary hält es an.
 Das Vorlesen markiert eine Karte nie als gesehen.
 
 ## Kurzbefehle und Siri {#shortcuts-and-siri}
 
-Infinitary fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
+Infinitary fügt der App Kurzbefehle vier Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
 
 - **Deinem ersten Offizier schreiben** sendet eine Nachricht an den ersten Offizier auf dem Computer, den dein Telefon zeigt, ohne Infinitary zu öffnen.
   Erst wenn dein Computer die Nachricht hat, meldet die Aktion, dass sie gesendet wurde; bleibt dein Computer 15 Sekunden außer Reichweite, meldet sie, dass nichts gesendet wurde, und versucht es nicht erneut.
@@ -206,6 +207,7 @@ Infinitary fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri
   Ist dein Computer außer Reichweite, antwortet die Aktion mit dem, was Infinitary zuletzt gesehen hat, und wann.
   In einem Kurzbefehl gibt sie die Anzahlen und die wartenden Karten an die nächste Aktion weiter.
 - **Wartende Karte öffnen** öffnet Infinitary mit der ersten wartenden Karte oder einer, die du auswählst.
+- **Meine Karte vorlesen** öffnet die erste wartende Karte und liest sie vor. Dafür muss **Karten vorlesen** in den Einstellungen des Telefons an sein.
 
 Ist dein Telefon gesperrt, fragt jede Aktion zuerst nach Face ID oder deinem Code.
 Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.

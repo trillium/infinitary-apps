@@ -1511,6 +1511,7 @@
     <string name="commandWhatsNewShowWords">Versionshinweise, Neuigkeiten, Änderungen, Version</string>
     <string name="composerContinueWriting">Weiterschreiben</string>
     <string name="composerFileOver1gb">Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.</string>
+    <string name="composerFilePickerWebView">Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.</string>
     <string name="composerFilesBudget">Eine Nachricht nimmt Dateien bis zu %1$s MB zusammen auf.</string>
     <string name="composerFolderNotProject">Dieser Ordner konnte nicht als Projekt hinzugefügt werden.</string>
     <string name="composerFolderProject">Dieser Ordner ist schon eines deiner Projekte.</string>

@@ -1277,6 +1277,7 @@
 "commandWhatsNewShowWords" = "Versionshinweise, Neuigkeiten, Änderungen, Version";
 "composerContinueWriting" = "Weiterschreiben";
 "composerFileOver1gb" = "Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.";
+"composerFilePickerWebView" = "Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.";
 "composerFilesBudget" = "Eine Nachricht nimmt Dateien bis zu %1$@ MB zusammen auf.";
 "composerFolderNotProject" = "Dieser Ordner konnte nicht als Projekt hinzugefügt werden.";
 "composerFolderProject" = "Dieser Ordner ist schon eines deiner Projekte.";

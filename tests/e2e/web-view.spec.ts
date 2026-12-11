@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { type AddressInfo, connect, createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import { chromium, expect, type Page, test } from "@playwright/test";
+import { FILE_WORDS } from "@shared/composer";
 import * as m from "@shared/i18n/messages.generated";
 import { WEB_VIEW_NO_LINK_WORDS, WEB_VIEW_REFUSED_WORDS } from "@shared/webView";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -502,6 +503,7 @@ test("a phone's browser draws the welcome heading within its width", async ({}, 
 // Source: a folder picker pressed in the web view said "Could not open the folder picker. Please
 // try again.", which no retry can change from a browser (FORK-148): each Settings picker says it
 // is not available in the web view, in the page's own words, and never asks the Mac for it.
+// The message box's Add files sent its picker request and showed nothing (FORK-190): it says so too.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("a phone's browser says the folder and file pickers are not available there", async ({}, testInfo) => {
   const port = await claimedPort();
@@ -531,7 +533,16 @@ test("a phone's browser says the folder and file pickers are not available there
       }),
     );
     await page.goto(link);
-    await page.getByRole("button", { name: "Settings", exact: true }).tap({ timeout: 30_000 });
+    await page
+      .locator("[data-voice-input-shell]")
+      .getByRole("button", { name: FILE_WORDS.add, exact: true })
+      .tap({ timeout: 30_000 });
+    await expect(page.locator('[data-composer-notice="file-picker-web-view"]')).toContainText(
+      m.composerFilePickerWebView(),
+    );
+    await page.screenshot({ path: testInfo.outputPath("web-view-phone-file-picker.png") });
+
+    await page.getByRole("button", { name: "Settings", exact: true }).tap();
     await page.locator('[data-settings-row="projects"]').tap();
     const folderWords = m.settingsProjectsFolderPickerWebView();
 
@@ -552,7 +563,11 @@ test("a phone's browser says the folder and file pickers are not available there
 
     // The listener hears the page's requests, so no picker request among them is not a deaf listener.
     expect(asked).toContain("inf:repos:folder");
-    expect(asked.filter((channel) => channel.startsWith("inf:app:choose-"))).toEqual([]);
+    expect(
+      asked.filter(
+        (channel) => channel.startsWith("inf:app:choose-") || channel === "inf:files:choose",
+      ),
+    ).toEqual([]);
   } finally {
     await browser.close();
   }

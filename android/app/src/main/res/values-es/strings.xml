@@ -1569,6 +1569,7 @@
     <string name="commandWhatsNewShowWords">lanzamiento, notas, cambios, versión</string>
     <string name="composerContinueWriting">Seguir escribiendo</string>
     <string name="composerFileOver1gb">Ese archivo supera 1 GB, el máximo que un compañero puede copiar.</string>
+    <string name="composerFilePickerWebView">El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.</string>
     <string name="composerFilesBudget">Un mensaje lleva hasta %1$s MB de archivos en total.</string>
     <string name="composerFolderNotProject">No se pudo añadir esa carpeta como proyecto.</string>
     <string name="composerFolderProject">Esa carpeta ya es uno de tus proyectos.</string>

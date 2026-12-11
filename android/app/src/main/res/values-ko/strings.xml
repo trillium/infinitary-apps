@@ -1453,6 +1453,7 @@
     <string name="commandWhatsNewShowWords">릴리스, 노트, 변경, 버전</string>
     <string name="composerContinueWriting">계속 쓰기</string>
     <string name="composerFileOver1gb">이 파일은 1 GB를 초과합니다. 크루메이트가 복사할 수 있는 최대 크기입니다.</string>
+    <string name="composerFilePickerWebView">웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.</string>
     <string name="composerFilesBudget">메시지 하나에는 파일을 합쳐서 %1$sMB까지 담을 수 있어요.</string>
     <string name="composerFolderNotProject">이 폴더를 프로젝트로 추가할 수 없어요.</string>
     <string name="composerFolderProject">이 폴더는 이미 내 프로젝트예요.</string>

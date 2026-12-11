@@ -1627,6 +1627,7 @@
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
     <string name="composerContinueWriting">Продолжить писать</string>
     <string name="composerFileOver1gb">Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.</string>
+    <string name="composerFilePickerWebView">Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.</string>
     <string name="composerFilesBudget">Одно сообщение вмещает файлы общим объёмом до %1$s МБ.</string>
     <string name="composerFolderNotProject">Эту папку не удалось добавить как проект.</string>
     <string name="composerFolderProject">Эта папка уже есть среди ваших проектов.</string>

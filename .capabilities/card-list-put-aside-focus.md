@@ -1,7 +1,7 @@
 # The card list's put-aside line and rows show the keyboard's focus
 
 - Status: kept (compared with upstream main 06d97581f and release v0.8.17 df7f49162)
-- Commits: `41999bd5b`
+- Commits: `41999bd5b` `a3365243c`
 - Upstream change: none
 
 ## What

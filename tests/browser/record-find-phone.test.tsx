@@ -3,72 +3,28 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CREWMATE_FILES_TASK as TASK_ID } from "../fixtures/crewmateTabFiles";
 import { fakeBridge } from "./bridge";
+import { buttonsOutside, expectFindHasRoom, typeInFind } from "./findRoom";
 import { seededHome, subscribed } from "./freshHome";
-import { intersects, within } from "./layout";
 import { inShown, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /** A word of the seeded task's title, which its record and its Crewmate tab both show. */
 const WORDS = "toggle";
 
-/** The width the field's words take, in the field's own font. */
-function wordsWidth(field: HTMLInputElement): number {
-  const context = document.createElement("canvas").getContext("2d");
-  if (!context) throw new Error("The page draws no canvas");
-  context.font = getComputedStyle(field).font;
-  return context.measureText(field.value).width;
-}
-
 /**
  * Opens Find in this card on the shown record's head by a press, types the
- * words and checks they fit, every part of the field lies inside it, and
- * none meets a button the head keeps beside it: the pin, Maximize and Hide.
+ * words and checks they have room, and that the field keeps clear of every
+ * button the head keeps beside it: the pin, Maximize and Hide.
  */
 async function findHasRoom(head: string, corner: (string | null)[]): Promise<void> {
-  await userEvent.click(inShown("[data-card-find-button]"));
-  await expect
-    .poll(() => document.querySelector(`${SHOWN_ENTRY} [data-card-find-field]`))
-    .not.toBeNull();
-  const words = inShown("[data-card-find-field]") as HTMLInputElement;
-  // The press puts the caret in the field, so the words go where a person types them.
-  await expect.poll(() => document.activeElement).toBe(words);
-  await userEvent.keyboard(WORDS);
-  expect(words.value).toBe(WORDS);
-  await expect.poll(() => inShown("[data-card-find-count]").textContent).not.toBe("");
-
+  await typeInFind(WORDS);
   const chrome = inShown(head);
-  const field = inShown("[data-card-find]").getBoundingClientRect();
-  const buttons = [...chrome.querySelectorAll<HTMLElement>("button")]
-    .filter((button) => !button.closest("[data-card-find]"))
-    .map((button) => ({
-      name: button.getAttribute("aria-label"),
-      box: button.getBoundingClientRect(),
-    }));
+  const beside = buttonsOutside(chrome, inShown("[data-card-find]"));
   expect(
-    buttons.map((button) => button.name),
+    beside.map((button) => button.name),
     "the head keeps its corner buttons",
   ).toEqual(corner);
-
-  expect(
-    words.getBoundingClientRect().width,
-    "the words fit inside the field",
-  ).toBeGreaterThanOrEqual(wordsWidth(words));
-  const parts = {
-    icon: inShown("[data-card-find]").firstElementChild as HTMLElement,
-    words,
-    count: inShown("[data-card-find-count]"),
-    previous: inShown("[data-card-find-previous]"),
-    next: inShown("[data-card-find-next]"),
-    close: inShown("[data-card-find-close]"),
-  };
-  for (const [name, part] of Object.entries(parts)) {
-    const box = part.getBoundingClientRect();
-    expect(within(box, field), `the ${name} lies inside the field`).toEqual([]);
-    for (const button of buttons)
-      expect(intersects(box, button.box), `the ${name} is clear of ${button.name}`).toBe(false);
-  }
-  expect(within(field, chrome.getBoundingClientRect()), "the field stays in the head").toEqual([]);
-  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+  expectFindHasRoom(beside, chrome, "in the head");
 
   await userEvent.click(inShown("[data-card-find-close]"));
   await expect.poll(() => document.querySelector(`${SHOWN_ENTRY} [data-card-find]`)).toBeNull();

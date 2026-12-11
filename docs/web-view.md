@@ -82,7 +82,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.
   A row's control wraps below its words at phone width, so the words keep a readable column (`SettingRow`).
-  A control on the title's line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, so the row ends with the other rows instead of past them.
+  A control on the title's line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row ends with the other rows instead of past them.
 - **No key hints where there is no keyboard.**
   A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key and draws no key-cap hint in its foot row; General's Dictation row keeps its switch and drops the button that names the key, since no key can be pressed there.
   `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.

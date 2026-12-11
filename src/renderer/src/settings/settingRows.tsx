@@ -116,8 +116,8 @@ export function SettingRow({
             {/* As tall as the title's line, so a taller control overhangs it evenly
                 and the description below stays where it was. At phone width it takes
                 its own height, so a control wrapped under the title stands clear of
-                the description, and keeps to the row's end, where every other row's
-                control sits. */}
+                the description, and keeps to the row's end, where it sits on a Mac
+                and beside a row's words. */}
             <div
               style={{
                 display: "flex",

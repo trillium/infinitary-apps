@@ -14,7 +14,7 @@ import "../../src/renderer/src/settings/settingsScreen.css";
 // Source: the captain's ask that phones be fine in the web view (FORK-30, part fit-phone-width): a
 // Mobile Safari run at 402 px showed a row's words squeezed to a 20 px column beside a wide field.
 async function draw(width: number, node: ReactNode) {
-  // Both tests query the document, so the first one's row must be gone before the second draws.
+  // Every test queries the document, so an earlier test's rows must be gone before the next draws.
   document.body.replaceChildren();
   const host = document.createElement("div");
   host.style.width = `${width}px`;
@@ -73,8 +73,12 @@ const OFFERED: UpdateStatus = {
   upgradeCommand: "brew update && brew upgrade --cask infinitary-labs/tap/infinitary",
 };
 
-function generalEnd(): ReactNode {
-  const step = updateStep(OFFERED, {
+// The same version offered to a copy that installs it itself and restarts, whose two buttons,
+// Check for updates and Update and restart, are wider than the row's words at 360 px.
+const INSTALLS: UpdateStatus = { ...OFFERED, install: { asksPassword: false, restarts: true } };
+
+function generalEnd(status: UpdateStatus = OFFERED): ReactNode {
+  const step = updateStep(status, {
     checking: false,
     busy: false,
     problem: null,
@@ -83,10 +87,10 @@ function generalEnd(): ReactNode {
   });
   if (!step?.secondary) throw new Error("The offered update reads as one button");
   return (
-    // General's end: the local model's rows, then the Version section, each its own grid of
-    // rows (GeneralTab.tsx).
+    // General's end: the local model's rows in a column (LocalSeatSection.tsx), then the
+    // Version section's grid of rows (GeneralTab.tsx).
     <>
-      <div style={{ display: "grid", gap: ROW_GAP }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         <SettingRow
           id="model"
           title="Model"
@@ -121,6 +125,9 @@ function versionLayout() {
     title: box(byText(m.settingsVersionTitle())),
     description: box(byText(m.settingsVersionNoNotes({ name: "Stable 0.1.30" }))),
     buttons: [...(version?.querySelectorAll("[data-update-buttons] button") ?? [])].map(box),
+    labels: [...(version?.querySelectorAll("[data-update-buttons] button") ?? [])].map(
+      (button) => button.textContent,
+    ),
   };
 }
 
@@ -135,6 +142,18 @@ test("at a phone's width Version's update buttons wrap under its title and its c
     expect(button.right).toBeLessThanOrEqual(version.right);
     expect(button.top).toBeGreaterThanOrEqual(title.bottom);
     expect(button.bottom).toBeLessThanOrEqual(description.top);
+  }
+});
+
+test("at a narrow phone's width Version's Check for updates and Update and restart wrap and its card keeps to the column", async () => {
+  await page.viewport(360, 780);
+  await draw(320, generalEnd(INSTALLS));
+  const { model, version, buttons, labels } = versionLayout();
+  expect(labels).toEqual(["Check for updates", "Update and restart"]);
+  expect(version.right).toBe(model.right);
+  for (const button of buttons) {
+    expect(button.left).toBeGreaterThanOrEqual(version.left);
+    expect(button.right).toBeLessThanOrEqual(version.right);
   }
 });
 

@@ -1,7 +1,7 @@
 import type { InvokeResponse } from "@shared/ipc";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { intersects, type Rect, within } from "./layout";
@@ -13,6 +13,10 @@ import { openWindow } from "./window";
 // card: the pager drew over its last rows and its head ran under the top bar,
 // in the smallest window and in a phone's browser. The goal is that the list
 // stays in that room and scrolls its rows and put-aside rows instead.
+// Source too: the defect that Tab reached the list's "N put aside" line and
+// its put-aside rows with no focus ring, against docs/keyboard.md, "Seeing
+// where focus is". The goal is the design system's ring on both, drawn
+// inside the control's own edge, so the put-aside rows' scroller never cuts it.
 const WAITING = [
   { title: "Approve the outline for the setup guide", task: "Write the setup guide" },
   { title: "Which payment methods should the first release take?" },
@@ -93,7 +97,69 @@ async function expectInRoom(size: string) {
   asideRows.scrollTop = 0;
 }
 
-test("a long card list with its put-aside fold open stays in the card's room and scrolls", async () => {
+const FOLD = `${LIST} [data-card-list-aside] > [aria-expanded]`;
+const listbox = () => document.querySelector<HTMLElement>(`${LIST} [role="listbox"]`);
+
+/** The design system's inset ring as the window resolves it, the token's own value. */
+function insetRing(): string {
+  const probe = document.createElement("div");
+  probe.style.boxShadow = "var(--focus-ring-inset)";
+  listbox()?.append(probe);
+  const ring = getComputedStyle(probe).boxShadow;
+  probe.remove();
+  return ring;
+}
+
+/** What the keyboard rests on, whether it shows as keyboard focus, and the ring it draws. */
+function focused() {
+  const element = document.activeElement as HTMLElement;
+  return {
+    element,
+    visible: element.matches(":focus-visible"),
+    ring: getComputedStyle(element).boxShadow,
+  };
+}
+
+/**
+ * Tab from the waiting rows to the opened put-aside line, then through every
+ * put-aside row to the last: each draws the inset ring, unfaded, and the
+ * scroller brings the focused row wholly inside its edge.
+ */
+async function expectRingsByTab(size: string) {
+  const ring = insetRing();
+  expect(ring, "the window resolves the inset ring").toContain("inset");
+  listbox()?.focus();
+  await userEvent.tab();
+  const line = focused();
+  expect(line.element, `${size}: Tab reaches the put-aside line`).toBe(
+    document.querySelector(FOLD),
+  );
+  expect(line.visible, size).toBe(true);
+  expect(line.ring, `${size}: the put-aside line's ring`).toBe(ring);
+
+  const rows = [...document.querySelectorAll<HTMLElement>(`${LIST} [data-list-aside-row]`)];
+  const shelf = document.querySelector<HTMLElement>(ASIDE_ROWS) as HTMLElement;
+  for (const [index, row] of rows.entries()) {
+    await userEvent.tab();
+    const now = focused();
+    expect(now.element, `${size}: Tab reaches put-aside row ${index + 1}`).toBe(row);
+    expect(now.visible, size).toBe(true);
+    expect(now.ring, `${size}: put-aside row ${index + 1}'s ring`).toBe(ring);
+    // A row faded as a whole would fade its ring with it.
+    expect(getComputedStyle(row).opacity, `${size}: row ${index + 1}'s ring at full strength`).toBe(
+      "1",
+    );
+    // Focus scrolls the row into the scroller as part of the focus step itself.
+    expect(
+      within(boxOf(`${ASIDE_ROWS} > :nth-child(${index + 1})`), boxOf(ASIDE_ROWS)),
+      size,
+    ).toEqual([]);
+  }
+  expect(shelf.scrollTop, `${size}: the scroller scrolled to the last row`).toBeGreaterThan(0);
+  shelf.scrollTop = 0;
+}
+
+test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its put-aside line and rows under Tab", async () => {
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const seeded = subscribed(await seededHome({ waiting: WAITING, aside: ASIDE }));
   const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
@@ -108,15 +174,28 @@ test("a long card list with its put-aside fold open stays in the card's room and
   answerStack(bridge, home);
   await openWindow(bridge);
   await expect.poll(rowCount).toBe(WAITING.length);
-  document.querySelector<HTMLElement>(`${LIST} [data-card-list-aside] > [aria-expanded]`)?.click();
+  await stageAtRest();
+
+  // Section: Tab rings the folded put-aside line; Enter opens it, and the keyboard stays on it, ringed.
+  listbox()?.focus();
+  await userEvent.tab();
+  expect(document.querySelector(FOLD)?.getAttribute("aria-expanded")).toBe("false");
+  expect(focused().element).toBe(document.querySelector(FOLD));
+  expect(focused().visible).toBe(true);
+  expect(focused().ring, "the folded put-aside line's ring").toBe(insetRing());
+  await userEvent.keyboard("{Enter}");
   await expect.poll(asideCount).toBe(ASIDE.length);
+  expect(focused().element).toBe(document.querySelector(FOLD));
+  expect(focused().ring).toBe(insetRing());
 
   await expectInRoom("the smallest window");
+  await expectRingsByTab("the smallest window");
 
   // The same list in a phone's browser, where each row takes two lines or more.
   await page.viewport(PHONE.width, PHONE.height);
   await expect.poll(() => innerWidth).toBe(PHONE.width);
   await expectInRoom("a phone's width");
+  await expectRingsByTab("a phone's width");
 
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

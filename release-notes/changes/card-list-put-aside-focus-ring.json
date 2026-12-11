@@ -4,7 +4,7 @@
       "id": "card-list-put-aside-focus-ring",
       "kind": "fix",
       "title": "The card list shows where the keyboard is on put-aside cards",
-      "body": "Moving through the card list with Tab reached the \"put aside\" line and each put-aside card without showing which one was focused. Each now draws the focus ring other controls draw, inside its own edge, so the list's border and the put-aside cards' scrolling area never cut it.",
+      "body": "Moving through the card list with Tab reached the \"put aside\" line and each put-aside card without showing which one was focused. Each now draws the focus ring other controls draw, inside its own edge, so the put-aside cards' scrolling area no longer cuts it.",
       "area": "cards",
       "picture": {
         "dark": "card-list-put-aside-focus-ring-dark.webp",

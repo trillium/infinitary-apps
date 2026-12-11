@@ -14,7 +14,7 @@ An inline `all: unset` outranks the window's `:where(:focus-visible)` rule, so n
 
 ## Where it lives
 
-src/renderer/src/app/stage/CardList.tsx (the fold's button and `AsideRow`), src/renderer/src/app/stage/cardList.css, tests/browser/card-list-aside-focus.test.tsx with its seed in tests/helpers/browserHomes/card-list-aside-focus.ts, docs/keyboard.md, the design skill's readme and CardStack.prompt.md
+src/renderer/src/app/stage/CardList.tsx (the fold's button and `AsideRow`), src/renderer/src/app/stage/cardList.css, tests/browser/card-list-room.test.tsx (its Tab sections), docs/keyboard.md, the design skill's readme and CardStack.prompt.md
 
 ## Checked against upstream
 

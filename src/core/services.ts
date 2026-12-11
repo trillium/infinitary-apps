@@ -120,6 +120,7 @@ import { homePersonalSetOver } from "./session/homePersonalSet";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
+import type { SomeoneHere } from "./someoneHere";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -563,7 +564,9 @@ export async function createServices(
     saidPolicy: (deviceId) => saidPolicies.of(deviceId),
     pick: () => settings.getCrewApprovalMode(),
   });
+  let someoneHereNow: SomeoneHere | undefined;
   const homeRouting = startHomeRouting({
+    someoneHere: () => someoneHereNow,
     crewMode: (machineId) => crewApproval(machineId).mode,
     onSpentAt: (piProviders, deviceId) => onSpentAt(piProviders, deviceId),
     onCreditsAt: (piProviders, deviceId) => onCreditsAt(piProviders, deviceId),
@@ -714,6 +717,7 @@ export async function createServices(
     cardStore,
     board: () => taskProtocol.board(),
   });
+  someoneHereNow = someoneHere;
   const sourceComputer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
   const homeName = (): string => devices.names.own() ?? sourceComputer;
   const sourceLocation = {

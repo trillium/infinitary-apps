@@ -4131,6 +4131,8 @@
     <string name="placeThisComputer">esta computadora</string>
     <string name="placeUseOnNoneHere">Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.</string>
     <string name="placeUseOnWait">Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar %1$s. Añade %1$s al «Usar en» de una cuenta en Configuración → Inteligencia.</string>
+    <string name="placeUseWhenWait">Esperando: hasta %1$s, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    <string name="placeUseWhenWaitOpen">Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.</string>
     <string name="planNeedEvent">llegue %1$s</string>
     <string name="planNeedPartApproved">la parte %1$s se apruebe para fusionar</string>
     <string name="planNeedPartDone">la parte %1$s esté terminada</string>

@@ -78,6 +78,12 @@ export type AccountCandidate = {
   charge?: ChargeFact;
   /** Use on (`src/shared/accountUseOn.ts`): the projects it may serve; absent is All projects. */
   useOn?: readonly string[];
+  /**
+   * Use when (`src/shared/accountUseWhen.ts`): present when the account's
+   * rule skips it for this work, naming the condition. The pick leaves it
+   * out as it does Use on, but keeps it on the record.
+   */
+  useWhen?: { skipped: string };
 };
 
 export type AccountSelectionInput = {
@@ -168,6 +174,9 @@ function statusOf(
   if (candidate.withheld) return `skipped: withheld (${candidate.withheld})`;
   // i18n-exempt: a record word the decision is searched by, never shown as is.
   if (leftOut(candidate, input.project)) return "skipped: not used on this project";
+  if (candidate.useWhen)
+    // i18n-exempt: a record word the decision is searched by, never shown as is.
+    return `skipped: use when (${candidate.useWhen.skipped})`;
   if (isExhausted(candidate)) return "skipped: exhausted";
   if (candidate.accountId === input.protect?.accountId)
     return "skipped: reserved for the first mate";
@@ -212,6 +221,11 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
       reasons.push(`skipped ${active.label}: its Use on leaves out this project`);
       return { reasons };
     }
+    if (active.useWhen) {
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      reasons.push(`skipped ${active.label}: its Use when rule (${active.useWhen.skipped})`);
+      return { reasons };
+    }
     if (isExhausted(active)) {
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       reasons.push(`skipped ${active.label}: exhausted`);
@@ -238,6 +252,11 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
     if (leftOut(candidate, input.project)) {
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       reasons.push(`skipped ${candidate.label}: its Use on leaves out this project`);
+      continue;
+    }
+    if (candidate.useWhen) {
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      reasons.push(`skipped ${candidate.label}: its Use when rule (${candidate.useWhen.skipped})`);
       continue;
     }
     eligible.push(candidate);

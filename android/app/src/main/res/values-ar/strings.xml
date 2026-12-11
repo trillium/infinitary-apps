@@ -4533,6 +4533,8 @@
     <string name="placeThisComputer">هذا الحاسوب</string>
     <string name="placeUseOnNoneHere">لا يوجد حساب على هذا الكمبيوتر مسموح له بتشغيل عمل هذا المشروع. أضف المشروع إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
     <string name="placeUseOnWait">في الانتظار: لا يوجد حساب يمكن استخدامه مسموح له بتشغيل %1$s. أضف %1$s إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
+    <string name="placeUseWhenWait">في الانتظار: حتى %1$s لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <string name="placeUseWhenWaitOpen">في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <string name="planNeedEvent">وصول %1$s</string>
     <string name="planNeedPartApproved">الموافقة على دمج الجزء %1$s</string>
     <string name="planNeedPartDone">اكتمال الجزء %1$s</string>

@@ -527,6 +527,8 @@ describe("ipc contract", () => {
       "inf:accounts:set-enabled",
       "inf:accounts:sign-in",
       "inf:accounts:use-on",
+      "inf:accounts:use-when",
+      "inf:accounts:use-when:read",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",
       "inf:app:first-run",

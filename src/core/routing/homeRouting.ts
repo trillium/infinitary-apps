@@ -15,10 +15,12 @@ import type { PiAuthService } from "../pi/piAuth";
 import { piReasoningCapabilities } from "../pi/reasoning";
 import type { QuotaService } from "../quota/quotaService";
 import { LOCAL_MACHINE_ID } from "../session/session";
+import type { SomeoneHere } from "../someoneHere";
 import type { StandIns } from "../standIns";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import { AccountSelector, type AccountSelectorOptions } from "./accountRouter";
+import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
@@ -71,6 +73,8 @@ export function startHomeRouting(options: {
    * pick's reads in (`AccountSelectorOptions.readFacts`).
    */
   readFacts?: AccountSelectorOptions["readFacts"];
+  /** Whether someone is at the captain's computers, for Use when's nobody-here condition; filled once it runs. */
+  someoneHere?: () => SomeoneHere | undefined;
   ticker: Ticker;
   /** A committed crew decision dropped a level or waits on these providers' spent allowance. */
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
@@ -218,7 +222,13 @@ export function startHomeRouting(options: {
   const decisionNamedModels = () =>
     availableModels().filter((model) => model.provider !== "anthropic");
   const projectOf = taskProjects(options.tasks);
+  const useWhen = accountUseWhenSource(
+    settings,
+    options.someoneHere ?? (() => undefined),
+    ticker.now,
+  );
   const accounts = new AccountSelector({
+    useWhen,
     pool: vault,
     placedWork,
     quota,
@@ -234,6 +244,7 @@ export function startHomeRouting(options: {
     projectOf,
     decisions: ledger,
     marks: new SelectionMarks(ticker.now),
+    useWhen,
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
@@ -249,6 +260,9 @@ export function startHomeRouting(options: {
     withheldModels: () => vault.withheldModels(),
     servesProject: (provider, taskId, modelId, placed) =>
       accounts.servesProject(provider, taskId, modelId, placed),
+    servesRules: (provider, taskId, modelId, placed) =>
+      accounts.servesRules(provider, taskId, modelId, placed),
+    ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
     crewAccount: (provider, model, placed, taskId) =>
       accounts.crewAccount(provider, model, placed, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),

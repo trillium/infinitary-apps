@@ -1,3 +1,4 @@
+import { PREFER_HOUR_MS } from "@shared/accountUseWhen";
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import { isOneActiveProvider } from "@shared/providers";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
@@ -13,6 +14,8 @@ type AccountHandlers = {
     | "inf:accounts:keep-going"
     | "inf:accounts:use-on"
     | "inf:accounts:pin"
+    | "inf:accounts:use-when"
+    | "inf:accounts:use-when:read"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -36,6 +39,7 @@ export const CHANGES_THERE: Partial<Record<string, number>> = {
   "inf:accounts:rename": 2,
   "inf:accounts:set-enabled": 2,
   "inf:accounts:pin": 2,
+  "inf:accounts:use-when": 2,
   "inf:accounts:remove": 1,
   "inf:forges:commit-identity": 3,
   "inf:forges:sign-out": 1,
@@ -89,9 +93,37 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       services.settings.setAllowanceReaderOffer(accountId, state, Date.now());
       return { ok: true as const };
     },
-    "inf:accounts:pin": async (providerId, accountId, deviceId) => {
+    "inf:accounts:use-when": (accountId, rule, deviceId) => {
+      const known = deviceId
+        ? services.deviceSignIns.lastSaid(deviceId)?.accounts.some((row) => row.id === accountId)
+        : services.vault.get(accountId) !== undefined;
+      // A rule for an account nothing here lists is refused, naming what to pass.
+      if (!known)
+        throw new Error(
+          `No account ${accountId} ${deviceId ? "on that computer" : "on this Mac"}: pass an id from device-sign-in's state or the accounts list.`,
+        );
+      services.settings.setAccountUseWhen(accountKeyOn(deviceId ?? null, accountId), rule);
+      return { ok: true as const };
+    },
+    "inf:accounts:use-when:read": () => ({
+      rules: services.settings.accountUseWhen(),
+      preferEnds: services.settings.preferEnds(),
+    }),
+    "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
+      const target = deviceId ?? undefined;
+      // Prefer for crew work gains an end: an hour from now, or until switched back.
+      // An end is read only while its account is the pin, so a stale one for an account
+      // no longer preferred is harmless; each new pin replaces its own account's end.
+      const setEnd = (id: string | null) => {
+        if (id === null || isOneActiveProvider(providerId)) return;
+        const key = accountKeyOn(target ?? null, id);
+        services.settings.setPreferEnd(
+          key,
+          preferFor === "hour" ? Date.now() + PREFER_HOUR_MS : null,
+        );
+      };
       if (accountId !== null && isOneActiveProvider(providerId)) {
-        const computer = deviceId ?? null;
+        const computer = target ?? null;
         await activateOneActiveAndMoveTasks({
           toAccountKey: accountKeyOn(computer, accountId),
           providerId,
@@ -106,7 +138,8 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         });
         return { ok: true as const };
       }
-      await at(deviceId).set({ kind: "pin", providerId, accountId });
+      await at(target).set({ kind: "pin", providerId, accountId });
+      setEnd(accountId);
       return { ok: true as const };
     },
   };

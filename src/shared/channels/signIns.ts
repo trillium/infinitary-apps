@@ -2,6 +2,12 @@ import { z } from "zod";
 import { ACCOUNT_LABEL_MAX, accountViewSchema } from "../accounts";
 import { useOnSchema } from "../accountUseOn";
 import {
+  accountUseWhenMapSchema,
+  accountUseWhenSchema,
+  preferEndsSchema,
+  preferForSchema,
+} from "../accountUseWhen";
+import {
   allowanceReaderCheckSchema,
   allowanceReaderCommandSchema,
   allowanceReaderOfferStateSchema,
@@ -373,8 +379,34 @@ export const signInChannels = {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string(), z.string().nullable(), DEVICE]),
+    // The fourth element is how long a preference holds (`preferForSchema`); a
+    // view that sends no end, or an older one, holds it until it is switched back.
+    request: z.tuple([
+      z.string(),
+      z.string().nullable(),
+      DEVICE.or(z.null()),
+      preferForSchema.optional(),
+    ]),
     response: okSchema,
+  },
+  // Use when (docs/use-when.md, `account-use-when`): the rule an account keeps
+  // for when it may serve, null for By the rules with no condition. A third
+  // element names the computer that runs work whose account it is; the home
+  // keeps the rule by the account's key there.
+  "inf:accounts:use-when": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), accountUseWhenSchema.nullable(), DEVICE]),
+    response: okSchema,
+  },
+  // Every account's Use when rule by account key, and when each preference ends.
+  "inf:accounts:use-when:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.strictObject({ rules: accountUseWhenMapSchema, preferEnds: preferEndsSchema }),
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,
   // docs/forge.md): optional, one per host. Sign-in starts the host's

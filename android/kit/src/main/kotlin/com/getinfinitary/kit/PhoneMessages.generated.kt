@@ -3598,6 +3598,8 @@ object PhoneMessages {
     fun `placeThisComputer`(): String = PhoneWords.format("placeThisComputer", listOf())
     fun `placeUseOnNoneHere`(): String = PhoneWords.format("placeUseOnNoneHere", listOf())
     fun `placeUseOnWait`(`project`: String): String = PhoneWords.format("placeUseOnWait", listOf(`project`))
+    fun `placeUseWhenWait`(`when`: String): String = PhoneWords.format("placeUseWhenWait", listOf(`when`))
+    fun `placeUseWhenWaitOpen`(): String = PhoneWords.format("placeUseWhenWaitOpen", listOf())
     fun `planNeedEvent`(`event`: String): String = PhoneWords.format("planNeedEvent", listOf(`event`))
     fun `planNeedPartApproved`(`part`: String): String = PhoneWords.format("planNeedPartApproved", listOf(`part`))
     fun `planNeedPartDone`(`part`: String): String = PhoneWords.format("planNeedPartDone", listOf(`part`))

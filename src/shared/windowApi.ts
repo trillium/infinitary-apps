@@ -1,4 +1,5 @@
 import type { AccountView } from "./accounts";
+import type { AccountUseWhen, AccountUseWhenMap, PreferEnds, PreferFor } from "./accountUseWhen";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
@@ -1301,7 +1302,21 @@ export type FirstmateApi = {
     /** With `deviceId`, rename, pause and prefer act on that computer that runs work's own account. */
     rename: (accountId: string, label: string, deviceId?: string) => Promise<{ ok: true }>;
     setEnabled: (accountId: string, enabled: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    pin: (providerId: string, accountId: string | null, deviceId?: string) => Promise<{ ok: true }>;
+    /** With `preferFor`, the preference ends in an hour; absent, it holds until switched back. */
+    pin: (
+      providerId: string,
+      accountId: string | null,
+      deviceId?: string,
+      preferFor?: PreferFor,
+    ) => Promise<{ ok: true }>;
+    /** Saves an account's Use when rule, null for By the rules with no condition (docs/use-when.md). */
+    setUseWhen: (
+      accountId: string,
+      rule: AccountUseWhen | null,
+      deviceId?: string,
+    ) => Promise<{ ok: true }>;
+    /** Every account's Use when rule by account key, and when each preference ends. */
+    useWhen: () => Promise<{ rules: AccountUseWhenMap; preferEnds: PreferEnds }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;

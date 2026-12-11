@@ -3459,6 +3459,8 @@
 "placeThisComputer" = "máy tính này";
 "placeUseOnNoneHere" = "Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.";
 "placeUseOnWait" = "Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$@. Hãy thêm %1$@ vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.";
+"placeUseWhenWait" = "Đang chờ: đến %1$@, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitOpen" = "Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.";
 "planNeedEvent" = "%1$@ xuất hiện";
 "planNeedPartApproved" = "phần %1$@ được phê duyệt gộp";
 "planNeedPartDone" = "phần %1$@ hoàn thành";

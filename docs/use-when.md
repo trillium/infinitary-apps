@@ -1,0 +1,51 @@
+# Use when
+
+Every connected account, on this Mac and on each computer that runs work, keeps a saved Use when rule: when it may serve.
+The one account pick reads it right after Use on (`AccountSelector.ruleVerdict`, called from `candidatesFor`, `offers`, `servesNow`, `servesRules`, `resumeKeeps`), so every start, review, reopen, run-out move (`runOutTarget`) and switch-card offer (`roomElsewhere`) reads it on every computer alike.
+The pure rule is `src/shared/accountUseWhen.ts` (`evaluateUseWhen`); the facts it reads are gathered by the pick.
+
+## The rule
+
+An account is By the rules (`use: "rules"`, the default: with no condition it always serves) or Only when I say (`use: "say"`).
+The conditions of a By the rules account must all hold:
+
+- **Hours**: from an hour to an hour on every day, weekdays or weekends, in the first mate's computer's time. A stretch past midnight belongs to the day it starts, so weekday nights 10 PM to 6 AM include Saturday's small hours and leave out Monday's.
+- **Keep**: more than N% of the account's longest window left (`longestWindowLeft`).
+- **Stretch**: at most N points of that window used per stretch of the rule's hours, or per day when it has none, counted from the stretch's first reading. The first reading of a stretch is kept at the home (`stretchBaselines`); a window that resets inside a stretch starts the count again.
+- **Agents at once**: at most N agents working on the account on every computer, counted from the placed-work list the pick already reads (`PlacedWorkData.work`): an active task whose activity is starting or running and whose bound account key is the account's. A running task keeps its slot until it finishes or waits on the captain, and a pick or reopen for a task never counts that task itself.
+- **Nobody here**: nobody at the captain's computers for M minutes (`SomeoneHere.any` and `lastHereAt`).
+- **Who**: only crew work, or only the first mate.
+
+A share condition (Keep, Stretch) skips an account with no reading and the record says so.
+Work is crew work when a task or a crew model is named; a pick for neither (a decision model's) is the first mate's.
+The first mate's own account stays the captain's pick: no rule skips it for the first mate's work, and its seat is not counted among the agents.
+A sibling move reads the rules.
+
+## Prefer for crew work
+
+Prefer (`account-prefer`) gains an end: `hour` or `switched` (until switched back, the default).
+While it holds, its account serves crew work outside its own Use when rules, but never past pause, spent allowance, a withhold, Use on or its agent cap.
+An Only when I say account serves only while it holds.
+The end is kept at the home by account key (`account-prefer-ends`), and an ended Prefer is simply not the pin: `AccountSelector.livePrefer`.
+A one-active provider's pin is its active account, not a Prefer, and never ends.
+
+## What a pick records
+
+Each pick records which rule skipped each account: a `skipped <label>: its Use when rule (<condition>)` reason and the status `skipped: use when (<condition>)` on the account's candidate fact.
+
+## When nothing is allowed
+
+With no allowed account a provider offers no model, as with Use on (`offers`, `servesRules`).
+Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours or nobody-here condition, `ruleWaitUntil`).
+The task waits and says until when (`placementUseWhenWait`); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
+The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
+When Use on also keeps models out, the Use on wait is the one said.
+
+## A task already running
+
+A running task whose account stops being allowed follows the captain's moving answer: it moves at its next turn, as it does when Use on stops allowing it.
+
+## Where it is kept and set
+
+The rules are kept at the home by account key (`accountKeyOn`: the account's id here, `<id>@<deviceId>` for a computer's) in the settings (`SettingsStore.accountUseWhen`), so a computer keeps nothing of them.
+`inf:accounts:use-when` saves one and `inf:accounts:use-when:read` reads them all; the first mate sets one with the asked action `account-use-when`, and `account-prefer` carries the end.

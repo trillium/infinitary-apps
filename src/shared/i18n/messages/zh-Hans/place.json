@@ -11,5 +11,7 @@
   "placeTaskWait": "“{title}”：{wait}",
   "placeThisComputer": "这台电脑",
   "placeUseOnNoneHere": "这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。",
-  "placeUseOnWait": "等待中：可用的账户都不能运行 {project}。在 设置 → 智能 中把 {project} 加入某个账户的“用于”。"
+  "placeUseOnWait": "等待中：可用的账户都不能运行 {project}。在 设置 → 智能 中把 {project} 加入某个账户的“用于”。",
+  "placeUseWhenWait": "等待中：在 {when} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitOpen": "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。"
 }

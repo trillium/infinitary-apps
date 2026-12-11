@@ -6,8 +6,10 @@ import {
   type PlacementWait,
   placementCrewActionsWait,
   placementUseOnWait,
+  placementUseWhenWait,
 } from "@shared/placement";
 import type { RouteResult } from "../routing/router";
+import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
@@ -18,15 +20,19 @@ import type { TaskRuntime } from "./crewRuntime";
  * (`RouteResult.useOnOnly`): the model it names, matched as routing matches
  * it, or any model at all. Undefined otherwise, so a spent allowance or a
  * model no account serves keeps its own wait, or when the task has no
- * project to name.
+ * project to name. Use when alone (`RouteResult.useWhenOnly`) says its own
+ * wait, naming when the rules next allow it.
  */
 export function limitWaitFor(
   core: Pick<CrewCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
-  routed: Pick<RouteResult, "useOnOnly" | "approvalOnly"> | undefined,
+  routed:
+    | Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">
+    | undefined,
 ): PlacementWait | undefined {
   // Only Claude takes a crewmate outside Full access (`RouteResult.approvalOnly`).
   if (routed?.approvalOnly) return placementCrewActionsWait();
+  if (routed?.useWhenOnly) return placementUseWhenWait(routed.useWhenUntil);
   if (!routed?.useOnOnly) return undefined;
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : undefined;
@@ -44,7 +50,9 @@ function projectName(
 export function heldWithNoModel(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "approvalOnly" | "choice"> | undefined,
+  routed:
+    | Pick<RouteResult, "useOnOnly" | "approvalOnly" | "choice" | "useWhenOnly" | "useWhenUntil">
+    | undefined,
   ignoreAsk: boolean,
 ): boolean {
   if (!routed || routed.choice || core.tasks.has(before.id)) return false;
@@ -60,7 +68,7 @@ export function heldWithNoModel(
 export function heldForUseOn(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "approvalOnly">,
+  routed: Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">,
   ignoreAsk: boolean,
 ): boolean {
   const wait = limitWaitFor(core, before, routed);
@@ -135,22 +143,31 @@ export function accountLeftOut(
   accountId: string | undefined,
 ): boolean {
   return (
-    accountId !== undefined && core.options.accounts?.allowsTask?.(accountId, taskId) === false
+    accountId !== undefined &&
+    (core.options.accounts?.allowsTask?.(accountId, taskId) === false ||
+      // Use when holds a running conversation as Use on does: it lets go at its next turn.
+      core.options.accounts?.rulesAllowTask?.(accountId, taskId) === false)
   );
 }
 
 /** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
-  core: Pick<CrewCore, "options">,
-  record: Pick<TaskRecord, "repoId" | "projectId">,
+  core: Pick<CrewCore, "options" | "facts">,
+  record: Pick<TaskRecord, "id" | "repoId" | "projectId">,
 ): PlacementWait {
+  const machine = core.facts.machineOf(record.id);
+  const held = core.options.accounts?.ruleHold?.(
+    record.id,
+    machine === LOCAL_MACHINE_ID ? null : machine,
+  );
+  if (held) return placementUseWhenWait(held.until);
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : { kind: "model", words: PLACEMENT_MODEL_WAIT };
 }
 
 /** The feed line a conversation that lets go for `boundLeftOut` says once, naming its wait. */
 export function boundLeftOutNote(
-  core: Pick<CrewCore, "options">,
+  core: Pick<CrewCore, "options" | "facts">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): FmEvent {
   const wait = boundLeftOutWait(core, record);
@@ -164,7 +181,7 @@ export function boundLeftOutNote(
 
 /** Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed account. */
 export function sayLeftOutOnce(
-  core: Pick<CrewCore, "options" | "sessions" | "moves">,
+  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): void {
   if (core.sessions.leftOutUnsaid.delete(record.id) && core.moves.firstUseOnWait(record.id))

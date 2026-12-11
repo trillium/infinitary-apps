@@ -8,6 +8,7 @@ import {
   deviceSystemSchema,
   servedAwayWord,
 } from "./devices";
+import { formatDateTime } from "./i18n/format";
 import { englishOf, saidPart, saidPartSchema } from "./i18n/said";
 import { computerResourceReadingSchema, RESOURCE_READ_TIMEOUT_MS } from "./resources";
 import { computerSignInsSchema } from "./signIns";
@@ -263,6 +264,20 @@ export function placementPremiumModelWait(model: string): PlacementWait {
  */
 export function placementUseOnWait(project: string): PlacementWait {
   const fact = saidPart("placeUseOnWait", { project });
+  return { kind: "model", words: englishOf(fact), said: fact };
+}
+/**
+ * A task every account it could use leaves to its Use when rules
+ * (docs/use-when.md): it waits, naming the moment the rules next allow it
+ * when a clock alone decides that, saved as a fact beside its English.
+ */
+export function placementUseWhenWait(until: number | undefined): PlacementWait {
+  const fact =
+    until === undefined
+      ? saidPart("placeUseWhenWaitOpen")
+      : saidPart("placeUseWhenWait", {
+          when: formatDateTime(until, { weekday: "short", hour: "numeric", minute: "2-digit" }),
+        });
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**

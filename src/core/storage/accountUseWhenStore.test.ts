@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { openInMemoryDatabase } from "./db";
+import { SettingsStore } from "./settingsStore";
+
+/** FORK-223 part rules-engine: rules are kept at the home by account key, for every computer's accounts. */
+describe("saved Use when", () => {
+  it("keeps one account's rule apart from another's, a computer's by its key", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const night = {
+      use: "rules" as const,
+      when: [{ k: "hours" as const, from: 23, to: 7, days: "every" as const }],
+    };
+    settings.setAccountUseWhen("acct_a", night);
+    settings.setAccountUseWhen("acct_b@device-1", { use: "say", when: [] });
+    expect(settings.accountUseWhen()).toEqual({
+      acct_a: night,
+      "acct_b@device-1": { use: "say", when: [] },
+    });
+    settings.setAccountUseWhen("acct_a", null);
+    expect(Object.keys(settings.accountUseWhen())).toEqual(["acct_b@device-1"]);
+  });
+
+  it("leaves out one rule it cannot read and keeps the others", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "account-use-when",
+      JSON.stringify({
+        good: { use: "say", when: [] },
+        future: { use: "rules", when: [{ k: "moon" }] },
+      }),
+    );
+    expect(settings.accountUseWhen()).toEqual({ good: { use: "say", when: [] } });
+  });
+
+  it("keeps a Prefer's end and a stretch's first reading by account key", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    settings.setPreferEnd("acct_a", 1_000);
+    settings.setPreferEnd("acct_b", 2_000);
+    settings.setPreferEnd("acct_a", null);
+    expect(settings.preferEnds()).toEqual({ acct_b: 2_000 });
+    settings.setStretchBaseline("acct_a", { stretch: 5, left: 80 });
+    expect(settings.stretchBaselines()).toEqual({ acct_a: { stretch: 5, left: 80 } });
+  });
+});

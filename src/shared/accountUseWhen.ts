@@ -1,0 +1,322 @@
+import { z } from "zod";
+
+/**
+ * Use when (docs/use-when.md): the rule an account keeps for when it may
+ * serve, read by the one account pick right after Use on
+ * (`AccountSelector.allows`). An account is By the rules (`use: "rules"`,
+ * the default, with no condition it always serves) or Only when I say
+ * (`use: "say"`, which serves only while it is the live Prefer for crew
+ * work). Conditions must all hold. Everything here is pure: the pick
+ * gathers the facts (`UseWhenFacts`) and `evaluateUseWhen` answers.
+ */
+
+export const USE_WHEN_MAX_CONDITIONS = 8;
+/** The most agents one account's cap may allow; more is refused, never cut. */
+export const USE_WHEN_MAX_AGENTS = 20;
+
+export const useWhenDays = ["every", "weekdays", "weekends"] as const;
+export type UseWhenDays = (typeof useWhenDays)[number];
+
+export const useWhenConditionSchema = z.discriminatedUnion("k", [
+  /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+  z.strictObject({
+    k: z.literal("hours"),
+    from: z.number().int().min(0).max(23),
+    to: z.number().int().min(0).max(23),
+    days: z.enum(useWhenDays),
+  }),
+  /** More than `pct` percent of the account's longest window left. */
+  z.strictObject({ k: z.literal("keep"), pct: z.number().int().min(1).max(99) }),
+  /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+  z.strictObject({ k: z.literal("stretch"), points: z.number().int().min(1).max(100) }),
+  /** At most `max` agents working on the account at once, on every computer. */
+  z.strictObject({
+    k: z.literal("agents"),
+    max: z.number().int().min(1).max(USE_WHEN_MAX_AGENTS),
+  }),
+  /** Nobody at the captain's computers for `minutes` minutes. */
+  z.strictObject({ k: z.literal("away"), minutes: z.number().int().min(1).max(1440) }),
+  /** Only crew work, or only the first mate. */
+  z.strictObject({ k: z.literal("only"), who: z.enum(["crew", "firstmate"]) }),
+]);
+export type UseWhenCondition = z.infer<typeof useWhenConditionSchema>;
+
+export const accountUseWhenSchema = z.strictObject({
+  use: z.enum(["rules", "say"]),
+  when: z.array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS),
+});
+export type AccountUseWhen = z.infer<typeof accountUseWhenSchema>;
+
+/** Every account's saved rule by account key (`accountKeyOn`); an absent key is By the rules, always. */
+export const accountUseWhenMapSchema = z.record(z.string().min(1), accountUseWhenSchema);
+export type AccountUseWhenMap = z.infer<typeof accountUseWhenMapSchema>;
+
+/** What a share condition counts from: the percent left at a stretch's first reading. */
+export const stretchBaselineSchema = z.strictObject({
+  /** When the stretch began, in ms; a later stretch is a new one. */
+  stretch: z.number(),
+  left: z.number(),
+});
+export type StretchBaseline = z.infer<typeof stretchBaselineSchema>;
+export const stretchBaselinesSchema = z.record(z.string().min(1), stretchBaselineSchema);
+
+export type WorkKind = "crew" | "firstmate";
+
+/** The facts a verdict reads, gathered by the pick. */
+export type UseWhenFacts = {
+  now: Date;
+  kind: WorkKind;
+  /** The account is the live Prefer for crew work (`preferHolds`). */
+  preferred: boolean;
+  /** The percent of the account's longest window left; undefined is no reading. */
+  longestLeft?: number;
+  /** The percent left at the current stretch's first reading, when one is kept. */
+  stretchBaseline?: StretchBaseline;
+  /** Agents working on the account now, on every computer. */
+  agents: number;
+  /** When someone was last at the captain's computers, in ms; undefined is nobody, ever, this run. */
+  lastHereAt?: number;
+  /** Someone is at the captain's computers right now. */
+  hereNow: boolean;
+};
+
+export type UseWhenVerdict =
+  | { ok: true }
+  | {
+      ok: false;
+      /** The record's words for the condition that skipped the account. */
+      why: string;
+      /** The first moment the rule could allow again, when a clock alone decides it. */
+      until?: number;
+    };
+
+/** The first hours condition of a rule; its stretches are the share condition's. */
+function hoursOf(rule: AccountUseWhen): Extract<UseWhenCondition, { k: "hours" }> | undefined {
+  return rule.when.find((c): c is Extract<UseWhenCondition, { k: "hours" }> => c.k === "hours");
+}
+
+const DAY_MS = 86_400_000;
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function addDays(date: Date, days: number): Date {
+  // Calendar days, not 24 hours, so a clock change does not move the hour.
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function dayAllowed(days: UseWhenDays, weekday: number): boolean {
+  const weekend = weekday === 0 || weekday === 6;
+  return days === "every" || (days === "weekends" ? weekend : !weekend);
+}
+
+/**
+ * The stretch of an hours condition that holds at `now`, as the day it
+ * starts and its two ends; undefined when none does. A stretch past midnight
+ * belongs to the day it starts. `from === to` is the whole day.
+ */
+function stretchAt(
+  hours: Extract<UseWhenCondition, { k: "hours" }>,
+  now: Date,
+): { start: Date; end: Date } | undefined {
+  const today = startOfDay(now);
+  const candidates = hours.from < hours.to || hours.from === hours.to ? [0] : [0, -1];
+  for (const offset of candidates) {
+    const day = addDays(today, offset);
+    if (!dayAllowed(hours.days, day.getDay())) continue;
+    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours.from);
+    const end =
+      hours.from === hours.to
+        ? addDays(day, 1)
+        : hours.from < hours.to
+          ? new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours.to)
+          : new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1, hours.to);
+    if (now >= start && now < end) return { start, end };
+  }
+  return undefined;
+}
+
+/** The next moment an hours condition opens after `now`, looking a week ahead. */
+function nextOpening(
+  hours: Extract<UseWhenCondition, { k: "hours" }>,
+  now: Date,
+): number | undefined {
+  const today = startOfDay(now);
+  for (let offset = 0; offset <= 8; offset++) {
+    const day = addDays(today, offset);
+    if (!dayAllowed(hours.days, day.getDay())) continue;
+    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours.from);
+    if (start > now) return start.getTime();
+  }
+  return undefined;
+}
+
+/**
+ * The stretch a share condition counts in at `now`: its start in ms. The
+ * rule's hours give it while they hold; with no hours it is the day; while
+ * the hours do not hold nothing is counted (`undefined`).
+ */
+export function stretchStart(rule: AccountUseWhen, now: Date): number | undefined {
+  const hours = hoursOf(rule);
+  if (!hours) return startOfDay(now).getTime();
+  return stretchAt(hours, now)?.start.getTime();
+}
+
+/** The condition's words in the record, which the picks' reasons carry. */
+export function conditionWords(condition: UseWhenCondition): string {
+  switch (condition.k) {
+    case "hours":
+      return `hours ${condition.from}:00-${condition.to}:00 ${condition.days}`;
+    case "keep":
+      return `keep ${condition.pct}% left`;
+    case "stretch":
+      return `at most ${condition.points} points per stretch`;
+    case "agents":
+      return `at most ${condition.max} agents at once`;
+    case "away":
+      return `nobody here for ${condition.minutes} minutes`;
+    case "only":
+      return condition.who === "crew" ? "only crew work" : "only the first mate";
+  }
+}
+
+/**
+ * Whether an account serves now by its rule, and if not which condition
+ * skipped it (its first failing condition in the order saved).
+ *
+ * Only when I say serves only while preferred, and then outside its own
+ * conditions - except its agent cap, which no preference passes. A By the
+ * rules account that is preferred likewise passes every condition but the
+ * cap. The first mate's work reads the rule alike, bar the preference, which
+ * is for crew work.
+ */
+export function evaluateUseWhen(
+  rule: AccountUseWhen | undefined,
+  facts: UseWhenFacts,
+): UseWhenVerdict {
+  const effective: AccountUseWhen = rule ?? { use: "rules", when: [] };
+  const preferred = facts.preferred && facts.kind === "crew";
+  for (const condition of effective.when) {
+    if (condition.k !== "agents") continue;
+    if (facts.agents >= condition.max) return { ok: false, why: conditionWords(condition) };
+  }
+  if (effective.use === "say") {
+    return preferred
+      ? { ok: true }
+      : // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        { ok: false, why: "only when you say" };
+  }
+  if (preferred) return { ok: true };
+  for (const condition of effective.when) {
+    switch (condition.k) {
+      case "agents":
+        break;
+      case "hours": {
+        if (!stretchAt(condition, facts.now)) {
+          const until = nextOpening(condition, facts.now);
+          return { ok: false, why: conditionWords(condition), ...(until ? { until } : {}) };
+        }
+        break;
+      }
+      case "keep": {
+        if (facts.longestLeft === undefined)
+          // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+          return { ok: false, why: `${conditionWords(condition)}: no reading` };
+        if (!(facts.longestLeft > condition.pct))
+          return { ok: false, why: conditionWords(condition) };
+        break;
+      }
+      case "stretch": {
+        if (facts.longestLeft === undefined)
+          // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+          return { ok: false, why: `${conditionWords(condition)}: no reading` };
+        const baseline = facts.stretchBaseline;
+        const start = stretchStart(effective, facts.now);
+        // Outside the hours a stretch is not running: the hours condition says why.
+        if (start === undefined || !baseline || baseline.stretch !== start) break;
+        const used = Math.max(0, baseline.left - facts.longestLeft);
+        if (used >= condition.points) {
+          const hours = hoursOf(effective);
+          const stretch = hours ? stretchAt(hours, facts.now) : undefined;
+          const until = stretch ? stretch.end.getTime() : startOfDay(facts.now).getTime() + DAY_MS;
+          const next = hours ? nextOpening(hours, new Date(until - 1)) : until;
+          return {
+            ok: false,
+            why: `${Math.round(used)}% used this stretch, at most ${condition.points}`,
+            ...(next ? { until: next } : {}),
+          };
+        }
+        break;
+      }
+      case "away": {
+        if (facts.hereNow) return { ok: false, why: conditionWords(condition) };
+        if (
+          facts.lastHereAt !== undefined &&
+          facts.now.getTime() - facts.lastHereAt < condition.minutes * 60_000
+        )
+          return {
+            ok: false,
+            why: conditionWords(condition),
+            until: facts.lastHereAt + condition.minutes * 60_000,
+          };
+        break;
+      }
+      case "only": {
+        if (condition.who !== facts.kind) return { ok: false, why: conditionWords(condition) };
+        break;
+      }
+    }
+  }
+  return { ok: true };
+}
+
+/**
+ * Whether a rule needs the account's reading, so a pick without one skips
+ * the account and says so (a share condition with no reading skips).
+ */
+export function readsShare(rule: AccountUseWhen | undefined): boolean {
+  return rule?.when.some((c) => c.k === "keep" || c.k === "stretch") === true;
+}
+
+/** The percent left of the longest window among `windows`, undefined with none read. */
+export function longestWindowLeft(
+  windows: readonly {
+    percentRemaining?: number;
+    startsAtMs?: number;
+    resetsAtMs?: number;
+    windowSeconds?: number;
+  }[],
+): number | undefined {
+  let best: { seconds: number; left: number } | undefined;
+  for (const window of windows) {
+    if (window.percentRemaining === undefined) continue;
+    const seconds =
+      window.startsAtMs !== undefined &&
+      window.resetsAtMs !== undefined &&
+      window.resetsAtMs > window.startsAtMs
+        ? (window.resetsAtMs - window.startsAtMs) / 1000
+        : (window.windowSeconds ?? 0);
+    if (!best || seconds > best.seconds) best = { seconds, left: window.percentRemaining };
+  }
+  return best?.left;
+}
+
+/**
+ * How long a Prefer for crew work holds when it is set: an hour, or until it
+ * is switched back (the default, as before it had an end).
+ */
+export const preferForSchema = z.enum(["hour", "switched"]);
+export type PreferFor = z.infer<typeof preferForSchema>;
+
+/** The hour a Prefer for crew work may last, in ms. */
+export const PREFER_HOUR_MS = 3_600_000;
+
+/** A Prefer for crew work's end: absent holds until it is switched back, else the moment it ends. */
+export const preferEndsSchema = z.record(z.string().min(1), z.number());
+export type PreferEnds = z.infer<typeof preferEndsSchema>;
+
+/** Whether a preference still holds at `now` (`endsAt` absent holds until switched back). */
+export function preferHolds(endsAt: number | undefined, now: number): boolean {
+  return endsAt === undefined || now < endsAt;
+}

@@ -2,6 +2,7 @@ import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import type { AccountView } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
+import { accountUseWhenSchema, preferForSchema } from "./accountUseWhen";
 import { allowanceReaderOfferLines } from "./allowanceReaderOfferActions";
 import { ambientLines } from "./ambientActions";
 import { appearanceLines } from "./appearanceActions";
@@ -1467,9 +1468,13 @@ const actionLines = {
       provider: z.string().min(1),
       accountId: z.string().min(1).nullable(),
       deviceId: z.string().min(1).max(64).optional(),
+      end: preferForSchema.optional(),
     }),
-    line: "Prefer an account of a provider for crew work; null clears the preference. The first mate's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only crew work there, from device-sign-in's state.",
-    toRequest: (v) => withOptional([v.provider, v.accountId], v.deviceId),
+    line: "Prefer an account of a provider for crew work; null clears the preference. end is hour or switched (until switched back, the default). While it holds, the account serves crew work outside its own Use when rules, never past pause, spent, withheld, Use on or its agent cap. The first mate's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only crew work there, from device-sign-in's state.",
+    toRequest: (v) =>
+      v.end === undefined
+        ? withOptional([v.provider, v.accountId], v.deviceId)
+        : [v.provider, v.accountId, v.deviceId ?? null, v.end],
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({
         id: a.id,
@@ -1499,6 +1504,24 @@ const actionLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
       `account ${v.accountId} used on ${v.projects === null ? "all projects" : (v.projects as string[]).join(", ")}`,
+  },
+  "account-use-when": {
+    area: "intelligence",
+    tier: "asked",
+    change: "inf:accounts:use-when",
+    current: "inf:accounts:use-when:read",
+    value: z.strictObject({
+      accountId: z.string().min(1),
+      rule: accountUseWhenSchema.nullable(),
+      deviceId: z.string().min(1).max(64).optional(),
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Set when an account may serve, as {use: "rules"|"say", when: [conditions]}; null puts it back to By the rules with no condition. "say" is Only when I say: it serves only while preferred (account-prefer). All conditions must hold: {k:"hours",from,to,days:"every"|"weekdays"|"weekends"} in the first mate\'s computer\'s time, a stretch past midnight belonging to the day it starts; {k:"keep",pct} more than pct% of its longest window left; {k:"stretch",points} at most that many points of it per stretch of its hours, or per day without hours; {k:"agents",max} at most that many agents at once on every computer; {k:"away",minutes} nobody at the captain\'s computers for that long; {k:"only",who:"crew"|"firstmate"}. A share condition skips an account with no reading. The first mate\'s own account stays firstmate-account and no rule skips it for the first mate. For an account on a computer that runs work, also pass its deviceId.',
+    toRequest: (v) => withOptional([v.accountId, v.rule], v.deviceId),
+    readValue: (c) => c as Record<string, unknown>,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) =>
+      `account ${v.accountId} used ${v.rule === null ? "by the rules, always" : "by its rule"}`,
   },
   "account-keep-going": {
     area: "intelligence",

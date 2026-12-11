@@ -3863,6 +3863,8 @@
     <string name="placeThisComputer">máy tính này</string>
     <string name="placeUseOnNoneHere">Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseOnWait">Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$s. Hãy thêm %1$s vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
+    <string name="placeUseWhenWait">Đang chờ: đến %1$s, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitOpen">Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.</string>
     <string name="planNeedEvent">%1$s xuất hiện</string>
     <string name="planNeedPartApproved">phần %1$s được phê duyệt gộp</string>
     <string name="planNeedPartDone">phần %1$s hoàn thành</string>

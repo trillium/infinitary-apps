@@ -1490,6 +1490,52 @@ describe("Use on alone keeping a task's models", () => {
     expect(decide(open, UNCLEAR)?.useOnOnly).toBeUndefined();
   });
 
+  // FORK-223 rules-engine: Use when keeps a model out as Use on does, with its own wait.
+  it("blames Use when, not Use on, when only an account's rules keep the models out, and names when", () => {
+    const db = openInMemoryDatabase();
+    const until = Date.parse("2026-08-18T23:00:00Z");
+    const router = new Router({
+      decisions: new DecisionStore(db),
+      settings: new SettingsStore(db),
+      quota: fakeQuota({
+        generatedAt: "now",
+        models: [
+          { provider: "claude", id: OPUS.id, label: "opus", effectivePercentRemaining: 80 },
+          { provider: "codex", id: GPT.id, label: "gpt-5.5", effectivePercentRemaining: 80 },
+        ],
+      }),
+      availableModels: () => [OPUS, GPT],
+      servesProject: () => true,
+      servesRules: () => false,
+      ruleWaitUntil: () => until,
+    });
+    const result = decide(router, UNCLEAR);
+    expect(result?.choice).toBeUndefined();
+    expect(result?.useOnOnly).toBeUndefined();
+    expect(result?.useWhenOnly).toBe(true);
+    expect(result?.useWhenUntil).toBe(until);
+  });
+
+  it("blames Use on when Use on and the rules both keep the models out", () => {
+    const db = openInMemoryDatabase();
+    const router = new Router({
+      decisions: new DecisionStore(db),
+      settings: new SettingsStore(db),
+      quota: fakeQuota({
+        generatedAt: "now",
+        models: [
+          { provider: "codex", id: GPT.id, label: "gpt-5.5", effectivePercentRemaining: 80 },
+        ],
+      }),
+      availableModels: () => [GPT],
+      servesProject: () => false,
+      servesRules: () => false,
+    });
+    const result = decide(router, UNCLEAR);
+    expect(result?.useOnOnly).toBe(true);
+    expect(result?.useWhenOnly).toBeUndefined();
+  });
+
   // The model, not only its provider, through Router's own callback and the real selector:
   // a model only a left-out account lists is kept from the task while an allowed sibling
   // serves another, and the evaluation reads each account's model list once.

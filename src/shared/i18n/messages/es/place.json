@@ -11,5 +11,7 @@
   "placeTaskWait": "«{title}»: {wait}",
   "placeThisComputer": "esta computadora",
   "placeUseOnNoneHere": "Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.",
-  "placeUseOnWait": "Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar {project}. Añade {project} al «Usar en» de una cuenta en Configuración → Inteligencia."
+  "placeUseOnWait": "Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar {project}. Añade {project} al «Usar en» de una cuenta en Configuración → Inteligencia.",
+  "placeUseWhenWait": "Esperando: hasta {when}, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitOpen": "Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita."
 }

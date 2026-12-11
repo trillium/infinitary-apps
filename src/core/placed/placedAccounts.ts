@@ -94,17 +94,34 @@ export class PlacedAccounts
     // Use on leaves the task's project out. Work tied to no task reads only
     // the accounts on All projects.
     const kept = new Set(pool.available.map((model) => `${model.provider}/${model.id}`));
+    const notKept = (model: { provider: string; id: string }) =>
+      !kept.has(`${model.provider}/${model.id}`);
+    // Use on alone: the accounts its rules would serve, were Use on to allow.
     const leftOut = this.poolOf(machine, said, taskId, undefined, {
-      serves: (account) => selector.serving(account.id),
+      serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
       account: () => undefined,
-    }).available.filter((model) => !kept.has(`${model.provider}/${model.id}`));
+    }).available.filter(notKept);
+    // Use when alone: what Use on allows and the rules keep out.
+    const project0 = selector.projectOf(taskId);
+    const ruledOut = this.poolOf(machine, said, taskId, undefined, {
+      serves: (account) => selector.serving(account.id) && selector.allows(account.id, project0),
+      account: () => undefined,
+    }).available.filter(notKept);
     const project = selector.projectOf(taskId);
     return {
       ...pool,
       ...(leftOut.length > 0 ? { leftOut } : {}),
+      ...(ruledOut.length > 0
+        ? {
+            ruledOut,
+            ...(selector.ruleWaitUntil(taskId) !== undefined
+              ? { ruleUntil: selector.ruleWaitUntil(taskId) as number }
+              : {}),
+          }
+        : {}),
       passingOver: (passing) => this.poolOf(machine, said, taskId, passing),
       servesNow: (account, model) =>
-        account !== undefined && selector.servesNow(account, model, project),
+        account !== undefined && selector.servesNow(account, model, project, taskId),
     };
   }
 

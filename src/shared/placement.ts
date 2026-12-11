@@ -266,6 +266,30 @@ export function placementUseOnWait(project: string): PlacementWait {
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**
+ * A task every account it could use leaves to its Use when rules
+ * (docs/use-when.md): it waits, naming the moment the rules next allow it
+ * when a clock alone decides that, saved as a fact beside its English.
+ */
+export function placementUseWhenWait(until: number | undefined, now: number): PlacementWait {
+  // A saved fact fills a blank with a time of day or a count, never a date worded here, so a
+  // later day is said as a day count from today, and only past a week as "a later day".
+  const days =
+    until === undefined
+      ? 0
+      : Math.round(
+          (new Date(until).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86_400_000,
+        );
+  const fact =
+    until === undefined
+      ? saidPart("placeUseWhenWaitOpen")
+      : days <= 0
+        ? saidPart("placeUseWhenWait", { time: { time: until } })
+        : days <= 7
+          ? saidPart("placeUseWhenWaitDays", { time: { time: until }, count: days })
+          : saidPart("placeUseWhenWaitLater");
+  return { kind: "model", words: englishOf(fact), said: fact };
+}
+/**
  * A task no model may take while the crew's approval mode is not Full
  * access (docs/managed-policy.md, "Approval modes"): only Claude takes a
  * crewmate then, and no Claude model where it runs can take it. It waits as

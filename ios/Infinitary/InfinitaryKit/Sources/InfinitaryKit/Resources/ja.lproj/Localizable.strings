@@ -2568,6 +2568,7 @@
 "panelChangeAccountPrefer" = "最初に使うアカウント";
 "panelChangeAccountRename" = "アカウントの名前";
 "panelChangeAccountUseOn" = "アカウントを使うプロジェクト";
+"panelChangeAccountUseWhen" = "アカウントが働いてよい条件";
 "panelChangeAmbientAway" = "不在中の音楽";
 "panelChangeAmbientMusic" = "環境音楽";
 "panelChangeAmbientOwnStyle" = "自分の環境音楽スタイル";
@@ -3459,6 +3460,9 @@
 "placeThisComputer" = "このコンピューター";
 "placeUseOnNoneHere" = "このコンピュータには、このプロジェクトの作業を実行できるアカウントがありません。設定 → インテリジェンス で、どれかのアカウントの使用先にこのプロジェクトを加えてください。";
 "placeUseOnWait" = "待機中: 使えるアカウントのうち %1$@ を実行できるものがありません。設定 → インテリジェンス で、どれかのアカウントの使用先に %1$@ を加えてください。";
+"placeUseWhenWait" = "待機中: %1$@ まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。";
+"placeUseWhenWaitLater" = "待機中: 後日になるまで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。";
+"placeUseWhenWaitOpen" = "待機中: 現在、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントが出たら自動で始まります。";
 "planNeedEvent" = "%1$@が届く";
 "planNeedPartApproved" = "パート%1$@のマージが承認される";
 "planNeedPartDone" = "パート%1$@が完了する";

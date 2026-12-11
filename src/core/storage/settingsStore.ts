@@ -1,4 +1,14 @@
 import {
+  type AccountUseWhen,
+  type AccountUseWhenMap,
+  accountUseWhenMapSchema,
+  accountUseWhenSchema,
+  type PreferEnds,
+  preferEndsSchema,
+  type StretchBaseline,
+  stretchBaselinesSchema,
+} from "@shared/accountUseWhen";
+import {
   type AllowanceReaderOfferState,
   type AllowanceReaderOffers,
   allowanceReaderOffersSchema,
@@ -256,6 +266,56 @@ export class SettingsStore {
       ...this.allowanceReaderOffers(),
       [accountId]: { state, at },
     });
+  }
+
+  /**
+   * Every account's Use when rule by account key (`accountKeyOn`), kept at
+   * the home for this Mac's accounts and every computer's alike
+   * (docs/use-when.md). An entry that does not parse is left out, so one
+   * hand-edited rule never turns off the others.
+   */
+  accountUseWhen(): AccountUseWhenMap {
+    const raw = this.get("account-use-when");
+    const whole = accountUseWhenMapSchema.safeParse(raw);
+    if (whole.success) return whole.data;
+    if (typeof raw !== "object" || raw === null) return {};
+    const kept: AccountUseWhenMap = {};
+    for (const [key, value] of Object.entries(raw)) {
+      const one = accountUseWhenSchema.safeParse(value);
+      if (one.success) kept[key] = one.data;
+    }
+    return kept;
+  }
+
+  /** Saves an account's rule; null puts it back to By the rules with no condition. */
+  setAccountUseWhen(accountKey: string, rule: AccountUseWhen | null): void {
+    const all = this.accountUseWhen();
+    if (rule === null) delete all[accountKey];
+    else all[accountKey] = accountUseWhenSchema.parse(rule);
+    this.set("account-use-when", all);
+  }
+
+  /** When each account's Prefer for crew work ends, in ms, by account key; no entry holds until switched back. */
+  preferEnds(): PreferEnds {
+    const parsed = preferEndsSchema.safeParse(this.get("account-prefer-ends"));
+    return parsed.success ? parsed.data : {};
+  }
+
+  setPreferEnd(accountKey: string, endsAt: number | null): void {
+    const all = this.preferEnds();
+    if (endsAt === null) delete all[accountKey];
+    else all[accountKey] = endsAt;
+    this.set("account-prefer-ends", all);
+  }
+
+  /** The percent left each account's share condition counts from, by account key (`stretchStart`). */
+  stretchBaselines(): Record<string, StretchBaseline> {
+    const parsed = stretchBaselinesSchema.safeParse(this.get("account-use-when-stretch"));
+    return parsed.success ? parsed.data : {};
+  }
+
+  setStretchBaseline(accountKey: string, baseline: StretchBaseline): void {
+    this.set("account-use-when-stretch", { ...this.stretchBaselines(), [accountKey]: baseline });
   }
 
   constructor(

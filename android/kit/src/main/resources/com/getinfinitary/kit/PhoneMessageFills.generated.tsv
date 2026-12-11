@@ -2670,6 +2670,7 @@ panelChangeAccountPause
 panelChangeAccountPrefer		
 panelChangeAccountRename		
 panelChangeAccountUseOn		
+panelChangeAccountUseWhen		
 panelChangeAmbientAway		
 panelChangeAmbientMusic		
 panelChangeAmbientOwnStyle		
@@ -3592,6 +3593,10 @@ placeTaskWait	title,wait
 placeThisComputer		
 placeUseOnNoneHere		
 placeUseOnWait	project	
+placeUseWhenWait	time	
+placeUseWhenWaitDays	count,time	count
+placeUseWhenWaitLater		
+placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	

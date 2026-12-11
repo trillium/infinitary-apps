@@ -1879,6 +1879,20 @@
       <string>%1$ld 个工作中</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>等待中：在 %1$ld天后的%2$@ 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

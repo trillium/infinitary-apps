@@ -456,6 +456,13 @@ An older build refuses the profile on its migration history ("Before services st
 Dropping the column reverses it, and the rule keeps the interval it last reached.
 An older build refuses the profile on its migration history ("Before services start").
 
+## Use when
+
+Use when (`docs/use-when.md`) adds three settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key) and `account-use-when-stretch` (the percent left a share condition counts from, by account key).
+`SettingsStore` is the only writer.
+An account with no row is By the rules with no condition, and a Prefer with no end holds until switched back, as every account and preference saved before.
+A rule an older build cannot read is left out, never the others; an older build ignores all three rows and serves every account as before.
+
 ## A task's conversations
 
 `task_execution.conversations_json` keeps a task's conversations once its approved builder rested: the builder's and the newest repair's resume token, level and version, which one worked last and what the next open is for (`ConversationLane`, `docs/forge.md` "A repair of an approved change").

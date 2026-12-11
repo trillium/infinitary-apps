@@ -88,6 +88,7 @@ type ModelReroutesHost = Pick<
   computerName(id: string): string;
   /** `TaskMoves.refuseOpened`: a refusal made here goes through the same entry as one a session makes. */
   refuseOpened(taskId: string, machine: string): void;
+  now(): number;
 };
 
 /**
@@ -345,11 +346,20 @@ export class ModelReroutes {
         !passed.has(offeringKey(model)) &&
         failed?.has(offeringKey(model)) !== true;
       let useOnOnly = false; // The newest look found none as Use on alone keeps them out.
+      let useWhen: { until?: number } | undefined; // Or as Use when alone does.
       let approvalOnly: RouteResult["approvalOnly"]; // Or as the crew's approval mode alone does.
       const look = (on = prepared) => {
         const preview = router.preview(record.prompt, shape, { ...on, only, taskId });
         const choice = preview.result.choice;
         useOnOnly = !choice && preview.result.useOnOnly === true;
+        useWhen =
+          !choice && preview.result.useWhenOnly === true
+            ? {
+                ...(preview.result.useWhenUntil !== undefined
+                  ? { until: preview.result.useWhenUntil }
+                  : {}),
+              }
+            : undefined;
         approvalOnly = choice ? undefined : preview.result.approvalOnly;
         if (!choice || preview.requiresReasoningWait) return undefined;
         if (offeringKey(choice) === offeringKey(from)) return undefined;
@@ -482,11 +492,22 @@ export class ModelReroutes {
       if (stale()) return "stale";
       if (!left(this.options.tasks.get(taskId))) return undefined;
       const useOn =
-        (useOnOnly || approvalOnly) &&
-        limitWaitFor({ options: this.options }, record, {
-          ...(useOnOnly ? { useOnOnly } : {}),
-          ...(approvalOnly ? { approvalOnly } : {}),
-        });
+        (useOnOnly || approvalOnly || useWhen) &&
+        limitWaitFor(
+          { options: this.options },
+          record,
+          {
+            ...(useOnOnly ? { useOnOnly } : {}),
+            ...(useWhen
+              ? {
+                  useWhenOnly: true as const,
+                  ...(useWhen.until !== undefined ? { useWhenUntil: useWhen.until } : {}),
+                }
+              : {}),
+            ...(approvalOnly ? { approvalOnly } : {}),
+          },
+          this.host.now(),
+        );
       this.waitForModel(taskId, from, machine, false, useOn);
       return "wait";
     });

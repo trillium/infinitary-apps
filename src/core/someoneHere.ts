@@ -17,6 +17,8 @@ export class SomeoneHere {
   /** The reading of this program's own windows; undefined where it runs none (`own`). */
   private ownWord: boolean | undefined;
   private was = false;
+  /** When the last word that someone is there ended, in ms; undefined before it first did. */
+  private leftAt: number | undefined;
   private readonly leaving = new Set<() => void>();
 
   /** An older window's `inf:window:front`. */
@@ -46,6 +48,11 @@ export class SomeoneHere {
     return false;
   }
 
+  /** When someone was last at a computer that shows this first mate, in ms: now while someone is. */
+  lastHereAt(now: number): number | undefined {
+    return this.any() ? now : this.leftAt;
+  }
+
   /** Runs `listener` each time the last word that someone is there ends. */
   onLeft(listener: () => void): () => void {
     this.leaving.add(listener);
@@ -68,6 +75,7 @@ export class SomeoneHere {
     const now = this.any();
     const left = this.was && !now;
     this.was = now;
+    if (left) this.leftAt = Date.now();
     if (left) for (const listener of [...this.leaving]) listener();
   }
 }

@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">먼저 쓸 계정</string>
     <string name="panelChangeAccountRename">계정 이름</string>
     <string name="panelChangeAccountUseOn">계정을 사용할 프로젝트</string>
+    <string name="panelChangeAccountUseWhen">계정이 작업할 수 있는 조건</string>
     <string name="panelChangeAmbientAway">자리를 비운 동안의 음악</string>
     <string name="panelChangeAmbientMusic">배경 음악</string>
     <string name="panelChangeAmbientOwnStyle">나만의 배경 음악 스타일</string>
@@ -3863,6 +3864,12 @@
     <string name="placeThisComputer">이 컴퓨터</string>
     <string name="placeUseOnNoneHere">이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.</string>
     <string name="placeUseOnWait">대기 중: 쓸 수 있는 계정 가운데 %1$s을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 %1$s을(를) 추가하세요.</string>
+    <string name="placeUseWhenWait">대기 중: %1$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
+    </plurals>
+    <string name="placeUseWhenWaitLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitOpen">대기 중: 지금은 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.</string>
     <string name="planNeedEvent">%1$s이(가) 오면</string>
     <string name="planNeedPartApproved">%1$s번 부분의 병합이 승인되면</string>
     <string name="planNeedPartDone">%1$s번 부분이 끝나면</string>

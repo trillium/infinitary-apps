@@ -1,8 +1,9 @@
+import { PREFER_HOUR_MS } from "@shared/accountUseWhen";
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import { isOneActiveProvider } from "@shared/providers";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
-import { accountKeyOn } from "../placed/placedAccounts";
+import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 
 type AccountHandlers = {
   [C in Extract<
@@ -13,6 +14,8 @@ type AccountHandlers = {
     | "inf:accounts:keep-going"
     | "inf:accounts:use-on"
     | "inf:accounts:pin"
+    | "inf:accounts:use-when"
+    | "inf:accounts:use-when:read"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -36,6 +39,7 @@ export const CHANGES_THERE: Partial<Record<string, number>> = {
   "inf:accounts:rename": 2,
   "inf:accounts:set-enabled": 2,
   "inf:accounts:pin": 2,
+  "inf:accounts:use-when": 2,
   "inf:accounts:remove": 1,
   "inf:forges:commit-identity": 3,
   "inf:forges:sign-out": 1,
@@ -89,9 +93,58 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       services.settings.setAllowanceReaderOffer(accountId, state, Date.now());
       return { ok: true as const };
     },
-    "inf:accounts:pin": async (providerId, accountId, deviceId) => {
+    "inf:accounts:use-when": (accountId, rule, deviceId) => {
+      const { found, where } = deviceId
+        ? {
+            found: services.deviceSignIns
+              .lastSaid(deviceId)
+              ?.accounts.find((r) => r.id === accountId),
+            where: services.deviceSignIns.placeOf(deviceId)?.where,
+          }
+        : { found: services.vault.get(accountId), where: undefined };
+      // A rule for an account nothing here lists is refused, naming what to pass.
+      if (!found)
+        throw new Error(
+          `No account ${accountId} ${deviceId ? "on that computer" : "on this Mac"}: pass an id from device-sign-in's state or the accounts list.`,
+        );
+      services.settings.setAccountUseWhen(accountKeyOn(deviceId ?? null, accountId), rule);
+      return {
+        ok: true as const,
+        ...(found.label ? { label: found.label } : {}),
+        ...(where ? { where } : {}),
+      };
+    },
+    "inf:accounts:use-when:read": () => ({
+      rules: services.settings.accountUseWhen(),
+      preferEnds: services.settings.preferEnds(),
+    }),
+    "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
+      const target = deviceId ?? undefined;
+      // Prefer for crew work gains an end: an hour from now, or until switched back.
+      // Each new pin replaces its own account's end, and clearing the preference drops the
+      // ends of that provider's accounts there, so a later pin by any route never meets a stale one.
+      const providerOf = (id: string) =>
+        (target
+          ? services.deviceSignIns.lastSaid(target)?.accounts.find((row) => row.id === id)
+          : services.vault.get(id)
+        )?.providerId;
+      const clearEnds = () => {
+        for (const key of Object.keys(services.settings.preferEnds())) {
+          const { deviceId: on, accountId: id } = accountOnKey(key);
+          if (on === (target ?? null) && providerOf(id) === providerId)
+            services.settings.setPreferEnd(key, null);
+        }
+      };
+      const setEnd = (id: string) => {
+        if (isOneActiveProvider(providerId)) return;
+        const key = accountKeyOn(target ?? null, id);
+        services.settings.setPreferEnd(
+          key,
+          preferFor === "hour" ? Date.now() + PREFER_HOUR_MS : null,
+        );
+      };
       if (accountId !== null && isOneActiveProvider(providerId)) {
-        const computer = deviceId ?? null;
+        const computer = target ?? null;
         await activateOneActiveAndMoveTasks({
           toAccountKey: accountKeyOn(computer, accountId),
           providerId,
@@ -106,7 +159,9 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         });
         return { ok: true as const };
       }
-      await at(deviceId).set({ kind: "pin", providerId, accountId });
+      await at(target).set({ kind: "pin", providerId, accountId });
+      if (accountId === null) clearEnds();
+      else setEnd(accountId);
       return { ok: true as const };
     },
   };

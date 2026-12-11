@@ -11,5 +11,13 @@
   "placeTaskWait": "\"{title}\": {wait}",
   "placeThisComputer": "this computer",
   "placeUseOnNoneHere": "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.",
-  "placeUseOnWait": "Waiting: no account it could use may run {project}. Add {project} to an account's Use on in Settings → Intelligence."
+  "placeUseOnWait": "Waiting: no account it could use may run {project}. Add {project} to an account's Use on in Settings → Intelligence.",
+  "placeUseWhenWait": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}. It starts by itself then.",
+  "placeUseWhenWaitDays": {
+    "plural": "count",
+    "one": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}, {count} day from now. It starts by itself then.",
+    "other": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}, {count} days from now. It starts by itself then."
+  },
+  "placeUseWhenWaitLater": "Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.",
+  "placeUseWhenWaitOpen": "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is."
 }

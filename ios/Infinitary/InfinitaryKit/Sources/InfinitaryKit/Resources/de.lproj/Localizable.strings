@@ -2568,6 +2568,7 @@
 "panelChangeAccountPrefer" = "Welches Konto zuerst dran ist";
 "panelChangeAccountRename" = "Name eines Kontos";
 "panelChangeAccountUseOn" = "Für welche Projekte ein Konto genutzt wird";
+"panelChangeAccountUseWhen" = "Wann ein Konto arbeiten darf";
 "panelChangeAmbientAway" = "Musik, während du weg bist";
 "panelChangeAmbientMusic" = "Hintergrundmusik";
 "panelChangeAmbientOwnStyle" = "Deine eigenen Hintergrundmusik-Stile";
@@ -3459,6 +3460,9 @@
 "placeThisComputer" = "diesem Computer";
 "placeUseOnNoneHere" = "Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
 "placeUseOnWait" = "Wartet: Kein Konto, das sie nutzen könnte, darf %1$@ ausführen. Füge %1$@ unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
+"placeUseWhenWait" = "Wartet: Bis %1$@ darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitLater" = "Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitOpen" = "Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
 "planNeedEvent" = "%1$@ da ist";
 "planNeedPartApproved" = "Teil %1$@ zum Zusammenführen freigegeben ist";
 "planNeedPartDone" = "Teil %1$@ fertig ist";

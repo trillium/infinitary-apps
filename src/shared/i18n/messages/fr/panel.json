@@ -8,6 +8,7 @@
   "panelChangeAccountPrefer": "Le compte utilisé en premier",
   "panelChangeAccountRename": "Le nom d’un compte",
   "panelChangeAccountUseOn": "Les projets sur lesquels un compte est utilisé",
+  "panelChangeAccountUseWhen": "Quand un compte peut travailler",
   "panelChangeAmbientAway": "Musique pendant votre absence",
   "panelChangeAmbientMusic": "Musique d’ambiance",
   "panelChangeAmbientOwnStyle": "Vos propres styles de musique d’ambiance",

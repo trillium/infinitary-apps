@@ -273,6 +273,20 @@ export type AccountAttachment = {
    */
   allowsTask?(accountId: string, taskId: string): boolean;
   /**
+   * Whether the account's Use when rule lets it serve the task's work now
+   * (`AccountSelector.ruleAllows`), by the same key as `allowsTask`. Only a
+   * running conversation's own turns and reopens ask it, never a move the
+   * captain asked for, which Use on alone holds.
+   */
+  rulesAllowTask?(accountId: string, taskId: string): boolean;
+  /**
+   * When every account Use on allows the task serves it but for its rules,
+   * and when a clock alone lets one serve again (`AccountSelector.ruleWaitUntil`),
+   * on the computer the task runs on (absent or null, this Mac); undefined
+   * when the rules are not what holds it.
+   */
+  ruleHold?(taskId: string, deviceId?: string | null): { until?: number } | undefined;
+  /**
    * If `toAccountKey` (or `account@deviceId`) belongs to a one-active provider,
    * set it as the provider's active account (pin), rebind the seat at its next
    * idle boundary when on that provider, and move every started task on other

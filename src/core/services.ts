@@ -84,7 +84,7 @@ import { attachComputerNotices } from "./placed/computerNotices";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
-import { accountKey } from "./placed/placedAccounts";
+import { accountKey, accountOnKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { shellGroupsOf } from "./placed/shellGroups";
 import { hostPlatform } from "./platform";
@@ -104,6 +104,7 @@ import { RecordReader } from "./recordReads/recordReader";
 import { startHomeRouting } from "./routing/homeRouting";
 import { reconcileModelNews } from "./routing/modelNews";
 import { PlacedWorkScores } from "./routing/placedWork";
+import { registerPreferEnds } from "./routing/preferEnds";
 import { Runbooks } from "./runbooks/runbooks";
 import { beginRunNote } from "./runNote";
 import { exaFreeUrl } from "./search/exaSearch";
@@ -120,6 +121,7 @@ import { homePersonalSetOver } from "./session/homePersonalSet";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
+import type { SomeoneHere } from "./someoneHere";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -563,7 +565,9 @@ export async function createServices(
     saidPolicy: (deviceId) => saidPolicies.of(deviceId),
     pick: () => settings.getCrewApprovalMode(),
   });
+  let someoneHereNow: SomeoneHere | undefined;
   const homeRouting = startHomeRouting({
+    someoneHere: () => someoneHereNow,
     crewMode: (machineId) => crewApproval(machineId).mode,
     onSpentAt: (piProviders, deviceId) => onSpentAt(piProviders, deviceId),
     onCreditsAt: (piProviders, deviceId) => onCreditsAt(piProviders, deviceId),
@@ -576,6 +580,7 @@ export async function createServices(
     placedWork,
     ledger,
     tasks,
+    accountOf: (deviceId, taskId) => placed.accountOf(deviceId, taskId),
     // A resume or pick on a computer that runs work narrows its last report once per run of reads.
     readFacts: (read) => tasks.readProjection(read),
     ticker,
@@ -714,6 +719,7 @@ export async function createServices(
     cardStore,
     board: () => taskProtocol.board(),
   });
+  someoneHereNow = someoneHere;
   const sourceComputer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
   const homeName = (): string => devices.names.own() ?? sourceComputer;
   const sourceLocation = {
@@ -1205,6 +1211,8 @@ export async function createServices(
     baseRuntime: auth.modelRuntime,
     // Every seat-binding decision is an account row on the one ledger.
     decisions: ledger,
+    rulesAllow: (accountId) =>
+      homeRouting.accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
   });
   // The dev-only local seat (roadmap 1.7, docs/local-orchestrator.md): an
   // unpackaged checkout may point the Firstmate - only the Firstmate - at a
@@ -1443,6 +1451,18 @@ export async function createServices(
     homeQuota,
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
+  });
+  // Prefer for crew work for an hour ends on its own: a tick unpins the account, so the
+  // star and the first mate's read stop saying it is preferred (docs/use-when.md).
+  registerPreferEnds({
+    ticker,
+    period: TICK_PERIOD_MS,
+    ends: () => settings.preferEnds(),
+    split: accountOnKey,
+    selectors: homeRouting.selectors,
+    unpin: (deviceId, providerId) =>
+      computerPort.at(deviceId).signIns.set({ kind: "pin", providerId, accountId: null }),
+    forget: (key) => settings.setPreferEnd(key, null),
   });
   // A token file placed in the folder is adopted within a tick, so the sign-in
   // card's Use a setup token needs no restart.

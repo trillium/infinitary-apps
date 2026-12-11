@@ -2879,6 +2879,7 @@
     <string name="panelChangeAccountPrefer">优先使用的账号</string>
     <string name="panelChangeAccountRename">账号的名称</string>
     <string name="panelChangeAccountUseOn">账号用于哪些项目</string>
+    <string name="panelChangeAccountUseWhen">账号何时可以工作</string>
     <string name="panelChangeAmbientAway">离开时的音乐</string>
     <string name="panelChangeAmbientMusic">环境音乐</string>
     <string name="panelChangeAmbientOwnStyle">你自己的环境音乐风格</string>
@@ -3863,6 +3864,12 @@
     <string name="placeThisComputer">这台电脑</string>
     <string name="placeUseOnNoneHere">这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。</string>
     <string name="placeUseOnWait">等待中：可用的账户都不能运行 %1$s。在 设置 → 智能 中把 %1$s 加入某个账户的“用于”。</string>
+    <string name="placeUseWhenWait">等待中：在 %1$s 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="other">等待中：在 %1$s天后的%2$s 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</item>
+    </plurals>
+    <string name="placeUseWhenWaitLater">等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <string name="placeUseWhenWaitOpen">等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。</string>
     <string name="planNeedEvent">%1$s到来</string>
     <string name="planNeedPartApproved">第 %1$s 部分获准合并</string>
     <string name="planNeedPartDone">第 %1$s 部分完成</string>

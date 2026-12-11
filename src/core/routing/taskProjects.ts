@@ -4,6 +4,8 @@ import type { TaskRecord } from "../storage/taskRecordTypes";
 export type ProjectTasks = {
   get(id: string): Pick<TaskRecord, "projectId"> | undefined;
   onChange(listener: () => void): () => void;
+  /** The tasks a crewmate holds, for Use when's agent cap. */
+  listActive(): readonly Pick<TaskRecord, "id" | "accountId" | "deviceId" | "delivery">[];
 };
 
 /**

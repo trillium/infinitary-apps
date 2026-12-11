@@ -49009,6 +49009,215 @@
             ]
           },
           {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "hour",
+              "switched"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 4
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:accounts:use-when": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "use": {
+                    "type": "string",
+                    "enum": [
+                      "rules",
+                      "say"
+                    ]
+                  },
+                  "when": {
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "hours"
+                            },
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 23
+                            },
+                            "to": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 23
+                            },
+                            "days": {
+                              "type": "string",
+                              "enum": [
+                                "every",
+                                "weekdays",
+                                "weekends"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "from",
+                            "to",
+                            "days"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "keep"
+                            },
+                            "pct": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 99
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "pct"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "stretch"
+                            },
+                            "points": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "agents"
+                            },
+                            "max": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 20
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "max"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "away"
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1440
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "minutes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "only"
+                            },
+                            "who": {
+                              "type": "string",
+                              "enum": [
+                                "crew",
+                                "firstmate"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "who"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "use",
+                  "when"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
             "type": "string",
             "minLength": 1,
             "maxLength": 64
@@ -49024,10 +49233,200 @@
           "ok": {
             "type": "boolean",
             "const": true
+          },
+          "label": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
           }
         },
         "required": [
           "ok"
+        ]
+      }
+    },
+    "inf:accounts:use-when:read": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "type": "string",
+                  "enum": [
+                    "rules",
+                    "say"
+                  ]
+                },
+                "when": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "hours"
+                          },
+                          "from": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23
+                          },
+                          "to": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23
+                          },
+                          "days": {
+                            "type": "string",
+                            "enum": [
+                              "every",
+                              "weekdays",
+                              "weekends"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "from",
+                          "to",
+                          "days"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "keep"
+                          },
+                          "pct": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 99
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "pct"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "stretch"
+                          },
+                          "points": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "points"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "agents"
+                          },
+                          "max": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 20
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "max"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "away"
+                          },
+                          "minutes": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1440
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "minutes"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "only"
+                          },
+                          "who": {
+                            "type": "string",
+                            "enum": [
+                              "crew",
+                              "firstmate"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "k",
+                          "who"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "use",
+                "when"
+              ]
+            }
+          },
+          "preferEnds": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "rules",
+          "preferEnds"
         ]
       }
     },
@@ -128078,6 +128477,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -128766,6 +129166,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -129694,6 +130095,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -159389,6 +159791,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -160077,6 +160480,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -160865,6 +161269,7 @@
                       "account-pause",
                       "account-prefer",
                       "account-use-on",
+                      "account-use-when",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",

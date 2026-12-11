@@ -3085,6 +3085,7 @@
     <string name="panelChangeAccountPrefer">Qual conta vai primeiro</string>
     <string name="panelChangeAccountRename">O nome de uma conta</string>
     <string name="panelChangeAccountUseOn">Em quais projetos uma conta é usada</string>
+    <string name="panelChangeAccountUseWhen">Quando uma conta pode trabalhar</string>
     <string name="panelChangeAmbientAway">Música enquanto você está fora</string>
     <string name="panelChangeAmbientMusic">Música ambiente</string>
     <string name="panelChangeAmbientOwnStyle">Seus próprios estilos de música ambiente</string>
@@ -4131,6 +4132,14 @@
     <string name="placeThisComputer">este computador</string>
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
+    <string name="placeUseWhenWait">Aguardando: até %1$s, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitLater">Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
     <string name="planNeedEvent">%1$s chegar</string>
     <string name="planNeedPartApproved">a parte %1$s for aprovada para mesclagem</string>
     <string name="planNeedPartDone">a parte %1$s estiver concluída</string>

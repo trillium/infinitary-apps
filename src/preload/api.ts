@@ -887,12 +887,21 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             ? invoke("inf:accounts:set-enabled", accountId, enabled, deviceId)
             : invoke("inf:accounts:set-enabled", accountId, enabled),
         ),
-      pin: (providerId, accountId, deviceId) =>
+      pin: (providerId, accountId, deviceId, preferFor) =>
         readableRequest("inf:accounts:pin", () =>
-          deviceId
-            ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
-            : invoke("inf:accounts:pin", providerId, accountId),
+          preferFor
+            ? invoke("inf:accounts:pin", providerId, accountId, deviceId ?? null, preferFor)
+            : deviceId
+              ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
+              : invoke("inf:accounts:pin", providerId, accountId),
         ),
+      setUseWhen: (accountId, rule, deviceId) =>
+        readableRequest("inf:accounts:use-when", () =>
+          deviceId
+            ? invoke("inf:accounts:use-when", accountId, rule, deviceId)
+            : invoke("inf:accounts:use-when", accountId, rule),
+        ),
+      useWhen: () => invoke("inf:accounts:use-when:read"),
       keepGoing: (accountId, on, deviceId) =>
         readableRequest("inf:accounts:keep-going", () =>
           deviceId

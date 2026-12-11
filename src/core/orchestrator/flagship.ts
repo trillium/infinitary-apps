@@ -137,6 +137,8 @@ export type FlagshipOptions = {
   baseRuntime: ModelRuntime;
   /** The one decision ledger the seat's binding decisions are recorded in. */
   decisions?: { recordAccount(input: AccountDecisionInput): number };
+  /** Whether the account's Use when rule lets it serve the first mate now (`AccountSelector.ruleVerdict`); absent, every account does. */
+  rulesAllow?: (accountId: string) => boolean;
 };
 
 /** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
@@ -603,7 +605,8 @@ export class Flagship {
         // whatever the reading says meanwhile (`AccountVault.noteReading`):
         // a move onto it would only move again.
         this.options.vault.cutOff(entry.id)?.class !== "no_headroom" &&
-        this.onAllProjects(entry.id),
+        this.onAllProjects(entry.id) &&
+        (this.options.rulesAllow?.(entry.id) ?? true),
     );
     // The most room, not the first connected: the next run-out, and the
     // move it causes, comes as late as it can.

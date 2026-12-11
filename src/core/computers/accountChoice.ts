@@ -2,7 +2,7 @@ import { type AccountView, standingCutOff } from "@shared/accounts";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import type { AccountAttachment } from "../orchestrator/crewSupervisorOptions";
-import { accountKey } from "../placed/placedAccounts";
+import { accountKey, parseAccountKey } from "../placed/placedAccounts";
 import {
   type AccountPool,
   AccountSelector,
@@ -120,6 +120,8 @@ export type AccountSelectorsOptions = {
   /** The project a task is in (`AccountSelectorOptions.projectOf`), the same on every computer. */
   projectOf: (taskId: string) => string | null;
   decisions: AccountSelectorOptions["decisions"];
+  /** Use when, kept at the home by account key: every computer's accounts read the same record. */
+  useWhen?: AccountSelectorOptions["useWhen"];
   marks: SelectionMarks;
   now: () => number;
   /**
@@ -165,6 +167,7 @@ export class AccountSelectors {
     return new AccountSelector({
       pool,
       quota,
+      ...(this.options.useWhen ? { useWhen: this.options.useWhen } : {}),
       ...(accountModels ? { accountModels } : {}),
       // The first mate never runs on a computer that runs work.
       flagshipAccountId: () => null,
@@ -196,6 +199,8 @@ export function selectorsAttachment(
   | "serves"
   | "offersModel"
   | "activeAccount"
+  | "rulesAllowTask"
+  | "ruleHold"
 > {
   const home = selectors.at(null);
   return {
@@ -208,11 +213,19 @@ export function selectorsAttachment(
     labelOf: (accountId, deviceId) => selectors.at(deviceId ?? null).labelOf(accountId),
     providerOf: (accountId, deviceId) => selectors.at(deviceId ?? null).providerOf(accountId),
     servingState: (deviceId) => selectors.at(deviceId ?? null).servingState(),
-    serves: (accountId, model, taskId) => home.servesNow(accountId, model, home.projectOf(taskId)),
+    serves: (accountId, model, taskId) =>
+      home.servesNow(accountId, model, home.projectOf(taskId), taskId),
     offersModel: (accountId, model, deviceId) =>
       selectors.at(deviceId ?? null).offersModel(accountId, model),
     activeAccount: (providerId, deviceId) =>
       selectors.at(deviceId ?? null).activeAccount(providerId),
+    rulesAllowTask: (accountKey, taskId) => {
+      const there = parseAccountKey(accountKey);
+      return selectors
+        .at(there?.deviceId ?? null)
+        .ruleAllows(there?.accountId ?? accountKey, taskId);
+    },
+    ruleHold: (taskId, deviceId) => selectors.at(deviceId ?? null).ruleHold(taskId),
   };
 }
 

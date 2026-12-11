@@ -78757,6 +78757,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which projects an account is used on`;
   }
+  function panelChangeAccountUseWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يجوز للحساب أن يعمل`;
+      case "de":
+        return `Wann ein Konto arbeiten darf`;
+      case "es":
+        return `Cuándo puede trabajar una cuenta`;
+      case "fr":
+        return `Quand un compte peut travailler`;
+      case "ja":
+        return `アカウントが働いてよい条件`;
+      case "ko":
+        return `계정이 작업할 수 있는 조건`;
+      case "pt-BR":
+        return `Quando uma conta pode trabalhar`;
+      case "ru":
+        return `Когда аккаунт может работать`;
+      case "vi":
+        return `Khi nào một tài khoản được làm việc`;
+      case "zh-Hans":
+        return `账号何时可以工作`;
+      case "zh-Hant":
+        return `帳號何時可以工作`;
+      case "en-XA":
+        return `[Ŵĥéñ áñ áççöûñţ ɱáý šéŕṽé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When an account may serve‬`;
+    }
+    return `When an account may serve`;
+  }
   function panelChangeAmbientAway() {
     switch (currentLanguage()) {
       case "ar":
@@ -84111,6 +84142,211 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use may run ‬${project}‮. Add ‬${project}‮ to an account's Use on in Settings → Intelligence.‬`;
     }
     return `Waiting: no account it could use may run ${project}. Add ${project} to an account's Use on in Settings → Intelligence.`;
+  }
+  function placeUseWhenWait(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى ${time2} لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis ${time2} darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta ${time2}, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à ${time2}, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: ${time2} まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+      case "ko":
+        return `대기 중: ${time2}까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até ${time2}, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+      case "ru":
+        return `Ожидание: до ${time2} ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến ${time2}, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在 ${time2} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在 ${time2} 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account it could use is allowed to run this by its Use when rules until ‬${time2}‮. It starts by itself then.‬`;
+    }
+    return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
+  }
+  function placeUseWhenWaitDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no account it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no account it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
+  function placeUseWhenWaitLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى يوم لاحق لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta otro día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: 後日になるまで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。`;
+      case "ko":
+        return `대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.`;
+      case "ru":
+        return `Ожидание: до другого дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在之後的某一天之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ á ļáţéŕ ðáý. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
+    }
+    return `Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.`;
+      case "de":
+        return `Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.`;
+      case "es":
+        return `Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.`;
+      case "fr":
+        return `En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.`;
+      case "ja":
+        return `待機中: 現在、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントが出たら自動で始まります。`;
+      case "ko":
+        return `대기 중: 지금은 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.`;
+      case "ru":
+        return `Ожидание: сейчас ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт появится.`;
+      case "vi":
+        return `Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.`;
+      case "zh-Hans":
+        return `等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。`;
+      case "zh-Hant":
+        return `等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ŕîĝĥţ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
+    }
+    return `Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
   }
   function planNeedEvent(input2) {
     const event = input2.event;
@@ -203484,6 +203720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAccountPrefer,
     panelChangeAccountRename,
     panelChangeAccountUseOn,
+    panelChangeAccountUseWhen,
     panelChangeAmbientAway,
     panelChangeAmbientMusic,
     panelChangeAmbientOwnStyle,
@@ -203650,6 +203887,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeThisComputer,
     placeUseOnNoneHere,
     placeUseOnWait,
+    placeUseWhenWait,
+    placeUseWhenWaitDays,
+    placeUseWhenWaitLater,
+    placeUseWhenWaitOpen,
     planNeedEvent,
     planNeedPartApproved,
     planNeedPartDone,
@@ -209270,6 +209511,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAccountPrefer": [],
     "panelChangeAccountRename": [],
     "panelChangeAccountUseOn": [],
+    "panelChangeAccountUseWhen": [],
     "panelChangeAmbientAway": [],
     "panelChangeAmbientMusic": [],
     "panelChangeAmbientOwnStyle": [],
@@ -209436,6 +209678,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeThisComputer": [],
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
+    "placeUseWhenWait": ["time"],
+    "placeUseWhenWaitDays": ["count", "time"],
+    "placeUseWhenWaitLater": [],
+    "placeUseWhenWaitOpen": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
     "planNeedPartDone": ["part"],
@@ -221353,6 +221599,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "account-pause": true,
     "account-prefer": true,
     "account-use-on": true,
+    "account-use-when": true,
     "account-keep-going": ["consent", "Keep going on credits spends money past the plan"],
     "account-budget": ["consent", "Sets how much routed work may spend on a pay-per-use account"],
     "account-use-reset": ["consent", "Spends one of an account's saved resets"],

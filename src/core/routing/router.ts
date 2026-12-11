@@ -66,6 +66,14 @@ export type RouteResult = {
    */
   useOnOnly?: true;
   /**
+   * Set when Use when (docs/use-when.md) alone keeps from the task every
+   * model it could take where it runs, as `useOnOnly` is for Use on;
+   * `useWhenUntil` is the moment the rules next allow it, when a clock alone
+   * decides that.
+   */
+  useWhenOnly?: true;
+  useWhenUntil?: number;
+  /**
    * Set when the crew's approval mode alone (`Router` option `crewMode`)
    * keeps from the task every model it could take where it runs, or the one
    * it names: only Claude takes a crewmate outside Full access.
@@ -116,6 +124,10 @@ export type RoutingPool = {
   unowned?: PiModelRef[];
   /** Models only accounts whose Use on leaves the task's project out serve there (`usedThere`). */
   leftOut?: PiModelRef[];
+  /** Models only accounts whose Use when rules skip for this task serve there. */
+  ruledOut?: PiModelRef[];
+  /** The moment those rules next allow it, when a clock alone decides that. */
+  ruleUntil?: number;
 };
 
 /** A read-only evaluation: smaller rank preserves the stronger requested preference. */
@@ -241,6 +253,18 @@ export class Router {
         modelId?: string,
         placed?: PlacedWorkData,
       ) => boolean;
+      /**
+       * Whether Use when leaves the task an account of this Mac that serves
+       * the model (`AccountSelector.servesRules`), and the moment its rules
+       * next allow it (`AccountSelector.ruleWaitUntil`).
+       */
+      servesRules?: (
+        piProviderId: string,
+        taskId?: string,
+        modelId?: string,
+        placed?: PlacedWorkData,
+      ) => boolean;
+      ruleWaitUntil?: (taskId?: string) => number | undefined;
       /**
        * The account of this Mac a crewmate on that model would bind now
        * (`AccountSelector.crewAccount`): the model is ranked by its reading.
@@ -393,10 +417,19 @@ export class Router {
     // Use on: a computer's pool already leaves out accounts the task's
     // project may not use (`usedThere`); this Mac's providers are read here.
     const servesProject = options.pool ? undefined : this.options.servesProject;
-    const forTask = servesProject
+    const servesRules = options.pool ? undefined : this.options.servesRules;
+    const useOnAllows = servesProject
       ? (model: { provider: string; id: string }) =>
           servesProject(servedProviderOf(model.provider), options.taskId, model.id, options.placed)
       : undefined;
+    const rulesAllow = servesRules
+      ? (model: { provider: string; id: string }) =>
+          servesRules(servedProviderOf(model.provider), options.taskId, model.id, options.placed)
+      : undefined;
+    const forTask =
+      useOnAllows && rulesAllow
+        ? (model: { provider: string; id: string }) => useOnAllows(model) && rulesAllow(model)
+        : (useOnAllows ?? rulesAllow);
     const asked = options.only;
     const only =
       asked && forTask
@@ -458,9 +491,24 @@ export class Router {
     const tier = tierFor(shape);
     const modelId = tier.pin;
     const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
+    // What Use when alone keeps out: Use on allows the model, its rules do not.
+    const ruledOut = options.pool
+      ? kept(options.pool.ruledOut ?? [])
+      : leftOut.filter((model) => useOnAllows?.(model) !== false);
+    const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
     const useOnOnly = modelId
-      ? !askPin && findNamedOffering(modelId, leftOut) !== undefined
-      : available.length === 0 && leftOut.length > 0;
+      ? !askPin && findNamedOffering(modelId, useOnLeft) !== undefined
+      : available.length === 0 && useOnLeft.length > 0;
+    const useWhenOnly =
+      !useOnOnly &&
+      (modelId
+        ? !askPin && findNamedOffering(modelId, ruledOut) !== undefined
+        : available.length === 0 && ruledOut.length > 0);
+    const useWhenUntil = useWhenOnly
+      ? options.pool
+        ? options.pool.ruleUntil
+        : this.options.ruleWaitUntil?.(options.taskId)
+      : undefined;
     // What the crew's approval mode alone keeps from this task.
     const unapproved = pooled.filter(
       (model) =>
@@ -470,6 +518,7 @@ export class Router {
     );
     const approvalOnly =
       !useOnOnly &&
+      !useWhenOnly &&
       (modelId
         ? !askPin && findNamedOffering(modelId, unapproved) !== undefined
         : available.length === 0 && unapproved.length > 0)
@@ -523,6 +572,8 @@ export class Router {
       askPin,
       without,
       useOnOnly,
+      useWhenOnly,
+      useWhenUntil,
       approvalOnly,
       preferMissing: Boolean(shape.review_model && !prefer),
       pooled,
@@ -541,6 +592,8 @@ export class Router {
       askPin,
       without,
       useOnOnly,
+      useWhenOnly,
+      useWhenUntil,
       approvalOnly,
       preferMissing,
       pooled,
@@ -616,6 +669,12 @@ export class Router {
       ...(decision.choice ? { choice: decision.choice } : {}),
       ...(decision.preferPassed ? { preferPassed: decision.preferPassed } : {}),
       ...(useOnOnly ? { useOnOnly: true as const } : {}),
+      ...(useWhenOnly
+        ? {
+            useWhenOnly: true as const,
+            ...(useWhenUntil !== undefined ? { useWhenUntil } : {}),
+          }
+        : {}),
       ...(approvalOnly ? { approvalOnly } : {}),
       ...(spent ? { spent } : {}),
     };

@@ -1,4 +1,14 @@
 import { usedOn } from "@shared/accountUseOn";
+import {
+  type AccountUseWhen,
+  evaluateUseWhen,
+  longestWindow,
+  preferHolds,
+  type StretchBaseline,
+  stretchStart,
+  type UseWhenVerdict,
+  type WorkKind,
+} from "@shared/accountUseWhen";
 import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { compareRunOutRoom } from "@shared/quotaSignals";
@@ -59,8 +69,37 @@ export type AccountPool = {
   heldSpent?(accountId: string): boolean;
 };
 
+/**
+ * What the pick reads of Use when (`src/shared/accountUseWhen.ts`), kept at
+ * the home by account key (`accountKeyOn`) for every computer's accounts
+ * alike. Absent, no account has a rule and no preference ends.
+ */
+export type UseWhenSource = {
+  rule(accountKey: string): AccountUseWhen | undefined;
+  /** When the account's Prefer for crew work ends, in ms; undefined holds until switched back. */
+  preferEnd(accountKey: string): number | undefined;
+  /** The percent left kept at a stretch's first reading (`stretchStart`). */
+  baseline(accountKey: string): StretchBaseline | undefined;
+  keepBaseline(accountKey: string, baseline: StretchBaseline): void;
+  /**
+   * How many agents work on the account now, on every computer, counted from
+   * the task record: a task holds its slot until it finishes or waits on the
+   * captain. `exceptTaskId` is the task the pick is for, which never counts itself.
+   */
+  agentsOn(accountKey: string, exceptTaskId?: string): number;
+  /** Someone is at the captain's computers now (`SomeoneHere.any`). */
+  hereNow(): boolean;
+  /** When someone was last at them, in ms. */
+  lastHereAt(): number | undefined;
+};
+
+/** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
+type Who = { taskId?: string; kind: WorkKind };
+
 export type AccountSelectorOptions = {
   pool: AccountPool;
+  /** Use when, read right after Use on; absent, every account serves whenever it is allowed. */
+  useWhen?: UseWhenSource;
   placedWork?: PlacedWorkScores;
   quota: { latest(): QuotaSnapshotView | undefined };
   /** The Firstmate flagship account to protect, when one is pinned. */
@@ -108,6 +147,160 @@ export class AccountSelector {
   >();
   constructor(private readonly options: AccountSelectorOptions) {}
 
+  private keyOf(accountId: string): string {
+    const as = this.options.recordAs;
+    return as ? as.key(accountId) : accountId;
+  }
+
+  /** The kind of work a call is for: a task, or a pick with a crew model, is crew work. */
+  private whoFor(taskId: string | undefined, crew?: unknown): Who {
+    return {
+      ...(taskId !== undefined ? { taskId } : {}),
+      kind: taskId !== undefined || crew !== undefined ? "crew" : "firstmate",
+    };
+  }
+
+  /**
+   * The account Prefer for crew work holds now: the provider's pin while it
+   * has not ended. A one-active provider's pin is its active account, not a
+   * preference, so it never ends.
+   */
+  private livePrefer(providerId: string): string | undefined {
+    const pinned = this.options.pool.pinnedAccount(providerId);
+    if (!pinned || isOneActiveProvider(providerId) || !this.options.useWhen) return pinned;
+    const now = this.options.now?.() ?? Date.now();
+    return preferHolds(this.options.useWhen.preferEnd(this.keyOf(pinned)), now)
+      ? pinned
+      : undefined;
+  }
+
+  /**
+   * Where an account's Prefer for crew work stands once its end has passed
+   * (the pin outlives its end until a clock tick clears it): `ended` names the
+   * provider whose pin to clear, `unpinned` is already clear, `unknown` is an
+   * account this selector does not list (its computer has not reported), and
+   * `live` still holds.
+   */
+  preferEndState(
+    accountId: string,
+  ): { state: "ended"; providerId: string } | { state: "unpinned" | "unknown" | "live" } {
+    const account = this.options.pool.list().find((row) => row.id === accountId);
+    if (!account) return { state: "unknown" };
+    if (!this.options.useWhen || isOneActiveProvider(account.providerId)) return { state: "live" };
+    if (this.options.pool.pinnedAccount(account.providerId) !== accountId)
+      return { state: "unpinned" };
+    return this.livePrefer(account.providerId) === undefined
+      ? { state: "ended", providerId: account.providerId }
+      : { state: "live" };
+  }
+
+  /**
+   * Whether the account's Use when rule lets it serve `who` now, and which
+   * condition skipped it if not. The first mate's own account is the
+   * captain's pick and no rule reads it for the first mate's work.
+   */
+  ruleVerdict(accountId: string, who: Who, placed?: PlacedWorkData): UseWhenVerdict {
+    const source = this.options.useWhen;
+    if (!source) return { ok: true };
+    if (who.kind === "firstmate" && this.options.flagshipAccountId() === accountId)
+      return { ok: true };
+    const account = this.options.pool.list().find((row) => row.id === accountId);
+    if (!account) return { ok: true };
+    const key = this.keyOf(accountId);
+    const rule = source.rule(key);
+    if (!rule) return { ok: true };
+    const nowMs = this.options.now?.() ?? Date.now();
+    const now = new Date(nowMs);
+    const quotaId = allowanceRowProviderOf(account.providerId);
+    const readings = placed?.readings ?? this.options.quota.latest()?.providers;
+    const row = readings?.find((r) => r.accountId === accountId && r.provider === quotaId);
+    const longest = longestWindow(row?.windows ?? []);
+    const longestLeft = longest?.left;
+    let baseline: StretchBaseline | undefined;
+    if (longestLeft !== undefined && rule.when.some((c) => c.k === "stretch")) {
+      const start = stretchStart(rule, now);
+      baseline = source.baseline(key);
+      // A stretch counts from its first reading; a window that reset in it starts the count again.
+      if (
+        start !== undefined &&
+        (!baseline || baseline.stretch !== start || longestLeft > baseline.left)
+      ) {
+        baseline = { stretch: start, left: longestLeft };
+        source.keepBaseline(key, baseline);
+      }
+    }
+    const agents = source.agentsOn(key, who.taskId);
+    const lastHereAt = source.lastHereAt();
+    return evaluateUseWhen(rule, {
+      now,
+      kind: who.kind,
+      // A one-active provider's pin is its active account, never a preference.
+      preferred:
+        !isOneActiveProvider(account.providerId) &&
+        this.livePrefer(account.providerId) === accountId,
+      ...(longestLeft !== undefined ? { longestLeft } : {}),
+      ...(longest?.resetsAt !== undefined ? { longestResetsAt: longest.resetsAt } : {}),
+      ...(baseline ? { stretchBaseline: baseline } : {}),
+      agents,
+      ...(lastHereAt !== undefined ? { lastHereAt } : {}),
+      hereNow: source.hereNow(),
+    });
+  }
+
+  /**
+   * When the rules alone would let a task's work start again: the earliest
+   * moment among the accounts that serve it but for their rules, when every
+   * one names a moment, and undefined when any waits on something no clock
+   * decides (an agent cap, someone being here).
+   */
+  ruleWaitUntil(taskId: string | undefined): number | undefined {
+    const who = this.whoFor(taskId, true);
+    const untils: (number | undefined)[] = [];
+    for (const account of this.ruleOpen(taskId)) {
+      const verdict = this.ruleVerdict(account.id, who);
+      if (!verdict.ok) untils.push(verdict.until);
+    }
+    if (untils.length === 0 || untils.some((until) => until === undefined)) return undefined;
+    return Math.min(...(untils as number[]));
+  }
+
+  /**
+   * The accounts that serve the task's provider and model but for their
+   * rules: on, serving, and allowed by Use on. The provider and model are
+   * those the task's newest routing named; a task with none reads every
+   * provider's.
+   */
+  private ruleOpen(taskId: string | undefined): { id: string }[] {
+    const project = this.projectOf(taskId);
+    const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
+    const provider = latest?.provider ?? undefined;
+    const listed = (provider ? this.options.pool.list(provider) : this.options.pool.list()).filter(
+      (account) => this.servingButSpent(account.id) && this.allows(account.id, project),
+    );
+    return provider && latest?.model
+      ? this.offering(listed, provider, latest.model, this.modelLists(undefined))
+      : listed;
+  }
+
+  /**
+   * Whether the rules alone hold the task: some account that is on, serves
+   * and that Use on allows exists, and every such account is skipped by its
+   * rule. Names when the rules next allow it, as `ruleWaitUntil`.
+   */
+  ruleHold(taskId: string | undefined): { until?: number } | undefined {
+    const who = this.whoFor(taskId, true);
+    const open = this.ruleOpen(taskId);
+    if (open.length === 0 || open.some((account) => this.ruleVerdict(account.id, who).ok))
+      return undefined;
+    const until = this.ruleWaitUntil(taskId);
+    return until === undefined ? {} : { until };
+  }
+
+  /** Whether the account's rule lets it serve the task's work now (`ruleVerdict`). */
+  ruleAllows(accountId: string, taskId?: string): boolean {
+    return this.ruleVerdict(accountId, this.whoFor(taskId, true)).ok;
+  }
+
   /**
    * What a pick reads of the accounts, as one comparable string
    * (`AccountAttachment.servingState`), on whichever computer the pool is
@@ -133,6 +326,8 @@ export class AccountSelector {
           pool.withheldReason(account.id) ?? null,
           pool.limitedToSync?.(account.id) ?? null,
           pool.heldSpent?.(account.id) ?? null,
+          this.options.useWhen ? this.ruleVerdict(account.id, { kind: "crew" }).ok : null,
+          this.options.useWhen ? this.livePrefer(account.providerId) === account.id : null,
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
@@ -238,7 +433,10 @@ export class AccountSelector {
     // With no account left to bind, Use on is the cause only when an account
     // that is on would serve the model but leaves the project out.
     const leftOut = (provider: string, model?: string) =>
-      this.readFacts(() => this.servesProject(provider, taskId, model))
+      this.readFacts(
+        () =>
+          this.servesProject(provider, taskId, model) && this.servesRules(provider, taskId, model),
+      )
         ? {}
         : { leftOut: true as const };
     const latest = this.options.decisions.latestRouting(taskId);
@@ -279,9 +477,13 @@ export class AccountSelector {
       : undefined;
     const serves =
       !model ||
-      this.candidatesFor(model.provider, model.id, undefined, project).some(
-        (row) => row.accountId === accountId,
-      );
+      this.candidatesFor(
+        model.provider,
+        model.id,
+        undefined,
+        project,
+        this.whoFor(taskId, true),
+      ).some((row) => row.accountId === accountId && !row.useWhen);
     const activeAllowed =
       !account ||
       !isOneActiveProvider(account.providerId) ||
@@ -292,7 +494,8 @@ export class AccountSelector {
       activeAllowed &&
       serves &&
       this.options.pool.connectedSync(accountId) !== false &&
-      this.allows(accountId, project);
+      this.allows(accountId, project) &&
+      this.ruleAllows(accountId, taskId);
     return { keeps, ...(account ? { providerId: account.providerId } : {}) };
   }
 
@@ -326,9 +529,16 @@ export class AccountSelector {
     if (isOneActiveProvider(piProviderId)) {
       const active = this.options.pool.pinnedAccount(piProviderId);
       if (!active) return undefined;
-      const candidate = this.candidatesFor(piProviderId, model, placed, project).find(
+      const candidate = this.candidatesFor(
+        piProviderId,
+        model,
+        placed,
+        project,
+        this.whoFor(taskId, true),
+      ).find(
         (row) =>
           row.accountId === active &&
+          !row.useWhen &&
           row.enabled &&
           row.connected !== false &&
           row.withheld === undefined &&
@@ -342,8 +552,8 @@ export class AccountSelector {
     // account's room among it.
     const all = this.options.pool.list(piProviderId);
     if (all.every((account) => this.allows(account.id, project))) return undefined;
-    return this.candidatesFor(piProviderId, model, placed, project)
-      .filter((row) => row.enabled && !passing?.includes(row.accountId))
+    return this.candidatesFor(piProviderId, model, placed, project, this.whoFor(taskId, true))
+      .filter((row) => row.enabled && !row.useWhen && !passing?.includes(row.accountId))
       .sort(compareRunOutRoom)[0]?.accountId;
   }
 
@@ -369,6 +579,34 @@ export class AccountSelector {
     const on = (accounts: typeof all) =>
       this.offering(accounts, piProviderId, model, lists).some((account) => account.enabled);
     return !on(all) || on(all.filter((account) => this.allows(account.id, project)));
+  }
+
+  /**
+   * Whether Use when leaves the task an account that serves the provider's
+   * model, as `servesProject` does for Use on: false only when an account
+   * Use on allows and that is on would serve the model, and every such
+   * account is skipped by its rule. `placed` is the evaluation it is asked in.
+   */
+  servesRules(
+    piProviderId: string,
+    taskId?: string,
+    model?: string,
+    placed?: PlacedWorkData,
+  ): boolean {
+    const project = this.projectOf(taskId);
+    const all = this.options.pool
+      .list(piProviderId)
+      .filter((account) => this.allows(account.id, project));
+    if (all.length === 0) return true;
+    const lists = model ? this.modelLists(placed) : undefined;
+    const who = this.whoFor(taskId, true);
+    const serving = this.offering(all, piProviderId, model, lists).filter((account) =>
+      this.servingButSpent(account.id),
+    );
+    return (
+      serving.length === 0 ||
+      serving.some((account) => this.ruleVerdict(account.id, who, placed).ok)
+    );
   }
 
   /** Whether the account's Use on allows `project` (`usedOn`). */
@@ -398,11 +636,17 @@ export class AccountSelector {
   ) {
     const project = this.projectOf(taskId);
     // An account that already failed to open the model is passed over.
-    const candidates = this.candidatesFor(piProviderId, crew?.model, placed, project).filter(
-      (row) => !crew?.passing?.includes(row.accountId),
-    );
+    const candidates = this.candidatesFor(
+      piProviderId,
+      crew?.model,
+      placed,
+      project,
+      this.whoFor(taskId, crew),
+    ).filter((row) => !crew?.passing?.includes(row.accountId));
     if (candidates.length === 0) return undefined;
-    const pinned = this.options.pool.pinnedAccount(piProviderId);
+    const pinned = isOneActiveProvider(piProviderId)
+      ? this.options.pool.pinnedAccount(piProviderId)
+      : this.livePrefer(piProviderId);
     const flagship = this.options.flagshipAccountId();
     return {
       ...selectAccount({
@@ -432,7 +676,7 @@ export class AccountSelector {
     project: string | null,
   ): string | undefined {
     const candidates = this.candidatesFor(piProviderId, undefined, undefined, project).filter(
-      (row) => fromAccountId === undefined || row.accountId !== fromAccountId,
+      (row) => !row.useWhen && (fromAccountId === undefined || row.accountId !== fromAccountId),
     );
     if (candidates.length === 0) return undefined;
     const flagship = this.options.flagshipAccountId();
@@ -467,6 +711,7 @@ export class AccountSelector {
     const candidates = this.candidatesFor(piProviderId, model, undefined, project).filter(
       (row) =>
         row.accountId !== fromAccountId &&
+        !row.useWhen &&
         row.enabled &&
         row.connected !== false &&
         row.withheld === undefined &&
@@ -506,17 +751,23 @@ export class AccountSelector {
     accountId: string,
     model: { provider: string; id: string },
     project: string | null,
+    taskId?: string,
   ): boolean {
     if (
       isOneActiveProvider(model.provider) &&
       this.options.pool.pinnedAccount(model.provider) !== accountId
     )
       return false;
-    const candidate = this.candidatesFor(model.provider, model.id, undefined, project).find(
-      (row) => row.accountId === accountId,
-    );
+    const candidate = this.candidatesFor(
+      model.provider,
+      model.id,
+      undefined,
+      project,
+      this.whoFor(taskId, true),
+    ).find((row) => row.accountId === accountId);
     return (
       candidate !== undefined &&
+      !candidate.useWhen &&
       candidate.enabled &&
       candidate.connected !== false &&
       candidate.withheld === undefined &&
@@ -531,7 +782,11 @@ export class AccountSelector {
    * routing reads it and holds.
    */
   offers(accountId: string, taskId?: string): boolean {
-    return this.serving(accountId) && this.allows(accountId, this.projectOf(taskId));
+    return (
+      this.serving(accountId) &&
+      this.allows(accountId, this.projectOf(taskId)) &&
+      this.ruleAllows(accountId, taskId)
+    );
   }
 
   /**
@@ -553,7 +808,8 @@ export class AccountSelector {
     return (
       this.options.pool.heldSpent?.(accountId) === true &&
       this.servingButSpent(accountId) &&
-      this.allows(accountId, this.projectOf(taskId))
+      this.allows(accountId, this.projectOf(taskId)) &&
+      this.ruleAllows(accountId, taskId)
     );
   }
 
@@ -642,6 +898,7 @@ export class AccountSelector {
     model: string | undefined,
     placed: PlacedWorkData | undefined,
     project: string | null,
+    who: Who = { kind: "crew" },
   ): AccountCandidate[] {
     const snapshot = this.options.quota.latest();
     const rows = placed?.readings ?? snapshot?.providers;
@@ -667,8 +924,10 @@ export class AccountSelector {
       const useOn = this.options.pool.limitedToSync?.(account.id);
       // A held spent allowance reads as no room left, whatever the reading says.
       const held = this.options.pool.heldSpent?.(account.id) === true;
+      const verdict = this.ruleVerdict(account.id, who, placed);
       return {
         ...(useOn ? { useOn } : {}),
+        ...(verdict.ok ? {} : { useWhen: { skipped: verdict.why } }),
         accountId: account.id,
         label: account.label,
         enabled: account.enabled,

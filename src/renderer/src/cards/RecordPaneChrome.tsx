@@ -183,7 +183,7 @@ export function RecordPaneChrome({
             </span>
           )}
           {!findField && taskKey && (
-            <span data-record-key="" {...keyCut} style={{ ...keyText, flex: "0 1 auto" }}>
+            <span data-record-key="" {...keyCut} style={keyText}>
               {keyLink ?? shownKey}
             </span>
           )}

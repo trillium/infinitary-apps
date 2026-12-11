@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "Чья работа";
 "settingsUseWhenKindStretch" = "До доли за каждый промежуток";
 "settingsUseWhenLabel" = "Использовать когда";
+"settingsUseWhenMark" = "Использовать когда: %1$@";
 "settingsUseWhenMenuPreferHour" = "Предпочитать для экипажа на час";
 "settingsUseWhenMenuPreferSwitched" = "Предпочитать для экипажа, пока я не верну";
 "settingsUseWhenMenuUseWhen" = "Использовать когда…";
 "settingsUseWhenMenuWhy" = "Почему этот аккаунт";
 "settingsUseWhenPreferHour" = "До %1$@ работа экипажа начинается здесь, что бы ни говорили правила.";
 "settingsUseWhenPreferSwitched" = "Пока вы не вернёте прежний порядок, работа экипажа начинается здесь, что бы ни говорили правила.";
-"settingsUseWhenRemove" = "Удалить это условие";
+"settingsUseWhenRemoveNamed" = "Удалить это условие: %1$@";
 "settingsUseWhenSay" = "только когда я скажу";
 "settingsUseWhenSumAgents" = "агентов: не более %1$@";
 "settingsUseWhenSumAway" = "отсутствие %1$@ мин";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "до %1$@%% в день";
 "settingsUseWhenSumStretchNight" = "до %1$@%% за ночь";
 "settingsUseWhenSwitchBack" = "Вернуться к правилам";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "ждёт вашего отсутствия";
 "settingsUseWhenTagFirstMate" = "только старпом";
 "settingsUseWhenTagFull" = "занято · %1$@ из %2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "Вы предпочли его для экипажа, поэтому правила пропускаются.";
 "settingsUseWhenWhySay" = "он используется только по вашему слову";
 "settingsUseWhenWhySkipped" = "Пропущен: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Пропущен: %1$@. Следующая возможность: %2$@.";
 "settingsUseWhenWhyStretchDay" = "он израсходовал свои %1$@%% на сегодня";
 "settingsUseWhenWhyStretchNight" = "он израсходовал свои %1$@%% на эту ночь";
 "settingsUseWhenWhyTitle" = "Почему этот аккаунт";
-"settingsUseWhenWhyUntil" = "Снова сможет работать в %1$@.";
 "settingsVersionNoNewChanges" = "· без новых изменений";
 "settingsVersionNoNotes" = "%1$@. Заметок о выпуске пока нет.";
 "settingsVersionNotes" = "%1$@. Каждая показанная вам заметка о выпуске откроется снова в том виде, в каком вы её видели.";

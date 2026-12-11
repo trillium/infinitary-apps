@@ -6885,13 +6885,14 @@
     <string name="settingsUseWhenKindOnly">Công việc của ai</string>
     <string name="settingsUseWhenKindStretch">Tối đa một phần mỗi khoảng</string>
     <string name="settingsUseWhenLabel">Dùng khi</string>
+    <string name="settingsUseWhenMark">Dùng khi: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Ưu tiên cho công việc thủy thủ đoàn trong một giờ</string>
     <string name="settingsUseWhenMenuPreferSwitched">Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại</string>
     <string name="settingsUseWhenMenuUseWhen">Dùng khi…</string>
     <string name="settingsUseWhenMenuWhy">Vì sao tài khoản này</string>
     <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s, bất kể quy tắc của nó.</string>
     <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.</string>
-    <string name="settingsUseWhenRemove">Xóa điều kiện này</string>
+    <string name="settingsUseWhenRemoveNamed">Xóa điều kiện này: %1$s</string>
     <string name="settingsUseWhenSay">chỉ khi tôi nói</string>
     <string name="settingsUseWhenSumAgents">tác tử: tối đa %1$s</string>
     <string name="settingsUseWhenSumAway">vắng mặt %1$s phút</string>
@@ -6903,6 +6904,7 @@
     <string name="settingsUseWhenSumStretchDay">tối đa %1$s%% mỗi ngày</string>
     <string name="settingsUseWhenSumStretchNight">tối đa %1$s%% mỗi đêm</string>
     <string name="settingsUseWhenSwitchBack">Chuyển lại theo quy tắc</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">chờ bạn vắng mặt</string>
     <string name="settingsUseWhenTagFirstMate">chỉ thuyền phó</string>
     <string name="settingsUseWhenTagFull">đầy · %1$s/%2$s</string>
@@ -6925,10 +6927,10 @@
     <string name="settingsUseWhenWhyPreferred">Bạn ưu tiên nó cho công việc thủy thủ đoàn nên quy tắc của nó được bỏ qua.</string>
     <string name="settingsUseWhenWhySay">nó chỉ được dùng khi bạn nói</string>
     <string name="settingsUseWhenWhySkipped">Bị bỏ qua: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Bị bỏ qua: %1$s. Cơ hội tiếp theo: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">nó đã dùng hết %1$s%% của hôm nay</string>
     <string name="settingsUseWhenWhyStretchNight">nó đã dùng hết %1$s%% của đêm nay</string>
     <string name="settingsUseWhenWhyTitle">Vì sao tài khoản này</string>
-    <string name="settingsUseWhenWhyUntil">Nó có thể chạy lại lúc %1$s.</string>
     <string name="settingsVersionNoNewChanges">· không có thay đổi mới</string>
     <string name="settingsVersionNoNotes">%1$s. Chưa có ghi chú phát hành.</string>
     <string name="settingsVersionNotes">%1$s. Mỗi ghi chú phát hành từng hiển thị với bạn sẽ mở lại đúng như bạn đã thấy.</string>

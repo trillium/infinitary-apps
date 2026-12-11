@@ -303,7 +303,3 @@ export function startHomeRouting(options: {
     },
   };
 }
-
-/** The saved Use when rule of the account `accountId` on a computer (or here, with no device). */
-export const useWhenOf = (settings: SettingsStore, deviceId: string | null, accountId: string) =>
-  settings.accountUseWhen()[accountKeyOn(deviceId, accountId)];

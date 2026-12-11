@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { AccountUseWhen } from "@shared/accountUseWhen";
+import type { AccountUseWhenMap } from "@shared/accountUseWhen";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { hasSince16, speaksCustomApi } from "@shared/contractFeatures";
 import type { CustomHomeDefinition } from "@shared/customApiFile";
@@ -38,6 +38,7 @@ import { DeviceOutOfReachError, type WorkDeviceContact } from "../connection/con
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
 import { narrowServedThere, withoutComingSoon } from "../models/piAccountLists";
+import { accountKeyOn } from "../placed/placedAccounts";
 import type { WorkDevices } from "../placed/workDevices";
 
 /**
@@ -132,11 +133,11 @@ export type DeviceSignInsOptions = {
    */
   laid?: (signIns: ComputerSignIns | null) => ComputerSignIns | null;
   /**
-   * The Use when rule this Mac keeps for a computer's account, which only the
+   * The Use when rules this Mac keeps, by account key, for a computer's accounts, which only the
    * home keeps (docs/use-when.md): laid on the rows of `view()`, so Settings
    * and the phone read it beside the account.
    */
-  useWhenOf?: (deviceId: string, accountId: string) => AccountUseWhen | undefined;
+  useWhenRules?: () => AccountUseWhenMap;
   /** The one reach value (`reachFrom`). Absent, out of reach. */
   reachOf?: (deviceId: string) => ComputerReach;
   /** Whether the home follows that computer's update now (`Computers.updatingOf`); absent, never. */
@@ -1220,12 +1221,13 @@ export class DeviceSignIns {
 
   /** A computer's account rows with the Use when rule this Mac keeps for each. */
   private withUseWhen(deviceId: string, signIns: ComputerSignIns | null): ComputerSignIns | null {
-    const ruleOf = this.options.useWhenOf;
-    if (!signIns || !ruleOf) return signIns;
+    const read = this.options.useWhenRules;
+    if (!signIns || !read) return signIns;
+    const rules = read();
     return {
       ...signIns,
       accounts: signIns.accounts.map((account) => {
-        const useWhen = ruleOf(deviceId, account.id);
+        const useWhen = rules[accountKeyOn(deviceId, account.id)];
         return useWhen ? { ...account, useWhen } : account;
       }),
     };

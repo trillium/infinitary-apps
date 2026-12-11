@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "De quién es el trabajo";
 "settingsUseWhenKindStretch" = "Hasta una parte por tramo";
 "settingsUseWhenLabel" = "Usar cuando";
+"settingsUseWhenMark" = "Usar cuando: %1$@";
 "settingsUseWhenMenuPreferHour" = "Preferir para el trabajo de la tripulación durante una hora";
 "settingsUseWhenMenuPreferSwitched" = "Preferir para el trabajo de la tripulación hasta que vuelva atrás";
 "settingsUseWhenMenuUseWhen" = "Usar cuando…";
 "settingsUseWhenMenuWhy" = "Por qué esta cuenta";
-"settingsUseWhenPreferHour" = "El trabajo de la tripulación empieza aquí hasta las %1$@, digan lo que digan sus reglas.";
+"settingsUseWhenPreferHour" = "El trabajo de la tripulación empieza aquí hasta %1$@, digan lo que digan sus reglas.";
 "settingsUseWhenPreferSwitched" = "El trabajo de la tripulación empieza aquí hasta que vuelvas atrás, digan lo que digan sus reglas.";
-"settingsUseWhenRemove" = "Quitar esta condición";
+"settingsUseWhenRemoveNamed" = "Quitar esta condición: %1$@";
 "settingsUseWhenSay" = "solo cuando yo lo diga";
 "settingsUseWhenSumAgents" = "agentes: como máximo %1$@";
 "settingsUseWhenSumAway" = "ausente %1$@ min";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "hasta %1$@ %% por día";
 "settingsUseWhenSumStretchNight" = "hasta %1$@ %% por noche";
 "settingsUseWhenSwitchBack" = "Volver a las reglas";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "espera a que no estés";
 "settingsUseWhenTagFirstMate" = "solo primer oficial";
 "settingsUseWhenTagFull" = "lleno · %1$@ de %2$@";
@@ -6238,7 +6240,7 @@
 "settingsUseWhenTagSay" = "cuando tú lo digas";
 "settingsUseWhenTagUsedDay" = "%1$@ %% usado hoy";
 "settingsUseWhenTagUsedNight" = "%1$@ %% usado esta noche";
-"settingsUseWhenTagWaitsFor" = "espera hasta las %1$@";
+"settingsUseWhenTagWaitsFor" = "espera hasta %1$@";
 "settingsUseWhenWhoCrew" = "trabajo de la tripulación";
 "settingsUseWhenWhoFirstMate" = "el primer oficial";
 "settingsUseWhenWhyAgents" = "alcanzó su límite de %1$@ agentes a la vez";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "Lo prefieres para el trabajo de la tripulación, así que se pasan por alto sus reglas.";
 "settingsUseWhenWhySay" = "solo se usa cuando tú lo dices";
 "settingsUseWhenWhySkipped" = "Omitida: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Omitida: %1$@. Próxima oportunidad: %2$@.";
 "settingsUseWhenWhyStretchDay" = "usó su %1$@ %% de hoy";
 "settingsUseWhenWhyStretchNight" = "usó su %1$@ %% de esta noche";
 "settingsUseWhenWhyTitle" = "Por qué esta cuenta";
-"settingsUseWhenWhyUntil" = "Puede volver a funcionar a las %1$@.";
 "settingsVersionNoNewChanges" = "· sin cambios nuevos";
 "settingsVersionNoNotes" = "%1$@. Aún no hay notas de la versión.";
 "settingsVersionNotes" = "%1$@. Cada nota de la versión que se te mostró se vuelve a abrir tal como la viste.";

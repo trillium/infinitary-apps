@@ -6213,13 +6213,14 @@
 "settingsUseWhenKindOnly" = "누구의 작업인지";
 "settingsUseWhenKindStretch" = "구간마다 최대 비율";
 "settingsUseWhenLabel" = "사용 조건";
+"settingsUseWhenMark" = "사용 조건: %1$@";
 "settingsUseWhenMenuPreferHour" = "한 시간 동안 선원 작업에 우선 사용";
 "settingsUseWhenMenuPreferSwitched" = "되돌릴 때까지 선원 작업에 우선 사용";
 "settingsUseWhenMenuUseWhen" = "사용 조건…";
 "settingsUseWhenMenuWhy" = "이 계정인 이유";
 "settingsUseWhenPreferHour" = "%1$@까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.";
 "settingsUseWhenPreferSwitched" = "되돌리기 전까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.";
-"settingsUseWhenRemove" = "이 조건 삭제";
+"settingsUseWhenRemoveNamed" = "이 조건 삭제: %1$@";
 "settingsUseWhenSay" = "내가 말할 때만";
 "settingsUseWhenSumAgents" = "에이전트: 최대 %1$@";
 "settingsUseWhenSumAway" = "자리 비움 %1$@분";
@@ -6231,6 +6232,7 @@
 "settingsUseWhenSumStretchDay" = "하루 최대 %1$@%%";
 "settingsUseWhenSumStretchNight" = "밤마다 최대 %1$@%%";
 "settingsUseWhenSwitchBack" = "규칙으로 되돌리기";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "자리 비움 대기";
 "settingsUseWhenTagFirstMate" = "일등항해사만";
 "settingsUseWhenTagFull" = "가득 참 · %1$@/%2$@";
@@ -6253,10 +6255,10 @@
 "settingsUseWhenWhyPreferred" = "선원 작업에 우선 사용하도록 했으므로 규칙은 건너뜁니다.";
 "settingsUseWhenWhySay" = "당신이 말할 때만 사용됩니다";
 "settingsUseWhenWhySkipped" = "건너뜀: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "건너뜀: %1$@. 다음 기회: %2$@";
 "settingsUseWhenWhyStretchDay" = "오늘 한도 %1$@%%를 모두 사용했습니다";
 "settingsUseWhenWhyStretchNight" = "오늘 밤 한도 %1$@%%를 모두 사용했습니다";
 "settingsUseWhenWhyTitle" = "이 계정인 이유";
-"settingsUseWhenWhyUntil" = "%1$@에 다시 사용할 수 있습니다.";
 "settingsVersionNoNewChanges" = "· 새로운 변경 없음";
 "settingsVersionNoNotes" = "%1$@. 아직 릴리스 노트가 없어요.";
 "settingsVersionNotes" = "%1$@. 전에 본 릴리스 노트는 각각 그때 본 모습 그대로 다시 열려요.";

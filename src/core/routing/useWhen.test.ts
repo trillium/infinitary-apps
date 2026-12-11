@@ -50,6 +50,8 @@ function setup(options: {
   /** Each account's provider; every account is the default one otherwise. */
   providers?: Record<string, string>;
   here?: { now: boolean; last?: number };
+  /** Called on each count of an account's agents, which reads every active task. */
+  onAgentsRead?: () => void;
 }) {
   const baselines: Record<string, StretchBaseline> = {};
   const source: UseWhenSource = {
@@ -59,8 +61,10 @@ function setup(options: {
     keepBaseline: (key, baseline) => {
       baselines[key] = baseline;
     },
-    agentsOn: (key, except) =>
-      (options.tasks ?? []).filter((task) => task.key === key && task.id !== except).length,
+    agentsOn: (key, except) => {
+      options.onAgentsRead?.();
+      return (options.tasks ?? []).filter((task) => task.key === key && task.id !== except).length;
+    },
     hereNow: () => options.here?.now ?? false,
     lastHereAt: () => options.here?.last,
   };
@@ -219,6 +223,40 @@ describe("Use when in the account pick", () => {
     expect(selector.ruleAllows("a", "t-self")).toBe(true);
   });
 
+  // FORK-223 part rules-settings: a row's tag, agents count and Why read this.
+  it("states what holds each account and how many agents work on it, counting each account's agents once", () => {
+    const night: AccountUseWhen = {
+      use: "rules",
+      when: [
+        { k: "hours", from: 23, to: 7, days: "every" },
+        { k: "agents", max: 1 },
+      ],
+    };
+    let counts = 0;
+    const { selector } = setup({
+      accounts: ["work", "spare", "busy"],
+      rules: { spare: night, busy: { use: "rules", when: [{ k: "agents", max: 1 }] } },
+      tasks: [{ id: "t1", key: "busy" }],
+      pinned: "busy",
+      now: () => at(14),
+      onAgentsRead: () => {
+        counts += 1;
+      },
+    });
+    const states = selector.ruleStates();
+    expect(states.work).toEqual({ ok: true, agents: 0, preferred: false });
+    expect(states.spare).toMatchObject({ ok: false, by: { k: "hours" }, agents: 0 });
+    expect(states.spare?.until).toBe(at(23));
+    // A preference never passes the agent cap, so the preferred full account is held and says so.
+    expect(states.busy).toMatchObject({
+      ok: false,
+      by: { k: "agents", max: 1 },
+      agents: 1,
+      preferred: true,
+    });
+    expect(counts).toBe(3);
+  });
+
   it("skips a share condition with no reading, and says so", async () => {
     const keep: AccountUseWhen = { use: "rules", when: [{ k: "keep", pct: 40 }] };
     const { selector } = setup({
@@ -227,7 +265,7 @@ describe("Use when in the account pick", () => {
       percent: { work: 20, spare: undefined },
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("spare", { kind: "crew" })).toEqual({
+    expect(selector.ruleVerdict("spare", { kind: "crew" })).toMatchObject({
       ok: false,
       why: "keep 40% left: no reading",
     });
@@ -308,7 +346,7 @@ describe("Use when in the account pick", () => {
     });
     // No task: the first mate's work. Its own seat is the captain's pick; a sibling reads the rule.
     expect(selector.ruleVerdict("seat", { kind: "firstmate" }).ok).toBe(true);
-    expect(selector.ruleVerdict("sibling", { kind: "firstmate" })).toEqual({
+    expect(selector.ruleVerdict("sibling", { kind: "firstmate" })).toMatchObject({
       ok: false,
       why: "only crew work",
     });
@@ -325,7 +363,7 @@ describe("Use when in the account pick", () => {
       setup({ ...base, here: { now: false, last: at(13, 50) } }).selector.ruleVerdict("a", {
         kind: "crew",
       }),
-    ).toEqual({ ok: false, why: "nobody here for 30 minutes", until: at(14, 20) });
+    ).toMatchObject({ ok: false, why: "nobody here for 30 minutes", until: at(14, 20) });
     expect(
       setup({ ...base, here: { now: false, last: at(13, 0) } }).selector.ruleVerdict("a", {
         kind: "crew",
@@ -395,7 +433,7 @@ describe("Use when in the account pick", () => {
       pinned: "active",
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("active", { kind: "crew" })).toEqual({
+    expect(selector.ruleVerdict("active", { kind: "crew" })).toMatchObject({
       ok: false,
       why: "only when you say",
     });
@@ -537,7 +575,7 @@ describe("Use when in the account pick", () => {
       decisions: new DecisionStore(openInMemoryDatabase()),
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("a", { kind: "crew" })).toEqual({
+    expect(selector.ruleVerdict("a", { kind: "crew" })).toMatchObject({
       ok: false,
       why: "keep 40% left",
       until: resets,

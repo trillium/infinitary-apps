@@ -101,7 +101,7 @@ import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetR
 import { startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf, startHomeQuota } from "./quota/homeQuota";
 import { RecordReader } from "./recordReads/recordReader";
-import { startHomeRouting, useWhenOf } from "./routing/homeRouting";
+import { startHomeRouting } from "./routing/homeRouting";
 import { reconcileModelNews } from "./routing/modelNews";
 import { PlacedWorkScores } from "./routing/placedWork";
 import { registerPreferEnds } from "./routing/preferEnds";
@@ -618,7 +618,7 @@ export async function createServices(
     // A computer's Codex and Grok lists are judged by this Mac's rail.
     protectedIds: (providerId) => slots.protectedIds(providerId),
     laid: laidBudgets,
-    useWhenOf: (deviceId, accountId) => useWhenOf(settings, deviceId, accountId),
+    useWhenRules: () => settings.accountUseWhen(),
     // Late-bound: the board's presentation refresh is set up with the crew below.
     scheduleWorkPresentation: () => scheduleWorkPresentation("devices"),
     step,

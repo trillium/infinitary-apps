@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "عمل مَن";
 "settingsUseWhenKindStretch" = "حتى حصة في كل فترة";
 "settingsUseWhenLabel" = "الاستخدام عندما";
+"settingsUseWhenMark" = "الاستخدام عندما: %1$@";
 "settingsUseWhenMenuPreferHour" = "التفضيل لعمل الطاقم لمدة ساعة";
 "settingsUseWhenMenuPreferSwitched" = "التفضيل لعمل الطاقم حتى أعود";
 "settingsUseWhenMenuUseWhen" = "الاستخدام عندما…";
 "settingsUseWhenMenuWhy" = "لماذا هذا الحساب";
 "settingsUseWhenPreferHour" = "يبدأ عمل الطاقم هنا حتى %1$@، مهما كانت قواعده.";
 "settingsUseWhenPreferSwitched" = "يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.";
-"settingsUseWhenRemove" = "إزالة هذا الشرط";
+"settingsUseWhenRemoveNamed" = "إزالة هذا الشرط: %1$@";
 "settingsUseWhenSay" = "فقط عندما أقول";
 "settingsUseWhenSumAgents" = "الوكلاء: %1$@ كحد أقصى";
 "settingsUseWhenSumAway" = "غياب %1$@ دقيقة";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "حتى %1$@%% كل يوم";
 "settingsUseWhenSumStretchNight" = "حتى %1$@%% كل ليلة";
 "settingsUseWhenSwitchBack" = "العودة إلى القواعد";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "ينتظر غيابك";
 "settingsUseWhenTagFirstMate" = "نائب القبطان فقط";
 "settingsUseWhenTagFull" = "ممتلئ · %1$@ من %2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "أنت تفضّله لعمل الطاقم، لذا تُتجاوز قواعده.";
 "settingsUseWhenWhySay" = "لا يُستخدم إلا عندما تقول";
 "settingsUseWhenWhySkipped" = "تم تخطّيه: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "تم تخطّيه: %1$@. الفرصة التالية: %2$@.";
 "settingsUseWhenWhyStretchDay" = "استهلك نسبته %1$@%% لهذا اليوم";
 "settingsUseWhenWhyStretchNight" = "استهلك نسبته %1$@%% لهذه الليلة";
 "settingsUseWhenWhyTitle" = "لماذا هذا الحساب";
-"settingsUseWhenWhyUntil" = "قد يعمل مجددًا في %1$@.";
 "settingsVersionNoNewChanges" = "· لا تغييرات جديدة";
 "settingsVersionNoNotes" = "%1$@. لا توجد ملاحظات إصدار بعد.";
 "settingsVersionNotes" = "%1$@. كل ملاحظة إصدار عُرضت عليك تُفتح من جديد كما رأيتها.";

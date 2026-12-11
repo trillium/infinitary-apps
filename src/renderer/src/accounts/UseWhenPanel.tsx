@@ -41,37 +41,16 @@ export const useWhenStore = create<UseWhenStore>((set) => ({
     const read = window.infinitary?.accounts?.useWhen;
     if (typeof read !== "function") return;
     try {
-      set({ data: await read() });
+      const answer = await read();
+      set({ data: { ...answer, state: answer.state ?? {} } });
     } catch {
-      // A read that fails keeps the last one; the next tick asks again.
+      // A read that fails keeps the last one; the tab's next refresh asks again.
     }
   },
 }));
 
-/** How often the rows read what holds each account now: agents finish and hours pass with no event. */
-const READ_EVERY_MS = 10_000;
-
-let readers = 0;
-let timer: ReturnType<typeof setInterval> | undefined;
-
-/** Reads every account's Use when rule and state while any row is drawn, once on mount and every ten seconds. */
-export function useUseWhen(): UseWhenData | undefined {
-  const data = useWhenStore((state) => state.data);
-  useEffect(() => {
-    readers += 1;
-    void useWhenStore.getState().refresh();
-    if (readers === 1)
-      timer = setInterval(() => void useWhenStore.getState().refresh(), READ_EVERY_MS);
-    return () => {
-      readers -= 1;
-      if (readers === 0 && timer !== undefined) {
-        clearInterval(timer);
-        timer = undefined;
-      }
-    };
-  }, []);
-  return data;
-}
+/** The read the Subscriptions tab keeps fresh with its own refresh and its quota push. */
+export const useUseWhen = (): UseWhenData | undefined => useWhenStore((state) => state.data);
 
 /** What a row needs to offer Use when; `off` dims it, saying why. */
 export type UseWhenOffer = {
@@ -112,7 +91,7 @@ export function UseWhenTag({
   const words = stateTag(state, rule) ?? "";
   const why = whyWords(state, rule, false);
   const rest = useRestLabel(words ? why : "", { fact: true });
-  const label = `${words}. ${why}`;
+  const label = m.settingsUseWhenTagAria({ tag: words, why });
   if (!words) return null;
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a fact shown on rest is a stop of its own, so the keyboard reads it as the pointer does
@@ -333,7 +312,7 @@ function ConditionRow({
         variant="ghost"
         size="sm"
         onClick={onRemove}
-        aria-label={`${m.settingsUseWhenRemove()}: ${title}`}
+        aria-label={m.settingsUseWhenRemoveNamed({ condition: title })}
       >
         ×
       </Button>

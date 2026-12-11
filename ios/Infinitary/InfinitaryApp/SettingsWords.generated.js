@@ -17600,36 +17600,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `weekends`;
   }
-  function settingsUseWhenLabel() {
+  function settingsUseWhenMark(input) {
+    const rule = input.rule;
     switch (currentLanguage()) {
       case "ar":
-        return `الاستخدام عندما`;
+        return `الاستخدام عندما: ${rule}`;
       case "de":
-        return `Verwenden wenn`;
+        return `Verwenden wenn: ${rule}`;
       case "es":
-        return `Usar cuando`;
+        return `Usar cuando: ${rule}`;
       case "fr":
-        return `Utiliser quand`;
+        return `Utiliser quand : ${rule}`;
       case "ja":
-        return `使用条件`;
+        return `使用条件: ${rule}`;
       case "ko":
-        return `사용 조건`;
+        return `사용 조건: ${rule}`;
       case "pt-BR":
-        return `Usar quando`;
+        return `Usar quando: ${rule}`;
       case "ru":
-        return `Использовать когда`;
+        return `Использовать когда: ${rule}`;
       case "vi":
-        return `Dùng khi`;
+        return `Dùng khi: ${rule}`;
       case "zh-Hans":
-        return `使用时机`;
+        return `使用时机：${rule}`;
       case "zh-Hant":
-        return `使用時機`;
+        return `使用時機：${rule}`;
       case "en-XA":
-        return `[Ûšé ŵĥéñ ~~~]`;
+        return `[Ûšé ŵĥéñ: ${rule} ~~~~]`;
       case "ar-XB":
-        return `‮Use when‬`;
+        return `‮Use when: ‬${rule}`;
     }
-    return `Use when`;
+    return `Use when: ${rule}`;
   }
   function settingsUseWhenSay() {
     switch (currentLanguage()) {
@@ -24583,11 +24584,13 @@ ${events}` : prompt;
         return condition.who === "crew" ? settingsUseWhenSumCrew() : settingsUseWhenSumFirstMate();
     }
   }
+  const isAlways = (rule) => !rule || rule.use === "rules" && rule.when.length === 0;
   function ruleSummary(rule) {
-    if (!rule || rule.use === "rules" && rule.when.length === 0) return settingsUseWhenAlways();
+    if (!rule || isAlways(rule)) return settingsUseWhenAlways();
     if (rule.use === "say") return settingsUseWhenSay();
-    return rule.when.map((condition) => conditionSummary(condition, rule)).join(", ");
+    return formatList(rule.when.map((condition) => conditionSummary(condition, rule)));
   }
+  const markWords = (rule) => settingsUseWhenMark({ rule: ruleSummary(rule) });
   const PACE_TONES = {
     ahead: "warn",
     on_pace: "accent",
@@ -25790,7 +25793,7 @@ ${events}` : prompt;
         // Use on's quiet tag, as the computer's row shows it: absent on All projects.
         ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : [],
         // Use when's words, read only: the rule as its row says it, absent on By the rules with no condition.
-        ...account.useWhen && ruleSummary(account.useWhen) !== settingsUseWhenAlways() ? [`${settingsUseWhenLabel()}: ${ruleSummary(account.useWhen)}`] : []
+        ...account.useWhen && !isAlways(account.useWhen) ? [markWords(account.useWhen)] : []
       ],
       meters: view.meters.map((meter) => {
         const look = quotaMicroMeterLook({

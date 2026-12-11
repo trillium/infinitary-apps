@@ -12,8 +12,8 @@ import { openSize, openWindow } from "./window";
  * Use when on every account row (FORK-223's part rules-settings, the
  * captain's approved plan; docs/use-when.md, "In Settings"): the line under a
  * row with the editor behind it, the row's tag, how many agents work on it,
- * Prefer for crew work's two ends, the way back to the rules and Why this
- * account. Every step here is a key press.
+ * and the editor's save, removal and Escape. Each control of the feature is focused and pressed with Enter or
+ * Space; only the Add a condition list's choice is set through the select.
  */
 
 const account = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
@@ -55,19 +55,11 @@ const openLine = (id: string) =>
 const tag = (id: string) =>
   document.querySelector<HTMLElement>(`[data-account-row="${id}"] [data-use-when-tag]`);
 
-async function menuItem(label: string, item: string) {
-  const actions = page.getByRole("button", {
-    name: m.settingsSubscriptionsRowActions({ account: label }),
-    exact: true,
-  });
-  (actions.element() as HTMLElement).focus();
-  await userEvent.keyboard("{Enter}");
-  const entry = () => document.querySelector<HTMLElement>(`[data-menu-item="${item}"]`);
-  await expect.poll(entry).not.toBeNull();
-  for (let step = 0; step < 30 && document.activeElement !== entry(); step++)
-    await userEvent.keyboard("{ArrowDown}");
-  expect(document.activeElement).toBe(entry());
-  return entry() as HTMLElement;
+/** Focus a control and press a key on it, as the keyboard does. */
+async function press(control: Element | null | undefined, key = "{Enter}") {
+  expect(control).toBeTruthy();
+  (control as HTMLElement).focus();
+  await userEvent.keyboard(key);
 }
 
 test("a row's Use when line shows its rule, its tag and its agents, and Done saves the edited rule", async () => {
@@ -118,9 +110,9 @@ test("a row's Use when line shows its rule, its tag and its agents, and Done sav
   await userEvent.keyboard("{Enter}");
   const editor = () => document.querySelector<HTMLElement>('[data-use-when="Spare"]');
   await expect.poll(editor).not.toBeNull();
-  await userEvent.click(page.getByRole("radio", { name: m.settingsUseWhenEditSay() }));
+  await press(page.getByRole("radio", { name: m.settingsUseWhenEditSay() }).element(), "{Space}");
   await expect.poll(() => editor()?.querySelector("[data-use-when-condition]")).toBeNull();
-  await userEvent.click(page.getByRole("button", { name: m.settingsUseWhenDone() }));
+  await press(page.getByRole("button", { name: m.settingsUseWhenDone() }).element());
   await expect.poll(editor).toBeNull();
   expect(bridge.requests("inf:accounts:use-when")).toEqual([
     ["spare", { use: "say", when: SPARE_RULE.when }],
@@ -131,18 +123,16 @@ test("a row's Use when line shows its rule, its tag and its agents, and Done sav
   openLine("spare");
   await userEvent.keyboard("{Enter}");
   await expect.poll(editor).not.toBeNull();
-  await userEvent.click(page.getByRole("radio", { name: m.settingsUseWhenEditRules() }));
-  const remove = editor()?.querySelector<HTMLElement>(
-    '[data-use-when-condition="keep"] button',
-  ) as HTMLElement;
-  remove.click();
+  await press(page.getByRole("radio", { name: m.settingsUseWhenEditRules() }).element(), "{Space}");
+  const remove = editor()?.querySelector('[data-use-when-condition="keep"] button');
+  await press(remove);
   await expect.poll(() => editor()?.querySelector('[data-use-when-condition="keep"]')).toBeNull();
   const add = editor()?.querySelector("select[aria-label]") as HTMLSelectElement;
   await userEvent.selectOptions(add, "agents");
   await expect
     .poll(() => editor()?.querySelector('[data-use-when-condition="agents"]'))
     .not.toBeNull();
-  await userEvent.click(page.getByRole("button", { name: m.settingsUseWhenDone() }));
+  await press(page.getByRole("button", { name: m.settingsUseWhenDone() }).element());
   await expect.poll(editor).toBeNull();
   expect(bridge.requests("inf:accounts:use-when").at(-1)).toEqual([
     "spare",

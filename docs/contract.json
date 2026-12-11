@@ -50197,8 +50197,7 @@
         },
         "required": [
           "rules",
-          "preferEnds",
-          "state"
+          "preferEnds"
         ]
       }
     },

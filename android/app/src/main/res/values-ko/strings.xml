@@ -6885,13 +6885,14 @@
     <string name="settingsUseWhenKindOnly">누구의 작업인지</string>
     <string name="settingsUseWhenKindStretch">구간마다 최대 비율</string>
     <string name="settingsUseWhenLabel">사용 조건</string>
+    <string name="settingsUseWhenMark">사용 조건: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">한 시간 동안 선원 작업에 우선 사용</string>
     <string name="settingsUseWhenMenuPreferSwitched">되돌릴 때까지 선원 작업에 우선 사용</string>
     <string name="settingsUseWhenMenuUseWhen">사용 조건…</string>
     <string name="settingsUseWhenMenuWhy">이 계정인 이유</string>
     <string name="settingsUseWhenPreferHour">%1$s까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenPreferSwitched">되돌리기 전까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.</string>
-    <string name="settingsUseWhenRemove">이 조건 삭제</string>
+    <string name="settingsUseWhenRemoveNamed">이 조건 삭제: %1$s</string>
     <string name="settingsUseWhenSay">내가 말할 때만</string>
     <string name="settingsUseWhenSumAgents">에이전트: 최대 %1$s</string>
     <string name="settingsUseWhenSumAway">자리 비움 %1$s분</string>
@@ -6903,6 +6904,7 @@
     <string name="settingsUseWhenSumStretchDay">하루 최대 %1$s%%</string>
     <string name="settingsUseWhenSumStretchNight">밤마다 최대 %1$s%%</string>
     <string name="settingsUseWhenSwitchBack">규칙으로 되돌리기</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">자리 비움 대기</string>
     <string name="settingsUseWhenTagFirstMate">일등항해사만</string>
     <string name="settingsUseWhenTagFull">가득 참 · %1$s/%2$s</string>
@@ -6925,10 +6927,10 @@
     <string name="settingsUseWhenWhyPreferred">선원 작업에 우선 사용하도록 했으므로 규칙은 건너뜁니다.</string>
     <string name="settingsUseWhenWhySay">당신이 말할 때만 사용됩니다</string>
     <string name="settingsUseWhenWhySkipped">건너뜀: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">건너뜀: %1$s. 다음 기회: %2$s</string>
     <string name="settingsUseWhenWhyStretchDay">오늘 한도 %1$s%%를 모두 사용했습니다</string>
     <string name="settingsUseWhenWhyStretchNight">오늘 밤 한도 %1$s%%를 모두 사용했습니다</string>
     <string name="settingsUseWhenWhyTitle">이 계정인 이유</string>
-    <string name="settingsUseWhenWhyUntil">%1$s에 다시 사용할 수 있습니다.</string>
     <string name="settingsVersionNoNewChanges">· 새로운 변경 없음</string>
     <string name="settingsVersionNoNotes">%1$s. 아직 릴리스 노트가 없어요.</string>
     <string name="settingsVersionNotes">%1$s. 전에 본 릴리스 노트는 각각 그때 본 모습 그대로 다시 열려요.</string>

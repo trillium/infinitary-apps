@@ -7557,13 +7557,14 @@
     <string name="settingsUseWhenKindOnly">Чья работа</string>
     <string name="settingsUseWhenKindStretch">До доли за каждый промежуток</string>
     <string name="settingsUseWhenLabel">Использовать когда</string>
+    <string name="settingsUseWhenMark">Использовать когда: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Предпочитать для экипажа на час</string>
     <string name="settingsUseWhenMenuPreferSwitched">Предпочитать для экипажа, пока я не верну</string>
     <string name="settingsUseWhenMenuUseWhen">Использовать когда…</string>
     <string name="settingsUseWhenMenuWhy">Почему этот аккаунт</string>
     <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь, что бы ни говорили правила.</string>
     <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь, что бы ни говорили правила.</string>
-    <string name="settingsUseWhenRemove">Удалить это условие</string>
+    <string name="settingsUseWhenRemoveNamed">Удалить это условие: %1$s</string>
     <string name="settingsUseWhenSay">только когда я скажу</string>
     <string name="settingsUseWhenSumAgents">агентов: не более %1$s</string>
     <string name="settingsUseWhenSumAway">отсутствие %1$s мин</string>
@@ -7575,6 +7576,7 @@
     <string name="settingsUseWhenSumStretchDay">до %1$s%% в день</string>
     <string name="settingsUseWhenSumStretchNight">до %1$s%% за ночь</string>
     <string name="settingsUseWhenSwitchBack">Вернуться к правилам</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">ждёт вашего отсутствия</string>
     <string name="settingsUseWhenTagFirstMate">только старпом</string>
     <string name="settingsUseWhenTagFull">занято · %1$s из %2$s</string>
@@ -7597,10 +7599,10 @@
     <string name="settingsUseWhenWhyPreferred">Вы предпочли его для экипажа, поэтому правила пропускаются.</string>
     <string name="settingsUseWhenWhySay">он используется только по вашему слову</string>
     <string name="settingsUseWhenWhySkipped">Пропущен: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Пропущен: %1$s. Следующая возможность: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">он израсходовал свои %1$s%% на сегодня</string>
     <string name="settingsUseWhenWhyStretchNight">он израсходовал свои %1$s%% на эту ночь</string>
     <string name="settingsUseWhenWhyTitle">Почему этот аккаунт</string>
-    <string name="settingsUseWhenWhyUntil">Снова сможет работать в %1$s.</string>
     <string name="settingsVersionNoNewChanges">· без новых изменений</string>
     <string name="settingsVersionNoNotes">%1$s. Заметок о выпуске пока нет.</string>
     <string name="settingsVersionNotes">%1$s. Каждая показанная вам заметка о выпуске откроется снова в том виде, в каком вы её видели.</string>

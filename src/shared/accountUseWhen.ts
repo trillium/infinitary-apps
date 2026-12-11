@@ -385,7 +385,7 @@ export function preferHolds(endsAt: number | undefined, now: number): boolean {
 
 /**
  * What one account's rule says now, as the pick reads it for crew work
- * (`AccountSelector.useWhenState`): its row tag, the agents working on it and
+ * (`AccountSelector.ruleStates`): its row tag, the agents working on it and
  * whether it is the live Prefer for crew work. `by` and the facts after it
  * are `UseWhenVerdict`'s, typed so a row words them in its reader's language.
  */

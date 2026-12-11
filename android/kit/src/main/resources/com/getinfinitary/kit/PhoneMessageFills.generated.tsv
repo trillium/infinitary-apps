@@ -6434,13 +6434,14 @@ settingsUseWhenKindKeep
 settingsUseWhenKindOnly		
 settingsUseWhenKindStretch		
 settingsUseWhenLabel		
+settingsUseWhenMark	rule	
 settingsUseWhenMenuPreferHour		
 settingsUseWhenMenuPreferSwitched		
 settingsUseWhenMenuUseWhen		
 settingsUseWhenMenuWhy		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		
-settingsUseWhenRemove		
+settingsUseWhenRemoveNamed	condition	
 settingsUseWhenSay		
 settingsUseWhenSumAgents	count	
 settingsUseWhenSumAway	minutes	
@@ -6452,6 +6453,7 @@ settingsUseWhenSumKeep	pct
 settingsUseWhenSumStretchDay	points	
 settingsUseWhenSumStretchNight	points	
 settingsUseWhenSwitchBack		
+settingsUseWhenTagAria	tag,why	
 settingsUseWhenTagAway		
 settingsUseWhenTagFirstMate		
 settingsUseWhenTagFull	agents,max	
@@ -6474,10 +6476,10 @@ settingsUseWhenWhyNoReading
 settingsUseWhenWhyPreferred		
 settingsUseWhenWhySay		
 settingsUseWhenWhySkipped	reason	
+settingsUseWhenWhySkippedUntil	reason,time	
 settingsUseWhenWhyStretchDay	points	
 settingsUseWhenWhyStretchNight	points	
 settingsUseWhenWhyTitle		
-settingsUseWhenWhyUntil	time	
 settingsVersionNoNewChanges		
 settingsVersionNoNotes	name	
 settingsVersionNotes	name	

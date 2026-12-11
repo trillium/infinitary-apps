@@ -416,7 +416,7 @@ export const signInChannels = {
       rules: accountUseWhenMapSchema,
       preferEnds: preferEndsSchema,
       /** What each account's rule says now, by key: its row tag, agents on it, whether it is preferred. */
-      state: ruleStatesSchema,
+      state: ruleStatesSchema.optional(),
     }),
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,

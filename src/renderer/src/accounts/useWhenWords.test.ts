@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { preferWords, ruleSummary, stateTag, whyWords } from "./useWhenWords";
+import {
+  clockWords,
+  markWords,
+  preferWords,
+  ruleSummary,
+  stateTag,
+  whyWords,
+} from "./useWhenWords";
 
 // FORK-223 part rules-settings: the words a row's Use when line, tag and
 // Why this account say, from the rule and the state the home reads.
@@ -54,5 +61,27 @@ describe("a row's Use when words", () => {
   it("says nothing of an end for a preference with none", () => {
     expect(preferWords(undefined)).not.toMatch(/\d/);
     expect(preferWords(Date.now() + 3_600_000)).toMatch(/\d/);
+  });
+
+  it("names the cap that skips a preferred account, as its tag does", () => {
+    const full = {
+      ok: false as const,
+      by: { k: "agents" as const, max: 3 },
+      agents: 3,
+      preferred: true,
+    };
+    expect(whyWords(full, night, true)).toBe("Skipped: its limit of 3 agents at once is reached.");
+  });
+
+  it("names the weekday of a moment that is not today, and the date past a week", () => {
+    const noon = new Date(2026, 7, 19, 12).getTime();
+    const day = 24 * 60 * 60 * 1000;
+    expect(clockWords(noon + 3_600_000, noon)).toMatch(/^1\s?PM$/);
+    expect(clockWords(noon + 2 * day, noon)).toMatch(/^Fri.*12\s?PM$/);
+    expect(clockWords(noon + 9 * day, noon)).toMatch(/^Aug 28$/);
+  });
+
+  it("marks a rule for the phone in one message", () => {
+    expect(markWords({ use: "say", when: [] })).toBe("Use when: only when I say");
   });
 });

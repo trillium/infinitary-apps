@@ -6885,13 +6885,14 @@
     <string name="settingsUseWhenKindOnly">誰的工作</string>
     <string name="settingsUseWhenKindStretch">每個時段最多用一部分</string>
     <string name="settingsUseWhenLabel">使用時機</string>
+    <string name="settingsUseWhenMark">使用時機：%1$s</string>
     <string name="settingsUseWhenMenuPreferHour">優先用於船員工作一小時</string>
     <string name="settingsUseWhenMenuPreferSwitched">優先用於船員工作，直到我切換回來</string>
     <string name="settingsUseWhenMenuUseWhen">使用時機…</string>
     <string name="settingsUseWhenMenuWhy">為何用這個帳號</string>
     <string name="settingsUseWhenPreferHour">到 %1$s 為止，船員工作都從這裡開始，不論其規則如何。</string>
     <string name="settingsUseWhenPreferSwitched">直到你切換回來，船員工作都從這裡開始，不論其規則如何。</string>
-    <string name="settingsUseWhenRemove">移除此條件</string>
+    <string name="settingsUseWhenRemoveNamed">移除此條件：%1$s</string>
     <string name="settingsUseWhenSay">僅在我指定時</string>
     <string name="settingsUseWhenSumAgents">代理：最多 %1$s</string>
     <string name="settingsUseWhenSumAway">離開 %1$s 分鐘</string>
@@ -6903,6 +6904,7 @@
     <string name="settingsUseWhenSumStretchDay">每天最多 %1$s%%</string>
     <string name="settingsUseWhenSumStretchNight">每晚最多 %1$s%%</string>
     <string name="settingsUseWhenSwitchBack">切換回規則</string>
+    <string name="settingsUseWhenTagAria">%1$s。%2$s</string>
     <string name="settingsUseWhenTagAway">等你離開</string>
     <string name="settingsUseWhenTagFirstMate">僅大副</string>
     <string name="settingsUseWhenTagFull">已滿 · %1$s/%2$s</string>
@@ -6925,10 +6927,10 @@
     <string name="settingsUseWhenWhyPreferred">你已優先將它用於船員工作，因此跳過其規則。</string>
     <string name="settingsUseWhenWhySay">它僅在你指定時使用</string>
     <string name="settingsUseWhenWhySkipped">已跳過：%1$s。</string>
+    <string name="settingsUseWhenWhySkippedUntil">已跳過：%1$s。下次機會：%2$s</string>
     <string name="settingsUseWhenWhyStretchDay">它已用完今天的 %1$s%%</string>
     <string name="settingsUseWhenWhyStretchNight">它已用完今晚的 %1$s%%</string>
     <string name="settingsUseWhenWhyTitle">為何用這個帳號</string>
-    <string name="settingsUseWhenWhyUntil">到 %1$s 可再次執行。</string>
     <string name="settingsVersionNoNewChanges">· 沒有新的變更</string>
     <string name="settingsVersionNoNotes">%1$s。還沒有版本說明。</string>
     <string name="settingsVersionNotes">%1$s。你看過的每則版本說明，都會以你當時看到的樣子再次開啟。</string>

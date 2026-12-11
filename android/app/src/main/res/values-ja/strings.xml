@@ -6885,13 +6885,14 @@
     <string name="settingsUseWhenKindOnly">誰の作業か</string>
     <string name="settingsUseWhenKindStretch">時間帯ごとの上限</string>
     <string name="settingsUseWhenLabel">使用条件</string>
+    <string name="settingsUseWhenMark">使用条件: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">乗組員の作業で1時間優先</string>
     <string name="settingsUseWhenMenuPreferSwitched">元に戻すまで乗組員の作業で優先</string>
     <string name="settingsUseWhenMenuUseWhen">使用条件…</string>
     <string name="settingsUseWhenMenuWhy">このアカウントの理由</string>
     <string name="settingsUseWhenPreferHour">%1$sまで、ルールにかかわらず乗組員の作業はここで始まります。</string>
     <string name="settingsUseWhenPreferSwitched">元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。</string>
-    <string name="settingsUseWhenRemove">この条件を削除</string>
+    <string name="settingsUseWhenRemoveNamed">この条件を削除: %1$s</string>
     <string name="settingsUseWhenSay">私が指示したときだけ</string>
     <string name="settingsUseWhenSumAgents">エージェント: 最大%1$s</string>
     <string name="settingsUseWhenSumAway">不在%1$s分</string>
@@ -6903,6 +6904,7 @@
     <string name="settingsUseWhenSumStretchDay">1日あたり最大%1$s%%</string>
     <string name="settingsUseWhenSumStretchNight">1晩あたり最大%1$s%%</string>
     <string name="settingsUseWhenSwitchBack">ルールに戻す</string>
+    <string name="settingsUseWhenTagAria">%1$s。%2$s</string>
     <string name="settingsUseWhenTagAway">不在まで待機</string>
     <string name="settingsUseWhenTagFirstMate">一等航海士のみ</string>
     <string name="settingsUseWhenTagFull">満員 · %1$s/%2$s</string>
@@ -6925,10 +6927,10 @@
     <string name="settingsUseWhenWhyPreferred">乗組員の作業で優先しているため、ルールは無視されます。</string>
     <string name="settingsUseWhenWhySay">あなたが指示したときだけ使われます</string>
     <string name="settingsUseWhenWhySkipped">スキップ: %1$s。</string>
+    <string name="settingsUseWhenWhySkippedUntil">スキップ: %1$s。次の機会: %2$s</string>
     <string name="settingsUseWhenWhyStretchDay">今日の上限%1$s%%を使い切りました</string>
     <string name="settingsUseWhenWhyStretchNight">今夜の上限%1$s%%を使い切りました</string>
     <string name="settingsUseWhenWhyTitle">このアカウントの理由</string>
-    <string name="settingsUseWhenWhyUntil">%1$sに再び使えるようになります。</string>
     <string name="settingsVersionNoNewChanges">· 新しい変更はありません</string>
     <string name="settingsVersionNoNotes">%1$s。リリースノートはまだありません。</string>
     <string name="settingsVersionNotes">%1$s。表示されたリリースノートは、どれも表示されたときのまま再び開けます。</string>

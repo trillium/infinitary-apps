@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "Wessen Arbeit";
 "settingsUseWhenKindStretch" = "Bis zu einem Anteil pro Zeitraum";
 "settingsUseWhenLabel" = "Verwenden wenn";
+"settingsUseWhenMark" = "Verwenden wenn: %1$@";
 "settingsUseWhenMenuPreferHour" = "Eine Stunde für Crew-Arbeit bevorzugen";
 "settingsUseWhenMenuPreferSwitched" = "Für Crew-Arbeit bevorzugen, bis ich zurückschalte";
 "settingsUseWhenMenuUseWhen" = "Verwenden wenn …";
 "settingsUseWhenMenuWhy" = "Warum dieses Konto";
 "settingsUseWhenPreferHour" = "Crew-Arbeit startet hier bis %1$@, was auch seine Regeln sagen.";
 "settingsUseWhenPreferSwitched" = "Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.";
-"settingsUseWhenRemove" = "Diese Bedingung entfernen";
+"settingsUseWhenRemoveNamed" = "Diese Bedingung entfernen: %1$@";
 "settingsUseWhenSay" = "nur wenn ich es sage";
 "settingsUseWhenSumAgents" = "Agenten: höchstens %1$@";
 "settingsUseWhenSumAway" = "%1$@ Min. abwesend";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "bis zu %1$@ %% pro Tag";
 "settingsUseWhenSumStretchNight" = "bis zu %1$@ %% pro Nacht";
 "settingsUseWhenSwitchBack" = "Zu den Regeln zurückschalten";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "wartet auf Abwesenheit";
 "settingsUseWhenTagFirstMate" = "nur erster Offizier";
 "settingsUseWhenTagFull" = "voll · %1$@ von %2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "Du bevorzugst es für Crew-Arbeit, daher werden seine Regeln übergangen.";
 "settingsUseWhenWhySay" = "es wird nur genutzt, wenn du es sagst";
 "settingsUseWhenWhySkipped" = "Übersprungen: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Übersprungen: %1$@. Nächste Möglichkeit: %2$@.";
 "settingsUseWhenWhyStretchDay" = "es hat seine %1$@ %% für heute verbraucht";
 "settingsUseWhenWhyStretchNight" = "es hat seine %1$@ %% für heute Nacht verbraucht";
 "settingsUseWhenWhyTitle" = "Warum dieses Konto";
-"settingsUseWhenWhyUntil" = "Es darf um %1$@ wieder laufen.";
 "settingsVersionNoNewChanges" = "· keine neuen Änderungen";
 "settingsVersionNoNotes" = "%1$@. Noch keine Versionshinweise.";
 "settingsVersionNotes" = "%1$@. Jeder Versionshinweis, der dir gezeigt wurde, öffnet sich wieder so, wie du ihn gesehen hast.";

@@ -7109,13 +7109,14 @@
     <string name="settingsUseWhenKindOnly">Whose work</string>
     <string name="settingsUseWhenKindStretch">Up to a share each stretch</string>
     <string name="settingsUseWhenLabel">Use when</string>
+    <string name="settingsUseWhenMark">Use when: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Prefer for crew work for an hour</string>
     <string name="settingsUseWhenMenuPreferSwitched">Prefer for crew work until I switch back</string>
     <string name="settingsUseWhenMenuUseWhen">Use when…</string>
     <string name="settingsUseWhenMenuWhy">Why this account</string>
     <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s, whatever its rules say.</string>
     <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back, whatever its rules say.</string>
-    <string name="settingsUseWhenRemove">Remove this condition</string>
+    <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>
     <string name="settingsUseWhenSay">only when I say</string>
     <string name="settingsUseWhenSumAgents">agents: at most %1$s</string>
     <string name="settingsUseWhenSumAway">away %1$s min</string>
@@ -7127,6 +7128,7 @@
     <string name="settingsUseWhenSumStretchDay">up to %1$s%% a day</string>
     <string name="settingsUseWhenSumStretchNight">up to %1$s%% a night</string>
     <string name="settingsUseWhenSwitchBack">Switch back to the rules</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">waits until away</string>
     <string name="settingsUseWhenTagFirstMate">first mate only</string>
     <string name="settingsUseWhenTagFull">full · %1$s of %2$s</string>
@@ -7149,10 +7151,10 @@
     <string name="settingsUseWhenWhyPreferred">You prefer it for crew work, so its rules are passed over.</string>
     <string name="settingsUseWhenWhySay">it is used only when you say</string>
     <string name="settingsUseWhenWhySkipped">Skipped: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Skipped: %1$s. Next chance: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">it used its %1$s%% for today</string>
     <string name="settingsUseWhenWhyStretchNight">it used its %1$s%% for tonight</string>
     <string name="settingsUseWhenWhyTitle">Why this account</string>
-    <string name="settingsUseWhenWhyUntil">It may run again at %1$s.</string>
     <string name="settingsVersionNoNewChanges">· no new changes</string>
     <string name="settingsVersionNoNotes">%1$s. No release notes yet.</string>
     <string name="settingsVersionNotes">%1$s. Each release note you were shown opens again as you saw it.</string>

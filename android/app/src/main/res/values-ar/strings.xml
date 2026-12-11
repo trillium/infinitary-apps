@@ -8005,13 +8005,14 @@
     <string name="settingsUseWhenKindOnly">عمل مَن</string>
     <string name="settingsUseWhenKindStretch">حتى حصة في كل فترة</string>
     <string name="settingsUseWhenLabel">الاستخدام عندما</string>
+    <string name="settingsUseWhenMark">الاستخدام عندما: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">التفضيل لعمل الطاقم لمدة ساعة</string>
     <string name="settingsUseWhenMenuPreferSwitched">التفضيل لعمل الطاقم حتى أعود</string>
     <string name="settingsUseWhenMenuUseWhen">الاستخدام عندما…</string>
     <string name="settingsUseWhenMenuWhy">لماذا هذا الحساب</string>
     <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s، مهما كانت قواعده.</string>
     <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.</string>
-    <string name="settingsUseWhenRemove">إزالة هذا الشرط</string>
+    <string name="settingsUseWhenRemoveNamed">إزالة هذا الشرط: %1$s</string>
     <string name="settingsUseWhenSay">فقط عندما أقول</string>
     <string name="settingsUseWhenSumAgents">الوكلاء: %1$s كحد أقصى</string>
     <string name="settingsUseWhenSumAway">غياب %1$s دقيقة</string>
@@ -8023,6 +8024,7 @@
     <string name="settingsUseWhenSumStretchDay">حتى %1$s%% كل يوم</string>
     <string name="settingsUseWhenSumStretchNight">حتى %1$s%% كل ليلة</string>
     <string name="settingsUseWhenSwitchBack">العودة إلى القواعد</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">ينتظر غيابك</string>
     <string name="settingsUseWhenTagFirstMate">نائب القبطان فقط</string>
     <string name="settingsUseWhenTagFull">ممتلئ · %1$s من %2$s</string>
@@ -8045,10 +8047,10 @@
     <string name="settingsUseWhenWhyPreferred">أنت تفضّله لعمل الطاقم، لذا تُتجاوز قواعده.</string>
     <string name="settingsUseWhenWhySay">لا يُستخدم إلا عندما تقول</string>
     <string name="settingsUseWhenWhySkipped">تم تخطّيه: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">تم تخطّيه: %1$s. الفرصة التالية: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">استهلك نسبته %1$s%% لهذا اليوم</string>
     <string name="settingsUseWhenWhyStretchNight">استهلك نسبته %1$s%% لهذه الليلة</string>
     <string name="settingsUseWhenWhyTitle">لماذا هذا الحساب</string>
-    <string name="settingsUseWhenWhyUntil">قد يعمل مجددًا في %1$s.</string>
     <string name="settingsVersionNoNewChanges">· لا تغييرات جديدة</string>
     <string name="settingsVersionNoNotes">%1$s. لا توجد ملاحظات إصدار بعد.</string>
     <string name="settingsVersionNotes">%1$s. كل ملاحظة إصدار عُرضت عليك تُفتح من جديد كما رأيتها.</string>

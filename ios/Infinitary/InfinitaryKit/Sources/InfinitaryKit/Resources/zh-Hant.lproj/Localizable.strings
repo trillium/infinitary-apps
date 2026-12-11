@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "誰的工作";
 "settingsUseWhenKindStretch" = "每個時段最多用一部分";
 "settingsUseWhenLabel" = "使用時機";
+"settingsUseWhenMark" = "使用時機：%1$@";
 "settingsUseWhenMenuPreferHour" = "優先用於船員工作一小時";
 "settingsUseWhenMenuPreferSwitched" = "優先用於船員工作，直到我切換回來";
 "settingsUseWhenMenuUseWhen" = "使用時機…";
 "settingsUseWhenMenuWhy" = "為何用這個帳號";
 "settingsUseWhenPreferHour" = "到 %1$@ 為止，船員工作都從這裡開始，不論其規則如何。";
 "settingsUseWhenPreferSwitched" = "直到你切換回來，船員工作都從這裡開始，不論其規則如何。";
-"settingsUseWhenRemove" = "移除此條件";
+"settingsUseWhenRemoveNamed" = "移除此條件：%1$@";
 "settingsUseWhenSay" = "僅在我指定時";
 "settingsUseWhenSumAgents" = "代理：最多 %1$@";
 "settingsUseWhenSumAway" = "離開 %1$@ 分鐘";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "每天最多 %1$@%%";
 "settingsUseWhenSumStretchNight" = "每晚最多 %1$@%%";
 "settingsUseWhenSwitchBack" = "切換回規則";
+"settingsUseWhenTagAria" = "%1$@。%2$@";
 "settingsUseWhenTagAway" = "等你離開";
 "settingsUseWhenTagFirstMate" = "僅大副";
 "settingsUseWhenTagFull" = "已滿 · %1$@/%2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "你已優先將它用於船員工作，因此跳過其規則。";
 "settingsUseWhenWhySay" = "它僅在你指定時使用";
 "settingsUseWhenWhySkipped" = "已跳過：%1$@。";
+"settingsUseWhenWhySkippedUntil" = "已跳過：%1$@。下次機會：%2$@";
 "settingsUseWhenWhyStretchDay" = "它已用完今天的 %1$@%%";
 "settingsUseWhenWhyStretchNight" = "它已用完今晚的 %1$@%%";
 "settingsUseWhenWhyTitle" = "為何用這個帳號";
-"settingsUseWhenWhyUntil" = "到 %1$@ 可再次執行。";
 "settingsVersionNoNewChanges" = "· 沒有新的變更";
 "settingsVersionNoNotes" = "%1$@。還沒有版本說明。";
 "settingsVersionNotes" = "%1$@。你看過的每則版本說明，都會以你當時看到的樣子再次開啟。";

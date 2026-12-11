@@ -180315,6 +180315,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use when`;
   }
+  function settingsUseWhenMark(input2) {
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما: ${rule}`;
+      case "de":
+        return `Verwenden wenn: ${rule}`;
+      case "es":
+        return `Usar cuando: ${rule}`;
+      case "fr":
+        return `Utiliser quand : ${rule}`;
+      case "ja":
+        return `使用条件: ${rule}`;
+      case "ko":
+        return `사용 조건: ${rule}`;
+      case "pt-BR":
+        return `Usar quando: ${rule}`;
+      case "ru":
+        return `Использовать когда: ${rule}`;
+      case "vi":
+        return `Dùng khi: ${rule}`;
+      case "zh-Hans":
+        return `使用时机：${rule}`;
+      case "zh-Hant":
+        return `使用時機：${rule}`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ: ${rule} ~~~~]`;
+      case "ar-XB":
+        return `‮Use when: ‬${rule}`;
+    }
+    return `Use when: ${rule}`;
+  }
   function settingsUseWhenMenuPreferHour() {
     switch (currentLanguage()) {
       case "ar":
@@ -180447,7 +180479,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Crew-Arbeit startet hier bis ${time2}, was auch seine Regeln sagen.`;
       case "es":
-        return `El trabajo de la tripulación empieza aquí hasta las ${time2}, digan lo que digan sus reglas.`;
+        return `El trabajo de la tripulación empieza aquí hasta ${time2}, digan lo que digan sus reglas.`;
       case "fr":
         return `Le travail de l’équipage démarre ici jusqu’à ${time2}, quelles que soient ses règles.`;
       case "ja":
@@ -180502,36 +180534,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Crew work starts here until you switch back, whatever its rules say.`;
   }
-  function settingsUseWhenRemove() {
+  function settingsUseWhenRemoveNamed(input2) {
+    const condition = input2.condition;
     switch (currentLanguage()) {
       case "ar":
-        return `إزالة هذا الشرط`;
+        return `إزالة هذا الشرط: ${condition}`;
       case "de":
-        return `Diese Bedingung entfernen`;
+        return `Diese Bedingung entfernen: ${condition}`;
       case "es":
-        return `Quitar esta condición`;
+        return `Quitar esta condición: ${condition}`;
       case "fr":
-        return `Retirer cette condition`;
+        return `Retirer cette condition : ${condition}`;
       case "ja":
-        return `この条件を削除`;
+        return `この条件を削除: ${condition}`;
       case "ko":
-        return `이 조건 삭제`;
+        return `이 조건 삭제: ${condition}`;
       case "pt-BR":
-        return `Remover esta condição`;
+        return `Remover esta condição: ${condition}`;
       case "ru":
-        return `Удалить это условие`;
+        return `Удалить это условие: ${condition}`;
       case "vi":
-        return `Xóa điều kiện này`;
+        return `Xóa điều kiện này: ${condition}`;
       case "zh-Hans":
-        return `删除此条件`;
+        return `删除此条件：${condition}`;
       case "zh-Hant":
-        return `移除此條件`;
+        return `移除此條件：${condition}`;
       case "en-XA":
-        return `[Ŕéɱöṽé ţĥîš çöñðîţîöñ ~~~~~~~]`;
+        return `[Ŕéɱöṽé ţĥîš çöñðîţîöñ: ${condition} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Remove this condition‬`;
+        return `‮Remove this condition: ‬${condition}`;
     }
-    return `Remove this condition`;
+    return `Remove this condition: ${condition}`;
   }
   function settingsUseWhenSay() {
     switch (currentLanguage()) {
@@ -180884,6 +180917,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Switch back to the rules`;
   }
+  function settingsUseWhenTagAria(input2) {
+    const tag = input2.tag;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${tag}. ${why}`;
+      case "de":
+        return `${tag}. ${why}`;
+      case "es":
+        return `${tag}. ${why}`;
+      case "fr":
+        return `${tag}. ${why}`;
+      case "ja":
+        return `${tag}。${why}`;
+      case "ko":
+        return `${tag}. ${why}`;
+      case "pt-BR":
+        return `${tag}. ${why}`;
+      case "ru":
+        return `${tag}. ${why}`;
+      case "vi":
+        return `${tag}. ${why}`;
+      case "zh-Hans":
+        return `${tag}。${why}`;
+      case "zh-Hant":
+        return `${tag}。${why}`;
+      case "en-XA":
+        return `[${tag}. ${why} ~]`;
+      case "ar-XB":
+        return `${tag}‮. ‬${why}`;
+    }
+    return `${tag}. ${why}`;
+  }
   function settingsUseWhenTagAway() {
     switch (currentLanguage()) {
       case "ar":
@@ -181176,7 +181242,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `wartet bis ${time2}`;
       case "es":
-        return `espera hasta las ${time2}`;
+        return `espera hasta ${time2}`;
       case "fr":
         return `attend ${time2}`;
       case "ja":
@@ -181579,6 +181645,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Skipped: ${reason}.`;
   }
+  function settingsUseWhenWhySkippedUntil(input2) {
+    const reason = input2.reason;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تخطّيه: ${reason}. الفرصة التالية: ${time2}.`;
+      case "de":
+        return `Übersprungen: ${reason}. Nächste Möglichkeit: ${time2}.`;
+      case "es":
+        return `Omitida: ${reason}. Próxima oportunidad: ${time2}.`;
+      case "fr":
+        return `Ignoré : ${reason}. Prochaine occasion : ${time2}.`;
+      case "ja":
+        return `スキップ: ${reason}。次の機会: ${time2}`;
+      case "ko":
+        return `건너뜀: ${reason}. 다음 기회: ${time2}`;
+      case "pt-BR":
+        return `Ignorada: ${reason}. Próxima chance: ${time2}.`;
+      case "ru":
+        return `Пропущен: ${reason}. Следующая возможность: ${time2}.`;
+      case "vi":
+        return `Bị bỏ qua: ${reason}. Cơ hội tiếp theo: ${time2}.`;
+      case "zh-Hans":
+        return `已跳过：${reason}。下次机会：${time2}`;
+      case "zh-Hant":
+        return `已跳過：${reason}。下次機會：${time2}`;
+      case "en-XA":
+        return `[Šķîþþéð: ${reason}. Ñéẋţ çĥáñçé: ${time2}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Skipped: ‬${reason}‮. Next chance: ‬${time2}‮.‬`;
+    }
+    return `Skipped: ${reason}. Next chance: ${time2}.`;
+  }
   function settingsUseWhenWhyStretchDay(input2) {
     const points = input2.points;
     switch (currentLanguage()) {
@@ -181673,38 +181772,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Why this account‬`;
     }
     return `Why this account`;
-  }
-  function settingsUseWhenWhyUntil(input2) {
-    const time2 = input2.time;
-    switch (currentLanguage()) {
-      case "ar":
-        return `قد يعمل مجددًا في ${time2}.`;
-      case "de":
-        return `Es darf um ${time2} wieder laufen.`;
-      case "es":
-        return `Puede volver a funcionar a las ${time2}.`;
-      case "fr":
-        return `Il peut repartir à ${time2}.`;
-      case "ja":
-        return `${time2}に再び使えるようになります。`;
-      case "ko":
-        return `${time2}에 다시 사용할 수 있습니다.`;
-      case "pt-BR":
-        return `Ela pode voltar a rodar às ${time2}.`;
-      case "ru":
-        return `Снова сможет работать в ${time2}.`;
-      case "vi":
-        return `Nó có thể chạy lại lúc ${time2}.`;
-      case "zh-Hans":
-        return `到 ${time2} 可再次运行。`;
-      case "zh-Hant":
-        return `到 ${time2} 可再次執行。`;
-      case "en-XA":
-        return `[Îţ ɱáý ŕûñ áĝáîñ áţ ${time2}. ~~~~~~~]`;
-      case "ar-XB":
-        return `‮It may run again at ‬${time2}‮.‬`;
-    }
-    return `It may run again at ${time2}.`;
   }
   function settingsVersionNoNewChanges() {
     switch (currentLanguage()) {
@@ -209206,13 +209273,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenKindOnly,
     settingsUseWhenKindStretch,
     settingsUseWhenLabel,
+    settingsUseWhenMark,
     settingsUseWhenMenuPreferHour,
     settingsUseWhenMenuPreferSwitched,
     settingsUseWhenMenuUseWhen,
     settingsUseWhenMenuWhy,
     settingsUseWhenPreferHour,
     settingsUseWhenPreferSwitched,
-    settingsUseWhenRemove,
+    settingsUseWhenRemoveNamed,
     settingsUseWhenSay,
     settingsUseWhenSumAgents,
     settingsUseWhenSumAway,
@@ -209224,6 +209292,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenSumStretchDay,
     settingsUseWhenSumStretchNight,
     settingsUseWhenSwitchBack,
+    settingsUseWhenTagAria,
     settingsUseWhenTagAway,
     settingsUseWhenTagFirstMate,
     settingsUseWhenTagFull,
@@ -209246,10 +209315,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenWhyPreferred,
     settingsUseWhenWhySay,
     settingsUseWhenWhySkipped,
+    settingsUseWhenWhySkippedUntil,
     settingsUseWhenWhyStretchDay,
     settingsUseWhenWhyStretchNight,
     settingsUseWhenWhyTitle,
-    settingsUseWhenWhyUntil,
     settingsVersionNoNewChanges,
     settingsVersionNoNotes,
     settingsVersionNotes,
@@ -215076,13 +215145,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenKindOnly": [],
     "settingsUseWhenKindStretch": [],
     "settingsUseWhenLabel": [],
+    "settingsUseWhenMark": ["rule"],
     "settingsUseWhenMenuPreferHour": [],
     "settingsUseWhenMenuPreferSwitched": [],
     "settingsUseWhenMenuUseWhen": [],
     "settingsUseWhenMenuWhy": [],
     "settingsUseWhenPreferHour": ["time"],
     "settingsUseWhenPreferSwitched": [],
-    "settingsUseWhenRemove": [],
+    "settingsUseWhenRemoveNamed": ["condition"],
     "settingsUseWhenSay": [],
     "settingsUseWhenSumAgents": ["count"],
     "settingsUseWhenSumAway": ["minutes"],
@@ -215094,6 +215164,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenSumStretchDay": ["points"],
     "settingsUseWhenSumStretchNight": ["points"],
     "settingsUseWhenSwitchBack": [],
+    "settingsUseWhenTagAria": ["tag", "why"],
     "settingsUseWhenTagAway": [],
     "settingsUseWhenTagFirstMate": [],
     "settingsUseWhenTagFull": ["agents", "max"],
@@ -215116,10 +215187,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenWhyPreferred": [],
     "settingsUseWhenWhySay": [],
     "settingsUseWhenWhySkipped": ["reason"],
+    "settingsUseWhenWhySkippedUntil": ["reason", "time"],
     "settingsUseWhenWhyStretchDay": ["points"],
     "settingsUseWhenWhyStretchNight": ["points"],
     "settingsUseWhenWhyTitle": [],
-    "settingsUseWhenWhyUntil": ["time"],
     "settingsVersionNoNewChanges": [],
     "settingsVersionNoNotes": ["name"],
     "settingsVersionNotes": ["name"],

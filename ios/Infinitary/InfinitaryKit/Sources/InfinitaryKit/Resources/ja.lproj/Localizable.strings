@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "誰の作業か";
 "settingsUseWhenKindStretch" = "時間帯ごとの上限";
 "settingsUseWhenLabel" = "使用条件";
+"settingsUseWhenMark" = "使用条件: %1$@";
 "settingsUseWhenMenuPreferHour" = "乗組員の作業で1時間優先";
 "settingsUseWhenMenuPreferSwitched" = "元に戻すまで乗組員の作業で優先";
 "settingsUseWhenMenuUseWhen" = "使用条件…";
 "settingsUseWhenMenuWhy" = "このアカウントの理由";
 "settingsUseWhenPreferHour" = "%1$@まで、ルールにかかわらず乗組員の作業はここで始まります。";
 "settingsUseWhenPreferSwitched" = "元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。";
-"settingsUseWhenRemove" = "この条件を削除";
+"settingsUseWhenRemoveNamed" = "この条件を削除: %1$@";
 "settingsUseWhenSay" = "私が指示したときだけ";
 "settingsUseWhenSumAgents" = "エージェント: 最大%1$@";
 "settingsUseWhenSumAway" = "不在%1$@分";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "1日あたり最大%1$@%%";
 "settingsUseWhenSumStretchNight" = "1晩あたり最大%1$@%%";
 "settingsUseWhenSwitchBack" = "ルールに戻す";
+"settingsUseWhenTagAria" = "%1$@。%2$@";
 "settingsUseWhenTagAway" = "不在まで待機";
 "settingsUseWhenTagFirstMate" = "一等航海士のみ";
 "settingsUseWhenTagFull" = "満員 · %1$@/%2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "乗組員の作業で優先しているため、ルールは無視されます。";
 "settingsUseWhenWhySay" = "あなたが指示したときだけ使われます";
 "settingsUseWhenWhySkipped" = "スキップ: %1$@。";
+"settingsUseWhenWhySkippedUntil" = "スキップ: %1$@。次の機会: %2$@";
 "settingsUseWhenWhyStretchDay" = "今日の上限%1$@%%を使い切りました";
 "settingsUseWhenWhyStretchNight" = "今夜の上限%1$@%%を使い切りました";
 "settingsUseWhenWhyTitle" = "このアカウントの理由";
-"settingsUseWhenWhyUntil" = "%1$@に再び使えるようになります。";
 "settingsVersionNoNewChanges" = "· 新しい変更はありません";
 "settingsVersionNoNotes" = "%1$@。リリースノートはまだありません。";
 "settingsVersionNotes" = "%1$@。表示されたリリースノートは、どれも表示されたときのまま再び開けます。";

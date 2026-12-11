@@ -6440,13 +6440,14 @@ public enum PhoneMessages {
     public static func `settingsUseWhenKindOnly`() -> String { PhoneWords.format("settingsUseWhenKindOnly", []) }
     public static func `settingsUseWhenKindStretch`() -> String { PhoneWords.format("settingsUseWhenKindStretch", []) }
     public static func `settingsUseWhenLabel`() -> String { PhoneWords.format("settingsUseWhenLabel", []) }
+    public static func `settingsUseWhenMark`(`rule`: String) -> String { PhoneWords.format("settingsUseWhenMark", [`rule`]) }
     public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
     public static func `settingsUseWhenMenuPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenMenuPreferSwitched", []) }
     public static func `settingsUseWhenMenuUseWhen`() -> String { PhoneWords.format("settingsUseWhenMenuUseWhen", []) }
     public static func `settingsUseWhenMenuWhy`() -> String { PhoneWords.format("settingsUseWhenMenuWhy", []) }
     public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
     public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
-    public static func `settingsUseWhenRemove`() -> String { PhoneWords.format("settingsUseWhenRemove", []) }
+    public static func `settingsUseWhenRemoveNamed`(`condition`: String) -> String { PhoneWords.format("settingsUseWhenRemoveNamed", [`condition`]) }
     public static func `settingsUseWhenSay`() -> String { PhoneWords.format("settingsUseWhenSay", []) }
     public static func `settingsUseWhenSumAgents`(`count`: String) -> String { PhoneWords.format("settingsUseWhenSumAgents", [`count`]) }
     public static func `settingsUseWhenSumAway`(`minutes`: String) -> String { PhoneWords.format("settingsUseWhenSumAway", [`minutes`]) }
@@ -6458,6 +6459,7 @@ public enum PhoneMessages {
     public static func `settingsUseWhenSumStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchDay", [`points`]) }
     public static func `settingsUseWhenSumStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchNight", [`points`]) }
     public static func `settingsUseWhenSwitchBack`() -> String { PhoneWords.format("settingsUseWhenSwitchBack", []) }
+    public static func `settingsUseWhenTagAria`(`tag`: String, `why`: String) -> String { PhoneWords.format("settingsUseWhenTagAria", [`tag`, `why`]) }
     public static func `settingsUseWhenTagAway`() -> String { PhoneWords.format("settingsUseWhenTagAway", []) }
     public static func `settingsUseWhenTagFirstMate`() -> String { PhoneWords.format("settingsUseWhenTagFirstMate", []) }
     public static func `settingsUseWhenTagFull`(`agents`: String, `max`: String) -> String { PhoneWords.format("settingsUseWhenTagFull", [`agents`, `max`]) }
@@ -6480,10 +6482,10 @@ public enum PhoneMessages {
     public static func `settingsUseWhenWhyPreferred`() -> String { PhoneWords.format("settingsUseWhenWhyPreferred", []) }
     public static func `settingsUseWhenWhySay`() -> String { PhoneWords.format("settingsUseWhenWhySay", []) }
     public static func `settingsUseWhenWhySkipped`(`reason`: String) -> String { PhoneWords.format("settingsUseWhenWhySkipped", [`reason`]) }
+    public static func `settingsUseWhenWhySkippedUntil`(`reason`: String, `time`: String) -> String { PhoneWords.format("settingsUseWhenWhySkippedUntil", [`reason`, `time`]) }
     public static func `settingsUseWhenWhyStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchDay", [`points`]) }
     public static func `settingsUseWhenWhyStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchNight", [`points`]) }
     public static func `settingsUseWhenWhyTitle`() -> String { PhoneWords.format("settingsUseWhenWhyTitle", []) }
-    public static func `settingsUseWhenWhyUntil`(`time`: String) -> String { PhoneWords.format("settingsUseWhenWhyUntil", [`time`]) }
     public static func `settingsVersionNoNewChanges`() -> String { PhoneWords.format("settingsVersionNoNewChanges", []) }
     public static func `settingsVersionNoNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNoNotes", [`name`]) }
     public static func `settingsVersionNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNotes", [`name`]) }
@@ -13599,13 +13601,14 @@ extension PhoneWords {
         "settingsUseWhenKindOnly": [],
         "settingsUseWhenKindStretch": [],
         "settingsUseWhenLabel": [],
+        "settingsUseWhenMark": ["rule"],
         "settingsUseWhenMenuPreferHour": [],
         "settingsUseWhenMenuPreferSwitched": [],
         "settingsUseWhenMenuUseWhen": [],
         "settingsUseWhenMenuWhy": [],
         "settingsUseWhenPreferHour": ["time"],
         "settingsUseWhenPreferSwitched": [],
-        "settingsUseWhenRemove": [],
+        "settingsUseWhenRemoveNamed": ["condition"],
         "settingsUseWhenSay": [],
         "settingsUseWhenSumAgents": ["count"],
         "settingsUseWhenSumAway": ["minutes"],
@@ -13617,6 +13620,7 @@ extension PhoneWords {
         "settingsUseWhenSumStretchDay": ["points"],
         "settingsUseWhenSumStretchNight": ["points"],
         "settingsUseWhenSwitchBack": [],
+        "settingsUseWhenTagAria": ["tag", "why"],
         "settingsUseWhenTagAway": [],
         "settingsUseWhenTagFirstMate": [],
         "settingsUseWhenTagFull": ["agents", "max"],
@@ -13639,10 +13643,10 @@ extension PhoneWords {
         "settingsUseWhenWhyPreferred": [],
         "settingsUseWhenWhySay": [],
         "settingsUseWhenWhySkipped": ["reason"],
+        "settingsUseWhenWhySkippedUntil": ["reason", "time"],
         "settingsUseWhenWhyStretchDay": ["points"],
         "settingsUseWhenWhyStretchNight": ["points"],
         "settingsUseWhenWhyTitle": [],
-        "settingsUseWhenWhyUntil": ["time"],
         "settingsVersionNoNewChanges": [],
         "settingsVersionNoNotes": ["name"],
         "settingsVersionNotes": ["name"],

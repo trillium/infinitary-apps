@@ -1325,7 +1325,7 @@ export type FirstmateApi = {
     useWhen: () => Promise<{
       rules: AccountUseWhenMap;
       preferEnds: PreferEnds;
-      state: UseWhenStates;
+      state?: UseWhenStates;
     }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */

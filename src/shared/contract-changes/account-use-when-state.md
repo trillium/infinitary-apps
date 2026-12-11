@@ -1,0 +1,2 @@
+Adds an optional `useWhen` rule to each account view of `inf:accounts:list` and of a computer's sign-ins, and a `state` to the answer of `inf:accounts:use-when:read`: each account's Use when verdict for crew work by account key, with the agents working on it and whether crew work prefers it.
+A home without the change sends neither, and a window reads the answer without `state` as no account being held.

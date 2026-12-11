@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "Whose work";
 "settingsUseWhenKindStretch" = "Up to a share each stretch";
 "settingsUseWhenLabel" = "Use when";
+"settingsUseWhenMark" = "Use when: %1$@";
 "settingsUseWhenMenuPreferHour" = "Prefer for crew work for an hour";
 "settingsUseWhenMenuPreferSwitched" = "Prefer for crew work until I switch back";
 "settingsUseWhenMenuUseWhen" = "Use when…";
 "settingsUseWhenMenuWhy" = "Why this account";
 "settingsUseWhenPreferHour" = "Crew work starts here until %1$@, whatever its rules say.";
 "settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back, whatever its rules say.";
-"settingsUseWhenRemove" = "Remove this condition";
+"settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";
 "settingsUseWhenSay" = "only when I say";
 "settingsUseWhenSumAgents" = "agents: at most %1$@";
 "settingsUseWhenSumAway" = "away %1$@ min";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "up to %1$@%% a day";
 "settingsUseWhenSumStretchNight" = "up to %1$@%% a night";
 "settingsUseWhenSwitchBack" = "Switch back to the rules";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "waits until away";
 "settingsUseWhenTagFirstMate" = "first mate only";
 "settingsUseWhenTagFull" = "full · %1$@ of %2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "You prefer it for crew work, so its rules are passed over.";
 "settingsUseWhenWhySay" = "it is used only when you say";
 "settingsUseWhenWhySkipped" = "Skipped: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Skipped: %1$@. Next chance: %2$@.";
 "settingsUseWhenWhyStretchDay" = "it used its %1$@%% for today";
 "settingsUseWhenWhyStretchNight" = "it used its %1$@%% for tonight";
 "settingsUseWhenWhyTitle" = "Why this account";
-"settingsUseWhenWhyUntil" = "It may run again at %1$@.";
 "settingsVersionNoNewChanges" = "· no new changes";
 "settingsVersionNoNotes" = "%1$@. No release notes yet.";
 "settingsVersionNotes" = "%1$@. Each release note you were shown opens again as you saw it.";

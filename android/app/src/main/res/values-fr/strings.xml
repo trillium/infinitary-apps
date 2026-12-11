@@ -7333,13 +7333,14 @@
     <string name="settingsUseWhenKindOnly">Le travail de qui</string>
     <string name="settingsUseWhenKindStretch">Jusqu’à une part par plage</string>
     <string name="settingsUseWhenLabel">Utiliser quand</string>
+    <string name="settingsUseWhenMark">Utiliser quand : %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Privilégier pour le travail de l’équipage pendant une heure</string>
     <string name="settingsUseWhenMenuPreferSwitched">Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière</string>
     <string name="settingsUseWhenMenuUseWhen">Utiliser quand…</string>
     <string name="settingsUseWhenMenuWhy">Pourquoi ce compte</string>
     <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s, quelles que soient ses règles.</string>
     <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière, quelles que soient ses règles.</string>
-    <string name="settingsUseWhenRemove">Retirer cette condition</string>
+    <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>
     <string name="settingsUseWhenSay">seulement quand je le dis</string>
     <string name="settingsUseWhenSumAgents">agents : au plus %1$s</string>
     <string name="settingsUseWhenSumAway">absent %1$s min</string>
@@ -7351,6 +7352,7 @@
     <string name="settingsUseWhenSumStretchDay">jusqu’à %1$s %% par jour</string>
     <string name="settingsUseWhenSumStretchNight">jusqu’à %1$s %% par nuit</string>
     <string name="settingsUseWhenSwitchBack">Revenir aux règles</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">attend votre absence</string>
     <string name="settingsUseWhenTagFirstMate">second seulement</string>
     <string name="settingsUseWhenTagFull">plein · %1$s sur %2$s</string>
@@ -7373,10 +7375,10 @@
     <string name="settingsUseWhenWhyPreferred">Vous le privilégiez pour le travail de l’équipage, donc ses règles sont ignorées.</string>
     <string name="settingsUseWhenWhySay">il n’est utilisé que quand vous le dites</string>
     <string name="settingsUseWhenWhySkipped">Ignoré : %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Ignoré : %1$s. Prochaine occasion : %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">il a utilisé ses %1$s %% pour aujourd’hui</string>
     <string name="settingsUseWhenWhyStretchNight">il a utilisé ses %1$s %% pour cette nuit</string>
     <string name="settingsUseWhenWhyTitle">Pourquoi ce compte</string>
-    <string name="settingsUseWhenWhyUntil">Il peut repartir à %1$s.</string>
     <string name="settingsVersionNoNewChanges">· aucune nouveauté</string>
     <string name="settingsVersionNoNotes">%1$s. Pas encore de notes de version.</string>
     <string name="settingsVersionNotes">%1$s. Chaque note de version qui vous a été montrée se rouvre telle que vous l’avez vue.</string>

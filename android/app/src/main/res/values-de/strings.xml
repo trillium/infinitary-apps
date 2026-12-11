@@ -7109,13 +7109,14 @@
     <string name="settingsUseWhenKindOnly">Wessen Arbeit</string>
     <string name="settingsUseWhenKindStretch">Bis zu einem Anteil pro Zeitraum</string>
     <string name="settingsUseWhenLabel">Verwenden wenn</string>
+    <string name="settingsUseWhenMark">Verwenden wenn: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Eine Stunde für Crew-Arbeit bevorzugen</string>
     <string name="settingsUseWhenMenuPreferSwitched">Für Crew-Arbeit bevorzugen, bis ich zurückschalte</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
     <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s, was auch seine Regeln sagen.</string>
     <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.</string>
-    <string name="settingsUseWhenRemove">Diese Bedingung entfernen</string>
+    <string name="settingsUseWhenRemoveNamed">Diese Bedingung entfernen: %1$s</string>
     <string name="settingsUseWhenSay">nur wenn ich es sage</string>
     <string name="settingsUseWhenSumAgents">Agenten: höchstens %1$s</string>
     <string name="settingsUseWhenSumAway">%1$s Min. abwesend</string>
@@ -7127,6 +7128,7 @@
     <string name="settingsUseWhenSumStretchDay">bis zu %1$s %% pro Tag</string>
     <string name="settingsUseWhenSumStretchNight">bis zu %1$s %% pro Nacht</string>
     <string name="settingsUseWhenSwitchBack">Zu den Regeln zurückschalten</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">wartet auf Abwesenheit</string>
     <string name="settingsUseWhenTagFirstMate">nur erster Offizier</string>
     <string name="settingsUseWhenTagFull">voll · %1$s von %2$s</string>
@@ -7149,10 +7151,10 @@
     <string name="settingsUseWhenWhyPreferred">Du bevorzugst es für Crew-Arbeit, daher werden seine Regeln übergangen.</string>
     <string name="settingsUseWhenWhySay">es wird nur genutzt, wenn du es sagst</string>
     <string name="settingsUseWhenWhySkipped">Übersprungen: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Übersprungen: %1$s. Nächste Möglichkeit: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">es hat seine %1$s %% für heute verbraucht</string>
     <string name="settingsUseWhenWhyStretchNight">es hat seine %1$s %% für heute Nacht verbraucht</string>
     <string name="settingsUseWhenWhyTitle">Warum dieses Konto</string>
-    <string name="settingsUseWhenWhyUntil">Es darf um %1$s wieder laufen.</string>
     <string name="settingsVersionNoNewChanges">· keine neuen Änderungen</string>
     <string name="settingsVersionNoNotes">%1$s. Noch keine Versionshinweise.</string>
     <string name="settingsVersionNotes">%1$s. Jeder Versionshinweis, der dir gezeigt wurde, öffnet sich wieder so, wie du ihn gesehen hast.</string>

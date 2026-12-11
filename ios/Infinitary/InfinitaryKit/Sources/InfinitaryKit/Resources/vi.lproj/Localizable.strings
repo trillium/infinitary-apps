@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "Công việc của ai";
 "settingsUseWhenKindStretch" = "Tối đa một phần mỗi khoảng";
 "settingsUseWhenLabel" = "Dùng khi";
+"settingsUseWhenMark" = "Dùng khi: %1$@";
 "settingsUseWhenMenuPreferHour" = "Ưu tiên cho công việc thủy thủ đoàn trong một giờ";
 "settingsUseWhenMenuPreferSwitched" = "Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại";
 "settingsUseWhenMenuUseWhen" = "Dùng khi…";
 "settingsUseWhenMenuWhy" = "Vì sao tài khoản này";
 "settingsUseWhenPreferHour" = "Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$@, bất kể quy tắc của nó.";
 "settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.";
-"settingsUseWhenRemove" = "Xóa điều kiện này";
+"settingsUseWhenRemoveNamed" = "Xóa điều kiện này: %1$@";
 "settingsUseWhenSay" = "chỉ khi tôi nói";
 "settingsUseWhenSumAgents" = "tác tử: tối đa %1$@";
 "settingsUseWhenSumAway" = "vắng mặt %1$@ phút";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "tối đa %1$@%% mỗi ngày";
 "settingsUseWhenSumStretchNight" = "tối đa %1$@%% mỗi đêm";
 "settingsUseWhenSwitchBack" = "Chuyển lại theo quy tắc";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "chờ bạn vắng mặt";
 "settingsUseWhenTagFirstMate" = "chỉ thuyền phó";
 "settingsUseWhenTagFull" = "đầy · %1$@/%2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "Bạn ưu tiên nó cho công việc thủy thủ đoàn nên quy tắc của nó được bỏ qua.";
 "settingsUseWhenWhySay" = "nó chỉ được dùng khi bạn nói";
 "settingsUseWhenWhySkipped" = "Bị bỏ qua: %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Bị bỏ qua: %1$@. Cơ hội tiếp theo: %2$@.";
 "settingsUseWhenWhyStretchDay" = "nó đã dùng hết %1$@%% của hôm nay";
 "settingsUseWhenWhyStretchNight" = "nó đã dùng hết %1$@%% của đêm nay";
 "settingsUseWhenWhyTitle" = "Vì sao tài khoản này";
-"settingsUseWhenWhyUntil" = "Nó có thể chạy lại lúc %1$@.";
 "settingsVersionNoNewChanges" = "· không có thay đổi mới";
 "settingsVersionNoNotes" = "%1$@. Chưa có ghi chú phát hành.";
 "settingsVersionNotes" = "%1$@. Mỗi ghi chú phát hành từng hiển thị với bạn sẽ mở lại đúng như bạn đã thấy.";

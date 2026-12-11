@@ -668,6 +668,53 @@ describe("a computer's sign-ins view", () => {
     }
   });
   // INF-2186: account posture narrowed the same remote model list for every task row.
+  // FORK-223 part rules-settings: a computer's row shows the Use when rule this Mac keeps for it.
+  it("lays this Mac's Use when rule on a computer's account row, by the computer's account key, reading the rules once", () => {
+    const rule = { use: "rules" as const, when: [{ k: "agents" as const, max: 2 }] };
+    const rules = vi.fn(() => ({ "work@mini": rule, work: { use: "say" as const, when: [] } }));
+    const account = (id: string) => ({
+      id,
+      providerId: "openai-codex",
+      kind: "subscription_oauth" as const,
+      label: id,
+      enabled: true,
+      connected: true,
+      pinned: false,
+      createdAt: 1,
+    });
+    const signIns = new DeviceSignIns({
+      devices: () => [MINI],
+      work: {
+        ask: async () => {
+          throw new Error("not asked");
+        },
+        onWorkDevice: () => () => {},
+        inReach: () => true,
+        version: () => undefined,
+      },
+      useWhenRules: rules,
+      emit: () => {},
+      broadcastEvent: () => {},
+    });
+    try {
+      signIns.changed(MINI.id, {
+        providers: [],
+        quota: null,
+        accounts: [account("work"), account("spare")],
+        served: [],
+      });
+      rules.mockClear();
+      const rows = signIns.view()[0]?.signIns?.accounts;
+      expect(rows?.map((row) => [row.id, row.useWhen])).toEqual([
+        ["work", rule],
+        ["spare", undefined],
+      ]);
+      expect(rules).toHaveBeenCalledTimes(1);
+    } finally {
+      signIns.dispose();
+    }
+  });
+
   it("narrows each computer's sign-ins once per projection and drops the snapshot after a new answer", () => {
     const model = { provider: "openai-codex", id: "gpt-6.1-sol" };
     const older = { provider: model.provider, id: "gpt-6.0-sol" };

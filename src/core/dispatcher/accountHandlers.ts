@@ -51,15 +51,6 @@ export const CHANGES_THERE: Partial<Record<string, number>> = {
  * "Its own sign-ins"), each through the computer port. The core dispatcher
  * validates requests and authority before these calls.
  */
-/** The vault's account views, each with its saved Use when rule laid on for the phone and the window. */
-export async function viewsWithUseWhen(services: CoreServices) {
-  const rules = services.settings.accountUseWhen();
-  return (await services.vault.views()).map((view) => {
-    const useWhen = rules[accountKeyOn(null, view.id)];
-    return useWhen ? { ...view, useWhen } : view;
-  });
-}
-
 export function accountHandlers(services: CoreServices): AccountHandlers {
   const at = (deviceId: string | undefined) => services.computerPort.at(deviceId ?? null).signIns;
   return {
@@ -175,4 +166,13 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       return { ok: true as const };
     },
   };
+}
+
+/** The vault's account views, each with its saved Use when rule laid on for the phone and the window. */
+export async function viewsWithUseWhen(services: CoreServices) {
+  const rules = services.settings.accountUseWhen();
+  return (await services.vault.views()).map((view) => {
+    const useWhen = rules[accountKeyOn(null, view.id)];
+    return useWhen ? { ...view, useWhen } : view;
+  });
 }

@@ -6211,13 +6211,14 @@
 "settingsUseWhenKindOnly" = "Le travail de qui";
 "settingsUseWhenKindStretch" = "Jusqu’à une part par plage";
 "settingsUseWhenLabel" = "Utiliser quand";
+"settingsUseWhenMark" = "Utiliser quand : %1$@";
 "settingsUseWhenMenuPreferHour" = "Privilégier pour le travail de l’équipage pendant une heure";
 "settingsUseWhenMenuPreferSwitched" = "Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière";
 "settingsUseWhenMenuUseWhen" = "Utiliser quand…";
 "settingsUseWhenMenuWhy" = "Pourquoi ce compte";
 "settingsUseWhenPreferHour" = "Le travail de l’équipage démarre ici jusqu’à %1$@, quelles que soient ses règles.";
 "settingsUseWhenPreferSwitched" = "Le travail de l’équipage démarre ici jusqu’à votre retour en arrière, quelles que soient ses règles.";
-"settingsUseWhenRemove" = "Retirer cette condition";
+"settingsUseWhenRemoveNamed" = "Retirer cette condition : %1$@";
 "settingsUseWhenSay" = "seulement quand je le dis";
 "settingsUseWhenSumAgents" = "agents : au plus %1$@";
 "settingsUseWhenSumAway" = "absent %1$@ min";
@@ -6229,6 +6230,7 @@
 "settingsUseWhenSumStretchDay" = "jusqu’à %1$@ %% par jour";
 "settingsUseWhenSumStretchNight" = "jusqu’à %1$@ %% par nuit";
 "settingsUseWhenSwitchBack" = "Revenir aux règles";
+"settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "attend votre absence";
 "settingsUseWhenTagFirstMate" = "second seulement";
 "settingsUseWhenTagFull" = "plein · %1$@ sur %2$@";
@@ -6251,10 +6253,10 @@
 "settingsUseWhenWhyPreferred" = "Vous le privilégiez pour le travail de l’équipage, donc ses règles sont ignorées.";
 "settingsUseWhenWhySay" = "il n’est utilisé que quand vous le dites";
 "settingsUseWhenWhySkipped" = "Ignoré : %1$@.";
+"settingsUseWhenWhySkippedUntil" = "Ignoré : %1$@. Prochaine occasion : %2$@.";
 "settingsUseWhenWhyStretchDay" = "il a utilisé ses %1$@ %% pour aujourd’hui";
 "settingsUseWhenWhyStretchNight" = "il a utilisé ses %1$@ %% pour cette nuit";
 "settingsUseWhenWhyTitle" = "Pourquoi ce compte";
-"settingsUseWhenWhyUntil" = "Il peut repartir à %1$@.";
 "settingsVersionNoNewChanges" = "· aucune nouveauté";
 "settingsVersionNoNotes" = "%1$@. Pas encore de notes de version.";
 "settingsVersionNotes" = "%1$@. Chaque note de version qui vous a été montrée se rouvre telle que vous l’avez vue.";

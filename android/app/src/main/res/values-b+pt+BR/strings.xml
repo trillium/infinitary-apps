@@ -7333,13 +7333,14 @@
     <string name="settingsUseWhenKindOnly">De quem é o trabalho</string>
     <string name="settingsUseWhenKindStretch">Até uma parte por período</string>
     <string name="settingsUseWhenLabel">Usar quando</string>
+    <string name="settingsUseWhenMark">Usar quando: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
     <string name="settingsUseWhenMenuPreferSwitched">Preferir para o trabalho da tripulação até eu voltar</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s, digam o que disserem as regras.</string>
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar, digam o que disserem as regras.</string>
-    <string name="settingsUseWhenRemove">Remover esta condição</string>
+    <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>
     <string name="settingsUseWhenSay">só quando eu disser</string>
     <string name="settingsUseWhenSumAgents">agentes: no máximo %1$s</string>
     <string name="settingsUseWhenSumAway">ausente %1$s min</string>
@@ -7351,6 +7352,7 @@
     <string name="settingsUseWhenSumStretchDay">até %1$s%% por dia</string>
     <string name="settingsUseWhenSumStretchNight">até %1$s%% por noite</string>
     <string name="settingsUseWhenSwitchBack">Voltar às regras</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">espera você sair</string>
     <string name="settingsUseWhenTagFirstMate">só imediato</string>
     <string name="settingsUseWhenTagFull">cheia · %1$s de %2$s</string>
@@ -7373,10 +7375,10 @@
     <string name="settingsUseWhenWhyPreferred">Você a prefere para o trabalho da tripulação, então as regras dela são ignoradas.</string>
     <string name="settingsUseWhenWhySay">ela só é usada quando você disser</string>
     <string name="settingsUseWhenWhySkipped">Ignorada: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Ignorada: %1$s. Próxima chance: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">ela usou os %1$s%% de hoje</string>
     <string name="settingsUseWhenWhyStretchNight">ela usou os %1$s%% desta noite</string>
     <string name="settingsUseWhenWhyTitle">Por que esta conta</string>
-    <string name="settingsUseWhenWhyUntil">Ela pode voltar a rodar às %1$s.</string>
     <string name="settingsVersionNoNewChanges">· sem novidades</string>
     <string name="settingsVersionNoNotes">%1$s. Ainda não há notas de versão.</string>
     <string name="settingsVersionNotes">%1$s. Cada nota de versão que você viu abre de novo do jeito que apareceu para você.</string>

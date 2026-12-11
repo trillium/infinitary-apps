@@ -4,7 +4,7 @@ import type {
   UseWhenState,
   useWhenDays,
 } from "@shared/accountUseWhen";
-import { formatTime } from "@shared/i18n/format";
+import { formatDate, formatDateTime, formatList, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 
 /**
@@ -22,12 +22,17 @@ export const daysWords = (days: (typeof useWhenDays)[number]) =>
       ? m.settingsUseWhenDaysWeekdays()
       : m.settingsUseWhenDaysWeekends();
 
-export const clockWords = (at: number) => {
+/** A moment in few words: the time today, the weekday and time within the week, else the date. */
+export const clockWords = (at: number, now: number = Date.now()) => {
   const date = new Date(at);
-  return formatTime(
-    date,
-    date.getMinutes() === 0 ? { hour: "numeric" } : { hour: "numeric", minute: "2-digit" },
-  );
+  const time =
+    date.getMinutes() === 0
+      ? { hour: "numeric" as const }
+      : { hour: "numeric" as const, minute: "2-digit" as const };
+  if (date.toDateString() === new Date(now).toDateString()) return formatTime(date, time);
+  if (at - now < 6 * 24 * 60 * 60 * 1000)
+    return formatDateTime(date, { weekday: "short", ...time });
+  return formatDate(date, { month: "short", day: "numeric" });
 };
 
 export const hoursOf = (rule: AccountUseWhen | undefined) =>
@@ -60,10 +65,13 @@ function conditionSummary(condition: UseWhenCondition, rule: AccountUseWhen): st
 }
 
 /** The line's words for a rule: "always", "only when I say", or its conditions in the order saved. */
+export const isAlways = (rule: AccountUseWhen | undefined) =>
+  !rule || (rule.use === "rules" && rule.when.length === 0);
+
 export function ruleSummary(rule: AccountUseWhen | undefined): string {
-  if (!rule || (rule.use === "rules" && rule.when.length === 0)) return m.settingsUseWhenAlways();
+  if (!rule || isAlways(rule)) return m.settingsUseWhenAlways();
   if (rule.use === "say") return m.settingsUseWhenSay();
-  return rule.when.map((condition) => conditionSummary(condition, rule)).join(", ");
+  return formatList(rule.when.map((condition) => conditionSummary(condition, rule)));
 }
 
 /** What holds the account now, in a few words for its row's tag; null while its rules allow it. */
@@ -102,9 +110,15 @@ export function whyWords(
   rule: AccountUseWhen | undefined,
   pinned: boolean,
 ): string {
+  // A preference passes every condition but the agent cap, so a full account is skipped even when preferred.
+  if (state && !state.ok && state.by) return skippedWords(state, rule);
   if (state?.preferred || (pinned && state === undefined)) return m.settingsUseWhenWhyPreferred();
-  if (!state || state.ok || !state.by) return m.settingsUseWhenWhyAllowed();
+  return m.settingsUseWhenWhyAllowed();
+}
+
+function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): string {
   const by = state.by;
+  if (!by) return m.settingsUseWhenWhyAllowed();
   const reason = (() => {
     if (by === "say") return m.settingsUseWhenWhySay();
     switch (by.k) {
@@ -131,10 +145,9 @@ export function whyWords(
         return m.settingsUseWhenWhyFirstMate();
     }
   })();
-  const skipped = m.settingsUseWhenWhySkipped({ reason });
   return state.until !== undefined
-    ? `${skipped} ${m.settingsUseWhenWhyUntil({ time: clockWords(state.until) })}`
-    : skipped;
+    ? m.settingsUseWhenWhySkippedUntil({ reason, time: clockWords(state.until) })
+    : m.settingsUseWhenWhySkipped({ reason });
 }
 
 /** The words under a row whose account crew work prefers: its end, and the way back. */
@@ -143,3 +156,7 @@ export function preferWords(preferEnd: number | undefined): string {
     ? m.settingsUseWhenPreferSwitched()
     : m.settingsUseWhenPreferHour({ time: clockWords(preferEnd) });
 }
+
+/** A rule as one mark for the phone's row: "Use when: 11 PM–7 AM, above 40% left". */
+export const markWords = (rule: AccountUseWhen) =>
+  m.settingsUseWhenMark({ rule: ruleSummary(rule) });

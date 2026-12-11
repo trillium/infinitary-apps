@@ -7333,13 +7333,14 @@
     <string name="settingsUseWhenKindOnly">De quién es el trabajo</string>
     <string name="settingsUseWhenKindStretch">Hasta una parte por tramo</string>
     <string name="settingsUseWhenLabel">Usar cuando</string>
+    <string name="settingsUseWhenMark">Usar cuando: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Preferir para el trabajo de la tripulación durante una hora</string>
     <string name="settingsUseWhenMenuPreferSwitched">Preferir para el trabajo de la tripulación hasta que vuelva atrás</string>
     <string name="settingsUseWhenMenuUseWhen">Usar cuando…</string>
     <string name="settingsUseWhenMenuWhy">Por qué esta cuenta</string>
-    <string name="settingsUseWhenPreferHour">El trabajo de la tripulación empieza aquí hasta las %1$s, digan lo que digan sus reglas.</string>
+    <string name="settingsUseWhenPreferHour">El trabajo de la tripulación empieza aquí hasta %1$s, digan lo que digan sus reglas.</string>
     <string name="settingsUseWhenPreferSwitched">El trabajo de la tripulación empieza aquí hasta que vuelvas atrás, digan lo que digan sus reglas.</string>
-    <string name="settingsUseWhenRemove">Quitar esta condición</string>
+    <string name="settingsUseWhenRemoveNamed">Quitar esta condición: %1$s</string>
     <string name="settingsUseWhenSay">solo cuando yo lo diga</string>
     <string name="settingsUseWhenSumAgents">agentes: como máximo %1$s</string>
     <string name="settingsUseWhenSumAway">ausente %1$s min</string>
@@ -7351,6 +7352,7 @@
     <string name="settingsUseWhenSumStretchDay">hasta %1$s %% por día</string>
     <string name="settingsUseWhenSumStretchNight">hasta %1$s %% por noche</string>
     <string name="settingsUseWhenSwitchBack">Volver a las reglas</string>
+    <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">espera a que no estés</string>
     <string name="settingsUseWhenTagFirstMate">solo primer oficial</string>
     <string name="settingsUseWhenTagFull">lleno · %1$s de %2$s</string>
@@ -7360,7 +7362,7 @@
     <string name="settingsUseWhenTagSay">cuando tú lo digas</string>
     <string name="settingsUseWhenTagUsedDay">%1$s %% usado hoy</string>
     <string name="settingsUseWhenTagUsedNight">%1$s %% usado esta noche</string>
-    <string name="settingsUseWhenTagWaitsFor">espera hasta las %1$s</string>
+    <string name="settingsUseWhenTagWaitsFor">espera hasta %1$s</string>
     <string name="settingsUseWhenWhoCrew">trabajo de la tripulación</string>
     <string name="settingsUseWhenWhoFirstMate">el primer oficial</string>
     <string name="settingsUseWhenWhyAgents">alcanzó su límite de %1$s agentes a la vez</string>
@@ -7373,10 +7375,10 @@
     <string name="settingsUseWhenWhyPreferred">Lo prefieres para el trabajo de la tripulación, así que se pasan por alto sus reglas.</string>
     <string name="settingsUseWhenWhySay">solo se usa cuando tú lo dices</string>
     <string name="settingsUseWhenWhySkipped">Omitida: %1$s.</string>
+    <string name="settingsUseWhenWhySkippedUntil">Omitida: %1$s. Próxima oportunidad: %2$s.</string>
     <string name="settingsUseWhenWhyStretchDay">usó su %1$s %% de hoy</string>
     <string name="settingsUseWhenWhyStretchNight">usó su %1$s %% de esta noche</string>
     <string name="settingsUseWhenWhyTitle">Por qué esta cuenta</string>
-    <string name="settingsUseWhenWhyUntil">Puede volver a funcionar a las %1$s.</string>
     <string name="settingsVersionNoNewChanges">· sin cambios nuevos</string>
     <string name="settingsVersionNoNotes">%1$s. Aún no hay notas de la versión.</string>
     <string name="settingsVersionNotes">%1$s. Cada nota de la versión que se te mostró se vuelve a abrir tal como la viste.</string>

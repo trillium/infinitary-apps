@@ -329,7 +329,8 @@ stop_everything() { # stop_everything <bundle>
 
 # --- the result -------------------------------------------------------------
 
-STARTED_AT=""
+# Set when the script starts, which for the one-shot job is when the switch starts.
+STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 RESULT_STATE="refused"
 RESULT_REASON=""
 RESULT_FROM=""
@@ -342,7 +343,6 @@ RESULT_V1_NAME=""
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
   RESULT_REASON="$2"
-  [[ -n "$STARTED_AT" ]] || STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   [[ -n "$RUN_DIR" ]] || return 0
   mkdir -p "$RUN_DIR"
   {

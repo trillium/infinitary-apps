@@ -121,7 +121,8 @@ The verdict is one of:
 1. It verifies the bundle, prints the saved-data sentence and the plan (`--dry-run` stops here).
 2. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`, and refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
    Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
-   Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints it and exits with the result's status: 0 `switched`, 3 `rolled-back`, 1 `failed` or `refused`, 2 `refused` for a refusal before the job starts.
+   Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints the rest of the log and the path of the result file, and exits with the result's status: 0 `switched`, 3 `rolled-back`, 2 `refused`, 1 `failed`.
+   A refusal before the job starts exits 1 for a bundle that fails verification, a `refuses` or `unknown` saved-data verdict or an agent running from outside `Infinitary.app`, and 2 for a wrong target, a shell inside the app or a bad option.
    From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns.
    The job writes its result for a refusal too, and unloads itself as its last act.
 3. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.

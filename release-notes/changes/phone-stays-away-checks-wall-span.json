@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-stays-away-checks-wall-span",
+      "reason": "Test work: two phone journey checks that something never appears hold their 3 seconds on the wall clock with a read every half second, instead of running to a 60-second cap on a busy runner, and both parts' recorded screen reads are measured again; the app is unchanged."
+    }
+  ]
+}

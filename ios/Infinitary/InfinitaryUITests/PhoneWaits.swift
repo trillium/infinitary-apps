@@ -54,6 +54,46 @@ enum phoneTestSession {
     } while true
 }
 
+/// How long a stays-away check waits between the starts of two reads.
+let phoneStaysAwayGap: TimeInterval = 0.5
+
+/// FORK-276: a check that something never comes passes only by running out its span, so the span holds on the wall
+/// clock, never the load clock: the load clock lengthens a wait so that work on its way still arrives, and on a busy
+/// phone runner, whose clock counted under 3 seconds in 60, it stretched such a 3-second span to its 60-second wall cap
+/// and read the screen 556 to 900 times. A read starts every `phoneStaysAwayGap` and the last once the span is over, so
+/// a span of s seconds reads at most s / gap + 1 times; what comes later than the span shows on a quieter run, and what
+/// comes and goes between two reads is not seen. True when no read satisfied `predicate`.
+@MainActor func phoneStaysUnsatisfied(_ predicate: NSPredicate, object: Any?, for span: TimeInterval) -> Bool {
+    let started = ProcessInfo.processInfo.systemUptime
+    var reads = 0
+    while true {
+        let read = ProcessInfo.processInfo.systemUptime
+        reads += 1
+        if predicate.evaluate(with: object) {
+            print("Phone stays-away check found it at read \(reads), \(read - started)s into its \(span)s")
+            return false
+        }
+        if read - started >= span {
+            print("Phone stays-away check held \(span)s: \(reads) reads over \(ProcessInfo.processInfo.systemUptime - started)s")
+            return true
+        }
+        let next = min(read + phoneStaysAwayGap, started + span)
+        // The run loop services native reads between them. With no input source it returns at once instead of
+        // waiting, so the wait sleeps then rather than spinning a busy runner's processor.
+        while ProcessInfo.processInfo.systemUptime < next {
+            let left = next - ProcessInfo.processInfo.systemUptime
+            if !RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: left)) { Thread.sleep(forTimeInterval: left) }
+        }
+    }
+}
+
+@MainActor extension XCUIElement {
+    /// A check that something never comes, such as a viewer a cancelled read must not open (`phoneStaysUnsatisfied`).
+    func staysAway(for span: TimeInterval) -> Bool {
+        phoneStaysUnsatisfied(NSPredicate { _, _ in self.exists }, object: self, for: span)
+    }
+}
+
 /// INF-1541 piece 1: a reading is steady once it reads the same twice in a row; a target not found is never steady.
 struct PhoneSteadyReading<Reading: Equatable> {
     private var last: Reading?

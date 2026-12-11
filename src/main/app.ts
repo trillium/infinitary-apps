@@ -23,7 +23,7 @@ import {
   SAVED_DATA_REFUSAL_TITLE,
   UnsupportedSavedDataError,
 } from "@core/storage/savedDataCompatibility";
-import { keepRecordBeforeSourceRun, SOURCE_RUN_LOG_FILES } from "@core/storage/sourceRunCopy";
+import { keepRecordBeforeSourceRun, SOURCE_RUN_RECORD_FILES } from "@core/storage/sourceRunCopy";
 import { viewTailscale } from "@core/tailscale/privateNetwork";
 import { computerTrustSettled, trustComputerRootsInBackground } from "@core/trustedRoots";
 import { DEV_STARTER_SETTING, markStarted } from "@core/update/devStarter";
@@ -1226,7 +1226,7 @@ export async function startApp(
           const kept = keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(
-              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Infinitary, delete any of ${SOURCE_RUN_LOG_FILES.join(", ")} in ${dataDir}, then copy the kept files back into it. Deleting them first matters: SQLite would otherwise apply a later run's leftover log to the older record.`,
+              `[data folder] Kept a copy of your saved record from before this source run in ${kept}. To go back, quit Infinitary, delete any of ${SOURCE_RUN_RECORD_FILES.join(", ")} in ${dataDir}, then copy the kept files back into it. Deleting them first matters: a record file the copy lacks, such as a knowledge database a later run created, would otherwise stay behind in a newer format, and SQLite would apply a later run's leftover log to the older record.`,
             );
         } catch (error) {
           console.warn(

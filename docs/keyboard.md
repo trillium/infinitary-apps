@@ -797,6 +797,26 @@ When nothing had focus, focus lands by the rule in "Where focus lands": the main
 Each opening starts with an empty field and the first row chosen, also when search opens again while its last closing still fades out.
 A main-process command chosen there (a size step) is asked of the main process by its id on `inf:keyboard:run`, which runs the same handler its key runs.
 
+## Talon voice commands
+
+This fork generates Talon voice commands for the Vim preset from the same command list and resolver the docs site's Keyboard page reads (`scripts/talon-keyboard.ts`, which loads the modules `scripts/docs-site-keyboard.ts` does); `node scripts/talon-keyboard.ts` writes `talon/infinitary_vim.talon`, `--check` (a step of `pnpm check`) fails when it is out of step, and nothing here goes upstream.
+Copy the file into `~/.talon/user/`.
+
+- **Spoken name.**
+  The command's label in lowercase words without punctuation (`spokenName`), so a person says what command search lists: "go to the main message", "move left".
+  Two commands with one spoken name fail the script.
+- **Detecting the window.**
+  Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the file's context is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the fork's `.dev` build.
+  It reads the app, not one window, so every Infinitary window takes the commands, and the file is for a Mac (`os: mac`).
+- **When not typing.**
+  Talon cannot see whether a text field has focus, so the file never sends a key that works only when not typing.
+  A command with a key that works anywhere presses it (first such key, ⌘ keys and ⌃ keys of the Vim preset included); one without says its name to command search (⌘K, the label, Enter), which finds a window command wherever focus is.
+  A command whose name command search would not reach first, because another command's words also hold it, is left out and named in the file's header, as are the commands `infinitary-axi window run` refuses (the ones that change saved or running state) when they have no key that works while typing.
+- **Cards.**
+  A card's own buttons (`cards.choice-1` to `-4`, `cards.done`, `cards.decline`) get no spoken name, so a misheard word never answers a card.
+- **Language.**
+  Command search matches the app's words in its own language, so the by-name commands serve an app set to English.
+
 ## From outside the window
 
 `infinitary-axi window run <id>` runs one window command as command search would run it, for a program the person runs, a voice control program among them, which can then move what the window shows without sending a key (`docs/axi-commands.md`, "Infinitary from your terminal").

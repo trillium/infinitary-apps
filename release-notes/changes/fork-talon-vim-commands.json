@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-talon-vim-commands",
+      "reason": "Adds a script and a generated Talon file for the fork's own voice setup, copied by hand into a person's Talon folder; the app itself is unchanged."
+    }
+  ]
+}

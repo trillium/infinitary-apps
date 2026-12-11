@@ -89,10 +89,12 @@ async function expectRingsByTab(size: string) {
     expect(now.element, `${size}: Tab reaches put-aside row ${index + 1}`).toBe(row);
     expect(now.visible, size).toBe(true);
     expect(now.ring, `${size}: put-aside row ${index + 1}'s ring`).toBe(ring);
+    // Focus scrolls the row into the scroller as part of the focus step itself.
     const shelf = scroller() as HTMLElement;
-    await expect
-      .poll(() => within(boxOf(row), boxOf(shelf)), `${size}: row ${index + 1} inside the scroller`)
-      .toEqual([]);
+    expect(
+      within(boxOf(row), boxOf(shelf)),
+      `${size}: row ${index + 1} inside the scroller`,
+    ).toEqual([]);
   }
   const shelf = scroller() as HTMLElement;
   expect(shelf.scrollTop, `${size}: the scroller scrolled to the last row`).toBeGreaterThan(0);
@@ -118,9 +120,13 @@ test("Tab rings the card list's put-aside line and each put-aside row inside the
     .toBe(WAITING.length);
   await stageAtRest();
 
-  // Section: Enter on the focused put-aside line opens it, and the keyboard stays on it, ringed.
+  // Section: Tab rings the folded put-aside line; Enter opens it, and the keyboard stays on it, ringed.
   listbox()?.focus();
   await userEvent.tab();
+  expect(fold()?.getAttribute("aria-expanded")).toBe("false");
+  expect(focused().element).toBe(fold());
+  expect(focused().visible).toBe(true);
+  expect(focused().ring, "the folded put-aside line's ring").toBe(insetRing());
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => asideRows().length).toBe(ASIDE.length);
   expect(focused().element).toBe(fold());

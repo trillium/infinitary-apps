@@ -66,6 +66,7 @@ export function SettingRow({
    * Put the control at the top right, on the title's line, and give the text
    * the row's full width: for a row whose detail runs tall (Version's release
    * notes), where a control centred beside it would float mid-row (INF-2917).
+   * At phone width a control too wide to share the title's line goes under it.
    */
   controlOnTitle?: boolean;
   error?: string | null;
@@ -99,16 +100,37 @@ export function SettingRow({
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              // At phone width the control sits on the title's baseline, so the space under it
+              // stays inside the title's line when there is no control and the description
+              // stays right under the title.
+              alignItems: phone ? "baseline" : "center",
               justifyContent: "space-between",
               gap: "var(--space-4)",
+              // At phone width the title and Version's two update buttons overrun the row on one
+              // line, and the line's width is what the row cannot narrow below, so the row would
+              // end past its column; wrapping drops the control under the title instead.
+              flexWrap: phone ? "wrap" : undefined,
+              rowGap: phone ? "var(--space-1)" : undefined,
               fontSize: "var(--text-base)",
             }}
           >
             {titleText}
             {/* As tall as the title's line, so a taller control overhangs it evenly
-                and the description below stays where it was. */}
-            <div style={{ display: "flex", alignItems: "center", height: "1lh" }}>{control}</div>
+                and the description below stays where it was. At phone width it takes
+                its own height and a space under it, so a control beside or under the
+                title stands clear of the description, and keeps to the row's end,
+                where it sits on a Mac and beside a row's words. */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                height: phone ? undefined : "1lh",
+                marginBlockEnd: phone ? "var(--space-1)" : undefined,
+                marginInlineStart: phone ? "auto" : undefined,
+              }}
+            >
+              {control}
+            </div>
           </div>
         ) : (
           titleText

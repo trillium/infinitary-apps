@@ -82,6 +82,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.
   A row's control wraps below its words at phone width, so the words keep a readable column (`SettingRow`).
+  A control on the title's line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row ends with the other rows instead of past them.
 - **No key hints where there is no keyboard.**
   A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key and draws no key-cap hint in its foot row; General's Dictation row keeps its switch and drops the button that names the key, since no key can be pressed there.
   `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.
@@ -104,7 +105,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The find field takes a line of its own.**
   Beside the conversation's heading and pills, or a card's kind chip, a head at 402 px has less than the 240 px the find field asks for, so Find in this card puts the field under them at the head line's whole width, with room for the words and its buttons clear of Maximize and Hide (design skill `components/cards/ResponseCard.prompt.md`, "Find in this card").
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/card-list-phone.test.tsx` the card list's rows, and `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/card-list-phone.test.tsx` the card list's rows, and `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover.
 
 ## A page that is not a secure context
 
@@ -180,6 +181,5 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
-- One phone-width fault the fit left: General's Version card ending a few points past the other cards.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

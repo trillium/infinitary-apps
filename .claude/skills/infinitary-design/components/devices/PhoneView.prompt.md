@@ -307,6 +307,7 @@ The top bar keeps 16 points at its start and the panel rails take no room.
 A device with no fine pointer and no hover draws no key hint, key reminder or dictation key, and the message box says "message your first mate" and draws no key hint in its foot row.
 There the card view switch rests open, every view's segment shown with its track (`components/cards/CardStack`, "The view switch").
 A Settings row's control wraps below its words when it does not fit beside a readable column of them (12 rem), so a wide field never squeezes the words.
+A control on its row's title line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row never ends past the others.
 A table in a card's body scrolls sideways inside the body.
 A card list row draws its title whole on a line of its own under its chip, key and time.
 The conversation's heading stays level with the card's corner buttons and its Everything and Cards pills move under it whole, on one line, where the head has no room for both beside the corner.

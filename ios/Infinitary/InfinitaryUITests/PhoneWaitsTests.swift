@@ -62,20 +62,20 @@ import XCTest
         // FORK-276: a check that something never comes ends after a bounded number of screen reads on a busy runner,
         // whose reads took up to 110 ms each. Each read here stalls as long; a stall counts at most two load-clock ticks,
         // so a span held on the load clock would read again and again past its wall length.
-        var reads = 0
+        var readStarts: [TimeInterval] = []
         let span: TimeInterval = 1
         let started = ProcessInfo.processInfo.systemUptime
         let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
-            reads += 1
+            readStarts.append(ProcessInfo.processInfo.systemUptime - started)
             Thread.sleep(forTimeInterval: 0.11)
             return false
         }, object: nil, for: span)
         let elapsed = ProcessInfo.processInfo.systemUptime - started
         XCTAssertTrue(away)
-        XCTAssertLessThanOrEqual(reads, 3, "A one-second span reads at its start, half a second in and once it is over")
-        XCTAssertGreaterThanOrEqual(elapsed, span, "The last read starts once the span is over")
+        XCTAssertLessThanOrEqual(readStarts.count, 3, "A one-second span reads at its start, half a second in and once it is over")
+        XCTAssertGreaterThanOrEqual(readStarts.last ?? 0, span, "The last read starts once the span is over")
         XCTAssertLessThan(elapsed, 2 * span, "The span ends with its last read, far from the load clock's 20-times cap")
-        print("Stays-away span: reads=\(reads), wall=\(elapsed)s, span=\(span)s")
+        print("Stays-away span: reads=\(readStarts.count), starts=\(readStarts), wall=\(elapsed)s, span=\(span)s")
     }
 
     func testStaysAwayFailsAtTheReadThatFindsIt() {

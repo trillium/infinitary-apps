@@ -10,7 +10,7 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
 
-The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift), and both parts' recorded screen reads in scripts/phone-work.json are measured with it.
+The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 
 ## Why
 
@@ -26,7 +26,7 @@ On a busy phone runner the load clock counted under 3 seconds in 60, so each of 
 
 scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts, tests/rebase-recheck.test.ts, docs/testing.md ("After a rebase")
 
-ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, scripts/phone-work.json, docs/ios.md
+ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, docs/ios.md
 
 ## Checked against upstream
 
@@ -34,7 +34,7 @@ Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none;
 
 Upstream main bfa628bf0 has the same check:changed defect: its recordProof keeps only the base and the working copy, and its release-notes step waits before the first commit.
 
-Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney+PanelFiles.swift and PhoneJourney+Homes.swift, from feat(panels) 0289fd0b9) and the same recorded reads; the fix can be offered upstream.
+Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney+PanelFiles.swift from feat(panels) 0289fd0b9, PhoneJourney+Homes.swift from feat(phone) 0111c55cc) and the same recorded reads; the fix can be offered upstream.
 
 ## For the merge
 

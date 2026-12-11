@@ -90,10 +90,6 @@ export const SPOKEN: Readonly<Record<string, { words: string; phrase?: true }>> 
   "focus.card-reply": { words: "reply focus" },
   "focus.card-body": { words: "body focus" },
   "focus.card-actions": { words: "buttons focus" },
-  "cards.choice-1": { words: "choice one" },
-  "cards.choice-2": { words: "choice two" },
-  "cards.choice-3": { words: "choice three" },
-  "cards.choice-4": { words: "choice four" },
   "regions.next": { words: "region next" },
   "regions.previous": { words: "region previous" },
   "regions.left": { words: "region left" },
@@ -239,7 +235,7 @@ type Extra = {
   windowRun: { windowRunRefusal: (id: string, panels?: readonly unknown[]) => string | null };
 };
 
-/** Commands that press a card's button and are never spoken: a misheard word must not close a card. The four choice keys are spoken (the captain's MacBook map already speaks them). */
+/** Commands that press a card's button and are never spoken: a misheard word must not close a card. */
 const CARD_BUTTONS = new Set(["cards.done", "cards.decline"]);
 /** Commands Talon already has words for: community's zoom words press the same Mac keys. */
 const COMMUNITY_HAS = new Map([
@@ -265,7 +261,7 @@ const COMMUNITY_HAS = new Map([
 export function talonCommands(
   modules: KeyboardModules,
   extra: Extra,
-): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string } {
+): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string; choiceKeys: Record<number, string> } {
   const panels = ownPanelCommands(modules);
   const saved = modules.keymap.presetKeymap(PRESET);
   const bindings = modules.keymap.resolveBindings(saved, panels, "mac");
@@ -283,10 +279,18 @@ export function talonCommands(
   const searchKeys = typingSafe("commands.search");
   if (searchKeys === null) throw new Error("The Vim preset gives command search no key that works while typing");
 
+  // The four choice keys are spoken as the captain's setup already speaks a menu's items, `choose <number>`, so they take no table words.
+  const choiceKeys: Record<number, string> = {};
+  for (const n of [1, 2, 3, 4]) {
+    const keys = typingSafe(`cards.choice-${n}`);
+    if (keys === null) throw new Error(`The Vim preset gives cards.choice-${n} no key that works while typing`);
+    choiceKeys[n] = keys;
+  }
+
   const commands: TalonCommand[] = [];
   const skipped: Skipped[] = [];
   for (const id of allCommandIds(panels)) {
-    if (id === "commands.search") continue;
+    if (id === "commands.search" || /^cards\.choice-[1-4]$/.test(id)) continue;
     const catalog = isCatalogCommand(id) ? KEYBOARD_COMMANDS[id] : undefined;
     const label = commandEntry(id, panels)?.label ?? id;
     // Message-field commands edit what is typed; they are not window commands and have no place in speech.
@@ -332,7 +336,7 @@ export function talonCommands(
     if (other !== undefined) throw new Error(`${command.id} and ${other} are both spoken "${command.spoken}"`);
     seen.set(command.spoken, command.id);
   }
-  return { commands, skipped, searchKeys };
+  return { commands, skipped, searchKeys, choiceKeys };
 }
 
 /** The context both generated files hold, so no command or action fires outside the app. */
@@ -355,6 +359,9 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "-",
     "tag(): user.command_search",
     "",
+    "(choose | choosing) <number_small>:",
+    "    user.infinitary_choose(number_small)",
+    "",
   ];
   for (const c of commands) {
     lines.push(c.phrase ? `${c.spoken} [<user.text>]:` : `${c.spoken}:`);
@@ -369,10 +376,12 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
 
 /** The Python file that gives the community's command search tag its action inside the app: ⌘K, then the words typed, nothing sent. */
 export function talonPython(modules: KeyboardModules, extra: Extra): string {
-  const { searchKeys } = talonCommands(modules, extra);
+  const { searchKeys, choiceKeys } = talonCommands(modules, extra);
   return [
     "# Written by node scripts/talon-keyboard.ts. Do not edit by hand. Fork only (docs/keyboard.md, \"Talon voice commands\").",
-    "from talon import Context, actions",
+    "from talon import Context, Module, actions",
+    "",
+    "mod = Module()",
     "",
     "ctx = Context()",
     "ctx.matches = r\"\"\"",
@@ -380,8 +389,19 @@ export function talonPython(modules: KeyboardModules, extra: Extra): string {
     "\"\"\"",
     "",
     "",
+    "@mod.action_class",
+    "class Actions:",
+    "    def infinitary_choose(number: int):",
+    '        "Press the shown card\'s numbered choice, from one to four"',
+    "",
+    "",
     '@ctx.action_class("user")',
     "class UserActions:",
+    "    def infinitary_choose(number: int):",
+    `        keys = {${Object.entries(choiceKeys).map(([n, k]) => `${n}: "${k}"`).join(", ")}}`,
+    "        if number in keys:",
+    "            actions.key(keys[number])",
+    "",
     '    def command_search(command: str = ""):',
     `        actions.key("${searchKeys}")`,
     "        if command:",

@@ -124,8 +124,17 @@ describe("the Vim preset as Talon commands", () => {
     );
   });
 
-  it("speaks the four choice keys and never Done, Decline or a command window run refuses", () => {
-    expect(byId.get("cards.choice-1")).toMatchObject({ spoken: "choice one", keys: "cmd-1" });
+  it("speaks the four choice keys as choose <number>, the captain's menu pattern, pressing ⌘1 to ⌘4", () => {
+    expect(byId.has("cards.choice-1")).toBe(false);
+    expect(talonFile(modules, extra)).toContain(
+      "(choose | choosing) <number_small>:\n    user.infinitary_choose(number_small)\n",
+    );
+    expect(talonPython(modules, extra)).toContain(
+      'keys = {1: "cmd-1", 2: "cmd-2", 3: "cmd-3", 4: "cmd-4"}',
+    );
+  });
+
+  it("never speaks Done, Decline or a command window run refuses", () => {
     for (const id of ["cards.done", "cards.decline", "updates.now", "size.larger"]) {
       expect(byId.has(id)).toBe(false);
       expect(skipped.map((s) => s.id)).toContain(id);

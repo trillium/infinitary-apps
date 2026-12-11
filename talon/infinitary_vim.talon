@@ -24,6 +24,9 @@ os: mac
 -
 tag(): user.command_search
 
+(choose | choosing) <number_small>:
+    user.infinitary_choose(number_small)
+
 message focus:
     key(cmd-l)
 
@@ -35,18 +38,6 @@ body focus:
 
 buttons focus:
     user.command_search("Go to the card's buttons")
-
-choice one:
-    key(cmd-1)
-
-choice two:
-    key(cmd-2)
-
-choice three:
-    key(cmd-3)
-
-choice four:
-    key(cmd-4)
 
 region next:
     key(f6)

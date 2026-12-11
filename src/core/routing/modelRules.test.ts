@@ -91,7 +91,7 @@ function setup(options: {
       placed: { work: [], samples: [], charges: {} },
       ...more,
     });
-  return { preview, rules };
+  return { preview, rules, router };
 }
 
 const at = (hour: number) => new Date(2026, 11, 9, hour, 0).getTime();
@@ -269,5 +269,20 @@ describe("a model's own Use when rule in routing", () => {
     expect(result.choice).toBeUndefined();
     expect(result.useWhenCause).toBe("both");
     expect(result.useWhenUntil).toBe(at(21));
+  });
+
+  it("changes the routing state a waiting task watches once a held model's rule opens", () => {
+    const hours = { [key(OPUS)]: NIGHTS, [key(GPT)]: NIGHTS };
+    const outside = setup({ rules: hours }).router.routingState();
+    const inside = setup({
+      rules: hours,
+      now: new Date(2026, 11, 9, 23, 30),
+    }).router.routingState();
+    expect(inside).not.toBe(outside);
+    const cap: ModelUseWhen = { when: [{ k: "agents", max: 1 }] };
+    const rules = { [key(OPUS)]: cap, [key(GPT)]: cap };
+    const full = setup({ rules, active: [{ id: "a", model: OPUS.id }] }).router.routingState();
+    const freed = setup({ rules, active: [] }).router.routingState();
+    expect(freed).not.toBe(full);
   });
 });

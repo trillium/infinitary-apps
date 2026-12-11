@@ -116,12 +116,13 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 
 ## A page that is not a secure context
 
-A browser defines `crypto.randomUUID`, `navigator.clipboard` and `navigator.mediaDevices` only on `https` or `localhost`.
+A browser defines `crypto.randomUUID`, `navigator.clipboard`, `navigator.mediaDevices` and `navigator.share` only on `https` or `localhost`.
 The web view is opened over plain `http` at a private address, so on another device none of them exists, and an unguarded call throws.
 
 - Ids come from `randomId()` (`src/shared/randomId.ts`), which falls back to `getRandomValues`; the renderer never calls `crypto.randomUUID` itself.
 - Copying words goes through `copyText()` (`src/renderer/src/clipboard.ts`), which falls back to `execCommand("copy")`.
 - Copying a picture needs `navigator.clipboard.write` and says so when it is missing; the microphone is already guarded (`voiceInput.ts`).
+- The window spends a frame's user activation through Web Share as focus leaves the frame (`spend`, `src/renderer/src/plugins/frames/frameActivation.ts`, `docs/ui-plugins.md` "Focus and the frames"); a page without `navigator.share` spends nothing, since a frame whose script could take focus is served over the app's own scheme and never draws in a browser.
 - The design system's fonts are built as files, never inlined as `data:` URLs, because the page's `font-src` is `'self'` and the frame scheme and a browser enforces the same policy the window does.
   The policy is not widened.
 - The tab's icon a browser asks for (`/favicon.ico`) is answered `204`, not `404`.

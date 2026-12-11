@@ -241,6 +241,7 @@ Each time focus comes back to the window's own page, by a press, a window key, T
 It calls Web Share with empty data: Blink consumes activation before rejecting the data with `TypeError`, without asking the browser or the OS to share anything.
 The app window enables `WebShare` on every desktop platform; task browsers and media probes do not enable it, and sandboxed frames have no web-share grant.
 The guard never calls `window.open` or waits synchronously for the main process, and it handles the expected rejected promise locally.
+A browser's page without Web Share, as the web view's over plain `http`, spends nothing (`docs/web-view.md`, "A page that is not a secure context").
 The page hears its own focus before it tells Chromium where focus went, so a frame's script that tries the moment its frame loses focus already has nothing left to take focus with.
 Focus that moves from one frame straight to another passes the page by, and the frame left learns it lost focus before the page could hear of the move.
 So while a frame holds focus, the shell spends the activation as soon as the pointer moves over the page's own content, which it crosses on its way to a click in any other frame.

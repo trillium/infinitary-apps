@@ -341,6 +341,7 @@ RESULT_NOTE=""
 RESULT_V1_NAME=""
 RESULT_BACKUP=""
 BACKUP_WANTED=0
+BACKUP_FAILED=0
 
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
@@ -416,13 +417,17 @@ answers() {
 # Before a switch whose saved-data verdict is "changes", with everything stopped so no write is half
 # done, copy what the new bundle may migrate: the database with its write-ahead log, the knowledge
 # folder and the format marker. Restoring the copy is the person's step.
+# A clone (cp -c) shares blocks, so a database of hundreds of megabytes copies in milliseconds
+# (privateCopy in src/core/storage/privateCopy.ts); a volume that cannot clone gets a full copy.
 backup_data() {
   local dest="$RUN_DIR/data-backup" f
   mkdir -p "$dest" || return 1
   for f in firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json; do
-    if [[ -e "$DATA_DIR/$f" ]]; then cp -p "$DATA_DIR/$f" "$dest/$f" || return 1; fi
+    if [[ -e "$DATA_DIR/$f" ]]; then cp -cp "$DATA_DIR/$f" "$dest/$f" 2>/dev/null || cp -p "$DATA_DIR/$f" "$dest/$f" || return 1; fi
   done
-  if [[ -d "$DATA_DIR/knowledge" ]]; then cp -Rp "$DATA_DIR/knowledge" "$dest/knowledge" || return 1; fi
+  if [[ -d "$DATA_DIR/knowledge" ]]; then
+    cp -cRp "$DATA_DIR/knowledge" "$dest/knowledge" 2>/dev/null || { rm -rf "$dest/knowledge"; cp -Rp "$DATA_DIR/knowledge" "$dest/knowledge" || return 1; }
+  fi
   RESULT_BACKUP="$dest"
   say "copied the database, knowledge folder and format marker to $dest"
 }
@@ -438,6 +443,7 @@ switch_once() { # switch_once <aside name> <incoming>
   if [[ "$BACKUP_WANTED" -eq 1 ]]; then
     BACKUP_WANTED=0
     if ! backup_data; then
+      BACKUP_FAILED=1
       say "could not copy the saved data; nothing was renamed, putting back what was stopped"
       start_agents || true
       open_window "$LIVE"
@@ -488,6 +494,10 @@ engine() { # the switch, in this process
     RESULT_PROBE="yes: v2 answered twice within ${ANSWER_TIMEOUT}s"
     finish switched 0 "Infinitary.app is now $v2_version; $(basename "$aside") is the build it replaced"
   fi
+  if [[ "$rc" -eq 2 && "$BACKUP_FAILED" -eq 1 ]]; then
+    RESULT_PROBE="not tried"
+    finish failed 1 "the saved data could not be copied before the switch (see the log); nothing was renamed, and the old agents were started again"
+  fi
   if [[ "$rc" -eq 2 ]]; then
     RESULT_PROBE="not tried"
     finish failed 1 "the switch could not stop everything running from the old bundle, or a rename failed; nothing was renamed or the names were put back, and the old agents were started again"
@@ -509,7 +519,14 @@ engine() { # the switch, in this process
   fi
   FACTS_VERDICT=""
   read_facts "$LIVE"
-  [[ "$FACTS_VERDICT" != "refuses" ]] || RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering. ${RESULT_BACKUP:+Restore it from the copy at $RESULT_BACKUP (database, knowledge folder and format marker, taken before the switch).}"
+  if [[ "$FACTS_VERDICT" == "refuses" ]]; then
+    RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering."
+    if [[ -n "$RESULT_BACKUP" ]]; then
+      RESULT_NOTE="$RESULT_NOTE Restore the copy at $RESULT_BACKUP, taken before the switch, by the steps in docs/rebuild.md, \"Restoring the copy\"."
+    else
+      RESULT_NOTE="$RESULT_NOTE No copy of the saved data was taken (its format was not known to change); the data folder holds the only version."
+    fi
+  fi
   finish rolled-back 3 "v2 did not answer within ${ANSWER_TIMEOUT}s and the switch was reversed: Infinitary.app is $v1_version again and v2 is kept as $(basename "$target")"
 }
 
@@ -686,6 +703,7 @@ cmd_switch() {
   v1_version="$(bundle_version "$LIVE")"
   say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until nothing runs from Infinitary.app ($v1_version)"
   say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents$([[ -n "$(window_pids "$LIVE")" ]] && echo ', reopen the window')"
+  if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any rename, with everything stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
   say "      if it does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
   if [[ "$DRY_RUN" -eq 1 ]]; then say "dry run: nothing was changed"; return 0; fi
 

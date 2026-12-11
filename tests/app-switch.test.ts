@@ -595,6 +595,12 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(readFileSync(join(copy, "firstmate.db-wal"), "utf8")).toBe("write-ahead log");
     expect(readFileSync(join(copy, "knowledge/knowledge.db"), "utf8")).toBe("knowledge database");
     expect(treeDigest(w.data)).toBe(before);
+    // The copy comes with everything stopped and before the rename and before v2's agents start.
+    const log = readFileSync(String(readResult(w.apps).log), "utf8");
+    const at = (text: string) => log.indexOf(text);
+    expect(at("copied the database")).toBeGreaterThan(at("nothing runs from"));
+    expect(at("copied the database")).toBeLessThan(at("renamed:"));
+    expect(at("copied the database")).toBeLessThan(at("started agent"));
   });
 
   it("takes no copy of the saved data when the format is unchanged", () => {

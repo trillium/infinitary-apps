@@ -127,7 +127,7 @@ The verdict is one of:
    The job writes its result for a refusal too, and unloads itself as its last act.
 3. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
    A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and starts the agents back.
-4. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename; a copy that fails stops the switch before any rename and starts the agents back.
+4. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and starts the agents back.
    `result.json` names the copy in `dataBackup`; restoring it is the person's step, and the script never writes to the data folder.
    It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
 5. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and reopens the window if it was open.
@@ -144,6 +144,12 @@ A rolled-back result also says if v1 now refuses the data because v2 changed it 
 
 The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you.
 Both go through the same verification and saved-data check, so a rollback after v2 changed the format is refused with the reason, not started.
+
+### Restoring the copy
+
+The copy is a restore point for the person to use; the script never restores it.
+Copying its files back as they stand is unsafe while an agent is loaded, because launchd can reopen the database mid-copy, and a `-wal` file that v2 left beside a database the copy lacks one for is replayed onto the restored database, bringing back the migration the older bundle refuses.
+So a restore is: boot out both agents, replace `firstmate.db`, `saved-data-format.json` and `knowledge/` in the data folder with the copy, delete any `-wal` or `-shm` beside either database that the copy does not hold, then bootstrap the agents.
 
 ### What a crewmate does
 

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "use-when-line-on-every-account-row",
+      "kind": "feature",
+      "title": "Say when each account may serve",
+      "body": "Every account row, on this computer and on a computer that runs work, now has a Use when line. Choose By the rules below or Only when I say, then add conditions: hours and days, a share of the week to keep for you, a share to use each stretch, how many agents at once, nobody at the computers, or whose work. The row's tag says what holds the account, such as waits for 11 PM or full · 3 of 3, and Prefer for crew work now lasts for an hour or until you switch back.",
+      "area": "subscriptions",
+      "noPicture": "The change is a line, a tag and a small editor under each account row, and a release has not ranked it as a highlight, so no hero picture pair is kept yet.",
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

@@ -164,6 +164,7 @@
    account's name, as the row's own facts read. Only a failed check takes a
    warning color. */
 .fm-subs-model-check,
+.fm-subs-usewhen,
 .fm-subs-panel {
   padding-inline: calc(var(--space-4) + 6px + 14px + 112px + 14px) var(--space-4);
 }
@@ -180,6 +181,33 @@
   padding-block: 2px 14px;
 }
 
+/* Use when's line under every row (docs/use-when.md, "In Settings"): the rule in
+   a few words, which opens its editor, and the agents working on the account. */
+.fm-subs-usewhen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-4);
+  padding-block: 0 9px;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-subs-usewhen-open {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.fm-subs-usewhen-open b {
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
 /* A panel's own aside takes the panel's padding. */
 .fm-subs-panel > .fm-connect-aside {
   padding: 0;
@@ -187,13 +215,17 @@
 
 /* Under a grouped row the name sits past its stop, and the group's rail runs
    on through the line or panel to the next row's stop. */
-:is(.fm-subs-model-check, .fm-subs-panel)[data-one-active-line] {
+:is(.fm-subs-model-check, .fm-subs-usewhen, .fm-subs-panel)[data-one-active-line] {
   --fm-subs-name-start: calc(var(--space-4) + 6px + 14px + 112px + 14px);
   position: relative;
   padding-inline-start: calc(var(--fm-subs-name-start) + 24px);
 }
 
-:is(.fm-subs-model-check, .fm-subs-panel)[data-one-active-line="through"]::before {
+:is(
+  .fm-subs-model-check,
+  .fm-subs-usewhen,
+  .fm-subs-panel
+)[data-one-active-line="through"]::before {
   content: "";
   position: absolute;
   inset-inline-start: calc(var(--fm-subs-name-start) + 6px);
@@ -373,10 +405,11 @@ button.fm-subs-stop:hover {
    the provider name joins the label ("Codex · Personal"). */
 @container (max-width: 640px) {
   .fm-subs-model-check,
+  .fm-subs-usewhen,
   .fm-subs-panel {
     padding-inline-start: calc(var(--space-4) + 6px + 14px);
   }
-  :is(.fm-subs-model-check, .fm-subs-panel)[data-one-active-line] {
+  :is(.fm-subs-model-check, .fm-subs-usewhen, .fm-subs-panel)[data-one-active-line] {
     --fm-subs-name-start: calc(var(--space-4) + 6px + 14px);
   }
   .fm-subs-row {

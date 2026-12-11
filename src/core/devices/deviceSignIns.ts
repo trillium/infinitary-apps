@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { hasSince16, speaksCustomApi } from "@shared/contractFeatures";
 import type { CustomHomeDefinition } from "@shared/customApiFile";
@@ -130,6 +131,12 @@ export type DeviceSignInsOptions = {
    * of the home's connections on their copies there (`withBudgetRows`).
    */
   laid?: (signIns: ComputerSignIns | null) => ComputerSignIns | null;
+  /**
+   * The Use when rule this Mac keeps for a computer's account, which only the
+   * home keeps (docs/use-when.md): laid on the rows of `view()`, so Settings
+   * and the phone read it beside the account.
+   */
+  useWhenOf?: (deviceId: string, accountId: string) => AccountUseWhen | undefined;
   /** The one reach value (`reachFrom`). Absent, out of reach. */
   reachOf?: (deviceId: string) => ComputerReach;
   /** Whether the home follows that computer's update now (`Computers.updatingOf`); absent, never. */
@@ -205,7 +212,7 @@ export class DeviceSignIns {
         ...(this.takesSavedReset(device.id) ? { savedReset: true } : {}),
         ...(this.takesAutoSavedResets(device.id) ? { autoSavedResets: true } : {}),
         accountSettings: this.takesAccountSettings(device.id),
-        signIns: this.narrowed(said?.signIns ?? null),
+        signIns: this.withUseWhen(device.id, this.narrowed(said?.signIns ?? null)),
         flows: [...this.running.values()]
           .filter((flow) => flow.deviceId === device.id)
           .map(({ name: _name, ...flow }) => flow),
@@ -1209,6 +1216,19 @@ export class DeviceSignIns {
     for (const [id, running] of this.running)
       if (running.phase === "running") this.end(id, { kind: "ended", outcome: "cancelled" });
     this.running.clear();
+  }
+
+  /** A computer's account rows with the Use when rule this Mac keeps for each. */
+  private withUseWhen(deviceId: string, signIns: ComputerSignIns | null): ComputerSignIns | null {
+    const ruleOf = this.options.useWhenOf;
+    if (!signIns || !ruleOf) return signIns;
+    return {
+      ...signIns,
+      accounts: signIns.accounts.map((account) => {
+        const useWhen = ruleOf(deviceId, account.id);
+        return useWhen ? { ...account, useWhen } : account;
+      }),
+    };
   }
 
   /** What a computer said, its lists narrowed behind this Mac's rules. */

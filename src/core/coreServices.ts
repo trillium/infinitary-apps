@@ -1,3 +1,4 @@
+import type { UseWhenStates } from "@shared/accountUseWhen";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
@@ -143,6 +144,11 @@ export type CoreServices = {
   someoneHere: SomeoneHere;
   auth: PiAuthService;
   vault: AccountVault;
+  /**
+   * Every account's Use when state as the pick reads it now, by account key
+   * (`accountKeyOn`), on this Mac and on each computer that runs work.
+   */
+  ruleStates: () => UseWhenStates;
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

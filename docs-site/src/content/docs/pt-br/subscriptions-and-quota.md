@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "8049cabb52c45143"
+    "2d9218d286ccb963"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -209,6 +209,11 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
 - **Pausada** para todo o trabalho nesta conta enquanto o interruptor estiver ligado.
 - **Usar em** define quais projetos podem usar esta conta: **Todos os projetos**, o padrão, ou **Projetos escolhidos**, que você marca numa lista que se abre embaixo da linha.
   Uma conta limitada mostra quantos são, por exemplo **2 projetos**.
+- **Usar quando** define quando esta conta pode servir, em uma linha sob cada linha de conta neste computador e em cada computador que executa trabalho: **Pelas regras abaixo** ou **Só quando eu disser**.
+  Em **Pelas regras abaixo**, **Adicionar uma condição** oferece estes tipos: **Horas e dias**, **Guardar uma parte para você**, **Até uma parte por período**, **Agentes ao mesmo tempo**, **Ninguém por perto**, **De quem é o trabalho**; uma conta só serve enquanto todas as condições valem, e cada uma tem um botão para removê-la.
+  A etiqueta da linha diz o que segura a conta agora, como **espera até 23:00** ou **cheia · 3 de 3**, e a linha mostra quantos agentes trabalham nela.
+  O menu oferece **Preferir para o trabalho da tripulação por uma hora** e **Preferir para o trabalho da tripulação até eu voltar**, e **Voltar às regras** volta às regras.
+  **Por que esta conta** no menu diz qual regra pulou a conta.
 - **Desconectar** remove a conta do Infinitary.
 
 O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, neste computador e nos seus outros computadores.

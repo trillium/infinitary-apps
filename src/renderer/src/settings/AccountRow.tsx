@@ -1,4 +1,5 @@
 import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
+import type { PreferFor } from "@shared/accountUseWhen";
 import type { AccountBudget } from "@shared/budget";
 import { hereAs } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
@@ -9,6 +10,8 @@ import { useEffect, useState } from "react";
 import { SpendLine } from "../accounts/AccountSpend";
 import { rowSaysMonth } from "../accounts/accountSpendWords";
 import { menuItemForUseOn, type UseOnOffer, UseOnPanel, UseOnTag } from "../accounts/UseOnPanel";
+import { UseWhenEditor, type UseWhenOffer, UseWhenTag } from "../accounts/UseWhenPanel";
+import { preferWords, ruleSummary, whyWords } from "../accounts/useWhenWords";
 import type { RowMenuItem } from "../design";
 import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -267,6 +270,8 @@ export function AccountRow({
   modelCheck,
   useOn,
   onAnswerUseOn,
+  useWhen,
+  onPrefer,
   reader,
   budget,
   off = {},
@@ -321,6 +326,10 @@ export function AccountRow({
   /** Its Use on item and checklist (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
   useOn?: UseOnOffer;
   onAnswerUseOn?: () => void;
+  /** Its Use when line, tag and editor (docs/use-when.md, "In Settings"); absent where the row offers none. */
+  useWhen?: UseWhenOffer;
+  /** Prefers it for crew work for an hour, or until switched back; absent for a provider that runs one account at a time. */
+  onPrefer?: (preferFor: PreferFor) => void;
   /**
    * Its allowance reader (docs/quota.md, "An allowance reader"), saved on
    * the computer the account is on: absent where the row offers none.
@@ -357,6 +366,8 @@ export function AccountRow({
   const [renameValue, setRenameValue] = useState(account.label);
   const [resetArmed, setResetArmed] = useState(false);
   const [useOnOpen, setUseOnOpen] = useState(false);
+  const [useWhenOpen, setUseWhenOpen] = useState(false);
+  const [whyOpen, setWhyOpen] = useState(false);
   useEffect(() => {
     if (renaming) setRenameValue(account.label);
   }, [renaming, account.label]);
@@ -417,13 +428,44 @@ export function AccountRow({
   );
   const items: RowMenuItem[] = accountMenu(
     [
-      own.prefer,
+      ...(useWhen && onPrefer && !account.pinned && !isOneActiveProvider(account.providerId)
+        ? [
+            {
+              id: "prefer-hour",
+              label: m.settingsUseWhenMenuPreferHour(),
+              onSelect: () => onPrefer("hour"),
+              ...(off.settings ? { detail: off.settings, disabled: true } : {}),
+            },
+            {
+              id: "prefer-switched",
+              label: m.settingsUseWhenMenuPreferSwitched(),
+              onSelect: () => onPrefer("switched"),
+              ...(off.settings ? { detail: off.settings, disabled: true } : {}),
+            },
+          ]
+        : [own.prefer]),
       useOn ? menuItemForUseOn(account.useOn, () => setUseOnOpen(true), useOn.off) : null,
+      useWhen
+        ? {
+            id: "use-when",
+            label: m.settingsUseWhenMenuUseWhen(),
+            detail: useWhen.off ?? ruleSummary(useWhen.rule),
+            ...(useWhen.off ? { disabled: true } : {}),
+            onSelect: () => setUseWhenOpen(true),
+          }
+        : null,
       onKeepGoing ? keepGoingItem(account, quotaRow, onKeepGoing, off.keepGoing) : null,
       onUseSavedResets ? autoResetsItem(account, onUseSavedResets, off.autoResets) : null,
       own.paused,
     ],
     [
+      useWhen
+        ? {
+            id: "why-account",
+            label: m.settingsUseWhenMenuWhy(),
+            onSelect: () => setWhyOpen(true),
+          }
+        : null,
       reader ? readerItem(account.id, off.reader) : null,
       budget ? budgetItem(account.id, account.budget) : null,
       onUseSavedReset ? savedResetItem(quotaRow, onUseSavedReset, off.savedReset) : null,
@@ -580,6 +622,7 @@ export function AccountRow({
                     </AccountMark>
                   )}
                   {useOn && <UseOnTag useOn={account.useOn} projects={useOn.projects} />}
+                  {useWhen && <UseWhenTag state={useWhen.state} rule={useWhen.rule} />}
                 </span>
                 <span className="fm-subs-sub">{view.sub}</span>
                 {seat?.place === "first" && (
@@ -678,6 +721,68 @@ export function AccountRow({
           {modelCheck.state === "running"
             ? m.settingsSubscriptionsModelCheckRunning()
             : modelCheck.text}
+        </div>
+      )}
+      {useWhen && (
+        <div
+          className="fm-subs-usewhen"
+          data-use-when-line={account.id}
+          data-one-active-line={railUnder(seat)}
+        >
+          <button
+            type="button"
+            className="fm-subs-usewhen-open"
+            aria-expanded={useWhenOpen}
+            disabled={Boolean(useWhen.off)}
+            onClick={() => setUseWhenOpen((open) => !open)}
+          >
+            {m.settingsUseWhenLabel()} <b>{ruleSummary(useWhen.rule)}</b> ▾
+          </button>
+          {useWhen.state && useWhen.state.agents > 0 && (
+            <span data-use-when-agents="">
+              {m.settingsUseWhenAgentsNow({ count: String(useWhen.state.agents) })}
+            </span>
+          )}
+        </div>
+      )}
+      {useWhen && account.pinned && !isOneActiveProvider(account.providerId) && (
+        <div
+          className="fm-subs-usewhen"
+          data-use-when-preferred={account.id}
+          data-one-active-line={railUnder(seat)}
+        >
+          <span>{preferWords(useWhen.preferEnd)}</span>
+          {useWhen.onSwitchBack && (
+            <Button variant="ghost" size="sm" onClick={() => void useWhen.onSwitchBack?.()}>
+              {m.settingsUseWhenSwitchBack()}
+            </Button>
+          )}
+        </div>
+      )}
+      {useWhen && useWhenOpen && (
+        <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
+          <UseWhenEditor
+            account={account.label}
+            rule={useWhen.rule}
+            onSave={useWhen.onSave}
+            onClose={() => setUseWhenOpen(false)}
+          />
+        </div>
+      )}
+      {useWhen && whyOpen && (
+        <div
+          className="fm-subs-panel"
+          data-use-when-why={account.id}
+          data-one-active-line={railUnder(seat)}
+          style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}
+        >
+          <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", flex: 1, minWidth: 0 }}>
+            <b>{m.settingsUseWhenWhyTitle()}</b>{" "}
+            {whyWords(useWhen.state, useWhen.rule, account.pinned)}
+          </span>
+          <Button variant="ghost" size="sm" onClick={() => setWhyOpen(false)}>
+            {m.settingsUseWhenDone()}
+          </Button>
         </div>
       )}
       {(useOnOpen || onAnswerUseOn) && useOn && (

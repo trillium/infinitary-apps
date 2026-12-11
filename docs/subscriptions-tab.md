@@ -98,6 +98,10 @@ From the keyboard, Tab from the model's dropdown reaches the account's, which dr
 It is a setting chosen now and then rather than an action a person repeats, so it adds no command, as First mate model adds none.
 `SubscriptionsTab.test.ts` and `intelligenceBoard.test.tsx` own the choices and the picker's words; `tests/e2e/subscriptions-instruments.spec.ts` owns the journey, driven by keys, and `tests/e2e/phase5-quota.spec.ts` the crew pin's.
 
+## Use when
+
+Every row carries a Use when line under it, with a tag beside the name, an Agents working count, an editor, and in the row menu Prefer for crew work for an hour or until switched back and Why this account; `docs/use-when.md`, "In Settings", owns the behavior.
+
 ## Use on
 
 Every connected account has a Use on setting: All projects, the default, or Selected projects, a list of project ids (`useOn` on the account; `src/shared/accountUseOn.ts`).

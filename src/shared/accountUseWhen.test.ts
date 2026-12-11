@@ -63,6 +63,8 @@ describe("evaluateUseWhen", () => {
     expect(evaluateUseWhen(keep, facts())).toEqual({
       ok: false,
       why: "keep 40% left: no reading",
+      by: { k: "keep", pct: 40 },
+      noReading: true,
     });
   });
 
@@ -111,6 +113,7 @@ describe("evaluateUseWhen", () => {
     expect(evaluateUseWhen(cap, facts({ agents: 3 }))).toEqual({
       ok: false,
       why: "at most 3 agents at once",
+      by: { k: "agents", max: 3 },
     });
   });
 
@@ -140,12 +143,17 @@ describe("evaluateUseWhen", () => {
     expect(evaluateUseWhen(both, facts({ longestLeft: 90 }))).toEqual({
       ok: false,
       why: "only the first mate",
+      by: { k: "only", who: "firstmate" },
     });
   });
 
   it("serves an Only when I say account only while preferred, and only crew work prefers", () => {
     const say: AccountUseWhen = { use: "say", when: [{ k: "agents", max: 1 }] };
-    expect(evaluateUseWhen(say, facts())).toEqual({ ok: false, why: "only when you say" });
+    expect(evaluateUseWhen(say, facts())).toEqual({
+      ok: false,
+      why: "only when you say",
+      by: "say",
+    });
     expect(evaluateUseWhen(say, facts({ preferred: true })).ok).toBe(true);
     expect(evaluateUseWhen(say, facts({ preferred: true, kind: "firstmate" })).ok).toBe(false);
     // Its agent cap holds even while preferred.
@@ -163,6 +171,32 @@ describe("evaluateUseWhen", () => {
       evaluateUseWhen(strict, facts({ preferred: true, longestLeft: 10, hereNow: true })).ok,
     ).toBe(true);
     expect(evaluateUseWhen(strict, facts({ preferred: true, agents: 2 })).ok).toBe(false);
+  });
+});
+
+describe("the condition that holds an account", () => {
+  // FORK-223 part rules-settings: a row's tag and Why this account name the
+  // condition that skipped it, so the verdict carries it.
+  it("names the condition, what it read and when it opens", () => {
+    const night = rule(
+      { k: "hours", from: 23, to: 7, days: "every" },
+      { k: "stretch", points: 10 },
+    );
+    const hours = evaluateUseWhen(night, facts({ now: at(19, 14) }));
+    expect(hours).toMatchObject({ ok: false, by: { k: "hours", from: 23, to: 7 } });
+    expect(hours.ok === false && hours.until).toBe(at(19, 23).getTime());
+    const baseline = { stretch: at(19, 23).getTime(), left: 80 };
+    expect(
+      evaluateUseWhen(night, facts({ now: at(20, 1), longestLeft: 68, stretchBaseline: baseline })),
+    ).toMatchObject({ ok: false, by: { k: "stretch", points: 10 }, used: 12 });
+    expect(evaluateUseWhen(rule({ k: "agents", max: 3 }), facts({ agents: 3 }))).toMatchObject({
+      ok: false,
+      by: { k: "agents", max: 3 },
+    });
+    expect(evaluateUseWhen({ use: "say", when: [] }, facts())).toMatchObject({
+      ok: false,
+      by: "say",
+    });
   });
 });
 

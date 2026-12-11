@@ -107,6 +107,10 @@ function computerActions(
         account.pinned ? null : account.id,
         deviceId,
       ),
+    prefer: (account, preferFor) =>
+      window.infinitary.accounts.pin(account.providerId, account.id, deviceId, preferFor),
+    setUseWhen: (account, rule) =>
+      window.infinitary.accounts.setUseWhen(account.id, rule, deviceId),
     keepGoing: (account) =>
       window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits, deviceId),
     remove: (account) => window.infinitary.accounts.remove(account.id, deviceId),

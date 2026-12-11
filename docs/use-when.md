@@ -57,3 +57,14 @@ A running task whose account stops being allowed follows the captain's moving an
 
 The rules are kept at the home by account key (`accountKeyOn`: the account's id here, `<id>@<deviceId>` for a computer's) in the settings (`SettingsStore.accountUseWhen`), so a computer keeps nothing of them.
 `inf:accounts:use-when` saves one and `inf:accounts:use-when:read` reads them all; the first mate sets one with the asked action `account-use-when`, and `account-prefer` carries the end.
+
+## In Settings
+
+Settings, Intelligence, Subscriptions draws a Use when line under every account row, on this Mac and on each computer that runs work (`AccountRow`, `accounts/UseWhenPanel.tsx`, words in `accounts/useWhenWords.ts`).
+The line says the rule in a few words and opens an editor under the row: By the rules below or Only when I say, an Add a condition list of the six kinds (a kind already present is disabled), a remove button on each condition, Done, Cancel and Escape.
+Done saves through `inf:accounts:use-when`, with the computer's id for a computer's account; a By the rules rule with no condition saves as no rule.
+The window polls `inf:accounts:use-when:read` (`useUseWhen`, ten seconds while a row is open and after each save), which returns the rules, the preference ends and `state`, one `UseWhenState` per account key from `AccountSelector.ruleStates`: the crew verdict's `by`, `until`, `used` and `noReading`, the agents working on the account now, and whether it is preferred.
+The row's tag (`stateTag`) says what holds the account, none while its rules allow it; the row says `Agents working: N` while N is above zero.
+The row menu's Prefer for crew work offers for an hour and until I switch back (`inf:accounts:pin`'s `preferFor`), a preferred row says its end and offers Switch back to the rules, and Why this account opens a line naming the rule that skipped the account (`whyWords`).
+Every control is a native button, select or field, so each works from the keyboard.
+The phone reads the rule only: `AccountView.useWhen`, laid on by the home for its own accounts and by `DeviceSignIns.view` for a computer's, becomes a `Use when: …` mark on the row in the Intelligence page (`phonePages.ts`), as Use on is.

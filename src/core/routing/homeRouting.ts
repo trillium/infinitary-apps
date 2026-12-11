@@ -1,3 +1,4 @@
+import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -13,6 +14,7 @@ import type { AccountVault } from "../pi/accountVault";
 import { createModelCapabilityLookup } from "../pi/modelCapability";
 import type { PiAuthService } from "../pi/piAuth";
 import { piReasoningCapabilities } from "../pi/reasoning";
+import { accountKeyOn } from "../placed/placedAccounts";
 import type { QuotaService } from "../quota/quotaService";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { SomeoneHere } from "../someoneHere";
@@ -54,6 +56,8 @@ export type HomeRouting = {
    * once they exist: what each last said.
    */
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
+  /** Each account's Use when state on this Mac and on every computer, by account key. */
+  ruleStates: () => UseWhenStates;
 };
 
 export function startHomeRouting(options: {
@@ -283,9 +287,23 @@ export function startHomeRouting(options: {
     accounts,
     selectors,
     router,
+    ruleStates: () => {
+      const states: UseWhenStates = {};
+      const lay = (deviceId: string | null) => {
+        for (const [id, state] of Object.entries(selectors.at(deviceId).ruleStates()))
+          states[accountKeyOn(deviceId, id)] = state;
+      };
+      lay(null);
+      for (const device of computerSignIns.view?.() ?? []) lay(device.deviceId);
+      return states;
+    },
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();
       computerSignIns.lastSaid = (deviceId) => signIns.lastSaid(deviceId);
     },
   };
 }
+
+/** The saved Use when rule of the account `accountId` on a computer (or here, with no device). */
+export const useWhenOf = (settings: SettingsStore, deviceId: string | null, accountId: string) =>
+  settings.accountUseWhen()[accountKeyOn(deviceId, accountId)];

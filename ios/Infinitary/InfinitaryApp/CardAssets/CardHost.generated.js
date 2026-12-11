@@ -179228,6 +179228,2484 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show here`;
   }
+  function settingsUseWhenAgentsNow(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوكلاء العاملون: ${count}`;
+      case "de":
+        return `Agenten am Arbeiten: ${count}`;
+      case "es":
+        return `Agentes trabajando: ${count}`;
+      case "fr":
+        return `Agents au travail : ${count}`;
+      case "ja":
+        return `作業中のエージェント: ${count}`;
+      case "ko":
+        return `작업 중인 에이전트: ${count}`;
+      case "pt-BR":
+        return `Agentes trabalhando: ${count}`;
+      case "ru":
+        return `Агентов в работе: ${count}`;
+      case "vi":
+        return `Tác tử đang làm việc: ${count}`;
+      case "zh-Hans":
+        return `工作中的智能体：${count}`;
+      case "zh-Hant":
+        return `工作中的代理：${count}`;
+      case "en-XA":
+        return `[Åĝéñţš ŵöŕķîñĝ: ${count} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Agents working: ‬${count}`;
+    }
+    return `Agents working: ${count}`;
+  }
+  function settingsUseWhenAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دائمًا`;
+      case "de":
+        return `immer`;
+      case "es":
+        return `siempre`;
+      case "fr":
+        return `toujours`;
+      case "ja":
+        return `常に`;
+      case "ko":
+        return `항상`;
+      case "pt-BR":
+        return `sempre`;
+      case "ru":
+        return `всегда`;
+      case "vi":
+        return `luôn luôn`;
+      case "zh-Hans":
+        return `始终`;
+      case "zh-Hant":
+        return `一律`;
+      case "en-XA":
+        return `[áļŵáýš ~~]`;
+      case "ar-XB":
+        return `‮always‬`;
+    }
+    return `always`;
+  }
+  function settingsUseWhenCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function settingsUseWhenDaysEvery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "de":
+        return `täglich`;
+      case "es":
+        return `todos los días`;
+      case "fr":
+        return `tous les jours`;
+      case "ja":
+        return `毎日`;
+      case "ko":
+        return `매일`;
+      case "pt-BR":
+        return `todos os dias`;
+      case "ru":
+        return `каждый день`;
+      case "vi":
+        return `mỗi ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[éṽéŕý ðáý ~~~]`;
+      case "ar-XB":
+        return `‮every day‬`;
+    }
+    return `every day`;
+  }
+  function settingsUseWhenDaysWeekdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيام الأسبوع`;
+      case "de":
+        return `werktags`;
+      case "es":
+        return `entre semana`;
+      case "fr":
+        return `en semaine`;
+      case "ja":
+        return `平日`;
+      case "ko":
+        return `평일`;
+      case "pt-BR":
+        return `dias úteis`;
+      case "ru":
+        return `по будням`;
+      case "vi":
+        return `ngày thường`;
+      case "zh-Hans":
+        return `工作日`;
+      case "zh-Hant":
+        return `平日`;
+      case "en-XA":
+        return `[ŵééķðáýš ~~~]`;
+      case "ar-XB":
+        return `‮weekdays‬`;
+    }
+    return `weekdays`;
+  }
+  function settingsUseWhenDaysWeekends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عطلات نهاية الأسبوع`;
+      case "de":
+        return `am Wochenende`;
+      case "es":
+        return `fines de semana`;
+      case "fr":
+        return `le week-end`;
+      case "ja":
+        return `週末`;
+      case "ko":
+        return `주말`;
+      case "pt-BR":
+        return `fins de semana`;
+      case "ru":
+        return `по выходным`;
+      case "vi":
+        return `cuối tuần`;
+      case "zh-Hans":
+        return `周末`;
+      case "zh-Hant":
+        return `週末`;
+      case "en-XA":
+        return `[ŵééķéñðš ~~~]`;
+      case "ar-XB":
+        return `‮weekends‬`;
+    }
+    return `weekends`;
+  }
+  function settingsUseWhenDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Hecho`;
+      case "fr":
+        return `Terminé`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `Concluído`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function settingsUseWhenEditAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة شرط`;
+      case "de":
+        return `Bedingung hinzufügen`;
+      case "es":
+        return `Añadir una condición`;
+      case "fr":
+        return `Ajouter une condition`;
+      case "ja":
+        return `条件を追加`;
+      case "ko":
+        return `조건 추가`;
+      case "pt-BR":
+        return `Adicionar uma condição`;
+      case "ru":
+        return `Добавить условие`;
+      case "vi":
+        return `Thêm điều kiện`;
+      case "zh-Hans":
+        return `添加条件`;
+      case "zh-Hant":
+        return `新增條件`;
+      case "en-XA":
+        return `[Åðð á çöñðîţîöñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add a condition‬`;
+    }
+    return `Add a condition`;
+  }
+  function settingsUseWhenEditAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب أن تتحقق كلها:`;
+      case "de":
+        return `Alle diese müssen zutreffen:`;
+      case "es":
+        return `Deben cumplirse todas:`;
+      case "fr":
+        return `Toutes doivent être remplies :`;
+      case "ja":
+        return `すべて満たす必要があります:`;
+      case "ko":
+        return `모두 충족해야 합니다:`;
+      case "pt-BR":
+        return `Todas estas precisam valer:`;
+      case "ru":
+        return `Должны выполняться все:`;
+      case "vi":
+        return `Tất cả phải đúng:`;
+      case "zh-Hans":
+        return `以下条件须全部满足：`;
+      case "zh-Hant":
+        return `以下條件須全部滿足：`;
+      case "en-XA":
+        return `[Åļļ öƒ ţĥéšé ɱûšţ ĥöļð: ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All of these must hold:‬`;
+    }
+    return `All of these must hold:`;
+  }
+  function settingsUseWhenEditGroup(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما لـ ${account}`;
+      case "de":
+        return `Verwenden wenn für ${account}`;
+      case "es":
+        return `Usar cuando para ${account}`;
+      case "fr":
+        return `Utiliser quand pour ${account}`;
+      case "ja":
+        return `${account}の使用条件`;
+      case "ko":
+        return `${account}의 사용 조건`;
+      case "pt-BR":
+        return `Usar quando para ${account}`;
+      case "ru":
+        return `Использовать когда для ${account}`;
+      case "vi":
+        return `Dùng khi cho ${account}`;
+      case "zh-Hans":
+        return `${account}的使用时机`;
+      case "zh-Hant":
+        return `${account}的使用時機`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ ƒöŕ ${account} ~~~~~]`;
+      case "ar-XB":
+        return `‮Use when for ‬${account}`;
+    }
+    return `Use when for ${account}`;
+  }
+  function settingsUseWhenEditNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شروط: يمكنه العمل متى كان جاهزًا.`;
+      case "de":
+        return `Keine Bedingungen: Es darf laufen, sobald es bereit ist.`;
+      case "es":
+        return `Sin condiciones: puede funcionar siempre que esté lista.`;
+      case "fr":
+        return `Aucune condition : il peut tourner dès qu’il est prêt.`;
+      case "ja":
+        return `条件なし: 準備ができていればいつでも使えます。`;
+      case "ko":
+        return `조건 없음: 준비되면 언제든 쓸 수 있습니다.`;
+      case "pt-BR":
+        return `Sem condições: pode rodar sempre que estiver pronta.`;
+      case "ru":
+        return `Условий нет: он может работать, когда готов.`;
+      case "vi":
+        return `Không có điều kiện: nó có thể chạy bất cứ khi nào sẵn sàng.`;
+      case "zh-Hans":
+        return `没有条件：准备好就可以运行。`;
+      case "zh-Hant":
+        return `沒有條件：準備好就可以執行。`;
+      case "en-XA":
+        return `[Ñö çöñðîţîöñš: îţ ɱáý ŕûñ ŵĥéñéṽéŕ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No conditions: it may run whenever it is ready.‬`;
+    }
+    return `No conditions: it may run whenever it is ready.`;
+  }
+  function settingsUseWhenEditRules() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وفق القواعد أدناه`;
+      case "de":
+        return `Nach den Regeln unten`;
+      case "es":
+        return `Según las reglas de abajo`;
+      case "fr":
+        return `Selon les règles ci-dessous`;
+      case "ja":
+        return `下のルールに従う`;
+      case "ko":
+        return `아래 규칙대로`;
+      case "pt-BR":
+        return `Pelas regras abaixo`;
+      case "ru":
+        return `По правилам ниже`;
+      case "vi":
+        return `Theo các quy tắc bên dưới`;
+      case "zh-Hans":
+        return `按下面的规则`;
+      case "zh-Hant":
+        return `依下面的規則`;
+      case "en-XA":
+        return `[Ɓý ţĥé ŕûļéš ƀéļöŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮By the rules below‬`;
+    }
+    return `By the rules below`;
+  }
+  function settingsUseWhenEditSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط عندما أقول`;
+      case "de":
+        return `Nur wenn ich es sage`;
+      case "es":
+        return `Solo cuando yo lo diga`;
+      case "fr":
+        return `Seulement quand je le dis`;
+      case "ja":
+        return `私が指示したときだけ`;
+      case "ko":
+        return `내가 말할 때만`;
+      case "pt-BR":
+        return `Só quando eu disser`;
+      case "ru":
+        return `Только когда я скажу`;
+      case "vi":
+        return `Chỉ khi tôi nói`;
+      case "zh-Hans":
+        return `仅在我指定时`;
+      case "zh-Hant":
+        return `僅在我指定時`;
+      case "en-XA":
+        return `[Öñļý ŵĥéñ Î šáý ~~~~~]`;
+      case "ar-XB":
+        return `‮Only when I say‬`;
+    }
+    return `Only when I say`;
+  }
+  function settingsUseWhenEditSayHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل إلا أثناء تفضيلك له لعمل الطاقم، من قائمته أو بطلب ذلك من نائب القبطان.`;
+      case "de":
+        return `Es läuft nur, solange du es für Crew-Arbeit bevorzugst, über sein Menü oder indem du den ersten Offizier bittest.`;
+      case "es":
+        return `Solo funciona mientras lo prefieras para el trabajo de la tripulación, desde su menú o pidiéndoselo al primer oficial.`;
+      case "fr":
+        return `Il ne tourne que tant que vous le privilégiez pour le travail de l’équipage, depuis son menu ou en le demandant au second.`;
+      case "ja":
+        return `乗組員の作業で優先している間だけ動きます。メニューから、または一等航海士に頼んで設定します。`;
+      case "ko":
+        return `선원 작업에 우선 사용하도록 한 동안에만 쓰입니다. 메뉴에서 또는 일등항해사에게 부탁해 설정하세요.`;
+      case "pt-BR":
+        return `Só roda enquanto você a preferir para o trabalho da tripulação, pelo menu dela ou pedindo ao imediato.`;
+      case "ru":
+        return `Работает только пока вы предпочитаете его для экипажа — из его меню или попросив старпома.`;
+      case "vi":
+        return `Nó chỉ chạy khi bạn ưu tiên nó cho công việc thủy thủ đoàn, từ menu của nó hoặc nhờ thuyền phó.`;
+      case "zh-Hans":
+        return `仅在你把它设为优先用于船员工作时才会运行，可在其菜单中设置，或请大副代办。`;
+      case "zh-Hant":
+        return `僅在你把它設為優先用於船員工作時才會執行，可在其選單中設定，或請大副代辦。`;
+      case "en-XA":
+        return `[Îţ ŕûñš öñļý ŵĥîļé ýöû þŕéƒéŕ îţ ƒöŕ çŕéŵ ŵöŕķ, ƒŕöɱ îţš ɱéñû öŕ ƀý ášķîñĝ ţĥé ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It runs only while you prefer it for crew work, from its menu or by asking the first mate.‬`;
+    }
+    return `It runs only while you prefer it for crew work, from its menu or by asking the first mate.`;
+  }
+  function settingsUseWhenFieldAgents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقصى عدد من الوكلاء في آن واحد`;
+      case "de":
+        return `Höchstzahl Agenten gleichzeitig`;
+      case "es":
+        return `Máximo de agentes a la vez`;
+      case "fr":
+        return `Nombre maximal d’agents à la fois`;
+      case "ja":
+        return `同時エージェント数の上限`;
+      case "ko":
+        return `동시 에이전트 최대 수`;
+      case "pt-BR":
+        return `Máximo de agentes ao mesmo tempo`;
+      case "ru":
+        return `Максимум агентов одновременно`;
+      case "vi":
+        return `Số tác tử tối đa cùng lúc`;
+      case "zh-Hans":
+        return `同时运行的智能体上限`;
+      case "zh-Hant":
+        return `同時執行的代理上限`;
+      case "en-XA":
+        return `[Ṁöšţ áĝéñţš áţ öñçé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Most agents at once‬`;
+    }
+    return `Most agents at once`;
+  }
+  function settingsUseWhenFieldDays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأيام`;
+      case "de":
+        return `Tage`;
+      case "es":
+        return `Días`;
+      case "fr":
+        return `Jours`;
+      case "ja":
+        return `曜日`;
+      case "ko":
+        return `요일`;
+      case "pt-BR":
+        return `Dias`;
+      case "ru":
+        return `Дни`;
+      case "vi":
+        return `Ngày`;
+      case "zh-Hans":
+        return `日期`;
+      case "zh-Hant":
+        return `日期`;
+      case "en-XA":
+        return `[Ðáýš ~~]`;
+      case "ar-XB":
+        return `‮Days‬`;
+    }
+    return `Days`;
+  }
+  function settingsUseWhenFieldFrom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من`;
+      case "de":
+        return `Von`;
+      case "es":
+        return `Desde`;
+      case "fr":
+        return `De`;
+      case "ja":
+        return `開始`;
+      case "ko":
+        return `시작`;
+      case "pt-BR":
+        return `Das`;
+      case "ru":
+        return `С`;
+      case "vi":
+        return `Từ`;
+      case "zh-Hans":
+        return `从`;
+      case "zh-Hant":
+        return `從`;
+      case "en-XA":
+        return `[Ƒŕöɱ ~~]`;
+      case "ar-XB":
+        return `‮From‬`;
+    }
+    return `From`;
+  }
+  function settingsUseWhenFieldMinutes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدقائق دون وجود أحد`;
+      case "de":
+        return `Minuten ohne Anwesenheit`;
+      case "es":
+        return `Minutos sin nadie presente`;
+      case "fr":
+        return `Minutes sans personne`;
+      case "ja":
+        return `誰もいない分数`;
+      case "ko":
+        return `아무도 없는 시간(분)`;
+      case "pt-BR":
+        return `Minutos sem ninguém por perto`;
+      case "ru":
+        return `Минут без присутствия`;
+      case "vi":
+        return `Số phút không có ai`;
+      case "zh-Hans":
+        return `无人在场的分钟数`;
+      case "zh-Hant":
+        return `無人在場的分鐘數`;
+      case "en-XA":
+        return `[Ṁîñûţéš ŵîţĥ ñöƀöðý ĥéŕé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Minutes with nobody here‬`;
+    }
+    return `Minutes with nobody here`;
+  }
+  function settingsUseWhenFieldPct() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسبة المئوية من أسبوعه التي يُحتفظ بها`;
+      case "de":
+        return `Prozent seiner Woche, die bleiben`;
+      case "es":
+        return `Porcentaje de su semana que se guarda`;
+      case "fr":
+        return `Pourcentage de sa semaine à garder`;
+      case "ja":
+        return `確保する週の割合（%）`;
+      case "ko":
+        return `남겨 둘 주간 비율(%)`;
+      case "pt-BR":
+        return `Porcentagem da semana a guardar`;
+      case "ru":
+        return `Сколько процентов недели беречь`;
+      case "vi":
+        return `Phần trăm của tuần cần giữ lại`;
+      case "zh-Hans":
+        return `保留本周额度的百分比`;
+      case "zh-Hant":
+        return `保留本週額度的百分比`;
+      case "en-XA":
+        return `[Þéŕçéñţ öƒ îţš ŵééķ ţö ķééþ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Percent of its week to keep‬`;
+    }
+    return `Percent of its week to keep`;
+  }
+  function settingsUseWhenFieldPoints() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسبة المئوية من أسبوعه المسموح باستخدامها`;
+      case "de":
+        return `Prozent seiner Woche, die es nutzen darf`;
+      case "es":
+        return `Porcentaje de su semana que puede usar`;
+      case "fr":
+        return `Pourcentage de sa semaine utilisable`;
+      case "ja":
+        return `使ってよい週の割合（%）`;
+      case "ko":
+        return `사용할 수 있는 주간 비율(%)`;
+      case "pt-BR":
+        return `Porcentagem da semana que ela pode usar`;
+      case "ru":
+        return `Сколько процентов недели можно израсходовать`;
+      case "vi":
+        return `Phần trăm của tuần được phép dùng`;
+      case "zh-Hans":
+        return `可使用本周额度的百分比`;
+      case "zh-Hant":
+        return `可使用本週額度的百分比`;
+      case "en-XA":
+        return `[Þéŕçéñţ öƒ îţš ŵééķ îţ ɱáý ûšé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Percent of its week it may use‬`;
+    }
+    return `Percent of its week it may use`;
+  }
+  function settingsUseWhenFieldTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى`;
+      case "de":
+        return `Bis`;
+      case "es":
+        return `Hasta`;
+      case "fr":
+        return `À`;
+      case "ja":
+        return `終了`;
+      case "ko":
+        return `종료`;
+      case "pt-BR":
+        return `Às`;
+      case "ru":
+        return `До`;
+      case "vi":
+        return `Đến`;
+      case "zh-Hans":
+        return `到`;
+      case "zh-Hant":
+        return `到`;
+      case "en-XA":
+        return `[Ţö ~]`;
+      case "ar-XB":
+        return `‮To‬`;
+    }
+    return `To`;
+  }
+  function settingsUseWhenFieldWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل الذي يمكنه تنفيذه`;
+      case "de":
+        return `Arbeit, die es übernehmen darf`;
+      case "es":
+        return `Trabajo que puede hacer`;
+      case "fr":
+        return `Travail qu’il peut faire`;
+      case "ja":
+        return `担当できる作業`;
+      case "ko":
+        return `맡을 수 있는 작업`;
+      case "pt-BR":
+        return `Trabalho que ela pode fazer`;
+      case "ru":
+        return `Какую работу может выполнять`;
+      case "vi":
+        return `Công việc nó được làm`;
+      case "zh-Hans":
+        return `可承担的工作`;
+      case "zh-Hant":
+        return `可承擔的工作`;
+      case "en-XA":
+        return `[Ŵöŕķ îţ ɱáý ðö ~~~~~]`;
+      case "ar-XB":
+        return `‮Work it may do‬`;
+    }
+    return `Work it may do`;
+  }
+  function settingsUseWhenHintAgents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحسب أفراد الطاقم والمراجعات العاملة عليه، على كل حاسوب. تحتفظ المهمة الجارية بمكانها.`;
+      case "de":
+        return `Zählt Crewmitglieder und Reviews, die daran arbeiten, auf jedem Computer. Eine laufende Aufgabe behält ihren Platz.`;
+      case "es":
+        return `Cuenta tripulantes y revisiones que trabajan en ella, en todos los ordenadores. Una tarea en marcha conserva su hueco.`;
+      case "fr":
+        return `Compte les équipiers et les revues qui y travaillent, sur tous les ordinateurs. Une tâche en cours garde sa place.`;
+      case "ja":
+        return `すべてのコンピュータで、このアカウントで作業中の乗組員とレビューを数えます。実行中のタスクは枠を保ちます。`;
+      case "ko":
+        return `모든 컴퓨터에서 이 계정으로 일하는 선원과 리뷰를 셉니다. 실행 중인 작업은 자리를 유지합니다.`;
+      case "pt-BR":
+        return `Conta tripulantes e revisões trabalhando nela, em todos os computadores. Uma tarefa em andamento mantém sua vaga.`;
+      case "ru":
+        return `Считает членов экипажа и ревью, работающих на нём, на всех компьютерах. Выполняющаяся задача сохраняет своё место.`;
+      case "vi":
+        return `Đếm thủy thủ và các lượt review đang làm việc trên nó, ở mọi máy tính. Một tác vụ đang chạy giữ chỗ của nó.`;
+      case "zh-Hans":
+        return `统计所有电脑上使用它的船员和审阅。正在运行的任务保留其名额。`;
+      case "zh-Hant":
+        return `統計所有電腦上使用它的船員和審閱。正在執行的任務保留其名額。`;
+      case "en-XA":
+        return `[Çöûñţš çŕéŵɱáţéš áñð ŕéṽîéŵš ŵöŕķîñĝ öñ îţ, öñ éṽéŕý çöɱþûţéŕ. Å ŕûññîñĝ ţášķ ķééþš îţš šļöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Counts crewmates and reviews working on it, on every computer. A running task keeps its slot.‬`;
+    }
+    return `Counts crewmates and reviews working on it, on every computer. A running task keeps its slot.`;
+  }
+  function settingsUseWhenHintAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل إلا بعد ألا يكون أحد عند حواسيبك طوال هذه المدة.`;
+      case "de":
+        return `Läuft erst, wenn so lange niemand an deinen Computern war.`;
+      case "es":
+        return `Solo funciona cuando nadie ha estado en tus ordenadores durante este tiempo.`;
+      case "fr":
+        return `Ne tourne qu’après que personne n’a été à vos ordinateurs pendant ce temps.`;
+      case "ja":
+        return `あなたのコンピュータの前に、この時間だれもいなかった後にだけ動きます。`;
+      case "ko":
+        return `컴퓨터 앞에 이 시간 동안 아무도 없었던 뒤에만 쓰입니다.`;
+      case "pt-BR":
+        return `Só roda depois de ninguém ter estado nos seus computadores por esse tempo.`;
+      case "ru":
+        return `Работает только после того, как столько времени никого не было за вашими компьютерами.`;
+      case "vi":
+        return `Chỉ chạy sau khi không ai ở máy tính của bạn trong khoảng này.`;
+      case "zh-Hans":
+        return `仅在你的电脑前连续这么久无人之后才会运行。`;
+      case "zh-Hant":
+        return `僅在你的電腦前連續這麼久無人之後才會執行。`;
+      case "en-XA":
+        return `[Ŕûñš öñļý áƒţéŕ ñöƀöðý ĥáš ƀééñ áţ ýöûŕ çöɱþûţéŕš ţĥîš ļöñĝ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs only after nobody has been at your computers this long.‬`;
+    }
+    return `Runs only after nobody has been at your computers this long.`;
+  }
+  function settingsUseWhenHintHours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بتوقيت حاسوب نائب القبطان.`;
+      case "de":
+        return `In der Zeit des Computers deines ersten Offiziers.`;
+      case "es":
+        return `En la hora del ordenador de tu primer oficial.`;
+      case "fr":
+        return `À l’heure de l’ordinateur de votre second.`;
+      case "ja":
+        return `一等航海士のコンピュータの時刻です。`;
+      case "ko":
+        return `일등항해사 컴퓨터의 시간 기준입니다.`;
+      case "pt-BR":
+        return `No horário do computador do seu imediato.`;
+      case "ru":
+        return `По времени компьютера вашего старпома.`;
+      case "vi":
+        return `Theo giờ máy tính của thuyền phó của bạn.`;
+      case "zh-Hans":
+        return `以大副所在电脑的时间为准。`;
+      case "zh-Hant":
+        return `以大副所在電腦的時間為準。`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ'š ţîɱé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮In your first mate's computer's time.‬`;
+    }
+    return `In your first mate's computer's time.`;
+  }
+  function settingsUseWhenHintKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستريح عندما ينخفض أسبوعه إلى هذه النسبة أو أقل.`;
+      case "de":
+        return `Es ruht, sobald seine Woche auf diesen Anteil oder darunter fällt.`;
+      case "es":
+        return `Descansa cuando su semana baja a esta parte o menos.`;
+      case "fr":
+        return `Il se repose dès que sa semaine tombe à cette part ou moins.`;
+      case "ja":
+        return `週の残りがこの割合以下になると休みます。`;
+      case "ko":
+        return `주간 잔량이 이 비율 이하로 떨어지면 쉽니다.`;
+      case "pt-BR":
+        return `Ela descansa quando a semana cai a essa parte ou menos.`;
+      case "ru":
+        return `Он отдыхает, когда остаток недели падает до этой доли или ниже.`;
+      case "vi":
+        return `Nó nghỉ khi phần còn lại của tuần giảm xuống mức này hoặc thấp hơn.`;
+      case "zh-Hans":
+        return `本周剩余额度降到此比例或以下时，它就停用。`;
+      case "zh-Hant":
+        return `本週剩餘額度降到此比例或以下時，它就停用。`;
+      case "en-XA":
+        return `[Îţ ŕéšţš öñçé îţš ŵééķ ƒáļļš ţö ţĥîš šĥáŕé öŕ ƀéļöŵ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It rests once its week falls to this share or below.‬`;
+    }
+    return `It rests once its week falls to this share or below.`;
+  }
+  function settingsUseWhenHintStretchDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُحسب من قراءته عند بدء كل يوم.`;
+      case "de":
+        return `Gezählt ab seiner Messung zu Beginn jedes Tages.`;
+      case "es":
+        return `Se cuenta desde su lectura al empezar cada día.`;
+      case "fr":
+        return `Compté depuis son relevé au début de chaque jour.`;
+      case "ja":
+        return `毎日の開始時の読み取りから数えます。`;
+      case "ko":
+        return `매일 시작할 때의 수치부터 셉니다.`;
+      case "pt-BR":
+        return `Contado a partir da leitura no início de cada dia.`;
+      case "ru":
+        return `Считается от показаний в начале каждого дня.`;
+      case "vi":
+        return `Tính từ số đọc khi mỗi ngày bắt đầu.`;
+      case "zh-Hans":
+        return `从每天开始时的读数起算。`;
+      case "zh-Hant":
+        return `從每天開始時的讀數起算。`;
+      case "en-XA":
+        return `[Çöûñţéð ƒŕöɱ îţš ŕéáðîñĝ ŵĥéñ éáçĥ ðáý ƀéĝîñš. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Counted from its reading when each day begins.‬`;
+    }
+    return `Counted from its reading when each day begins.`;
+  }
+  function settingsUseWhenHintStretchNight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُحسب من قراءته عند بدء كل فترة من ساعاته.`;
+      case "de":
+        return `Gezählt ab seiner Messung zu Beginn jedes Zeitraums seiner Zeiten.`;
+      case "es":
+        return `Se cuenta desde su lectura al empezar cada tramo de sus horas.`;
+      case "fr":
+        return `Compté depuis son relevé au début de chaque plage de ses heures.`;
+      case "ja":
+        return `使用時間の各区間が始まったときの読み取りから数えます。`;
+      case "ko":
+        return `사용 시간 구간이 시작될 때의 수치부터 셉니다.`;
+      case "pt-BR":
+        return `Contado a partir da leitura no início de cada período do horário dela.`;
+      case "ru":
+        return `Считается от показаний в начале каждого промежутка его часов.`;
+      case "vi":
+        return `Tính từ số đọc khi mỗi khoảng giờ của nó bắt đầu.`;
+      case "zh-Hans":
+        return `从每个时段开始时的读数起算。`;
+      case "zh-Hant":
+        return `從每個時段開始時的讀數起算。`;
+      case "en-XA":
+        return `[Çöûñţéð ƒŕöɱ îţš ŕéáðîñĝ ŵĥéñ éáçĥ šţŕéţçĥ öƒ îţš ĥöûŕš ƀéĝîñš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Counted from its reading when each stretch of its hours begins.‬`;
+    }
+    return `Counted from its reading when each stretch of its hours begins.`;
+  }
+  function settingsUseWhenKindAgents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوكلاء في آن واحد`;
+      case "de":
+        return `Agenten gleichzeitig`;
+      case "es":
+        return `Agentes a la vez`;
+      case "fr":
+        return `Agents à la fois`;
+      case "ja":
+        return `同時のエージェント数`;
+      case "ko":
+        return `동시 에이전트`;
+      case "pt-BR":
+        return `Agentes ao mesmo tempo`;
+      case "ru":
+        return `Агентов одновременно`;
+      case "vi":
+        return `Tác tử cùng lúc`;
+      case "zh-Hans":
+        return `同时运行的智能体`;
+      case "zh-Hant":
+        return `同時執行的代理`;
+      case "en-XA":
+        return `[Åĝéñţš áţ öñçé ~~~~~]`;
+      case "ar-XB":
+        return `‮Agents at once‬`;
+    }
+    return `Agents at once`;
+  }
+  function settingsUseWhenKindAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد هنا`;
+      case "de":
+        return `Niemand da`;
+      case "es":
+        return `Nadie presente`;
+      case "fr":
+        return `Personne ici`;
+      case "ja":
+        return `誰もいないとき`;
+      case "ko":
+        return `아무도 없을 때`;
+      case "pt-BR":
+        return `Ninguém por perto`;
+      case "ru":
+        return `Никого нет`;
+      case "vi":
+        return `Không có ai ở đây`;
+      case "zh-Hans":
+        return `无人在场`;
+      case "zh-Hant":
+        return `無人在場`;
+      case "en-XA":
+        return `[Ñöƀöðý ĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Nobody here‬`;
+    }
+    return `Nobody here`;
+  }
+  function settingsUseWhenKindHours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الساعات والأيام`;
+      case "de":
+        return `Zeiten und Tage`;
+      case "es":
+        return `Horas y días`;
+      case "fr":
+        return `Heures et jours`;
+      case "ja":
+        return `時間帯と曜日`;
+      case "ko":
+        return `시간과 요일`;
+      case "pt-BR":
+        return `Horas e dias`;
+      case "ru":
+        return `Часы и дни`;
+      case "vi":
+        return `Giờ và ngày`;
+      case "zh-Hans":
+        return `时段和日期`;
+      case "zh-Hant":
+        return `時段與日期`;
+      case "en-XA":
+        return `[Ĥöûŕš áñð ðáýš ~~~~~]`;
+      case "ar-XB":
+        return `‮Hours and days‬`;
+    }
+    return `Hours and days`;
+  }
+  function settingsUseWhenKindKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاحتفاظ بحصة لك`;
+      case "de":
+        return `Anteil für dich zurückhalten`;
+      case "es":
+        return `Guardar una parte para ti`;
+      case "fr":
+        return `Garder une part pour vous`;
+      case "ja":
+        return `あなた用に残す割合`;
+      case "ko":
+        return `나를 위해 남길 비율`;
+      case "pt-BR":
+        return `Guardar uma parte para você`;
+      case "ru":
+        return `Беречь долю для вас`;
+      case "vi":
+        return `Giữ lại một phần cho bạn`;
+      case "zh-Hans":
+        return `为你保留一部分`;
+      case "zh-Hant":
+        return `為你保留一部分`;
+      case "en-XA":
+        return `[Ķééþ á šĥáŕé ƒöŕ ýöû ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep a share for you‬`;
+    }
+    return `Keep a share for you`;
+  }
+  function settingsUseWhenKindOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل مَن`;
+      case "de":
+        return `Wessen Arbeit`;
+      case "es":
+        return `De quién es el trabajo`;
+      case "fr":
+        return `Le travail de qui`;
+      case "ja":
+        return `誰の作業か`;
+      case "ko":
+        return `누구의 작업인지`;
+      case "pt-BR":
+        return `De quem é o trabalho`;
+      case "ru":
+        return `Чья работа`;
+      case "vi":
+        return `Công việc của ai`;
+      case "zh-Hans":
+        return `谁的工作`;
+      case "zh-Hant":
+        return `誰的工作`;
+      case "en-XA":
+        return `[Ŵĥöšé ŵöŕķ ~~~~]`;
+      case "ar-XB":
+        return `‮Whose work‬`;
+    }
+    return `Whose work`;
+  }
+  function settingsUseWhenKindStretch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى حصة في كل فترة`;
+      case "de":
+        return `Bis zu einem Anteil pro Zeitraum`;
+      case "es":
+        return `Hasta una parte por tramo`;
+      case "fr":
+        return `Jusqu’à une part par plage`;
+      case "ja":
+        return `時間帯ごとの上限`;
+      case "ko":
+        return `구간마다 최대 비율`;
+      case "pt-BR":
+        return `Até uma parte por período`;
+      case "ru":
+        return `До доли за каждый промежуток`;
+      case "vi":
+        return `Tối đa một phần mỗi khoảng`;
+      case "zh-Hans":
+        return `每个时段最多用一部分`;
+      case "zh-Hant":
+        return `每個時段最多用一部分`;
+      case "en-XA":
+        return `[Ûþ ţö á šĥáŕé éáçĥ šţŕéţçĥ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Up to a share each stretch‬`;
+    }
+    return `Up to a share each stretch`;
+  }
+  function settingsUseWhenLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما`;
+      case "de":
+        return `Verwenden wenn`;
+      case "es":
+        return `Usar cuando`;
+      case "fr":
+        return `Utiliser quand`;
+      case "ja":
+        return `使用条件`;
+      case "ko":
+        return `사용 조건`;
+      case "pt-BR":
+        return `Usar quando`;
+      case "ru":
+        return `Использовать когда`;
+      case "vi":
+        return `Dùng khi`;
+      case "zh-Hans":
+        return `使用时机`;
+      case "zh-Hant":
+        return `使用時機`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ ~~~]`;
+      case "ar-XB":
+        return `‮Use when‬`;
+    }
+    return `Use when`;
+  }
+  function settingsUseWhenMenuPreferHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التفضيل لعمل الطاقم لمدة ساعة`;
+      case "de":
+        return `Eine Stunde für Crew-Arbeit bevorzugen`;
+      case "es":
+        return `Preferir para el trabajo de la tripulación durante una hora`;
+      case "fr":
+        return `Privilégier pour le travail de l’équipage pendant une heure`;
+      case "ja":
+        return `乗組員の作業で1時間優先`;
+      case "ko":
+        return `한 시간 동안 선원 작업에 우선 사용`;
+      case "pt-BR":
+        return `Preferir para o trabalho da tripulação por uma hora`;
+      case "ru":
+        return `Предпочитать для экипажа на час`;
+      case "vi":
+        return `Ưu tiên cho công việc thủy thủ đoàn trong một giờ`;
+      case "zh-Hans":
+        return `优先用于船员工作一小时`;
+      case "zh-Hant":
+        return `優先用於船員工作一小時`;
+      case "en-XA":
+        return `[Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ ƒöŕ áñ ĥöûŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Prefer for crew work for an hour‬`;
+    }
+    return `Prefer for crew work for an hour`;
+  }
+  function settingsUseWhenMenuPreferSwitched() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التفضيل لعمل الطاقم حتى أعود`;
+      case "de":
+        return `Für Crew-Arbeit bevorzugen, bis ich zurückschalte`;
+      case "es":
+        return `Preferir para el trabajo de la tripulación hasta que vuelva atrás`;
+      case "fr":
+        return `Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière`;
+      case "ja":
+        return `元に戻すまで乗組員の作業で優先`;
+      case "ko":
+        return `되돌릴 때까지 선원 작업에 우선 사용`;
+      case "pt-BR":
+        return `Preferir para o trabalho da tripulação até eu voltar`;
+      case "ru":
+        return `Предпочитать для экипажа, пока я не верну`;
+      case "vi":
+        return `Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại`;
+      case "zh-Hans":
+        return `优先用于船员工作，直到我切换回来`;
+      case "zh-Hant":
+        return `優先用於船員工作，直到我切換回來`;
+      case "en-XA":
+        return `[Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ ûñţîļ Î šŵîţçĥ ƀáçķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Prefer for crew work until I switch back‬`;
+    }
+    return `Prefer for crew work until I switch back`;
+  }
+  function settingsUseWhenMenuUseWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما…`;
+      case "de":
+        return `Verwenden wenn …`;
+      case "es":
+        return `Usar cuando…`;
+      case "fr":
+        return `Utiliser quand…`;
+      case "ja":
+        return `使用条件…`;
+      case "ko":
+        return `사용 조건…`;
+      case "pt-BR":
+        return `Usar quando…`;
+      case "ru":
+        return `Использовать когда…`;
+      case "vi":
+        return `Dùng khi…`;
+      case "zh-Hans":
+        return `使用时机…`;
+      case "zh-Hant":
+        return `使用時機…`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ… ~~~]`;
+      case "ar-XB":
+        return `‮Use when…‬`;
+    }
+    return `Use when…`;
+  }
+  function settingsUseWhenMenuWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لماذا هذا الحساب`;
+      case "de":
+        return `Warum dieses Konto`;
+      case "es":
+        return `Por qué esta cuenta`;
+      case "fr":
+        return `Pourquoi ce compte`;
+      case "ja":
+        return `このアカウントの理由`;
+      case "ko":
+        return `이 계정인 이유`;
+      case "pt-BR":
+        return `Por que esta conta`;
+      case "ru":
+        return `Почему этот аккаунт`;
+      case "vi":
+        return `Vì sao tài khoản này`;
+      case "zh-Hans":
+        return `为何用这个账户`;
+      case "zh-Hant":
+        return `為何用這個帳號`;
+      case "en-XA":
+        return `[Ŵĥý ţĥîš áççöûñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Why this account‬`;
+    }
+    return `Why this account`;
+  }
+  function settingsUseWhenPreferHour(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ عمل الطاقم هنا حتى ${time2}، مهما كانت قواعده.`;
+      case "de":
+        return `Crew-Arbeit startet hier bis ${time2}, was auch seine Regeln sagen.`;
+      case "es":
+        return `El trabajo de la tripulación empieza aquí hasta las ${time2}, digan lo que digan sus reglas.`;
+      case "fr":
+        return `Le travail de l’équipage démarre ici jusqu’à ${time2}, quelles que soient ses règles.`;
+      case "ja":
+        return `${time2}まで、ルールにかかわらず乗組員の作業はここで始まります。`;
+      case "ko":
+        return `${time2}까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.`;
+      case "pt-BR":
+        return `O trabalho da tripulação começa aqui até ${time2}, digam o que disserem as regras.`;
+      case "ru":
+        return `До ${time2} работа экипажа начинается здесь, что бы ни говорили правила.`;
+      case "vi":
+        return `Công việc của thủy thủ đoàn bắt đầu ở đây đến ${time2}, bất kể quy tắc của nó.`;
+      case "zh-Hans":
+        return `到 ${time2} 为止，船员工作都从这里开始，不论其规则如何。`;
+      case "zh-Hant":
+        return `到 ${time2} 為止，船員工作都從這裡開始，不論其規則如何。`;
+      case "en-XA":
+        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ${time2}, ŵĥáţéṽéŕ îţš ŕûļéš šáý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew work starts here until ‬${time2}‮, whatever its rules say.‬`;
+    }
+    return `Crew work starts here until ${time2}, whatever its rules say.`;
+  }
+  function settingsUseWhenPreferSwitched() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.`;
+      case "de":
+        return `Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.`;
+      case "es":
+        return `El trabajo de la tripulación empieza aquí hasta que vuelvas atrás, digan lo que digan sus reglas.`;
+      case "fr":
+        return `Le travail de l’équipage démarre ici jusqu’à votre retour en arrière, quelles que soient ses règles.`;
+      case "ja":
+        return `元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。`;
+      case "ko":
+        return `되돌리기 전까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.`;
+      case "pt-BR":
+        return `O trabalho da tripulação começa aqui até você voltar, digam o que disserem as regras.`;
+      case "ru":
+        return `Пока вы не вернёте прежний порядок, работа экипажа начинается здесь, что бы ни говорили правила.`;
+      case "vi":
+        return `Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.`;
+      case "zh-Hans":
+        return `直到你切换回来，船员工作都从这里开始，不论其规则如何。`;
+      case "zh-Hant":
+        return `直到你切換回來，船員工作都從這裡開始，不論其規則如何。`;
+      case "en-XA":
+        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ýöû šŵîţçĥ ƀáçķ, ŵĥáţéṽéŕ îţš ŕûļéš šáý. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew work starts here until you switch back, whatever its rules say.‬`;
+    }
+    return `Crew work starts here until you switch back, whatever its rules say.`;
+  }
+  function settingsUseWhenRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة هذا الشرط`;
+      case "de":
+        return `Diese Bedingung entfernen`;
+      case "es":
+        return `Quitar esta condición`;
+      case "fr":
+        return `Retirer cette condition`;
+      case "ja":
+        return `この条件を削除`;
+      case "ko":
+        return `이 조건 삭제`;
+      case "pt-BR":
+        return `Remover esta condição`;
+      case "ru":
+        return `Удалить это условие`;
+      case "vi":
+        return `Xóa điều kiện này`;
+      case "zh-Hans":
+        return `删除此条件`;
+      case "zh-Hant":
+        return `移除此條件`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ţĥîš çöñðîţîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove this condition‬`;
+    }
+    return `Remove this condition`;
+  }
+  function settingsUseWhenSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط عندما أقول`;
+      case "de":
+        return `nur wenn ich es sage`;
+      case "es":
+        return `solo cuando yo lo diga`;
+      case "fr":
+        return `seulement quand je le dis`;
+      case "ja":
+        return `私が指示したときだけ`;
+      case "ko":
+        return `내가 말할 때만`;
+      case "pt-BR":
+        return `só quando eu disser`;
+      case "ru":
+        return `только когда я скажу`;
+      case "vi":
+        return `chỉ khi tôi nói`;
+      case "zh-Hans":
+        return `仅在我指定时`;
+      case "zh-Hant":
+        return `僅在我指定時`;
+      case "en-XA":
+        return `[öñļý ŵĥéñ Î šáý ~~~~~]`;
+      case "ar-XB":
+        return `‮only when I say‬`;
+    }
+    return `only when I say`;
+  }
+  function settingsUseWhenSumAgents(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوكلاء: ${count} كحد أقصى`;
+      case "de":
+        return `Agenten: höchstens ${count}`;
+      case "es":
+        return `agentes: como máximo ${count}`;
+      case "fr":
+        return `agents : au plus ${count}`;
+      case "ja":
+        return `エージェント: 最大${count}`;
+      case "ko":
+        return `에이전트: 최대 ${count}`;
+      case "pt-BR":
+        return `agentes: no máximo ${count}`;
+      case "ru":
+        return `агентов: не более ${count}`;
+      case "vi":
+        return `tác tử: tối đa ${count}`;
+      case "zh-Hans":
+        return `智能体：最多 ${count}`;
+      case "zh-Hant":
+        return `代理：最多 ${count}`;
+      case "en-XA":
+        return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+      case "ar-XB":
+        return `‮agents: at most ‬${count}`;
+    }
+    return `agents: at most ${count}`;
+  }
+  function settingsUseWhenSumAway(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غياب ${minutes} دقيقة`;
+      case "de":
+        return `${minutes} Min. abwesend`;
+      case "es":
+        return `ausente ${minutes} min`;
+      case "fr":
+        return `absent ${minutes} min`;
+      case "ja":
+        return `不在${minutes}分`;
+      case "ko":
+        return `자리 비움 ${minutes}분`;
+      case "pt-BR":
+        return `ausente ${minutes} min`;
+      case "ru":
+        return `отсутствие ${minutes} мин`;
+      case "vi":
+        return `vắng mặt ${minutes} phút`;
+      case "zh-Hans":
+        return `离开 ${minutes} 分钟`;
+      case "zh-Hant":
+        return `離開 ${minutes} 分鐘`;
+      case "en-XA":
+        return `[áŵáý ${minutes} ɱîñ ~~~]`;
+      case "ar-XB":
+        return `‮away ‬${minutes}‮ min‬`;
+    }
+    return `away ${minutes} min`;
+  }
+  function settingsUseWhenSumCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للطاقم فقط`;
+      case "de":
+        return `nur Crew`;
+      case "es":
+        return `solo tripulación`;
+      case "fr":
+        return `équipage seulement`;
+      case "ja":
+        return `乗組員のみ`;
+      case "ko":
+        return `선원만`;
+      case "pt-BR":
+        return `só tripulação`;
+      case "ru":
+        return `только экипаж`;
+      case "vi":
+        return `chỉ thủy thủ đoàn`;
+      case "zh-Hans":
+        return `仅船员`;
+      case "zh-Hant":
+        return `僅船員`;
+      case "en-XA":
+        return `[çŕéŵ öñļý ~~~]`;
+      case "ar-XB":
+        return `‮crew only‬`;
+    }
+    return `crew only`;
+  }
+  function settingsUseWhenSumFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان فقط`;
+      case "de":
+        return `nur erster Offizier`;
+      case "es":
+        return `solo primer oficial`;
+      case "fr":
+        return `second seulement`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사만`;
+      case "pt-BR":
+        return `só imediato`;
+      case "ru":
+        return `только старпом`;
+      case "vi":
+        return `chỉ thuyền phó`;
+      case "zh-Hans":
+        return `仅大副`;
+      case "zh-Hant":
+        return `僅大副`;
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮first mate only‬`;
+    }
+    return `first mate only`;
+  }
+  function settingsUseWhenSumHours(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}`;
+      case "de":
+        return `${from}–${to}`;
+      case "es":
+        return `${from}–${to}`;
+      case "fr":
+        return `${from}–${to}`;
+      case "ja":
+        return `${from}–${to}`;
+      case "ko":
+        return `${from}–${to}`;
+      case "pt-BR":
+        return `${from}–${to}`;
+      case "ru":
+        return `${from}–${to}`;
+      case "vi":
+        return `${from}–${to}`;
+      case "zh-Hans":
+        return `${from}–${to}`;
+      case "zh-Hant":
+        return `${from}–${to}`;
+      case "en-XA":
+        return `[${from}–${to} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}`;
+    }
+    return `${from}–${to}`;
+  }
+  function settingsUseWhenSumHoursDays(input2) {
+    const days = input2.days;
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}، ${days}`;
+      case "de":
+        return `${from}–${to}, ${days}`;
+      case "es":
+        return `${from}–${to}, ${days}`;
+      case "fr":
+        return `${from}–${to}, ${days}`;
+      case "ja":
+        return `${from}–${to}、${days}`;
+      case "ko":
+        return `${from}–${to}, ${days}`;
+      case "pt-BR":
+        return `${from}–${to}, ${days}`;
+      case "ru":
+        return `${from}–${to}, ${days}`;
+      case "vi":
+        return `${from}–${to}, ${days}`;
+      case "zh-Hans":
+        return `${from}–${to}，${days}`;
+      case "zh-Hant":
+        return `${from}–${to}，${days}`;
+      case "en-XA":
+        return `[${from}–${to}, ${days} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}‮, ‬${days}`;
+    }
+    return `${from}–${to}, ${days}`;
+  }
+  function settingsUseWhenSumKeep(input2) {
+    const pct = input2.pct;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر من ${pct}% متبقٍ`;
+      case "de":
+        return `über ${pct} % übrig`;
+      case "es":
+        return `más del ${pct} % restante`;
+      case "fr":
+        return `plus de ${pct} % restant`;
+      case "ja":
+        return `残り${pct}%超`;
+      case "ko":
+        return `${pct}% 초과 남음`;
+      case "pt-BR":
+        return `mais de ${pct}% restante`;
+      case "ru":
+        return `остаток больше ${pct}%`;
+      case "vi":
+        return `còn trên ${pct}%`;
+      case "zh-Hans":
+        return `剩余超过 ${pct}%`;
+      case "zh-Hant":
+        return `剩餘超過 ${pct}%`;
+      case "en-XA":
+        return `[áƀöṽé ${pct}% ļéƒţ ~~~~]`;
+      case "ar-XB":
+        return `‮above ‬${pct}‮% left‬`;
+    }
+    return `above ${pct}% left`;
+  }
+  function settingsUseWhenSumStretchDay(input2) {
+    const points = input2.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل يوم`;
+      case "de":
+        return `bis zu ${points} % pro Tag`;
+      case "es":
+        return `hasta ${points} % por día`;
+      case "fr":
+        return `jusqu’à ${points} % par jour`;
+      case "ja":
+        return `1日あたり最大${points}%`;
+      case "ko":
+        return `하루 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por dia`;
+      case "ru":
+        return `до ${points}% в день`;
+      case "vi":
+        return `tối đa ${points}% mỗi ngày`;
+      case "zh-Hans":
+        return `每天最多 ${points}%`;
+      case "zh-Hant":
+        return `每天最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ðáý ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a day‬`;
+    }
+    return `up to ${points}% a day`;
+  }
+  function settingsUseWhenSumStretchNight(input2) {
+    const points = input2.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل ليلة`;
+      case "de":
+        return `bis zu ${points} % pro Nacht`;
+      case "es":
+        return `hasta ${points} % por noche`;
+      case "fr":
+        return `jusqu’à ${points} % par nuit`;
+      case "ja":
+        return `1晩あたり最大${points}%`;
+      case "ko":
+        return `밤마다 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por noite`;
+      case "ru":
+        return `до ${points}% за ночь`;
+      case "vi":
+        return `tối đa ${points}% mỗi đêm`;
+      case "zh-Hans":
+        return `每晚最多 ${points}%`;
+      case "zh-Hant":
+        return `每晚最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ñîĝĥţ ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a night‬`;
+    }
+    return `up to ${points}% a night`;
+  }
+  function settingsUseWhenSwitchBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى القواعد`;
+      case "de":
+        return `Zu den Regeln zurückschalten`;
+      case "es":
+        return `Volver a las reglas`;
+      case "fr":
+        return `Revenir aux règles`;
+      case "ja":
+        return `ルールに戻す`;
+      case "ko":
+        return `규칙으로 되돌리기`;
+      case "pt-BR":
+        return `Voltar às regras`;
+      case "ru":
+        return `Вернуться к правилам`;
+      case "vi":
+        return `Chuyển lại theo quy tắc`;
+      case "zh-Hans":
+        return `切换回规则`;
+      case "zh-Hant":
+        return `切換回規則`;
+      case "en-XA":
+        return `[Šŵîţçĥ ƀáçķ ţö ţĥé ŕûļéš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Switch back to the rules‬`;
+    }
+    return `Switch back to the rules`;
+  }
+  function settingsUseWhenTagAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر غيابك`;
+      case "de":
+        return `wartet auf Abwesenheit`;
+      case "es":
+        return `espera a que no estés`;
+      case "fr":
+        return `attend votre absence`;
+      case "ja":
+        return `不在まで待機`;
+      case "ko":
+        return `자리 비움 대기`;
+      case "pt-BR":
+        return `espera você sair`;
+      case "ru":
+        return `ждёт вашего отсутствия`;
+      case "vi":
+        return `chờ bạn vắng mặt`;
+      case "zh-Hans":
+        return `等你离开`;
+      case "zh-Hant":
+        return `等你離開`;
+      case "en-XA":
+        return `[ŵáîţš ûñţîļ áŵáý ~~~~~~]`;
+      case "ar-XB":
+        return `‮waits until away‬`;
+    }
+    return `waits until away`;
+  }
+  function settingsUseWhenTagFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان فقط`;
+      case "de":
+        return `nur erster Offizier`;
+      case "es":
+        return `solo primer oficial`;
+      case "fr":
+        return `second seulement`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사만`;
+      case "pt-BR":
+        return `só imediato`;
+      case "ru":
+        return `только старпом`;
+      case "vi":
+        return `chỉ thuyền phó`;
+      case "zh-Hans":
+        return `仅大副`;
+      case "zh-Hant":
+        return `僅大副`;
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮first mate only‬`;
+    }
+    return `first mate only`;
+  }
+  function settingsUseWhenTagFull(input2) {
+    const agents = input2.agents;
+    const max = input2.max;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ممتلئ · ${agents} من ${max}`;
+      case "de":
+        return `voll · ${agents} von ${max}`;
+      case "es":
+        return `lleno · ${agents} de ${max}`;
+      case "fr":
+        return `plein · ${agents} sur ${max}`;
+      case "ja":
+        return `満員 · ${agents}/${max}`;
+      case "ko":
+        return `가득 참 · ${agents}/${max}`;
+      case "pt-BR":
+        return `cheia · ${agents} de ${max}`;
+      case "ru":
+        return `занято · ${agents} из ${max}`;
+      case "vi":
+        return `đầy · ${agents}/${max}`;
+      case "zh-Hans":
+        return `已满 · ${agents}/${max}`;
+      case "zh-Hant":
+        return `已滿 · ${agents}/${max}`;
+      case "en-XA":
+        return `[ƒûļļ · ${agents} öƒ ${max} ~~~~]`;
+      case "ar-XB":
+        return `‮full · ‬${agents}‮ of ‬${max}`;
+    }
+    return `full · ${agents} of ${max}`;
+  }
+  function settingsUseWhenTagHours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خارج ساعاته`;
+      case "de":
+        return `außerhalb der Zeiten`;
+      case "es":
+        return `fuera de horario`;
+      case "fr":
+        return `hors de ses heures`;
+      case "ja":
+        return `時間外`;
+      case "ko":
+        return `시간 외`;
+      case "pt-BR":
+        return `fora do horário`;
+      case "ru":
+        return `вне своих часов`;
+      case "vi":
+        return `ngoài giờ`;
+      case "zh-Hans":
+        return `不在时段内`;
+      case "zh-Hant":
+        return `不在時段內`;
+      case "en-XA":
+        return `[öûţšîðé îţš ĥöûŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮outside its hours‬`;
+    }
+    return `outside its hours`;
+  }
+  function settingsUseWhenTagKeeps(input2) {
+    const pct = input2.pct;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ بـ ${pct}%`;
+      case "de":
+        return `behält ${pct} %`;
+      case "es":
+        return `guarda ${pct} %`;
+      case "fr":
+        return `garde ${pct} %`;
+      case "ja":
+        return `${pct}%を確保`;
+      case "ko":
+        return `${pct}% 보존`;
+      case "pt-BR":
+        return `guarda ${pct}%`;
+      case "ru":
+        return `бережёт ${pct}%`;
+      case "vi":
+        return `giữ lại ${pct}%`;
+      case "zh-Hans":
+        return `保留 ${pct}%`;
+      case "zh-Hant":
+        return `保留 ${pct}%`;
+      case "en-XA":
+        return `[ķééþš ${pct}% ~~~]`;
+      case "ar-XB":
+        return `‮keeps ‬${pct}‮%‬`;
+    }
+    return `keeps ${pct}%`;
+  }
+  function settingsUseWhenTagNoReading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا قراءة`;
+      case "de":
+        return `keine Messung`;
+      case "es":
+        return `sin lectura`;
+      case "fr":
+        return `pas de relevé`;
+      case "ja":
+        return `読み取りなし`;
+      case "ko":
+        return `수치 없음`;
+      case "pt-BR":
+        return `sem leitura`;
+      case "ru":
+        return `нет данных`;
+      case "vi":
+        return `chưa có số đọc`;
+      case "zh-Hans":
+        return `无读数`;
+      case "zh-Hant":
+        return `無讀數`;
+      case "en-XA":
+        return `[ñö ŕéáðîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮no reading‬`;
+    }
+    return `no reading`;
+  }
+  function settingsUseWhenTagSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عندما تقول`;
+      case "de":
+        return `wenn du es sagst`;
+      case "es":
+        return `cuando tú lo digas`;
+      case "fr":
+        return `quand vous le dites`;
+      case "ja":
+        return `指示したとき`;
+      case "ko":
+        return `말할 때`;
+      case "pt-BR":
+        return `quando você disser`;
+      case "ru":
+        return `когда скажете`;
+      case "vi":
+        return `khi bạn nói`;
+      case "zh-Hans":
+        return `由你指定时`;
+      case "zh-Hant":
+        return `由你指定時`;
+      case "en-XA":
+        return `[ŵĥéñ ýöû šáý ~~~~]`;
+      case "ar-XB":
+        return `‮when you say‬`;
+    }
+    return `when you say`;
+  }
+  function settingsUseWhenTagUsedDay(input2) {
+    const used = input2.used;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُخدم ${used}% اليوم`;
+      case "de":
+        return `${used} % heute genutzt`;
+      case "es":
+        return `${used} % usado hoy`;
+      case "fr":
+        return `${used} % utilisé aujourd’hui`;
+      case "ja":
+        return `今日${used}%使用済み`;
+      case "ko":
+        return `오늘 ${used}% 사용`;
+      case "pt-BR":
+        return `${used}% usado hoje`;
+      case "ru":
+        return `за день использовано ${used}%`;
+      case "vi":
+        return `đã dùng ${used}% hôm nay`;
+      case "zh-Hans":
+        return `今天已用 ${used}%`;
+      case "zh-Hant":
+        return `今天已用 ${used}%`;
+      case "en-XA":
+        return `[${used}% ûšéð ţöðáý ~~~~]`;
+      case "ar-XB":
+        return `${used}‮% used today‬`;
+    }
+    return `${used}% used today`;
+  }
+  function settingsUseWhenTagUsedNight(input2) {
+    const used = input2.used;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُخدم ${used}% الليلة`;
+      case "de":
+        return `${used} % heute Nacht genutzt`;
+      case "es":
+        return `${used} % usado esta noche`;
+      case "fr":
+        return `${used} % utilisé cette nuit`;
+      case "ja":
+        return `今夜${used}%使用済み`;
+      case "ko":
+        return `오늘 밤 ${used}% 사용`;
+      case "pt-BR":
+        return `${used}% usado esta noite`;
+      case "ru":
+        return `за ночь использовано ${used}%`;
+      case "vi":
+        return `đã dùng ${used}% đêm nay`;
+      case "zh-Hans":
+        return `今晚已用 ${used}%`;
+      case "zh-Hant":
+        return `今晚已用 ${used}%`;
+      case "en-XA":
+        return `[${used}% ûšéð ţöñîĝĥţ ~~~~~]`;
+      case "ar-XB":
+        return `${used}‮% used tonight‬`;
+    }
+    return `${used}% used tonight`;
+  }
+  function settingsUseWhenTagWaitsFor(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر حتى ${time2}`;
+      case "de":
+        return `wartet bis ${time2}`;
+      case "es":
+        return `espera hasta las ${time2}`;
+      case "fr":
+        return `attend ${time2}`;
+      case "ja":
+        return `${time2}まで待機`;
+      case "ko":
+        return `${time2}까지 대기`;
+      case "pt-BR":
+        return `espera até ${time2}`;
+      case "ru":
+        return `ждёт до ${time2}`;
+      case "vi":
+        return `chờ đến ${time2}`;
+      case "zh-Hans":
+        return `等到 ${time2}`;
+      case "zh-Hant":
+        return `等到 ${time2}`;
+      case "en-XA":
+        return `[ŵáîţš ƒöŕ ${time2} ~~~~]`;
+      case "ar-XB":
+        return `‮waits for ‬${time2}`;
+    }
+    return `waits for ${time2}`;
+  }
+  function settingsUseWhenWhoCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل الطاقم`;
+      case "de":
+        return `Crew-Arbeit`;
+      case "es":
+        return `trabajo de la tripulación`;
+      case "fr":
+        return `travail de l’équipage`;
+      case "ja":
+        return `乗組員の作業`;
+      case "ko":
+        return `선원 작업`;
+      case "pt-BR":
+        return `trabalho da tripulação`;
+      case "ru":
+        return `работа экипажа`;
+      case "vi":
+        return `công việc của thủy thủ đoàn`;
+      case "zh-Hans":
+        return `船员工作`;
+      case "zh-Hant":
+        return `船員工作`;
+      case "en-XA":
+        return `[çŕéŵ ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮crew work‬`;
+    }
+    return `crew work`;
+  }
+  function settingsUseWhenWhoFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `der erste Offizier`;
+      case "es":
+        return `el primer oficial`;
+      case "fr":
+        return `le second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등항해사`;
+      case "pt-BR":
+        return `o imediato`;
+      case "ru":
+        return `старпом`;
+      case "vi":
+        return `thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[ţĥé ƒîŕšţ ɱáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮the first mate‬`;
+    }
+    return `the first mate`;
+  }
+  function settingsUseWhenWhyAgents(input2) {
+    const max = input2.max;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغ حدّه البالغ ${max} وكلاء في آن واحد`;
+      case "de":
+        return `sein Limit von ${max} Agenten gleichzeitig ist erreicht`;
+      case "es":
+        return `alcanzó su límite de ${max} agentes a la vez`;
+      case "fr":
+        return `sa limite de ${max} agents à la fois est atteinte`;
+      case "ja":
+        return `同時${max}エージェントの上限に達しています`;
+      case "ko":
+        return `동시 에이전트 ${max}개 한도에 도달했습니다`;
+      case "pt-BR":
+        return `ela atingiu o limite de ${max} agentes ao mesmo tempo`;
+      case "ru":
+        return `достигнут его предел в ${max} агентов одновременно`;
+      case "vi":
+        return `nó đã đạt giới hạn ${max} tác tử cùng lúc`;
+      case "zh-Hans":
+        return `已达到同时 ${max} 个智能体的上限`;
+      case "zh-Hant":
+        return `已達到同時 ${max} 個代理的上限`;
+      case "en-XA":
+        return `[îţš ļîɱîţ öƒ ${max} áĝéñţš áţ öñçé îš ŕéáçĥéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its limit of ‬${max}‮ agents at once is reached‬`;
+    }
+    return `its limit of ${max} agents at once is reached`;
+  }
+  function settingsUseWhenWhyAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسمح قواعده به الآن.`;
+      case "de":
+        return `Seine Regeln erlauben es jetzt.`;
+      case "es":
+        return `Sus reglas lo permiten ahora.`;
+      case "fr":
+        return `Ses règles l’autorisent maintenant.`;
+      case "ja":
+        return `今はルール上、使えます。`;
+      case "ko":
+        return `지금은 규칙상 사용할 수 있습니다.`;
+      case "pt-BR":
+        return `As regras dela permitem agora.`;
+      case "ru":
+        return `Сейчас правила его разрешают.`;
+      case "vi":
+        return `Quy tắc của nó cho phép ngay bây giờ.`;
+      case "zh-Hans":
+        return `按其规则，现在允许使用。`;
+      case "zh-Hant":
+        return `依其規則，現在允許使用。`;
+      case "en-XA":
+        return `[Îţš ŕûļéš áļļöŵ îţ ñöŵ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its rules allow it now.‬`;
+    }
+    return `Its rules allow it now.`;
+  }
+  function settingsUseWhenWhyAway(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر حتى لا يكون أحد عند حواسيبك لمدة ${minutes} دقيقة`;
+      case "de":
+        return `es wartet, bis ${minutes} Min. lang niemand an deinen Computern war`;
+      case "es":
+        return `espera a que nadie haya estado en tus ordenadores durante ${minutes} min`;
+      case "fr":
+        return `il attend que personne ne soit à vos ordinateurs depuis ${minutes} min`;
+      case "ja":
+        return `あなたのコンピュータの前に${minutes}分間誰もいなくなるまで待ちます`;
+      case "ko":
+        return `컴퓨터 앞에 ${minutes}분 동안 아무도 없을 때까지 기다립니다`;
+      case "pt-BR":
+        return `ela espera até ninguém estar nos seus computadores por ${minutes} min`;
+      case "ru":
+        return `он ждёт, пока ${minutes} мин никого не будет за вашими компьютерами`;
+      case "vi":
+        return `nó chờ đến khi không ai ở máy tính của bạn trong ${minutes} phút`;
+      case "zh-Hans":
+        return `它要等你的电脑前连续 ${minutes} 分钟无人`;
+      case "zh-Hant":
+        return `它要等你的電腦前連續 ${minutes} 分鐘無人`;
+      case "en-XA":
+        return `[îţ ŵáîţš ûñţîļ ñöƀöðý ĥáš ƀééñ áţ ýöûŕ çöɱþûţéŕš ƒöŕ ${minutes} ɱîñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it waits until nobody has been at your computers for ‬${minutes}‮ min‬`;
+    }
+    return `it waits until nobody has been at your computers for ${minutes} min`;
+  }
+  function settingsUseWhenWhyFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محجوز لنائب القبطان`;
+      case "de":
+        return `es ist für den ersten Offizier reserviert`;
+      case "es":
+        return `está reservada para el primer oficial`;
+      case "fr":
+        return `il est réservé au second`;
+      case "ja":
+        return `一等航海士用に取ってあります`;
+      case "ko":
+        return `일등항해사용으로 남겨 두었습니다`;
+      case "pt-BR":
+        return `ela está reservada para o imediato`;
+      case "ru":
+        return `он оставлен для старпома`;
+      case "vi":
+        return `nó được dành cho thuyền phó`;
+      case "zh-Hans":
+        return `它留给大副使用`;
+      case "zh-Hant":
+        return `它留給大副使用`;
+      case "en-XA":
+        return `[îţ îš ķéþţ ƒöŕ ţĥé ƒîŕšţ ɱáţé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is kept for the first mate‬`;
+    }
+    return `it is kept for the first mate`;
+  }
+  function settingsUseWhenWhyHours(input2) {
+    const days = input2.days;
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعاته هي ${from}–${to}، ${days}`;
+      case "de":
+        return `seine Zeiten sind ${from}–${to}, ${days}`;
+      case "es":
+        return `sus horas son ${from}–${to}, ${days}`;
+      case "fr":
+        return `ses heures sont ${from}–${to}, ${days}`;
+      case "ja":
+        return `使用時間は${from}–${to}、${days}です`;
+      case "ko":
+        return `사용 시간은 ${from}–${to}, ${days}입니다`;
+      case "pt-BR":
+        return `o horário dela é ${from}–${to}, ${days}`;
+      case "ru":
+        return `его часы: ${from}–${to}, ${days}`;
+      case "vi":
+        return `giờ của nó là ${from}–${to}, ${days}`;
+      case "zh-Hans":
+        return `其时段为 ${from}–${to}，${days}`;
+      case "zh-Hant":
+        return `其時段為 ${from}–${to}，${days}`;
+      case "en-XA":
+        return `[îţš ĥöûŕš áŕé ${from}–${to}, ${days} ~~~~~~]`;
+      case "ar-XB":
+        return `‮its hours are ‬${from}‮–‬${to}‮, ‬${days}`;
+    }
+    return `its hours are ${from}–${to}, ${days}`;
+  }
+  function settingsUseWhenWhyKeep(input2) {
+    const pct = input2.pct;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ بـ ${pct}% من أسبوعه لك`;
+      case "de":
+        return `es hält ${pct} % seiner Woche für dich zurück`;
+      case "es":
+        return `guarda ${pct} % de su semana para ti`;
+      case "fr":
+        return `il garde ${pct} % de sa semaine pour vous`;
+      case "ja":
+        return `週の${pct}%をあなたのために確保しています`;
+      case "ko":
+        return `주간 사용량의 ${pct}%를 당신을 위해 남겨 둡니다`;
+      case "pt-BR":
+        return `ela guarda ${pct}% da semana para você`;
+      case "ru":
+        return `он бережёт для вас ${pct}% недели`;
+      case "vi":
+        return `nó giữ lại ${pct}% của tuần cho bạn`;
+      case "zh-Hans":
+        return `它为你保留本周 ${pct}% 的额度`;
+      case "zh-Hant":
+        return `它為你保留本週 ${pct}% 的額度`;
+      case "en-XA":
+        return `[îţ ķééþš ${pct}% öƒ îţš ŵééķ ƒöŕ ýöû ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it keeps ‬${pct}‮% of its week for you‬`;
+    }
+    return `it keeps ${pct}% of its week for you`;
+  }
+  function settingsUseWhenWhyNoReading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليست لحصته قراءة بعد`;
+      case "de":
+        return `für sein Kontingent liegt noch keine Messung vor`;
+      case "es":
+        return `su asignación aún no tiene lectura`;
+      case "fr":
+        return `son quota n’a pas encore de relevé`;
+      case "ja":
+        return `使用枠の読み取りがまだありません`;
+      case "ko":
+        return `사용량 수치가 아직 없습니다`;
+      case "pt-BR":
+        return `o limite dela ainda não tem leitura`;
+      case "ru":
+        return `по его лимиту ещё нет данных`;
+      case "vi":
+        return `hạn mức của nó chưa có số đọc`;
+      case "zh-Hans":
+        return `其额度尚无读数`;
+      case "zh-Hant":
+        return `其額度尚無讀數`;
+      case "en-XA":
+        return `[îţš áļļöŵáñçé ĥáš ñö ŕéáðîñĝ ýéţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its allowance has no reading yet‬`;
+    }
+    return `its allowance has no reading yet`;
+  }
+  function settingsUseWhenWhyPreferred() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت تفضّله لعمل الطاقم، لذا تُتجاوز قواعده.`;
+      case "de":
+        return `Du bevorzugst es für Crew-Arbeit, daher werden seine Regeln übergangen.`;
+      case "es":
+        return `Lo prefieres para el trabajo de la tripulación, así que se pasan por alto sus reglas.`;
+      case "fr":
+        return `Vous le privilégiez pour le travail de l’équipage, donc ses règles sont ignorées.`;
+      case "ja":
+        return `乗組員の作業で優先しているため、ルールは無視されます。`;
+      case "ko":
+        return `선원 작업에 우선 사용하도록 했으므로 규칙은 건너뜁니다.`;
+      case "pt-BR":
+        return `Você a prefere para o trabalho da tripulação, então as regras dela são ignoradas.`;
+      case "ru":
+        return `Вы предпочли его для экипажа, поэтому правила пропускаются.`;
+      case "vi":
+        return `Bạn ưu tiên nó cho công việc thủy thủ đoàn nên quy tắc của nó được bỏ qua.`;
+      case "zh-Hans":
+        return `你已优先将它用于船员工作，因此跳过其规则。`;
+      case "zh-Hant":
+        return `你已優先將它用於船員工作，因此跳過其規則。`;
+      case "en-XA":
+        return `[Ýöû þŕéƒéŕ îţ ƒöŕ çŕéŵ ŵöŕķ, šö îţš ŕûļéš áŕé þáššéð öṽéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You prefer it for crew work, so its rules are passed over.‬`;
+    }
+    return `You prefer it for crew work, so its rules are passed over.`;
+  }
+  function settingsUseWhenWhySay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يُستخدم إلا عندما تقول`;
+      case "de":
+        return `es wird nur genutzt, wenn du es sagst`;
+      case "es":
+        return `solo se usa cuando tú lo dices`;
+      case "fr":
+        return `il n’est utilisé que quand vous le dites`;
+      case "ja":
+        return `あなたが指示したときだけ使われます`;
+      case "ko":
+        return `당신이 말할 때만 사용됩니다`;
+      case "pt-BR":
+        return `ela só é usada quando você disser`;
+      case "ru":
+        return `он используется только по вашему слову`;
+      case "vi":
+        return `nó chỉ được dùng khi bạn nói`;
+      case "zh-Hans":
+        return `它仅在你指定时使用`;
+      case "zh-Hant":
+        return `它僅在你指定時使用`;
+      case "en-XA":
+        return `[îţ îš ûšéð öñļý ŵĥéñ ýöû šáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it is used only when you say‬`;
+    }
+    return `it is used only when you say`;
+  }
+  function settingsUseWhenWhySkipped(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تخطّيه: ${reason}.`;
+      case "de":
+        return `Übersprungen: ${reason}.`;
+      case "es":
+        return `Omitida: ${reason}.`;
+      case "fr":
+        return `Ignoré : ${reason}.`;
+      case "ja":
+        return `スキップ: ${reason}。`;
+      case "ko":
+        return `건너뜀: ${reason}.`;
+      case "pt-BR":
+        return `Ignorada: ${reason}.`;
+      case "ru":
+        return `Пропущен: ${reason}.`;
+      case "vi":
+        return `Bị bỏ qua: ${reason}.`;
+      case "zh-Hans":
+        return `已跳过：${reason}。`;
+      case "zh-Hant":
+        return `已跳過：${reason}。`;
+      case "en-XA":
+        return `[Šķîþþéð: ${reason}. ~~~~]`;
+      case "ar-XB":
+        return `‮Skipped: ‬${reason}‮.‬`;
+    }
+    return `Skipped: ${reason}.`;
+  }
+  function settingsUseWhenWhyStretchDay(input2) {
+    const points = input2.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استهلك نسبته ${points}% لهذا اليوم`;
+      case "de":
+        return `es hat seine ${points} % für heute verbraucht`;
+      case "es":
+        return `usó su ${points} % de hoy`;
+      case "fr":
+        return `il a utilisé ses ${points} % pour aujourd’hui`;
+      case "ja":
+        return `今日の上限${points}%を使い切りました`;
+      case "ko":
+        return `오늘 한도 ${points}%를 모두 사용했습니다`;
+      case "pt-BR":
+        return `ela usou os ${points}% de hoje`;
+      case "ru":
+        return `он израсходовал свои ${points}% на сегодня`;
+      case "vi":
+        return `nó đã dùng hết ${points}% của hôm nay`;
+      case "zh-Hans":
+        return `它已用完今天的 ${points}%`;
+      case "zh-Hant":
+        return `它已用完今天的 ${points}%`;
+      case "en-XA":
+        return `[îţ ûšéð îţš ${points}% ƒöŕ ţöðáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it used its ‬${points}‮% for today‬`;
+    }
+    return `it used its ${points}% for today`;
+  }
+  function settingsUseWhenWhyStretchNight(input2) {
+    const points = input2.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استهلك نسبته ${points}% لهذه الليلة`;
+      case "de":
+        return `es hat seine ${points} % für heute Nacht verbraucht`;
+      case "es":
+        return `usó su ${points} % de esta noche`;
+      case "fr":
+        return `il a utilisé ses ${points} % pour cette nuit`;
+      case "ja":
+        return `今夜の上限${points}%を使い切りました`;
+      case "ko":
+        return `오늘 밤 한도 ${points}%를 모두 사용했습니다`;
+      case "pt-BR":
+        return `ela usou os ${points}% desta noite`;
+      case "ru":
+        return `он израсходовал свои ${points}% на эту ночь`;
+      case "vi":
+        return `nó đã dùng hết ${points}% của đêm nay`;
+      case "zh-Hans":
+        return `它已用完今晚的 ${points}%`;
+      case "zh-Hant":
+        return `它已用完今晚的 ${points}%`;
+      case "en-XA":
+        return `[îţ ûšéð îţš ${points}% ƒöŕ ţöñîĝĥţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮it used its ‬${points}‮% for tonight‬`;
+    }
+    return `it used its ${points}% for tonight`;
+  }
+  function settingsUseWhenWhyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لماذا هذا الحساب`;
+      case "de":
+        return `Warum dieses Konto`;
+      case "es":
+        return `Por qué esta cuenta`;
+      case "fr":
+        return `Pourquoi ce compte`;
+      case "ja":
+        return `このアカウントの理由`;
+      case "ko":
+        return `이 계정인 이유`;
+      case "pt-BR":
+        return `Por que esta conta`;
+      case "ru":
+        return `Почему этот аккаунт`;
+      case "vi":
+        return `Vì sao tài khoản này`;
+      case "zh-Hans":
+        return `为何用这个账户`;
+      case "zh-Hant":
+        return `為何用這個帳號`;
+      case "en-XA":
+        return `[Ŵĥý ţĥîš áççöûñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Why this account‬`;
+    }
+    return `Why this account`;
+  }
+  function settingsUseWhenWhyUntil(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يعمل مجددًا في ${time2}.`;
+      case "de":
+        return `Es darf um ${time2} wieder laufen.`;
+      case "es":
+        return `Puede volver a funcionar a las ${time2}.`;
+      case "fr":
+        return `Il peut repartir à ${time2}.`;
+      case "ja":
+        return `${time2}に再び使えるようになります。`;
+      case "ko":
+        return `${time2}에 다시 사용할 수 있습니다.`;
+      case "pt-BR":
+        return `Ela pode voltar a rodar às ${time2}.`;
+      case "ru":
+        return `Снова сможет работать в ${time2}.`;
+      case "vi":
+        return `Nó có thể chạy lại lúc ${time2}.`;
+      case "zh-Hans":
+        return `到 ${time2} 可再次运行。`;
+      case "zh-Hant":
+        return `到 ${time2} 可再次執行。`;
+      case "en-XA":
+        return `[Îţ ɱáý ŕûñ áĝáîñ áţ ${time2}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮It may run again at ‬${time2}‮.‬`;
+    }
+    return `It may run again at ${time2}.`;
+  }
   function settingsVersionNoNewChanges() {
     switch (currentLanguage()) {
       case "ar":
@@ -206693,6 +209171,85 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageWrappedSaveFailed,
     settingsUsageWrappedSaved,
     settingsUsageWrappedShowHere,
+    settingsUseWhenAgentsNow,
+    settingsUseWhenAlways,
+    settingsUseWhenCancel,
+    settingsUseWhenDaysEvery,
+    settingsUseWhenDaysWeekdays,
+    settingsUseWhenDaysWeekends,
+    settingsUseWhenDone,
+    settingsUseWhenEditAdd,
+    settingsUseWhenEditAll,
+    settingsUseWhenEditGroup,
+    settingsUseWhenEditNone,
+    settingsUseWhenEditRules,
+    settingsUseWhenEditSay,
+    settingsUseWhenEditSayHint,
+    settingsUseWhenFieldAgents,
+    settingsUseWhenFieldDays,
+    settingsUseWhenFieldFrom,
+    settingsUseWhenFieldMinutes,
+    settingsUseWhenFieldPct,
+    settingsUseWhenFieldPoints,
+    settingsUseWhenFieldTo,
+    settingsUseWhenFieldWho,
+    settingsUseWhenHintAgents,
+    settingsUseWhenHintAway,
+    settingsUseWhenHintHours,
+    settingsUseWhenHintKeep,
+    settingsUseWhenHintStretchDay,
+    settingsUseWhenHintStretchNight,
+    settingsUseWhenKindAgents,
+    settingsUseWhenKindAway,
+    settingsUseWhenKindHours,
+    settingsUseWhenKindKeep,
+    settingsUseWhenKindOnly,
+    settingsUseWhenKindStretch,
+    settingsUseWhenLabel,
+    settingsUseWhenMenuPreferHour,
+    settingsUseWhenMenuPreferSwitched,
+    settingsUseWhenMenuUseWhen,
+    settingsUseWhenMenuWhy,
+    settingsUseWhenPreferHour,
+    settingsUseWhenPreferSwitched,
+    settingsUseWhenRemove,
+    settingsUseWhenSay,
+    settingsUseWhenSumAgents,
+    settingsUseWhenSumAway,
+    settingsUseWhenSumCrew,
+    settingsUseWhenSumFirstMate,
+    settingsUseWhenSumHours,
+    settingsUseWhenSumHoursDays,
+    settingsUseWhenSumKeep,
+    settingsUseWhenSumStretchDay,
+    settingsUseWhenSumStretchNight,
+    settingsUseWhenSwitchBack,
+    settingsUseWhenTagAway,
+    settingsUseWhenTagFirstMate,
+    settingsUseWhenTagFull,
+    settingsUseWhenTagHours,
+    settingsUseWhenTagKeeps,
+    settingsUseWhenTagNoReading,
+    settingsUseWhenTagSay,
+    settingsUseWhenTagUsedDay,
+    settingsUseWhenTagUsedNight,
+    settingsUseWhenTagWaitsFor,
+    settingsUseWhenWhoCrew,
+    settingsUseWhenWhoFirstMate,
+    settingsUseWhenWhyAgents,
+    settingsUseWhenWhyAllowed,
+    settingsUseWhenWhyAway,
+    settingsUseWhenWhyFirstMate,
+    settingsUseWhenWhyHours,
+    settingsUseWhenWhyKeep,
+    settingsUseWhenWhyNoReading,
+    settingsUseWhenWhyPreferred,
+    settingsUseWhenWhySay,
+    settingsUseWhenWhySkipped,
+    settingsUseWhenWhyStretchDay,
+    settingsUseWhenWhyStretchNight,
+    settingsUseWhenWhyTitle,
+    settingsUseWhenWhyUntil,
     settingsVersionNoNewChanges,
     settingsVersionNoNotes,
     settingsVersionNotes,
@@ -212484,6 +215041,85 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageWrappedSaveFailed": [],
     "settingsUsageWrappedSaved": ["name"],
     "settingsUsageWrappedShowHere": [],
+    "settingsUseWhenAgentsNow": ["count"],
+    "settingsUseWhenAlways": [],
+    "settingsUseWhenCancel": [],
+    "settingsUseWhenDaysEvery": [],
+    "settingsUseWhenDaysWeekdays": [],
+    "settingsUseWhenDaysWeekends": [],
+    "settingsUseWhenDone": [],
+    "settingsUseWhenEditAdd": [],
+    "settingsUseWhenEditAll": [],
+    "settingsUseWhenEditGroup": ["account"],
+    "settingsUseWhenEditNone": [],
+    "settingsUseWhenEditRules": [],
+    "settingsUseWhenEditSay": [],
+    "settingsUseWhenEditSayHint": [],
+    "settingsUseWhenFieldAgents": [],
+    "settingsUseWhenFieldDays": [],
+    "settingsUseWhenFieldFrom": [],
+    "settingsUseWhenFieldMinutes": [],
+    "settingsUseWhenFieldPct": [],
+    "settingsUseWhenFieldPoints": [],
+    "settingsUseWhenFieldTo": [],
+    "settingsUseWhenFieldWho": [],
+    "settingsUseWhenHintAgents": [],
+    "settingsUseWhenHintAway": [],
+    "settingsUseWhenHintHours": [],
+    "settingsUseWhenHintKeep": [],
+    "settingsUseWhenHintStretchDay": [],
+    "settingsUseWhenHintStretchNight": [],
+    "settingsUseWhenKindAgents": [],
+    "settingsUseWhenKindAway": [],
+    "settingsUseWhenKindHours": [],
+    "settingsUseWhenKindKeep": [],
+    "settingsUseWhenKindOnly": [],
+    "settingsUseWhenKindStretch": [],
+    "settingsUseWhenLabel": [],
+    "settingsUseWhenMenuPreferHour": [],
+    "settingsUseWhenMenuPreferSwitched": [],
+    "settingsUseWhenMenuUseWhen": [],
+    "settingsUseWhenMenuWhy": [],
+    "settingsUseWhenPreferHour": ["time"],
+    "settingsUseWhenPreferSwitched": [],
+    "settingsUseWhenRemove": [],
+    "settingsUseWhenSay": [],
+    "settingsUseWhenSumAgents": ["count"],
+    "settingsUseWhenSumAway": ["minutes"],
+    "settingsUseWhenSumCrew": [],
+    "settingsUseWhenSumFirstMate": [],
+    "settingsUseWhenSumHours": ["from", "to"],
+    "settingsUseWhenSumHoursDays": ["days", "from", "to"],
+    "settingsUseWhenSumKeep": ["pct"],
+    "settingsUseWhenSumStretchDay": ["points"],
+    "settingsUseWhenSumStretchNight": ["points"],
+    "settingsUseWhenSwitchBack": [],
+    "settingsUseWhenTagAway": [],
+    "settingsUseWhenTagFirstMate": [],
+    "settingsUseWhenTagFull": ["agents", "max"],
+    "settingsUseWhenTagHours": [],
+    "settingsUseWhenTagKeeps": ["pct"],
+    "settingsUseWhenTagNoReading": [],
+    "settingsUseWhenTagSay": [],
+    "settingsUseWhenTagUsedDay": ["used"],
+    "settingsUseWhenTagUsedNight": ["used"],
+    "settingsUseWhenTagWaitsFor": ["time"],
+    "settingsUseWhenWhoCrew": [],
+    "settingsUseWhenWhoFirstMate": [],
+    "settingsUseWhenWhyAgents": ["max"],
+    "settingsUseWhenWhyAllowed": [],
+    "settingsUseWhenWhyAway": ["minutes"],
+    "settingsUseWhenWhyFirstMate": [],
+    "settingsUseWhenWhyHours": ["days", "from", "to"],
+    "settingsUseWhenWhyKeep": ["pct"],
+    "settingsUseWhenWhyNoReading": [],
+    "settingsUseWhenWhyPreferred": [],
+    "settingsUseWhenWhySay": [],
+    "settingsUseWhenWhySkipped": ["reason"],
+    "settingsUseWhenWhyStretchDay": ["points"],
+    "settingsUseWhenWhyStretchNight": ["points"],
+    "settingsUseWhenWhyTitle": [],
+    "settingsUseWhenWhyUntil": ["time"],
     "settingsVersionNoNewChanges": [],
     "settingsVersionNoNotes": ["name"],
     "settingsVersionNotes": ["name"],
@@ -226821,6 +229457,54 @@ ${startersHtml()}`;
   ]);
   const USE_ON_MAX = 200;
   const useOnSchema = array(string().min(1).max(128)).min(1).max(USE_ON_MAX);
+  const USE_WHEN_MAX_CONDITIONS = 8;
+  const USE_WHEN_MAX_AGENTS = 20;
+  const useWhenDays = ["every", "weekdays", "weekends"];
+  const useWhenConditionSchema = discriminatedUnion("k", [
+    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+    strictObject({
+      k: literal("hours"),
+      from: number().int().min(0).max(23),
+      to: number().int().min(0).max(23),
+      days: _enum(useWhenDays)
+    }),
+    /** More than `pct` percent of the account's longest window left. */
+    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
+    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
+    /** At most `max` agents working on the account at once, on every computer. */
+    strictObject({
+      k: literal("agents"),
+      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
+    }),
+    /** Nobody at the captain's computers for `minutes` minutes. */
+    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
+    /** Only crew work, or only the first mate. */
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) })
+  ]);
+  const accountUseWhenSchema = strictObject({
+    use: _enum(["rules", "say"]),
+    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
+  });
+  record(string().min(1), accountUseWhenSchema);
+  const stretchBaselineSchema = strictObject({
+    /** When the stretch began, in ms; a later stretch is a new one. */
+    stretch: number(),
+    left: number()
+  });
+  record(string().min(1), stretchBaselineSchema);
+  _enum(["hour", "switched"]);
+  record(string().min(1), number());
+  const useWhenStateSchema = strictObject({
+    ok: boolean(),
+    by: union([useWhenConditionSchema, literal("say")]).optional(),
+    noReading: literal(true).optional(),
+    used: number().optional(),
+    until: number().optional(),
+    agents: number().int().min(0),
+    preferred: boolean()
+  });
+  record(string().min(1), useWhenStateSchema);
   const HERE = {
     this: "this computer"
   };
@@ -226976,6 +229660,12 @@ ${startersHtml()}`;
      * serve, by id. Absent is All projects.
      */
     useOn: useOnSchema.optional(),
+    /**
+     * Use when (`src/shared/accountUseWhen.ts`): the rule this account keeps for
+     * when it may serve, laid on by this Mac, which keeps it. Absent is By the
+     * rules with no condition.
+     */
+    useWhen: accountUseWhenSchema.optional(),
     createdAt: number(),
     lastConnectedAt: number().optional(),
     /**

@@ -1,5 +1,11 @@
 import type { AccountView } from "./accounts";
-import type { AccountUseWhen, AccountUseWhenMap, PreferEnds, PreferFor } from "./accountUseWhen";
+import type {
+  AccountUseWhen,
+  AccountUseWhenMap,
+  PreferEnds,
+  PreferFor,
+  UseWhenStates,
+} from "./accountUseWhen";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
@@ -1316,7 +1322,11 @@ export type FirstmateApi = {
       deviceId?: string,
     ) => Promise<{ ok: true; label?: string; where?: string }>;
     /** Every account's Use when rule by account key, and when each preference ends. */
-    useWhen: () => Promise<{ rules: AccountUseWhenMap; preferEnds: PreferEnds }>;
+    useWhen: () => Promise<{
+      rules: AccountUseWhenMap;
+      preferEnds: PreferEnds;
+      state: UseWhenStates;
+    }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;

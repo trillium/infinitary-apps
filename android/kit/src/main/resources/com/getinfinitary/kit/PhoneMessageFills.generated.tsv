@@ -6399,6 +6399,85 @@ settingsUsageWrappedSave
 settingsUsageWrappedSaveFailed		
 settingsUsageWrappedSaved	name	
 settingsUsageWrappedShowHere		
+settingsUseWhenAgentsNow	count	
+settingsUseWhenAlways		
+settingsUseWhenCancel		
+settingsUseWhenDaysEvery		
+settingsUseWhenDaysWeekdays		
+settingsUseWhenDaysWeekends		
+settingsUseWhenDone		
+settingsUseWhenEditAdd		
+settingsUseWhenEditAll		
+settingsUseWhenEditGroup	account	
+settingsUseWhenEditNone		
+settingsUseWhenEditRules		
+settingsUseWhenEditSay		
+settingsUseWhenEditSayHint		
+settingsUseWhenFieldAgents		
+settingsUseWhenFieldDays		
+settingsUseWhenFieldFrom		
+settingsUseWhenFieldMinutes		
+settingsUseWhenFieldPct		
+settingsUseWhenFieldPoints		
+settingsUseWhenFieldTo		
+settingsUseWhenFieldWho		
+settingsUseWhenHintAgents		
+settingsUseWhenHintAway		
+settingsUseWhenHintHours		
+settingsUseWhenHintKeep		
+settingsUseWhenHintStretchDay		
+settingsUseWhenHintStretchNight		
+settingsUseWhenKindAgents		
+settingsUseWhenKindAway		
+settingsUseWhenKindHours		
+settingsUseWhenKindKeep		
+settingsUseWhenKindOnly		
+settingsUseWhenKindStretch		
+settingsUseWhenLabel		
+settingsUseWhenMenuPreferHour		
+settingsUseWhenMenuPreferSwitched		
+settingsUseWhenMenuUseWhen		
+settingsUseWhenMenuWhy		
+settingsUseWhenPreferHour	time	
+settingsUseWhenPreferSwitched		
+settingsUseWhenRemove		
+settingsUseWhenSay		
+settingsUseWhenSumAgents	count	
+settingsUseWhenSumAway	minutes	
+settingsUseWhenSumCrew		
+settingsUseWhenSumFirstMate		
+settingsUseWhenSumHours	from,to	
+settingsUseWhenSumHoursDays	days,from,to	
+settingsUseWhenSumKeep	pct	
+settingsUseWhenSumStretchDay	points	
+settingsUseWhenSumStretchNight	points	
+settingsUseWhenSwitchBack		
+settingsUseWhenTagAway		
+settingsUseWhenTagFirstMate		
+settingsUseWhenTagFull	agents,max	
+settingsUseWhenTagHours		
+settingsUseWhenTagKeeps	pct	
+settingsUseWhenTagNoReading		
+settingsUseWhenTagSay		
+settingsUseWhenTagUsedDay	used	
+settingsUseWhenTagUsedNight	used	
+settingsUseWhenTagWaitsFor	time	
+settingsUseWhenWhoCrew		
+settingsUseWhenWhoFirstMate		
+settingsUseWhenWhyAgents	max	
+settingsUseWhenWhyAllowed		
+settingsUseWhenWhyAway	minutes	
+settingsUseWhenWhyFirstMate		
+settingsUseWhenWhyHours	days,from,to	
+settingsUseWhenWhyKeep	pct	
+settingsUseWhenWhyNoReading		
+settingsUseWhenWhyPreferred		
+settingsUseWhenWhySay		
+settingsUseWhenWhySkipped	reason	
+settingsUseWhenWhyStretchDay	points	
+settingsUseWhenWhyStretchNight	points	
+settingsUseWhenWhyTitle		
+settingsUseWhenWhyUntil	time	
 settingsVersionNoNewChanges		
 settingsVersionNoNotes	name	
 settingsVersionNotes	name	

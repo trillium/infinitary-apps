@@ -6,6 +6,7 @@ import {
   preferHolds,
   type StretchBaseline,
   stretchStart,
+  type UseWhenState,
   type UseWhenVerdict,
   type WorkKind,
 } from "@shared/accountUseWhen";
@@ -245,6 +246,35 @@ export class AccountSelector {
       ...(lastHereAt !== undefined ? { lastHereAt } : {}),
       hereNow: source.hereNow(),
     });
+  }
+
+  /**
+   * Every account's Use when state now, for crew work: what its row says
+   * (`UseWhenState`). Keyed by the account's id on this selector's computer.
+   */
+  ruleStates(): Record<string, UseWhenState> {
+    const source = this.options.useWhen;
+    const states: Record<string, UseWhenState> = {};
+    if (!source) return states;
+    for (const account of this.options.pool.list()) {
+      const verdict = this.ruleVerdict(account.id, { kind: "crew" });
+      states[account.id] = {
+        ok: verdict.ok,
+        ...(verdict.ok
+          ? {}
+          : {
+              by: verdict.by,
+              ...(verdict.noReading ? { noReading: true as const } : {}),
+              ...(verdict.used !== undefined ? { used: verdict.used } : {}),
+              ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+            }),
+        agents: source.agentsOn(this.keyOf(account.id)),
+        preferred:
+          !isOneActiveProvider(account.providerId) &&
+          this.livePrefer(account.providerId) === account.id,
+      };
+    }
+    return states;
   }
 
   /**

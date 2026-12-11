@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
+import { accountUseWhenSchema } from "./accountUseWhen";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import { accountBudgetSchema } from "./budget";
 import { CLAUDE_ACCESS_SOURCES, CLAUDE_GATEWAY_SOURCES } from "./claudeAccess";
@@ -64,6 +65,12 @@ export const accountViewSchema = z.object({
    * serve, by id. Absent is All projects.
    */
   useOn: useOnSchema.optional(),
+  /**
+   * Use when (`src/shared/accountUseWhen.ts`): the rule this account keeps for
+   * when it may serve, laid on by this Mac, which keeps it. Absent is By the
+   * rules with no condition.
+   */
+  useWhen: accountUseWhenSchema.optional(),
   createdAt: z.number(),
   lastConnectedAt: z.number().optional(),
   /**

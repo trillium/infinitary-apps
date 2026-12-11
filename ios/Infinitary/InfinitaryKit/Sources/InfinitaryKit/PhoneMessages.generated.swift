@@ -6405,6 +6405,85 @@ public enum PhoneMessages {
     public static func `settingsUsageWrappedSaveFailed`() -> String { PhoneWords.format("settingsUsageWrappedSaveFailed", []) }
     public static func `settingsUsageWrappedSaved`(`name`: String) -> String { PhoneWords.format("settingsUsageWrappedSaved", [`name`]) }
     public static func `settingsUsageWrappedShowHere`() -> String { PhoneWords.format("settingsUsageWrappedShowHere", []) }
+    public static func `settingsUseWhenAgentsNow`(`count`: String) -> String { PhoneWords.format("settingsUseWhenAgentsNow", [`count`]) }
+    public static func `settingsUseWhenAlways`() -> String { PhoneWords.format("settingsUseWhenAlways", []) }
+    public static func `settingsUseWhenCancel`() -> String { PhoneWords.format("settingsUseWhenCancel", []) }
+    public static func `settingsUseWhenDaysEvery`() -> String { PhoneWords.format("settingsUseWhenDaysEvery", []) }
+    public static func `settingsUseWhenDaysWeekdays`() -> String { PhoneWords.format("settingsUseWhenDaysWeekdays", []) }
+    public static func `settingsUseWhenDaysWeekends`() -> String { PhoneWords.format("settingsUseWhenDaysWeekends", []) }
+    public static func `settingsUseWhenDone`() -> String { PhoneWords.format("settingsUseWhenDone", []) }
+    public static func `settingsUseWhenEditAdd`() -> String { PhoneWords.format("settingsUseWhenEditAdd", []) }
+    public static func `settingsUseWhenEditAll`() -> String { PhoneWords.format("settingsUseWhenEditAll", []) }
+    public static func `settingsUseWhenEditGroup`(`account`: String) -> String { PhoneWords.format("settingsUseWhenEditGroup", [`account`]) }
+    public static func `settingsUseWhenEditNone`() -> String { PhoneWords.format("settingsUseWhenEditNone", []) }
+    public static func `settingsUseWhenEditRules`() -> String { PhoneWords.format("settingsUseWhenEditRules", []) }
+    public static func `settingsUseWhenEditSay`() -> String { PhoneWords.format("settingsUseWhenEditSay", []) }
+    public static func `settingsUseWhenEditSayHint`() -> String { PhoneWords.format("settingsUseWhenEditSayHint", []) }
+    public static func `settingsUseWhenFieldAgents`() -> String { PhoneWords.format("settingsUseWhenFieldAgents", []) }
+    public static func `settingsUseWhenFieldDays`() -> String { PhoneWords.format("settingsUseWhenFieldDays", []) }
+    public static func `settingsUseWhenFieldFrom`() -> String { PhoneWords.format("settingsUseWhenFieldFrom", []) }
+    public static func `settingsUseWhenFieldMinutes`() -> String { PhoneWords.format("settingsUseWhenFieldMinutes", []) }
+    public static func `settingsUseWhenFieldPct`() -> String { PhoneWords.format("settingsUseWhenFieldPct", []) }
+    public static func `settingsUseWhenFieldPoints`() -> String { PhoneWords.format("settingsUseWhenFieldPoints", []) }
+    public static func `settingsUseWhenFieldTo`() -> String { PhoneWords.format("settingsUseWhenFieldTo", []) }
+    public static func `settingsUseWhenFieldWho`() -> String { PhoneWords.format("settingsUseWhenFieldWho", []) }
+    public static func `settingsUseWhenHintAgents`() -> String { PhoneWords.format("settingsUseWhenHintAgents", []) }
+    public static func `settingsUseWhenHintAway`() -> String { PhoneWords.format("settingsUseWhenHintAway", []) }
+    public static func `settingsUseWhenHintHours`() -> String { PhoneWords.format("settingsUseWhenHintHours", []) }
+    public static func `settingsUseWhenHintKeep`() -> String { PhoneWords.format("settingsUseWhenHintKeep", []) }
+    public static func `settingsUseWhenHintStretchDay`() -> String { PhoneWords.format("settingsUseWhenHintStretchDay", []) }
+    public static func `settingsUseWhenHintStretchNight`() -> String { PhoneWords.format("settingsUseWhenHintStretchNight", []) }
+    public static func `settingsUseWhenKindAgents`() -> String { PhoneWords.format("settingsUseWhenKindAgents", []) }
+    public static func `settingsUseWhenKindAway`() -> String { PhoneWords.format("settingsUseWhenKindAway", []) }
+    public static func `settingsUseWhenKindHours`() -> String { PhoneWords.format("settingsUseWhenKindHours", []) }
+    public static func `settingsUseWhenKindKeep`() -> String { PhoneWords.format("settingsUseWhenKindKeep", []) }
+    public static func `settingsUseWhenKindOnly`() -> String { PhoneWords.format("settingsUseWhenKindOnly", []) }
+    public static func `settingsUseWhenKindStretch`() -> String { PhoneWords.format("settingsUseWhenKindStretch", []) }
+    public static func `settingsUseWhenLabel`() -> String { PhoneWords.format("settingsUseWhenLabel", []) }
+    public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
+    public static func `settingsUseWhenMenuPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenMenuPreferSwitched", []) }
+    public static func `settingsUseWhenMenuUseWhen`() -> String { PhoneWords.format("settingsUseWhenMenuUseWhen", []) }
+    public static func `settingsUseWhenMenuWhy`() -> String { PhoneWords.format("settingsUseWhenMenuWhy", []) }
+    public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
+    public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
+    public static func `settingsUseWhenRemove`() -> String { PhoneWords.format("settingsUseWhenRemove", []) }
+    public static func `settingsUseWhenSay`() -> String { PhoneWords.format("settingsUseWhenSay", []) }
+    public static func `settingsUseWhenSumAgents`(`count`: String) -> String { PhoneWords.format("settingsUseWhenSumAgents", [`count`]) }
+    public static func `settingsUseWhenSumAway`(`minutes`: String) -> String { PhoneWords.format("settingsUseWhenSumAway", [`minutes`]) }
+    public static func `settingsUseWhenSumCrew`() -> String { PhoneWords.format("settingsUseWhenSumCrew", []) }
+    public static func `settingsUseWhenSumFirstMate`() -> String { PhoneWords.format("settingsUseWhenSumFirstMate", []) }
+    public static func `settingsUseWhenSumHours`(`from`: String, `to`: String) -> String { PhoneWords.format("settingsUseWhenSumHours", [`from`, `to`]) }
+    public static func `settingsUseWhenSumHoursDays`(`days`: String, `from`: String, `to`: String) -> String { PhoneWords.format("settingsUseWhenSumHoursDays", [`days`, `from`, `to`]) }
+    public static func `settingsUseWhenSumKeep`(`pct`: String) -> String { PhoneWords.format("settingsUseWhenSumKeep", [`pct`]) }
+    public static func `settingsUseWhenSumStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchDay", [`points`]) }
+    public static func `settingsUseWhenSumStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchNight", [`points`]) }
+    public static func `settingsUseWhenSwitchBack`() -> String { PhoneWords.format("settingsUseWhenSwitchBack", []) }
+    public static func `settingsUseWhenTagAway`() -> String { PhoneWords.format("settingsUseWhenTagAway", []) }
+    public static func `settingsUseWhenTagFirstMate`() -> String { PhoneWords.format("settingsUseWhenTagFirstMate", []) }
+    public static func `settingsUseWhenTagFull`(`agents`: String, `max`: String) -> String { PhoneWords.format("settingsUseWhenTagFull", [`agents`, `max`]) }
+    public static func `settingsUseWhenTagHours`() -> String { PhoneWords.format("settingsUseWhenTagHours", []) }
+    public static func `settingsUseWhenTagKeeps`(`pct`: String) -> String { PhoneWords.format("settingsUseWhenTagKeeps", [`pct`]) }
+    public static func `settingsUseWhenTagNoReading`() -> String { PhoneWords.format("settingsUseWhenTagNoReading", []) }
+    public static func `settingsUseWhenTagSay`() -> String { PhoneWords.format("settingsUseWhenTagSay", []) }
+    public static func `settingsUseWhenTagUsedDay`(`used`: String) -> String { PhoneWords.format("settingsUseWhenTagUsedDay", [`used`]) }
+    public static func `settingsUseWhenTagUsedNight`(`used`: String) -> String { PhoneWords.format("settingsUseWhenTagUsedNight", [`used`]) }
+    public static func `settingsUseWhenTagWaitsFor`(`time`: String) -> String { PhoneWords.format("settingsUseWhenTagWaitsFor", [`time`]) }
+    public static func `settingsUseWhenWhoCrew`() -> String { PhoneWords.format("settingsUseWhenWhoCrew", []) }
+    public static func `settingsUseWhenWhoFirstMate`() -> String { PhoneWords.format("settingsUseWhenWhoFirstMate", []) }
+    public static func `settingsUseWhenWhyAgents`(`max`: String) -> String { PhoneWords.format("settingsUseWhenWhyAgents", [`max`]) }
+    public static func `settingsUseWhenWhyAllowed`() -> String { PhoneWords.format("settingsUseWhenWhyAllowed", []) }
+    public static func `settingsUseWhenWhyAway`(`minutes`: String) -> String { PhoneWords.format("settingsUseWhenWhyAway", [`minutes`]) }
+    public static func `settingsUseWhenWhyFirstMate`() -> String { PhoneWords.format("settingsUseWhenWhyFirstMate", []) }
+    public static func `settingsUseWhenWhyHours`(`days`: String, `from`: String, `to`: String) -> String { PhoneWords.format("settingsUseWhenWhyHours", [`days`, `from`, `to`]) }
+    public static func `settingsUseWhenWhyKeep`(`pct`: String) -> String { PhoneWords.format("settingsUseWhenWhyKeep", [`pct`]) }
+    public static func `settingsUseWhenWhyNoReading`() -> String { PhoneWords.format("settingsUseWhenWhyNoReading", []) }
+    public static func `settingsUseWhenWhyPreferred`() -> String { PhoneWords.format("settingsUseWhenWhyPreferred", []) }
+    public static func `settingsUseWhenWhySay`() -> String { PhoneWords.format("settingsUseWhenWhySay", []) }
+    public static func `settingsUseWhenWhySkipped`(`reason`: String) -> String { PhoneWords.format("settingsUseWhenWhySkipped", [`reason`]) }
+    public static func `settingsUseWhenWhyStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchDay", [`points`]) }
+    public static func `settingsUseWhenWhyStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchNight", [`points`]) }
+    public static func `settingsUseWhenWhyTitle`() -> String { PhoneWords.format("settingsUseWhenWhyTitle", []) }
+    public static func `settingsUseWhenWhyUntil`(`time`: String) -> String { PhoneWords.format("settingsUseWhenWhyUntil", [`time`]) }
     public static func `settingsVersionNoNewChanges`() -> String { PhoneWords.format("settingsVersionNoNewChanges", []) }
     public static func `settingsVersionNoNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNoNotes", [`name`]) }
     public static func `settingsVersionNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNotes", [`name`]) }
@@ -13485,6 +13564,85 @@ extension PhoneWords {
         "settingsUsageWrappedSaveFailed": [],
         "settingsUsageWrappedSaved": ["name"],
         "settingsUsageWrappedShowHere": [],
+        "settingsUseWhenAgentsNow": ["count"],
+        "settingsUseWhenAlways": [],
+        "settingsUseWhenCancel": [],
+        "settingsUseWhenDaysEvery": [],
+        "settingsUseWhenDaysWeekdays": [],
+        "settingsUseWhenDaysWeekends": [],
+        "settingsUseWhenDone": [],
+        "settingsUseWhenEditAdd": [],
+        "settingsUseWhenEditAll": [],
+        "settingsUseWhenEditGroup": ["account"],
+        "settingsUseWhenEditNone": [],
+        "settingsUseWhenEditRules": [],
+        "settingsUseWhenEditSay": [],
+        "settingsUseWhenEditSayHint": [],
+        "settingsUseWhenFieldAgents": [],
+        "settingsUseWhenFieldDays": [],
+        "settingsUseWhenFieldFrom": [],
+        "settingsUseWhenFieldMinutes": [],
+        "settingsUseWhenFieldPct": [],
+        "settingsUseWhenFieldPoints": [],
+        "settingsUseWhenFieldTo": [],
+        "settingsUseWhenFieldWho": [],
+        "settingsUseWhenHintAgents": [],
+        "settingsUseWhenHintAway": [],
+        "settingsUseWhenHintHours": [],
+        "settingsUseWhenHintKeep": [],
+        "settingsUseWhenHintStretchDay": [],
+        "settingsUseWhenHintStretchNight": [],
+        "settingsUseWhenKindAgents": [],
+        "settingsUseWhenKindAway": [],
+        "settingsUseWhenKindHours": [],
+        "settingsUseWhenKindKeep": [],
+        "settingsUseWhenKindOnly": [],
+        "settingsUseWhenKindStretch": [],
+        "settingsUseWhenLabel": [],
+        "settingsUseWhenMenuPreferHour": [],
+        "settingsUseWhenMenuPreferSwitched": [],
+        "settingsUseWhenMenuUseWhen": [],
+        "settingsUseWhenMenuWhy": [],
+        "settingsUseWhenPreferHour": ["time"],
+        "settingsUseWhenPreferSwitched": [],
+        "settingsUseWhenRemove": [],
+        "settingsUseWhenSay": [],
+        "settingsUseWhenSumAgents": ["count"],
+        "settingsUseWhenSumAway": ["minutes"],
+        "settingsUseWhenSumCrew": [],
+        "settingsUseWhenSumFirstMate": [],
+        "settingsUseWhenSumHours": ["from", "to"],
+        "settingsUseWhenSumHoursDays": ["days", "from", "to"],
+        "settingsUseWhenSumKeep": ["pct"],
+        "settingsUseWhenSumStretchDay": ["points"],
+        "settingsUseWhenSumStretchNight": ["points"],
+        "settingsUseWhenSwitchBack": [],
+        "settingsUseWhenTagAway": [],
+        "settingsUseWhenTagFirstMate": [],
+        "settingsUseWhenTagFull": ["agents", "max"],
+        "settingsUseWhenTagHours": [],
+        "settingsUseWhenTagKeeps": ["pct"],
+        "settingsUseWhenTagNoReading": [],
+        "settingsUseWhenTagSay": [],
+        "settingsUseWhenTagUsedDay": ["used"],
+        "settingsUseWhenTagUsedNight": ["used"],
+        "settingsUseWhenTagWaitsFor": ["time"],
+        "settingsUseWhenWhoCrew": [],
+        "settingsUseWhenWhoFirstMate": [],
+        "settingsUseWhenWhyAgents": ["max"],
+        "settingsUseWhenWhyAllowed": [],
+        "settingsUseWhenWhyAway": ["minutes"],
+        "settingsUseWhenWhyFirstMate": [],
+        "settingsUseWhenWhyHours": ["days", "from", "to"],
+        "settingsUseWhenWhyKeep": ["pct"],
+        "settingsUseWhenWhyNoReading": [],
+        "settingsUseWhenWhyPreferred": [],
+        "settingsUseWhenWhySay": [],
+        "settingsUseWhenWhySkipped": ["reason"],
+        "settingsUseWhenWhyStretchDay": ["points"],
+        "settingsUseWhenWhyStretchNight": ["points"],
+        "settingsUseWhenWhyTitle": [],
+        "settingsUseWhenWhyUntil": ["time"],
         "settingsVersionNoNewChanges": [],
         "settingsVersionNoNotes": ["name"],
         "settingsVersionNotes": ["name"],

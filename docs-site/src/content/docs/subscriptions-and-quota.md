@@ -162,6 +162,11 @@ Its settings come first, each with a switch that shows whether it is on; picking
 - **Paused** stops all work on this account while its switch is on.
 - **Use on** sets which projects may use this account: **All projects**, the default, or **Selected projects**, ticked in a list that opens under the row.
   A limited account shows how many, such as **2 projects**.
+- **Use when** sets when this account may serve, on a line under every account row on this computer and on each computer that runs work: **By the rules below**, or **Only when I say**.
+  Under **By the rules below**, **Add a condition** offers **Hours and days**, **Keep a share for you**, **Up to a share each stretch**, **Agents at once**, **Nobody here** and **Whose work**; an account serves only while every condition holds, and each one has a button to remove it.
+  The row's tag says what holds it now, such as **waits for 11 PM** or **full · 3 of 3**, and the row says how many agents work on it.
+  **Prefer for crew work** offers **for an hour** or **until I switch back**, and **Switch back to the rules** ends it.
+  **Why this account** in the menu says which rule skipped the account.
 - **Disconnect** removes the account from Infinitary.
 
 A project's work uses only accounts set to **All projects** or that list it, on this computer and on your other computers.

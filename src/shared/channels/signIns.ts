@@ -6,6 +6,7 @@ import {
   accountUseWhenSchema,
   preferEndsSchema,
   preferForSchema,
+  ruleStatesSchema,
 } from "../accountUseWhen";
 import {
   allowanceReaderCheckSchema,
@@ -411,7 +412,12 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: z.strictObject({ rules: accountUseWhenMapSchema, preferEnds: preferEndsSchema }),
+    response: z.strictObject({
+      rules: accountUseWhenMapSchema,
+      preferEnds: preferEndsSchema,
+      /** What each account's rule says now, by key: its row tag, agents on it, whether it is preferred. */
+      state: ruleStatesSchema,
+    }),
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,
   // docs/forge.md): optional, one per host. Sign-in starts the host's

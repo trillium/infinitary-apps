@@ -23,7 +23,7 @@ scripts/setup-remote.sh --dry-run --app dist/mac-arm64/Infinitary.app friend-mac
 - `--ssh-option OPT`: an extra `ssh -o` option.
 - `--dry-run`: print each step and change nothing; it contacts no computer.
 
-Exit codes: 0 done, 1 refused or failed with the reason printed, 2 usage, 3 installed but the app's process is not running yet.
+Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot that fails included), 2 usage, 3 installed but the app's process is not running yet.
 
 ## What it does, in order
 
@@ -37,9 +37,12 @@ Exit codes: 0 done, 1 refused or failed with the reason printed, 2 usage, 3 inst
 5. Removes `com.apple.quarantine` from the installed bundle, so Gatekeeper does not block an unsigned local build, and says whether it found the mark.
 6. With `--tokens`, writes each token to `<config>/tokens/<name>` (mode 600, folder 700) and `<config>/run-settings.json`, a run settings file whose `claudeTokenPool` names those files (`docs/run.md`, "A settings file"; `docs/claude-client.md`, "A pool of setup tokens").
    A token reaches the target only on ssh's standard input: never in a command line, a file here, the output or the script's own messages, and a bad line in the tokens file is named by number, never shown.
-   Without `--tokens` an earlier run settings file is kept.
+   Without `--tokens` an earlier run settings file is kept only when the target answers that it is there.
 7. Starts the app: `<app> start-at-boot --settings <run settings file>` when there is a pool (the same login agent the app writes itself, `docs/run.md`, "Starting at boot"), else `open`.
+   When start-at-boot fails, the script shows the app's words and stops with exit 1.
 8. Verifies: reads the installed version and waits up to twenty seconds for the app's process.
+
+Each check that decides what the script reports (the run settings file, start-at-boot's result, the running process) reads an answer line the target prints, never ssh's exit status alone, and a check that gets no answer stops the script with exit 1.
 
 ## What it never touches
 
@@ -54,4 +57,4 @@ The pool needs a Claude Code client on the target: the script warns when it find
 The app's login agent starts only in a logged-in session; where nobody is logged in the process check reports exit 3 and the app starts at the next login.
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
-`scripts/setup-remote.sh --dry-run` and `shellcheck` need no target; the real steps were exercised against a stand-in app bundle over `ssh localhost` with `--apps-dir`, `--config-dir` and `--no-launch` set to scratch folders.
+`scripts/setup-remote.sh --dry-run` and `shellcheck` need no target. `tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0.

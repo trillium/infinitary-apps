@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "setup-remote-true-results",
+      "reason": "The repository script that sets up our own Macs over ssh now keeps a run settings file only when the target says it is there and stops with exit 1 when start-at-boot fails; it changes nothing a person using the app sees."
+    }
+  ]
+}

@@ -411,6 +411,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/personal/workspace.test.ts` | real git, at the run's own priority | 5 s default |
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
+| `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |
 | `tests/saved-data-facts.test.ts` | node, git and better-sqlite3 on a scratch repository and data folder | 5 s default |
 | `tests/mockClaudeClient.test.ts` | the e2e Claude stub and a recording client, a shell | 5 s default |
 | `src/core/personal/sequencesSkill.test.ts` | real git, at the run's own priority | 5 s default |

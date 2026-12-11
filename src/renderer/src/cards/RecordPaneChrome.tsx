@@ -700,10 +700,29 @@ export function RecordPaneFooter({
         flexShrink: 0,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+      {/* A card too narrow for every button on one line, such as a phone's
+          browser at 402 px, wraps whole buttons: the end slot keeps the first
+          line's left edge, and Close as done moves down with the next slot to
+          the right edge of a line of their own, so the primary keeps its
+          left-hand neighbour, as a card's footer does. */}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          columnGap: "var(--space-3)",
+          rowGap: "var(--space-2)",
+        }}
+      >
         <div
           data-record-slot="end"
-          style={{ display: "flex", flexShrink: 0, gap: "var(--space-2)" }}
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            flexShrink: 0,
+            maxWidth: "100%",
+            gap: "var(--space-2)",
+          }}
         >
           {endButton}
         </div>
@@ -726,13 +745,27 @@ export function RecordPaneFooter({
         >
           {between}
         </div>
-        {doneButton && (
-          <div data-record-slot="done" style={{ display: "flex", flexShrink: 0 }}>
-            {doneButton}
+        <div
+          data-record-pair=""
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "flex-end",
+            flexShrink: 0,
+            maxWidth: "100%",
+            marginInlineStart: "auto",
+            columnGap: "var(--space-3)",
+            rowGap: "var(--space-2)",
+          }}
+        >
+          {doneButton && (
+            <div data-record-slot="done" style={{ display: "flex", flexShrink: 0 }}>
+              {doneButton}
+            </div>
+          )}
+          <div data-record-slot="next" style={{ display: "flex", flexShrink: 0 }}>
+            {nextButton}
           </div>
-        )}
-        <div data-record-slot="next" style={{ display: "flex", flexShrink: 0 }}>
-          {nextButton}
         </div>
       </div>
       {error && (

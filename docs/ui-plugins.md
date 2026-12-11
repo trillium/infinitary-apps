@@ -358,7 +358,7 @@ Closing the last stack entry is a shell-only act that reveals the character.
 ### The record's action bar (2026-09-28; one bar since FI3-565 piece 4)
 
 The captain's picks on the task popup board (2026-09-28: "1C 2B 3C 4A", then "ship") reversed the read-only record: **the record's buttons are lifecycle toggles only; judgment calls stay on cards.**
-FI3-565 direction A piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (FI3-948, the captain's layout B), so neither button moves between states.
+FI3-565 direction A piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (FI3-948, the captain's layout B), so neither button moves between states; a card too narrow for one line, such as a phone's browser, wraps whole buttons, keeping those edges.
 The bar says nothing of its own at rest: the status reason beside the pill says what happens next, and the body's attention box carries what the reason cannot - a blocker, a dropped dependency, a parent whose parts do the work, a hold or another need.
 The one exception is a start that could not begin: Could not start and its reason sit between Drop task and Try again, never in the title row (`RecordPaneFooter`'s `notice`).
 The shared `recordStartOf` (`src/shared/recordStart.ts`) reads that line and the pill's reason while a start is in flight from the task's typed start fields and the time, for the record and for the phone's record alike.

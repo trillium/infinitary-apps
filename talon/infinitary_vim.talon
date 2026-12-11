@@ -4,6 +4,7 @@
 # Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.
 # A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.
 # Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.
+# The movement commands (item left, item top and the like) press their own arrow, Home, End or page key where focus is instead.
 # Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.
 #
 # Left out:

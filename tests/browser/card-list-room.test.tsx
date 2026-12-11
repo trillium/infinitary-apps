@@ -17,6 +17,9 @@ import { openWindow } from "./window";
 // its put-aside rows with no focus ring, against docs/keyboard.md, "Seeing
 // where focus is". The goal is the design system's ring on both, drawn
 // inside the control's own edge, so the put-aside rows' scroller never cuts it.
+// Source too: the defect that Tab to the list's waiting rows (its listbox)
+// drew the outer ring, which the list's surface cut at both sides and at its
+// rounded foot. The goal is the ring drawn whole, inside the rows' own edge.
 const WAITING = [
   { title: "Approve the outline for the setup guide", task: "Write the setup guide" },
   { title: "Which payment methods should the first release take?" },
@@ -120,15 +123,27 @@ function focused() {
   };
 }
 
+/** Tab from the head's minus: the next stop is the waiting rows, which draw the inset ring. */
+async function expectRowsRingByTab(size: string) {
+  document.querySelector<HTMLElement>(`${LIST} [data-card-list-put-all-aside]`)?.focus();
+  await userEvent.tab();
+  const rows = focused();
+  expect(rows.element, `${size}: Tab from the head's minus reaches the waiting rows`).toBe(
+    listbox(),
+  );
+  expect(rows.visible, size).toBe(true);
+  expect(rows.ring, `${size}: the waiting rows' ring`).toBe(insetRing());
+}
+
 /**
- * Tab from the waiting rows to the opened put-aside line, then through every
- * put-aside row to the last: each draws the inset ring, unfaded, and the
- * scroller brings the focused row wholly inside its edge.
+ * Tab from the head's minus to the waiting rows, on to the opened put-aside
+ * line, then through every put-aside row to the last: each draws the inset
+ * ring, unfaded, and the scroller brings the focused row wholly inside its edge.
  */
 async function expectRingsByTab(size: string) {
   const ring = insetRing();
   expect(ring, "the window resolves the inset ring").toContain("inset");
-  listbox()?.focus();
+  await expectRowsRingByTab(size);
   await userEvent.tab();
   const line = focused();
   expect(line.element, `${size}: Tab reaches the put-aside line`).toBe(
@@ -159,7 +174,35 @@ async function expectRingsByTab(size: string) {
   shelf.scrollTop = 0;
 }
 
-test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its put-aside line and rows under Tab", async () => {
+/**
+ * With nothing put aside, the waiting rows end the surface: their box meets
+ * its inner foot, and their own bottom corners take its inner radius, so the
+ * inset ring is drawn along the curve the surface clips to instead of being
+ * cut by it.
+ */
+async function expectRowsRingFollowsFoot(size: string) {
+  await expectRowsRingByTab(size);
+  const rows = listbox() as HTMLElement;
+  const surface = document.querySelector<HTMLElement>(SURFACE) as HTMLElement;
+  const edge = getComputedStyle(surface);
+  const border = Number.parseFloat(edge.borderBottomWidth);
+  const outer = surface.getBoundingClientRect();
+  const inner = rows.getBoundingClientRect();
+  expect(inner.bottom, `${size}: the rows reach the surface's inner foot`).toBeCloseTo(
+    outer.bottom - border,
+    1,
+  );
+  expect(inner.left, size).toBeCloseTo(outer.left + Number.parseFloat(edge.borderLeftWidth), 1);
+  expect(inner.right, size).toBeCloseTo(outer.right - Number.parseFloat(edge.borderRightWidth), 1);
+  const footRadius = `${Number.parseFloat(edge.borderBottomLeftRadius) - border}px`;
+  const corners = getComputedStyle(rows);
+  expect(corners.borderBottomLeftRadius, `${size}: the rows' foot follows the surface's`).toBe(
+    footRadius,
+  );
+  expect(corners.borderBottomRightRadius, size).toBe(footRadius);
+}
+
+test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its waiting rows, put-aside line and put-aside rows whole under Tab", async () => {
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const seeded = subscribed(await seededHome({ waiting: WAITING, aside: ASIDE }));
   const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
@@ -176,8 +219,8 @@ test("a long card list with its put-aside fold open stays in the card's room, sc
   await expect.poll(rowCount).toBe(WAITING.length);
   await stageAtRest();
 
-  // Section: Tab rings the folded put-aside line; Enter opens it, and the keyboard stays on it, ringed.
-  listbox()?.focus();
+  // Section: Tab rings the waiting rows, then the folded put-aside line; Enter opens it, and the keyboard stays on it, ringed.
+  await expectRowsRingByTab("the smallest window, folded");
   await userEvent.tab();
   expect(document.querySelector(FOLD)?.getAttribute("aria-expanded")).toBe("false");
   expect(focused().element).toBe(document.querySelector(FOLD));
@@ -196,6 +239,22 @@ test("a long card list with its put-aside fold open stays in the card's room, sc
   await expect.poll(() => innerWidth).toBe(PHONE.width);
   await expectInRoom("a phone's width");
   await expectRingsByTab("a phone's width");
+
+  // Section: once the core's stack holds no put-aside card, the fold leaves
+  // and the waiting rows' ring follows the surface's rounded foot.
+  const cards = home["inf:cards:list"];
+  if (!Array.isArray(cards)) throw new Error("The seeded home read no cards");
+  bridge.push(
+    "inf:cards",
+    cards.filter((card) => card.minimized !== true),
+  );
+  await expect.poll(() => document.querySelector(`${LIST} [data-card-list-aside]`)).toBeNull();
+  await stageAtRest();
+  await expectRowsRingFollowsFoot("a phone's width, nothing put aside");
+  await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
+  await expect.poll(() => innerWidth).toBe(SMALLEST_WINDOW.width);
+  await stageAtRest();
+  await expectRowsRingFollowsFoot("the smallest window, nothing put aside");
 
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

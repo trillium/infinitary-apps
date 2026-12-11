@@ -282,6 +282,7 @@ export function CardList({
           data-window-region={resting && !column ? "card" : undefined}
           data-column-start={column ? "" : undefined}
           data-card-list-rows=""
+          // Its focus ring and its foot's corners are `cardList.css`'s.
           style={{
             maxHeight: `calc(min(60vh, 528px) - ${HEAD_HEIGHT}px)`,
             overflowY: "auto",

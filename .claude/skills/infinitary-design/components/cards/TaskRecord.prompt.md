@@ -1,8 +1,10 @@
 The body of a task's record card.
 Its top row is the status pill, the reason beside it, and the task key, then the shared minimize minus; the title sits alone beneath at `--text-lg`, the decision card's title size.
+A reason too long for one line beside the pill wraps there in a column at least 240px wide; where the pill leaves it less, as at a phone's width, it moves under the pill onto a row of its own beside the corner and wraps there by words, the pill staying level with the corner's buttons.
+The key follows the reason where it fits whole, else it takes the next row.
 The pill uses the shared eight-state task mark and word (`components/now/NowPanel`, Shared task status).
 The whole pill tints for Waiting on you (`accent`) or Interrupted/failed Dropped (`danger`); its mark never changes because of tint.
-The key gives way (ellipsis).
+The key gives way (ellipsis) only on a row narrower than itself.
 The model is not in the top row: it is a cell of the Info tab's row of facts, read the way the crew summary reads it (FI3-565 piece 2).
 
 **Spend.**

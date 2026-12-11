@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "record-head-phone-width",
+      "kind": "fix",
+      "title": "A task's record shows its status reason and key in a phone's browser",
+      "body": "In a phone's browser, the head of a task's record and of its Crewmate tab squeezed the status reason beside the status pill into a column one word wide, breaking words in two, and left the task key no room at all. Where the reason does not fit beside the pill, it now takes a line of its own under it, and the task key follows it whole.",
+      "area": "cards",
+      "picture": {
+        "dark": "record-head-phone-width-dark.webp",
+        "light": "record-head-phone-width-light.webp",
+        "alt": "A task's record in a phone's browser: the Waiting on you pill on the first line beside the pin and the card's buttons, and under it the status reason on one line followed by the task key, above the task's title and tabs"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -11,6 +11,7 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
+The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
@@ -21,6 +22,7 @@ The fork's CI failed on these without them.
 A pass before the first commit skipped the release-notes step, and the run after the commit let that pass stand, so a missing note showed only in the branch check after the push.
 
 On a busy phone runner the load clock counted under 3 seconds in 60, so each of those checks ran to its 60-second wall cap reading the screen hundreds of times, and the gate warned that both parts were past their recorded reads.
+The rest part's 2-second check passed the same way, by running out a load-clock wait capped at 40 seconds, and read the screen 33 to 87 times over 2.2 to 5.9 seconds in the runs measured.
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
@@ -30,7 +32,7 @@ A module mock in the shared projects applied or leaked depending on which file i
 
 scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts, tests/rebase-recheck.test.ts, docs/testing.md ("After a rebase")
 
-ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, docs/ios.md
+ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, PhoneJourney+Rest.swift (verifyPastMessageContext), docs/ios.md
 
 vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
@@ -41,6 +43,7 @@ Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none;
 Upstream main bfa628bf0 has the same check:changed defect: its recordProof keeps only the base and the working copy, and its release-notes step waits before the first commit.
 
 Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney+PanelFiles.swift from feat(panels) 0289fd0b9, PhoneJourney+Homes.swift from feat(phone) 0111c55cc) and the same recorded reads; the fix can be offered upstream.
+Upstream main 4bd512887 has the rest part's load-clock check too (PhoneJourney+Rest.swift from fix(phone) a8830d065).
 
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 

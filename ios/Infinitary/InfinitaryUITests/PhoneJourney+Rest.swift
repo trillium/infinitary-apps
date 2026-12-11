@@ -808,7 +808,10 @@ extension PhoneJourney {
             tapOnPhone(gotIt)
             XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10), app.debugDescription)
             picture("reply-typing-ended")
-            XCTAssertFalse(gotIt.waitForAbsence(timeout: 2), "A tap while the reply typed read the note\n\(app.debugDescription)")
+            // The note's leaving must never come, so its 2 seconds hold on the wall clock (`phoneStaysUnsatisfied`): a
+            // `waitForAbsence` that runs out would hold them on the load clock, toward 40 wall seconds on a busy runner.
+            let stays = phoneStaysUnsatisfied(NSPredicate { _, _ in !gotIt.exists }, object: gotIt, for: 2)
+            XCTAssertTrue(stays, "A tap while the reply typed read the note\n\(app.debugDescription)")
             XCTAssertEqual((reply.value as? String), words, "The words stay in the field")
         }
         reveal(gotIt)

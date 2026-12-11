@@ -1,7 +1,7 @@
 # Set up a Mac over ssh with one script
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0fd7fee49`; the fix that makes it report only what the target answers is named here once it lands
+- Commits: `0fd7fee49` `e75b38c99`
 - Upstream change: none
 
 ## What
@@ -14,7 +14,7 @@ A new computer should join the crew without hand-installing each piece.
 
 ## Where it lives
 
-scripts/setup-remote.sh, docs/setup-remote.md
+scripts/setup-remote.sh, docs/setup-remote.md, tests/setup-remote.test.ts
 
 ## Checked against upstream
 

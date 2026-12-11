@@ -87,12 +87,14 @@ test("a select in a paragraph is read, and one that is hidden or inside somethin
 
 test("a folded section is named only, its words left unread", () => {
   const read = lines(fixture);
-  expect(texts(read)).toEqual(expect.arrayContaining([
-    "How this fits",
-    "Builder's spec (phone part)",
-    "What I read: files and evidence",
-    "Considered and not recommended",
-  ]));
+  expect(texts(read)).toEqual(
+    expect.arrayContaining([
+      "How this fits",
+      "Builder's spec (phone part)",
+      "What I read: files and evidence",
+      "Considered and not recommended",
+    ]),
+  );
   expect(texts(read).join("\n")).not.toContain("SCR-258");
 });
 

@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2e414e76342ae38c"
+    "4034f85ad401b478"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -211,10 +211,19 @@ Sus ajustes van primero, cada uno con un interruptor que muestra si está activa
   Una cuenta limitada muestra cuántos son, por ejemplo **2 proyectos**.
 - **Usar cuando** define cuándo puede servir esta cuenta, en una línea bajo cada fila de cuenta de este ordenador y de cada ordenador que ejecuta trabajo: **Según las reglas de abajo** o **Solo cuando yo lo diga**.
   En **Según las reglas de abajo**, **Añadir una condición** ofrece estos tipos: **Horas y días**, **Guardar una parte para ti**, **Hasta una parte por tramo**, **Agentes a la vez**, **Nadie presente**, **De quién es el trabajo**; una cuenta sirve solo mientras se cumplen todas las condiciones, y cada una tiene un botón para quitarla.
+  También ofrece **Solo cuando mi herramienta lo recomiende**, con la que una cuenta sirve solo mientras tu herramienta de recomendación la nombra.
   La etiqueta de la fila dice qué retiene la cuenta ahora, como **espera hasta las 23:00** o **lleno · 3 de 3**, y la fila indica cuántos agentes trabajan en ella.
   El interruptor **Preferir para el trabajo de la tripulación** vale hasta que lo desactives, **Preferir para el trabajo de la tripulación durante una hora** vale una hora, y **Volver a las reglas** termina cualquiera de los dos.
   **Por qué esta cuenta** en el menú dice qué regla saltó la cuenta.
 - **Desconectar** quita la cuenta de Infinitary.
+
+La fila **Herramienta de recomendación**, en Ajustes bajo la lista de cuentas, nombra un programa o una dirección tuyos que ordena las cuentas de un proveedor antes de que Infinitary elija una: **Ninguna herramienta**, **Una dirección** o **Un comando**.
+Infinitary le envía el proveedor, los nombres y claves de las cuentas permitidas y de quién es el trabajo, nunca un inicio de sesión.
+Responde con una lista de nombres o claves, la mejor primero, en 2 segundos, y su primera cuenta permitida se impone al orden habitual.
+**Preferir para el trabajo de la tripulación**, **En pausa**, **Usar en** y las demás condiciones de **Usar cuando** de cada cuenta siguen aplicándose primero.
+Una herramienta en silencio, lenta o que falla deja el orden habitual, y **Por qué esta cuenta** lo dice.
+Infinitary pregunta como mucho una vez cada 30 segundos por proveedor.
+Una dirección http simple solo se usa tras **Permitir una dirección http simple**, y un comando se ejecuta como tú desde la ruta que indiques, sin shell.
 
 El trabajo de un proyecto usa solo cuentas en **Todos los proyectos** o que lo incluyen, en este ordenador y en tus otros ordenadores.
 El trabajo que no pertenece a ningún proyecto, como la conversación de tu primer oficial, usa solo cuentas en **Todos los proyectos**, y tu primer oficial se queda en la cuenta que eliges para él.

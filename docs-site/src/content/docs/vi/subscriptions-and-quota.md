@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2e414e76342ae38c"
+    "4034f85ad401b478"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -211,10 +211,19 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
   Một tài khoản bị giới hạn cho biết số dự án, chẳng hạn **2 dự án**.
 - **Dùng khi** đặt khi nào tài khoản này được phục vụ, trên một dòng dưới mỗi hàng tài khoản trên máy tính này và trên từng máy tính chạy công việc: **Theo các quy tắc bên dưới** hoặc **Chỉ khi tôi nói**.
   Trong **Theo các quy tắc bên dưới**, **Thêm điều kiện** đưa ra các loại sau: **Giờ và ngày**, **Giữ lại một phần cho bạn**, **Tối đa một phần mỗi khoảng**, **Tác tử cùng lúc**, **Không có ai ở đây**, **Công việc của ai**; tài khoản chỉ phục vụ khi mọi điều kiện đều đúng, và mỗi điều kiện có nút để gỡ.
+  Nó cũng đưa ra **Chỉ khi công cụ của tôi đề xuất**, để tài khoản chỉ phục vụ khi công cụ đề xuất của bạn nêu tên nó.
   Nhãn của hàng cho biết điều gì đang giữ tài khoản, như **chờ đến 23:00** hoặc **đầy · 3/3**, và hàng cho biết có bao nhiêu tác tử đang làm việc trên đó.
   Công tắc **Ưu tiên cho công việc thủy thủ đoàn** giữ cho đến khi bạn tắt nó, **Ưu tiên cho công việc thủy thủ đoàn trong một giờ** giữ trong một giờ, và **Chuyển lại theo quy tắc** kết thúc cả hai.
   **Vì sao tài khoản này** trong menu cho biết quy tắc nào đã bỏ qua tài khoản.
 - **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
+
+Hàng **Công cụ đề xuất**, trong phần cài đặt dưới danh sách tài khoản, nêu một chương trình hoặc địa chỉ của riêng bạn để xếp hạng các tài khoản của một nhà cung cấp trước khi Infinitary chọn một tài khoản: **Không có công cụ**, **Một địa chỉ** hoặc **Một lệnh**.
+Infinitary gửi cho nó nhà cung cấp, tên và khóa của các tài khoản được phép và công việc của ai, không bao giờ gửi thông tin đăng nhập.
+Nó trả lời trong 2 giây bằng một danh sách tên hoặc khóa, cái tốt nhất đứng đầu, và tài khoản được phép đầu tiên trong đó được ưu tiên hơn thứ tự thông thường.
+**Ưu tiên cho công việc thủy thủ đoàn**, **Đang tạm dừng**, **Dùng cho** và các điều kiện **Dùng khi** khác của mỗi tài khoản vẫn được áp dụng trước.
+Một công cụ im lặng, chậm hoặc lỗi sẽ để nguyên thứ tự thông thường, và **Vì sao tài khoản này** cho biết điều đó.
+Infinitary hỏi tối đa một lần mỗi 30 giây cho mỗi nhà cung cấp.
+Địa chỉ http thường chỉ được dùng sau khi bật **Cho phép địa chỉ http thường**, và một lệnh chạy với tư cách bạn từ đường dẫn bạn đưa ra, không có shell.
 
 Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính này và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.

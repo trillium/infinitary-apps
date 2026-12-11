@@ -58,6 +58,7 @@ import {
 } from "../integrations";
 import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
+import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
@@ -406,6 +407,14 @@ export const signInChannels = {
       where: z.string().optional(),
     }),
   },
+  // The person's Recommendation tool (docs/use-when.md, "Asking my tool"): none, an address or a command.
+  "inf:accounts:recommendation-tool": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([recommendationToolSchema]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
   // Every account's Use when rule by account key, and when each preference ends.
   "inf:accounts:use-when:read": {
     effect: "read",
@@ -417,6 +426,10 @@ export const signInChannels = {
       preferEnds: preferEndsSchema,
       /** What each account's rule says now, by key: its row tag, agents on it, whether it is preferred. */
       state: ruleStatesSchema.optional(),
+      /** The saved Recommendation tool; a home without the change leaves it out. */
+      recommendationTool: recommendationToolSchema.optional(),
+      /** How the tool's last answer for each provider went, by provider. */
+      toolOutcomes: recommendationOutcomesSchema.optional(),
     }),
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,

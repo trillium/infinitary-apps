@@ -62,6 +62,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the full file moves aside and the trail goes on; an export reads both files, so only the oldest records past twice 2 MiB are gone",
     ),
   },
+  "src/shared/recommendationTool.ts": {
+    RECOMMENDATION_MAX_BYTES: physical(
+      "a longer answer counts as a failed one and the usual ranking decides; the tool answers a shorter list",
+    ),
+  },
   "src/shared/interactionTrail.ts": {
     TRAIL_EXPORT_MAX_RECORDS: physical(
       "an export holds the newest 4,000 records of both sides together; export again soon after the press to keep it",

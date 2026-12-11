@@ -122,6 +122,8 @@ export type AccountSelectorsOptions = {
   decisions: AccountSelectorOptions["decisions"];
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
   useWhen?: AccountSelectorOptions["useWhen"];
+  /** The one Recommendation tool every computer's pick asks, kept at the home. */
+  recommendation?: AccountSelectorOptions["recommendation"];
   marks: SelectionMarks;
   now: () => number;
   /**
@@ -168,6 +170,7 @@ export class AccountSelectors {
       pool,
       quota,
       ...(this.options.useWhen ? { useWhen: this.options.useWhen } : {}),
+      ...(this.options.recommendation ? { recommendation: this.options.recommendation } : {}),
       ...(accountModels ? { accountModels } : {}),
       // The first mate never runs on a computer that runs work.
       flagshipAccountId: () => null,

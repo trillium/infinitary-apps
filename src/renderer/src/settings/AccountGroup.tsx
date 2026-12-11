@@ -377,6 +377,10 @@ export function AccountGroup({
                       rule: useWhenData.rules[question],
                       state: useWhenData.state[question],
                       preferEnd: useWhenData.preferEnds[question],
+                      ...(useWhenData.recommendationTool?.kind !== "none" &&
+                      useWhenData.toolOutcomes?.[account.providerId]
+                        ? { toolOutcome: useWhenData.toolOutcomes[account.providerId] }
+                        : {}),
                       onSave: (rule: AccountUseWhen | null) =>
                         actions
                           .setUseWhen(account, rule)

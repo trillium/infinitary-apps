@@ -9,6 +9,7 @@ import {
   useWhenDays,
 } from "@shared/accountUseWhen";
 import * as m from "@shared/i18n/messages.generated";
+import type { RecommendationOutcomes, RecommendationToolSetting } from "@shared/recommendationTool";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { create } from "zustand";
@@ -28,6 +29,10 @@ export type UseWhenData = {
   rules: AccountUseWhenMap;
   preferEnds: PreferEnds;
   state: UseWhenStates;
+  /** The saved Recommendation tool; absent from a home without it. */
+  recommendationTool?: RecommendationToolSetting;
+  /** How the tool's last answer for each provider went, by provider. */
+  toolOutcomes?: RecommendationOutcomes;
 };
 
 type UseWhenStore = {
@@ -56,6 +61,8 @@ export const useUseWhen = (): UseWhenData | undefined => useWhenStore((state) =>
 export type UseWhenOffer = {
   rule: AccountUseWhen | undefined;
   state: UseWhenState | undefined;
+  /** How the Recommendation tool's last answer for the account's provider went; absent while no tool is set. */
+  toolOutcome?: RecommendationOutcomes[string];
   /** When its Prefer for crew work ends, in ms; absent holds until it is switched back. */
   preferEnd: number | undefined;
   /** Saves the rule; null puts it back to By the rules with no condition. */
@@ -108,6 +115,7 @@ const DEFAULT_CONDITION: Record<UseWhenCondition["k"], UseWhenCondition> = {
   agents: { k: "agents", max: 3 },
   away: { k: "away", minutes: 30 },
   only: { k: "only", who: "crew" },
+  tool: { k: "tool" },
 };
 
 const KINDS: { k: UseWhenCondition["k"]; label: () => string }[] = [
@@ -117,6 +125,7 @@ const KINDS: { k: UseWhenCondition["k"]; label: () => string }[] = [
   { k: "agents", label: () => m.settingsUseWhenKindAgents() },
   { k: "away", label: () => m.settingsUseWhenKindAway() },
   { k: "only", label: () => m.settingsUseWhenKindOnly() },
+  { k: "tool", label: () => m.settingsUseWhenKindTool() },
 ];
 
 const FIELD: React.CSSProperties = {
@@ -293,6 +302,7 @@ function ConditionRow({
           {hint(m.settingsUseWhenHintAway())}
         </>
       )}
+      {condition.k === "tool" && hint(m.settingsUseWhenHintTool())}
       {condition.k === "only" && (
         <label style={FIELD}>
           {m.settingsUseWhenFieldWho()}

@@ -5716,6 +5716,20 @@ public enum PhoneMessages {
     public static func `settingsReasoningSaveFailed`() -> String { PhoneWords.format("settingsReasoningSaveFailed", []) }
     public static func `settingsReasoningSavedUnavailable`(`reasoning`: String) -> String { PhoneWords.format("settingsReasoningSavedUnavailable", [`reasoning`]) }
     public static func `settingsReasoningUnavailable`() -> String { PhoneWords.format("settingsReasoningUnavailable", []) }
+    public static func `settingsRecToolAddressLabel`() -> String { PhoneWords.format("settingsRecToolAddressLabel", []) }
+    public static func `settingsRecToolCommandHint`() -> String { PhoneWords.format("settingsRecToolCommandHint", []) }
+    public static func `settingsRecToolDescription`() -> String { PhoneWords.format("settingsRecToolDescription", []) }
+    public static func `settingsRecToolKindAddress`() -> String { PhoneWords.format("settingsRecToolKindAddress", []) }
+    public static func `settingsRecToolKindCommand`() -> String { PhoneWords.format("settingsRecToolKindCommand", []) }
+    public static func `settingsRecToolKindLabel`() -> String { PhoneWords.format("settingsRecToolKindLabel", []) }
+    public static func `settingsRecToolKindNone`() -> String { PhoneWords.format("settingsRecToolKindNone", []) }
+    public static func `settingsRecToolPathLabel`() -> String { PhoneWords.format("settingsRecToolPathLabel", []) }
+    public static func `settingsRecToolPlainHttp`() -> String { PhoneWords.format("settingsRecToolPlainHttp", []) }
+    public static func `settingsRecToolProblemBadAddress`() -> String { PhoneWords.format("settingsRecToolProblemBadAddress", []) }
+    public static func `settingsRecToolProblemBadPath`() -> String { PhoneWords.format("settingsRecToolProblemBadPath", []) }
+    public static func `settingsRecToolProblemPlainHttp`() -> String { PhoneWords.format("settingsRecToolProblemPlainHttp", []) }
+    public static func `settingsRecToolSave`() -> String { PhoneWords.format("settingsRecToolSave", []) }
+    public static func `settingsRecToolTitle`() -> String { PhoneWords.format("settingsRecToolTitle", []) }
     public static func `settingsRunbookArchitectureDescription`() -> String { PhoneWords.format("settingsRunbookArchitectureDescription", []) }
     public static func `settingsRunbookArchitectureName`() -> String { PhoneWords.format("settingsRunbookArchitectureName", []) }
     public static func `settingsRunbookBatchesDescription`() -> String { PhoneWords.format("settingsRunbookBatchesDescription", []) }
@@ -6445,12 +6459,14 @@ public enum PhoneMessages {
     public static func `settingsUseWhenHintKeep`() -> String { PhoneWords.format("settingsUseWhenHintKeep", []) }
     public static func `settingsUseWhenHintStretchDay`() -> String { PhoneWords.format("settingsUseWhenHintStretchDay", []) }
     public static func `settingsUseWhenHintStretchNight`() -> String { PhoneWords.format("settingsUseWhenHintStretchNight", []) }
+    public static func `settingsUseWhenHintTool`() -> String { PhoneWords.format("settingsUseWhenHintTool", []) }
     public static func `settingsUseWhenKindAgents`() -> String { PhoneWords.format("settingsUseWhenKindAgents", []) }
     public static func `settingsUseWhenKindAway`() -> String { PhoneWords.format("settingsUseWhenKindAway", []) }
     public static func `settingsUseWhenKindHours`() -> String { PhoneWords.format("settingsUseWhenKindHours", []) }
     public static func `settingsUseWhenKindKeep`() -> String { PhoneWords.format("settingsUseWhenKindKeep", []) }
     public static func `settingsUseWhenKindOnly`() -> String { PhoneWords.format("settingsUseWhenKindOnly", []) }
     public static func `settingsUseWhenKindStretch`() -> String { PhoneWords.format("settingsUseWhenKindStretch", []) }
+    public static func `settingsUseWhenKindTool`() -> String { PhoneWords.format("settingsUseWhenKindTool", []) }
     public static func `settingsUseWhenLabel`() -> String { PhoneWords.format("settingsUseWhenLabel", []) }
     public static func `settingsUseWhenMark`(`rule`: String) -> String { PhoneWords.format("settingsUseWhenMark", [`rule`]) }
     public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
@@ -6469,6 +6485,7 @@ public enum PhoneMessages {
     public static func `settingsUseWhenSumKeep`(`pct`: String) -> String { PhoneWords.format("settingsUseWhenSumKeep", [`pct`]) }
     public static func `settingsUseWhenSumStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchDay", [`points`]) }
     public static func `settingsUseWhenSumStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenSumStretchNight", [`points`]) }
+    public static func `settingsUseWhenSumTool`() -> String { PhoneWords.format("settingsUseWhenSumTool", []) }
     public static func `settingsUseWhenSwitchBack`() -> String { PhoneWords.format("settingsUseWhenSwitchBack", []) }
     public static func `settingsUseWhenTagAria`(`tag`: String, `why`: String) -> String { PhoneWords.format("settingsUseWhenTagAria", [`tag`, `why`]) }
     public static func `settingsUseWhenTagAway`() -> String { PhoneWords.format("settingsUseWhenTagAway", []) }
@@ -6478,9 +6495,16 @@ public enum PhoneMessages {
     public static func `settingsUseWhenTagKeeps`(`pct`: String) -> String { PhoneWords.format("settingsUseWhenTagKeeps", [`pct`]) }
     public static func `settingsUseWhenTagNoReading`() -> String { PhoneWords.format("settingsUseWhenTagNoReading", []) }
     public static func `settingsUseWhenTagSay`() -> String { PhoneWords.format("settingsUseWhenTagSay", []) }
+    public static func `settingsUseWhenTagToolSilent`() -> String { PhoneWords.format("settingsUseWhenTagToolSilent", []) }
+    public static func `settingsUseWhenTagToolUnlisted`() -> String { PhoneWords.format("settingsUseWhenTagToolUnlisted", []) }
+    public static func `settingsUseWhenTagToolUnset`() -> String { PhoneWords.format("settingsUseWhenTagToolUnset", []) }
     public static func `settingsUseWhenTagUsedDay`(`used`: String) -> String { PhoneWords.format("settingsUseWhenTagUsedDay", [`used`]) }
     public static func `settingsUseWhenTagUsedNight`(`used`: String) -> String { PhoneWords.format("settingsUseWhenTagUsedNight", [`used`]) }
     public static func `settingsUseWhenTagWaitsFor`(`time`: String) -> String { PhoneWords.format("settingsUseWhenTagWaitsFor", [`time`]) }
+    public static func `settingsUseWhenToolFailedRanking`() -> String { PhoneWords.format("settingsUseWhenToolFailedRanking", []) }
+    public static func `settingsUseWhenToolRefusedRanking`() -> String { PhoneWords.format("settingsUseWhenToolRefusedRanking", []) }
+    public static func `settingsUseWhenToolSilentRanking`() -> String { PhoneWords.format("settingsUseWhenToolSilentRanking", []) }
+    public static func `settingsUseWhenToolSlowRanking`() -> String { PhoneWords.format("settingsUseWhenToolSlowRanking", []) }
     public static func `settingsUseWhenWhoCrew`() -> String { PhoneWords.format("settingsUseWhenWhoCrew", []) }
     public static func `settingsUseWhenWhoFirstMate`() -> String { PhoneWords.format("settingsUseWhenWhoFirstMate", []) }
     public static func `settingsUseWhenWhyAgents`(`max`: Int) -> String { PhoneWords.format("settingsUseWhenWhyAgents", [`max`]) }
@@ -6497,6 +6521,9 @@ public enum PhoneMessages {
     public static func `settingsUseWhenWhyStretchDay`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchDay", [`points`]) }
     public static func `settingsUseWhenWhyStretchNight`(`points`: String) -> String { PhoneWords.format("settingsUseWhenWhyStretchNight", [`points`]) }
     public static func `settingsUseWhenWhyTitle`() -> String { PhoneWords.format("settingsUseWhenWhyTitle", []) }
+    public static func `settingsUseWhenWhyToolSilent`() -> String { PhoneWords.format("settingsUseWhenWhyToolSilent", []) }
+    public static func `settingsUseWhenWhyToolUnlisted`() -> String { PhoneWords.format("settingsUseWhenWhyToolUnlisted", []) }
+    public static func `settingsUseWhenWhyToolUnset`() -> String { PhoneWords.format("settingsUseWhenWhyToolUnset", []) }
     public static func `settingsVersionNoNewChanges`() -> String { PhoneWords.format("settingsVersionNoNewChanges", []) }
     public static func `settingsVersionNoNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNoNotes", [`name`]) }
     public static func `settingsVersionNotes`(`name`: String) -> String { PhoneWords.format("settingsVersionNotes", [`name`]) }
@@ -12889,6 +12916,20 @@ extension PhoneWords {
         "settingsReasoningSaveFailed": [],
         "settingsReasoningSavedUnavailable": ["reasoning"],
         "settingsReasoningUnavailable": [],
+        "settingsRecToolAddressLabel": [],
+        "settingsRecToolCommandHint": [],
+        "settingsRecToolDescription": [],
+        "settingsRecToolKindAddress": [],
+        "settingsRecToolKindCommand": [],
+        "settingsRecToolKindLabel": [],
+        "settingsRecToolKindNone": [],
+        "settingsRecToolPathLabel": [],
+        "settingsRecToolPlainHttp": [],
+        "settingsRecToolProblemBadAddress": [],
+        "settingsRecToolProblemBadPath": [],
+        "settingsRecToolProblemPlainHttp": [],
+        "settingsRecToolSave": [],
+        "settingsRecToolTitle": [],
         "settingsRunbookArchitectureDescription": [],
         "settingsRunbookArchitectureName": [],
         "settingsRunbookBatchesDescription": [],
@@ -13618,12 +13659,14 @@ extension PhoneWords {
         "settingsUseWhenHintKeep": [],
         "settingsUseWhenHintStretchDay": [],
         "settingsUseWhenHintStretchNight": [],
+        "settingsUseWhenHintTool": [],
         "settingsUseWhenKindAgents": [],
         "settingsUseWhenKindAway": [],
         "settingsUseWhenKindHours": [],
         "settingsUseWhenKindKeep": [],
         "settingsUseWhenKindOnly": [],
         "settingsUseWhenKindStretch": [],
+        "settingsUseWhenKindTool": [],
         "settingsUseWhenLabel": [],
         "settingsUseWhenMark": ["rule"],
         "settingsUseWhenMenuPreferHour": [],
@@ -13642,6 +13685,7 @@ extension PhoneWords {
         "settingsUseWhenSumKeep": ["pct"],
         "settingsUseWhenSumStretchDay": ["points"],
         "settingsUseWhenSumStretchNight": ["points"],
+        "settingsUseWhenSumTool": [],
         "settingsUseWhenSwitchBack": [],
         "settingsUseWhenTagAria": ["tag", "why"],
         "settingsUseWhenTagAway": [],
@@ -13651,9 +13695,16 @@ extension PhoneWords {
         "settingsUseWhenTagKeeps": ["pct"],
         "settingsUseWhenTagNoReading": [],
         "settingsUseWhenTagSay": [],
+        "settingsUseWhenTagToolSilent": [],
+        "settingsUseWhenTagToolUnlisted": [],
+        "settingsUseWhenTagToolUnset": [],
         "settingsUseWhenTagUsedDay": ["used"],
         "settingsUseWhenTagUsedNight": ["used"],
         "settingsUseWhenTagWaitsFor": ["time"],
+        "settingsUseWhenToolFailedRanking": [],
+        "settingsUseWhenToolRefusedRanking": [],
+        "settingsUseWhenToolSilentRanking": [],
+        "settingsUseWhenToolSlowRanking": [],
         "settingsUseWhenWhoCrew": [],
         "settingsUseWhenWhoFirstMate": [],
         "settingsUseWhenWhyAgents": ["max"],
@@ -13670,6 +13721,9 @@ extension PhoneWords {
         "settingsUseWhenWhyStretchDay": ["points"],
         "settingsUseWhenWhyStretchNight": ["points"],
         "settingsUseWhenWhyTitle": [],
+        "settingsUseWhenWhyToolSilent": [],
+        "settingsUseWhenWhyToolUnlisted": [],
+        "settingsUseWhenWhyToolUnset": [],
         "settingsVersionNoNewChanges": [],
         "settingsVersionNoNotes": ["name"],
         "settingsVersionNotes": ["name"],

@@ -85,6 +85,11 @@ import {
   routingSettingsSchema,
 } from "@shared/quota";
 import {
+  NO_RECOMMENDATION_TOOL,
+  type RecommendationToolSetting,
+  recommendationToolSchema,
+} from "@shared/recommendationTool";
+import {
   type ReleaseTrackingRecord,
   releaseTrackingSchema,
   UNKNOWN_RELEASE_TRACKING,
@@ -293,6 +298,19 @@ export class SettingsStore {
     if (rule === null) delete all[accountKey];
     else all[accountKey] = accountUseWhenSchema.parse(rule);
     this.set("account-use-when", all);
+  }
+
+  /**
+   * The person's Recommendation tool (docs/use-when.md, "Asking my tool"): none,
+   * an address or a command. A saved value that does not parse reads as none.
+   */
+  recommendationTool(): RecommendationToolSetting {
+    const parsed = recommendationToolSchema.safeParse(this.get("recommendation-tool"));
+    return parsed.success ? parsed.data : NO_RECOMMENDATION_TOOL;
+  }
+
+  setRecommendationTool(setting: RecommendationToolSetting): void {
+    this.set("recommendation-tool", recommendationToolSchema.parse(setting));
   }
 
   /** When each account's Prefer for crew work ends, in ms, by account key; no entry holds until switched back. */

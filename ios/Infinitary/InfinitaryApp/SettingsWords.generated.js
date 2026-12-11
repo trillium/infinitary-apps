@@ -18030,6 +18030,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `up to ${points}% a night`;
   }
+  function settingsUseWhenSumTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداتي تقترحه`;
+      case "de":
+        return `mein Tool empfiehlt es`;
+      case "es":
+        return `mi herramienta la recomienda`;
+      case "fr":
+        return `mon outil la recommande`;
+      case "ja":
+        return `自分のツールが推奨`;
+      case "ko":
+        return `내 도구가 추천`;
+      case "pt-BR":
+        return `minha ferramenta recomenda`;
+      case "ru":
+        return `мой инструмент рекомендует`;
+      case "vi":
+        return `công cụ của tôi đề xuất`;
+      case "zh-Hans":
+        return `我的工具推荐`;
+      case "zh-Hant":
+        return `我的工具推薦`;
+      case "en-XA":
+        return `[ɱý ţööļ ŕéçöɱɱéñðš îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool recommends it‬`;
+    }
+    return `my tool recommends it`;
+  }
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
   const saidPartSchema = strictObject({
@@ -21844,7 +21875,9 @@ ${events}` : prompt;
     /** Nobody at the captain's computers for `minutes` minutes. */
     strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
     /** Only crew work, or only the first mate. */
-    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) })
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
+    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+    strictObject({ k: literal("tool") })
   ]);
   const accountUseWhenSchema = strictObject({
     use: _enum(["rules", "say"]),
@@ -21864,6 +21897,7 @@ ${events}` : prompt;
     by: union([useWhenConditionSchema, literal("say")]).optional(),
     noReading: literal(true).optional(),
     used: number().optional(),
+    tool: _enum(["unlisted", "silent", "unset"]).optional(),
     until: number().optional(),
     agents: number().int().min(0),
     preferred: boolean()
@@ -24660,6 +24694,8 @@ ${events}` : prompt;
         return settingsUseWhenSumAway({ minutes: String(condition.minutes) });
       case "only":
         return condition.who === "crew" ? settingsUseWhenSumCrew() : settingsUseWhenSumFirstMate();
+      case "tool":
+        return settingsUseWhenSumTool();
     }
   }
   const isAlways = (rule) => !rule || rule.use === "rules" && rule.when.length === 0;

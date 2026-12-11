@@ -82,6 +82,26 @@ describe("a row's Use when words", () => {
     expect(whyWords(full, night, true)).toBe("Skipped: its limit of 3 agents at once is reached.");
   });
 
+  it("says what a silent, slow or failing tool left, and what the tool condition holds an account for", () => {
+    const allowed = { ok: true as const, agents: 0, preferred: false };
+    expect(whyWords(allowed, undefined, false, "slow")).toBe(
+      "Its rules allow it now. My tool did not answer within 2 seconds, so the usual ranking decides.",
+    );
+    expect(whyWords(allowed, undefined, false, "answered")).toBe("Its rules allow it now.");
+    const rule = { use: "rules" as const, when: [{ k: "tool" as const }] };
+    const unlisted = {
+      ok: false as const,
+      by: { k: "tool" as const },
+      tool: "unlisted" as const,
+      agents: 0,
+      preferred: false,
+    };
+    expect(stateTag(unlisted, rule)).toBe("not recommended");
+    expect(whyWords(unlisted, rule, false)).toBe("Skipped: my tool did not recommend it.");
+    expect(stateTag({ ...unlisted, tool: "silent" }, rule)).toBe("my tool is silent");
+    expect(ruleSummary(rule)).toBe("my tool recommends it");
+  });
+
   it("names the weekday of a moment that is not today, and the date past a week", () => {
     const noon = new Date(2026, 7, 19, 12).getTime();
     const day = 24 * 60 * 60 * 1000;

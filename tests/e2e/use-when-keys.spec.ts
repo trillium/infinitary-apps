@@ -50,6 +50,51 @@ test("an account's Use when line is edited and saved from the keyboard", async (
     await expect
       .poll(async () => (await page.evaluate(() => window.infinitary.accounts.useWhen())).rules)
       .toMatchObject({ [CLAUDE_CREW_ACCOUNT]: { use: "rules", when: [{ k: "away" }] } });
+
+    // Escape and Cancel close the editor and save nothing; a removed condition goes and comes back.
+    const saved = async () =>
+      (await page.evaluate(() => window.infinitary.accounts.useWhen())).rules;
+    const before = await saved();
+    await pressKey(opener, "Enter");
+    await pressKey(editor.getByRole("button", { name: m.settingsUseWhenCancel() }), "Enter");
+    await expect(editor).toBeHidden();
+    await pressKey(opener, "Enter");
+    await page.keyboard.press("Escape");
+    await expect(editor).toBeHidden();
+    expect(await saved()).toEqual(before);
+    await pressKey(opener, "Enter");
+    const away = editor.locator('[data-use-when-condition="away"]');
+    await pressKey(away.getByRole("button"), "Enter");
+    await expect(away).toHaveCount(0);
+    await typeToOption(editor.getByRole("combobox", { name: m.settingsUseWhenEditAdd() }), "away");
+    await expect(away).toBeVisible();
+    await page.keyboard.press("Escape");
+    expect(await saved()).toEqual(before);
+
+    // Prefer for crew work, Why this account and Switch back, by keys through the row menu.
+    const menuItem = async (item: string) => {
+      const actions = page
+        .locator(`[data-account-row="${CLAUDE_CREW_ACCOUNT}"]`)
+        .getByRole("button", { name: m.settingsSubscriptionsRowActions({ account: "Personal" }) });
+      await pressKey(actions, "Enter");
+      const entry = page.locator(`[data-menu-item="${item}"]`);
+      for (let i = 0; i < 30 && !(await entry.evaluate((e) => e === document.activeElement)); i++)
+        await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+    };
+    const preferred = page.locator(`[data-use-when-preferred="${CLAUDE_CREW_ACCOUNT}"]`);
+    await menuItem("prefer-hour");
+    await expect(preferred).toBeVisible();
+    await expect(preferred.getByRole("button")).toHaveText(m.settingsUseWhenSwitchBack());
+    await pressKey(preferred.getByRole("button"), "Enter");
+    await expect(preferred).toHaveCount(0);
+    await menuItem("prefer-switched");
+    await expect(preferred).toContainText(m.settingsUseWhenPreferSwitched());
+    await menuItem("why-account");
+    const why = page.locator(`[data-use-when-why="${CLAUDE_CREW_ACCOUNT}"]`);
+    await expect(why).toBeVisible();
+    await pressKey(why.getByRole("button"), "Enter");
+    await expect(why).toHaveCount(0);
   } finally {
     await launched?.close();
   }

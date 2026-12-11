@@ -1,7 +1,7 @@
 # Web view on the tailnet and in a phone's browser
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a2df7fadc` `9b6025960` `1554ecf8a` `42982fb79` `a83fddf64` `0982c7fc0` `7661670cb` `508f5c7ef` `7d955434f` `14b8f8514` `9b0e4919e` `73c97dc74` `e401a11ff` `a33c22cc5` `148a06646` `b03f8b194` `307909fbd` `b54b0e4a3` `d7e442667` `28315a965` `e9fa509f8`
+- Commits: `a2df7fadc` `9b6025960` `1554ecf8a` `42982fb79` `a83fddf64` `0982c7fc0` `7661670cb` `508f5c7ef` `7d955434f` `14b8f8514` `9b0e4919e` `73c97dc74` `e401a11ff` `a33c22cc5` `148a06646` `b03f8b194` `307909fbd` `b54b0e4a3` `d7e442667` `28315a965` `e9fa509f8` `25e7a9ce5`
 - Upstream change: none
 
 ## What

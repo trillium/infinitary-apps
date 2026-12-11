@@ -1,6 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { KeyboardModules } from "../scripts/docs-site-keyboard.ts";
-import { BUNDLE_PATTERN, spokenName, talonCommands, talonFile } from "../scripts/talon-keyboard.ts";
+import { type KeyboardModules, ownPanelCommands } from "../scripts/docs-site-keyboard.ts";
+import {
+  BUNDLE_PATTERN,
+  SPOKEN,
+  spokenProblem,
+  TALON_FILE,
+  TALON_PYTHON,
+  talonCommands,
+  talonFile,
+  talonPython,
+} from "../scripts/talon-keyboard.ts";
 import * as keyboard from "../src/shared/keyboard";
 import * as keymap from "../src/shared/keymap";
 import * as presets from "../src/shared/keyPresets";
@@ -8,12 +19,10 @@ import * as panelCards from "../src/shared/plugins/panelCards";
 import * as windowRun from "../src/shared/windowRun";
 
 const modules = { keyboard, keymap, presets, panelCards } as unknown as KeyboardModules;
-// The Node project's typecheck does not list the renderer, so the command search rows load by a computed path.
-const rowsPath = "../src/renderer/src/app/commandRows";
-const rows: unknown = await import(/* @vite-ignore */ rowsPath);
-const extra = { windowRun, rows } as unknown as Parameters<typeof talonFile>[1];
+const extra = { windowRun } as unknown as Parameters<typeof talonFile>[1];
+const ROOT = join(import.meta.dirname, "..");
 
-describe("the Talon scope", () => {
+describe("the Talon scope: only inside the Infinitary app", () => {
   const matches = (bundle: string) => new RegExp(BUNDLE_PATTERN.slice(1, -1)).test(bundle);
 
   it("matches the release build's bundle id and the fork build's, and no other app", () => {
@@ -23,12 +32,51 @@ describe("the Talon scope", () => {
     expect(matches("com.getinfinitary.infinitary.dev.helper")).toBe(false);
     expect(matches("xcom.getinfinitary.infinitary")).toBe(false);
   });
+
+  it("puts the app context above the dash of the .talon file, so every command is inside it", () => {
+    const [header, body] = talonFile(modules, extra).split(/^-$/m);
+    const context = header?.split("\n").filter((line) => !line.startsWith("#") && line !== "");
+    expect(context).toEqual([`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"]);
+    expect(body).toContain("message focus:");
+    expect(body).not.toContain("app.bundle");
+  });
+
+  it("puts the same context on the Python action, so the search action is not live in other apps", () => {
+    expect(talonPython(modules, extra)).toContain(`app.bundle: ${BUNDLE_PATTERN}\nos: mac\n`);
+  });
+
+  it("is the committed file", () => {
+    expect(readFileSync(join(ROOT, TALON_FILE), "utf8")).toBe(talonFile(modules, extra));
+    expect(readFileSync(join(ROOT, TALON_PYTHON), "utf8")).toBe(talonPython(modules, extra));
+  });
 });
 
-describe("spoken names", () => {
-  it("reads a label as plain lowercase words", () => {
-    expect(spokenName("Go to the card's reply")).toBe("go to the cards reply");
-    expect(spokenName("Press the note's Done or Got it")).toBe("press the notes done or got it");
+describe("the spoken words: the noun first, then the verb", () => {
+  it("accepts two or three lowercase words that start with the thing acted on", () => {
+    expect(spokenProblem("card next")).toBeNull();
+    expect(spokenProblem("card aside all")).toBeNull();
+    expect(spokenProblem("setup migrate")).toBeNull();
+  });
+
+  it("refuses a verb first, one word, four words, the abort hook's endings and bare key words", () => {
+    expect(spokenProblem("go to the card")).not.toBeNull();
+    expect(spokenProblem("show card")).not.toBeNull();
+    expect(spokenProblem("card")).not.toBeNull();
+    expect(spokenProblem("item page up now")).not.toBeNull();
+    expect(spokenProblem("card cancel")).not.toBeNull();
+    expect(spokenProblem("page up")).not.toBeNull();
+    expect(spokenProblem("Card Next")).not.toBeNull();
+  });
+
+  it("holds for every word in the table, with no two commands sharing words", () => {
+    const words = Object.values(SPOKEN).map((entry) => entry.words);
+    expect(words.filter((w) => spokenProblem(w) !== null)).toEqual([]);
+    expect(new Set(words).size).toBe(words.length);
+  });
+
+  it("names only commands the app has", () => {
+    const ids = new Set(keyboard.allCommandIds(ownPanelCommands(modules)));
+    expect(Object.keys(SPOKEN).filter((id) => !ids.has(id))).toEqual([]);
   });
 });
 
@@ -37,23 +85,37 @@ describe("the Vim preset as Talon commands", () => {
   const byId = new Map(commands.map((c) => [c.id, c]));
 
   it("presses a key that works while typing when the command has one", () => {
-    // Vim gives Go to the main message ⌘L beside I when not typing.
-    expect(byId.get("focus.main-message")).toMatchObject({ how: "keys", keys: "cmd-l" });
+    expect(byId.get("focus.main-message")).toMatchObject({ how: "keys", keys: "cmd-l", spoken: "message focus" });
+    expect(byId.get("cards.next")).toMatchObject({ spoken: "card next" });
   });
 
-  it("never sends a key that works only when not typing: such a command is said to command search", () => {
-    // Vim gives Move left only H when not typing.
-    expect(byId.get("move.left")).toMatchObject({ how: "search", label: "Move left" });
-    expect(talonFile(modules, extra)).not.toMatch(/^ {4}key\(h\)$/m);
+  it("never sends a key that works only when not typing: such a command opens command search with its label", () => {
+    expect(byId.get("move.left")).toMatchObject({ how: "search", label: "Move left", spoken: "item left" });
+    const file = talonFile(modules, extra);
+    expect(file).toContain('item left:\n    user.command_search("Move left")');
+    expect(file).not.toMatch(/^ {4}key\(h\)$/m);
   });
 
-  it("never answers a card by voice, and says what it left out", () => {
-    expect(byId.has("cards.choice-1")).toBe(false);
-    expect(skipped.map((s) => s.id)).toContain("cards.choice-1");
-    expect(byId.has("updates.now")).toBe(false);
+  it("never sends Enter after a by-name label", () => {
+    expect(talonFile(modules, extra)).not.toContain("key(enter)");
+    expect(talonPython(modules, extra)).not.toContain("enter");
   });
 
-  it("scopes the file to the app on a Mac", () => {
-    expect(talonFile(modules, extra)).toContain(`app.bundle: ${BUNDLE_PATTERN}\nos: mac\n-\n`);
+  it("types the words said after a command that opens a field", () => {
+    expect(talonFile(modules, extra)).toContain(
+      'card find [<user.text>]:\n    key(cmd-f)\n    sleep(200ms)\n    insert(user.text or "")',
+    );
+  });
+
+  it("speaks the four choice keys and never Done, Decline or a command window run refuses", () => {
+    expect(byId.get("cards.choice-1")).toMatchObject({ spoken: "choice one", keys: "cmd-1" });
+    for (const id of ["cards.done", "cards.decline", "updates.now", "size.larger"]) {
+      expect(byId.has(id)).toBe(false);
+      expect(skipped.map((s) => s.id)).toContain(id);
+    }
+  });
+
+  it("binds escape to the Vim cancel key", () => {
+    expect(talonFile(modules, extra)).toContain("escape:\n    key(ctrl-[)");
   });
 });

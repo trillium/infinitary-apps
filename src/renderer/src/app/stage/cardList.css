@@ -90,16 +90,22 @@
 
 /*
  * The waiting rows' listbox spans the list's surface, which clips it, so it
- * too draws its ring inside its own edge. With nothing put aside under it,
- * the listbox ends the surface: its foot takes the surface's inner corners
- * (its radius less its 1 px border), so the ring follows them instead of
- * being cut by them.
+ * too draws its ring inside its own edge.
  */
 [data-card-list-rows]:focus-visible {
   box-shadow: var(--focus-ring-inset);
 }
 
-[data-card-list-rows]:last-child {
+/*
+ * Whatever ends the surface takes its inner corners (its radius less its
+ * 1 px border) at its foot, so its inset ring follows them instead of being
+ * cut by them: the listbox with nothing put aside under it, the folded
+ * put-aside line, and the last put-aside row, which the opened fold's
+ * scroller brings to the foot when the keyboard reaches it.
+ */
+[data-card-list-rows]:last-child,
+[data-card-list-aside] > button:last-child,
+[data-list-aside-row]:last-child {
   border-end-start-radius: calc(var(--radius-l) - 1px);
   border-end-end-radius: calc(var(--radius-l) - 1px);
 }

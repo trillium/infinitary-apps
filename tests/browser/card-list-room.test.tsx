@@ -20,6 +20,10 @@ import { openWindow } from "./window";
 // Source too: the defect that Tab to the list's waiting rows (its listbox)
 // drew the outer ring, which the list's surface cut at both sides and at its
 // rounded foot. The goal is the ring drawn whole, inside the rows' own edge.
+// Source too: the defect that the folded put-aside line, and the last
+// put-aside row with the fold open, drew the inset ring with square bottom
+// corners, which the surface's rounded foot cut. The goal is both corners
+// following the foot, so the ring is drawn whole.
 const WAITING = [
   { title: "Approve the outline for the setup guide", task: "Write the setup guide" },
   { title: "Which payment methods should the first release take?" },
@@ -171,38 +175,63 @@ async function expectRingsByTab(size: string) {
     ).toEqual([]);
   }
   expect(shelf.scrollTop, `${size}: the scroller scrolled to the last row`).toBeGreaterThan(0);
+  // The scroller stops at a whole pixel, so a row of fractional height, as
+  // at a phone's width, can end a fraction of a pixel past its foot.
+  expectFollowsFoot(rows.at(-1) as HTMLElement, `${size}: the last put-aside row`, 0);
   shelf.scrollTop = 0;
 }
 
-/**
- * With nothing put aside, the waiting rows end the surface: their box meets
- * its inner foot, and their own bottom corners take its inner radius, so the
- * inset ring is drawn along the curve the surface clips to instead of being
- * cut by it.
- */
-async function expectRowsRingFollowsFoot(size: string) {
+/** Tab from the head's minus through the waiting rows to the folded put-aside line, which ends the surface. */
+async function expectFoldedLineRing(size: string) {
   await expectRowsRingByTab(size);
-  const rows = listbox() as HTMLElement;
+  await userEvent.tab();
+  expect(document.querySelector(FOLD)?.getAttribute("aria-expanded")).toBe("false");
+  const line = focused();
+  expect(line.element, `${size}: Tab reaches the folded put-aside line`).toBe(
+    document.querySelector(FOLD),
+  );
+  expect(line.visible, size).toBe(true);
+  expect(line.ring, `${size}: the folded put-aside line's ring`).toBe(insetRing());
+  expectFollowsFoot(line.element, `${size}: the folded put-aside line`);
+}
+
+/**
+ * A part that ends the surface: its box meets the surface's inner foot and
+ * left side, and reaches to the right as far as what holds it lets it - the
+ * surface's inner side, or a scrollbar a platform draws beside the put-aside
+ * rows, as Linux does. Its own bottom corners take the surface's inner
+ * radius, so its inset ring is drawn along the curve the surface clips to
+ * instead of being cut by it.
+ */
+function expectFollowsFoot(part: HTMLElement, what: string, footDigits = 1) {
   const surface = document.querySelector<HTMLElement>(SURFACE) as HTMLElement;
   const edge = getComputedStyle(surface);
   const border = Number.parseFloat(edge.borderBottomWidth);
   const outer = surface.getBoundingClientRect();
-  const inner = rows.getBoundingClientRect();
-  expect(inner.bottom, `${size}: the rows reach the surface's inner foot`).toBeCloseTo(
+  const inner = part.getBoundingClientRect();
+  const holder = part.parentElement as HTMLElement;
+  const holderRight = holder.getBoundingClientRect().left + holder.clientLeft + holder.clientWidth;
+  expect(inner.bottom, `${what}, at the surface's inner foot`).toBeCloseTo(
     outer.bottom - border,
-    1,
+    footDigits,
   );
-  expect(inner.left, size).toBeCloseTo(outer.left + Number.parseFloat(edge.borderLeftWidth), 1);
-  expect(inner.right, size).toBeCloseTo(outer.right - Number.parseFloat(edge.borderRightWidth), 1);
+  expect(inner.left, what).toBeCloseTo(outer.left + Number.parseFloat(edge.borderLeftWidth), 1);
+  expect(inner.right, what).toBeCloseTo(holderRight, 1);
   const footRadius = `${Number.parseFloat(edge.borderBottomLeftRadius) - border}px`;
-  const corners = getComputedStyle(rows);
-  expect(corners.borderBottomLeftRadius, `${size}: the rows' foot follows the surface's`).toBe(
+  const corners = getComputedStyle(part);
+  expect(corners.borderBottomLeftRadius, `${what}, its foot following the surface's`).toBe(
     footRadius,
   );
-  expect(corners.borderBottomRightRadius, size).toBe(footRadius);
+  expect(corners.borderBottomRightRadius, what).toBe(footRadius);
 }
 
-test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its waiting rows whole, and its put-aside line and put-aside rows, under Tab", async () => {
+/** With nothing put aside, the waiting rows end the surface and their ring follows its foot. */
+async function expectRowsRingFollowsFoot(size: string) {
+  await expectRowsRingByTab(size);
+  expectFollowsFoot(listbox() as HTMLElement, `${size}: the waiting rows`);
+}
+
+test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its waiting rows, put-aside line and put-aside rows whole under Tab", async () => {
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const seeded = subscribed(await seededHome({ waiting: WAITING, aside: ASIDE }));
   const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
@@ -219,13 +248,8 @@ test("a long card list with its put-aside fold open stays in the card's room, sc
   await expect.poll(rowCount).toBe(WAITING.length);
   await stageAtRest();
 
-  // Section: Tab rings the waiting rows, then the folded put-aside line; Enter opens it, and the keyboard stays on it, ringed.
-  await expectRowsRingByTab("the smallest window, folded");
-  await userEvent.tab();
-  expect(document.querySelector(FOLD)?.getAttribute("aria-expanded")).toBe("false");
-  expect(focused().element).toBe(document.querySelector(FOLD));
-  expect(focused().visible).toBe(true);
-  expect(focused().ring, "the folded put-aside line's ring").toBe(insetRing());
+  // Section: Tab rings the waiting rows, then the folded put-aside line at the surface's foot; Enter opens it, and the keyboard stays on it, ringed.
+  await expectFoldedLineRing("the smallest window");
   await userEvent.keyboard("{Enter}");
   await expect.poll(asideCount).toBe(ASIDE.length);
   expect(focused().element).toBe(document.querySelector(FOLD));
@@ -239,6 +263,13 @@ test("a long card list with its put-aside fold open stays in the card's room, sc
   await expect.poll(() => innerWidth).toBe(PHONE.width);
   await expectInRoom("a phone's width");
   await expectRingsByTab("a phone's width");
+
+  // Section: Enter folds the put-aside rows again, and the folded line's ring follows the foot at a phone's width too.
+  document.querySelector<HTMLElement>(FOLD)?.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(asideCount).toBe(0);
+  await stageAtRest();
+  await expectFoldedLineRing("a phone's width");
 
   // Section: once the core's stack holds no put-aside card, the fold leaves
   // and the waiting rows' ring follows the surface's rounded foot.

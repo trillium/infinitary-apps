@@ -295,12 +295,15 @@ export async function sendToken(
   if (options.remoteFolder !== undefined && !options.remoteFolder.startsWith("/")) {
     throw new MintError("the folder on the other computer must be a full path");
   }
+  // ssh keeps the first value it gets for each option. BatchMode=yes comes before the
+  // passed options, so none of them can turn it off; ConnectTimeout comes after them,
+  // so a passed ConnectTimeout replaces this one.
   const args = [
     "-o",
     "BatchMode=yes",
+    ...(options.sshOptions ?? []),
     "-o",
     "ConnectTimeout=15",
-    ...(options.sshOptions ?? []),
     host,
     remoteWriter(options.remoteFolder),
   ];

@@ -88,6 +88,8 @@ node scripts/claude-token.ts send (<account> | --all) --to <host> [--to <host> .
 - **send.**
   Copies tokens from the folder to the folder of each `--to` host, a tailnet name or `user@name` reached over ssh with the keys already on this computer (`BatchMode`, never a password), the way `scripts/setup-remote.sh` reaches a Mac (`docs/setup-remote.md`).
   The account and token travel on ssh's standard input to a short `sh` program that has neither in its command; it checks the name and token as this side does, writes mode 600 renamed into place, and says written or unchanged, the mode, the folder, whether a pool in its run settings would come first and whether Infinitary runs there.
+  `--ssh-option <opt>` is an extra `ssh -o` option; a `ConnectTimeout` replaces the send's own 15 seconds, such as `--ssh-option ConnectTimeout=30` for a slow link, and `BatchMode` stays `yes`: no `--ssh-option` turns it off.
+  `tests/claude-token-remote.test.ts` reads the options a send gives ssh back through `ssh -G`.
   A host that is an option, or a folder that is not a full path, is refused.
   The app's own device pairing (`docs/devices.md`) is not used: it needs a running app on both ends and carries the first mate's work, not a token kept in a person's own files.
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-talon-vim-commands",
+      "reason": "Names the Talon voice commands change in the fork's .capabilities folder; it changes only the project's own records, nothing a person uses."
+    }
+  ]
+}

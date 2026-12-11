@@ -89,6 +89,10 @@ async function expectRingsByTab(size: string) {
     expect(now.element, `${size}: Tab reaches put-aside row ${index + 1}`).toBe(row);
     expect(now.visible, size).toBe(true);
     expect(now.ring, `${size}: put-aside row ${index + 1}'s ring`).toBe(ring);
+    // A row faded as a whole would fade its ring with it.
+    expect(getComputedStyle(row).opacity, `${size}: row ${index + 1}'s ring at full strength`).toBe(
+      "1",
+    );
     // Focus scrolls the row into the scroller as part of the focus step itself.
     const shelf = scroller() as HTMLElement;
     expect(

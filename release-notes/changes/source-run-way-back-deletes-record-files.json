@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "source-run-way-back-deletes-record-files",
+      "reason": "How the project itself is developed: the terminal line a run from source prints about its kept copy of the saved record now says to delete every record file, not only the databases' logs, before copying the copy back, so a knowledge database or format marker the copy lacks never stays behind in a newer format. An installed app behaves as before."
+    }
+  ]
+}

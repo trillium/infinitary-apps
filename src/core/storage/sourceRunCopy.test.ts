@@ -25,7 +25,7 @@ import {
   formatChangeDue,
   keepRecordBeforeSourceRun,
   SOURCE_RUN_COPY_DIR,
-  SOURCE_RUN_LOG_FILES,
+  SOURCE_RUN_RECORD_FILES,
 } from "./sourceRunCopy";
 
 /** A data folder the installed app left: its record with one task in it. */
@@ -159,7 +159,7 @@ describe("the copy a run from source keeps before it opens the person's record",
     expect(readdirSync(left)).toContain("firstmate.db-wal");
     expect(readdirSync(join(left, "knowledge"))).toContain("knowledge.db-wal");
 
-    for (const file of SOURCE_RUN_LOG_FILES) rmSync(join(left, file), { force: true });
+    for (const file of SOURCE_RUN_RECORD_FILES) rmSync(join(left, file), { force: true });
     cpSync(join(left, SOURCE_RUN_COPY_DIR), left, { recursive: true });
 
     expect(() => assertSavedDataCompatible(left)).not.toThrow();
@@ -172,6 +172,40 @@ describe("the copy a run from source keeps before it opens the person's record",
       back.close();
     }
     expect(() => KnowledgeStore.open(join(left, "knowledge")).close()).not.toThrow();
+  });
+
+  // A defect in the way back: a folder whose installed app never recorded
+  // knowledge or wrote a format marker keeps a copy without them, and a later
+  // run that creates them would leave them behind in its newer format.
+  it("goes back to a kept record that had no knowledge database or format marker, deleting the ones a later run made", () => {
+    const dir = installedFolder();
+    rmSync(join(dir, "saved-data-format.json"));
+    keepRecordBeforeSourceRun(dir, copyFileSync);
+    // A newer build opens the record, which writes the marker, and records its
+    // first knowledge one knowledge migration past this build, then quits.
+    const record = openDatabase(dir);
+    recordNewerMigration(record);
+    record.close();
+    const knowledge = KnowledgeStore.open(join(dir, "knowledge"));
+    recordNewerMigration(knowledge.connection());
+    knowledge.close();
+    expect(existsSync(join(dir, "saved-data-format.json"))).toBe(true);
+
+    for (const file of SOURCE_RUN_RECORD_FILES) rmSync(join(dir, file), { force: true });
+    cpSync(join(dir, SOURCE_RUN_COPY_DIR), dir, { recursive: true });
+
+    expect(existsSync(join(dir, "saved-data-format.json"))).toBe(false);
+    expect(readdirSync(join(dir, "knowledge"))).toEqual([]);
+    expect(() => KnowledgeStore.open(join(dir, "knowledge")).close()).not.toThrow();
+    expect(() => assertSavedDataCompatible(dir)).not.toThrow();
+    const back = openDatabase(dir);
+    try {
+      expect(new TaskService({ db: back, strict: true }).get("kept-task")?.title).toBe(
+        "Write the release notes",
+      );
+    } finally {
+      back.close();
+    }
   });
 
   // The review of the copy-again rule (NEW-A): a record nothing will migrate,

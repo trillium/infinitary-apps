@@ -265,9 +265,11 @@ describe("Use when in the account pick", () => {
       percent: { work: 20, spare: undefined },
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("spare", { kind: "crew" })).toMatchObject({
+    expect(selector.ruleVerdict("spare", { kind: "crew" })).toEqual({
       ok: false,
       why: "keep 40% left: no reading",
+      by: { k: "keep", pct: 40 },
+      noReading: true,
     });
     expect(await selector.selectForSpawn("t1", PROVIDER, { model: "gpt-6" })).toBe("work");
   });
@@ -346,9 +348,10 @@ describe("Use when in the account pick", () => {
     });
     // No task: the first mate's work. Its own seat is the captain's pick; a sibling reads the rule.
     expect(selector.ruleVerdict("seat", { kind: "firstmate" }).ok).toBe(true);
-    expect(selector.ruleVerdict("sibling", { kind: "firstmate" })).toMatchObject({
+    expect(selector.ruleVerdict("sibling", { kind: "firstmate" })).toEqual({
       ok: false,
       why: "only crew work",
+      by: { k: "only", who: "crew" },
     });
     expect(selector.ruleVerdict("sibling", { kind: "crew" }).ok).toBe(true);
   });
@@ -363,7 +366,12 @@ describe("Use when in the account pick", () => {
       setup({ ...base, here: { now: false, last: at(13, 50) } }).selector.ruleVerdict("a", {
         kind: "crew",
       }),
-    ).toMatchObject({ ok: false, why: "nobody here for 30 minutes", until: at(14, 20) });
+    ).toEqual({
+      ok: false,
+      why: "nobody here for 30 minutes",
+      by: { k: "away", minutes: 30 },
+      until: at(14, 20),
+    });
     expect(
       setup({ ...base, here: { now: false, last: at(13, 0) } }).selector.ruleVerdict("a", {
         kind: "crew",
@@ -433,9 +441,10 @@ describe("Use when in the account pick", () => {
       pinned: "active",
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("active", { kind: "crew" })).toMatchObject({
+    expect(selector.ruleVerdict("active", { kind: "crew" })).toEqual({
       ok: false,
       why: "only when you say",
+      by: "say",
     });
   });
 
@@ -575,9 +584,10 @@ describe("Use when in the account pick", () => {
       decisions: new DecisionStore(openInMemoryDatabase()),
       now: () => at(14),
     });
-    expect(selector.ruleVerdict("a", { kind: "crew" })).toMatchObject({
+    expect(selector.ruleVerdict("a", { kind: "crew" })).toEqual({
       ok: false,
       why: "keep 40% left",
+      by: { k: "keep", pct: 40 },
       until: resets,
     });
   });

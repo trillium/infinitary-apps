@@ -99,7 +99,11 @@ test("a row's Use when line shows its rule, its tag and its agents, and Done sav
   // Section: a row says its rule in a few words, what holds it now, and how many agents work on it.
   expect(line("work")?.textContent).toContain(m.settingsUseWhenAlways());
   expect(line("spare")?.textContent).toMatch(/11\s?PM.*7\s?AM.*40%/);
-  expect(tag("spare")?.textContent).toMatch(/^waits for 11\s?PM$/);
+  // Eleven tonight reads as a bare time until midnight; after it, tomorrow's eleven names its weekday.
+  const tonight = new Date(Date.now()).toDateString() === new Date(nextElevenPm()).toDateString();
+  expect(tag("spare")?.textContent).toMatch(
+    tonight ? /^waits for 11\s?PM$/ : /^waits for [A-Z][a-z]{2}\.?,? 11\s?PM$/,
+  );
   expect(tag("work")).toBeNull();
   expect(tag("busy")?.textContent).toBe("full · 3 of 3");
   expect(line("busy")?.textContent).toContain("Agents working: 3");

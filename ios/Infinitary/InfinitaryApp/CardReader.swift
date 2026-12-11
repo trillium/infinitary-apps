@@ -223,7 +223,7 @@ struct CardReadingStrip: View {
             HStack(spacing: PhoneTheme.space3) {
                 Text(PhoneMessages.phoneReadWord()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking)
                     .foregroundStyle(PhoneTheme.secondary).fixedSize()
-                Text(PhoneMessages.phoneReadLines(count: "\(reading.lines.count)", current: "\(reading.index + 1)"))
+                Text(PhoneMessages.phoneReadLines(count: PhoneFormats.whole(reading.lines.count), current: PhoneFormats.whole(reading.index + 1)))
                     .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
                     .accessibilityIdentifier("card-reading-count")
             }
@@ -259,7 +259,7 @@ struct CardReadingStrip: View {
 
     /// 1, 1.25, 1.5 and 2, each with the multiplication sign.
     static func rate(_ speed: Double) -> String {
-        (speed == speed.rounded() ? String(Int(speed)) : String(speed)) + "×"
+        PhoneFormats.decimal(speed) + "×"
     }
 }
 

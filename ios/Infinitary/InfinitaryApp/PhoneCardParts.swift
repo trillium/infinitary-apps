@@ -224,7 +224,7 @@ struct PhoneCardThread: View {
     let messages: [PhoneJSON]
     let working: Bool
     /// The card the thread belongs to: a message read aloud reads under it, so it stops and shows its strip with the card.
-    var card: String = CardReader.messageID
+    let card: String
     /// INF-3296's phone piece: a sent note's press lights it in the card's body.
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
 
@@ -256,7 +256,7 @@ struct PhoneCardThread: View {
 struct PhoneThreadScroller: View {
     let messages: [PhoneJSON]
     let working: Bool
-    var card: String = CardReader.messageID
+    let card: String
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void

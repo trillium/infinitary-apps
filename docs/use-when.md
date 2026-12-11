@@ -98,3 +98,18 @@ The row's tag (`stateTag`) says what holds the account, none while its rules all
 The row menu's Prefer for crew work holds until switched back and, beside it, a for an hour item ends in an hour (`inf:accounts:pin`'s `preferFor`), a preferred row says its end and offers Switch back to the rules, and Why this account opens a line naming the rule that skipped the account (`whyWords`).
 Every control is a native button, select or field, so each works from the keyboard.
 The phone reads the rule only: `AccountView.useWhen`, laid on by the home for its own accounts and by `DeviceSignIns.view` for a computer's, becomes a `Use when: …` mark on the row in the Intelligence page (`phonePages.ts`), as Use on is.
+
+## On a model
+
+A model keeps its own Use when rule too, saved at the home by offering key (`provider/id`) in the settings (`SettingsStore.modelUseWhen`, written by `inf:models:use-when`, read with each row of `inf:models:slots` as `useWhen` and `useWhenState`).
+Its conditions are the account rules' hours and days, agents at once and nobody here (`MODEL_USE_WHEN_KINDS`, `src/shared/modelUseWhen.ts`); shares stay on accounts, and a model has no Only when I say and no preference.
+`ModelRules.verdict` reads it through `evaluateUseWhen`, so a model and an account judge a condition alike.
+Agents at once counts the active tasks whose record names the model, across all its accounts and every computer, with the same slot rule as an account's cap (a task waiting on the captain holds none; the task being placed never counts itself).
+
+`Router.inputFor` reads it for every start, review and move, on this Mac's pool and on a computer's, beside Use on and an account's rules: a model whose rule does not hold is left out of the models routing may place and out of the levels' models, so the level steps as it does for a held model.
+A model the task names (`override_model_id`) or a Settings pin names still runs whatever its rule says (`named` in `inputFor`).
+Each model it leaves out is recorded in the routing reasons, which Why this model shows: `skipped <provider>/<id>: its Use when rule (<condition>)`.
+When rules (an account's, a model's, or both) leave no model, the result says `useWhenOnly`, with `useWhenUntil` only when every cause names a moment; a full cap names none.
+`Router.routingState` reads each model's verdict, so a waiting task tries again once a rule holds.
+
+In Settings the model's panel (opened from its pill in Intelligence, Models) carries the same Use when line, tag, agents line, editor and Why this model as an account row (`settings/ModelUseWhen.tsx`, reusing `UseWhenEditor` with the model's three conditions and no choice of rule).

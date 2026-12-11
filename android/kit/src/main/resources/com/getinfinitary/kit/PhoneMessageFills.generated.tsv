@@ -6499,6 +6499,11 @@ settingsUseWhenMark	rule
 settingsUseWhenMenuPreferHour		
 settingsUseWhenMenuUseWhen		
 settingsUseWhenMenuWhy		
+settingsUseWhenModelEditNone		
+settingsUseWhenModelHintAgents		
+settingsUseWhenModelNotSaved		
+settingsUseWhenModelWhyAllowed		
+settingsUseWhenModelWhyTitle		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		
 settingsUseWhenRemoveNamed	condition	

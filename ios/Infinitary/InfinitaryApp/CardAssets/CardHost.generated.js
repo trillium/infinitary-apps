@@ -182281,6 +182281,161 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why this account`;
   }
+  function settingsUseWhenModelEditNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شروط: يجوز للتوجيه إسناد العمل إليه متى كان جاهزًا.`;
+      case "de":
+        return `Keine Bedingungen: Das Routing darf Arbeit darauf legen, sobald es bereit ist.`;
+      case "es":
+        return `Sin condiciones: el enrutamiento puede asignarle trabajo siempre que esté listo.`;
+      case "fr":
+        return `Aucune condition : le routage peut lui confier du travail dès qu'il est prêt.`;
+      case "ja":
+        return `条件なし：準備ができ次第、ルーティングが作業を割り当てられます。`;
+      case "ko":
+        return `조건 없음: 준비되면 언제든 라우팅이 작업을 배정할 수 있습니다.`;
+      case "pt-BR":
+        return `Sem condições: o roteamento pode atribuir trabalho a ele sempre que estiver pronto.`;
+      case "ru":
+        return `Без условий: маршрутизация может отдавать ей работу, когда она готова.`;
+      case "vi":
+        return `Không có điều kiện: định tuyến có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.`;
+      case "zh-Hans":
+        return `没有条件：只要准备就绪，路由就可以把工作分给它。`;
+      case "zh-Hant":
+        return `沒有條件：只要準備就緒，路由就可以把工作分給它。`;
+      case "en-XA":
+        return `[Ñö çöñðîţîöñš: ŕöûţîñĝ ɱáý þļáçé ŵöŕķ öñ îţ ŵĥéñéṽéŕ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No conditions: routing may place work on it whenever it is ready.‬`;
+    }
+    return `No conditions: routing may place work on it whenever it is ready.`;
+  }
+  function settingsUseWhenModelHintAgents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحسب أفراد الطاقم وعمليات المراجعة العاملة على هذا النموذج عبر جميع حساباته. تحتفظ المهمة الجارية بمكانها.`;
+      case "de":
+        return `Zählt Crewmitglieder und Prüfungen, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.`;
+      case "es":
+        return `Cuenta los tripulantes y las revisiones que trabajan en este modelo, en todas sus cuentas. Una tarea en curso conserva su plaza.`;
+      case "fr":
+        return `Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.`;
+      case "ja":
+        return `このモデルで作業中のクルーとレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。`;
+      case "ko":
+        return `이 모델에서 작업 중인 크루원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.`;
+      case "pt-BR":
+        return `Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.`;
+      case "ru":
+        return `Считает участников экипажа и проверки, работающие на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.`;
+      case "vi":
+        return `Đếm các thành viên phi hành đoàn và lượt đánh giá đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.`;
+      case "zh-Hans":
+        return `统计在此模型上工作的船员和审阅数量，涵盖它的所有账号。正在运行的任务保留其名额。`;
+      case "zh-Hant":
+        return `統計在此模型上工作的船員與審閱數量，涵蓋它的所有帳號。執行中的任務保留其名額。`;
+      case "en-XA":
+        return `[Çöûñţš çŕéŵɱáţéš áñð ŕéṽîéŵš ŵöŕķîñĝ öñ ţĥîš ɱöðéļ, áçŕöšš áļļ îţš áççöûñţš. Å ŕûññîñĝ ţášķ ķééþš îţš šļöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.‬`;
+    }
+    return `Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.`;
+  }
+  function settingsUseWhenModelNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ القاعدة. حاول مرة أخرى.`;
+      case "de":
+        return `Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo guardar la regla. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d'enregistrer la règle. Réessayez.`;
+      case "ja":
+        return `ルールを保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `규칙을 저장하지 못했습니다. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível salvar a regra. Tente novamente.`;
+      case "ru":
+        return `Не удалось сохранить правило. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không lưu được quy tắc. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法保存规则。请重试。`;
+      case "zh-Hant":
+        return `無法儲存規則。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ŕûļé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the rule. Please try again.‬`;
+    }
+    return `Could not save the rule. Please try again.`;
+  }
+  function settingsUseWhenModelWhyAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدته تسمح به الآن.`;
+      case "de":
+        return `Seine Regel erlaubt es jetzt.`;
+      case "es":
+        return `Su regla lo permite ahora.`;
+      case "fr":
+        return `Sa règle l'autorise maintenant.`;
+      case "ja":
+        return `このルールでは今は使えます。`;
+      case "ko":
+        return `이 규칙은 지금 사용을 허용합니다.`;
+      case "pt-BR":
+        return `A regra dele o permite agora.`;
+      case "ru":
+        return `Её правило разрешает её сейчас.`;
+      case "vi":
+        return `Quy tắc của nó cho phép dùng ngay bây giờ.`;
+      case "zh-Hans":
+        return `它的规则现在允许使用。`;
+      case "zh-Hant":
+        return `它的規則現在允許使用。`;
+      case "en-XA":
+        return `[Îţš ŕûļé áļļöŵš îţ ñöŵ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its rule allows it now.‬`;
+    }
+    return `Its rule allows it now.`;
+  }
+  function settingsUseWhenModelWhyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لماذا هذا النموذج`;
+      case "de":
+        return `Warum dieses Modell`;
+      case "es":
+        return `Por qué este modelo`;
+      case "fr":
+        return `Pourquoi ce modèle`;
+      case "ja":
+        return `このモデルが選ばれた理由`;
+      case "ko":
+        return `이 모델이 선택된 이유`;
+      case "pt-BR":
+        return `Por que este modelo`;
+      case "ru":
+        return `Почему эта модель`;
+      case "vi":
+        return `Vì sao chọn mô hình này`;
+      case "zh-Hans":
+        return `为什么选这个模型`;
+      case "zh-Hant":
+        return `為什麼選這個模型`;
+      case "en-XA":
+        return `[Ŵĥý ţĥîš ɱöðéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Why this model‬`;
+    }
+    return `Why this model`;
+  }
   function settingsUseWhenPreferHour(input2) {
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -211863,6 +212018,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenMenuPreferHour,
     settingsUseWhenMenuUseWhen,
     settingsUseWhenMenuWhy,
+    settingsUseWhenModelEditNone,
+    settingsUseWhenModelHintAgents,
+    settingsUseWhenModelNotSaved,
+    settingsUseWhenModelWhyAllowed,
+    settingsUseWhenModelWhyTitle,
     settingsUseWhenPreferHour,
     settingsUseWhenPreferSwitched,
     settingsUseWhenRemoveNamed,
@@ -217811,6 +217971,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenMenuPreferHour": [],
     "settingsUseWhenMenuUseWhen": [],
     "settingsUseWhenMenuWhy": [],
+    "settingsUseWhenModelEditNone": [],
+    "settingsUseWhenModelHintAgents": [],
+    "settingsUseWhenModelNotSaved": [],
+    "settingsUseWhenModelWhyAllowed": [],
+    "settingsUseWhenModelWhyTitle": [],
     "settingsUseWhenPreferHour": ["time"],
     "settingsUseWhenPreferSwitched": [],
     "settingsUseWhenRemoveNamed": ["condition"],
@@ -234069,6 +234234,17 @@ ${startersHtml()}`;
     confirmed: string().optional(),
     reason: string().optional()
   });
+  const MODEL_USE_WHEN_KINDS = ["hours", "agents", "away"];
+  const modelConditionSchema = useWhenConditionSchema.refine(
+    (condition) => MODEL_USE_WHEN_KINDS.includes(condition.k),
+    // i18n-exempt: a refusal for a first mate's tool or a script, not a person's screen.
+    { message: "A model rule reads hours, agents at once and nobody here only" }
+  );
+  const modelUseWhenSchema = strictObject({
+    when: array(modelConditionSchema).max(MODEL_USE_WHEN_KINDS.length)
+  });
+  record(string().min(1), modelUseWhenSchema);
+  const modelRuleStateSchema = useWhenStateSchema;
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
     lower: _enum(["quick", "capped"]).optional()
@@ -234151,7 +234327,10 @@ ${startersHtml()}`;
      * this model out of the crew's routing: outside Full access only Claude
      * runs crewmates (docs/managed-policy.md, "Approval modes").
      */
-    crewActions: _enum(["auto", "ask"]).optional()
+    crewActions: _enum(["auto", "ask"]).optional(),
+    /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+    useWhen: modelUseWhenSchema.optional(),
+    useWhenState: modelRuleStateSchema.optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */

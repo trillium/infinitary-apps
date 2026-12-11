@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "use-when-on-a-model",
+      "kind": "feature",
+      "title": "Say when each model may be used",
+      "body": "Each model's panel in Settings, Intelligence, Models now has a Use when line. Set hours and days, at most how many agents may work on the model at once across all its accounts, and nobody at your computers. Routing passes over a model whose rule does not hold, and the next model or level takes the work; if none is left, the task waits and says until when. A model you name for a task, or set to Try first, still runs. The model's tag says what holds it, and Why this model names the rule.",
+      "area": "subscriptions",
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

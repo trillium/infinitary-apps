@@ -6276,6 +6276,11 @@
 "settingsUseWhenMenuPreferHour" = "Предпочитать для экипажа на час";
 "settingsUseWhenMenuUseWhen" = "Использовать когда…";
 "settingsUseWhenMenuWhy" = "Почему этот аккаунт";
+"settingsUseWhenModelEditNone" = "Без условий: маршрутизация может отдавать ей работу, когда она готова.";
+"settingsUseWhenModelHintAgents" = "Считает участников экипажа и проверки, работающие на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.";
+"settingsUseWhenModelNotSaved" = "Не удалось сохранить правило. Попробуйте ещё раз.";
+"settingsUseWhenModelWhyAllowed" = "Её правило разрешает её сейчас.";
+"settingsUseWhenModelWhyTitle" = "Почему эта модель";
 "settingsUseWhenPreferHour" = "До %1$@ работа экипажа начинается здесь.";
 "settingsUseWhenPreferSwitched" = "Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.";
 "settingsUseWhenRemoveNamed" = "Удалить это условие: %1$@";

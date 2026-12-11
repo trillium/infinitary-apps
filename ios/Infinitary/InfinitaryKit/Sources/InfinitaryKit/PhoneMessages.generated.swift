@@ -6505,6 +6505,11 @@ public enum PhoneMessages {
     public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
     public static func `settingsUseWhenMenuUseWhen`() -> String { PhoneWords.format("settingsUseWhenMenuUseWhen", []) }
     public static func `settingsUseWhenMenuWhy`() -> String { PhoneWords.format("settingsUseWhenMenuWhy", []) }
+    public static func `settingsUseWhenModelEditNone`() -> String { PhoneWords.format("settingsUseWhenModelEditNone", []) }
+    public static func `settingsUseWhenModelHintAgents`() -> String { PhoneWords.format("settingsUseWhenModelHintAgents", []) }
+    public static func `settingsUseWhenModelNotSaved`() -> String { PhoneWords.format("settingsUseWhenModelNotSaved", []) }
+    public static func `settingsUseWhenModelWhyAllowed`() -> String { PhoneWords.format("settingsUseWhenModelWhyAllowed", []) }
+    public static func `settingsUseWhenModelWhyTitle`() -> String { PhoneWords.format("settingsUseWhenModelWhyTitle", []) }
     public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
     public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
     public static func `settingsUseWhenRemoveNamed`(`condition`: String) -> String { PhoneWords.format("settingsUseWhenRemoveNamed", [`condition`]) }
@@ -13744,6 +13749,11 @@ extension PhoneWords {
         "settingsUseWhenMenuPreferHour": [],
         "settingsUseWhenMenuUseWhen": [],
         "settingsUseWhenMenuWhy": [],
+        "settingsUseWhenModelEditNone": [],
+        "settingsUseWhenModelHintAgents": [],
+        "settingsUseWhenModelNotSaved": [],
+        "settingsUseWhenModelWhyAllowed": [],
+        "settingsUseWhenModelWhyTitle": [],
         "settingsUseWhenPreferHour": ["time"],
         "settingsUseWhenPreferSwitched": [],
         "settingsUseWhenRemoveNamed": ["condition"],

@@ -20,6 +20,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "d15bd7abea9b7036"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -243,6 +245,17 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+
+## Verwenden wenn bei einem Modell {#use-when-on-a-model}
+
+Jedes Modell in **Modelle** hat in seinem Fenster, das sich von seiner Schaltfläche aus öffnet, eine Zeile **Verwenden wenn**.
+Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten und Tage**, **Agenten gleichzeitig** und **Niemand da**.
+**Agenten gleichzeitig** zählt jedes Crewmitglied und jede Prüfung, die auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
+Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
+Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
+Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.
+Bleibt kein Modell übrig, wartet die Aufgabe und sagt, bis wann.
+Ein Anteil einer Zuteilung, den du zurückhalten willst, bleibt am Konto, unter **Verwenden wenn** in seiner Zeile.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

@@ -8070,6 +8070,11 @@
     <string name="settingsUseWhenMenuPreferHour">التفضيل لعمل الطاقم لمدة ساعة</string>
     <string name="settingsUseWhenMenuUseWhen">الاستخدام عندما…</string>
     <string name="settingsUseWhenMenuWhy">لماذا هذا الحساب</string>
+    <string name="settingsUseWhenModelEditNone">لا شروط: يجوز للتوجيه إسناد العمل إليه متى كان جاهزًا.</string>
+    <string name="settingsUseWhenModelHintAgents">يحسب أفراد الطاقم وعمليات المراجعة العاملة على هذا النموذج عبر جميع حساباته. تحتفظ المهمة الجارية بمكانها.</string>
+    <string name="settingsUseWhenModelNotSaved">تعذّر حفظ القاعدة. حاول مرة أخرى.</string>
+    <string name="settingsUseWhenModelWhyAllowed">قاعدته تسمح به الآن.</string>
+    <string name="settingsUseWhenModelWhyTitle">لماذا هذا النموذج</string>
     <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود.</string>
     <string name="settingsUseWhenRemoveNamed">إزالة هذا الشرط: %1$s</string>

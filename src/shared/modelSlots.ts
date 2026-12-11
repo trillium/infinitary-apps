@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { crewSpeedSchema } from "./crewSpeed";
+import { modelRuleStateSchema, modelUseWhenSchema } from "./modelUseWhen";
 import { catalogEntry } from "./providers";
 import { reasoningSchema } from "./reasoning";
 
@@ -455,6 +456,9 @@ export const slotModelViewSchema = z.object({
    * runs crewmates (docs/managed-policy.md, "Approval modes").
    */
   crewActions: z.enum(["auto", "ask"]).optional(),
+  /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+  useWhen: modelUseWhenSchema.optional(),
+  useWhenState: modelRuleStateSchema.optional(),
 });
 export type SlotModelView = z.infer<typeof slotModelViewSchema>;
 

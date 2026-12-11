@@ -25,6 +25,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import { AccountSelector, type AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
+import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
 import { RecommendationTool } from "./recommendationTool";
@@ -121,7 +122,16 @@ export function startHomeRouting(options: {
     view?: () => ReturnType<DeviceSignIns["view"]>;
     lastSaid?: DeviceSignIns["lastSaid"];
   } = {};
+  const someone = options.someoneHere ?? (() => undefined);
+  const modelRules = new ModelRules({
+    rules: () => settings.modelUseWhen(),
+    tasks: options.tasks,
+    hereNow: () => someone()?.any() ?? false,
+    lastHereAt: () => someone()?.lastHereAt(ticker.now()),
+    now: ticker.now,
+  });
   const slots = new ModelSlots({
+    modelRules,
     ...(options.crewMode ? { crewMode: () => options.crewMode?.(LOCAL_MACHINE_ID) ?? "full" } : {}),
     settings,
     speeds: () => {
@@ -232,7 +242,7 @@ export function startHomeRouting(options: {
   const projectOf = taskProjects(options.tasks);
   const useWhen = accountUseWhenSource(
     settings,
-    options.someoneHere ?? (() => undefined),
+    someone,
     ticker.now,
     options.tasks,
     options.accountOf,
@@ -276,6 +286,7 @@ export function startHomeRouting(options: {
     withheldModels: () => vault.withheldModels(),
     servesProject: (provider, taskId, modelId, placed) =>
       accounts.servesProject(provider, taskId, modelId, placed),
+    modelRules,
     servesRules: (provider, taskId, modelId, placed) =>
       accounts.servesRules(provider, taskId, modelId, placed),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),

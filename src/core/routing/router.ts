@@ -1,5 +1,12 @@
+import type { UseWhenVerdict } from "@shared/accountUseWhen";
 import type { ApprovalMode } from "@shared/approvalMode";
-import { findNamedOffering, offeringKey, type Slot, slotSchema } from "@shared/modelSlots";
+import {
+  findNamedOffering,
+  namesOffering,
+  offeringKey,
+  type Slot,
+  slotSchema,
+} from "@shared/modelSlots";
 import { backendForProvider, providerFencesReaders } from "@shared/providers";
 import {
   type CatalogModelView,
@@ -19,6 +26,7 @@ import {
   type ModelCapabilityLookup,
   PROMPT_CONTEXT_HEADROOM_TOKENS,
 } from "./capability";
+import type { ModelRules } from "./modelRules";
 import type { ModelSlots } from "./modelSlots";
 import type { PlacedWorkData, PlacedWorkScores, RankedModel } from "./placedWork";
 import { tierFor } from "./policy";
@@ -266,6 +274,12 @@ export class Router {
       ) => boolean;
       ruleWaitUntil?: (taskId?: string) => number | undefined;
       /**
+       * Whether a model's own Use when rule lets routing place work on it now
+       * (`ModelRules.verdict`, docs/use-when.md, "On a model"). A model the
+       * task names or a Settings pin names is never read by it.
+       */
+      modelRules?: Pick<ModelRules, "verdict">;
+      /**
        * The account of this Mac a crewmate on that model would bind now
        * (`AccountSelector.crewAccount`): the model is ranked by its reading.
        */
@@ -450,7 +464,26 @@ export class Router {
     const reader = shape.unsafe_data_reader === true;
     const approval = this.crewModeOn(options.pool?.deviceId);
     const approves = (model: { provider: string }) => this.approvesModel(model, approval);
-    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+    const tier = tierFor(shape);
+    const modelId = tier.pin;
+    // A model the task names or a Settings pin names still runs whatever its own rule says.
+    const named = (model: { provider: string; id: string }) =>
+      (modelId !== undefined && namesOffering(modelId, model)) ||
+      pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
+    const modelRules = this.options.modelRules;
+    const modelVerdicts = new Map<string, UseWhenVerdict>();
+    const modelVerdict = (model: { provider: string; id: string }): UseWhenVerdict => {
+      const key = offeringKey(model);
+      let verdict = modelVerdicts.get(key);
+      if (!verdict) {
+        verdict =
+          !modelRules || named(model) ? { ok: true } : modelRules.verdict(model, options.taskId);
+        modelVerdicts.set(key, verdict);
+      }
+      return verdict;
+    };
+    const modelRuled = (model: { provider: string; id: string }) => !modelVerdict(model).ok;
+    const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>
           (!without || model.provider !== without) &&
@@ -458,6 +491,8 @@ export class Router {
           (!reader || providerFencesReaders(servedProviderOf(model.provider))) &&
           approves(model),
       );
+    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+      keptBeyondRules(models).filter((model) => !modelRuled(model));
     const rawCatalog = options.pool
       ? options.pool.catalog
       : (this.options.quota.latestModels()?.models ?? []);
@@ -499,9 +534,12 @@ export class Router {
     // never lets the starter map stand in; `only` then narrows what they hold.
     const levels = this.options.slots?.routable(pooled);
     const routable =
-      levels && only ? { ...levels, models: levels.models.filter((model) => only(model)) } : levels;
-    const tier = tierFor(shape);
-    const modelId = tier.pin;
+      levels && (only || modelRules)
+        ? {
+            ...levels,
+            models: levels.models.filter((model) => (!only || only(model)) && !modelRuled(model)),
+          }
+        : levels;
     const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
     // What Use when alone keeps out: Use on allows the model, its rules do not.
     const ruledOut = options.pool
@@ -531,16 +569,43 @@ export class Router {
     const useOnOnly = modelId
       ? !askPin && findNamedOffering(modelId, useOnLeft) !== undefined
       : noneLeft && useOnLeft.some(pickable);
+    // What a model's own rule alone keeps out: everything else would serve it.
+    const modelRuledOut = modelRules ? keptBeyondRules(pooled).filter(modelRuled) : [];
+    const ruledOutAll = [...ruledOut, ...modelRuledOut];
     const useWhenOnly =
       !useOnOnly &&
       (modelId
-        ? !askPin && findNamedOffering(modelId, ruledOut) !== undefined
-        : noneLeft && ruledOut.some(pickable));
-    const useWhenUntil = useWhenOnly
-      ? options.pool
-        ? options.pool.ruleUntil
-        : this.options.ruleWaitUntil?.(options.taskId)
-      : undefined;
+        ? !askPin && findNamedOffering(modelId, ruledOutAll) !== undefined
+        : noneLeft && ruledOutAll.some(pickable));
+    // The moment each model's rule next allows it, when a clock alone decides that.
+    const modelUntil = (model: { provider: string; id: string }) => {
+      const verdict = modelVerdict(model);
+      return verdict.ok ? undefined : verdict.until;
+    };
+    // Every cause must name a moment, or no clock decides when work may start.
+    const untils = [
+      ...(ruledOut.length > 0
+        ? [options.pool ? options.pool.ruleUntil : this.options.ruleWaitUntil?.(options.taskId)]
+        : []),
+      ...(modelRuledOut.some(pickable)
+        ? [
+            modelRuledOut.filter(pickable).every((model) => modelUntil(model) !== undefined)
+              ? Math.min(...modelRuledOut.filter(pickable).map((model) => modelUntil(model) as number))
+              : undefined,
+          ]
+        : []),
+    ];
+    const useWhenUntil =
+      useWhenOnly && untils.length > 0 && !untils.some((until) => until === undefined)
+        ? Math.min(...(untils as number[]))
+        : undefined;
+    const modelRuleReasons = modelRuledOut.flatMap((model) => {
+      const verdict = modelVerdict(model);
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      return verdict.ok
+        ? []
+        : [`skipped ${offeringKey(model)}: its Use when rule (${verdict.why})`];
+    });
     // What the crew's approval mode alone keeps from this task.
     const unapproved = pooled.filter(
       (model) =>
@@ -603,6 +668,7 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      modelRuleReasons,
       approvalOnly,
       preferMissing: Boolean(shape.review_model && !prefer),
       pooled,
@@ -623,11 +689,13 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      modelRuleReasons,
       approvalOnly,
       preferMissing,
       pooled,
     } = this.inputFor(prompt, shape, options);
     const decision = route(input);
+    decision.reasons.push(...modelRuleReasons);
     if (preferMissing) {
       decision.preferPassed = "no sign-in serves it here";
       decision.reasons.push(
@@ -880,6 +948,10 @@ export class Router {
         (model) => `${servedModelKey(model)}@${model.slot}`,
       ),
       available.map((model) => servedModelKey(model)),
+      // A model's own rule changing takes a waiting task back to routing.
+      this.options.modelRules
+        ? available.map((model) => this.options.modelRules?.verdict(model).ok)
+        : null,
     ]);
   }
 

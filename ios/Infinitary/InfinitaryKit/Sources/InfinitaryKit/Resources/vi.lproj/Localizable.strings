@@ -6276,6 +6276,11 @@
 "settingsUseWhenMenuPreferHour" = "Ưu tiên cho công việc thủy thủ đoàn trong một giờ";
 "settingsUseWhenMenuUseWhen" = "Dùng khi…";
 "settingsUseWhenMenuWhy" = "Vì sao tài khoản này";
+"settingsUseWhenModelEditNone" = "Không có điều kiện: định tuyến có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.";
+"settingsUseWhenModelHintAgents" = "Đếm các thành viên phi hành đoàn và lượt đánh giá đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.";
+"settingsUseWhenModelNotSaved" = "Không lưu được quy tắc. Vui lòng thử lại.";
+"settingsUseWhenModelWhyAllowed" = "Quy tắc của nó cho phép dùng ngay bây giờ.";
+"settingsUseWhenModelWhyTitle" = "Vì sao chọn mô hình này";
 "settingsUseWhenPreferHour" = "Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$@.";
 "settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.";
 "settingsUseWhenRemoveNamed" = "Xóa điều kiện này: %1$@";

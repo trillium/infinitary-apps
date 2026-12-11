@@ -7398,6 +7398,11 @@
     <string name="settingsUseWhenMenuPreferHour">Privilégier pour le travail de l’équipage pendant une heure</string>
     <string name="settingsUseWhenMenuUseWhen">Utiliser quand…</string>
     <string name="settingsUseWhenMenuWhy">Pourquoi ce compte</string>
+    <string name="settingsUseWhenModelEditNone">Aucune condition : le routage peut lui confier du travail dès qu\'il est prêt.</string>
+    <string name="settingsUseWhenModelHintAgents">Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.</string>
+    <string name="settingsUseWhenModelNotSaved">Impossible d\'enregistrer la règle. Réessayez.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Sa règle l\'autorise maintenant.</string>
+    <string name="settingsUseWhenModelWhyTitle">Pourquoi ce modèle</string>
     <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.</string>
     <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>

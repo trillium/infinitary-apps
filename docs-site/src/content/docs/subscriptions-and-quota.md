@@ -195,6 +195,17 @@ Amazon Bedrock and custom API connections are not checked this way.
 To check one account right away, open its **⋯** menu and choose **Check for new models**.
 It uses no allowance, and the row then says **Checked just now** or why the check could not run.
 
+## Use when on a model
+
+Each model in **Models** has a **Use when** line in its panel, which opens from its pill.
+It sets when routing may place work on that model: **Hours and days**, **Agents at once** and **Nobody here**.
+**Agents at once** counts every crewmate and review working on that model, across all its accounts and on every computer.
+Routing passes over a model whose rule does not hold, as it passes over a model it cannot use, and the next model at that level, or the next level, takes the work.
+The model's tag says what holds it, such as **waits for 11 PM** or **full · 3 of 3**, and **Why this model** names the rule.
+A model you name for a task, or set to **Try first**, still runs whatever its rule says.
+When no model is left, the task waits and says until when.
+A share of an allowance to keep stays on the account, under **Use when** on its row.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

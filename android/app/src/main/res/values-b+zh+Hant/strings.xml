@@ -6950,6 +6950,11 @@
     <string name="settingsUseWhenMenuPreferHour">優先用於船員工作一小時</string>
     <string name="settingsUseWhenMenuUseWhen">使用時機…</string>
     <string name="settingsUseWhenMenuWhy">為何用這個帳號</string>
+    <string name="settingsUseWhenModelEditNone">沒有條件：只要準備就緒，路由就可以把工作分給它。</string>
+    <string name="settingsUseWhenModelHintAgents">統計在此模型上工作的船員與審閱數量，涵蓋它的所有帳號。執行中的任務保留其名額。</string>
+    <string name="settingsUseWhenModelNotSaved">無法儲存規則。請再試一次。</string>
+    <string name="settingsUseWhenModelWhyAllowed">它的規則現在允許使用。</string>
+    <string name="settingsUseWhenModelWhyTitle">為什麼選這個模型</string>
     <string name="settingsUseWhenPreferHour">到 %1$s 為止，船員工作都從這裡開始。</string>
     <string name="settingsUseWhenPreferSwitched">直到你切換回來，船員工作都從這裡開始。</string>
     <string name="settingsUseWhenRemoveNamed">移除此條件：%1$s</string>

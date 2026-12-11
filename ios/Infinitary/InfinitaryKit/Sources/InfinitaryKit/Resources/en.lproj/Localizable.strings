@@ -6276,6 +6276,11 @@
 "settingsUseWhenMenuPreferHour" = "Prefer for crew work for an hour";
 "settingsUseWhenMenuUseWhen" = "Use when…";
 "settingsUseWhenMenuWhy" = "Why this account";
+"settingsUseWhenModelEditNone" = "No conditions: routing may place work on it whenever it is ready.";
+"settingsUseWhenModelHintAgents" = "Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.";
+"settingsUseWhenModelNotSaved" = "Could not save the rule. Please try again.";
+"settingsUseWhenModelWhyAllowed" = "Its rule allows it now.";
+"settingsUseWhenModelWhyTitle" = "Why this model";
 "settingsUseWhenPreferHour" = "Crew work starts here until %1$@.";
 "settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back.";
 "settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";

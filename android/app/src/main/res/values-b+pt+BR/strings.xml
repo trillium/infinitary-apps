@@ -7398,6 +7398,11 @@
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
+    <string name="settingsUseWhenModelEditNone">Sem condições: o roteamento pode atribuir trabalho a ele sempre que estiver pronto.</string>
+    <string name="settingsUseWhenModelHintAgents">Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.</string>
+    <string name="settingsUseWhenModelNotSaved">Não foi possível salvar a regra. Tente novamente.</string>
+    <string name="settingsUseWhenModelWhyAllowed">A regra dele o permite agora.</string>
+    <string name="settingsUseWhenModelWhyTitle">Por que este modelo</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>
     <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>

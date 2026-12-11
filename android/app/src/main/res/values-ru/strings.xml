@@ -7622,6 +7622,11 @@
     <string name="settingsUseWhenMenuPreferHour">Предпочитать для экипажа на час</string>
     <string name="settingsUseWhenMenuUseWhen">Использовать когда…</string>
     <string name="settingsUseWhenMenuWhy">Почему этот аккаунт</string>
+    <string name="settingsUseWhenModelEditNone">Без условий: маршрутизация может отдавать ей работу, когда она готова.</string>
+    <string name="settingsUseWhenModelHintAgents">Считает участников экипажа и проверки, работающие на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.</string>
+    <string name="settingsUseWhenModelNotSaved">Не удалось сохранить правило. Попробуйте ещё раз.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Её правило разрешает её сейчас.</string>
+    <string name="settingsUseWhenModelWhyTitle">Почему эта модель</string>
     <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenRemoveNamed">Удалить это условие: %1$s</string>

@@ -7174,6 +7174,11 @@
     <string name="settingsUseWhenMenuPreferHour">Prefer for crew work for an hour</string>
     <string name="settingsUseWhenMenuUseWhen">Use when…</string>
     <string name="settingsUseWhenMenuWhy">Why this account</string>
+    <string name="settingsUseWhenModelEditNone">No conditions: routing may place work on it whenever it is ready.</string>
+    <string name="settingsUseWhenModelHintAgents">Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.</string>
+    <string name="settingsUseWhenModelNotSaved">Could not save the rule. Please try again.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Its rule allows it now.</string>
+    <string name="settingsUseWhenModelWhyTitle">Why this model</string>
     <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back.</string>
     <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>

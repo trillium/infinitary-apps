@@ -20,6 +20,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "d15bd7abea9b7036"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -243,6 +245,17 @@ Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút h�
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
+
+## Dùng khi cho một mô hình {#use-when-on-a-model}
+
+Mỗi mô hình trong **Mô hình** có một dòng **Dùng khi** trong bảng của nó, mở ra từ nút của nó.
+Dòng này đặt lúc nào định tuyến được giao việc cho mô hình đó: **Giờ và ngày**, **Tác tử cùng lúc** và **Không có ai ở đây**.
+**Tác tử cùng lúc** đếm mọi thành viên phi hành đoàn và lượt đánh giá đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
+Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
+Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
+Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.
+Khi không còn mô hình nào, tác vụ chờ và nói chờ đến lúc nào.
+Phần hạn mức cần giữ lại vẫn nằm ở tài khoản, trong **Dùng khi** ở dòng của nó.
 
 ## Khi một hạn mức hết {#when-an-allowance-runs-out}
 

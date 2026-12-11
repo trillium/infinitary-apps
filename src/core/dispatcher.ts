@@ -52,6 +52,7 @@ import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
+import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -311,6 +312,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
 
   const accounts = accountHandlers(services);
+  const modelRules = modelRuleHandlers(services, emit);
   const signInActions = signInActionHandlers(services, {
     stoppable,
     reapplyCustomFile: () => options.customApiFile?.reapply(),
@@ -1349,6 +1351,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...signInActions,
     ...accounts,
+    ...modelRules,
     ...resetHandlers(services, host),
 
     // The sign-ins where projects live (git integration PR 1.2): the

@@ -721,6 +721,7 @@ export function createApi(
         ),
       setSpeed: (key, speed) =>
         readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
+      setUseWhen: (key, rule) => invoke("inf:models:use-when", key, rule),
       setReasoning: (key, slot, level) =>
         readableRequest("inf:models:reasoning:set", () =>
           invoke("inf:models:reasoning:set", key, slot, level),

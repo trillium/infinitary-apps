@@ -7174,6 +7174,11 @@
     <string name="settingsUseWhenMenuPreferHour">Eine Stunde für Crew-Arbeit bevorzugen</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
+    <string name="settingsUseWhenModelEditNone">Keine Bedingungen: Das Routing darf Arbeit darauf legen, sobald es bereit ist.</string>
+    <string name="settingsUseWhenModelHintAgents">Zählt Crewmitglieder und Prüfungen, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.</string>
+    <string name="settingsUseWhenModelNotSaved">Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Seine Regel erlaubt es jetzt.</string>
+    <string name="settingsUseWhenModelWhyTitle">Warum dieses Modell</string>
     <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest.</string>
     <string name="settingsUseWhenRemoveNamed">Diese Bedingung entfernen: %1$s</string>

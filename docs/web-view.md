@@ -99,8 +99,10 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   The row's dot, kind chip, task key and time leave its title about 50 px at 402 px, one word and an ellipsis, so below 640 px they keep the first line and the whole title wraps on a line of its own under them, from the chip's edge to the row's end (`CardList.tsx`).
 - **The conversation's head** draws its heading and its Everything and Cards pills as the head line's own items, not one pair (`conversation.css`).
   Beside the card's corner buttons the line has about 220 px at 402 px, less than the pair needs, so the heading stays level with the corner and the pills move under it whole, on one line.
+- **The find field takes a line of its own.**
+  Beside the conversation's heading and pills, or a card's kind chip, a head at 402 px has less than the 240 px the find field asks for, so Find in this card puts the field under them at the head line's whole width, with room for the words and its buttons clear of Maximize and Hide (design skill `components/cards/ResponseCard.prompt.md`, "Find in this card").
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, and `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, and `tests/browser/card-list-phone.test.tsx` the card list's rows.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, and `tests/browser/card-list-phone.test.tsx` the card list's rows.
 
 ## A page that is not a secure context
 

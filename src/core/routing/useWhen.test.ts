@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
+import { seedTask } from "../tasks/seedTask";
+import { TaskService } from "../tasks/taskService";
 import { type AccountPool, AccountSelector, type UseWhenSource } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import type { PlacedWorkScores } from "./placedWork";
@@ -573,5 +575,31 @@ describe("Use when in the account pick", () => {
       now: () => at(14),
     });
     expect(await selector.selectForSpawn("t-new", PROVIDER, { model: "gpt-6" })).toBe("b");
+  });
+
+  it("counts tasks seeded through the one writer: this Mac's by its record, a moved task on a computer by that computer's report, and not a finished one", () => {
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db });
+    const seed = (
+      id: string,
+      status: "running" | "cancelled",
+      accountId: string | null,
+      deviceId?: string,
+    ) => seedTask(tasks, { id, title: id, status, accountId, ...(deviceId ? { deviceId } : {}) });
+    seed("t-home", "running", "a");
+    seed("t-moved", "running", null, "dev-1");
+    seed("t-moved-2", "running", null, "dev-1");
+    seed("t-other", "running", "b");
+    seed("t-moved-done", "cancelled", null, "dev-1");
+    const source = accountUseWhenSource(
+      new SettingsStore(db),
+      () => undefined,
+      () => at(14),
+      tasks,
+      (device, id) => (id.startsWith("t-moved") ? `a@${device}` : undefined),
+    );
+    expect(source.agentsOn("a")).toBe(1);
+    expect(source.agentsOn("a@dev-1")).toBe(2);
+    expect(source.agentsOn("a@dev-1", "t-moved")).toBe(1);
   });
 });

@@ -807,7 +807,7 @@ Copy both into one folder under `~/.talon/user/`.
   The words are not the app's labels, so rewording a label never changes what a person says.
   The generator fails on a generated command with no entry, two entries with the same words, an entry that starts with a verb (go, show, open, move, focus, find and the like), ends in cancel, canceled or castle (the abort hook's words in the captain's setup), or is a key word Talon already presses (page up, escape, tab).
   A command that opens a field and has a key that works while typing takes the words said after it, typed with no Enter: "card find <words>".
-  The four choice keys are spoken as the captain's setup already speaks a menu's items, "choose <number>" or "choosing <number>" (`user.infinitary_choose`, ⌘1 to ⌘4); a number past four does nothing.
+  The four choice keys are spoken as the captain's setup already speaks a menu's items, "choose <number>" or "choosing <number>": the app's context overrides the setup's `user.choose` action (`infinitary.py`) to press ⌘1 to ⌘4, and a number past four does nothing.
   The catch-all is the community's "please <words>", which opens command search with the words typed (`tag(): user.command_search`, whose action `infinitary.py` gives the app: ⌘K, then the text).
 - **Detecting the window.**
   Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the context both files hold is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the fork's packaged `.dev` build.

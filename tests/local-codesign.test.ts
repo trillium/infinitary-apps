@@ -448,6 +448,14 @@ describe.skipIf(!onMacOS)("signing opens the keychain only to sign", () => {
     expect(packagedOnly.status, packagedOnly.stderr).toBe(0);
     expect(verified()).toEqual([packaged]);
 
+    // An installed copy named after --packaged is checked alone (scripts/app-switch.sh).
+    const installed = join(dir, "Infinitary-0.8.17.app");
+    mkdirSync(installed, { recursive: true });
+    writeFileSync(codesignLog, "");
+    const named = verify(["--packaged", installed]);
+    expect(named.status, named.stderr).toBe(0);
+    expect(verified()).toEqual([installed]);
+
     writeFileSync(codesignLog, "");
     const both = verify([]);
     expect(both.status, both.stderr).toBe(0);

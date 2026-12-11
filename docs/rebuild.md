@@ -65,3 +65,94 @@ The rest does not:
 - The Infinitary could not start screen resets only when the person chooses it.
 
 So an empty dev profile after a rebuild is the folders being separate, which the seed above answers; nothing in the build clears it.
+
+## Switching between two builds
+
+`scripts/rebuild.sh` installs into `/Applications` for a person and refuses while the app is open.
+A Mac that runs a fork build from `~/Library/Application Support/infinitary/work/app` (the run agent and the work agent launched from `Infinitary.app` there) never replaces it that way: a `mv` or `ditto` onto a running bundle crashes the run agent at its next helper launch, because Electron aborts when a utility process starts from a path that moved, and leaves a partial bundle (FORK-168).
+`scripts/app-switch.sh` keeps two builds side by side instead, v1 the running one and v2 the new one, one running at a time on the same data folder, and switches by renaming.
+Both bundles always stay: no command here deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word.
+The kept bundles live in a side folder, `app-side` beside the app folder, never in the app folder: the run agent deletes every other `.app` beside the recorded copy each time it starts (`retireStrays` in `src/core/helper/background.ts`), and a bundle kept there would be gone at the next start.
+
+```
+scripts/app-switch.sh install <bundle.app>
+scripts/app-switch.sh verify <bundle.app>
+scripts/app-switch.sh facts <bundle.app>
+scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run]
+scripts/app-switch.sh rollback [--detach]
+scripts/app-switch.sh status
+```
+
+`--app-dir`, `--side-dir`, `--data-dir` and `--repo` name the folder holding `Infinitary.app`, the folder holding every other bundle, the data folder and the checkout whose scripts verify a bundle; they default to this Mac's real ones.
+The other options (`--run-label`, `--work-label`, `--launchctl`, `--open`, `--codesign`, `--verify-codesign`, `--facts`, `--probe` and the timeouts) exist for a rehearsal on stand-ins, which is how `tests/app-switch.test.ts` runs it, under a scratch home with stand-in agent labels.
+
+### Install
+
+`install` verifies the source, copies it with `ditto` to a hidden `.Infinitary-<version>.app.incoming-<time>` in the side folder, verifies the copy, then renames it to `Infinitary-<version>.app` there (`-2`, `-3` when that name is taken) in one step, so a bundle under its own name is always complete.
+`<version>` is the full build version from the bundle's `self-map.json` (`0.8.17-fork.2`), or Info.plist's numeric one without it.
+It never writes into `Infinitary.app` or the app folder and refuses to install the running bundle onto itself.
+
+### Verify
+
+`verify` checks, and `install` and `switch` refuse a bundle that fails any of:
+
+- `Contents/Info.plist` is a valid property list naming an executable that exists, a version and a build.
+- `Electron Framework.framework` holds its binary and its `Info.plist`: the shape a copy that stopped half way lacks.
+- Every `*Helper*.app` in `Contents/Frameworks` (and at least one) has its executable and the same build as the app, each printed with its version.
+- `codesign --verify --deep --strict` passes.
+- `scripts/verify-local-codesign.mjs --packaged <bundle>` passes: the bundle carries this Mac's local code identity (`docs/local-code-signing.md`).
+
+### What it says about saved data
+
+`facts` (and `install` and `switch`) say in one sentence whether the bundle being switched to changes the saved data, naming it and the running bundle by role and version.
+`scripts/saved-data-facts.mjs` reads the new bundle's embedded database and knowledge-collection migration counts and its `PERSISTED_FORMAT_REVISION` from the source commit named in the bundle's `Resources/self-map.json`, through the checkout's git history, since a built bundle holds no readable list; it reads the record's own `schema_migrations` from a private copy of each database and the `saved-data-format.json` marker.
+It compares it with the running bundle's own build the same way, and writes nothing in the data folder (`docs/saved-data-compatibility.md`).
+The verdict is one of:
+
+- `same`: the running bundle can still open the data after the new one has run.
+- `changes`: the new bundle migrates the database or advances the format, so once it has run, the running bundle refuses to open the data; going back then means restoring the copy the switch takes first (see Switch), not just renaming the old bundle.
+- `refuses`: the record is already newer than the bundle reads (a rollback after v2 migrated, say); `switch` refuses and prints why.
+- `unknown`: a commit is not in the checkout or a database is unreadable; `switch` refuses unless `--accept-unknown-format`.
+
+### Switch
+
+`switch <bundle>` runs, in order:
+
+1. It verifies the bundle, prints the saved-data sentence and the plan (`--dry-run` stops here).
+2. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`, and refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
+   Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
+   Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints the rest of the log and the path of the result file, and exits with the result's status: 0 `switched`, 3 `rolled-back`, 2 `refused`, 1 `failed`.
+   A refusal before the job starts exits 1 for a bundle that fails verification, a `refuses` or `unknown` saved-data verdict or an agent running from outside `Infinitary.app`, and 2 for a wrong target, a shell inside the app or a bad option.
+   From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns.
+   The job writes its result for a refusal too, and unloads itself as its last act.
+3. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
+   A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and starts the agents back.
+4. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and starts the agents back.
+   `result.json` names the copy in `dataBackup`; restoring it is the person's step, and the script never writes to the data folder.
+   It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
+5. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and reopens the window if it was open.
+6. It waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
+7. If v2 does not answer, it runs the same switch the other way, once, and reports `rolled-back` with exit status 3.
+   The reverse never reverses.
+   When the reverse itself cannot stop v2 or rename, the state is `failed` and says v2 is still `Infinitary.app`.
+
+The result file records `state` (`switched`, `rolled-back`, `failed` or `refused`), the reason, both bundles, the saved-data sentence and whether the window was open.
+A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
+`status` prints the last result; `rollback` reads `.switch/last-switched`, which only a `switched` result moves, so a refused or failed run in between never hides what it undoes.
+
+### Rolling back by hand
+
+The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you.
+Both go through the same verification and saved-data check, so a rollback after v2 changed the format is refused with the reason, not started.
+
+### Restoring the copy
+
+The copy is a restore point for the person to use; the script never restores it.
+Copying its files back as they stand is unsafe while an agent is loaded, because launchd can reopen the database mid-copy, and a `-wal` file that v2 left beside a database the copy lacks one for is replayed onto the restored database, bringing back the migration the older bundle refuses.
+So a restore is: boot out both agents; delete the data folder's `firstmate.db`, `firstmate.db-wal` and `firstmate.db-shm`, then copy in `firstmate.db` and whichever of its `-wal` and `-shm` the copy holds; do the same for `knowledge/` (delete the folder's `knowledge.db`, `knowledge.db-wal` and `knowledge.db-shm`, then copy in the copy's); replace `saved-data-format.json`; then bootstrap the agents.
+A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite would replay v2's log onto it.
+
+### What a crewmate does
+
+A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
+Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.

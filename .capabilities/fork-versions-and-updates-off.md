@@ -6,7 +6,7 @@
 
 ## What
 
-A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings.
+A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree.
 
 ## Why
 
@@ -14,7 +14,7 @@ The fork's builds must not be replaced by upstream's updater, and a fork release
 
 ## Where it lives
 
-electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, src/core/update, .github/workflows/release.yml, docs/rebuild.md
+electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, .github/workflows/release.yml, docs/rebuild.md
 
 ## Checked against upstream
 

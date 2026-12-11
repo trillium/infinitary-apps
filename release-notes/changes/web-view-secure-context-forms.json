@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-secure-context-forms",
+      "reason": "On a web view page over plain http, editing a custom API connection no longer blanks the page, adding an MCP server no longer stops at a crypto.randomUUID error, and a refused card link's Copy copies instead of throwing; it fixes the not yet released web view, whose own note web-view-setting covers it, and adds a lint that keeps the renderer from calling the two APIs directly."
+    }
+  ]
+}

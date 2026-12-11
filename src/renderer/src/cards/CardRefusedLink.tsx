@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button, IconButton } from "../design";
 
 /** How long Copy reads Copied after its press. */
@@ -24,8 +25,7 @@ export function CardRefusedLink({ href, onDismiss }: { href: string; onDismiss: 
   );
 
   const copy = () => {
-    void navigator.clipboard
-      .writeText(href)
+    void copyText(href)
       .then(() => {
         setCopiedHref(href);
         if (timerRef.current !== null) clearTimeout(timerRef.current);

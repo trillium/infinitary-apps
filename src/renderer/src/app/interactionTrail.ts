@@ -45,6 +45,19 @@ function taskOfCard(card: string | undefined): string | undefined {
 }
 
 /**
+ * The Settings section on screen. The Settings screen keeps its open tab to
+ * itself and clears the store's `settingsSection` once it opens one, so the
+ * store names a section only between a request and the screen taking it.
+ */
+function settingsShown(requested: string | null): string | undefined {
+  const onScreen =
+    typeof document === "undefined"
+      ? undefined
+      : document.querySelector("[data-settings-section]")?.getAttribute("data-settings-section");
+  return hookOf(onScreen ?? requested);
+}
+
+/**
  * What the window shows now, and whether a press's target is in it: the
  * card it names among the window's cards, or with no card, any card or
  * open record of the task it names.
@@ -52,7 +65,7 @@ function taskOfCard(card: string | undefined): string | undefined {
 export function windowState(target: TrailTarget = {}): TrailWindowState {
   const state = useShellStore.getState();
   const entry = shownEntry(state);
-  const settings = state.view === "settings" ? hookOf(state.settingsSection) : undefined;
+  const settings = state.view === "settings" ? settingsShown(state.settingsSection) : undefined;
   const shown = hookOf(entry?.id);
   const aimed = target.card !== undefined || target.task !== undefined;
   // A named card answers for itself: the task record a press came from

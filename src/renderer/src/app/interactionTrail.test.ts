@@ -2,7 +2,7 @@ import type { TrailTarget, TrailWindowState } from "@shared/interactionTrail";
 import type { TrailPress } from "@shared/windowApi";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
-import { traceFrameAction, windowMoved } from "./interactionTrail";
+import { traceFrameAction, windowMoved, windowState } from "./interactionTrail";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
 import type { TrailElement } from "./trailElement";
@@ -214,5 +214,31 @@ describe("a frame's action and the press it belongs to", () => {
     const { steps } = bridgeTrail(PRESS);
     await traceFrameAction(null, "tasks", "point.showCard", { cardId: "c-81d2" }, () => true);
     expect(steps[0]?.state).toEqual(expect.objectContaining({ target: "in-window" }));
+  });
+});
+
+// Item 7: the tab the press was in. A fixed bug: a press on the Keyboard tab
+// while Settings showed Keyboard named no Settings section, since the
+// Settings screen clears the store's request once it opens the tab.
+describe("the Settings section a press sees", () => {
+  beforeEach(resetShell);
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  /** The page as `SettingsScreen.tsx` draws it: its open section's panel names the section. */
+  function settingsPage(section: string) {
+    vi.stubGlobal("document", {
+      querySelector: (selector: string) =>
+        selector === "[data-settings-section]"
+          ? { getAttribute: (name: string) => (name === "data-settings-section" ? section : null) }
+          : null,
+    });
+  }
+
+  it("names the section on screen after the screen took the request", () => {
+    useShellStore.setState({ view: "settings", settingsSection: null });
+    settingsPage("keyboard");
+    expect(windowState().settings).toBe("keyboard");
   });
 });

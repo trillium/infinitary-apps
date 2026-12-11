@@ -6940,6 +6940,7 @@
     <string name="shellAmbientQuiet">말하는 동안 음소거</string>
     <string name="shellAmbientStop">배경 음악 정지</string>
     <string name="shellAmbientStyleNamed">스타일: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s이(가) %1$s 버튼을 누르려 했어요. 내 클릭으로만 누를 수 있어요</string>
     <string name="shellCardFoldPanels">패널 접기</string>
     <string name="shellCardMateAnswering">일등항해사가 이 카드에서 답하는 중이에요</string>
     <string name="shellCardNotesFirst">먼저 메모를 답장으로 보내세요</string>

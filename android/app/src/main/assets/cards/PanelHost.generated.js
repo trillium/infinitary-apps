@@ -182275,6 +182275,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Style: ${name}`;
   }
+  function shellCardConnectorPick(input2) {
+    const label = input2.label;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أراد ${service} الضغط على ${label}: لا يضغطه إلا نقرتك`;
+      case "de":
+        return `${service} wollte ${label} drücken: Nur dein Klick drückt es`;
+      case "es":
+        return `${service} quiso pulsar ${label}: solo tu clic lo pulsa`;
+      case "fr":
+        return `${service} a voulu appuyer sur ${label} : seul votre clic l’active`;
+      case "ja":
+        return `${service} が ${label} を押そうとしました。押せるのはあなたのクリックだけです`;
+      case "ko":
+        return `${service}이(가) ${label} 버튼을 누르려 했어요. 내 클릭으로만 누를 수 있어요`;
+      case "pt-BR":
+        return `${service} quis apertar ${label}: só o seu clique aperta`;
+      case "ru":
+        return `Программа ${service} хотела нажать «${label}»: нажать эту кнопку можете только вы`;
+      case "vi":
+        return `${service} muốn bấm ${label}: chỉ cú nhấp của bạn mới bấm được`;
+      case "zh-Hans":
+        return `${service} 想按下 ${label}：只有你的点击才能按下`;
+      case "zh-Hant":
+        return `${service} 想按下 ${label}：只有你的點擊才能按下`;
+      case "en-XA":
+        return `[${service} ŵáñţéð ţö þŕéšš ${label}: öñļý ýöûŕ çļîçķ þŕéššéš îţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${service}‮ wanted to press ‬${label}‮: only your click presses it‬`;
+    }
+    return `${service} wanted to press ${label}: only your click presses it`;
+  }
   function shellCardFoldPanels() {
     switch (currentLanguage()) {
       case "ar":
@@ -206783,6 +206816,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellAmbientQuiet,
     shellAmbientStop,
     shellAmbientStyleNamed,
+    shellCardConnectorPick,
     shellCardFoldPanels,
     shellCardMateAnswering,
     shellCardNotesFirst,
@@ -212569,6 +212603,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellAmbientQuiet": [],
     "shellAmbientStop": [],
     "shellAmbientStyleNamed": ["name"],
+    "shellCardConnectorPick": ["label", "service"],
     "shellCardFoldPanels": [],
     "shellCardMateAnswering": [],
     "shellCardNotesFirst": [],

@@ -7386,6 +7386,7 @@
     <string name="shellAmbientQuiet">En silence pendant que vous parlez</string>
     <string name="shellAmbientStop">Arrêter la musique d’ambiance</string>
     <string name="shellAmbientStyleNamed">Style : %1$s</string>
+    <string name="shellCardConnectorPick">%2$s a voulu appuyer sur %1$s : seul votre clic l’active</string>
     <string name="shellCardFoldPanels">Replier les panneaux</string>
     <string name="shellCardMateAnswering">Votre second répond sur cette carte</string>
     <string name="shellCardNotesFirst">Envoyez d’abord les notes en réponse</string>

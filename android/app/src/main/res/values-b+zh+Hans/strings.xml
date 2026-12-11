@@ -6940,6 +6940,7 @@
     <string name="shellAmbientQuiet">说话时静音</string>
     <string name="shellAmbientStop">停止环境音乐</string>
     <string name="shellAmbientStyleNamed">风格：%1$s</string>
+    <string name="shellCardConnectorPick">%2$s 想按下 %1$s：只有你的点击才能按下</string>
     <string name="shellCardFoldPanels">折叠面板</string>
     <string name="shellCardMateAnswering">你的大副正在这张卡片上回答</string>
     <string name="shellCardNotesFirst">请先把批注作为回复发送</string>

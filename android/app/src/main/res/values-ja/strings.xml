@@ -6940,6 +6940,7 @@
     <string name="shellAmbientQuiet">話している間は消音</string>
     <string name="shellAmbientStop">環境音楽を停止</string>
     <string name="shellAmbientStyleNamed">スタイル: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s が %1$s を押そうとしました。押せるのはあなたのクリックだけです</string>
     <string name="shellCardFoldPanels">パネルをたたむ</string>
     <string name="shellCardMateAnswering">一等航海士がこのカードで回答中です</string>
     <string name="shellCardNotesFirst">先にメモを返信として送ってください</string>

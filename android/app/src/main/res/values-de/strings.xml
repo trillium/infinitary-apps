@@ -7163,6 +7163,7 @@
     <string name="shellAmbientQuiet">Leise, während du sprichst</string>
     <string name="shellAmbientStop">Hintergrundmusik stoppen</string>
     <string name="shellAmbientStyleNamed">Stil: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s wollte %1$s drücken: Nur dein Klick drückt es</string>
     <string name="shellCardFoldPanels">Panels einklappen</string>
     <string name="shellCardMateAnswering">Dein erster Offizier antwortet auf dieser Karte</string>
     <string name="shellCardNotesFirst">Sende die Notizen zuerst als Antwort</string>

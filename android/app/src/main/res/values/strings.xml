@@ -7163,6 +7163,7 @@
     <string name="shellAmbientQuiet">Quiet while you talk</string>
     <string name="shellAmbientStop">Stop ambient music</string>
     <string name="shellAmbientStyleNamed">Style: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s wanted to press %1$s: only your click presses it</string>
     <string name="shellCardFoldPanels">Fold panels</string>
     <string name="shellCardMateAnswering">Your first mate is answering on this card</string>
     <string name="shellCardNotesFirst">Send the notes as a reply first</string>

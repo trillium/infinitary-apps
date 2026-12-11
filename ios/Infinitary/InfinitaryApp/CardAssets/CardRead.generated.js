@@ -171,7 +171,7 @@
         for (const child of Array.from(element.children)) if (child !== summary) walk(child);
         return;
       }
-      if (summary) say(words(summary), summary, element.hasAttribute("open") ? {} : { folded: true });
+      if (summary) say(words(summary), summary);
       if (!element.hasAttribute("open")) return;
       for (const child of Array.from(element.children)) if (child !== summary) walk(child);
     }

@@ -1641,6 +1641,7 @@
   "settingsProjectsFolderLabel": "مجلد المشروع",
   "settingsProjectsFolderLine": "توضع المشاريع الجديدة في",
   "settingsProjectsFolderPickerFailed": "تعذّر فتح منتقي المجلدات. يُرجى المحاولة مجددًا.",
+  "settingsProjectsFolderPickerWebView": "نافذة اختيار المجلد غير متاحة في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.",
   "settingsProjectsFolderSave": "حفظ",
   "settingsProjectsFolderUseDefault": "استخدام الافتراضي",
   "settingsProjectsGroupNameDescription": "يحتفظ مشروعك برمزه {key} وسجله. ويحتفظ كل مستودع باسمه.",

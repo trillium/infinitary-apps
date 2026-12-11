@@ -213,6 +213,7 @@
     <string name="accountsCustomApiFileNotRead">Не прочитано</string>
     <string name="accountsCustomApiFilePathOn">Полный путь к файлу на компьютере %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">Окно выбора файла не открылось. Попробуйте снова.</string>
+    <string name="accountsCustomApiFilePickerWebView">Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="one">Из этого файла прочитано %1$s подключение.</item>
         <item quantity="few">Из этого файла прочитано %1$s подключения.</item>
@@ -6594,6 +6595,7 @@
     <string name="settingsProjectsFolderLabel">Папка проекта</string>
     <string name="settingsProjectsFolderLine">Новые проекты создаются в</string>
     <string name="settingsProjectsFolderPickerFailed">Не удалось открыть окно выбора папки. Попробуйте снова.</string>
+    <string name="settingsProjectsFolderPickerWebView">Окно выбора папки недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.</string>
     <string name="settingsProjectsFolderSave">Сохранить</string>
     <string name="settingsProjectsFolderUseDefault">Использовать по умолчанию</string>
     <string name="settingsProjectsGroupNameDescription">Ваш проект сохраняет префикс задач %1$s и свою историю. Каждый репозиторий сохраняет своё имя.</string>

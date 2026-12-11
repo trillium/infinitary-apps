@@ -211,6 +211,7 @@ public enum PhoneMessages {
     public static func `accountsCustomApiFileNotRead`() -> String { PhoneWords.format("accountsCustomApiFileNotRead", []) }
     public static func `accountsCustomApiFilePathOn`(`computer`: String) -> String { PhoneWords.format("accountsCustomApiFilePathOn", [`computer`]) }
     public static func `accountsCustomApiFilePickerFailed`() -> String { PhoneWords.format("accountsCustomApiFilePickerFailed", []) }
+    public static func `accountsCustomApiFilePickerWebView`() -> String { PhoneWords.format("accountsCustomApiFilePickerWebView", []) }
     public static func `accountsCustomApiFileRead`(`count`: Int) -> String { PhoneWords.format("accountsCustomApiFileRead", [`count`]) }
     public static func `accountsCustomApiFileReadFailed`() -> String { PhoneWords.format("accountsCustomApiFileReadFailed", []) }
     public static func `accountsCustomApiFileReadThis`() -> String { PhoneWords.format("accountsCustomApiFileReadThis", []) }
@@ -5572,6 +5573,7 @@ public enum PhoneMessages {
     public static func `settingsProjectsFolderLabel`() -> String { PhoneWords.format("settingsProjectsFolderLabel", []) }
     public static func `settingsProjectsFolderLine`() -> String { PhoneWords.format("settingsProjectsFolderLine", []) }
     public static func `settingsProjectsFolderPickerFailed`() -> String { PhoneWords.format("settingsProjectsFolderPickerFailed", []) }
+    public static func `settingsProjectsFolderPickerWebView`() -> String { PhoneWords.format("settingsProjectsFolderPickerWebView", []) }
     public static func `settingsProjectsFolderSave`() -> String { PhoneWords.format("settingsProjectsFolderSave", []) }
     public static func `settingsProjectsFolderUseDefault`() -> String { PhoneWords.format("settingsProjectsFolderUseDefault", []) }
     public static func `settingsProjectsGroupNameDescription`(`key`: String) -> String { PhoneWords.format("settingsProjectsGroupNameDescription", [`key`]) }
@@ -7291,6 +7293,7 @@ extension PhoneWords {
         "accountsCustomApiFileNotRead": [],
         "accountsCustomApiFilePathOn": ["computer"],
         "accountsCustomApiFilePickerFailed": [],
+        "accountsCustomApiFilePickerWebView": [],
         "accountsCustomApiFileRead": ["count"],
         "accountsCustomApiFileReadFailed": [],
         "accountsCustomApiFileReadThis": [],
@@ -12652,6 +12655,7 @@ extension PhoneWords {
         "settingsProjectsFolderLabel": [],
         "settingsProjectsFolderLine": [],
         "settingsProjectsFolderPickerFailed": [],
+        "settingsProjectsFolderPickerWebView": [],
         "settingsProjectsFolderSave": [],
         "settingsProjectsFolderUseDefault": [],
         "settingsProjectsGroupNameDescription": ["key"],

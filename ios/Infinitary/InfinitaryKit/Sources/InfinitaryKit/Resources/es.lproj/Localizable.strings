@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "No leída";
 "accountsCustomApiFilePathOn" = "La ruta completa del archivo en %1$@";
 "accountsCustomApiFilePickerFailed" = "El selector de archivos no se abrió. Inténtalo de nuevo.";
+"accountsCustomApiFilePickerWebView" = "El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.";
 "accountsCustomApiFileReadFailed" = "Infinitary no pudo leer ese archivo. Inténtalo de nuevo.";
 "accountsCustomApiFileReadThis" = "Leer este archivo";
 "accountsCustomApiFileReasoning" = "Fijado en tu archivo";
@@ -5362,6 +5363,7 @@
 "settingsProjectsFolderLabel" = "Carpeta del proyecto";
 "settingsProjectsFolderLine" = "Los proyectos nuevos van en";
 "settingsProjectsFolderPickerFailed" = "No se pudo abrir el selector de carpetas. Vuelve a intentarlo.";
+"settingsProjectsFolderPickerWebView" = "El selector de carpetas no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.";
 "settingsProjectsFolderSave" = "Guardar";
 "settingsProjectsFolderUseDefault" = "Usar la predeterminada";
 "settingsProjectsGroupNameDescription" = "Tu proyecto mantiene su clave %1$@ y su historial. Cada repositorio mantiene su propio nombre.";

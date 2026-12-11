@@ -211,6 +211,7 @@
     <string name="accountsCustomApiFileNotRead">Not read</string>
     <string name="accountsCustomApiFilePathOn">The file\'s full path on %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">The file picker did not open. Try again.</string>
+    <string name="accountsCustomApiFilePickerWebView">The file picker is not available in the web view. Use Infinitary on the computer that serves it.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="one">%1$s connection read from this file.</item>
         <item quantity="other">%1$s connections read from this file.</item>
@@ -6184,6 +6185,7 @@
     <string name="settingsProjectsFolderLabel">Project folder</string>
     <string name="settingsProjectsFolderLine">New projects go in</string>
     <string name="settingsProjectsFolderPickerFailed">Could not open the folder picker. Please try again.</string>
+    <string name="settingsProjectsFolderPickerWebView">The folder picker is not available in the web view. Use Infinitary on the computer that serves it.</string>
     <string name="settingsProjectsFolderSave">Save</string>
     <string name="settingsProjectsFolderUseDefault">Use default</string>
     <string name="settingsProjectsGroupNameDescription">Your project keeps its key %1$s and its history. Each repository keeps its own name.</string>

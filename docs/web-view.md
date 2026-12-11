@@ -68,6 +68,8 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
   The channels that are this computer's window's own (windows, system dialogs, folder pickers, microphone, Reset, Quit, joining another Mac) are answered with what a browser can honestly say, or refused with "This is not available in the web view".
+  That refusal is English wire text, so the page does not ask for a picker at all: the bridge marks the page (`data-web-view-page`, `src/renderer/src/webView/webViewPage.ts`), and each folder or file picker press says in the person's language that the picker is not available in the web view, to use Infinitary on the computer that serves it.
+  Those presses are Settings → Projects' Folder on this computer, the new-projects folder's Choose folder and Migrate a kunchenguid/firstmate setup, the stage greeting's folder and kunchenguid/firstmate starters, a card's Choose folder button, and Settings → Intelligence's Connection file Choose file.
   No plain HTTP listener is added for the connection or the pairing: this door is separate from `docs/connection.md`, which still refuses any request with an `Origin`.
 
 ## A phone's width
@@ -179,7 +181,7 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - `src/main/ipc/index.ts`: `onPush` gives the server every push a window hears.
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
-- `src/renderer/src/entry.ts` is the page's first script: with Electron's preload present it loads the app as before; in a browser `webView/webBridge.ts` builds `window.infinitary` with the preload's own `createApi` over the socket, so every answer and push is validated against the contract by the same code.
+- `src/renderer/src/entry.ts` is the page's first script: with Electron's preload present it loads the app as before; in a browser `webView/webBridge.ts` builds `window.infinitary` with the preload's own `createApi` over the socket, so every answer and push is validated against the contract by the same code, and marks the page as a web view's (`webView/webViewPage.ts`).
   A page whose connection returns after a drop reloads, since it missed pushes, and connects again with the token its tab kept.
 
 ## Not done
@@ -188,6 +190,6 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
-- The window's own keys, system file pickers, dropped file paths, voice and notifications.
+- The window's own keys, system file pickers (the folder and file picker presses above say so; the message box's attach button does nothing), dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

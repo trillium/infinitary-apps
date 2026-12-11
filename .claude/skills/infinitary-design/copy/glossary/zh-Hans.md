@@ -218,6 +218,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | version | 版本 | Used instead of SHA, hash or head. |
 | waiting on others (sub-line under Working) | 等待他人 | |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
+| web view | 网页视图 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | working copy | 工作副本 | Used instead of worktree. |
 | workspace (the personal workspace) | 工作区 | |

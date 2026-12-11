@@ -212,6 +212,7 @@
     <string name="accountsCustomApiFileNotRead">Não lida</string>
     <string name="accountsCustomApiFilePathOn">O caminho completo do arquivo em %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">O seletor de arquivos não abriu. Tente de novo.</string>
+    <string name="accountsCustomApiFilePickerWebView">O seletor de arquivos não está disponível na visualização web. Use o Infinitary no computador que a fornece.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="one">%1$s conexão lida deste arquivo.</item>
         <item quantity="many">%1$s conexões lidas deste arquivo.</item>
@@ -6389,6 +6390,7 @@
     <string name="settingsProjectsFolderLabel">Pasta do projeto</string>
     <string name="settingsProjectsFolderLine">Novos projetos vão para</string>
     <string name="settingsProjectsFolderPickerFailed">Não foi possível abrir o seletor de pastas. Tente de novo.</string>
+    <string name="settingsProjectsFolderPickerWebView">O seletor de pastas não está disponível na visualização web. Use o Infinitary no computador que a fornece.</string>
     <string name="settingsProjectsFolderSave">Salvar</string>
     <string name="settingsProjectsFolderUseDefault">Usar a padrão</string>
     <string name="settingsProjectsGroupNameDescription">Seu projeto mantém a chave %1$s e o histórico. Cada repositório mantém o próprio nome.</string>

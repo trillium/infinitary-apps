@@ -6,11 +6,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { WEB_VIEW_NO_LINK_WORDS, WEB_VIEW_REFUSED_WORDS } from "@shared/webView";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { ADD_PROJECT_WORDS } from "../../src/renderer/src/settings/addProjectWords";
 import type { Card } from "../../src/shared/cards";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
+import { customApiFile } from "./customApi";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { settingRow } from "./settings";
 import { pager, showCard, shownCard, stagePrepared } from "./stack";
 
 /**
@@ -493,5 +496,64 @@ test("a phone's browser draws the welcome heading within its width", async ({}, 
     await phone.page.screenshot({ path: testInfo.outputPath("web-view-phone-welcome.png") });
   } finally {
     await phone.browser.close();
+  }
+});
+
+// Source: a folder picker pressed in the web view said "Could not open the folder picker. Please
+// try again.", which no retry can change from a browser (FORK-148): each Settings picker says it
+// is not available in the web view, in the page's own words, and never asks the Mac for it.
+// biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
+test("a phone's browser says the folder and file pickers are not available there", async ({}, testInfo) => {
+  const port = await claimedPort();
+  launched = await launchApp({
+    withMockProvider: true,
+    env: {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "full",
+    },
+  });
+  const link = await linkOf(launched, port);
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: PHONE,
+      isMobile: true,
+      hasTouch: true,
+      userAgent: IPHONE_AGENT,
+    });
+    const page = await context.newPage();
+    const asked: string[] = [];
+    page.on("websocket", (socket) =>
+      socket.on("framesent", ({ payload }) => {
+        const frame = JSON.parse(String(payload)) as { kind?: string; channel?: string };
+        if (frame.kind === "invoke" && frame.channel) asked.push(frame.channel);
+      }),
+    );
+    await page.goto(link);
+    await page.getByRole("button", { name: "Settings", exact: true }).tap({ timeout: 30_000 });
+    await page.locator('[data-settings-row="projects"]').tap();
+    const folderWords = m.settingsProjectsFolderPickerWebView();
+
+    const add = page.locator("[data-add-project]");
+    await add.getByRole("button", { name: ADD_PROJECT_WORDS.folderHere }).tap();
+    await expect(add.getByRole("status")).toHaveText(folderWords);
+    await page.screenshot({ path: testInfo.outputPath("web-view-phone-folder-picker.png") });
+
+    const projectsFolder = settingRow(page, "projects-folder");
+    await projectsFolder.getByRole("button", { name: m.settingsProjectsFolderChoose() }).tap();
+    await expect(projectsFolder.getByRole("alert")).toHaveText(folderWords);
+
+    await page.getByRole("button", { name: "Back" }).tap();
+    await page.locator('[data-settings-row="subscriptions"]').tap();
+    const file = customApiFile(page);
+    await file.choose.tap();
+    await expect(file.row.getByRole("alert")).toHaveText(m.accountsCustomApiFilePickerWebView());
+
+    // The listener hears the page's requests, so no picker request among them is not a deaf listener.
+    expect(asked).toContain("inf:repos:folder");
+    expect(asked.filter((channel) => channel.startsWith("inf:app:choose-"))).toEqual([]);
+  } finally {
+    await browser.close();
   }
 });

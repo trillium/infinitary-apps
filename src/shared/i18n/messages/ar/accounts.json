@@ -214,6 +214,7 @@
   "accountsCustomApiFileNotRead": "لم يُقرأ",
   "accountsCustomApiFilePathOn": "المسار الكامل للملف على {computer}",
   "accountsCustomApiFilePickerFailed": "لم يُفتح منتقي الملفات. حاول مجددًا.",
+  "accountsCustomApiFilePickerWebView": "منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "zero": "قُرئ {count} اتصال من هذا الملف.",

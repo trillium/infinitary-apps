@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "Không được đọc";
 "accountsCustomApiFilePathOn" = "Đường dẫn đầy đủ của tệp trên %1$@";
 "accountsCustomApiFilePickerFailed" = "Không thể mở trình chọn tệp. Hãy thử lại.";
+"accountsCustomApiFilePickerWebView" = "Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.";
 "accountsCustomApiFileReadFailed" = "Infinitary không đọc được tệp đó. Hãy thử lại.";
 "accountsCustomApiFileReadThis" = "Đọc tệp này";
 "accountsCustomApiFileReasoning" = "Đặt trong tệp của bạn";
@@ -5362,6 +5363,7 @@
 "settingsProjectsFolderLabel" = "Thư mục dự án";
 "settingsProjectsFolderLine" = "Các dự án mới nằm trong";
 "settingsProjectsFolderPickerFailed" = "Không thể mở trình chọn thư mục. Vui lòng thử lại.";
+"settingsProjectsFolderPickerWebView" = "Trình chọn thư mục không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.";
 "settingsProjectsFolderSave" = "Lưu";
 "settingsProjectsFolderUseDefault" = "Dùng mặc định";
 "settingsProjectsGroupNameDescription" = "Dự án của bạn vẫn giữ mã %1$@ và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.";

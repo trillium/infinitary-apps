@@ -210,6 +210,7 @@
     <string name="accountsCustomApiFileNotRead">未读取</string>
     <string name="accountsCustomApiFilePathOn">%1$s 上文件的完整路径</string>
     <string name="accountsCustomApiFilePickerFailed">文件选择器没有打开。请重试。</string>
+    <string name="accountsCustomApiFilePickerWebView">网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="other">已从此文件读取 %1$s 个连接。</item>
     </plurals>
@@ -5979,6 +5980,7 @@
     <string name="settingsProjectsFolderLabel">项目文件夹</string>
     <string name="settingsProjectsFolderLine">新项目存放在</string>
     <string name="settingsProjectsFolderPickerFailed">无法打开文件夹选择器。请重试。</string>
+    <string name="settingsProjectsFolderPickerWebView">网页视图中无法使用文件夹选择器。请在提供它的电脑上使用 Infinitary。</string>
     <string name="settingsProjectsFolderSave">保存</string>
     <string name="settingsProjectsFolderUseDefault">使用默认</string>
     <string name="settingsProjectsGroupNameDescription">你的项目会保留它的任务编号前缀 %1$s 和历史。每个仓库保留自己的名称。</string>

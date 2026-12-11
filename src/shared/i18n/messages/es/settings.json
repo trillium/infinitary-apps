@@ -1557,6 +1557,7 @@
   "settingsProjectsFolderLabel": "Carpeta del proyecto",
   "settingsProjectsFolderLine": "Los proyectos nuevos van en",
   "settingsProjectsFolderPickerFailed": "No se pudo abrir el selector de carpetas. Vuelve a intentarlo.",
+  "settingsProjectsFolderPickerWebView": "El selector de carpetas no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.",
   "settingsProjectsFolderSave": "Guardar",
   "settingsProjectsFolderUseDefault": "Usar la predeterminada",
   "settingsProjectsGroupNameDescription": "Tu proyecto mantiene su clave {key} y su historial. Cada repositorio mantiene su propio nombre.",

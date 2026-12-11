@@ -211,6 +211,7 @@
     <string name="accountsCustomApiFileNotRead">Nicht gelesen</string>
     <string name="accountsCustomApiFilePathOn">Der vollständige Pfad der Datei auf %1$s</string>
     <string name="accountsCustomApiFilePickerFailed">Die Dateiauswahl hat sich nicht geöffnet. Versuch es noch einmal.</string>
+    <string name="accountsCustomApiFilePickerWebView">Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.</string>
     <plurals name="accountsCustomApiFileRead">
         <item quantity="one">%1$s Verbindung aus dieser Datei gelesen.</item>
         <item quantity="other">%1$s Verbindungen aus dieser Datei gelesen.</item>
@@ -6184,6 +6185,7 @@
     <string name="settingsProjectsFolderLabel">Projektordner</string>
     <string name="settingsProjectsFolderLine">Neue Projekte kommen in</string>
     <string name="settingsProjectsFolderPickerFailed">Die Ordnerauswahl konnte nicht geöffnet werden. Bitte versuch es erneut.</string>
+    <string name="settingsProjectsFolderPickerWebView">Die Ordnerauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.</string>
     <string name="settingsProjectsFolderSave">Speichern</string>
     <string name="settingsProjectsFolderUseDefault">Standard verwenden</string>
     <string name="settingsProjectsGroupNameDescription">Dein Projekt behält sein Kürzel %1$s und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.</string>

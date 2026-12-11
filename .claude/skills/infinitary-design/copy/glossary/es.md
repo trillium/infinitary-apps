@@ -208,6 +208,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | user (another user account on this computer) | usuario | "as {user}" is "como {user}"; "Se ejecuta como {user}" for running as that user. |
 | waiting on others (sub-line under Working) | esperando a otros | |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
+| web view | vista web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | donde se aloja el proyecto | |
 | window wash | velo de la ventana | The theme color laid over the blurred background. |
 | working copy | copia de trabajo | |

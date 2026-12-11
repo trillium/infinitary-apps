@@ -205,6 +205,7 @@
 "accountsCustomApiFileNotRead" = "읽지 않음";
 "accountsCustomApiFilePathOn" = "%1$@에 있는 파일의 전체 경로";
 "accountsCustomApiFilePickerFailed" = "파일 선택 창이 열리지 않았어요. 다시 시도하세요.";
+"accountsCustomApiFilePickerWebView" = "웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.";
 "accountsCustomApiFileReadFailed" = "Infinitary가 그 파일을 읽지 못했어요. 다시 시도하세요.";
 "accountsCustomApiFileReadThis" = "이 파일 읽기";
 "accountsCustomApiFileReasoning" = "파일에서 설정";
@@ -5364,6 +5365,7 @@
 "settingsProjectsFolderLabel" = "프로젝트 폴더";
 "settingsProjectsFolderLine" = "새 프로젝트 위치";
 "settingsProjectsFolderPickerFailed" = "폴더 선택 창을 열 수 없어요. 다시 시도해 주세요.";
+"settingsProjectsFolderPickerWebView" = "웹 보기에서는 폴더 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.";
 "settingsProjectsFolderSave" = "저장";
 "settingsProjectsFolderUseDefault" = "기본값 사용";
 "settingsProjectsGroupNameDescription" = "프로젝트는 작업 키 %1$@와 기록을 그대로 유지해요. 각 저장소는 자기 이름을 유지해요.";

@@ -10,6 +10,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import {
   ADD_PROJECT_WORDS,
   FOLDER_THERE_WORDS,
@@ -199,6 +200,10 @@ export function AddProject({
   const chooseFolder = async () => {
     setError(null);
     setStatus(null);
+    if (isWebViewPage()) {
+      setError(m.settingsProjectsFolderPickerWebView());
+      return;
+    }
     setBusy("folder");
     try {
       const path = await window.infinitary.app.chooseFolder();

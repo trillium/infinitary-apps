@@ -37,7 +37,7 @@ A proposal for a folder that is not there is refused before anything is checked 
 The refusal names the folders `locateProject` finds for the path's last part (`src/core/workspace/projectLocator.ts`), each already a project with its id, and tells the first mate to ask on one decision card offering each folder the captain may have meant and a Choose folder action.
 A Choose folder action is an open effect with target `projects` and `folder: true` (`openEffectSchema`, `src/shared/cards.ts`).
 In a window on the first mate's own computer its click opens the system's folder picker and adds the folder picked as Settings -> Projects does (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and only then sends the click, so the first mate hears it once the project is on the list.
-Cancel keeps the card up and sends nothing, and a refusal shows on the card.
+Cancel keeps the card up and sends nothing, and a refusal shows on the card; in the web view the card says the folder picker is not available there and sends nothing (`docs/web-view.md`).
 A view, or a window from before the flag, opens Settings -> Projects instead, as an open effect with target `projects` always did.
 
 ## Adding a repository to a project

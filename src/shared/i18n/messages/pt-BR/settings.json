@@ -1557,6 +1557,7 @@
   "settingsProjectsFolderLabel": "Pasta do projeto",
   "settingsProjectsFolderLine": "Novos projetos vão para",
   "settingsProjectsFolderPickerFailed": "Não foi possível abrir o seletor de pastas. Tente de novo.",
+  "settingsProjectsFolderPickerWebView": "O seletor de pastas não está disponível na visualização web. Use o Infinitary no computador que a fornece.",
   "settingsProjectsFolderSave": "Salvar",
   "settingsProjectsFolderUseDefault": "Usar a padrão",
   "settingsProjectsGroupNameDescription": "Seu projeto mantém a chave {key} e o histórico. Cada repositório mantém o próprio nome.",

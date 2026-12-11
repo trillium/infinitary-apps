@@ -211,6 +211,7 @@
   "accountsCustomApiFileNotRead": "Não lida",
   "accountsCustomApiFilePathOn": "O caminho completo do arquivo em {computer}",
   "accountsCustomApiFilePickerFailed": "O seletor de arquivos não abriu. Tente de novo.",
+  "accountsCustomApiFilePickerWebView": "O seletor de arquivos não está disponível na visualização web. Use o Infinitary no computador que a fornece.",
   "accountsCustomApiFileRead": {
     "plural": "count",
     "one": "{count} conexão lida deste arquivo.",

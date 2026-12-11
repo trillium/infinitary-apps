@@ -126,9 +126,10 @@ While the gate is closed, `greetingState` is `"stage"`, no captain message has b
   - **Build something new** drafts “Build me ” in the message box.
   - **Work in a folder on my computer** on the first mate's own computer opens the system's folder picker (`inf:app:choose-folder`), adds the chosen folder as a project (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and drafts “In `<project>`, ” in the message box; Cancel changes nothing, and a refusal shows on the greeting's error line.
     In a view (`docs/view.md`) or on iPhone/iPad it drafts “Work in the folder ” instead.
+    In the web view (`docs/web-view.md`) the error line says the folder picker is not available there, and the greeting brings that line into view where it scrolls inside its box, as at a phone's width.
   - **Clone a project** drafts “Clone the project at ” in the message box.
   - **Find something out** drafts “Find out ” in the message box.
-- Under the four starters, behind a thin `--line-1` divider, sits the quieter `kunchenguid/firstmate` line from INF-9450: “Used kunchenguid/firstmate in a terminal before?” with **Move my projects over** (`startFirstmateMove`, `src/renderer/src/settings/firstmateMove.ts`), which opens the folder picker on the first mate's computer and drafts “Move my projects over from the kunchenguid/firstmate folder at `<path>`” (or the words alone in a view or on iPhone/iPad).
+- Under the four starters, behind a thin `--line-1` divider, sits the quieter `kunchenguid/firstmate` line from INF-9450: “Used kunchenguid/firstmate in a terminal before?” with **Move my projects over** (`startFirstmateMove`, `src/renderer/src/settings/firstmateMove.ts`), which opens the folder picker on the first mate's computer and drafts “Move my projects over from the kunchenguid/firstmate folder at `<path>`” (or the words alone in a view or on iPhone/iPad; in the web view the error line says the folder picker is not available there).
 
 Every starter press drafts through `beginDraft`, sends nothing, and is refused while the message box is held (`mainMessageRefusal`).
 Focus stays in the message box; Tab reaches each starter and Enter or Space activates it.

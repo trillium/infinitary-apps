@@ -10,6 +10,7 @@ import {
 import type { FirstmateApi } from "@shared/windowApi";
 import { type BridgeIpc, createApi } from "../../../preload/api";
 import { type ClientLog, startClientLog } from "./clientLog";
+import { markWebViewPage } from "./webViewPage";
 
 /**
  * The window's API in a browser (docs/web-view.md): the preload's own
@@ -235,6 +236,7 @@ export async function installWebBridge(): Promise<boolean> {
     });
     Object.defineProperty(window, "infinitary", { value: api, configurable: false });
     Object.defineProperty(window, "firstmate", { value: api, configurable: false });
+    markWebViewPage();
     return true;
   } catch (caught) {
     // A kept token the Mac refuses is an earlier run's: forget it, so the

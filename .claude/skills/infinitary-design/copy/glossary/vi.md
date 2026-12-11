@@ -237,6 +237,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | user (another user account on this computer) | người dùng | "as {user}" is "dưới tên người dùng {user}". |
 | waiting on others (sub-line under Working) | đang chờ người khác | |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
+| web view | chế độ xem web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | nơi lưu trữ dự án | |
 | widget (Home Screen) | tiện ích | iOS's own word; Home Screen is "Màn hình chính". |
 | window wash | lớp phủ cửa sổ | The theme color laid over the blurred background. |

@@ -279,7 +279,7 @@ export function talonCommands(
   const searchKeys = typingSafe("commands.search");
   if (searchKeys === null) throw new Error("The Vim preset gives command search no key that works while typing");
 
-  // The four choice keys are spoken as the captain's setup already speaks a menu's items, `choose <number>`, so they take no table words.
+  // The four choice keys are spoken by the captain's own menu rule, `(choose | choosing) <number_small>`, whose action `user.choose` infinitary.py overrides inside the app, so they take no table words.
   const choiceKeys: Record<number, string> = {};
   for (const n of [1, 2, 3, 4]) {
     const keys = typingSafe(`cards.choice-${n}`);
@@ -359,9 +359,6 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "-",
     "tag(): user.command_search",
     "",
-    "(choose | choosing) <number_small>:",
-    "    user.infinitary_choose(number_small)",
-    "",
   ];
   for (const c of commands) {
     lines.push(c.phrase ? `${c.spoken} [<user.text>]:` : `${c.spoken}:`);
@@ -379,9 +376,7 @@ export function talonPython(modules: KeyboardModules, extra: Extra): string {
   const { searchKeys, choiceKeys } = talonCommands(modules, extra);
   return [
     "# Written by node scripts/talon-keyboard.ts. Do not edit by hand. Fork only (docs/keyboard.md, \"Talon voice commands\").",
-    "from talon import Context, Module, actions",
-    "",
-    "mod = Module()",
+    "from talon import Context, actions",
     "",
     "ctx = Context()",
     "ctx.matches = r\"\"\"",
@@ -389,18 +384,12 @@ export function talonPython(modules: KeyboardModules, extra: Extra): string {
     "\"\"\"",
     "",
     "",
-    "@mod.action_class",
-    "class Actions:",
-    "    def infinitary_choose(number: int):",
-    '        "Press the shown card\'s numbered choice, from one to four"',
-    "",
-    "",
     '@ctx.action_class("user")',
     "class UserActions:",
-    "    def infinitary_choose(number: int):",
+    "    def choose(number_small: int):",
     `        keys = {${Object.entries(choiceKeys).map(([n, k]) => `${n}: "${k}"`).join(", ")}}`,
-    "        if number in keys:",
-    "            actions.key(keys[number])",
+    "        if number_small in keys:",
+    "            actions.key(keys[number_small])",
     "",
     '    def command_search(command: str = ""):',
     `        actions.key("${searchKeys}")`,

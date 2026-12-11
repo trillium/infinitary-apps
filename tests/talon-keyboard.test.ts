@@ -124,11 +124,12 @@ describe("the Vim preset as Talon commands", () => {
     );
   });
 
-  it("speaks the four choice keys as choose <number>, the captain's menu pattern, pressing ⌘1 to ⌘4", () => {
+  it("speaks the four choice keys by overriding the captain's own choose action to press ⌘1 to ⌘4, with no rule of its own", () => {
     expect(byId.has("cards.choice-1")).toBe(false);
-    expect(talonFile(modules, extra)).toContain(
-      "(choose | choosing) <number_small>:\n    user.infinitary_choose(number_small)\n",
-    );
+    expect(talonFile(modules, extra)).not.toContain("(choose");
+    const python = talonPython(modules, extra);
+    expect(python).toContain("def choose(number_small: int):");
+    expect(python).not.toContain("Module");
     expect(talonPython(modules, extra)).toContain(
       'keys = {1: "cmd-1", 2: "cmd-2", 3: "cmd-3", 4: "cmd-4"}',
     );

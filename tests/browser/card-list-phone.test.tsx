@@ -25,23 +25,46 @@ const ROWS = [
   },
   { title: "The docs site is updated", author: "firstmate" },
 ] as const;
+/** A card put aside, folded at the list's foot. */
+const ASIDE = {
+  title: "Choose which regions the first release ships to before the store listing goes live",
+  author: "crewmate",
+  task: "Plan the store listing",
+  decision: true,
+} as const;
 
 const rows = () => [
   ...document.querySelectorAll<HTMLElement>('[data-card-list-resting] [role="option"]'),
 ];
 
-/** A row's parts: its kind chip, the row's second cell, and its title in the cell that also holds its task's title. */
+const asideRow = () => document.querySelector<HTMLElement>("[data-list-aside-row]");
+
+/**
+ * A row's parts, a waiting card's and a put-aside card's alike: its kind chip,
+ * first in its second cell, and its fourth cell, which holds the card's title
+ * and then its task's; `lines` counts the lines the card's title takes.
+ */
 function partsOf(row: HTMLElement) {
-  const title = row.querySelector<HTMLElement>("[data-list-row-title]");
   const chip = row.children[1]?.firstElementChild;
-  const cell = title?.parentElement;
-  if (!title || !chip || !cell) throw new Error("A list row drew no title or chip");
-  return { title, chip: chip.getBoundingClientRect(), cell, box: cell.getBoundingClientRect() };
+  const cell = row.children[3];
+  const title = cell && document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode();
+  if (!chip || !cell || !title) throw new Error("A list row drew no chip or title");
+  const range = document.createRange();
+  range.selectNodeContents(title);
+  return {
+    chip: chip.getBoundingClientRect(),
+    cell,
+    box: cell.getBoundingClientRect(),
+    lines: range.getClientRects().length,
+  };
 }
+
+const wordsOf = (card: { title: string; task?: string }) =>
+  card.task ? `${card.title}  ${card.task}` : card.title;
 
 test("at a phone's width a card list row shows its whole title, and a Mac window keeps one line", async () => {
   await page.viewport(402, 874);
-  const seeded = subscribed(await seededHome({ rows: ROWS }));
+  const seeded = subscribed(await seededHome({ rows: ROWS, aside: ASIDE }));
   const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
   const home = {
     ...seeded,
@@ -54,28 +77,31 @@ test("at a phone's width a card list row shows its whole title, and a Mac window
   answerStack(bridge, home);
   await openWindow(bridge);
   await expect.poll(() => rows().length).toBe(ROWS.length);
+  document.querySelector<HTMLElement>("[data-card-list-aside] > [aria-expanded]")?.click();
+  await expect.poll(asideRow).not.toBeNull();
 
-  for (const [index, row] of rows().entries()) {
-    const { title, chip, cell, box } = partsOf(row);
-    const words = ROWS[index]?.title;
-    expect(title.textContent).toBe(words);
+  const drawn = [...rows(), asideRow() as HTMLElement];
+  for (const [index, row] of drawn.entries()) {
+    const { chip, cell, box } = partsOf(row);
+    const words = wordsOf(ROWS[index] ?? ASIDE);
+    expect(cell.textContent).toBe(words);
     // A one-line row at 402 px leaves the title about 50 px: one word and an ellipsis.
     expect(cell.scrollWidth, `${words} is not cut`).toBeLessThanOrEqual(cell.clientWidth);
     expect(box.width, `${words} has a readable column`).toBeGreaterThan(280);
     expect(box.top, `${words} sits under the chip's line`).toBeGreaterThanOrEqual(chip.bottom);
     expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(402);
   }
-  // The longest title is wider than its column, so it wraps onto a second line rather than being cut.
-  const longest = partsOf(rows()[2] as HTMLElement).title;
-  expect(longest.getClientRects().length).toBeGreaterThan(1);
+  // The long titles are wider than their column, so they wrap onto a second line rather than being cut.
+  expect(partsOf(rows()[2] as HTMLElement).lines).toBeGreaterThan(1);
+  expect(partsOf(asideRow() as HTMLElement).lines).toBeGreaterThan(1);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(402);
 
   // The same window at the smallest Mac window: each row is one 44 px line, its title beside its chip.
   await page.viewport(960, 640);
   await expect
-    .poll(() => rows().map((row) => row.getBoundingClientRect().height))
-    .toEqual(ROWS.map(() => 44));
-  for (const row of rows()) {
+    .poll(() => [...rows(), asideRow()].map((row) => row?.getBoundingClientRect().height))
+    .toEqual([...ROWS, ASIDE].map(() => 44));
+  for (const row of [...rows(), asideRow() as HTMLElement]) {
     const { chip, box } = partsOf(row);
     expect(box.left).toBeGreaterThan(chip.right);
     expect(Math.abs(box.top + box.height / 2 - (chip.top + chip.height / 2))).toBeLessThan(1);

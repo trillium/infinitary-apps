@@ -30,8 +30,8 @@ import "./cardList.css";
 /**
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
- * (one 44 px row each in the pager's order), and the cards put aside folded
- * at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
+ * (one row each in the pager's order: 44 px in a window, two lines below
+ * 640 px), and the cards put aside folded at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
  * the listbox's lit row (`cardIndex`), so the window's card commands act on
  * it, and opening a row shows that entry in front of the list.
  */

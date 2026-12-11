@@ -1314,7 +1314,7 @@ export type FirstmateApi = {
       accountId: string,
       rule: AccountUseWhen | null,
       deviceId?: string,
-    ) => Promise<{ ok: true }>;
+    ) => Promise<{ ok: true; label?: string; where?: string }>;
     /** Every account's Use when rule by account key, and when each preference ends. */
     useWhen: () => Promise<{ rules: AccountUseWhenMap; preferEnds: PreferEnds }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */

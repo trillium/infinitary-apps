@@ -1,3 +1,4 @@
+import { ACTIONS } from "@shared/actions";
 import { describe, expect, it } from "vitest";
 import { accountUseWhenSource } from "../routing/accountUseWhenSource";
 import { openInMemoryDatabase } from "./db";
@@ -75,5 +76,25 @@ describe("saved Use when", () => {
     expect(source.agentsOn("acct_a")).toBe(2);
     expect(source.agentsOn("acct_a@device-1")).toBe(2);
     expect(source.agentsOn("acct_a@device-1", "t-moved")).toBe(1);
+  });
+});
+
+/** The Activity line names the account by its label, and a computer's account with where it is (docs/use-when.md). */
+describe("Use when's Activity line", () => {
+  const line = ACTIONS["account-use-when"];
+  const trail = (answer: object, rule: object | null) =>
+    line.trailOf?.(["acct_a", rule], { ok: true, ...answer }, undefined);
+
+  it("names a computer's account by label and where the computer is", () => {
+    const said = trail({ label: "Spare", where: "on Mac mini" }, null);
+    expect(said).toEqual({ accountId: "Spare on Mac mini", rule: null });
+    expect(line.done?.(said as never)).toBe("account Spare on Mac mini used by the rules, always");
+  });
+
+  it("names this Mac's account by its label alone", () => {
+    expect(trail({ label: "Work" }, { use: "say", when: [] })).toEqual({
+      accountId: "Work",
+      rule: { use: "say", when: [] },
+    });
   });
 });

@@ -118,8 +118,8 @@ describe("the core, driven with no Electron in the process", () => {
     await run("account-use-when", { accountId: account.id, rule: null });
     await run("account-use-when", { accountId: account.id, rule });
     const titles = core.services.tasks.list().map((t) => t.title);
-    expect(titles).toContain(`account ${account.id} used by the rules, always`);
-    expect(titles).toContain(`account ${account.id} used by its rule`);
+    expect(titles).toContain("account Work used by the rules, always");
+    expect(titles).toContain("account Work used by its rule");
     expect((await ask({ accountId: "acct_x", rule, deviceId: "d" })).text).toContain("No account");
     await ask({ accountId: account.id, rule: { use: "rules", when: [{ k: "agents", max: 21 }] } });
     expect(core.services.settings.accountUseWhen()).toEqual({ [account.id]: rule });

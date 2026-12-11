@@ -94,16 +94,25 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       return { ok: true as const };
     },
     "inf:accounts:use-when": (accountId, rule, deviceId) => {
-      const known = deviceId
-        ? services.deviceSignIns.lastSaid(deviceId)?.accounts.some((row) => row.id === accountId)
-        : services.vault.get(accountId) !== undefined;
+      const { found, where } = deviceId
+        ? {
+            found: services.deviceSignIns
+              .lastSaid(deviceId)
+              ?.accounts.find((r) => r.id === accountId),
+            where: services.deviceSignIns.placeOf(deviceId)?.where,
+          }
+        : { found: services.vault.get(accountId), where: undefined };
       // A rule for an account nothing here lists is refused, naming what to pass.
-      if (!known)
+      if (!found)
         throw new Error(
           `No account ${accountId} ${deviceId ? "on that computer" : "on this Mac"}: pass an id from device-sign-in's state or the accounts list.`,
         );
       services.settings.setAccountUseWhen(accountKeyOn(deviceId ?? null, accountId), rule);
-      return { ok: true as const };
+      return {
+        ok: true as const,
+        ...(found.label ? { label: found.label } : {}),
+        ...(where ? { where } : {}),
+      };
     },
     "inf:accounts:use-when:read": () => ({
       rules: services.settings.accountUseWhen(),

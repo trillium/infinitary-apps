@@ -49233,6 +49233,12 @@
           "ok": {
             "type": "boolean",
             "const": true
+          },
+          "label": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
           }
         },
         "required": [

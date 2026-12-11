@@ -398,7 +398,12 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), accountUseWhenSchema.nullable(), DEVICE]),
-    response: okSchema,
+    // The account's label and, for a computer's account, where that computer is, so a line can name them.
+    response: z.strictObject({
+      ok: z.literal(true),
+      label: z.string().optional(),
+      where: z.string().optional(),
+    }),
   },
   // Every account's Use when rule by account key, and when each preference ends.
   "inf:accounts:use-when:read": {

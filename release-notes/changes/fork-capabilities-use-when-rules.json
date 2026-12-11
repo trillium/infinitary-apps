@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-use-when-rules",
+      "reason": "Names the squash-landed Use when rules commit in the fork's .capabilities folder in place of its pre-squash commits, and lists the entry in the folder's table, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

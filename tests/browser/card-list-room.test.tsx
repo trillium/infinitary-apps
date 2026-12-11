@@ -202,7 +202,7 @@ async function expectRowsRingFollowsFoot(size: string) {
   expect(corners.borderBottomRightRadius, size).toBe(footRadius);
 }
 
-test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its waiting rows, put-aside line and put-aside rows whole under Tab", async () => {
+test("a long card list with its put-aside fold open stays in the card's room, scrolls, and rings its waiting rows whole, and its put-aside line and put-aside rows, under Tab", async () => {
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   const seeded = subscribed(await seededHome({ waiting: WAITING, aside: ASIDE }));
   const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;

@@ -28,16 +28,22 @@ const onMac = process.platform === "darwin";
 // line, as sshd runs it in the login shell.
 // SSH_STANDIN_STATUS=zero makes every call's exit status read 0. SSH_STANDIN_SILENT
 // answers nothing, with exit 0, for a remote script that matches the pattern.
+// SSH_STANDIN_CALLS names a file that gets one line per call: the remote command's first
+// word, then each -o value as ssh received it, tab-separated.
 const STANDIN_SSH = `#!/bin/bash
+options=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    -o) shift 2 ;;
+    -o) options+=("$2"); shift 2 ;;
     --) shift; break ;;
     -*) shift ;;
     *) break ;;
   esac
 done
 shift
+if [ -n "\${SSH_STANDIN_CALLS:-}" ]; then
+  { printf '%s' "\${1%% *}"; printf '\\t%s' "\${options[@]}"; printf '\\n'; } >>"$SSH_STANDIN_CALLS"
+fi
 cmd="$*"
 if [ -n "\${SSH_STANDIN_SILENT:-}" ]; then
   b64="$(printf '%s' "$cmd" | sed -n 's/.*printf %s \\([A-Za-z0-9+/=]*\\) |.*/\\1/p')"
@@ -136,7 +142,12 @@ function startAtBootAnswersAsTheApp(t: Target) {
 }
 
 /** Runs the script against t; a configDir of null leaves --config-dir out, so the target's home picks the folder. */
-function setUp(t: Target, env: NodeJS.ProcessEnv, configDir: string | null = t.conf) {
+function setUp(
+  t: Target,
+  env: NodeJS.ProcessEnv,
+  configDir: string | null = t.conf,
+  options: string[] = [],
+) {
   return spawnSync(
     "bash",
     [
@@ -146,6 +157,7 @@ function setUp(t: Target, env: NodeJS.ProcessEnv, configDir: string | null = t.c
       "--apps-dir",
       t.apps,
       ...(configDir === null ? [] : ["--config-dir", configDir]),
+      ...options,
       "target",
     ],
     {
@@ -272,6 +284,31 @@ describe.skipIf(!onMac)("a config folder whose path holds a space", () => {
     expect(run.stdout).toContain(
       `config folder on target: ${join(home, ".infinitary-setup")}\n   copied\n`,
     );
+    expect(readFileSync(installed(t, "Info.plist"), "utf8")).toBe(INFO_PLIST);
+    expect(run.status).toBe(0);
+  });
+});
+
+// Intent (FORK-311): an --ssh-option value holding a space, such as IdentityFile="/path/key
+// folder/id", reaches the copy's ssh whole, as it already reached step 1's and every other call's.
+// Before, rsync got its ssh command as one string and dropped the value's quotes when it split it
+// into words, so ssh split the value at the space and stopped the copy with "keyword identityfile
+// extra arguments at end of line".
+describe.skipIf(!onMac)("an --ssh-option whose value holds a space", () => {
+  it("reaches every ssh call whole, the copy's included", () => {
+    const t = target();
+    const calls = join(t.root, "ssh-calls");
+    const option = `IdentityFile="${join(t.root, "key folder", "id")}"`;
+
+    const run = setUp(t, { SSH_STANDIN_CALLS: calls }, t.conf, ["--ssh-option", option]);
+
+    const received = readFileSync(calls, "utf8")
+      .trimEnd()
+      .split("\n")
+      .map((line) => line.split("\t"));
+    expect(received.map(([command]) => command)).toContain("rsync");
+    for (const [, ...options] of received) expect(options).toContain(option);
+    expect(run.stdout).toContain(`config folder on target: ${t.conf}\n   copied\n`);
     expect(readFileSync(installed(t, "Info.plist"), "utf8")).toBe(INFO_PLIST);
     expect(run.status).toBe(0);
   });

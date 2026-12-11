@@ -21,6 +21,7 @@ scripts/setup-remote.sh --dry-run --app dist/mac-arm64/Infinitary.app friend-mac
 - `--no-launch`: install and configure without starting the app.
 - `--quit-running`: quit a running copy before replacing it; without it a running copy stops the install.
 - `--ssh-option OPT`: an extra `ssh -o` option.
+  A value holding a space keeps ssh's own quotes, such as `--ssh-option 'IdentityFile="/path/key folder/id"'`.
 - `--dry-run`: print each step and change nothing; it contacts no computer.
 
 Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot that fails included), 2 usage, 3 installed but the app's process is not running yet.
@@ -31,6 +32,7 @@ Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot
 2. Chooses the build and refuses a build that lacks the target's architecture.
 3. Copies it to the config folder's `incoming/` over ssh (`rsync`, or a pipe for a zip).
    The remote path is quoted for the target's shell, so a space in the config folder's path, the target's home or the bundle's name breaks nothing, with macOS's own rsync (openrsync) or rsync 3.
+   The copy's rsync runs ssh through a small program the script writes to a private folder under `/tmp` and removes when it ends, so it gets the same ssh options as every other step, an `--ssh-option` value holding a space included.
 4. Installs it into the apps folder.
    A copy that is already the same build (same `Info.plist` and `app.asar`) is left alone, so a second run changes nothing.
    Otherwise the existing bundle becomes `<name>.app.bak`, replacing an older `.bak`.
@@ -59,4 +61,4 @@ The app's login agent starts only in a logged-in session; where nobody is logged
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
-`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, and with a config folder whose path holds a space.
+`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, and with an `--ssh-option` value holding a space.

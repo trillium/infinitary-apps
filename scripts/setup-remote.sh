@@ -215,12 +215,27 @@ conf="$(remote "d=$(sq "$conf_expr"); [ -n \"\$d\" ] || d=\"\$HOME/.infinitary-s
 say "config folder on $host: $conf"
 if [ -d "$app" ]; then
   command -v rsync >/dev/null 2>&1 || die "rsync is not installed here"
+  # rsync takes its ssh command as one string and splits it into words itself,
+  # dropping the quotes an --ssh-option value keeps for ssh, such as
+  # IdentityFile="/path/key folder/id", so ssh split that value at the space.
+  # rsync runs this program instead, which hands ssh_cmd's words to ssh whole.
+  # Its own path goes through rsync's split, so it lives under /tmp rather than
+  # TMPDIR, which may hold a space; it is named ssh because rsync 3 turns on
+  # blocking I/O for one named rsh.
+  rsh_dir="$(mktemp -d /tmp/setup-remote.XXXXXX)" || die "cannot make a folder in /tmp for rsync's ssh command"
+  trap 'rm -rf "$rsh_dir"' EXIT
+  {
+    printf '#!/bin/sh\nexec'
+    for word in "${ssh_cmd[@]}"; do printf ' %s' "$(sq "$word")"; done
+    printf ' "$@"\n'
+  } >"$rsh_dir/ssh"
+  chmod 700 "$rsh_dir/ssh"
   # macOS's rsync (openrsync, which has no --protect-args) hands the remote path
   # to the target's shell as written, so it is quoted like every other remote
   # path. RSYNC_OLD_ARGS=1 stops rsync 3.2.4 and later from escaping those quotes
   # as well, which copies into a folder named after them; RSYNC_PROTECT_ARGS=0
   # keeps an older rsync 3 from sending -s, which openrsync refuses.
-  RSYNC_OLD_ARGS=1 RSYNC_PROTECT_ARGS=0 rsync -a --delete -e "ssh -o BatchMode=yes -o ConnectTimeout=10 ${ssh_extra[*]+"${ssh_extra[*]}"}" \
+  RSYNC_OLD_ARGS=1 RSYNC_PROTECT_ARGS=0 rsync -a --delete -e "$rsh_dir/ssh" \
     "$app/" "$host:$(sq "$conf/incoming/$app_name/")" || die "copying the build to $host failed"
 else
   "${ssh_cmd[@]}" -- "$host" "rm -rf $(sq "$conf/incoming/unzipped") && mkdir -p $(sq "$conf/incoming/unzipped")" || die "cannot prepare the incoming folder"

@@ -315,10 +315,10 @@ describe.skipIf(!onMac)("an --ssh-option whose value holds a space", () => {
 });
 
 // Intent (FORK-335): an --ssh-option ConnectTimeout replaces the script's own 10 seconds, as the
-// usage text's own example, ConnectTimeout=30, says, while BatchMode=no leaves BatchMode on, so the
-// script still never asks for a password. ssh keeps the first value it gets for each option; before,
-// the script's own came first, so ssh gave up after 10 seconds whatever was passed. A
-// ServerAliveInterval replaces the script's 15 seconds the same way.
+// usage text's own example, ConnectTimeout=30, says, while BatchMode=no leaves BatchMode on. ssh
+// keeps the first value it gets for each option; before, the script's own came first, so ssh gave
+// up after 10 seconds whatever was passed. A ServerAliveInterval replaces the script's 15 seconds
+// the same way.
 describe.skipIf(!onMac)("--ssh-option values for options the script sets itself", () => {
   it("replace its timeouts on every call and leave BatchMode on", () => {
     const t = target();

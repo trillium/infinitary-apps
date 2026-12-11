@@ -22,7 +22,7 @@ scripts/setup-remote.sh --dry-run --app dist/mac-arm64/Infinitary.app friend-mac
 - `--quit-running`: quit a running copy before replacing it; without it a running copy stops the install.
 - `--ssh-option OPT`: an extra `ssh -o` option.
   A value holding a space keeps ssh's own quotes, such as `--ssh-option 'IdentityFile="/path/key folder/id"'`.
-  `ConnectTimeout` and `ServerAliveInterval` replace the script's own 10 and 15 seconds, such as `--ssh-option ConnectTimeout=30` for a slow link; `BatchMode` stays `yes` whatever is passed, so no option makes ssh ask for a password.
+  `ConnectTimeout` and `ServerAliveInterval` replace the script's own 10 and 15 seconds, such as `--ssh-option ConnectTimeout=30` for a slow link; `BatchMode` stays `yes`: no `--ssh-option` turns it off.
 - `--dry-run`: print each step and change nothing; it contacts no computer.
 
 Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot that fails included), 2 usage, 3 installed but the app's process is not running yet.

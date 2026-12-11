@@ -66,9 +66,9 @@ case "$host" in -*) die "host $host looks like an option" ;; esac
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 # ssh keeps the first value it gets for each option. BatchMode=yes comes before the
-# --ssh-option values, so none of them can make ssh ask for a password;
-# ConnectTimeout and ServerAliveInterval come after them, so an --ssh-option
-# naming either replaces the script's own.
+# --ssh-option values, so none of them can turn BatchMode off; ConnectTimeout and
+# ServerAliveInterval come after them, so an --ssh-option naming either replaces
+# the script's own.
 ssh_cmd=(ssh -o BatchMode=yes "${ssh_extra[@]+"${ssh_extra[@]}"}" -o ConnectTimeout=10 -o ServerAliveInterval=15)
 
 # Single-quote a value for a remote shell.

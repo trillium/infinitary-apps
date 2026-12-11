@@ -56,9 +56,9 @@ let spentAt: number | null = null;
  * A browser defines Web Share only in a secure context, and the web view's
  * page is plain http at a tailnet address (docs/web-view.md, "A page that is
  * not a secure context"), so there it spends nothing and leaves the page's
- * own activation to run out. That costs no guard: a frame whose script could
- * take focus is served over the app's own scheme, which a browser cannot
- * load, so it never draws there.
+ * own activation to run out. That leaves no frame unguarded: a frame whose
+ * script could take focus is served over the app's own scheme, which a
+ * browser cannot load, so it never draws there.
  */
 function spend(): void {
   if (!pageActive()) return;

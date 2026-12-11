@@ -44,13 +44,13 @@ test("a page without Web Share throws nothing as focus leaves a frame for the pa
     document.body.append(frame, content);
     await loaded;
 
-    // The captain's click in the frame: the frame holds focus, and the page
-    // holds the click's activation, which the guard would spend.
+    // A click in a frame activates the page that holds it too, so the guard
+    // has activation to spend.
     await userEvent.click(frame);
     expect(document.activeElement).toBe(frame);
     expect(navigator.userActivation.isActive).toBe(true);
-    // The pointer crosses the page's own content, then clicks it, which
-    // brings focus back to the page.
+    // The guard's two ways of spending: the pointer over the page's own
+    // content while a frame holds focus, and focus coming back to the page.
     await userEvent.hover(content);
     await userEvent.click(content);
     expect(document.activeElement).not.toBe(frame);

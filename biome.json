@@ -59,7 +59,7 @@
   "overrides": [
     {
       "includes": ["src/**"],
-      "plugins": ["./tests/lint/platform-reader.grit"]
+      "plugins": ["./tests/lint/platform-reader.grit", "./tests/lint/renderer-secure-context.grit"]
     },
     {
       "includes": ["tests/e2e/**"],

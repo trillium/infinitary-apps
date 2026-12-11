@@ -34,7 +34,9 @@ test("a page without Web Share throws nothing as focus leaves a frame for the pa
     frame.title = "A card body";
     frame.srcdoc = "<p style='margin:0;height:100vh'>Click anywhere in this body.</p>";
     frame.style.cssText = "display:block;width:320px;height:120px;border:0";
-    const loaded = new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+    const loaded = new Promise((resolve) =>
+      frame.addEventListener("load", resolve, { once: true }),
+    );
     const content = document.createElement("p");
     content.textContent = "The page's own content";
     content.style.cssText = "width:320px;height:80px;margin:0";

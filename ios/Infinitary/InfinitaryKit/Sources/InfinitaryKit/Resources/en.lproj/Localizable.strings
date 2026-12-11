@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "It takes work only and cannot control your first mate.";
 "devicesUpdateApp" = "Update app";
 "devicesUpdateAppNamed" = "Update the app on %1$@";
+"devicesUpdateAskedHere" = "Updating %1$@ asks for a password or a confirmation that can only be given on %2$@. Update it there.";
 "devicesUpdateLater" = "Update later";
 "devicesUpdateLaterFailed" = "Could not let the update go.";
 "devicesUpdateLaterNamed" = "Update %1$@ later";

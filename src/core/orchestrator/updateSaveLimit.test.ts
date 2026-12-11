@@ -243,10 +243,16 @@ describe("an update whose save waits on a call that never ends", () => {
   });
 
   // INF-7992's approved plan: a computer's update by itself its save let go
-  // offers Update now on its card, and the host's reply to that press opens
-  // Devices to update it with no wait.
-  it("answers Update now pressed on a let-go update card with Devices' Update now for that computer", async () => {
+  // offers Update now on its card; the captain's ask (FORK-182) is that any
+  // view's press runs it, so the host runs it with no wait and replies with
+  // Devices' row for a window.
+  it("runs Update now pressed on a let-go update card for that computer, and points a window at its row", async () => {
     const h = setup(fakeCrewmate());
+    const ran: [string, boolean][] = [];
+    h.supervisor.hostOps.setUpdateComputer((deviceId, now) => {
+      ran.push([deviceId, now]);
+      return true;
+    });
     const facts: DeviceUpdateNudgeFacts = {
       deviceId: "mac-mini",
       name: "Mac mini",
@@ -269,7 +275,9 @@ describe("an update whose save waits on a call that never ends", () => {
       String(press?.id),
       "chrome",
     );
-    expect(chosen.effect).toEqual({ kind: "open", target: "devices", updateNow: "mac-mini" });
+    expect(press?.effect).toEqual({ kind: "host", op: "update-computer", arg: "now:mac-mini" });
+    expect(ran).toEqual([["mac-mini", true]]);
+    expect(chosen.effect).toEqual({ kind: "open", target: "devices", item: "mac-mini" });
     await h.supervisor.disposeAll();
   });
 

@@ -79,6 +79,11 @@ export type DeviceUpdateNudgeOptions = {
    */
   sourceAllowed?: (deviceId: string) => boolean;
   /**
+   * The captain's Match is their yes to that computer running this
+   * computer's source (`Computers.allowSource`), asked once per computer.
+   */
+  allowSource?: (deviceId: string) => void;
+  /**
    * Update, as the captain's click asks it (`Computers.update`): it answers
    * the computer on the list once it is back, a question asked there (a
    * password, a changed host to confirm, an update address), or rejects
@@ -86,6 +91,7 @@ export type DeviceUpdateNudgeOptions = {
    */
   update: (
     deviceId: string,
+    options?: { now: true },
   ) => Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -105,6 +111,8 @@ export class DeviceUpdateNudge {
   private readonly tried = new Map<string, string>();
   /** Computers being updated by themselves now: their answer decides the card. */
   private readonly updating = new Set<string>();
+  /** Computers whose update from a click met a question only this computer answers: their card opens Devices. */
+  private readonly askedHere = new Set<string>();
 
   /** Each app card as last raised this run, by what it said. */
   private readonly appsRaised = new Map<string, string>();
@@ -192,6 +200,7 @@ export class DeviceUpdateNudge {
           });
       }
       this.raised.delete(deviceId);
+      this.askedHere.delete(deviceId);
       return;
     }
     // This computer runs source: that one is matched to its commit, asked once.
@@ -223,6 +232,7 @@ export class DeviceUpdateNudge {
       packageLineUbuntu: device.packageLineUbuntu,
       refusal: this.refusals.get(deviceId),
       letGo: device.updateLetGo?.tasks,
+      askedHere: this.askedHere.has(deviceId),
     };
     const gap = deviceUpdateGap(facts);
     // An update by itself under way: what it answers decides whether the card goes up.
@@ -249,6 +259,7 @@ export class DeviceUpdateNudge {
       facts.packageLineUbuntu,
       facts.refusal ?? [],
       facts.letGo ?? null,
+      facts.askedHere,
     ]);
     if (!forced && (this.raised.get(deviceId) === signature || this.remembered(id, gap, deviceId)))
       return;
@@ -296,6 +307,7 @@ export class DeviceUpdateNudge {
       refusal: this.refusals.get(deviceId)?.map((line) => line.text),
       allowed,
       letGo: device.updateLetGo?.tasks,
+      askedHere: this.askedHere.has(deviceId),
     };
     const gap = sourceMatchGap(facts);
     const chosen = this.options.cards.chosenAction(id);
@@ -305,7 +317,13 @@ export class DeviceUpdateNudge {
       return;
     }
     // An allowed computer's card comes back only to offer a match that did not go through again.
-    const signature = JSON.stringify([gap, allowed, facts.refusal ?? [], facts.letGo ?? null]);
+    const signature = JSON.stringify([
+      gap,
+      allowed,
+      facts.refusal ?? [],
+      facts.letGo ?? null,
+      facts.askedHere,
+    ]);
     if (!forced && (this.raised.get(deviceId) === signature || this.remembered(id, gap, deviceId)))
       return;
     const first = this.gaps.get(deviceId) !== gap;
@@ -345,12 +363,47 @@ export class DeviceUpdateNudge {
    * it.
    */
   private updateItself(deviceId: string, gap: string): void {
+    this.run(deviceId, gap, undefined);
+  }
+
+  /**
+   * The captain's click on Update it, Update now or Match, from any view
+   * (`update-computer`): the same update the app runs by itself, started
+   * now, with its card down while it goes. A refusal puts the card up again
+   * with what refused it; a question only this computer can answer (a
+   * password, a changed host, an update address) puts it up again in the
+   * form that opens Devices on the row. Update now waits for no running work.
+   * Answers whether it started: a computer already being updated, or one
+   * the list no longer holds, starts nothing.
+   */
+  clicked(deviceId: string, now: boolean): boolean {
+    if (this.updating.has(deviceId)) return false;
+    const device = this.options.devices().find((entry) => entry.id === deviceId);
+    const other = device?.otherVersion;
+    // A computer on this computer's version, or out of reach, has nothing to update.
+    if (!device || !other) return false;
+    // Only a match asks the yes to run this computer's source, and its click is that yes.
+    if (other.source) this.options.allowSource?.(deviceId);
+    const gap = other.source
+      ? sourceMatchGap({ commit: other.source.commit })
+      : deviceUpdateGap({ homeApp: this.options.homeApp(), other });
+    this.askedHere.delete(deviceId);
+    this.run(deviceId, gap, now ? { now: true } : undefined, true);
+    return true;
+  }
+
+  private run(
+    deviceId: string,
+    gap: string,
+    options: { now: true } | undefined,
+    clicked = false,
+  ): void {
     this.tried.set(deviceId, gap);
     this.updating.add(deviceId);
     this.refusals.delete(deviceId);
     this.raised.delete(deviceId);
     this.options.cards.withdraw(deviceUpdateCardId(deviceId), "it is being updated by itself");
-    const settled = (refusal?: readonly string[]) => {
+    const settled = (refusal?: readonly string[], asked = false) => {
       this.updating.delete(deviceId);
       // An update over the connection handed its refusal over as it went (`refusedWith`).
       if (refusal && !this.refusals.has(deviceId))
@@ -358,10 +411,12 @@ export class DeviceUpdateNudge {
           deviceId,
           refusal.map((text) => ({ text })),
         );
-      this.refresh(deviceId, refusal !== undefined);
+      if (asked) this.askedHere.add(deviceId);
+      // A click's card is already answered, so only a forced card comes back after it.
+      this.refresh(deviceId, refusal !== undefined || asked);
     };
-    this.options.update(deviceId).then(
-      () => settled(),
+    this.options.update(deviceId, options).then(
+      (answer) => settled(undefined, clicked && "asks" in answer),
       (error: unknown) =>
         settled(
           error instanceof RemoteLoginRefusedError
@@ -391,5 +446,6 @@ export class DeviceUpdateNudge {
     this.gaps.delete(deviceId);
     this.refusals.delete(deviceId);
     this.tried.delete(deviceId);
+    this.askedHere.delete(deviceId);
   }
 }

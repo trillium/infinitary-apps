@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "作業を引き受けるだけで、一等航海士は操作できません。";
 "devicesUpdateApp" = "アプリをアップデート";
 "devicesUpdateAppNamed" = "%1$@ のアプリをアップデート";
+"devicesUpdateAskedHere" = "%1$@ のアップデートにはパスワードか確認が必要で、%2$@でしか答えられません。そこでアップデートしてください。";
 "devicesUpdateLater" = "後でアップデート";
 "devicesUpdateLaterFailed" = "アップデートを見送れませんでした。";
 "devicesUpdateLaterNamed" = "%1$@ を後でアップデート";

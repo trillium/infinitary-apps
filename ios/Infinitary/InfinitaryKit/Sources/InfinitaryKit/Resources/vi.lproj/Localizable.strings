@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.";
 "devicesUpdateApp" = "Cập nhật ứng dụng";
 "devicesUpdateAppNamed" = "Cập nhật ứng dụng trên %1$@";
+"devicesUpdateAskedHere" = "Cập nhật %1$@ cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên %2$@. Hãy cập nhật ở đó.";
 "devicesUpdateLater" = "Cập nhật sau";
 "devicesUpdateLaterFailed" = "Không thể bỏ qua đợt cập nhật này.";
 "devicesUpdateLaterNamed" = "Cập nhật %1$@ sau";

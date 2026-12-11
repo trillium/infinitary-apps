@@ -1738,6 +1738,7 @@ object PhoneMessages {
     fun `devicesTerminalWorkOnly`(): String = PhoneWords.format("devicesTerminalWorkOnly", listOf())
     fun `devicesUpdateApp`(): String = PhoneWords.format("devicesUpdateApp", listOf())
     fun `devicesUpdateAppNamed`(`device`: String): String = PhoneWords.format("devicesUpdateAppNamed", listOf(`device`))
+    fun `devicesUpdateAskedHere`(`device`: String, `home`: String): String = PhoneWords.format("devicesUpdateAskedHere", listOf(`device`, `home`))
     fun `devicesUpdateLater`(): String = PhoneWords.format("devicesUpdateLater", listOf())
     fun `devicesUpdateLaterFailed`(): String = PhoneWords.format("devicesUpdateLaterFailed", listOf())
     fun `devicesUpdateLaterNamed`(`device`: String): String = PhoneWords.format("devicesUpdateLaterNamed", listOf(`device`))

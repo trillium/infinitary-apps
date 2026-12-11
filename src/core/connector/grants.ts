@@ -92,6 +92,8 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   "answer-run-card": "window",
   "connector-allow": "window",
   "connector-decline": "window",
+  // It updates a computer, which restarts its crew's work: the captain's own press.
+  "update-computer": "window",
 };
 
 /**

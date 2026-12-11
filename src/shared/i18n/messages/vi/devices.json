@@ -288,6 +288,7 @@
   "devicesTerminalWorkOnly": "Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.",
   "devicesUpdateApp": "Cập nhật ứng dụng",
   "devicesUpdateAppNamed": "Cập nhật ứng dụng trên {device}",
+  "devicesUpdateAskedHere": "Cập nhật {device} cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên {home}. Hãy cập nhật ở đó.",
   "devicesUpdateLater": "Cập nhật sau",
   "devicesUpdateLaterFailed": "Không thể bỏ qua đợt cập nhật này.",
   "devicesUpdateLaterNamed": "Cập nhật {device} sau",

@@ -1732,6 +1732,7 @@ devicesTerminalJoinedControlOnly	here,home
 devicesTerminalWorkOnly		
 devicesUpdateApp		
 devicesUpdateAppNamed	device	
+devicesUpdateAskedHere	device,home	
 devicesUpdateLater		
 devicesUpdateLaterFailed		
 devicesUpdateLaterNamed	device	

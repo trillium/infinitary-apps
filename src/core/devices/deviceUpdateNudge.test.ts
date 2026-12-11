@@ -168,7 +168,7 @@ describe("matching a computer to this computer's source", () => {
       expect.objectContaining({
         id: `update@source:${COMMIT}`,
         label: "Match it",
-        effect: { kind: "open", target: "devices", update: "mac-mini" },
+        effect: { kind: "host", op: "update-computer", arg: "mac-mini" },
       }),
       expect.objectContaining({ id: `not-now@source:${COMMIT}`, label: "Not now" }),
     ]);
@@ -232,9 +232,113 @@ describe("matching a computer to this computer's source", () => {
       expect.objectContaining({
         id: `update@source:${COMMIT}`,
         label: "Update now",
-        effect: { kind: "open", target: "devices", updateNow: "mac-mini" },
+        effect: { kind: "host", op: "update-computer", arg: "now:mac-mini" },
       }),
       expect.objectContaining({ id: `not-now@source:${COMMIT}` }),
     ]);
+  });
+});
+
+// FORK-182: the captain's click on a computer's update card, from any view, runs the update the
+// app runs by itself.
+describe("the update a click on the computer's card runs", () => {
+  const mini = deviceViewSchema.parse({
+    id: "mac-mini",
+    kind: "work",
+    name: "Mac mini",
+    pairedAt: 0,
+    system: "macos",
+    inReach: true,
+    otherVersion: { app: "0.8.3", than: "older", takesWork: true, updateBy: "connection" },
+  });
+  const gap = "0.8.4>0.8.3";
+
+  function clickHome(
+    update: (options?: { now: true }) => Promise<unknown>,
+    device: DeviceView = mini,
+  ) {
+    const raised = new Map<string, { body: string; actions: { effect?: unknown }[] }>();
+    const chosen = new Map<string, string>();
+    const withdrawn: string[] = [];
+    const calls: unknown[] = [];
+    const allowed: string[] = [];
+    const nudge = new DeviceUpdateNudge({
+      devices: () => [device],
+      homeApp: () => "0.8.4",
+      allowSource: (deviceId) => allowed.push(deviceId),
+      update: (async (_deviceId: string, options?: { now: true }) => {
+        calls.push(options);
+        return update(options);
+      }) as never,
+      broadcastEvent: () => {},
+      cards: {
+        raise: (card) => {
+          raised.set(card.id, card as never);
+        },
+        withdraw: (id) => {
+          if (raised.delete(id)) withdrawn.push(id);
+        },
+        has: (id) => raised.has(id),
+        chosenAction: (id) => chosen.get(id),
+      },
+    });
+    // The click answered the card, so its action is the one chosen for the gap.
+    chosen.set(deviceUpdateCardId("mac-mini"), `update@${gap}`);
+    return { nudge, raised, withdrawn, calls, allowed };
+  }
+  const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+  it("updates the computer, Update now with no wait, and leaves its card down", async () => {
+    const h = clickHome(async () => mini);
+    expect(h.nudge.clicked("mac-mini", true)).toBe(true);
+    await tick();
+    expect(h.calls).toEqual([{ now: true }]);
+    expect(h.raised.size).toBe(0);
+  });
+
+  it("starts nothing while the computer is already being updated", async () => {
+    const h = clickHome(() => new Promise(() => {}));
+    expect(h.nudge.clicked("mac-mini", false)).toBe(true);
+    expect(h.nudge.clicked("mac-mini", false)).toBe(false);
+    expect(h.calls).toHaveLength(1);
+  });
+
+  it("raises the card again with what refused the update, still pressable from any view", async () => {
+    const h = clickHome(async () => {
+      throw new Error("The connection to that computer went mid-request.");
+    });
+    h.nudge.clicked("mac-mini", false);
+    await tick();
+    const card = h.raised.get(deviceUpdateCardId("mac-mini"));
+    expect(card?.body).toContain("The connection to that computer went mid-request.");
+    expect(card?.actions[0]?.effect).toEqual({
+      kind: "host",
+      op: "update-computer",
+      arg: "mac-mini",
+    });
+  });
+
+  it("raises the card again in the form that opens Devices when the update asks for a password", async () => {
+    const h = clickHome(async () => ({ asks: "password", address: "me@mini.local" }));
+    h.nudge.clicked("mac-mini", false);
+    await tick();
+    const card = h.raised.get(deviceUpdateCardId("mac-mini"));
+    expect(card?.body).toContain("this computer");
+    expect(card?.actions[0]?.effect).toEqual({
+      kind: "open",
+      target: "devices",
+      update: "mac-mini",
+    });
+  });
+
+  it("takes a match's click as the yes to run this computer's source", async () => {
+    const source = {
+      ...mini,
+      otherVersion: { ...mini.otherVersion, source: { commit: "c".repeat(40) } },
+    } as DeviceView;
+    const h = clickHome(async () => mini, source);
+    h.nudge.clicked("mac-mini", false);
+    await tick();
+    expect(h.allowed).toEqual(["mac-mini"]);
   });
 });

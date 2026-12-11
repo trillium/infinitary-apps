@@ -1999,6 +1999,7 @@
     <string name="devicesTerminalWorkOnly">Il prend seulement du travail et ne peut pas contrôler votre second.</string>
     <string name="devicesUpdateApp">Mettre à jour l’app</string>
     <string name="devicesUpdateAppNamed">Mettre à jour l’app sur %1$s</string>
+    <string name="devicesUpdateAskedHere">La mise à jour de %1$s demande un mot de passe ou une confirmation qui ne peut être donné que sur %2$s. Mettez-le à jour là-bas.</string>
     <string name="devicesUpdateLater">Mettre à jour plus tard</string>
     <string name="devicesUpdateLaterFailed">Impossible de reporter la mise à jour.</string>
     <string name="devicesUpdateLaterNamed">Mettre à jour %1$s plus tard</string>

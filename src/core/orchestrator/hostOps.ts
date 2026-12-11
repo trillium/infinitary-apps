@@ -6,6 +6,7 @@ import type {
   TaskLifecycleOp,
   TaskMoveFrom,
 } from "@shared/cards";
+import { parseUpdateComputerArg } from "@shared/deviceUpdateNudge";
 import { softHoldWords } from "@shared/holds";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -230,6 +231,13 @@ export class HostOps {
     this.fseventsdOff.check(id);
   }
 
+  private updateComputer: ((deviceId: string, now: boolean) => boolean) | undefined;
+
+  /** The computers' update card answers its Update it, Update now and Match here (docs/devices.md, "From any view"). */
+  setUpdateComputer(run: (deviceId: string, now: boolean) => boolean): void {
+    this.updateComputer = run;
+  }
+
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
 
@@ -292,6 +300,13 @@ export class HostOps {
       case "answer-run-card":
         // Answered in `CardActions`, which holds the clicked card's offer.
         return {};
+      case "update-computer": {
+        if (!effect.arg) return {};
+        const { deviceId, now } = parseUpdateComputerArg(effect.arg);
+        this.updateComputer?.(deviceId, now);
+        // A Mac window opens Devices on the row, where the update shows; a phone has no such page and ignores it.
+        return { effect: { kind: "open", target: "devices", item: deviceId } };
+      }
       case "confirm-required-action": {
         const [id] = (effect.arg ?? "").split(":");
         if (id && this.core.options.tasks.get(id)?.status === "open")

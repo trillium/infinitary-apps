@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "Solo acepta trabajo y no puede controlar a tu primer oficial.";
 "devicesUpdateApp" = "Actualizar app";
 "devicesUpdateAppNamed" = "Actualizar la app en %1$@";
+"devicesUpdateAskedHere" = "Actualizar %1$@ pide una contraseña o una confirmación que solo se puede dar en %2$@. Actualízalo allí.";
 "devicesUpdateLater" = "Actualizar más tarde";
 "devicesUpdateLaterFailed" = "No se pudo dejar la actualización para más tarde.";
 "devicesUpdateLaterNamed" = "Actualizar %1$@ más tarde";

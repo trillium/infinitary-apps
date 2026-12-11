@@ -32144,7 +32144,8 @@
                               "secrets-bring",
                               "answer-run-card",
                               "connector-allow",
-                              "connector-decline"
+                              "connector-decline",
+                              "update-computer"
                             ]
                           },
                           "arg": {
@@ -33918,7 +33919,8 @@
                                 "secrets-bring",
                                 "answer-run-card",
                                 "connector-allow",
-                                "connector-decline"
+                                "connector-decline",
+                                "update-computer"
                               ]
                             },
                             "arg": {
@@ -135769,7 +135771,8 @@
                                     "secrets-bring",
                                     "answer-run-card",
                                     "connector-allow",
-                                    "connector-decline"
+                                    "connector-decline",
+                                    "update-computer"
                                   ]
                                 },
                                 "arg": {
@@ -156433,7 +156436,8 @@
                               "secrets-bring",
                               "answer-run-card",
                               "connector-allow",
-                              "connector-decline"
+                              "connector-decline",
+                              "update-computer"
                             ]
                           },
                           "arg": {

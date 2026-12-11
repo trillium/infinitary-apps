@@ -1,5 +1,6 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
+import { parseUpdateComputerArg } from "@shared/deviceUpdateNudge";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
 import { contractChange, listsChange } from "./contractChanges";
 
@@ -36,6 +37,9 @@ const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
 
 /** Declining an app-raised offer (`offer-answers.md`). */
 const OFFER_ANSWERS = contractChange("offer-answers");
+
+/** A computer's update card runs its update on the home with `update-computer` (`update-computer.md`). */
+const UPDATE_COMPUTER = contractChange("update-computer");
 
 /** Major 15 includes this button; older read-only views still need its historical name. */
 export function readsTaskAllow(version: string, changes?: readonly string[]): boolean {
@@ -141,6 +145,16 @@ export function readsOfferAnswers(changes?: readonly string[], system?: string):
 }
 
 /**
+ * Whether a view reads `update-computer` (`update-computer.md`): a desktop
+ * view that lists the change; the phone reads a host effect's operation as
+ * text and sends one it does not hold as a plain choice. One without it gets
+ * the buttons as open effects on Devices, which its own window runs.
+ */
+export function readsUpdateComputer(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, UPDATE_COMPUTER);
+}
+
+/**
  * Whether a view reads a connected service's connect card and its mark
  * (`connector-services.md`): a view that lists the change. One without it
  * reads a host operation and a record's `through` as closed sets, so it gets
@@ -197,6 +211,8 @@ export interface ActionReads {
   setupTokenChoice?: boolean;
   /** Use a setup token that makes the token (`readsSetupTokenMint`); absent reads as true. */
   setupTokenMint?: boolean;
+  /** Update it, Update now and Match as `update-computer` (`readsUpdateComputer`); absent reads as true. */
+  updateComputer?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -220,6 +236,7 @@ export function actionReadsFor(hello: {
     connector: readsConnector(hello.changes),
     setupTokenChoice: readsSetupTokenChoice(hello.changes),
     setupTokenMint: readsSetupTokenMint(hello.changes),
+    updateComputer: readsUpdateComputer(hello.changes, hello.system),
   };
 }
 
@@ -240,6 +257,7 @@ const CONNECTOR_DECLINE_MARK = '"op":"connector-decline"';
 const CONNECTOR_THROUGH_MARK = '"through":"connector:';
 const SETUP_TOKEN_MARK = '"op":"use-setup-token"';
 const SETUP_TOKEN_MINT_MARK = '"op":"mint-setup-token"';
+const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
 const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
 
 function effectOf(action: unknown): {
@@ -295,6 +313,26 @@ function stripDeclineOfferEffect(action: unknown, reads: ActionReads): unknown {
   return action;
 }
 
+/**
+ * A view without `update-computer` reads the button as what it was: the open
+ * effect on Devices that updates the computer on arrival, its own window's.
+ */
+function updateComputerAsOpen(action: unknown, reads: ActionReads): unknown {
+  if (reads.updateComputer !== false || !action || typeof action !== "object") return action;
+  const effect = effectOf(action) as { kind?: unknown; op?: unknown; arg?: unknown };
+  if (effect.kind !== "host" || effect.op !== "update-computer" || typeof effect.arg !== "string")
+    return action;
+  const { deviceId, now } = parseUpdateComputerArg(effect.arg);
+  return {
+    ...(action as Record<string, unknown>),
+    effect: {
+      kind: "open",
+      target: "devices",
+      ...(now ? { updateNow: deviceId } : { update: deviceId }),
+    },
+  };
+}
+
 export function withoutUnreadActions(value: unknown, reads: ActionReads): unknown {
   if (
     reads.taskAllow &&
@@ -310,7 +348,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.offerAnswers !== false &&
     reads.connector !== false &&
     reads.setupTokenChoice !== false &&
-    reads.setupTokenMint !== false
+    reads.setupTokenMint !== false &&
+    reads.updateComputer !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -329,7 +368,12 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     key === "actions" && Array.isArray(entry)
       ? entry
           .filter((action) => !unread(action, reads))
-          .map((action) => withoutUnreadActions(stripDeclineOfferEffect(action, reads), reads))
+          .map((action) =>
+            withoutUnreadActions(
+              updateComputerAsOpen(stripDeclineOfferEffect(action, reads), reads),
+              reads,
+            ),
+          )
       : key === "body" && bringLeft && typeof entry === "string"
         ? entry.replace(SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN)
         : withoutUnreadActions(entry, reads),
@@ -353,7 +397,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.connector === false &&
       (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK))) ||
     (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK)) ||
-    (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK));
+    (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||
+    (reads.updateComputer === false && text.includes(UPDATE_COMPUTER_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 

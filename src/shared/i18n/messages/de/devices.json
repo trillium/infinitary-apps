@@ -291,6 +291,7 @@
   "devicesTerminalWorkOnly": "Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.",
   "devicesUpdateApp": "App aktualisieren",
   "devicesUpdateAppNamed": "Die App auf {device} aktualisieren",
+  "devicesUpdateAskedHere": "Beim Aktualisieren von {device} wird ein Passwort oder eine Bestätigung verlangt, die nur auf {home} gegeben werden kann. Dort aktualisieren.",
   "devicesUpdateLater": "Später aktualisieren",
   "devicesUpdateLaterFailed": "Das Update konnte nicht abgebrochen werden.",
   "devicesUpdateLaterNamed": "{device} später aktualisieren",

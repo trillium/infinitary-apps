@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "phone-presses-update-it",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Update another computer from your phone",
+      "body": "When a card asks you to update Infinitary on another computer, such as Update Infinitary on a Mac mini, you can now press Update it, Update now or Match on your iPhone, iPad or Android phone and the first mate does it. A computer that needs a password, a command or a package line there still asks you on your computer.",
+      "noPicture": "The change is a button a phone could not press before, and the build has no iPhone screen to photograph here.",
+      "noDocsSite": "No docs site page describes the update card's buttons.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

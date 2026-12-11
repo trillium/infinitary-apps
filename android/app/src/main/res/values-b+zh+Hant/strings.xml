@@ -3864,6 +3864,9 @@
     <string name="placeUseOnNoneHere">這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → 智慧等級 中把這個專案加入某個帳號的「用於」。</string>
     <string name="placeUseOnWait">等待中：可用的帳號都不能執行 %1$s。在 設定 → 智慧等級 中把 %1$s 加入某個帳號的「用於」。</string>
     <string name="placeUseWhenWait">等待中：在 %1$s 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="other">等待中：在 %1$s天後的%2$s 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</item>
+    </plurals>
     <string name="placeUseWhenWaitLater">等待中：在之後的某一天之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
     <string name="placeUseWhenWaitOpen">等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。</string>
     <string name="planNeedEvent">%1$s到來</string>

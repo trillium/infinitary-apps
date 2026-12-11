@@ -93,7 +93,7 @@ export type UseWhenSource = {
   lastHereAt(): number | undefined;
 };
 
-/** Whose work a pick is for: a task's crew work reads the rules as crew, a call with no task as the first mate's. */
+/** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
 type Who = { taskId?: string; kind: WorkKind };
 
 export type AccountSelectorOptions = {
@@ -175,17 +175,23 @@ export class AccountSelector {
   }
 
   /**
-   * The pinned account of a provider whose Prefer for crew work has ended:
-   * the pin outlives its end until it is cleared, so a clock tick unpins it.
+   * Where an account's Prefer for crew work stands once its end has passed
+   * (the pin outlives its end until a clock tick clears it): `ended` names the
+   * provider whose pin to clear, `unpinned` is already clear, `unknown` is an
+   * account this selector does not list (its computer has not reported), and
+   * `live` still holds.
    */
-  endedPrefer(accountId: string): { providerId: string } | undefined {
+  preferEndState(
+    accountId: string,
+  ): { state: "ended"; providerId: string } | { state: "unpinned" | "unknown" | "live" } {
     const account = this.options.pool.list().find((row) => row.id === accountId);
-    if (!account || !this.options.useWhen || isOneActiveProvider(account.providerId))
-      return undefined;
-    if (this.options.pool.pinnedAccount(account.providerId) !== accountId) return undefined;
+    if (!account) return { state: "unknown" };
+    if (!this.options.useWhen || isOneActiveProvider(account.providerId)) return { state: "live" };
+    if (this.options.pool.pinnedAccount(account.providerId) !== accountId)
+      return { state: "unpinned" };
     return this.livePrefer(account.providerId) === undefined
-      ? { providerId: account.providerId }
-      : undefined;
+      ? { state: "ended", providerId: account.providerId }
+      : { state: "live" };
   }
 
   /**

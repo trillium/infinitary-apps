@@ -2683,6 +2683,26 @@
       <string>%1$ld в работе</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

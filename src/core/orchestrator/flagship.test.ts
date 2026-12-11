@@ -258,8 +258,6 @@ describe("Flagship", () => {
     expect(flagship.sibling("acct_a")).toEqual({ id: "acct_b", label: "Work #2" });
   });
 
-  // INF-8296's plan: the target is the sibling with the most room, not the
-  // first one connected, so the next run-out comes as late as it can.
   it("never moves the seat to a sibling its Use when rules skip for the first mate", () => {
     const flagship = new Flagship({
       vault: vaultOf([
@@ -283,6 +281,8 @@ describe("Flagship", () => {
     expect(flagship.sibling("acct_a")).toEqual({ id: "acct_c", label: "Spare" });
   });
 
+  // INF-8296's plan: the target is the sibling with the most room, not the
+  // first one connected, so the next run-out comes as late as it can.
   it("moves the seat to the sibling with the most measured room, not the first connected", () => {
     const flagship = new Flagship({
       vault: vaultOf([

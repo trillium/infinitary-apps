@@ -2415,6 +2415,24 @@
       <string>%1$ld trabalhando</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Aguardando: até %2$@, em %1$ld dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+      <key>many</key>
+      <string>Aguardando: até %2$@, em %1$ld de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+      <key>other</key>
+      <string>Aguardando: até %2$@, em %1$ld dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -2147,6 +2147,22 @@
       <string>%1$ld working</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Waiting: no account it could use is allowed to run this by its Use when rules until %2$@, %1$ld day from now. It starts by itself then.</string>
+      <key>other</key>
+      <string>Waiting: no account it could use is allowed to run this by its Use when rules until %2$@, %1$ld days from now. It starts by itself then.</string>
+    </dict>
+  </dict>
   <key>projectSummaryIdle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

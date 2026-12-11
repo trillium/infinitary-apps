@@ -15,7 +15,7 @@ The conditions of a By the rules account must all hold:
 - **Keep**: more than N% of the account's longest window left (`longestWindowLeft`).
 - **Stretch**: at most N points of that window used per stretch of the rule's hours, or per day when it has none, counted from the stretch's first reading.
   The first reading of a stretch is kept at the home (`stretchBaselines`); a window that resets inside a stretch starts the count again.
-- **Agents at once**: at most N agents working on the account on every computer, counted from the task record (`UseWhenSource.agentsOn`): an active task bound to the account's key on any computer that is not waiting on the captain.
+- **Agents at once**: at most N agents working on the account on every computer, counted from the task record (`UseWhenSource.agentsOn`): an active task bound to the account's key that is not waiting on the captain, this Mac's by its record's account and a computer's by the account that computer reports for it (`CrewMachines.accountOf`), since a Switch or a move leaves the record's own blank.
   A task keeps its slot from its start until it finishes or waits on the captain, idle between turns included, and a pick or reopen for a task never counts that task itself.
 - **Nobody here**: nobody at the captain's computers for M minutes (`SomeoneHere.any` and `lastHereAt`).
 - **Who**: only crew work, or only the first mate.
@@ -31,7 +31,8 @@ Prefer (`account-prefer`) gains an end: `hour` or `switched` (until switched bac
 While it holds, its account serves crew work outside its own Use when rules, but never past pause, spent allowance, a withhold, Use on or its agent cap.
 An Only when I say account serves only while it holds.
 The end is kept at the home by account key (`account-prefer-ends`).
-An ended Prefer is no longer preferred (`AccountSelector.livePrefer`), and a tick unpins it so the star and the first mate's read stop showing it.
+An ended Prefer is no longer preferred (`AccountSelector.livePrefer`), and a tick (`endPreferences`) unpins it so the star and the first mate's read stop showing it.
+It forgets the end only once the pin is known gone, so a computer that has not reported yet is tried again next tick, and one computer failing never holds back another's.
 A one-active provider's pin is its active account, not a Prefer, and never ends.
 
 ## What a pick records
@@ -41,8 +42,8 @@ Each pick records which rule skipped each account: a `skipped <label>: its Use w
 ## When nothing is allowed
 
 With no allowed account a provider offers no model, as with Use on (`offers`, `servesRules`).
-Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours, stretch or share-left condition whose window's reset is read, `ruleWaitUntil`).
-The task waits and says until when (`placementUseWhenWait`, a time of day within a day, else "a later day"); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
+Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours, nobody-here, stretch or share-left condition whose window's reset is read, `ruleWaitUntil`).
+The task waits and says until when (`placementUseWhenWait`: a time of day today, a time of day and a day count up to a week away, else "a later day"); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
 When Use on also keeps models out, the Use on wait is the one said.
 

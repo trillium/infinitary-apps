@@ -13,6 +13,10 @@
   "placeUseOnNoneHere": "這台電腦上沒有帳號可以執行這個專案的工作。在 設定 → 智慧等級 中把這個專案加入某個帳號的「用於」。",
   "placeUseOnWait": "等待中：可用的帳號都不能執行 {project}。在 設定 → 智慧等級 中把 {project} 加入某個帳號的「用於」。",
   "placeUseWhenWait": "等待中：在 {time} 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。",
+  "placeUseWhenWaitDays": {
+    "plural": "count",
+    "other": "等待中：在 {count}天後的{time} 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。"
+  },
   "placeUseWhenWaitLater": "等待中：在之後的某一天之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。",
   "placeUseWhenWaitOpen": "等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。"
 }

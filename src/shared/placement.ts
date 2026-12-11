@@ -270,15 +270,23 @@ export function placementUseOnWait(project: string): PlacementWait {
  * (docs/use-when.md): it waits, naming the moment the rules next allow it
  * when a clock alone decides that, saved as a fact beside its English.
  */
-export function placementUseWhenWait(until: number | undefined, now = Date.now()): PlacementWait {
-  // A saved fact fills a blank with a time of day only, so a moment past a day away
-  // is said as a later day rather than a date worded in this process's language.
+export function placementUseWhenWait(until: number | undefined, now: number): PlacementWait {
+  // A saved fact fills a blank with a time of day or a count, never a date worded here, so a
+  // later day is said as a day count from today, and only past a week as "a later day".
+  const days =
+    until === undefined
+      ? 0
+      : Math.round(
+          (new Date(until).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86_400_000,
+        );
   const fact =
     until === undefined
       ? saidPart("placeUseWhenWaitOpen")
-      : until - now <= 24 * 60 * 60 * 1000
+      : days <= 0
         ? saidPart("placeUseWhenWait", { time: { time: until } })
-        : saidPart("placeUseWhenWaitLater");
+        : days <= 7
+          ? saidPart("placeUseWhenWaitDays", { time: { time: until }, count: days })
+          : saidPart("placeUseWhenWaitLater");
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**

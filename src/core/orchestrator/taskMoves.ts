@@ -174,6 +174,7 @@ export class TaskMoves {
       providerName: (provider) => this.providerName(provider),
       computerName: (id) => this.computerName(id),
       refuseOpened: (id, machine) => this.refuseOpened(id, machine),
+      now: () => host.now(),
     });
   }
 

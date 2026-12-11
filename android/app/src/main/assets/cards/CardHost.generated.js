@@ -84144,6 +84144,117 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
   }
+  function placeUseWhenWaitDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的帳號依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö áççöûñţ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no account it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no account it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
   function placeUseWhenWaitLater() {
     switch (currentLanguage()) {
       case "ar":
@@ -203745,6 +203856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseOnNoneHere,
     placeUseOnWait,
     placeUseWhenWait,
+    placeUseWhenWaitDays,
     placeUseWhenWaitLater,
     placeUseWhenWaitOpen,
     planNeedEvent,
@@ -209534,6 +209646,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
     "placeUseWhenWait": ["time"],
+    "placeUseWhenWaitDays": ["count", "time"],
     "placeUseWhenWaitLater": [],
     "placeUseWhenWaitOpen": [],
     "planNeedEvent": ["event"],

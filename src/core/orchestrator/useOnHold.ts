@@ -29,10 +29,11 @@ export function limitWaitFor(
   routed:
     | Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">
     | undefined,
+  now: number,
 ): PlacementWait | undefined {
   // Only Claude takes a crewmate outside Full access (`RouteResult.approvalOnly`).
   if (routed?.approvalOnly) return placementCrewActionsWait();
-  if (routed?.useWhenOnly) return placementUseWhenWait(routed.useWhenUntil);
+  if (routed?.useWhenOnly) return placementUseWhenWait(routed.useWhenUntil, now);
   if (!routed?.useOnOnly) return undefined;
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : undefined;
@@ -71,7 +72,7 @@ export function heldForUseOn(
   routed: Pick<RouteResult, "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil">,
   ignoreAsk: boolean,
 ): boolean {
-  const wait = limitWaitFor(core, before, routed);
+  const wait = limitWaitFor(core, before, routed, core.now());
   if (!wait) return false;
   core.options.tasks.placement.waitForPlacement(before.id, ignoreAsk, wait.words, wait.said);
   if (before.shape?.placement_wait?.words === wait.words)
@@ -152,7 +153,7 @@ export function accountLeftOut(
 
 /** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
-  core: Pick<CrewCore, "options" | "facts">,
+  core: Pick<CrewCore, "options" | "facts" | "now">,
   record: Pick<TaskRecord, "id" | "repoId" | "projectId">,
 ): PlacementWait {
   const machine = core.facts.machineOf(record.id);
@@ -160,14 +161,14 @@ export function boundLeftOutWait(
     record.id,
     machine === LOCAL_MACHINE_ID ? null : machine,
   );
-  if (held) return placementUseWhenWait(held.until);
+  if (held) return placementUseWhenWait(held.until, core.now());
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : { kind: "model", words: PLACEMENT_MODEL_WAIT };
 }
 
 /** The feed line a conversation that lets go for `boundLeftOut` says once, naming its wait. */
 export function boundLeftOutNote(
-  core: Pick<CrewCore, "options" | "facts">,
+  core: Pick<CrewCore, "options" | "facts" | "now">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): FmEvent {
   const wait = boundLeftOutWait(core, record);
@@ -181,7 +182,7 @@ export function boundLeftOutNote(
 
 /** Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed account. */
 export function sayLeftOutOnce(
-  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts">,
+  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts" | "now">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): void {
   if (core.sessions.leftOutUnsaid.delete(record.id) && core.moves.firstUseOnWait(record.id))

@@ -16,7 +16,9 @@ export function accountUseWhenSource(
   >,
   someone: () => { any(): boolean; lastHereAt(now: number): number | undefined } | undefined,
   now: () => number,
-  tasks?: Pick<ProjectTasks, "listActive">,
+  tasks: Pick<ProjectTasks, "listActive">,
+  /** The account key a task on a computer is bound to now, as that computer reports it. */
+  accountOf: (deviceId: string, taskId: string) => string | undefined,
 ): UseWhenSource {
   return {
     rule: (key) => settings.accountUseWhen()[key],
@@ -25,13 +27,16 @@ export function accountUseWhenSource(
     keepBaseline: (key, baseline) => settings.setStretchBaseline(key, baseline),
     // A task keeps its slot from its start until it finishes or waits on the captain, idle between turns included.
     agentsOn: (key, exceptTaskId) =>
-      (tasks?.listActive?.() ?? []).filter(
-        (task) =>
-          task.id !== exceptTaskId &&
-          task.accountId !== null &&
-          !task.delivery?.captainWait &&
-          accountKeyOn(task.deviceId ?? null, task.accountId) === key,
-      ).length,
+      tasks.listActive().filter((task) => {
+        if (task.id === exceptTaskId || task.delivery?.captainWait) return false;
+        // A Switch or a move writes no account on a task's record there, so a computer's own report names it.
+        const bound = task.deviceId
+          ? accountOf(task.deviceId, task.id)
+          : task.accountId
+            ? accountKeyOn(null, task.accountId)
+            : undefined;
+        return bound === key;
+      }).length,
     hereNow: () => someone()?.any() ?? false,
     lastHereAt: () => someone()?.lastHereAt(now()),
   };

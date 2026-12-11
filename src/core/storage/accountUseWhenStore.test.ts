@@ -64,11 +64,16 @@ describe("saved Use when", () => {
             task("t-waiting", "acct_a", null, true),
             task("t-there", "acct_a", "device-1"),
             task("t-none", null, null),
+            // A Switch or a move leaves no account on the record of a task there; the computer's own report names it.
+            task("t-moved", null, "device-1"),
           ] as never,
       },
+      (deviceId, taskId) =>
+        taskId.startsWith("t-") && taskId !== "t-none" ? `acct_a@${deviceId}` : undefined,
     );
     expect(source.agentsOn("acct_a", "t-asking")).toBe(1);
     expect(source.agentsOn("acct_a")).toBe(2);
-    expect(source.agentsOn("acct_a@device-1")).toBe(1);
+    expect(source.agentsOn("acct_a@device-1")).toBe(2);
+    expect(source.agentsOn("acct_a@device-1", "t-moved")).toBe(1);
   });
 });

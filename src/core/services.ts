@@ -104,6 +104,7 @@ import { RecordReader } from "./recordReads/recordReader";
 import { startHomeRouting } from "./routing/homeRouting";
 import { reconcileModelNews } from "./routing/modelNews";
 import { PlacedWorkScores } from "./routing/placedWork";
+import { registerPreferEnds } from "./routing/preferEnds";
 import { Runbooks } from "./runbooks/runbooks";
 import { beginRunNote } from "./runNote";
 import { exaFreeUrl } from "./search/exaSearch";
@@ -579,6 +580,7 @@ export async function createServices(
     placedWork,
     ledger,
     tasks,
+    accountOf: (deviceId, taskId) => placed.accountOf(deviceId, taskId),
     // A resume or pick on a computer that runs work narrows its last report once per run of reads.
     readFacts: (read) => tasks.readProjection(read),
     ticker,
@@ -1452,18 +1454,15 @@ export async function createServices(
   });
   // Prefer for crew work for an hour ends on its own: a tick unpins the account, so the
   // star and the first mate's read stop saying it is preferred (docs/use-when.md).
-  ticker.register("prefer-ends", TICK_PERIOD_MS, async () => {
-    const now = ticker.now();
-    for (const [key, end] of Object.entries(settings.preferEnds())) {
-      if (now < end) continue;
-      const { deviceId, accountId } = accountOnKey(key);
-      const ended = homeRouting.selectors.at(deviceId).endedPrefer(accountId);
-      if (ended)
-        await computerPort
-          .at(deviceId)
-          .signIns.set({ kind: "pin", providerId: ended.providerId, accountId: null });
-      settings.setPreferEnd(key, null);
-    }
+  registerPreferEnds({
+    ticker,
+    period: TICK_PERIOD_MS,
+    ends: () => settings.preferEnds(),
+    split: accountOnKey,
+    selectors: homeRouting.selectors,
+    unpin: (deviceId, providerId) =>
+      computerPort.at(deviceId).signIns.set({ kind: "pin", providerId, accountId: null }),
+    forget: (key) => settings.setPreferEnd(key, null),
   });
   // A token file placed in the folder is adopted within a tick, so the sign-in
   // card's Use a setup token needs no restart.

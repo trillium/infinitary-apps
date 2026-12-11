@@ -3998,6 +3998,10 @@
     <string name="placeUseOnNoneHere">Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseOnWait">Wartet: Kein Konto, das sie nutzen könnte, darf %1$s ausführen. Füge %1$s unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseWhenWait">Wartet: Bis %1$s darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+        <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+    </plurals>
     <string name="placeUseWhenWaitLater">Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
     <string name="placeUseWhenWaitOpen">Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="planNeedEvent">%1$s da ist</string>

@@ -8,6 +8,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { type AccountPool, AccountSelector, type UseWhenSource } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import type { PlacedWorkScores } from "./placedWork";
+import { endPreferences } from "./preferEnds";
 
 /** FORK-223 part rules-engine: the captain's Use when rules are read by the one account pick. */
 
@@ -398,19 +399,43 @@ describe("Use when in the account pick", () => {
     });
   });
 
-  it("unpins a Prefer for crew work once its end has passed, and not before", () => {
-    const ends = { spare: at(15) };
+  it("says where a Prefer's end stands: live before it, ended after it, and unknown for a computer that has not reported", () => {
     let now = at(14);
     const { selector } = setup({
       accounts: ["spare"],
       pinned: "spare",
-      preferEnds: ends,
+      preferEnds: { spare: at(15) },
       rules: { spare: { use: "say", when: [] } },
       now: () => now,
     });
-    expect(selector.endedPrefer("spare")).toBeUndefined();
+    expect(selector.preferEndState("spare")).toEqual({ state: "live" });
     now = at(15, 1);
-    expect(selector.endedPrefer("spare")).toEqual({ providerId: PROVIDER });
+    expect(selector.preferEndState("spare")).toEqual({ state: "ended", providerId: PROVIDER });
+    expect(selector.preferEndState("other")).toEqual({ state: "unknown" });
+  });
+
+  it("clears an ended Prefer only once its pin is gone, tries an unreported computer again and goes on past a failing one", async () => {
+    const states: Record<string, ReturnType<AccountSelector["preferEndState"]>> = {
+      a: { state: "ended", providerId: PROVIDER },
+      b: { state: "unknown" },
+      c: { state: "ended", providerId: PROVIDER },
+      d: { state: "unpinned" },
+      e: { state: "live" },
+    };
+    const unpinned: string[] = [];
+    const forgotten: string[] = [];
+    await endPreferences({
+      ends: { a: 1, b: 1, c: 1, d: 1, e: 1, later: 99 },
+      now: 10,
+      stateOf: (key) => states[key] ?? { state: "live" },
+      unpin: async (key) => {
+        if (key === "a") throw new Error("computer out of reach");
+        unpinned.push(key);
+      },
+      forget: (key) => forgotten.push(key),
+    });
+    expect(unpinned).toEqual(["c"]);
+    expect(forgotten).toEqual(["c", "d"]);
   });
 
   it("holds a reopen only by the task's own provider's accounts", async () => {
@@ -534,9 +559,8 @@ describe("Use when in the account pick", () => {
         settings,
         () => undefined,
         () => at(14),
-        {
-          listActive: () => record,
-        },
+        { listActive: () => record },
+        () => undefined,
       ),
       // The packaged app's placed work always carries work: [].
       placedWork: {

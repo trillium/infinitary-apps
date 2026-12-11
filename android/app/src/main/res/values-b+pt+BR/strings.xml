@@ -4132,6 +4132,11 @@
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseWhenWait">Aguardando: até %1$s, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
     <string name="placeUseWhenWaitLater">Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
     <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
     <string name="planNeedEvent">%1$s chegar</string>

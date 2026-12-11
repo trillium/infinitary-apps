@@ -68,6 +68,8 @@ export function startHomeRouting(options: {
   ledger: DecisionStore;
   /** The task record each task's project is read from, for Use on (`taskProjects`). */
   tasks: ProjectTasks;
+  /** The account key a task on a computer is bound to, as the computer reports it (`CrewMachines.accountOf`). */
+  accountOf: (deviceId: string, taskId: string) => string | undefined;
   /**
    * The read projection every computer's selector runs a resume's or a
    * pick's reads in (`AccountSelectorOptions.readFacts`).
@@ -227,6 +229,7 @@ export function startHomeRouting(options: {
     options.someoneHere ?? (() => undefined),
     ticker.now,
     options.tasks,
+    options.accountOf,
   );
   const accounts = new AccountSelector({
     useWhen,

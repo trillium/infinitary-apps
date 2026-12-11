@@ -3998,6 +3998,10 @@
     <string name="placeUseOnNoneHere">No account on this computer may run this project\'s work. Add the project to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseOnWait">Waiting: no account it could use may run %1$s. Add %1$s to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseWhenWait">Waiting: no account it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <plurals name="placeUseWhenWaitDays">
+        <item quantity="one">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
+        <item quantity="other">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
+    </plurals>
     <string name="placeUseWhenWaitLater">Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
     <string name="placeUseWhenWaitOpen">Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="planNeedEvent">%1$s arrives</string>

@@ -88,6 +88,7 @@ type ModelReroutesHost = Pick<
   computerName(id: string): string;
   /** `TaskMoves.refuseOpened`: a refusal made here goes through the same entry as one a session makes. */
   refuseOpened(taskId: string, machine: string): void;
+  now(): number;
 };
 
 /**
@@ -492,16 +493,21 @@ export class ModelReroutes {
       if (!left(this.options.tasks.get(taskId))) return undefined;
       const useOn =
         (useOnOnly || approvalOnly || useWhen) &&
-        limitWaitFor({ options: this.options }, record, {
-          ...(useOnOnly ? { useOnOnly } : {}),
-          ...(useWhen
-            ? {
-                useWhenOnly: true as const,
-                ...(useWhen.until !== undefined ? { useWhenUntil: useWhen.until } : {}),
-              }
-            : {}),
-          ...(approvalOnly ? { approvalOnly } : {}),
-        });
+        limitWaitFor(
+          { options: this.options },
+          record,
+          {
+            ...(useOnOnly ? { useOnOnly } : {}),
+            ...(useWhen
+              ? {
+                  useWhenOnly: true as const,
+                  ...(useWhen.until !== undefined ? { useWhenUntil: useWhen.until } : {}),
+                }
+              : {}),
+            ...(approvalOnly ? { approvalOnly } : {}),
+          },
+          this.host.now(),
+        );
       this.waitForModel(taskId, from, machine, false, useOn);
       return "wait";
     });

@@ -70,8 +70,18 @@ describe("placementUseWhenWait", () => {
     expect(wait.words).toContain("until ");
   });
 
-  it("says a later day, with no date worded in this process's language, past a day away", () => {
-    const wait = placementUseWhenWait(now + 3 * 86_400_000, now);
+  it("says the day count and time of day for a moment a few days away", () => {
+    const until = now + 3 * 86_400_000;
+    const wait = placementUseWhenWait(until, now);
+    expect(wait.said).toEqual({
+      m: "placeUseWhenWaitDays",
+      a: { time: { time: until }, count: 3 },
+    });
+    expect(wait.words).toMatch(/until .*, 3 days from now\./);
+  });
+
+  it("says a later day, with no date worded in this process's language, past a week", () => {
+    const wait = placementUseWhenWait(now + 9 * 86_400_000, now);
     expect(wait.said).toEqual({ m: "placeUseWhenWaitLater" });
   });
 

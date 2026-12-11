@@ -3599,6 +3599,7 @@ object PhoneMessages {
     fun `placeUseOnNoneHere`(): String = PhoneWords.format("placeUseOnNoneHere", listOf())
     fun `placeUseOnWait`(`project`: String): String = PhoneWords.format("placeUseOnWait", listOf(`project`))
     fun `placeUseWhenWait`(`time`: String): String = PhoneWords.format("placeUseWhenWait", listOf(`time`))
+    fun `placeUseWhenWaitDays`(`count`: Int, `time`: String): String = PhoneWords.format("placeUseWhenWaitDays", listOf(`count`, `time`), count = `count`)
     fun `placeUseWhenWaitLater`(): String = PhoneWords.format("placeUseWhenWaitLater", listOf())
     fun `placeUseWhenWaitOpen`(): String = PhoneWords.format("placeUseWhenWaitOpen", listOf())
     fun `planNeedEvent`(`event`: String): String = PhoneWords.format("planNeedEvent", listOf(`event`))

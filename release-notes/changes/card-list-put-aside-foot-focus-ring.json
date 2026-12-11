@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-list-put-aside-foot-focus-ring",
+      "kind": "fix",
+      "title": "The card list's put-aside line shows the whole focus ring at the list's foot",
+      "body": "Moving with Tab to the card list's \"put aside\" line, or to the last put-aside card with the fold open, drew a focus ring whose two bottom corners the list's rounded corners cut off. The ring now follows those rounded corners, whole.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-list-put-aside-foot-focus-ring-dark.webp",
+        "light": "card-list-put-aside-foot-focus-ring-light.webp",
+        "alt": "The card list with three waiting cards, its folded \"10 put aside\" line at the foot ringed as the keyboard's focus, the ring following the list's rounded bottom corners"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

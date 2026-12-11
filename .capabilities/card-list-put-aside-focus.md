@@ -6,7 +6,7 @@
 
 ## What
 
-Tab to the card list's "N put aside" line or to a put-aside row draws the design system's focus ring, turned inward (`--focus-ring-inset`). The button reset both controls need moved from their inline style into `cardList.css`, and a put-aside row fades its cells rather than itself, so its ring keeps full strength.
+Tab to the card list's "N put aside" line or to a put-aside row draws the design system's focus ring, turned inward (`--focus-ring-inset`). The button reset both controls need moved from their inline style into `cardList.css`, and a put-aside row fades its cells rather than itself, so its ring keeps full strength. The folded line, and the last put-aside row once the fold is open, end the list's surface, so their bottom corners take the surface's inner radius, as the waiting rows' listbox does, and the ring follows the rounded foot whole.
 
 ## Why
 
@@ -22,4 +22,4 @@ Upstream main's CardList.tsx still resets both controls inline with `all: "unset
 
 ## For the merge
 
-Keep, unless upstream rings these two controls itself; then keep upstream's and drop this one. If upstream edits the fold's button or `AsideRow` styles, keep the reset in cardList.css and out of the inline style.
+Keep, unless upstream rings these two controls itself; then keep upstream's and drop this one. If upstream edits the fold's button or `AsideRow` styles, keep the reset in cardList.css and out of the inline style. If upstream moves the surface's radius or border off `--radius-l` and 1 px, move the folded line's and last put-aside row's foot radius with it.

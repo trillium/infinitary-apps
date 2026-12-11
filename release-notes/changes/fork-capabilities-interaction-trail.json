@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-interaction-trail",
+      "reason": "Names, in the fork's .capabilities folder, the squash-landed commit that added the interaction trail, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

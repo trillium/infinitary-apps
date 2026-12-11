@@ -1,7 +1,7 @@
 # An interaction trail of each press, exported from the Help menu
 
 - Status: kept (compared with upstream main bfa628bf0)
-- Commits: none yet; the commit that lands this change is named here once it lands
+- Commits: `db5da7941`
 - Upstream change: none
 - Present in the tree: `src/core/interactionTrail` `docs/interaction-trail.md`
 

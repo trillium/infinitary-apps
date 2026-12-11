@@ -1,7 +1,13 @@
 import { connect as plainConnect } from "node:net";
 import { join } from "node:path";
 import { connect, createServer as createTlsServer } from "node:tls";
-import { cardMessageSchema, cardSchema, cardThreadSchema, pastCardSchema } from "@shared/cards";
+import {
+  cardMessageSchema,
+  cardSchema,
+  cardThreadSchema,
+  FIRSTMATE_CARD_META,
+  pastCardSchema,
+} from "@shared/cards";
 import { ownChannel } from "@shared/codeNames";
 import { CONNECTION_CLOSE, REMOVAL_NOTICE, REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { SHARED_CARDS_SINCE } from "@shared/contractFeatures";
@@ -32,6 +38,7 @@ import {
   type ViewDeviceContact,
   type WorkDeviceContact,
 } from "./connection";
+import { CONTRACT_CHANGES, changesWithout } from "./contractChanges";
 
 /**
  * The connection with the real event bus, the real pairing over a scratch
@@ -794,6 +801,60 @@ describe("the home's connection", () => {
     expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
     await old.close();
     await named.close();
+    await current.close();
+    await phone.close();
+  });
+
+  // FORK-197, the captain's report: on a 0.8.14 window controlling a newer home, Show the card on
+  // a waiting task's record did nothing, because that window decodes cards strictly and the
+  // home's first mate cards named their projects, so its whole card list and every push failed.
+  it("leaves a first mate card's projects out for a desktop that does not list card-projects", async () => {
+    const card = cardSchema.parse({
+      id: "card-fm-2-fcf85a",
+      taskId: "f5fc9658",
+      title: "Set up the alpha before the beta goes out?",
+      author: "firstmate",
+      priority: 50,
+      meta: FIRSTMATE_CARD_META,
+      body: "<p>FORK-104 waits on the alpha in App Store Connect.</p>",
+      actions: [
+        { id: "now", label: "Set it up now", default: true },
+        { id: "later", label: "Later" },
+      ],
+      status: "ready",
+      createdAt: 1000,
+      projects: [{ projectId: "8c7da130", key: "FORK", taskId: "f5fc9658" }],
+    });
+    const at = await home({
+      dispatch: (async (channel) => {
+        if (channel === "inf:cards:list") return [card];
+        throw new Error("Unexpected request");
+      }) as CoreDispatch,
+    });
+    const grant = await at.join();
+    // A desktop on this major with every other change of this build, so only the projects differ.
+    const older = await connectClient(grant, {
+      protocolVersion: PROTOCOL_VERSION,
+      changes: changesWithout("card-projects") ?? [],
+    });
+    const current = await connectClient(grant, {
+      protocolVersion: PROTOCOL_VERSION,
+      changes: CONTRACT_CHANGES.names,
+    });
+    const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+    const olderDecoder = cardSchema.omit({ projects: true }).strict();
+    const { projects: _projects, ...withoutProjects } = card;
+    expect(olderDecoder.parse((await older.invoke("inf:cards:list", []))[0])).toEqual(
+      withoutProjects,
+    );
+    expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+    expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
+    at.events.emit("inf:cards", [card]);
+    const olderPush = await older.push((push) => push.channel === "inf:cards");
+    expect(olderDecoder.parse((olderPush.payload as unknown[])[0])).toEqual(withoutProjects);
+    expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    await older.close();
     await current.close();
     await phone.close();
   });

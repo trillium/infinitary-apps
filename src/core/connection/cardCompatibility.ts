@@ -238,6 +238,9 @@ export const CARD_ANSWERED_BY_CREWMATE = contractChange("card-answered-by-crewma
 /** A card's origin line naming a reply's source card and carrying `cardId` (`card-asked-replied.md`). */
 export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 
+/** The projects a first mate card's head names (`card-projects.md`). */
+export const CARD_PROJECTS = contractChange("card-projects");
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -505,6 +508,8 @@ export type CardReads = {
   fseventsdAutomatic?: boolean;
   /** Whether the view reads `kind: "replied"` and `cardId` on `Card.asked` (`CARD_ASKED_REPLIED`). */
   askedReplied?: boolean;
+  /** Whether the view reads a first mate card's `projects` (`CARD_PROJECTS`). */
+  projects?: boolean;
 };
 
 function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
@@ -532,9 +537,11 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       answeredBy,
       actions,
       asked,
+      projects,
       ...card
     }) => ({
       ...card,
+      ...(reads.projects && projects !== undefined ? { projects } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),
       ...(!reads.planSteps && typeof card.body === "string"
         ? { body: withoutPlanStepsPanel(card.body) }
@@ -578,7 +585,8 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.planSteps === true &&
     reads.fseventsd === true &&
     reads.fseventsdAutomatic === true &&
-    reads.askedReplied === true
+    reads.askedReplied === true &&
+    reads.projects === true
   );
 }
 

@@ -169,6 +169,10 @@ const isolatedUnit = [
   // It puts its Electron stand-in in Node's module cache for the updater library.
   "src/main/host/macUpdateFeed.test.ts",
   "src/main/host/macUpdates.test.ts",
+  // Its LocalWindow mock must reach shellHome.ts, which a shared worker has
+  // already loaded unmocked after shell.localWindow.test.ts; then the real
+  // window waits on a door that never answers, and the mock leaks back the other way.
+  "src/main/shellHome.windowRuns.test.ts",
   "src/main/voice/voiceHelper.test.ts",
   "src/main/voice/voiceProtocol.test.ts",
   "src/main/work.test.ts",

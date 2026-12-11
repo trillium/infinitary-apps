@@ -274,15 +274,14 @@ extension PhoneJourney {
         XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A thread message reads in a strip: \(app.debugDescription)")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends a message's reading")
-        // The first mate's reply in the message box has a speaker of its own, with the same strip and Stop.
-        tapOnPhone(app.buttons["thread-return"])
+        // The first mate's reply in the message box has a speaker of its own, with the same strip and Stop; the
+        // message box stays beside the thread, so the card stays turned over.
         let replySpeaker = app.buttons["read-aloud-reply"]
         XCTAssertTrue(replySpeaker.waitForPresence(timeout: 10), "The message box's reply has a speaker: \(app.debugDescription)")
         tapOnPhone(replySpeaker)
         XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A message box reply reads in a strip: \(app.debugDescription)")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends the reply's reading")
-        tapOnPhone(cue)
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
         // INF-7045's plan, part 2: the answer's https address is a link that a tap opens in the browser; its comma and
         // the older public http address stay words.

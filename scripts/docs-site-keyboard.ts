@@ -59,6 +59,7 @@ export type KeyboardModules = {
     isCatalogCommand: (id: string) => boolean;
     bindingLabel: (binding: Binding, system: System) => string;
     keysOf: (bindings: unknown, id: string) => readonly Binding[];
+    MOVE_KEYS: Readonly<Record<string, string>>;
     commandEntry: (id: string, panels: readonly PanelCommand[]) => { label: string } | undefined;
   };
   keymap: {

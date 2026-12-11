@@ -7,6 +7,7 @@
 # Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.
 #
 # Left out:
+#   Cancel (cancel): Talon's own `escape` presses Escape, which cancels
 #   Press the note's Done or Got it (cards.done): it presses a card's button, which a spoken word never does
 #   End the card with none of its choices (cards.decline): it presses a card's button, which a spoken word never does
 #   Take or return browser control (browser.control): `window run` refuses it, and no key of it works while typing
@@ -21,9 +22,6 @@ app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
 os: mac
 -
 tag(): user.command_search
-
-escape:
-    key(ctrl-[)
 
 message focus:
     key(cmd-l)
@@ -68,28 +66,28 @@ region right:
     user.command_search("Go to the part of the window on the right")
 
 item left:
-    user.command_search("Move left")
+    key(left)
 
 item down:
-    key(ctrl-n)
+    key(down)
 
 item up:
-    key(ctrl-p)
+    key(up)
 
 item right:
-    user.command_search("Move right")
+    key(right)
 
 item top:
-    user.command_search("Move to the start")
+    key(home)
 
 item bottom:
-    user.command_search("Move to the end")
+    key(end)
 
 item page up:
-    user.command_search("Move up a page")
+    key(pageup)
 
 item page down:
-    user.command_search("Move down a page")
+    key(pagedown)
 
 crew browse:
     key(shift-cmd-c)

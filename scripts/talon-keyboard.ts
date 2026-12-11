@@ -17,6 +17,7 @@ import { REPO_ROOT } from "./moduleRunner.ts";
  */
 
 export const TALON_FILE = "talon/infinitary_vim.talon";
+export const TALON_PYTHON = "talon/infinitary.py";
 const PRESET = "vim";
 
 /**
@@ -28,8 +29,6 @@ const PRESET = "vim";
 export const BUNDLE_PATTERN = String.raw`/^com\.getinfinitary\.infinitary(\.dev)?$/`;
 
 type Chord = { key: string; meta?: boolean; ctrl?: boolean; alt?: boolean; shift?: boolean };
-/** The commands that press a card's button; `infinitary-axi window run` refuses them, and a misheard word must not answer a card either. */
-const CARD_BUTTONS = new Set(["cards.choice-1", "cards.choice-2", "cards.choice-3", "cards.choice-4", "cards.done", "cards.decline"]);
 
 type Binding = Chord & { second?: Chord; when?: "not-typing" };
 
@@ -80,105 +79,247 @@ function talonKeys(binding: Binding): string | null {
 }
 
 /**
- * How a spoken name reads: the app's label in lowercase words with nothing
- * Talon's speech forms would take for syntax. The label is the app's own
- * word for the command, so a person says what the window's list shows.
+ * What a person says for each command: the thing it acts on first, then the
+ * verb or state, as the community's own apps do (a `file save`, not a
+ * `save file`). The words are a table, not the app's labels, so a rewording
+ * of a label never changes what a person says. `phrase` marks a command
+ * that opens a field, where the words said after it are typed.
  */
-export function spokenName(label: string): string {
-  return label
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+export const SPOKEN: Readonly<Record<string, { words: string; phrase?: true }>> = {
+  "focus.main-message": { words: "message focus" },
+  "focus.card-reply": { words: "reply focus" },
+  "focus.card-body": { words: "body focus" },
+  "focus.card-actions": { words: "buttons focus" },
+  "cards.choice-1": { words: "choice one" },
+  "cards.choice-2": { words: "choice two" },
+  "cards.choice-3": { words: "choice three" },
+  "cards.choice-4": { words: "choice four" },
+  "regions.next": { words: "region next" },
+  "regions.previous": { words: "region previous" },
+  "regions.left": { words: "region left" },
+  "regions.down": { words: "region down" },
+  "regions.up": { words: "region up" },
+  "regions.right": { words: "region right" },
+  "move.left": { words: "item left" },
+  "move.down": { words: "item down" },
+  "move.up": { words: "item up" },
+  "move.right": { words: "item right" },
+  "move.first": { words: "item top" },
+  "move.last": { words: "item bottom" },
+  "move.page-up": { words: "item page up" },
+  "move.page-down": { words: "item page down" },
+  "crew.browse": { words: "crew browse" },
+  "computers.previous": { words: "computer previous" },
+  "computers.next": { words: "computer next" },
+  "project-focus.open": { words: "project focus", phrase: true },
+  "project-focus.clear": { words: "project clear" },
+  "first-mates.open": { words: "first mate switch" },
+  "cards.previous": { words: "card previous" },
+  "cards.next": { words: "card next" },
+  "cards.next-new": { words: "card next new" },
+  "cards.view": { words: "card list toggle" },
+  "views.left": { words: "view left" },
+  "views.right": { words: "view right" },
+  "cards.minimize": { words: "card aside" },
+  "cards.minimize-all": { words: "card aside all" },
+  "cards.done": { words: "card done" },
+  "cards.decline": { words: "card decline" },
+  "cards.maximize": { words: "card full" },
+  "cards.find": { words: "card find", phrase: true },
+  "cards.find-next": { words: "match next" },
+  "cards.find-previous": { words: "match previous" },
+  "cards.find-or-task": { words: "card search", phrase: true },
+  "cards.cursor": { words: "card cursor" },
+  "cards.select-words": { words: "card select" },
+  "cards.next-revision": { words: "revision next" },
+  "cards.next-question": { words: "question next" },
+  "cards.previous-question": { words: "question previous" },
+  "cards.unanswered-question": { words: "question next open" },
+  "cards.point-at": { words: "card point" },
+  "viewer.save-picture": { words: "picture save" },
+  "cards.thread": { words: "thread toggle" },
+  "cards.thread-new": { words: "thread new" },
+  "cards.sound": { words: "sound toggle" },
+  "cards.show-info": { words: "tab info" },
+  "cards.show-cards": { words: "tab cards" },
+  "cards.show-files": { words: "tab files" },
+  "cards.show-activity": { words: "tab activity" },
+  "cards.show-crewmate": { words: "tab crewmate" },
+  "cards.show-browser": { words: "tab browser" },
+  "cards.next-tab": { words: "tab next" },
+  "cards.previous-tab": { words: "tab previous" },
+  "browser.control": { words: "browser control" },
+  "browser.address": { words: "browser address", phrase: true },
+  "browser.page": { words: "browser page" },
+  "browser.card": { words: "card back" },
+  "task.move-computer": { words: "task move computer" },
+  "task.close-done": { words: "task close" },
+  "task.edit-tags": { words: "tag edit" },
+  "panel:now/find": { words: "task find", phrase: true },
+  "panel:now/board": { words: "board open" },
+  "panel:now/board-find": { words: "board find", phrase: true },
+  "panel:now/board-backlog": { words: "board backlog" },
+  "panel:now/board-done": { words: "board done" },
+  "panel:now/board-dropped": { words: "board dropped" },
+  "panel:now/collapse-parts": { words: "parts collapse" },
+  "panel:now/expand-parts": { words: "parts expand" },
+  "panel:now/tag-filter": { words: "tag filter", phrase: true },
+  "panel:now/group": { words: "task group" },
+  "panel:now/board-tags": { words: "board tags" },
+  "panel:now/board-move": { words: "board move" },
+  "panel:knowledge/open": { words: "knowledge open" },
+  "settings.open": { words: "settings open" },
+  "settings.keyboard": { words: "settings keyboard" },
+  "settings.panels": { words: "panel arrange" },
+  "updates.show": { words: "update show" },
+  "updates.later": { words: "update later" },
+  "updates.now": { words: "update now" },
+  "updates.check": { words: "update check" },
+  "updates.home": { words: "update home" },
+  "whats-new.show": { words: "news show" },
+  "feedback.start": { words: "feedback send" },
+  "firstmate.reply": { words: "conversation open" },
+  "message.take-back": { words: "message revert" },
+  "settings.runbooks": { words: "runbooks open" },
+  "runbooks.open-folder": { words: "runbooks folder" },
+  "settings.usage": { words: "usage open" },
+  "settings.automation": { words: "automation open" },
+  "settings.integrations": { words: "integrations open" },
+  "settings.secrets": { words: "secrets open" },
+  "secrets.move": { words: "secrets move" },
+  "projects.move-from-firstmate": { words: "setup migrate" },
+  "automation.pause-all": { words: "automation pause" },
+  "ambient.toggle": { words: "music toggle" },
+  "ambient.style": { words: "music choose" },
+  "crew-grouping.toggle": { words: "crew group toggle" },
+  "usage.unit": { words: "usage units" },
+  "usage.wrapped": { words: "wrapped open" },
+  "allowance.recheck": { words: "allowance check" },
+  "allowance.reader": { words: "allowance reader" },
+  "allowance.budget": { words: "budget set" },
+  "models.check": { words: "model check" },
+  "devices.update-now": { words: "computer update" },
+  "devices.try-again": { words: "computer retry" },
+  "cards.go-to": { words: "card pick", phrase: true },
+};
+
+/** Words a spoken name may not start with: a verb first is the shape the table avoids. */
+const VERB_FIRST = new Set([
+  "go", "to", "the", "show", "open", "move", "focus", "switch", "find", "put", "make", "set", "check",
+]);
+/** Words that end the user's phrase for the abort hook of the captain's Talon setup, so a command ending in one never runs. */
+const ABORT_ENDINGS = new Set(["cancel", "canceled", "castle"]);
+/** Words Talon already presses as a key: a command spoken as just one would stop pressing it. */
+const BARE_KEY_WORDS = new Set(["page up", "page down", "escape", "tab", "end", "home", "space", "enter", "return", "delete"]);
+
+/** The failures a spoken name can have, or none. */
+export function spokenProblem(words: string): string | null {
+  const parts = words.split(" ");
+  if (!/^[a-z]+( [a-z]+){1,2}$/.test(words)) return "is not two or three lowercase words";
+  if (VERB_FIRST.has(parts[0] ?? "")) return `starts with the verb "${parts[0]}", not the thing it acts on`;
+  if (ABORT_ENDINGS.has(parts.at(-1) ?? "")) return `ends in "${parts.at(-1)}", which the abort hook takes`;
+  if (BARE_KEY_WORDS.has(words)) return "is a key word Talon already presses";
+  return null;
 }
 
 export type TalonCommand = {
   id: string;
   spoken: string;
-  /** `keys`: press a key that works while typing; `search`: say its name to command search, which has no not-typing gate. */
+  /** `keys`: press a key that works while typing; `search`: open command search and type the label for the person to choose from. */
   how: "keys" | "search";
   keys?: string;
   label: string;
+  /** The words said after the command are typed into the field its key opens. */
+  phrase: boolean;
 };
 
 export type Skipped = { id: string; label: string; why: string };
 
 type Extra = {
   windowRun: { windowRunRefusal: (id: string, panels?: readonly unknown[]) => string | null };
-  rows: {
-    commandRows: (
-      query: string,
-      refusal: (id: string) => string | null,
-      bindings: unknown,
-      sections: Record<string, boolean>,
-      panels: readonly unknown[],
-    ) => { id: string; label: string }[];
-  };
 };
+
+/** Commands that press a card's button and are never spoken: a misheard word must not close a card. The four choice keys are spoken (the captain's MacBook map already speaks them). */
+const CARD_BUTTONS = new Set(["cards.done", "cards.decline"]);
+/** Commands Talon already has words for: community's zoom words press the same Mac keys. */
+const COMMUNITY_HAS = new Map([
+  ["size.larger", "community's `zoom in` presses it"],
+  ["size.smaller", "community's `zoom out` presses it"],
+  ["size.reset", "community's `zoom reset` presses it"],
+]);
 
 /**
  * Every command the Vim preset gives a window command or an app panel's
  * command, as a Talon command: its first key that works while typing, else
- * its name said to command search (⌘K, the label, Enter).
+ * command search opened with its label typed, for the person to pick.
  *
  * "When not typing" has no Talon equivalent, since Talon cannot see whether
  * a text field has focus, so a key that works only when not typing is never
  * sent. Command search takes any command by name wherever focus is, which
- * makes the gate unnecessary rather than guessed.
+ * makes the gate unnecessary rather than guessed. The label is typed and
+ * Enter is left to the person, so a search that did not open types words
+ * into a message but never sends them.
  */
 export function talonCommands(
   modules: KeyboardModules,
   extra: Extra,
-): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string } {
+): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string; escapeKeys: string | null } {
   const panels = ownPanelCommands(modules);
   const saved = modules.keymap.presetKeymap(PRESET);
   const bindings = modules.keymap.resolveBindings(saved, panels, "mac");
   const { keysOf, allCommandIds, isCatalogCommand, KEYBOARD_COMMANDS, commandEntry } = modules.keyboard;
 
-  const typingSafe = (id: string): { binding: Binding; keys: string } | null => {
+  const typingSafe = (id: string): string | null => {
     for (const binding of keysOf(bindings, id) as readonly Binding[]) {
       if (binding.when === "not-typing") continue;
       const keys = talonKeys(binding);
-      if (keys !== null) return { binding, keys };
+      if (keys !== null) return keys;
     }
     return null;
   };
 
-  const search = typingSafe("commands.search");
-  if (search === null) throw new Error("The Vim preset gives command search no key that works while typing");
+  const searchKeys = typingSafe("commands.search");
+  if (searchKeys === null) throw new Error("The Vim preset gives command search no key that works while typing");
 
   const commands: TalonCommand[] = [];
   const skipped: Skipped[] = [];
   for (const id of allCommandIds(panels)) {
-    if (id === "commands.search") continue;
+    if (id === "commands.search" || id === "cancel") continue;
     const catalog = isCatalogCommand(id) ? KEYBOARD_COMMANDS[id] : undefined;
     const label = commandEntry(id, panels)?.label ?? id;
     // Message-field commands edit what is typed; they are not window commands and have no place in speech.
     if (catalog && catalog.scope !== "window") continue;
     if (catalog?.section) continue;
 
-    // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.
-    const refusal = extra.windowRun.windowRunRefusal(id, panels);
+    const community = COMMUNITY_HAS.get(id);
+    if (community !== undefined) {
+      skipped.push({ id, label, why: community });
+      continue;
+    }
     if (CARD_BUTTONS.has(id)) {
       skipped.push({ id, label, why: "it presses a card's button, which a spoken word never does" });
       continue;
     }
-    const direct = typingSafe(id);
-    if (direct !== null) {
-      commands.push({ id, spoken: spokenName(label), how: "keys", keys: direct.keys, label });
-      continue;
-    }
-    if (refusal !== null) {
+    // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.
+    const refusal = extra.windowRun.windowRunRefusal(id, panels);
+    const keys = typingSafe(id);
+    if (keys === null && refusal !== null) {
       skipped.push({ id, label, why: "`window run` refuses it, and no key of it works while typing" });
       continue;
     }
-    // Command search lists every window command by name, first match first, so a name another command's words also hold would run that one.
-    const first = extra.rows.commandRows(label, () => null, bindings, {}, panels)[0];
-    if (first?.id !== id) {
-      skipped.push({ id, label, why: `command search finds ${first?.id ?? "nothing"} first for its name` });
-      continue;
-    }
-    commands.push({ id, spoken: spokenName(label), how: "search", label });
+    const spoken = SPOKEN[id];
+    if (spoken === undefined) throw new Error(`${id} has no spoken words: add it to SPOKEN in scripts/talon-keyboard.ts`);
+    const problem = spokenProblem(spoken.words);
+    if (problem !== null) throw new Error(`${id} is spoken "${spoken.words}", which ${problem}`);
+    // A phrase is typed into the field a key opens; command search only opens a list, so a by-name command takes none.
+    commands.push({
+      id,
+      spoken: spoken.words,
+      how: keys === null ? "search" : "keys",
+      ...(keys === null ? {} : { keys }),
+      label,
+      phrase: spoken.phrase === true && keys !== null,
+    });
   }
 
   const seen = new Map<string, string>();
@@ -186,36 +327,65 @@ export function talonCommands(
     const other = seen.get(command.spoken);
     if (other !== undefined) throw new Error(`${command.id} and ${other} are both spoken "${command.spoken}"`);
     seen.set(command.spoken, command.id);
-    if (command.spoken === "") throw new Error(`${command.id} has no words to speak`);
   }
-  return { commands, skipped, searchKeys: search.keys };
+  // Under Vim the cancel key is ⌃[, so the word Talon already presses for Escape would not cancel here.
+  return { commands, skipped, searchKeys, escapeKeys: typingSafe("cancel") };
 }
 
-/** The whole .talon file. */
+/** The context both generated files hold, so no command or action fires outside the app. */
+const CONTEXT_LINES = [`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"];
+
+/** The .talon file. */
 export function talonFile(modules: KeyboardModules, extra: Extra): string {
-  const { commands, skipped, searchKeys } = talonCommands(modules, extra);
+  const { commands, skipped, escapeKeys } = talonCommands(modules, extra);
   const lines = [
     "# Written by node scripts/talon-keyboard.ts from the app's own command list and the Vim preset. Do not edit by hand.",
-    "# Fork only (docs/keyboard.md, \"Talon voice commands\"). Install: copy this file into ~/.talon/user/.",
+    '# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file and infinitary.py into ~/.talon/user/infinitary/.',
     "#",
+    "# Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.",
     "# A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.",
-    "# Such a command is said to command search instead, which runs it wherever focus is.",
+    "# Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.",
     "# Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.",
-    ...(skipped.length
-      ? ["#", "# Left out:", ...skipped.map((s) => `#   ${s.label} (${s.id}): ${s.why}`)]
-      : []),
-    `app.bundle: ${BUNDLE_PATTERN}`,
-    "os: mac",
+    ...(skipped.length ? ["#", "# Left out:", ...skipped.map((s) => `#   ${s.label} (${s.id}): ${s.why}`)] : []),
+    ...CONTEXT_LINES,
     "-",
+    "tag(): user.command_search",
     "",
+    ...(escapeKeys ? ["escape:", `    key(${escapeKeys})`, ""] : []),
   ];
   for (const c of commands) {
-    lines.push(`${c.spoken}:`);
-    if (c.how === "keys") lines.push(`    key(${c.keys})`);
-    else lines.push(`    key(${searchKeys})`, "    sleep(200ms)", `    insert("${c.label.replace(/["\\]/g, "\\$&")}")`, "    key(enter)");
+    lines.push(c.phrase ? `${c.spoken} [<user.text>]:` : `${c.spoken}:`);
+    if (c.how === "keys") {
+      lines.push(`    key(${c.keys})`);
+      if (c.phrase) lines.push("    sleep(200ms)", '    insert(user.text or "")');
+    } else lines.push(`    user.command_search("${c.label.replace(/["\\]/g, "\\$&")}")`);
     lines.push("");
   }
   return lines.join("\n");
+}
+
+/** The Python file that gives the community's command search tag its action inside the app: ⌘K, then the words typed, nothing sent. */
+export function talonPython(modules: KeyboardModules, extra: Extra): string {
+  const { searchKeys } = talonCommands(modules, extra);
+  return [
+    "# Written by node scripts/talon-keyboard.ts. Do not edit by hand. Fork only (docs/keyboard.md, \"Talon voice commands\").",
+    "from talon import Context, actions",
+    "",
+    "ctx = Context()",
+    "ctx.matches = r\"\"\"",
+    ...CONTEXT_LINES,
+    "\"\"\"",
+    "",
+    "",
+    '@ctx.action_class("user")',
+    "class UserActions:",
+    '    def command_search(command: str = ""):',
+    `        actions.key("${searchKeys}")`,
+    "        if command:",
+    '            actions.sleep("200ms")',
+    "            actions.insert(command)",
+    "",
+  ].join("\n");
 }
 
 /** Loads what the generator reads beyond the Keyboard page's own modules. */
@@ -223,10 +393,7 @@ export async function loadExtra(): Promise<{ modules: KeyboardModules; extra: Ex
   const { openModuleRunner } = await import("./moduleRunner.ts");
   const { modules, close } = await loadKeyboardModules();
   const runner = await openModuleRunner();
-  const extra = {
-    windowRun: await runner.import<Extra["windowRun"]>("/src/shared/windowRun.ts"),
-    rows: await runner.import<Extra["rows"]>("/src/renderer/src/app/commandRows.ts"),
-  } as Extra;
+  const extra = { windowRun: await runner.import<Extra["windowRun"]>("/src/shared/windowRun.ts") };
   return {
     modules,
     extra,
@@ -239,13 +406,18 @@ export async function loadExtra(): Promise<{ modules: KeyboardModules; extra: Ex
 
 if (process.argv[1]?.endsWith("talon-keyboard.ts")) {
   const { modules, extra, close } = await loadExtra();
-  const file = talonFile(modules, extra);
+  const files = [
+    { path: TALON_FILE, text: talonFile(modules, extra) },
+    { path: TALON_PYTHON, text: talonPython(modules, extra) },
+  ];
   await close();
-  const full = join(REPO_ROOT, TALON_FILE);
-  if (!process.argv.includes("--check")) {
-    mkdirSync(dirname(full), { recursive: true });
-    writeFileSync(full, file);
-  } else if (!existsSync(full) || readFileSync(full, "utf8") !== file) {
-    throw staleGeneratedFile(TALON_FILE, "node scripts/talon-keyboard.ts");
+  for (const { path, text } of files) {
+    const full = join(REPO_ROOT, path);
+    if (!process.argv.includes("--check")) {
+      mkdirSync(dirname(full), { recursive: true });
+      writeFileSync(full, text);
+    } else if (!existsSync(full) || readFileSync(full, "utf8") !== text) {
+      throw staleGeneratedFile(path, "node scripts/talon-keyboard.ts");
+    }
   }
 }

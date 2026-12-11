@@ -6,7 +6,7 @@
 
 ## What
 
-scripts/talon-keyboard.ts writes talon/infinitary_vim.talon from the app's own command list and the Vim preset, scoped by a bundle id pattern that matches the release and the fork's .dev build; a `--check` step of pnpm check keeps it in step.
+scripts/talon-keyboard.ts writes talon/infinitary_vim.talon and talon/infinitary.py from the app's own command list and the Vim preset, scoped by a bundle id pattern that matches the release and the fork's .dev build; a `--check` step of pnpm check keeps it in step.
 
 ## Why
 
@@ -14,7 +14,7 @@ The captain drives the app by voice through Talon; the commands must come from t
 
 ## Where it lives
 
-scripts/talon-keyboard.ts, talon/infinitary_vim.talon, tests/talon-keyboard.test.ts, docs/keyboard.md
+scripts/talon-keyboard.ts, talon/infinitary_vim.talon, talon/infinitary.py, tests/talon-keyboard.test.ts, docs/keyboard.md
 
 ## Checked against upstream
 

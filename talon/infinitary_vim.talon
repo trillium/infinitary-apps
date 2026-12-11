@@ -1,531 +1,346 @@
 # Written by node scripts/talon-keyboard.ts from the app's own command list and the Vim preset. Do not edit by hand.
-# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file into ~/.talon/user/.
+# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file and infinitary.py into ~/.talon/user/infinitary/.
 #
+# Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.
 # A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.
-# Such a command is said to command search instead, which runs it wherever focus is.
+# Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.
 # Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.
 #
 # Left out:
-#   Press the recommended choice (cards.choice-1): it presses a card's button, which a spoken word never does
-#   Press the second choice (cards.choice-2): it presses a card's button, which a spoken word never does
-#   Press the third choice (cards.choice-3): it presses a card's button, which a spoken word never does
-#   Press the fourth choice (cards.choice-4): it presses a card's button, which a spoken word never does
 #   Press the note's Done or Got it (cards.done): it presses a card's button, which a spoken word never does
 #   End the card with none of its choices (cards.decline): it presses a card's button, which a spoken word never does
 #   Take or return browser control (browser.control): `window run` refuses it, and no key of it works while typing
-#   Back to the card (browser.card): command search finds cards.minimize-all first for its name
 #   Update later (updates.later): `window run` refuses it, and no key of it works while typing
 #   Update now (updates.now): `window run` refuses it, and no key of it works while typing
 #   Revert your last message (message.take-back): `window run` refuses it, and no key of it works while typing
 #   Pause all automations (automation.pause-all): `window run` refuses it, and no key of it works while typing
-#   Go to a card (cards.go-to): command search finds focus.card-reply first for its name
+#   Make everything larger (size.larger): community's `zoom in` presses it
+#   Make everything smaller (size.smaller): community's `zoom out` presses it
+#   Return to the usual size (size.reset): community's `zoom reset` presses it
 app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
 os: mac
 -
+tag(): user.command_search
 
-go to the main message:
-    key(cmd-l)
-
-go to the cards reply:
-    key(shift-cmd-l)
-
-go to the cards body:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the card's body")
-    key(enter)
-
-go to the cards buttons:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the card's buttons")
-    key(enter)
-
-go to the next part of the window:
-    key(f6)
-
-go to the previous part of the window:
-    key(shift-f6)
-
-go to the part of the window on the left:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the part of the window on the left")
-    key(enter)
-
-go to the part of the window below:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the part of the window below")
-    key(enter)
-
-go to the part of the window above:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the part of the window above")
-    key(enter)
-
-go to the part of the window on the right:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the part of the window on the right")
-    key(enter)
-
-move left:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move left")
-    key(enter)
-
-move down:
-    key(ctrl-n)
-
-move up:
-    key(ctrl-p)
-
-move right:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move right")
-    key(enter)
-
-move to the start:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move to the start")
-    key(enter)
-
-move to the end:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move to the end")
-    key(enter)
-
-move up a page:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move up a page")
-    key(enter)
-
-move down a page:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move down a page")
-    key(enter)
-
-cancel:
+escape:
     key(ctrl-[)
 
-browse crew:
+message focus:
+    key(cmd-l)
+
+reply focus:
+    key(shift-cmd-l)
+
+body focus:
+    user.command_search("Go to the card's body")
+
+buttons focus:
+    user.command_search("Go to the card's buttons")
+
+choice one:
+    key(cmd-1)
+
+choice two:
+    key(cmd-2)
+
+choice three:
+    key(cmd-3)
+
+choice four:
+    key(cmd-4)
+
+region next:
+    key(f6)
+
+region previous:
+    key(shift-f6)
+
+region left:
+    user.command_search("Go to the part of the window on the left")
+
+region down:
+    user.command_search("Go to the part of the window below")
+
+region up:
+    user.command_search("Go to the part of the window above")
+
+region right:
+    user.command_search("Go to the part of the window on the right")
+
+item left:
+    user.command_search("Move left")
+
+item down:
+    key(ctrl-n)
+
+item up:
+    key(ctrl-p)
+
+item right:
+    user.command_search("Move right")
+
+item top:
+    user.command_search("Move to the start")
+
+item bottom:
+    user.command_search("Move to the end")
+
+item page up:
+    user.command_search("Move up a page")
+
+item page down:
+    user.command_search("Move down a page")
+
+crew browse:
     key(shift-cmd-c)
 
-previous work computers:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Previous work computers")
-    key(enter)
+computer previous:
+    user.command_search("Previous work computers")
 
-next work computers:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Next work computers")
-    key(enter)
+computer next:
+    user.command_search("Next work computers")
 
-focus on a project:
+project focus [<user.text>]:
     key(shift-cmd-p)
-
-show all projects:
-    key(cmd-k)
     sleep(200ms)
-    insert("Show all projects")
-    key(enter)
+    insert(user.text or "")
 
-switch first mate:
+project clear:
+    user.command_search("Show all projects")
+
+first mate switch:
     key(cmd-i)
 
-show the previous card:
+card previous:
     key(shift-cmd-[)
 
-show the next card:
+card next:
     key(shift-cmd-])
 
-show the next new card:
+card next new:
     key(alt-shift-cmd-])
 
-switch between the card stack and the card list:
+card list toggle:
     key(shift-cmd-u)
 
-show the view on the left:
+view left:
     key(alt-cmd-left)
 
-show the view on the right:
+view right:
     key(alt-cmd-right)
 
-put card aside:
+card aside:
     key(shift-cmd-m)
 
-put every card aside or bring them back:
+card aside all:
     key(alt-shift-cmd-m)
 
-maximize or restore card:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Maximize or restore card")
-    key(enter)
+card full:
+    user.command_search("Maximize or restore card")
 
-find in this card:
+card find [<user.text>]:
     key(cmd-f)
+    sleep(200ms)
+    insert(user.text or "")
 
-find next match:
+match next:
     key(cmd-g)
 
-find previous match:
+match previous:
     key(shift-cmd-g)
 
-find in this card or a task:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Find in this card or a task")
-    key(enter)
+card search:
+    user.command_search("Find in this card or a task")
 
-move a cursor in the card:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move a cursor in the card")
-    key(enter)
+card cursor:
+    user.command_search("Move a cursor in the card")
 
-select words in the card:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Select words in the card")
-    key(enter)
+card select:
+    user.command_search("Select words in the card")
 
-go to the next revised area:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the next revised area")
-    key(enter)
+revision next:
+    user.command_search("Go to the next revised area")
 
-go to the next question:
+question next:
     key(cmd-j)
 
-go to the previous question:
+question previous:
     key(shift-cmd-j)
 
-go to the next unanswered question:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the next unanswered question")
-    key(enter)
+question next open:
+    user.command_search("Go to the next unanswered question")
 
-point at a part of the card:
+card point:
     key(shift-cmd-a)
 
-save what the viewer shows:
+picture save:
     key(cmd-s)
 
-show or hide the cards thread:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show or hide the card's thread")
-    key(enter)
+thread toggle:
+    user.command_search("Show or hide the card's thread")
 
-go to the threads new messages:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Go to the thread's new messages")
-    key(enter)
+thread new:
+    user.command_search("Go to the thread's new messages")
 
-play or pause the cards sound:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Play or pause the card's sound")
-    key(enter)
+sound toggle:
+    user.command_search("Play or pause the card's sound")
 
-show info:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Info")
-    key(enter)
+tab info:
+    user.command_search("Show Info")
 
-show cards:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Cards")
-    key(enter)
+tab cards:
+    user.command_search("Show Cards")
 
-show files:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Files")
-    key(enter)
+tab files:
+    user.command_search("Show Files")
 
-show activity:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Activity")
-    key(enter)
+tab activity:
+    user.command_search("Show Activity")
 
-show crewmate:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Crewmate")
-    key(enter)
+tab crewmate:
+    user.command_search("Show Crewmate")
 
-go to the browsers address:
+browser address [<user.text>]:
     key(alt-cmd-l)
-
-go to the browser page:
-    key(cmd-k)
     sleep(200ms)
-    insert("Go to the browser page")
-    key(enter)
+    insert(user.text or "")
 
-move the task to another computer:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move the task to another computer")
-    key(enter)
+browser page:
+    user.command_search("Go to the browser page")
 
-close the task as done:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Close the task as done")
-    key(enter)
+card back:
+    user.command_search("Back to the card")
 
-edit the tasks tags:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Edit the task's tags")
-    key(enter)
+task move computer:
+    user.command_search("Move the task to another computer")
 
-show browser:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show Browser")
-    key(enter)
+task close:
+    user.command_search("Close the task as done")
 
-next tab:
+tag edit:
+    user.command_search("Edit the task's tags")
+
+tab browser:
+    user.command_search("Show Browser")
+
+tab next:
     key(ctrl-tab)
 
-previous tab:
+tab previous:
     key(ctrl-shift-tab)
 
-find a task:
+task find [<user.text>]:
     key(shift-cmd-f)
+    sleep(200ms)
+    insert(user.text or "")
 
-open task board:
+board open:
     key(cmd-b)
 
-find on task board:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Find on task board")
-    key(enter)
+board find:
+    user.command_search("Find on task board")
 
-show the backlog:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show the backlog")
-    key(enter)
+board backlog:
+    user.command_search("Show the backlog")
 
-show done tasks:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show done tasks")
-    key(enter)
+board done:
+    user.command_search("Show done tasks")
 
-show dropped tasks:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show dropped tasks")
-    key(enter)
+board dropped:
+    user.command_search("Show dropped tasks")
 
-collapse all parts:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Collapse all parts")
-    key(enter)
+parts collapse:
+    user.command_search("Collapse all parts")
 
-expand all parts:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Expand all parts")
-    key(enter)
+parts expand:
+    user.command_search("Expand all parts")
 
-filter tasks by tag:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Filter tasks by tag")
-    key(enter)
+tag filter:
+    user.command_search("Filter tasks by tag")
 
-group tasks:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Group tasks")
-    key(enter)
+task group:
+    user.command_search("Group tasks")
 
-show tasks by tag:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show tasks by tag")
-    key(enter)
+board tags:
+    user.command_search("Show tasks by tag")
 
-move the selected task:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Move the selected task")
-    key(enter)
+board move:
+    user.command_search("Move the selected task")
 
-open knowledge:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Knowledge")
-    key(enter)
+knowledge open:
+    user.command_search("Open Knowledge")
 
-open settings:
+settings open:
     key(cmd-,)
 
-open keyboard settings:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Keyboard settings")
-    key(enter)
+settings keyboard:
+    user.command_search("Open Keyboard settings")
 
-arrange panels:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Arrange panels")
-    key(enter)
+panel arrange:
+    user.command_search("Arrange panels")
 
-show available update:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show available update")
-    key(enter)
+update show:
+    user.command_search("Show available update")
 
-check for updates:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Check for updates")
-    key(enter)
+update check:
+    user.command_search("Check for updates")
 
-update the first mates computer:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Update the first mate's computer")
-    key(enter)
+update home:
+    user.command_search("Update the first mate's computer")
 
-show whats new:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Show what's new")
-    key(enter)
+news show:
+    user.command_search("Show what's new")
 
-send feedback:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Send feedback")
-    key(enter)
+feedback send:
+    user.command_search("Send feedback")
 
-open the conversation:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open the conversation")
-    key(enter)
+conversation open:
+    user.command_search("Open the conversation")
 
-open runbooks:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Runbooks")
-    key(enter)
+runbooks open:
+    user.command_search("Open Runbooks")
 
-open your runbooks folder:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open your runbooks folder")
-    key(enter)
+runbooks folder:
+    user.command_search("Open your runbooks folder")
 
-open usage:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Usage")
-    key(enter)
+usage open:
+    user.command_search("Open Usage")
 
-open automation:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Automation")
-    key(enter)
+automation open:
+    user.command_search("Open Automation")
 
-open integrations:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Integrations")
-    key(enter)
+integrations open:
+    user.command_search("Open Integrations")
 
-migrate a kunchenguid firstmate setup:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Migrate a kunchenguid/firstmate setup")
-    key(enter)
+setup migrate:
+    user.command_search("Migrate a kunchenguid/firstmate setup")
 
-play or stop ambient music:
+music toggle:
     key(alt-cmd-p)
 
-choose ambient music:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Choose ambient music")
-    key(enter)
+music choose:
+    user.command_search("Choose ambient music")
 
-group crew animation by project or by computer:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Group crew animation by project or by computer")
-    key(enter)
+crew group toggle:
+    user.command_search("Group crew animation by project or by computer")
 
-switch usage units:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Switch Usage units")
-    key(enter)
+usage units:
+    user.command_search("Switch Usage units")
 
-open wrapped:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Open Wrapped")
-    key(enter)
+wrapped open:
+    user.command_search("Open Wrapped")
 
-recheck allowance:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Recheck allowance")
-    key(enter)
+allowance check:
+    user.command_search("Recheck allowance")
 
-set an allowance reader:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Set an allowance reader")
-    key(enter)
+allowance reader:
+    user.command_search("Set an allowance reader")
 
-set a spending budget:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Set a spending budget")
-    key(enter)
+budget set:
+    user.command_search("Set a spending budget")
 
-check for new models:
-    key(cmd-k)
-    sleep(200ms)
-    insert("Check for new models")
-    key(enter)
+model check:
+    user.command_search("Check for new models")
 
-make everything larger:
-    key(cmd-=)
-
-make everything smaller:
-    key(cmd--)
-
-return to the usual size:
-    key(cmd-0)
+card pick:
+    user.command_search("Go to a card")

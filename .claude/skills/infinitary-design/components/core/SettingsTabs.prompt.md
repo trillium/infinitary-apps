@@ -1,4 +1,5 @@
 Settings' tabs: one vertical column on the left of the Settings page, the shown section beside it.
+Below 640 px (`PHONE_LAYOUT_BELOW_PX`) the column is not drawn: Settings is a list of sections, then one section's page at the full width (`components/devices/PhoneView.prompt.md`, "In a browser").
 
 **The page.**
 The page is one centred column the width of the widest section plus the tab column, and it stays the same width whichever tab is shown, so the tabs never move when the section changes.

@@ -47,7 +47,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   Every request and socket comes from loopback or the tailnet (`peerIsOurs`), or it is refused (`403`), whichever address it reached; a computer on the local network that routes to this Mac's Tailscale address is refused too.
 - **Any browser.**
   The door looks at no user agent: a phone's browser, an iPad's and a computer's are answered the same, under every other check here.
-  The page is the desk layout, not fitted to a phone's width, and the companion app remains the phone's own way in (`docs/ios.md`).
+  The page fits a phone's width ("A phone's width"), and the companion app remains the phone's own way in (`docs/ios.md`).
 - **The token.**
   Each run makes a new 192-bit token, held in the run's memory and never written by this Mac.
   The page reads it from the address's fragment, which a browser sends nowhere, and sends it as the socket's first frame.
@@ -69,6 +69,34 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
   The channels that are this computer's window's own (windows, system dialogs, folder pickers, microphone, Reset, Quit, joining another Mac) are answered with what a browser can honestly say, or refused with "This is not available in the web view".
   No plain HTTP listener is added for the connection or the pairing: this door is separate from `docs/connection.md`, which still refuses any request with an `Origin`.
+
+## A phone's width
+
+A browser narrower than the smallest Mac window (`PHONE_LAYOUT_BELOW_PX`, 640 px, against `SMALLEST_WINDOW.width` of 960; `src/shared/smallestWindow.ts`) draws the page for a phone, and a window at 960 px and up is as it was.
+The rules extend the iPhone app's (design skill `components/devices/PhoneView.prompt.md`, "In a browser").
+
+- **Settings is a list, then a page.**
+  Below 640 px Settings opens on one list, each row a section's name with a chevron at least 44 px tall: General, Appearance, Projects, Intelligence, Runbooks, Usage, Automation, Integrations and Devices, in the desktop's order, as the iPhone app lists them.
+  The panels' arrangement (the rails draw no panels there), Secrets (a secret typed over plain http) and Observe stay off the list, and so does Keyboard on a device with no keyboard.
+  A row opens that section's page at the full width, and Back, the top bar's button and Escape, returns to the list before it leaves Settings (`settingsBack`, `settingsPage` in the shell store).
+  A screen that asks for a section, such as a card's sign-in, opens its page directly.
+  At 640 px and up the tabs stand beside the page as before.
+  A row's control wraps below its words at phone width, so the words keep a readable column (`SettingRow`).
+- **No key hints where there is no keyboard.**
+  A device with no fine pointer and no hover (`(any-pointer: fine), (any-hover: hover)` matches nothing; `isTouchOnly`, `src/renderer/src/design/core/device.ts`) draws no key on a button, no key in a control's rest label, no key reminder, no next-keys strip, and the message box says "message your first mate" with no dictation key and draws no key-cap hint in its foot row; General's Dictation row keeps its switch and drops the button that names the key, since no key can be pressed there.
+  `commandKeys`, `Button` and the message box's `HintLine` hold this once, so a control that names its key needs no check of its own; a control still names its key to assistive technology.
+- **A wide table scrolls inside its card.**
+  On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.
+  The rule is in the card stylesheet the iPhone and Android apps' card hosts also carry (`CardHost.generated.js`), so a table scrolls there too.
+- **The page never raises the keyboard.**
+  On such a device focus is not landed in the message box by the page itself (the window's first frame, a card's close, Settings' return, `landLostFocus` and `HomePrompt`'s focus request), because the on-screen keyboard then covers the box and the card's buttons; only a tap in the box does, and sending by a tap keeps the caret in the box, as a chat app does.
+- **A card's height follows the page that shows.**
+  The card's cap and the stage's squeeze read `100dvh`, not `100vh`: a phone's browser keeps `vh` at the page with its toolbars away, so a card ran under the view switch and the last turn while they showed.
+- **The rails take no room.**
+  Below 640 px the panel rails are hidden: a browser draws no panels, and the create-your-own slot's 300 px left the first-run heading and every other line on the stage about a hundred pixels.
+- **The top bar** keeps 16 px at its start, not the 80 px a Mac keeps clear for its window buttons.
+
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back.
 
 ## A page that is not a secure context
 
@@ -140,9 +168,10 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 ## Not done
 
 - A pairing flow: the link and its code are shown in Settings, and nothing hands them to a phone on its own.
-- A page fitted to a phone's width: a phone is let in, but gets the desk layout.
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
+- Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - The window's own keys, system file pickers, dropped file paths, voice and notifications.
+- Three phone-width faults the fit left: card list titles cut to one word, the conversation filter wrapping inside its pill, and General's Version card ending a few points past the other cards.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

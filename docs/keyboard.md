@@ -739,6 +739,7 @@ The phone has no cursor or visual mode.
 ## Where focus lands
 
 The window opens with the caret in the main message, in every preset: `HomePrompt` focuses it before its first frame is drawn, with no card in front, no recording and no control already holding focus, so the first letters typed at launch are words, never a command or the first of two keys.
+A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
 It takes the keys before the first mate is ready too, since only a send waits for that (`docs/composer.md`, "At launch").
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
@@ -757,10 +758,11 @@ Command search is left out of the fact, because it gives focus back itself.
 
 When the control holding focus goes away, as when the shown card pages, is answered or is put aside, the lost-focus fallback (`guardLostFocus` in `src/renderer/src/app/focusRecovery.ts`) lands by that fact:
 
-1. Typing: the main message, its words and caret as they were.
+1. Typing: the main message, its words and caret as they were, except on a device with no fine pointer and no hover, which lands no focus in the message itself (`docs/web-view.md`, "A phone's width").
 2. Not typing: the shown card, whole and ringed, never one of its buttons, so a held Enter cannot answer it.
    While the card that takes its place is drawn but not ready, focus waits on the card area (`[data-stage]`), out of every field, and lands on the card once it is.
 3. Not typing and no card left, as when a key answers or puts aside the last card: the main message, in every preset, plain keys installed or not.
+   A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
    Escape in the main message still leaves it for the empty card area, where plain keys work ("Keys used when not typing").
 
 The card overlay's panel runs the same fallback (`docs/card-overlay.md`): focus lands on the shown card whole, typing or not, and its message box takes focus when no card is left, its caret at the end of its words, or when the panel opened with no card.
@@ -961,6 +963,7 @@ The empty reply field shows Go to the card's reply at its far end until it has f
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways: the task board's empty Find shows Find on task board's key at its far end until it has focus or words, its Backlog, Done · 7d and Dropped show Show the backlog's, Show done tasks' and Show dropped tasks' inside them after their counts, and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.
 A key the app holds fixed shows the same way (`fixedKeys`): Esc on Close the viewer, Back from Settings, Restore card (when Maximize or restore card has no key of its own), Abandon a recording, a model's Close in Settings → Intelligence, Close search and Close the project row; ← and → on Previous picture and Next picture; Enter on the message box's Submit; and Ctrl+W on Close window where the app draws its own window buttons.
+A device with no fine pointer and no hover, such as a phone's browser, draws no hint (`isTouchOnly`; `commandKeys` and `Button` leave the key out), no key reminder and no next-keys strip, and the message box leaves out the dictation key (`docs/web-view.md`, "A phone's width").
 Settings → Appearance's Size row writes the keys Make everything larger and Make everything smaller have now (`sizeKeysWords`).
 The app menu shows the size keys, Check for Updates…'s, Settings…'s, Keyboard Settings…'s and What’s New's keys through `menuAccelerator`.
 Every hint reads the installed map, the same keys the window resolves.

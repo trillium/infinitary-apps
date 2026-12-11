@@ -14,6 +14,7 @@ import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
 import { useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
+import { settingsBack } from "../settings/settingsBack";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
 import { cardReadyForCommands, cardStage } from "./cardStage";
@@ -210,7 +211,7 @@ export function App() {
         } else if (store.recording) {
           store.abandonRecording();
         } else if (store.view === "settings") {
-          store.setView("home");
+          settingsBack();
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
           leaveMessageField();
         }
@@ -309,7 +310,7 @@ export function App() {
       <TopBar
         view={view}
         onSettings={() => setView("settings")}
-        onBack={() => setView("home")}
+        onBack={settingsBack}
         backButtonRef={backButtonRef}
       />
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}

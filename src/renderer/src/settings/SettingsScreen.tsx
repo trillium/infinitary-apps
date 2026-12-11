@@ -5,6 +5,7 @@ import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
+import { usePhoneWidth, useTouchOnly } from "../design/core/device";
 import { hasShellPainted } from "../design/reveals";
 import { sectionWaitsForUpdate, showsSection, updateThereWords } from "../devices/viewWords";
 import type { SettingsSectionContribution } from "../plugins/contributions";
@@ -93,19 +94,51 @@ export function sectionsFor<T extends Pick<SettingsSectionContribution, "onAView
   return sections.filter((section) => showsSection(thisMac, section));
 }
 
+/**
+ * What the phone's list leaves out (docs/web-view.md, "A phone's width"): the
+ * iPhone app lists General, Appearance, Projects, Intelligence, Runbooks,
+ * Usage, Automation, Integrations and Devices (design skill
+ * `components/devices/PhoneView.prompt.md`), in the desktop's order. The
+ * panels' arrangement has no panels to arrange at that width, Secrets takes a
+ * secret typed where the link is plain http, and Observe is for a developer.
+ */
+const NOT_ON_A_PHONE: readonly string[] = ["panels", "secrets", "observe"];
+/** The keys' own page needs a keyboard, which a device with no fine pointer and no hover lacks. */
+const NEEDS_A_KEYBOARD = "keyboard";
+
+/** The sections a phone-width list offers, in the order given. */
+export function sectionsOnAPhone<T extends Pick<SettingsSectionContribution, "id">>(
+  sections: readonly T[],
+  touchOnly: boolean,
+): T[] {
+  return sections.filter(
+    (section) =>
+      !NOT_ON_A_PHONE.includes(section.id) && !(touchOnly && section.id === NEEDS_A_KEYBOARD),
+  );
+}
+
 export function SettingsScreen() {
   const thisMac = useShellStore((s) => s.thisMac);
   const offered = sectionsFor(
     useOfferedSections(useContributions(pluginHost.settingsSections)),
     thisMac,
   );
+  const phone = usePhoneWidth();
+  const touchOnly = useTouchOnly();
+  const pageOpen = useShellStore((s) => s.settingsPage);
   const requestedSection = useShellStore((s) => s.settingsSection);
   const [tabId, setTabId] = useState<string | null>(null);
   useEffect(() => {
     if (!requestedSection) return;
     setTabId(requestedSection);
+    // Another screen asked for this section: at a phone's width its page, not the list.
+    useShellStore.getState().setSettingsPage(true);
     useShellStore.getState().clearSettingsSection();
   }, [requestedSection]);
+  // The list and its page are for a phone's width alone; a window wider than that shows the tabs.
+  useEffect(() => {
+    if (!phone && pageOpen) useShellStore.getState().setSettingsPage(false);
+  }, [phone, pageOpen]);
   const previousTab = useRef<string | undefined>(undefined);
   const changed = useRef(hasShellPainted());
   const tab = offered.find((section) => section.id === tabId) ?? offered[0];
@@ -134,6 +167,18 @@ export function SettingsScreen() {
     setTabId(section.id);
     tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(section.id))}`)?.focus();
   };
+  if (phone && !pageOpen) {
+    return (
+      <SettingsList
+        sections={sectionsOnAPhone(offered, touchOnly)}
+        current={tabId}
+        onPick={(id) => {
+          setTabId(id);
+          useShellStore.getState().setSettingsPage(true);
+        }}
+      />
+    );
+  }
   return (
     <div
       data-screen-label="Settings"
@@ -161,29 +206,31 @@ export function SettingsScreen() {
       <div data-settings-column style={settingsColumnStyle()}>
         <SharingAsk />
         <div style={{ display: "flex", alignItems: "flex-start", gap: TAB_GAP_PX }}>
-          <div
-            ref={tabList}
-            role="tablist"
-            aria-label={m.settingsScreenSections()}
-            aria-orientation="vertical"
-            // One of the window's parts F6 moves between (app/regions.ts).
-            data-window-region="settings-tabs"
-            data-settings-tabs=""
-            onKeyDown={onTabKey}
-            style={{ flex: `0 0 ${TAB_COLUMN_PX}px`, width: TAB_COLUMN_PX }}
-          >
-            {offered.map((section) => (
-              <SettingsTab
-                key={section.id}
-                id={section.id}
-                domId={tabDomId(section.id)}
-                label={section.label}
-                selected={tab?.id === section.id}
-                controls={panelDomId}
-                onPick={() => setTabId(section.id)}
-              />
-            ))}
-          </div>
+          {!phone && (
+            <div
+              ref={tabList}
+              role="tablist"
+              aria-label={m.settingsScreenSections()}
+              aria-orientation="vertical"
+              // One of the window's parts F6 moves between (app/regions.ts).
+              data-window-region="settings-tabs"
+              data-settings-tabs=""
+              onKeyDown={onTabKey}
+              style={{ flex: `0 0 ${TAB_COLUMN_PX}px`, width: TAB_COLUMN_PX }}
+            >
+              {offered.map((section) => (
+                <SettingsTab
+                  key={section.id}
+                  id={section.id}
+                  domId={tabDomId(section.id)}
+                  label={section.label}
+                  selected={tab?.id === section.id}
+                  controls={panelDomId}
+                  onPick={() => setTabId(section.id)}
+                />
+              ))}
+            </div>
+          )}
           {tab && (
             <div
               key={tab.id}
@@ -195,7 +242,11 @@ export function SettingsScreen() {
               // One of the window's parts F6 moves between (app/regions.ts).
               data-window-region="settings-section"
               data-in-place-reveal={changed.current ? "fade" : undefined}
-              style={{ flex: "1 1 0", minWidth: 0, maxWidth: sectionMaxWidth(tab.width) }}
+              style={{
+                flex: "1 1 0",
+                minWidth: 0,
+                maxWidth: phone ? undefined : sectionMaxWidth(tab.width),
+              }}
             >
               {tab.frame ? (
                 <FrameSection key={tab.id} section={tab} />
@@ -217,6 +268,88 @@ export function SettingsScreen() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Settings at a phone's width, before a page is chosen (docs/web-view.md,
+ * "A phone's width"): one list of the sections, each row its name and a
+ * chevron, in the iPhone app's list shape (design skill
+ * `components/devices/PhoneView.prompt.md`). A row opens its page at the full
+ * width, and Back in the top bar returns here.
+ */
+function SettingsList({
+  sections,
+  current,
+  onPick,
+}: {
+  sections: readonly SettingsSectionContribution[];
+  /** The section whose page was last open: the one Tab stop, and where focus lands on coming back. */
+  current: string | null;
+  onPick: (id: string) => void;
+}) {
+  const list = useRef<HTMLElement>(null);
+  const first = sections.some((section) => section.id === current) ? current : sections[0]?.id;
+  // The one Tab stop is the row that last took focus, so Shift+Tab leaves the list after the arrows moved within it.
+  const [taken, setTaken] = useState<string | undefined>(undefined);
+  const stop = sections.some((section) => section.id === taken) ? taken : first;
+  // Back from a page removed the control that held focus: it lands on that page's row (docs/keyboard.md, "Where focus lands").
+  // A plain focus: the list draws on a phone, where a tap on Back would otherwise ring the row.
+  useEffect(() => {
+    if (current === null) return;
+    const row = list.current?.querySelector<HTMLElement>(
+      `[data-settings-row="${CSS.escape(current)}"]`,
+    );
+    row?.focus();
+  }, [current]);
+  const onKey = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const rows = [...(list.current?.querySelectorAll<HTMLElement>("[data-settings-row]") ?? [])];
+    const at = rows.findIndex((row) => row === document.activeElement);
+    const next = tabStep(event.key, Math.max(0, at), rows.length);
+    if (next === null) return;
+    event.preventDefault();
+    rows[next]?.focus();
+  };
+  return (
+    <div
+      data-screen-label="Settings"
+      data-settings-list=""
+      style={{
+        position: "absolute",
+        top: 52,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        overflowY: "auto",
+        padding: `${SETTINGS_TOP_PAD_PX}px var(--space-4) var(--space-8)`,
+      }}
+    >
+      <SharingAsk />
+      <nav ref={list} aria-label={m.settingsScreenSections()} onKeyDown={onKey}>
+        {sections.map((section) => (
+          <button
+            key={section.id}
+            type="button"
+            data-settings-row={section.id}
+            tabIndex={section.id === stop ? 0 : -1}
+            onFocus={() => setTaken(section.id)}
+            onClick={() => onPick(section.id)}
+          >
+            <span data-settings-row-label="">{section.label}</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              data-settings-row-chevron=""
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

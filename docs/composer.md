@@ -418,6 +418,7 @@ A send the core did not take puts everything back in an empty composer; if the c
 ## At launch
 
 The window opens with the main message enabled and focused in its first frame, unless a card is in front (`docs/keyboard.md`, "Where focus lands"), so a person can type at once, in every preset.
+A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
 Until the window's first read of the first-launch gate settles, the field takes words, pictures, files and hold-to-talk as always, and only a send waits (`firstRunUnread`, `src/renderer/src/app/composer.ts`): Enter keeps the words in the field and marks the send (`sendWaiting`).
 Once the read settles with the input open, the marked send goes with the words the field then holds; when the read says the gate is up, the mark is dropped, the words stay in the held field and first-run setup goes on as its own flow (`docs/first-launch.md`).
 

@@ -440,6 +440,13 @@ export const FRAME_BASE_STYLE = `
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: var(--space-2); border-bottom: 1px solid var(--line-1); text-align: left; }
   th { color: var(--fg-1); font-weight: 500; }
+  /* A device with no fine pointer and no hover is a phone or a tablet, in a browser or in the
+     iPhone and Android apps' card host: a table wider than the body scrolls sideways inside it
+     rather than being cut (docs/web-view.md, "A phone's width"). A computer's window keeps the
+     table as the body's width. */
+  @media not ((any-pointer: fine) or (any-hover: hover)) {
+    table { display: block; max-width: 100%; overflow-x: auto; }
+  }
   input, select, textarea {
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
     background: var(--surface-input); border: 1px solid var(--line-1);

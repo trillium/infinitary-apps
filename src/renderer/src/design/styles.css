@@ -25,7 +25,7 @@
      "Short windows"). The stage's air gives way by that much, up to the
      144px it can spare, so a card keeps the room it has in an 864px page
      down to a 720px one: a 1280 by 720 window, or a 1440 by 900 one at 125%. */
-  --stage-squeeze: clamp(0px, 864px - 100vh, 144px);
+  --stage-squeeze: clamp(0px, 864px - 100dvh, 144px);
   /* The shares, all spent together: the 46px between the top bar and the
      stack, the 14px between the pager and the whisper, and 84 of the 96px
      under the input. */
@@ -643,4 +643,15 @@ html[data-panel-dragging] iframe {
 
 [data-side-panel-placement-y="bottom"]:not([hidden]) ~ [data-rail-more] {
   margin-top: 0;
+}
+
+/* A phone's width (docs/web-view.md, "A phone's width"): a page narrower than
+   the smallest Mac window (PHONE_LAYOUT_BELOW_PX, src/shared/smallestWindow.ts,
+   which the window never reaches). The panel rails take no room: a browser
+   draws no panels, and the create-your-own slot's width would leave the
+   stage, and the words on it, about a hundred pixels. */
+@media (max-width: 639px) {
+  [data-rail] {
+    display: none;
+  }
 }

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useState } from "react";
+import { useTouchOnly } from "./device";
 import { useRestLabelWith } from "./restLabel";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -128,7 +129,7 @@ export function Button({
   icon,
   children,
   style,
-  keys,
+  keys: keysAsked,
   off = false,
   note,
   ref,
@@ -143,6 +144,8 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const [hover, setHover] = useState(false);
+  // A key printed on a button teaches nothing where no keyboard is (docs/web-view.md, "A phone's width").
+  const keys = useTouchOnly() ? undefined : keysAsked;
   const unavailable = disabled || pending;
   // The note on rest, the pointer's or the keyboard's focus (./restLabel).
   const restLabel = useRestLabelWith(

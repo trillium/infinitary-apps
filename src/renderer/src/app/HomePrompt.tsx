@@ -20,6 +20,7 @@ import { useFileIntake } from "../attachments/useFileIntake";
 import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { isTouchOnly, useTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -63,6 +64,8 @@ export function inputPlaceholder(input: {
   dictation?: DictationSettings | null;
   transcribing: boolean;
   returnToMessageKey?: string;
+  /** A device with no keyboard to press the dictation key (`useTouchOnly`): the words say nothing of it. */
+  touchOnly?: boolean;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
@@ -72,7 +75,8 @@ export function inputPlaceholder(input: {
   const noVoice =
     input.voiceSupported === false ||
     input.dictation === null ||
-    input.dictation?.enabled === false;
+    input.dictation?.enabled === false ||
+    input.touchOnly === true;
   const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
@@ -159,6 +163,7 @@ export const HomePrompt = memo(function HomePrompt() {
   const held = useShellStore(mainInputHeld);
   const typingMark = useTypingMark(!held && !focused);
   const returnToMessageKey = useReturnToMessageKey(focused, held);
+  const touchOnly = useTouchOnly();
   const view = useShellStore((s) => s.view);
   const recording = useShellStore((s) => s.recording);
   const recordingHere = useShellStore(recordingIntoMain);
@@ -201,8 +206,10 @@ export const HomePrompt = memo(function HomePrompt() {
   // frame and in every preset, so the first letters typed at launch are
   // words, never a command (docs/keyboard.md, "Where focus lands"). A card in
   // front, a recording, or a press that already put focus somewhere keeps it.
+  // A page with no keyboard of its own leaves it: focus raises the on-screen keyboard over the box.
   useLayoutEffect(() => {
     const s = useShellStore.getState();
+    if (isTouchOnly()) return;
     if (s.view !== "home" || s.recording || mainInputHeld(s) || shownEntry(s)) return;
     const active = document.activeElement;
     if (active && active !== document.body) return;
@@ -225,14 +232,14 @@ export const HomePrompt = memo(function HomePrompt() {
       )
         return;
       const input = inputRef.current;
-      input?.focus();
+      if (!touchOnly) input?.focus();
       // A transcript, a recalled turn or an inlined paste places the caret
       // after React renders the text; a card closing keeps the selection.
       if (input && focusCaret?.request === focusRequest) {
         input.setSelectionRange(focusCaret.at, focusCaret.at);
       }
     }
-  }, [focusRequest, focusCaret, focusYields, view, recording]);
+  }, [focusRequest, focusCaret, focusYields, view, recording, touchOnly]);
 
   // The input grows upward, never over the Firstmate's frame.
   const [windowHeight, setWindowHeight] = useState(() => window.innerHeight);
@@ -338,6 +345,7 @@ export const HomePrompt = memo(function HomePrompt() {
             dictation,
             transcribing,
             returnToMessageKey,
+            touchOnly,
           })}
           attachments={attachments}
           onAttach={attachImages}
@@ -357,7 +365,12 @@ export const HomePrompt = memo(function HomePrompt() {
           onKeystroke={keystroke}
           onAbandon={abandonRecording}
           onAccept={() => acceptRecording()}
-          onSubmit={submit}
+          onSubmit={() => {
+            submit();
+            // Sending by a tap is the person's own gesture: the caret stays, as in a chat app, so the keyboard does
+            // too. Only focus the page lands by itself is left out on a touch-only device (docs/web-view.md).
+            if (touchOnly) inputRef.current?.focus({ preventScroll: true });
+          }}
           inputRef={inputRef}
           shellRef={shellRef}
           maxHeight={promptShellMax(windowHeight) - laneRise - footLift}

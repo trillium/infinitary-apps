@@ -222,8 +222,10 @@ export function cardKindChip(kind: ResponseCardKind): { label: string; tone: Bad
  * window gives it, for everything inside it (`app/stage/CardLayer.tsx`).
  */
 // Reserve separate stable lanes for paging and the activity whisper.
+// The height is `dvh`, not `vh`: a phone's browser keeps `vh` at the page with its toolbars away, so a card capped by it
+// ran under the pager and the last turn while the toolbars showed (docs/web-view.md, "A phone's width").
 export const CARD_MAX_HEIGHT =
-  "var(--card-max-height, calc(100vh - 2 * var(--space-9) - var(--space-7) - var(--space-2) - var(--prompt-floor) - var(--prompt-rise) + var(--stage-yield-top) + var(--stage-yield-lane)))";
+  "var(--card-max-height, calc(100dvh - 2 * var(--space-9) - var(--space-7) - var(--space-2) - var(--prompt-floor) - var(--prompt-rise) + var(--stage-yield-top) + var(--stage-yield-lane)))";
 
 /**
  * A card surface's floor, `px` under the cap. A maximized card's stage sets

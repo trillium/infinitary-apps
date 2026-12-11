@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+import { usePhoneWidth } from "../design/core/device";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { useCommandKeys } from "./keyHints";
@@ -146,6 +147,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
+  // A browser draws no traffic lights to clear, and a phone has no width to spare for their room.
+  const startInset = usePhoneWidth() ? 16 : 80;
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -174,7 +177,9 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           justifyContent: "space-between",
           // Leave room for the macOS traffic lights under hiddenInset, or for
           // the window's own buttons where the app draws them.
-          padding: appControls ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px` : "0 16px 0 80px",
+          padding: appControls
+            ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
+            : `0 16px 0 ${startInset}px`,
           WebkitAppRegion: "drag",
         } as React.CSSProperties
       }

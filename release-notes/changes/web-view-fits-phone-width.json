@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "phone-card-tables-scroll",
+      "kind": "fix",
+      "title": "Wide tables in a card scroll sideways on the iPhone and Android apps",
+      "body": "A table wider than a card's body was cut off at the edge on a phone. It now keeps the width of its columns and scrolls sideways inside the card.",
+      "area": "devices",
+      "noPicture": "The change is a table scrolling inside a card, which a still picture cannot show.",
+      "noDocsSite": "The iPhone and iPad page does not describe how a card's table is drawn.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "web-view-fits-phone-width",
+      "kind": "improvement",
+      "title": "The web view fits a phone's width",
+      "body": "Opened in a phone's browser, Infinitary now fits the screen. Settings is a list that opens a full-width page with Back, a row's field wraps below its words, the welcome heading wraps, and a wide table in a card scrolls sideways inside the card. Key hints that need a keyboard are gone, and the keyboard opens only after you tap the message box. The Mac window is unchanged.",
+      "area": "settings",
+      "picture": {
+        "dark": "web-view-fits-phone-width-dark.webp",
+        "light": "web-view-fits-phone-width-light.webp",
+        "alt": "Settings in a phone's browser: a list of sections, General, Appearance, Projects and Intelligence, each row a full-width line with a chevron at its end"
+      },
+      "noDocsSite": "No docs site page describes the web view.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

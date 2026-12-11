@@ -697,6 +697,7 @@ Update it, Update now (after an update by itself its save let go) and Match carr
 Its argument is the computer's id, with `now:` in front for Update now (`updateComputerArg`).
 The click runs the update the app runs by itself (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, Update now cuts what its save waited for, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
 A refusal raises the card again with what refused it, still carrying the op, so the next press is the phone's too.
+A click whose save was let go at its limit raises it again offering Update now, so the phone can finish the update it started.
 A question only this Mac can answer, a password, a changed host to confirm or an update address, raises it again as the form that opens Devices on the row (`askedHere`), saying that it is given on this computer, which a view that controls this Mac names by that Mac's own name.
 A computer that needs Remote Login, a command, a package line or an install there keeps the open effect from the start, as does one whose version is not an update over the connection.
 The op's answer is an open effect on Devices naming the computer (`item`), so a Mac window's click still lands on that row, where the update shows; a phone has no such page and ignores it.
@@ -1511,7 +1512,7 @@ One that takes no work is still connected, so it reads "seen just now" and "no n
 
 ### Updating
 
-`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card, from any view (`update-computer`, below, "From any view"):
+`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card, from any view (`update-computer`, above, "From any view"):
 
 - **Added by its address**: over Remote Login, as above ("Adding a computer by its address", "Updating").
 - **Joined Linux worker**: the hello determines the update route.

@@ -20,7 +20,7 @@ export async function pressUpdateNow(
   kind: "release" | "source",
   given: { before: string | string[]; after: string | string[] },
 ): Promise<void> {
-  const { deviceId, card } = await commands.letGoCardTrace("start", kind);
+  const { card } = await commands.letGoCardTrace("start", kind);
   const home = subscribed({ ...freshHome(), "inf:cards:list": [card] });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

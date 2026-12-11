@@ -241,7 +241,7 @@ import Testing
         let notNow = action("not-now", label: "Not now", declines: true)
         let update = action("update", label: "Update it", default: true,
                             effect: .object(["kind": .string("host"), "op": .string("update-computer"),
-                                             "arg": .string("now:m1studio1")]))
+                                             "arg": .string("m1studio1")]))
         let card = try makeCard(author: "host", actions: [notNow, update])
         #expect(!PhoneSwipeDecision.onMac(update, on: card))
         #expect(PhoneSwipeDecision.resolve(card, side: .towardMain, state: PhoneSwipeCardState()) == .pressAction(update))

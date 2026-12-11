@@ -178,6 +178,15 @@ describe("matching a computer to this computer's source", () => {
     expect(h.raised.size).toBe(0);
   });
 
+  it("keeps a card the captain already answered down when a match by itself is let go", async () => {
+    const h = sourceHome(true, mini, undefined, ["Fix the footer"]);
+    h.chosen.set(deviceUpdateCardId("mac-mini"), `update@source:${COMMIT}`);
+    h.nudge.refresh("mac-mini");
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(h.updates).toEqual(["mac-mini"]);
+    expect(h.raised.size).toBe(0);
+  });
+
   it("neither asks nor matches a computer that is not a Mac, which cannot build source", async () => {
     for (const allowed of [false, true]) {
       const h = sourceHome(allowed, { ...mini, system: "linux" });

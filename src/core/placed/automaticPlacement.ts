@@ -833,21 +833,22 @@ export class AutomaticPlacement {
     const request = { tools, ...(origin ? { origin } : {}) };
     const ending = new AbortController();
     const reading = id
-      ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then((raw) => {
+      ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then(async (raw) => {
           const answer = placementFactsAnswerSchema.parse(raw);
           const signIns = narrowServedThere(
             this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
             this.options.protectedIds,
           );
+          const selector = this.options.selectors().over(id, () => signIns);
+          // The person's Recommendation tool is asked before the pool reads its
+          // condition. No task is named here, so every account counts, whatever its Use on.
+          await selector.askConditioned();
           const pool = actualComputerPool(
             id,
             signIns,
             this.options.catalog(),
             Date.now(),
-            choiceThere(
-              this.options.selectors().over(id, () => signIns),
-              signIns,
-            ),
+            choiceThere(selector, signIns),
           );
           return {
             facts: answer,

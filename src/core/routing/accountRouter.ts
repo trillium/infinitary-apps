@@ -318,7 +318,15 @@ export class AccountSelector {
     const allowed = this.readFacts(() => {
       const project = this.projectOf(taskId);
       const who = this.whoFor(taskId, crew);
-      return this.candidatesFor(piProviderId, crew?.model, placed, project, who, false).filter(
+      return this.candidatesFor(
+        piProviderId,
+        crew?.model,
+        placed,
+        project,
+        who,
+        false,
+        taskId === undefined && crew !== undefined,
+      ).filter(
         (row) =>
           !row.useWhen &&
           row.enabled &&
@@ -1112,6 +1120,8 @@ export class AccountSelector {
     project: string | null,
     who: Who = { kind: "crew" },
     readTool = true,
+    /** True when no task names the project, so no account's Use on leaves it out. */
+    anyProject = false,
   ): AccountCandidate[] {
     const snapshot = this.options.quota.latest();
     const rows = placed?.readings ?? snapshot?.providers;
@@ -1125,7 +1135,7 @@ export class AccountSelector {
     // in for, or is stood in for by, one it may.
     const accounts = this.options.pool
       .list(piProviderId)
-      .filter((account) => this.allows(account.id, project));
+      .filter((account) => anyProject || this.allows(account.id, project));
     return this.offering(accounts, piProviderId, model, lists).map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,

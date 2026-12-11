@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "setup-remote-ssh-option-timeouts",
+      "reason": "The repository script that sets up our own Macs over ssh now lets an --ssh-option ConnectTimeout or ServerAliveInterval replace its own, as its usage text's example says, while BatchMode stays on; it changes nothing a person using the app sees."
+    }
+  ]
+}

@@ -22,6 +22,7 @@ scripts/setup-remote.sh --dry-run --app dist/mac-arm64/Infinitary.app friend-mac
 - `--quit-running`: quit a running copy before replacing it; without it a running copy stops the install.
 - `--ssh-option OPT`: an extra `ssh -o` option.
   A value holding a space keeps ssh's own quotes, such as `--ssh-option 'IdentityFile="/path/key folder/id"'`.
+  `ConnectTimeout` and `ServerAliveInterval` replace the script's own 10 and 15 seconds, such as `--ssh-option ConnectTimeout=30` for a slow link; `BatchMode` stays `yes` whatever is passed, so no option makes ssh ask for a password.
 - `--dry-run`: print each step and change nothing; it contacts no computer.
 
 Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot that fails included), 2 usage, 3 installed but the app's process is not running yet.
@@ -61,4 +62,4 @@ The app's login agent starts only in a logged-in session; where nobody is logged
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
-`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, and with an `--ssh-option` value holding a space.
+`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, with an `--ssh-option` value holding a space, and with `--ssh-option` values for `ConnectTimeout`, `ServerAliveInterval` and `BatchMode`, read back for every call through `ssh -G`.

@@ -313,3 +313,41 @@ describe.skipIf(!onMac)("an --ssh-option whose value holds a space", () => {
     expect(run.status).toBe(0);
   });
 });
+
+// Intent (FORK-335): an --ssh-option ConnectTimeout replaces the script's own 10 seconds, as the
+// usage text's own example, ConnectTimeout=30, says, while BatchMode=no leaves BatchMode on, so the
+// script still never asks for a password. ssh keeps the first value it gets for each option; before,
+// the script's own came first, so ssh gave up after 10 seconds whatever was passed. A
+// ServerAliveInterval replaces the script's 15 seconds the same way.
+describe.skipIf(!onMac)("--ssh-option values for options the script sets itself", () => {
+  it("replace its timeouts on every call and leave BatchMode on", () => {
+    const t = target();
+    const calls = join(t.root, "ssh-calls");
+    const passed = ["ConnectTimeout=30", "ServerAliveInterval=60", "BatchMode=no"];
+
+    const run = setUp(
+      t,
+      { SSH_STANDIN_CALLS: calls },
+      t.conf,
+      passed.flatMap((option) => ["--ssh-option", option]),
+    );
+
+    const received = readFileSync(calls, "utf8")
+      .trimEnd()
+      .split("\n")
+      .map((line) => line.split("\t"));
+    expect(received.map(([command]) => command)).toContain("rsync");
+    for (const [, ...options] of received) {
+      // ssh's own reading of the options a call got, with no ssh settings file (-F /dev/null).
+      const resolved = spawnSync(
+        "/usr/bin/ssh",
+        ["-G", "-F", "/dev/null", ...options.flatMap((option) => ["-o", option]), "target"],
+        { encoding: "utf8" },
+      ).stdout;
+      expect(resolved).toMatch(/^connecttimeout 30$/m);
+      expect(resolved).toMatch(/^serveraliveinterval 60$/m);
+      expect(resolved).toMatch(/^batchmode yes$/m);
+    }
+    expect(run.status).toBe(0);
+  });
+});

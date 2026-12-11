@@ -67,8 +67,8 @@ const ROW_HEIGHT = 44;
 const FOLD_HEIGHT = 36;
 /**
  * The most the opened put-aside rows take: half the room the head and the
- * fold's line leave (the 4 px are the surface's border and the two 1 px
- * hairlines under the head and over the fold), so the waiting rows always
+ * fold's line leave (the 4 px are the surface's top and bottom borders and
+ * the hairlines under the head and over the fold), so the waiting rows always
  * keep the other half, and a short list of either takes only what it needs.
  */
 const ASIDE_ROOM = `calc((${CARD_MAX_HEIGHT} - ${HEAD_HEIGHT + FOLD_HEIGHT + 4}px) / 2)`;
@@ -255,9 +255,10 @@ export function CardList({
       <div
         style={{
           // The stack centres the list in the card's envelope with the pager
-          // under it (`CardStack`), so a taller list ran its foot under the
-          // pager and its head under the top bar. The head and the fold's
-          // line keep their height; the rows under each give way and scroll.
+          // under it (`CardStack`): a list taller than the envelope would run
+          // its foot under the pager and its head under the top bar. The head
+          // and the fold's line keep their height; the rows under each give
+          // way and scroll.
           display: "flex",
           flexDirection: "column",
           boxSizing: "border-box",

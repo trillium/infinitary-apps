@@ -3,7 +3,6 @@ import { hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { runCli } from "@core/helper/cli";
-import { buildIdentityOf } from "@core/helper/sourceBuild";
 import { watchRunStop } from "@core/helper/windowsTask";
 import { helperWords } from "@core/helper/words";
 import type { HostKeychain } from "@core/host";
@@ -14,7 +13,8 @@ import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
 import { settingFrom } from "@shared/envSettings";
 import { app } from "electron";
 import { hostPlatform } from "../core/platform";
-import { readSelfSourceAsync, readSelfSourceIdentity } from "../core/selfSource/resolve";
+import { readSelfSourceAsync } from "../core/selfSource/resolve";
+import { ownBuildIdentity } from "./buildIdentity";
 import { registerFrameScheme } from "./frames/frameScheme";
 import { createAxiProcessSpawner } from "./host/axiProcess";
 import { diskDiscovery } from "./host/diskDiscovery";
@@ -232,19 +232,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
       followProcessesGone(app, hear);
     },
     // Which build this is, which its hello tells its home (docs/devices.md, "Matching the home's build").
-    build: buildIdentityOf({
-      packaged: app.isPackaged,
-      appDir: app.getAppPath(),
-      releaseCommit: app.isPackaged
-        ? readSelfSourceIdentity({
-            isPackaged: true,
-            resourcesPath: process.resourcesPath,
-            appPath: app.getAppPath(),
-            version: app.getVersion(),
-            computer: hostname(),
-          }).commit
-        : null,
-    }),
+    build: ownBuildIdentity(),
     appDir: app.getAppPath(),
     source: () =>
       readSelfSourceAsync({

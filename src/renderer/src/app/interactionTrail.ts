@@ -21,7 +21,7 @@ import {
  * it hears each press on a control, says what the window showed then, and a
  * second later whether anything changed; the bridge ties the requests the
  * press started to it. A gesture a panel's or card's frame raised joins the
- * press it came with, or begins one of its own.
+ * press it came with; only a card body's own action begins one of its own.
  */
 
 /** A frame's gestures that only tell the window about a press, which no handler answers. */
@@ -67,6 +67,33 @@ export function windowState(target: TrailTarget = {}): TrailWindowState {
   };
 }
 
+/** `Node.ELEMENT_NODE`, named here so the check reads no DOM global. */
+const ELEMENT_NODE = 1;
+
+/** The key reminder or anything inside it. */
+function inReminder(node: Node): boolean {
+  return (
+    node.nodeType === ELEMENT_NODE && (node as Element).closest("[data-key-reminder]") !== null
+  );
+}
+
+/**
+ * Whether elements came or went in the page: a menu opened, a view drawn.
+ * Words that tick, such as a time, are no change, and neither is the key
+ * reminder a click on any control with a key brings up, or a press that
+ * did nothing would read as one that changed the window.
+ */
+export function windowMoved(
+  records: Iterable<Pick<MutationRecord, "target" | "addedNodes" | "removedNodes">>,
+): boolean {
+  for (const record of records) {
+    if (inReminder(record.target)) continue;
+    for (const node of [...record.addedNodes, ...record.removedNodes])
+      if (node.nodeType === ELEMENT_NODE && !inReminder(node)) return true;
+  }
+  return false;
+}
+
 /**
  * Hears presses and errors in the window's page from now on. Returns how
  * to stop. A window whose bridge keeps no trail hears nothing.
@@ -74,15 +101,9 @@ export function windowState(target: TrailTarget = {}): TrailWindowState {
 export function followInteractions(doc: Document = document): () => void {
   const trail = trailOf();
   if (!trail) return () => {};
-  // Elements coming or going: a menu opened, a view drawn. Words that tick, such as a time, are no change.
   let moved = 0;
   const observer = new MutationObserver((records) => {
-    for (const record of records)
-      for (const node of [...record.addedNodes, ...record.removedNodes])
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          moved += 1;
-          return;
-        }
+    if (windowMoved(records)) moved += 1;
   });
   observer.observe(doc.body ?? doc.documentElement, { childList: true, subtree: true });
   const watch = (id: string, target: TrailTarget) => {
@@ -168,8 +189,10 @@ export function framePressed(frame: TrailElement | null, element: string, panel:
 /**
  * Runs a frame's action as a handler of the press it came with, keeping
  * how it ended: answered, answered `false` (it declined, as a pointing
- * whose target is gone does), or refused. A gesture no press came before,
- * such as a card's own button inside its frame, begins its own press.
+ * whose target is gone does), or refused. A panel's page names its own
+ * presses (`framePressed`), so its actions only join one: a hover's peek,
+ * a kept place or a drawn body is no press. A card body's frame names none,
+ * so one of its declared actions with no press before it begins its own.
  */
 export async function traceFrameAction<T>(
   frame: TrailElement | null,
@@ -181,21 +204,24 @@ export async function traceFrameAction<T>(
   const trail = trailOf();
   if (!trail || ONLY_TELLS.has(action)) return run();
   const target = targetOfValue(value);
+  const aimed = target.card !== undefined || target.task !== undefined;
   let id = trail.pressing();
-  if (!id) {
+  // A press that began on the frame around it learns here whether the card
+  // or task its action names is in the window.
+  const state = id && aimed ? windowState(target) : undefined;
+  // Only a card body's frame mounts as the host's own (`cards/PrototypeBody.tsx`).
+  if (!id && plugin === "host") {
     const place = frame ? placeOf(frame) : {};
-    const panel = place.panel ?? (plugin === "host" ? undefined : hookOf(plugin));
-    const aimed = { ...place, ...target };
+    const placed = { ...place, ...target };
     id = trail.begin({
       via: "frame",
       element: `frame-action[action=${hookOf(action) ?? "unnamed"}]`,
-      ...aimed,
-      ...(panel ? { panel } : {}),
-      state: windowState(aimed),
+      ...placed,
+      state: windowState(placed),
     });
-    if (id) followed?.watch(id, aimed);
+    if (id) followed?.watch(id, placed);
   }
-  const token = id ? trail.frameStep(id, action, target) : null;
+  const token = id ? trail.frameStep(id, action, target, state) : null;
   try {
     const answer = await run();
     if (token)

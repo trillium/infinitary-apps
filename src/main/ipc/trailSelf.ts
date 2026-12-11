@@ -1,9 +1,7 @@
-import { hostname } from "node:os";
-import { buildIdentityOf } from "@core/helper/sourceBuild";
 import { type TrailSelf, trailBuildOf, trailSystemOf } from "@core/interactionTrail/env";
 import { hostPlatform } from "@core/platform";
-import { readSelfSourceIdentity } from "@core/selfSource/resolve";
 import { app } from "electron";
+import { ownBuildIdentity } from "../buildIdentity";
 
 /**
  * What this copy stamps on every interaction trail record it writes
@@ -11,19 +9,9 @@ import { app } from "electron";
  * system, read once.
  */
 export function ownTrailSelf(): TrailSelf {
-  const packaged = app.isPackaged;
-  const build = buildIdentityOf({
-    packaged,
-    appDir: app.getAppPath(),
-    releaseCommit: packaged
-      ? readSelfSourceIdentity({
-          isPackaged: true,
-          resourcesPath: process.resourcesPath,
-          appPath: app.getAppPath(),
-          version: app.getVersion(),
-          computer: hostname(),
-        }).commit
-      : null,
-  });
-  return { app: app.getVersion(), build: trailBuildOf(build), os: trailSystemOf(hostPlatform()) };
+  return {
+    app: app.getVersion(),
+    build: trailBuildOf(ownBuildIdentity()),
+    os: trailSystemOf(hostPlatform()),
+  };
 }

@@ -70804,6 +70804,47 @@
                       "type": "string",
                       "pattern": "^[\\w.:\\-/@]{1,128}$"
                     },
+                    "state": {
+                      "type": "object",
+                      "properties": {
+                        "view": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "settings": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "center": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "shown": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        },
+                        "cards": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "listOpen": {
+                          "type": "boolean"
+                        },
+                        "target": {
+                          "type": "string",
+                          "enum": [
+                            "in-window",
+                            "not-in-window"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "view",
+                        "cards",
+                        "listOpen"
+                      ]
+                    },
                     "side": {
                       "type": "string",
                       "enum": [

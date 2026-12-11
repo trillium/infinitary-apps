@@ -17,6 +17,15 @@ describe("a press's outcome", () => {
     );
   });
 
+  // A fixed bug: a declined Show the card that also brought up any element,
+  // such as the key reminder, read success and lost the declined answer.
+  it("is a no-op naming the pointing that declined even when the window changed", () => {
+    expect(trailOutcomeOf([{ action: "point.showCard", ok: true, declined: true }], true)).toEqual({
+      result: "no-op",
+      message: "point.showCard answered false, though the window changed",
+    });
+  });
+
   it("is a no-op saying no request left the window when the press started none", () => {
     expect(trailOutcomeOf([], false)).toEqual({
       result: "no-op",

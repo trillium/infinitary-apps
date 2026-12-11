@@ -99,6 +99,12 @@ const handlerNote = z.strictObject({
   /** The card or task a frame's action names, which the app asks the home about. */
   card: trailHookSchema.optional(),
   task: trailHookSchema.optional(),
+  /**
+   * What the window showed when a frame's action named a card or task under
+   * a press already begun, such as the board's Show the card after its
+   * click: the press itself knew only the frame around it.
+   */
+  state: trailWindowStateSchema.optional(),
 });
 
 const outcomeNote = z.strictObject({
@@ -228,9 +234,10 @@ export type TrailCall = { action: string; ok: boolean; declined?: boolean; error
 
 /**
  * A press's outcome from what it led to: an error when a request it started
- * failed or the window raised one; a success when a request answered or the
- * window changed; otherwise a no-op, the outcome a press that seemed to do
- * nothing leaves, naming any request that declined.
+ * failed or the window raised one; a success when a request answered; a
+ * no-op naming them when every request it started declined, whatever else
+ * moved in the window; with no request, a success when the window changed
+ * and otherwise a no-op, the outcome a press that seemed to do nothing leaves.
  */
 export function trailOutcomeOf(
   calls: readonly TrailCall[],
@@ -248,16 +255,16 @@ export function trailOutcomeOf(
       // i18n-exempt: a trail record's words, read in the exported file, never shown in the window
       message: clip(`${answered.map((call) => call.action).join(", ")} answered`),
     };
-  // i18n-exempt: a trail record's words, read in the exported file, never shown in the window
-  if (changed) return { result: "success", message: "the window changed without a request" };
   if (calls.length > 0)
     return {
       result: "no-op",
       message: clip(
         // i18n-exempt: a trail record's words, read in the exported file, never shown in the window
-        `${calls.map((call) => call.action).join(", ")} answered false and nothing in the window changed`,
+        `${calls.map((call) => call.action).join(", ")} answered false${changed ? ", though the window changed" : " and nothing in the window changed"}`,
       ),
     };
+  // i18n-exempt: a trail record's words, read in the exported file, never shown in the window
+  if (changed) return { result: "success", message: "the window changed without a request" };
   // i18n-exempt: a trail record's words, read in the exported file, never shown in the window
   return { result: "no-op", message: "no request left the window and nothing in it changed" };
 }

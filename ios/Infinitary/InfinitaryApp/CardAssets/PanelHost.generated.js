@@ -229695,7 +229695,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     action: string().min(1).max(128),
     /** The card or task a frame's action names, which the app asks the home about. */
     card: trailHookSchema.optional(),
-    task: trailHookSchema.optional()
+    task: trailHookSchema.optional(),
+    /**
+     * What the window showed when a frame's action named a card or task under
+     * a press already begun, such as the board's Show the card after its
+     * click: the press itself knew only the frame around it.
+     */
+    state: trailWindowStateSchema.optional()
   });
   const outcomeNote = strictObject({
     kind: literal("outcome"),

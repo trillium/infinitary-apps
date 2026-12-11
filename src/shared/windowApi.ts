@@ -257,8 +257,16 @@ export type WindowTrail = {
   pressing: () => string | null;
   /** The press's settle window passed: whether the window changed, and what it showed then. */
   settle: (id: string, seen: { changed: boolean; state: TrailWindowState }) => void;
-  /** A frame raised an action under the press: a token to say how it ended, or null when the press is over. */
-  frameStep: (id: string, action: string, target?: TrailTarget) => string | null;
+  /**
+   * A frame raised an action under the press, naming its target and what the
+   * window showed of it: a token to say how it ended, or null when the press is over.
+   */
+  frameStep: (
+    id: string,
+    action: string,
+    target?: TrailTarget,
+    state?: TrailWindowState,
+  ) => string | null;
   frameDone: (
     token: string,
     answer: { ok: true; declined?: boolean } | { ok: false; error: string },

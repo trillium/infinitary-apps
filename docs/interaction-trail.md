@@ -12,7 +12,7 @@ Every record is one JSON object with a `kind`, the press's correlation `id`, a t
   `via` is `press` for a click in the window's own page and `frame` for one inside a card's or a panel's frame; `element` names the control by its markup (`describeControl`, `src/renderer/src/app/trailElement.ts`): its tag, role and id and up to six of the app's `data-` hooks, each with its value only when the value is shaped like an id.
   `card`, `task`, `panel` and `region` say where the control sits, read from the entry, side panel and window region around it (`placeOf`).
   `state` is what the window showed then: its view, Settings section, center view, the shown entry, how many cards the stack holds, whether the list is open, and whether the press's card or task is among the cards and records the window holds (`windowState`, `src/renderer/src/app/interactionTrail.ts`).
-- **handler**: one request or frame action the press started, by its channel or action name (`via` `call` or `frame`).
+- **handler**: one request or frame action the press started, by its channel or action name (`via` `call` or `frame`); a frame action naming a card or task carries them, and under a press in a panel's frame the window's `state` too.
   The window, the app and the controlled first mate each write their own handler record for the same request, under the same id.
 - **outcome**: how the press, or one side's request, ended: `success`, `no-op` or `error`, with a message and the number of calls.
 - **error**: an error the window raised, with its stack cut to 4,000 characters.
@@ -37,9 +37,11 @@ When the second has passed and every handler has answered, the bridge writes the
 
 1. `error`, when the window raised an error while settling or a handler failed, naming the first.
 2. `success`, when a handler answered, naming those that did.
-3. `success`, when no handler answered but elements came or went in the page or the window's state differs from before the press.
-4. `no-op`, when every handler declined (a frame action answered `false`, as a pointing whose target is gone does) and nothing changed, naming them.
+3. `no-op`, when every handler declined (a frame action answered `false`, as a pointing whose target is gone does), naming them and saying whether the window changed anyway.
+4. `success`, when the press started no handler but elements came or went in the page or the window's state differs from before the press.
 5. `no-op`, when no request left the window and nothing in it changed.
+
+The key reminder a click on a control with a key brings up (docs/keyboard.md, "The key reminder") is no change: the page leaves elements inside `[data-key-reminder]` out of its count.
 
 A press with a handler still unanswered 30 seconds after it ends as an `error` saying so (`TRAIL_OUTCOME_WAIT_MS`).
 A request the window sends for another reason inside the same second is counted as the press's too; its handler record names it, so a reader can tell.
@@ -58,8 +60,10 @@ The press's id is 16 hex characters, made in the window's preload, and travels w
    The first mate's connection writes its handler record as the request arrives and its outcome as it answers (`HomeTrail`, `src/core/interactionTrail/homeTrail.ts`).
    A first mate without the change never receives the field, so the trail ends at the app and its records still name the first mate's version.
 
-A press in a card's or a panel's frame reaches the window's page as the frame action `trail.clicked` (`PANEL_TRAIL_CLICK_ACTION`), sent by the frame realm's click follower (`followTrailClicks`, `src/renderer/src/frameRealm/trailClicks.ts`) with the control's descriptor, and placed by the frame around it.
-Its later actions join that press (`traceFrameAction`); a frame action no press came before, such as a card's own button, begins a press of its own.
+A press in a panel's frame reaches the window's page as the frame action `trail.clicked` (`PANEL_TRAIL_CLICK_ACTION`), sent by the frame realm's click follower (`followTrailClicks`, `src/renderer/src/frameRealm/trailClicks.ts`) with the control's descriptor, and placed by the frame around it.
+Its later actions join that press (`traceFrameAction`), and an action naming a card or task adds to its handler record the window's `state` with whether that target is in the window, which the press placed by its frame could not say.
+A panel's action no press came before, such as the board's peek on a hover, a kept place or a drawn body, is no press and is not recorded.
+A card body's frame runs no click follower, so one of the card's declared actions with no press before it begins a press of its own.
 The click follower tells the window synchronously, without the focus gate key clicks use, so the press opens before the action it starts.
 
 ## Where it is kept

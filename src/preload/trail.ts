@@ -120,9 +120,18 @@ export function createTrail(
     via: "call" | "frame",
     action: string,
     target: TrailTarget = {},
+    state?: TrailWindowState,
   ): ((answer: Answer) => void) => {
     press.pending += 1;
-    note({ kind: "handler", id: press.id, at: now(), via, action, ...target });
+    note({
+      kind: "handler",
+      id: press.id,
+      at: now(),
+      via,
+      action,
+      ...target,
+      ...(state ? { state } : {}),
+    });
     let answered = false;
     return (answer) => {
       if (answered) return;
@@ -202,11 +211,11 @@ export function createTrail(
       press.state = seen.state;
       settleIfDone(press);
     },
-    frameStep: (id, action, target) => {
+    frameStep: (id, action, target, state) => {
       const press = presses.get(id);
       if (!press || press.closed) return null;
       const token = `${id}:${++stepCount}`;
-      frameSteps.set(token, step(press, "frame", action, target));
+      frameSteps.set(token, step(press, "frame", action, target, state));
       return token;
     },
     frameDone: (token, answer) => {

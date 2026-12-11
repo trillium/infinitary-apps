@@ -104,6 +104,23 @@ describe("a press in the window", () => {
     });
   });
 
+  // Item 7: a press on a panel knows only the frame around it, so the card
+  // its Show the card names, and whether the window holds it, ride the handler.
+  it("keeps a frame action's card and what the window showed of it on the handler record", () => {
+    const window = bridge();
+    const id = window.page.begin({ via: "frame", element: "button", panel: "tasks", state: STATE });
+    window.page.frameStep(id, "point.showCard", { card: CARD }, STATE);
+    expect(window.notes().at(-1)).toEqual({
+      kind: "handler",
+      id: PRESS_ID,
+      at: 1_000,
+      via: "frame",
+      action: "point.showCard",
+      card: CARD,
+      state: STATE,
+    });
+  });
+
   it("ties a failed request's error and stack to the press and ends it as an error", async () => {
     const window = bridge(async () => {
       throw new Error("No card with that id");

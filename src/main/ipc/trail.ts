@@ -280,7 +280,7 @@ export class AppTrail {
   }
 }
 
-/** A file name's moment on this computer's clock, such as `2026-12-10-1405`. */
+/** A file name's moment on this computer's clock to the second, such as `2026-12-10-140512`. */
 function fileStamp(at: Date): string {
   const two = (value: number) => String(value).padStart(2, "0");
   return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}-${two(at.getHours())}${two(at.getMinutes())}${two(at.getSeconds())}`;

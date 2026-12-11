@@ -78,6 +78,23 @@ remote() {
   "${ssh_cmd[@]}" -- "$host" "sh -c \"\$(printf %s $b64 | { base64 -d 2>/dev/null || base64 -D; })\""
 }
 
+# Ask HOST whether a shell test holds: 0 yes, 1 no, 2 when no answer came back,
+# with whatever came back instead in remote_said. Only the answer line the
+# target prints counts: a check that read ssh's exit status alone once reported
+# a run settings file that was not there.
+remote_said=""
+remote_test() {
+  local line
+  remote_said="$(remote "if $1; then echo 'ANSWER yes'; else echo 'ANSWER no'; fi" 2>&1)" || true
+  while IFS= read -r line; do
+    case "$line" in
+      'ANSWER yes') return 0 ;;
+      'ANSWER no') return 1 ;;
+    esac
+  done <<<"$remote_said"
+  return 2
+}
+
 # --- Tokens file: check it here, name the lines that are wrong, never show a value.
 names=()
 if [ -n "$tokens" ]; then
@@ -144,9 +161,15 @@ if [ "$dry" = 1 ]; then
     say "write each to ${config_dir:-~/.infinitary-setup}/tokens/<name> (mode 600) and the run settings file ${config_dir:-~/.infinitary-setup}/run-settings.json"
   else
     say "no --tokens: leave any existing token files and run settings file as they are"
+    say "use an earlier run settings file only when $host answers that it is there"
   fi
   step "7. Launch"
-  if [ "$launch" = 1 ]; then say "start the app with 'start-at-boot --settings <run settings file>' when a pool exists, else open it"; else say "skipped (--no-launch)"; fi
+  if [ "$launch" = 1 ]; then
+    say "start the app with 'start-at-boot --settings <run settings file>' when a pool exists, else open it"
+    say "stop with exit 1 and the app's words when start-at-boot fails"
+  else
+    say "skipped (--no-launch)"
+  fi
   step "8. Verify"
   say "read the installed version, then check that the app's process is running"
   exit 0
@@ -306,12 +329,16 @@ for d in /opt/homebrew/bin /usr/local/bin \"\$HOME/.local/bin\" \"\$HOME/.claude
   [ "$claude_found" = 1 ] || say "warning: no Claude Code client found in the usual folders on $host; install it there, or the pool has nothing to run"
   have_pool=1
 else
-  if remote "[ -f $(sq "$settings") ]" >/dev/null 2>&1; then
-    have_pool=1
-    say "no --tokens given; keeping the run settings file already on $host"
-  else
-    say "no --tokens given and no earlier run settings file; no pool is set up"
-  fi
+  answer=0
+  remote_test "[ -f $(sq "$settings") ]" || answer=$?
+  case "$answer" in
+    0)
+      have_pool=1
+      say "no --tokens given; keeping the run settings file already on $host"
+      ;;
+    1) say "no --tokens given and no earlier run settings file; no pool is set up" ;;
+    *) die "cannot tell whether $host has a run settings file at $settings: ${remote_said:-no answer}" ;;
+  esac
 fi
 
 # --- 7. Launch.
@@ -322,8 +349,21 @@ exe="$dest/Contents/MacOS/$exe_name"
 if [ "$launch" = 0 ]; then
   say "skipped (--no-launch)"
 elif [ "$have_pool" = 1 ]; then
-  out="$(remote "$(sq "$exe") start-at-boot --settings $(sq "$settings") 2>&1" || true)"
-  printf '%s\n' "$out" | sed 's/^/   app: /'
+  # The app's exit code comes back as a line of its output, as remote_test's answers do.
+  out="$(remote "$(sq "$exe") start-at-boot --settings $(sq "$settings") 2>&1; echo \"START_AT_BOOT_EXIT \$?\"")" || true
+  code=""
+  while IFS= read -r line; do
+    case "$line" in
+      'START_AT_BOOT_EXIT '*) code="${line#START_AT_BOOT_EXIT }" ;;
+      '') ;;
+      *) say "app: $line" ;;
+    esac
+  done <<<"$out"
+  case "$code" in
+    0) ;;
+    '') die "start-at-boot on $host gave no exit code back, so the app may not have started" ;;
+    *) die "start-at-boot failed on $host with exit $code, so the app was not started; its words are above" ;;
+  esac
 else
   remote "open $(sq "$dest")" >/dev/null 2>&1 || die "could not open the app on $host"
   say "opened the app"
@@ -340,12 +380,20 @@ if [ "$launch" = 0 ]; then
   exit 0
 fi
 running=0
+answered=0
 for _ in 1 2 3 4 5 6 7 8 9 10; do
-  if remote "pgrep -f $(sq "$dest/Contents/MacOS/") >/dev/null 2>&1"; then running=1; break; fi
+  answer=0
+  remote_test "pgrep -f $(sq "$dest/Contents/MacOS/") >/dev/null 2>&1" || answer=$?
+  case "$answer" in
+    0) running=1; break ;;
+    1) answered=1 ;;
+  esac
   sleep 2
 done
 if [ "$running" = 1 ]; then
   printf '\nDone: Infinitary %s is installed and running on %s.\n' "$version" "$host"
+elif [ "$answered" = 0 ]; then
+  die "installed $version on $host, but cannot tell whether its process runs: ${remote_said:-no answer}"
 else
   printf '\nInstalled %s on %s, but its process is not running yet.\n' "$version" "$host" >&2
   printf 'If nobody is logged in at %s, it starts at their next login. Otherwise run this script again, or open the app there.\n' "$host" >&2

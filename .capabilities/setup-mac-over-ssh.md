@@ -1,7 +1,7 @@
 # Set up a Mac over ssh with one script
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0fd7fee49`
+- Commits: `0fd7fee49`; the fix that makes it report only what the target answers is named here once it lands
 - Upstream change: none
 
 ## What

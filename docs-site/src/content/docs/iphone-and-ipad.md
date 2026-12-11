@@ -153,13 +153,15 @@ It starts off, and while it is off none of this appears.
 - Tap the speaker button beside a first mate reply or a message in a card's thread to hear just that one. Stop ends it.
 - Say "Read my Infinitary card" to Siri to read the first waiting card. Your phone asks you to unlock it first.
 
+For more voices, add them in iOS under Settings > Accessibility > Spoken Content > Voices.
+
 Reading stops when you press Stop, reach the end, answer or close the card, open another card, play a sound clip, or the card is revised.
 A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
 Reading never marks a card as seen.
 
 ## Shortcuts and Siri
 
-Infinitary adds three actions to the Shortcuts app, which you can also run from Siri or Spotlight.
+Infinitary adds four actions to the Shortcuts app, which you can also run from Siri or Spotlight.
 
 - **Message your first mate** sends one message to the first mate on the computer your phone shows, without opening Infinitary.
   It says it sent only once your computer has the message; if your computer stays out of reach for 15 seconds, it says nothing was sent and does not try again.
@@ -167,6 +169,7 @@ Infinitary adds three actions to the Shortcuts app, which you can also run from 
   If your computer is out of reach, it answers with what Infinitary last saw and when.
   In a shortcut, it hands the counts and the waiting cards to the next action.
 - **Open a waiting card** opens Infinitary on the first waiting card, or on one you pick.
+- **Read my card** opens the first waiting card and reads it aloud, once **Read cards aloud** is on in the phone's Settings.
 
 When your phone is locked, each action asks for Face ID or your passcode first.
 No action answers a card or changes your work.

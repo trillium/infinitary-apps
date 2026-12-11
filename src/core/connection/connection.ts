@@ -74,6 +74,7 @@ import {
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
+  CARD_PROJECTS,
   cardPushFor,
   carriesFileKinds,
   decisionsFor,
@@ -708,6 +709,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
         fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
         askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
+        // An older desktop reads a card strictly; a phone without the change ignores the field.
+        projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -999,6 +1002,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           sent: false,
           planSteps: false,
           askedReplied: false,
+          projects: false,
         },
         sharedCards: false,
         actionReads: {

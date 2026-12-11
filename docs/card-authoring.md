@@ -880,6 +880,7 @@ The named projects follow the order the card lists its tasks in `related`.
 `CardProjectParts` (`src/renderer/src/cards/TaskKey.tsx`) draws the first two as project parts before first mate and the rest as `+N`; a part's rest opens the project's summary, and the captain's click or Enter opens the record of its task in front of the card.
 The Cards list's row reads the same as text.
 The first mate declares no project of its own: the captain chose "Only from the tasks its buttons act on or it names", so a card about no task heads as before.
+A desktop whose hello does not list `card-projects` gets the card without `projects` and heads it as before (`legacyCardSnapshot`, `src/core/connection/cardCompatibility.ts`): it reads a card strictly, so one unknown field would refuse its whole card list and every card push.
 `CardTaskKey` draws it in the quiet look and in two parts (#311; the design skill's core rule "Task keys", "Two parts"): the project part at full strength, whose rest opens the project's summary (`ProjectSummary`, `src/renderer/src/plugins/point/`), and the dim number part, whose rest opens the task's, so a card's project reads at a glance when several projects send cards.
 The captain's click or Enter on either part opens the task's record in front of the card (`openRecord` with `from`), never `openTask`, which would only bring the same card forward.
 Every other key splits the same way: the window's own (`TaskKeyLink`), a card body's (above) and a panel's (`PanelTaskKeyText`).

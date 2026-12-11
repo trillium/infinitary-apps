@@ -314,8 +314,9 @@ export function CardList({
               type="button"
               aria-expanded={asideOpen}
               onClick={() => setAsideOpen((open) => !open)}
+              // Its button reset and focus ring are `cardList.css`'s: an
+              // inline reset would outrank the window's focus rule.
               style={{
-                all: "unset",
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
@@ -784,12 +785,11 @@ function AsideRow({
       data-list-row-working={working ? "" : undefined}
       aria-describedby={working ? workingId : undefined}
       onClick={onPress}
+      // Its button reset, its cells' fade and its focus ring are `cardList.css`'s.
       style={{
-        all: "unset",
         boxSizing: "border-box",
         width: "100%",
         ...(phone ? phoneRowGrid : rowGrid),
-        opacity: 0.72,
       }}
     >
       {working ? <WorkingDot id={workingId} /> : <span />}

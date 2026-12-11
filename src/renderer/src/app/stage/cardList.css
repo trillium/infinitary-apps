@@ -64,3 +64,26 @@
 [data-card-list]:has([data-task-priority]) [data-list-row-mark] {
   width: 16px;
 }
+
+/*
+ * The put-aside line and its rows are buttons drawn as rows. They drop the
+ * browser's button look here, not inline: an inline reset outranks the
+ * window's `:focus-visible` rule and leaves them with no ring. The list's
+ * surface clips the line and the put-aside rows' scroller clips the rows,
+ * so each draws its ring inside its own edge (docs/keyboard.md, "Seeing
+ * where focus is"). A row fades its cells rather than itself, so its ring
+ * keeps the design system's full strength.
+ */
+[data-card-list-aside] > button,
+[data-list-aside-row] {
+  all: unset;
+}
+
+[data-list-aside-row] > * {
+  opacity: 0.72;
+}
+
+[data-card-list-aside] > button:focus-visible,
+[data-list-aside-row]:focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}

@@ -128,6 +128,7 @@ Under the pointer the time fades out over `--dur-fast` and the quick actions fad
 On a device with no fine pointer and no hover, such as a phone's browser (`useTouchOnly`), the quick actions rest shown in the time's place, as under the pointer: no pointer rests on a row there, and buttons hidden under the time would still take a tap where it reads.
 A held view's row shows its own heading as its title, with no chip, new dot or time (a task's record, crewmate tab or browser still shows the orange working dot while its crewmate works); its quick action is its own minus, named Hide.
 Cards put aside fold at the list's foot under one "N put aside" line and still show the orange working dot while their crewmate works; a press on one brings it back.
+The line and each put-aside row are Tab stops after the rows; each draws `--focus-ring-inset`, since the surface clips the line and the put-aside rows' scroller clips the rows, and a put-aside row fades its cells to 72% rather than itself, so its ring keeps full strength.
 A card opened from the list stands alone: no peeks, the arrows again.
 Opening a row and Esc back are Depth: opening, the list steps back to `--scale-stack` and fades while the card comes forward from it, both over `--dur-page`; going back is the reverse, and a handled card leaves at once as the list comes forward.
 The card keeps its place under the list, so it comes forward where it was, and zero durations make each move a cut.

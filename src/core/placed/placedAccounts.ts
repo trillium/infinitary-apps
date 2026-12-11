@@ -88,6 +88,9 @@ export class PlacedAccounts
       );
     const said = (await this.options.signIns?.(machine)) ?? null;
     const selector = this.options.selectors().over(machine, () => said);
+    // Ask the person's Recommendation tool before the pool reads the condition,
+    // so the models it offers and the pick on that computer read one answer.
+    await selector.askConditioned(taskId);
     const pool = this.poolOf(machine, said, taskId);
     // What Use on alone keeps from the task there, for its wait's words
     // (`RouteResult.useOnOnly`): the models of accounts that serve but whose

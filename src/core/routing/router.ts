@@ -304,8 +304,12 @@ export class Router {
   ) {}
 
   /** Read and score history apart from the window before the synchronous policy runs. */
-  async prepare(options: RouteOptions = {}): Promise<PreparedRouteOptions> {
-    await this.options.askTools?.(options.taskId, options.pool?.deviceId);
+  async prepare(
+    options: RouteOptions = {},
+    /** The task whose work the tool is asked for, where `options` do not name it yet (a start's, a review's builder). */
+    askingFor: string | undefined = options.taskId,
+  ): Promise<PreparedRouteOptions> {
+    await this.options.askTools?.(askingFor, options.pool?.deviceId);
     const rows = options.pool
       ? (options.pool.readings ?? [])
       : (this.options.quota.latest()?.providers ?? []);

@@ -250,10 +250,13 @@ export class AutomaticPlacement {
         return undefined;
       if (!this.stillCurrent(record, repo)) return undefined;
       return this.options.router.inOrder(async () => {
-        const prepared = await this.options.router.prepare({
-          ...needs,
-          ...(facts.pool ? { pool: facts.pool } : {}),
-        });
+        const prepared = await this.options.router.prepare(
+          {
+            ...needs,
+            ...(facts.pool ? { pool: facts.pool } : {}),
+          },
+          record.id,
+        );
         if (
           !this.stillCurrent(record, repo) ||
           this.now() - facts.started > PLACEMENT_FACT_MAX_AGE_MS ||
@@ -380,7 +383,10 @@ export class AutomaticPlacement {
     const result = await this.options.router.inOrder(async () => {
       const routingOptions = await Promise.all(
         facts.map((read) =>
-          this.options.router.prepare({ ...needs, ...(read?.pool ? { pool: read.pool } : {}) }),
+          this.options.router.prepare(
+            { ...needs, ...(read?.pool ? { pool: read.pool } : {}) },
+            record.id,
+          ),
         ),
       );
       if (!this.stillCurrent(record, repo)) return undefined;

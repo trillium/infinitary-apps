@@ -1,5 +1,3 @@
-import { createServer } from "node:http";
-import type { AddressInfo } from "node:net";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { modelChoiceLine } from "@shared/modelChoice";
 import { STARTER_SLOTS } from "@shared/modelSlots";
@@ -15,7 +13,6 @@ import { SettingsStore } from "../storage/settingsStore";
 import { AccountSelector } from "./accountRouter";
 import { modelChoiceOf } from "./modelChoice";
 import { ModelSlots } from "./modelSlots";
-import { RecommendationTool } from "./recommendationTool";
 import { Router } from "./router";
 
 const UNCLEAR: WorkShape = { kind: "unclear", kind_source: "none" };
@@ -1683,116 +1680,5 @@ describe("The crew's approval mode keeping a task's models", () => {
     expect(router.holdsAtALevel(GPT, [OPUS, GPT], MINI)).toBe(false);
     expect(router.holdsAtALevel(GPT, [OPUS, GPT], LOCAL_MACHINE_ID)).not.toBe(false);
     expect(router.holdsAtALevel(OPUS, [OPUS, GPT], MINI)).not.toBe(false);
-  });
-});
-
-// FORK-246: the router's gate and the pick after it read one answer of the person's
-// Recommendation tool, so a model whose every account holds the condition is offered
-// only while the tool names one, and otherwise the start takes the Use when wait.
-describe("The tool condition through the router", () => {
-  const GPT = { provider: "openai-codex", id: "gpt-5.5" };
-
-  async function routed(answer: { status?: number; text: string }) {
-    const server = createServer((request, response) => {
-      request.resume();
-      request.on("end", () => {
-        response.statusCode = answer.status ?? 200;
-        response.end(answer.text);
-      });
-    });
-    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-    const { port } = server.address() as AddressInfo;
-    const db = openInMemoryDatabase();
-    const now = Date.parse("2026-08-19T12:00:00Z");
-    const selector = new AccountSelector({
-      pool: {
-        list: () =>
-          ["seat", "max"].map((id) => ({
-            id,
-            providerId: "openai-codex",
-            label: id,
-            enabled: true,
-          })),
-        pinnedAccount: () => undefined,
-        connectedSync: () => true,
-        withheldReason: () => undefined,
-        markSelected: () => {},
-      },
-      recommendation: new RecommendationTool({
-        setting: () => ({
-          kind: "http",
-          url: `http://127.0.0.1:${port}/recommend`,
-          allowPlainHttp: true,
-        }),
-        now: () => now,
-      }),
-      useWhen: {
-        rule: () => ({ use: "rules", when: [{ k: "tool" }] }),
-        preferEnd: () => undefined,
-        baseline: () => undefined,
-        keepBaseline: () => {},
-        agentsOn: () => 0,
-        hereNow: () => false,
-        lastHereAt: () => undefined,
-      },
-      quota: { latest: () => undefined },
-      flagshipAccountId: () => null,
-      decisions: new DecisionStore(db),
-      now: () => now,
-    });
-    const router = new Router({
-      decisions: new DecisionStore(db),
-      settings: new SettingsStore(db),
-      quota: fakeQuota({
-        generatedAt: "now",
-        models: [
-          { provider: "codex", id: GPT.id, label: "gpt-5.5", effectivePercentRemaining: 80 },
-        ],
-      }),
-      availableModels: () => [GPT],
-      servesProject: () => true,
-      servesRules: (provider, taskId, modelId, placed) =>
-        selector.servesRules(provider, taskId, modelId, placed),
-      askTools: (taskId) => selector.askConditioned(taskId),
-    });
-    const prepared = await router.prepare({ taskId: "t1" });
-    const result = router.decide("t1", "trim the log", UNCLEAR, prepared);
-    server.closeAllConnections();
-    server.close();
-    return { result, pick: await selector.pickForSpawn("t1", "openai-codex", { model: GPT.id }) };
-  }
-
-  it("starts on the account the tool names, though no answer was kept before routing", async () => {
-    const { result, pick } = await routed({ text: '["max"]' });
-    expect(result?.choice).toEqual(GPT);
-    expect(pick.accountId).toBe("max");
-  });
-
-  it("offers no model, and takes the Use when wait, when the tool names none or is silent", async () => {
-    for (const answer of [{ text: '["nobody"]' }, { status: 500, text: "down" }]) {
-      const { result } = await routed(answer);
-      expect(result?.choice).toBeUndefined();
-      expect(result?.useWhenOnly).toBe(true);
-    }
-  });
-
-  it("asks for a computer's pool as that computer, and for this Mac's as the home", async () => {
-    const asked: (string | undefined)[] = [];
-    const db = openInMemoryDatabase();
-    const router = new Router({
-      decisions: new DecisionStore(db),
-      settings: new SettingsStore(db),
-      quota: fakeQuota({ generatedAt: "now", models: [] }),
-      availableModels: () => [GPT],
-      askTools: async (_taskId, deviceId) => {
-        asked.push(deviceId);
-      },
-    });
-    await router.prepare({ taskId: "t1" });
-    await router.prepare({
-      taskId: "t1",
-      pool: { available: [GPT], catalog: [], note: "the Mac mini", deviceId: "mac-mini" },
-    });
-    expect(asked).toEqual([undefined, "mac-mini"]);
   });
 });

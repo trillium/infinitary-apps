@@ -309,7 +309,7 @@ export class AccountSelector {
    */
   private async askTool(
     piProviderId: string,
-    crew: { model: string; passing?: readonly string[] } | undefined,
+    crew: { model?: string; passing?: readonly string[] } | undefined,
     placed: PlacedWorkData | undefined,
     taskId: string | undefined,
   ): Promise<void> {
@@ -353,7 +353,7 @@ export class AccountSelector {
         )
         .map((account) => account.providerId),
     );
-    for (const provider of providers) await this.askTool(provider, undefined, undefined, taskId);
+    for (const provider of providers) await this.askTool(provider, {}, undefined, taskId);
   }
 
   /** The tool's order as account ids among `candidates`, and the record's words for what it said. */

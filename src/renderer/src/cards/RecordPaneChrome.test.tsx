@@ -166,6 +166,20 @@ function slots(root: Node): { end: string; next: string } {
   return found;
 }
 
+/**
+ * The bar's row in the order shown: each slot by its name and the words
+ * between them as "", with Close as done and the next step read out of the
+ * pair that holds them.
+ */
+function rowOrder(root: Node): string[] {
+  const row = marked(root, "data-record-footer")?.children?.[0];
+  return (row?.children ?? []).flatMap((child) =>
+    child.attribs && "data-record-pair" in child.attribs
+      ? (child.children ?? []).map((slot) => slot.attribs?.["data-record-slot"] ?? "")
+      : [child.attribs?.["data-record-slot"] ?? ""],
+  );
+}
+
 /** The bar's buttons in document order, which is the order Tab reaches them. */
 function buttons(root: Node): string[] {
   const found: string[] = [];
@@ -264,10 +278,8 @@ describe("task record action bar", () => {
       DROP_TASK_LABEL,
       "Continue",
     ]);
-    // Each slot sits at its own edge of one row: the end slot first, the next slot last.
-    const row = marked(bar(open({})), "data-record-footer")?.children?.[0];
-    const order = (row?.children ?? []).map((child) => child.attribs?.["data-record-slot"] ?? "");
-    expect(order).toEqual(["end", "", "next"]);
+    // Each slot sits at its own edge of the row: the end slot first, the next slot last.
+    expect(rowOrder(bar(open({})))).toEqual(["end", "", "next"]);
   });
 
   // INF-3169's plan, piece 3: "a Close as done button on a started task's
@@ -280,9 +292,7 @@ describe("task record action bar", () => {
       CLOSE_DONE_LABEL,
       "Continue",
     ]);
-    const row = marked(bar(started, { closeDone: true }), "data-record-footer")?.children?.[0];
-    const order = (row?.children ?? []).map((child) => child.attribs?.["data-record-slot"] ?? "");
-    expect(order).toEqual(["end", "", "done", "next"]);
+    expect(rowOrder(bar(started, { closeDone: true }))).toEqual(["end", "", "done", "next"]);
     expect(buttons(bar(started, { closeDone: false }))).toEqual([DROP_TASK_LABEL, "Continue"]);
     // An idle started task with nothing for the captain still offers it.
     expect(buttons(bar(open({ end: "stop-task", next: null }), { closeDone: true }))).toEqual([

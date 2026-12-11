@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "record-bar-phone-width",
+      "kind": "fix",
+      "title": "A task's record keeps its buttons inside the card in a phone's browser",
+      "body": "In a phone's browser, the buttons at the foot of a task's record ran past the card's edge, so Show the card or Continue was cut off. When the buttons do not fit on one line, Drop task now keeps its place on the left and the next steps move to a line of their own on the right. The Mac window is unchanged.",
+      "area": "cards",
+      "picture": {
+        "dark": "record-bar-phone-width-dark.webp",
+        "light": "record-bar-phone-width-light.webp",
+        "alt": "The foot of a task's record in a phone's browser: Drop task on the left, and under it Close as done and Show the card on the right, all inside the card"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

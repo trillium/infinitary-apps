@@ -311,4 +311,5 @@ A Settings row's control wraps below its words when it does not fit beside a rea
 A control on its row's title line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row never ends past the others.
 A table in a card's body scrolls sideways inside the body.
 A card list row draws its title whole on a line of its own under its chip, key and time.
+A task record's action bar wraps whole buttons where they do not fit on one line: Drop task keeps the left edge and Close as done moves down with the next step to the right edge (`components/cards/TaskRecord`).
 The conversation's heading stays level with the card's corner buttons and its Everything and Cards pills move under it whole, on one line, where the head has no room for both beside the corner.

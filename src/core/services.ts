@@ -84,7 +84,7 @@ import { attachComputerNotices } from "./placed/computerNotices";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
-import { accountKey } from "./placed/placedAccounts";
+import { accountKey, accountOnKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { shellGroupsOf } from "./placed/shellGroups";
 import { hostPlatform } from "./platform";
@@ -1209,6 +1209,8 @@ export async function createServices(
     baseRuntime: auth.modelRuntime,
     // Every seat-binding decision is an account row on the one ledger.
     decisions: ledger,
+    rulesAllow: (accountId) =>
+      homeRouting.accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
   });
   // The dev-only local seat (roadmap 1.7, docs/local-orchestrator.md): an
   // unpackaged checkout may point the Firstmate - only the Firstmate - at a
@@ -1447,6 +1449,21 @@ export async function createServices(
     homeQuota,
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
+  });
+  // Prefer for crew work for an hour ends on its own: a tick unpins the account, so the
+  // star and the first mate's read stop saying it is preferred (docs/use-when.md).
+  ticker.register("prefer-ends", TICK_PERIOD_MS, async () => {
+    const now = ticker.now();
+    for (const [key, end] of Object.entries(settings.preferEnds())) {
+      if (now < end) continue;
+      const { deviceId, accountId } = accountOnKey(key);
+      const ended = homeRouting.selectors.at(deviceId).endedPrefer(accountId);
+      if (ended)
+        await computerPort
+          .at(deviceId)
+          .signIns.set({ kind: "pin", providerId: ended.providerId, accountId: null });
+      settings.setPreferEnd(key, null);
+    }
   });
   // A token file placed in the folder is adopted within a tick, so the sign-in
   // card's Use a setup token needs no restart.

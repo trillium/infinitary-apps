@@ -1,10 +1,13 @@
 import type { AccountUseWhen, StretchBaseline } from "@shared/accountUseWhen";
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
+import { SettingsStore } from "../storage/settingsStore";
 import { type AccountPool, AccountSelector, type UseWhenSource } from "./accountRouter";
-import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
+import { accountUseWhenSource } from "./accountUseWhenSource";
+import type { PlacedWorkScores } from "./placedWork";
 
 /** FORK-223 part rules-engine: the captain's Use when rules are read by the one account pick. */
 
@@ -39,7 +42,10 @@ function setup(options: {
   pinned?: string;
   preferEnds?: Record<string, number>;
   flagship?: string;
-  work?: PlacedWorkData["work"];
+  /** The tasks the record holds on accounts, by account key, that count toward an agent cap. */
+  tasks?: { id: string; key: string }[];
+  /** Each account's provider; every account is the default one otherwise. */
+  providers?: Record<string, string>;
   here?: { now: boolean; last?: number };
 }) {
   const baselines: Record<string, StretchBaseline> = {};
@@ -50,13 +56,25 @@ function setup(options: {
     keepBaseline: (key, baseline) => {
       baselines[key] = baseline;
     },
+    agentsOn: (key, except) =>
+      (options.tasks ?? []).filter((task) => task.key === key && task.id !== except).length,
     hereNow: () => options.here?.now ?? false,
     lastHereAt: () => options.here?.last,
   };
   const pool: AccountPool = {
-    list: () =>
-      options.accounts.map((id) => ({ id, providerId: PROVIDER, label: id, enabled: true })),
-    pinnedAccount: () => options.pinned,
+    list: (providerId) =>
+      options.accounts
+        .map((id) => ({
+          id,
+          providerId: options.providers?.[id] ?? PROVIDER,
+          label: id,
+          enabled: true,
+        }))
+        .filter((account) => providerId === undefined || account.providerId === providerId),
+    pinnedAccount: (providerId) =>
+      options.pinned && (options.providers?.[options.pinned] ?? PROVIDER) === providerId
+        ? options.pinned
+        : undefined,
     connectedSync: () => true,
     withheldReason: () => undefined,
     markSelected: () => {},
@@ -65,7 +83,7 @@ function setup(options: {
   const placedWork = {
     score: () => undefined,
     prepare: async (rows: unknown[]) => ({
-      work: options.work ?? [],
+      work: [],
       samples: [],
       readings: rows,
     }),
@@ -160,18 +178,6 @@ describe("Use when in the account pick", () => {
         { k: "agents", max: 1 },
       ],
     };
-    const busy = (account: string, id: string) => ({
-      id,
-      account,
-      device: null,
-      provider: PROVIDER,
-      model: "gpt-6",
-      level: "standard",
-      at: at(13),
-      closed: null,
-      status: "active",
-      activity: "running",
-    });
     const idle = setup({
       accounts: ["work", "spare"],
       rules: { spare: capped },
@@ -185,7 +191,7 @@ describe("Use when in the account pick", () => {
       rules: { spare: capped },
       percent: { work: 30, spare: 90 },
       pinned: "spare",
-      work: [busy("spare", "other")],
+      tasks: [{ id: "other", key: "spare" }],
       now: () => at(14),
     });
     expect(await full.selector.selectForSpawn("t2", PROVIDER, { model: "gpt-6" })).toBe("work");
@@ -193,35 +199,18 @@ describe("Use when in the account pick", () => {
 
   it("counts agents working on the account on every computer, and not a task's own slot", async () => {
     const cap: AccountUseWhen = { use: "rules", when: [{ k: "agents", max: 2 }] };
-    const row = (id: string, account: string, patch = {}) => ({
-      id,
-      account,
-      device: null,
-      provider: PROVIDER,
-      model: "gpt-6",
-      level: "standard",
-      at: at(13),
-      closed: null,
-      status: "active",
-      activity: "running",
-      ...patch,
-    });
     const { selector } = setup({
       accounts: ["a", "b"],
       rules: { a: cap },
       percent: { a: 90, b: 20 },
-      work: [
-        row("t-self", "a"),
-        row("t-other", "a"),
-        // Not counted: finished, waiting on the captain (idle), or another account.
-        row("t-done", "a", { status: "done", closed: at(12) }),
-        row("t-idle", "a", { activity: "idle" }),
-        row("t-b", "b"),
+      // The record lists only tasks that hold a slot: finished and captain-waiting ones are not in it.
+      tasks: [
+        { id: "t-self", key: "a" },
+        { id: "t-other", key: "a" },
+        { id: "t-b", key: "b" },
       ],
       now: () => at(14),
     });
-    // A pick reads the work list; until one has, no work is counted.
-    await selector.pickForSpawn("t-new", PROVIDER, { model: "gpt-6" });
     // A new task sees both running tasks: 2 of 2, full. t-self sees only t-other: 1 of 2.
     expect(selector.ruleAllows("a", "t-new")).toBe(false);
     expect(selector.ruleAllows("a", "t-self")).toBe(true);
@@ -285,6 +274,7 @@ describe("Use when in the account pick", () => {
         keepBaseline: (key, baseline) => {
           baselines[key] = baseline;
         },
+        agentsOn: () => 0,
         hereNow: () => false,
         lastHereAt: () => undefined,
       },
@@ -361,23 +351,11 @@ describe("Use when in the account pick", () => {
 
   it("keeps a running task bound when its account's rules stop allowing new work only by the cap", async () => {
     const cap: AccountUseWhen = { use: "rules", when: [{ k: "agents", max: 1 }] };
-    const running = {
-      id: "t-self",
-      account: "a",
-      device: null,
-      provider: PROVIDER,
-      model: "gpt-6",
-      level: "standard",
-      at: at(13),
-      closed: null,
-      status: "active",
-      activity: "running",
-    };
     const { selector } = setup({
       accounts: ["a", "b"],
       rules: { a: cap },
       percent: { a: 90, b: 20 },
-      work: [running],
+      tasks: [{ id: "t-self", key: "a" }],
       now: () => at(14),
     });
     const resumed = await selector.reselectForResume("t-self", "a", {
@@ -389,5 +367,187 @@ describe("Use when in the account pick", () => {
     // Another task finds it full.
     const other = await selector.pickForSpawn("t-new", PROVIDER, { model: "gpt-6" });
     expect(other.accountId).toBe("b");
+  });
+
+  it("reads a pool's or wait's check with no task as crew work, so Only crew work serves it (placement and quota-gate calls)", () => {
+    const crewOnly: AccountUseWhen = { use: "rules", when: [{ k: "only", who: "crew" }] };
+    const firstmateOnly: AccountUseWhen = { use: "rules", when: [{ k: "only", who: "firstmate" }] };
+    const { selector } = setup({
+      accounts: ["crew-only", "fm-only"],
+      rules: { "crew-only": crewOnly, "fm-only": firstmateOnly },
+      now: () => at(14),
+    });
+    expect(selector.offers("crew-only")).toBe(true);
+    expect(selector.offers("fm-only")).toBe(false);
+    expect(selector.ruleAllows("crew-only")).toBe(true);
+    expect(selector.ruleAllows("fm-only")).toBe(false);
+  });
+
+  it("does not take a one-active provider's active account for a preference", () => {
+    const say: AccountUseWhen = { use: "say", when: [] };
+    const { selector } = setup({
+      accounts: ["active"],
+      providers: { active: ANTIGRAVITY_PROVIDER_ID },
+      rules: { active: say },
+      pinned: "active",
+      now: () => at(14),
+    });
+    expect(selector.ruleVerdict("active", { kind: "crew" })).toEqual({
+      ok: false,
+      why: "only when you say",
+    });
+  });
+
+  it("unpins a Prefer for crew work once its end has passed, and not before", () => {
+    const ends = { spare: at(15) };
+    let now = at(14);
+    const { selector } = setup({
+      accounts: ["spare"],
+      pinned: "spare",
+      preferEnds: ends,
+      rules: { spare: { use: "say", when: [] } },
+      now: () => now,
+    });
+    expect(selector.endedPrefer("spare")).toBeUndefined();
+    now = at(15, 1);
+    expect(selector.endedPrefer("spare")).toEqual({ providerId: PROVIDER });
+  });
+
+  it("holds a reopen only by the task's own provider's accounts", async () => {
+    const closed: AccountUseWhen = {
+      use: "rules",
+      when: [{ k: "hours", from: 23, to: 7, days: "every" }],
+    };
+    const { selector, db } = setup({
+      accounts: ["codex-a", "other-b"],
+      providers: { "other-b": "anthropic" },
+      rules: { "codex-a": closed },
+      now: () => at(14),
+    });
+    new DecisionStore(db).recordRouting({
+      taskId: "t1",
+      provider: PROVIDER,
+      model: "gpt-6",
+      bucket: "standard",
+      rule: "R1",
+      served: "standard",
+      reasons: [],
+    });
+    // The other provider's account is allowed, but it is not the task's provider.
+    expect(selector.ruleHold("t1")).toEqual({ until: at(23, 0) });
+    expect(selector.ruleHold(undefined)).toBeUndefined();
+  });
+
+  it("makes a reopen whose accounts every rule skips leave out, so it waits", async () => {
+    const { selector } = setup({
+      accounts: ["spare"],
+      rules: { spare },
+      now: () => at(14),
+    });
+    const resumed = await selector.reselectForResume("t1", "spare", {
+      provider: PROVIDER,
+      id: "gpt-6",
+    });
+    expect(resumed.leftOut).toBe(true);
+    expect(resumed.accountId).toBeUndefined();
+  });
+
+  it("runs from the start hour for 24 hours when the hours start and end alike", () => {
+    const day: AccountUseWhen = {
+      use: "rules",
+      when: [{ k: "hours", from: 9, to: 9, days: "every" }],
+    };
+    const check = (h: number, m = 0) =>
+      setup({ accounts: ["a"], rules: { a: day }, now: () => at(h, m) }).selector.ruleVerdict("a", {
+        kind: "crew",
+      }).ok;
+    expect(check(10)).toBe(true);
+    expect(check(23, 30)).toBe(true);
+    expect(check(3)).toBe(true);
+    expect(check(8, 59)).toBe(true);
+  });
+
+  it("rests a keep condition until the longest window resets", () => {
+    const keep: AccountUseWhen = { use: "rules", when: [{ k: "keep", pct: 40 }] };
+    const resets = at(20);
+    const selector = new AccountSelector({
+      pool: {
+        list: () => [{ id: "a", providerId: PROVIDER, label: "a", enabled: true }],
+        pinnedAccount: () => undefined,
+        connectedSync: () => true,
+        withheldReason: () => undefined,
+        markSelected: () => {},
+      },
+      useWhen: {
+        rule: () => keep,
+        preferEnd: () => undefined,
+        baseline: () => undefined,
+        keepBaseline: () => {},
+        agentsOn: () => 0,
+        hereNow: () => false,
+        lastHereAt: () => undefined,
+      },
+      quota: {
+        latest: () => ({
+          ...reading({ a: 10 }),
+          providers: [
+            {
+              ...(reading({ a: 10 }).providers[0] as QuotaSnapshotView["providers"][number]),
+              windows: [
+                {
+                  id: "weekly",
+                  label: "weekly",
+                  percentRemaining: 10,
+                  windowSeconds: 604800,
+                  resetsAtMs: resets,
+                },
+              ],
+            },
+          ],
+        }),
+      },
+      flagshipAccountId: () => null,
+      decisions: new DecisionStore(openInMemoryDatabase()),
+      now: () => at(14),
+    });
+    expect(selector.ruleVerdict("a", { kind: "crew" })).toEqual({
+      ok: false,
+      why: "keep 40% left",
+      until: resets,
+    });
+  });
+
+  it("holds the agent cap from the task record while the placed-work list comes back empty, as the record process answers", async () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    settings.setAccountUseWhen("a", { use: "rules", when: [{ k: "agents", max: 1 }] });
+    const record = [{ id: "t-run", accountId: "a", deviceId: null, delivery: undefined }] as never;
+    const selector = new AccountSelector({
+      pool: {
+        list: () =>
+          ["a", "b"].map((id) => ({ id, providerId: PROVIDER, label: id, enabled: true })),
+        pinnedAccount: () => undefined,
+        connectedSync: () => true,
+        withheldReason: () => undefined,
+        markSelected: () => {},
+      },
+      useWhen: accountUseWhenSource(
+        settings,
+        () => undefined,
+        () => at(14),
+        {
+          listActive: () => record,
+        },
+      ),
+      // The packaged app's placed work always carries work: [].
+      placedWork: {
+        score: () => undefined,
+        prepare: async (rows: unknown[]) => ({ work: [], samples: [], readings: rows }),
+      } as unknown as PlacedWorkScores,
+      quota: { latest: () => reading({ a: 90, b: 20 }) },
+      flagshipAccountId: () => null,
+      decisions: new DecisionStore(openInMemoryDatabase()),
+      now: () => at(14),
+    });
+    expect(await selector.selectForSpawn("t-new", PROVIDER, { model: "gpt-6" })).toBe("b");
   });
 });

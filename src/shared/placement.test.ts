@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type PlacementSnapshot, placementCandidateLines } from "./placement";
+import { type PlacementSnapshot, placementCandidateLines, placementUseWhenWait } from "./placement";
 
 /**
  * A saved placement keeps its rejection and the core reach reading, so
@@ -56,5 +56,26 @@ describe("a basis-influenced placement explanation", () => {
     ).toBe(
       `${placementReason(old)} This kept the task beside its basis, INF-1870, without changing model preference.`,
     );
+  });
+});
+
+describe("placementUseWhenWait", () => {
+  const now = Date.UTC(2026, 7, 19, 12, 0);
+  it("fills a time of day for a moment within a day, saved beside its English", () => {
+    const wait = placementUseWhenWait(now + 3 * 3_600_000, now);
+    expect(wait.said).toEqual({
+      m: "placeUseWhenWait",
+      a: { time: { time: now + 3 * 3_600_000 } },
+    });
+    expect(wait.words).toContain("until ");
+  });
+
+  it("says a later day, with no date worded in this process's language, past a day away", () => {
+    const wait = placementUseWhenWait(now + 3 * 86_400_000, now);
+    expect(wait.said).toEqual({ m: "placeUseWhenWaitLater" });
+  });
+
+  it("says it starts once an account is allowed when no clock decides", () => {
+    expect(placementUseWhenWait(undefined, now).said).toEqual({ m: "placeUseWhenWaitOpen" });
   });
 });

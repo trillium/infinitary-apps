@@ -3592,7 +3592,8 @@ placeTaskWait	title,wait
 placeThisComputer		
 placeUseOnNoneHere		
 placeUseOnWait	project	
-placeUseWhenWait	when	
+placeUseWhenWait	time	
+placeUseWhenWaitLater		
 placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	

@@ -12,6 +12,7 @@
   "placeThisComputer": "este computador",
   "placeUseOnNoneHere": "Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.",
   "placeUseOnWait": "Aguardando: nenhuma conta que ela poderia usar pode rodar {project}. Adicione {project} ao “Usar em” de uma conta em Ajustes → Inteligência.",
-  "placeUseWhenWait": "Aguardando: até {when}, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+  "placeUseWhenWait": "Aguardando: até {time}, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+  "placeUseWhenWaitLater": "Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.",
   "placeUseWhenWaitOpen": "Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder."
 }

@@ -12,6 +12,7 @@
   "placeThisComputer": "cet ordinateur",
   "placeUseOnNoneHere": "Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
   "placeUseOnWait": "En attente : aucun compte utilisable ne peut faire tourner {project}. Ajoutez {project} au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
-  "placeUseWhenWait": "En attente : jusqu’à {when}, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWait": "En attente : jusqu’à {time}, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitLater": "En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
   "placeUseWhenWaitOpen": "En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise."
 }

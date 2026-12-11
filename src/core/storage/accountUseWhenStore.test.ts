@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { accountUseWhenSource } from "../routing/accountUseWhenSource";
 import { openInMemoryDatabase } from "./db";
 import { SettingsStore } from "./settingsStore";
 
@@ -41,5 +42,33 @@ describe("saved Use when", () => {
     expect(settings.preferEnds()).toEqual({ acct_b: 2_000 });
     settings.setStretchBaseline("acct_a", { stretch: 5, left: 80 });
     expect(settings.stretchBaselines()).toEqual({ acct_a: { stretch: 5, left: 80 } });
+  });
+
+  it("counts the agents a record holds on an account of this Mac or a computer, leaving out the asking task and a task waiting on the captain", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const task = (id: string, accountId: string | null, deviceId: string | null, wait = false) => ({
+      id,
+      accountId,
+      deviceId,
+      delivery: wait ? { captainWait: { at: 1, kind: "question" } } : undefined,
+    });
+    const source = accountUseWhenSource(
+      settings,
+      () => undefined,
+      () => 0,
+      {
+        listActive: () =>
+          [
+            task("t-home", "acct_a", null),
+            task("t-asking", "acct_a", null),
+            task("t-waiting", "acct_a", null, true),
+            task("t-there", "acct_a", "device-1"),
+            task("t-none", null, null),
+          ] as never,
+      },
+    );
+    expect(source.agentsOn("acct_a", "t-asking")).toBe(1);
+    expect(source.agentsOn("acct_a")).toBe(2);
+    expect(source.agentsOn("acct_a@device-1")).toBe(1);
   });
 });

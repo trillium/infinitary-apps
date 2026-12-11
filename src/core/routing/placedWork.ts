@@ -60,8 +60,6 @@ type Work = {
   at: number;
   closed: number | null;
   status: string;
-  /** The task's activity while it is active (`starting`, `running`, `idle`); an agent cap counts the first two. */
-  activity?: string | null;
 };
 type Sample = { provider: string; model: string; level: string; cost: number };
 /**
@@ -209,7 +207,7 @@ export class PlacedWorkScores {
       this.db,
       `SELECT t.id, COALESCE(x.account_id, json_extract(d.facts_json, '$.accountId')) AS account, x.device_id AS device,
       d.provider, d.model, COALESCE(d.served, d.bucket) AS level, d.at,
-      t.closed_at AS closed, t.status, t.activity
+      t.closed_at AS closed, t.status
       FROM tasks t JOIN decisions d ON d.task_id = t.id AND d.kind = 'routing'
       LEFT JOIN task_execution x ON x.task_id = t.id
       WHERE d.id = (SELECT MAX(n.id) FROM decisions n WHERE n.task_id = t.id AND n.kind = 'routing')

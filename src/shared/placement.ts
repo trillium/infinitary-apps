@@ -8,7 +8,6 @@ import {
   deviceSystemSchema,
   servedAwayWord,
 } from "./devices";
-import { formatDateTime } from "./i18n/format";
 import { englishOf, saidPart, saidPartSchema } from "./i18n/said";
 import { computerResourceReadingSchema, RESOURCE_READ_TIMEOUT_MS } from "./resources";
 import { computerSignInsSchema } from "./signIns";
@@ -271,13 +270,15 @@ export function placementUseOnWait(project: string): PlacementWait {
  * (docs/use-when.md): it waits, naming the moment the rules next allow it
  * when a clock alone decides that, saved as a fact beside its English.
  */
-export function placementUseWhenWait(until: number | undefined): PlacementWait {
+export function placementUseWhenWait(until: number | undefined, now = Date.now()): PlacementWait {
+  // A saved fact fills a blank with a time of day only, so a moment past a day away
+  // is said as a later day rather than a date worded in this process's language.
   const fact =
     until === undefined
       ? saidPart("placeUseWhenWaitOpen")
-      : saidPart("placeUseWhenWait", {
-          when: formatDateTime(until, { weekday: "short", hour: "numeric", minute: "2-digit" }),
-        });
+      : until - now <= 24 * 60 * 60 * 1000
+        ? saidPart("placeUseWhenWait", { time: { time: until } })
+        : saidPart("placeUseWhenWaitLater");
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**

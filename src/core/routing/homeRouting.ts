@@ -226,6 +226,7 @@ export function startHomeRouting(options: {
     settings,
     options.someoneHere ?? (() => undefined),
     ticker.now,
+    options.tasks,
   );
   const accounts = new AccountSelector({
     useWhen,

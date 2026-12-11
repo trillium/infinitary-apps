@@ -4132,6 +4132,7 @@
     <string name="placeUseOnNoneHere">Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseOnWait">En attente : aucun compte utilisable ne peut faire tourner %1$s. Ajoutez %1$s au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseWhenWait">En attente : jusqu’à %1$s, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitLater">En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
     <string name="placeUseWhenWaitOpen">En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.</string>
     <string name="planNeedEvent">%1$s arrive</string>
     <string name="planNeedPartApproved">la partie %1$s est approuvée pour la fusion</string>

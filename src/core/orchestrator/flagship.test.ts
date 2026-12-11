@@ -260,6 +260,29 @@ describe("Flagship", () => {
 
   // INF-8296's plan: the target is the sibling with the most room, not the
   // first one connected, so the next run-out comes as late as it can.
+  it("never moves the seat to a sibling its Use when rules skip for the first mate", () => {
+    const flagship = new Flagship({
+      vault: vaultOf([
+        { id: "acct_a", providerId: "openai-codex", label: "Personal", enabled: true },
+        { id: "acct_b", providerId: "openai-codex", label: "Work #2", enabled: true },
+        { id: "acct_c", providerId: "openai-codex", label: "Spare", enabled: true },
+      ]),
+      settings: settingsOf("acct_a"),
+      quota: {
+        latest: () =>
+          snapshot([
+            { accountId: "acct_a", percent: 0 },
+            { accountId: "acct_b", percent: 90 },
+            { accountId: "acct_c", percent: 40 },
+          ]),
+      },
+      baseRuntime,
+      // Work #2 has the most room but its rule is Only crew work.
+      rulesAllow: (accountId) => accountId !== "acct_b",
+    });
+    expect(flagship.sibling("acct_a")).toEqual({ id: "acct_c", label: "Spare" });
+  });
+
   it("moves the seat to the sibling with the most measured room, not the first connected", () => {
     const flagship = new Flagship({
       vault: vaultOf([

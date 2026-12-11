@@ -3598,7 +3598,8 @@ public enum PhoneMessages {
     public static func `placeThisComputer`() -> String { PhoneWords.format("placeThisComputer", []) }
     public static func `placeUseOnNoneHere`() -> String { PhoneWords.format("placeUseOnNoneHere", []) }
     public static func `placeUseOnWait`(`project`: String) -> String { PhoneWords.format("placeUseOnWait", [`project`]) }
-    public static func `placeUseWhenWait`(`when`: String) -> String { PhoneWords.format("placeUseWhenWait", [`when`]) }
+    public static func `placeUseWhenWait`(`time`: String) -> String { PhoneWords.format("placeUseWhenWait", [`time`]) }
+    public static func `placeUseWhenWaitLater`() -> String { PhoneWords.format("placeUseWhenWaitLater", []) }
     public static func `placeUseWhenWaitOpen`() -> String { PhoneWords.format("placeUseWhenWaitOpen", []) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
     public static func `planNeedPartApproved`(`part`: String) -> String { PhoneWords.format("planNeedPartApproved", [`part`]) }
@@ -10675,7 +10676,8 @@ extension PhoneWords {
         "placeThisComputer": [],
         "placeUseOnNoneHere": [],
         "placeUseOnWait": ["project"],
-        "placeUseWhenWait": ["when"],
+        "placeUseWhenWait": ["time"],
+        "placeUseWhenWaitLater": [],
         "placeUseWhenWaitOpen": [],
         "planNeedEvent": ["event"],
         "planNeedPartApproved": ["part"],

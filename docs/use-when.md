@@ -11,25 +11,27 @@ The conditions of a By the rules account must all hold:
 
 - **Hours**: from an hour to an hour on every day, weekdays or weekends, in the first mate's computer's time.
   A stretch past midnight belongs to the day it starts, so weekday nights 10 PM to 6 AM include Saturday's small hours and leave out Monday's.
+  Equal start and end hours run 24 hours from that hour.
 - **Keep**: more than N% of the account's longest window left (`longestWindowLeft`).
 - **Stretch**: at most N points of that window used per stretch of the rule's hours, or per day when it has none, counted from the stretch's first reading.
   The first reading of a stretch is kept at the home (`stretchBaselines`); a window that resets inside a stretch starts the count again.
-- **Agents at once**: at most N agents working on the account on every computer, counted from the placed-work list the pick already reads (`PlacedWorkData.work`): an active task whose activity is starting or running and whose bound account key is the account's.
-  A running task keeps its slot until it finishes or waits on the captain, and a pick or reopen for a task never counts that task itself.
+- **Agents at once**: at most N agents working on the account on every computer, counted from the task record (`UseWhenSource.agentsOn`): an active task bound to the account's key on any computer that is not waiting on the captain.
+  A task keeps its slot from its start until it finishes or waits on the captain, idle between turns included, and a pick or reopen for a task never counts that task itself.
 - **Nobody here**: nobody at the captain's computers for M minutes (`SomeoneHere.any` and `lastHereAt`).
 - **Who**: only crew work, or only the first mate.
 
 A share condition (Keep, Stretch) skips an account with no reading and the record says so.
-Work is crew work when a task or a crew model is named; a pick for neither (a decision model's) is the first mate's.
+Work is crew work whenever a task or a crew model is named, and every check made for a pool or a wait is crew work; only a pick for neither (a decision model's) is the first mate's.
 The first mate's own account stays the captain's pick: no rule skips it for the first mate's work, and its seat is not counted among the agents.
-A sibling move reads the rules.
+A sibling move reads the rules (`Flagship.sibling`): a sibling the rules skip for the first mate is not moved to.
 
 ## Prefer for crew work
 
 Prefer (`account-prefer`) gains an end: `hour` or `switched` (until switched back, the default).
 While it holds, its account serves crew work outside its own Use when rules, but never past pause, spent allowance, a withhold, Use on or its agent cap.
 An Only when I say account serves only while it holds.
-The end is kept at the home by account key (`account-prefer-ends`), and an ended Prefer is simply not the pin: `AccountSelector.livePrefer`.
+The end is kept at the home by account key (`account-prefer-ends`).
+An ended Prefer is no longer preferred (`AccountSelector.livePrefer`), and a tick unpins it so the star and the first mate's read stop showing it.
 A one-active provider's pin is its active account, not a Prefer, and never ends.
 
 ## What a pick records
@@ -39,8 +41,8 @@ Each pick records which rule skipped each account: a `skipped <label>: its Use w
 ## When nothing is allowed
 
 With no allowed account a provider offers no model, as with Use on (`offers`, `servesRules`).
-Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours or nobody-here condition, `ruleWaitUntil`).
-The task waits and says until when (`placementUseWhenWait`); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
+Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours, stretch or share-left condition whose window's reset is read, `ruleWaitUntil`).
+The task waits and says until when (`placementUseWhenWait`, a time of day within a day, else "a later day"); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
 When Use on also keeps models out, the Use on wait is the one said.
 

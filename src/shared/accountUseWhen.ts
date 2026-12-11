@@ -70,6 +70,8 @@ export type UseWhenFacts = {
   preferred: boolean;
   /** The percent of the account's longest window left; undefined is no reading. */
   longestLeft?: number;
+  /** When that window resets, in ms, when the reading says. */
+  longestResetsAt?: number;
   /** The percent left at the current stretch's first reading, when one is kept. */
   stretchBaseline?: StretchBaseline;
   /** Agents working on the account now, on every computer. */
@@ -95,8 +97,6 @@ function hoursOf(rule: AccountUseWhen): Extract<UseWhenCondition, { k: "hours" }
   return rule.when.find((c): c is Extract<UseWhenCondition, { k: "hours" }> => c.k === "hours");
 }
 
-const DAY_MS = 86_400_000;
-
 function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
@@ -121,14 +121,15 @@ function stretchAt(
   now: Date,
 ): { start: Date; end: Date } | undefined {
   const today = startOfDay(now);
-  const candidates = hours.from < hours.to || hours.from === hours.to ? [0] : [0, -1];
+  // A stretch that started yesterday and has not ended is still today's, `from === to` included.
+  const candidates = hours.from < hours.to ? [0] : [0, -1];
   for (const offset of candidates) {
     const day = addDays(today, offset);
     if (!dayAllowed(hours.days, day.getDay())) continue;
     const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours.from);
     const end =
       hours.from === hours.to
-        ? addDays(day, 1)
+        ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1, hours.from)
         : hours.from < hours.to
           ? new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours.to)
           : new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1, hours.to);
@@ -229,8 +230,15 @@ export function evaluateUseWhen(
         if (facts.longestLeft === undefined)
           // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
           return { ok: false, why: `${conditionWords(condition)}: no reading` };
-        if (!(facts.longestLeft > condition.pct))
-          return { ok: false, why: conditionWords(condition) };
+        if (!(facts.longestLeft > condition.pct)) {
+          // The account rests until its longest window resets and the share is full again.
+          const reset = facts.longestResetsAt;
+          return {
+            ok: false,
+            why: conditionWords(condition),
+            ...(reset !== undefined && reset > facts.now.getTime() ? { until: reset } : {}),
+          };
+        }
         break;
       }
       case "stretch": {
@@ -245,7 +253,9 @@ export function evaluateUseWhen(
         if (used >= condition.points) {
           const hours = hoursOf(effective);
           const stretch = hours ? stretchAt(hours, facts.now) : undefined;
-          const until = stretch ? stretch.end.getTime() : startOfDay(facts.now).getTime() + DAY_MS;
+          const until = stretch
+            ? stretch.end.getTime()
+            : addDays(startOfDay(facts.now), 1).getTime();
           const next = hours ? nextOpening(hours, new Date(until - 1)) : until;
           // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
           return {
@@ -287,15 +297,22 @@ export function readsShare(rule: AccountUseWhen | undefined): boolean {
 }
 
 /** The percent left of the longest window among `windows`, undefined with none read. */
-export function longestWindowLeft(
-  windows: readonly {
-    percentRemaining?: number;
-    startsAtMs?: number;
-    resetsAtMs?: number;
-    windowSeconds?: number;
-  }[],
-): number | undefined {
-  let best: { seconds: number; left: number } | undefined;
+export function longestWindowLeft(windows: readonly WindowReading[]): number | undefined {
+  return longestWindow(windows)?.left;
+}
+
+type WindowReading = {
+  percentRemaining?: number;
+  startsAtMs?: number;
+  resetsAtMs?: number;
+  windowSeconds?: number;
+};
+
+/** The longest window among `windows` that has a reading: the percent left and when it resets. */
+export function longestWindow(
+  windows: readonly WindowReading[],
+): { left: number; resetsAt?: number } | undefined {
+  let best: { seconds: number; left: number; resetsAt?: number } | undefined;
   for (const window of windows) {
     if (window.percentRemaining === undefined) continue;
     const seconds =
@@ -304,9 +321,16 @@ export function longestWindowLeft(
       window.resetsAtMs > window.startsAtMs
         ? (window.resetsAtMs - window.startsAtMs) / 1000
         : (window.windowSeconds ?? 0);
-    if (!best || seconds > best.seconds) best = { seconds, left: window.percentRemaining };
+    if (!best || seconds > best.seconds)
+      best = {
+        seconds,
+        left: window.percentRemaining,
+        ...(window.resetsAtMs !== undefined ? { resetsAt: window.resetsAtMs } : {}),
+      };
   }
-  return best?.left;
+  return (
+    best && { left: best.left, ...(best.resetsAt !== undefined ? { resetsAt: best.resetsAt } : {}) }
+  );
 }
 
 /**

@@ -8,12 +8,12 @@ describe("the wait Use when leaves a task", () => {
   const core = { options: { repos: { projectOf: () => ({ name: "Site" }) } } } as never;
   const record = { repoId: "r", projectId: "p" } as never;
 
-  it("names the moment the rules next allow it, as the first mate's computer shows time", () => {
+  it("names the moment the rules next allow it, as a time of day", () => {
     const until = new Date(2026, 7, 18, 23, 0).getTime();
     const wait = limitWaitFor(core, record, { useWhenOnly: true, useWhenUntil: until });
     expect(wait?.kind).toBe("model");
     expect(wait?.words).toMatch(
-      /^Waiting: no account it could use is allowed to run this by its Use when rules until Tue,? 11:00 PM\. It starts by itself then\.$/,
+      /^Waiting: no account it could use is allowed to run this by its Use when rules until 11:00 PM\. It starts by itself then\.$/,
     );
   });
 

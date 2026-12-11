@@ -1302,7 +1302,7 @@ export type FirstmateApi = {
     /** With `deviceId`, rename, pause and prefer act on that computer that runs work's own account. */
     rename: (accountId: string, label: string, deviceId?: string) => Promise<{ ok: true }>;
     setEnabled: (accountId: string, enabled: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    /** With `preferFor`, the preference ends in an hour; absent, it holds until switched back. */
+    /** `preferFor` "hour" ends the preference in an hour; "switched", or absent, holds it until switched back. */
     pin: (
       providerId: string,
       accountId: string | null,

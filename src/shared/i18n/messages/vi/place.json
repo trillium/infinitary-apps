@@ -12,6 +12,7 @@
   "placeThisComputer": "máy tính này",
   "placeUseOnNoneHere": "Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.",
   "placeUseOnWait": "Đang chờ: không có tài khoản phù hợp nào được phép chạy {project}. Hãy thêm {project} vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.",
-  "placeUseWhenWait": "Đang chờ: đến {when}, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWait": "Đang chờ: đến {time}, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitLater": "Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
   "placeUseWhenWaitOpen": "Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép."
 }

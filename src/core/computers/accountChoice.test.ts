@@ -249,7 +249,7 @@ describe("asking my tool for a computer that runs work's pick", () => {
         home: base.at(null),
         said: () => signIns,
         projectOf: () => null,
-        decisions: { recordAccount: () => {}, latestRouting: () => undefined },
+        decisions: { recordAccount: () => 0, latestRouting: () => undefined },
         marks: new SelectionMarks(() => NOW),
         recommendation: tool,
         now: () => NOW,

@@ -33,6 +33,11 @@ const ASIDE = [
   { title: "Choose which regions the first release ships to before the store listing goes live" },
   { title: "Review the screenshots for the store listing", task: "Plan the store listing" },
   { title: "Approve the press kit wording" },
+  { title: "Which beta testers get the first build?", task: "Run the beta" },
+  { title: "Review the welcome email's subject line" },
+  { title: "Choose the icon for the phone app" },
+  { title: "Approve the terms of service changes", task: "Update the terms" },
+  { title: "Which feedback form fields are required?" },
 ];
 /** A phone's browser page, as the web view's phone checks size it. */
 const PHONE = { width: 402, height: 874 } as const;
@@ -57,6 +62,8 @@ const asideCount = () => document.querySelectorAll(`${LIST} [data-list-aside-row
  * The list in the card's room: inside the envelope the stack centres an
  * entry in, clear of the pager under it and the top bar over it, with its
  * waiting rows and put-aside rows each scrolling to their last row in sight.
+ * Eight put-aside rows outgrow their share of the room at both sizes, so
+ * the put-aside rows scroll and still leave a whole waiting row in sight.
  */
 async function expectInRoom(size: string) {
   await stageAtRest();
@@ -66,6 +73,8 @@ async function expectInRoom(size: string) {
   expect(intersects(surface, boxOf("[data-topbar]")), size).toBe(false);
 
   const rows = document.querySelector<HTMLElement>(ROWS) as HTMLElement;
+  const firstRow = `${LIST} [role="option"]:first-child`;
+  expect(within(boxOf(firstRow), boxOf(ROWS)), `${size}: a whole waiting row`).toEqual([]);
   expect(rows.scrollHeight, `${size}: the waiting rows scroll`).toBeGreaterThan(rows.clientHeight);
   rows.scrollTop = rows.scrollHeight;
   const lastRow = `${LIST} [role="option"]:last-child`;
@@ -74,6 +83,9 @@ async function expectInRoom(size: string) {
   // At least one whole put-aside row shows under the fold's line, and the last comes into sight.
   expect(within(boxOf(`${ASIDE_ROWS} > :first-child`), boxOf(ASIDE_ROWS)), size).toEqual([]);
   const asideRows = document.querySelector<HTMLElement>(ASIDE_ROWS) as HTMLElement;
+  expect(asideRows.scrollHeight, `${size}: the put-aside rows scroll`).toBeGreaterThan(
+    asideRows.clientHeight,
+  );
   asideRows.scrollTop = asideRows.scrollHeight;
   expect(within(boxOf(`${ASIDE_ROWS} > :last-child`), boxOf(ASIDE_ROWS)), size).toEqual([]);
   expect(within(boxOf(`${ASIDE_ROWS} > :last-child`), surface), size).toEqual([]);

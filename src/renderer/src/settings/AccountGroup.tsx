@@ -1,4 +1,5 @@
 import type { AccountView } from "@shared/accounts";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
@@ -26,6 +27,7 @@ import {
 } from "../accounts/signInFlight";
 import { orderedAccounts, type SignInView } from "../accounts/signInFlow";
 import type { UseOnOffer } from "../accounts/UseOnPanel";
+import { useUseWhen, useWhenStore } from "../accounts/UseWhenPanel";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { type AccountOff, AccountRow } from "./AccountRow";
@@ -62,6 +64,10 @@ export type AccountActions = {
   rename: (account: AccountView, label: string) => Promise<unknown>;
   setEnabled: (account: AccountView, enabled: boolean) => Promise<unknown>;
   pin: (account: AccountView) => Promise<unknown>;
+  /** Prefers the account for crew work for an hour (docs/use-when.md); until switched back is `pin`. */
+  prefer: (account: AccountView) => Promise<unknown>;
+  /** Saves its Use when rule on the home, null for By the rules with no condition (docs/use-when.md). */
+  setUseWhen: (account: AccountView, rule: AccountUseWhen | null) => Promise<unknown>;
   keepGoing: (account: AccountView) => Promise<unknown>;
   remove: (account: AccountView) => Promise<unknown>;
   savedReset: (account: AccountView) => void;
@@ -212,10 +218,11 @@ export function AccountGroup({
       accountId,
       error: caught instanceof Error ? caught.message : String(caught),
     });
+  const useWhenData = useUseWhen();
   const edit = (account: AccountView, change: () => Promise<unknown>) => {
     setRefusal(null);
     return change().then(
-      () => {},
+      () => void useWhenStore.getState().refresh(),
       (caught: unknown) => refused(account.id, caught),
     );
   };
@@ -359,6 +366,25 @@ export function AccountGroup({
               {...(more.onCheckModels ? { onCheckModels: more.onCheckModels } : {})}
               {...(more.modelCheck ? { modelCheck: more.modelCheck } : {})}
               useOn={useOn}
+              {...(useWhenData && !isOneActiveProvider(account.providerId)
+                ? {
+                    onPrefer: () => void edit(account, () => actions.prefer(account)),
+                  }
+                : {})}
+              {...(useWhenData
+                ? {
+                    useWhen: {
+                      rule: useWhenData.rules[question],
+                      state: useWhenData.state[question],
+                      preferEnd: useWhenData.preferEnds[question],
+                      onSave: (rule: AccountUseWhen | null) =>
+                        actions
+                          .setUseWhen(account, rule)
+                          .then(() => useWhenStore.getState().refresh()),
+                      onSwitchBack: () => edit(account, () => actions.pin(account)),
+                    },
+                  }
+                : {})}
               {...(!useOn.off && useQuestions.has(question)
                 ? {
                     onAnswerUseOn: () => {

@@ -90,6 +90,16 @@ export type UseWhenVerdict =
       why: string;
       /** The first moment the rule could allow again, when a clock alone decides it. */
       until?: number;
+      /**
+       * What skipped the account, as typed facts a row words in its reader's
+       * language (`why` stays the record's English): the condition that
+       * failed, or `say` for Only when I say. `noReading` marks a share
+       * condition that had nothing to read, and `used` the points a stretch
+       * has spent.
+       */
+      by: UseWhenCondition | "say";
+      noReading?: true;
+      used?: number;
     };
 
 /** The first hours condition of a rule; its stretches are the share condition's. */
@@ -206,13 +216,14 @@ export function evaluateUseWhen(
   const preferred = facts.preferred && facts.kind === "crew";
   for (const condition of effective.when) {
     if (condition.k !== "agents") continue;
-    if (facts.agents >= condition.max) return { ok: false, why: conditionWords(condition) };
+    if (facts.agents >= condition.max)
+      return { ok: false, why: conditionWords(condition), by: condition };
   }
   if (effective.use === "say") {
     return preferred
       ? { ok: true }
       : // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
-        { ok: false, why: "only when you say" };
+        { ok: false, why: "only when you say", by: "say" };
   }
   if (preferred) return { ok: true };
   for (const condition of effective.when) {
@@ -222,20 +233,31 @@ export function evaluateUseWhen(
       case "hours": {
         if (!stretchAt(condition, facts.now)) {
           const until = nextOpening(condition, facts.now);
-          return { ok: false, why: conditionWords(condition), ...(until ? { until } : {}) };
+          return {
+            ok: false,
+            why: conditionWords(condition),
+            by: condition,
+            ...(until ? { until } : {}),
+          };
         }
         break;
       }
       case "keep": {
         if (facts.longestLeft === undefined)
           // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
-          return { ok: false, why: `${conditionWords(condition)}: no reading` };
+          return {
+            ok: false,
+            why: `${conditionWords(condition)}: no reading`,
+            by: condition,
+            noReading: true,
+          };
         if (!(facts.longestLeft > condition.pct)) {
           // The account rests until its longest window resets and the share is full again.
           const reset = facts.longestResetsAt;
           return {
             ok: false,
             why: conditionWords(condition),
+            by: condition,
             ...(reset !== undefined && reset > facts.now.getTime() ? { until: reset } : {}),
           };
         }
@@ -244,7 +266,12 @@ export function evaluateUseWhen(
       case "stretch": {
         if (facts.longestLeft === undefined)
           // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
-          return { ok: false, why: `${conditionWords(condition)}: no reading` };
+          return {
+            ok: false,
+            why: `${conditionWords(condition)}: no reading`,
+            by: condition,
+            noReading: true,
+          };
         const baseline = facts.stretchBaseline;
         const start = stretchStart(effective, facts.now);
         // Outside the hours a stretch is not running: the hours condition says why.
@@ -261,13 +288,15 @@ export function evaluateUseWhen(
           return {
             ok: false,
             why: `${Math.round(used)}% used this stretch, at most ${condition.points}`,
+            by: condition,
+            used: Math.round(used),
             ...(next ? { until: next } : {}),
           };
         }
         break;
       }
       case "away": {
-        if (facts.hereNow) return { ok: false, why: conditionWords(condition) };
+        if (facts.hereNow) return { ok: false, why: conditionWords(condition), by: condition };
         if (
           facts.lastHereAt !== undefined &&
           facts.now.getTime() - facts.lastHereAt < condition.minutes * 60_000
@@ -275,12 +304,14 @@ export function evaluateUseWhen(
           return {
             ok: false,
             why: conditionWords(condition),
+            by: condition,
             until: facts.lastHereAt + condition.minutes * 60_000,
           };
         break;
       }
       case "only": {
-        if (condition.who !== facts.kind) return { ok: false, why: conditionWords(condition) };
+        if (condition.who !== facts.kind)
+          return { ok: false, why: conditionWords(condition), by: condition };
         break;
       }
     }
@@ -351,3 +382,22 @@ export type PreferEnds = z.infer<typeof preferEndsSchema>;
 export function preferHolds(endsAt: number | undefined, now: number): boolean {
   return endsAt === undefined || now < endsAt;
 }
+
+/**
+ * What one account's rule says now, as the pick reads it for crew work
+ * (`AccountSelector.ruleStates`): its row tag, the agents working on it and
+ * whether it is the live Prefer for crew work. `by` and the facts after it
+ * are `UseWhenVerdict`'s, typed so a row words them in its reader's language.
+ */
+export const useWhenStateSchema = z.strictObject({
+  ok: z.boolean(),
+  by: z.union([useWhenConditionSchema, z.literal("say")]).optional(),
+  noReading: z.literal(true).optional(),
+  used: z.number().optional(),
+  until: z.number().optional(),
+  agents: z.number().int().min(0),
+  preferred: z.boolean(),
+});
+export type UseWhenState = z.infer<typeof useWhenStateSchema>;
+export const ruleStatesSchema = z.record(z.string().min(1), useWhenStateSchema);
+export type UseWhenStates = z.infer<typeof ruleStatesSchema>;

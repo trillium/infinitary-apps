@@ -618,6 +618,7 @@ export async function createServices(
     // A computer's Codex and Grok lists are judged by this Mac's rail.
     protectedIds: (providerId) => slots.protectedIds(providerId),
     laid: laidBudgets,
+    useWhenRules: () => settings.accountUseWhen(),
     // Late-bound: the board's presentation refresh is set up with the crew below.
     scheduleWorkPresentation: () => scheduleWorkPresentation("devices"),
     step,
@@ -1657,6 +1658,7 @@ export async function createServices(
     timeline,
     auth,
     vault,
+    ruleStates: () => homeRouting.ruleStates(),
     setKeepGoingOnCredits: (...args) => setKeepGoingOnCredits(...args),
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     claudeSignInEnded: claudeCards.signInEnded,

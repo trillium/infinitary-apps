@@ -24,6 +24,7 @@ import {
 } from "../accounts/signInFlight";
 import { codeRanOut, orderedAccounts, type SignInView } from "../accounts/signInFlow";
 import { choicesForUseOn, savingUseOn, useUseOnProjects } from "../accounts/UseOnPanel";
+import { useWhenStore } from "../accounts/UseWhenPanel";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
@@ -294,6 +295,7 @@ export function SubscriptionsTab() {
     // turn to `key rejected` from a background classification, and the row
     // is the only place that state is shown.
     void decisionSave.refresh();
+    void useWhenStore.getState().refresh();
   }, [accountsSave.refresh, accountSave.refresh, slotSave.refresh, decisionSave.refresh]);
 
   useEffect(() => {
@@ -321,6 +323,7 @@ export function SubscriptionsTab() {
       // The same reading can discover a changed Claude login and row label.
       void accountsSave.refresh();
       void slotSave.refresh();
+      void useWhenStore.getState().refresh();
     });
     const offPrompt = window.infinitary.auth.onPrompt(setPrompt);
     const offNotice = window.infinitary.auth.onNotice((notice) => {
@@ -628,6 +631,11 @@ export function SubscriptionsTab() {
       editAccount(() =>
         window.infinitary.accounts.pin(account.providerId, account.pinned ? null : account.id),
       ),
+    prefer: (account) =>
+      editAccount(() =>
+        window.infinitary.accounts.pin(account.providerId, account.id, undefined, "hour"),
+      ),
+    setUseWhen: (account, rule) => window.infinitary.accounts.setUseWhen(account.id, rule),
     keepGoing: (account) =>
       editAccount(() =>
         window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits),

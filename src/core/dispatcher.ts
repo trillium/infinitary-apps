@@ -43,7 +43,7 @@ import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
-import { accountHandlers } from "./dispatcher/accountHandlers";
+import { accountHandlers, viewsWithUseWhen } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
@@ -1349,7 +1349,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:accounts:custom:file": () => customApiFile().view(),
     "inf:accounts:custom:file:set": (path) => customApiFile().set(path),
 
-    "inf:accounts:list": () => services.vault.views(),
+    "inf:accounts:list": () => viewsWithUseWhen(services),
 
     ...signInActions,
     ...accounts,

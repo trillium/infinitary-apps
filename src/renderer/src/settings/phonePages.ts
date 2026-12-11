@@ -49,6 +49,7 @@ import {
 } from "@shared/vocabulary";
 import { rowSaysMonth, spendParts } from "../accounts/accountSpendWords";
 import { orderedAccounts } from "../accounts/signInFlow";
+import { isAlways, markWords } from "../accounts/useWhenWords";
 import { quotaMicroMeterLook } from "../design/quota/quotaMeterLook";
 import { accountsSummary, awayNote, clockOf, DEVICE_SIGN_INS_WORDS, rowView } from "./accountRows";
 import {
@@ -265,6 +266,8 @@ function accountRow(
       ...(account.useOn
         ? [m.settingsSubscriptionsUseOnCount({ count: account.useOn.length })]
         : []),
+      // Use when's words, read only: the rule as its row says it, absent on By the rules with no condition.
+      ...(account.useWhen && !isAlways(account.useWhen) ? [markWords(account.useWhen)] : []),
     ],
     meters: view.meters.map((meter) => {
       const look = quotaMicroMeterLook({

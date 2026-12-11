@@ -3139,6 +3139,34 @@
       <string>%2$@顯示 %1$ld 個數字，尖峰船員一律排在首位。在圖片上按下一個數字即可更換。</string>
     </dict>
   </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>代理：最多 %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已達到同時 %1$ld 個代理的上限</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

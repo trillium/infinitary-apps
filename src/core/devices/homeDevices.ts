@@ -201,6 +201,8 @@ export async function startHomeDevices(options: {
   protectedIds: DeviceSignInsOptions["protectedIds"];
   /** What this Mac lays over what a computer said (`DeviceSignInsOptions.laid`). */
   laid?: DeviceSignInsOptions["laid"];
+  /** The saved Use when rules by account key, laid on a computer's rows (`DeviceSignInsOptions.useWhenRules`). */
+  useWhenRules?: DeviceSignInsOptions["useWhenRules"];
   /** The board's presentation refresh, set up with the crew. */
   scheduleWorkPresentation: () => void;
   /** Times the heavy-run line's and resource feed's timers for the freeze recorder (`PassSteps.run`). */
@@ -693,6 +695,7 @@ export async function startHomeDevices(options: {
     unanswered: (deviceId) => deviceSetup?.refresh(deviceId),
     protectedIds: options.protectedIds,
     ...(options.laid ? { laid: options.laid } : {}),
+    ...(options.useWhenRules ? { useWhenRules: options.useWhenRules } : {}),
     reachOf,
     updatingOf: (deviceId) => computers?.updatingOf(deviceId) === true,
     restartingOf: (deviceId) => computers?.restartingOf(deviceId) === true,

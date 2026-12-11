@@ -256,6 +256,8 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
     "inf:devices:shown": { shown: true },
     // Each account row's Use on checklist lists the projects (docs/subscriptions-tab.md, "Use on").
     "inf:projects:list": [],
+    // Each account row's Use when line reads the saved rules (docs/use-when.md, "In Settings").
+    "inf:accounts:use-when:read": { rules: {}, preferEnds: {} },
     "inf:devices:sign-ins": listed,
     "inf:accounts:remove": { ok: true },
     "inf:forges:sign-out": {

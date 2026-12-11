@@ -794,11 +794,13 @@ test("a computer's own Claude account keeps going on credits, turned on by keys 
   await pressKey(kebab, "Enter");
   const item = page.locator('[data-menu-item="keep-going"]');
   await expect(item).toHaveText(new RegExp(m.settingsSubscriptionsMenuKeepGoing()));
-  // The menu opens on Prefer for crew work, as this Mac's rows do; Use on is
-  // next, then the switch.
+  // The menu opens on Prefer for crew work, as this Mac's rows do; its for an
+  // hour item, Use on and Use when come next, then the switch.
   await expect(page.locator('[data-menu-item="prefer"]')).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(page.locator('[data-menu-item="use-on"]')).toBeFocused();
+  for (const stop of ["prefer-hour", "use-on", "use-when"]) {
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator(`[data-menu-item="${stop}"]`)).toBeFocused();
+  }
   await page.keyboard.press("ArrowDown");
   await expect(item).toBeFocused();
   await expect(item).toHaveAttribute("aria-checked", "false");

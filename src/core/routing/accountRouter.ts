@@ -6,6 +6,7 @@ import {
   preferHolds,
   type StretchBaseline,
   stretchStart,
+  type UseWhenState,
   type UseWhenVerdict,
   type WorkKind,
 } from "@shared/accountUseWhen";
@@ -229,7 +230,7 @@ export class AccountSelector {
         source.keepBaseline(key, baseline);
       }
     }
-    const agents = source.agentsOn(key, who.taskId);
+    const agents = this.agentsOn(key, who.taskId);
     const lastHereAt = source.lastHereAt();
     return evaluateUseWhen(rule, {
       now,
@@ -245,6 +246,64 @@ export class AccountSelector {
       ...(lastHereAt !== undefined ? { lastHereAt } : {}),
       hereNow: source.hereNow(),
     });
+  }
+
+  /**
+   * Every account's Use when state now, for crew work: what its row says
+   * (`UseWhenState`). Keyed by the account's id on this selector's computer.
+   */
+  ruleStates(): Record<string, UseWhenState> {
+    const source = this.options.useWhen;
+    const states: Record<string, UseWhenState> = {};
+    if (!source) return states;
+    return this.readFacts(() => {
+      // Each count reads every active task, and a verdict and its row would count one account twice.
+      this.agentCounts = new Map();
+      try {
+        return this.statesOf(source, states);
+      } finally {
+        this.agentCounts = undefined;
+      }
+    });
+  }
+
+  private agentCounts: Map<string, number> | undefined;
+
+  private agentsOn(key: string, exceptTaskId?: string): number {
+    const source = this.options.useWhen;
+    if (!source) return 0;
+    if (!this.agentCounts || exceptTaskId !== undefined) return source.agentsOn(key, exceptTaskId);
+    let count = this.agentCounts.get(key);
+    if (count === undefined) {
+      count = source.agentsOn(key);
+      this.agentCounts.set(key, count);
+    }
+    return count;
+  }
+
+  private statesOf(
+    source: NonNullable<AccountSelectorOptions["useWhen"]>,
+    states: Record<string, UseWhenState>,
+  ): Record<string, UseWhenState> {
+    for (const account of this.options.pool.list()) {
+      const verdict = this.ruleVerdict(account.id, { kind: "crew" });
+      states[account.id] = {
+        ok: verdict.ok,
+        ...(verdict.ok
+          ? {}
+          : {
+              by: verdict.by,
+              ...(verdict.noReading ? { noReading: true as const } : {}),
+              ...(verdict.used !== undefined ? { used: verdict.used } : {}),
+              ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+            }),
+        agents: this.agentsOn(this.keyOf(account.id)),
+        preferred:
+          !isOneActiveProvider(account.providerId) &&
+          this.livePrefer(account.providerId) === account.id,
+      };
+    }
+    return states;
   }
 
   /**

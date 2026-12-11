@@ -17476,6 +17476,560 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Each subtotal includes the model calls made for its tasks.`;
   }
+  function settingsUseWhenAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دائمًا`;
+      case "de":
+        return `immer`;
+      case "es":
+        return `siempre`;
+      case "fr":
+        return `toujours`;
+      case "ja":
+        return `常に`;
+      case "ko":
+        return `항상`;
+      case "pt-BR":
+        return `sempre`;
+      case "ru":
+        return `всегда`;
+      case "vi":
+        return `luôn luôn`;
+      case "zh-Hans":
+        return `始终`;
+      case "zh-Hant":
+        return `一律`;
+      case "en-XA":
+        return `[áļŵáýš ~~]`;
+      case "ar-XB":
+        return `‮always‬`;
+    }
+    return `always`;
+  }
+  function settingsUseWhenDaysEvery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "de":
+        return `täglich`;
+      case "es":
+        return `todos los días`;
+      case "fr":
+        return `tous les jours`;
+      case "ja":
+        return `毎日`;
+      case "ko":
+        return `매일`;
+      case "pt-BR":
+        return `todos os dias`;
+      case "ru":
+        return `каждый день`;
+      case "vi":
+        return `mỗi ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[éṽéŕý ðáý ~~~]`;
+      case "ar-XB":
+        return `‮every day‬`;
+    }
+    return `every day`;
+  }
+  function settingsUseWhenDaysWeekdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيام الأسبوع`;
+      case "de":
+        return `werktags`;
+      case "es":
+        return `entre semana`;
+      case "fr":
+        return `en semaine`;
+      case "ja":
+        return `平日`;
+      case "ko":
+        return `평일`;
+      case "pt-BR":
+        return `dias úteis`;
+      case "ru":
+        return `по будням`;
+      case "vi":
+        return `ngày thường`;
+      case "zh-Hans":
+        return `工作日`;
+      case "zh-Hant":
+        return `平日`;
+      case "en-XA":
+        return `[ŵééķðáýš ~~~]`;
+      case "ar-XB":
+        return `‮weekdays‬`;
+    }
+    return `weekdays`;
+  }
+  function settingsUseWhenDaysWeekends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عطلات نهاية الأسبوع`;
+      case "de":
+        return `am Wochenende`;
+      case "es":
+        return `fines de semana`;
+      case "fr":
+        return `le week-end`;
+      case "ja":
+        return `週末`;
+      case "ko":
+        return `주말`;
+      case "pt-BR":
+        return `fins de semana`;
+      case "ru":
+        return `по выходным`;
+      case "vi":
+        return `cuối tuần`;
+      case "zh-Hans":
+        return `周末`;
+      case "zh-Hant":
+        return `週末`;
+      case "en-XA":
+        return `[ŵééķéñðš ~~~]`;
+      case "ar-XB":
+        return `‮weekends‬`;
+    }
+    return `weekends`;
+  }
+  function settingsUseWhenMark(input) {
+    const rule = input.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما: ${rule}`;
+      case "de":
+        return `Verwenden wenn: ${rule}`;
+      case "es":
+        return `Usar cuando: ${rule}`;
+      case "fr":
+        return `Utiliser quand : ${rule}`;
+      case "ja":
+        return `使用条件: ${rule}`;
+      case "ko":
+        return `사용 조건: ${rule}`;
+      case "pt-BR":
+        return `Usar quando: ${rule}`;
+      case "ru":
+        return `Использовать когда: ${rule}`;
+      case "vi":
+        return `Dùng khi: ${rule}`;
+      case "zh-Hans":
+        return `使用时机：${rule}`;
+      case "zh-Hant":
+        return `使用時機：${rule}`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ: ${rule} ~~~~]`;
+      case "ar-XB":
+        return `‮Use when: ‬${rule}`;
+    }
+    return `Use when: ${rule}`;
+  }
+  function settingsUseWhenSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط عندما أقول`;
+      case "de":
+        return `nur wenn ich es sage`;
+      case "es":
+        return `solo cuando yo lo diga`;
+      case "fr":
+        return `seulement quand je le dis`;
+      case "ja":
+        return `私が指示したときだけ`;
+      case "ko":
+        return `내가 말할 때만`;
+      case "pt-BR":
+        return `só quando eu disser`;
+      case "ru":
+        return `только когда я скажу`;
+      case "vi":
+        return `chỉ khi tôi nói`;
+      case "zh-Hans":
+        return `仅在我指定时`;
+      case "zh-Hant":
+        return `僅在我指定時`;
+      case "en-XA":
+        return `[öñļý ŵĥéñ Î šáý ~~~~~]`;
+      case "ar-XB":
+        return `‮only when I say‬`;
+    }
+    return `only when I say`;
+  }
+  function settingsUseWhenSumAgents(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "one":
+            return `وكيل: ${count} كحد أقصى`;
+          case "two":
+            return `وكيلان: ${count} كحد أقصى`;
+          case "few":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "many":
+            return `الوكلاء: ${count} كحد أقصى`;
+          default:
+            return `الوكلاء: ${count} كحد أقصى`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Agent: höchstens ${count}`;
+          default:
+            return `Agenten: höchstens ${count}`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: como máximo ${count}`;
+          case "many":
+            return `agentes: como máximo ${count}`;
+          default:
+            return `agentes: como máximo ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agent : au plus ${count}`;
+          case "many":
+            return `agents : au plus ${count}`;
+          default:
+            return `agents : au plus ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `エージェント: 最大${count}`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `에이전트: 최대 ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: no máximo ${count}`;
+          case "many":
+            return `agentes: no máximo ${count}`;
+          default:
+            return `agentes: no máximo ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `агент: не более ${count}`;
+          case "few":
+            return `агента: не более ${count}`;
+          case "many":
+            return `агентов: не более ${count}`;
+          default:
+            return `агентов: не более ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `tác tử: tối đa ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `智能体：最多 ${count}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `代理：最多 ${count}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[áĝéñţ: áţ ɱöšţ ${count} ~~~~~]`;
+          default:
+            return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮agent: at most ‬${count}`;
+          default:
+            return `‮agents: at most ‬${count}`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `agent: at most ${count}`;
+      default:
+        return `agents: at most ${count}`;
+    }
+  }
+  function settingsUseWhenSumAway(input) {
+    const minutes = input.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غياب ${minutes} دقيقة`;
+      case "de":
+        return `${minutes} Min. abwesend`;
+      case "es":
+        return `ausente ${minutes} min`;
+      case "fr":
+        return `absent ${minutes} min`;
+      case "ja":
+        return `不在${minutes}分`;
+      case "ko":
+        return `자리 비움 ${minutes}분`;
+      case "pt-BR":
+        return `ausente ${minutes} min`;
+      case "ru":
+        return `отсутствие ${minutes} мин`;
+      case "vi":
+        return `vắng mặt ${minutes} phút`;
+      case "zh-Hans":
+        return `离开 ${minutes} 分钟`;
+      case "zh-Hant":
+        return `離開 ${minutes} 分鐘`;
+      case "en-XA":
+        return `[áŵáý ${minutes} ɱîñ ~~~]`;
+      case "ar-XB":
+        return `‮away ‬${minutes}‮ min‬`;
+    }
+    return `away ${minutes} min`;
+  }
+  function settingsUseWhenSumCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للطاقم فقط`;
+      case "de":
+        return `nur Crew`;
+      case "es":
+        return `solo tripulación`;
+      case "fr":
+        return `équipage seulement`;
+      case "ja":
+        return `乗組員のみ`;
+      case "ko":
+        return `선원만`;
+      case "pt-BR":
+        return `só tripulação`;
+      case "ru":
+        return `только экипаж`;
+      case "vi":
+        return `chỉ thủy thủ đoàn`;
+      case "zh-Hans":
+        return `仅船员`;
+      case "zh-Hant":
+        return `僅船員`;
+      case "en-XA":
+        return `[çŕéŵ öñļý ~~~]`;
+      case "ar-XB":
+        return `‮crew only‬`;
+    }
+    return `crew only`;
+  }
+  function settingsUseWhenSumFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان فقط`;
+      case "de":
+        return `nur erster Offizier`;
+      case "es":
+        return `solo primer oficial`;
+      case "fr":
+        return `second seulement`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사만`;
+      case "pt-BR":
+        return `só imediato`;
+      case "ru":
+        return `только старпом`;
+      case "vi":
+        return `chỉ thuyền phó`;
+      case "zh-Hans":
+        return `仅大副`;
+      case "zh-Hant":
+        return `僅大副`;
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮first mate only‬`;
+    }
+    return `first mate only`;
+  }
+  function settingsUseWhenSumHours(input) {
+    const from = input.from;
+    const to = input.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}`;
+      case "de":
+        return `${from}–${to}`;
+      case "es":
+        return `${from}–${to}`;
+      case "fr":
+        return `${from}–${to}`;
+      case "ja":
+        return `${from}–${to}`;
+      case "ko":
+        return `${from}–${to}`;
+      case "pt-BR":
+        return `${from}–${to}`;
+      case "ru":
+        return `${from}–${to}`;
+      case "vi":
+        return `${from}–${to}`;
+      case "zh-Hans":
+        return `${from}–${to}`;
+      case "zh-Hant":
+        return `${from}–${to}`;
+      case "en-XA":
+        return `[${from}–${to} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}`;
+    }
+    return `${from}–${to}`;
+  }
+  function settingsUseWhenSumHoursDays(input) {
+    const days = input.days;
+    const from = input.from;
+    const to = input.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}، ${days}`;
+      case "de":
+        return `${from}–${to}, ${days}`;
+      case "es":
+        return `${from}–${to}, ${days}`;
+      case "fr":
+        return `${from}–${to}, ${days}`;
+      case "ja":
+        return `${from}–${to}、${days}`;
+      case "ko":
+        return `${from}–${to}, ${days}`;
+      case "pt-BR":
+        return `${from}–${to}, ${days}`;
+      case "ru":
+        return `${from}–${to}, ${days}`;
+      case "vi":
+        return `${from}–${to}, ${days}`;
+      case "zh-Hans":
+        return `${from}–${to}，${days}`;
+      case "zh-Hant":
+        return `${from}–${to}，${days}`;
+      case "en-XA":
+        return `[${from}–${to}, ${days} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}‮, ‬${days}`;
+    }
+    return `${from}–${to}, ${days}`;
+  }
+  function settingsUseWhenSumKeep(input) {
+    const pct = input.pct;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر من ${pct}% متبقٍ`;
+      case "de":
+        return `über ${pct} % übrig`;
+      case "es":
+        return `más del ${pct} % restante`;
+      case "fr":
+        return `plus de ${pct} % restant`;
+      case "ja":
+        return `残り${pct}%超`;
+      case "ko":
+        return `${pct}% 초과 남음`;
+      case "pt-BR":
+        return `mais de ${pct}% restante`;
+      case "ru":
+        return `остаток больше ${pct}%`;
+      case "vi":
+        return `còn trên ${pct}%`;
+      case "zh-Hans":
+        return `剩余超过 ${pct}%`;
+      case "zh-Hant":
+        return `剩餘超過 ${pct}%`;
+      case "en-XA":
+        return `[áƀöṽé ${pct}% ļéƒţ ~~~~]`;
+      case "ar-XB":
+        return `‮above ‬${pct}‮% left‬`;
+    }
+    return `above ${pct}% left`;
+  }
+  function settingsUseWhenSumStretchDay(input) {
+    const points = input.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل يوم`;
+      case "de":
+        return `bis zu ${points} % pro Tag`;
+      case "es":
+        return `hasta ${points} % por día`;
+      case "fr":
+        return `jusqu’à ${points} % par jour`;
+      case "ja":
+        return `1日あたり最大${points}%`;
+      case "ko":
+        return `하루 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por dia`;
+      case "ru":
+        return `до ${points}% в день`;
+      case "vi":
+        return `tối đa ${points}% mỗi ngày`;
+      case "zh-Hans":
+        return `每天最多 ${points}%`;
+      case "zh-Hant":
+        return `每天最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ðáý ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a day‬`;
+    }
+    return `up to ${points}% a day`;
+  }
+  function settingsUseWhenSumStretchNight(input) {
+    const points = input.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل ليلة`;
+      case "de":
+        return `bis zu ${points} % pro Nacht`;
+      case "es":
+        return `hasta ${points} % por noche`;
+      case "fr":
+        return `jusqu’à ${points} % par nuit`;
+      case "ja":
+        return `1晩あたり最大${points}%`;
+      case "ko":
+        return `밤마다 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por noite`;
+      case "ru":
+        return `до ${points}% за ночь`;
+      case "vi":
+        return `tối đa ${points}% mỗi đêm`;
+      case "zh-Hans":
+        return `每晚最多 ${points}%`;
+      case "zh-Hant":
+        return `每晚最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ñîĝĥţ ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a night‬`;
+    }
+    return `up to ${points}% a night`;
+  }
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
   const saidPartSchema = strictObject({
@@ -21267,6 +21821,54 @@ ${events}` : prompt;
     if (useOn === void 0) return true;
     return projectId !== null && useOn.includes(projectId);
   }
+  const USE_WHEN_MAX_CONDITIONS = 8;
+  const USE_WHEN_MAX_AGENTS = 20;
+  const useWhenDays = ["every", "weekdays", "weekends"];
+  const useWhenConditionSchema = discriminatedUnion("k", [
+    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+    strictObject({
+      k: literal("hours"),
+      from: number().int().min(0).max(23),
+      to: number().int().min(0).max(23),
+      days: _enum(useWhenDays)
+    }),
+    /** More than `pct` percent of the account's longest window left. */
+    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
+    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
+    /** At most `max` agents working on the account at once, on every computer. */
+    strictObject({
+      k: literal("agents"),
+      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
+    }),
+    /** Nobody at the captain's computers for `minutes` minutes. */
+    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
+    /** Only crew work, or only the first mate. */
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) })
+  ]);
+  const accountUseWhenSchema = strictObject({
+    use: _enum(["rules", "say"]),
+    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
+  });
+  record(string().min(1), accountUseWhenSchema);
+  const stretchBaselineSchema = strictObject({
+    /** When the stretch began, in ms; a later stretch is a new one. */
+    stretch: number(),
+    left: number()
+  });
+  record(string().min(1), stretchBaselineSchema);
+  _enum(["hour", "switched"]);
+  record(string().min(1), number());
+  const useWhenStateSchema = strictObject({
+    ok: boolean(),
+    by: union([useWhenConditionSchema, literal("say")]).optional(),
+    noReading: literal(true).optional(),
+    used: number().optional(),
+    until: number().optional(),
+    agents: number().int().min(0),
+    preferred: boolean()
+  });
+  record(string().min(1), useWhenStateSchema);
   const CUT_OFF_CLASSES = ["signed_out", "no_headroom", "refused"];
   const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"];
   const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"];
@@ -21336,6 +21938,12 @@ ${events}` : prompt;
      * serve, by id. Absent is All projects.
      */
     useOn: useOnSchema.optional(),
+    /**
+     * Use when (`src/shared/accountUseWhen.ts`): the rule this account keeps for
+     * when it may serve, laid on by this Mac, which keeps it. Absent is By the
+     * rules with no condition.
+     */
+    useWhen: accountUseWhenSchema.optional(),
     createdAt: number(),
     lastConnectedAt: number().optional(),
     /**
@@ -24032,6 +24640,35 @@ ${events}` : prompt;
     const place = (account) => order.get(account.providerId) ?? Number.MAX_SAFE_INTEGER;
     return [...accounts].sort((a, b) => place(a) - place(b) || a.createdAt - b.createdAt);
   }
+  const hourWords = (hour) => formatTime(new Date(2e3, 0, 1, hour), { hour: "numeric" });
+  const daysWords = (days) => days === "every" ? settingsUseWhenDaysEvery() : days === "weekdays" ? settingsUseWhenDaysWeekdays() : settingsUseWhenDaysWeekends();
+  const hoursOf = (rule) => rule?.when.find((c) => c.k === "hours");
+  function conditionSummary(condition, rule) {
+    switch (condition.k) {
+      case "hours": {
+        const from = hourWords(condition.from);
+        const to = hourWords(condition.to);
+        return condition.days === "every" ? settingsUseWhenSumHours({ from, to }) : settingsUseWhenSumHoursDays({ from, to, days: daysWords(condition.days) });
+      }
+      case "keep":
+        return settingsUseWhenSumKeep({ pct: String(condition.pct) });
+      case "stretch":
+        return hoursOf(rule) ? settingsUseWhenSumStretchNight({ points: String(condition.points) }) : settingsUseWhenSumStretchDay({ points: String(condition.points) });
+      case "agents":
+        return settingsUseWhenSumAgents({ count: condition.max });
+      case "away":
+        return settingsUseWhenSumAway({ minutes: String(condition.minutes) });
+      case "only":
+        return condition.who === "crew" ? settingsUseWhenSumCrew() : settingsUseWhenSumFirstMate();
+    }
+  }
+  const isAlways = (rule) => !rule || rule.use === "rules" && rule.when.length === 0;
+  function ruleSummary(rule) {
+    if (!rule || isAlways(rule)) return settingsUseWhenAlways();
+    if (rule.use === "say") return settingsUseWhenSay();
+    return formatList(rule.when.map((condition) => conditionSummary(condition, rule)));
+  }
+  const markWords = (rule) => settingsUseWhenMark({ rule: ruleSummary(rule) });
   const PACE_TONES = {
     ahead: "warn",
     on_pace: "accent",
@@ -25232,7 +25869,9 @@ ${events}` : prompt;
         ...account.pinned && !isOneActiveProvider(account.providerId) ? [CREW_PREFERRED_MARK] : [],
         ...firstmate ? [SUBSCRIPTIONS_WORDS.firstmateAccountTag] : [],
         // Use on's quiet tag, as the computer's row shows it: absent on All projects.
-        ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : []
+        ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : [],
+        // Use when's words, read only: the rule as its row says it, absent on By the rules with no condition.
+        ...account.useWhen && !isAlways(account.useWhen) ? [markWords(account.useWhen)] : []
       ],
       meters: view.meters.map((meter) => {
         const look = quotaMicroMeterLook({

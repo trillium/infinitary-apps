@@ -117,6 +117,7 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
     "inf:accounts:use-when:read": () => ({
       rules: services.settings.accountUseWhen(),
       preferEnds: services.settings.preferEnds(),
+      state: services.ruleStates(),
     }),
     "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
       const target = deviceId ?? undefined;
@@ -165,4 +166,13 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       return { ok: true as const };
     },
   };
+}
+
+/** The vault's account views, each with its saved Use when rule laid on for the phone and the window. */
+export async function viewsWithUseWhen(services: CoreServices) {
+  const rules = services.settings.accountUseWhen();
+  return (await services.vault.views()).map((view) => {
+    const useWhen = rules[accountKeyOn(null, view.id)];
+    return useWhen ? { ...view, useWhen } : view;
+  });
 }

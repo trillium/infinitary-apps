@@ -457,6 +457,30 @@ describe("the phone's pages once an account's Use on limits it to some projects"
     ]);
   });
 
+  // FORK-223 part rules-settings: the phone shows Use when read only, as it shows Use on.
+  it("marks an account whose Use when has conditions, and leaves an always-on one bare", () => {
+    const night = account("acct_night", "Night", {
+      useWhen: { use: "rules", when: [{ k: "agents", max: 3 }] },
+    });
+    const saysSo = account("acct_say", "Say", { useWhen: { use: "say", when: [] } });
+    const bare = account("acct_bare", "Bare", { useWhen: { use: "rules", when: [] } });
+    const rows = intelligencePage({
+      accounts: [night, saysSo, bare, personal],
+      snapshot: null,
+      providers,
+      devices: [],
+      firstmateAccount: null,
+      home: "Studio",
+      now: NOW,
+    }).groups[0]?.rows;
+    expect(rows?.map((row) => [row.name, row.marks])).toEqual([
+      ["Night", ["Use when: agents: at most 3"]],
+      ["Say", ["Use when: only when I say"]],
+      ["Bare", []],
+      ["Personal", []],
+    ]);
+  });
+
   it("names the accounts a project may use, a computer's with where it is, once any is limited", () => {
     expect(projectNotes([work, personal])).toEqual([
       {

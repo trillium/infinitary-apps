@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "8049cabb52c45143"
+    "2e414e76342ae38c"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -209,6 +209,11 @@ Seine Einstellungen stehen oben, jede mit einem Schalter, der zeigt, ob sie an i
 - **Pausiert** hält alle Arbeit auf diesem Konto an, solange sein Schalter an ist.
 - **Verwenden für** legt fest, welche Projekte dieses Konto nutzen dürfen: **Alle Projekte**, die Voreinstellung, oder **Ausgewählte Projekte**, die du in einer Liste unter der Zeile ankreuzt.
   Ein eingeschränktes Konto zeigt, wie viele es sind, etwa **2 Projekte**.
+- **Verwenden wenn** legt fest, wann dieses Konto arbeiten darf, in einer Zeile unter jeder Kontozeile auf diesem Computer und auf jedem Computer, der Arbeit ausführt: **Nach den Regeln unten** oder **Nur wenn ich es sage**.
+  Unter **Nach den Regeln unten** bietet **Bedingung hinzufügen** diese Arten an: **Zeiten und Tage**, **Anteil für dich zurückhalten**, **Bis zu einem Anteil pro Zeitraum**, **Agenten gleichzeitig**, **Niemand da**, **Wessen Arbeit**; ein Konto arbeitet nur, solange jede Bedingung erfüllt ist, und jede hat eine Schaltfläche zum Entfernen.
+  Das Etikett der Zeile sagt, was das Konto gerade hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und die Zeile nennt, wie viele Agenten darauf arbeiten.
+  Der Schalter **Für Crew-Arbeit bevorzugen** gilt, bis du ihn zurückschaltest, **Eine Stunde für Crew-Arbeit bevorzugen** gilt eine Stunde, und **Zu den Regeln zurückschalten** beendet beides.
+  **Warum dieses Konto** im Menü nennt die Regel, die das Konto übersprungen hat.
 - **Trennen** entfernt das Konto aus Infinitary.
 
 Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf diesem Computer und auf deinen anderen Computern.

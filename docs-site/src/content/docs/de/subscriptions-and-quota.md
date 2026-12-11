@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2d9218d286ccb963"
+    "2e414e76342ae38c"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -212,7 +212,7 @@ Seine Einstellungen stehen oben, jede mit einem Schalter, der zeigt, ob sie an i
 - **Verwenden wenn** legt fest, wann dieses Konto arbeiten darf, in einer Zeile unter jeder Kontozeile auf diesem Computer und auf jedem Computer, der Arbeit ausführt: **Nach den Regeln unten** oder **Nur wenn ich es sage**.
   Unter **Nach den Regeln unten** bietet **Bedingung hinzufügen** diese Arten an: **Zeiten und Tage**, **Anteil für dich zurückhalten**, **Bis zu einem Anteil pro Zeitraum**, **Agenten gleichzeitig**, **Niemand da**, **Wessen Arbeit**; ein Konto arbeitet nur, solange jede Bedingung erfüllt ist, und jede hat eine Schaltfläche zum Entfernen.
   Das Etikett der Zeile sagt, was das Konto gerade hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und die Zeile nennt, wie viele Agenten darauf arbeiten.
-  Das Menü bietet **Eine Stunde für Crew-Arbeit bevorzugen** und **Für Crew-Arbeit bevorzugen, bis ich zurückschalte** an, und **Zu den Regeln zurückschalten** kehrt zu den Regeln zurück.
+  Der Schalter **Für Crew-Arbeit bevorzugen** gilt, bis du ihn zurückschaltest, **Eine Stunde für Crew-Arbeit bevorzugen** gilt eine Stunde, und **Zu den Regeln zurückschalten** beendet beides.
   **Warum dieses Konto** im Menü nennt die Regel, die das Konto übersprungen hat.
 - **Trennen** entfernt das Konto aus Infinitary.
 

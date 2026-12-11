@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2d9218d286ccb963"
+    "2e414e76342ae38c"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -212,7 +212,7 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
 - **Dùng khi** đặt khi nào tài khoản này được phục vụ, trên một dòng dưới mỗi hàng tài khoản trên máy tính này và trên từng máy tính chạy công việc: **Theo các quy tắc bên dưới** hoặc **Chỉ khi tôi nói**.
   Trong **Theo các quy tắc bên dưới**, **Thêm điều kiện** đưa ra các loại sau: **Giờ và ngày**, **Giữ lại một phần cho bạn**, **Tối đa một phần mỗi khoảng**, **Tác tử cùng lúc**, **Không có ai ở đây**, **Công việc của ai**; tài khoản chỉ phục vụ khi mọi điều kiện đều đúng, và mỗi điều kiện có nút để gỡ.
   Nhãn của hàng cho biết điều gì đang giữ tài khoản, như **chờ đến 23:00** hoặc **đầy · 3/3**, và hàng cho biết có bao nhiêu tác tử đang làm việc trên đó.
-  Menu có **Ưu tiên cho công việc thủy thủ đoàn trong một giờ** và **Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại**, còn **Chuyển lại theo quy tắc** quay lại các quy tắc.
+  Công tắc **Ưu tiên cho công việc thủy thủ đoàn** giữ cho đến khi bạn tắt nó, **Ưu tiên cho công việc thủy thủ đoàn trong một giờ** giữ trong một giờ, và **Chuyển lại theo quy tắc** kết thúc cả hai.
   **Vì sao tài khoản này** trong menu cho biết quy tắc nào đã bỏ qua tài khoản.
 - **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
 

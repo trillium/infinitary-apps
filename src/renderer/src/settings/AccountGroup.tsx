@@ -1,5 +1,5 @@
 import type { AccountView } from "@shared/accounts";
-import type { AccountUseWhen, PreferFor } from "@shared/accountUseWhen";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
@@ -64,8 +64,8 @@ export type AccountActions = {
   rename: (account: AccountView, label: string) => Promise<unknown>;
   setEnabled: (account: AccountView, enabled: boolean) => Promise<unknown>;
   pin: (account: AccountView) => Promise<unknown>;
-  /** Prefers the account for crew work for an hour, or until switched back (docs/use-when.md). */
-  prefer: (account: AccountView, preferFor: PreferFor) => Promise<unknown>;
+  /** Prefers the account for crew work for an hour (docs/use-when.md); until switched back is `pin`. */
+  prefer: (account: AccountView) => Promise<unknown>;
   /** Saves its Use when rule on the home, null for By the rules with no condition (docs/use-when.md). */
   setUseWhen: (account: AccountView, rule: AccountUseWhen | null) => Promise<unknown>;
   keepGoing: (account: AccountView) => Promise<unknown>;
@@ -368,8 +368,7 @@ export function AccountGroup({
               useOn={useOn}
               {...(useWhenData && !isOneActiveProvider(account.providerId)
                 ? {
-                    onPrefer: (preferFor: PreferFor) =>
-                      void edit(account, () => actions.prefer(account, preferFor)),
+                    onPrefer: () => void edit(account, () => actions.prefer(account)),
                   }
                 : {})}
               {...(useWhenData

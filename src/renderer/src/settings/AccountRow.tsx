@@ -1,5 +1,4 @@
 import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
-import type { PreferFor } from "@shared/accountUseWhen";
 import type { AccountBudget } from "@shared/budget";
 import { hereAs } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
@@ -328,8 +327,8 @@ export function AccountRow({
   onAnswerUseOn?: () => void;
   /** Its Use when line, tag and editor (docs/use-when.md, "In Settings"); absent where the row offers none. */
   useWhen?: UseWhenOffer;
-  /** Prefers it for crew work for an hour, or until switched back; absent for a provider that runs one account at a time. */
-  onPrefer?: (preferFor: PreferFor) => void;
+  /** Prefers it for crew work for an hour; absent for a provider that runs one account at a time. Until switched back is the Prefer switch. */
+  onPrefer?: () => void;
   /**
    * Its allowance reader (docs/quota.md, "An allowance reader"), saved on
    * the computer the account is on: absent where the row offers none.
@@ -434,7 +433,7 @@ export function AccountRow({
             {
               id: "prefer-hour",
               label: m.settingsUseWhenMenuPreferHour(),
-              onSelect: () => onPrefer("hour"),
+              onSelect: () => onPrefer(),
               ...(off.settings ? { detail: off.settings, disabled: true } : {}),
             },
           ]

@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2d9218d286ccb963"
+    "2e414e76342ae38c"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -212,7 +212,7 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
 - **Usar quando** define quando esta conta pode servir, em uma linha sob cada linha de conta neste computador e em cada computador que executa trabalho: **Pelas regras abaixo** ou **Só quando eu disser**.
   Em **Pelas regras abaixo**, **Adicionar uma condição** oferece estes tipos: **Horas e dias**, **Guardar uma parte para você**, **Até uma parte por período**, **Agentes ao mesmo tempo**, **Ninguém por perto**, **De quem é o trabalho**; uma conta só serve enquanto todas as condições valem, e cada uma tem um botão para removê-la.
   A etiqueta da linha diz o que segura a conta agora, como **espera até 23:00** ou **cheia · 3 de 3**, e a linha mostra quantos agentes trabalham nela.
-  O menu oferece **Preferir para o trabalho da tripulação por uma hora** e **Preferir para o trabalho da tripulação até eu voltar**, e **Voltar às regras** volta às regras.
+  O interruptor **Preferir para o trabalho da tripulação** vale até você desligá-lo, **Preferir para o trabalho da tripulação por uma hora** vale por uma hora, e **Voltar às regras** encerra qualquer um dos dois.
   **Por que esta conta** no menu diz qual regra pulou a conta.
 - **Desconectar** remove a conta do Infinitary.
 

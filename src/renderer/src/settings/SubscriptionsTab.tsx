@@ -631,9 +631,9 @@ export function SubscriptionsTab() {
       editAccount(() =>
         window.infinitary.accounts.pin(account.providerId, account.pinned ? null : account.id),
       ),
-    prefer: (account, preferFor) =>
+    prefer: (account) =>
       editAccount(() =>
-        window.infinitary.accounts.pin(account.providerId, account.id, undefined, preferFor),
+        window.infinitary.accounts.pin(account.providerId, account.id, undefined, "hour"),
       ),
     setUseWhen: (account, rule) => window.infinitary.accounts.setUseWhen(account.id, rule),
     keepGoing: (account) =>

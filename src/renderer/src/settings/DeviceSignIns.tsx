@@ -107,8 +107,8 @@ function computerActions(
         account.pinned ? null : account.id,
         deviceId,
       ),
-    prefer: (account, preferFor) =>
-      window.infinitary.accounts.pin(account.providerId, account.id, deviceId, preferFor),
+    prefer: (account) =>
+      window.infinitary.accounts.pin(account.providerId, account.id, deviceId, "hour"),
     setUseWhen: (account, rule) =>
       window.infinitary.accounts.setUseWhen(account.id, rule, deviceId),
     keepGoing: (account) =>

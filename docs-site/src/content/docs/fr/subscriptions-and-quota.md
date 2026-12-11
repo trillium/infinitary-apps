@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2d9218d286ccb963"
+    "2e414e76342ae38c"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -212,7 +212,7 @@ Ses réglages viennent en premier, chacun avec un interrupteur qui montre s’il
 - **Utiliser quand** décide quand ce compte peut servir, sur une ligne sous chaque ligne de compte, sur cet ordinateur et sur chaque ordinateur qui exécute du travail : **Selon les règles ci-dessous** ou **Seulement quand je le dis**.
   Sous **Selon les règles ci-dessous**, **Ajouter une condition** propose ces types : **Heures et jours**, **Garder une part pour vous**, **Jusqu’à une part par plage**, **Agents à la fois**, **Personne ici**, **Le travail de qui** ; un compte ne sert que tant que toutes les conditions sont remplies, et chacune a un bouton pour la retirer.
   L'étiquette de la ligne dit ce qui retient le compte en ce moment, comme **attend 23:00** ou **plein · 3 sur 3**, et la ligne indique combien d'agents y travaillent.
-  Le menu propose **Privilégier pour le travail de l’équipage pendant une heure** et **Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière**, et **Revenir aux règles** revient aux règles.
+  L’interrupteur **Privilégier pour le travail de l’équipage** tient jusqu’à ce que vous le désactiviez, **Privilégier pour le travail de l’équipage pendant une heure** tient une heure, et **Revenir aux règles** met fin à l’un comme à l’autre.
   **Pourquoi ce compte** dans le menu dit quelle règle a écarté le compte.
 - **Déconnecter** retire le compte d’Infinitary.
 

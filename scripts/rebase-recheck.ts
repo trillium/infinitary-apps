@@ -9,10 +9,12 @@ import { join, resolve } from "node:path";
  * docs/testing.md, "After a rebase").
  *
  * A pass is kept as a commit whose tree is the working copy it checked,
- * uncommitted and untracked files included, and whose parent is the base it
- * checked against. The ref lives under `refs/worktree/`, so each working copy
- * of one repository keeps its own, and it keeps both commits from git's
- * garbage collection.
+ * uncommitted and untracked files included, and whose first parent is the base
+ * it checked against. Its second parent is the commit HEAD was at, whose
+ * commits the release-notes step read; a pass with no commit since its base
+ * has none, since that step waited. The ref lives under `refs/worktree/`, so
+ * each working copy of one repository keeps its own, and it keeps every one of
+ * those commits from git's garbage collection.
  */
 export const PROOF_REF = "refs/worktree/check-changed-proof";
 
@@ -47,12 +49,33 @@ export function workingTree(cwd?: string): string {
   }
 }
 
-/** Keep a pass: the working copy's tree, on top of the base it was checked against. */
-export function recordProof(base: string, tree = workingTree(), cwd?: string): string {
-  const proof = git(["commit-tree", tree, "-p", base, "-m", "check:changed passed"], cwd);
+/**
+ * Keep a pass: the working copy's tree, on top of the base it was checked
+ * against and the commit HEAD was at. `check:changed` keeps only a pass whose
+ * release-notes step ran on HEAD's commits or still held for them, so HEAD is
+ * what that step read. A caller that waits passes the HEAD it read beside the
+ * tree: one read at the end would keep a commit made during the run as read,
+ * though the step waited or read the one before.
+ */
+export function recordProof(
+  base: string,
+  tree = workingTree(),
+  cwd?: string,
+  head = git(["rev-parse", "HEAD"], cwd),
+): string {
+  const parents = head === base ? ["-p", base] : ["-p", base, "-p", head];
+  const proof = git(["commit-tree", tree, ...parents, "-m", "check:changed passed"], cwd);
   git(["update-ref", PROOF_REF, proof], cwd);
   return proof;
 }
+
+/**
+ * Why the release-notes step runs again though the rest of a pass stands:
+ * `unread` when the pass names no commit it read, as before the branch's first
+ * commit, when the step waited; `changed` when the branch's commits hold other
+ * files than the ones it read.
+ */
+export type NotesRecheck = "unread" | "changed";
 
 export type Recheck =
   | { kind: "full"; reason: string }
@@ -64,6 +87,8 @@ export type Recheck =
       moved: boolean;
       /** The branch's own changed files whose content the rebase changed. */
       changed: string[];
+      /** Undefined while the pass's release-notes step still holds for HEAD, or while it waits again. */
+      notes: NotesRecheck | undefined;
     };
 
 /**
@@ -76,7 +101,12 @@ export type Recheck =
  * own files whose content that merge changed need their checks again, with
  * the typecheck for the files that import what the rebase changed.
  */
-export function rebaseRecheck(base: string, tree = workingTree(), cwd?: string): Recheck {
+export function rebaseRecheck(
+  base: string,
+  tree = workingTree(),
+  cwd?: string,
+  head = git(["rev-parse", "HEAD"], cwd),
+): Recheck {
   let proof: string;
   try {
     proof = git(["rev-parse", "--verify", "--quiet", `${PROOF_REF}^{commit}`], cwd);
@@ -100,5 +130,33 @@ export function rebaseRecheck(base: string, tree = workingTree(), cwd?: string):
   const changed = lines(git(["diff", "--name-only", "--no-renames", provenTree, tree], cwd)).filter((file) =>
     own.has(file),
   );
-  return { kind: "rebase", proof, moved: base !== provenBase, changed };
+  const moved = base !== provenBase;
+  return { kind: "rebase", proof, moved, changed, notes: notesRecheck(proof, provenTree, base, tree, head, moved, cwd) };
+}
+
+/**
+ * Whether the pass's release-notes step still holds for HEAD. That step reads
+ * the branch's commits from the base, beside the ledger in the working copy,
+ * so the working copy matching the pass is not enough.
+ */
+function notesRecheck(
+  proof: string,
+  provenTree: string,
+  base: string,
+  tree: string,
+  head: string,
+  moved: boolean,
+  cwd?: string,
+): NotesRecheck | undefined {
+  // With no commit since the base the step waits again.
+  if (head === base) return undefined;
+  const read = git(["log", "-1", "--format=%P", proof], cwd).split(" ")[1];
+  if (!read) return "unread";
+  const readTree = git(["rev-parse", `${read}^{tree}`], cwd);
+  const headTree = git(["rev-parse", `${head}^{tree}`], cwd);
+  // On the same base and working copy, HEAD's files are the step's only other input.
+  if (!moved) return readTree === headTree ? undefined : "changed";
+  // A clean rebase carries the commits as it carried the working copy only
+  // when neither the pass nor now held anything uncommitted.
+  return readTree === provenTree && headTree === tree ? undefined : "changed";
 }

@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-list-waiting-rows-focus-ring",
+      "kind": "fix",
+      "title": "The card list shows the whole focus ring on its waiting cards",
+      "body": "Moving to the card list's waiting cards with Tab or F6 drew a focus ring that the list's own edges cut off at both sides. The ring now sits just inside the waiting cards, whole, and follows the list's rounded corners when nothing is put aside.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-list-waiting-rows-focus-ring-dark.webp",
+        "light": "card-list-waiting-rows-focus-ring-light.webp",
+        "alt": "The card list with three waiting cards and ten put aside, the waiting cards ringed whole as the keyboard's focus with the second card lit"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

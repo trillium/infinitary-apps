@@ -43,6 +43,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [An older desktop window keeps its cards when first mate cards name projects](older-desktop-card-projects.md) | kept | none |
 | [Going back from a run from source deletes the record files first](source-run-way-back.md) | kept | none |
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
+| [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
 
 ## How it was checked

@@ -87,3 +87,19 @@
 [data-list-aside-row]:focus-visible {
   box-shadow: var(--focus-ring-inset);
 }
+
+/*
+ * The waiting rows' listbox spans the list's surface, which clips it, so it
+ * too draws its ring inside its own edge. With nothing put aside under it,
+ * the listbox ends the surface: its foot takes the surface's inner corners
+ * (its radius less its 1 px border), so the ring follows them instead of
+ * being cut by them.
+ */
+[data-card-list-rows]:focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
+
+[data-card-list-rows]:last-child {
+  border-end-start-radius: calc(var(--radius-l) - 1px);
+  border-end-end-radius: calc(var(--radius-l) - 1px);
+}

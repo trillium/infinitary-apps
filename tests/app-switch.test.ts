@@ -598,7 +598,9 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     // The copy comes with everything stopped and before the rename and before v2's agents start.
     const log = readFileSync(String(readResult(w.apps).log), "utf8");
     const at = (text: string) => log.indexOf(text);
-    expect(at("copied the database")).toBeGreaterThan(at("nothing runs from"));
+    // The plan line also says "nothing runs from"; the stop's own line starts with the prefix.
+    expect(at("app-switch: nothing runs from")).toBeGreaterThan(-1);
+    expect(at("copied the database")).toBeGreaterThan(at("app-switch: nothing runs from"));
     expect(at("copied the database")).toBeLessThan(at("renamed:"));
     expect(at("copied the database")).toBeLessThan(at("started agent"));
   });

@@ -149,7 +149,8 @@ Both go through the same verification and saved-data check, so a rollback after 
 
 The copy is a restore point for the person to use; the script never restores it.
 Copying its files back as they stand is unsafe while an agent is loaded, because launchd can reopen the database mid-copy, and a `-wal` file that v2 left beside a database the copy lacks one for is replayed onto the restored database, bringing back the migration the older bundle refuses.
-So a restore is: boot out both agents, replace `firstmate.db`, `saved-data-format.json` and `knowledge/` in the data folder with the copy, delete any `-wal` or `-shm` beside either database that the copy does not hold, then bootstrap the agents.
+So a restore is: boot out both agents; delete the data folder's `firstmate.db`, `firstmate.db-wal` and `firstmate.db-shm`, then copy in `firstmate.db` and whichever of its `-wal` and `-shm` the copy holds; do the same for `knowledge/` (delete the folder's `knowledge.db`, `knowledge.db-wal` and `knowledge.db-shm`, then copy in the copy's); replace `saved-data-format.json`; then bootstrap the agents.
+A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite would replay v2's log onto it.
 
 ### What a crewmate does
 

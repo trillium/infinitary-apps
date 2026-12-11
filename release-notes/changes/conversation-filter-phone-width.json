@@ -4,7 +4,7 @@
       "id": "conversation-filter-phone-width",
       "kind": "fix",
       "title": "The conversation's filter stays on one line in a phone's browser",
-      "body": "In a phone's browser the conversation's Cards button dropped under Everything inside the filter. The Conversation heading now sits level with the card's buttons, and Everything and Cards sit side by side under it.",
+      "body": "In a phone's browser the conversation's Cards button could drop under Everything inside the filter. Where the card's head is too narrow for both, the Conversation heading now sits level with the card's buttons, with Everything and Cards side by side under it.",
       "area": "cards",
       "picture": {
         "dark": "conversation-filter-phone-width-dark.webp",

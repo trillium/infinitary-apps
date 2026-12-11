@@ -23,11 +23,12 @@
 }
 
 /* A phone's width (docs/web-view.md, "A phone's width"): beside the card's
-   corner the head's line has about 220 px, less than the heading and the
-   pills need side by side. As one item the pair would move under the
-   corner and shrink, wrapping Cards under Everything inside the track; as
-   the line's own items the heading stays level with the corner's buttons
-   and the track moves under it whole. */
+   corner the head's line has about 220 px at 402 px, less than the heading
+   and the pills need side by side. As one item the pair would move under
+   the corner and shrink, wrapping Cards under Everything inside the track;
+   as the line's own items the heading stays level with the corner's
+   buttons and the track moves under it whole. Where the line has room for
+   both, as from about 424 px, they share it beside the corner. */
 @media (max-width: 639px) {
   .conversation-head {
     display: contents;

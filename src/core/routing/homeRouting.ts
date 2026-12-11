@@ -58,9 +58,7 @@ export type HomeRouting = {
    * once they exist: what each last said.
    */
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
-  /** Each account's Use when state on this Mac and on every computer, by account key. */
-  ruleStates: () => UseWhenStates;
-  /** What the window's Use when read answers: each account's state, and how the tool's last answer for each provider went. */
+  /** What the window's Use when read answers: each account's state on this Mac and every computer, by account key, and how the tool's last answer for each provider went. */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
 };
 
@@ -307,7 +305,6 @@ export function startHomeRouting(options: {
     accounts,
     selectors,
     router,
-    ruleStates,
     useWhenRead: () => ({ state: ruleStates(), toolOutcomes: recommendation.outcomes() }),
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();

@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Es antwortet binnen 2 Sekunden mit einer Liste von Namen oder Schlüsseln, das B
 Ein Tool, das schweigt, zu langsam ist oder ausfällt, lässt die übliche Rangfolge gelten, und **Warum dieses Konto** sagt das.
 Infinitary fragt höchstens alle 30 Sekunden je Anbieter.
 Eine einfache http-Adresse wird erst nach **Eine einfache http-Adresse erlauben** genutzt, und ein Befehl läuft als du vom angegebenen Pfad aus, ohne Shell.
+Unter Windows muss der Pfad des Befehls ein Programm sein (eine .exe-Datei), da eine .cmd- oder .bat-Datei ohne Shell nicht starten kann.
 
 Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf diesem Computer und auf deinen anderen Computern.
 Arbeit, die zu keinem Projekt gehört, etwa die Unterhaltung deines ersten Offiziers, nutzt nur Konten mit **Alle Projekte**, und dein erster Offizier bleibt auf dem Konto, das du für ihn wählst.

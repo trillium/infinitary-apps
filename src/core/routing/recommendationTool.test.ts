@@ -185,7 +185,7 @@ describe("Recommendation tool in the account pick", () => {
     );
   });
 
-  it("never picks an account Pause, Use on or an agent cap leaves out, though the tool names it first", async () => {
+  it("never picks an account Pause or an agent cap leaves out, though the tool names it first", async () => {
     const tool = await toolServer(() => ({ text: '["work", "spare", "side"]' }));
     const capped: AccountUseWhen = { use: "rules", when: [{ k: "agents", max: 1 }] };
     const { pick } = setup({
@@ -295,6 +295,22 @@ describe("Recommendation tool in the account pick", () => {
     expect(readFileSync(join(dir, "args.txt"), "utf8").trim()).toBe("0 args");
   });
 
+  it("leaves the usual ranking within its 2 seconds when the command's child outlives them", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "recommend-"));
+    closers.push(() => rmSync(dir, { recursive: true, force: true }));
+    const program = join(dir, "slow.sh");
+    // The child keeps the program's output open after the script itself is stopped.
+    writeFileSync(program, "#!/bin/sh\nsleep 30 &\nwait\n");
+    chmodSync(program, 0o755);
+    const { selector, pick } = setup({ setting: { kind: "command", path: program } });
+    const started = Date.now();
+    expect(await pick("t1")).toBe("work");
+    expect(Date.now() - started).toBeLessThan(5_000);
+    expect(reasonsOf(selector, "t1")).toContain(
+      "my tool gave no usable answer (slow); the usual ranking decides",
+    );
+  });
+
   it("leaves the usual ranking when the command fails or is not there", async () => {
     const dir = mkdtempSync(join(tmpdir(), "recommend-"));
     closers.push(() => rmSync(dir, { recursive: true, force: true }));
@@ -370,5 +386,31 @@ describe("The condition Only when my tool recommends it", () => {
       pinned: "spare",
     });
     expect(await pick("t1")).toBe("spare");
+  });
+
+  it("lets Prefer win over the list for an account that holds the condition", async () => {
+    const tool = await toolServer(() => ({ text: '["side"]' }));
+    const { pick } = setup({
+      setting: { kind: "http", url: tool.url, allowPlainHttp: true },
+      rules: { spare: needsTool },
+      pinned: "spare",
+    });
+    expect(await pick("t1")).toBe("spare");
+  });
+
+  it("passes the condition outside a pick until the tool has a fresh answer, as a hold and a running turn read it", async () => {
+    const tool = await toolServer(() => ({ text: '["side"]' }));
+    const { selector, pick, advance } = setup({
+      setting: { kind: "http", url: tool.url, allowPlainHttp: true },
+      rules: { work: needsTool },
+    });
+    const who = { kind: "crew" as const };
+    // Nothing has asked yet, so the account is not ruled out before a pick can ask.
+    expect(selector.ruleVerdict("work", who).ok).toBe(true);
+    expect(await pick("t1")).toBe("side");
+    expect(selector.ruleVerdict("work", who).ok).toBe(false);
+    // A turn long after the last ask is not cut off by an answer nobody renewed.
+    advance(31_000);
+    expect(selector.ruleVerdict("work", who).ok).toBe(true);
   });
 });

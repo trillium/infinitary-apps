@@ -99,6 +99,12 @@ describe("a row's Use when words", () => {
     expect(stateTag(unlisted, rule)).toBe("not recommended");
     expect(whyWords(unlisted, rule, false)).toBe("Skipped: my tool did not recommend it.");
     expect(stateTag({ ...unlisted, tool: "silent" }, rule)).toBe("my tool is silent");
+    expect(whyWords({ ...unlisted, tool: "silent" }, rule, false)).toBe(
+      "Skipped: my tool gave no answer in time.",
+    );
+    expect(whyWords({ ...unlisted, tool: "unset" }, rule, false)).toBe(
+      "Skipped: no Recommendation tool is set.",
+    );
     expect(ruleSummary(rule)).toBe("my tool recommends it");
   });
 

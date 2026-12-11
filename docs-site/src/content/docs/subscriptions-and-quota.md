@@ -177,6 +177,7 @@ It answers a list of names or keys, best first, within 2 seconds, and its first 
 A tool that is silent, slow or failing leaves the usual ranking, and **Why this account** says so.
 Infinitary asks at most once every 30 seconds for each provider.
 A plain http address is used only after **Allow a plain http address**, and a command runs as you from the path you give, with no shell.
+On Windows the command path must be a program (an .exe file), since a .cmd or .bat file cannot start without a shell.
 
 A project's work uses only accounts set to **All projects** or that list it, on this computer and on your other computers.
 Work tied to no project, such as your first mate's own conversation, uses only accounts set to **All projects**, and your first mate stays on the account you pick for it.

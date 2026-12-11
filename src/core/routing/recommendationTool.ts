@@ -1,4 +1,3 @@
-import { spawn } from "node:child_process";
 import {
   parseRecommendation,
   RECOMMENDATION_EVERY_MS,
@@ -10,7 +9,7 @@ import {
   type RecommendationToolSetting,
   recommendationToolProblem,
 } from "@shared/recommendationTool";
-import { hostEnv } from "../hostEnv";
+import { runBoundedCommand } from "../jobs/boundedCommand";
 
 /**
  * The person's Recommendation tool (docs/use-when.md, "Asking my tool"): one
@@ -148,45 +147,14 @@ async function readCapped(response: Response, signal: AbortSignal): Promise<stri
 }
 
 /** Runs the program with no shell and no arguments, the request on its standard input. */
-function askCommand(path: string, body: string): Promise<Read> {
-  return new Promise((resolve) => {
-    let out = "";
-    let size = 0;
-    let settled = false;
-    let slow = false;
-    const settle = (read: Read) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(read);
-    };
-    const child = (() => {
-      try {
-        return spawn(path, [], { env: hostEnv(), shell: false, stdio: ["pipe", "pipe", "ignore"] });
-      } catch {
-        return undefined;
-      }
-    })();
-    if (!child) return resolve({ outcome: "failed" });
-    const timer = setTimeout(() => {
-      slow = true;
-      child.kill("SIGKILL");
-    }, RECOMMENDATION_TIMEOUT_MS);
-    child.on("error", () => settle({ outcome: "failed" }));
-    child.stdin.on("error", () => {});
-    child.stdout.on("data", (chunk: Buffer) => {
-      size += chunk.byteLength;
-      if (size > RECOMMENDATION_MAX_BYTES) {
-        child.kill("SIGKILL");
-        settle({ outcome: "failed" });
-        return;
-      }
-      out += chunk.toString("utf8");
-    });
-    child.on("close", (code) => {
-      if (slow) return settle({ outcome: "slow" });
-      settle(code === 0 ? { outcome: "text", text: out } : { outcome: "failed" });
-    });
-    child.stdin.end(body);
+async function askCommand(path: string, body: string): Promise<Read> {
+  const run = await runBoundedCommand(path, {
+    timeLimitMs: RECOMMENDATION_TIMEOUT_MS,
+    outputLimit: RECOMMENDATION_MAX_BYTES,
+    input: body,
+    program: true,
   });
+  if (run.kind === "timeout") return { outcome: "slow" };
+  if (run.kind === "exited" && run.code === 0) return { outcome: "text", text: run.output };
+  return { outcome: "failed" };
 }

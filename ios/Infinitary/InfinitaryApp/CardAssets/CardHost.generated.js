@@ -181132,7 +181132,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `Solo cuando mi herramienta lo recomiende`;
       case "fr":
-        return `Seulement quand mon outil la recommande`;
+        return `Seulement quand mon outil le recommande`;
       case "ja":
         return `自分のツールが推奨したときだけ`;
       case "ko":
@@ -181812,7 +181812,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `mi herramienta la recomienda`;
       case "fr":
-        return `mon outil la recommande`;
+        return `mon outil le recommande`;
       case "ja":
         return `自分のツールが推奨`;
       case "ko":

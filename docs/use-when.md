@@ -41,18 +41,22 @@ A one-active provider's pin is its active account, not a Prefer, and never ends.
 ## Asking my tool
 
 Settings, Intelligence, Subscriptions holds one Recommendation tool: none, an address or a command (`SettingsStore.recommendationTool`, saved by `inf:accounts:recommendation-tool`, shape `src/shared/recommendationTool.ts`).
-Before a pick for a provider with several accounts (`AccountSelector.pickForSpawn`, which every start, review, reopen and run-out move reaches), the home asks it (`RecommendationTool.ask`, `src/core/routing/recommendationTool.ts`).
+Before a pick for any provider that spreads work across accounts, even one with a single account, but not a provider with one active account (`AccountSelector.pickForSpawn`, which every start, review, reopen and run-out move reaches), the home asks it (`RecommendationTool.ask`, `src/core/routing/recommendationTool.ts`).
 The request is `{ provider, accounts: [{ label, key }], work: "crew" | "firstmate" }`: the accounts every other rule, Use on, a pause and a spent hold allow, and never a credential.
 The tool answers a JSON list of account labels or keys, best first, within 2 seconds.
 An address gets the request as a POST body and answers in the response body; a redirect is not followed.
 A command runs as the person from the path saved, with no shell and no arguments, reads the request on its standard input and answers on its standard output; its environment is `hostEnv()`.
+It runs through `runBoundedCommand` (`src/core/jobs/boundedCommand.ts`), which stops the program's whole process group at 2 seconds, so a script whose child keeps running still ends the ask.
+On Windows the path must be a program (an .exe file), since a .cmd or .bat file cannot start with no shell.
 An answer over 64 KiB, an error status or exit, and anything that is not a list of strings count as failed, an empty answer as silent and a missed 2 seconds as slow; a plain http address with its switch off, or a relative path, is never called (`refused`).
 Infinitary asks at most once per provider every 30 seconds: a pick inside them reads the last answer, whatever it was, and every computer's pick reads the same one.
 A change to the setting forgets the answers kept for the old one.
 
 The first allowed account in the list wins over the usual ranking (`selectAccount`'s `recommended`), after Prefer for crew work, which still wins, and after every rule, Use on, pause and spent hold, which still apply; the first mate's reserved account stays last.
 With a silent, slow or failing tool, or a list naming no allowed account, the usual ranking decides and the pick's reasons say so (`my tool gave no usable answer (slow); the usual ranking decides`).
-The condition Only when my tool recommends it allows an account only while a fresh answer names it; with no tool, or a tool that gave no answer, it skips the account, saying `no tool is set` or `it gave no answer`, and a preference passes it as it passes the other conditions.
+The condition Only when my tool recommends it allows an account only while a fresh answer names it.
+A pick asks first, so with no tool, or a tool that gave no answer, it skips the account, saying `no tool is set` or `it gave no answer`, and a preference passes it as it passes the other conditions.
+Only a pick asks, so every other read (serving, a hold, a work computer's pool, a running turn) passes the condition while the tool has no answer under 30 seconds old, and always passes it for a provider with one active account, which is never asked.
 A row's tag and Why this account read the last answer however old (`AccountSelector.ruleStates`), and Why this account adds the tool's outcome for the account's provider (`toolOutcomes` in `inf:accounts:use-when:read`).
 The setting reads in Settings as the Recommendation tool row (`RecommendationToolRow.tsx`): a select of None, An address or A command, the field, the Allow a plain http address switch, the line saying why a saved value is not used, and Save; Enter in a field saves, and every control is native, so each works from the keyboard.
 Only the home's own picks ask: a computer that runs work picks through the home's selectors, and the helper's own pick (`src/core/helper/conversations.ts`) reads no Use when rule either.

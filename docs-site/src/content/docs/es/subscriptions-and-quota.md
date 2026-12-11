@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Responde con una lista de nombres o claves, la mejor primero, en 2 segundos, y s
 Una herramienta en silencio, lenta o que falla deja el orden habitual, y **Por qué esta cuenta** lo dice.
 Infinitary pregunta como mucho una vez cada 30 segundos por proveedor.
 Una dirección http simple solo se usa tras **Permitir una dirección http simple**, y un comando se ejecuta como tú desde la ruta que indiques, sin shell.
+En Windows la ruta del comando debe ser un programa (un archivo .exe), porque un archivo .cmd o .bat no puede iniciarse sin shell.
 
 El trabajo de un proyecto usa solo cuentas en **Todos los proyectos** o que lo incluyen, en este ordenador y en tus otros ordenadores.
 El trabajo que no pertenece a ningún proyecto, como la conversación de tu primer oficial, usa solo cuentas en **Todos los proyectos**, y tu primer oficial se queda en la cuenta que eliges para él.

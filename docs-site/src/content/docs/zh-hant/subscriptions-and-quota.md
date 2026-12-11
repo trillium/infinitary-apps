@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Infinitary 傳送給它的只有提供者、允許使用的帳號名稱與金鑰
 工具無回應、過慢或出錯時，一般的排序照舊，**為何用這個帳號** 會說明這一點。
 每個提供者最多每 30 秒詢問一次。
 一般 http 位址要在 **允許一般 http 位址** 之後才會使用，指令則以你的身分從你給出的路徑執行，不使用 shell。
+在 Windows 上，指令的路徑必須是程式（.exe 檔），因為 .cmd 或 .bat 檔無法在沒有 shell 的情況下啟動。
 
 專案的工作只使用設為 **所有專案** 或列出該專案的帳號，在這台電腦和你的其他電腦上都是如此。
 不屬於任何專案的工作，例如大副自己的對話，只使用設為 **所有專案** 的帳號，大副會留在你為它選的帳號上。

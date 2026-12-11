@@ -7359,7 +7359,7 @@
     <string name="settingsUseWhenKindKeep">Garder une part pour vous</string>
     <string name="settingsUseWhenKindOnly">Le travail de qui</string>
     <string name="settingsUseWhenKindStretch">Jusqu’à une part par plage</string>
-    <string name="settingsUseWhenKindTool">Seulement quand mon outil la recommande</string>
+    <string name="settingsUseWhenKindTool">Seulement quand mon outil le recommande</string>
     <string name="settingsUseWhenLabel">Utiliser quand</string>
     <string name="settingsUseWhenMark">Utiliser quand : %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Privilégier pour le travail de l’équipage pendant une heure</string>
@@ -7382,7 +7382,7 @@
     <string name="settingsUseWhenSumKeep">plus de %1$s %% restant</string>
     <string name="settingsUseWhenSumStretchDay">jusqu’à %1$s %% par jour</string>
     <string name="settingsUseWhenSumStretchNight">jusqu’à %1$s %% par nuit</string>
-    <string name="settingsUseWhenSumTool">mon outil la recommande</string>
+    <string name="settingsUseWhenSumTool">mon outil le recommande</string>
     <string name="settingsUseWhenSwitchBack">Revenir aux règles</string>
     <string name="settingsUseWhenTagAria">%1$s. %2$s</string>
     <string name="settingsUseWhenTagAway">attend votre absence</string>

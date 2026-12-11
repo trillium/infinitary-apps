@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Infinitary 发送给它的只有提供方、允许使用的账号名称和密钥
 工具无响应、过慢或出错时，通常的排序照旧，**为何用这个账户** 会说明这一点。
 每个提供方最多每 30 秒询问一次。
 普通 http 地址要在 **允许普通 http 地址** 之后才会使用，命令则以你的身份从你给出的路径运行，不使用 shell。
+在 Windows 上，命令的路径必须是程序（.exe 文件），因为 .cmd 或 .bat 文件无法在没有 shell 的情况下启动。
 
 项目的工作只使用设为 **所有项目** 或列出了该项目的账户，在这台电脑和你的其他电脑上都是如此。
 不属于任何项目的工作，例如大副自己的对话，只使用设为 **所有项目** 的账户，大副会留在你为它选的账户上。

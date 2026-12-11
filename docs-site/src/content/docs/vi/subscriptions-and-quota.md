@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Nó trả lời trong 2 giây bằng một danh sách tên hoặc khóa, cái t�
 Một công cụ im lặng, chậm hoặc lỗi sẽ để nguyên thứ tự thông thường, và **Vì sao tài khoản này** cho biết điều đó.
 Infinitary hỏi tối đa một lần mỗi 30 giây cho mỗi nhà cung cấp.
 Địa chỉ http thường chỉ được dùng sau khi bật **Cho phép địa chỉ http thường**, và một lệnh chạy với tư cách bạn từ đường dẫn bạn đưa ra, không có shell.
+Trên Windows, đường dẫn của lệnh phải là một chương trình (tệp .exe), vì tệp .cmd hoặc .bat không thể khởi chạy khi không có shell.
 
 Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính này và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.

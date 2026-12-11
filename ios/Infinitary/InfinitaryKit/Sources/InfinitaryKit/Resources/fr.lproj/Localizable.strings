@@ -6237,7 +6237,7 @@
 "settingsUseWhenKindKeep" = "Garder une part pour vous";
 "settingsUseWhenKindOnly" = "Le travail de qui";
 "settingsUseWhenKindStretch" = "Jusqu’à une part par plage";
-"settingsUseWhenKindTool" = "Seulement quand mon outil la recommande";
+"settingsUseWhenKindTool" = "Seulement quand mon outil le recommande";
 "settingsUseWhenLabel" = "Utiliser quand";
 "settingsUseWhenMark" = "Utiliser quand : %1$@";
 "settingsUseWhenMenuPreferHour" = "Privilégier pour le travail de l’équipage pendant une heure";
@@ -6255,7 +6255,7 @@
 "settingsUseWhenSumKeep" = "plus de %1$@ %% restant";
 "settingsUseWhenSumStretchDay" = "jusqu’à %1$@ %% par jour";
 "settingsUseWhenSumStretchNight" = "jusqu’à %1$@ %% par nuit";
-"settingsUseWhenSumTool" = "mon outil la recommande";
+"settingsUseWhenSumTool" = "mon outil le recommande";
 "settingsUseWhenSwitchBack" = "Revenir aux règles";
 "settingsUseWhenTagAria" = "%1$@. %2$@";
 "settingsUseWhenTagAway" = "attend votre absence";

@@ -261,24 +261,34 @@ export class AccountSelector {
     });
   }
 
-  /** What the tool said of the account, read as a pick reads it unless a row's read shows the last answer. */
+  /**
+   * What the tool said of the account. Only a pick asks the tool, so every
+   * other read (serving, holds, a work computer's pool, a running turn) passes
+   * the condition until the tool has an answer under 30 seconds old, and a
+   * provider with one active account is never asked, so it always passes. A
+   * pick must see a fresh answer. A row shows the last answer however old.
+   */
   private toolFact(account: { id: string; providerId: string; label: string }) {
     const tool = this.options.recommendation;
     if (!tool?.configured()) return "unset" as const;
-    const answer = this.answerFor(account.providerId);
-    if (answer?.outcome !== "answered") return "silent" as const;
+    if (isOneActiveProvider(account.providerId)) return undefined;
+    const last = tool.last(account.providerId);
+    const fresh = last && (this.options.now?.() ?? Date.now()) - last.at < RECOMMENDATION_EVERY_MS;
+    const answer = this.showingLast || fresh ? last : undefined;
+    if (!answer) return this.picking ? ("silent" as const) : undefined;
+    if (answer.outcome !== "answered") return "silent" as const;
     return this.recommendedIndex(answer.order, this.keyOf(account.id), account.label) >= 0
       ? ("listed" as const)
       : ("unlisted" as const);
   }
 
   private showingLast = false;
+  private picking = false;
 
   /** The tool's answer a pick may use: the last one while it is under 30 seconds old. */
   private answerFor(providerId: string): RecommendationAnswer | undefined {
     const answer = this.options.recommendation?.last(providerId);
     if (!answer) return undefined;
-    if (this.showingLast) return answer;
     return (this.options.now?.() ?? Date.now()) - answer.at < RECOMMENDATION_EVERY_MS
       ? answer
       : undefined;
@@ -542,7 +552,14 @@ export class AccountSelector {
       this.options.quota.latest()?.providers ?? [],
     );
     await this.askTool(piProviderId, crew, placed, taskId);
-    const decision = this.readFacts(() => this.decide(piProviderId, crew, placed, taskId));
+    this.picking = true;
+    const decision = this.readFacts(() => {
+      try {
+        return this.decide(piProviderId, crew, placed, taskId);
+      } finally {
+        this.picking = false;
+      }
+    });
     if (!decision) return { record: () => {}, selected: () => {} };
     const as = this.options.recordAs;
     const key = (accountId: string) => (as ? as.key(accountId) : accountId);

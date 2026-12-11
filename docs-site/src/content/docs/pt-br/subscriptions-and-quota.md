@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "4034f85ad401b478"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -224,6 +224,7 @@ Ele responde em até 2 segundos com uma lista de nomes ou chaves, a melhor prime
 Uma ferramenta calada, lenta ou com falha mantém a ordem de sempre, e **Por que esta conta** diz isso.
 O Infinitary pergunta no máximo uma vez a cada 30 segundos por provedor.
 Um endereço http simples só é usado depois de **Permitir um endereço http simples**, e um comando roda como você a partir do caminho informado, sem shell.
+No Windows, o caminho do comando deve ser um programa (um arquivo .exe), porque um arquivo .cmd ou .bat não inicia sem shell.
 
 O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, neste computador e nos seus outros computadores.
 O trabalho que não é de nenhum projeto, como a conversa do seu imediato, usa só contas em **Todos os projetos**, e seu imediato fica na conta que você escolhe para ele.

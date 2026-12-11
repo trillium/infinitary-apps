@@ -85,6 +85,8 @@ test("an account's Use when line is edited and saved from the keyboard", async (
       for (let i = 0; i < 30 && !(await entry.evaluate((e) => e === document.activeElement)); i++)
         await page.keyboard.press("ArrowDown");
       await page.keyboard.press("Enter");
+      // A switch leaves the menu open; the keys close it before the next pick.
+      if (item === "prefer") await page.keyboard.press("Escape");
     };
     const preferred = page.locator(`[data-use-when-preferred="${CLAUDE_CREW_ACCOUNT}"]`);
     await menuItem("prefer-hour");
@@ -92,7 +94,7 @@ test("an account's Use when line is edited and saved from the keyboard", async (
     await expect(preferred.getByRole("button")).toHaveText(m.settingsUseWhenSwitchBack());
     await pressKey(preferred.getByRole("button"), "Enter");
     await expect(preferred).toHaveCount(0);
-    await menuItem("prefer-switched");
+    await menuItem("prefer");
     await expect(preferred).toContainText(m.settingsUseWhenPreferSwitched());
     await menuItem("why-account");
     const why = page.locator(`[data-use-when-why="${CLAUDE_CREW_ACCOUNT}"]`);

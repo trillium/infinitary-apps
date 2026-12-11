@@ -428,6 +428,7 @@ export function AccountRow({
   );
   const items: RowMenuItem[] = accountMenu(
     [
+      own.prefer,
       ...(useWhen && onPrefer && !account.pinned && !isOneActiveProvider(account.providerId)
         ? [
             {
@@ -436,14 +437,8 @@ export function AccountRow({
               onSelect: () => onPrefer("hour"),
               ...(off.settings ? { detail: off.settings, disabled: true } : {}),
             },
-            {
-              id: "prefer-switched",
-              label: m.settingsUseWhenMenuPreferSwitched(),
-              onSelect: () => onPrefer("switched"),
-              ...(off.settings ? { detail: off.settings, disabled: true } : {}),
-            },
           ]
-        : [own.prefer]),
+        : []),
       useOn ? menuItemForUseOn(account.useOn, () => setUseOnOpen(true), useOn.off) : null,
       useWhen
         ? {

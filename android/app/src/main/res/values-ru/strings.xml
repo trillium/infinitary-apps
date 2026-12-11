@@ -7559,7 +7559,6 @@
     <string name="settingsUseWhenLabel">Использовать когда</string>
     <string name="settingsUseWhenMark">Использовать когда: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Предпочитать для экипажа на час</string>
-    <string name="settingsUseWhenMenuPreferSwitched">Предпочитать для экипажа, пока я не верну</string>
     <string name="settingsUseWhenMenuUseWhen">Использовать когда…</string>
     <string name="settingsUseWhenMenuWhy">Почему этот аккаунт</string>
     <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь.</string>

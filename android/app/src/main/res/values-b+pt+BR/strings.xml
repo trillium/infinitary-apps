@@ -7335,7 +7335,6 @@
     <string name="settingsUseWhenLabel">Usar quando</string>
     <string name="settingsUseWhenMark">Usar quando: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
-    <string name="settingsUseWhenMenuPreferSwitched">Preferir para o trabalho da tripulação até eu voltar</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>

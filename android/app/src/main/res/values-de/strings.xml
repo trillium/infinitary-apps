@@ -7111,7 +7111,6 @@
     <string name="settingsUseWhenLabel">Verwenden wenn</string>
     <string name="settingsUseWhenMark">Verwenden wenn: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Eine Stunde für Crew-Arbeit bevorzugen</string>
-    <string name="settingsUseWhenMenuPreferSwitched">Für Crew-Arbeit bevorzugen, bis ich zurückschalte</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
     <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s.</string>

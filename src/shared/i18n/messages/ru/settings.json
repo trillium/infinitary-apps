@@ -2569,7 +2569,6 @@
   "settingsUseWhenLabel": "Использовать когда",
   "settingsUseWhenMark": "Использовать когда: {rule}",
   "settingsUseWhenMenuPreferHour": "Предпочитать для экипажа на час",
-  "settingsUseWhenMenuPreferSwitched": "Предпочитать для экипажа, пока я не верну",
   "settingsUseWhenMenuUseWhen": "Использовать когда…",
   "settingsUseWhenMenuWhy": "Почему этот аккаунт",
   "settingsUseWhenPreferHour": "До {time} работа экипажа начинается здесь.",

@@ -6887,7 +6887,6 @@
     <string name="settingsUseWhenLabel">使用时机</string>
     <string name="settingsUseWhenMark">使用时机：%1$s</string>
     <string name="settingsUseWhenMenuPreferHour">优先用于船员工作一小时</string>
-    <string name="settingsUseWhenMenuPreferSwitched">优先用于船员工作，直到我切换回来</string>
     <string name="settingsUseWhenMenuUseWhen">使用时机…</string>
     <string name="settingsUseWhenMenuWhy">为何用这个账户</string>
     <string name="settingsUseWhenPreferHour">到 %1$s 为止，船员工作都从这里开始。</string>

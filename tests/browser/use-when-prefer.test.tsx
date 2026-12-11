@@ -10,7 +10,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * FORK-223's part rules-settings (docs/use-when.md, "In Settings"): the row
- * menu's Prefer for crew work for an hour and until I switch back, the way
+ * menu's Prefer for crew work, which holds until switched back, and its for an hour item, the way
  * back to the rules, and Why this account naming the rule that skipped an
  * account, a preferred one included. Every menu item and button is reached
  * by focus and the arrow keys and pressed with Enter.
@@ -90,7 +90,7 @@ test("the row menu prefers an account for an hour or until switched back, a pref
 
   // Section: both ends of Prefer for crew work are in the menu, and for an hour sends its end.
   await focusMenuItem("Work", "prefer-hour");
-  expect(document.querySelector('[data-menu-item="prefer-switched"]')).not.toBeNull();
+  expect(document.querySelector('[data-menu-item="prefer"]')).not.toBeNull();
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => bridge.requests("inf:accounts:pin").length).toBe(1);
   expect(bridge.requests("inf:accounts:pin")[0]).toEqual(["openai-codex", "work", null, "hour"]);
@@ -107,16 +107,13 @@ test("the row menu prefers an account for an hour or until switched back, a pref
   expect(bridge.requests("inf:accounts:pin")[1]).toEqual(["openai-codex", null]);
   await expect.poll(preferred).toBeNull();
 
-  // Section: until I switch back sends its own end and the row says there is none.
-  await focusMenuItem("Work", "prefer-switched");
+  // Section: the plain switch holds until switched back and the row says there is no end.
+  await focusMenuItem("Work", "prefer");
   await userEvent.keyboard("{Enter}");
+  // A switch leaves the menu open, so the keys close it before the next row opens its own.
+  await userEvent.keyboard("{Escape}");
   await expect.poll(() => bridge.requests("inf:accounts:pin").length).toBe(3);
-  expect(bridge.requests("inf:accounts:pin")[2]).toEqual([
-    "openai-codex",
-    "work",
-    null,
-    "switched",
-  ]);
+  expect(bridge.requests("inf:accounts:pin")[2]).toEqual(["openai-codex", "work"]);
   await expect.poll(preferred).not.toBeNull();
   expect(preferred()?.textContent).toContain(m.settingsUseWhenPreferSwitched());
 

@@ -6887,7 +6887,6 @@
     <string name="settingsUseWhenLabel">使用条件</string>
     <string name="settingsUseWhenMark">使用条件: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">乗組員の作業で1時間優先</string>
-    <string name="settingsUseWhenMenuPreferSwitched">元に戻すまで乗組員の作業で優先</string>
     <string name="settingsUseWhenMenuUseWhen">使用条件…</string>
     <string name="settingsUseWhenMenuWhy">このアカウントの理由</string>
     <string name="settingsUseWhenPreferHour">%1$sまで、乗組員の作業はここで始まります。</string>

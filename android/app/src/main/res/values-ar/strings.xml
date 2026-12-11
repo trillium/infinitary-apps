@@ -8007,7 +8007,6 @@
     <string name="settingsUseWhenLabel">الاستخدام عندما</string>
     <string name="settingsUseWhenMark">الاستخدام عندما: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">التفضيل لعمل الطاقم لمدة ساعة</string>
-    <string name="settingsUseWhenMenuPreferSwitched">التفضيل لعمل الطاقم حتى أعود</string>
     <string name="settingsUseWhenMenuUseWhen">الاستخدام عندما…</string>
     <string name="settingsUseWhenMenuWhy">لماذا هذا الحساب</string>
     <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s.</string>

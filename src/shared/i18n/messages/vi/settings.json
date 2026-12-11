@@ -2428,7 +2428,6 @@
   "settingsUseWhenLabel": "Dùng khi",
   "settingsUseWhenMark": "Dùng khi: {rule}",
   "settingsUseWhenMenuPreferHour": "Ưu tiên cho công việc thủy thủ đoàn trong một giờ",
-  "settingsUseWhenMenuPreferSwitched": "Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại",
   "settingsUseWhenMenuUseWhen": "Dùng khi…",
   "settingsUseWhenMenuWhy": "Vì sao tài khoản này",
   "settingsUseWhenPreferHour": "Công việc của thủy thủ đoàn bắt đầu ở đây đến {time}.",

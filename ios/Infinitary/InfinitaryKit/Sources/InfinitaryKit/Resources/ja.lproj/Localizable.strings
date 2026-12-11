@@ -6213,7 +6213,6 @@
 "settingsUseWhenLabel" = "使用条件";
 "settingsUseWhenMark" = "使用条件: %1$@";
 "settingsUseWhenMenuPreferHour" = "乗組員の作業で1時間優先";
-"settingsUseWhenMenuPreferSwitched" = "元に戻すまで乗組員の作業で優先";
 "settingsUseWhenMenuUseWhen" = "使用条件…";
 "settingsUseWhenMenuWhy" = "このアカウントの理由";
 "settingsUseWhenPreferHour" = "%1$@まで、乗組員の作業はここで始まります。";

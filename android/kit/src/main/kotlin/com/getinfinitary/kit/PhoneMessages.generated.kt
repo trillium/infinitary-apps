@@ -6442,7 +6442,6 @@ object PhoneMessages {
     fun `settingsUseWhenLabel`(): String = PhoneWords.format("settingsUseWhenLabel", listOf())
     fun `settingsUseWhenMark`(`rule`: String): String = PhoneWords.format("settingsUseWhenMark", listOf(`rule`))
     fun `settingsUseWhenMenuPreferHour`(): String = PhoneWords.format("settingsUseWhenMenuPreferHour", listOf())
-    fun `settingsUseWhenMenuPreferSwitched`(): String = PhoneWords.format("settingsUseWhenMenuPreferSwitched", listOf())
     fun `settingsUseWhenMenuUseWhen`(): String = PhoneWords.format("settingsUseWhenMenuUseWhen", listOf())
     fun `settingsUseWhenMenuWhy`(): String = PhoneWords.format("settingsUseWhenMenuWhy", listOf())
     fun `settingsUseWhenPreferHour`(`time`: String): String = PhoneWords.format("settingsUseWhenPreferHour", listOf(`time`))

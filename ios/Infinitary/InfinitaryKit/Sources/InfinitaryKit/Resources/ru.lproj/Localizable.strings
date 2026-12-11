@@ -6213,7 +6213,6 @@
 "settingsUseWhenLabel" = "Использовать когда";
 "settingsUseWhenMark" = "Использовать когда: %1$@";
 "settingsUseWhenMenuPreferHour" = "Предпочитать для экипажа на час";
-"settingsUseWhenMenuPreferSwitched" = "Предпочитать для экипажа, пока я не верну";
 "settingsUseWhenMenuUseWhen" = "Использовать когда…";
 "settingsUseWhenMenuWhy" = "Почему этот аккаунт";
 "settingsUseWhenPreferHour" = "До %1$@ работа экипажа начинается здесь.";

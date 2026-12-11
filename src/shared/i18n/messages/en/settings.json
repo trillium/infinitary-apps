@@ -2475,7 +2475,6 @@
   "settingsUseWhenLabel": "Use when",
   "settingsUseWhenMark": "Use when: {rule}",
   "settingsUseWhenMenuPreferHour": "Prefer for crew work for an hour",
-  "settingsUseWhenMenuPreferSwitched": "Prefer for crew work until I switch back",
   "settingsUseWhenMenuUseWhen": "Use when…",
   "settingsUseWhenMenuWhy": "Why this account",
   "settingsUseWhenPreferHour": "Crew work starts here until {time}.",

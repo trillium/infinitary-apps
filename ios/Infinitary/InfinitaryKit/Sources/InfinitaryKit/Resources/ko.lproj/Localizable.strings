@@ -6215,7 +6215,6 @@
 "settingsUseWhenLabel" = "사용 조건";
 "settingsUseWhenMark" = "사용 조건: %1$@";
 "settingsUseWhenMenuPreferHour" = "한 시간 동안 선원 작업에 우선 사용";
-"settingsUseWhenMenuPreferSwitched" = "되돌릴 때까지 선원 작업에 우선 사용";
 "settingsUseWhenMenuUseWhen" = "사용 조건…";
 "settingsUseWhenMenuWhy" = "이 계정인 이유";
 "settingsUseWhenPreferHour" = "%1$@까지 선원 작업이 여기서 시작됩니다.";

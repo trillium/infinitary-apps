@@ -6887,7 +6887,6 @@
     <string name="settingsUseWhenLabel">사용 조건</string>
     <string name="settingsUseWhenMark">사용 조건: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">한 시간 동안 선원 작업에 우선 사용</string>
-    <string name="settingsUseWhenMenuPreferSwitched">되돌릴 때까지 선원 작업에 우선 사용</string>
     <string name="settingsUseWhenMenuUseWhen">사용 조건…</string>
     <string name="settingsUseWhenMenuWhy">이 계정인 이유</string>
     <string name="settingsUseWhenPreferHour">%1$s까지 선원 작업이 여기서 시작됩니다.</string>

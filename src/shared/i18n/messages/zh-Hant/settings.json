@@ -2428,7 +2428,6 @@
   "settingsUseWhenLabel": "使用時機",
   "settingsUseWhenMark": "使用時機：{rule}",
   "settingsUseWhenMenuPreferHour": "優先用於船員工作一小時",
-  "settingsUseWhenMenuPreferSwitched": "優先用於船員工作，直到我切換回來",
   "settingsUseWhenMenuUseWhen": "使用時機…",
   "settingsUseWhenMenuWhy": "為何用這個帳號",
   "settingsUseWhenPreferHour": "到 {time} 為止，船員工作都從這裡開始。",

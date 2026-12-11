@@ -2663,7 +2663,6 @@
   "settingsUseWhenLabel": "الاستخدام عندما",
   "settingsUseWhenMark": "الاستخدام عندما: {rule}",
   "settingsUseWhenMenuPreferHour": "التفضيل لعمل الطاقم لمدة ساعة",
-  "settingsUseWhenMenuPreferSwitched": "التفضيل لعمل الطاقم حتى أعود",
   "settingsUseWhenMenuUseWhen": "الاستخدام عندما…",
   "settingsUseWhenMenuWhy": "لماذا هذا الحساب",
   "settingsUseWhenPreferHour": "يبدأ عمل الطاقم هنا حتى {time}.",

@@ -5610,7 +5610,6 @@
   {"said":{"m":"settingsUseWhenLabel"},"words":"Use when"},
   {"said":{"m":"settingsUseWhenMark","a":{"rule":"‹rule›"}},"words":"Use when: ‹rule›"},
   {"said":{"m":"settingsUseWhenMenuPreferHour"},"words":"Prefer for crew work for an hour"},
-  {"said":{"m":"settingsUseWhenMenuPreferSwitched"},"words":"Prefer for crew work until I switch back"},
   {"said":{"m":"settingsUseWhenMenuUseWhen"},"words":"Use when…"},
   {"said":{"m":"settingsUseWhenMenuWhy"},"words":"Why this account"},
   {"said":{"m":"settingsUseWhenPreferHour","a":{"time":"‹time›"}},"words":"Crew work starts here until ‹time›."},

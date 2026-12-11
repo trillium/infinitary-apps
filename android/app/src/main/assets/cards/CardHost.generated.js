@@ -180378,37 +180378,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Prefer for crew work for an hour`;
   }
-  function settingsUseWhenMenuPreferSwitched() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التفضيل لعمل الطاقم حتى أعود`;
-      case "de":
-        return `Für Crew-Arbeit bevorzugen, bis ich zurückschalte`;
-      case "es":
-        return `Preferir para el trabajo de la tripulación hasta que vuelva atrás`;
-      case "fr":
-        return `Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière`;
-      case "ja":
-        return `元に戻すまで乗組員の作業で優先`;
-      case "ko":
-        return `되돌릴 때까지 선원 작업에 우선 사용`;
-      case "pt-BR":
-        return `Preferir para o trabalho da tripulação até eu voltar`;
-      case "ru":
-        return `Предпочитать для экипажа, пока я не верну`;
-      case "vi":
-        return `Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại`;
-      case "zh-Hans":
-        return `优先用于船员工作，直到我切换回来`;
-      case "zh-Hant":
-        return `優先用於船員工作，直到我切換回來`;
-      case "en-XA":
-        return `[Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ ûñţîļ Î šŵîţçĥ ƀáçķ ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Prefer for crew work until I switch back‬`;
-    }
-    return `Prefer for crew work until I switch back`;
-  }
   function settingsUseWhenMenuUseWhen() {
     switch (currentLanguage()) {
       case "ar":
@@ -209431,7 +209400,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenLabel,
     settingsUseWhenMark,
     settingsUseWhenMenuPreferHour,
-    settingsUseWhenMenuPreferSwitched,
     settingsUseWhenMenuUseWhen,
     settingsUseWhenMenuWhy,
     settingsUseWhenPreferHour,
@@ -215303,7 +215271,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenLabel": [],
     "settingsUseWhenMark": ["rule"],
     "settingsUseWhenMenuPreferHour": [],
-    "settingsUseWhenMenuPreferSwitched": [],
     "settingsUseWhenMenuUseWhen": [],
     "settingsUseWhenMenuWhy": [],
     "settingsUseWhenPreferHour": ["time"],

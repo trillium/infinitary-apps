@@ -6887,7 +6887,6 @@
     <string name="settingsUseWhenLabel">Dùng khi</string>
     <string name="settingsUseWhenMark">Dùng khi: %1$s</string>
     <string name="settingsUseWhenMenuPreferHour">Ưu tiên cho công việc thủy thủ đoàn trong một giờ</string>
-    <string name="settingsUseWhenMenuPreferSwitched">Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại</string>
     <string name="settingsUseWhenMenuUseWhen">Dùng khi…</string>
     <string name="settingsUseWhenMenuWhy">Vì sao tài khoản này</string>
     <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s.</string>

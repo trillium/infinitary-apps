@@ -2522,7 +2522,6 @@
   "settingsUseWhenLabel": "Utiliser quand",
   "settingsUseWhenMark": "Utiliser quand : {rule}",
   "settingsUseWhenMenuPreferHour": "Privilégier pour le travail de l’équipage pendant une heure",
-  "settingsUseWhenMenuPreferSwitched": "Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière",
   "settingsUseWhenMenuUseWhen": "Utiliser quand…",
   "settingsUseWhenMenuWhy": "Pourquoi ce compte",
   "settingsUseWhenPreferHour": "Le travail de l’équipage démarre ici jusqu’à {time}.",

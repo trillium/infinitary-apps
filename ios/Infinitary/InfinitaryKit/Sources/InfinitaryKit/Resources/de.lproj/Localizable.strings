@@ -6213,7 +6213,6 @@
 "settingsUseWhenLabel" = "Verwenden wenn";
 "settingsUseWhenMark" = "Verwenden wenn: %1$@";
 "settingsUseWhenMenuPreferHour" = "Eine Stunde für Crew-Arbeit bevorzugen";
-"settingsUseWhenMenuPreferSwitched" = "Für Crew-Arbeit bevorzugen, bis ich zurückschalte";
 "settingsUseWhenMenuUseWhen" = "Verwenden wenn …";
 "settingsUseWhenMenuWhy" = "Warum dieses Konto";
 "settingsUseWhenPreferHour" = "Crew-Arbeit startet hier bis %1$@.";

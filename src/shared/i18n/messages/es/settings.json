@@ -2522,7 +2522,6 @@
   "settingsUseWhenLabel": "Usar cuando",
   "settingsUseWhenMark": "Usar cuando: {rule}",
   "settingsUseWhenMenuPreferHour": "Preferir para el trabajo de la tripulación durante una hora",
-  "settingsUseWhenMenuPreferSwitched": "Preferir para el trabajo de la tripulación hasta que vuelva atrás",
   "settingsUseWhenMenuUseWhen": "Usar cuando…",
   "settingsUseWhenMenuWhy": "Por qué esta cuenta",
   "settingsUseWhenPreferHour": "El trabajo de la tripulación empieza aquí hasta {time}.",

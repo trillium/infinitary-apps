@@ -6442,7 +6442,6 @@ public enum PhoneMessages {
     public static func `settingsUseWhenLabel`() -> String { PhoneWords.format("settingsUseWhenLabel", []) }
     public static func `settingsUseWhenMark`(`rule`: String) -> String { PhoneWords.format("settingsUseWhenMark", [`rule`]) }
     public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
-    public static func `settingsUseWhenMenuPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenMenuPreferSwitched", []) }
     public static func `settingsUseWhenMenuUseWhen`() -> String { PhoneWords.format("settingsUseWhenMenuUseWhen", []) }
     public static func `settingsUseWhenMenuWhy`() -> String { PhoneWords.format("settingsUseWhenMenuWhy", []) }
     public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
@@ -13603,7 +13602,6 @@ extension PhoneWords {
         "settingsUseWhenLabel": [],
         "settingsUseWhenMark": ["rule"],
         "settingsUseWhenMenuPreferHour": [],
-        "settingsUseWhenMenuPreferSwitched": [],
         "settingsUseWhenMenuUseWhen": [],
         "settingsUseWhenMenuWhy": [],
         "settingsUseWhenPreferHour": ["time"],

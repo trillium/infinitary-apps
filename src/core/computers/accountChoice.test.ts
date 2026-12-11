@@ -2,11 +2,14 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { AccountView } from "@shared/accounts";
 import type { ComputerSignIns } from "@shared/signIns";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import { RecommendationTool } from "../routing/recommendationTool";
 import type { AccountDecisionInput } from "../storage/decisionStore";
 import { AccountSelectors, SelectionMarks } from "./accountChoice";
+
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 /**
  * The captain's ask, applied on a computer that runs work by the same
@@ -232,6 +235,7 @@ describe("asking my tool for a computer that runs work's pick", () => {
         response.end(`["small@${DEVICE}"]`);
       });
     });
+    server.keepAliveTimeout = 0;
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     try {
       const { port } = server.address() as AddressInfo;

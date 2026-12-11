@@ -1,7 +1,8 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { WorkShape } from "@shared/routingPolicy";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import type { QuotaService } from "../quota/quotaService";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
@@ -9,6 +10,8 @@ import { SettingsStore } from "../storage/settingsStore";
 import { AccountSelector } from "./accountRouter";
 import { RecommendationTool } from "./recommendationTool";
 import { Router } from "./router";
+
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 const UNCLEAR: WorkShape = { kind: "unclear", kind_source: "none" };
 
@@ -38,6 +41,7 @@ describe("The tool condition through the router", () => {
         response.end(answer.text);
       });
     });
+    server.keepAliveTimeout = 0;
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const { port } = server.address() as AddressInfo;
     const db = openInMemoryDatabase();

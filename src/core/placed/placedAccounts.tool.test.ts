@@ -3,10 +3,13 @@ import type { AddressInfo } from "node:net";
 import type { AccountView } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { type ComputerSignIns, signInPlace } from "@shared/signIns";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import { RecommendationTool } from "../routing/recommendationTool";
 import { PlacedAccounts } from "./placedAccounts";
+
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 /**
  * FORK-246: on a computer that runs work, the pool a start routes among is
@@ -54,6 +57,7 @@ async function served(answer: string) {
       response.end(answer);
     });
   });
+  server.keepAliveTimeout = 0;
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
   const tool = new RecommendationTool({

@@ -6,12 +6,15 @@ import { join } from "node:path";
 import type { AccountUseWhen } from "@shared/accountUseWhen";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { RecommendationToolSetting } from "@shared/recommendationTool";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { type AccountPool, AccountSelector } from "./accountRouter";
 import type { PlacedWorkScores } from "./placedWork";
 import { RecommendationTool } from "./recommendationTool";
+
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 /**
  * FORK-223 part ask-my-tool: the captain's Recommendation tool ranks the
@@ -141,6 +144,7 @@ async function listen(
       response.end(out.text ?? "[]");
     });
   });
+  server.keepAliveTimeout = 0;
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
   return { url: `http://127.0.0.1:${port}/recommend`, seen, server };

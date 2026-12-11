@@ -77,7 +77,11 @@ const OFFERED: UpdateStatus = {
 // Check for updates and Update and restart, are wider than the row's words at 360 px.
 const INSTALLS: UpdateStatus = { ...OFFERED, install: { asksPassword: false, restarts: true } };
 
-function generalEnd(status: UpdateStatus = OFFERED): ReactNode {
+// The read found the running version is the newest, so Check for updates stands alone.
+const CURRENT: UpdateStatus = { ...OFFERED, latestVersion: "0.1.30", updateAvailable: false };
+
+// Null is the moment before the app's first update read answers, when the row has no control.
+function generalEnd(status: UpdateStatus | null = OFFERED): ReactNode {
   const step = updateStep(status, {
     checking: false,
     busy: false,
@@ -85,7 +89,6 @@ function generalEnd(status: UpdateStatus = OFFERED): ReactNode {
     later: null,
     now: Date.now(),
   });
-  if (!step?.secondary) throw new Error("The offered update reads as one button");
   return (
     // General's end: the local model's rows in a column (LocalSeatSection.tsx), then the
     // Version section's grid of rows (GeneralTab.tsx).
@@ -102,7 +105,10 @@ function generalEnd(status: UpdateStatus = OFFERED): ReactNode {
         <VersionRowView
           releaseNotes={{ version: "0.1.30", name: "stable 0.1.30", notes: [] }}
           running="0.1.30"
-          update={{ line: null, control: <UpdateStepButtons step={step} onAction={() => {}} /> }}
+          update={{
+            line: null,
+            control: step && <UpdateStepButtons step={step} onAction={() => {}} />,
+          }}
         />
       </div>
     </>
@@ -155,6 +161,25 @@ test("at a narrow phone's width Version's Check for updates and Update and resta
     expect(button.left).toBeGreaterThanOrEqual(version.left);
     expect(button.right).toBeLessThanOrEqual(version.right);
   }
+});
+
+test("at a phone's width Version's lone Check for updates stays on its title's line, clear of the description", async () => {
+  await page.viewport(402, 874);
+  await draw(362, generalEnd(CURRENT));
+  const { title, description, buttons, labels } = versionLayout();
+  expect(labels).toEqual(["Check for updates"]);
+  for (const button of buttons) {
+    expect(button.top).toBeLessThan(title.bottom);
+    expect(button.bottom).toBeLessThanOrEqual(description.top);
+  }
+});
+
+test("at a phone's width with no update control yet Version's description sits right under its title", async () => {
+  await page.viewport(402, 874);
+  await draw(362, generalEnd(null));
+  const { title, description, buttons } = versionLayout();
+  expect(buttons).toHaveLength(0);
+  expect(description.top).toBe(title.bottom);
 });
 
 test("at a Mac window's width Version's update buttons stay on its title's line", async () => {

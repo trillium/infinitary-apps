@@ -100,7 +100,10 @@ export function SettingRow({
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              // At phone width the control sits on the title's baseline, so the space under it
+              // stays inside the title's line when there is no control and the description
+              // stays right under the title.
+              alignItems: phone ? "baseline" : "center",
               justifyContent: "space-between",
               gap: "var(--space-4)",
               // At phone width the title and Version's two update buttons overrun the row on one
@@ -108,21 +111,21 @@ export function SettingRow({
               // end past its column; wrapping drops the control under the title instead.
               flexWrap: phone ? "wrap" : undefined,
               rowGap: phone ? "var(--space-1)" : undefined,
-              marginBottom: phone ? "var(--space-1)" : undefined,
               fontSize: "var(--text-base)",
             }}
           >
             {titleText}
             {/* As tall as the title's line, so a taller control overhangs it evenly
                 and the description below stays where it was. At phone width it takes
-                its own height, so a control wrapped under the title stands clear of
-                the description, and keeps to the row's end, where it sits on a Mac
-                and beside a row's words. */}
+                its own height and a space under it, so a control beside or under the
+                title stands clear of the description, and keeps to the row's end,
+                where it sits on a Mac and beside a row's words. */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 height: phone ? undefined : "1lh",
+                marginBlockEnd: phone ? "var(--space-1)" : undefined,
                 marginInlineStart: phone ? "auto" : undefined,
               }}
             >

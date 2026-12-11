@@ -6383,6 +6383,8 @@
 "shellCommandSearchLabel" = "Buscar comandos e cartões";
 "shellCommandSearchList" = "Comandos e cartões";
 "shellCommandSearchNoMatch" = "Nenhum resultado";
+"shellCommandSearchPanelRow" = "%2$@: %1$@";
+"shellCommandSearchSectionRow" = "Ajustes: %1$@";
 "shellComposerNoticeDismiss" = "Dispensar aviso";
 "shellConversationAnswered" = "Respondidos";
 "shellConversationCards" = "Cartões";

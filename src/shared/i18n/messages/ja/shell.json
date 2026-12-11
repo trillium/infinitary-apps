@@ -22,6 +22,8 @@
   "shellCommandSearchLabel": "コマンドとカードを検索",
   "shellCommandSearchList": "コマンドとカード",
   "shellCommandSearchNoMatch": "一致する項目がありません",
+  "shellCommandSearchPanelRow": "{panel}: {command}",
+  "shellCommandSearchSectionRow": "設定: {section}",
   "shellComposerNoticeDismiss": "お知らせを閉じる",
   "shellConversationAnswered": "回答済み",
   "shellConversationCards": "カード",

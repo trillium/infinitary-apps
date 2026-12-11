@@ -7063,6 +7063,8 @@
     <string name="shellCommandSearchLabel">搜尋指令和卡片</string>
     <string name="shellCommandSearchList">指令和卡片</string>
     <string name="shellCommandSearchNoMatch">沒有符合的項目</string>
+    <string name="shellCommandSearchPanelRow">%2$s：%1$s</string>
+    <string name="shellCommandSearchSectionRow">設定：%1$s</string>
     <string name="shellComposerNoticeDismiss">關閉通知</string>
     <string name="shellConversationAnswered">已回答</string>
     <string name="shellConversationCards">卡片</string>

@@ -22,6 +22,8 @@
   "shellCommandSearchLabel": "Поиск команд и карточек",
   "shellCommandSearchList": "Команды и карточки",
   "shellCommandSearchNoMatch": "Ничего не найдено",
+  "shellCommandSearchPanelRow": "{panel}: {command}",
+  "shellCommandSearchSectionRow": "Настройки: {section}",
   "shellComposerNoticeDismiss": "Закрыть уведомление",
   "shellConversationAnswered": "Отвечено",
   "shellConversationCards": "Карточки",

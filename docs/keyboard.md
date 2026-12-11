@@ -18,7 +18,7 @@ The captain chose complete keyboard access with conventional controls and custom
 | A key the window took, told to the page without the key | `src/main/keyboard.ts` (`followWindowCommands`), the `inf:keyboard:taken` push, read by the dictation key (`src/renderer/src/app/dictationKey.ts`) |
 | The shell's window commands' handlers | `src/renderer/src/app/shellCommands.ts` (`followShellCommands`, `runWindowCommand`) |
 | Why a window command cannot run now | `src/renderer/src/app/commandRefusals.ts` (`commandRefusal`) |
-| Command search | `src/renderer/src/app/CommandSearch.tsx`, its lists `commandRows.ts` and `cardSearchRows.ts`; the design skill's `components/core/CommandSearch.prompt.md` |
+| Command search | `src/renderer/src/app/CommandSearch.tsx`, its lists `commandRows.ts` and `cardSearchRows.ts`, and matching in `commandMatch.ts`; the design skill's `components/core/CommandSearch.prompt.md` |
 | A main-process command chosen by name | the `inf:keyboard:run` request (`src/shared/channels/shell.ts`, `src/main/ipc/index.ts`) |
 | A control's key hint | `src/renderer/src/app/keyHints.ts` (`useCommandKeys`), drawn by `IconButton`'s label |
 | The installed map in the page | `src/renderer/src/design/core/installedKeys.ts`, read before the first render (`hydratePreferences`) and followed through the `inf:keyboard:keymap` push |
@@ -193,7 +193,10 @@ The page tells the window its panels' commands whenever the panels change (`star
 `resolveBindings` places a panel command's keys after the catalog's at each step: a key a person gave it with the other changed commands, and the key its panel suggests last of all, in the order the panels were added, so a suggestion is taken only where no other command already uses it and the first panel to ask keeps it.
 The main process runs a panel command's key once no catalog command took the press (`panelCommandFor`, `secondKeyPanelCommand`) and tells the page its id on the same `inf:keyboard:command` push.
 
-Command search lists the panels' commands after the catalog's, each panel's under its title, found by its words, its panel's title or the other words its manifest names (`words`); Keyboard settings lists them in the same list, saying where each works as "<panel title> · anywhere in the window", with Record, Remove and Reset like any row.
+With nothing typed, command search lists the panels' commands after the catalog's, each panel's under its title.
+Once words are typed, a panel command ranks with the window's by how closely it matches, so it can sit above a window command, and its row reads the panel's title and the command, with no heading.
+Each is found by its words, its panel's title or the other words its manifest names (`words`).
+Keyboard settings lists them in the same list, saying where each works as "<panel title> · anywhere in the window", with Record, Remove and Reset like any row.
 The app's own panels' commands read as the window's own, as the app's own panels carry no maker's name (`PanelCommand.own`): both lists show them among the catalog's, before Open Settings (`APP_PANEL_COMMANDS_BEFORE`, `allCommandIds`), under no title, found by their words alone, and Keyboard settings says only where they work.
 They are worded as the catalog's commands are, in the window's language and found by their English words too, from the catalog's messages rather than their manifest's English (`panelCommandEntry`; `docs/i18n.md`, "The app's own panels").
 A header button shows the key of its panel's command that does the same: the one that presses it, or that puts up the same card - with the same data first, else with any.
@@ -415,7 +418,7 @@ The main process's own commands, the size keys, are never refused by the page.
 - `ambient.toggle`, Play or stop ambient music (⌥⌘P, INF-5053), turns Settings → Appearance's Ambient music switch on or off, as the top bar's sound button does (`docs/ambient-music.md`).
 - `ambient.style`, Choose ambient music (INF-5610), turns the music on if it was off and opens the sound button's style list with focus on the chosen style (`docs/ambient-music.md`, "Turning it on").
 - `crew-grouping.toggle`, Group crew animation by project or by computer (INF-6955), turns Settings → Appearance's Group crew animation by project switch on or off (`docs/crew-orbits.md`, "Grouping by project").
-  While it is on, command search shows `computers.previous` and `computers.next` as Previous projects and Next projects, found by those words, and their refusals say projects (`commandRows`' `labels`).
+  While it is on, command search shows `computers.previous` and `computers.next` as Previous projects and Next projects, found by those words, and their refusals say projects (`searchRows`' `labels`).
 - Browse crew (Shift-Command-C on Mac, Ctrl-Shift-C on Windows and Linux) takes focus to the bare stage and outlines the room.
   The arrows pan, Plus and Minus zoom, and 0 returns to fit.
   Tab and Shift-Tab move among crewmates and bring the focused crewmate into view; Escape leaves browsing.
@@ -783,7 +786,11 @@ Dictation writes into the field that has focus - the main message, a card's repl
 
 `commands.search` (⌘K) opens command search over the whole window, home or Settings, from wherever focus is (`CommandSearch.tsx`; the design skill's `components/core/CommandSearch.prompt.md` owns its look).
 It lists every window command but itself, in the catalog's order, each with its first key, and with the reason beside any that cannot run now, read as the window would stand once search closes.
-Typed words narrow the list to the commands whose words hold every one, its label's and the other words it is found by (`commandMatches`); ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
+Typed words narrow commands and Settings sections through `matchTier` (`commandMatch.ts`): a label or word-start match ranks above other words, and a one-letter miss of a word of five letters or more ranks below those.
+Spaced single letters match letters in order inside one text, the label or one other word, below those tiers.
+An unspaced fragment matches only a Settings section that way, when no word matched.
+Inside a tier, commands keep the catalog's order, then sections in tab order; in the letters-in-order tier sections come first, so s t s i g e chooses Settings: Intelligence even when a command label holds those letters. ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
+Typing a Settings section's name lists a row that reads Settings and that name, with no heading, and Enter opens it, including a one-letter miss or letters in order inside that row's own text.
 With any words typed, **Search commands and cards** lists matching open cards under **Cards**, after the window's and panels' commands.
 Each word can match the title, project, task key or author.
 Card rows show the title, project (or First mate for its own cards), task key if there is one, and whether the card is shown, new, put aside or in another project.

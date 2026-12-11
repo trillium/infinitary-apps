@@ -7063,6 +7063,8 @@
     <string name="shellCommandSearchLabel">명령과 카드 검색</string>
     <string name="shellCommandSearchList">명령과 카드</string>
     <string name="shellCommandSearchNoMatch">일치하는 항목 없음</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">설정: %1$s</string>
     <string name="shellComposerNoticeDismiss">알림 닫기</string>
     <string name="shellConversationAnswered">답변함</string>
     <string name="shellConversationCards">카드</string>

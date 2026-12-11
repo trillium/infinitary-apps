@@ -6614,6 +6614,8 @@ object PhoneMessages {
     fun `shellCommandSearchLabel`(): String = PhoneWords.format("shellCommandSearchLabel", listOf())
     fun `shellCommandSearchList`(): String = PhoneWords.format("shellCommandSearchList", listOf())
     fun `shellCommandSearchNoMatch`(): String = PhoneWords.format("shellCommandSearchNoMatch", listOf())
+    fun `shellCommandSearchPanelRow`(`command`: String, `panel`: String): String = PhoneWords.format("shellCommandSearchPanelRow", listOf(`command`, `panel`))
+    fun `shellCommandSearchSectionRow`(`section`: String): String = PhoneWords.format("shellCommandSearchSectionRow", listOf(`section`))
     fun `shellComposerNoticeDismiss`(): String = PhoneWords.format("shellComposerNoticeDismiss", listOf())
     fun `shellConversationAnswered`(): String = PhoneWords.format("shellConversationAnswered", listOf())
     fun `shellConversationCards`(): String = PhoneWords.format("shellConversationCards", listOf())

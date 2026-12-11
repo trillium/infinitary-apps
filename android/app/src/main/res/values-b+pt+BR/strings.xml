@@ -7515,6 +7515,8 @@
     <string name="shellCommandSearchLabel">Buscar comandos e cartões</string>
     <string name="shellCommandSearchList">Comandos e cartões</string>
     <string name="shellCommandSearchNoMatch">Nenhum resultado</string>
+    <string name="shellCommandSearchPanelRow">%2$s: %1$s</string>
+    <string name="shellCommandSearchSectionRow">Ajustes: %1$s</string>
     <string name="shellComposerNoticeDismiss">Dispensar aviso</string>
     <string name="shellConversationAnswered">Respondidos</string>
     <string name="shellConversationCards">Cartões</string>

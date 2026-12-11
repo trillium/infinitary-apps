@@ -22,6 +22,8 @@
   "shellCommandSearchLabel": "Befehle und Karten suchen",
   "shellCommandSearchList": "Befehle und Karten",
   "shellCommandSearchNoMatch": "Keine Treffer",
+  "shellCommandSearchPanelRow": "{panel}: {command}",
+  "shellCommandSearchSectionRow": "Einstellungen: {section}",
   "shellComposerNoticeDismiss": "Hinweis schließen",
   "shellConversationAnswered": "Beantwortet",
   "shellConversationCards": "Karten",

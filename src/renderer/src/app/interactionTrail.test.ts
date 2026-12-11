@@ -118,15 +118,23 @@ describe("a frame's action and the press it belongs to", () => {
     expect(steps).toEqual([{ id: CARD_BODY_PRESS, action: "approve", target: {} }]);
   });
 
-  // A fixed bug: opening a card from a task record's Cards tab went unrecorded,
-  // since the record's body names no click of its own.
-  it("begins a press for a card opened from a task record's body", async () => {
+  // Fixed bugs: opening a card from a task record's Cards tab went unrecorded,
+  // since the record's body names no click of its own, and then named no card.
+  // Items 1 and 7: the card id, and whether the target card exists.
+  it("begins a press naming the card a task record's body opens and whether the window holds it", async () => {
     const { begun, steps } = bridgeTrail(null);
     await traceFrameAction(null, BUILTIN_PLUGIN_ID, "open-card", { id: "c-81d2" }, () => undefined);
     expect(begun).toEqual([
-      expect.objectContaining({ via: "frame", element: "frame-action[action=open-card]" }),
+      expect.objectContaining({
+        via: "frame",
+        element: "frame-action[action=open-card]",
+        card: "c-81d2",
+        state: expect.objectContaining({ target: "not-in-window" }),
+      }),
     ]);
-    expect(steps).toEqual([{ id: CARD_BODY_PRESS, action: "open-card", target: {} }]);
+    expect(steps).toEqual([
+      { id: CARD_BODY_PRESS, action: "open-card", target: { card: "c-81d2" } },
+    ]);
   });
 
   it("records nothing for a record body's disclosure toggle that no press came before", async () => {

@@ -64,7 +64,7 @@ A press in a panel's frame reaches the window's page as the frame action `trail.
 Its later actions join that press (`traceFrameAction`), and an action naming a card or task adds to its handler record the window's `state` with whether that target is in the window, which the press placed by its frame could not say.
 A panel's action no press came before, such as the board's peek on a hover, a kept place or a drawn body, is no press and is not recorded.
 A card body's frame runs no click follower, so one of the card's declared actions with no press before it begins a press of its own.
-Neither does a task record's body, so its two actions only a click raises, opening a Cards row's card and a Knowledge used row's entry (`RECORD_BODY_PRESSES`, `src/renderer/src/cards/recordBodyActions.ts`), begin one the same way; its `record-sections`, said on each disclosure's toggle, restores included, only joins one.
+Neither does a task record's body, so its two actions only a click raises, opening a Cards row's card and a Knowledge used row's entry (`RECORD_BODY_PRESSES`, `src/renderer/src/cards/recordBodyActions.ts`), begin one the same way, opening a card naming that card as the press's target; its `record-sections`, said on each disclosure's toggle, restores included, only joins one.
 The click follower tells the window synchronously, without the focus gate key clicks use, so the press opens before the action it starts.
 
 ## Where it is kept

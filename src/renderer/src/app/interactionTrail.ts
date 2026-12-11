@@ -5,7 +5,7 @@ import {
   trailElementSchema,
 } from "@shared/interactionTrail";
 import { PANEL_KEY_CLICK_ACTION, PANEL_TRAIL_CLICK_ACTION } from "@shared/plugins/panelActionIds";
-import { RECORD_BODY_PRESSES } from "../cards/recordBodyActions";
+import { RECORD_BODY_PRESSES, RECORD_OPEN_CARD } from "../cards/recordBodyActions";
 import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { centerView, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
@@ -207,7 +207,11 @@ export async function traceFrameAction<T>(
 ): Promise<T> {
   const trail = trailOf();
   if (!trail || ONLY_TELLS.has(action)) return run();
-  const target = targetOfValue(value);
+  // A record body names the card a Cards row opens as `id` (`record.frame.js`).
+  const target =
+    plugin === BUILTIN_PLUGIN_ID && action === RECORD_OPEN_CARD
+      ? targetOfValue({ cardId: (value as { id?: unknown } | null)?.id })
+      : targetOfValue(value);
   const aimed = target.card !== undefined || target.task !== undefined;
   let id = trail.pressing();
   // A press that began on the frame around it learns here whether the card

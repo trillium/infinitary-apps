@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "web-view-switch-shows-every-view",
+      "kind": "fix",
+      "title": "The card view switch shows every view in a phone's browser",
+      "body": "In a phone's browser, the switch beside the card pager showed only the view you were on, so List and Conversation could not be found. It now shows every view at all times, with the one you are on marked. The Mac window is unchanged.",
+      "area": "cards",
+      "picture": {
+        "dark": "web-view-switch-shows-every-view-dark.webp",
+        "light": "web-view-switch-shows-every-view-light.webp",
+        "alt": "Below a card's Leave as is and Fit the phone buttons, the view switch shows its list, card and conversation icons inside a thin outline, the card icon on a filled circle, beside the 1 / 2 pager and 1 new"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

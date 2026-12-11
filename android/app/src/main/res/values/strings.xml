@@ -7114,8 +7114,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Prefer for crew work until I switch back</string>
     <string name="settingsUseWhenMenuUseWhen">Use when…</string>
     <string name="settingsUseWhenMenuWhy">Why this account</string>
-    <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s, whatever its rules say.</string>
-    <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back, whatever its rules say.</string>
+    <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back.</string>
     <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>
     <string name="settingsUseWhenSay">only when I say</string>
     <string name="settingsUseWhenSumAgents">agents: at most %1$s</string>

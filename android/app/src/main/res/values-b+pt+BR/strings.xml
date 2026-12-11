@@ -7338,8 +7338,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Preferir para o trabalho da tripulação até eu voltar</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
-    <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s, digam o que disserem as regras.</string>
-    <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar, digam o que disserem as regras.</string>
+    <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>
     <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>
     <string name="settingsUseWhenSay">só quando eu disser</string>
     <string name="settingsUseWhenSumAgents">agentes: no máximo %1$s</string>

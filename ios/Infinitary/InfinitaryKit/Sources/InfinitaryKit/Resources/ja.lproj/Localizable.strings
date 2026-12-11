@@ -6216,8 +6216,8 @@
 "settingsUseWhenMenuPreferSwitched" = "元に戻すまで乗組員の作業で優先";
 "settingsUseWhenMenuUseWhen" = "使用条件…";
 "settingsUseWhenMenuWhy" = "このアカウントの理由";
-"settingsUseWhenPreferHour" = "%1$@まで、ルールにかかわらず乗組員の作業はここで始まります。";
-"settingsUseWhenPreferSwitched" = "元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。";
+"settingsUseWhenPreferHour" = "%1$@まで、乗組員の作業はここで始まります。";
+"settingsUseWhenPreferSwitched" = "元に戻すまで、乗組員の作業はここで始まります。";
 "settingsUseWhenRemoveNamed" = "この条件を削除: %1$@";
 "settingsUseWhenSay" = "私が指示したときだけ";
 "settingsUseWhenSumAgents" = "エージェント: 最大%1$@";

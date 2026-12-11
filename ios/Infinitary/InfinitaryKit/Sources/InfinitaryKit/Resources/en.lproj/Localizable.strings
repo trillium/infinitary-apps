@@ -6216,8 +6216,8 @@
 "settingsUseWhenMenuPreferSwitched" = "Prefer for crew work until I switch back";
 "settingsUseWhenMenuUseWhen" = "Use when…";
 "settingsUseWhenMenuWhy" = "Why this account";
-"settingsUseWhenPreferHour" = "Crew work starts here until %1$@, whatever its rules say.";
-"settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back, whatever its rules say.";
+"settingsUseWhenPreferHour" = "Crew work starts here until %1$@.";
+"settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back.";
 "settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";
 "settingsUseWhenSay" = "only when I say";
 "settingsUseWhenSumAgents" = "agents: at most %1$@";

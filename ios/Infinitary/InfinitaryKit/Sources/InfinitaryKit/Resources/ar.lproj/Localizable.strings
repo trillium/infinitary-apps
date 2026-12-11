@@ -6216,8 +6216,8 @@
 "settingsUseWhenMenuPreferSwitched" = "التفضيل لعمل الطاقم حتى أعود";
 "settingsUseWhenMenuUseWhen" = "الاستخدام عندما…";
 "settingsUseWhenMenuWhy" = "لماذا هذا الحساب";
-"settingsUseWhenPreferHour" = "يبدأ عمل الطاقم هنا حتى %1$@، مهما كانت قواعده.";
-"settingsUseWhenPreferSwitched" = "يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.";
+"settingsUseWhenPreferHour" = "يبدأ عمل الطاقم هنا حتى %1$@.";
+"settingsUseWhenPreferSwitched" = "يبدأ عمل الطاقم هنا حتى تعود.";
 "settingsUseWhenRemoveNamed" = "إزالة هذا الشرط: %1$@";
 "settingsUseWhenSay" = "فقط عندما أقول";
 "settingsUseWhenSumAgents" = "الوكلاء: %1$@ كحد أقصى";

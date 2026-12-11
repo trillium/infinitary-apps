@@ -6890,8 +6890,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">優先用於船員工作，直到我切換回來</string>
     <string name="settingsUseWhenMenuUseWhen">使用時機…</string>
     <string name="settingsUseWhenMenuWhy">為何用這個帳號</string>
-    <string name="settingsUseWhenPreferHour">到 %1$s 為止，船員工作都從這裡開始，不論其規則如何。</string>
-    <string name="settingsUseWhenPreferSwitched">直到你切換回來，船員工作都從這裡開始，不論其規則如何。</string>
+    <string name="settingsUseWhenPreferHour">到 %1$s 為止，船員工作都從這裡開始。</string>
+    <string name="settingsUseWhenPreferSwitched">直到你切換回來，船員工作都從這裡開始。</string>
     <string name="settingsUseWhenRemoveNamed">移除此條件：%1$s</string>
     <string name="settingsUseWhenSay">僅在我指定時</string>
     <string name="settingsUseWhenSumAgents">代理：最多 %1$s</string>

@@ -10,7 +10,7 @@ Every connected account keeps a Use when rule (By the rules with conditions, or 
 
 ## Why
 
-The captain decides when each subscription may serve: hours, share left, agents at once, who is at the computers, and crew work or first mate only.
+The captain decides when each subscription may serve: hours, share left, agents at once, who is at the computers, and crew work or first mate only; Settings draws each rule as a Use when line under every account row, with its editor, tag and Prefer for an hour, and the phone shows it read only.
 
 ## Where it lives
 

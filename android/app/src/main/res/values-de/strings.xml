@@ -7114,8 +7114,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Für Crew-Arbeit bevorzugen, bis ich zurückschalte</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
-    <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s, was auch seine Regeln sagen.</string>
-    <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.</string>
+    <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest.</string>
     <string name="settingsUseWhenRemoveNamed">Diese Bedingung entfernen: %1$s</string>
     <string name="settingsUseWhenSay">nur wenn ich es sage</string>
     <string name="settingsUseWhenSumAgents">Agenten: höchstens %1$s</string>

@@ -7562,8 +7562,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Предпочитать для экипажа, пока я не верну</string>
     <string name="settingsUseWhenMenuUseWhen">Использовать когда…</string>
     <string name="settingsUseWhenMenuWhy">Почему этот аккаунт</string>
-    <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь, что бы ни говорили правила.</string>
-    <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь, что бы ни говорили правила.</string>
+    <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь.</string>
+    <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenRemoveNamed">Удалить это условие: %1$s</string>
     <string name="settingsUseWhenSay">только когда я скажу</string>
     <string name="settingsUseWhenSumAgents">агентов: не более %1$s</string>

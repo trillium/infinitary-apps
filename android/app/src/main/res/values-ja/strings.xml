@@ -6890,8 +6890,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">元に戻すまで乗組員の作業で優先</string>
     <string name="settingsUseWhenMenuUseWhen">使用条件…</string>
     <string name="settingsUseWhenMenuWhy">このアカウントの理由</string>
-    <string name="settingsUseWhenPreferHour">%1$sまで、ルールにかかわらず乗組員の作業はここで始まります。</string>
-    <string name="settingsUseWhenPreferSwitched">元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。</string>
+    <string name="settingsUseWhenPreferHour">%1$sまで、乗組員の作業はここで始まります。</string>
+    <string name="settingsUseWhenPreferSwitched">元に戻すまで、乗組員の作業はここで始まります。</string>
     <string name="settingsUseWhenRemoveNamed">この条件を削除: %1$s</string>
     <string name="settingsUseWhenSay">私が指示したときだけ</string>
     <string name="settingsUseWhenSumAgents">エージェント: 最大%1$s</string>

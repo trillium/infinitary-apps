@@ -6890,8 +6890,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại</string>
     <string name="settingsUseWhenMenuUseWhen">Dùng khi…</string>
     <string name="settingsUseWhenMenuWhy">Vì sao tài khoản này</string>
-    <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s, bất kể quy tắc của nó.</string>
-    <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.</string>
+    <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.</string>
     <string name="settingsUseWhenRemoveNamed">Xóa điều kiện này: %1$s</string>
     <string name="settingsUseWhenSay">chỉ khi tôi nói</string>
     <string name="settingsUseWhenSumAgents">tác tử: tối đa %1$s</string>

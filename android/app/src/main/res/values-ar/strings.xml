@@ -8010,8 +8010,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">التفضيل لعمل الطاقم حتى أعود</string>
     <string name="settingsUseWhenMenuUseWhen">الاستخدام عندما…</string>
     <string name="settingsUseWhenMenuWhy">لماذا هذا الحساب</string>
-    <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s، مهما كانت قواعده.</string>
-    <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.</string>
+    <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود.</string>
     <string name="settingsUseWhenRemoveNamed">إزالة هذا الشرط: %1$s</string>
     <string name="settingsUseWhenSay">فقط عندما أقول</string>
     <string name="settingsUseWhenSumAgents">الوكلاء: %1$s كحد أقصى</string>

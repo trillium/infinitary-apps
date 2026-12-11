@@ -180710,64 +180710,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "ar":
-        return `يبدأ عمل الطاقم هنا حتى ${time2}، مهما كانت قواعده.`;
+        return `يبدأ عمل الطاقم هنا حتى ${time2}.`;
       case "de":
-        return `Crew-Arbeit startet hier bis ${time2}, was auch seine Regeln sagen.`;
+        return `Crew-Arbeit startet hier bis ${time2}.`;
       case "es":
-        return `El trabajo de la tripulación empieza aquí hasta ${time2}, digan lo que digan sus reglas.`;
+        return `El trabajo de la tripulación empieza aquí hasta ${time2}.`;
       case "fr":
-        return `Le travail de l’équipage démarre ici jusqu’à ${time2}, quelles que soient ses règles.`;
+        return `Le travail de l’équipage démarre ici jusqu’à ${time2}.`;
       case "ja":
-        return `${time2}まで、ルールにかかわらず乗組員の作業はここで始まります。`;
+        return `${time2}まで、乗組員の作業はここで始まります。`;
       case "ko":
-        return `${time2}까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.`;
+        return `${time2}까지 선원 작업이 여기서 시작됩니다.`;
       case "pt-BR":
-        return `O trabalho da tripulação começa aqui até ${time2}, digam o que disserem as regras.`;
+        return `O trabalho da tripulação começa aqui até ${time2}.`;
       case "ru":
-        return `До ${time2} работа экипажа начинается здесь, что бы ни говорили правила.`;
+        return `До ${time2} работа экипажа начинается здесь.`;
       case "vi":
-        return `Công việc của thủy thủ đoàn bắt đầu ở đây đến ${time2}, bất kể quy tắc của nó.`;
+        return `Công việc của thủy thủ đoàn bắt đầu ở đây đến ${time2}.`;
       case "zh-Hans":
-        return `到 ${time2} 为止，船员工作都从这里开始，不论其规则如何。`;
+        return `到 ${time2} 为止，船员工作都从这里开始。`;
       case "zh-Hant":
-        return `到 ${time2} 為止，船員工作都從這裡開始，不論其規則如何。`;
+        return `到 ${time2} 為止，船員工作都從這裡開始。`;
       case "en-XA":
-        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ${time2}, ŵĥáţéṽéŕ îţš ŕûļéš šáý. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ${time2}. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew work starts here until ‬${time2}‮, whatever its rules say.‬`;
+        return `‮Crew work starts here until ‬${time2}‮.‬`;
     }
-    return `Crew work starts here until ${time2}, whatever its rules say.`;
+    return `Crew work starts here until ${time2}.`;
   }
   function settingsUseWhenPreferSwitched() {
     switch (currentLanguage()) {
       case "ar":
-        return `يبدأ عمل الطاقم هنا حتى تعود، مهما كانت قواعده.`;
+        return `يبدأ عمل الطاقم هنا حتى تعود.`;
       case "de":
-        return `Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.`;
+        return `Crew-Arbeit startet hier, bis du zurückschaltest.`;
       case "es":
-        return `El trabajo de la tripulación empieza aquí hasta que vuelvas atrás, digan lo que digan sus reglas.`;
+        return `El trabajo de la tripulación empieza aquí hasta que vuelvas atrás.`;
       case "fr":
-        return `Le travail de l’équipage démarre ici jusqu’à votre retour en arrière, quelles que soient ses règles.`;
+        return `Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.`;
       case "ja":
-        return `元に戻すまで、ルールにかかわらず乗組員の作業はここで始まります。`;
+        return `元に戻すまで、乗組員の作業はここで始まります。`;
       case "ko":
-        return `되돌리기 전까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.`;
+        return `되돌리기 전까지 선원 작업이 여기서 시작됩니다.`;
       case "pt-BR":
-        return `O trabalho da tripulação começa aqui até você voltar, digam o que disserem as regras.`;
+        return `O trabalho da tripulação começa aqui até você voltar.`;
       case "ru":
-        return `Пока вы не вернёте прежний порядок, работа экипажа начинается здесь, что бы ни говорили правила.`;
+        return `Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.`;
       case "vi":
-        return `Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.`;
+        return `Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.`;
       case "zh-Hans":
-        return `直到你切换回来，船员工作都从这里开始，不论其规则如何。`;
+        return `直到你切换回来，船员工作都从这里开始。`;
       case "zh-Hant":
-        return `直到你切換回來，船員工作都從這裡開始，不論其規則如何。`;
+        return `直到你切換回來，船員工作都從這裡開始。`;
       case "en-XA":
-        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ýöû šŵîţçĥ ƀáçķ, ŵĥáţéṽéŕ îţš ŕûļéš šáý. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵ ŵöŕķ šţáŕţš ĥéŕé ûñţîļ ýöû šŵîţçĥ ƀáçķ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew work starts here until you switch back, whatever its rules say.‬`;
+        return `‮Crew work starts here until you switch back.‬`;
     }
-    return `Crew work starts here until you switch back, whatever its rules say.`;
+    return `Crew work starts here until you switch back.`;
   }
   function settingsUseWhenRemoveNamed(input2) {
     const condition = input2.condition;

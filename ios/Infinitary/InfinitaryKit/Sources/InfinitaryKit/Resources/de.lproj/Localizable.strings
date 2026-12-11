@@ -6216,8 +6216,8 @@
 "settingsUseWhenMenuPreferSwitched" = "Für Crew-Arbeit bevorzugen, bis ich zurückschalte";
 "settingsUseWhenMenuUseWhen" = "Verwenden wenn …";
 "settingsUseWhenMenuWhy" = "Warum dieses Konto";
-"settingsUseWhenPreferHour" = "Crew-Arbeit startet hier bis %1$@, was auch seine Regeln sagen.";
-"settingsUseWhenPreferSwitched" = "Crew-Arbeit startet hier, bis du zurückschaltest, was auch seine Regeln sagen.";
+"settingsUseWhenPreferHour" = "Crew-Arbeit startet hier bis %1$@.";
+"settingsUseWhenPreferSwitched" = "Crew-Arbeit startet hier, bis du zurückschaltest.";
 "settingsUseWhenRemoveNamed" = "Diese Bedingung entfernen: %1$@";
 "settingsUseWhenSay" = "nur wenn ich es sage";
 "settingsUseWhenSumAgents" = "Agenten: höchstens %1$@";

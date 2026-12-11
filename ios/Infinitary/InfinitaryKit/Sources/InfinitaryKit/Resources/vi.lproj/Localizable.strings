@@ -6216,8 +6216,8 @@
 "settingsUseWhenMenuPreferSwitched" = "Ưu tiên cho công việc thủy thủ đoàn cho đến khi tôi chuyển lại";
 "settingsUseWhenMenuUseWhen" = "Dùng khi…";
 "settingsUseWhenMenuWhy" = "Vì sao tài khoản này";
-"settingsUseWhenPreferHour" = "Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$@, bất kể quy tắc của nó.";
-"settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại, bất kể quy tắc của nó.";
+"settingsUseWhenPreferHour" = "Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$@.";
+"settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.";
 "settingsUseWhenRemoveNamed" = "Xóa điều kiện này: %1$@";
 "settingsUseWhenSay" = "chỉ khi tôi nói";
 "settingsUseWhenSumAgents" = "tác tử: tối đa %1$@";

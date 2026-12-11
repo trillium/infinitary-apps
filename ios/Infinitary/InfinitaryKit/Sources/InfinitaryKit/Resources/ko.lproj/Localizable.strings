@@ -6218,8 +6218,8 @@
 "settingsUseWhenMenuPreferSwitched" = "되돌릴 때까지 선원 작업에 우선 사용";
 "settingsUseWhenMenuUseWhen" = "사용 조건…";
 "settingsUseWhenMenuWhy" = "이 계정인 이유";
-"settingsUseWhenPreferHour" = "%1$@까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.";
-"settingsUseWhenPreferSwitched" = "되돌리기 전까지는 규칙과 상관없이 선원 작업이 여기서 시작됩니다.";
+"settingsUseWhenPreferHour" = "%1$@까지 선원 작업이 여기서 시작됩니다.";
+"settingsUseWhenPreferSwitched" = "되돌리기 전까지 선원 작업이 여기서 시작됩니다.";
 "settingsUseWhenRemoveNamed" = "이 조건 삭제: %1$@";
 "settingsUseWhenSay" = "내가 말할 때만";
 "settingsUseWhenSumAgents" = "에이전트: 최대 %1$@";

@@ -7338,8 +7338,8 @@
     <string name="settingsUseWhenMenuPreferSwitched">Privilégier pour le travail de l’équipage jusqu’à mon retour en arrière</string>
     <string name="settingsUseWhenMenuUseWhen">Utiliser quand…</string>
     <string name="settingsUseWhenMenuWhy">Pourquoi ce compte</string>
-    <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s, quelles que soient ses règles.</string>
-    <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière, quelles que soient ses règles.</string>
+    <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s.</string>
+    <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.</string>
     <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>
     <string name="settingsUseWhenSay">seulement quand je le dis</string>
     <string name="settingsUseWhenSumAgents">agents : au plus %1$s</string>

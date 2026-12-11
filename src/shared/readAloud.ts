@@ -1,10 +1,10 @@
 /**
  * The lines a card's drawn body reads aloud, in drawn order (docs/ios.md, "Reading a card aloud"). The phone runs
  * this in a content world of its own in the body's frame, so the body's scripts never see it, and returns plain
- * facts: the words of each line and whether its option is recommended or its section folded. The phone words
+ * facts: the words of each line and whether its option is recommended. The phone words
  * "recommended" and adds the title and the choices itself, so no language is written here.
  */
-export type ReadLine = { text: string; recommended?: true; folded?: true };
+export type ReadLine = { text: string; recommended?: true };
 
 /** What a tap on the body names: the line it belongs to, found from the element the tap landed in. */
 export type ReadMap = { lines: ReadLine[]; owners: Element[] };
@@ -204,7 +204,7 @@ export function readBody(root: Element): ReadMap {
       for (const child of Array.from(element.children)) if (child !== summary) walk(child);
       return;
     }
-    if (summary) say(words(summary), summary, element.hasAttribute("open") ? {} : { folded: true });
+    if (summary) say(words(summary), summary);
     if (!element.hasAttribute("open")) return;
     for (const child of Array.from(element.children)) if (child !== summary) walk(child);
   }

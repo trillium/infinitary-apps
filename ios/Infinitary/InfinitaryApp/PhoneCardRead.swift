@@ -92,6 +92,5 @@ struct PhoneCardReadingFollows: ViewModifier {
             // A Siri ask made while this card already shows and has drawn starts here; one made earlier starts as it draws.
             .onChange(of: CardReader.shared.waiting?.card) { _, _ in start() }
             .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
-            .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
     }
 }

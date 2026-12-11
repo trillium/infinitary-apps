@@ -4,19 +4,18 @@ import NaturalLanguage
 /// Reading a card aloud (docs/ios.md, "Reading a card aloud"): what is read, in what order, in whose voice, and when
 /// reading starts, pauses and stops. Apart from the speech engine and the screen, so the package's tests reach it.
 public enum CardReadingPlan {
-    /// One line the card's body script returned: its words, and whether it is a recommended option or a folded
-    /// section's name. The script writes no language of its own; the phone words "recommended" here.
+    /// One line the card's body script returned: its words, and whether it is a recommended option.
+    /// The script writes no language of its own; the phone words "recommended" here.
     public struct BodyLine: Equatable, Sendable {
         public let text: String
         public let recommended: Bool
-        public let folded: Bool
-        public init(text: String, recommended: Bool = false, folded: Bool = false) {
-            self.text = text; self.recommended = recommended; self.folded = folded
+        public init(text: String, recommended: Bool = false) {
+            self.text = text; self.recommended = recommended
         }
-        /// From the script's answer: a list of `{text, recommended?, folded?}`.
+        /// From the script's answer: a list of `{text, recommended?}`.
         public init?(_ value: PhoneJSON) {
             guard let text = value["text"].text else { return nil }
-            self.init(text: text, recommended: value["recommended"].flag, folded: value["folded"].flag)
+            self.init(text: text, recommended: value["recommended"].flag)
         }
     }
     public struct Choice: Equatable, Sendable {
@@ -114,15 +113,11 @@ public enum CardVoice {
 /// When reading starts, pauses and stops. One reading at a time: a card's lines, where it stands and how fast.
 public struct CardReading: Equatable, Sendable {
     public enum Phase: Equatable, Sendable { case idle, reading, paused }
-    public enum Why: Equatable, Sendable {
-        case button, ended, answered, closed, putAway, anotherCard, clip, revised, switchedOff
-    }
     /// What happens to the card or the phone that the reading follows.
     public enum Event: Equatable, Sendable {
         case stop
         case answered(card: String)
         case closed(card: String)
-        case putAway(card: String)
         /// The card in front is now this one, or none.
         case front(card: String?)
         case clipStarted
@@ -144,14 +139,13 @@ public struct CardReading: Equatable, Sendable {
     public private(set) var lines: [String] = []
     public private(set) var index = 0
     public private(set) var speed: Double = 1
-    public private(set) var stopped: Why?
 
     public init() {}
 
     /// Starts a card's lines from the first, replacing any reading. Off in Settings, nothing starts.
     public mutating func start(card: String, lines: [String], enabled: Bool) -> Effect {
         guard enabled, !lines.isEmpty else { return .none }
-        self.card = card; self.lines = lines; index = 0; phase = .reading; stopped = nil
+        self.card = card; self.lines = lines; index = 0; phase = .reading
         return .speak(0)
     }
 
@@ -171,7 +165,7 @@ public struct CardReading: Equatable, Sendable {
     public mutating func finished(_ line: Int) -> Effect {
         guard phase == .reading, line == index else { return .none }
         if index + 1 < lines.count { index += 1; return .speak(index) }
-        return end(.ended)
+        return end()
     }
 
     public mutating func back() -> Effect { move(to: index - 1) }
@@ -196,20 +190,15 @@ public struct CardReading: Equatable, Sendable {
     public mutating func apply(_ event: Event) -> Effect {
         guard phase != .idle else { return .none }
         switch event {
-        case .stop: return end(.button)
-        case .answered(let id): return id == card ? end(.answered) : .none
-        case .closed(let id): return id == card ? end(.closed) : .none
-        case .putAway(let id): return id == card ? end(.putAway) : .none
-        case .front(let id): return id == card ? .none : end(.anotherCard)
-        case .clipStarted: return end(.clip)
-        case .revised(let id): return id == card ? end(.revised) : .none
-        case .switchedOff: return end(.switchedOff)
+        case .stop, .clipStarted, .switchedOff: return end()
+        case .answered(let id), .closed(let id), .revised(let id): return id == card ? end() : .none
+        case .front(let id): return id == card ? .none : end()
         case .interrupted, .headphonesUnplugged, .leftFront: return pause()
         }
     }
 
-    private mutating func end(_ why: Why) -> Effect {
-        phase = .idle; card = nil; lines = []; index = 0; stopped = why
+    private mutating func end() -> Effect {
+        phase = .idle; card = nil; lines = []; index = 0
         return .halt
     }
 }

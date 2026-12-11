@@ -7,6 +7,13 @@ import Testing
 struct CardReadingTests {
     // MARK: What is read
 
+    /// The review's finding: the strip's speed is written in the phone's own decimal mark (docs/i18n.md).
+    @Test func theReadingSpeedUsesThePhonesDecimalMark() {
+        #expect(PhoneFormats.decimal(1.25, locale: Locale(identifier: "de_DE")) == "1,25")
+        #expect(PhoneFormats.decimal(1.25, locale: Locale(identifier: "en_US")) == "1.25")
+        #expect(PhoneFormats.decimal(2, locale: Locale(identifier: "fr_FR")) == "2")
+    }
+
     @Test func theTitleComesFirstAndTheChoicesLastNamingTheDefault() {
         let lines = CardReadingPlan.lines(
             title: "Merge the footer fix",
@@ -15,13 +22,13 @@ struct CardReadingTests {
         #expect(lines == ["Merge the footer fix", "It moves the footer.", "Choices", "Merge, the default", "Not yet"])
     }
 
-    @Test func aRecommendedOptionSaysSoAndAFoldedSectionKeepsItsName() {
+    @Test func aRecommendedOptionSaysSo() {
         let lines = CardReadingPlan.lines(
             title: "Plan",
             body: [.init(text: "Where should it ship?"), .init(text: "iPhone only", recommended: true),
-                   .init(text: "Both"), .init(text: "How this fits", folded: true)],
+                   .init(text: "Both")],
             choices: [])
-        #expect(lines == ["Plan", "Where should it ship?", "iPhone only, recommended", "Both", "How this fits"])
+        #expect(lines == ["Plan", "Where should it ship?", "iPhone only, recommended", "Both"])
     }
 
     @Test func emptyAndWhitespaceLinesAreDroppedAndRunsOfSpaceFold() {
@@ -90,28 +97,21 @@ struct CardReadingTests {
         #expect(reading.finished(0) == .speak(1))
         #expect(reading.finished(1) == .speak(2))
         #expect(reading.finished(2) == .halt)
-        #expect(reading.phase == .idle && reading.stopped == .ended)
+        #expect(reading.phase == .idle && reading.card == nil && reading.lines.isEmpty)
     }
 
     @Test(arguments: [
-        (CardReading.Event.stop, CardReading.Why.button),
-        (.answered(card: "c1"), .answered),
-        (.closed(card: "c1"), .closed),
-        (.putAway(card: "c1"), .putAway),
-        (.front(card: "c2"), .anotherCard),
-        (.front(card: nil), .anotherCard),
-        (.clipStarted, .clip),
-        (.revised(card: "c1"), .revised),
-        (.switchedOff, .switchedOff),
+        CardReading.Event.stop, .answered(card: "c1"), .closed(card: "c1"), .front(card: "c2"), .front(card: nil),
+        .clipStarted, .revised(card: "c1"), .switchedOff,
     ])
-    func eachStopRuleEndsTheReading(_ event: CardReading.Event, _ why: CardReading.Why) {
+    func eachStopRuleEndsTheReading(_ event: CardReading.Event) {
         var reading = started()
         #expect(reading.apply(event) == .halt)
-        #expect(reading.phase == .idle && reading.stopped == why)
+        #expect(reading.phase == .idle && reading.card == nil)
     }
 
     @Test(arguments: [
-        CardReading.Event.answered(card: "c2"), .closed(card: "c2"), .putAway(card: "c2"), .revised(card: "c2"), .front(card: "c1"),
+        CardReading.Event.answered(card: "c2"), .closed(card: "c2"), .revised(card: "c2"), .front(card: "c1"),
     ])
     func whatHappensToAnotherCardLeavesTheReadingAlone(_ event: CardReading.Event) {
         var reading = started()

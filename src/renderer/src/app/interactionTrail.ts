@@ -44,20 +44,25 @@ function taskOfCard(card: string | undefined): string | undefined {
   return hookOf(useShellStore.getState().cards.find((held) => held.id === card)?.taskId);
 }
 
-/** What the window shows now, and whether a press's target is in it. */
+/**
+ * What the window shows now, and whether a press's target is in it: the
+ * card it names among the window's cards, or with no card, any card or
+ * open record of the task it names.
+ */
 export function windowState(target: TrailTarget = {}): TrailWindowState {
   const state = useShellStore.getState();
   const entry = shownEntry(state);
   const settings = state.view === "settings" ? hookOf(state.settingsSection) : undefined;
   const shown = hookOf(entry?.id);
   const aimed = target.card !== undefined || target.task !== undefined;
+  // A named card answers for itself: the task record a press came from
+  // holds the task, never the card it opens.
   const held =
-    aimed &&
-    (state.cards.some(
-      (card) =>
-        card.id === target.card || (target.task !== undefined && card.taskId === target.task),
-    ) ||
-      state.records.some((record) => "taskId" in record && record.taskId === target.task));
+    target.card !== undefined
+      ? state.cards.some((card) => card.id === target.card)
+      : target.task !== undefined &&
+        (state.cards.some((card) => card.taskId === target.task) ||
+          state.records.some((record) => "taskId" in record && record.taskId === target.task));
   return {
     view: state.view,
     ...(settings ? { settings } : {}),

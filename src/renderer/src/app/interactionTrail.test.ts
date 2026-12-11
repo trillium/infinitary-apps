@@ -5,6 +5,7 @@ import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { traceFrameAction, windowMoved } from "./interactionTrail";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
+import type { TrailElement } from "./trailElement";
 
 /**
  * The window page's half of the interaction trail (the captain's build
@@ -55,6 +56,23 @@ describe("what counts as the window changing after a press", () => {
     expect(windowMoved([record(BODY, [TEXT])])).toBe(false);
   });
 });
+
+/** A task record's body frame, in the stage entry the stack holds it under (`record:<task>`). */
+function recordBodyFrame(entry: string): TrailElement {
+  const own: TrailElement = {
+    tagName: "IFRAME",
+    getAttribute: () => null,
+    getAttributeNames: () => [],
+    closest: (selector) => (selector.includes("[data-stage-entry-id]") ? stageEntry : null),
+  };
+  const stageEntry: TrailElement = {
+    tagName: "DIV",
+    getAttribute: (name) => (name === "data-stage-entry-id" ? entry : null),
+    getAttributeNames: () => ["data-stage-entry-id"],
+    closest: () => null,
+  };
+  return own;
+}
 
 const PRESS = "5d1c9e07a24b3f68";
 const CARD_BODY_PRESS = "e0f4a7b2c9d13856";
@@ -134,6 +152,27 @@ describe("a frame's action and the press it belongs to", () => {
     ]);
     expect(steps).toEqual([
       { id: CARD_BODY_PRESS, action: "open-card", target: { card: "c-81d2" } },
+    ]);
+  });
+
+  // A fixed bug: in a real task record the record itself holds the task, so
+  // the answer read in-window whatever card the press opened.
+  it("answers for the card a record's press opens, not the task whose record it sits in", async () => {
+    useShellStore.setState({ records: [{ taskId: "FORK-104" }] });
+    const { begun } = bridgeTrail(null);
+    await traceFrameAction(
+      recordBodyFrame("record:FORK-104"),
+      BUILTIN_PLUGIN_ID,
+      "open-card",
+      { id: "c-81d2" },
+      () => undefined,
+    );
+    expect(begun).toEqual([
+      expect.objectContaining({
+        task: "FORK-104",
+        card: "c-81d2",
+        state: expect.objectContaining({ target: "not-in-window" }),
+      }),
     ]);
   });
 

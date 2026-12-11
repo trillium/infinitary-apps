@@ -1,9 +1,10 @@
-import { execFile } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { type RunSsh, remoteWriter, sendToken } from "../scripts/setup-token-folder.ts";
+import { main } from "../scripts/claude-token.ts";
+import { addToken, type RunSsh, remoteWriter, sendToken } from "../scripts/setup-token-folder.ts";
 import { tokenDigest } from "../scripts/setup-token-mint.ts";
 
 // Made-up token with the shape the client prints; it is no one's.
@@ -96,5 +97,43 @@ describe("the program a computer runs for a token sent over ssh", () => {
     const result = await sendToken("mini", "work", TOKEN, { run: localSsh(home) });
     expect(result.ok).toBe(false);
     expect(result.lines.join("\n")).toContain("claudeTokenPool");
+  });
+});
+
+// Intent (FORK-355): a --ssh-option ConnectTimeout replaces the send's own 15 seconds, while
+// BatchMode=no leaves BatchMode on, as FORK-335 made setup-remote.sh do. ssh keeps the first
+// value it gets for each option, so the order of the arguments decides both.
+describe("--ssh-option values for options the send sets itself", () => {
+  it("let a ConnectTimeout replace its own and leave BatchMode on", async () => {
+    const folder = join(root, "tokens");
+    await addToken(folder, "work", TOKEN);
+    const calls: string[][] = [];
+    const ssh: RunSsh = async (args) => {
+      calls.push([...args]);
+      return { code: 0, stdout: "WROTE\nMODE 600\nFOLDER /x\nSTOPPED\n", stderr: "" };
+    };
+    const passed = ["ConnectTimeout=30", "BatchMode=no"].flatMap((option) => [
+      "--ssh-option",
+      option,
+    ]);
+
+    const code = await main(["send", "work", "--to", "mini", "--folder", folder, ...passed], {
+      stdin: async () => "",
+      stdinIsTerminal: () => false,
+      out: () => {},
+      err: () => {},
+      ssh,
+    });
+
+    expect(code).toBe(0);
+    expect(calls).toHaveLength(1);
+    // ssh's own reading of the call's arguments, with no ssh settings file (-F /dev/null).
+    const read = spawnSync("ssh", ["-G", "-F", "/dev/null", ...(calls[0] as string[])], {
+      encoding: "utf8",
+    });
+    expect(read.status).toBe(0);
+    expect(read.stdout).toMatch(/^hostname mini$/m);
+    expect(read.stdout).toMatch(/^connecttimeout 30$/m);
+    expect(read.stdout).toMatch(/^batchmode yes$/m);
   });
 });

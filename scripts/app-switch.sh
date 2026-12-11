@@ -339,6 +339,8 @@ RESULT_FACTS=""
 RESULT_PROBE=""
 RESULT_NOTE=""
 RESULT_V1_NAME=""
+RESULT_BACKUP=""
+BACKUP_WANTED=0
 
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
@@ -355,6 +357,7 @@ write_result() { # write_result <state> <reason>
     printf '  "from": "%s",\n' "$(json_escape "$RESULT_FROM")"
     printf '  "to": "%s",\n' "$(json_escape "$RESULT_TO")"
     printf '  "replacedBundle": "%s",\n' "$(json_escape "$RESULT_V1_NAME")"
+    printf '  "dataBackup": "%s",\n' "$(json_escape "$RESULT_BACKUP")"
     printf '  "windowWasOpen": %s,\n' "$([[ "$WINDOW_WAS_OPEN" -eq 1 ]] && echo true || echo false)"
     printf '  "savedData": "%s",\n' "$(json_escape "$RESULT_FACTS")"
     printf '  "answered": "%s",\n' "$(json_escape "$RESULT_PROBE")"
@@ -410,6 +413,20 @@ answers() {
 
 # One switch: stop v1 (the live bundle), swap names, start what ran before. Returns 0 only
 # when everything it stopped runs again from the swapped-in bundle and it answers.
+# Before a switch whose saved-data verdict is "changes", with everything stopped so no write is half
+# done, copy what the new bundle may migrate: the database with its write-ahead log, the knowledge
+# folder and the format marker. Restoring the copy is the person's step.
+backup_data() {
+  local dest="$RUN_DIR/data-backup" f
+  mkdir -p "$dest" || return 1
+  for f in firstmate.db firstmate.db-wal firstmate.db-shm saved-data-format.json; do
+    if [[ -e "$DATA_DIR/$f" ]]; then cp -p "$DATA_DIR/$f" "$dest/$f" || return 1; fi
+  done
+  if [[ -d "$DATA_DIR/knowledge" ]]; then cp -Rp "$DATA_DIR/knowledge" "$dest/knowledge" || return 1; fi
+  RESULT_BACKUP="$dest"
+  say "copied the database, knowledge folder and format marker to $dest"
+}
+
 switch_once() { # switch_once <aside name> <incoming>
   local aside="$1" incoming="$2"
   if ! stop_everything "$LIVE"; then
@@ -417,6 +434,15 @@ switch_once() { # switch_once <aside name> <incoming>
     start_agents || true
     open_window "$LIVE"
     return 2
+  fi
+  if [[ "$BACKUP_WANTED" -eq 1 ]]; then
+    BACKUP_WANTED=0
+    if ! backup_data; then
+      say "could not copy the saved data; nothing was renamed, putting back what was stopped"
+      start_agents || true
+      open_window "$LIVE"
+      return 2
+    fi
   fi
   if ! swap_bundles "$aside" "$incoming"; then
     say "a rename failed; names are as they were"
@@ -456,6 +482,7 @@ engine() { # the switch, in this process
   say "the replaced bundle will be kept as $(basename "$aside")"
 
   local rc=0
+  if [[ "$FACTS_VERDICT" == "changes" ]]; then BACKUP_WANTED=1; fi
   switch_once "$aside" "$target" || rc=$?
   if [[ "$rc" -eq 0 ]]; then
     RESULT_PROBE="yes: v2 answered twice within ${ANSWER_TIMEOUT}s"
@@ -478,11 +505,11 @@ engine() { # the switch, in this process
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."
   else
-    RESULT_NOTE="v1 is back as Infinitary.app but did not answer within ${ANSWER_TIMEOUT}s either; look at the data folder (the saved-data statement) and the agents' logs."
+    RESULT_NOTE="v1 is back as Infinitary.app but did not answer within ${ANSWER_TIMEOUT}s either; look at the data folder (the saved-data statement) and the agents' logs.${RESULT_BACKUP:+ A copy of the saved data from before the switch is at $RESULT_BACKUP.}"
   fi
   FACTS_VERDICT=""
   read_facts "$LIVE"
-  [[ "$FACTS_VERDICT" != "refuses" ]] || RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering. Restore the data folder from a backup you took (the script takes none)."
+  [[ "$FACTS_VERDICT" != "refuses" ]] || RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering. ${RESULT_BACKUP:+Restore it from the copy at $RESULT_BACKUP (database, knowledge folder and format marker, taken before the switch).}"
   finish rolled-back 3 "v2 did not answer within ${ANSWER_TIMEOUT}s and the switch was reversed: Infinitary.app is $v1_version again and v2 is kept as $(basename "$target")"
 }
 

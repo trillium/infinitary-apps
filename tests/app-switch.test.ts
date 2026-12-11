@@ -571,14 +571,65 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
   });
 
-  it("says plainly when v2 changes the saved data, and still switches", () => {
+  function seedData(w: World) {
+    writeFileSync(join(w.data, "firstmate.db"), "main database");
+    writeFileSync(join(w.data, "firstmate.db-wal"), "write-ahead log");
+    mkdirSync(join(w.data, "knowledge"), { recursive: true });
+    writeFileSync(join(w.data, "knowledge/knowledge.db"), "knowledge database");
+    writeFileSync(join(w.data, "saved-data-format.json"), '{"revision":1}');
+  }
+
+  it("says plainly when the new bundle changes the saved data, copies it first, and still switches", () => {
     const { w, v2 } = setup(false);
+    seedData(w);
+    const before = treeDigest(w.data);
     const sentence =
       "The bundle you are switching to (0.8.17-fork.2) CHANGES your saved data: the database (3 to 4 migrations). Once it has run, the running bundle (0.8.16-fork.3) refuses to open the data.";
     const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts("changes", sentence)])]);
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toContain("the running bundle (0.8.16-fork.3) refuses to open the data");
     expect(readResult(w.apps).savedData).toBe(sentence);
+    const copy = String(readResult(w.apps).dataBackup);
+    expect(copy).toContain("/data-backup");
+    expect(treeDigest(copy)).toBe(before);
+    expect(readFileSync(join(copy, "firstmate.db-wal"), "utf8")).toBe("write-ahead log");
+    expect(readFileSync(join(copy, "knowledge/knowledge.db"), "utf8")).toBe("knowledge database");
+    expect(treeDigest(w.data)).toBe(before);
+  });
+
+  it("takes no copy of the saved data when the format is unchanged", () => {
+    const { w, v2 } = setup(false);
+    seedData(w);
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+    expect(r.status, r.stderr).toBe(0);
+    expect(readResult(w.apps).dataBackup).toBe("");
+    expect(
+      existsSync(join(w.apps, ".switch")) &&
+        readdirSync(join(w.apps, ".switch")).some((n) =>
+          existsSync(join(w.apps, ".switch", n, "data-backup")),
+        ),
+    ).toBe(false);
+  });
+
+  it("renames nothing and starts the agents again when the copy cannot be made", async () => {
+    const { w, v2 } = setup(false);
+    seedData(w);
+    chmodSync(join(w.data, "firstmate.db"), 0o000);
+    await ready(w, 2);
+    try {
+      const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts("changes", "changes")])]);
+      expect(r.status, r.stderr + r.stdout).toBe(1);
+      expect(readResult(w.apps).state).toBe("failed");
+      expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+      expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
+      const log = readFileSync(
+        join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary.log"),
+        "utf8",
+      );
+      expect(log.split("\n").filter((l) => l.includes("args=run")).length).toBe(2);
+    } finally {
+      chmodSync(join(w.data, "firstmate.db"), 0o600);
+    }
   });
 
   it("refuses a switch to a bundle the record already outgrew, and one whose facts are unknown", () => {

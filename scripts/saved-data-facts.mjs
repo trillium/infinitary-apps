@@ -181,7 +181,7 @@ export function judge({ target, live, record, targetVersion = "the new bundle", 
   if (changes.length)
     return verdict(
       "changes",
-      `${cap(next)} CHANGES your saved data: ${changes.join(" and ")}. Once it has run, ${running} refuses to open the data, so a rollback needs a backup of the data folder, not just the old bundle${basis}.`,
+      `${cap(next)} CHANGES your saved data: ${changes.join(" and ")}. Once it has run, ${running} refuses to open the data, so the switch copies the database, the knowledge collection and the format marker first, and going back means restoring that copy, not just renaming the old bundle${basis}.`,
     );
   return verdict(
     "same",

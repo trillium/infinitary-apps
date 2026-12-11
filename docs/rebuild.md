@@ -110,7 +110,7 @@ It compares it with the running bundle's own build the same way, and writes noth
 The verdict is one of:
 
 - `same`: the running bundle can still open the data after the new one has run.
-- `changes`: the new bundle migrates the database or advances the format, so once it has run, the running bundle refuses to open the data; going back then needs a backup of the data folder, not just the old bundle (the script takes none).
+- `changes`: the new bundle migrates the database or advances the format, so once it has run, the running bundle refuses to open the data; going back then means restoring the copy the switch takes first (see Switch), not just renaming the old bundle.
 - `refuses`: the record is already newer than the bundle reads (a rollback after v2 migrated, say); `switch` refuses and prints why.
 - `unknown`: a commit is not in the checkout or a database is unreadable; `switch` refuses unless `--accept-unknown-format`.
 
@@ -127,7 +127,9 @@ The verdict is one of:
    The job writes its result for a refusal too, and unloads itself as its last act.
 3. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
    A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and starts the agents back.
-4. It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
+4. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename; a copy that fails stops the switch before any rename and starts the agents back.
+   `result.json` names the copy in `dataBackup`; restoring it is the person's step, and the script never writes to the data folder.
+   It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
 5. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and reopens the window if it was open.
 6. It waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
 7. If v2 does not answer, it runs the same switch the other way, once, and reports `rolled-back` with exit status 3.

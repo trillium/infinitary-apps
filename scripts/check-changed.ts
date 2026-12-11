@@ -13,7 +13,7 @@ import {
   takeHeavyRunPlace,
 } from "./heavy-run-place.ts";
 import { jobCores, jobMemory } from "./job-cores.ts";
-import { rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
+import { type NotesRecheck, rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
 
 /**
  * The quick check a crewmate runs before every push (INF-2588's report, fix 1;
@@ -24,7 +24,9 @@ import { rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
  * pull request runs first, the size headroom, the phone contract flag, and the whole-project
  * typecheck. Each step measures from the base the branch check would
  * (`changeBase`). After a rebase that brought in only others' changes since its
- * last pass it re-checks only what that rebase changed (`rebase-recheck.ts`).
+ * last pass it re-checks only what that rebase changed (`rebase-recheck.ts`),
+ * and the release-notes check whenever the branch's commits are not the ones
+ * that pass's check read.
  * Together they take
  * seconds, so they run side by side, as many at once as the job has cores and
  * the computer's memory holds (`quickCheckLanes`), and print in order. It is
@@ -263,6 +265,11 @@ export function recheckSteps(recheck: { moved: boolean; changed: readonly string
 
 const TYPECHECK: Step = { label: "typecheck", command: "node", args: ["scripts/typecheck.ts", "--pretty"] };
 
+const NOTES_RECHECK: Record<NotesRecheck, string> = {
+  unread: "that pass names no commit its release-notes check read, as before the branch's first commit",
+  changed: "the branch's commits hold other files than the ones its release-notes check read",
+};
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { base, batch, unread } = changeBase();
   if (unread)
@@ -278,6 +285,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ? ({ kind: "full", reason: "--full asked for it" } as const)
     : rebaseRecheck(base, tree);
   const scope = recheck.kind === "rebase" ? recheckSteps(recheck) : "full";
+  // The full check runs the release-notes step whenever the branch has a commit.
+  const notes = recheck.kind === "rebase" && scope !== "full" ? recheck.notes : undefined;
   const all = changedFiles(base);
   // A rebase re-check lints only the files whose content the rebase changed.
   const files = recheck.kind === "rebase" ? recheck.changed : all;
@@ -287,15 +296,23 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (recheck.kind === "full") console.log(`check:changed: full check, because ${recheck.reason}`);
   else {
     const pass = `the pass at ${recheck.proof.slice(0, 10)}`;
-    console.log(
-      scope === "none"
-        ? `check:changed: nothing changed since ${pass}, so that pass stands`
-        : `check:changed: since ${pass} a rebase brought in only others' changes; ${
-            scope === "typecheck"
-              ? "it changed none of this branch's files, so only the typecheck runs"
-              : `it changed ${files.length} of this branch's file(s), so the full check runs, linting only those: ${files.join(", ")}`
-          }`,
-    );
+    const rebased = `check:changed: since ${pass} a rebase brought in only others' changes`;
+    if (scope === "full")
+      console.log(
+        `${rebased}; it changed ${files.length} of this branch's file(s), so the full check runs, linting only those: ${files.join(", ")}`,
+      );
+    else if (scope === "typecheck")
+      console.log(
+        notes
+          ? `${rebased}; it changed none of this branch's files, so the typecheck runs, and the release-notes check because ${NOTES_RECHECK[notes]}`
+          : `${rebased}; it changed none of this branch's files, so only the typecheck runs`,
+      );
+    else
+      console.log(
+        notes
+          ? `check:changed: the working copy is as ${pass} checked it, but ${NOTES_RECHECK[notes]}, so only the release-notes check runs`
+          : `check:changed: nothing changed since ${pass}, so that pass stands`,
+      );
   }
   const biomeIncludes = JSON.parse(readFileSync("biome.json", "utf8")).files.includes as string[];
   const needs = checkChangedNeeds(scope, lintedFiles(files, biomeIncludes).length);
@@ -303,6 +320,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     if (scope !== "none") writeCompiledMessages();
     const steps: Step[] = [];
+    const releaseNotes: Step = {
+      label: "release notes",
+      command: "node",
+      args: ["scripts/release-notes.ts", "change", "--base", base],
+    };
+    // It takes about two seconds and 200 MB, so it needs no place of its own.
+    if (notes) steps.push(releaseNotes);
     if (scope === "typecheck") steps.push(TYPECHECK);
     if (scope === "full") {
       const biome = biomeStep(files);
@@ -323,13 +347,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       for (const args of checkScripts(scripts.check ?? ""))
         steps.push({ label: args.join(" "), command: "node", args });
       // The pull request's first step. It reads commits, so it waits for the
-      // branch's first one; before that there is nothing to push.
-      if (base !== git(["rev-parse", "HEAD"]))
-        steps.push({
-          label: "release notes",
-          command: "node",
-          args: ["scripts/release-notes.ts", "change", "--base", base],
-        });
+      // branch's first one; before that there is nothing to push. The pass
+      // keeps the commit it read (`recordProof`), so a later run checks again
+      // when the commits change and the working copy does not.
+      if (base !== git(["rev-parse", "HEAD"])) steps.push(releaseNotes);
       else console.log("check:changed: no commit since the base yet, so the release-notes check waits");
       // The branch check's size headroom, against the same base, uncommitted
       // edits included.

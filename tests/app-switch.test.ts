@@ -12,10 +12,13 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import type { BackgroundContext } from "../src/core/helper/background.ts";
+import { retireStrays, writeInstalled } from "../src/core/helper/background.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (FORK-168, direction d:fork-always-sign-and-install revision 4): scripts/app-switch.sh
-// installs v2 whole beside the running v1, verifies it, switches by quitting the window and
+// installs v2 whole beside the running v1 (in a side folder, because the app's own start-up
+// deletes every other .app beside Infinitary.app), verifies it, switches by quitting the window and
 // stopping both agents, renaming two bundles and starting v2 outside the app's own process
 // tree, reverses itself when v2 does not answer, and deletes nothing. These cases run it on
 // stand-in bundles (a tiny compiled program as the app's executables), a stand-in launchctl
@@ -53,7 +56,8 @@ case "$1" in
   print)
     label="\${2##*/}"
     [[ -f "$S/$label.plist" ]] || exit 113
-    printf 'gui/501/%s = {\\n\\tpath = %s\\n\\tstate = running\\n}\\n' "$label" "$(cat "$S/$label.plist")"
+    plist="$(cat "$S/$label.plist")"
+    printf 'gui/501/%s = {\\n\\tpath = %s\\n\\tprogram = %s\\n\\tstate = running\\n}\\n' "$label" "$plist" "$(get "$plist" ProgramArguments.0)"
     ;;
   bootout)
     label="\${2##*/}"
@@ -115,7 +119,7 @@ beforeAll(() => {
   }
 });
 
-type World = { root: string; apps: string; data: string; home: string };
+type World = { root: string; apps: string; side: string; data: string; home: string };
 const worlds: World[] = [];
 
 function plistXml(entries: Record<string, string>) {
@@ -183,10 +187,12 @@ function world(v1Version = "0.8.16-fork.3"): World {
   const w = {
     root,
     apps: join(root, "work/app"),
+    side: join(root, "work/app-side"),
     data: join(root, "data"),
     home: join(root, "home"),
   };
   mkdirSync(w.apps, { recursive: true });
+  mkdirSync(w.side, { recursive: true });
   mkdirSync(w.data, { recursive: true });
   mkdirSync(w.home, { recursive: true });
   makeBundle(join(w.apps, "Infinitary.app"), v1Version, { build: "0.8.16" });
@@ -267,6 +273,8 @@ function options(w: World, extra: string[] = []) {
   return [
     "--app-dir",
     w.apps,
+    "--side-dir",
+    w.side,
     "--data-dir",
     w.data,
     "--run-label",
@@ -345,12 +353,13 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
     const r = sh(w, ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])]);
 
     expect(r.status, r.stderr + r.stdout).toBe(0);
-    expect(bundlesIn(w.apps)).toEqual(["Infinitary-0.8.17-fork.2.app", "Infinitary.app"]);
+    expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
     expect(treeDigest(join(w.apps, "Infinitary.app"))).toBe(before);
-    expect(marker(join(w.apps, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
+    expect(marker(join(w.side, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
     expect(r.stdout).toContain("saved data: no change");
     // The hidden staging copy became the bundle by one rename: no .incoming folder remains.
-    expect(readdirSync(w.apps).filter((n) => n.includes("incoming"))).toEqual([]);
+    expect(readdirSync(w.side).filter((n) => n.includes("incoming"))).toEqual([]);
   });
 
   it("gives a second build of the same version its own name instead of overwriting", () => {
@@ -360,10 +369,9 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
     const args = ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])];
     expect(sh(w, args).status).toBe(0);
     expect(sh(w, args).status).toBe(0);
-    expect(bundlesIn(w.apps)).toEqual([
+    expect(bundlesIn(w.side)).toEqual([
       "Infinitary-0.8.17-fork.2-2.app",
       "Infinitary-0.8.17-fork.2.app",
-      "Infinitary.app",
     ]);
   });
 
@@ -378,6 +386,27 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
     expect(r.stderr).toContain("Electron Framework is missing or incomplete");
     expect(r.stderr).toContain("no helper apps");
     expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual([]);
+  });
+
+  it("keeps installed bundles through the app's own start-up clean-up of its app folder", async () => {
+    const w = world();
+    const src = join(w.root, "dist/Infinitary.app");
+    makeBundle(src, "0.8.17-fork.2");
+    const r = sh(w, ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])]);
+    expect(r.status, r.stderr).toBe(0);
+    const stray = join(w.apps, "Infinitary-0.8.99.app");
+    makeBundle(stray, "0.8.99");
+    const dataDir = join(w.root, "work");
+    writeInstalled(dataDir, { service: null, app: join(w.apps, "Infinitary.app") });
+
+    // Run from the app's own run agent on every start: it deletes every .app beside the recorded copy.
+    await retireStrays({ dataDir } as BackgroundContext);
+
+    expect(existsSync(stray), "control: a bundle left beside the app is deleted").toBe(false);
+    expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
+    expect(marker(join(w.side, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
   });
 
   it("refuses to install the running bundle onto itself", () => {
@@ -397,7 +426,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
     ],
   ] as const)("verify fails on %s", (_name, fault, finding) => {
     const w = world();
-    const b = join(w.apps, "Infinitary-0.8.17.app");
+    const b = join(w.side, "Infinitary-0.8.17.app");
     makeBundle(b, "0.8.17", typeof fault === "string" ? {} : fault);
     if (typeof fault === "string") writeFileSync(join(b, "Contents", fault), "");
     const r = sh(w, ["verify", b, ...options(w)]);
@@ -407,7 +436,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
 
   it("verify passes a complete bundle and prints every helper with its version", () => {
     const w = world();
-    const b = join(w.apps, "Infinitary-0.8.17.app");
+    const b = join(w.side, "Infinitary-0.8.17.app");
     makeBundle(b, "0.8.17");
     const r = sh(w, ["verify", b, ...options(w)]);
     expect(r.status, r.stderr).toBe(0);
@@ -425,7 +454,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
 describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
   function setup(window = true) {
     const w = world();
-    const v2 = join(w.apps, "Infinitary-0.8.17-fork.2.app");
+    const v2 = join(w.side, "Infinitary-0.8.17-fork.2.app");
     makeBundle(v2, "0.8.17-fork.2");
     addAnswers(v2);
     addAnswers(join(w.apps, "Infinitary.app"));
@@ -449,13 +478,10 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
 
     expect(r.status, r.stderr + r.stdout).toBe(0);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
-    expect(marker(join(w.apps, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
-    // Both bundles stay, and nothing else appeared in the app folder.
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.16-fork.3.app",
-      "Infinitary.app",
-    ]);
+    expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
+    // Both bundles stay, the replaced one in the side folder; nothing else appeared in the app folder.
+    expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.16-fork.3.app"]);
     // Everything v1 ran is gone; v2 runs both agents and the window from Infinitary.app.
     // A window this test started itself stays a zombie until node reaps it; that is an ended process.
     for (const pid of before) {
@@ -470,7 +496,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(readResult(w.apps).savedData).toBe("no change");
     // The replaced bundle's own log shows it only ever started once, before the switch.
     const old = readFileSync(
-      join(w.apps, "Infinitary-0.8.16-fork.3.app/Contents/MacOS/Infinitary.log"),
+      join(w.side, "Infinitary-0.8.16-fork.3.app/Contents/MacOS/Infinitary.log"),
       "utf8",
     );
     expect(old.split("\n").filter(Boolean)).toHaveLength(3);
@@ -510,20 +536,8 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(readFileSync(out, "utf8")).toContain("inside the app's own process tree");
     expect(readFileSync(out, "utf8")).toContain("--detach");
     expect(marker(v1)).toBe("0.8.16-fork.3");
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.17-fork.2.app",
-      "Infinitary.app",
-    ]);
-  });
-
-  it("refuses when a variable the app's agents set on their children is present", () => {
-    const { w, v2 } = setup(false);
-    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])], {
-      INFINITARY_RUN_AGENT: "x",
-    });
-    expect(r.status).toBe(2);
-    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+    expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
   });
 
   it("--detach runs the switch as its own launchd job, writing a log and a result file", async () => {
@@ -560,10 +574,10 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
   it("says plainly when v2 changes the saved data, and still switches", () => {
     const { w, v2 } = setup(false);
     const sentence =
-      "v2 CHANGES your saved data: the database (3 to 4 migrations). Once v2 has run, v1 refuses to open the data.";
+      "The bundle you are switching to (0.8.17-fork.2) CHANGES your saved data: the database (3 to 4 migrations). Once it has run, the running bundle (0.8.16-fork.3) refuses to open the data.";
     const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts("changes", sentence)])]);
     expect(r.status, r.stderr).toBe(0);
-    expect(r.stdout).toContain("v1 refuses to open the data");
+    expect(r.stdout).toContain("the running bundle (0.8.16-fork.3) refuses to open the data");
     expect(readResult(w.apps).savedData).toBe(sentence);
   });
 
@@ -595,7 +609,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
 
   it("stops and renames nothing when the window will not quit, leaving v1 running", async () => {
     const w = world();
-    const v2 = join(w.apps, "Infinitary-0.8.17-fork.2.app");
+    const v2 = join(w.side, "Infinitary-0.8.17-fork.2.app");
     makeBundle(v2, "0.8.17-fork.2");
     addAnswers(v2);
     const v1 = join(w.apps, "Infinitary.app");
@@ -609,11 +623,8 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(r.status).toBe(1);
     expect(r.stdout).toContain("the window did not quit within 3s");
     expect(marker(v1)).toBe("0.8.16-fork.3");
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.17-fork.2.app",
-      "Infinitary.app",
-    ]);
+    expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
     expect(readResult(w.apps).state).toBe("failed");
     // The quit comes first, so neither agent was stopped or started again.
     const starts = readFileSync(join(v1, "Contents/MacOS/Infinitary.log"), "utf8")
@@ -624,7 +635,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
 
   it("waits until nothing runs from v1 and renames nothing while a process still does", async () => {
     const w = world();
-    const v2 = join(w.apps, "Infinitary-0.8.17-fork.2.app");
+    const v2 = join(w.side, "Infinitary-0.8.17-fork.2.app");
     makeBundle(v2, "0.8.17-fork.2");
     addAnswers(v2);
     const v1 = join(w.apps, "Infinitary.app");
@@ -638,11 +649,8 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(r.status).toBe(1);
     expect(r.stdout).toContain("still running from");
     expect(marker(v1)).toBe("0.8.16-fork.3");
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.17-fork.2.app",
-      "Infinitary.app",
-    ]);
+    expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
     expect(readResult(w.apps).state).toBe("failed");
   });
 
@@ -656,11 +664,8 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(r.status, r.stderr + r.stdout).toBe(3);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
     expect(marker(v2)).toBe("0.8.17-fork.2");
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.17-fork.2.app",
-      "Infinitary.app",
-    ]);
+    expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
     expect(readResult(w.apps)).toMatchObject({ state: "rolled-back", windowWasOpen: true });
     const v1log = readFileSync(
       join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary.log"),
@@ -683,22 +688,114 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
 
     expect(back.status, back.stderr + back.stdout).toBe(0);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
-    expect(marker(join(w.apps, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
+    expect(marker(join(w.side, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
     expect(readResult(w.apps)).toMatchObject({ state: "switched" });
     // The same command by name: switching to the older bundle is that rollback.
     expect(
       sh(w, [
         "switch",
-        join(w.apps, "Infinitary-0.8.17-fork.2.app"),
+        join(w.side, "Infinitary-0.8.17-fork.2.app"),
         ...options(w, [...probe, ...facts()]),
       ]).status,
     ).toBe(0);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
-    expect(bundlesIn(w.apps)).toEqual([
-      ".switch",
-      "Infinitary-0.8.16-fork.3.app",
-      "Infinitary.app",
+    expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.16-fork.3.app"]);
+  });
+
+  it("says failed, naming the new bundle as still live, when the switch back cannot stop it", async () => {
+    const { w, v2 } = setup();
+    rmAnswers(v2);
+    // The new bundle ignores the quit, so the reverse cannot stop it.
+    writeFileSync(join(v2, "Contents/MacOS/Infinitary.ignore-term"), "");
+    await ready(w, 3);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(1);
+    const result = readResult(w.apps);
+    expect(result.state).toBe("failed");
+    expect(String(result.reason)).toContain("Infinitary.app is still 0.8.17-fork.2");
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
+    expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
+  });
+
+  it("a refusal inside the one-shot job still writes its result and unloads the job, and rollback still finds the last switch", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    expect(sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]).status).toBe(0);
+    const before = readResult(w.apps);
+    expect(before.state).toBe("switched");
+
+    // A job whose verification fails: the same flags the job gets.
+    const old = join(w.side, "Infinitary-0.8.16-fork.3.app");
+    writeFileSync(join(old, "Contents/FAIL_CODESIGN"), "");
+    const dir = join(w.apps, ".switch/refused");
+    const label = "test.infinitary.appswitch.job";
+    const r = sh(w, [
+      "switch",
+      old,
+      "--foreground",
+      "--run-dir",
+      dir,
+      "--job-label",
+      label,
+      ...options(w, [...probe, ...facts()]),
     ]);
+    expect(r.status).toBe(1);
+    expect(JSON.parse(readFileSync(join(dir, "result.json"), "utf8")).state).toBe("refused");
+    expect(readResult(w.apps).state).toBe("refused");
+    rmFile(join(old, "Contents/FAIL_CODESIGN"));
+
+    const back = sh(w, ["rollback", ...options(w, [...probe, ...facts()])]);
+    expect(back.status, back.stderr + back.stdout).toBe(0);
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+  });
+
+  it("a second switch while one runs is refused without removing the first one's lock", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    mkdirSync(join(w.apps, ".switch/lock"), { recursive: true });
+    // This test process stands in for the switch that holds the lock.
+    writeFileSync(join(w.apps, ".switch/lock/pid"), String(process.pid));
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(2);
+    expect(readResult(w.apps).state).toBe("refused");
+    expect(readFileSync(join(w.apps, ".switch/lock/pid"), "utf8")).toBe(String(process.pid));
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+  });
+
+  it("refuses when a loaded agent runs from a program outside Infinitary.app", async () => {
+    const w = world();
+    const v2 = join(w.side, "Infinitary-0.8.17-fork.2.app");
+    makeBundle(v2, "0.8.17-fork.2");
+    mkdirSync(join(w.root, "elsewhere"));
+    const other = join(w.root, "elsewhere/stub");
+    copyFileSync(stub, other);
+    const plist = join(w.root, "run.plist");
+    writeFileSync(
+      plist,
+      `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${RUN}</string><key>RunAtLoad</key><true/><key>ProgramArguments</key><array><string>${other}</string></array></dict></plist>`,
+    );
+    expect(spawnSync(launchctl(w), ["bootstrap", "gui/501", plist]).status).toBe(0);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(`agent ${RUN} runs ${other}`);
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+    expect(psFrom(join(w.root, "elsewhere"))).toHaveLength(1);
+  });
+
+  it("refuses a bundle outside the side folder", () => {
+    const { w } = setup(false);
+    const elsewhere = join(w.root, "dist/Infinitary-0.8.17.app");
+    makeBundle(elsewhere, "0.8.17");
+    const r = sh(w, ["switch", elsewhere, ...options(w, [...probe, ...facts()])]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("is not in");
   });
 
   it("--dry-run prints the plan and changes nothing", async () => {
@@ -713,6 +810,10 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(statSync(join(w.apps, "Infinitary.app")).isDirectory()).toBe(true);
   });
 });
+
+function rmFile(path: string) {
+  spawnSync("rm", ["-f", path]);
+}
 
 function rmAnswers(bundle: string) {
   spawnSync("rm", ["-f", join(bundle, "Contents/Resources/answers")]);

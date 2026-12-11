@@ -12,13 +12,16 @@
 #        scripts/app-switch.sh status                    the last switch's result
 #
 # options: [--app-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
+#   [--side-dir <dir>]
 #   rehearsal: [--run-label <l>] [--work-label <l>] [--launchctl <cmd>] [--open <cmd>]
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
 #
-# The app dir holds Infinitary.app (v1, what the agents run) and every other
-# bundle as Infinitary-<version>.app. `install` writes only a new name there.
+# The app dir holds only Infinitary.app (v1, what the agents run): the app's own
+# start-up deletes every other .app beside it. Every other bundle is kept as
+# Infinitary-<version>.app in the side folder (<work>/app-side, next to the app
+# dir). `install` writes only a new name there.
 # `switch` quits the window, stops the run and work agents, waits until nothing
 # runs from v1, renames v1 to its own versioned name and v2 to Infinitary.app,
 # starts the agents and reopens the window if it was open, then waits for v2 to
@@ -26,6 +29,9 @@
 # other way once. It refuses to run inside the app's own process tree: from a
 # crewmate's shell, use --detach, which starts it as its own one-shot launchd
 # job that writes switch.log and result.json under <app-dir>/.switch/<time>/.
+# `switch` and `rollback` always run as that job unless this shell is already
+# outside the tree and --foreground is given (rehearsals); by hand they start the
+# job and follow its log until its result file appears.
 # The script prints paths, versions and counts, never a file's contents.
 set -euo pipefail
 
@@ -50,12 +56,18 @@ ACCEPT_UNKNOWN=0
 DETACH=0
 FOREGROUND=0
 DRY_RUN=0
-NO_REVERSE=0
 RUN_DIR=""
+DETACHED_RUN_DIR=""
+DETACHED_LABEL=""
 JOB_LABEL=""
-ORIGINAL_ARGS=("$@")
+SIDE_DIR=""
 
-fail() { echo "app-switch: $1" >&2; exit "${2:-1}"; }
+# A refusal inside the one-shot job still writes the result file and unloads the job.
+fail() {
+  echo "app-switch: $1" >&2
+  if [[ "${FOREGROUND:-0}" -eq 1 && -n "${JOB_LABEL:-}" && -n "${RUN_DIR:-}" ]]; then finish refused "${2:-1}" "$1"; fi
+  exit "${2:-1}"
+}
 say() { echo "app-switch: $1"; }
 stamp() { date +%Y%m%d-%H%M%S; }
 now() { date +%s; }
@@ -92,7 +104,7 @@ while [[ $# -gt 0 ]]; do
     --detach) DETACH=1; shift ;;
     --foreground) FOREGROUND=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
-    --no-reverse) NO_REVERSE=1; shift ;;
+    --side-dir) SIDE_DIR="${2:-}"; shift 2 ;;
     --run-dir) RUN_DIR="${2:-}"; shift 2 ;;
     --job-label) JOB_LABEL="${2:-}"; shift 2 ;;
     -h | --help) usage 0 ;;
@@ -104,6 +116,10 @@ done
 # Physical path, so a comparison with what ps shows never trips on a symlink such as /var.
 if [[ -d "$APP_DIR" ]]; then APP_DIR="$(cd "$APP_DIR" && pwd -P)"; fi
 LIVE="$APP_DIR/Infinitary.app"
+# Beside the app dir, never in it: on every start the run agent deletes each .app next to the
+# recorded copy (retireStrays in src/core/helper/background.ts), so a kept bundle there would go.
+if [[ -z "$SIDE_DIR" ]]; then SIDE_DIR="$(dirname "$APP_DIR")/app-side"; fi
+if [[ -d "$SIDE_DIR" ]]; then SIDE_DIR="$(cd "$SIDE_DIR" && pwd -P)"; fi
 SWITCH_DIR="$APP_DIR/.switch"
 UID_NUM="$(id -u)"
 DOMAIN="gui/$UID_NUM"
@@ -131,8 +147,8 @@ bundle_exe() { plist_get "$1/Contents/Info.plist" CFBundleExecutable; }
 
 # A name no bundle has: Infinitary-<version>.app, then -2, -3 ... so nothing is overwritten.
 free_name() { # free_name <version>
-  local n="$APP_DIR/Infinitary-$1.app" i=2
-  while [[ -e "$n" ]]; do n="$APP_DIR/Infinitary-$1-$i.app"; i=$((i + 1)); done
+  local n="$SIDE_DIR/Infinitary-$1.app" i=2
+  while [[ -e "$n" ]]; do n="$SIDE_DIR/Infinitary-$1-$i.app"; i=$((i + 1)); done
   echo "$n"
 }
 
@@ -152,18 +168,16 @@ window_pids() {
   ps -axo pid=,command= | awk -v e="$exe" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if ($0 == e) print pid }'
 }
 
-# Refuse when this shell descends from a process of any bundle in the app dir, or
-# carries the mark the app's own agents set on everything they start.
+# Refuse when this shell descends from a process of any bundle in the app dir or the side folder.
 in_app_tree() {
   local pid=$$ line ppid cmd
-  if [[ -n "${INFINITARY_RUN_AGENT:-}" ]]; then return 0; fi
   while [[ "$pid" -gt 1 ]]; do
     line="$(ps -o ppid=,command= -p "$pid" 2>/dev/null || true)"
     line="${line#"${line%%[![:space:]]*}"}"
     [[ -n "$line" ]] || return 1
     ppid="${line%% *}"
     cmd="${line#* }"
-    if [[ "$cmd" == "$APP_DIR/"*.app/Contents/* ]]; then return 0; fi
+    if [[ "$cmd" == "$APP_DIR/"*.app/Contents/* || "$cmd" == "$SIDE_DIR/"*.app/Contents/* ]]; then return 0; fi
     [[ "$ppid" =~ ^[0-9]+$ ]] || return 1
     pid="$ppid"
   done
@@ -328,6 +342,7 @@ RESULT_V1_NAME=""
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
   RESULT_REASON="$2"
+  [[ -n "$STARTED_AT" ]] || STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   [[ -n "$RUN_DIR" ]] || return 0
   mkdir -p "$RUN_DIR"
   {
@@ -350,6 +365,8 @@ write_result() { # write_result <state> <reason>
   mv "$RUN_DIR/result.json.tmp" "$RUN_DIR/result.json"
   mkdir -p "$SWITCH_DIR"
   ln -sfn "$RUN_DIR" "$SWITCH_DIR/last"
+  # Only a run that left the other bundle live moves this one, so a refused or failed run cannot hide what rollback undoes.
+  if [[ "$RESULT_STATE" == "switched" ]]; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
 }
 
 finish() { # finish <state> <exit code> <reason>
@@ -359,7 +376,7 @@ finish() { # finish <state> <exit code> <reason>
   # A detached run unloads its own launchd job as its last act, after the result is written and
   # the lock is gone: the unload ends this process, so nothing may follow it.
   if [[ "$FOREGROUND" -eq 1 && -n "$JOB_LABEL" ]]; then
-    rm -rf "$SWITCH_DIR/lock"
+    if [[ "$(cat "$SWITCH_DIR/lock/pid" 2>/dev/null || true)" == "$$" ]]; then rm -rf "$SWITCH_DIR/lock"; fi
     "$LAUNCHCTL" bootout "$DOMAIN/$JOB_LABEL" >/dev/null 2>&1 || true
   fi
   exit "$2"
@@ -416,7 +433,6 @@ switch_once() { # switch_once <aside name> <incoming>
 
 engine() { # the switch, in this process
   local target="$1" v1_version v2_version aside lock
-  STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   RESULT_FROM="$LIVE"
   RESULT_TO="$target"
   if in_app_tree; then
@@ -452,12 +468,13 @@ engine() { # the switch, in this process
 
   # v2 did not answer in time: the same switch the other way, once.
   RESULT_PROBE="no: v2 did not answer within ${ANSWER_TIMEOUT}s"
-  if [[ "$NO_REVERSE" -eq 1 ]]; then
-    finish failed 1 "$RESULT_PROBE; reversing was not allowed (--no-reverse), so v2 is still Infinitary.app"
-  fi
   say "v2 did not answer within ${ANSWER_TIMEOUT}s; switching back"
   rc=0
   switch_once "$target" "$aside" || rc=$?
+  if [[ "$rc" -eq 2 ]]; then
+    RESULT_NOTE="The new bundle may still be running."
+    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; switch back by hand with scripts/app-switch.sh switch '$aside' from outside the app, or look at its logs"
+  fi
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."
   else
@@ -465,7 +482,7 @@ engine() { # the switch, in this process
   fi
   FACTS_VERDICT=""
   read_facts "$LIVE"
-  [[ "$FACTS_VERDICT" != "refuses" ]] || RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering. Restore the data folder from its backup."
+  [[ "$FACTS_VERDICT" != "refuses" ]] || RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering. Restore the data folder from a backup you took (the script takes none)."
   finish rolled-back 3 "v2 did not answer within ${ANSWER_TIMEOUT}s and the switch was reversed: Infinitary.app is $v1_version again and v2 is kept as $(basename "$target")"
 }
 
@@ -474,12 +491,15 @@ engine() { # the switch, in this process
 detach() { # detach <bundle>: start the engine as its own one-shot launchd job
   local target="$1" run_dir plist label copy arg
   run_dir="$SWITCH_DIR/$(stamp)-$$"
+  DETACHED_RUN_DIR="$run_dir"
+  DETACHED_LABEL=""
   mkdir -p "$run_dir"
   copy="$run_dir/app-switch.sh"
   cp "$SCRIPT" "$copy"
   chmod 700 "$copy"
   label="${JOB_LABEL:-com.getinfinitary.infinitary.app-switch.$(basename "$run_dir")}"
   plist="$run_dir/job.plist"
+  DETACHED_LABEL="$label"
   {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">'
@@ -487,7 +507,7 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     echo "<key>Label</key><string>$(xml_escape "$label")</string>"
     echo '<key>ProgramArguments</key><array>'
     echo "<string>/bin/bash</string><string>$(xml_escape "$copy")</string><string>switch</string><string>$(xml_escape "$target")</string><string>--foreground</string><string>--run-dir</string><string>$(xml_escape "$run_dir")</string><string>--job-label</string><string>$(xml_escape "$label")</string>"
-    for arg in --app-dir "$APP_DIR" --data-dir "$DATA_DIR" --repo "$REPO" --run-label "$RUN_LABEL" --work-label "$WORK_LABEL" \
+    for arg in --app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO" --run-label "$RUN_LABEL" --work-label "$WORK_LABEL" \
       --launchctl "$LAUNCHCTL" --open "$OPEN" --codesign "$CODESIGN" --answer-timeout "$ANSWER_TIMEOUT" --probe-interval "$PROBE_INTERVAL" \
       --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT"; do echo "<string>$(xml_escape "$arg")</string>"; done
     [[ -z "$VERIFY_CODESIGN" ]] || echo "<string>--verify-codesign</string><string>$(xml_escape "$VERIFY_CODESIGN")</string>"
@@ -522,22 +542,23 @@ cmd_install() {
   need_bundle
   local src version dest incoming
   src="$(abs "$BUNDLE_ARG")"
-  mkdir -p "$APP_DIR"
+  mkdir -p "$SIDE_DIR"
+  SIDE_DIR="$(cd "$SIDE_DIR" && pwd -P)"
   [[ "$src" != "$LIVE" ]] || fail "$src is the running bundle itself; nothing is ever copied onto it" 2
-  [[ "$src" != "$APP_DIR"/Infinitary-*.app ]] || fail "$src is already installed beside v1" 2
+  [[ "$src" != "$SIDE_DIR"/Infinitary-*.app ]] || fail "$src is already installed in $SIDE_DIR" 2
   # A source that is a partial copy is refused before anything is written beside v1.
   say "checking the source first"
   verify_bundle "$src" || fail "the source bundle did not verify; nothing was installed" 1
   version="$(bundle_version "$src")"
   dest="$(free_name "$version")"
-  incoming="$APP_DIR/.$(basename "$dest").incoming-$(stamp)"
+  incoming="$SIDE_DIR/.$(basename "$dest").incoming-$(stamp)"
   say "copying $src -> $incoming (hidden until complete)"
   if command -v ditto >/dev/null 2>&1; then ditto "$src" "$incoming"; else cp -Rp "$src" "$incoming"; fi
   if ! verify_bundle "$incoming"; then
     fail "the copy did not verify; it stays at $incoming, never as a bundle, and Infinitary.app was not touched" 1
   fi
   mv "$incoming" "$dest"
-  say "installed $dest; $LIVE was not written"
+  say "installed $dest; nothing in $APP_DIR was written"
   read_facts "$dest"
   say "saved data: $FACTS_SENTENCE"
   say "next: scripts/app-switch.sh switch '$dest' --detach"
@@ -564,12 +585,55 @@ cmd_status() {
   cat "$dir/result.json"
 }
 
+# Every loaded agent must run from Infinitary.app: one that runs from another path is not
+# something renaming the bundle can restart, so the switch would leave it on the old build.
+check_agent_programs() {
+  local label out prog
+  for label in "$RUN_LABEL" "$WORK_LABEL"; do
+    out="$("$LAUNCHCTL" print "$DOMAIN/$label" 2>/dev/null || true)"
+    [[ -n "$out" ]] || continue
+    prog="$(printf '%s\n' "$out" | sed -n 's/^[[:space:]]*program = //p' | head -1)"
+    [[ "$prog" == "$LIVE/"* ]] || fail "agent $label runs ${prog:-an unknown program}, not a file inside $LIVE/; this script only switches the bundle the agents run from" 1
+  done
+}
+
+# Follow the one-shot job's log until its result file appears, then print it and exit with its code.
+follow_job() { # follow_job <run dir> <label>
+  local dir="$1" label="$2" shown=0 total waited=0 limit state
+  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + 120))
+  while [[ ! -f "$dir/result.json" ]]; do
+    if [[ -f "$dir/switch.log" ]]; then
+      total="$(wc -l <"$dir/switch.log" | tr -d ' ')"
+      if [[ "$total" -gt "$shown" ]]; then tail -n +"$((shown + 1))" "$dir/switch.log"; shown="$total"; fi
+    fi
+    if ! "$LAUNCHCTL" print "$DOMAIN/$label" >/dev/null 2>&1 && [[ ! -f "$dir/result.json" ]]; then
+      sleep 1
+      [[ -f "$dir/result.json" ]] || fail "the job $label is gone and wrote no result; read $dir/switch.log" 1
+    fi
+    [[ "$waited" -lt "$limit" ]] || fail "no result after ${limit}s; the job $label may still be running; read $dir/switch.log" 1
+    sleep 1
+    waited=$((waited + 1))
+  done
+  if [[ -f "$dir/switch.log" ]]; then
+    total="$(wc -l <"$dir/switch.log" | tr -d ' ')"
+    [[ "$total" -le "$shown" ]] || tail -n +"$((shown + 1))" "$dir/switch.log"
+  fi
+  state="$(sed -n 's/^  "state": "\(.*\)",$/\1/p' "$dir/result.json")"
+  say "result file: $dir/result.json"
+  case "$state" in
+    switched) exit 0 ;;
+    rolled-back) exit 3 ;;
+    refused) exit 2 ;;
+    *) exit 1 ;;
+  esac
+}
+
 cmd_switch() {
   local target v1_version
   if [[ "$COMMAND" == "rollback" ]]; then
-    [[ -f "$SWITCH_DIR/last/result.json" ]] || fail "no earlier switch result in $SWITCH_DIR to roll back from" 1
-    target="$(sed -n 's/^  "replacedBundle": "\(.*\)",$/\1/p' "$SWITCH_DIR/last/result.json")"
-    [[ -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
+    [[ -f "$SWITCH_DIR/last-switched/result.json" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
+    target="$(sed -n 's/^  "replacedBundle": "\(.*\)",$/\1/p' "$SWITCH_DIR/last-switched/result.json")"
+    [[ -n "$target" && -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
     say "rolling back to $target, the bundle the last switch replaced"
   else
     need_bundle
@@ -577,8 +641,9 @@ cmd_switch() {
   fi
   [[ -d "$LIVE" ]] || fail "$LIVE is not there; nothing to switch from" 1
   [[ "$target" != "$LIVE" ]] || fail "$target is already Infinitary.app" 2
-  [[ "$(dirname "$target")" == "$(abs "$APP_DIR")" ]] || fail "$target is not in $APP_DIR; install it there first (scripts/app-switch.sh install), so both renames stay on one volume" 2
+  [[ -d "$SIDE_DIR" && "$(dirname "$target")" == "$SIDE_DIR" ]] || fail "$target is not in $SIDE_DIR; install it there first (scripts/app-switch.sh install), so both renames stay on one volume and the app's own clean-up never sees it" 2
   [[ "$(/usr/bin/stat -f %d "$target")" == "$(/usr/bin/stat -f %d "$LIVE")" ]] || fail "$target and $LIVE are on different volumes" 2
+  check_agent_programs
 
   say "verifying $(basename "$target") before any switch"
   verify_bundle "$target" || fail "$(basename "$target") did not verify; nothing was changed" 1
@@ -597,12 +662,17 @@ cmd_switch() {
   say "      if it does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
   if [[ "$DRY_RUN" -eq 1 ]]; then say "dry run: nothing was changed"; return 0; fi
 
-  if [[ "$DETACH" -eq 1 ]]; then detach "$target"; return 0; fi
-  if [[ -z "$RUN_DIR" ]]; then RUN_DIR="$SWITCH_DIR/$(stamp)-$$"; fi
-  mkdir -p "$RUN_DIR"
-  # Detached, launchd already writes the log; by hand, this run tees its own.
-  if [[ "$FOREGROUND" -eq 0 ]]; then exec > >(tee -a "$RUN_DIR/switch.log") 2>&1; fi
-  engine "$target"
+  if [[ "$FOREGROUND" -eq 1 ]]; then
+    [[ -n "$RUN_DIR" ]] || RUN_DIR="$SWITCH_DIR/$(stamp)-$$"
+    mkdir -p "$RUN_DIR"
+    engine "$target"
+  fi
+  # By hand or detached the switch is the same one-shot launchd job, so it outlives this shell.
+  if in_app_tree && [[ "$DETACH" -eq 0 ]]; then
+    fail "this shell runs inside the app's own process tree, and the switch stops that tree; run it with --detach, or from a Terminal outside the app" 2
+  fi
+  detach "$target"
+  if [[ "$DETACH" -eq 0 ]]; then follow_job "$DETACHED_RUN_DIR" "$DETACHED_LABEL"; fi
 }
 
 case "$COMMAND" in

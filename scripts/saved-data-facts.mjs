@@ -19,11 +19,14 @@
 //   unknown  a fact could not be read; "why" says which
 
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+
+const Database = createRequire(import.meta.url)("better-sqlite3");
 
 const LEDGERS = {
   database: { path: "src/core/storage/migrations.ts", name: "MIGRATIONS" },
@@ -103,12 +106,14 @@ export function recordedVersion(dbPath) {
     copyFileSync(dbPath, copy);
     // The write-ahead log holds committed changes the main file does not yet.
     if (existsSync(`${dbPath}-wal`)) copyFileSync(`${dbPath}-wal`, `${copy}-wal`);
-    const out = execFileSync(
-      "sqlite3",
-      ["-readonly", copy, "SELECT COALESCE(MAX(version), 0) FROM schema_migrations;"],
-      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-    ).trim();
-    return { version: Number(out) };
+    // Opening a WAL database read-only still needs its shared-memory file; the private copy lets it make one.
+    const db = new Database(copy, { readonly: true });
+    try {
+      const row = db.prepare("SELECT COALESCE(MAX(version), 0) AS version FROM schema_migrations").get();
+      return { version: Number(row.version) };
+    } finally {
+      db.close();
+    }
   } catch {
     return { unreadable: true };
   } finally {
@@ -128,11 +133,14 @@ export function recordedFormat(dataDir) {
 }
 
 /**
- * The verdict, from the facts. v1 refuses the data once v2 has run when v2 would
- * write a database version or format revision v1's own build does not know.
+ * The verdict, from the facts. The running bundle refuses the data once the new one
+ * has run when the new one would write a database version or format revision the
+ * running bundle's own build does not know. Sentences name the two by role and version.
  */
-export function judge({ target, live, record }) {
-  if (target.why) return verdict("unknown", `v2's saved-data facts are unreadable: ${target.why}.`);
+export function judge({ target, live, record, targetVersion = "the new bundle", liveVersion = "the running bundle" }) {
+  const next = `the bundle you are switching to (${targetVersion})`;
+  const running = `the running bundle (${liveVersion})`;
+  if (target.why) return verdict("unknown", `The saved-data facts of ${next} are unreadable: ${target.why}.`);
   const unreadable = [
     record.database.unreadable && "the record's database",
     record.knowledge.unreadable && "the knowledge collection",
@@ -144,18 +152,18 @@ export function judge({ target, live, record }) {
   const behind = [];
   const dbNow = record.database.version ?? 0;
   const knowNow = record.knowledge.version ?? 0;
-  if (dbNow > target.database) behind.push(`the database (record ${dbNow}, v2 ${target.database})`);
+  if (dbNow > target.database) behind.push(`the database (record ${dbNow}, ${targetVersion} ${target.database})`);
   if (knowNow > target.knowledge)
-    behind.push(`the knowledge collection (record ${knowNow}, v2 ${target.knowledge})`);
+    behind.push(`the knowledge collection (record ${knowNow}, ${targetVersion} ${target.knowledge})`);
   if (record.format.revision !== undefined && record.format.revision !== target.format)
-    behind.push(`the saved-data format (record ${record.format.revision}, v2 ${target.format})`);
+    behind.push(`the saved-data format (record ${record.format.revision}, ${targetVersion} ${target.format})`);
   if (behind.length)
     return verdict(
       "refuses",
-      `v2 would refuse the saved data now: it is newer than v2 reads in ${behind.join(" and ")}. Do not switch to it.`,
+      `${cap(next)} would refuse the saved data now: it is newer than that bundle reads in ${behind.join(" and ")}. Do not switch to it.`,
     );
 
-  // v1's own build is the yardstick for "v1 refuses". Without it the record is the
+  // The running bundle's own build is the yardstick for "it refuses". Without it the record is the
   // best lower bound: v1 has opened at least that much.
   const v1 = live.why
     ? { database: dbNow, knowledge: knowNow, format: record.format.revision ?? target.format, estimated: true }
@@ -168,18 +176,20 @@ export function judge({ target, live, record }) {
   if (target.format !== v1.format)
     changes.push(`the saved-data format (revision ${v1.format} to ${target.format})`);
   const basis = v1.estimated
-    ? ` (v1's own build could not be read: ${live.why}; compared with what the record holds instead)`
+    ? ` (the running bundle's own build could not be read: ${live.why}; compared with what the record holds instead)`
     : "";
   if (changes.length)
     return verdict(
       "changes",
-      `v2 CHANGES your saved data: ${changes.join(" and ")}. Once v2 has run, v1 refuses to open the data, so a rollback needs the data folder's backup, not just the old bundle${basis}.`,
+      `${cap(next)} CHANGES your saved data: ${changes.join(" and ")}. Once it has run, ${running} refuses to open the data, so a rollback needs a backup of the data folder, not just the old bundle${basis}.`,
     );
   return verdict(
     "same",
-    `v2 changes neither the database nor the saved-data format, so v1 can still open the data after v2 has run${basis}.`,
+    `${cap(next)} changes neither the database nor the saved-data format, so ${running} can still open the data after it has run${basis}.`,
   );
 }
+
+const cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function verdict(kind, sentence) {
   return { verdict: kind, sentence };
@@ -210,12 +220,19 @@ export function main(argv) {
   };
   const target = facts(bundle);
   const live = facts(liveBundle);
+  const versionOf = (path) => {
+    try {
+      return JSON.parse(readFileSync(join(path, "Contents/Resources/self-map.json"), "utf8")).version;
+    } catch {
+      return undefined;
+    }
+  };
   const record = {
     database: recordedVersion(join(dataDir, "firstmate.db")),
     knowledge: recordedVersion(join(dataDir, "knowledge", "knowledge.db")),
     format: recordedFormat(dataDir),
   };
-  console.log(JSON.stringify({ ...judge({ target, live, record }), target, live, record }));
+  console.log(JSON.stringify({ ...judge({ target, live, record, targetVersion: versionOf(bundle), liveVersion: versionOf(liveBundle) }), target, live, record }));
   return 0;
 }
 

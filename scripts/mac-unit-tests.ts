@@ -64,7 +64,6 @@ export const MAC_UNIT_FILES = [
   "tests/local-codesign.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
-  "tests/saved-data-facts.test.ts",
   "tests/release-contract.test.ts",
   "tests/cask-consumers.test.ts",
   // LaunchServices and Apple's compiler: the app's own executables.

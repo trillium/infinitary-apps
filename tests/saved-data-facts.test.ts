@@ -2,18 +2,18 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import Database from "better-sqlite3";
 import { beforeAll, describe, expect, it } from "vitest";
 import { KNOWLEDGE_SCHEMA_VERSION } from "../src/core/storage/knowledgeStore";
 import { MIGRATIONS } from "../src/core/storage/migrations";
 import { PERSISTED_FORMAT_REVISION } from "../src/core/storage/savedDataCompatibility";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
-// Intent: scripts/app-switch.sh must say plainly whether v2 changes the database
-// or saved-data format, from v2's own ledgers against the record, reading
-// without writing (the facts src/core/storage/savedDataCompatibility.ts guards).
+// Intent: scripts/app-switch.sh must say plainly whether the bundle being switched to changes
+// the database or saved-data format, from its own ledgers against the record, naming each bundle
+// by role and version, reading without writing (the facts src/core/storage/savedDataCompatibility.ts guards).
 
 const script = resolve("scripts/saved-data-facts.mjs");
-const onMac = process.platform === "darwin";
 
 const ledger = (name: string, count: number) =>
   `export const ${name}: readonly string[] = [\n${Array.from({ length: count }, (_, i) => `  "CREATE TABLE t${i} (id INTEGER);",`).join("\n")}\n];\n`;
@@ -47,13 +47,10 @@ function repoWith(builds: Record<string, Build>) {
   return { repo, commits };
 }
 
-function bundleAt(commit: string) {
+function bundleAt(commit: string, version = "0.8.16-fork.3") {
   const dir = join(scratchDir("saved-data-facts-app-"), "Infinitary.app");
   mkdirSync(join(dir, "Contents/Resources"), { recursive: true });
-  writeFileSync(
-    join(dir, "Contents/Resources/self-map.json"),
-    JSON.stringify({ version: "x", commit }),
-  );
+  writeFileSync(join(dir, "Contents/Resources/self-map.json"), JSON.stringify({ version, commit }));
   return dir;
 }
 
@@ -66,10 +63,9 @@ function record(db: number | null, knowledge: number | null, formatRevision: num
       { length: count },
       (_, i) => `INSERT INTO schema_migrations VALUES (${i + 1});`,
     ).join("");
-    execFileSync("sqlite3", [
-      path,
-      `CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY);${rows}`,
-    ]);
+    const db = new Database(path);
+    db.exec(`CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY);${rows}`);
+    db.close();
   };
   if (db !== null) make(join(dir, "firstmate.db"), db);
   if (knowledge !== null) make(join(dir, "knowledge", "knowledge.db"), knowledge);
@@ -104,7 +100,7 @@ function treeDigest(dir: string): string {
   return hash.digest("hex");
 }
 
-describe.skipIf(!onMac)("scripts/saved-data-facts.mjs", () => {
+describe("scripts/saved-data-facts.mjs", () => {
   let repo = "";
   let commits: Record<string, string> = {};
   beforeAll(() => {
@@ -116,19 +112,23 @@ describe.skipIf(!onMac)("scripts/saved-data-facts.mjs", () => {
       newFormat: { db: 3, knowledge: 2, format: 2 },
     }));
   });
-  const at = (name: string) => bundleAt(commits[name] as string);
+  const at = (name: string, version?: string) => bundleAt(commits[name] as string, version);
+  const NEW = "0.8.17-fork.2";
 
-  it("says v2 changes nothing when its ledgers and format equal v1's", () => {
-    const out = facts(repo, at("sameAsV1"), at("v1"), record(3, 2, 1));
+  it("says the new bundle changes nothing when its ledgers and format equal the running bundle's", () => {
+    const out = facts(repo, at("sameAsV1", NEW), at("v1"), record(3, 2, 1));
     expect(out.verdict).toBe("same");
-    expect(out.sentence).toContain("v1 can still open the data");
+    expect(out.sentence).toContain(
+      "the running bundle (0.8.16-fork.3) can still open the data after it has run",
+    );
+    expect(out.sentence).toContain(`The bundle you are switching to (${NEW})`);
   });
 
-  it("says a database migration in v2 changes the data and that v1 then refuses it", () => {
-    const out = facts(repo, at("moreDb"), at("v1"), record(3, 2, 1));
+  it("says a database migration changes the data and that the running bundle then refuses it", () => {
+    const out = facts(repo, at("moreDb", NEW), at("v1"), record(3, 2, 1));
     expect(out.verdict).toBe("changes");
     expect(out.sentence).toContain("database (3 to 4 migrations)");
-    expect(out.sentence).toContain("v1 refuses to open the data");
+    expect(out.sentence).toContain("the running bundle (0.8.16-fork.3) refuses to open the data");
   });
 
   it("says a knowledge-collection migration in v2 changes the data", () => {
@@ -143,10 +143,10 @@ describe.skipIf(!onMac)("scripts/saved-data-facts.mjs", () => {
     expect(out.sentence).toContain("saved-data format (revision 1 to 2)");
   });
 
-  it("says v2 would refuse a record already newer than it reads", () => {
-    const out = facts(repo, at("v1"), at("v1"), record(4, 2, 1));
+  it("says the new bundle would refuse a record already newer than it reads", () => {
+    const out = facts(repo, at("v1", NEW), at("v1"), record(4, 2, 1));
     expect(out.verdict).toBe("refuses");
-    expect(out.sentence).toContain("database (record 4, v2 3)");
+    expect(out.sentence).toContain(`database (record 4, ${NEW} 3)`);
   });
 
   it("says unknown, never same, when a commit is not in the checkout", () => {
@@ -156,10 +156,10 @@ describe.skipIf(!onMac)("scripts/saved-data-facts.mjs", () => {
     expect(out.sentence).toContain("unreadable");
   });
 
-  it("compares with the record when v1's own commit cannot be read, and says so", () => {
+  it("compares with the record when the running bundle's own commit cannot be read, and says so", () => {
     const out = facts(repo, at("moreDb"), bundleAt("1".repeat(40)), record(3, 2, 1));
     expect(out.verdict).toBe("changes");
-    expect(out.sentence).toContain("v1's own build could not be read");
+    expect(out.sentence).toContain("the running bundle's own build could not be read");
   });
 
   it("writes nothing into the data folder, the write-ahead log included", () => {

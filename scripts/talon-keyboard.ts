@@ -243,6 +243,7 @@ type Extra = {
 const CARD_BUTTONS = new Set(["cards.done", "cards.decline"]);
 /** Commands Talon already has words for: community's zoom words press the same Mac keys. */
 const COMMUNITY_HAS = new Map([
+  ["cancel", "Talon's own `escape` presses Escape, which cancels"],
   ["size.larger", "community's `zoom in` presses it"],
   ["size.smaller", "community's `zoom out` presses it"],
   ["size.reset", "community's `zoom reset` presses it"],
@@ -263,11 +264,11 @@ const COMMUNITY_HAS = new Map([
 export function talonCommands(
   modules: KeyboardModules,
   extra: Extra,
-): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string; escapeKeys: string | null } {
+): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string } {
   const panels = ownPanelCommands(modules);
   const saved = modules.keymap.presetKeymap(PRESET);
   const bindings = modules.keymap.resolveBindings(saved, panels, "mac");
-  const { keysOf, allCommandIds, isCatalogCommand, KEYBOARD_COMMANDS, commandEntry } = modules.keyboard;
+  const { keysOf, allCommandIds, isCatalogCommand, KEYBOARD_COMMANDS, commandEntry, MOVE_KEYS } = modules.keyboard;
 
   const typingSafe = (id: string): string | null => {
     for (const binding of keysOf(bindings, id) as readonly Binding[]) {
@@ -284,7 +285,7 @@ export function talonCommands(
   const commands: TalonCommand[] = [];
   const skipped: Skipped[] = [];
   for (const id of allCommandIds(panels)) {
-    if (id === "commands.search" || id === "cancel") continue;
+    if (id === "commands.search") continue;
     const catalog = isCatalogCommand(id) ? KEYBOARD_COMMANDS[id] : undefined;
     const label = commandEntry(id, panels)?.label ?? id;
     // Message-field commands edit what is typed; they are not window commands and have no place in speech.
@@ -302,7 +303,9 @@ export function talonCommands(
     }
     // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.
     const refusal = extra.windowRun.windowRunRefusal(id, panels);
-    const keys = typingSafe(id);
+    // A movement command only presses one of the arrows, Home, End or a page key where focus is (MOVE_KEYS), so it needs no command search.
+    const moveKey = Object.hasOwn(MOVE_KEYS, id) ? talonKey(MOVE_KEYS[id] ?? "") : null;
+    const keys = moveKey ?? typingSafe(id);
     if (keys === null && refusal !== null) {
       skipped.push({ id, label, why: "`window run` refuses it, and no key of it works while typing" });
       continue;
@@ -328,8 +331,7 @@ export function talonCommands(
     if (other !== undefined) throw new Error(`${command.id} and ${other} are both spoken "${command.spoken}"`);
     seen.set(command.spoken, command.id);
   }
-  // Under Vim the cancel key is ⌃[, so the word Talon already presses for Escape would not cancel here.
-  return { commands, skipped, searchKeys, escapeKeys: typingSafe("cancel") };
+  return { commands, skipped, searchKeys };
 }
 
 /** The context both generated files hold, so no command or action fires outside the app. */
@@ -337,7 +339,7 @@ const CONTEXT_LINES = [`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"];
 
 /** The .talon file. */
 export function talonFile(modules: KeyboardModules, extra: Extra): string {
-  const { commands, skipped, escapeKeys } = talonCommands(modules, extra);
+  const { commands, skipped } = talonCommands(modules, extra);
   const lines = [
     "# Written by node scripts/talon-keyboard.ts from the app's own command list and the Vim preset. Do not edit by hand.",
     '# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file and infinitary.py into ~/.talon/user/infinitary/.',
@@ -351,7 +353,6 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "-",
     "tag(): user.command_search",
     "",
-    ...(escapeKeys ? ["escape:", `    key(${escapeKeys})`, ""] : []),
   ];
   for (const c of commands) {
     lines.push(c.phrase ? `${c.spoken} [<user.text>]:` : `${c.spoken}:`);

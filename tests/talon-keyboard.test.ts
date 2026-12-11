@@ -94,14 +94,23 @@ describe("the Vim preset as Talon commands", () => {
   });
 
   it("never sends a key that works only when not typing: such a command opens command search with its label", () => {
-    expect(byId.get("move.left")).toMatchObject({
+    expect(byId.get("regions.left")).toMatchObject({
       how: "search",
-      label: "Move left",
-      spoken: "item left",
+      label: "Go to the part of the window on the left",
+      spoken: "region left",
     });
     const file = talonFile(modules, extra);
-    expect(file).toContain('item left:\n    user.command_search("Move left")');
+    expect(file).toContain(
+      'region left:\n    user.command_search("Go to the part of the window on the left")',
+    );
     expect(file).not.toMatch(/^ {4}key\(h\)$/m);
+  });
+
+  it("presses a movement command's own key where focus is, with no command search", () => {
+    expect(byId.get("move.left")).toMatchObject({ how: "keys", keys: "left", spoken: "item left" });
+    expect(byId.get("move.last")).toMatchObject({ how: "keys", keys: "end" });
+    expect(byId.get("move.page-down")).toMatchObject({ how: "keys", keys: "pagedown" });
+    expect(talonFile(modules, extra)).toContain("item left:\n    key(left)\n");
   });
 
   it("never sends Enter after a by-name label", () => {
@@ -121,9 +130,6 @@ describe("the Vim preset as Talon commands", () => {
       expect(byId.has(id)).toBe(false);
       expect(skipped.map((s) => s.id)).toContain(id);
     }
-  });
-
-  it("binds escape to the Vim cancel key", () => {
-    expect(talonFile(modules, extra)).toContain("escape:\n    key(ctrl-[)");
+    expect(skipped.find((s) => s.id === "cards.done")?.why).toContain("card's button");
   });
 });

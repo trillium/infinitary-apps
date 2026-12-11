@@ -44,7 +44,9 @@ So before a run from source first opens the record, and again before any run who
 A build changes how the record is saved when it has a database migration the record or the knowledge collection has not had, or the record has no format marker yet (`formatChangeDue`); a database it cannot read is not one, since the guard refuses it and nothing migrates it, so it never replaces a good copy; a newer copy replaces the older one, so the copy is the record as it stood just before the newest such change.
 A folder with no record yet keeps no copy.
 The copy is made beside its place and moved there whole, so a start that ends partway keeps the older copy and the next start copies again; while a build changes nothing in how the record is saved, no later run from source copies again.
-The run says in its terminal where the copy is and that going back means quitting Infinitary and copying those files back into the folder.
+The run says in its terminal where the copy is and that going back means quitting Infinitary, deleting the two databases' write-ahead logs and shared-memory files from the folder (`SOURCE_RUN_LOG_FILES`), and only then copying the kept files back into it.
+SQLite applies a log it finds beside a database the next time it opens it, and a later run that ended without closing the record, as a crash or a force quit does, leaves its log there; copied back over alone, the older database would take that run's newer writes, its migrations included, and the installed app would still refuse it.
+The copy's own logs come back with its files.
 A run that cannot keep the copy quits without opening the record.
 A window beside a command's run opens no record of its own and keeps no copy.
 

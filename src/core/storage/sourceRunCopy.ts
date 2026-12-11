@@ -31,6 +31,22 @@ export const SOURCE_RUN_COPY_FILES = [
 ] as const;
 
 /**
+ * The two databases' write-ahead logs and shared-memory indexes, which going
+ * back deletes from the folder before it copies the kept files back. SQLite
+ * applies a log it finds beside a database the next time it opens it, and a
+ * later run that ended without closing the record (a crash, a force quit)
+ * leaves its log there: copied back over alone, the older database would
+ * take that run's newer writes, its migrations included. The copy's own logs
+ * come back with its files; it keeps no index, which SQLite builds again.
+ */
+export const SOURCE_RUN_LOG_FILES = [
+  "firstmate.db-wal",
+  "firstmate.db-shm",
+  join("knowledge", `${KNOWLEDGE_DB_FILE}-wal`),
+  join("knowledge", `${KNOWLEDGE_DB_FILE}-shm`),
+] as const;
+
+/**
  * Whether this build would change how the record in `dataDir` is saved
  * when it opens it: a database migration the record has not had - in the
  * saved record or the knowledge collection - or no format marker yet. A

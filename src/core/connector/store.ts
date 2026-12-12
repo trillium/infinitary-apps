@@ -29,6 +29,18 @@ const CHANNELS_KEPT = 32;
 const TAGS_KEPT = 400;
 /** How many presses a grant did not cover Settings remembers per service. */
 const PICKS_KEPT = 20;
+/** Client sessions one service keeps subscriptions for; the one heard from least recently goes first. */
+const SESSIONS_KEPT = 8;
+/** Resources one session may subscribe to. */
+export const SESSION_URIS_KEPT = 32;
+/** A session not heard from for this long is gone with its subscriptions: its launcher has stopped. */
+const SESSION_KEPT_MS = 24 * 60 * 60 * 1000;
+/** How stale a session's kept last-heard time may get before a listen writes it again, so listening writes little. */
+const SESSION_SEEN_WRITE_MS = 60 * 60 * 1000;
+const SESSION_ID = /^[0-9a-f]{16,64}$/;
+
+/** One client session's subscribed resources, named by the session its launcher made up. */
+export type Subscription = { id: string; uris: string[]; seenAt: number };
 
 export type ChatTag = {
   tag: string;
@@ -83,7 +95,22 @@ type Service = {
   card?: string;
   picks: Pick[];
   channels: Record<string, Channel>;
+  /** Subscribed resources by client session; absent from a file written before subscriptions. */
+  sessions: Subscription[];
 };
+
+function sessionsOf(value: unknown): Subscription[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((raw) => {
+    const one = raw as Partial<Subscription> | null;
+    if (!one || typeof one.id !== "string" || !SESSION_ID.test(one.id)) return [];
+    if (typeof one.seenAt !== "number" || !Array.isArray(one.uris)) return [];
+    const uris = one.uris
+      .filter((uri): uri is string => typeof uri === "string" && uri.length <= 300)
+      .slice(0, SESSION_URIS_KEPT);
+    return [{ id: one.id, uris, seenAt: one.seenAt }];
+  });
+}
 
 type Kept = { version: 1; services: Service[] };
 
@@ -115,6 +142,7 @@ function serviceOf(raw: unknown): Service | undefined {
       one.channels && typeof one.channels === "object"
         ? (one.channels as Record<string, Channel>)
         : {},
+    sessions: sessionsOf(one.sessions),
   };
 }
 
@@ -215,6 +243,7 @@ export class ConnectorStore {
       asked,
       picks: [],
       channels: {},
+      sessions: [],
     };
     this.services.push(service);
     this.save();
@@ -293,6 +322,74 @@ export class ConnectorStore {
       { ...pick, at: this.now() },
     ].slice(-PICKS_KEPT);
     this.save();
+  }
+
+  // --- resource subscriptions ---------------------------------------
+
+  /** Whether a launcher's made-up session id has the shape one makes. */
+  static isSession(id: string): boolean {
+    return SESSION_ID.test(id);
+  }
+
+  /** The sessions still heard from, the newest SESSIONS_KEPT of them. */
+  private liveSessions(service: Service): Subscription[] {
+    const since = this.now() - SESSION_KEPT_MS;
+    return service.sessions
+      .filter((one) => one.seenAt >= since)
+      .sort((a, b) => b.seenAt - a.seenAt)
+      .slice(0, SESSIONS_KEPT);
+  }
+
+  /** A session subscribes to one more resource; refused past SESSION_URIS_KEPT. */
+  subscribe(name: string, session: string, uri: string): "subscribed" | "full" | "none" {
+    const service = this.get(name);
+    if (!service) return "none";
+    service.sessions = this.liveSessions(service);
+    let found = service.sessions.find((one) => one.id === session);
+    if (!found) {
+      found = { id: session, uris: [], seenAt: this.now() };
+      service.sessions = [found, ...service.sessions].slice(0, SESSIONS_KEPT);
+    }
+    if (found.uris.includes(uri)) return "subscribed";
+    if (found.uris.length >= SESSION_URIS_KEPT) return "full";
+    found.uris.push(uri);
+    found.seenAt = this.now();
+    this.save();
+    return "subscribed";
+  }
+
+  unsubscribe(name: string, session: string, uri: string): void {
+    const found = this.get(name)?.sessions.find((one) => one.id === session);
+    if (!found?.uris.includes(uri)) return;
+    found.uris = found.uris.filter((one) => one !== uri);
+    this.save();
+  }
+
+  /** Every live session's subscriptions, by service. */
+  subscriptions(): { service: string; session: string; uris: string[] }[] {
+    return this.services.flatMap((service) =>
+      this.liveSessions(service)
+        .filter((one) => one.uris.length > 0)
+        .map((one) => ({ service: service.name, session: one.id, uris: [...one.uris] })),
+    );
+  }
+
+  /** The session's launcher stopped: its subscriptions go with it. */
+  closeSession(name: string, session: string): void {
+    const service = this.get(name);
+    if (!service?.sessions.some((one) => one.id === session)) return;
+    service.sessions = service.sessions.filter((one) => one.id !== session);
+    this.save();
+  }
+
+  /** The session's launcher listened: it is still there. */
+  heardFrom(name: string, session: string): void {
+    const found = this.get(name)?.sessions.find((one) => one.id === session);
+    if (!found) return;
+    const at = this.now();
+    const stale = at - found.seenAt >= SESSION_SEEN_WRITE_MS;
+    found.seenAt = at;
+    if (stale) this.save();
   }
 
   views(): ConnectorServiceView[] {

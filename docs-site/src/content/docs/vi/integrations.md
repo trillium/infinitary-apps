@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "8fdded739d693ffe"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,14 +360,17 @@ Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn 
 ### Kết nối một chương trình làm dịch vụ {#connect-a-program-as-a-service}
 
 Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
+Nó có thể xin những gì nó cần bằng cách thêm `--abilities` và `--grants`, chẳng hạn `--abilities read,answer --grants merge`; nếu không có chúng, nó xin mọi thứ nó được làm và không xin sự đồng ý nào.
 Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
 Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ và chạy tác vụ, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
 Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
+Một chương trình được phép đọc cũng có thể đọc các thẻ đang mở của bạn, một thẻ đã qua, cuộc trò chuyện và một tác vụ, và được báo khi một trong số đó thay đổi.
 Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy những gì nó được bấm và lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm, và các phê duyệt Bí mật vẫn ở trong cửa sổ dù bạn đánh dấu gì.
+Khi nó bấm một nút mà bạn chưa đánh dấu sự đồng ý, thẻ sẽ nêu tên chương trình đó và nút đó, và chỉ cú nhấp của bạn mới bấm được nút.
 
 ## Trang riêng tư {#private-sites}
 

@@ -6364,6 +6364,7 @@
 "shellAmbientQuiet" = "En silencio mientras hablas";
 "shellAmbientStop" = "Detener música ambiental";
 "shellAmbientStyleNamed" = "Estilo: %1$@";
+"shellCardConnectorPick" = "%2$@ quiso pulsar %1$@: solo tu clic lo pulsa";
 "shellCardFoldPanels" = "Plegar paneles";
 "shellCardMateAnswering" = "Tu primer oficial está respondiendo en esta tarjeta";
 "shellCardNotesFirst" = "Primero envía las notas como respuesta";

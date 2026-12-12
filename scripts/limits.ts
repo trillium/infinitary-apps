@@ -347,6 +347,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
+  // Inside the minute a command process is given, as watch's ceiling.
+  "src/core/connector/resourceWatch.ts": {
+    LISTEN_WAIT_CEILING_MS: physical(
+      "a listen answers the app's run and what changed so far; the launcher's next listen waits on",
+    ),
+  },
   "src/core/connection/stagedText.ts": {
     STAGED_TEXT_MIN_BYTES: physical(
       "a shorter string rides in the request's own frame; a longer one goes ahead in its own",
@@ -1286,6 +1292,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   },
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
+  },
+  // As the launcher's listen backoff (docs/connector.md, "Resources"), so the two retry alike.
+  "src/core/connector/resourceWatch.ts": {
+    RETRY_CEILING_MS: "a round that keeps failing is read again at most each minute; a push reads it a quarter second later",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",

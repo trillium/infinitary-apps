@@ -7044,6 +7044,7 @@
     <string name="shellAmbientQuiet">Giảm tiếng khi bạn nói</string>
     <string name="shellAmbientStop">Dừng nhạc nền</string>
     <string name="shellAmbientStyleNamed">Phong cách: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s muốn bấm %1$s: chỉ cú nhấp của bạn mới bấm được</string>
     <string name="shellCardFoldPanels">Thu gọn các bảng</string>
     <string name="shellCardMateAnswering">Thuyền phó của bạn đang trả lời trên thẻ này</string>
     <string name="shellCardNotesFirst">Hãy gửi các ghi chú dưới dạng phản hồi trước</string>

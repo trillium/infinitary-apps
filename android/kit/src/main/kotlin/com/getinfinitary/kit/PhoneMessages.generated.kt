@@ -6595,6 +6595,7 @@ object PhoneMessages {
     fun `shellAmbientQuiet`(): String = PhoneWords.format("shellAmbientQuiet", listOf())
     fun `shellAmbientStop`(): String = PhoneWords.format("shellAmbientStop", listOf())
     fun `shellAmbientStyleNamed`(`name`: String): String = PhoneWords.format("shellAmbientStyleNamed", listOf(`name`))
+    fun `shellCardConnectorPick`(`label`: String, `service`: String): String = PhoneWords.format("shellCardConnectorPick", listOf(`label`, `service`))
     fun `shellCardFoldPanels`(): String = PhoneWords.format("shellCardFoldPanels", listOf())
     fun `shellCardMateAnswering`(): String = PhoneWords.format("shellCardMateAnswering", listOf())
     fun `shellCardNotesFirst`(): String = PhoneWords.format("shellCardNotesFirst", listOf())

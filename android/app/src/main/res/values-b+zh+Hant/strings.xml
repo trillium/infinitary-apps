@@ -7044,6 +7044,7 @@
     <string name="shellAmbientQuiet">說話時靜音</string>
     <string name="shellAmbientStop">停止環境音樂</string>
     <string name="shellAmbientStyleNamed">風格：%1$s</string>
+    <string name="shellCardConnectorPick">%2$s 想按下 %1$s：只有你的點擊才能按下</string>
     <string name="shellCardFoldPanels">摺疊面板</string>
     <string name="shellCardMateAnswering">你的大副正在這張卡片上回覆</string>
     <string name="shellCardNotesFirst">請先把筆記當作回覆送出</string>

@@ -7496,6 +7496,7 @@
     <string name="shellAmbientQuiet">En silencio mientras hablas</string>
     <string name="shellAmbientStop">Detener música ambiental</string>
     <string name="shellAmbientStyleNamed">Estilo: %1$s</string>
+    <string name="shellCardConnectorPick">%2$s quiso pulsar %1$s: solo tu clic lo pulsa</string>
     <string name="shellCardFoldPanels">Plegar paneles</string>
     <string name="shellCardMateAnswering">Tu primer oficial está respondiendo en esta tarjeta</string>
     <string name="shellCardNotesFirst">Primero envía las notas como respuesta</string>

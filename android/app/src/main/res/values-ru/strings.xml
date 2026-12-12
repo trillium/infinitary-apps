@@ -7722,6 +7722,7 @@
     <string name="shellAmbientQuiet">Тише, пока вы говорите</string>
     <string name="shellAmbientStop">Выключить фоновую музыку</string>
     <string name="shellAmbientStyleNamed">Стиль: %1$s</string>
+    <string name="shellCardConnectorPick">Программа %2$s хотела нажать «%1$s»: нажать эту кнопку можете только вы</string>
     <string name="shellCardFoldPanels">Свернуть панели</string>
     <string name="shellCardMateAnswering">Ваш старпом отвечает на этой карточке</string>
     <string name="shellCardNotesFirst">Сначала отправьте пометки ответом</string>

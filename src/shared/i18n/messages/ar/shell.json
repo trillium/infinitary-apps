@@ -3,6 +3,7 @@
   "shellAmbientQuiet": "هدوء أثناء حديثك",
   "shellAmbientStop": "إيقاف الموسيقى المحيطية",
   "shellAmbientStyleNamed": "النمط: {name}",
+  "shellCardConnectorPick": "أراد {service} الضغط على {label}: لا يضغطه إلا نقرتك",
   "shellCardFoldPanels": "طي اللوحات",
   "shellCardMateAnswering": "نائب القبطان يجيب في هذه البطاقة",
   "shellCardNotesFirst": "أرسل الملاحظات كرد أولًا",

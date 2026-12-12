@@ -1119,6 +1119,8 @@ export async function createServices(
     dataDir: paths.userData,
     host: {
       note: (text, source) => integrationInbox.door.note({ text, source }),
+      closedCards: (limit) =>
+        cardStore.closedIds(limit).flatMap((id) => supervisor.cards.past(id) ?? []),
     },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     // i18n-exempt: the reason is kept on the record for the crew, in English

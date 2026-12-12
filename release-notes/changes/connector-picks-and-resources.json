@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "connector-picks-and-resources",
+      "kind": "improvement",
+      "title": "See which button a connected program wanted",
+      "body": "When a program connected through infinitary-axi mcp presses a button whose consent you did not tick, the card now names the program and the button it wanted, and only your own click presses it. A program can ask for what it needs with --abilities and --grants, which come ticked on its connect card. A program allowed to read can also read your open cards, past cards, the conversation and a task, hear when one of them changes, and get a card's pictures, sound clips and files in a form it can show.",
+      "area": "cards",
+      "picture": {
+        "dark": "connector-picks-and-resources-dark.webp",
+        "light": "connector-picks-and-resources-light.webp",
+        "alt": "A card asking whether to stop the nightly crawl, its footer saying chat-bridge wanted to press Stop it and only your click presses it"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "connector-resource-watch-catch-up",
+      "reason": "Later commits of this same change make the entry above hold when a resource watch round or read fails and when a program paused in Settings or allowed again hears again: it hears each change once, without waiting. No release had the earlier behavior, so a person meets these only as the entry already describes."
+    }
+  ]
+}

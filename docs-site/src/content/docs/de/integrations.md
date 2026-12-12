@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "8fdded739d693ffe"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,14 +360,17 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 ### Ein Programm als Dienst verbinden {#connect-a-program-as-a-service}
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
+Mit `--abilities` und `--grants` kann es angeben, was es braucht, etwa `--abilities read,answer --grants merge`; ohne sie fragt es nach allem, was es darf, und nach keiner Zustimmung.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
 Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten und Aufgaben ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
+Ein Programm, das lesen darf, kann auch deine offenen Karten, eine frühere Karte, das Gespräch und eine Aufgabe lesen und erfahren, wenn sich eines davon ändert.
 Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm, was es drücken darf und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
+Drückt es eine Schaltfläche, deren Zustimmung du nicht angehakt hast, nennt die Karte dieses Programm und die Schaltfläche, und nur dein Klick drückt sie.
 
 ## Private Websites {#private-sites}
 

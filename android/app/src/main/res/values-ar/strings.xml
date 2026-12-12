@@ -8174,6 +8174,7 @@
     <string name="shellAmbientQuiet">هدوء أثناء حديثك</string>
     <string name="shellAmbientStop">إيقاف الموسيقى المحيطية</string>
     <string name="shellAmbientStyleNamed">النمط: %1$s</string>
+    <string name="shellCardConnectorPick">أراد %2$s الضغط على %1$s: لا يضغطه إلا نقرتك</string>
     <string name="shellCardFoldPanels">طي اللوحات</string>
     <string name="shellCardMateAnswering">نائب القبطان يجيب في هذه البطاقة</string>
     <string name="shellCardNotesFirst">أرسل الملاحظات كرد أولًا</string>

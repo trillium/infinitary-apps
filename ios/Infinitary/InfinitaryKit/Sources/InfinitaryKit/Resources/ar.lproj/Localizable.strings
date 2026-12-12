@@ -6364,6 +6364,7 @@
 "shellAmbientQuiet" = "هدوء أثناء حديثك";
 "shellAmbientStop" = "إيقاف الموسيقى المحيطية";
 "shellAmbientStyleNamed" = "النمط: %1$@";
+"shellCardConnectorPick" = "أراد %2$@ الضغط على %1$@: لا يضغطه إلا نقرتك";
 "shellCardFoldPanels" = "طي اللوحات";
 "shellCardMateAnswering" = "نائب القبطان يجيب في هذه البطاقة";
 "shellCardNotesFirst" = "أرسل الملاحظات كرد أولًا";

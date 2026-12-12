@@ -1,11 +1,11 @@
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { ApprovalMode } from "@shared/approvalMode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedProviderOf } from "@shared/quota";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
-import { AccountSelectors, SelectionMarks } from "../computers/accountChoice";
+import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
+import { ownAccountFacts } from "../computers/accountFacts";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { ServedModels } from "../models/servedModels";
 import { createServedStarters } from "../models/servedStarters";
@@ -16,12 +16,11 @@ import type { PiAuthService } from "../pi/piAuth";
 import { piReasoningCapabilities } from "../pi/reasoning";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { QuotaService } from "../quota/quotaService";
-import { LOCAL_MACHINE_ID } from "../session/session";
 import type { SomeoneHere } from "../someoneHere";
 import type { StandIns } from "../standIns";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
-import { AccountSelector, type AccountSelectorOptions } from "./accountRouter";
+import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
 import { ModelSlots } from "./modelSlots";
@@ -42,6 +41,8 @@ export type HomeRouting = {
   slots: ModelSlots;
   /** The routing boundary: the sign-in gate, then the slot record. */
   routableModels: () => ReturnType<ModelSlots["routable"]>["models"];
+  /** The routing boundary over the providers that can answer the first mate. */
+  firstmateRoutableModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** The decision-model pool (W1 S10). */
   decisionServedModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** What a named decision offering may bind. */
@@ -86,8 +87,6 @@ export function startHomeRouting(options: {
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
   /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
-  /** The crew's approval mode on a computer (`Router` option `crewMode`). */
-  crewMode?: (machineId: string) => ApprovalMode;
 }): HomeRouting {
   const { standIns, settings, vault, served, auth, quota, placedWork, ledger, ticker } = options;
   // The routing pool: account-served models plus base-runtime custom
@@ -120,7 +119,6 @@ export function startHomeRouting(options: {
     lastSaid?: DeviceSignIns["lastSaid"];
   } = {};
   const slots = new ModelSlots({
-    ...(options.crewMode ? { crewMode: () => options.crewMode?.(LOCAL_MACHINE_ID) ?? "full" } : {}),
     settings,
     speeds: () => {
       // Each computer's word is read, and narrowed, once for the whole board.
@@ -211,6 +209,7 @@ export function startHomeRouting(options: {
    * gate, and a picker reads its listed part (`slots.listedOf`).
    */
   const routableModels = () => slots.routable(availableModels()).models;
+  const firstmateRoutableModels = () => slots.firstmateRoutable(availableModels()).models;
   /**
    * The decision-model pool (W1 S10): every routable model a classifier
    * session can be created on - Pi-served in process, Claude-served on the
@@ -235,27 +234,26 @@ export function startHomeRouting(options: {
     options.tasks,
     options.accountOf,
   );
-  const accounts = new AccountSelector({
-    useWhen,
-    pool: vault,
-    placedWork,
-    quota,
-    flagshipAccountId: () => settings.getFirstmateAccount(),
-    decisions: ledger,
-    accountModels: () => vault.availableModelsByAccount(),
-    projectOf,
-    ...(options.readFacts ? { readFacts: options.readFacts } : {}),
+  // The home's own account facts, built by the one function every computer
+  // builds its own with, read now and never asked for.
+  const homeFacts = ownAccountFacts({
+    rows: () => vault.viewsNow(),
+    vault,
+    allowance: () => quota.latest() ?? null,
   });
   const selectors = new AccountSelectors({
-    home: accounts,
+    home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
     decisions: ledger,
-    marks: new SelectionMarks(ticker.now),
+    marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     useWhen,
+    placedWork,
+    flagshipAccountId: () => settings.getFirstmateAccount(),
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
+  const accounts = selectors.at(null);
   const router = new Router({
     quota,
     placedWork,
@@ -265,23 +263,24 @@ export function startHomeRouting(options: {
     poolRead: () => vault.poolRead(),
     slots,
     capabilityFor,
-    withheldModels: () => vault.withheldModels(),
-    servesProject: (provider, taskId, modelId, placed) =>
-      accounts.servesProject(provider, taskId, modelId, placed),
-    servesRules: (provider, taskId, modelId, placed) =>
-      accounts.servesRules(provider, taskId, modelId, placed),
+    withheldModels: () =>
+      withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
+    servesProject: (provider, taskId, modelId, evaluation) =>
+      accounts.servesProject(provider, taskId, modelId, evaluation),
+    servesRules: (provider, taskId, modelId, evaluation) =>
+      accounts.servesRules(provider, taskId, modelId, evaluation),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
-    crewAccount: (provider, model, placed, taskId) =>
-      accounts.crewAccount(provider, model, placed, taskId),
+    crewAccount: (provider, model, evaluation, taskId) =>
+      accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
-    ...(options.crewMode ? { crewMode: options.crewMode } : {}),
   });
   return {
     availableModels,
     capabilityFor,
     slots,
     routableModels,
+    firstmateRoutableModels,
     decisionServedModels,
     decisionNamedModels,
     accounts,

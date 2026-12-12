@@ -478,6 +478,9 @@ export function hermeticEnv(input: {
     INFINITARY_CLAUDE_USAGE_URL: "http://127.0.0.1:9/api/oauth/usage",
     // An OpenCode Go key's allowance read goes there too, never to OpenCode.
     INFINITARY_OPENCODE_GO_USAGE_URL: "http://127.0.0.1:9/inference/go/v1/usage",
+    // A decision asked of Gemini Decision 1 goes there too, never to Google
+    // with a made-up key; a spec that serves it names its own stub in `env`.
+    INFINITARY_GEMINI_DECISIONS_URL: "http://127.0.0.1:9/gemini-decisions",
     // So does a decision asked of OpenCode Go's decision models.
     INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: "http://127.0.0.1:9/inference/go/systemone/v1",
     // The served starter list is asked of the same unused port, so every
@@ -515,6 +518,11 @@ export function hermeticEnv(input: {
     // the first mate, which with no signed-in model puts up a sign-in card
     // the journey never asked for. A spec names another level in `env`.
     INFINITARY_MEMORY_PRESSURE: "normal",
+    // The computer's size is the common 16 GB, eight-processor one's, never
+    // the runner's own (src/core/browser/browserLimit.ts): it runs four task
+    // browsers, where a small runner would run one or two. A spec names
+    // another size in `env`.
+    INFINITARY_COMPUTER_SIZE: "16gb/8",
     // No GitHub CLI unless the spec names its own stand-in, so no test finds
     // or asks the one installed on this Mac (docs/forge.md, "GitHub CLI's sign-in").
     INFINITARY_GITHUB_CLI: "none",

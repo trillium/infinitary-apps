@@ -22,6 +22,7 @@ export function startHomeNotifier({
   settings,
   devices,
   relayUrl,
+  remoteAccessSignal,
   tasks,
   repos,
   cardStore,
@@ -32,6 +33,7 @@ export function startHomeNotifier({
   devices: Parameters<typeof cardNotifiers>[0]["phones"];
   /** A stand-in relay for development and end-to-end runs; absent, Infinitary's own. */
   relayUrl: string | undefined;
+  remoteAccessSignal?: () => AbortSignal;
   tasks: Pick<TaskService, "get">;
   repos: Pick<RepoRegistry, "get">;
   cardStore: Pick<CardStore, "messages">;
@@ -45,6 +47,7 @@ export function startHomeNotifier({
     switchedOn: () => settings.getNotificationsEnabled(),
     phones: devices,
     relay: relayUrl ?? PHONE_PUSH_RELAY,
+    ...(remoteAccessSignal ? { remoteAccessSignal } : {}),
     board,
     // The Task keys setting draws a key in the Mac's own notification as the window does.
     drawKeys: (text) =>

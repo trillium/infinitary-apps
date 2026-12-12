@@ -82,6 +82,10 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // Settings' General tab asks whether the web view listens; a window with no
       // answer given shows it off (docs/web-view.md, "The setting").
       if (channel === "inf:webview:state" && !table.has(channel)) return WEB_VIEW_OFF;
+      // Every window reads the yes its own computer's work half keeps (docs/managed-policy.md,
+      // "A yes on this computer"); a computer that runs no work for another keeps none.
+      if (channel === "inf:local-yes:work-get" && !table.has(channel))
+        return { state: null, failed: false };
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

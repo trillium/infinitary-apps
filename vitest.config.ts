@@ -73,6 +73,7 @@ const isolatedUnit = [
   "src/core/claude/claudeAccess.test.ts",
   "src/core/claude/claudeAuth.test.ts",
   "src/core/claude/setupTokenAuth.test.ts",
+  "src/core/usageReport/reportingSamples.test.ts",
   "src/core/claude/claudeClassifierSession.test.ts",
   "src/core/claude/claudeFirstmateSession.test.ts",
   // Importing the Claude SDK writes a process environment variable.
@@ -102,6 +103,7 @@ const isolatedUnit = [
   "src/core/helper/sessionHostAppCommands.test.ts",
   "src/core/helper/sessionHostCardFiles.test.ts",
   "src/core/helper/sessionHostDeadlines.test.ts",
+  "src/core/helper/sessionHostImages.test.ts",
   "src/core/helper/sessionHost.idleLetGo.test.ts",
   "src/core/helper/sessionHostJobs.test.ts",
   "src/core/helper/sessionHostPersonal.test.ts",
@@ -204,6 +206,8 @@ const isolatedUnit = [
   "src/renderer/src/plugins/point/linePeek.test.ts",
   "src/renderer/src/plugins/railStore.test.ts",
   "src/renderer/src/plugins/reads/appExecutor.test.ts",
+  // Its useUpdateState mock must reach UpdateChannelRow, which other files load unmocked.
+  "src/renderer/src/settings/UpdateChannelRow.test.tsx",
   "src/renderer/src/voice/micRecorder.test.ts",
   "src/renderer/src/voice/prepareClip.test.ts",
   "src/renderer/src/voice/voiceController.test.ts",
@@ -336,6 +340,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/helpers/pureProject.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
@@ -353,6 +358,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/helpers/pureProject.ts",
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
@@ -370,6 +376,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
@@ -389,6 +396,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",
@@ -429,6 +437,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/browser/loadClock.ts",
             "./tests/browser/freshPageSetup.ts",
           ],
@@ -465,6 +474,7 @@ export default defineConfig({
           setupFiles: [
             "./tests/helpers/everyLanguage.ts",
             "./tests/helpers/comingSoonRuns.ts",
+            "./tests/helpers/antigravityMultiAccountRuns.ts",
             "./tests/helpers/statementCheck.ts",
             "./tests/helpers/scratchDirCleanup.ts",
             "./tests/helpers/waitWindow.ts",

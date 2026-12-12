@@ -125,6 +125,7 @@ export const HELPER_EXPORTS: readonly string[] = [
   "UNPIN_LABEL",
   "pinActionLabel",
   "pinnedPastWeek",
+  "closedPastWeek",
   "stepMenuFocus",
   "usePopoverPresence",
 ];

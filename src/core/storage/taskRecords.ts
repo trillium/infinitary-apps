@@ -48,6 +48,7 @@ import {
 } from "./taskReferenceStore";
 import { TaskSpecificationStore } from "./taskSpecificationStore";
 import { TaskTagStore } from "./taskTagStore";
+import { TaskTimeStore } from "./taskTimeStore";
 
 /**
  * The task record's row layer (task-system design section 4.1). A task is
@@ -167,6 +168,29 @@ const CHANGE_PATCH_FIELDS: readonly (keyof TaskPatch)[] = [
   "shape",
 ];
 
+type CoverageRow = Pick<
+  Row,
+  "id" | "key" | "title" | "status" | "closed_reason" | "created_at" | "started_at"
+>;
+
+function coverageOf(row: CoverageRow): TaskCoverageFields {
+  return {
+    id: row.id,
+    key: row.key ?? "",
+    title: row.title,
+    status: row.status,
+    closedReason: row.closed_reason,
+    createdAt: row.created_at,
+    startedAt: row.started_at,
+  };
+}
+
+function childOrder(rows: Pick<Row, "id" | "created_at" | "seq">[]): string[] {
+  return rows
+    .sort((a, b) => a.created_at - b.created_at || (a.seq ?? 0) - (b.seq ?? 0))
+    .map((row) => row.id);
+}
+
 export class TaskStore {
   private taskColumns: Set<string> | undefined;
   private projection:
@@ -222,6 +246,8 @@ export class TaskStore {
   readonly shapes: TaskOwnedShapeStore;
   /** The tags a task carries (docs/task-tags.md); written only by TaskService. */
   readonly tags: TaskTagStore;
+  /** Each finished task's time totals (docs/task-record.md); written only by TaskService. */
+  readonly times: TaskTimeStore;
 
   /**
    * This connection's built records kept between reads (keptTaskRecords.ts).
@@ -241,6 +267,7 @@ export class TaskStore {
     this.serves = options.keep ?? false;
     this.freeze = options.freeze ?? false;
     this.tags = new TaskTagStore(db);
+    this.times = new TaskTimeStore(db);
     this.specifications = new TaskSpecificationStore(db);
     this.shapes = new TaskOwnedShapeStore(db);
     this.references = new TaskReferenceStore(db);
@@ -821,22 +848,49 @@ export class TaskStore {
     const row = prepared(
       this.db,
       `SELECT id, key, title, status, closed_reason, created_at, started_at FROM tasks WHERE id = ?`,
-    ).get(id) as
-      | Pick<Row, "id" | "key" | "title" | "status" | "closed_reason" | "created_at" | "started_at">
-      | undefined;
-    const fields = row
-      ? {
-          id: row.id,
-          key: row.key ?? "",
-          title: row.title,
-          status: row.status,
-          closedReason: row.closed_reason,
-          createdAt: row.created_at,
-          startedAt: row.started_at,
-        }
-      : undefined;
+    ).get(id) as CoverageRow | undefined;
+    const fields = row ? coverageOf(row) : undefined;
     this.projection?.coverage.set(id, fields);
     return fields;
+  }
+
+  /**
+   * The coverage fields of each of these tasks, read in one statement into
+   * the current projection, where `coverageFields` finds them; outside a
+   * projection it reads nothing.
+   */
+  primeCoverageFields(ids: readonly string[]): void {
+    const projection = this.projection;
+    if (!projection) return;
+    const missing = ids.filter((id) => !projection.records.has(id) && !projection.coverage.has(id));
+    if (missing.length === 0) return;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT id, key, title, status, closed_reason, created_at, started_at FROM tasks
+       WHERE id IN (SELECT value FROM json_each(?))`,
+    ).all(JSON.stringify(missing)) as CoverageRow[];
+    const byId = new Map(rows.map((row) => [row.id, coverageOf(row)] as const));
+    for (const id of missing) projection.coverage.set(id, byId.get(id));
+  }
+
+  /** `childIds` of each of these parents in one read. */
+  childIdsOf(parentIds: readonly string[]): Map<string, string[]> {
+    const byParent = new Map<string, Pick<Row, "id" | "created_at" | "seq">[]>(
+      parentIds.map((id) => [id, []]),
+    );
+    if (parentIds.length === 0) return new Map();
+    // The rows come in the order `childIds` reads one parent's, so ties on
+    // time and sequence sort the same.
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT parent_id, id, created_at, seq FROM tasks WHERE parent_id IN (SELECT value FROM json_each(?)) ORDER BY rowid",
+    ).all(JSON.stringify(parentIds)) as (Pick<Row, "id" | "created_at" | "seq"> & {
+      parent_id: string;
+    })[];
+    for (const row of rows) byParent.get(row.parent_id)?.push(row);
+    return new Map([...byParent].map(([id, children]) => [id, childOrder(children)]));
   }
 
   /** Direct child identities in the same order as listChildren, without their payloads. */
@@ -844,9 +898,7 @@ export class TaskStore {
     const rows = prepared(this.db, "SELECT id, created_at, seq FROM tasks WHERE parent_id = ?").all(
       parentId,
     ) as Pick<Row, "id" | "created_at" | "seq">[];
-    return rows
-      .sort((a, b) => a.created_at - b.created_at || (a.seq ?? 0) - (b.seq ?? 0))
-      .map((row) => row.id);
+    return childOrder(rows);
   }
 
   /**
@@ -1704,6 +1756,7 @@ export class TaskStore {
     this.execution.deleteFor(id);
     this.policies.deleteFor(id);
     this.tags.deleteFor(id);
+    this.times.deleteFor(id);
     this.db.prepare("DELETE FROM tasks WHERE id = ?").run(id);
   }
 
@@ -1713,6 +1766,7 @@ export class TaskStore {
     this.execution.deleteAll();
     this.policies.deleteAll();
     this.tags.deleteAll();
+    this.times.deleteAll();
     return this.db.prepare("DELETE FROM tasks").run().changes;
   }
 }

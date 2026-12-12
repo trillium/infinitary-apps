@@ -22,4 +22,4 @@ Upstream's piResources.ts shares none of the fork's added lines. Adjacent: 6148d
 
 ## For the merge
 
-Keep. The served line is in a conflicting prompt file.
+Keep. The served line is in a conflicting prompt file. v0.8.18 shortened `CREWMATE_STOPS_LINE`; the merge took upstream's wording and put the fork's port sentence back after its "only stops what it borrowed" sentence, where piResources.crewmate.test.ts reads it.

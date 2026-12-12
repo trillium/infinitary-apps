@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-upstream-0-8-18",
+      "reason": "Brings upstream release 0.8.18 into this fork, whose own notes cover its changes. The fork's additions only re-wire its own features onto the code upstream moved and keep the checks in step; each fork feature's note covers what a person sees."
+    }
+  ]
+}

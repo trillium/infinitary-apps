@@ -3,8 +3,8 @@
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c`
 - Upstream change: `5722a7047` `9c0f2a891`
-- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
-- Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
+- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts`
+- Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 
 ## What
 
@@ -32,3 +32,5 @@ The placed-session half of bcf640bd9 and the task card reader move (5c40db02c) a
 The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is a squash and git still names 5eb7f2a92 as the merge base, which makes hundreds of files conflict. The commit that recorded a5f147b70 as already carried changed no file; the merge after it resolved about 25 source files by keeping both sides and rebuilt every generated file with its script. The squash flattened both merges, so upstream-sync.md records the upstream commit the fork carries.
 
 c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
+
+The merge of upstream release v0.8.18 (3941e74d6) recorded 7fdd090c2 as already carried first, so only real conflicts remained: 133 files, every generated file among them rebuilt with its script. Upstream split session.ts itself (its failedTurns.ts holds `ROOM_CUT_TEXT` and `cutShortTurn`, which replaces `roomCutTurn`), so the merge took upstream's session.ts and dropped roomCutTurn.ts. Upstream also took crew approval out of routing (`approvalOnly`, `crewMode` and `placementCrewActionsWait` are gone); the merge kept the fork's Use when fields beside it. Beyond the conflicts, it adds the fork's fields to upstream's new stand-ins in three tests, places upstream's new Run in Terminal host op in the connector's consent table as a window-only button, re-pins the frame bridge and card authoring hashes to the merged text, and names in the second-copies ledger the four fork reads upstream's new store check counts. services.ts, session.ts, accountVault.ts and dispatcher.ts stay under the 1,800-line warning line.

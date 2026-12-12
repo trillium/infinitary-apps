@@ -24,4 +24,4 @@ Note: c25447ea1 also added src/core/pi/accountCutOffRecord.ts. Upstream's src/co
 
 ## For the merge
 
-Keep. Nothing to re-wire for 2481e9c4c, already in the fork; re-wire the token source only if a later upstream merge changes the quota files again, as 343e42a36 did once before.
+Keep. Nothing to re-wire for 2481e9c4c, already in the fork; re-wire the token source only if a later upstream merge changes the quota files again, as 343e42a36 did once before. v0.8.18 did: it moved the home's Claude rate-limit reading into `pushedWords().rateLimit` in src/core/accounts/ownAccounts.ts and the vault's rows into `AccountVault.viewOf`, so the merge reads every setup-token reading again there and lays `setupTokens.rowFacts` in `viewOf`; on a computer that runs work, a setup-token reading still goes to `recordTokenReading` and any other to upstream's `recordClaudeRateLimit`.

@@ -375,8 +375,8 @@ export async function checkCustomApiModel(
         firstReply = undefined;
         const calls = first.content.filter((part): part is ToolCall => part.type === "toolCall");
         const call = calls[0];
-        // A model that ignores parallel_tool_calls (qwen3-coder:30b on Ollama)
-        // repeats the one call; any other call or text still fails.
+        // A model that repeats the one call although told to call it once
+        // (qwen3-coder:30b on Ollama) passes; any other call or text fails.
         if (
           !call ||
           !calls.every(

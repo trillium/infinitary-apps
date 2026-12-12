@@ -1666,7 +1666,7 @@ describe("a check reply that ran out of room only reasoning", () => {
   });
 });
 
-// INA-481: qwen3-coder:30b on Ollama ignores parallel_tool_calls and repeats the call.
+// INA-481: qwen3-coder:30b on Ollama repeats the call although told to call it once.
 describe("a check reply that repeats the check's tool call", () => {
   const echo = (text: string) => JSON.stringify({ text });
   const calls = (...each: { name: string; args: string }[]) =>

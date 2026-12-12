@@ -1665,3 +1665,66 @@ describe("a check reply that ran out of room only reasoning", () => {
     expect(proof.reasonsOnItsOwn).toBe(false);
   });
 });
+
+// INA-481: qwen3-coder:30b on Ollama repeats the call although told to call it once.
+describe("a check reply that repeats the check's tool call", () => {
+  const echo = (text: string) => JSON.stringify({ text });
+  const calls = (...each: { name: string; args: string }[]) =>
+    each
+      .map(({ name, args }, index) =>
+        chatFrame({
+          tool_calls: [
+            {
+              index,
+              id: `check_call_${index}`,
+              type: "function",
+              function: { name, arguments: args },
+            },
+          ],
+        }),
+      )
+      .join("") +
+    chatFrame({}, "tool_calls") +
+    "data: [DONE]\n\n";
+
+  async function repeating(first: string, wire: Record<string, unknown>[] = []) {
+    return await fixture(async (req, res) => {
+      const payload = await bodyOf(req);
+      wire.push(payload);
+      const transcript = JSON.stringify(payload);
+      sendCustomStream(
+        res,
+        transcript.includes("data:image/png;base64,")
+          ? customChatText("47")
+          : transcript.includes('"role":"tool"')
+            ? customChatText("FIRSTMATE_CUSTOM_API_OK")
+            : first,
+      );
+    });
+  }
+
+  it("passes with two identical calls and sends back only the first in the follow-up and the picture request", async () => {
+    const wire: Record<string, unknown>[] = [];
+    const same = { name: "firstmate_echo", args: echo("FIRSTMATE_CUSTOM_API_OK") };
+    const proof = await checkCustomApiModel(
+      candidate(await repeating(calls(same, same), wire), "openai-completions"),
+    );
+    expect(proof.readsPictures).toBe(true);
+    expect(wire).toHaveLength(3);
+    for (const request of wire.slice(1)) {
+      const messages = request.messages as { role: string; tool_calls?: { id: string }[] }[];
+      const assistant = messages.find((message) => message.role === "assistant");
+      expect(assistant?.tool_calls?.map((call) => call.id)).toEqual(["check_call_0"]);
+    }
+  });
+
+  it.each([
+    ["a different action", { name: "other_action", args: echo("FIRSTMATE_CUSTOM_API_OK") }],
+    ["different text", { name: "firstmate_echo", args: echo("wrong") }],
+  ])("still fails when the second call is %s", async (_case, other) => {
+    const same = { name: "firstmate_echo", args: echo("FIRSTMATE_CUSTOM_API_OK") };
+    await expect(
+      checkCustomApiModel(candidate(await repeating(calls(same, other)), "openai-completions")),
+    ).rejects.toMatchObject({ category: "incompatible" });
+  });
+});

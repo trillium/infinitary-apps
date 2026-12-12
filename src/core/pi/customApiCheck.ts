@@ -375,14 +375,24 @@ export async function checkCustomApiModel(
         firstReply = undefined;
         const calls = first.content.filter((part): part is ToolCall => part.type === "toolCall");
         const call = calls[0];
+        // A model that repeats the one call although told to call it once
+        // (qwen3-coder:30b on Ollama) passes; any other call or text fails.
         if (
-          calls.length !== 1 ||
           !call ||
-          call.name !== "firstmate_echo" ||
-          Object.keys(call.arguments).length !== 1 ||
-          call.arguments.text !== CHECK_TOKEN
+          !calls.every(
+            (each) =>
+              each.name === "firstmate_echo" &&
+              Object.keys(each.arguments).length === 1 &&
+              each.arguments.text === CHECK_TOKEN,
+          )
         )
           throw new CustomApiError("incompatible");
+        // Only one result is sent back, so the follow-up and the picture
+        // replay keep only the first call: a server refuses an unanswered one.
+        const kept: AssistantMessage = {
+          ...first,
+          content: first.content.filter((part) => part.type !== "toolCall" || part === call),
+        };
         const second = await ask(
           {
             ...base,
@@ -391,7 +401,7 @@ export async function checkCustomApiModel(
               ...context,
               messages: [
                 ...context.messages,
-                first,
+                kept,
                 {
                   role: "toolResult",
                   toolCallId: call.id,
@@ -411,7 +421,7 @@ export async function checkCustomApiModel(
         )
           throw new CustomApiError("incompatible");
         if (step.aborted) throw new CustomApiError(signal?.aborted ? "cancelled" : "timeout");
-        replayed ??= { reply: first, call };
+        replayed ??= { reply: kept, call };
       };
       const steps = levels.length ? levels : [undefined];
       for (const [index, reasoning] of steps.entries()) {

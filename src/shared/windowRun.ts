@@ -1,12 +1,5 @@
 import { z } from "zod";
-import {
-  type CommandRisk,
-  commandEntry,
-  isCatalogCommand,
-  isPanelCommandId,
-  KEYBOARD_COMMANDS,
-  type PanelCommand,
-} from "./keyboard";
+import { type CommandId, commandEntry, isPanelCommandId, type PanelCommand } from "./keyboard";
 
 /**
  * A window command run or listed from outside the window, by `infinitary-axi
@@ -21,10 +14,60 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     command: z.string().min(1).max(128),
     /** Bring the window to the front before it runs, as `window run --front` asks. */
     front: z.boolean().optional(),
+    /** What a command that takes one goes to: a card's id, a task's key or a panel's id (`WINDOW_TARGETS`). */
+    target: z.string().min(1).max(256).optional(),
+    /** The web view's page last used, rather than this computer's window. */
+    screen: z.literal("browser").optional(),
+    /** Say which card button the command would press, and press nothing (`WINDOW_PRESS_COMMANDS`). */
+    dry: z.boolean().optional(),
   }),
-  z.strictObject({ kind: z.literal("list") }),
+  z.strictObject({ kind: z.literal("list"), screen: z.literal("browser").optional() }),
 ]);
 export type WindowRunAsk = z.infer<typeof windowRunAskSchema>;
+
+/**
+ * The commands that go to one place and what that place is named by: the
+ * window opens its picker for one run with no target, and goes straight to
+ * the named place when `window run --target` gives it.
+ */
+export const WINDOW_TARGETS = {
+  "cards.go-to": "card",
+  "tasks.go-to": "task",
+  "panels.go-to": "panel",
+} as const satisfies Partial<Record<CommandId, string>>;
+export type WindowTargetKind = (typeof WINDOW_TARGETS)[keyof typeof WINDOW_TARGETS];
+
+export function windowTargetOf(id: string): WindowTargetKind | undefined {
+  return Object.hasOwn(WINDOW_TARGETS, id)
+    ? WINDOW_TARGETS[id as keyof typeof WINDOW_TARGETS]
+    : undefined;
+}
+
+/**
+ * The commands that press a card's button. A connected program asks the
+ * window which button one would press, then presses it as `choose` does, so
+ * the consent the button asks for is checked (docs/connector.md, "Consents").
+ */
+export const WINDOW_PRESS_COMMANDS: readonly string[] = [
+  "cards.done",
+  "cards.decline",
+  "cards.choice-1",
+  "cards.choice-2",
+  "cards.choice-3",
+  "cards.choice-4",
+];
+
+/**
+ * The screen an outside run or list is for (`window run --on`): `here` is
+ * this computer's window, `browser` the web view's page last used,
+ * `iphone` the one phone or `phone:<name>` a named one, and any other word
+ * a computer by its name.
+ */
+export const windowScreenSchema = z.string().min(1).max(80);
+export const HERE_SCREEN = "here";
+export const BROWSER_SCREEN = "browser";
+export const IPHONE_SCREEN = "iphone";
+export const PHONE_SCREEN_PREFIX = "phone:";
 
 /** One ask on its way to the shell page (`inf:keyboard:run-asked`); its answer names the id. */
 export const windowRunAskedSchema = z.strictObject({
@@ -37,6 +80,17 @@ export type WindowRunAsked = z.infer<typeof windowRunAskedSchema>;
 export const windowRunResultSchema = z.strictObject({
   ran: z.boolean(),
   message: z.string().max(400),
+  /**
+   * Why a run that did not happen did not, when it is the caller's mistake
+   * or the screen's absence rather than the screen's own refusal:
+   * `unknown` is an id or target no screen has (exit 2), `closed` a screen
+   * with no live connection.
+   */
+  why: z.enum(["unknown", "closed"]).optional(),
+  /** The button a dry run would press: its card, and its id, or none for a note's own Done. */
+  press: z
+    .strictObject({ card: z.string().min(1).max(128), action: z.string().max(128).optional() })
+    .optional(),
 });
 export type WindowRunResult = z.infer<typeof windowRunResultSchema>;
 
@@ -48,6 +102,10 @@ export const windowCommandRowSchema = z.strictObject({
   panel: z.string().max(200).optional(),
   /** Why it cannot run now, in the window's words; absent when it can. */
   refusal: z.string().max(400).optional(),
+  /** The keys the screen gives it, as it writes them; none for a screen without keys. */
+  keys: z.array(z.string().max(40)).max(8).optional(),
+  /** What it goes to when `window run --target` names one. */
+  takes: z.enum(["card", "task", "panel"]).optional(),
 });
 export type WindowCommandRow = z.infer<typeof windowCommandRowSchema>;
 
@@ -65,57 +123,41 @@ export const WINDOW_RUN_WAIT_MS = 5_000;
 
 // i18n-exempt: answers of `infinitary-axi window`, read in a terminal or by a script, never in the window
 export const WINDOW_RUN_WORDS = {
-  close: (id: string) =>
-    `${id} presses or closes a card's button, which window run never does. Press a card's button with card act.`,
-  edit: (id: string) =>
-    `${id} edits what a person is typing, which window run never does; it needs the keys.`,
   unknown: (id: string) =>
     `${id} is not a window command. window commands lists the ones window run takes.`,
-  changes: (id: string, what: string) =>
-    `${id} ${what}, which window run never does. Press it in the window yourself.`,
+  takesNoTarget: (id: string) => `${id} goes nowhere by name, so it takes no --target.`,
+  noTarget: (kind: WindowTargetKind, target: string) =>
+    `No ${kind} is named ${target}. window run goes to one by its ${TARGET_NAMES[kind]}.`,
+  notOpen: (screen: string) => `Infinitary is not open on ${screen}.`,
+  severalPhones: (screen: string) =>
+    `More than one phone is connected, so ${screen} is not one: use phone:<name>.`,
+  noScreen: (screen: string) =>
+    `${screen} is not a screen: use here, a computer's name, iphone, phone:<name> or browser.`,
+  watchOnly: (id: string) =>
+    `${id} presses or changes something, and this browser page only watches. Open it with full reach, or run it on another screen.`,
+  wouldPress: "would press",
   noPage: "Infinitary's window has no page to run it in now. Open the window, then try again.",
   noAnswer: "Infinitary's window did not answer in time, so the command may or may not have run.",
   notRun: (id: string) => `${id} could not run just now, so nothing was done. Try again.`,
   ran: "ran",
 } as const;
 
-/**
- * Commands that change saved or running state, or write a file, as soon as
- * they run, with no confirm after them: six the catalog marks navigate, and
- * `message.take-back`, which it marks close though no card closes. A command
- * from outside the window moves what the person sees, and never does these.
- * Only a card's own buttons get the words that point to `card act`.
- */
-// i18n-exempt: answers of `infinitary-axi window`, read in a terminal or by a script, never in the window
-const STATE_CHANGES: Readonly<Record<string, string>> = {
-  "updates.now": "installs the update and restarts the app with no wait for running work",
-  "updates.later": "saves that the update waits",
-  "automation.pause-all": "pauses and saves every automation",
-  "browser.control": "takes or hands back the control of the task's browser",
-  "viewer.save-picture": "writes the open picture to a file",
-  "message.take-back": "takes back the last message you sent",
-  "trail.export": "writes the interaction trail to a file in Downloads",
+const TARGET_NAMES: Record<WindowTargetKind, string> = {
+  card: "id",
+  task: "key",
+  panel: "id",
 };
 
 /**
- * Why a command is not one `window run` takes, or null: only the commands
- * command search lists run from outside, and of those only the ones that
- * navigate or show, by their catalog risk, never a close or an edit. A
- * panel's command only navigates (`panelCommandEntry`). The core asks this
- * without `panels` and lets a panel's id through, since only the window
- * knows which panels it installed; the window asks it again with them, so
- * no other caller's check is relied on.
+ * Why a command is not one `window run` takes, or null: every command the
+ * keyboard catalog lists and every panel's command runs from outside, as
+ * pressing its key or choosing it in command search would (docs/keyboard.md,
+ * "From outside the window"). What may not run right now is the screen's
+ * own refusal, said by the screen. The core asks this without `panels` and
+ * lets a panel's id through, since only the window knows which panels it
+ * installed; the window asks it again with them.
  */
 export function windowRunRefusal(id: string, panels?: readonly PanelCommand[]): string | null {
   if (isPanelCommandId(id) && !panels) return null;
-  const searched =
-    isPanelCommandId(id) ||
-    (isCatalogCommand(id) && KEYBOARD_COMMANDS[id].scope === "window" && id !== "commands.search");
-  const risk: CommandRisk | undefined = searched ? commandEntry(id, panels)?.risk : undefined;
-  if (risk === undefined) return WINDOW_RUN_WORDS.unknown(id);
-  const changes = STATE_CHANGES[id];
-  if (changes !== undefined) return WINDOW_RUN_WORDS.changes(id, changes);
-  if (risk === "close") return WINDOW_RUN_WORDS.close(id);
-  if (risk === "edit") return WINDOW_RUN_WORDS.edit(id);
-  return null;
+  return commandEntry(id, panels) === undefined ? WINDOW_RUN_WORDS.unknown(id) : null;
 }

@@ -82,3 +82,32 @@ describe("window commands asked of the shell page", () => {
     runs.answered(sent[0]?.payload.id ?? "", { ran: true, message: "ran" });
   });
 });
+
+describe("window commands asked of a browser page", () => {
+  it("sends the ask to the browser page alone, and a watching page takes only what moves or shows", async () => {
+    const { own, sent } = page();
+    const browser = page();
+    const runs = new WindowRuns({
+      page: () => own,
+      browser: () => ({ page: browser.own, reach: "watch" }),
+      wait: () => {},
+    });
+    const asked = runs.ask({ kind: "run", command: "cards.next", screen: "browser" });
+    expect(sent).toEqual([]);
+    expect(browser.sent).toHaveLength(1);
+    runs.answered(browser.sent[0]?.payload.id ?? "", { ran: true, message: "ran" });
+    await expect(asked).resolves.toEqual({ ran: true, message: "ran" });
+    await expect(
+      runs.ask({ kind: "run", command: "cards.done", screen: "browser" }),
+    ).resolves.toEqual({ ran: false, message: WINDOW_RUN_WORDS.watchOnly("cards.done") });
+    expect(browser.sent).toHaveLength(1);
+  });
+
+  it("says Infinitary is not open on a browser when no page is connected", async () => {
+    const { own } = page();
+    const runs = new WindowRuns({ page: () => own, browser: () => undefined });
+    await expect(runs.ask({ kind: "list", screen: "browser" })).rejects.toThrow(
+      WINDOW_RUN_WORDS.notOpen("a browser"),
+    );
+  });
+});

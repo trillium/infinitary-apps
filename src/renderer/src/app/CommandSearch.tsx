@@ -26,6 +26,7 @@ import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
+import { goToPlace, type PlaceRow, placeRows } from "./goTo";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
@@ -63,9 +64,10 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | ProjectSearchRow | CardSearchRow;
+type SearchRow = CommandRow | FirstMateSearchRow | ProjectSearchRow | CardSearchRow | PlaceRow;
 
 function rowIdentity(row: SearchRow): string {
+  if ("placeId" in row) return `${row.kind}:${row.placeId}`;
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
   if ("projectId" in row) return `project:${row.projectId}`;
@@ -87,8 +89,9 @@ function SearchPanel({
   // Reveal can change New's availability without changing the shell selection.
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
   const { bindings, panels } = useInstalledKeymap();
-  const cardsOnly = shell.commandSearchCardsOnly;
-  const opening = open ? (cardsOnly ? "cards" : "mixed") : null;
+  const picks = shell.commandSearchPicks;
+  const cardsOnly = shell.commandSearchCardsOnly && picks === null;
+  const opening = open ? (picks ?? (cardsOnly ? "cards" : "mixed")) : null;
   const [previousOpening, setPreviousOpening] = useState(opening);
   if (opening !== previousOpening) {
     setPreviousOpening(opening);
@@ -97,28 +100,30 @@ function SearchPanel({
       setSelected(null);
     }
   }
-  const includeCards = cardsOnly || query.trim() !== "";
+  const includeCards = picks === null && (cardsOnly || query.trim() !== "");
   const focus = useProjectFocus();
   const { projectNames } = focus;
   const { labels } = useTaskKeyNames();
   useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
 
-  const commands = cardsOnly
-    ? []
-    : commandRows(
-        query,
-        (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-        bindings,
-        {
-          devices: shell.devicesShown,
-          secrets: shell.secretsShown,
-          browserDisabled: shell.browserDisabled,
-        },
-        panels,
-        thisDesktop().keys,
-        windowCommandLabels(),
-      );
+  const places = picks === null ? [] : placeRows(picks, query);
+  const commands =
+    cardsOnly || picks !== null
+      ? []
+      : commandRows(
+          query,
+          (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+          bindings,
+          {
+            devices: shell.devicesShown,
+            secrets: shell.secretsShown,
+            browserDisabled: shell.browserDisabled,
+          },
+          panels,
+          thisDesktop().keys,
+          windowCommandLabels(),
+        );
   const cards = includeCards
     ? cardSearchRows(shell, query, (card) => {
         const task = cardTaskOf(card);
@@ -132,11 +137,19 @@ function SearchPanel({
       })
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
-  const firstMates = cardsOnly ? [] : firstMateSearchRows(shell.firstMates, query);
+  const firstMates =
+    cardsOnly || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
   // Each project the top bar's pill offers, found by "filter by project" and its name.
-  const projects = cardsOnly ? [] : projectSearchRows(focus, query);
-  const rows: SearchRow[] = [...commands, ...firstMates, ...projects, ...cards];
-  const label = cardsOnly ? m.shellCardSearchLabel() : m.shellCommandSearchLabel();
+  const projects = cardsOnly || picks !== null ? [] : projectSearchRows(focus, query);
+  const rows: SearchRow[] = [...commands, ...firstMates, ...projects, ...cards, ...places];
+  const label =
+    picks === "task"
+      ? m.shellTaskSearchLabel()
+      : picks === "panel"
+        ? m.shellPanelSearchLabel()
+        : cardsOnly
+          ? m.shellCardSearchLabel()
+          : m.shellCommandSearchLabel();
   const first = rows[0] ? rowIdentity(rows[0]) : null;
   const at = selectedSearchIndex(rows.map(rowIdentity), selected);
   const chosen = at >= 0 ? rows[at] : undefined;
@@ -174,7 +187,10 @@ function SearchPanel({
   const choose = (index: number) => {
     const row = rows[index];
     if (!row) return;
-    if ("firstMateId" in row) {
+    if ("placeId" in row) {
+      closeCommandSearch();
+      goToPlace(row.kind, row.placeId);
+    } else if ("firstMateId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
       void window.infinitary.devices.showFirstMate(row.firstMateId).catch(() => undefined);
@@ -291,7 +307,15 @@ function SearchPanel({
       <div
         id={listId}
         role="listbox"
-        aria-label={cardsOnly ? m.shellCardSearchGroup() : m.shellCommandSearchList()}
+        aria-label={
+          picks === "task"
+            ? m.shellTaskSearchGroup()
+            : picks === "panel"
+              ? m.shellPanelSearchGroup()
+              : cardsOnly
+                ? m.shellCardSearchGroup()
+                : m.shellCommandSearchList()
+        }
         style={{
           display: "flex",
           flexDirection: "column",
@@ -301,6 +325,7 @@ function SearchPanel({
         }}
       >
         {rows.map((row, index) => {
+          const place = "placeId" in row ? row : undefined;
           const card = "cardId" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
           const project = "projectId" in row ? row : undefined;
@@ -354,6 +379,7 @@ function SearchPanel({
                 }
                 data-command={command?.id}
                 data-command-card={card?.cardId}
+                data-command-place={place ? `${place.kind}:${place.placeId}` : undefined}
                 data-command-first-mate={firstMate?.firstMateId}
                 data-command-project={project?.projectId}
                 onPointerMove={() => {
@@ -388,7 +414,7 @@ function SearchPanel({
                   >
                     {row.label}
                   </span>
-                  {(card ?? firstMate ?? project) && (
+                  {(card ?? firstMate ?? project ?? place)?.context && (
                     <span
                       style={{
                         fontSize: "var(--text-sm)",
@@ -396,7 +422,7 @@ function SearchPanel({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {(card ?? firstMate ?? project)?.context}
+                      {(card ?? firstMate ?? project ?? place)?.context}
                     </span>
                   )}
                   {row.refusal !== null && (

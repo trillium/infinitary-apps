@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { commandEntry, isPanelCommandId } from "@shared/keyboard";
 import {
   WINDOW_RUN_WAIT_MS,
   WINDOW_RUN_WORDS,
@@ -7,6 +8,16 @@ import {
   type WindowRunAsked,
   windowRunAnswerSchema,
 } from "@shared/windowRun";
+
+/**
+ * Whether a page that only watches may be moved by a command: one the catalog
+ * marks to navigate or to view, or a panel's, which only navigates. Any other
+ * is a press, which follows the page's reach (docs/web-view.md, "What a page may ask").
+ */
+function watchersMayRun(id: string): boolean {
+  const risk = commandEntry(id)?.risk;
+  return risk === undefined ? isPanelCommandId(id) : risk === "navigate" || risk === "view";
+}
 
 /** The page one ask goes to: a main window's, which hears one live frame. */
 export type RunPage = { isDestroyed(): boolean; send(channel: string, payload: unknown): void };
@@ -32,13 +43,25 @@ export class WindowRuns {
        * names `front`. A window kept hidden stays hidden (`controlWindow`).
        */
       front?: () => void;
+      /**
+       * The web view's page last used, for an ask that names the browser:
+       * its `send` pushes to that one page, and `reach` is what it may do.
+       */
+      browser?: () => { page: RunPage; reach: "watch" | "full" } | undefined;
       /** Waits; a test plays the clock. */
       wait?: (ms: number, then: () => void) => void;
     },
   ) {}
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
-    const page = this.options.page();
+    const browser = ask.screen === "browser" ? this.options.browser?.() : undefined;
+    if (ask.screen === "browser" && !browser)
+      // i18n-exempt: names a screen in an answer a terminal command prints
+      return Promise.reject(new Error(WINDOW_RUN_WORDS.notOpen("a browser")));
+    // A page that only watches takes what moves or shows; a press follows its reach.
+    if (browser?.reach === "watch" && ask.kind === "run" && !watchersMayRun(ask.command))
+      return Promise.resolve({ ran: false, message: WINDOW_RUN_WORDS.watchOnly(ask.command) });
+    const page = browser?.page ?? this.options.page();
     if (!page || page.isDestroyed()) return Promise.reject(new Error(WINDOW_RUN_WORDS.noPage));
     // Fronted before the page hears the ask, so a focus move lands in a window that is in front.
     if (ask.kind === "run" && ask.front) this.options.front?.();

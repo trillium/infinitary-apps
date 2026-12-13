@@ -351,6 +351,7 @@
   "settingsCommandStopTitle": "沒有這個視窗，你的大副也會繼續工作",
   "settingsCommandStopping": "正在停止…",
   "settingsConnectorAbilityAnswer": "替你回答卡片",
+  "settingsConnectorAbilityCommands": "在你的螢幕上執行 Infinitary 指令",
   "settingsConnectorAbilityNotes": "在收件匣留下備註",
   "settingsConnectorAbilityRead": "讀取你的卡片、任務和對話",
   "settingsConnectorAbilityRun": "啟動、停止和排入任務",

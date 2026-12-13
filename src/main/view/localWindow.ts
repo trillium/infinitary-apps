@@ -88,6 +88,28 @@ const DOOR_RETRY_MS: readonly number[] = [
   1_000,
 ];
 
+/**
+ * The ask the shell page or the web view's page hears for a window ask's
+ * words: the command, whether to front it, the screen (`here` or `browser`)
+ * and the target a go-to command goes to (`window-run-screens.md`).
+ */
+function askOf(
+  asked: "inf:window:run" | "inf:window:commands",
+  args: readonly unknown[],
+): WindowRunAsk {
+  const screen =
+    args[asked === "inf:window:run" ? 2 : 0] === "browser" ? ({ screen: "browser" } as const) : {};
+  if (asked === "inf:window:commands") return { kind: "list", ...screen };
+  return {
+    kind: "run",
+    command: String(args[0]),
+    ...(args[1] === true ? { front: true } : {}),
+    ...(typeof args[3] === "string" ? { target: args[3] } : {}),
+    ...(args[4] === true ? { dry: true } : {}),
+    ...screen,
+  };
+}
+
 export class LocalWindow {
   private readonly link: Link;
   private readonly browsers: BrowserWatches;
@@ -127,13 +149,7 @@ export class LocalWindow {
             async (asked, args) => {
               if (asked === "inf:window:run" || asked === "inf:window:commands") {
                 if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
-                return options.windowRuns(
-                  asked === "inf:window:run"
-                    ? args[1] === true
-                      ? { kind: "run", command: String(args[0]), front: true }
-                      : { kind: "run", command: String(args[0]) }
-                    : { kind: "list" },
-                );
+                return options.windowRuns(askOf(asked, args));
               }
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
               return answerKeyReminders(options.keyReminders?.(), asked, args);

@@ -178,7 +178,18 @@ export type WebView = {
   phoneLink: string | null;
   token: string;
   reach: WebViewReach;
+  /**
+   * The page that spoke last, for a window command asked for the browser
+   * (`window run --on browser`); undefined while no page is connected.
+   */
+  activePage(): { page: WebViewRunPage; reach: WebViewReach } | undefined;
   close(): Promise<void>;
+};
+
+/** One connected page as a window ask reaches it: a send to that page alone. */
+export type WebViewRunPage = {
+  isDestroyed(): boolean;
+  send(channel: string, payload: unknown): void;
 };
 
 /** The setting word that listens on every Tailscale address this Mac has. */
@@ -349,6 +360,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     CORE_INVOKE_CHANNELS.filter((c) => !PROGRAM_ONLY_CHANNELS.has(c)),
   );
   const clients = new Set<WebSocket>();
+  // Each connected page's send, and when it last spoke: the newest is the one a browser run goes to.
+  const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
   const kept: ClientLogLine[] = [];
   const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME_BYTES });
 
@@ -656,10 +669,13 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
         welcomed = true;
         clearTimeout(hello);
         clients.add(ws);
+        pages.set(ws, { push: client.push, spoke: Date.now() });
         return send(ws, { kind: "welcome" });
       }
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (!welcomed) return void ws.close(4401, "Hello first.");
+      const page = pages.get(ws);
+      if (page) page.spoke = Date.now();
       if (asked.kind === "log") return report(asked.page, asked.entries);
       void answer(asked.id, asked.channel, asked.args);
     });
@@ -728,6 +744,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     ws.on("close", () => {
       clearTimeout(hello);
       clients.delete(ws);
+      pages.delete(ws);
       const heard = gone;
       gone = [];
       for (const listener of heard) listener();
@@ -751,6 +768,19 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     token,
     reach,
     clientLogs,
+    activePage() {
+      let newest: { push: (c: PushChannel, p: unknown) => void; spoke: number } | undefined;
+      for (const page of pages.values()) if (!newest || page.spoke >= newest.spoke) newest = page;
+      const chosen = newest;
+      if (!chosen) return undefined;
+      return {
+        reach,
+        page: {
+          isDestroyed: () => false,
+          send: (channel, payload) => chosen.push(channel as PushChannel, payload),
+        },
+      };
+    },
     async close() {
       stopPushes();
       for (const ws of clients) ws.terminate();

@@ -15,6 +15,7 @@ function fakeWeb(setting: string): WebView & { closed: boolean; setting: string 
     token: "a",
     reach: "watch" as const,
     clientLogs: () => [],
+    activePage: () => undefined,
     async close() {
       web.closed = true;
     },

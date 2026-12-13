@@ -902,7 +902,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ownWindow?.answer(id, answer);
       return { ok: true as const };
     },
-    ...windowRunChannels(viewWindows),
+    ...windowRunChannels(viewWindows, {
+      devices: () => services.devices.list(),
+      ownName: () => services.ownComputerName,
+    }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
       return { ok: true as const };

@@ -9,6 +9,7 @@ export const ABILITY_WORDS: Record<ConnectorAbility, () => string> = {
   answer: () => m.settingsConnectorAbilityAnswer(),
   run: () => m.settingsConnectorAbilityRun(),
   screens: () => m.settingsConnectorAbilityScreens(),
+  commands: () => m.settingsConnectorAbilityCommands(),
 };
 
 export const KIND_WORDS: Record<ConsentKind, () => string> = {

@@ -1682,6 +1682,32 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
+  "tasks.go-to": {
+    get label() {
+      return m.commandTasksGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandTasksGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "panels.go-to": {
+    get label() {
+      return m.commandPanelsGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandPanelsGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
   "message.delete-to-line-start": {
     get label() {
       return m.commandMessageDeleteToLineStart();

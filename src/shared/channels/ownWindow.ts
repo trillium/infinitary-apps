@@ -7,7 +7,7 @@ import {
   updateAskedSchema,
 } from "../ownWindow";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
-import { windowCommandsSchema, windowRunResultSchema } from "../windowRun";
+import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** A built-in runbook's read-only copy, or the folder of the captain's own. */
@@ -58,16 +58,23 @@ export const ownWindowChannels = {
   },
   /**
    * Runs one of the window's commands, as command search runs it, in the
-   * window on this computer, which answers whether it ran or why not
-   * (docs/keyboard.md, "From outside the window"). Only the commands that
-   * navigate or show run; `infinitary-axi window run` asks it.
+   * screen it names, which answers whether it ran or why not
+   * (docs/keyboard.md, "From outside the window"); `infinitary-axi window
+   * run` asks it.
    */
   "inf:window:run": {
     effect: "change",
     surface: "core",
     reach: "home",
     // The second word asks for the window to come to the front first (`window-run-front.md`).
-    request: z.tuple([z.string().min(1).max(128), z.boolean().optional()]),
+    // The third word is the screen, the fourth the target a go-to command goes to (`window-run-screens.md`).
+    request: z.tuple([
+      z.string().min(1).max(128),
+      z.boolean().optional(),
+      windowScreenSchema.optional(),
+      z.string().min(1).max(256).optional(),
+      z.boolean().optional(),
+    ]),
     response: windowRunResultSchema,
   },
   /** The commands `inf:window:run` takes, each with why it cannot run now. */
@@ -75,7 +82,7 @@ export const ownWindowChannels = {
     effect: "read",
     surface: "core",
     reach: "home",
-    request: z.tuple([]),
+    request: z.tuple([windowScreenSchema.optional()]),
     response: windowCommandsSchema,
   },
   /** The window came to the front: a stale reading of the plan's allowance is read again. */

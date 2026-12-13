@@ -1394,6 +1394,8 @@
     <string name="commandPanelNowGroupWords">sắp xếp, nhãn, thứ tự</string>
     <string name="commandPanelNowTagFilter">Lọc tác vụ theo nhãn</string>
     <string name="commandPanelNowTagFilterWords">nhãn</string>
+    <string name="commandPanelsGoTo">Đi tới một bảng</string>
+    <string name="commandPanelsGoToWords">chuyển, mở, nhảy tới, bảng, thanh, hiện</string>
     <string name="commandProjectFocusClear">Hiện tất cả dự án</string>
     <string name="commandProjectFocusClearWords">lọc theo dự án, lọc, tập trung, dự án, xóa lọc</string>
     <string name="commandProjectFocusGroup">Dự án</string>
@@ -1440,6 +1442,8 @@
     <string name="commandTaskEditTagsWords">nhãn, danh mục, loại, hồ sơ, tác vụ</string>
     <string name="commandTaskMoveComputer">Chuyển tác vụ sang máy tính khác</string>
     <string name="commandTaskMoveComputerWords">máy tính, mac, di chuyển, thiết bị, hồ sơ</string>
+    <string name="commandTasksGoTo">Đi tới một tác vụ</string>
+    <string name="commandTasksGoToWords">chuyển, mở, nhảy tới, tác vụ, hồ sơ</string>
     <string name="commandTrailExport">Xuất lịch sử thao tác</string>
     <string name="commandTrailExportWords">lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề</string>
     <string name="commandUpdatesCheck">Kiểm tra bản cập nhật</string>
@@ -4239,11 +4243,15 @@
     <string name="refuseNoCardIsShownOrPutAside">Không có thẻ nào đang hiển thị hoặc được gác lại</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất</string>
     <string name="refuseNoCardsAreOpen">Không có thẻ nào đang mở</string>
+    <string name="refuseNoKeyForCommand">Hiện không có phím, nên không có gì để bấm</string>
+    <string name="refuseNoMessageFieldFocused">Cần một ô tin nhắn đang có con trỏ</string>
     <string name="refuseNoMessageToRevert">Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi</string>
     <string name="refuseNoOtherCardIsNew">Không có thẻ mới nào khác</string>
     <string name="refuseNoPageToPointAt">Không có trang nào đang hiển thị để chỉ vào</string>
+    <string name="refuseNoPanelsToGoTo">Không có bảng để đi tới</string>
     <string name="refuseNoPictureIsOpen">Hãy mở một ảnh hoặc tệp trong thẻ trước</string>
     <string name="refuseNoReleaseNotesYet">Chưa có ghi chú phát hành</string>
+    <string name="refuseNoTasksToGoTo">Không có tác vụ để đi tới</string>
     <string name="refuseNoTrailInABrowser">Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác</string>
     <string name="refuseNoUpdateIsAvailable">Không có bản cập nhật nào</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Hiện không có bản cập nhật nào đang lưu công việc</string>
@@ -4883,6 +4891,7 @@
     <string name="settingsCommandStopTitle">Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này</string>
     <string name="settingsCommandStopping">Đang dừng…</string>
     <string name="settingsConnectorAbilityAnswer">Trả lời thẻ thay bạn</string>
+    <string name="settingsConnectorAbilityCommands">Chạy lệnh Infinitary trên các màn hình của bạn</string>
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
@@ -7200,6 +7209,8 @@
     <string name="shellNextKeysHint">Esc hủy · phím khác hoạt động như bình thường</string>
     <string name="shellNextKeysLabel">Phím tiếp theo</string>
     <string name="shellNextKeysThen">rồi</string>
+    <string name="shellPanelSearchGroup">Bảng</string>
+    <string name="shellPanelSearchLabel">Tìm bảng</string>
     <string name="shellProjectAll">Tất cả dự án</string>
     <string name="shellProjectCloseRow">Đóng hàng dự án</string>
     <string name="shellProjectFocusPill">Tập trung vào một dự án: %1$s</string>
@@ -7226,6 +7237,8 @@
     <string name="shellReducedMotionMateText">là một ảnh tĩnh. Không hiện hiệu ứng khi đang nghe hay đang làm, không phản ứng, chớp mắt hay dõi theo con trỏ của bạn.</string>
     <string name="shellReducedMotionWaveformSubject">Sóng âm giọng nói</string>
     <string name="shellReducedMotionWaveformText">đứng yên khi bạn nói.</string>
+    <string name="shellTaskSearchGroup">Tác vụ</string>
+    <string name="shellTaskSearchLabel">Tìm tác vụ</string>
     <string name="shellTopBarBack">Quay lại</string>
     <string name="shellTopBarCloseWindow">Đóng cửa sổ</string>
     <string name="shellTopBarMaximize">Phóng to</string>

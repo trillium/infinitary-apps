@@ -57,6 +57,8 @@ let pastCards: {
 }[] = [];
 /** What the core does to the stage after a press, as a closing choice or a revision would. */
 let afterPress: ((card: string, action: string) => void) | undefined;
+let windowRuns: unknown[][] = [];
+let windowAnswer: unknown = { ran: true, message: "ran" };
 
 function open(): Connector {
   const connector = new Connector({
@@ -104,6 +106,9 @@ function open(): Connector {
       case "inf:cards:note-done":
         noted.push(args);
         return {};
+      case "inf:window:run":
+        windowRuns.push(args);
+        return windowAnswer;
       case "inf:tasks:board":
         return { tasks: [] };
       default:
@@ -135,6 +140,8 @@ beforeEach(() => {
   takenBack = [];
   takeBackAnswer = { outcome: "taken-back" };
   noted = [];
+  windowRuns = [];
+  windowAnswer = { ran: true, message: "ran" };
   sends = 0;
   cards = [
     {
@@ -725,6 +732,61 @@ describe("replying under a card", () => {
     expect(unoffered.isError).toBe(true);
     expect(unoffered.content[0].text).toContain("archive is not an option of where");
     expect(replies).toEqual([]);
+  });
+});
+
+describe("window commands by id (the commands ability)", () => {
+  async function connected(abilities: string[] = [...CONNECTOR_ABILITIES]) {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: abilities, changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    return connector;
+  }
+
+  it("runs a command that moves on the screen named, and says ran", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "window_run", {
+      command: "cards.go-to",
+      screen: "browser",
+      target: "card-ship",
+    });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.go-to", false, "browser", "card-ship"]]);
+  });
+
+  it("presses the button a Decline or Done would press as choose does, never by clicking in the window", async () => {
+    const connector = await connected();
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.decline" });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.decline", false, "here", undefined, true]]);
+    expect(pressed.map((one) => [one.card, one.action, one.through])).toEqual([
+      ["card-ship", "go", "connector:chatbot"],
+    ]);
+  });
+
+  it("says the screen's own words when it cannot run a command, and presses nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "No card is open to press." };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("No card is open to press.");
+    expect(pressed).toEqual([]);
+  });
+
+  it("refuses window_run until the captain ticks commands, even with screens ticked", async () => {
+    const connector = await connected(["read", "answer", "screens"]);
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.go-to" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("was not allowed to commands");
+    expect(windowRuns).toEqual([]);
   });
 });
 

@@ -1275,6 +1275,8 @@ commandPanelNowGroup
 commandPanelNowGroupWords		
 commandPanelNowTagFilter		
 commandPanelNowTagFilterWords		
+commandPanelsGoTo		
+commandPanelsGoToWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
 commandProjectFocusGroup		
@@ -1321,6 +1323,8 @@ commandTaskEditTags
 commandTaskEditTagsWords		
 commandTaskMoveComputer		
 commandTaskMoveComputerWords		
+commandTasksGoTo		
+commandTasksGoToWords		
 commandTrailExport		
 commandTrailExportWords		
 commandUpdatesCheck		
@@ -3906,11 +3910,15 @@ refuseNoCardIsShown
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
+refuseNoKeyForCommand		
+refuseNoMessageFieldFocused		
 refuseNoMessageToRevert		
 refuseNoOtherCardIsNew		
 refuseNoPageToPointAt		
+refuseNoPanelsToGoTo		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
+refuseNoTasksToGoTo		
 refuseNoTrailInABrowser		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
@@ -4516,6 +4524,7 @@ settingsCommandStopFailed
 settingsCommandStopTitle		
 settingsCommandStopping		
 settingsConnectorAbilityAnswer		
+settingsConnectorAbilityCommands		
 settingsConnectorAbilityNotes		
 settingsConnectorAbilityRead		
 settingsConnectorAbilityRun		
@@ -6743,6 +6752,8 @@ shellMainMessageRecording
 shellNextKeysHint		
 shellNextKeysLabel		
 shellNextKeysThen		
+shellPanelSearchGroup		
+shellPanelSearchLabel		
 shellProjectAll		
 shellProjectCloseRow		
 shellProjectFocusPill	words	
@@ -6767,6 +6778,8 @@ shellReducedMotionMateSubject
 shellReducedMotionMateText		
 shellReducedMotionWaveformSubject		
 shellReducedMotionWaveformText		
+shellTaskSearchGroup		
+shellTaskSearchLabel		
 shellTopBarBack		
 shellTopBarCloseWindow		
 shellTopBarMaximize		

@@ -154,6 +154,12 @@ To read them, send the run's token as a bearer:
 `?refresh=1` first asks every open page, with a `logs-wanted` frame, to send again what it still holds, and waits under a second, so a line the rate limit dropped can still be read.
 It answers `401` without the token, and sets no CORS header, so a page of another site cannot read it.
 
+## Commands
+
+A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page that spoke last, whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
+With no page connected the answer is `Infinitary is not open on a browser.` at once.
+A page that only watches takes the commands that navigate or view and a panel's, which only move what it already shows, and says `window run` cannot press or change from it for any other; a page with full reach runs them as the window does.
+
 ## Signing in from a page
 
 A sign-in that sends the person to a provider's page works from a phone's browser with no visit to the Mac and no remote desktop (INA-441's plan, "web-view-sign-in").

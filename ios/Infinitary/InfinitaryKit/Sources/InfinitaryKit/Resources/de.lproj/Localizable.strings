@@ -1218,6 +1218,8 @@
 "commandPanelNowGroupWords" = "sortieren, Tags, Reihenfolge";
 "commandPanelNowTagFilter" = "Aufgaben nach Tag filtern";
 "commandPanelNowTagFilterWords" = "Tags, Label";
+"commandPanelsGoTo" = "Zu einem Bereich wechseln";
+"commandPanelsGoToWords" = "wechseln, öffnen, springen, Bereich, Leiste, zeigen";
 "commandProjectFocusClear" = "Alle Projekte anzeigen";
 "commandProjectFocusClearWords" = "nach Projekt filtern, Filter, Fokus, Projekt, zurücksetzen, aufheben";
 "commandProjectFocusGroup" = "Projekte";
@@ -1264,6 +1266,8 @@
 "commandTaskEditTagsWords" = "Tags, Tag, Label, Etikett, Kategorie, Art, Protokoll, Aufgabe";
 "commandTaskMoveComputer" = "Aufgabe auf einen anderen Computer verschieben";
 "commandTaskMoveComputerWords" = "Computer, Mac, Rechner, verschieben, Gerät, Protokoll";
+"commandTasksGoTo" = "Zu einer Aufgabe wechseln";
+"commandTasksGoToWords" = "wechseln, öffnen, springen, Aufgabe, Eintrag";
 "commandTrailExport" = "Interaktionsverlauf exportieren";
 "commandTrailExportWords" = "Verlauf, Interaktionen, Klicks, Fehler, nachstellen, Diagnose, exportieren, Issue";
 "commandUpdatesCheck" = "Nach Updates suchen";
@@ -3742,11 +3746,15 @@
 "refuseNoCardIsShownOrPutAside" = "Keine Karte wird angezeigt oder liegt beiseite";
 "refuseNoCardThreadIsReadAboveIts" = "Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen";
 "refuseNoCardsAreOpen" = "Keine Karten sind offen";
+"refuseNoKeyForCommand" = "Hat gerade keine Taste, also gibt es nichts zu drücken";
+"refuseNoMessageFieldFocused" = "Braucht ein Nachrichtenfeld mit dem Cursor darin";
 "refuseNoMessageToRevert" = "Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen";
 "refuseNoOtherCardIsNew" = "Keine andere Karte ist neu";
 "refuseNoPageToPointAt" = "Es wird keine Seite angezeigt, auf die du zeigen kannst";
+"refuseNoPanelsToGoTo" = "Keine Bereiche zum Wechseln";
 "refuseNoPictureIsOpen" = "Öffne zuerst ein Bild oder eine Datei in einer Karte";
 "refuseNoReleaseNotesYet" = "Noch keine Versionshinweise";
+"refuseNoTasksToGoTo" = "Keine Aufgaben zum Wechseln";
 "refuseNoTrailInABrowser" = "Nur das Fenster von Infinitary führt einen Interaktionsverlauf";
 "refuseNoUpdateIsAvailable" = "Kein Update verfügbar";
 "refuseNoUpdateIsSavingWorkNow" = "Gerade sichert kein Update Arbeit";
@@ -4335,6 +4343,7 @@
 "settingsCommandStopTitle" = "Dein erster Offizier arbeitet ohne dieses Fenster weiter";
 "settingsCommandStopping" = "Wird gestoppt ...";
 "settingsConnectorAbilityAnswer" = "Karten für dich beantworten";
+"settingsConnectorAbilityCommands" = "Infinitary-Befehle auf deinen Bildschirmen ausführen";
 "settingsConnectorAbilityNotes" = "Notizen im Posteingang ablegen";
 "settingsConnectorAbilityRead" = "Deine Karten, Aufgaben und das Gespräch lesen";
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
@@ -6517,6 +6526,8 @@
 "shellNextKeysHint" = "Esc bricht ab · jede andere Taste wirkt wie gewohnt";
 "shellNextKeysLabel" = "Nächste Tasten";
 "shellNextKeysThen" = "dann";
+"shellPanelSearchGroup" = "Bereiche";
+"shellPanelSearchLabel" = "Bereiche durchsuchen";
 "shellProjectAll" = "Alle Projekte";
 "shellProjectCloseRow" = "Projektzeile schließen";
 "shellProjectFocusPill" = "Auf ein Projekt konzentrieren: %1$@";
@@ -6540,6 +6551,8 @@
 "shellReducedMotionMateText" = "ist ein einzelnes Standbild. Er zeigt nicht, wann er zuhört oder arbeitet, reagiert nicht, blinzelt nicht und folgt nicht deinem Zeiger.";
 "shellReducedMotionWaveformSubject" = "Die Sprachwelle";
 "shellReducedMotionWaveformText" = "hält still, während du sprichst.";
+"shellTaskSearchGroup" = "Aufgaben";
+"shellTaskSearchLabel" = "Aufgaben durchsuchen";
 "shellTopBarBack" = "Zurück";
 "shellTopBarCloseWindow" = "Fenster schließen";
 "shellTopBarMaximize" = "Maximieren";

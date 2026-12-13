@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -249,6 +249,8 @@ Eso incluye una dirección que un tripulante escribió como texto normal, como u
 Se aplica a las direcciones que empiezan por https:// y a las direcciones http:// de tu propia computadora.
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
+
+El id de una tarjeta en el hilo de otra, como `card-fm-165-fe1b84`, también es un enlace mientras tu computadora guarde esa tarjeta: haz clic o pulsa Enter para abrirla.
 
 ## Tarjetas de fusión {#merge-cards}
 

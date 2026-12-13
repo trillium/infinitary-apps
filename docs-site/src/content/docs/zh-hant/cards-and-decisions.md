@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -250,6 +250,8 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
 這適用於以 https:// 開頭的網址，以及指向你自己電腦的 http:// 網址。
 較長的網址會在卡片內換行。
 卡片討論串中的網址，無論在你的回覆裡還是船員的回覆裡，也以同樣的方式開啟。
+
+卡片討論串裡的卡片 ID，例如 `card-fm-165-fe1b84`，只要你的電腦仍保存著那張卡片，也是連結：點擊它或按 Enter 即可打開該卡片。
 
 ## 合併卡片 {#merge-cards}
 

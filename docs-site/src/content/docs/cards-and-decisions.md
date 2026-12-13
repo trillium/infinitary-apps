@@ -211,6 +211,8 @@ It takes addresses that start with https://, and http:// addresses on your own c
 A long address wraps inside the card.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
 
+A card's id in a card's thread, such as `card-fm-165-fe1b84`, is a link too while your computer keeps that card: click it or press Enter to open that card.
+
 ## Merge cards
 
 When a change is ready, its crewmate brings a merge card.

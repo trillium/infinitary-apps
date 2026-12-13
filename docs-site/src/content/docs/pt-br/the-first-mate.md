@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "42f1fd923934cdac"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Pressione as linhas acima da caixa de mensagem para abrir a visualização **Con
 
 Ela se lê como um chat, com o mais antigo no alto e uma linha para cada dia:
 
-- suas mensagens e as respostas inteiras do seu imediato, com uma miniatura sob uma resposta para cada cartão que essa resposta mostrou, alterou ou respondeu;
+- suas mensagens e as respostas inteiras do seu imediato;
 - cada cartão em que você escolheu, como uma miniatura com o botão que você pressionou;
 - cada linha que você digitou embaixo de um cartão, com a primeira resposta do autor.
 
@@ -118,6 +118,9 @@ Quando você responde, o deixa de lado ou pressiona Esc, a conversa volta para o
 Uma mensagem que você envia com a conversa aberta entra nela, e a resposta vem em seguida.
 Escape fecha a conversa e mostra seus cartões de novo.
 Abrir e ler a conversa não diz nada ao seu imediato.
+
+Nas respostas do seu imediato, o id de um cartão como `card-fm-165-fe1b84`, um endereço da web e a chave de uma tarefa também são links: clique ou pressione Enter para abri-los.
+Um id que o seu computador não guarda continua como texto simples.
 
 ## Escolher o modelo dele {#choosing-its-model}
 

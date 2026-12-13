@@ -14,7 +14,7 @@ Cards were named in words people could not follow without searching for them. Th
 
 ## Where it lives
 
-src/shared/cardRefs.ts (the id rule), the `inf:cards:named` read in src/core/orchestrator/cardService.ts and its contract change, src/renderer/src/cards/LinkedText.tsx and cardLinks.ts, `openCardFromConversation` in src/renderer/src/app/stackActions.ts, ios/Infinitary/InfinitaryApp/PhoneCardLinks.swift, PhoneLinkedWords.swift in the phone kit, `PhoneMessageContext.openCard` in PhoneWorkspace.swift, the design skill's Card ids rule, docs/composer.md, docs/ios.md, docs/card-threads.md, docs/keyboard.md, release-notes/changes/card-ids-as-links.json
+src/shared/cardRefs.ts (the id rule), the `inf:cards:named` read (`EndedCards.named` in src/core/orchestrator/endedCards.ts, reached from src/core/dispatcher.ts) and its contract change, src/renderer/src/cards/LinkedText.tsx and cardLinks.ts, `openCardFromConversation` in src/renderer/src/app/stackActions.ts, ios/Infinitary/InfinitaryApp/PhoneCardLinks.swift, PhoneLinkedWords.swift in the phone kit, `PhoneMessageContext.openCard` in PhoneWorkspace.swift, the design skill's Card ids rule, docs/composer.md, docs/ios.md, docs/card-threads.md, docs/keyboard.md, release-notes/changes/card-ids-as-links.json
 
 ## Checked against upstream
 

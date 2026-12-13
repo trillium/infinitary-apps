@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -249,6 +249,8 @@ Isso inclui um endereço que um tripulante escreveu como texto comum, como um pa
 Vale para endereços que começam com https:// e para endereços http:// do seu próprio computador.
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.
+
+O id de um cartão no tópico de outro, como `card-fm-165-fe1b84`, também é um link enquanto o seu computador guarda esse cartão: clique ou pressione Enter para abri-lo.
 
 ## Cartões de mesclagem {#merge-cards}
 

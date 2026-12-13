@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "42f1fd923934cdac"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Nhấn vào các dòng phía trên ô tin nhắn để mở chế độ xem **Cu
 
 Cuộc trò chuyện đọc như một cuộc chat, cũ nhất ở trên cùng, với một dòng cho mỗi ngày:
 
-- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó, kèm một ô nhỏ dưới câu trả lời cho mỗi thẻ mà câu trả lời đó đã hiển thị, thay đổi hoặc trả lời;
+- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó;
 - mỗi thẻ bạn đã chọn, dưới dạng một ô nhỏ kèm nút bạn đã nhấn;
 - mỗi dòng bạn đã gõ dưới một thẻ, kèm câu trả lời đầu tiên của người viết thẻ.
 
@@ -118,6 +118,9 @@ Khi bạn trả lời, để thẻ sang một bên hoặc nhấn Esc, cuộc tr�
 Tin nhắn bạn gửi trong khi cuộc trò chuyện đang mở sẽ được thêm vào đó, và câu trả lời theo sau.
 Escape đóng cuộc trò chuyện và hiện lại các thẻ của bạn.
 Việc mở và đọc cuộc trò chuyện không báo gì cho thuyền phó của bạn.
+
+Trong các câu trả lời của thuyền phó, mã thẻ như `card-fm-165-fe1b84`, địa chỉ web và khóa của một tác vụ cũng là liên kết: bấm vào hoặc nhấn Enter để mở.
+Mã mà máy tính của bạn không giữ vẫn là chữ thường.
 
 ## Chọn mô hình cho thuyền phó {#choosing-its-model}
 

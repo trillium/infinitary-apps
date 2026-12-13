@@ -190,6 +190,9 @@ export type StackSlice = {
    * Opens a card the conversation lists in front of it: a live one is
    * shown on the stack, a closed one, or one the stack does not show, as a
    * past card. Its Esc, Hide or leaving brings the conversation back.
+   * `from` is the card whose thread the id was written in, which the
+   * Conversation is not open behind: a card on the stage comes forward, and a
+   * past card returns to that card on Hide.
    */
   openCardFromConversation: (cardId: string, from?: string) => void;
   /**

@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "42f1fd923934cdac"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Presiona las líneas que están encima del cuadro de mensaje para abrir la vista
 
 Se lee como un chat, con lo más antiguo arriba y una línea para cada día:
 
-- tus mensajes y las respuestas completas de tu primer oficial, con una miniatura bajo una respuesta por cada tarjeta que esa respuesta mostró, cambió o contestó;
+- tus mensajes y las respuestas completas de tu primer oficial;
 - cada tarjeta en la que elegiste, como una miniatura con el botón que presionaste;
 - cada línea que escribiste debajo de una tarjeta, con la primera respuesta de su autor.
 
@@ -118,6 +118,9 @@ Cuando la respondes, la apartas o presionas Esc, la conversación vuelve a donde
 Un mensaje que envías mientras la conversación está abierta se suma a ella, y la respuesta llega después.
 Escape cierra la conversación y vuelve a mostrar tus tarjetas.
 Abrirla y leerla no le dice nada a tu primer oficial.
+
+En las respuestas de tu primer oficial, el id de una tarjeta como `card-fm-165-fe1b84`, una dirección web y la clave de una tarea también son enlaces: haz clic o pulsa Enter para abrirlos.
+Un id que tu computadora no guarda sigue siendo texto sin enlace.
 
 ## Elegir su modelo {#choosing-its-model}
 

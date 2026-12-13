@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -249,6 +249,8 @@ Cela vaut aussi pour une adresse qu’un membre d’équipage a écrite en texte
 Cela concerne les adresses qui commencent par https://, et les adresses http:// de votre propre ordinateur.
 Une longue adresse passe à la ligne dans la carte.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
+
+L'identifiant d'une carte dans le fil d'une carte, comme `card-fm-165-fe1b84`, est aussi un lien tant que ton ordinateur garde cette carte : clique dessus ou appuie sur Entrée pour l'ouvrir.
 
 ## Cartes de fusion {#merge-cards}
 

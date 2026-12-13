@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "42f1fd923934cdac"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Appuyez sur les lignes au-dessus de la zone de message pour ouvrir la vue **Conv
 
 Elle se lit comme une discussion, le plus ancien en haut, avec une ligne pour chaque jour :
 
-- vos messages, et les réponses entières de votre second, avec une vignette sous une réponse pour chaque carte que cette réponse a montrée, modifiée ou à laquelle elle a répondu ;
+- vos messages, et les réponses entières de votre second ;
 - chaque carte sur laquelle vous avez choisi, en petite vignette avec le bouton sur lequel vous avez appuyé ;
 - chaque ligne que vous avez tapée sous une carte, avec la première réponse de son auteur.
 
@@ -118,6 +118,9 @@ Quand vous y répondez, la mettez de côté ou appuyez sur Échap, la conversati
 Un message que vous envoyez pendant que la conversation est ouverte s’y ajoute, et la réponse suit.
 Échap ferme la conversation et affiche de nouveau vos cartes.
 L’ouvrir et la lire ne dit rien à votre second.
+
+Dans les réponses de ton second, l'identifiant d'une carte comme `card-fm-165-fe1b84`, une adresse web et la clé d'une tâche sont aussi des liens : clique dessus ou appuie sur Entrée pour les ouvrir.
+Un identifiant que ton ordinateur ne garde pas reste du texte simple.
 
 ## Choisir son modèle {#choosing-its-model}
 

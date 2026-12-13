@@ -1,6 +1,6 @@
 # Task keys (FI3-594, FI3-1271)
 
-A task key the app shows as text - `FI3-572` - is a link to that task wherever a person reads it: a card's body, its title and its thread, the task record, Activity, Knowledge and Settings.
+A task key the app shows as text - `FI3-572` - is a link to that task wherever a person reads it: a card's body, its title and its thread, the Conversation's replies, the task record, Activity, Knowledge and Settings.
 Resting on it shows the task's summary, and a click or Enter opens the task's record.
 One rule, one summary and one way of opening serve every place; a card body's keys are linked by its frame's bridge (`../cards/ResponseCard`, "Task keys in a body"), a panel's through its pointing (`PanelTaskKeyText`), and the window's own through `TaskKeyLink`.
 

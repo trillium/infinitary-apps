@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -249,6 +249,8 @@ Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschri
 Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
+
+Auch eine Karten-ID im Verlauf einer Karte, etwa `card-fm-165-fe1b84`, ist ein Link, solange dein Computer diese Karte führt: Klicke darauf oder drücke Enter, um die Karte zu öffnen.
 
 ## Karten zum Zusammenführen {#merge-cards}
 

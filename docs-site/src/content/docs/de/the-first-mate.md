@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "42f1fd923934cdac"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -105,7 +105,7 @@ Drück auf die Zeilen über dem Nachrichtenfeld, um die Ansicht **Unterhaltung**
 
 Sie liest sich wie ein Chat, das Älteste oben, mit einer Zeile für jeden Tag:
 
-- deine Nachrichten und die ganzen Antworten deines ersten Offiziers, mit einer Kachel unter einer Antwort für jede Karte, die diese Antwort gezeigt, geändert oder beantwortet hat;
+- deine Nachrichten und die ganzen Antworten deines ersten Offiziers;
 - jede Karte, auf der du gewählt hast, als kleine Kachel mit der Schaltfläche, die du gedrückt hast;
 - jede Zeile, die du unter eine Karte geschrieben hast, mit der ersten Antwort ihres Verfassers.
 
@@ -118,6 +118,9 @@ Wenn du sie beantwortest, beiseitelegst oder Esc drückst, kommt die Unterhaltun
 Eine Nachricht, die du sendest, während die Unterhaltung offen ist, kommt dazu, und die Antwort folgt.
 Esc schließt die Unterhaltung und zeigt wieder deine Karten.
 Sie zu öffnen und zu lesen sagt deinem ersten Offizier nichts.
+
+In den Antworten deines Ersten Offiziers sind auch eine Karten-ID wie `card-fm-165-fe1b84`, eine Webadresse und der Schlüssel einer Aufgabe Links: Klicke darauf oder drücke Enter, um sie zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
 
 ## Sein Modell wählen {#choosing-its-model}
 

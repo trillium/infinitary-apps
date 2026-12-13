@@ -48,6 +48,11 @@ const past = {
   taskKey: "ACME-1",
   author: "crewmate",
   title: "Old",
+  model: "claude-x",
+  actions: [{ id: "go", label: "Go", effect: { kind: "close" } }],
+  meta: "ACME-1: Secret task title",
+  messages: [{ who: "crewmate", text: "internal", contributor: { taskId: "t-in" } }],
+  risk: { blast: "low" },
   body: `<p>Old one <img src="${PICTURE}"></p>`,
   ending: { how: "chosen", label: "Go" },
   answers: [],
@@ -76,6 +81,8 @@ function start(): Connector {
         return {};
       case "inf:cards:past":
         return [past, pastOut].find((one) => one.id === args[0]) ?? null;
+      case "inf:cards:thread":
+        return [{ who: "crewmate", text: "internal" }];
       case "inf:cards:picture":
         return { data: "pixels" };
       case "inf:cards:note-done":
@@ -155,7 +162,6 @@ describe("what a client is served", () => {
     kept.services[0].grants = ["merge"];
     writeFileSync(file, JSON.stringify(kept));
     expect(start().store.views()[0]).toMatchObject({ abilities: ["read", "answer"], grants: [] });
-    expect(connector).toBeDefined();
   });
 });
 
@@ -177,12 +183,22 @@ describe("what a client reads", () => {
     }
   });
 
+  it("leaves the thread out of an open card even when it asks for it", async () => {
+    const connector = await client();
+    const read = body(await call(connector, "card", { card: "card-in", thread: true }));
+    expect(read.id).toBe("card-in");
+    expect(read).not.toHaveProperty("thread");
+  });
+
   it("reads a past card of its project without the task, and hides another project's", async () => {
     const connector = await client();
     const mine = body(await call(connector, "card", { card: "card-old-in" }));
     expect(mine.past).toBe(true);
     expect(mine.card).not.toHaveProperty("taskId");
     expect(mine.card).not.toHaveProperty("author");
+    for (const leaked of ["model", "meta", "messages", "risk", "taskKey"])
+      expect(mine.card).not.toHaveProperty(leaked);
+    expect(mine.card).toMatchObject({ id: "card-old-in", title: "Old", ending: { how: "chosen" } });
     const theirs = await call(connector, "card", { card: "card-old-out" });
     expect(theirs.isError).toBe(true);
   });

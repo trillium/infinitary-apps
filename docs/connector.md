@@ -77,7 +77,7 @@ The host enforces the limit, never the program's own care:
 - Every read goes through `ConnectorTools.cards(service)`, which keeps the cards whose `taskId` is a task of the project on the board, and `pastOf` does the same for a past card; a task the board does not list leaves its cards out.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
-- A client reads no task id and no author: its card reads and past cards leave them out.
+- A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.
   A client never hears the chat relay's replies and reports.
 
 Removing the project from the service lifts the limit but leaves its abilities as the client had them, so the captain ticks the rest again.

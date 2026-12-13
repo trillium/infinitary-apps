@@ -76,3 +76,41 @@ it("leaves a service's screens ability off a view that cannot read it", async ()
   expect(await current.invoke("inf:connector:pause", ["kiosk", true])).toEqual(view);
   for (const one of [older, current]) await one.close();
 });
+
+// connector-client-project.md: a service's `project` is a field an older desktop view's strict
+// integrations view cannot read, so the home leaves it off what it sends a view that does not list the change.
+it("leaves a service's project off a view that cannot read it", async () => {
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "acme-client",
+        state: "connected",
+        paused: false,
+        abilities: ["read", "answer"],
+        grants: [],
+        project: "p-acme",
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:integrations:list" || channel === "inf:connector:allowed") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const older = await connectClient(await at.join(), { changes: ["connector-services"] });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", "connector-client-project"],
+  });
+  const { project: _project, ...bare } = view.connectors[0] as (typeof view.connectors)[0];
+  const olderReads = { ...view, connectors: [bare] };
+  expect(await older.invoke("inf:integrations:list", [])).toEqual(olderReads);
+  expect(
+    await older.invoke("inf:connector:allowed", ["acme-client", { ability: "read", on: true }]),
+  ).toEqual(olderReads);
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  for (const one of [older, current]) await one.close();
+});

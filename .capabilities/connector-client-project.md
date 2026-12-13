@@ -8,7 +8,7 @@
 
 In Settings, Integrations, the captain picks a project for a connected service, which makes it a client. A client sees and presses every open card of that project's tasks, with no mark on each card, and a press acts at once, marked From the client's name.
 
-The host enforces the limit. A client's abilities stay read and answer and its grants stay empty; only `card`, `cards`, `card_media`, `choose` and `done` are listed and served; every card read, past-card read and the chat sync keeps only cards of the project's tasks; `connectorCardGate` refuses a press on any other card; and a client reads no task id and no author. A picture or demo is read under the in-project card that lists it.
+The host enforces the limit. A client's abilities stay read and answer and its grants stay empty; only `card`, `cards`, `card_media`, `choose` and `done` are listed and served; every card read, past-card read and the chat sync keeps only cards of the project's tasks; `connectorCardGate` refuses a press on any other card; and a client reads no task id, author, thread or model: an open card without them, a past card from an allow-list of title, words, buttons, files, ending and answers. A picture or demo is read under the in-project card that lists it.
 
 ## Why
 

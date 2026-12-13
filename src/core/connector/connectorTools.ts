@@ -132,10 +132,21 @@ type Tool = {
 
 type Caller = { service: string; channelsSeen?: string[] };
 
-/** What a past card shows a client: how it ended and what it said, without the task or author. */
+/**
+ * What a past card shows a client, from an allow-list: its words, buttons,
+ * files and how it ended. The thread, model, task title and the crew's
+ * own bookkeeping (risk, steps, carried words) are not a client's to read.
+ */
 function pastForClient(past: PastCard): Record<string, unknown> {
-  const { taskId: _task, taskKey: _key, reviewTaskId: _review, author: _author, ...rest } = past;
-  return rest;
+  return {
+    id: past.id,
+    title: past.title,
+    body: past.body,
+    actions: past.actions.map((one) => ({ id: one.id, label: one.label })),
+    ...(past.files ? { files: past.files } : {}),
+    ending: past.ending,
+    answers: past.answers,
+  };
 }
 
 function versionOf(card: Card): string {
@@ -831,7 +842,7 @@ export class ConnectorTools {
           }
           return {
             ...cardDetail(open, input.full === true, client),
-            ...(input.thread
+            ...(input.thread && !client
               ? { thread: await this.host.dispatch("inf:cards:thread", [open.id]) }
               : {}),
           };

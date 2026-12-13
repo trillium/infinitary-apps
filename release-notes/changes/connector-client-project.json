@@ -7,7 +7,7 @@
       "title": "Limit a connected program to one project's cards",
       "body": "In Settings, Integrations, pick a project for a program you connected. It then sees and answers every open card of that project's tasks and nothing else, never presses a consent, and what it presses reads From its name.",
       "noPicture": "Recorded without a picture; a release review takes one if this becomes a highlight.",
-      "noDocsSite": "The docs site has no page for the connector's abilities or consents, so none changes.",
+      "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
   ]

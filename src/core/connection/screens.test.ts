@@ -33,7 +33,8 @@ it("sends what a program asks of the screens live to a view whose hello lists th
 
 // FORK-403: the captain ticks a program's screens ability on its connect card, and an older
 // desktop view decodes a service's abilities as a closed list, so the home leaves `screens`
-// off what it sends a view that does not list the change.
+// off what it sends a view that does not list the change - the list, and (its review) the
+// answer to pausing or removing a service, which carries the same list.
 it("leaves a service's screens ability off a view that cannot read it", async () => {
   const view = {
     integrations: [],
@@ -51,7 +52,12 @@ it("leaves a service's screens ability off a view that cannot read it", async ()
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:integrations:list") return view;
+      if (
+        channel === "inf:integrations:list" ||
+        channel === "inf:connector:pause" ||
+        channel === "inf:connector:remove"
+      )
+        return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -59,10 +65,14 @@ it("leaves a service's screens ability off a view that cannot read it", async ()
   const current = await connectClient(await at.join(), {
     changes: ["connector-services", SCREENS],
   });
-  expect(await older.invoke("inf:integrations:list", [])).toEqual({
+  const olderReads = {
     ...view,
     connectors: [{ ...view.connectors[0], abilities: ["read", "notes", "talk", "answer", "run"] }],
-  });
+  };
+  expect(await older.invoke("inf:integrations:list", [])).toEqual(olderReads);
+  expect(await older.invoke("inf:connector:pause", ["kiosk", true])).toEqual(olderReads);
+  expect(await older.invoke("inf:connector:remove", ["kiosk"])).toEqual(olderReads);
   expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  expect(await current.invoke("inf:connector:pause", ["kiosk", true])).toEqual(view);
   for (const one of [older, current]) await one.close();
 });

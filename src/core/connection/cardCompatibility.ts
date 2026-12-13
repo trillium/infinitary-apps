@@ -450,9 +450,12 @@ function devicesRead(channel: string, unread: readonly string[]): boolean {
   );
 }
 
+/** The integrations view: Settings → Integrations' list, and the answer to pausing or removing a connected service. */
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
-    (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
+    (channel === "inf:integrations" ||
+      channel.startsWith("inf:integrations:") ||
+      channel.startsWith("inf:connector:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("signInAttempt") ||
       unread.includes("connectors") ||

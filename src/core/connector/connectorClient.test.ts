@@ -13,7 +13,8 @@ import { ConnectorOutOfScope } from "./grants";
  * docs/connector.md, "A client of one project": a service the captain limited
  * to one project sees and presses that project's open cards and nothing else,
  * with no consent. The real store and tools run; the contract's own requests
- * are stood in by one table of cards, one board and one past card.
+ * are stood in by one table of cards, one board of the recorded tasks and
+ * one past card of each project.
  */
 
 const PICTURE = "shot-0123456789abcdef0123456789abcdef.png";
@@ -72,6 +73,11 @@ function start(): Connector {
         return open;
       case "inf:tasks:board":
         return board;
+      // The record's key index, which here holds the board's two tasks.
+      case "inf:tasks:keys": {
+        const keys = (args[0] as string[]).map((one) => one.toUpperCase());
+        return board.tasks.filter((one) => keys.includes(one.key));
+      }
       case "inf:cards:act":
         pressed.push({
           card: args[0] as string,

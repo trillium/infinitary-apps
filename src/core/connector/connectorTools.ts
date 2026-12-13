@@ -10,6 +10,8 @@ import {
   type ConsentKind,
 } from "@shared/connector";
 import { PRESS_SHOWN_MS } from "@shared/screens";
+import { foldForSearch } from "@shared/searchText";
+import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
@@ -79,8 +81,29 @@ type Card = {
 /** What the program the tools list is for may do, as the captain allowed it. */
 type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly ConsentKind[] };
 
+/** A task as the board, the key index and the closed history answer it. */
+type TaskRow = Pick<
+  TaskView,
+  "id" | "key" | "projectId" | "title" | "goal" | "status" | "activity" | "closedReason"
+>;
+
 const WORDS_CUT = 1200;
 const ROWS = 40;
+/** The longest key `inf:tasks:keys` takes. */
+const TASK_KEY_MAX = 64;
+
+const noTask = (key: string) => `No task ${key}; tasks searches every task by its key or words`;
+
+/** One task as tasks lists it: its state, and how it closed once it has. */
+function taskLine(task: TaskRow): Record<string, unknown> {
+  return {
+    key: task.key,
+    title: task.title,
+    status: task.status,
+    ...(task.closedReason ? { closed_reason: task.closedReason } : {}),
+    ...(task.activity ? { activity: task.activity } : {}),
+  };
+}
 /** The longest a firstmate or screens call waits for something new before it answers, in seconds. */
 const CALL_WAIT_SECONDS = 50;
 /** How long show_card waits for the screen to say it shows the card, in milliseconds. */
@@ -375,14 +398,19 @@ export class ConnectorTools {
     return all.filter((one) => one.taskId !== undefined && tasks.has(one.taskId));
   }
 
-  /** A past card a service reads, or null when it is not one of a client's project. */
+  /**
+   * A past card a service reads, or null when it is not one of a client's
+   * project. Its task is read by the key the past card carries, so a card of
+   * a task closed before the board's week is still its project's; a past
+   * card whose task record is gone carries no key and is never a client's.
+   */
   private async pastOf(id: string, service: string): Promise<PastCard | null> {
     const past = (await this.host.dispatch("inf:cards:past", [id])) as PastCard | null;
     const project = this.projectOf(service);
     if (!past || project === undefined) return past;
-    return past.taskId !== undefined && (await this.tasksIn(project)).has(past.taskId)
-      ? past
-      : null;
+    if (past.taskId === undefined || past.taskKey === undefined) return null;
+    const task = await this.byKey(past.taskKey);
+    return task?.id === past.taskId && task.projectId === project ? past : null;
   }
 
   private async openCard(id: string, service: string): Promise<Card> {
@@ -430,19 +458,81 @@ export class ConnectorTools {
     return open;
   }
 
-  private async taskId(key: string): Promise<string> {
-    const board = (await this.host.dispatch("inf:tasks:board", [])) as {
-      tasks: { id: string; key: string }[];
+  /** The task with exactly this key, open or closed at any age, from the record's key index. */
+  private async byKey(key: string): Promise<TaskRow | undefined> {
+    const wanted = key.trim();
+    if (!wanted || wanted.length > TASK_KEY_MAX) return undefined;
+    const found = (await this.host.dispatch("inf:tasks:keys", [[wanted]])) as TaskRow[];
+    return found.find((one) => one.key.toUpperCase() === wanted.toUpperCase());
+  }
+
+  private async taskOf(key: string): Promise<TaskRow> {
+    const found = await this.byKey(key);
+    if (!found) throw new ToolRefused(noTask(key));
+    return found;
+  }
+
+  /**
+   * Every task whose key, title or goal holds the words, open or closed at
+   * any age: the task with exactly that key first, then the board's live
+   * and recent rows, then the closed history the board no longer lists.
+   * Each read alone misses tasks: the history leaves out every row the board
+   * lists, and its newest-first cap can cut an older task whose key newer
+   * goals name.
+   */
+  private async findTasks(words: string): Promise<TaskRow[]> {
+    const needle = foldForSearch(words.trim());
+    if (!needle) return [];
+    const [keyed, board, older] = await Promise.all([
+      this.byKey(words),
+      this.host.dispatch("inf:tasks:board", []) as Promise<{ tasks: TaskRow[] }>,
+      this.host.dispatch("inf:tasks:search", [words]) as Promise<TaskRow[]>,
+    ]);
+    const onBoard = board.tasks.filter((one) =>
+      [one.key, one.title, one.goal ?? ""].some((field) => foldForSearch(field).includes(needle)),
+    );
+    const seen = new Set<string>();
+    return [...(keyed ? [keyed] : []), ...onBoard, ...older].filter((one) => {
+      if (seen.has(one.id)) return false;
+      seen.add(one.id);
+      return true;
+    });
+  }
+
+  /**
+   * Every card a task showed, open and past, newest first, as its record
+   * lists them. A client lists only a task of its project, and of its cards
+   * only those filed under that task: the record also lists the first mate's
+   * cards about the task, which belong to no project.
+   */
+  private async cardsOfTask(key: string, service: string): Promise<Record<string, unknown>[]> {
+    const task = await this.taskOf(key);
+    const project = this.projectOf(service);
+    if (project !== undefined && task.projectId !== project) throw new ToolRefused(noTask(key));
+    const detail = (await this.host.dispatch("inf:tasks:detail", [task.id])) as {
+      cards: TaskCardRow[];
     };
-    const found = board.tasks.find((one) => one.key.toLowerCase() === key.toLowerCase());
-    if (found) return found.id;
-    const searched = (await this.host.dispatch("inf:tasks:search", [key])) as {
-      id: string;
-      key: string;
-    }[];
-    const hit = searched.find((one) => one.key.toLowerCase() === key.toLowerCase());
-    if (!hit) throw new ToolRefused(`No task ${key}; tasks lists them`);
-    return hit.id;
+    let rows = detail.cards;
+    if (project !== undefined) {
+      const open = new Set((await this.cards(service)).map((one) => one.id));
+      const kept: TaskCardRow[] = [];
+      for (const row of rows) {
+        const filed =
+          row.state === "open"
+            ? open.has(row.id)
+            : (await this.pastOf(row.id, service))?.taskId === task.id;
+        if (filed) kept.push(row);
+      }
+      rows = kept;
+    }
+    return rows.slice(0, ROWS * 2).map((row) => ({
+      id: row.id,
+      kind: row.kind,
+      title: row.title,
+      state: row.state,
+      ...(row.ending ? { ending: row.ending } : {}),
+      at: new Date(row.at).toISOString(),
+    }));
   }
 
   /**
@@ -561,7 +651,7 @@ export class ConnectorTools {
     words: string,
     hints: { card?: string; task?: string; project?: string; files?: unknown; images?: unknown },
   ): Promise<void> {
-    const taskId = hints.task ? await this.taskId(hints.task) : undefined;
+    const taskId = hints.task ? (await this.taskOf(hints.task)).id : undefined;
     let projectId: string | undefined;
     if (hints.project) {
       const projects = (await this.host.dispatch("inf:projects:list", [])) as {
@@ -800,14 +890,21 @@ export class ConnectorTools {
         name: "cards",
         ability: "read",
         description:
-          "Open cards with their version. A card that has ended is read by its id with card.",
-        input: z.strictObject({ past: z.boolean().optional() }),
-        run: async (input: { past?: boolean }, caller) => {
+          "Open cards with their version. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
+        input: z.strictObject({ past: z.boolean().optional(), task: task.optional() }),
+        run: async (input: { past?: boolean; task?: string }, caller) => {
+          if (input.task)
+            return {
+              task: input.task,
+              cards: await this.cardsOfTask(input.task, caller.service),
+            };
+          if (input.past)
+            return {
+              note: "Past cards are listed by task: name a task's key as task. card reads a past card by its id.",
+            };
           const cards = await this.cards(caller.service);
           const client = this.projectOf(caller.service) !== undefined;
-          return input.past
-            ? { note: "Name a past card id to card to read it." }
-            : { cards: cards.slice(0, ROWS * 2).map((one) => cardSummary(one, client)) };
+          return { cards: cards.slice(0, ROWS * 2).map((one) => cardSummary(one, client)) };
         },
       }),
       t({
@@ -898,30 +995,24 @@ export class ConnectorTools {
       t({
         name: "tasks",
         ability: "read",
-        description: "The task board, or a search by words.",
+        description:
+          "The task board: live work and work closed this week. With search, every task whose key, title or goal holds the words, open, closed at any age or dropped; the task with exactly that key comes first.",
         input: z.strictObject({ search: text(200).optional() }),
         run: async (input: { search?: string }) => {
-          if (input.search) return this.host.dispatch("inf:tasks:search", [input.search]);
-          const board = (await this.host.dispatch("inf:tasks:board", [])) as {
-            tasks: { key: string; title: string; status: string; activity: string | null }[];
-          };
-          return {
-            tasks: board.tasks.slice(0, ROWS * 2).map((one) => ({
-              key: one.key,
-              title: one.title,
-              status: one.status,
-              ...(one.activity ? { activity: one.activity } : {}),
-            })),
-          };
+          const rows = input.search
+            ? await this.findTasks(input.search)
+            : ((await this.host.dispatch("inf:tasks:board", [])) as { tasks: TaskRow[] }).tasks;
+          return { tasks: rows.slice(0, ROWS * 2).map(taskLine) };
         },
       }),
       t({
         name: "task",
         ability: "read",
-        description: "One task by key: its goal, state and what it waits on.",
+        description:
+          "One task by key, open or closed at any age: its goal, state, what it waits on, how it closed and the cards it showed.",
         input: z.strictObject({ key: task }),
         run: async (input: { key: string }) =>
-          this.host.dispatch("inf:tasks:detail", [await this.taskId(input.key)]),
+          this.host.dispatch("inf:tasks:detail", [(await this.taskOf(input.key)).id]),
       }),
       t({
         name: "activity",
@@ -929,7 +1020,7 @@ export class ConnectorTools {
         description: "A crewmate's recent lines for one task.",
         input: z.strictObject({ key: task }),
         run: async (input: { key: string }) =>
-          this.host.dispatch("inf:tasks:crewmate", [await this.taskId(input.key)]),
+          this.host.dispatch("inf:tasks:crewmate", [(await this.taskOf(input.key)).id]),
       }),
       t({
         name: "knowledge",
@@ -1141,7 +1232,7 @@ export class ConnectorTools {
         input: z.strictObject({ key: task, words: text() }),
         run: async (input: { key: string; words: string }) => {
           const sent = (await this.host.dispatch("inf:task:steer", [
-            await this.taskId(input.key),
+            (await this.taskOf(input.key)).id,
             input.words,
           ])) as { ok: boolean; text?: string };
           if (!sent.ok) throw new ToolRefused(sent.text ?? "Refused.");
@@ -1155,7 +1246,7 @@ export class ConnectorTools {
         input: z.strictObject({ key: task }),
         run: async (input: { key: string }) => {
           const sent = (await this.host.dispatch("inf:task:interrupt", [
-            await this.taskId(input.key),
+            (await this.taskOf(input.key)).id,
           ])) as { ok: boolean; text?: string };
           if (!sent.ok) throw new ToolRefused(sent.text ?? "Refused.");
           return { task: input.key, interrupted: "yes" };
@@ -1232,7 +1323,7 @@ export class ConnectorTools {
               input.button,
               input.button === "stop" ? "Stop task" : "Drop task",
             );
-          const id = await this.taskId(input.key);
+          const id = (await this.taskOf(input.key)).id;
           const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as { status: string };
           if (
             (input.button === "stop" && detail.status !== "active") ||

@@ -48,6 +48,9 @@ The tool descriptions follow the program's own abilities and grants: a program w
 Answers on a reply need the answer ability, because giving a card's questions answers is answering cards: a program without it is not offered them in `reply`'s input, reads why in its description, and is refused with that reason if it sends them anyway, while its words alone still reach the thread.
 `talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
 `card` lists the pictures, demos and files a card carries by the names `card_media` reads, for a live card and for a past one; the pictures a window attaches to a choice are not served there.
+`tasks` lists the board, live work and work closed this week; with `search` it finds every task whose key, title or goal holds the words, open, closed at any age or dropped, which no one request answers: the task with exactly that key comes first from the key index (`inf:tasks:keys`), then the board's matches, then the closed work the board leaves out (`inf:tasks:search`), so newer tasks naming a key in their goals never push that key's own task past the history's 50 rows.
+Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
+`cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents
@@ -74,7 +77,8 @@ The host enforces the limit, never the program's own care:
 - `ConnectorStore.tick` keeps a client's abilities at `CLIENT_ABILITIES` (`read`, `answer`) and its grants empty, and refuses ticks of any other ability or consent; a file edited to say otherwise is read back the same way.
 - `Connector` lists and `ConnectorTools.call` serves only `CLIENT_TOOLS`: `card`, `cards`, `card_media`, `choose` and `done`.
   Its `holds` answers false for every consent kind, so it is never given a grant.
-- Every read goes through `ConnectorTools.cards(service)`, which keeps the cards whose `taskId` is a task of the project on the board, and `pastOf` does the same for a past card; a task the board does not list leaves its cards out.
+- Every read goes through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board; `pastOf` reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
+  `cards` with a task lists only a task of the project and, of its cards, only the open ones `cards(service)` keeps and the past ones `pastOf` keeps; another project's task is refused in the same words as a key no task has.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
 - A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.

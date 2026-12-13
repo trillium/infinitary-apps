@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "connector-task-search-by-key",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A program you connected finds any task by its key",
+      "body": "A program you connected in Settings, Integrations now finds every task whose key or words it searches for, whether the task is running, finished or dropped, however long ago, with the task of exactly that key first. It can also list every card a task showed, past ones included. Before, its search reached only older finished and dropped work, so it found nothing for a task still running or finished this week. A program limited to one project now reads that project's past cards at any age, and still nothing from other projects.",
+      "noPicture": "No screen changes: what a connected program reads through the MCP command changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

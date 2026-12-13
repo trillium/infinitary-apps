@@ -186,6 +186,9 @@ A journey stays when it needs what the browser layer cannot give the page: main 
 A seeded home holds no signed-in account: its core would check one against its provider, so a story about accounts writes their answers in the test, or stays a journey when it proves the core's own handling of them.
 A disconnected account, a row with no key saved, is seeded in the vault's own layout (`tests/e2e/accountFixtures.ts`), since its core checks nothing.
 
+The `browser` project draws in Chromium alone.
+A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
+
 ## The required typecheck
 
 `pnpm typecheck` runs the pinned tsrs checker in build mode through `scripts/typecheck.ts`, visiting the node, web and checked-JavaScript frame projects in `tsconfig.json`.

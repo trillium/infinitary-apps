@@ -36,10 +36,23 @@ export const ELEMENT_TYPES = new Set<string>([
 /** The slice of an htmlparser2 node the shape rules read. */
 export type DomNode = { type: string; data?: string; name?: string; children?: DomNode[] };
 
-/** Every visible text node under one element, joined - script and style excluded. */
-export function textOf(node: DomNode): string {
+/**
+ * A diagram's top-to-bottom drawing, hidden beside the wide one it repeats
+ * (`drawCardDiagrams`, ./cardDiagram): a reader of a card's words reads the figure once.
+ */
+export function isHiddenDrawing(node: { attribs?: Record<string, string> }): boolean {
+  return node.attribs?.["data-inf-drawing"] === "tall";
+}
+
+/** Every visible text node under one element, joined - script, style and a hidden drawing excluded. */
+export function textOf(node: DomNode & { attribs?: Record<string, string> }): string {
   if (node.type === ElementType.Text) return node.data ?? "";
-  if (!ELEMENT_TYPES.has(node.type) || NON_COPY.has(node.name?.toLowerCase() ?? "")) return "";
+  if (
+    !ELEMENT_TYPES.has(node.type) ||
+    NON_COPY.has(node.name?.toLowerCase() ?? "") ||
+    isHiddenDrawing(node)
+  )
+    return "";
   return (node.children ?? []).map(textOf).join(" ");
 }
 

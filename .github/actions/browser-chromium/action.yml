@@ -1,9 +1,12 @@
 name: Install the browser layer's Chromium
-description: Install the headless Chromium the vitest browser project draws the window in (docs/testing.md, "The browser layer").
+description: Install the headless Chromium the vitest browser project draws the window in (docs/testing.md, "The browser layer") and, when asked, the WebKit the tall step diagram test renders in beside it.
 inputs:
   working-directory:
     description: Checkout containing the installed dependencies.
     default: .
+  webkit:
+    description: Also install WebKit and its system packages, for jobs that run integration files (tests/tall-diagram-frames.test.ts).
+    default: "false"
 runs:
   using: composite
   steps:
@@ -11,3 +14,8 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       run: pnpm exec playwright install --only-shell chromium
+    - name: Install WebKit for the tall step diagram test
+      if: inputs.webkit == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: pnpm exec playwright install --with-deps webkit

@@ -682,3 +682,134 @@ describe("data that cannot be laid out", () => {
     ).toThrow("frame f contains no boxes");
   });
 });
+
+// FORK-116, part tall-step-diagrams: the same steps drawn top to bottom for a narrow card.
+describe("layoutDiagram, direction down", () => {
+  const step = (id: string, title: string, lines?: string[]): DiagramBox => ({
+    id,
+    title,
+    ...(lines ? { lines } : {}),
+    place: "plan",
+  });
+  const wire = (from: string, to: string, label?: string) => ({
+    id: `${from}->${to}`,
+    from,
+    to,
+    ...(label ? { label } : {}),
+  });
+  // A real five-step flow: write, then lint and test in parallel, then build, then ship.
+  const fiveSteps = {
+    boxes: [
+      step("write", "Write the change", ["edit the files"]),
+      step("lint", "Lint", ["biome and types"]),
+      step("test", "Test", ["unit files"]),
+      step("build", "Build", ["bundle the app"]),
+      step("ship", "Ship", ["push the branch"]),
+    ],
+    wires: [
+      wire("write", "lint"),
+      wire("write", "test"),
+      wire("lint", "build"),
+      wire("test", "build"),
+      wire("build", "ship"),
+    ],
+  };
+  const widthOf = (layout: DiagramLayout) =>
+    Math.max(...layout.boxes.map((box) => box.x + box.width)) -
+    Math.min(...layout.boxes.map((box) => box.x));
+
+  it("runs levels down, puts the parallel pair side by side at one height, and stays within 320 units with no warnings", () => {
+    const layout = layoutDiagram({ ...fiveSteps, direction: "down" });
+    expect(layout.allWarnings).toEqual([]);
+    const [write, lint, test, build, ship] = ["write", "lint", "test", "build", "ship"].map((id) =>
+      boxNamed(layout, id),
+    );
+    if (!write || !lint || !test || !build || !ship) throw new Error("missing box");
+    expect(lint.y).toBe(test.y);
+    expect(lint.height).toBe(test.height);
+    expect(lint.x).toBeLessThan(test.x);
+    expect(lint.width).toBeGreaterThanOrEqual(120);
+    expect(write.y + write.height).toBeLessThan(lint.y);
+    expect(lint.y + lint.height).toBeLessThan(build.y);
+    expect(build.y + build.height).toBeLessThan(ship.y);
+    expect(widthOf(layout)).toBeLessThanOrEqual(296);
+    for (const laid of layout.wires)
+      for (const point of [laid.start, laid.end, ...laid.bends])
+        expect(point.x).toBeLessThanOrEqual(boxNamed(layout, "write").x + 296);
+    expect(layout.boxes.map((box) => box.stepLabel)).toEqual(["1", "2a", "2b", "3", "4"]);
+  });
+
+  it("stacks a level's steps in order, labelled 2a, 2b, 2c, when each would get under 120 units", () => {
+    const layout = layoutDiagram({
+      direction: "down",
+      boxes: [step("a", "Start"), step("b", "Alpha"), step("c", "Bravo"), step("d", "Charlie")],
+      wires: [wire("a", "b"), wire("a", "c"), wire("a", "d")],
+    });
+    const [b, c, d] = ["b", "c", "d"].map((id) => boxNamed(layout, id));
+    if (!b || !c || !d) throw new Error("missing box");
+    expect([b.stepLabel, c.stepLabel, d.stepLabel]).toEqual(["2a", "2b", "2c"]);
+    expect(new Set([b.x, c.x, d.x]).size).toBe(1);
+    expect(b.y + b.height).toBeLessThan(c.y);
+    expect(c.y + c.height).toBeLessThan(d.y);
+  });
+
+  it("stacks asides below the steps at the left margin", () => {
+    const layout = layoutDiagram({
+      direction: "down",
+      boxes: [
+        step("a", "First"),
+        step("b", "Second"),
+        { id: "n1", title: "A note", place: "aside" },
+        { id: "n2", title: "Another note", place: "aside" },
+      ],
+      wires: [wire("a", "b")],
+    });
+    const [a, b, n1, n2] = ["a", "b", "n1", "n2"].map((id) => boxNamed(layout, id));
+    if (!a || !b || !n1 || !n2) throw new Error("missing box");
+    expect(n1.x).toBe(a.x);
+    expect(n1.y).toBeGreaterThan(b.y + b.height);
+    expect(n2.y).toBeGreaterThan(n1.y + n1.height);
+  });
+
+  // FORK-116 review: a wire that goes around a box needs room beside the column, or the drawing passes 320 units.
+  it("keeps wires that skip a level, go around stacked steps, or join an aside within the wire lane", () => {
+    const layout = layoutDiagram({
+      direction: "down",
+      boxes: [
+        step("a", "Start"),
+        step("b", "Alpha"),
+        step("c", "Bravo"),
+        step("d", "Charlie"),
+        step("e", "Finish"),
+        { id: "n", title: "A note", place: "aside" },
+      ],
+      wires: [
+        wire("a", "b"),
+        wire("a", "c"),
+        wire("a", "d"),
+        wire("b", "e"),
+        wire("c", "e"),
+        wire("d", "e"),
+        wire("a", "e"),
+        wire("a", "n"),
+      ],
+    });
+    const xs = [
+      ...layout.boxes.flatMap((box) => [box.x, box.x + box.width]),
+      // A routed wire's detour corners are only in its path.
+      ...layout.wires.flatMap((laid) =>
+        (laid.path.match(/-?\d+(?:\.\d+)?/g) ?? [])
+          .map(Number)
+          .filter((_, index) => index % 2 === 0),
+      ),
+    ];
+    // Crossings are notes; a box overlap or a wire through a box would carry a fault.
+    expect(layout.allWarnings.filter((warning) => warning.fault !== undefined)).toEqual([]);
+    expect(Math.max(...xs) - Math.min(...xs) + 24).toBeLessThanOrEqual(320);
+  });
+
+  it("leaves the left-to-right layout as it was when no direction is given", () => {
+    const across = layoutDiagram(fiveSteps);
+    expect(widthOf(across)).toBeGreaterThan(500);
+  });
+});

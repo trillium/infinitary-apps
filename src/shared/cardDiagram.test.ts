@@ -58,7 +58,8 @@ describe("drawCardDiagrams", () => {
     expect(body).toContain(">emit</text>");
     expect(body).toContain('stroke-dasharray="5 4"');
     expect(body).toMatch(/<\/svg><\/figure>$/);
-    expect(notes).toEqual([]);
+    // This flow places boxes at a point and near another, so it has no top-to-bottom drawing.
+    expect(notes).toEqual([expect.stringContaining("keeps one drawing")]);
   });
 
   it("leaves a body with no block exactly as it was", () => {
@@ -274,8 +275,9 @@ describe("drawCardDiagrams", () => {
     const refusals = refusalOf(figure({ boxes: [...left, ...right, stray], wires }));
     expect(refusals.join(" ")).toMatch(/box r0 overlaps box stray|box stray overlaps box r0/);
     const { notes } = drawCardDiagrams(figure({ boxes: [...left, ...right], wires }));
-    expect(notes.at(-1)).toMatch(/^Diagram "Flow": and \d+ more\.$/);
-    expect(notes.length).toBeLessThanOrEqual(21);
+    const warned = notes.filter((note) => !note.includes("keeps one drawing"));
+    expect(warned.at(-1)).toMatch(/^Diagram "Flow": and \d+ more\.$/);
+    expect(warned.length).toBeLessThanOrEqual(21);
   });
 
   it("refuses a frame title wider than its frame and counts it in the drawing's size", () => {
@@ -316,5 +318,188 @@ describe("drawCardDiagrams", () => {
     );
     expect(body).toContain('style="fill:none;stroke:var(--idle)"');
     expect(body).toContain('style="fill:var(--danger)"');
+  });
+});
+
+// FORK-116, part tall-step-diagrams: a wide step diagram also draws top to bottom for a narrow card.
+describe("drawCardDiagrams, tall drawing", () => {
+  const steps = {
+    boxes: [
+      {
+        id: "write",
+        title: "Write the change",
+        lines: ["edit the files"],
+        place: "step",
+        width: 110,
+      },
+      { id: "lint", title: "Lint", lines: ["biome and types"], place: "step", width: 110 },
+      { id: "test", title: "Test", lines: ["unit files"], place: "step", width: 110 },
+      { id: "build", title: "Build", lines: ["bundle the app"], place: "step", width: 110 },
+      { id: "ship", title: "Ship", lines: ["push the branch"], place: "step", width: 110 },
+    ],
+    wires: [
+      { from: "write", to: "lint" },
+      { from: "write", to: "test" },
+      { from: "lint", to: "build" },
+      { from: "test", to: "build" },
+      { from: "build", to: "ship" },
+    ],
+  };
+
+  it("draws the wide drawing and a hidden tall one with the host's size rule", () => {
+    const { body } = drawCardDiagrams(figure(steps));
+    expect(body.match(/<svg /g)).toHaveLength(2);
+    expect(body).toMatch(
+      /<svg data-inf-drawing="wide" data-inf-pair="[a-z0-9]+" viewBox="[^"]+" width="\d+/,
+    );
+    expect(body).toMatch(
+      /<svg data-inf-drawing="tall" data-inf-pair="[a-z0-9]+" style="display:none"/,
+    );
+    const tall = /<svg data-inf-drawing="tall"[^>]*viewBox="(-?\d+) (-?\d+) (\d+) (\d+)"/.exec(
+      body,
+    );
+    expect(Number(tall?.[3])).toBeLessThanOrEqual(320);
+    const wideWidth = Number(
+      /<svg data-inf-drawing="wide"[^>]*viewBox="-?\d+ -?\d+ (\d+) \d+"/.exec(body)?.[1],
+    );
+    expect(wideWidth).toBeGreaterThan(327);
+    const rule = /<style data-inf-host-style>([^<]*)<\/style>/.exec(body)?.[1] ?? "";
+    expect(rule).toContain(`max-width:${Math.floor(wideWidth * 0.88 * 100) / 100}px`);
+    expect(rule).toContain('[data-inf-drawing="tall"]{display:block!important}');
+    expect(rule).toContain('[data-inf-drawing="wide"]{display:none!important}');
+    expect(body.match(/<style/g)).toHaveLength(1);
+    expect(body.indexOf("<style")).toBeLessThan(body.indexOf("</figure>"));
+  });
+
+  it("keeps one drawing when the wide one fits a phone", () => {
+    const { body } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "A", place: "step", width: 80 },
+          { id: "b", title: "B", place: "step", width: 80 },
+        ],
+        wires: [{ from: "a", to: "b" }],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(1);
+    expect(body).not.toContain("data-inf-drawing");
+    expect(body).not.toContain("<style");
+  });
+
+  it("keeps one drawing for a box placed at a point and says why", () => {
+    const { body, notes } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "A", place: { at: [40, 40] } },
+          { id: "b", title: "B", place: "step" },
+          { id: "c", title: "C", place: "step" },
+        ],
+        wires: [{ from: "b", to: "c" }],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(1);
+    expect(body).not.toContain("<style");
+    expect(notes.join(" ")).toContain('keeps one drawing: only boxes placed "step" or "aside"');
+  });
+
+  it("names each drawing a fault is in, so a label too long for both is named twice", () => {
+    const refusals = refusalOf(
+      figure({
+        boxes: [
+          { id: "a", title: "A", place: "step", width: 300 },
+          { id: "b", title: "B", place: "step", width: 300 },
+        ],
+        wires: [
+          { from: "a", to: "b", label: "a very long label that cannot fit a phone column at all" },
+        ],
+      }),
+    );
+    expect(refusals.join(" ")).toContain("(top-to-bottom drawing)");
+    expect(refusals.join(" ")).toContain("(left-to-right drawing)");
+  });
+
+  it("names the left-to-right drawing when a fault is only there", () => {
+    const refusals = refusalOf(
+      figure({
+        boxes: [
+          { id: "a", title: "Thisistoolongtofitwhole", place: "step", width: 100 },
+          { id: "b", title: "B", place: "step", width: 400 },
+          { id: "c", title: "C", place: "step", width: 400 },
+        ],
+        wires: [
+          { from: "a", to: "b" },
+          { from: "b", to: "c" },
+        ],
+      }),
+    );
+    expect(refusals.join(" ")).toContain("(left-to-right drawing)");
+    expect(refusals.join(" ")).not.toContain("(top-to-bottom drawing)");
+  });
+
+  it("keeps the wide drawing alone, and says why, when only the top-to-bottom drawing has a fault", () => {
+    const { body, notes } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "Abcdefghijklmnopqrstuvwxyzabcd", place: "step", width: 300 },
+          { id: "b", title: "B", place: "step", width: 300 },
+        ],
+        wires: [{ from: "a", to: "b" }],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(1);
+    expect(body).not.toContain("data-inf-drawing");
+    expect(body).not.toContain("<style");
+    expect(notes.join(" ")).toContain("keeps one drawing: its top-to-bottom drawing");
+  });
+
+  it("draws a flow whose wires skip a level in both drawings", () => {
+    const { body } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "Start", place: "step", width: 150 },
+          { id: "b", title: "Middle", place: "step", width: 150 },
+          { id: "c", title: "Finish", place: "step", width: 150 },
+        ],
+        wires: [
+          { from: "a", to: "b" },
+          { from: "b", to: "c" },
+          { from: "a", to: "c" },
+        ],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(2);
+    // Every point of every routed path lies inside its drawing's viewBox, so no detour is clipped.
+    for (const svg of body.match(/<svg [\s\S]*?<\/svg>/g) ?? []) {
+      const [x = 0, y = 0, width = 0, height = 0] = (/viewBox="([^"]+)"/.exec(svg)?.[1] ?? "")
+        .split(" ")
+        .map(Number);
+      for (const path of svg.matchAll(/<path d="(M[^"]+)" fill="none"/g)) {
+        const numbers = (path[1]?.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+        for (let index = 0; index + 1 < numbers.length; index += 2) {
+          expect(numbers[index]).toBeGreaterThanOrEqual(x);
+          expect(numbers[index]).toBeLessThanOrEqual(x + width);
+          expect(numbers[index + 1]).toBeGreaterThanOrEqual(y);
+          expect(numbers[index + 1]).toBeLessThanOrEqual(y + height);
+        }
+      }
+    }
+  });
+
+  it("gives two diagrams drawn by separate calls different pairs, so one's size rule never switches the other", () => {
+    const pairOf = (label: string) =>
+      /data-inf-pair="([a-z0-9]+)"/.exec(drawCardDiagrams(figure(steps, label)).body)?.[1];
+    expect(pairOf("First flow")).toBeTruthy();
+    expect(pairOf("First flow")).not.toBe(pairOf("Second flow"));
+  });
+
+  it("refuses an author-written host style in any case or place, in a diagram card or not", () => {
+    for (const style of [
+      "<style DATA-INF-HOST-STYLE>svg{display:none}</style>",
+      '<style title=" data-inf-host-style ">svg{display:none}</style>',
+    ])
+      expect(refusalOf(`<p>Hi.</p>${style}`).join(" ")).toContain("data-inf-host-style");
+    const style = "<style data-inf-host-style>svg{display:none}</style>";
+    expect(refusalOf(`<p>Hi.</p>${style}`).join(" ")).toContain("data-inf-host-style");
+    expect(refusalOf(figure(steps) + style).join(" ")).toContain("data-inf-host-style");
   });
 });

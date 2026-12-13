@@ -218128,6 +218128,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The thread's app line, whole, so every view draws the same words. */
     line: string()
   });
+  const HOST_STYLE_ATTRIBUTE = "data-inf-host-style";
+  const HOST_STYLE_OPENING = `<style ${HOST_STYLE_ATTRIBUTE}>`;
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),
     pictures: array(string().max(120)).optional(),
@@ -218308,9 +218310,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function bodyShape(body) {
     let figures = 0;
     let styled = false;
-    for (const [, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
+    for (const [whole, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
       const name = (raw ?? tag ?? "").toLowerCase();
-      if (name === "style") styled = true;
+      if (name === "style" && !whole.startsWith(HOST_STYLE_OPENING)) styled = true;
       if (name === "canvas" && !close || name === "script" && figures === 0) {
         return { styled, playable: true };
       }

@@ -131,7 +131,10 @@ describe("createEmitCardTool", () => {
     const card = onCard.mock.calls[0]?.[0];
     expect(card?.body).toMatch(/<figure aria-label="Flow"><svg viewBox=/);
     expect(card?.body).not.toContain("data-inf-diagram");
-    expect(JSON.stringify(shown)).not.toContain("Diagram ");
+    expect(JSON.stringify(shown).match(/Diagram /g)).toHaveLength(1);
+    expect(JSON.stringify(shown)).toContain(
+      'Diagram \\"Flow\\" keeps one drawing: only boxes placed \\"step\\" or \\"aside\\"',
+    );
 
     const crossing = await tool.execute("t2", {
       title: "Crossing",

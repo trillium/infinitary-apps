@@ -1040,6 +1040,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DIAGRAM_MAX_WIDTH: record(
       "a full-width card figure is 750 units, and wider type would draw under 11 px; give boxes a smaller width, place them in rows or split the figure, as the refusal says",
     ),
+    DIAGRAM_TALL_MAX_WIDTH: record(
+      "a phone column is 288 units on a 360 dp phone, and wider type would draw under 11 px; shorten the wire labels or titles or split the figure, as the refusal says",
+    ),
     MAX_BOX_LINES: record(
       "the approved plan gives a box a title and up to six lines; put the rest in the card's own words or split the box, as the refusal says",
     ),
@@ -1284,6 +1287,7 @@ export const BASELINE: Record<string, Record<string, string>> = {
     SIDE_PORT_MAX_DROP: "a side's first wire port sits at most 31 pixels below the top of a tall box; a taller box still takes its wires",
   },
   "src/shared/glimmervoidLayout/layout.ts": {
+    TALL_MIN_SIDE_BY_SIDE_WIDTH: "a top-to-bottom drawing puts a level's steps side by side only when each gets 120 units, the approved plan's number for a readable box, and stacks them otherwise",
     TITLE_FIT_WIDTH_MAX: "the warning for a cut title names a fitting width up to 960; past that it says only that the title is cut, so shorten it",
   },
   "src/shared/glimmervoidLayout/types.ts": {

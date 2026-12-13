@@ -829,10 +829,12 @@ Copy both into one folder under `~/.talon/user/`.
   The words are not the app's labels, so rewording a label never changes what a person says.
   The generator fails on a generated command with no entry, two entries with the same words, an entry that starts with a verb (go, show, open, move, focus, find and the like), ends in cancel, canceled or castle (the abort hook's words in the captain's setup), or is a key word Talon already presses (page up, escape, tab).
   A command that opens a field and has a key that works while typing takes the words said after it, typed with no Enter: "card find <words>".
-  The four choice keys are spoken as the captain's setup already speaks a menu's items, "choose <number>" or "choosing <number>": the app's context overrides the setup's `user.choose` action (`infinitary.py`) to press ⌘1 to ⌘4, and a number past four does nothing.
+  The four choice keys are one rule, "choice <number>" (`choice <number_small>`, Talon's number capture, as the captain's own Talon setup speaks them), not four table entries.
+  It calls `user.infinitary_card_choice`, which `infinitary.py` declares with no body and, inside the app only, answers by pressing the Vim preset's keys for `cards.choice-1` to `cards.choice-4` (⌘1 to ⌘4); any other number presses nothing, and the generator fails when one of those four ids is gone or loses its key.
+  The action's name differs from the `user.infinitary_choice` a hand-made Infinitary folder may declare, since Talon refuses an action two modules declare.
   The catch-all is the community's "please <words>", which opens command search with the words typed (`tag(): user.command_search`, whose action `infinitary.py` gives the app: ⌘K, then the text).
 - **Detecting the window.**
-  Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the context both files hold is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the fork's packaged `.dev` build.
+  Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the context both files hold is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the `.dev` id the fork's installed builds report.
   It reads the app, not one window, so every Infinitary window takes the commands; no command fires in another app, and the file is for a Mac (`os: mac`).
 - **When not typing.**
   Talon cannot see whether a text field has focus, so the file never sends a key that works only when not typing.

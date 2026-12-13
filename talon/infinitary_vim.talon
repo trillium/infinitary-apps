@@ -5,6 +5,7 @@
 # A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.
 # Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.
 # The movement commands (item left, item top and the like) press their own arrow, Home, End or page key where focus is instead.
+# choice <number> presses the shown card's choice of that number, one to four; any other number presses nothing.
 # Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.
 #
 # Left out:
@@ -23,6 +24,9 @@ app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
 os: mac
 -
 tag(): user.command_search
+
+choice <number_small>:
+    user.infinitary_card_choice(number_small)
 
 message focus:
     key(cmd-l)

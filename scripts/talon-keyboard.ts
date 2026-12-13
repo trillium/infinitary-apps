@@ -279,7 +279,7 @@ export function talonCommands(
   const searchKeys = typingSafe("commands.search");
   if (searchKeys === null) throw new Error("The Vim preset gives command search no key that works while typing");
 
-  // The four choice keys are spoken by the captain's own menu rule, `(choose | choosing) <number_small>`, whose action `user.choose` infinitary.py overrides inside the app, so they take no table words.
+  // The four choice keys take no table words: one rule, `choice <number_small>`, speaks them over Talon's number capture as the captain's own Talon setup does, and its action presses the key read here, so renaming one of these ids fails the generator instead of silencing a choice.
   const choiceKeys: Record<number, string> = {};
   for (const n of [1, 2, 3, 4]) {
     const keys = typingSafe(`cards.choice-${n}`);
@@ -342,6 +342,14 @@ export function talonCommands(
 /** The context both generated files hold, so no command or action fires outside the app. */
 const CONTEXT_LINES = [`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"];
 
+/**
+ * The action `choice <number_small>` calls. Its name is not the
+ * `user.infinitary_choice` a hand-made Infinitary folder may declare, since
+ * Talon refuses an action two modules declare and would drop one folder's
+ * Python while both are installed.
+ */
+const CHOICE_ACTION = "infinitary_card_choice";
+
 /** The .talon file. */
 export function talonFile(modules: KeyboardModules, extra: Extra): string {
   const { commands, skipped } = talonCommands(modules, extra);
@@ -353,11 +361,15 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
     "# A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.",
     "# Such a command opens command search and types its name for you to choose, so a search that did not open sends nothing.",
     "# The movement commands (item left, item top and the like) press their own arrow, Home, End or page key where focus is instead.",
+    "# choice <number> presses the shown card's choice of that number, one to four; any other number presses nothing.",
     "# Command search also finds a command by its English words, so the by-name commands work in any language the app is set to.",
     ...(skipped.length ? ["#", "# Left out:", ...skipped.map((s) => `#   ${s.label} (${s.id}): ${s.why}`)] : []),
     ...CONTEXT_LINES,
     "-",
     "tag(): user.command_search",
+    "",
+    "choice <number_small>:",
+    `    user.${CHOICE_ACTION}(number_small)`,
     "",
   ];
   for (const c of commands) {
@@ -371,12 +383,26 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
   return lines.join("\n");
 }
 
-/** The Python file that gives the community's command search tag its action inside the app: ⌘K, then the words typed, nothing sent. */
+/**
+ * The Python file: inside the app it gives the community's command search tag
+ * its action (⌘K, then the words typed, nothing sent) and presses a card's
+ * choice key for `choice <number_small>`. The choice action is declared with
+ * no body of its own, so outside the app it does nothing.
+ */
 export function talonPython(modules: KeyboardModules, extra: Extra): string {
   const { searchKeys, choiceKeys } = talonCommands(modules, extra);
   return [
     "# Written by node scripts/talon-keyboard.ts. Do not edit by hand. Fork only (docs/keyboard.md, \"Talon voice commands\").",
-    "from talon import Context, actions",
+    "from talon import Context, Module, actions",
+    "",
+    "mod = Module()",
+    "",
+    "",
+    "@mod.action_class",
+    "class Actions:",
+    `    def ${CHOICE_ACTION}(number: int):`,
+    '        """Press the shown Infinitary card\'s choice of this number, one to four"""',
+    "",
     "",
     "ctx = Context()",
     "ctx.matches = r\"\"\"",
@@ -386,10 +412,10 @@ export function talonPython(modules: KeyboardModules, extra: Extra): string {
     "",
     '@ctx.action_class("user")',
     "class UserActions:",
-    "    def choose(number_small: int):",
+    `    def ${CHOICE_ACTION}(number: int):`,
     `        keys = {${Object.entries(choiceKeys).map(([n, k]) => `${n}: "${k}"`).join(", ")}}`,
-    "        if number_small in keys:",
-    "            actions.key(keys[number_small])",
+    "        if number in keys:",
+    "            actions.key(keys[number])",
     "",
     '    def command_search(command: str = ""):',
     `        actions.key("${searchKeys}")`,

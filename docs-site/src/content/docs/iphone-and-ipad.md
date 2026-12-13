@@ -42,6 +42,7 @@ Only join your own computer.
 When the first mate names a card by its id in the conversation or in a card's thread, such as `card-fm-165-fe1b84`, the id is a link while your computer still keeps that card.
 Tap it to bring a card forward, bring a card you put aside back, or open one that has ended.
 An id your computer does not keep stays plain words.
+A task's key in those words, such as `FORK-26`, is a link too: tap it to open that task's record.
 
 ## Look around a sample
 

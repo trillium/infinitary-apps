@@ -129,6 +129,7 @@ try {
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
   const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const { cardIdsIn, cardIdParts } = await runner.import<typeof import("../src/shared/cardRefs.ts")>(join(REPO_ROOT, "src/shared/cardRefs.ts"));
+  const { taskKeyParts } = await runner.import<typeof import("../src/shared/taskKeys.ts")>(join(REPO_ROOT, "src/shared/taskKeys.ts"));
   const outputs = {
     "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
@@ -200,6 +201,7 @@ try {
    */
   function cardIdReadings() {
     const known = new Set(["card-fm-165-fe1b84", "card-d649bbea-ask-fork-pr-short-name-links", "card-fm-157-5404fe"]);
+    const listed = new Set(["FORK-26", "INF-1524"]);
     return [
       "Plan card card-fm-165-fe1b84 is up; nothing was changed.",
       "Answer on card-fm-157-5404fe: the batch is held. Then card-fm-157-5404fe. again, and (card-fm-165-fe1b84).",
@@ -207,12 +209,15 @@ try {
       "See https://example.com/card-fm-165-fe1b84 and card-fm-165-fe1b84 itself.",
       "xcard-fm-165-fe1b84, Card-fm-165-fe1b84, card-fm-165-fe1b84_x and card-fm-165-fe1b84-x are not ids it keeps.",
       "Two lines\ncard-fm-157-5404fe\nend",
+      "FORK-26 draws tiles, INF-1524 opened a record and ZZZ-9 is no task; FORK-26-plan and xFORK-26 name none.",
+      "Card card-fm-157-5404fe answers FORK-26, https://example.com/FORK-26 stays one address.",
       "No ids here.",
     ].map((text) => {
       const kept = cardIdsIn(text).filter((id) => known.has(id));
-      return { text, ids: cardIdsIn(text), kept, parts: splitCardBodyUrls(text).flatMap((part) =>
+      return { text, ids: cardIdsIn(text), kept, keys: [...listed], parts: splitCardBodyUrls(text).flatMap((part) =>
         part.type === "url" ? [{ type: "url", value: part.value }]
-          : cardIdParts(part.value, (id) => kept.includes(id)).map((piece) => "card" in piece ? { type: "card", value: piece.card } : { type: "text", value: piece.text })) };
+          : cardIdParts(part.value, (id) => kept.includes(id)).flatMap((piece) => "card" in piece ? [{ type: "card", value: piece.card }]
+            : taskKeyParts(piece.text, (key) => listed.has(key)).map((word) => "key" in word ? { type: "key", value: word.key } : { type: "text", value: word.text }))) };
     });
   }
   /** INF-3830 piece 2: the computer's rails read as one column, left top to right bottom, for the phone's panel order to replay. */

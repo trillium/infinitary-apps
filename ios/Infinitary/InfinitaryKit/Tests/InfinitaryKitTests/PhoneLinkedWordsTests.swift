@@ -34,6 +34,7 @@ struct PhoneLinkedWordsTests {
         let text: String
         let ids: [String]
         let kept: [String]
+        let keys: [String]
         let parts: [Piece]
     }
 
@@ -43,16 +44,18 @@ struct PhoneLinkedWordsTests {
         let url = try #require(Bundle.module.url(forResource: "PhoneCardIds.generated", withExtension: "json", subdirectory: "Fixtures"))
         let readings = try JSONDecoder().decode([CardReading].self, from: Data(contentsOf: url))
         #expect(readings.contains { !$0.kept.isEmpty } && readings.contains { $0.ids.count > $0.kept.count })
+        #expect(readings.contains { $0.parts.contains { $0.type == "key" } })
         for reading in readings {
             #expect(PhoneLinkedWords.cardIds(in: reading.text) == reading.ids, "\(reading.text)")
             let expected = reading.parts.map { piece -> PhoneLinkedWords.Part in
                 switch piece.type {
                 case "url": .address(piece.value)
                 case "card": .card(piece.value)
+                case "key": .key(piece.value)
                 default: .text(piece.value)
                 }
             }
-            #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept)) == expected, "\(reading.text)")
+            #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept), keys: Set(reading.keys)) == expected, "\(reading.text)")
         }
     }
 
@@ -72,7 +75,7 @@ struct PhoneLinkedWordsTests {
     @Test func offersEachLinkOnceInTheOrderTheLineWritesThem() {
         let line = "See card-fm-165-fe1b84, then https://www.charts.noaa.gov/ChartCatalog/ and card-fm-165-fe1b84 again."
         #expect(PhoneLinkedWords.targets(line, cards: ["card-fm-165-fe1b84"])
-            == ["card-fm-165-fe1b84", "https://www.charts.noaa.gov/ChartCatalog/"])
-        #expect(PhoneLinkedWords.targets(line, cards: []) == ["https://www.charts.noaa.gov/ChartCatalog/"])
+            == [.card("card-fm-165-fe1b84"), .address("https://www.charts.noaa.gov/ChartCatalog/")])
+        #expect(PhoneLinkedWords.targets(line, cards: []) == [.address("https://www.charts.noaa.gov/ChartCatalog/")])
     }
 }

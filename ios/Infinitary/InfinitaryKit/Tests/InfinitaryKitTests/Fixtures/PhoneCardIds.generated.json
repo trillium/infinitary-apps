@@ -7,6 +7,10 @@
     "kept": [
       "card-fm-165-fe1b84"
     ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
     "parts": [
       {
         "type": "text",
@@ -31,6 +35,10 @@
     "kept": [
       "card-fm-157-5404fe",
       "card-fm-165-fe1b84"
+    ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
     ],
     "parts": [
       {
@@ -73,6 +81,10 @@
     "kept": [
       "card-d649bbea-ask-fork-pr-short-name-links"
     ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
     "parts": [
       {
         "type": "text",
@@ -95,6 +107,10 @@
     ],
     "kept": [
       "card-fm-165-fe1b84"
+    ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
     ],
     "parts": [
       {
@@ -125,6 +141,10 @@
       "card-fm-165-fe1b84-x"
     ],
     "kept": [],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
     "parts": [
       {
         "type": "text",
@@ -139,6 +159,10 @@
     ],
     "kept": [
       "card-fm-157-5404fe"
+    ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
     ],
     "parts": [
       {
@@ -156,9 +180,83 @@
     ]
   },
   {
+    "text": "FORK-26 draws tiles, INF-1524 opened a record and ZZZ-9 is no task; FORK-26-plan and xFORK-26 name none.",
+    "ids": [],
+    "kept": [],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
+    "parts": [
+      {
+        "type": "key",
+        "value": "FORK-26"
+      },
+      {
+        "type": "text",
+        "value": " draws tiles, "
+      },
+      {
+        "type": "key",
+        "value": "INF-1524"
+      },
+      {
+        "type": "text",
+        "value": " opened a record and ZZZ-9 is no task; FORK-26-plan and xFORK-26 name none."
+      }
+    ]
+  },
+  {
+    "text": "Card card-fm-157-5404fe answers FORK-26, https://example.com/FORK-26 stays one address.",
+    "ids": [
+      "card-fm-157-5404fe"
+    ],
+    "kept": [
+      "card-fm-157-5404fe"
+    ],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
+    "parts": [
+      {
+        "type": "text",
+        "value": "Card "
+      },
+      {
+        "type": "card",
+        "value": "card-fm-157-5404fe"
+      },
+      {
+        "type": "text",
+        "value": " answers "
+      },
+      {
+        "type": "key",
+        "value": "FORK-26"
+      },
+      {
+        "type": "text",
+        "value": ", "
+      },
+      {
+        "type": "url",
+        "value": "https://example.com/FORK-26"
+      },
+      {
+        "type": "text",
+        "value": " stays one address."
+      }
+    ]
+  },
+  {
     "text": "No ids here.",
     "ids": [],
     "kept": [],
+    "keys": [
+      "FORK-26",
+      "INF-1524"
+    ],
     "parts": [
       {
         "type": "text",

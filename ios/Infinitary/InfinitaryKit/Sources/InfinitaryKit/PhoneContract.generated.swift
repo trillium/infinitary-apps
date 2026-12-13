@@ -514,6 +514,10 @@ public enum PhoneAddressRule {
     public static let openMax = 4096
 }
 
+public enum PhoneTaskKeyRule {
+    public static let pattern = "(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])"
+}
+
 public enum PhoneDiagnosticEvent: String, Sendable, CaseIterable {
     case `launch` = "ios_launch"
     case `opened` = "ios_opened"

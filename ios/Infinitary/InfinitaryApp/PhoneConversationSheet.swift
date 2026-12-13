@@ -108,6 +108,7 @@ struct PhoneConversationSheet: View {
     let landing: String?
     let openCard: (String) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var position: String?
     @State private var pending: String?
 
@@ -141,6 +142,8 @@ struct PhoneConversationSheet: View {
             position = landing ?? model.place ?? model.shown(session.lastTurn).first?.id
         }
         .onDisappear { model.place = position }
+        // A task's key pressed in a reply opens its record on Tasks, so the Conversation steps away as it does for a card.
+        .onChange(of: messageContext?.openTask) { _, key in if key != nil { dismiss() } }
         // Read on opening, again whenever the newest rounds changed or the project focus moved, once the computer is
         // back in reach after a read that could not finish, and for a reading the composer started afresh while the
         // sheet stayed up.

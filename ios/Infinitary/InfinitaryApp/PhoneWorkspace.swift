@@ -48,8 +48,13 @@ extension EnvironmentValues {
             return
         }
         Task {
-            try? await session.readPast(id)
-            guard session.pastCards.contains(where: { $0.id == id }) else { return }
+            // A read that failed, such as one made out of reach, says nothing about the card: only an answer with no card
+            // means it went between the read that named it and the tap.
+            do { try await session.readPast(id) } catch { return }
+            guard session.pastCards.contains(where: { $0.id == id }) else {
+                session.changeNotice = PhoneChangeNotice(words: PhoneMessages.cardLinkGone())
+                return
+            }
             beforeShow?()
             pastCard = id
         }

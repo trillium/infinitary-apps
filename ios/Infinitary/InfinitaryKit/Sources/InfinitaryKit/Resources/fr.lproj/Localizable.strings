@@ -4319,6 +4319,7 @@
 "settingsConnectorAbilityNotes" = "Déposer des notes dans la boîte de réception";
 "settingsConnectorAbilityRead" = "Lire vos cartes, tâches et conversation";
 "settingsConnectorAbilityRun" = "Démarrer, arrêter et mettre des tâches en file";
+"settingsConnectorAbilityScreens" = "Voir quelle carte chaque écran affiche et en mettre une au premier plan";
 "settingsConnectorAbilityTalk" = "Parler à votre second et à votre équipage";
 "settingsConnectorCardAllow" = "Autoriser";
 "settingsConnectorCardFrom" = "Ses changements apparaissent comme De %1$@. Réglages, Intégrations le liste, avec Mettre en pause et Retirer.";

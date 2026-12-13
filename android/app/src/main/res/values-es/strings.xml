@@ -5231,6 +5231,7 @@
     <string name="settingsConnectorAbilityNotes">Dejar notas en la bandeja de entrada</string>
     <string name="settingsConnectorAbilityRead">Leer tus tarjetas, tareas y conversación</string>
     <string name="settingsConnectorAbilityRun">Iniciar, detener y poner en cola tareas</string>
+    <string name="settingsConnectorAbilityScreens">Ver qué tarjeta muestra cada pantalla y traer una al frente</string>
     <string name="settingsConnectorAbilityTalk">Hablar con tu primer oficial y tu tripulación</string>
     <string name="settingsConnectorCardAllow">Permitir</string>
     <string name="settingsConnectorCardFrom">Sus cambios aparecen como De %1$s. Ajustes, Integraciones lo lista, con Pausar y Quitar.</string>

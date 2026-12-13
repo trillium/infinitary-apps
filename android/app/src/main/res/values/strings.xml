@@ -5049,6 +5049,7 @@
     <string name="settingsConnectorAbilityNotes">Drop notes in the inbox</string>
     <string name="settingsConnectorAbilityRead">Read your cards, tasks and conversation</string>
     <string name="settingsConnectorAbilityRun">Start, stop and queue tasks</string>
+    <string name="settingsConnectorAbilityScreens">See which card each screen shows and bring one to the front</string>
     <string name="settingsConnectorAbilityTalk">Talk to your first mate and your crew</string>
     <string name="settingsConnectorCardAllow">Allow</string>
     <string name="settingsConnectorCardFrom">Changes it makes read From %1$s. Settings, Integrations lists it, with Pause and Remove.</string>

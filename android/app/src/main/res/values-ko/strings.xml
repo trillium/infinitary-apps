@@ -4867,6 +4867,7 @@
     <string name="settingsConnectorAbilityNotes">받은 편지함에 메모 남기기</string>
     <string name="settingsConnectorAbilityRead">카드, 작업, 대화 읽기</string>
     <string name="settingsConnectorAbilityRun">작업 시작, 중지, 대기열 추가</string>
+    <string name="settingsConnectorAbilityScreens">각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기</string>
     <string name="settingsConnectorAbilityTalk">일등항해사와 크루에게 말하기</string>
     <string name="settingsConnectorCardAllow">허용</string>
     <string name="settingsConnectorCardFrom">변경은 \'%1$s에서\'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.</string>

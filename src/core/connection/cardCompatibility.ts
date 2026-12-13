@@ -16,6 +16,7 @@ import {
   FSEVENTSD_RESTART_OP,
 } from "@shared/hostOps";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
+import { SCREENS } from "@shared/screens";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
@@ -136,6 +137,12 @@ export const CARD_ANSWER_SKIPPED = contractChange("card-answer-skipped");
 
 /** Each open card's unsent draft, read and followed by every window (`card-drafts.md`). */
 export const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
+
+/** Which card each screen shows, and what a program asks of the screens (`screens.md`). */
+export const SCREENS_CHANGE = contractChange(SCREENS);
+
+/** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
+export const SCREENS_ABILITY_UNREAD = "screensAbility";
 
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
@@ -384,7 +391,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         : listed;
       const named = unread.includes("connectors")
         ? (without(rows, ["connectors"]) as Listed)
-        : rows;
+        : unread.includes(SCREENS_ABILITY_UNREAD)
+          ? withoutScreensAbility(rows as Listed & { connectors?: object[] })
+          : rows;
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...named, signingIn: without(listed.signingIn, ["attempt"]) }
         : named;
@@ -446,8 +455,23 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("signInAttempt") ||
-      unread.includes("connectors"))
+      unread.includes("connectors") ||
+      unread.includes(SCREENS_ABILITY_UNREAD))
   );
+}
+
+/** The connected services as a view before `screens.md` reads them: with no `screens` ability, which its list does not hold. */
+function withoutScreensAbility<T extends { connectors?: object[] }>(listed: T): T {
+  if (!listed.connectors) return listed;
+  return {
+    ...listed,
+    connectors: listed.connectors.map((row) => {
+      const { abilities } = row as { abilities?: unknown };
+      return Array.isArray(abilities)
+        ? { ...row, abilities: abilities.filter((one) => one !== "screens") }
+        : row;
+    }),
+  };
 }
 
 function without(appearance: unknown, unread: readonly string[]): unknown {

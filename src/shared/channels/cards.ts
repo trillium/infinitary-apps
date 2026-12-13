@@ -29,6 +29,7 @@ import {
 } from "../cards";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
+import { screenShownSchema } from "../screens";
 import { taskBrowserHandleSchema } from "../taskBrowser";
 import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
 
@@ -137,6 +138,17 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(256), cardDraftChangeSchema]),
     response: cardDraftChangedSchema,
+  },
+  // Which open card a window or a phone shows in front, and whether the
+  // screen is on view (`screens.md`; docs/screens.md): the first mate keeps
+  // each screen's latest word, named by its own connection, until that
+  // connection drops, and a program the captain allowed reads them.
+  "inf:screens:shown": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([screenShownSchema]),
+    response: okSchema,
   },
   // A card picture's bytes by its file name (docs/view.md): how a view shows
   // the home's own copy of a picture a card names, which its frame asks of

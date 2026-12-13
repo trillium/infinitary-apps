@@ -35,6 +35,7 @@ import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
+import { Screens } from "./devices/screens";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
@@ -922,6 +923,13 @@ export async function createServices(
     now: ticker.now,
     onPhone: () => emit("inf:window:captain-on-phone", {}),
   });
+  // Which card each window and phone shows in front (docs/screens.md).
+  const screens = new Screens({
+    devices: () => devices.list(),
+    homeName,
+    now: ticker.now,
+    send: (show) => emit("inf:screens:show", show),
+  });
   // What a /feedback report's command reads and keeps (docs/feedback.md).
   const feedbackHost = startHomeFeedback({
     host,
@@ -1119,6 +1127,7 @@ export async function createServices(
     dataDir: paths.userData,
     host: {
       note: (text, source) => integrationInbox.door.note({ text, source }),
+      screens,
     },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     // i18n-exempt: the reason is kept on the record for the crew, in English
@@ -1655,6 +1664,7 @@ export async function createServices(
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
     cardDrafts,
     captainPlaces,
+    screens,
     timeline,
     auth,
     vault,

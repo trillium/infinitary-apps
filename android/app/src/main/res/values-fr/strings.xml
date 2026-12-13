@@ -5231,6 +5231,7 @@
     <string name="settingsConnectorAbilityNotes">Déposer des notes dans la boîte de réception</string>
     <string name="settingsConnectorAbilityRead">Lire vos cartes, tâches et conversation</string>
     <string name="settingsConnectorAbilityRun">Démarrer, arrêter et mettre des tâches en file</string>
+    <string name="settingsConnectorAbilityScreens">Voir quelle carte chaque écran affiche et en mettre une au premier plan</string>
     <string name="settingsConnectorAbilityTalk">Parler à votre second et à votre équipage</string>
     <string name="settingsConnectorCardAllow">Autoriser</string>
     <string name="settingsConnectorCardFrom">Ses changements apparaissent comme De %1$s. Réglages, Intégrations le liste, avec Mettre en pause et Retirer.</string>

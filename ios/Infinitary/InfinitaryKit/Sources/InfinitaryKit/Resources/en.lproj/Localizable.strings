@@ -4319,6 +4319,7 @@
 "settingsConnectorAbilityNotes" = "Drop notes in the inbox";
 "settingsConnectorAbilityRead" = "Read your cards, tasks and conversation";
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
+"settingsConnectorAbilityScreens" = "See which card each screen shows and bring one to the front";
 "settingsConnectorAbilityTalk" = "Talk to your first mate and your crew";
 "settingsConnectorCardAllow" = "Allow";
 "settingsConnectorCardFrom" = "Changes it makes read From %1$@. Settings, Integrations lists it, with Pause and Remove.";

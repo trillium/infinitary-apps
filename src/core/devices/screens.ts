@@ -1,0 +1,160 @@
+import { HOME } from "@shared/deviceNames";
+import { type DeviceView, isPhone } from "@shared/devices";
+import type { ScreenShow, ScreenShown } from "@shared/screens";
+import type { BrowserViewer } from "../browser/browserViews";
+
+/** One screen as a program reads it (docs/screens.md, "Reading the screens"). */
+export type ScreenView = {
+  screen: string;
+  /** The computer or phone it is on, by the name the person gave it. */
+  on: string;
+  /** A desktop window, or the phone and iPad app. */
+  kind: "window" | "phone";
+  /** The open card it draws in front; null when it draws none. */
+  card: string | null;
+  /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
+  visible: boolean;
+  /** When it last said what it shows, in milliseconds since the epoch. */
+  since: number;
+};
+
+type Entry = {
+  shown: ScreenShown;
+  /** The paired device it is on; undefined for this computer's own window. */
+  device: string | undefined;
+  viewer: BrowserViewer;
+  at: number;
+};
+
+/**
+ * How many screens one connection keeps: a window that opens and closes
+ * many times over one connection never grows the list past it, the oldest
+ * word going first.
+ */
+const SCREENS_PER_CONNECTION = 16;
+
+/** The longest a program waits for a screen to say something new, in milliseconds. */
+export const SCREENS_WAIT_MAX_MS = 50_000;
+
+/**
+ * The screens that show this first mate's cards (docs/screens.md): each
+ * window and each phone says which open card it draws in front on its own
+ * connection (`inf:screens:shown`), which names the computer or phone it is
+ * on, and its word is kept until that connection drops. What a program asks
+ * of them goes out as one `inf:screens:show` frame each screen reads for
+ * itself.
+ */
+export class Screens {
+  private readonly entries = new Map<string, Entry>();
+  private readonly heard = new WeakSet<BrowserViewer>();
+  private revisionNow = 0;
+  private readonly waiting = new Set<() => void>();
+
+  constructor(
+    private readonly options: {
+      /** Every paired device: computers, Macs that control this one, phones. */
+      devices: () => readonly Pick<DeviceView, "id" | "name" | "system">[];
+      /** The first mate's own computer's name; undefined when none could be read. */
+      homeName?: () => string | undefined;
+      now: () => number;
+      /** Sends one frame to every view that reads screens. */
+      send: (show: ScreenShow) => void;
+    },
+  ) {}
+
+  /** A screen's word, from the connection or window `viewer` on `device` (undefined for this computer's own). */
+  shown(viewer: BrowserViewer, device: string | undefined, shown: ScreenShown): void {
+    if (!this.heard.has(viewer)) {
+      this.heard.add(viewer);
+      viewer.onGone(() => this.gone(viewer));
+    }
+    const before = this.entries.get(shown.screen);
+    // A screen that comes back on a new connection is the same screen; the old one's end no longer drops it.
+    this.entries.delete(shown.screen);
+    this.entries.set(shown.screen, { shown, device, viewer, at: this.options.now() });
+    const own = [...this.entries.values()].filter((entry) => entry.viewer === viewer);
+    for (const old of own.slice(0, Math.max(0, own.length - SCREENS_PER_CONNECTION)))
+      this.entries.delete(old.shown.screen);
+    if (
+      before?.shown.card !== shown.card ||
+      before.shown.visible !== shown.visible ||
+      before.device !== device
+    )
+      this.changed();
+  }
+
+  /** Every screen kept, the ones on view first, then the newest word first. */
+  list(): ScreenView[] {
+    const devices = this.options.devices();
+    const views: ScreenView[] = [];
+    for (const entry of this.entries.values()) {
+      const device =
+        entry.device === undefined ? undefined : devices.find((one) => one.id === entry.device);
+      // A device removed since is no screen to name.
+      if (entry.device !== undefined && !device) continue;
+      views.push({
+        screen: entry.shown.screen,
+        on: device?.name ?? this.options.homeName?.() ?? HOME.the,
+        kind: device && isPhone(device) ? "phone" : "window",
+        card: entry.shown.card,
+        visible: entry.shown.visible,
+        since: entry.at,
+      });
+    }
+    return views.sort((a, b) => Number(b.visible) - Number(a.visible) || b.since - a.since);
+  }
+
+  /** Counts each change to what the screens show; a program names it to wait for the next. */
+  revision(): number {
+    return this.revisionNow;
+  }
+
+  /** Resolves once the screens changed after `revision`, or after `ms` with nothing new. */
+  changedAfter(revision: number, ms: number): Promise<void> {
+    if (this.revisionNow !== revision) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        this.waiting.delete(done);
+        resolve();
+      };
+      const timer = setTimeout(done, Math.min(Math.max(ms, 0), SCREENS_WAIT_MAX_MS));
+      this.waiting.add(done);
+    });
+  }
+
+  /** Asks `screen` to bring `card` to its front. */
+  front(screen: string, card: string): void {
+    this.options.send({ card, screen });
+  }
+
+  /**
+   * Asks every screen that shows `card` to draw `action` pressed, and says
+   * whether one shows it on view, so the press waits for it to be seen.
+   */
+  press(card: string, action: string): boolean {
+    const showing = this.list().some((one) => one.card === card);
+    if (showing) this.options.send({ card, press: action });
+    return this.list().some((one) => one.card === card && one.visible);
+  }
+
+  /** The press `action` on `card` did not go through: screens draw it as before. */
+  release(card: string, action: string): void {
+    this.options.send({ card, release: action });
+  }
+
+  private gone(viewer: BrowserViewer): void {
+    let dropped = false;
+    for (const [screen, entry] of this.entries)
+      if (entry.viewer === viewer) {
+        this.entries.delete(screen);
+        dropped = true;
+      }
+    if (dropped) this.changed();
+  }
+
+  private changed(): void {
+    this.revisionNow += 1;
+    for (const wake of [...this.waiting]) wake();
+  }
+}

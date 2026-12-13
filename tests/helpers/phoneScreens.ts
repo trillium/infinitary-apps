@@ -1,3 +1,4 @@
+import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
 import { clearPhoneCards } from "./phoneCrewCards";
 
@@ -47,6 +48,8 @@ type ScreenRow = {
  */
 export function phoneScreensControls(core: Core) {
   const connector = core.services.connector;
+  // The test home opens no command door, which is where the app binds its connector.
+  bindConnector(core);
   let id = 0;
   const rpc = (method: string, params: unknown) =>
     JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params });

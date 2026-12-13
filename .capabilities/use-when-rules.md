@@ -1,7 +1,7 @@
 # Use when rules in the one account pick
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0b50cddef` `42e5102b0`
+- Commits: `0b50cddef` `42e5102b0` `7af3f0527`
 - Upstream change: none
 
 ## What
@@ -19,6 +19,7 @@ src/shared/accountUseWhen.ts, src/core/routing (accountRouter.ts, accountPolicy.
 ## Checked against upstream
 
 No upstream file or commit mentions Use when rules.
+Upstream main e1938093d has no Recommendation tool either: none of its files (src/shared/recommendationTool.ts, src/core/routing/recommendationTool.ts, RecommendationToolRow.tsx) and no commit or text naming such a tool or the condition Only when my tool recommends it.
 
 ## For the merge
 

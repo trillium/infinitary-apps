@@ -299,10 +299,8 @@ export class TaskMoves {
       taskId,
       source.record.shape ?? undefined,
     );
-    const prepared = await this.options.router?.prepare(
-      { ...(pool ? { pool } : {}), images },
-      taskId,
-    );
+    const route = { ...(pool ? { pool } : {}), images };
+    const prepared = await this.options.router?.prepare(route, taskId);
     return this.preparedMove(taskId, { model, level }, prepared && { ...prepared, taskId });
   }
 

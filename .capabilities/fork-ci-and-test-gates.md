@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204`
 - Upstream change: none
 
 ## What
@@ -16,6 +16,7 @@ The phone journeys' checks that something never comes, panels-files' cancelled S
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
 The phone keyboard helper answers a key's readiness only from the app's newest keyboard-focus registration, so once a recreated window context's registration is read, a chord that context dropped fails before it is pressed.
+It also reads backboardd's deferring rules for the app: a registration read before the app's newest rules answers only while those rules still route keyboard focus to its context, so a wait that begins after the app comes back to the front holds until the recreated context registers.
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
@@ -27,6 +28,8 @@ A pass before the first commit skipped the release-notes step, and the run after
 
 On a busy phone runner the load clock counted under 3 seconds in 60, so each of those checks ran to its 60-second wall cap reading the screen hundreds of times, and the gate warned that both parts were past their recorded reads.
 The rest part's 2-second check passed the same way, by running out a load-clock wait capped at 40 seconds, and read the screen 33 to 87 times over 2.2 to 5.9 seconds in the runs measured.
+
+In phone run 48783585962 backboardd logged the app's new deferring rules, routing keyboard focus to the recreated context, 0.67 seconds before that context registered, so a wait begun in between still answered from the former context.
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
@@ -40,7 +43,7 @@ scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts,
 
 ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, PhoneJourney+Rest.swift (verifyPastMessageContext), docs/ios.md
 
-tests/helpers/phoneKeyboard.ts, tests/phone-keyboard.test.ts
+tests/helpers/phoneKeyboard.ts (PhoneKeyRegistrations), tests/phone-keyboard.test.ts, docs/ios.md
 
 vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
@@ -56,6 +59,7 @@ Upstream main 06d97581f has the same two load-clock negative waits (PhoneJourney
 Upstream main 4bd512887 has the rest part's load-clock check too (PhoneJourney+Rest.swift from fix(phone) a8830d065).
 
 Upstream main ca8c765a7c still keys key registrations by process and token and answers from any context that holds the chord, so the fork carries the newest-registration fix from 7bba73384 (tests/helpers/phoneKeyboard.ts).
+Upstream main e217a3e23 and v0.8.18 3941e74d6 still key them that way and read no deferring rules anywhere, so the fork carries 995920204's hold too.
 
 Upstream main cffdf54592 has no `execArgv` or OpenSSL configuration in its vitest.config.ts and no `tests/helpers/certificateRequest.cnf`; the certificate-request change was not pushed upstream, so it is fork-only.
 
@@ -67,7 +71,7 @@ Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
 check:changed's main block changed upstream (its own hold's payload, `say`); keep the release-notes re-check beside those lines.
 
-Keep the newest-registration readiness logic in tests/helpers/phoneKeyboard.ts; upstream has not changed that helper or tests/phone-keyboard.test.ts since the sync point.
+Keep the newest-registration readiness logic and the deferring-rules hold (`receiveRules`, `focused` and the log predicate's rules line) in tests/helpers/phoneKeyboard.ts; upstream has not changed that helper or tests/phone-keyboard.test.ts since the sync point.
 
 Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certificateRequest.cnf through a conflict there: without them, a test that fetches a Mac's curl under Node 26 fails again.
 

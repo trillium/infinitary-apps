@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aa4944aa09866776"
+    "5a0421639f73fca2"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,6 +366,8 @@ Mỗi mục được đánh dấu theo yêu cầu của chương trình, và b�
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
+Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
+Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút chỉ cửa sổ của bạn mới bấm.
 Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.

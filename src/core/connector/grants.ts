@@ -96,32 +96,49 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
 };
 
 /**
- * A button only the captain's window presses: the connect card's own, which
- * set the grants, the host operations that spend, install, reach or keep a
- * secret, a standing write and every button that opens a window screen. A grant a service held could not cover them, or a service with
- * none could give every kind, merge included, to another.
+ * Why a button is only the captain's window's to press, which its refusal
+ * tells the program: `sets` for the connect card's own buttons, which set the
+ * grants, and the host operations that spend, install, reach or keep a
+ * secret; `standing` for a standing write; `screen` for a button that opens a
+ * window screen. A grant a service held could not cover them, or a service
+ * with none could give every kind, merge included, to another.
  */
-export function isWindowOnlyButton(action: Pick<CardAction, "effect">): boolean {
+export type WindowOnlyReason = "sets" | "standing" | "screen";
+
+export function windowOnlyReason(action: Pick<CardAction, "effect">): WindowOnlyReason | undefined {
   const effect = action.effect;
   // Yes, and make it standing sets a rule for later writes, not one write.
-  if (effect?.kind === "request_write") return effect.standing !== undefined;
+  if (effect?.kind === "request_write")
+    return effect.standing !== undefined ? "standing" : undefined;
   // An open button hands the captain a window screen; for a service it would
   // close the card with nothing opened. Only the browser's is a consent.
-  if (effect?.kind === "open") return effect.target !== "browser";
-  if (effect?.kind !== "host") return false;
-  return HOST_OP_PLACE[effect.op as keyof typeof HOST_OP_PLACE] !== "ordinary";
+  if (effect?.kind === "open") return effect.target !== "browser" ? "screen" : undefined;
+  if (effect?.kind !== "host") return undefined;
+  return HOST_OP_PLACE[effect.op as keyof typeof HOST_OP_PLACE] !== "ordinary" ? "sets" : undefined;
 }
+
+export function isWindowOnlyButton(action: Pick<CardAction, "effect">): boolean {
+  return windowOnlyReason(action) !== undefined;
+}
+
+// i18n-exempt: the refusal goes back to the connected program in English
+const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
+  sets: "it sets what a service may do, spend or keep secret, which is the captain's to answer in the window",
+  standing:
+    "it makes the captain's yes standing for later writes, not one write, which is the captain's to answer in the window",
+  screen:
+    "it opens a window screen only the captain opens, so a program's press would close the card with nothing opened",
+};
 
 /** A service pressed a button only the captain's window may press. */
 export class ConnectorWindowOnly extends Error {
   constructor(
     readonly service: string,
     readonly card: string,
+    reason: WindowOnlyReason,
   ) {
     // i18n-exempt: the refusal goes back to the connected program in English
-    super(
-      `${service} cannot press that button on ${card}: it sets what a service may do, spend or keep secret, which is the captain's to answer in the window.`,
-    );
+    super(`${service} cannot press that button on ${card}: ${WINDOW_ONLY_WHY[reason]}.`);
   }
 }
 

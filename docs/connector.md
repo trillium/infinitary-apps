@@ -33,8 +33,17 @@ Until the captain answers, every call is refused naming the card.
 A tool is served only when its ability is ticked.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
-`choose` names the card version the service read and is refused when the card was redrawn since; it carries every answer, the card's field as words, files and pictures.
-A Not until is a button of the card like any other.
+`choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
+It carries every answer, the card's field as words, files and pictures, and answers with the card as it stands after the press: still open at its new version, or closed with how it ended.
+It sends what the window's footer click sends (`windowAnswers.ts`): every question the card asks, a question it leaves out as the window sends it untouched (a skippable one as its Default, marked skipped), and each option's label.
+It refuses an option the question does not offer, words on a question with no Something else row or past the 500 characters that row holds, and more than one value on a question that takes one; blank words are no answer, and it holds the default button until every required question has an answer, as the window does.
+A Not until is a button of the card like any other; its answer says when the card comes back.
+`card` names each question's options, recommended and prefilled answers and whether it takes several values (`questionReadings` in `src/shared/cardQuestions.ts`), and marks `window_only` a button only the captain's window presses.
+A chat numbers the same options, so every number it offers is one a press accepts.
+The tool descriptions follow the program's own abilities and grants: a program without answer reads that it may not press a card's buttons and why, and `choose` names the consents it holds and lacks.
+`talk_to_first_mate` with a card presses nothing there: the first mate reads the words beside the card.
+`reply` writes in a card's thread and presses nothing; its answers are what the window's reply sends with the captain's words, the same as a press's but without the card's field, since the reply's words are what that field holds.
+Answers on a reply need the answer ability, because giving a card's questions answers is answering cards: a program without it is not offered them in `reply`'s input, reads why in its description, and is refused with that reason if it sends them anyway, while its words alone still reach the thread.
 `talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
 `card` lists the pictures, demos and files a card carries by the names `card_media` reads, for a live card and for a past one; the pictures a window attaches to a choice are not served there.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
@@ -49,6 +58,7 @@ The connect card's own buttons (`connector-allow`, `connector-decline`) set the 
 The connector never presses a Secrets approval, and no grant opens it: a secret is only ever allowed by the captain's own click in the window.
 `secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced).
 Also window-only: `stop-task` and `spent-start-answer`, a standing write (Yes, and make it standing) and every button that opens a window screen except the browser's.
+The refusal tells the program the reason for that kind of button (`windowOnlyReason` in `grants.ts`): the connect card's buttons and the window-only host operations set what a service may do, spend or keep secret; a standing write makes the captain's yes standing for later writes; and an open button opens a window screen only the captain opens, so a program's press would close the card with nothing opened.
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.

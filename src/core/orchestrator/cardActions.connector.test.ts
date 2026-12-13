@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConsentKind } from "@shared/connector";
 import { HOST_OPS } from "@shared/hostOps";
+import { parseInvokeRequest } from "@shared/ipc";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
@@ -84,14 +85,43 @@ const ORDINARY_OPS = [
   "stop-at-cost",
 ];
 
+/**
+ * The reason each window-only button's refusal gives the program
+ * (docs/connector.md, "Consents"): an open button's screen is not a setting,
+ * so it must not read as one, and the other two kinds name their own.
+ */
+const WHY = {
+  sets: "sets what a service may do, spend or keep secret",
+  standing: "makes the captain's yes standing for later writes",
+  screen: "opens a window screen only the captain opens",
+} as const;
+
+function refusal(h: Harness, card: string): unknown {
+  try {
+    press(h, card, "go", everything);
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
+function expectReason(error: unknown, reason: keyof typeof WHY) {
+  expect(error).toBeInstanceOf(ConnectorWindowOnly);
+  const message = (error as Error).message;
+  for (const [kind, words] of Object.entries(WHY)) {
+    if (kind === reason) expect(message).toContain(words);
+    else expect(message).not.toContain(words);
+  }
+}
+
 describe("a connected service pressing a button only the window presses", () => {
   it.each(HOST_OPS.filter((op) => !ORDINARY_OPS.includes(op)))(
-    "refuses host operation %s even with every grant held, and leaves the card up",
+    "refuses host operation %s even with every grant held, says it sets what a service may do, and leaves the card up",
     (op) => {
       const h = setup(fakeCrewmate());
       raise(h, "card-window-only", { id: "go", label: "Go", effect: { kind: "host", op } });
 
-      expect(() => press(h, "card-window-only", "go", everything)).toThrow(ConnectorWindowOnly);
+      expectReason(refusal(h, "card-window-only"), "sets");
 
       expect(h.supervisor.cards.get("card-window-only")).toBeDefined();
     },
@@ -102,19 +132,26 @@ describe("a connected service pressing a button only the window presses", () => 
   });
 
   it.each([
-    ["a standing write", { kind: "request_write", ask: "w1", standing: "Post replies." }],
-    ["Open settings", { kind: "open", target: "settings" }],
-    ["Open subscriptions", { kind: "open", target: "subscriptions" }],
-    ["Add account", { kind: "open", target: "subscriptions", addAccount: "anthropic" }],
-    ["Update now", { kind: "open", target: "settings", updateNow: "alpha" }],
-  ])("refuses %s even with every grant held, and leaves the card up", (_name, effect) => {
-    const h = setup(fakeCrewmate());
-    raise(h, "card-window-effect", { id: "go", label: "Go", effect });
+    [
+      "a standing write",
+      { kind: "request_write", ask: "w1", standing: "Post replies." },
+      "standing",
+    ],
+    ["Open settings", { kind: "open", target: "settings" }, "screen"],
+    ["Open subscriptions", { kind: "open", target: "subscriptions" }, "screen"],
+    ["Add account", { kind: "open", target: "subscriptions", addAccount: "anthropic" }, "screen"],
+    ["Update now", { kind: "open", target: "settings", updateNow: "alpha" }, "screen"],
+  ] as const)(
+    "refuses %s even with every grant held, says why as its kind, and leaves the card up",
+    (_name, effect, reason) => {
+      const h = setup(fakeCrewmate());
+      raise(h, "card-window-effect", { id: "go", label: "Go", effect });
 
-    expect(() => press(h, "card-window-effect", "go", everything)).toThrow(ConnectorWindowOnly);
+      expectReason(refusal(h, "card-window-effect"), reason);
 
-    expect(h.supervisor.cards.get("card-window-effect")).toBeDefined();
-  });
+      expect(h.supervisor.cards.get("card-window-effect")).toBeDefined();
+    },
+  );
 });
 
 describe("a connected service pressing a consent", () => {
@@ -246,6 +283,11 @@ describe("the connector's tools over the real card gate", () => {
         case "inf:cards:close":
           h.supervisor.close(args[0] as string);
           return {};
+        case "inf:cards:reply": {
+          // Admitted as the core's dispatch admits it, so the channel's own schema reads the reply.
+          const [card, payload, submission] = parseInvokeRequest("inf:cards:reply", args);
+          return h.supervisor.cardActions.replyFromView(card, payload, submission, null);
+        }
         default:
           throw new Error(`unstood channel ${channel}`);
       }
@@ -353,5 +395,53 @@ describe("the connector's tools over the real card gate", () => {
     expect(result.isError).toBe(true);
     expect(result.content[0]?.text).toContain("still live");
     expect(h.supervisor.cards.shown("card-note")).toBeDefined();
+  });
+
+  // Source: the goal of FORK-458, that a program's reply with answers reaches the card's author
+  // as the window's reply with answers does.
+  it("brings a reply's answers to the first mate as the window's reply does, and presses nothing", async () => {
+    const h = setup(fakeCrewmate());
+    const heard = vi.fn();
+    h.supervisor.setFirstmateHooks({
+      notifyOp: vi.fn(),
+      retryConverse: vi.fn(),
+      converseAboutCard: heard,
+    });
+    const id = h.supervisor.cards.addFirstmateCard({
+      id: "tonight-export",
+      title: "Start tonight's export?",
+      body: `<fieldset><legend>Where should tonight's export go?</legend>
+<label><input type="radio" name="target" value="new-bucket" required> The new bucket</label>
+<label><input type="radio" name="target" value="old-bucket" required> The old bucket</label>
+</fieldset>
+<fieldset><legend>Keep a copy in the old bucket for a week?</legend>
+<label><input type="radio" name="keep_copy" value="yes" data-inf-recommended> Yes, keep a copy</label>
+<label><input type="radio" name="keep_copy" value="no"> No</label>
+</fieldset>`,
+      actions: [
+        { id: "start", label: "Start the export", default: true },
+        { id: "later", label: "Not tonight" },
+      ],
+    });
+    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    const call = await connect(h, []);
+
+    const result = await call("reply", {
+      card: id,
+      words: "The new bucket, once the old one is backed up.",
+      answers: [{ name: "target", values: ["new-bucket"] }],
+    });
+
+    expect(result.isError).toBeUndefined();
+    expect(heard).toHaveBeenCalledTimes(1);
+    expect(heard.mock.calls[0]?.[1]).toBe(
+      [
+        "The new bucket, once the old one is backed up.",
+        "Current settings (context, not permission):",
+        '- target: "The new bucket" (new-bucket), changed',
+        '- keep_copy: skipped, default "Yes, keep a copy" (yes), as proposed',
+      ].join("\n"),
+    );
+    expect(h.supervisor.cards.get(id)?.status).toBe("ready");
   });
 });

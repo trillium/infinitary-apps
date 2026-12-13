@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "mcp-reply-carries-answers",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A connected program's reply under a card carries its answers",
+      "body": "A program you allowed to answer cards can send its answers to a card's questions with a reply under the card, and they reach the card's author as your reply from the window does. Before, every such reply was refused. A program you did not allow to answer cards is told it may send only words there.",
+      "noPicture": "No screen changes: what a connected program sends with a reply changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

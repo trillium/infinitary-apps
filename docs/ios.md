@@ -1697,7 +1697,8 @@ A live subscription is not proof that it still supplies registrations after rela
 The runner joins the old output streams before appending the new subscription's gzip member, keeping all registrations in order.
 Hardware chords go through `pressPhoneKey`, which asks the test home for backboardd's acknowledgement of that chord's registration for the current app process, then sends the chord once.
 Only the process's newest keyboard-focus registration the runner has read acknowledges a chord: when the app comes back to the front, UIKit recreates its window's context under a new token, backboardd routes keys to that context and logs no removal of the former one, so once the new context's registration is read, a chord only the former context's list held fails before it is sent.
-The new context can register only after the readiness request attaches the keyboard, and a wait that begins before that line is read still answers from the former context's list (FORK-396).
+The new context registers only after the readiness request attaches the keyboard, but as the app comes back to the front backboardd logs the app's new deferring rules, which route its keyboard focus to the new context.
+The runner reads those rules too: a registration read before the newest rules acknowledges a chord only while they still route keyboard focus to its context, so a wait begun in between holds until the new context registers, and a rules line the log cut short is skipped (FORK-396).
 The scene's Command-Shift-C entry command keeps that exact-chord/current-process acknowledgement.
 For its unmodified arrows, Tab and Space, the captain-approved contract instead observes app-owned browsing before one actual keypress and verifies the result on screen; BackBoard excludes these commands from its routable registrations.
 There is no native-focus wait, priming input or retry.

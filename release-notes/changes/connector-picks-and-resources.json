@@ -19,6 +19,10 @@
     {
       "id": "connector-resource-watch-catch-up",
       "reason": "Later commits of this same change make the entry above hold when a resource watch round or read fails and when a program paused in Settings or allowed again hears again: it hears each change once, without waiting. No release had the earlier behavior, so a person meets these only as the entry already describes."
+    },
+    {
+      "id": "connector-client-resources",
+      "reason": "A later commit of this same change keeps a program limited to one project as its limit already reads: it is served no resources and hears no update, and its past list holds only its project's cards. No release had resources or the past list, so a person meets only what the entry above and the project limit already describe."
     }
   ]
 }

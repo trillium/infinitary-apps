@@ -159,6 +159,8 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsSharingContribution,
     drawnOn: "state",
   },
+  // Drawn only in a desktop window: a browser page's copy finds its channel refused.
+  { section: "general", item: "web-view", title: m.settingsGeneralWebView, drawnOn: "state" },
   // Drawn only where a local seat is available, which is a development checkout.
   { section: "general", item: "local-seat", title: m.settingsLocalSeatRun, drawnOn: "state" },
   {
@@ -196,6 +198,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceKeepMaximized,
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
+  { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
   { section: "appearance", item: "crew-model-names", title: m.settingsAppearanceCrewModelNames },
   {
     section: "appearance",
@@ -268,6 +271,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "personal-resources",
     title: m.settingsSubscriptionsPersonalResourcesTitle,
   },
+  { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   {
     section: "subscriptions",
     item: "cost-limit",

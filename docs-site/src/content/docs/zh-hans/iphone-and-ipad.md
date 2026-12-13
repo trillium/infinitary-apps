@@ -7,7 +7,7 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#card-ids-are-links":
-    "c139110f8498069a"
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -87,6 +87,7 @@ iPhone 和 iPad 上的 Infinitary 会显示你电脑上的大副。
 当大副在对话或卡片的讨论串里用 ID 提到某张卡片时，例如 `card-fm-165-fe1b84`，只要你的电脑仍保存着那张卡片，这个 ID 就是一个链接。
 点按它，可以把卡片带到前面，把你搁置的卡片拿回来，或打开已结束的卡片。
 你的电脑没有保存的 ID 仍是普通文字。
+这些文字里的任务键，例如 `FORK-26`，同样是链接：点按它即可打开该任务的记录。
 
 ## 看看示例 {#look-around-a-sample}
 

@@ -7,7 +7,7 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#card-ids-are-links":
-    "c139110f8498069a"
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -87,6 +87,7 @@ Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la 
 Cuando el primer oficial nombra una tarjeta por su id en la conversación o en el hilo de una tarjeta, como `card-fm-165-fe1b84`, el id es un enlace mientras tu computadora siga guardando esa tarjeta.
 Toca el id para traer una tarjeta al frente, recuperar una que dejaste a un lado o abrir una que ya terminó.
 Un id que tu computadora no guarda sigue siendo texto sin enlace.
+La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea.
 
 ## Ver un ejemplo {#look-around-a-sample}
 

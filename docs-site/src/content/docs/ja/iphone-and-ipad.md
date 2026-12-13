@@ -7,7 +7,7 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#card-ids-are-links":
-    "c139110f8498069a"
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -87,6 +87,7 @@ iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/inf
 一等航海士が会話やカードのスレッドでカードをIDで呼ぶとき（例: `card-fm-165-fe1b84`）、お使いのコンピュータがそのカードを保持している間は、そのIDがリンクになります。
 タップすると、カードを手前に出す、脇に置いたカードを戻す、終了したカードを開く、のいずれかになります。
 コンピュータが保持していないIDは、ふつうの文字のままです。
+その文中のタスクのキー（例: `FORK-26`）もリンクになります。タップすると、そのタスクの記録が開きます。
 
 ## サンプルを見てみる {#look-around-a-sample}
 

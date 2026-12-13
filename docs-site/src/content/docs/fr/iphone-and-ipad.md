@@ -7,7 +7,7 @@ source:
   "#join-your-computer":
     "980a5ef60c911993"
   "#card-ids-are-links":
-    "c139110f8498069a"
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -87,6 +87,7 @@ Ne rejoignez que votre propre ordinateur.
 Quand le second nomme une carte par son identifiant dans la conversation ou dans le fil d'une carte, comme `card-fm-165-fe1b84`, l'identifiant devient un lien tant que ton ordinateur garde cette carte.
 Touche-le pour amener une carte devant, rappeler une carte mise de côté ou ouvrir une carte terminée.
 Un identifiant que ton ordinateur ne garde pas reste du texte simple.
+La clé d'une tâche dans ces mots, comme `FORK-26`, est aussi un lien : touche-la pour ouvrir le dossier de cette tâche.
 
 ## Découvrir un exemple {#look-around-a-sample}
 

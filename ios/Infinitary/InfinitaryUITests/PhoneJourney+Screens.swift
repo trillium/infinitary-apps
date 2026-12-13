@@ -24,8 +24,9 @@ extension PhoneJourney {
         XCTAssertEqual(read["visible"] as? Bool, true)
         let card = try XCTUnwrap(read["card"] as? [String: Any])
         XCTAssertEqual(card["title"] as? String, firstTitle)
+        // A decision with no way to say no gets the app's own Decline.
         XCTAssertEqual((card["actions"] as? [[String: Any]])?.compactMap { $0["label"] as? String },
-                       ["Tomorrow morning", "Publish now"])
+                       ["Tomorrow morning", "Publish now", "Decline"])
 
         tab("Tasks")
         try await screensWait(nil)

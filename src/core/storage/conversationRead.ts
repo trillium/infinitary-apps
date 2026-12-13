@@ -234,7 +234,7 @@ function roundOf(
         )
       : {};
     const card = row.typed_card_id ? cardOf(row.typed_card_id) : null;
-    const actedOn = replyCards(facts.entries, cardOf);
+    const actedOn: ConversationCard[] = [];
     if (card && row.typed_card_id && row.typed_line !== null) {
       const others = actedOn.filter((acted) => acted.id !== card.id);
       return {

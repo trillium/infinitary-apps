@@ -269,6 +269,7 @@ const isolatedUnit = [
   "src/core/orchestrator/cardProjects.test.ts",
   "src/core/orchestrator/changeMerge.reviewDraft.test.ts",
   "src/core/orchestrator/changePublication.outsidePull.test.ts",
+  "src/core/orchestrator/firstmateAgent.actionAuthority.test.ts",
   "src/core/orchestrator/firstmateAgent.answerCount.test.ts",
   "src/core/orchestrator/firstmateAgent.captainPlace.test.ts",
   "src/core/orchestrator/firstmateAgent.crewStarted.test.ts",
@@ -278,6 +279,7 @@ const isolatedUnit = [
   "src/core/orchestrator/firstmatePictures.test.ts",
   "src/core/orchestrator/idleLadder.answers.test.ts",
   "src/core/orchestrator/listedTasks.gate.test.ts",
+  "src/core/orchestrator/turnAuthority.bounded.test.ts",
   "src/core/orchestrator/workingBranchPublication.test.ts",
   "src/core/tasks/crewTranscriptTails.test.ts",
   "src/main/appMenu.test.ts",
@@ -286,6 +288,7 @@ const isolatedUnit = [
   "src/main/host/pageClipboard.test.ts",
   "src/main/presence.test.ts",
   "src/main/windows.test.ts",
+  "tests/note-place-eval.test.ts",
   "tests/phone-caret-outcome.test.ts",
 ];
 

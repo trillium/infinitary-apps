@@ -190,8 +190,11 @@ function questionMarkup(question: QuestionReading): string {
 
 /**
  * One card: its body in the frame, then a form of its typed questions and
- * buttons. A button only the owner's window presses is drawn and disabled, so
- * the client sees the card whole and is not offered a press that must fail.
+ * buttons. A button only the owner's window presses, or one whose effect asks
+ * for consent, is drawn disabled. A consent button the page cannot tell from
+ * the card alone (an allows-marked yes, a validation request's or a step
+ * card's buttons) is drawn pressable and ends in the owner-only refusal.
+ * A card with no button draws no form: nothing could send it.
  */
 export function cardPage(options: { card: Card; style: string; notice?: Notice }): string {
   const { card, style, notice } = options;
@@ -210,12 +213,13 @@ export function cardPage(options: { card: Card; style: string; notice?: Notice }
       return `<button type="submit" name="${FIELD.button}" value="${escapeHtml(action.id)}"${marked}${disabled}>${escapeHtml(action.label)}</button>`;
     })
     .join("");
-  const form =
-    `<form method="post" action=""><h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
-    `<input type="hidden" name="${FIELD.version}" value="${escapeHtml(version)}">` +
-    `${askedOf(card.body).map(questionMarkup).join("")}` +
-    `<label>${escapeHtml(m.clientAnswerWords())}<textarea name="${FIELD.words}" rows="3"></textarea></label>` +
-    `<div class="buttons">${buttons}</div></form>`;
+  const form = !buttons
+    ? ""
+    : `<form method="post" action=""><h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
+      `<input type="hidden" name="${FIELD.version}" value="${escapeHtml(version)}">` +
+      `${askedOf(card.body).map(questionMarkup).join("")}` +
+      `<label>${escapeHtml(m.clientAnswerWords())}<textarea name="${FIELD.words}" rows="3"></textarea></label>` +
+      `<div class="buttons">${buttons}</div></form>`;
   const main =
     `<p><a href="../">${escapeHtml(m.clientAnswerAll())}</a></p><h1>${escapeHtml(card.title)}</h1>` +
     `${notice ? `<p class="notice" role="alert">${escapeHtml(NOTICE_WORDS[notice]())}</p>` : ""}` +

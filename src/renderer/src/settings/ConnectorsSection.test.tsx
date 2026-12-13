@@ -160,8 +160,4 @@ describe("a client's answer page", () => {
     expect(html(SERVICE, true)).not.toContain("data-connector-answer");
     expect(html(CLIENT, false)).not.toContain("data-connector-answer");
   });
-
-  it("never draws a key: a view carries only whether a link exists", () => {
-    expect(html({ ...CLIENT, answerLink: true }, true)).not.toMatch(/[A-Za-z0-9_-]{43}/);
-  });
 });

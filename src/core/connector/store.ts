@@ -339,6 +339,11 @@ export class ConnectorStore {
         delete service.answerKey;
         delete service.answerBase;
       } else {
+        // A link sent for one project must not open another's cards.
+        if (service.project !== tick.project) {
+          delete service.answerKey;
+          delete service.answerBase;
+        }
         service.project = tick.project;
         service.abilities = [...CLIENT_ABILITIES];
         service.grants = [];
@@ -366,10 +371,11 @@ export class ConnectorStore {
   makeAnswerKey(name: string, base?: string): string | undefined {
     const service = this.get(name);
     if (!service || service.state !== "connected" || !service.project) return undefined;
-    service.answerKey = randomBytes(32).toString("base64url");
+    // A typed address the check rejects makes no link; none typed keeps the one kept (End link clears it).
     const clean = base === undefined ? undefined : cleanBase(base);
+    if (base !== undefined && !clean) return undefined;
+    service.answerKey = randomBytes(32).toString("base64url");
     if (clean) service.answerBase = clean;
-    else delete service.answerBase;
     this.save();
     return service.answerKey;
   }
@@ -405,6 +411,11 @@ export class ConnectorStore {
   }
 
   /** Whether any client holds a key, so the listener runs only while one could open. */
+  /** Whether some key names a public address, which points at the listener's own port. */
+  hasAnswerBases(): boolean {
+    return this.services.some((one) => one.answerKey !== undefined && one.answerBase !== undefined);
+  }
+
   hasAnswerKeys(): boolean {
     return this.services.some((one) => one.answerKey !== undefined);
   }

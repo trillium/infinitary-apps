@@ -45,6 +45,8 @@ export type AnswerServerOptions = {
 export class AnswerServer {
   private server: Server | undefined;
   private listening: number | undefined;
+  private starting: Promise<number> | undefined;
+  private epoch = 0;
 
   constructor(private readonly options: AnswerServerOptions) {}
 
@@ -53,9 +55,22 @@ export class AnswerServer {
     return this.listening;
   }
 
-  /** Listens on loopback at `port`, or at a port the system picks when another program holds it. */
-  async listen(port: number): Promise<number> {
-    if (this.listening !== undefined) return this.listening;
+  /**
+   * Listens on loopback at `port`, or at a port the system picks when another
+   * program holds it, unless `fixed`: a public address names `port`, so a
+   * different one would send the client's key to whatever holds that port.
+   * Calls made while a start is under way share it.
+   */
+  listen(port: number, fixed = false): Promise<number> {
+    if (this.listening !== undefined) return Promise.resolve(this.listening);
+    this.starting ??= this.start(port, fixed).finally(() => {
+      this.starting = undefined;
+    });
+    return this.starting;
+  }
+
+  private async start(port: number, fixed: boolean): Promise<number> {
+    const epoch = this.epoch;
     const server = createServer((request, response) => {
       void this.answer(request, response).catch(() => {
         if (!response.headersSent) send(response, request, 500, "text/plain", "");
@@ -65,14 +80,21 @@ export class AnswerServer {
     server.requestTimeout = 10_000;
     server.headersTimeout = 10_000;
     const bound = await bind(server, port).catch((error: NodeJS.ErrnoException) =>
-      error.code === "EADDRINUSE" && port !== 0 ? bind(server, 0) : Promise.reject(error),
+      error.code === "EADDRINUSE" && port !== 0 && !fixed ? bind(server, 0) : Promise.reject(error),
     );
+    if (epoch !== this.epoch) {
+      server.close();
+      throw new Error("closed while starting");
+    }
     this.server = server;
     this.listening = bound;
     return bound;
   }
 
   close(): void {
+    // A start still binding sees the new epoch and closes what it bound.
+    this.epoch += 1;
+    this.starting = undefined;
     this.server?.close();
     this.server?.closeAllConnections();
     this.server = undefined;
@@ -139,8 +161,12 @@ export class AnswerServer {
     if (!button || !version) return refused(422, "failed", card);
     const answers: GivenAnswer[] = [];
     for (const question of askedOf(card.body)) {
-      const values = form.getAll(`${FIELD.answer}${question.name}`).filter((one) => one !== "");
       const written = form.get(`${FIELD.written}${question.name}`)?.trim();
+      // A picked radio cannot be unpicked, so on a one-value question the written words replace the pick, as the window's row does.
+      const values =
+        written && !question.multiple
+          ? []
+          : form.getAll(`${FIELD.answer}${question.name}`).filter((one) => one !== "");
       // An untouched question is left out, so it sends what the window sends untouched.
       if (values.length === 0 && !written) continue;
       answers.push({ name: question.name, values, ...(written ? { written } : {}) });

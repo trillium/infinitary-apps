@@ -8,7 +8,7 @@
 
 A connected program limited to one project (a client) can have a private web page. In Settings, Integrations, its Answer page row makes a link that goes straight to the clipboard; whoever holds the link sees that project's open cards, with their questions and buttons, and presses them at once, marked From the client's name.
 
-The page is the client's own tools drawn, so the host's limit is the one a program meets: every read is the client's filtered read, every press goes through `choose`, a consent or window-only button is drawn disabled and refused if sent, and a card changed since it was read is not pressed. One key per client; a new link, lifting the limit, removing the client or End link ends it. Every request that is not a live client's answers one 404.
+The page is the client's own tools drawn, so the host's limit is the one a program meets: every read is the client's filtered read, every press goes through `choose`, a window-only or consent-effect button is drawn disabled, any other consent button is refused if sent, and a card changed since it was read is not pressed. One key per client; a new link, lifting the limit, removing the client or End link ends it. Every request that is not a live client's answers one 404.
 
 ## Why
 

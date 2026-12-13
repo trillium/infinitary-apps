@@ -229,7 +229,7 @@ function cardDetail(card: Card, full: boolean, client = false): Record<string, u
 }
 
 /** A card's buttons as `choose` names them, wherever a service reads the card. */
-export function buttonsOf(card: Card): Record<string, unknown>[] {
+function buttonsOf(card: Card): Record<string, unknown>[] {
   return (card.actions ?? []).map((one) => ({
     id: one.id,
     label: one.label,
@@ -242,7 +242,7 @@ export function buttonsOf(card: Card): Record<string, unknown>[] {
 }
 
 /** A card's questions as `choose` takes their answers (`windowAnswers.ts`). */
-export function questionsAskedOf(card: Card): Record<string, unknown>[] {
+function questionsAskedOf(card: Card): Record<string, unknown>[] {
   return askedOf(card.body).map((one) => {
     const recommended = one.options.filter((option) => option.recommended);
     const picked = one.options.filter((option) => option.picked);

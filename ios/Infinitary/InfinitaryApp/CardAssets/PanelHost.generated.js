@@ -237399,8 +237399,11 @@ ${FRAME_TAG_SCRIPT}
     resize();
   }
   // An author link longer than the bridge can carry becomes its own words, so it never looks openable.
+  // Not while the parser still builds the body: a link it has opened may not hold its words yet, and
+  // the parser goes on writing them into the link it holds even once that link is removed, so they
+  // would vanish. DOMContentLoaded flattens once the body is whole.
   function flattenLongLinks() {
-    if (!document.body) return false;
+    if (!document.body || document.readyState === "loading") return false;
     var changed = false;
     document.querySelectorAll("a[href]").forEach(function (link) {
       var href = link.getAttribute("href") || "";
@@ -239600,7 +239603,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-PrsMgIHP4oncrpA+9dWJ9OA9HjpiMydUCOIRL14+8ds=";
+  const FRAME_BRIDGE_SHA256 = "sha256-374HGg3lEj5U5TkNrIc9HnhqmeklB6eZRT1ftYJtvLU=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",

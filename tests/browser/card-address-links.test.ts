@@ -182,6 +182,26 @@ test("an address longer than the bridge can carry stays words (issue #699)", asy
   );
 });
 
+// The fix for issue #699's flake on a slower computer: the frame's parser pauses inside a long link
+// it has opened, and flattening the link then lost the words the parser wrote after the pause. A
+// link holding a long listing makes the parser pause inside it on any computer.
+test("a long link's words the parser reaches after a pause stay words", async () => {
+  const head = "https://e.test/";
+  const long = head + "a".repeat(FRAME_LINK_HREF_MAX + 1 - head.length);
+  const rows = Array.from({ length: 40_000 }, (_, row) => `<span>${row}</span>`).join("");
+  const html = `<p><a id="long" href="${long}">${rows}Open the long report</a></p><p id="end">End</p>`;
+  await mount("addresses-paused", true, html, "");
+  await expect
+    .poll(() => inFrame("addresses-paused", () => document.getElementById("end") !== null))
+    .toBe(true);
+  const drawn = await inFrame("addresses-paused", () => ({
+    link: document.getElementById("long"),
+    words: document.body.textContent?.includes("Open the long report"),
+    rows: document.querySelectorAll("p > span").length,
+  }));
+  expect(drawn).toEqual({ link: null, words: true, rows: 40_000 });
+});
+
 test("a panel's mount, which says no addresses, leaves its addresses as words", async () => {
   await mount("addresses-panel", false);
   await expect

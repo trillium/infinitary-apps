@@ -6,7 +6,7 @@ import {
   ConnectorGrantRefused,
   ConnectorWindowOnly,
   consentKindsOf,
-  isWindowOnlyButton,
+  windowOnlyReason,
 } from "./grants";
 
 /**
@@ -24,7 +24,8 @@ export function connectorCardGate(
 ): void {
   const service = connectorNow();
   if (!service) return;
-  if (isWindowOnlyButton(chosen)) throw new ConnectorWindowOnly(service.service, card.id);
+  const windowOnly = windowOnlyReason(chosen);
+  if (windowOnly) throw new ConnectorWindowOnly(service.service, card.id, windowOnly);
   if (source !== "chrome") return;
   const facts = {
     allowsMarked:

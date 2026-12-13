@@ -30726,6 +30726,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hide · the task goes on`;
   }
+  function cardLinkChoose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أي رابط تريد فتحه؟`;
+      case "de":
+        return `Welchen Link soll ich öffnen?`;
+      case "es":
+        return `¿Qué enlace quieres abrir?`;
+      case "fr":
+        return `Quel lien ouvrir ?`;
+      case "ja":
+        return `どのリンクを開きますか？`;
+      case "ko":
+        return `어떤 링크를 열까요?`;
+      case "pt-BR":
+        return `Qual link abrir?`;
+      case "ru":
+        return `Какую ссылку открыть?`;
+      case "vi":
+        return `Mở liên kết nào?`;
+      case "zh-Hans":
+        return `要打开哪个链接？`;
+      case "zh-Hant":
+        return `要打開哪個連結？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ ļîñķ šĥöûļð öþéñ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which link should open?‬`;
+    }
+    return `Which link should open?`;
+  }
+  function cardLinkGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه البطاقة موجودة.`;
+      case "de":
+        return `Diese Karte gibt es nicht mehr.`;
+      case "es":
+        return `Esa tarjeta ya no está.`;
+      case "fr":
+        return `Cette carte n’existe plus.`;
+      case "ja":
+        return `そのカードはもうありません。`;
+      case "ko":
+        return `그 카드는 더 이상 없어요.`;
+      case "pt-BR":
+        return `Esse cartão não existe mais.`;
+      case "ru":
+        return `Этой карточки больше нет.`;
+      case "vi":
+        return `Thẻ đó không còn nữa.`;
+      case "zh-Hans":
+        return `该卡片已不存在。`;
+      case "zh-Hant":
+        return `該卡片已不存在。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð îš ñö ļöñĝéŕ ĥéŕé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card is no longer here.‬`;
+    }
+    return `That card is no longer here.`;
+  }
   function cardLinkRefused() {
     switch (currentLanguage()) {
       case "ar":
@@ -207155,6 +207217,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHide,
     cardLeaveHidePanelRest,
     cardLeaveHideRest,
+    cardLinkChoose,
+    cardLinkGone,
     cardLinkRefused,
     cardLinkRefusedDismiss,
     cardModelCreditsMove,
@@ -213097,6 +213161,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHide": [],
     "cardLeaveHidePanelRest": [],
     "cardLeaveHideRest": [],
+    "cardLinkChoose": [],
+    "cardLinkGone": [],
     "cardLinkRefused": [],
     "cardLinkRefusedDismiss": [],
     "cardModelCreditsMove": ["model"],

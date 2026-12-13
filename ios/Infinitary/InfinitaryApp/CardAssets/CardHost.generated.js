@@ -30742,6 +30742,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `어떤 링크를 열까요?`;
       case "pt-BR":
         return `Qual link abrir?`;
+      case "ru":
+        return `Какую ссылку открыть?`;
       case "vi":
         return `Mở liên kết nào?`;
       case "zh-Hans":
@@ -30771,6 +30773,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `그 카드는 더 이상 없어요.`;
       case "pt-BR":
         return `Esse cartão não existe mais.`;
+      case "ru":
+        return `Этой карточки больше нет.`;
       case "vi":
         return `Thẻ đó không còn nữa.`;
       case "zh-Hans":

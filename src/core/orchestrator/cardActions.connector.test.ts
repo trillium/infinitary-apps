@@ -85,14 +85,43 @@ const ORDINARY_OPS = [
   "stop-at-cost",
 ];
 
+/**
+ * The reason each window-only button's refusal gives the program
+ * (docs/connector.md, "Consents"): an open button's screen is not a setting,
+ * so it must not read as one, and the other two kinds name their own.
+ */
+const WHY = {
+  sets: "sets what a service may do, spend or keep secret",
+  standing: "makes the captain's yes standing for later writes",
+  screen: "opens a window screen only the captain opens",
+} as const;
+
+function refusal(h: Harness, card: string): unknown {
+  try {
+    press(h, card, "go", everything);
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
+function expectReason(error: unknown, reason: keyof typeof WHY) {
+  expect(error).toBeInstanceOf(ConnectorWindowOnly);
+  const message = (error as Error).message;
+  for (const [kind, words] of Object.entries(WHY)) {
+    if (kind === reason) expect(message).toContain(words);
+    else expect(message).not.toContain(words);
+  }
+}
+
 describe("a connected service pressing a button only the window presses", () => {
   it.each(HOST_OPS.filter((op) => !ORDINARY_OPS.includes(op)))(
-    "refuses host operation %s even with every grant held, and leaves the card up",
+    "refuses host operation %s even with every grant held, says it sets what a service may do, and leaves the card up",
     (op) => {
       const h = setup(fakeCrewmate());
       raise(h, "card-window-only", { id: "go", label: "Go", effect: { kind: "host", op } });
 
-      expect(() => press(h, "card-window-only", "go", everything)).toThrow(ConnectorWindowOnly);
+      expectReason(refusal(h, "card-window-only"), "sets");
 
       expect(h.supervisor.cards.get("card-window-only")).toBeDefined();
     },
@@ -103,19 +132,26 @@ describe("a connected service pressing a button only the window presses", () => 
   });
 
   it.each([
-    ["a standing write", { kind: "request_write", ask: "w1", standing: "Post replies." }],
-    ["Open settings", { kind: "open", target: "settings" }],
-    ["Open subscriptions", { kind: "open", target: "subscriptions" }],
-    ["Add account", { kind: "open", target: "subscriptions", addAccount: "anthropic" }],
-    ["Update now", { kind: "open", target: "settings", updateNow: "alpha" }],
-  ])("refuses %s even with every grant held, and leaves the card up", (_name, effect) => {
-    const h = setup(fakeCrewmate());
-    raise(h, "card-window-effect", { id: "go", label: "Go", effect });
+    [
+      "a standing write",
+      { kind: "request_write", ask: "w1", standing: "Post replies." },
+      "standing",
+    ],
+    ["Open settings", { kind: "open", target: "settings" }, "screen"],
+    ["Open subscriptions", { kind: "open", target: "subscriptions" }, "screen"],
+    ["Add account", { kind: "open", target: "subscriptions", addAccount: "anthropic" }, "screen"],
+    ["Update now", { kind: "open", target: "settings", updateNow: "alpha" }, "screen"],
+  ] as const)(
+    "refuses %s even with every grant held, says why as its kind, and leaves the card up",
+    (_name, effect, reason) => {
+      const h = setup(fakeCrewmate());
+      raise(h, "card-window-effect", { id: "go", label: "Go", effect });
 
-    expect(() => press(h, "card-window-effect", "go", everything)).toThrow(ConnectorWindowOnly);
+      expectReason(refusal(h, "card-window-effect"), reason);
 
-    expect(h.supervisor.cards.get("card-window-effect")).toBeDefined();
-  });
+      expect(h.supervisor.cards.get("card-window-effect")).toBeDefined();
+    },
+  );
 });
 
 describe("a connected service pressing a consent", () => {

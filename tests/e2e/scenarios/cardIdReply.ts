@@ -1,3 +1,4 @@
+import { emoteMark } from "../../../src/core/orchestrator/emoteMarks";
 import type { Scenario, ScenarioAnswer } from "../mockProvider";
 
 /**
@@ -15,5 +16,9 @@ export const cardIdReply: Scenario =
   () =>
   ({ isFirstmate, wantsStream, latestUserTail }): ScenarioAnswer | undefined => {
     if (!isFirstmate || !wantsStream || !latestUserTail.includes(CARD_ID_ASK)) return undefined;
-    return { text: `The chart is on ${cardIdTarget.id}, and ${NOT_A_CARD} is only a phrase.` };
+    // A reply of words alone is not taken as the answer to a captain message that asks for
+    // something; the emote mark closes it the way the reminder journey's reply does.
+    return {
+      text: `The chart is on ${cardIdTarget.id}, and ${NOT_A_CARD} is only a phrase.\n${emoteMark("salute")}`,
+    };
   };

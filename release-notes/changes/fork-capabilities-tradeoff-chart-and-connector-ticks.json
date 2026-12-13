@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-tradeoff-chart-and-connector-ticks",
+      "reason": "Names the landed narrow tradeoff chart commit in a new entry of the fork's .capabilities ledger and the landed connector ticks commit in its connector entry, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

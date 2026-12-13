@@ -8,7 +8,7 @@ const NOW = 1_000_000;
 /** One computer's allowance side with what its sessions said kept in memory, as a computer that runs work keeps it. */
 function wordsHere() {
   const store = {
-    vault: { servesOnCredits: () => false },
+    vault: { servesOnCredits: () => false, setupTokens: { has: () => false } },
   } as unknown as Parameters<typeof ownAllowance>[0];
   const allowance = ownAllowance(
     store,

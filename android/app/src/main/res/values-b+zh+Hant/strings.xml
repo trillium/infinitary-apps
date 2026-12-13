@@ -5156,6 +5156,7 @@
     <string name="settingsConnectorCardNotNow">暫不</string>
     <string name="settingsConnectorCardPress">它可以自行按下</string>
     <string name="settingsConnectorCardTitle">允許 %1$s 使用 Infinitary 嗎？</string>
+    <string name="settingsConnectorClientOf">%1$s 的用戶端：可查看並按下該專案任務的每張未結卡片，立即生效，標示為來自 %2$s。不按任何同意。</string>
     <string name="settingsConnectorGrants">可按下：%1$s</string>
     <string name="settingsConnectorIntro">你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只能憑你指定的授權按下對應的同意。</string>
     <string name="settingsConnectorKindAllows">作為已允許保留的「是」</string>
@@ -5173,6 +5174,8 @@
     <string name="settingsConnectorPause">暫停</string>
     <string name="settingsConnectorPaused">已暫停</string>
     <string name="settingsConnectorPick">想按下 %2$s，但這需要 %1$s 授權</string>
+    <string name="settingsConnectorProject">限定一個專案</string>
+    <string name="settingsConnectorProjectNone">不限定</string>
     <string name="settingsConnectorRefused">不允許</string>
     <string name="settingsConnectorRemove">移除</string>
     <string name="settingsConnectorResume">繼續</string>

@@ -70,6 +70,14 @@ const SOFT_BREAK_CHARS = "_./:,-";
 const DEFAULT_NEAR_GAP = 60;
 const FITTED_BOX_WIDTH_STEP = 20;
 const TITLE_FIT_WIDTH_MAX = 960;
+/** A top-to-bottom drawing is at most 320 units wide; its 12 unit margins leave this for boxes. */
+const TALL_CONTENT_WIDTH = 296;
+/** Steps share a level's row only when each gets at least this much width. */
+const TALL_MIN_SIDE_BY_SIDE_WIDTH = 120;
+const TALL_SIDE_GAP = 16;
+/** Each side of a top-to-bottom column stays free for wires that go around a box (the router's detours run 14 or 19 units off its edge). */
+const TALL_WIRE_LANE = 19;
+const TALL_LEVEL_GAP = 60;
 
 type DiagramPlace =
   | { at: WirePoint }
@@ -110,6 +118,8 @@ interface DiagramWire {
 }
 
 interface DiagramInput {
+  /** "down" lays the step band top to bottom in at most 320 units; the default draws it left to right. */
+  direction?: "across" | "down";
   boxes: readonly DiagramBox[];
   frames?: readonly DiagramFrame[];
   wires?: readonly DiagramWire[];
@@ -263,8 +273,7 @@ interface SizedBox {
   text: BoxText;
 }
 
-function sizedOf(box: DiagramBox): SizedBox {
-  const width = boxWidthOf(box);
+function sizedOf(box: DiagramBox, width: number = boxWidthOf(box)): SizedBox {
   const text = boxTextAt(box, width);
   return { box, width, text, ...boxHeightOf(box, text) };
 }
@@ -336,6 +345,79 @@ interface StepBand {
   positionById: Map<string, WirePoint>;
   labelById: Map<string, string>;
   bottom: number;
+  /** A top-to-bottom band stacks aside boxes under itself at the left margin instead of to the right. */
+  stacksAsidesBelow?: boolean;
+}
+
+interface TallLayout {
+  sizedById: Map<string, SizedBox>;
+  band: StepBand;
+}
+
+// Dependency levels run down. A level's steps sit side by side at one shared height when each
+// gets TALL_MIN_SIDE_BY_SIDE_WIDTH, else the whole level stacks in order; asides stack below.
+// Frames add padding on both sides, so boxes get less room when the diagram has one.
+function tallLayoutOf(input: DiagramInput, wires: readonly Wire[]): TallLayout {
+  const available =
+    TALL_CONTENT_WIDTH - TALL_WIRE_LANE * 2 - (input.frames?.length ? FRAME_PADDING * 2 : 0);
+  const columnX = MARGIN + TALL_WIRE_LANE;
+  const stepBoxes = input.boxes.filter((box) => box.place === "plan");
+  const sizedById = new Map<string, SizedBox>();
+  const positionById = new Map<string, WirePoint>();
+  const labelById = new Map<string, string>();
+  let nextY = MARGIN + PLAN_TITLE_HEIGHT;
+  let lowestBottom = MARGIN;
+  if (stepBoxes.length > 0) {
+    const idsByLevel = new Map<number, string[]>();
+    for (const step of planSteps(stepBoxes, wires)) {
+      labelById.set(step.boxId, step.label);
+      idsByLevel.set(step.level, [...(idsByLevel.get(step.level) ?? []), step.boxId]);
+    }
+    const boxById = new Map(stepBoxes.map((box) => [box.id, box]));
+    for (const level of [...idsByLevel.keys()].sort((left, right) => left - right)) {
+      const boxes = (idsByLevel.get(level) ?? []).flatMap((id) => boxById.get(id) ?? []);
+      const count = boxes.length;
+      const shared = Math.floor((available - (count - 1) * TALL_SIDE_GAP) / count);
+      if (count > 1 && shared >= TALL_MIN_SIDE_BY_SIDE_WIDTH) {
+        const row = boxes.map((box) => sizedOf(box, shared));
+        const height = Math.max(...row.map((sized) => sized.height));
+        for (const [index, sized] of row.entries()) {
+          const equal = { ...sized, height, box: { ...sized.box, height } };
+          sizedById.set(sized.box.id, equal);
+          positionById.set(sized.box.id, {
+            x: columnX + index * (shared + TALL_SIDE_GAP),
+            y: nextY,
+          });
+        }
+        nextY += height;
+        lowestBottom = Math.max(lowestBottom, nextY);
+        nextY += TALL_LEVEL_GAP;
+        continue;
+      }
+      for (const [index, box] of boxes.entries()) {
+        const sized = sizedOf(box, available);
+        sizedById.set(box.id, sized);
+        positionById.set(box.id, { x: columnX, y: nextY });
+        nextY += sized.height;
+        lowestBottom = Math.max(lowestBottom, nextY);
+        nextY += index === count - 1 ? TALL_LEVEL_GAP : BOX_GAP;
+      }
+    }
+  }
+  for (const box of input.boxes) {
+    if (sizedById.has(box.id)) continue;
+    const own = boxWidthOf(box);
+    sizedById.set(box.id, sizedOf(box, Math.min(own, available)));
+  }
+  return {
+    sizedById,
+    band: {
+      positionById,
+      labelById,
+      bottom: stepBoxes.length > 0 ? lowestBottom + PLAN_BAND_GAP : MARGIN,
+      stacksAsidesBelow: true,
+    },
+  };
 }
 
 function stepBandOf(sizedById: ReadonlyMap<string, SizedBox>, wires: readonly Wire[]): StepBand {
@@ -436,10 +518,14 @@ function placedBoxesOf(
     boxesById,
   );
   const asideBoxes = sizedBoxes.filter((sized) => sized.box.place === "aside");
-  const stackX = boxesById.size > 0 ? Math.round(rightmostEdgeOf(boxesById) + FREE_GAP) : MARGIN;
+  const stackX =
+    boxesById.size > 0 && !band.stacksAsidesBelow
+      ? Math.round(rightmostEdgeOf(boxesById) + FREE_GAP)
+      : MARGIN;
+  const asideX = band.stacksAsidesBelow ? MARGIN + TALL_WIRE_LANE : stackX;
   let nextY = band.bottom;
   for (const sized of asideBoxes) {
-    boxesById.set(sized.box.id, placedAt(sized, stackX, nextY, null));
+    boxesById.set(sized.box.id, placedAt(sized, asideX, nextY, null));
     nextY += sized.height + BOX_GAP;
   }
   const leftover = placedNear(stuck, boxesById);
@@ -662,10 +748,15 @@ function sameRect(first: Rect, second: Rect): boolean {
  */
 function layoutDiagram(input: DiagramInput): DiagramLayout {
   checkedInput(input);
-  const sizedById = new Map(input.boxes.map((box) => [box.id, sizedOf(box)]));
   const diagramFrames = input.frames ?? [];
   const unshiftedWires = (input.wires ?? []).map((wire) => wireOf(wire, 0));
-  const band = stepBandOf(sizedById, unshiftedWires);
+  const { sizedById, band } =
+    input.direction === "down"
+      ? tallLayoutOf(input, unshiftedWires)
+      : (() => {
+          const sized = new Map(input.boxes.map((box) => [box.id, sizedOf(box)]));
+          return { sizedById: sized, band: stepBandOf(sized, unshiftedWires) };
+        })();
   const pinnedOffsetY = band.bottom - MARGIN;
   const wires = (input.wires ?? []).map((wire) => wireOf(wire, pinnedOffsetY));
   const boxesById = placedBoxesOf(sizedById, band);

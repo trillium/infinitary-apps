@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "950efe9d18d33655"
+    "a8587f9d3ccb5fe3"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,10 @@ Um consentimento que você não marcou é recusado a esse programa e fica para o
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
+
+Escolha um projeto na linha **Limitar a um projeto** para tornar o programa cliente desse projeto.
+Ele passa a ver e responder na hora cada cartão aberto das tarefas desse projeto, marcado **De** seu nome, e nada além disso; as caixas de capacidades e consentimentos dão lugar a uma nota com o nome do projeto, e nenhum consentimento é pressionado por ele.
+Escolha **Sem limite** para remover a restrição.
 
 ## Sites privados {#private-sites}
 

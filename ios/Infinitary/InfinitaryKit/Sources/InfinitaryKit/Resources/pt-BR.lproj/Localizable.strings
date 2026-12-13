@@ -4578,6 +4578,7 @@
 "settingsConnectorCardNotNow" = "Agora não";
 "settingsConnectorCardPress" = "Ele pode apertar, por conta própria";
 "settingsConnectorCardTitle" = "Permitir que %1$@ use o Infinitary?";
+"settingsConnectorClientOf" = "Cliente de %1$@: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De %2$@. Não pressiona consentimentos.";
 "settingsConnectorGrants" = "Pode apertar: %1$@";
 "settingsConnectorIntro" = "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.";
 "settingsConnectorKindAllows" = "Um sim guardado como permitido";
@@ -4595,6 +4596,8 @@
 "settingsConnectorPause" = "Pausar";
 "settingsConnectorPaused" = "Em pausa";
 "settingsConnectorPick" = "Quis apertar %2$@, que precisa da permissão %1$@";
+"settingsConnectorProject" = "Limitar a um projeto";
+"settingsConnectorProjectNone" = "Sem limite";
 "settingsConnectorRefused" = "Não permitido";
 "settingsConnectorRemove" = "Remover";
 "settingsConnectorResume" = "Retomar";

@@ -800,6 +800,20 @@ Two kinds of finding come back from the layout:
   A block that is not JSON, names a box that is not there, reuses an id, or lights two boxes is refused the same way, with the field list.
 - **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, and a crowded side are named in the `emit_card` answer.
 
+#### Narrow cards
+
+A diagram whose boxes are all `"step"` or `"aside"` and whose left-to-right drawing is wider than 327 units is also drawn top to bottom (FORK-115), so a phone held upright reads it at full size.
+`drawCardDiagrams` writes both drawings in the figure, marked `data-inf-drawing="wide"` and `"tall"`, the tall one with an inline `display:none`, and one `<style data-inf-host-style>` whose `@media` rule shows the tall drawing and hides the wide one when the frame is narrower than 0.88 times the wide drawing's width, where its 12.5 px labels fall under 11 px.
+The Mac's usual card and an iPad held upright keep the wide drawing; a reader that ignores the rule keeps it too, since only the tall drawing is hidden inline.
+The tall drawing runs dependency levels downward; a level's steps sit side by side at one shared height when each gets at least 120 units, and otherwise stack in order as 2a, 2b; aside boxes stack below the steps; it is at most 320 units wide, so its labels draw at 11.3 px in a 288 px column (`tallLayoutOf`, `src/shared/glimmervoidLayout/layout.ts`).
+Wire `sides` written for the wide drawing are not applied to the tall one.
+The top-to-bottom column leaves 19 units free on each side of its boxes, so a wire that skips a level or goes around a box stays inside the 320 units.
+A fault in the left-to-right drawing refuses the card and names the drawing, `(left-to-right drawing)` or `(top-to-bottom drawing)` when both have one; crossings, bends and crowded sides are noted for both.
+A fault only in the top-to-bottom drawing never refuses a card that draws today: the card keeps its left-to-right drawing alone, and the emit answer says why.
+A diagram with an `at` or `near` box keeps one drawing, and the `emit_card` answer says why.
+`isPreviewBody` ignores only the host-marked style, the emit boundary refuses a body that carries one of its own, and `textOf` skips the hidden drawing (`cardWords` already skips every drawing).
+`tests/tall-diagram-frames.test.ts` renders a card in Chromium and WebKit, both themes, in a 330 px, a 288 px and a 750 px frame.
+
 Only a computer whose build lists the `card-diagrams` contract change (`src/shared/contract-changes/card-diagrams.md`) draws a block, and only a crewmate on such a computer is served the sentence that offers it (`CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS`).
 
 ### Card width

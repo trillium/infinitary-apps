@@ -4578,6 +4578,7 @@
 "settingsConnectorCardNotNow" = "暂不";
 "settingsConnectorCardPress" = "它可以自行按下";
 "settingsConnectorCardTitle" = "允许 %1$@ 使用 Infinitary 吗？";
+"settingsConnectorClientOf" = "%1$@ 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 %2$@。不按任何同意。";
 "settingsConnectorGrants" = "可按下：%1$@";
 "settingsConnectorIntro" = "你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。";
 "settingsConnectorKindAllows" = "作为已允许保留的“是”";
@@ -4595,6 +4596,8 @@
 "settingsConnectorPause" = "暂停";
 "settingsConnectorPaused" = "已暂停";
 "settingsConnectorPick" = "想按下 %2$@，但这需要 %1$@ 授权";
+"settingsConnectorProject" = "限定一个项目";
+"settingsConnectorProjectNone" = "不限定";
 "settingsConnectorRefused" = "不允许";
 "settingsConnectorRemove" = "移除";
 "settingsConnectorResume" = "继续";

@@ -842,11 +842,12 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-8777's approved plan makes a named control a question on every card: no preview exemption from the Something else row,
   // and a preview's own settings stay unnamed, in a hidden field or inf.stage.
   // INF-9666's answer puts a tradeoff table inside its question's fieldset, after its options.
+  // FORK-115 adds the sentence that steps also draw top to bottom on narrow cards.
   // INF-9858 (the captain's yes) opens a card finishing or resuming an ask on a later turn with that ask and when they made it.
   // INF-11387's approved plan (part any-card-wording) shows reworded guidance in the old and new wording figure the app marks.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "b593003842fc6aadca27916c1daae52ce20d9aa5cedea5812a7b16ddc0d9f10c",
+    "ec530c70dde7823a442d980f6ae01ea7e196f025f30d71bbb7db23b521de1180",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

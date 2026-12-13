@@ -157,3 +157,14 @@ export class ConnectorGrantRefused extends Error {
     );
   }
 }
+
+/** A client's press on a card outside its one project: nothing runs and nothing is kept. */
+export class ConnectorOutOfScope extends Error {
+  constructor(
+    readonly service: string,
+    readonly card: string,
+  ) {
+    // i18n-exempt: the refusal goes back to the connected program in English
+    super(`${service} is limited to one project and ${card} is not one of its cards.`);
+  }
+}

@@ -24,6 +24,7 @@ import { automaticChoiceRecordSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
+import { HOST_STYLE_OPENING } from "./hostStyle.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
 import { putOffUntilSchema } from "./putOff.ts";
@@ -82,16 +83,16 @@ const PREVIEW_TAGS =
   /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s>/])[^>]*>(?:[\s\S]*?<\/\1\s*>|[\s\S]*$)|<(\/?)(figure|canvas)(?=[\s>/])[^>]*>/gi;
 
 /**
- * What a body brings of its own: a style sheet, and controls of its own (a
+ * What a body brings of its own: a style sheet (not the host's own size rule), and controls of its own (a
  * `<canvas>`, or a `<script>` outside every `<figure>`). A script inside a
  * figure only makes that figure move (FI3-796, the captain's yes).
  */
 function bodyShape(body: string): { styled: boolean; playable: boolean } {
   let figures = 0;
   let styled = false;
-  for (const [, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
+  for (const [whole, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
     const name = (raw ?? tag ?? "").toLowerCase();
-    if (name === "style") styled = true;
+    if (name === "style" && !whole.startsWith(HOST_STYLE_OPENING)) styled = true;
     if ((name === "canvas" && !close) || (name === "script" && figures === 0)) {
       return { styled, playable: true };
     }

@@ -2,6 +2,7 @@ import { escapeHtml } from "@shared/cardBodyMarkup";
 import type { CardAnswer } from "@shared/cards";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import {
+  CLIENT_TOOLS,
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
@@ -183,7 +184,12 @@ export class Connector {
           return reply(id, {
             result: {
               tools: this.tools.tools
-                .filter((tool) => allowed.abilities.includes(tool.ability))
+                .filter(
+                  (tool) =>
+                    allowed.abilities.includes(tool.ability) &&
+                    (kept?.project === undefined ||
+                      (CLIENT_TOOLS as readonly string[]).includes(tool.name)),
+                )
                 .map((tool) => ({
                   name: tool.name,
                   description: this.tools.describe(tool, allowed),

@@ -36,6 +36,14 @@ export const CONSENT_KINDS = [
 ] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
 
+/**
+ * A service the captain limited to one project is a client (docs/connector.md,
+ * "A client of one project"): only these abilities and tools are ever served to
+ * it, and it holds no consent.
+ */
+export const CLIENT_ABILITIES = ["read", "answer"] as const satisfies readonly ConnectorAbility[];
+export const CLIENT_TOOLS = ["card", "cards", "card_media", "choose", "done"] as const;
+
 export const connectorNameSchema = z.string().regex(CONNECTOR_NAME);
 
 export const connectorServiceViewSchema = z.strictObject({
@@ -45,6 +53,8 @@ export const connectorServiceViewSchema = z.strictObject({
   paused: z.boolean(),
   abilities: z.array(z.enum(CONNECTOR_ABILITIES)),
   grants: z.array(z.enum(CONSENT_KINDS)),
+  /** The id of the one project a client is limited to; absent for a service with no limit. */
+  project: z.string().max(128).optional(),
   /** Milliseconds since the epoch of the service's last call; absent before its first. */
   lastUsedAt: z.number().int().nonnegative().optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
@@ -68,6 +78,8 @@ export const connectorServiceViewSchema = z.strictObject({
 export const connectorTickSchema = z.union([
   z.strictObject({ ability: z.enum(CONNECTOR_ABILITIES), on: z.boolean() }),
   z.strictObject({ grant: z.enum(CONSENT_KINDS), on: z.boolean() }),
+  /** Limits the service to one project's cards, or with null lifts the limit. */
+  z.strictObject({ project: z.string().min(1).max(128).nullable() }),
 ]);
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 

@@ -4578,6 +4578,7 @@
 "settingsConnectorCardNotNow" = "今はしない";
 "settingsConnectorCardPress" = "自分の判断で押せるもの";
 "settingsConnectorCardTitle" = "%1$@ に Infinitary の使用を許可しますか？";
+"settingsConnectorClientOf" = "%1$@ のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$@ からと表示されます。同意は押しません。";
 "settingsConnectorGrants" = "押せる同意: %1$@";
 "settingsConnectorIntro" = "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。";
 "settingsConnectorKindAllows" = "許可として残る「はい」";
@@ -4595,6 +4596,8 @@
 "settingsConnectorPause" = "一時停止";
 "settingsConnectorPaused" = "一時停止中";
 "settingsConnectorPick" = "%2$@ を押そうとしましたが、%1$@ の許可が必要です";
+"settingsConnectorProject" = "プロジェクトに限定";
+"settingsConnectorProjectNone" = "制限なし";
 "settingsConnectorRefused" = "許可されていません";
 "settingsConnectorRemove" = "削除";
 "settingsConnectorResume" = "再開";

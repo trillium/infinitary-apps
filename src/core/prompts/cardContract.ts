@@ -164,7 +164,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   {
     readers: ["crewmate", "figures"],
     needs: "diagrams",
-    text: 'A figure of boxes and wires, and no other figure, may be written as data instead of SVG, which the app draws in theme tokens: <script type="application/json" data-inf-diagram> inside the <figure>, holding boxes (id, title, lines up to 6, place: {"at":[x,y]}, {"near":{"of","side","gap"}}, "aside" or "step"; width; lit on one box at most; state ok, warn, danger or idle; covers), frames (id, title, contains) and wires (from, to, label, dashed, sides); it refuses a card whose drawing has a box over a box, a wire through a box or a cut title, naming each fault and its fix.',
+    text: 'A figure of boxes and wires, and no other figure, may be written as data instead of SVG, which the app draws in theme tokens: <script type="application/json" data-inf-diagram> inside the <figure>, holding boxes (id, title, lines up to 6, place: {"at":[x,y]}, {"near":{"of","side","gap"}}, "aside" or "step"; width; lit on one box at most; state ok, warn, danger or idle; covers), frames (id, title, contains) and wires (from, to, label, dashed, sides); it refuses a card whose drawing has a box over a box, a wire through a box or a cut title, naming each fault and its fix. A diagram whose boxes are all "step" or "aside" is also drawn top to bottom, shown on a narrow card such as a phone held upright.',
   },
   crewOnly("Crewmate answers, plans, decisions and notes may include demos."),
   "The open body holds the answer, figures, one sentence beside each, and questions; the rest - reasons, steps, caveats, a builder's spec, evidence, paths - folds in <details> whose <summary> names it.",

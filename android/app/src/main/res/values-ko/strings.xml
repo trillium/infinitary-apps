@@ -5156,6 +5156,7 @@
     <string name="settingsConnectorCardNotNow">지금은 안 함</string>
     <string name="settingsConnectorCardPress">스스로 누를 수 있는 것</string>
     <string name="settingsConnectorCardTitle">%1$s에 Infinitary 사용을 허용할까요?</string>
+    <string name="settingsConnectorClientOf">%1$s의 클라이언트: 그 프로젝트 작업의 열린 카드를 모두 보고 즉시 누릅니다. %2$s에서 보낸 것으로 표시됩니다. 동의는 누르지 않습니다.</string>
     <string name="settingsConnectorGrants">누를 수 있는 동의: %1$s</string>
     <string name="settingsConnectorIntro">MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.</string>
     <string name="settingsConnectorKindAllows">허용으로 남는 \'예\'</string>
@@ -5173,6 +5174,8 @@
     <string name="settingsConnectorPause">일시중지</string>
     <string name="settingsConnectorPaused">일시중지됨</string>
     <string name="settingsConnectorPick">%2$s 버튼을 누르려 했지만 %1$s 허용이 필요해요</string>
+    <string name="settingsConnectorProject">프로젝트로 제한</string>
+    <string name="settingsConnectorProjectNone">제한 없음</string>
     <string name="settingsConnectorRefused">허용되지 않음</string>
     <string name="settingsConnectorRemove">제거</string>
     <string name="settingsConnectorResume">다시 시작</string>

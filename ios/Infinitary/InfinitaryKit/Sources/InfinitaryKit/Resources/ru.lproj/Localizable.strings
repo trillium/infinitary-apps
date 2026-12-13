@@ -4578,6 +4578,7 @@
 "settingsConnectorCardNotNow" = "Не сейчас";
 "settingsConnectorCardPress" = "Она может нажимать сама";
 "settingsConnectorCardTitle" = "Разрешить программе %1$@ использовать Infinitary?";
+"settingsConnectorClientOf" = "Клиент проекта %1$@: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$@. Не нажимает согласий.";
 "settingsConnectorGrants" = "Может нажимать: %1$@";
 "settingsConnectorIntro" = "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.";
 "settingsConnectorKindAllows" = "«Да», сохранённое как разрешение";
@@ -4595,6 +4596,8 @@
 "settingsConnectorPause" = "Пауза";
 "settingsConnectorPaused" = "На паузе";
 "settingsConnectorPick" = "Хотела нажать «%2$@», для этого нужно разрешение «%1$@»";
+"settingsConnectorProject" = "Ограничить проектом";
+"settingsConnectorProjectNone" = "Без ограничений";
 "settingsConnectorRefused" = "Не разрешено";
 "settingsConnectorRemove" = "Удалить";
 "settingsConnectorResume" = "Продолжить";

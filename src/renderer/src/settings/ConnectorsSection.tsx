@@ -10,6 +10,7 @@ import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
 import { SCREENS } from "@shared/screens";
+import type { ProjectView } from "@shared/tasks";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
 
@@ -33,6 +34,19 @@ export function ConnectorsSection(props: {
 }) {
   // A home built before `connector-allowed` refuses the request, so its ticks stay read-only words.
   const [homeChanges, setHomeChanges] = useState<readonly string[]>([]);
+  const [projects, setProjects] = useState<readonly Pick<ProjectView, "id" | "name">[]>([]);
+  useEffect(() => {
+    let live = true;
+    void window.infinitary.projects
+      .list()
+      .then((list) => {
+        if (live) setProjects(list.filter((one) => !one.archived));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   useEffect(() => {
     let live = true;
     void window.infinitary.app
@@ -49,10 +63,14 @@ export function ConnectorsSection(props: {
     <ConnectorsSectionView
       {...props}
       homeTakesTicks={homeChanges.includes("connector-allowed")}
+      projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
       abilities={abilitiesToTick(homeChanges)}
     />
   );
 }
+
+/** The contract change a home lists once it takes a project limit as a tick (`connector-client-project.md`). */
+const CLIENT_PROJECT_CHANGE = "connector-client-project";
 
 /** The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens (docs/screens.md). */
 export function abilitiesToTick(homeChanges: readonly string[]): readonly ConnectorAbility[] {
@@ -64,11 +82,14 @@ export function ConnectorsSectionView({
   onView,
   homeTakesTicks,
   abilities,
+  projects,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
   homeTakesTicks: boolean;
   abilities: readonly ConnectorAbility[];
+  /** The projects a service can be limited to; absent when the home takes no project limit. */
+  projects?: readonly Pick<ProjectView, "id" | "name">[];
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -105,7 +126,35 @@ export function ConnectorsSectionView({
               {stateWords(service, homeTakesTicks)}
             </p>
           )}
-          {service.state === "connected" && homeTakesTicks && (
+          {service.state === "connected" && homeTakesTicks && projects && (
+            <label className="fm-connector-tick" data-connector-project="">
+              <span>{m.settingsConnectorProject()}</span>
+              <select
+                value={service.project ?? ""}
+                onChange={(event) => onTick(service.name, { project: event.target.value || null })}
+              >
+                <option value="">{m.settingsConnectorProjectNone()}</option>
+                {service.project && !projects.some((one) => one.id === service.project) && (
+                  <option value={service.project}>{service.project}</option>
+                )}
+                {projects.map((one) => (
+                  <option key={one.id} value={one.id}>
+                    {one.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {service.state === "connected" && service.project !== undefined && (
+            <p className="fm-integrations-door-note" data-connector-client="">
+              {m.settingsConnectorClientOf({
+                project:
+                  projects?.find((one) => one.id === service.project)?.name ?? service.project,
+                service: service.name,
+              })}
+            </p>
+          )}
+          {service.state === "connected" && homeTakesTicks && service.project === undefined && (
             <>
               <fieldset className="fm-connector-ticks" data-connector-abilities="">
                 <legend className="fm-integrations-door-note">

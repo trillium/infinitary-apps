@@ -86,6 +86,9 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
+      // Every window tells a first mate that keeps screens which card it shows in
+      // front (docs/screens.md), and a home's answer to it holds nothing.
+      if (channel === "inf:screens:shown" && !table.has(channel)) return { ok: true };
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

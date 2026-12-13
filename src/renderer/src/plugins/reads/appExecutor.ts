@@ -65,6 +65,10 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // directly; an older preload without it hears nothing.
   "inf:cards:draft": (_channel, listener) =>
     window.infinitary.cards.onDraft?.(listener) ?? (() => {}),
+  // What a program asks of the screens (docs/screens.md): no read names it -
+  // the screen report follows it directly; an older preload hears nothing.
+  "inf:screens:show": (_channel, listener) =>
+    window.infinitary.cards.onScreenShow?.(listener) ?? (() => {}),
   // The payload rides along: `tasks.board` takes the pushed board as its
   // value (the preload validated it like any invoke response). Every task
   // change pushes it, so it crosses the bridge once as text and is parsed

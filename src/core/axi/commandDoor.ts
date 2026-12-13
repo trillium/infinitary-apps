@@ -412,6 +412,21 @@ export class CommandDoor {
 }
 
 /**
+ * Binds the connector's tools to the core's own requests, asked as the
+ * captain (docs/connector.md). Until it runs, every tool that reads the
+ * contract answers that Infinitary is still starting, so a home that serves
+ * the connector without this door binds it here too.
+ */
+export function bindConnector(core: {
+  dispatch: CoreDispatch;
+  services: { connector?: Connector };
+}): void {
+  core.services.connector?.bind((name, args) =>
+    core.dispatch(name as CoreInvokeChannel, args as never, { kind: "captain" }),
+  );
+}
+
+/**
  * The door a booted core's connection serves at `COMMAND_PATH`, or none
  * when the core has no command process to run it in. The app and the
  * command's own tests open it here, so both serve the same door.
@@ -432,9 +447,7 @@ export function openCommandDoor(
   const channel = core.services.taskCommands;
   const groups = core.services.shellGroups;
   const connector = core.services.connector;
-  connector?.bind((name, args) =>
-    core.dispatch(name as CoreInvokeChannel, args as never, { kind: "captain" }),
-  );
+  bindConnector(core);
   return channel
     ? new CommandDoor({
         ...(connector ? { connector } : {}),

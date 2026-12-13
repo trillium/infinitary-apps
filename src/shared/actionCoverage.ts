@@ -476,6 +476,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A window in a program of its own saying whether it is in front, which holds a phone's pushes; nothing is set",
   ],
+  "inf:screens:shown": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A window or a phone saying which card it shows in front, which a program the captain allowed reads; nothing is set",
+  ],
   "inf:window:someone-here": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown

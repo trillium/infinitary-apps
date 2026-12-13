@@ -315,6 +315,7 @@ The ledger is empty when every row names a journey, which is the Phase 3 gate.
 | `cards-secret` | `testSecretAskKeptFromPhone` | Phase 2 |
 | `cards-secret-bring` | `testSecretBringFromPhone` | Phase 2 |
 | `cards-drafts` | `testCardDrafts` | Phase 1 |
+| `screens` | `testScreens` | Phase 3 |
 | `cards-run` | `testRunCard` | Phase 1 |
 | `cards-reads` | `testCardLiveReads` | Phase 1 |
 | `keyboard-pinned` | `testKeyboardOverPinnedCard` | Phase 1 |

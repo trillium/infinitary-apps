@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "5a0421639f73fca2"
+    "950efe9d18d33655"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn 
 
 Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
 Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
-Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ và chạy tác vụ, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
+Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ và xem mỗi màn hình đang hiện thẻ nào, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
 Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 
@@ -372,6 +372,9 @@ Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình 
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm, và các phê duyệt Bí mật vẫn ở trong cửa sổ dù bạn đánh dấu gì.
+
+Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
+Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
 
 ## Trang riêng tư {#private-sites}
 

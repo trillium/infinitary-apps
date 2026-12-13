@@ -135,6 +135,7 @@
   "InfinitaryUITests/PhoneJourney/testRevisionKeepsTheThreadShowing",
   "InfinitaryUITests/PhoneJourney/testRunCard",
   "InfinitaryUITests/PhoneJourney/testSample",
+  "InfinitaryUITests/PhoneJourney/testScreens",
   "InfinitaryUITests/PhoneJourney/testSecretAskKeptFromPhone",
   "InfinitaryUITests/PhoneJourney/testSecretBringFromPhone",
   "InfinitaryUITests/PhoneJourney/testSecretsApprovals",

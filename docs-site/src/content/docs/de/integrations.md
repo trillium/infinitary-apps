@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "5a0421639f73fca2"
+    "950efe9d18d33655"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
-Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten und Aufgaben ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
+Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen und sehen, welche Karte jeder Bildschirm zeigt, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
@@ -372,6 +372,9 @@ Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkei
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
+
+Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
+Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
 
 ## Private Websites {#private-sites}
 

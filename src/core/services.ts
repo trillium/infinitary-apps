@@ -28,7 +28,7 @@ import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { type Computer, homeCopyKeeper, type SignInsNow } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
-import { Connector } from "./connector/connector";
+import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
@@ -1094,21 +1094,18 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md).
-  const connector = new Connector({
+  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
+  // screens they read: which card each window and phone shows in front (docs/screens.md).
+  const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
-    host: {
-      note: (text, source) => integrationInbox.door.note({ text, source }),
-    },
+    note: (text, source) => integrationInbox.door.note({ text, source }),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     // i18n-exempt: the reason is kept on the record for the crew, in English
     withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
-  });
-  integrations.connectorsThrough(() => connector.store.views());
-  connector.store.onChange(() => integrations.changed());
-  supervisor.hostOps.setConnectorConsent({
-    allow: (service, answers) => connector.allow(service, answers),
-    decline: (service) => connector.decline(service),
+    integrations,
+    consent: supervisor.hostOps,
+    emit,
+    screens: { devices: () => devices.list(), homeName, now: ticker.now },
   });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
@@ -1556,6 +1553,7 @@ export async function createServices(
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
     cardDrafts,
     captainPlaces,
+    screens,
     timeline,
     auth,
     vault,

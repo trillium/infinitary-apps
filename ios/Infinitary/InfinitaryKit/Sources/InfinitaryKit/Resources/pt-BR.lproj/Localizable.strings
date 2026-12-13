@@ -4569,6 +4569,7 @@
 "settingsConnectorAbilityNotes" = "Deixar notas na caixa de entrada";
 "settingsConnectorAbilityRead" = "Ler seus cartões, tarefas e conversa";
 "settingsConnectorAbilityRun" = "Iniciar, parar e enfileirar tarefas";
+"settingsConnectorAbilityScreens" = "Ver qual cartão cada tela mostra e trazer um para a frente";
 "settingsConnectorAbilityTalk" = "Falar com seu imediato e sua tripulação";
 "settingsConnectorCardAllow" = "Permitir";
 "settingsConnectorCardFrom" = "As mudanças dele aparecem como De %1$@. Ajustes, Integrações o lista, com Pausar e Remover.";

@@ -5339,6 +5339,7 @@
     <string name="settingsConnectorAbilityNotes">Notizen im Posteingang ablegen</string>
     <string name="settingsConnectorAbilityRead">Deine Karten, Aufgaben und das Gespräch lesen</string>
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
+    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
     <string name="settingsConnectorCardAllow">Erlauben</string>
     <string name="settingsConnectorCardFrom">Seine Änderungen erscheinen als Von %1$s. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.</string>

@@ -7,8 +7,12 @@ import { CONNECTOR_NAME } from "./through";
  * the connect card, and how Settings, Integrations lists it.
  */
 
-/** The five abilities a service asks for on its connect card: its tools' groups. */
-export const CONNECTOR_ABILITIES = ["read", "notes", "talk", "answer", "run"] as const;
+/**
+ * The six abilities a service asks for on its connect card: its tools'
+ * groups. `screens` reads which card each window and phone shows and brings
+ * a card to the front of one (docs/screens.md).
+ */
+export const CONNECTOR_ABILITIES = ["read", "notes", "talk", "answer", "run", "screens"] as const;
 export type ConnectorAbility = (typeof CONNECTOR_ABILITIES)[number];
 
 /**

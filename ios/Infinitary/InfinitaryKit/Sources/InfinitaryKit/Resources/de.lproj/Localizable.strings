@@ -4569,6 +4569,7 @@
 "settingsConnectorAbilityNotes" = "Notizen im Posteingang ablegen";
 "settingsConnectorAbilityRead" = "Deine Karten, Aufgaben und das Gespräch lesen";
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
+"settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen";
 "settingsConnectorAbilityTalk" = "Mit deinem ersten Offizier und deiner Crew sprechen";
 "settingsConnectorCardAllow" = "Erlauben";
 "settingsConnectorCardFrom" = "Seine Änderungen erscheinen als Von %1$@. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.";

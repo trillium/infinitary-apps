@@ -196,6 +196,7 @@ import type { ComputerResourcesView } from "./resources";
 import type { RunbookFiles, RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
+import type { ScreenShow, ScreenShown } from "./screens";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
 import type {
   SecretAction,
@@ -890,6 +891,11 @@ export type FirstmateApi = {
     drafts?: () => Promise<CardDraft[]>;
     /** What this window changed in one card's draft since it last heard it at `change.since`. */
     draft?: (cardId: string, change: CardDraftChange) => Promise<CardDraftChanged>;
+    /**
+     * Which open card this window shows in front, and whether it is on view
+     * (`inf:screens:shown`, docs/screens.md); absent on an older preload.
+     */
+    screenShown?: (shown: ScreenShown) => Promise<{ ok: true }>;
     /** The card a click on its notification asked this window to open, once; null for none. */
     takeNotified: () => Promise<{ cardId: string | null }>;
     /** A click on a card's notification: take which card with `takeNotified`. */
@@ -976,6 +982,8 @@ export type FirstmateApi = {
     onThread: (listener: (thread: CardThread) => void) => () => void;
     /** A card's draft another window changed (`inf:cards:draft`). */
     onDraft?: (listener: (draft: CardDraft) => void) => () => void;
+    /** What a program asked of the screens that show the cards (`inf:screens:show`). */
+    onScreenShow?: (listener: (show: ScreenShow) => void) => () => void;
   };
   events: {
     on: (listener: (event: FmEvent) => void) => () => void;

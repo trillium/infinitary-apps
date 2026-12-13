@@ -4569,6 +4569,7 @@
 "settingsConnectorAbilityNotes" = "Thả ghi chú vào hộp thư đến";
 "settingsConnectorAbilityRead" = "Đọc thẻ, tác vụ và cuộc trò chuyện của bạn";
 "settingsConnectorAbilityRun" = "Bắt đầu, dừng và xếp hàng tác vụ";
+"settingsConnectorAbilityScreens" = "Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước";
 "settingsConnectorAbilityTalk" = "Trò chuyện với thuyền phó và thủy thủ đoàn của bạn";
 "settingsConnectorCardAllow" = "Cho phép";
 "settingsConnectorCardFrom" = "Các thay đổi nó thực hiện được ghi là Từ %1$@. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.";

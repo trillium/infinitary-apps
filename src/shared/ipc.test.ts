@@ -779,6 +779,7 @@ describe("ipc contract", () => {
       "inf:retention:kept-files:set",
       "inf:retention:purge",
       "inf:retention:scope",
+      "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
       "inf:settings:claude-tokens:change",

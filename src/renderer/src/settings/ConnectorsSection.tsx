@@ -1,6 +1,7 @@
 import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
+  type ConnectorAbility,
   type ConnectorServiceView,
   type ConnectorTick,
 } from "@shared/connector";
@@ -8,6 +9,7 @@ import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
+import { SCREENS } from "@shared/screens";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
 
@@ -30,30 +32,43 @@ export function ConnectorsSection(props: {
   onView: (view: IntegrationsView) => void;
 }) {
   // A home built before `connector-allowed` refuses the request, so its ticks stay read-only words.
-  const [homeTakesTicks, setHomeTakesTicks] = useState(false);
+  const [homeChanges, setHomeChanges] = useState<readonly string[]>([]);
   useEffect(() => {
     let live = true;
     void window.infinitary.app
       .healthcheck()
       .then((home) => {
-        if (live) setHomeTakesTicks(home.changes?.includes("connector-allowed") ?? false);
+        if (live) setHomeChanges(home.changes ?? []);
       })
       .catch(() => {});
     return () => {
       live = false;
     };
   }, []);
-  return <ConnectorsSectionView {...props} homeTakesTicks={homeTakesTicks} />;
+  return (
+    <ConnectorsSectionView
+      {...props}
+      homeTakesTicks={homeChanges.includes("connector-allowed")}
+      abilities={abilitiesToTick(homeChanges)}
+    />
+  );
+}
+
+/** The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens (docs/screens.md). */
+export function abilitiesToTick(homeChanges: readonly string[]): readonly ConnectorAbility[] {
+  return CONNECTOR_ABILITIES.filter((one) => one !== "screens" || homeChanges.includes(SCREENS));
 }
 
 export function ConnectorsSectionView({
   services,
   onView,
   homeTakesTicks,
+  abilities,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
   homeTakesTicks: boolean;
+  abilities: readonly ConnectorAbility[];
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -96,7 +111,7 @@ export function ConnectorsSectionView({
                 <legend className="fm-integrations-door-note">
                   {m.settingsConnectorCardMay()}
                 </legend>
-                {CONNECTOR_ABILITIES.map((one) => (
+                {abilities.map((one) => (
                   <label key={one} className="fm-connector-tick">
                     <input
                       type="checkbox"

@@ -37,3 +37,10 @@ Card work that continues after dismissal must report its result or refusal throu
 An unaccepted request leaves its card available with a concise inline error (`--danger`, `--text-sm`, `role="alert"`).
 Settings requests keep failures beside the control in the existing error/description area.
 Never drop rejected promises.
+
+## A program's press
+
+A card's footer button that a program the captain allowed pressed (`docs/screens.md`) is drawn where every screen showing the card can see it before the card leaves.
+The button dips once to 0.94 and comes back with a 2px `--accent` ring outside a 2px gap of the card's `--bg-2`, over `--dur-slow` (`data-program-press`, styles.css `program-press`); the gap keeps the ring apart from a primary button's own accent fill, and under reduced motion the dip is a cut to the ring.
+It keeps its own color and is not dimmed; the card's other buttons are disabled and dimmed while the press is under way, and a click on any of them does nothing.
+The ring stays until the card leaves or the press ends; a refused press draws the buttons as they were.

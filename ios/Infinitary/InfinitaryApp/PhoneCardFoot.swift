@@ -106,16 +106,22 @@ extension PhoneCardPane {
                     if asking, let count = host.reading["of"].numeric {
                         answersCount(Int(count)).layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
                     }
+                    // A program's press (docs/screens.md): its button is drawn pressed, and the others wait until it ends.
+                    let programPress = card.isPast ? nil : session.screens.presses[card.id]
                     ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
-                        Button { if !endsTypingInstead() { choose(action) } } label: {
+                        let pressed = programPress != nil && programPress == action["id"].text
+                        Button { if programPress == nil && !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                             }
                         }
-                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"]))
-                        .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action))
+                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"],
+                                                      programPress: pressed))
+                        .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
+                                  || (programPress != nil && !pressed))
                         .accessibilityValue(chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
+                        .accessibilityAddTraits(pressed ? .isSelected : [])
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
                     }
                 }

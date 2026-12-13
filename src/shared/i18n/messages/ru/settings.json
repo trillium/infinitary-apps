@@ -370,6 +370,7 @@
   "settingsConnectorAbilityNotes": "Оставлять заметки во входящих",
   "settingsConnectorAbilityRead": "Читать ваши карточки, задачи и разговор",
   "settingsConnectorAbilityRun": "Запускать, останавливать и ставить в очередь задачи",
+  "settingsConnectorAbilityScreens": "Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд",
   "settingsConnectorAbilityTalk": "Говорить с вашим старпомом и экипажем",
   "settingsConnectorCardAllow": "Разрешить",
   "settingsConnectorCardFrom": "Изменения, которые она вносит, подписаны «От {service}». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».",

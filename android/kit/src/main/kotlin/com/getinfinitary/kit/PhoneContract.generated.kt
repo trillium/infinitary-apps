@@ -28,7 +28,7 @@ object PhoneContract {
     const val removalNotice = "removal-notice"
     const val draftQuietMs = 400
     const val screens = "screens"
-    const val pressShownMs = 600
+    const val pressShownMs = 700
     const val phonePush = "phone-push"
     const val phonePushWithdraw = "phone-push-withdraw"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"

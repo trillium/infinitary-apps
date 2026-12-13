@@ -413,7 +413,8 @@ export class ConnectorTools {
     // sees which button the service pressed before the card leaves
     // (docs/screens.md, "A program's press").
     const screens = this.host.screens;
-    if (screens?.press(open.id, button.id)) await this.wait(PRESS_SHOWN_MS);
+    const drawn = screens?.press(open.id, button.id) ?? "none";
+    if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
     let result: { refusal?: string; effect?: { target?: string } };
     try {
       result = (await this.host.dispatch("inf:cards:act", [
@@ -423,14 +424,12 @@ export class ConnectorTools {
         answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
         { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
       ])) as { refusal?: string; effect?: { target?: string } };
-    } catch (error) {
-      screens?.release(open.id, button.id);
-      throw error;
+    } finally {
+      // After the act's own card push, so a card the press closed is gone
+      // before its button would be drawn unpressed.
+      if (drawn !== "none") screens?.release(open.id, button.id);
     }
-    if (result.refusal) {
-      screens?.release(open.id, button.id);
-      throw new ToolRefused(result.refusal);
-    }
+    if (result.refusal) throw new ToolRefused(result.refusal);
     const now = await this.stateOf(open.id);
     return {
       card: open.id,

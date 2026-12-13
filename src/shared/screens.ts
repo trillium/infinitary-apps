@@ -47,7 +47,8 @@ export type ScreenShow = z.infer<typeof screenShowSchema>;
 
 /**
  * How long a program's press is drawn on the screens that show its card
- * before the press is sent, in milliseconds: the length of the pressed
- * button's own pass, so the card leaves after the press is seen.
+ * before the press is sent, in milliseconds: `--dur-slow`, the length of
+ * the pressed button's one pass (design skill Button, "A program's press"),
+ * so the card leaves after the press is seen.
  */
-export const PRESS_SHOWN_MS = 600;
+export const PRESS_SHOWN_MS = 700;

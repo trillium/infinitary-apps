@@ -144,6 +144,8 @@ export class LocalWindow {
           options.broadcast("inf:computers:resources", payload, false);
         // An open card's draft another window changed, outside the numbering.
         if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload, false);
+        // What a program asks of the screens, outside the numbering (docs/screens.md).
+        if (channel === "inf:screens:show") options.broadcast("inf:screens:show", payload, false);
       },
       onCaughtUp: (catchUp) => {
         // A new connection: the first mate forgot every watch with the last one.

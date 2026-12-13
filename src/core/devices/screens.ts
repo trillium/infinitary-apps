@@ -4,6 +4,9 @@ import type { ScreenShow, ScreenShown } from "@shared/screens";
 import type { BrowserViewer } from "../browser/browserViews";
 
 /** One screen as a program reads it (docs/screens.md, "Reading the screens"). */
+/** Where a program's press was drawn (`Screens.press`). */
+export type PressDrawn = "seen" | "hidden" | "none";
+
 export type ScreenView = {
   screen: string;
   /** The computer or phone it is on, by the name the person gave it. */
@@ -129,16 +132,19 @@ export class Screens {
   }
 
   /**
-   * Asks every screen that shows `card` to draw `action` pressed, and says
-   * whether one shows it on view, so the press waits for it to be seen.
+   * Asks every screen that shows `card` to draw `action` pressed: `seen`
+   * when one shows it on view, so the press waits for it to be seen,
+   * `hidden` when only screens out of view do, and `none` when no screen
+   * shows it and nothing was sent.
    */
-  press(card: string, action: string): boolean {
-    const showing = this.list().some((one) => one.card === card);
-    if (showing) this.options.send({ card, press: action });
-    return this.list().some((one) => one.card === card && one.visible);
+  press(card: string, action: string): PressDrawn {
+    const showing = this.list().filter((one) => one.card === card);
+    if (showing.length === 0) return "none";
+    this.options.send({ card, press: action });
+    return showing.some((one) => one.visible) ? "seen" : "hidden";
   }
 
-  /** The press `action` on `card` did not go through: screens draw it as before. */
+  /** The press `action` on `card` ended: a card it left open draws the button as before. */
   release(card: string, action: string): void {
     this.options.send({ card, release: action });
   }

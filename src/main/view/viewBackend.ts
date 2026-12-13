@@ -697,6 +697,8 @@ export class ViewBackend {
           options.broadcast("inf:computers:resources", payload);
         // An open card's draft another window changed, outside the numbering.
         if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload);
+        // What a program asks of the screens, outside the numbering (docs/screens.md).
+        if (channel === "inf:screens:show") options.broadcast("inf:screens:show", payload);
       },
       // Counted before the state turns in reach, and said with it, so the
       // window goes from out of reach to catching up with no moment of live

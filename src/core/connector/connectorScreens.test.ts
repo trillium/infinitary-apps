@@ -185,7 +185,7 @@ describe("bringing a card to the front of a screen", () => {
 });
 
 describe("a program's press on a card a screen shows", () => {
-  it("draws the press on the screens first, then presses", async () => {
+  it("draws the press on the screens first, then presses and lets the button go", async () => {
     const connector = await connected(["answer"]);
     screens.shown(phone, "dev-phone", { screen: "phone-a", card: "card-release", visible: true });
     const pressed = await call(connector, "choose", {
@@ -198,6 +198,7 @@ describe("a program's press on a card a screen shows", () => {
       `frame ${JSON.stringify({ card: "card-release", press: "morning" })}`,
       `wait ${PRESS_SHOWN_MS}`,
       "act card-release morning",
+      `frame ${JSON.stringify({ card: "card-release", release: "morning" })}`,
     ]);
   });
 

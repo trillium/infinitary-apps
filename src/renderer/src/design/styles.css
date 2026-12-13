@@ -512,6 +512,29 @@ html[data-card-stack-open] [data-rail] {
   }
 }
 
+/* A program's press (design skill components/core/Button.prompt.md, "A
+   program's press"): the button it pressed dips once and keeps an accent
+   ring until the card leaves or the press ends; reduced motion makes the dip
+   a cut to the ring. */
+[data-program-press] {
+  box-shadow: 0 0 0 2px var(--accent);
+  animation: program-press var(--dur-slow) var(--ease-out) 1 both;
+}
+@keyframes program-press {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  35% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 6px var(--accent-dim);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
 /* A panel that reads newest last lays its body out from the end; its page keeps its height. */
 [data-side-panel-newest-last] [data-side-panel-body] iframe {
   flex-shrink: 0;

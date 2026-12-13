@@ -28,7 +28,7 @@ function screens(now = () => 1_797_000_000_000) {
   const kept = new Screens({
     devices: () => [
       { id: "dev-phone", name: "Field iPhone", system: "ios" },
-      { id: "dev-studio", name: "Studio Mac", system: "mac" },
+      { id: "dev-studio", name: "Studio Mac", system: "macos" },
     ],
     homeName: () => "Office Mac mini",
     now,
@@ -101,12 +101,12 @@ describe("the screens a program reads", () => {
   it("asks the screens that show a card to draw a press, and waits only when one is on view", () => {
     const { kept, sent } = screens();
     const window = connection();
-    expect(kept.press("card-release", "morning")).toBe(false);
+    expect(kept.press("card-release", "morning")).toBe("none");
     expect(sent).toEqual([]);
     kept.shown(window, undefined, { screen: "window-a", card: "card-release", visible: false });
-    expect(kept.press("card-release", "morning")).toBe(false);
+    expect(kept.press("card-release", "morning")).toBe("hidden");
     kept.shown(window, undefined, { screen: "window-a", card: "card-release", visible: true });
-    expect(kept.press("card-release", "morning")).toBe(true);
+    expect(kept.press("card-release", "morning")).toBe("seen");
     kept.release("card-release", "morning");
     kept.front("window-a", "card-deploy");
     expect(sent).toEqual([

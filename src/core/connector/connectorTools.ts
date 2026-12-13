@@ -1,11 +1,20 @@
 import { randomUUID } from "node:crypto";
-import type { ChatTagKind, ConnectorAbility } from "@shared/connector";
+import { CARD_WRITTEN_MAX } from "@shared/cardAnswers";
+import type { QuestionReading } from "@shared/cardQuestions";
+import type { CardAction, PastCard } from "@shared/cards";
+import {
+  type ChatTagKind,
+  CONSENT_KINDS,
+  type ConnectorAbility,
+  type ConsentKind,
+} from "@shared/connector";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
-import { plainWords, questionFormsOf } from "../axi/cardWords";
-import { ConnectorGrantRefused } from "./grants";
+import { plainWords } from "../axi/cardWords";
+import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
+import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
  * The 21 tools a connected service calls (docs/connector.md, "The tools").
@@ -23,6 +32,21 @@ export type ConnectorHost = {
 };
 
 export class ToolRefused extends Error {}
+
+/**
+ * A press that named a card version the card has since left: nothing was
+ * pressed, and `now` is the card as it stands, so the program can choose
+ * again without another read.
+ */
+export class ToolConflict extends ToolRefused {
+  constructor(
+    message: string,
+    readonly read: string,
+    readonly now: Record<string, unknown>,
+  ) {
+    super(message);
+  }
+}
 
 type Card = {
   id: string;
@@ -44,6 +68,9 @@ type Card = {
     effect?: { kind: string };
   }[];
 };
+
+/** What the program the tools list is for may do, as the captain allowed it. */
+type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly ConsentKind[] };
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
@@ -81,7 +108,8 @@ const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
 type Tool = {
   name: string;
   ability: ConnectorAbility;
-  description: string;
+  /** Words that depend on what this program was allowed take it; the rest are the same for every program. */
+  description: string | ((allowed: Allowed) => string);
   input: z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
 };
@@ -139,19 +167,78 @@ function cardDetail(card: Card, full: boolean): Record<string, unknown> {
       ...(one.danger ? { danger: true } : {}),
       ...(one.until ? { not_until: one.until } : {}),
       ...(one.effect ? { effect: one.effect.kind } : {}),
+      ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
     })),
-    questions: questionFormsOf(card.body),
+    questions: askedOf(card.body).map((one) => {
+      const recommended = one.options.filter((option) => option.recommended);
+      const picked = one.options.filter((option) => option.picked);
+      return {
+        name: one.name,
+        kind: one.kind,
+        options: one.options.map((option) => option.value),
+        writeIn: one.writeIn,
+        ...(one.multiple ? { multiple: true } : {}),
+        required: one.required,
+        ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
+        ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
+        ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
+      };
+    }),
   };
+}
+
+/** How a closed card ended, from its past card, or undefined for a card the app never closed. */
+function endedState(past: PastCard | null): Record<string, unknown> | undefined {
+  if (!past) return undefined;
+  const { how, label, by } = past.ending;
+  return {
+    state: "closed",
+    ending: { how, ...(label ? { label } : {}), ...(by ? { by } : {}) },
+    answers: past.answers,
+  };
+}
+
+/** Each consent kind in a few words, for the program reading choose's description. */
+const CONSENT_GLOSS: Record<ConsentKind, string> = {
+  merge: "merge (a Merge)",
+  discard: "discard (dropping a change unmerged)",
+  request_write: "request_write (a write where a project lives)",
+  allows: "allows (a yes a crewmate keeps for its task)",
+  validation: "validation (a live validation approval)",
+  required_action: "required_action (a step only the captain takes)",
+  browser: "browser (taking over a task's browser)",
+  integration: "integration (an integration's held call)",
+  danger: "danger (a button marked dangerous)",
+};
+
+/** Why a program not allowed to answer has no choose, said where it reads a card. */
+const NOT_ANSWERING =
+  "This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+
+/** The buttons a program cannot press and why, from the grants the captain gave it. */
+function heldBack(allowed: Allowed): string {
+  const held = CONSENT_KINDS.filter((kind) => allowed.grants.includes(kind));
+  const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
+  return [
+    "Held back from every program, for the captain's own click in Infinitary's window: a button card marks window_only. These are the connect card's own buttons, which set what a program may do; the app's own choices that spend, install, reach or keep a secret, such as a Secrets approval, an account switch or stopping a task; a standing yes; and a button that opens a window screen other than the browser.",
+    `A button that needs a consent is pressed only on its grant: this program holds ${held.length > 0 ? held.join(", ") : "none"}${
+      lacked.length > 0
+        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} is refused, nothing runs, and the pick waits in Settings, Integrations for the captain's own click`
+        : ""
+    }.`,
+  ].join(" ");
+}
+
+/** A question's options by the numbers a chat picks them with, which are exactly the values a press accepts. */
+function numbered(question: QuestionReading): string {
+  return question.options.map((option, index) => `${index + 1} ${option.value}`).join(", ");
 }
 
 /** What a chat shows for one card: its title, buttons by number and its questions. */
 function cardLine(tag: string, card: Card): string {
   const buttons = (card.actions ?? []).map((one, index) => `${index + 1} ${one.label}`).join(" · ");
-  const questions = questionFormsOf(card.body)
-    .map(
-      (one) =>
-        `${one.name}${one.options.length > 0 ? `: ${one.options.map((option, index) => `${index + 1} ${option}`).join(", ")}` : ""}`,
-    )
+  const questions = askedOf(card.body)
+    .map((one) => `${one.name}${one.options.length > 0 ? `: ${numbered(one)}` : ""}`)
     .join("; ");
   return `${tag} ${card.title}\n${cutText(plainWords(card.body), 600)}${buttons ? `\nButtons: ${buttons}` : ""}${questions ? `\nQuestions: ${questions}` : ""}`;
 }
@@ -178,6 +265,44 @@ export class ConnectorTools {
     return card;
   }
 
+  /** How a card the app closed ended, or undefined when it never closed it. */
+  private async endedOf(id: string): Promise<Record<string, unknown> | undefined> {
+    return endedState((await this.host.dispatch("inf:cards:past", [id])) as PastCard | null);
+  }
+
+  /** The card as it stands now: open with its version, or closed with how it ended. */
+  private async stateOf(id: string): Promise<Record<string, unknown>> {
+    const open = (await this.cards()).find((one) => one.id === id);
+    if (open) return { state: "open", ...cardDetail(open, false) };
+    return (await this.endedOf(id)) ?? { state: "closed" };
+  }
+
+  /**
+   * The open card at the version the program read, or a conflict carrying
+   * the card as it is now when it was redrawn or closed since, so nothing is
+   * pressed on a card the program did not see.
+   */
+  private async cardAt(id: string, version: string): Promise<Card> {
+    const open = (await this.cards()).find((one) => one.id === id);
+    if (!open) {
+      const ended = await this.endedOf(id);
+      if (ended)
+        throw new ToolConflict(
+          `Card ${id} closed since you read it, so nothing was pressed`,
+          version,
+          ended,
+        );
+      throw new ToolRefused(`No open card ${id}; cards lists the open ones`);
+    }
+    if (versionOf(open) !== version)
+      throw new ToolConflict(
+        `Card ${open.id} was redrawn since you read it, so nothing was pressed; read the card as it is now and choose again with its version`,
+        version,
+        { state: "open", ...cardDetail(open, false) },
+      );
+    return open;
+  }
+
   private async taskId(key: string): Promise<string> {
     const board = (await this.host.dispatch("inf:tasks:board", [])) as {
       tasks: { id: string; key: string }[];
@@ -200,37 +325,26 @@ export class ConnectorTools {
       card: string;
       version: string;
       button: string;
-      answers?: { name: string; values: string[]; written?: string }[];
+      answers?: GivenAnswer[];
       words?: string;
       files?: { name: string; text: string }[];
       images?: { mimeType: string; data: string; name?: string }[];
     },
   ): Promise<Record<string, unknown>> {
-    const open = await this.openCard(input.card);
-    if (versionOf(open) !== input.version)
-      throw new ToolRefused(
-        `Card ${open.id} was redrawn since you read it; read it again with card ${open.id}`,
-      );
+    const open = await this.cardAt(input.card, input.version);
     const button = open.actions?.find((one) => one.id === input.button);
     if (!button)
       throw new ToolRefused(
         `Card ${open.id} has no button ${input.button}; buttons: ${(open.actions ?? []).map((one) => one.id).join(", ") || "none"}`,
       );
-    const names = new Set(questionFormsOf(open.body).map((one) => one.name));
-    const answers = (input.answers ?? []).map((one) => {
-      if (!names.has(one.name) && one.name !== "anything_else")
-        throw new ToolRefused(
-          `Card ${open.id} asks no question ${one.name}; questions: ${[...names].join(", ") || "none"}`,
-        );
-      return {
-        name: one.name,
-        values: one.values,
-        changed: true,
-        ...(one.written ? { written: one.written } : {}),
-      };
-    });
-    if (input.words)
-      answers.push({ name: "anything_else", values: [], changed: true, written: input.words });
+    const read = windowAnswers(open, input.answers ?? [], input.words);
+    if ("refusal" in read) throw new ToolRefused(read.refusal);
+    const { answers, missing } = read;
+    // The window's footer holds its default button until every required question has an answer.
+    if (button.default && missing.length > 0)
+      throw new ToolRefused(
+        `Card ${open.id} waits for an answer to ${missing.join(", ")} before its default button ${button.id}, as the window does; nothing was pressed`,
+      );
     const chrome = {
       answers,
       ...(input.files?.length ? { files: input.files } : {}),
@@ -244,6 +358,7 @@ export class ConnectorTools {
       { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
     ])) as { refusal?: string; effect?: { target?: string } };
     if (result.refusal) throw new ToolRefused(result.refusal);
+    const now = await this.stateOf(open.id);
     return {
       card: open.id,
       pressed: button.label,
@@ -252,6 +367,7 @@ export class ConnectorTools {
             window: `This button opens ${result.effect.target} in Infinitary's window; open it there.`,
           }
         : {}),
+      now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
     };
   }
 
@@ -419,12 +535,12 @@ export class ConnectorTools {
       if (tag.version === undefined)
         throw new ToolRefused(`${tag.tag} is not a card message, so it has no button to press`);
       const answers = tag.answers ?? [];
-      const missing = questionFormsOf(open.body).filter(
+      const missing = askedOf(open.body).filter(
         (one) => one.required && !answers.some((given) => given.name === one.name),
       );
       if (missing.length > 0 && !chosen.until)
         throw new ToolRefused(
-          `${tag.tag} needs an answer first; send "${tag.tag} <question> <option number>" for: ${missing.map((one) => `${one.name} (${one.options.map((option, index) => `${index + 1} ${option}`).join(", ")})`).join("; ")}`,
+          `${tag.tag} needs an answer first; send "${tag.tag} <question> <option number>" for: ${missing.map((one) => `${one.name} (${numbered(one)})`).join("; ")}`,
         );
       return this.press(caller, {
         card: open.id,
@@ -434,17 +550,15 @@ export class ConnectorTools {
       });
     }
     const question = /^(\S+)\s+(\d+(?:\s*,\s*\d+)*)$/.exec(rest);
-    const form = question
-      ? questionFormsOf(open.body).find((one) => one.name === question[1])
-      : undefined;
+    const form = question ? askedOf(open.body).find((one) => one.name === question[1]) : undefined;
     if (question && form) {
       const values = (question?.[2] ?? "")
         .split(",")
-        .map((one) => form.options[Number(one.trim()) - 1])
+        .map((one) => form.options[Number(one.trim()) - 1]?.value)
         .filter((one): one is string => one !== undefined);
       if (values.length === 0)
         throw new ToolRefused(
-          `${question[1]} has no option ${question[2]}; options: ${form.options.map((one, index) => `${index + 1} ${one}`).join(", ")}`,
+          `${question[1]} has no option ${question[2]}; options: ${numbered(form)}`,
         );
       this.store.keepAnswer(service, channel, tag.tag, { name: form.name, values });
       return {
@@ -501,7 +615,14 @@ export class ConnectorTools {
       t({
         name: "card",
         ability: "read",
-        description: "One card: its words, buttons, questions and version. Read it before choose.",
+        description: (allowed) =>
+          allowed.abilities.includes("answer")
+            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options; a button marked window_only is the captain's to press in Infinitary's window."
+            : `One card: its words, buttons, questions and version. ${NOT_ANSWERING}${
+                allowed.abilities.includes("talk")
+                  ? " Of the talk tools, reply writes in a card's thread and talk_to_first_mate tells the first mate; neither presses a button."
+                  : ""
+              }`,
         input: z.strictObject({
           card: text(128),
           full: z.boolean().optional(),
@@ -628,8 +749,13 @@ export class ConnectorTools {
       t({
         name: "choose",
         ability: "answer",
-        description:
-          "Press a button on a card, as the window's footer click: the version you read, every answer, the card's own field as words, files and pictures. Not until is a button like any other.",
+        description: (allowed) =>
+          [
+            `Press a button on a card as the window's footer click does: name the version card gave, answer questions by name with the option values card lists, one value unless card marks the question multiple (written, up to ${CARD_WRITTEN_MAX} characters, for a Something else row), and add the card's field as words, files and pictures.`,
+            "A question you leave out sends what the window sends untouched: what it arrives picked or prefilled with, or the Default of an optional question with a recommended option. The default button waits until every required question has an answer; another button sends what there is. Not until is a button like any other.",
+            "Answers with now, the card as it stands after the press: open with its new version, or closed with how it ended and the answers recorded. A card redrawn or closed since you read it is not pressed; the answer is a version conflict carrying the card as it is now.",
+            heldBack(allowed),
+          ].join(" "),
         input: z.strictObject({
           card: text(128),
           version: text(256),
@@ -659,9 +785,7 @@ export class ConnectorTools {
           files?: { name: string; text: string }[];
           images?: { mimeType: string; data: string; name?: string }[];
         }) => {
-          const open = await this.openCard(input.card);
-          if (versionOf(open) !== input.version)
-            throw new ToolRefused(`Card ${open.id} was redrawn since you read it; read it again`);
+          const open = await this.cardAt(input.card, input.version);
           const answers = input.words
             ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
             : [];
@@ -679,7 +803,7 @@ export class ConnectorTools {
             { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
             ...(chrome ? [chrome] : []),
           ]);
-          return { card: open.id, done: "yes" };
+          return { card: open.id, done: "yes", now: await this.stateOf(open.id) };
         },
       }),
       t({
@@ -703,7 +827,7 @@ export class ConnectorTools {
         name: "talk_to_first_mate",
         ability: "talk",
         description:
-          "Say something to the first mate and wait up to 50 seconds for its reply line and any new card.",
+          "Say something to the first mate and wait up to 50 seconds for its reply line and any new card. card names a card your words are about, so the first mate reads them beside it; it presses no button and answers no question there.",
         input: z.strictObject({
           words: text(),
           card: text(128).optional(),
@@ -823,8 +947,12 @@ export class ConnectorTools {
       t({
         name: "chat_send",
         ability: "talk",
-        description:
-          "A line from a chat channel: a tag with a button number presses it, a tag with a question and option number answers it, a tag with words writes in that card's thread, and words with no tag go to the first mate.",
+        description: (allowed) =>
+          `A line from a chat channel: a tag with a button number presses it and a tag with a question and option number answers it${
+            allowed.abilities.includes("answer")
+              ? ""
+              : ", which this program may not do since the captain did not allow it to answer cards"
+          }; a tag with words writes in that card's thread, and words with no tag go to the first mate.`,
         input: z.strictObject({
           channel: channelName,
           words: text(),
@@ -911,6 +1039,11 @@ export class ConnectorTools {
         run: async (input: { text: string }, caller) => this.host.note(input.text, caller.service),
       }),
     ];
+  }
+
+  /** A tool's description for one program, from what the captain allowed it. */
+  describe(tool: Tool, allowed: Allowed): string {
+    return typeof tool.description === "string" ? tool.description : tool.description(allowed);
   }
 
   /** One tool call, as the captain's request from this service. */

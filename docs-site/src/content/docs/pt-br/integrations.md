@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aa4944aa09866776"
+    "5a0421639f73fca2"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,6 +366,8 @@ Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
+Um programa com permissão para responder cartões pressiona os botões de um cartão e responde às perguntas dele como o seu clique na janela faria: o botão padrão espera cada resposta obrigatória, e um cartão que mudou desde que o programa o leu é recusado, com o cartão como está agora.
+Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que só a sua janela pressiona.
 Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.

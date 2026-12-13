@@ -142,3 +142,131 @@ export function proposedQuestions(body: string): Set<string> {
       .map(([name]) => name),
   );
 }
+
+/** One option of a question as the frame bridge reads it before anyone touches the card. */
+export type QuestionOption = {
+  value: string;
+  /** The words bound to it, else its value. */
+  label: string;
+  /** The author marked it `data-inf-recommended`. */
+  recommended: boolean;
+  /** It arrives picked: a radio or checkbox written `checked`, or the option a select opens on. */
+  picked: boolean;
+};
+
+/**
+ * One named question as the frame bridge reads the untouched body
+ * (`frameFormScript.ts`, `answerOf`): the kind of its first control,
+ * whether any control is required, its options, whether it has a Something
+ * else row, and a text, textarea or hidden field's prefilled words. A
+ * Something else row and an option with an empty value are never options; a
+ * disabled control, or one inside a disabled fieldset, is no question.
+ */
+export type QuestionReading = {
+  name: string;
+  kind: string;
+  required: boolean;
+  writeIn: boolean;
+  /** It takes more than one value: checkboxes, or a select written `multiple`. */
+  multiple: boolean;
+  options: QuestionOption[];
+  prefilled: string[];
+};
+
+export function questionReadings(body: string): QuestionReading[] {
+  const document = parseDocument(body, { decodeEntities: true });
+  const labelFor = new Map<string, string>();
+  const words = (node: DomNode) => textOf(node).replace(/\s+/g, " ").trim();
+  const collectLabels = (nodes: DomNode[]): void => {
+    for (const node of nodes as ControlNode[]) {
+      if (!ELEMENT_TYPES.has(node.type)) continue;
+      if (node.name?.toLowerCase() === "label" && node.attribs?.for)
+        labelFor.set(node.attribs.for, words(node));
+      collectLabels(node.children ?? []);
+    }
+  };
+  collectLabels(document.children as unknown as DomNode[]);
+  const labelOf = (control: ControlNode): string => {
+    const id = control.attribs?.id;
+    const bound = id ? labelFor.get(id) : undefined;
+    if (bound) return bound;
+    for (let up = control.parent; up; up = up.parent)
+      if (up.name?.toLowerCase() === "label") return words(up);
+    return "";
+  };
+  const questions = new Map<string, QuestionReading>();
+  const question = (name: string, kind: string): QuestionReading => {
+    const known = questions.get(name);
+    if (known) return known;
+    const fresh: QuestionReading = {
+      name,
+      kind,
+      required: false,
+      writeIn: false,
+      multiple: false,
+      options: [],
+      prefilled: [],
+    };
+    questions.set(name, fresh);
+    return fresh;
+  };
+  const walk = (nodes: DomNode[]): void => {
+    for (const node of nodes as ControlNode[]) {
+      if (!ELEMENT_TYPES.has(node.type)) continue;
+      const tag = node.name?.toLowerCase() ?? "";
+      if (NON_COPY.has(tag)) continue;
+      const attrs = node.attribs ?? {};
+      const name = attrs.name;
+      if (tag === "fieldset" && attrs.disabled !== undefined) continue;
+      if ((tag === "input" || tag === "select" || tag === "textarea") && name) {
+        if (attrs.disabled !== undefined) continue;
+        const type = tag === "input" ? (attrs.type ?? "text").toLowerCase() : tag;
+        if (["submit", "button", "reset", "image", "file"].includes(type)) continue;
+        const entry = question(name, type);
+        if (attrs.required !== undefined) entry.required = true;
+        if (type === "checkbox" || (type === "select" && attrs.multiple !== undefined))
+          entry.multiple = true;
+        if (type === "radio" || type === "checkbox") {
+          if (hasHook(attrs, "write-in")) {
+            entry.writeIn = true;
+            continue;
+          }
+          const value = attrs.value ?? "on";
+          if (value === "") continue;
+          entry.options.push({
+            value,
+            label: labelOf(node) || value,
+            recommended: hasHook(attrs, "recommended"),
+            picked: attrs.checked !== undefined,
+          });
+          continue;
+        }
+        if (type === "select") {
+          const opening = new Set(openingOptions(node).options);
+          for (const { option, disabled } of selectOptions(node)) {
+            if (hasHook(option.attribs, "write-in")) {
+              entry.writeIn = true;
+              continue;
+            }
+            const value = optionValue(option);
+            // A disabled option written selected still arrives picked, as the window reads it.
+            if (value === "" || (disabled && !opening.has(option))) continue;
+            entry.options.push({
+              value,
+              label: words(option) || value,
+              recommended: !disabled && hasHook(option.attribs, "recommended"),
+              picked: opening.has(option),
+            });
+          }
+          continue;
+        }
+        const value = type === "textarea" ? textOf(node).trim() : (attrs.value ?? "").trim();
+        if (value) entry.prefilled.push(value);
+        continue;
+      }
+      walk(node.children ?? []);
+    }
+  };
+  walk(document.children as unknown as DomNode[]);
+  return [...questions.values()];
+}

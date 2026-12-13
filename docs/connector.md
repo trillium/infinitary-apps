@@ -44,7 +44,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 `consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of nine kinds that applies, all of which a service must hold: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
-The connect card is desktop only: a service is allowed, paused and removed in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
+The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
 The connect card's own buttons (`connector-allow`, `connector-decline`) set the grants, so no grant covers them: `CardActions.act` refuses them to every service (`ConnectorWindowOnly`) and only the captain's desktop window presses them.
 The connector never presses a Secrets approval, and no grant opens it: a secret is only ever allowed by the captain's own click in the window.
 `secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced).
@@ -78,7 +78,8 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, last use, the presses its grants did not cover, and its channels.
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
-A connected service's abilities and consents are ticks there too: `inf:connector:allowed` replaces both lists in place, takes effect on the service's next call and raises no new connect card, and it changes only a connected service.
+A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
+A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.
 
 ## A new feature
 

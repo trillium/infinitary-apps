@@ -5,6 +5,7 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorTick,
   type ConsentKind,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
@@ -136,9 +137,9 @@ export class Connector {
     return this.store.pause(service, paused);
   }
 
-  /** Settings' ticks on a connected service: its next call reads the new abilities and grants, with no new connect card. */
-  setAllowed(service: string, abilities: ConnectorAbility[], grants: ConsentKind[]): boolean {
-    return this.store.setAllowed(service, abilities, grants);
+  /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
+  tick(service: string, tick: ConnectorTick): boolean {
+    return this.store.tick(service, tick);
   }
 
   remove(service: string): boolean {

@@ -5,10 +5,12 @@
       "kind": "improvement",
       "area": "settings",
       "title": "Change what a connected program may do without removing it",
-      "body": "In Settings, Integrations, each program connected through the MCP command now shows a tick for each thing it may do, such as answering cards for you, and for each consent it may press. Tick or clear one and it applies on the program's next call. Before, the only changes were Pause and Remove, so allowing a missed ability meant removing the program and connecting it again.",
+      "body": "In Settings, Integrations, each program connected through the MCP command now shows a tick for each thing it may do, such as answering cards for you, and for each consent it may press. Clearing one applies on the program's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts. Before, the only changes were Pause and Remove, so allowing a missed ability meant removing the program and connecting it again.",
       "noPicture": "A short list of tick boxes under each connected program's name in Settings.",
       "noDocsSite": "The docs site has no page for the MCP command's connected programs; docs/connector.md carries it.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

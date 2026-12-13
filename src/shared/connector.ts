@@ -56,12 +56,16 @@ export const connectorServiceViewSchema = z.strictObject({
     )
     .max(20),
 });
-/** What the captain leaves ticked on a connected service in Settings: the same two lists the connect card sets. */
-export const connectorAllowedSchema = z.strictObject({
-  abilities: z.array(z.enum(CONNECTOR_ABILITIES)),
-  grants: z.array(z.enum(CONSENT_KINDS)),
-});
-export type ConnectorAllowed = z.infer<typeof connectorAllowedSchema>;
+/**
+ * One tick or clear of a connected service's ability or consent in Settings.
+ * It names the change, not the whole list, so two presses made before the
+ * first answer arrives both land.
+ */
+export const connectorTickSchema = z.union([
+  z.strictObject({ ability: z.enum(CONNECTOR_ABILITIES), on: z.boolean() }),
+  z.strictObject({ grant: z.enum(CONSENT_KINDS), on: z.boolean() }),
+]);
+export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
 

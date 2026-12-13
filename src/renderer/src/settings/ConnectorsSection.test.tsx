@@ -1,7 +1,9 @@
 import type { ConnectorServiceView } from "@shared/connector";
+import { KIND_WORDS } from "@shared/connectorWords";
+import * as m from "@shared/i18n/messages.generated";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ConnectorsSection } from "./ConnectorsSection";
+import { ConnectorsSectionView } from "./ConnectorsSection";
 
 /**
  * docs/connector.md, "What is kept": Settings lists a connected service with
@@ -18,8 +20,14 @@ const SERVICE: ConnectorServiceView = {
   picks: [],
 };
 
-const render = (service: ConnectorServiceView) =>
-  renderToStaticMarkup(<ConnectorsSection services={[service]} onView={() => {}} />);
+const render = (service: ConnectorServiceView, homeTakesTicks = true) =>
+  renderToStaticMarkup(
+    <ConnectorsSectionView
+      services={[service]}
+      onView={() => {}}
+      homeTakesTicks={homeTakesTicks}
+    />,
+  );
 
 const tickOf = (html: string, attribute: string, value: string) =>
   new RegExp(`<input[^>]*${attribute}="${value}"[^>]*>`).exec(html)?.[0];
@@ -41,5 +49,16 @@ describe("a connected service's ticks", () => {
   it("offers no ticks for a service still waiting on its card", () => {
     const html = render({ ...SERVICE, state: "pending", abilities: [], grants: [] });
     expect(html).not.toContain("data-connector-ability");
+  });
+
+  it("keeps the read-only words, with no ticks, on a home that lacks connector-allowed", () => {
+    const html = render(SERVICE, false);
+    expect(html).not.toContain("data-connector-ability");
+    expect(html).toContain("data-connector-use");
+    expect(html).toContain(m.settingsConnectorGrants({ kinds: KIND_WORDS.merge() }));
+  });
+
+  it("draws no empty state line for a connected, unpaused service", () => {
+    expect(render(SERVICE)).not.toContain("data-connector-state");
   });
 });

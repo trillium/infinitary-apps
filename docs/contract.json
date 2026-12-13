@@ -53522,44 +53522,58 @@
             "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
           },
           {
-            "type": "object",
-            "properties": {
-              "abilities": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "enum": [
-                    "read",
-                    "notes",
-                    "talk",
-                    "answer",
-                    "run"
-                  ]
-                }
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "ability": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "notes",
+                      "talk",
+                      "answer",
+                      "run"
+                    ]
+                  },
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "ability",
+                  "on"
+                ],
+                "additionalProperties": false
               },
-              "grants": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "enum": [
-                    "merge",
-                    "discard",
-                    "request_write",
-                    "allows",
-                    "validation",
-                    "required_action",
-                    "browser",
-                    "integration",
-                    "danger"
-                  ]
-                }
+              {
+                "type": "object",
+                "properties": {
+                  "grant": {
+                    "type": "string",
+                    "enum": [
+                      "merge",
+                      "discard",
+                      "request_write",
+                      "allows",
+                      "validation",
+                      "required_action",
+                      "browser",
+                      "integration",
+                      "danger"
+                    ]
+                  },
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "grant",
+                  "on"
+                ],
+                "additionalProperties": false
               }
-            },
-            "required": [
-              "abilities",
-              "grants"
-            ],
-            "additionalProperties": false
+            ]
           }
         ],
         "items": false,

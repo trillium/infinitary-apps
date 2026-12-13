@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { ABILITY_WORDS, KIND_WORDS } from "../../src/shared/connectorWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -93,12 +94,11 @@ test("Space on a connected program's ticks saves its answer ability and a consen
 
   if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
     await pressKey(merge, " ");
+    // Tall enough for the whole row, so the picture holds it without cutting a tick.
+    await resizeWindow(app, page, { width: 1200, height: 1100 });
     await heroShot(app, page, {
-      region: tab.locator('[data-connector="duet"] [data-connector-abilities] legend'),
-      anchors: [
-        tab.locator('[data-connector="duet"] [data-connector-abilities] label span').first(),
-        tab.locator('[data-connector="duet"] [data-connector-abilities] label input').last(),
-      ],
+      region: tab.locator('[data-connector="duet"]'),
+      anchors: [tab.locator("[data-connectors-section] .fm-integrations-inbox-title")],
       name: "connector-allowed",
     });
   }

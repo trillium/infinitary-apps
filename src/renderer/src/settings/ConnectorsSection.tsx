@@ -23,6 +23,9 @@ import { Button, Input, Switch } from "../design";
  */
 let keyAwaited: string | undefined;
 
+/** Read when pressed, so a render outside the window (a test's) never reaches for it. */
+const integrationsApi = () => window.infinitary.integrations;
+
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
   if (service.state === "pending") return m.settingsConnectorWaiting();
@@ -103,13 +106,12 @@ export function ConnectorsSectionView({
   /** The projects a service can be limited to; absent when the home takes no project limit. */
   projects?: readonly Pick<ProjectView, "id" | "name">[];
 }) {
-  const { integrations: api } = window.infinitary;
   const onPause = (name: string, paused: boolean) =>
-    void api.pauseConnector(name, paused).then(onView);
+    void integrationsApi().pauseConnector(name, paused).then(onView);
   const onTick = (name: string, tick: ConnectorTick) =>
-    void api.setConnectorAllowed(name, tick).then(onView);
-  const onRemove = (name: string) => void api.removeConnector(name).then(onView);
-  const onNetwork = (on: boolean) => void api.setConnectorNetwork(on).then(onView);
+    void integrationsApi().setConnectorAllowed(name, tick).then(onView);
+  const onRemove = (name: string) => void integrationsApi().removeConnector(name).then(onView);
+  const onNetwork = (on: boolean) => void integrationsApi().setConnectorNetwork(on).then(onView);
   const [keyName, setKeyName] = useState("");
   const [shown, setShown] = useState<{ service: string; key: string } | undefined>();
   // A new name's key waits for the captain's Allow on its card, then is made once.
@@ -120,13 +122,15 @@ export function ConnectorsSectionView({
   };
   const nameOk = connectorNameSchema.safeParse(keyName).success;
   const askKey = (name: string) =>
-    void api.makeConnectorKey(name).then((made) => {
-      void api.list().then(onView);
-      if (made.key) {
-        setShown({ service: name, key: made.key });
-        setWaitingFor(undefined);
-      } else setWaitingFor(name);
-    });
+    void integrationsApi()
+      .makeConnectorKey(name)
+      .then((made) => {
+        void integrationsApi().list().then(onView);
+        if (made.key) {
+          setShown({ service: name, key: made.key });
+          setWaitingFor(undefined);
+        } else setWaitingFor(name);
+      });
   const makeKey = () => {
     if (!nameOk) return;
     askKey(keyName);
@@ -140,11 +144,13 @@ export function ConnectorsSectionView({
     keyAwaited = undefined;
     setWaitingForState(undefined);
     if (waitingState === "connected")
-      void api.makeConnectorKey(waitingFor).then((made) => {
-        if (made.key) setShown({ service: waitingFor, key: made.key });
-        void api.list().then(onView);
-      });
-  }, [waitingFor, waitingState, api, onView]);
+      void integrationsApi()
+        .makeConnectorKey(waitingFor)
+        .then((made) => {
+          if (made.key) setShown({ service: waitingFor, key: made.key });
+          void integrationsApi().list().then(onView);
+        });
+  }, [waitingFor, waitingState, onView]);
   if (!services?.length && !network) return null;
   return (
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">

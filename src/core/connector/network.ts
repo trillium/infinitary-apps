@@ -128,6 +128,17 @@ function same(a: string, b: string): boolean {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
+export interface ConnectorNetworkOptions {
+  port?: number;
+  now?: () => number;
+  /** The `infinitary-axi` switch: off, the network door refuses every request as the command does. */
+  commandOn?: () => boolean;
+  /** A test serves plain HTTP so its client needs no certificate; the app always serves TLS. */
+  plain?: boolean;
+  appPid?: number;
+  crewShell?: (group: number) => ShellGroup | undefined;
+}
+
 export class ConnectorNetwork {
   private server: Server | undefined;
   private error: string | undefined;
@@ -142,16 +153,7 @@ export class ConnectorNetwork {
 
   constructor(
     private readonly connector: Connector,
-    options: {
-      port?: number;
-      now?: () => number;
-      /** The `infinitary-axi` switch: off, the network door refuses every request as the command does. */
-      commandOn?: () => boolean;
-      /** A test serves plain HTTP so its client needs no certificate; the app always serves TLS. */
-      plain?: boolean;
-      appPid?: number;
-      crewShell?: (group: number) => ShellGroup | undefined;
-    } = {},
+    options: ConnectorNetworkOptions = {},
   ) {
     this.port = options.port ?? CONNECTOR_PORT;
     this.now = options.now ?? Date.now;

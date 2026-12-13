@@ -27,7 +27,6 @@ import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
 import { startHomeConnector } from "./connector/homeConnector";
-import { ConnectorNetwork } from "./connector/network";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
@@ -1117,7 +1116,7 @@ export async function createServices(
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
-  const { connector, screens } = startHomeConnector({
+  const { connector, connectorNetwork, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
@@ -1127,13 +1126,8 @@ export async function createServices(
     consent: supervisor.hostOps,
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
+    network: { commandOn: () => integrationInbox.on, crewShell: (g) => shellGroups.of(g) },
   });
-  const connectorNetwork = new ConnectorNetwork(connector, {
-    commandOn: () => integrationInbox.on,
-    crewShell: (group) => shellGroups.of(group),
-  });
-  integrations.connectorNetworkThrough(() => connectorNetwork.status());
-  void connectorNetwork.apply().then(() => integrations.changed());
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
     runbooks,

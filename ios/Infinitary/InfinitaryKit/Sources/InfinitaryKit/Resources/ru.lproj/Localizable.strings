@@ -4348,7 +4348,7 @@
 "settingsConnectorKindValidation" = "Одобрять запрос на проверку";
 "settingsConnectorLastUsed" = "Последнее использование: %1$@";
 "settingsConnectorNetworkFailed" = "Не удалось слушать порт %1$@: %2$@";
-"settingsConnectorNetworkLead" = "Открывает порт %1$@ только на этом компьютере. Направьте на него свой Tailscale Serve, например: tailscale serve --bg --https=443 http://127.0.0.1:%1$@";
+"settingsConnectorNetworkLead" = "Открывает порт %1$@ только на этом компьютере. Направьте на него свой Tailscale Serve, например: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
 "settingsConnectorNetworkListening" = "Слушает 127.0.0.1:%1$@";
 "settingsConnectorNetworkSwitch" = "Разрешить службам в моей частной сети подключаться";
 "settingsConnectorNeverUsed" = "Ещё не использовалась";

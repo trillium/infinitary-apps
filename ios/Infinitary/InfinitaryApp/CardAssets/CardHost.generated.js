@@ -116553,6 +116553,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `개인 네트워크의 ${service}라는 프로그램이 Infinitary에 로그인하려고 합니다. 아래 항목은 체크된 동안만 허용됩니다.`;
       case "pt-BR":
         return `Um programa da sua rede privada chamado ${service} pediu para entrar no Infinitary. Cada item abaixo só é permitido enquanto estiver marcado.`;
+      case "ru":
+        return `Программа в вашей частной сети под именем ${service} просит войти в Infinitary. Каждое действие ниже разрешено, только пока отмечено.`;
       case "vi":
         return `Một chương trình trong mạng riêng của bạn tên ${service} xin đăng nhập vào Infinitary. Mỗi mục bên dưới chỉ được phép khi còn được đánh dấu.`;
       case "zh-Hans":
@@ -116803,6 +116805,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `완료`;
       case "pt-BR":
         return `Concluído`;
+      case "ru":
+        return `Готово`;
       case "vi":
         return `Xong`;
       case "zh-Hans":
@@ -116832,6 +116836,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `키 만들기`;
       case "pt-BR":
         return `Criar uma chave`;
+      case "ru":
+        return `Создать ключ`;
       case "vi":
         return `Tạo khóa`;
       case "zh-Hans":
@@ -116861,6 +116867,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `서비스 이름`;
       case "pt-BR":
         return `Nome do serviço`;
+      case "ru":
+        return `Имя службы`;
       case "vi":
         return `Tên dịch vụ`;
       case "zh-Hans":
@@ -116891,6 +116899,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${service}의 키입니다. 한 번만 표시되니 지금 복사하세요.`;
       case "pt-BR":
         return `Chave de ${service}. Copie agora: ela aparece só uma vez.`;
+      case "ru":
+        return `Ключ для ${service}. Скопируйте его сейчас: он показывается только один раз.`;
       case "vi":
         return `Khóa của ${service}. Hãy sao chép ngay: khóa chỉ hiện một lần.`;
       case "zh-Hans":
@@ -116921,6 +116931,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `키와 로그인: ${count}`;
       case "pt-BR":
         return `Chaves e entradas: ${count}`;
+      case "ru":
+        return `Ключи и входы: ${count}`;
       case "vi":
         return `Khóa và lần đăng nhập: ${count}`;
       case "zh-Hans":
@@ -117263,6 +117275,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `포트 ${port}에서 대기할 수 없습니다: ${reason}`;
       case "pt-BR":
         return `Não foi possível escutar na porta ${port}: ${reason}`;
+      case "ru":
+        return `Не удалось слушать порт ${port}: ${reason}`;
       case "vi":
         return `Không thể lắng nghe ở cổng ${port}: ${reason}`;
       case "zh-Hans":
@@ -117293,6 +117307,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 컴퓨터에서만 포트 ${port}를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "pt-BR":
         return `Abre a porta ${port} somente neste computador. Aponte o seu próprio Tailscale Serve para ela, por exemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
+      case "ru":
+        return `Открывает порт ${port} только на этом компьютере. Направьте на него свой Tailscale Serve, например: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "vi":
         return `Chỉ mở cổng ${port} trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 https+insecure://127.0.0.1:${port}`;
       case "zh-Hans":
@@ -117323,6 +117339,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `127.0.0.1:${port}에서 대기 중`;
       case "pt-BR":
         return `Escutando em 127.0.0.1:${port}`;
+      case "ru":
+        return `Слушает 127.0.0.1:${port}`;
       case "vi":
         return `Đang lắng nghe tại 127.0.0.1:${port}`;
       case "zh-Hans":
@@ -117352,6 +117370,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `내 개인 네트워크의 서비스가 연결되게 하기`;
       case "pt-BR":
         return `Deixar serviços da minha rede privada se conectarem`;
+      case "ru":
+        return `Разрешить службам в моей частной сети подключаться`;
       case "vi":
         return `Cho phép dịch vụ trong mạng riêng của tôi kết nối`;
       case "zh-Hans":
@@ -117693,6 +117713,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `이 로그인은 끝났습니다. 프로그램에서 다시 시작하세요.`;
       case "pt-BR":
         return `Esta entrada terminou. Comece de novo pelo programa.`;
+      case "ru":
+        return `Этот вход завершён. Начните его заново в программе.`;
       case "vi":
         return `Lần đăng nhập này đã kết thúc. Hãy bắt đầu lại từ chương trình.`;
       case "zh-Hans":
@@ -117723,6 +117745,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary의 카드에서 ${service}을(를) 허용하기를 기다리는 중입니다. 이 페이지는 자동으로 이어집니다.`;
       case "pt-BR":
         return `Esperando você permitir ${service} no cartão dele no Infinitary. Esta página continua sozinha.`;
+      case "ru":
+        return `Ждём, пока вы разрешите ${service} на его карточке в Infinitary. Эта страница продолжит сама.`;
       case "vi":
         return `Đang chờ bạn cho phép ${service} trên thẻ của nó trong Infinitary. Trang này tự tiếp tục.`;
       case "zh-Hans":

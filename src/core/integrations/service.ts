@@ -178,22 +178,17 @@ export class IntegrationsService {
     this.connectorRows = read;
   }
 
-  private connectorNetworkRead: () => ConnectorNetworkView | undefined = () => undefined;
-
   /** Whether the connector listens for services on the private network, as Settings shows it. */
-  connectorNetworkThrough(read: () => ConnectorNetworkView | undefined): void {
-    this.connectorNetworkRead = read;
-  }
+  connectorNetworkRead: () => { connectorNetwork?: ConnectorNetworkView } = () => ({});
 
   view(): IntegrationsView {
     const rows = this.rows();
     const connectors = this.connectorRows();
-    const connectorNetwork = this.connectorNetworkRead();
     const connected = new Set(rows.map((row) => row.binding.kind));
     return {
       integrations: rows.map((row) => this.viewOf(row)),
       ...(connectors.length > 0 ? { connectors } : {}),
-      ...(connectorNetwork ? { connectorNetwork } : {}),
+      ...this.connectorNetworkRead(),
       addable: this.options.bindings
         .filter((binding) => binding.many || !connected.has(binding.kind))
         .map((binding) => ({

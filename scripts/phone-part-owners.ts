@@ -147,6 +147,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneDraftSync.swift",
     // The card Home shows, which the session says at each welcome, and a program's press every card's buttons draw.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Screens.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/",
     // The last turn's whole-word cut, which every part's message box draws (MessageComposer.swift).
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/WholeWords.swift",

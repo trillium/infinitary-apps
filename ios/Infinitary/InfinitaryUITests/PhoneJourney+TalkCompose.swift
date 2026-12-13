@@ -328,6 +328,11 @@ extension PhoneJourney {
         XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), "The task's record opens: \(app.debugDescription)")
         XCTAssertEqual(app.staticTexts["task-record-title"].label, try XCTUnwrap(named["taskTitle"] as? String))
+        // Back to Home, where the message box is for the parts that follow.
+        let hide = app.buttons["close-record"]
+        tapOnPhone(hide)
+        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
+        tab("Home")
         _ = try await home("empty-cards")
     }
 

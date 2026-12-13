@@ -36,6 +36,7 @@ test("Space on a connected program's ticks saves its answer ability and a consen
   const userDataDir = scratchDir("infinitary-connector-ticks-");
   const file = join(userDataDir, "connector", "connector.json");
   mkdirSync(join(userDataDir, "connector"), { recursive: true });
+  // e2e-fixture: input -- Seed the saved connector file the way the connect card leaves it, which the app reads at start.
   writeFileSync(
     file,
     JSON.stringify({

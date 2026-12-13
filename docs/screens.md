@@ -11,7 +11,8 @@ A window reports none while Settings, the card list at rest, the conversation, a
 It reports when that changes, at each welcome, and once its stack has loaded, and only to a first mate whose welcome lists `screens` (a window reads `ThisMac.screens` or the healthcheck's changes); an unchanged view sends nothing.
 `inf:screens:shown` is a viewer channel: the dispatcher answers it with the asking connection or window, and the record drops every screen of a connection when it goes (`BrowserViewer.onGone`), so a phone out of reach leaves the list without a goodbye.
 Every window and web page of one app shares that app's one connection to a first mate, so the app says each window's goodbye for it (`WindowScreens`, `src/main/view/windowScreens.ts`): when the window closes, loads another page, or starts over on another first mate, it sends `inf:screens:shown` with `closed` over the connection the window reported on, which a switch keeps open in the background, and the record drops that screen if that connection still holds it.
-A window of the app that runs the first mate itself is its own viewer, so its screen goes with it.
+A window of the app that runs the first mate itself reaches it over the local door's one connection like any other (`LocalWindow`; `docs/view.md`, "The window on the first mate's own computer"), so the app says its goodbye as well.
+Only a window that asks its first mate directly, when the door does not open, is its own viewer: the app says it is gone once per page, and the record drops that page's screens then.
 A connection keeps at most 8 screens, which bounds one whose windows went without a goodbye.
 The record names each screen's computer from the paired device the connection is, or the first mate's own computer for its own windows, and marks phones by the device's system.
 

@@ -238831,7 +238831,6 @@ ${FRAME_TAG_SCRIPT}
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
   var keys = { known: null, rested: null, quiet: null, lit: null, labels: null, named: false, nameRe: null, byName: {} };
   var ADDRESS_MAX = ${FRAME_LINK_HREF_MAX};
-  var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
   var addresses = { on: false };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
@@ -239601,7 +239600,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-j+U+HDLwBQwYNGn2OHoqQhb0CBgaQTb0jPyQHRh4G0g=";
+  const FRAME_BRIDGE_SHA256 = "sha256-PrsMgIHP4oncrpA+9dWJ9OA9HjpiMydUCOIRL14+8ds=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",

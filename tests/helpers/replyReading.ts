@@ -143,8 +143,8 @@ export function raiseConversationCard(core: Core, command?: string) {
         body: "<p>Three berths are free on the north quay.</p>",
         actions: [{ id: "ok", label: "Looks right", default: true }],
       });
-      // A task on the board whose key the reply writes, which the phone links and opens as its record. The key starts its own
-      // line so a wrap cannot split it at its hyphen.
+      // A task on the board whose key the reply writes, which the phone links and opens as its record. The key comes before the long
+      // address, so it is not the last line of the sheet: XCTest read the key link there with no frame (phone run 49109629159).
       const task = seedTask(core.services.tasks, {
         id: "phone-conversation-linked-task",
         title: "Chart the mooring berths",
@@ -158,7 +158,7 @@ export function raiseConversationCard(core: Core, command?: string) {
         text: "Where is the mooring plan?",
       });
       capture.setAskReply("reading-names-card", {
-        text: `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}.\n${task.key} charts the berths.`,
+        text: `It is card ${named.id}, and card-in-front is no card. ${task.key} charts the berths. The chart catalogue is at ${THREAD_ADDRESS}.`,
       });
       capture.setAskDelivery("reading-names-card", "covered");
       capture.closeAsk("reading-names-card", "closed");

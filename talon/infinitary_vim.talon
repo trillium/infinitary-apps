@@ -10,8 +10,8 @@
 #
 # Left out:
 #   Cancel (cancel): Talon's own `escape` presses Escape, which cancels
-#   Press the note's Done or Got it (cards.done): it presses a card's button, which a spoken word never does
-#   End the card with none of its choices (cards.decline): it presses a card's button, which a spoken word never does
+#   Press the note's Done or Got it (cards.done): it takes no spoken words, so only a numbered choice answers a card by voice
+#   End the card with none of its choices (cards.decline): it takes no spoken words, so only a numbered choice answers a card by voice
 #   Take or return browser control (browser.control): `window run` refuses it, and no key of it works while typing
 #   Update later (updates.later): `window run` refuses it, and no key of it works while typing
 #   Update now (updates.now): `window run` refuses it, and no key of it works while typing

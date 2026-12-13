@@ -235,7 +235,7 @@ type Extra = {
   windowRun: { windowRunRefusal: (id: string, panels?: readonly unknown[]) => string | null };
 };
 
-/** Commands that press a card's button and are never spoken: a misheard word must not close a card. */
+/** Done and Decline take no spoken words, so only a numbered choice answers a card by voice. */
 const CARD_BUTTONS = new Set(["cards.done", "cards.decline"]);
 /** Commands Talon already has words for: community's zoom words press the same Mac keys. */
 const COMMUNITY_HAS = new Map([
@@ -303,7 +303,7 @@ export function talonCommands(
       continue;
     }
     if (CARD_BUTTONS.has(id)) {
-      skipped.push({ id, label, why: "it presses a card's button, which a spoken word never does" });
+      skipped.push({ id, label, why: "it takes no spoken words, so only a numbered choice answers a card by voice" });
       continue;
     }
     // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.

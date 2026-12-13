@@ -841,7 +841,7 @@ Copy both into one folder under `~/.talon/user/`.
   A command with a key that works anywhere presses it (⌘ and ⌃ keys of the Vim preset included), and a movement command presses its own arrow, Home, End or page key where focus is (`MOVE_KEYS`), as the window does.
   One without opens command search and types its label, and the person picks the row; nothing is sent after the label, so a search that did not open never sends a message.
 - **Left out.**
-  Done and Decline (a misheard word never closes a card), the commands `infinitary-axi window run` refuses when they have no key that works while typing, the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
+  Done and Decline (they take no spoken words, so only a numbered choice answers a card by voice), the commands `infinitary-axi window run` refuses when they have no key that works while typing, the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
   The file's header lists each one.
 - **Language.**
   Command search also finds a command by its English words, so the by-name commands work in every language the app is set to.

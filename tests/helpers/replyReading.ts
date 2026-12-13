@@ -99,7 +99,8 @@ export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: Fm
  * left waiting for the Cards view and then pressed, so two card acts follow a message; `conversation-crew-card`, a
  * crewmate's note to type a line under, which is not a message; and `conversation-mate-card`, a first mate card to
  * type a line under, which is also a message and keeps its reply line. `conversation-names-card` is not answered:
- * it is a first mate card with a saved reply that names it by its id, for the Conversation's card link.
+ * it is a first mate card with a saved reply that names it by its id and a board task by its key, for the
+ * Conversation's links.
  */
 export function raiseConversationCard(core: Core, command?: string) {
   const firstmate = (card: Parameters<Core["services"]["supervisor"]["addFirstmateCard"]>[0]) => ({
@@ -142,6 +143,13 @@ export function raiseConversationCard(core: Core, command?: string) {
         body: "<p>Three berths are free on the north quay.</p>",
         actions: [{ id: "ok", label: "Looks right", default: true }],
       });
+      // A task on the board whose key the reply writes, which the phone links and opens as its record.
+      const task = seedTask(core.services.tasks, {
+        id: "phone-conversation-linked-task",
+        title: "Chart the mooring berths",
+        status: "idle",
+        shape: { kind: "research", deliverable: "answer" },
+      });
       const { capture } = core.services.tasks;
       capture.openAsk({
         id: "reading-names-card",
@@ -149,12 +157,12 @@ export function raiseConversationCard(core: Core, command?: string) {
         text: "Where is the mooring plan?",
       });
       capture.setAskReply("reading-names-card", {
-        text: `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}.`,
+        text: `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}. ${task.key} charts the berths.`,
       });
       capture.setAskDelivery("reading-names-card", "covered");
       capture.closeAsk("reading-names-card", "closed");
       capture.markAnswered("reading-names-card", null);
-      return named;
+      return { ...named, taskKey: task.key, taskTitle: task.title };
     }
     case "conversation-mate-card":
       return firstmate({

@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c68c240f7b8b4754"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -278,6 +278,8 @@ Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deine
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse, die die App nicht öffnen kann, bleibt als Text stehen, in der Karte und in ihrem Verlauf, damit sie nie wie ein Link aussieht, der nichts tut.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
+
+Auch eine Karten-ID im Verlauf einer Karte, etwa `card-fm-165-fe1b84`, ist ein Link, solange dein Computer diese Karte führt: Klicke darauf oder drücke Enter, um die Karte zu öffnen.
 
 ## Text aus einer Karte kopieren {#copying-text-from-a-card}
 

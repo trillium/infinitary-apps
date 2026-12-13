@@ -218,6 +218,9 @@ export type StackSlice = {
    * live card takes the keyboard as a card pointed at does, unless
    * `keyboard` is false: a sent message's answer card (`answerCard`) shows
    * as a card arriving does, the message box keeping the keyboard.
+   * `from` is the card whose thread the id was written in, which the
+   * Conversation is not open behind: a card on the stage comes forward, and a
+   * past card returns to that card on Hide.
    */
   openCardFromConversation: (cardId: string, keyboard?: boolean, from?: string) => void;
   /**

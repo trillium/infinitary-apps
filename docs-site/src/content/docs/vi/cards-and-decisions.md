@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c68c240f7b8b4754"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -278,6 +278,8 @@ Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.
 Một địa chỉ mà ứng dụng không mở được sẽ giữ nguyên là chữ, trong thẻ và trong chuỗi trao đổi, để không bao giờ trông như một liên kết không làm gì cả.
 Một địa chỉ trong chuỗi trao đổi của thẻ, trong câu trả lời của bạn và của thủy thủ đoàn, cũng mở theo cách đó.
+
+Mã của một thẻ trong chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, cũng là liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy: bấm vào hoặc nhấn Enter để mở thẻ.
 
 ## Sao chép văn bản từ thẻ {#copying-text-from-a-card}
 

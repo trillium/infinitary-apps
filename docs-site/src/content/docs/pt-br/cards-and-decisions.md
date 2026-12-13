@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c68c240f7b8b4754"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -278,6 +278,8 @@ Vale para endereços que começam com https:// e para endereços http:// do seu 
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço que o app não consegue abrir fica como texto, no cartão e na conversa, para nunca parecer um link que não faz nada.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.
+
+O id de um cartão no tópico de outro, como `card-fm-165-fe1b84`, também é um link enquanto o seu computador guarda esse cartão: clique ou pressione Enter para abri-lo.
 
 ## Copiar texto de um cartão {#copying-text-from-a-card}
 

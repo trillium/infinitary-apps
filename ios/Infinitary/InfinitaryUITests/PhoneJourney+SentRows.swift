@@ -151,7 +151,6 @@ extension PhoneJourney {
         XCTAssertTrue(row.waitForPresence(timeout: 10), "A message with no reply keeps its row of tiles\n\(app.debugDescription)")
         XCTAssertTrue(row.buttons["conversation-tile-\(try XCTUnwrap(tiled["id"] as? String))"].exists, "It holds the card its turn showed")
         XCTAssertFalse(quiet.staticTexts["conversation-words"].exists, "No first mate row stands over a message with no reply")
-        picture("3d-reply-tile-under-a-message-with-no-reply")
     }
 
     /// The card's thread: the reply shows its words, two pictures and the paste row. The viewer opens on the pressed

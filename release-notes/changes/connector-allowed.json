@@ -9,9 +9,9 @@
       "picture": {
         "dark": "connector-allowed-dark.webp",
         "light": "connector-allowed-light.webp",
-        "alt": "Settings, Integrations, with the connected program duet showing a tick for each thing it may do, with Answer cards for you ticked, and a tick for each consent it may press"
+        "alt": "The It may list of a connected program in Settings, Integrations, with a tick for each ability and Answer cards for you ticked"
       },
-      "noDocsSite": "The docs site has no page for the MCP command's connected programs; docs/connector.md carries it.",
+      "docsSite": ["integrations"],
       "provenance": {
         "origin": "change"
       }

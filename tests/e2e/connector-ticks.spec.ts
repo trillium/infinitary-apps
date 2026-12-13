@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { ABILITY_WORDS, KIND_WORDS } from "../../src/shared/connectorWords";
@@ -90,12 +90,15 @@ test("Space on a connected program's ticks saves its answer ability and a consen
     abilities: ["read", "talk", "answer"],
     grants: ["merge"],
   });
-  expect(existsSync(file)).toBe(true);
 
   if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
     await pressKey(merge, " ");
     await heroShot(app, page, {
-      region: tab.locator("[data-connectors-section]"),
+      region: tab.locator('[data-connector="duet"] [data-connector-abilities] legend'),
+      anchors: [
+        tab.locator('[data-connector="duet"] [data-connector-abilities] label span').first(),
+        tab.locator('[data-connector="duet"] [data-connector-abilities] label input').last(),
+      ],
       name: "connector-allowed",
     });
   }

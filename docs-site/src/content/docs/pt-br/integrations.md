@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "aa4944aa09866776"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,7 +366,9 @@ Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
-Em **Serviços conectados**, na mesma caixa, cada programa mostra o que pode pressionar e quando perguntou pela última vez, com **Pausar** e **Remover**.
+Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
+Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
+Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique, e as aprovações de Secrets ficam na janela, não importa o que você marque.
 
 ## Sites privados {#private-sites}

@@ -87,6 +87,9 @@ export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
 
+/** What the integrations view reads of the private network switch; an empty answer leaves it out. */
+export type ConnectorNetworkRead = () => { connectorNetwork?: ConnectorNetworkView };
+
 /** The connector's port for services on the private network, as Settings shows it (docs/connector.md). */
 export type ConnectorNetworkView = {
   on: boolean;

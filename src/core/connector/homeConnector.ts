@@ -1,4 +1,4 @@
-import type { ConnectorNetworkView, ConnectorServiceView } from "@shared/connector";
+import type { ConnectorNetworkRead, ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
@@ -17,8 +17,7 @@ export function startHomeConnector(options: {
   raiseCard: ConnectorOptions["raiseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   integrations: {
-    connectorsThrough(read: () => ConnectorServiceView[]): void;
-    connectorNetworkRead: () => { connectorNetwork?: ConnectorNetworkView };
+    connectorsThrough(read: () => ConnectorServiceView[], network: ConnectorNetworkRead): void;
     changed(): void;
   };
   network: ConnectorNetworkOptions;
@@ -36,16 +35,16 @@ export function startHomeConnector(options: {
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
   });
-  options.integrations.connectorsThrough(() => connector.store.views());
   connector.store.onChange(() => options.integrations.changed());
   options.consent.setConnectorConsent({
     allow: (service, answers) => connector.allow(service, answers),
     decline: (service) => connector.decline(service),
   });
   const connectorNetwork = new ConnectorNetwork(connector, options.network);
-  options.integrations.connectorNetworkRead = () => ({
-    connectorNetwork: connectorNetwork.status(),
-  });
+  options.integrations.connectorsThrough(
+    () => connector.store.views(),
+    () => ({ connectorNetwork: connectorNetwork.status() }),
+  );
   void connectorNetwork.apply().then(() => options.integrations.changed());
   return { connector, connectorNetwork, screens };
 }

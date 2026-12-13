@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "fork-capabilities-connector-card-answers",
-      "reason": "Names the connector's card answers, reply answers and window-only refusal reason commits in the fork's .capabilities entry for the MCP connector, checked against upstream main and v0.8.18, so its checker counts every fork commit; it changes no code a person runs."
+      "reason": "Names the connector's card answers, reply answers and window-only refusal reason commits in the fork's .capabilities entry for the MCP connector, and the squash-landed connector screens commit in its own entry, each checked against upstream main and v0.8.18, so its checker counts every fork commit; it changes no code a person runs."
     }
   ]
 }

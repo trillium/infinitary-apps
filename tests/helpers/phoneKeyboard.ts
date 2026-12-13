@@ -10,9 +10,16 @@ import { budgetTimer, waitCap } from "./budgets.ts";
 import { logTime } from "./phonePhotos.ts";
 
 export type PhoneChord = { key: string; modifiers: string[] };
-type Registration = { pid: number; token: string; keys: Set<string>; timestamp: string };
-export type PhoneKeyWitness = Omit<Registration, "keys"> & PhoneChord;
+type Registration = {
+  pid: number;
+  token: string;
+  keys: Set<string>;
+  timestamp: string;
+  read: number;
+};
+export type PhoneKeyWitness = Omit<Registration, "keys" | "read"> & PhoneChord;
 const signature = (chord: PhoneChord) => `${[...chord.modifiers].sort().join("|")}:${chord.key}`;
+const RULES_HEADER = "new deferring rules for pid:";
 
 /** INF-355: an app-side keyCommands array is not the event router's acknowledgement. */
 export class PhoneKeyRegistrations {
@@ -21,17 +28,29 @@ export class PhoneKeyRegistrations {
    * front, UIKit recreates its window's context under a new token and backboardd logs no removal of the former one.
    * In phone run 48783585962 the former context 0x7BB5B722 still held Command-backslash after 0x4F4D0262 replaced it
    * without that key, and backboardd routed the press to 0x4F4D0262, where nothing matched.
-   * This refuses such a chord only once the replacement has been read. In that run 0x4F4D0262 registered only after the
-   * readiness request attached the keyboard, so a wait begun before its line is read still finds 0x7BB5B722 as the
-   * newest and answers from it (FORK-396).
+   * FORK-396: 0x4F4D0262 registered only after the readiness request attached the keyboard, but 0.67 s before that
+   * backboardd logged the app's new deferring rules routing its keyboard focus to 0x4F4D0262, as the app came back
+   * to the front. So a registration read before the process's newest deferring rules acknowledges a chord only while
+   * those rules still route keyboard focus to its context.
    */
   private registrations = new Map<number, Registration>();
+  /**
+   * The keyboard-focus context tokens each process's newest deferring rules route to it, and when they were read.
+   * A registration read after them stands: they predate it, and the live subscription can drop the rules line that
+   * names its context (INF-1799).
+   */
+  private focus = new Map<number, { tokens: Set<string>; read: number }>();
+  private reads = 0;
   private listeners = new Set<() => void>();
   private failure: Error | undefined;
 
   receive(record: { processImagePath?: string; eventMessage?: string; timestamp?: string }) {
     if (basename(record.processImagePath ?? "") !== "backboardd") return;
     const message = record.eventMessage ?? "";
+    if (message.startsWith(RULES_HEADER)) {
+      this.receiveRules(message);
+      return;
+    }
     const header =
       /^new key command registrations for pid:(\d+) environment: keyboardFocus; token: (0x[\dA-Fa-f]+); keyCommands:/.exec(
         message,
@@ -78,8 +97,43 @@ export class PhoneKeyRegistrations {
       token,
       keys,
       timestamp: record.timestamp ?? "",
+      read: ++this.reads,
     });
     for (const notify of this.listeners) notify();
+  }
+
+  /**
+   * "new deferring rules for pid:N: [ … ]" lists the process's rules in no fixed order, the window context's as
+   * "[N-5]; <keyboardFocus; …; <uq: 1; UIKit-localContainer>> -> <token: 0x4F4D0262; pid: N>; reason: …".
+   * The log cuts a long message short with no mark: phone run 48844859464's kept log cut the app's rules at 1,044 bytes
+   * while its files parts hosted Quick Look and share scenes. A cut line is skipped, since the entry it lost can be the
+   * context's, and reading the rest would hold a chord that context is ready for.
+   */
+  private receiveRules(message: string) {
+    const header = /^new deferring rules for pid:(\d+): \[/.exec(message);
+    if (!header?.[1]) return;
+    const pid = Number(header[1]);
+    const body = message.slice(header[0].length);
+    const entries = body
+      .split(/(?=\[\d+-[\dA-Fa-f]+\]; <)/)
+      .filter((entry) => entry.startsWith("["));
+    const last = entries.at(-1);
+    if (last === undefined ? body.trim() !== "]" : !/; pid: \d+>; reason: [^\n]*\n?\]$/.test(last))
+      return;
+    const tokens = new Set<string>();
+    for (const entry of entries) {
+      const rule = /^\[[^\]]+\]; <keyboardFocus;.*?-> <token: (0x[\dA-Fa-f]+); pid: (\d+)>/s.exec(
+        entry,
+      );
+      if (rule?.[1] && Number(rule[2]) === pid) tokens.add(rule[1].toLowerCase());
+    }
+    this.focus.set(pid, { tokens, read: ++this.reads });
+    for (const notify of this.listeners) notify();
+  }
+
+  private focused(registration: Registration) {
+    const focus = this.focus.get(registration.pid);
+    return !focus || focus.read < registration.read || focus.tokens.has(registration.token);
   }
 
   wait(pid: number, chord: PhoneChord): Promise<PhoneKeyWitness> {
@@ -95,7 +149,7 @@ export class PhoneKeyRegistrations {
           return;
         }
         const registration = this.registrations.get(pid);
-        if (registration?.keys.has(signature(chord))) {
+        if (registration?.keys.has(signature(chord)) && this.focused(registration)) {
           finish();
           resolve({ pid, token: registration.token, timestamp: registration.timestamp, ...chord });
         }
@@ -104,12 +158,16 @@ export class PhoneKeyRegistrations {
       const deadline = budgetTimer(() => {
         finish();
         const newest = this.registrations.get(pid);
+        const routed =
+          [...(this.focus.get(pid)?.tokens ?? [])].join(", ") || "none of its contexts";
         reject(
           new Error(
             `No backboard registration for app ${pid}, ${signature(chord)}` +
-              (newest
-                ? ` (its newest keyboard-focus context, ${newest.token}, does not hold it)`
-                : ""),
+              (!newest
+                ? ""
+                : this.focused(newest)
+                  ? ` (its newest keyboard-focus context, ${newest.token}, does not hold it)`
+                  : ` (backboardd's newer deferring rules route its keyboard focus to ${routed}, not to ${newest.token}, its newest registered context)`),
           ),
         );
       }, 30_000);
@@ -955,12 +1013,13 @@ const PICKER_PREVIEW_CATEGORY = "UICMILifecycle";
  */
 const UNREADABLE_SHARED_MESSAGE = "<compose failure [shared UUID]>";
 
-/** Registration subset of INF-355's observe.sh, limited to the runner's own simulator,
+/** Registration subset of INF-355's observe.sh, limited to the runner's own simulator, FORK-396's deferring rules,
  * INF-1477's touch screen attachments, touching contacts that name their screen and ignored touches,
  * INF-1109's registration warnings and unfinished-contact snapshots from the same backboardd,
  * the photo picker's press-and-hold, INF-1785's display changes, and INF-6074's caret taken back. */
 const PHONE_KEYBOARD_LOG_PREDICATE =
   '(process == "backboardd" AND (composedMessage BEGINSWITH "new key command registrations for pid:"' +
+  ` OR composedMessage BEGINSWITH "${RULES_HEADER}"` +
   ` OR composedMessage BEGINSWITH "${KEY_EVENT_PREFIX}"` +
   ' OR composedMessage BEGINSWITH "init: <BKDirectTouchState"' +
   ' OR (composedMessage BEGINSWITH "[" AND composedMessage ENDSWITH "presence: touching")' +

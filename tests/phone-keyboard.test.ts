@@ -100,6 +100,33 @@ const afterRoundTrip = {
     cmd|ctrl: (s, " ")
 }`,
 };
+// FORK-396: backboardd's deferring rules for the same process in that part, as the simulator's kept log holds them.
+// The first routes keyboard focus to 0x7BB5B722, beside a low-priority rule to the keyboard's input scene in another
+// process; the second to none of the app's contexts as it leaves the front; the third to 0x4F4D0262 0.67 s before
+// that context registered.
+const rulesBefore = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:08.735",
+  eventMessage: `new deferring rules for pid:12992: [
+    [12992-4]; <keyboardFocus; …2FFBSceneManager%3AsceneID%253Acom.getinfinitary.app-default>; priority: low -> <token: …m.getinfinitary.app:UIHostedScene-com.apple.InputUI-83BDA8C1; pid: 49574>; reason: UISceneEventDeferring,
+    [12992-3]; <keyboardFocus; A31A0C0C-4D85-42C7-B594-96990C55F7FD; <uq: 1; UIKit-localContainer>> -> <token: 0x7BB5B722; pid: 12992>; reason: …gin event deferring in keyboardFocus for window: 0x1092e0400,
+    [12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer
+]`,
+};
+const rulesAway = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:21.340",
+  eventMessage:
+    "new deferring rules for pid:12992: [[12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer]",
+};
+const rulesAfter = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:21.533",
+  eventMessage: `new deferring rules for pid:12992: [
+    [12992-5]; <keyboardFocus; A31A0C0C-4D85-42C7-B594-96990C55F7FD; <uq: 1; UIKit-localContainer>> -> <token: 0x4F4D0262; pid: 12992>; reason: …gin event deferring in keyboardFocus for window: 0x1092e0400,
+    [12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer
+]`,
+};
 const pid = Number(/pid:(\d+)/.exec(registration.eventMessage)?.[1]);
 const dismiss = { key: "k", modifiers: ["shft", "cmd"] };
 
@@ -214,6 +241,44 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     });
     await vi.runAllTimersAsync();
     await refused;
+    reader.close();
+  });
+
+  // FORK-396: "a pressPhoneKey readiness wait that begins while the app's former keyboard-focus context is still its
+  // newest registration holds until the recreated context registers".
+  it("holds a wait begun after focus moved to a context that has not registered yet, then answers only from that context", async () => {
+    vi.useFakeTimers();
+    const reader = new PhoneKeyRegistrations();
+    const backslash = { key: "\\", modifiers: ["cmd"] };
+    const bracket = { key: "[", modifiers: ["cmd"] };
+    reader.receive(beforeRoundTrip);
+    reader.receive(rulesBefore);
+    await expect(reader.wait(12992, backslash)).resolves.toMatchObject({ token: "0x7bb5b722" });
+    reader.receive(rulesAway);
+    reader.receive(rulesAfter);
+    const backslashed = reader.wait(12992, backslash).then(
+      (witness) => ({ token: witness.token }),
+      (error: Error) => ({ error: error.message }),
+    );
+    const bracketed = reader.wait(12992, bracket);
+    // In that run 0x4F4D0262 registered 669 ms after the rules naming it.
+    const early = await Promise.race([
+      backslashed,
+      bracketed,
+      vi.advanceTimersByTimeAsync(669).then(() => "held"),
+    ]);
+    expect(early).toBe("held");
+    reader.receive(afterRoundTrip);
+    await expect(bracketed).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x4f4d0262",
+      timestamp: afterRoundTrip.timestamp,
+    });
+    await vi.runAllTimersAsync();
+    await expect(backslashed).resolves.toEqual({
+      error:
+        "No backboard registration for app 12992, cmd:\\ (its newest keyboard-focus context, 0x4f4d0262, does not hold it)",
+    });
     reader.close();
   });
 

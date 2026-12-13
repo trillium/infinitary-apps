@@ -448,8 +448,8 @@ describe("a connected program's reach into closed and past work", () => {
     const { mcp, use, read } = await reader("harbour-client");
     try {
       expect(core.services.connector.tick("harbour-client", { project: harbour.id })).toBe(true);
-      const listed = await mcp.call("tools/list");
-      expect((listed.result?.tools as { name: string }[]).map((one) => one.name).sort()).toEqual([
+      const listed = (await mcp.call("tools/list")).result?.tools as { name: string }[];
+      expect(listed.map((one) => one.name).sort()).toEqual([
         "card",
         "card_media",
         "cards",

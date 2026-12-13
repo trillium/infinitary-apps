@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
 import type { CardAction, PastCard } from "@shared/cards";
+import { taskChannels } from "@shared/channels/tasks";
 import {
   type ChatTagKind,
   CLIENT_TOOLS,
@@ -89,8 +90,8 @@ type TaskRow = Pick<
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
-/** The longest key `inf:tasks:keys` takes. */
-const TASK_KEY_MAX = 64;
+/** What `inf:tasks:keys` takes: words it refuses, such as ones longer than a key, name no task. */
+const KEYS_REQUEST = taskChannels["inf:tasks:keys"].request;
 
 const noTask = (key: string) => `No task ${key}; tasks searches every task by its key or words`;
 
@@ -461,7 +462,7 @@ export class ConnectorTools {
   /** The task with exactly this key, open or closed at any age, from the record's key index. */
   private async byKey(key: string): Promise<TaskRow | undefined> {
     const wanted = key.trim();
-    if (!wanted || wanted.length > TASK_KEY_MAX) return undefined;
+    if (!KEYS_REQUEST.safeParse([[wanted]]).success) return undefined;
     const found = (await this.host.dispatch("inf:tasks:keys", [[wanted]])) as TaskRow[];
     return found.find((one) => one.key.toUpperCase() === wanted.toUpperCase());
   }

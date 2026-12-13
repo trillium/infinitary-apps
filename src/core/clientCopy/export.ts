@@ -1,7 +1,7 @@
 import { lstatSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { CLIENT_COPY_AUTHORS } from "@shared/clientCopy";
-import { CLIENT_COPY_PAGE_MAX_CHARS } from "@shared/work";
+import { CLIENT_COPY_PAGE_MAX_CHARS } from "@shared/workClientCopyRequests";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import type { CardStore } from "../storage/cardStore";
 import type { ProjectRecord } from "../storage/projectStore";

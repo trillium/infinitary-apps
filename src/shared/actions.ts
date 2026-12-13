@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { AccountView } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
 import { preferForSchema } from "./accountUseWhen";
-import { accountUseWhenLines } from "./accountUseWhenActions";
+import { accountUseWhenLines, preferRequest } from "./accountUseWhenActions";
 import { allowanceReaderOfferLines } from "./allowanceReaderOfferActions";
 import { ambientLines } from "./ambientActions";
 import { appearanceLines } from "./appearanceActions";
@@ -1476,10 +1476,7 @@ const actionLines = {
       end: preferForSchema.optional(),
     }),
     line: "Prefer an account of a provider for crew work; null clears the preference. end is hour or switched (until switched back, the default). While it holds, the account serves crew work outside its own Use when rules, never past pause, spent, withheld, Use on or its agent cap. The first mate's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only crew work there, from device-sign-in's state.",
-    toRequest: (v) =>
-      v.end === undefined
-        ? withOptional([v.provider, v.accountId], v.deviceId)
-        : [v.provider, v.accountId, v.deviceId ?? null, v.end],
+    toRequest: preferRequest,
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({
         id: a.id,

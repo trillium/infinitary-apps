@@ -46,6 +46,7 @@ import {
   webSearchChoiceSchema,
 } from "./webSearch";
 import { cardRefusalReasonSchema } from "./workCards";
+import { clientCopyWorkRequests } from "./workClientCopyRequests";
 import {
   bundledRefSchema,
   bundleSchema,
@@ -160,9 +161,6 @@ export const CHECKED_FILES_MAX_PER_ORDER = 64;
 
 /** A card picture's or project font's bytes, base64: room for the card tool's 8 MiB cap. */
 const PICTURE_DATA_MAX_CHARS = 11_200_000;
-
-/** A client copy page's HTML, inside the connection's 64 MiB frame with room for its envelope. */
-export const CLIENT_COPY_PAGE_MAX_CHARS = 48_000_000;
 
 /** One piece of a demo recording, base64: room for `CARD_MEDIA_PIECE_BYTES`. */
 const RECORDING_PIECE_MAX_CHARS = Math.ceil(CARD_MEDIA_PIECE_BYTES / 3) * 4;
@@ -374,17 +372,10 @@ export const placedSpecSchema = z.object({
    * The task's crewmate reads files on the captain's other computers through
    * `infinitary-files-axi` in its shell there, each list and copy asked of
    * the home (`inf:work:files`, `inf:work:copy-file`; docs/files.md). The
-   * home sends it only to a computer on the current work major with a task
-   * channel.
+   * home sends it only to a computer on the current work major with a task channel.
    */
   files: z.boolean().optional(),
-  /**
-   * The task's crewmate writes a client copy through
-   * `infinitary-client-copy-axi` in its shell there, the page rendered by the
-   * home (`inf:work:client-copy`; docs/client-copy.md). The home sends it only
-   * to a computer that lists `client-copy-command`.
-   */
-  clientCopy: z.boolean().optional(),
+  clientCopy: z.boolean().optional(), // infinitary-client-copy-axi there (docs/client-copy.md)
   /** The home grants this computer's load command (docs/heavy-runs.md). */
   load: z.boolean().optional(),
   stops: z.boolean().optional(), // infinitary-stops-axi there (docs/leftover-programs.md)
@@ -719,26 +710,7 @@ export const workRequests = {
     request: asked({ input: z.object({ target: z.string().min(1).max(4200) }) }),
     response: filesAnswerSchema,
   },
-  /**
-   * The client copy command's page (docs/client-copy.md): the home renders one
-   * project's client copy and answers its HTML, which the computer writes into
-   * the crewmate's folder. Nothing changes at the home.
-   */
-  "inf:work:client-copy": {
-    effect: "read",
-    request: asked({
-      input: z.object({
-        project: z.string().min(1).max(200),
-        title: z.string().max(200).optional(),
-      }),
-    }),
-    response: z.object({
-      html: z.string().max(CLIENT_COPY_PAGE_MAX_CHARS).optional(),
-      tasks: z.number().int().nonnegative().optional(),
-      text: z.string().optional(),
-      refused: z.enum(["refused", "invalid"]).optional(),
-    }),
-  },
+  ...clientCopyWorkRequests,
   // The Secrets command's requests there (docs/secrets.md, "On a computer that runs work").
   ...secretWorkRequests,
   /** One card picture's verified copy, asked before the card that names it. */

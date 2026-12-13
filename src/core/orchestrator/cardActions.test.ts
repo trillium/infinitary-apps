@@ -1,5 +1,5 @@
 /**
- * A click on a card as `CardActions` takes it (docs/cards.md; FI3-1571
+ * A click on a card as `CardActions` takes it (docs/card-threads.md; FI3-1571
  * piece 4 for a crewmate's kept write): the choices it refuses before any
  * bookkeeping, a settle or merge button that names no task, and a
  * crewmate's kept write sent once on the captain's click, with the

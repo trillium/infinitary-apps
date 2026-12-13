@@ -1102,6 +1102,11 @@
 "commandCardsShowFilesWords" = "مهمة, سجل, علامة تبويب, ملفات, صور, تسجيلات, تنزيلات";
 "commandCardsShowInfo" = "عرض المعلومات";
 "commandCardsShowInfoWords" = "مهمة, سجل, علامة تبويب, فتح";
+"commandCardsSnooze" = "تأجيل البطاقة";
+"commandCardsSnoozeHour" = "تأجيل البطاقة ساعة واحدة";
+"commandCardsSnoozeTomorrow" = "تأجيل البطاقة حتى الغد";
+"commandCardsSnoozeTonight" = "تأجيل البطاقة حتى الليلة";
+"commandCardsSnoozeWords" = "لاحقًا, تذكير, تأجيل, إخفاء";
 "commandCardsSound" = "تشغيل صوت البطاقة أو إيقافه مؤقتًا";
 "commandCardsSoundWords" = "بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد";
 "commandCardsThread" = "إظهار سلسلة البطاقة أو إخفاؤها";
@@ -2561,6 +2566,7 @@
 "nowPanelRowNoNewWork" = "لا يقبل عملًا جديدًا";
 "nowPanelRowPutOff" = "مؤجَّلة";
 "nowPanelRowRestarting" = "قيد إعادة التشغيل";
+"nowPanelRowSnoozedUntil" = "مؤجلة حتى %1$@";
 "nowPanelRowStart" = "بدء";
 "nowPanelRowStarting" = "جارٍ البدء";
 "nowPanelRowTryAgain" = "إعادة المحاولة";
@@ -3739,6 +3745,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
 "refuseNoUpdateWasLetGo" = "لم يُترك أي تحديث";
 "refuseNothingIsBeingFound" = "لا يجري البحث عن شيء في هذه البطاقة";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "لا يمكن تأجيل إلا بطاقة مفتوحة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
@@ -3777,6 +3784,7 @@
 "refuseThisCardIsWorking" = "هذه البطاقة قيد العمل";
 "refuseThisCardTakesNoReply" = "هذه البطاقة لا تقبل ردًا";
 "refuseThisIsTheOnlyCard" = "هذه البطاقة الوحيدة";
+"refuseTonightIsOfferedUntil8" = "خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً";
 "refuseUpdatesAreOffInThisBuild" = "التحديثات متوقفة في هذا الإصدار";
 "resetCommandDone" = "أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.";
 "resetCommandHelp" = "يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.";
@@ -6689,6 +6697,7 @@
 "uiCardPutEveryCardAside" = "وضع كل البطاقات جانبًا";
 "uiCardPutEveryCardAsideRest" = "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر";
 "uiCardRestore" = "استعادة البطاقة";
+"uiCardSnoozedUntil" = "مؤجلة حتى %1$@";
 "uiCardStackNext" = "البطاقة التالية";
 "uiCardStackPrevious" = "البطاقة السابقة";
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";
@@ -6750,6 +6759,10 @@
 "uiSlotLow" = "بسيطة";
 "uiSlotMedium" = "عادية";
 "uiSlotPremium" = "ممتاز";
+"uiSnoozeHour" = "ساعة واحدة";
+"uiSnoozeMenuLabel" = "تأجيل البطاقة حتى";
+"uiSnoozeTomorrow" = "غدًا";
+"uiSnoozeTonight" = "الليلة";
 "uiSubscriptionPinModel" = "تثبيت النموذج";
 "uiSubscriptionUnpinModel" = "إلغاء تثبيت النموذج";
 "uiTaskFactsAllDone" = "اكتمل كل شيء";

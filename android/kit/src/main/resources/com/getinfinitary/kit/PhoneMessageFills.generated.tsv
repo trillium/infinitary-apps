@@ -1159,6 +1159,11 @@ commandCardsShowFiles
 commandCardsShowFilesWords		
 commandCardsShowInfo		
 commandCardsShowInfoWords		
+commandCardsSnooze		
+commandCardsSnoozeHour		
+commandCardsSnoozeTomorrow		
+commandCardsSnoozeTonight		
+commandCardsSnoozeWords		
 commandCardsSound		
 commandCardsSoundWords		
 commandCardsThread		
@@ -2659,6 +2664,7 @@ nowPanelRowNewCount	count	count
 nowPanelRowNoNewWork		
 nowPanelRowPutOff		
 nowPanelRowRestarting		
+nowPanelRowSnoozedUntil	when	
 nowPanelRowStart		
 nowPanelRowStarting		
 nowPanelRowTryAgain		
@@ -3903,6 +3909,7 @@ refuseNoUpdateIsAvailable
 refuseNoUpdateIsSavingWorkNow		
 refuseNoUpdateWasLetGo		
 refuseNothingIsBeingFound		
+refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
@@ -3941,6 +3948,7 @@ refuseThisCardIsPlayingNoSound
 refuseThisCardIsWorking		
 refuseThisCardTakesNoReply		
 refuseThisIsTheOnlyCard		
+refuseTonightIsOfferedUntil8		
 refuseUpdatesAreOffInThisBuild		
 resetCommandDone		
 resetCommandHelp		
@@ -6920,6 +6928,7 @@ uiCardPreviousQuestion
 uiCardPutEveryCardAside		
 uiCardPutEveryCardAsideRest		
 uiCardRestore		
+uiCardSnoozedUntil	when	
 uiCardStackNew	count	count
 uiCardStackNext		
 uiCardStackPrevious		
@@ -6982,6 +6991,10 @@ uiSlotHigh
 uiSlotLow		
 uiSlotMedium		
 uiSlotPremium		
+uiSnoozeHour		
+uiSnoozeMenuLabel		
+uiSnoozeTomorrow		
+uiSnoozeTonight		
 uiSubscriptionPinModel		
 uiSubscriptionUnpinModel		
 uiTaskFactsAllDone		

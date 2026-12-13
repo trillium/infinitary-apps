@@ -21,9 +21,13 @@ export function presentTask<T extends TaskView>(task: T, cards: readonly Card[])
   const minimized = authorWorking
     ? undefined
     : cards.find((card) => card.minimized && associated(card));
-  if (task.minimizedCardId !== minimized?.id) {
-    const { minimizedCardId: _old, ...raw } = task;
-    task = { ...raw, ...(minimized ? { minimizedCardId: minimized.id } : {}) } as T;
+  if (task.minimizedCardId !== minimized?.id || task.snoozedUntil !== minimized?.snoozedUntil) {
+    const { minimizedCardId: _old, snoozedUntil: _until, ...raw } = task;
+    task = {
+      ...raw,
+      ...(minimized ? { minimizedCardId: minimized.id } : {}),
+      ...(minimized?.snoozedUntil ? { snoozedUntil: minimized.snoozedUntil } : {}),
+    } as T;
   }
   const waitingCard =
     task.waitingCardId && (task.status === "open" || task.status === "active")

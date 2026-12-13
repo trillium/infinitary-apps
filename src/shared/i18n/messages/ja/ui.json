@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "すべてのカードを脇に置く",
   "uiCardPutEveryCardAsideRest": "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります",
   "uiCardRestore": "カードを元に戻す",
+  "uiCardSnoozedUntil": "{when}までスヌーズ中",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count}件の新着"
@@ -95,6 +96,10 @@
   "uiSlotLow": "簡単",
   "uiSlotMedium": "普通",
   "uiSlotPremium": "プレミアム",
+  "uiSnoozeHour": "1時間",
+  "uiSnoozeMenuLabel": "カードをスヌーズする時間",
+  "uiSnoozeTomorrow": "明日",
+  "uiSnoozeTonight": "今夜",
   "uiSubscriptionPinModel": "モデルを固定",
   "uiSubscriptionUnpinModel": "モデルの固定を解除",
   "uiTaskFactsAllDone": "すべて完了",

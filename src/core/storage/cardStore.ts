@@ -105,6 +105,7 @@ type Row = {
   answering: number | null;
   answered_by: string | null;
   minimized: number | null;
+  snoozed_until: number | null;
   required_actions_json: string | null;
   after_merge_json: string | null;
   ended_json: string | null;
@@ -247,6 +248,7 @@ function fromRow(row: Row): Card | undefined {
     ...(row.answering === 1 ? { answering: true } : {}),
     ...savedAnswerer(row.answered_by),
     ...(row.minimized === 1 ? { minimized: true } : {}),
+    ...(row.minimized === 1 && row.snoozed_until ? { snoozedUntil: row.snoozed_until } : {}),
     ...(row.lifecycle_id ? { lifecycleId: row.lifecycle_id } : {}),
     ...(row.offer_id ? { offerId: row.offer_id } : {}),
   });
@@ -340,8 +342,8 @@ export class CardStore {
   upsert(card: Card): void {
     this.db
       .prepare(
-        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, continues, answering, answered_by, after_merge_json, files_json, live_reads_json)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, snoozed_until, continues, answering, answered_by, after_merge_json, files_json, live_reads_json)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            kind = excluded.kind,
            author = excluded.author,
@@ -367,6 +369,7 @@ export class CardStore {
            required_actions_json = excluded.required_actions_json,
            review_task_id = excluded.review_task_id,
            minimized = excluded.minimized,
+           snoozed_until = excluded.snoozed_until,
            continues = excluded.continues,
            answering = excluded.answering,
            answered_by = excluded.answered_by,
@@ -401,6 +404,7 @@ export class CardStore {
         card.requiredActions !== undefined ? JSON.stringify(card.requiredActions) : null,
         card.reviewTaskId ?? null,
         card.minimized ? 1 : null,
+        card.minimized ? (card.snoozedUntil ?? null) : null,
         card.continues ? 1 : null,
         card.answering ? 1 : null,
         card.answeredBy ?? null,

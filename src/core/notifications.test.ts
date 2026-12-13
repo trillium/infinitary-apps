@@ -86,6 +86,28 @@ describe("CardNotifier", () => {
     instance.observe([review]);
     expect(show).not.toHaveBeenCalled();
   });
+  // FORK-440 answer 2: a snoozed card that comes back is told as a new card.
+  it("tells a snoozed card that returns as a new card, and says nothing while it sleeps", () => {
+    const { instance, show } = notifier();
+    const asleep = card({
+      id: "later",
+      title: "Pick a plan",
+      minimized: true,
+      snoozedUntil: 5_000,
+    });
+    instance.observe([asleep]);
+    instance.observe([{ ...asleep, body: "Revised." }]);
+    expect(show).not.toHaveBeenCalled();
+    const { minimized: _aside, snoozedUntil: _until, ...restored } = asleep;
+    // The captain's own Show card brings it back in its place, with no notice.
+    instance.observe([restored]);
+    expect(show).not.toHaveBeenCalled();
+    instance.observe([{ ...asleep }]);
+    instance.observe([{ ...restored, priority: asleep.priority + 1 }]);
+    expect(show).toHaveBeenCalledTimes(1);
+    expect(show.mock.calls[0]?.[0]).toMatchObject({ kind: "card", cardId: "later" });
+  });
+
   it("never notifies for the boot snapshot - restored cards are old news", () => {
     const { instance, show } = notifier();
     instance.observe([card({ id: "old-decision" })]);

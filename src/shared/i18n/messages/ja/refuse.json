@@ -26,6 +26,7 @@
   "refuseNoUpdateIsSavingWorkNow": "作業を保存中のアップデートはありません",
   "refuseNoUpdateWasLetGo": "見送られたアップデートはありません",
   "refuseNothingIsBeingFound": "このカードでは何も検索していません",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "スヌーズできるのは開いているカードだけです",
   "refuseOnlyOneFirstMate": "ここにある一等航海士は1人だけです",
   "refuseRunbooksFolderOn": "ランブックのフォルダは {computer} にあります",
   "refuseSecretsIsNotInThisBuild": "このビルドにはシークレットがありません",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "このカードは処理中です",
   "refuseThisCardTakesNoReply": "このカードは返信を受け付けません",
   "refuseThisIsTheOnlyCard": "カードはこれだけです",
+  "refuseTonightIsOfferedUntil8": "「今夜」は午前4:00から午後8:00まで選べます",
   "refuseUpdatesAreOffInThisBuild": "このビルドではアップデートが無効です"
 }

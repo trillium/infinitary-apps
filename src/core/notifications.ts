@@ -85,7 +85,10 @@ export class CardNotifier {
    * Whether each last-seen card was waiting on its author
    * (the captain replied under it); also the "already notified" record.
    */
-  private readonly seen = new Map<string, { waiting: boolean }>();
+  private readonly seen = new Map<
+    string,
+    { waiting: boolean; snoozed: boolean; priority: number }
+  >();
   /**
    * Cards that were on the stage and left it to await their author's answer
    * to the captain's reply: their return is a reply, not a new card.
@@ -115,13 +118,24 @@ export class CardNotifier {
     for (const card of cards.filter((entry) => onStage(entry) && !entry.ended)) {
       live.add(card.id);
       const before = this.seen.get(card.id);
-      this.seen.set(card.id, { waiting: card.awaiting !== undefined });
+      this.seen.set(card.id, {
+        waiting: card.awaiting !== undefined,
+        snoozed: card.snoozedUntil !== undefined,
+        priority: card.priority,
+      });
       if (!this.primed) continue;
       // A new card or an answered reply is news; a body update alone is not.
-      const becameReady = before === undefined || (before.waiting && card.awaiting === undefined);
+      // A snoozed card that comes back is told as a new card (docs/card-threads.md, "Snooze").
+      // Its time brings it back on top, which the captain's own Show card never does.
+      const returned =
+        before?.snoozed === true &&
+        card.snoozedUntil === undefined &&
+        card.priority > before.priority;
+      const becameReady =
+        before === undefined || returned || (before.waiting && card.awaiting === undefined);
       if (!becameReady) continue;
       if (!this.options.enabled() || this.options.focused()) continue;
-      const kind = before === undefined && !this.away.has(card.id) ? "card" : "reply";
+      const kind = (before === undefined && !this.away.has(card.id)) || returned ? "card" : "reply";
       this.options.show(noticeFor(card, kind, this.options.facts));
     }
     for (const id of this.seen.keys()) {

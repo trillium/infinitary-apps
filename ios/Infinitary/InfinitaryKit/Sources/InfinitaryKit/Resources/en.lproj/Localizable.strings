@@ -1102,6 +1102,11 @@
 "commandCardsShowFilesWords" = "task, record, tab, files, pictures, recordings, downloads";
 "commandCardsShowInfo" = "Show Info";
 "commandCardsShowInfoWords" = "task, record, tab, open";
+"commandCardsSnooze" = "Snooze card";
+"commandCardsSnoozeHour" = "Snooze card for 1 hour";
+"commandCardsSnoozeTomorrow" = "Snooze card until tomorrow";
+"commandCardsSnoozeTonight" = "Snooze card until tonight";
+"commandCardsSnoozeWords" = "later, remind, defer, postpone, put off, hide, sleep";
 "commandCardsSound" = "Play or pause the card's sound";
 "commandCardsSoundWords" = "card, sound, audio, listen, play, pause, narration";
 "commandCardsThread" = "Show or hide the card's thread";
@@ -2561,6 +2566,7 @@
 "nowPanelRowNoNewWork" = "takes no new work";
 "nowPanelRowPutOff" = "put off";
 "nowPanelRowRestarting" = "restarting";
+"nowPanelRowSnoozedUntil" = "Snoozed until %1$@";
 "nowPanelRowStart" = "Start";
 "nowPanelRowStarting" = "starting";
 "nowPanelRowTryAgain" = "Try again";
@@ -3739,6 +3745,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";
 "refuseNoUpdateWasLetGo" = "No update was let go";
 "refuseNothingIsBeingFound" = "Nothing is being found in this card";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
@@ -3777,6 +3784,7 @@
 "refuseThisCardIsWorking" = "This card is working";
 "refuseThisCardTakesNoReply" = "This card takes no reply";
 "refuseThisIsTheOnlyCard" = "This is the only card";
+"refuseTonightIsOfferedUntil8" = "Tonight is offered from 4:00 AM until 8:00 PM";
 "refuseUpdatesAreOffInThisBuild" = "Updates are off in this build";
 "resetCommandDone" = "Infinitary is reset. It opens on the welcome screen next time.";
 "resetCommandHelp" = "Deletes everything Infinitary keeps here, once you confirm it is you.";
@@ -6689,6 +6697,7 @@
 "uiCardPutEveryCardAside" = "Put every card aside";
 "uiCardPutEveryCardAsideRest" = "Put every card aside · each waits in Tasks, back when it changes";
 "uiCardRestore" = "Restore card";
+"uiCardSnoozedUntil" = "Snoozed until %1$@";
 "uiCardStackNext" = "Next card";
 "uiCardStackPrevious" = "Previous card";
 "uiCardStackShowNew" = "Show the next new card";
@@ -6750,6 +6759,10 @@
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normal";
 "uiSlotPremium" = "Premium";
+"uiSnoozeHour" = "1 hour";
+"uiSnoozeMenuLabel" = "Snooze card until";
+"uiSnoozeTomorrow" = "Tomorrow";
+"uiSnoozeTonight" = "Tonight";
 "uiSubscriptionPinModel" = "Pin model";
 "uiSubscriptionUnpinModel" = "Unpin model";
 "uiTaskFactsAllDone" = "All done";

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
 import { inLanguage } from "@shared/i18n/current";
 import {
@@ -277,7 +278,7 @@ function one(args: AxiArguments, what: string, usage: string): string {
 }
 
 const CARD_USAGE =
-  "card [list | show <id> | thread <id> | act <id> <action> [--version <v>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id>] [--limit <n>] [--fields a,b] [--full] [--json]";
+  "card [list | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id>] [--limit <n>] [--fields a,b] [--full] [--json]";
 
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];
@@ -572,6 +573,36 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
 
 type Thread = { messages: { who: string; text: string; at: number }[] };
 
+/** The button id the app itself answers on every card; `emit_card` refuses an author's button of this id. */
+const SNOOZE_BUTTON = "snooze";
+
+/** Put the card aside until a time: bare is an hour, like the first choice of the keyboard's menu. */
+async function snoozeCard(
+  args: AxiArguments,
+  connection: CaptainConnection,
+  id: string,
+  until: string | boolean | string[] | undefined,
+): Promise<string> {
+  // i18n-exempt: the command answers in English, as its usage line does
+  if (until !== undefined && typeof until !== "string") invalid("--until takes a time");
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const request = parseSnoozeUntil(until ?? "1h", zone);
+  if ("refusal" in request) invalid(request.refusal);
+  const result = await read<{ until?: number; refusal?: string }>(
+    connection,
+    "card",
+    "inf:cards:snooze",
+    [id, request],
+  );
+  if (result.refusal || result.until === undefined)
+    // i18n-exempt: the command answers in English, as its usage line does
+    throw new AxiError(result.refusal ?? "Refused.", "REFUSED", [`${C} card show ${id}`]);
+  return printed(args, { card: id, snoozed_until: new Date(result.until).toISOString() }, [
+    // i18n-exempt: the command answers in English, as its usage line does
+    `${C} card list`,
+  ]);
+}
+
 async function cardChange(
   verb: "act" | "reply" | "close",
   args: AxiArguments,
@@ -598,6 +629,11 @@ async function cardChange(
     const action = args.positional[2];
     if (!action || args.positional.length > 3)
       invalid("card act takes a card id and one of its buttons", [`Usage: ${C} ${CARD_USAGE}`]);
+    const until = args.flags["--until"];
+    if (action === SNOOZE_BUTTON) return snoozeCard(args, connection, id, until);
+    if (until !== undefined)
+      // i18n-exempt: the command answers in English, as its usage line does
+      invalid("--until goes with the snooze button: card act <id> snooze --until 1h");
     const button = open.actions?.find((one) => one.id === action);
     const version = args.flags["--version"];
     if (!button)
@@ -1369,8 +1405,14 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     card: {
       usage: CARD_USAGE,
       description:
-        "Your open cards: list them, show one as plain words with its buttons and questions, or read its thread; press a button with act, naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it. A change is recorded as yours from this command.",
-      flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--answer": "values", "--version": "value" },
+        "Your open cards: list them, show one as plain words with its buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it. A change is recorded as yours from this command.",
+      flags: {
+        ...LIST_FLAGS,
+        ...SHOW_FLAGS,
+        "--answer": "values",
+        "--version": "value",
+        "--until": "value",
+      },
       run: card,
     },
     task: {

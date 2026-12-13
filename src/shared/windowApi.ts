@@ -851,6 +851,11 @@ export type FirstmateApi = {
       submission?: CardSubmission,
     ) => Promise<InvokeResponse<"inf:cards:act">>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
+    /** Snooze: put the card aside until a time (docs/card-threads.md, "Snooze"). */
+    snooze: (
+      cardId: string,
+      request: { choice: "hour" | "tonight" | "tomorrow"; zone: string } | { at: number },
+    ) => Promise<{ until?: number; refusal?: string }>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**
      * A live note's own button: Done or Got it (INF-2794), with the words

@@ -17,6 +17,12 @@ The destination may also read `ask`, the project's Ask on each change (`docs/for
 A change's own answer is its task's `contribution`, which never carries `ask`, and the first mate's suggestion waits in the same record as `contributionPick` with its optional one-line `reason`, which an older build ignores.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
+## Snoozed cards
+
+`cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.
+`CardStore` is its one writer, and no published view reads it.
+A build from before the column refuses the data folder once a build with Snooze has run on it (the migration history guard below), and rolling back means switching to the older build before that run or restoring the copy kept before it.
+
 ## Before services start
 
 `createServices` first calls `assertSavedDataCompatible` in `src/core/storage/db.ts`, before overflow initialization, shell probes, account vault warming, database writes, launch/crash counters, agents or derived views.

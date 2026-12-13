@@ -29,6 +29,7 @@ import {
   ROW_START_LABEL,
   ROW_TRY_AGAIN_LABEL,
   ROW_WORDS,
+  snoozedUntilWords,
 } from "./words";
 
 /**
@@ -156,6 +157,8 @@ export function wordOf(task: PanelTaskRow): string {
   // row's margin arrow points at them and its summary names each one.
   const rest = restWordOf(task);
   if (rest) return rest;
+  if (task.minimizedCardId && task.snoozedUntil !== undefined)
+    return snoozedUntilWords(snoozedWhen(task.snoozedUntil));
   const reading = task.status === "active" ? taskStatusOf(task) : null;
   if (reading?.wait === "batch") return ROW_WORDS.batch;
   if (reading?.wait === "checks") return ROW_WORDS.checks;
@@ -169,6 +172,18 @@ export function wordOf(task: PanelTaskRow): string {
   if (task.firstmate) return ROW_WORDS.firstmate;
   if (task.foundOn) return foundOnWords(task.foundOn);
   return "";
+}
+
+/** The time a snoozed card returns: the clock today, with the day beyond it. */
+function snoozedWhen(until: number, now = Date.now()): string {
+  const day = new Date(now);
+  day.setHours(0, 0, 0, 0);
+  const at = new Date(until);
+  // The frame document's language, as the panel's own messages read it.
+  const locale = (typeof document === "undefined" ? "" : document.documentElement.lang) || "en";
+  return until < day.getTime() + 24 * 3_600_000
+    ? at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" })
+    : at.toLocaleString(locale, { weekday: "short", hour: "numeric", minute: "2-digit" });
 }
 
 /** What a resting row's posture says of who holds its next move. */

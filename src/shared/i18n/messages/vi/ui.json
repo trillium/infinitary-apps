@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "Gác tất cả thẻ sang một bên",
   "uiCardPutEveryCardAsideRest": "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi",
   "uiCardRestore": "Khôi phục kích thước thẻ",
+  "uiCardSnoozedUntil": "Hoãn đến {when}",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count} mới"
@@ -95,6 +96,10 @@
   "uiSlotLow": "Đơn giản",
   "uiSlotMedium": "Thường",
   "uiSlotPremium": "Cao cấp",
+  "uiSnoozeHour": "1 giờ",
+  "uiSnoozeMenuLabel": "Hoãn thẻ đến",
+  "uiSnoozeTomorrow": "Ngày mai",
+  "uiSnoozeTonight": "Tối nay",
   "uiSubscriptionPinModel": "Ghim mô hình",
   "uiSubscriptionUnpinModel": "Bỏ ghim mô hình",
   "uiTaskFactsAllDone": "Đã xong hết",

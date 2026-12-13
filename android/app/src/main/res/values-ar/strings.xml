@@ -1568,6 +1568,11 @@
     <string name="commandCardsShowFilesWords">مهمة, سجل, علامة تبويب, ملفات, صور, تسجيلات, تنزيلات</string>
     <string name="commandCardsShowInfo">عرض المعلومات</string>
     <string name="commandCardsShowInfoWords">مهمة, سجل, علامة تبويب, فتح</string>
+    <string name="commandCardsSnooze">تأجيل البطاقة</string>
+    <string name="commandCardsSnoozeHour">تأجيل البطاقة ساعة واحدة</string>
+    <string name="commandCardsSnoozeTomorrow">تأجيل البطاقة حتى الغد</string>
+    <string name="commandCardsSnoozeTonight">تأجيل البطاقة حتى الليلة</string>
+    <string name="commandCardsSnoozeWords">لاحقًا, تذكير, تأجيل, إخفاء</string>
     <string name="commandCardsSound">تشغيل صوت البطاقة أو إيقافه مؤقتًا</string>
     <string name="commandCardsSoundWords">بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد</string>
     <string name="commandCardsThread">إظهار سلسلة البطاقة أو إخفاؤها</string>
@@ -3355,6 +3360,7 @@
     <string name="nowPanelRowNoNewWork">لا يقبل عملًا جديدًا</string>
     <string name="nowPanelRowPutOff">مؤجَّلة</string>
     <string name="nowPanelRowRestarting">قيد إعادة التشغيل</string>
+    <string name="nowPanelRowSnoozedUntil">مؤجلة حتى %1$s</string>
     <string name="nowPanelRowStart">بدء</string>
     <string name="nowPanelRowStarting">جارٍ البدء</string>
     <string name="nowPanelRowTryAgain">إعادة المحاولة</string>
@@ -5061,6 +5067,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>
     <string name="refuseNoUpdateWasLetGo">لم يُترك أي تحديث</string>
     <string name="refuseNothingIsBeingFound">لا يجري البحث عن شيء في هذه البطاقة</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">لا يمكن تأجيل إلا بطاقة مفتوحة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
@@ -5099,6 +5106,7 @@
     <string name="refuseThisCardIsWorking">هذه البطاقة قيد العمل</string>
     <string name="refuseThisCardTakesNoReply">هذه البطاقة لا تقبل ردًا</string>
     <string name="refuseThisIsTheOnlyCard">هذه البطاقة الوحيدة</string>
+    <string name="refuseTonightIsOfferedUntil8">خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً</string>
     <string name="refuseUpdatesAreOffInThisBuild">التحديثات متوقفة في هذا الإصدار</string>
     <string name="resetCommandDone">أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.</string>
     <string name="resetCommandHelp">يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.</string>
@@ -8547,6 +8555,7 @@
     <string name="uiCardPutEveryCardAside">وضع كل البطاقات جانبًا</string>
     <string name="uiCardPutEveryCardAsideRest">وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر</string>
     <string name="uiCardRestore">استعادة البطاقة</string>
+    <string name="uiCardSnoozedUntil">مؤجلة حتى %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="zero">%1$s جديدة</item>
         <item quantity="one">%1$s جديدة</item>
@@ -8616,6 +8625,10 @@
     <string name="uiSlotLow">بسيطة</string>
     <string name="uiSlotMedium">عادية</string>
     <string name="uiSlotPremium">ممتاز</string>
+    <string name="uiSnoozeHour">ساعة واحدة</string>
+    <string name="uiSnoozeMenuLabel">تأجيل البطاقة حتى</string>
+    <string name="uiSnoozeTomorrow">غدًا</string>
+    <string name="uiSnoozeTonight">الليلة</string>
     <string name="uiSubscriptionPinModel">تثبيت النموذج</string>
     <string name="uiSubscriptionUnpinModel">إلغاء تثبيت النموذج</string>
     <string name="uiTaskFactsAllDone">اكتمل كل شيء</string>

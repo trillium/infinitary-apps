@@ -1,3 +1,4 @@
+import type { SnoozeChoice } from "@shared/cardSnooze";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
 import {
   isCatalogCommand,
@@ -114,6 +115,11 @@ function onShownCard(
     (allowArrival || cardReadyForCommands(s, stage.shownId))
   )
     act(stage);
+}
+
+/** The shown card, or the list's lit row, snoozed until `choice` with no menu. */
+function snoozeShown(choice: SnoozeChoice): void {
+  onShownCard((stage) => void useShellStore.getState().snoozeCard(stage.shownId, choice));
 }
 
 /**
@@ -498,6 +504,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (shownEntry(shell)) shell.putEveryCardAside();
     else shell.bringBackEveryCard();
   },
+  "cards.snooze": () => onShownCard((stage) => stage.snooze?.()),
+  "cards.snooze-hour": () => snoozeShown("hour"),
+  "cards.snooze-tonight": () => snoozeShown("tonight"),
+  "cards.snooze-tomorrow": () => snoozeShown("tomorrow"),
   "cards.done": (via) =>
     toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
   "cards.decline": (via) =>

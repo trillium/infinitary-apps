@@ -1278,6 +1278,11 @@
     <string name="commandCardsShowFilesWords">任務, 紀錄, 分頁, 檔案, 圖片, 錄影, 下載</string>
     <string name="commandCardsShowInfo">顯示資訊</string>
     <string name="commandCardsShowInfoWords">任務, 紀錄, 分頁, 開啟</string>
+    <string name="commandCardsSnooze">延後卡片</string>
+    <string name="commandCardsSnoozeHour">將卡片延後 1 小時</string>
+    <string name="commandCardsSnoozeTomorrow">將卡片延後到明天</string>
+    <string name="commandCardsSnoozeTonight">將卡片延後到今晚</string>
+    <string name="commandCardsSnoozeWords">稍後, 提醒, 延後, 推遲, 隱藏</string>
     <string name="commandCardsSound">播放或暫停卡片的聲音</string>
     <string name="commandCardsSoundWords">卡片, 聲音, 音訊, 收聽, 播放, 暫停, 旁白</string>
     <string name="commandCardsThread">顯示或隱藏卡片的討論串</string>
@@ -2860,6 +2865,7 @@
     <string name="nowPanelRowNoNewWork">不接新工作</string>
     <string name="nowPanelRowPutOff">已延後</string>
     <string name="nowPanelRowRestarting">正在重新啟動</string>
+    <string name="nowPanelRowSnoozedUntil">已延後到%1$s</string>
     <string name="nowPanelRowStart">開始</string>
     <string name="nowPanelRowStarting">啟動中</string>
     <string name="nowPanelRowTryAgain">再試一次</string>
@@ -4236,6 +4242,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">目前沒有更新正在儲存工作</string>
     <string name="refuseNoUpdateWasLetGo">沒有被放棄的更新</string>
     <string name="refuseNothingIsBeingFound">這張卡片中沒有正在尋找的內容</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">只能延後未結束的卡片</string>
     <string name="refuseOnlyOneFirstMate">這裡只有一位大副</string>
     <string name="refuseRunbooksFolderOn">你的作業手冊資料夾在 %1$s 上</string>
     <string name="refuseSecretsIsNotInThisBuild">這個版本沒有機密功能</string>
@@ -4274,6 +4281,7 @@
     <string name="refuseThisCardIsWorking">這張卡片正在處理中</string>
     <string name="refuseThisCardTakesNoReply">這張卡片不接受回覆</string>
     <string name="refuseThisIsTheOnlyCard">這是唯一一張卡片</string>
+    <string name="refuseTonightIsOfferedUntil8">「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇</string>
     <string name="refuseUpdatesAreOffInThisBuild">此版本已關閉更新</string>
     <string name="resetCommandDone">Infinitary 已重設。下次開啟時會顯示歡迎畫面。</string>
     <string name="resetCommandHelp">確認是你本人後，刪除 Infinitary 在這裡保存的一切。</string>
@@ -7387,6 +7395,7 @@
     <string name="uiCardPutEveryCardAside">把所有卡片放到一旁</string>
     <string name="uiCardPutEveryCardAsideRest">把所有卡片放到一旁 · 每張都留在任務中，有變動時再回來</string>
     <string name="uiCardRestore">還原卡片</string>
+    <string name="uiCardSnoozedUntil">已延後到%1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s 張新的</item>
     </plurals>
@@ -7451,6 +7460,10 @@
     <string name="uiSlotLow">簡單</string>
     <string name="uiSlotMedium">普通</string>
     <string name="uiSlotPremium">頂級</string>
+    <string name="uiSnoozeHour">1 小時</string>
+    <string name="uiSnoozeMenuLabel">將卡片延後到</string>
+    <string name="uiSnoozeTomorrow">明天</string>
+    <string name="uiSnoozeTonight">今晚</string>
     <string name="uiSubscriptionPinModel">釘選模型</string>
     <string name="uiSubscriptionUnpinModel">取消釘選模型</string>
     <string name="uiTaskFactsAllDone">全部完成</string>

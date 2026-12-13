@@ -34,6 +34,7 @@
   "uiCardPutEveryCardAside": "Deixar todos os cartões de lado",
   "uiCardPutEveryCardAsideRest": "Deixar todos os cartões de lado · cada um aguarda em Tarefas, volta quando mudar",
   "uiCardRestore": "Restaurar o cartão",
+  "uiCardSnoozedUntil": "Adiado até {when}",
   "uiCardStackNew": {
     "plural": "count",
     "one": "{count} novo",
@@ -101,6 +102,10 @@
   "uiSlotLow": "Simples",
   "uiSlotMedium": "Normal",
   "uiSlotPremium": "Premium",
+  "uiSnoozeHour": "1 hora",
+  "uiSnoozeMenuLabel": "Adiar cartão até",
+  "uiSnoozeTomorrow": "Amanhã",
+  "uiSnoozeTonight": "Hoje à noite",
   "uiSubscriptionPinModel": "Fixar modelo",
   "uiSubscriptionUnpinModel": "Desafixar modelo",
   "uiTaskFactsAllDone": "Tudo concluído",

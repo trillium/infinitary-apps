@@ -92,6 +92,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The view switch rests open.**
   On such a device the card view switch beside the pager shows every view it offers, its track and the lit view on its circle at all times (`ViewSegments` in `CardStack.tsx`), where a computer shows only the lit view until the pointer or the keyboard comes to it: a finger enters the switch only while it is down, so the other views would show only during a tap.
 - **A list row's quick actions rest shown.**
+  A view that only watches refuses Snooze as it refuses Put aside (`inf:cards:snooze`, `changesOff`); a page that changes things reaches it through the same minus and key as the Mac.
   On such a device a card list row shows its Put aside minus, and a note's check, in place of the time it arrived at all times (`data-card-list-touch` in `CardList.tsx`, `cardList.css`), where a computer shows them only under the pointer: no pointer rests on a row there, and buttons hidden under the time would still take a tap where it reads, putting a card aside or marking a note done unseen.
 - **A wide table scrolls inside its card.**
   On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.

@@ -2,6 +2,7 @@ import { readerSheetAccount } from "@shared/allowanceReader";
 import type { AttachedFile } from "@shared/attachments";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import type { CardNote } from "@shared/cardNotes";
+import type { SnoozeChoice } from "@shared/cardSnooze";
 import type {
   Card,
   CardActionSource,
@@ -177,6 +178,12 @@ export type CardSlice = {
   openThread: (cardId: string) => void;
   setRequestColumn: (cardId: string, choice: "open" | "folded") => void;
   minimizeCard: (cardId: string) => Promise<void>;
+  /** The snooze menu (docs/card-threads.md, "Snooze"), open over one card at a point, or none. */
+  snoozeMenu: { cardId: string; at: { x: number; y: number } } | null;
+  openSnoozeMenu: (cardId: string, at: { x: number; y: number }) => void;
+  closeSnoozeMenu: () => void;
+  /** Put the card aside until `choice`, in this screen's time zone; the home reads the clock. */
+  snoozeCard: (cardId: string, choice: SnoozeChoice) => Promise<void>;
 };
 
 /**
@@ -379,6 +386,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
     pendingCardActions: {},
     programPresses: {},
     cardActionErrors: {},
+    snoozeMenu: null,
     cardAnswers: savedCardAnswers(),
     threads: {},
     threadsLoaded: {},
@@ -963,6 +971,26 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           ? {}
           : { requestColumns: { ...s.requestColumns, [cardId]: choice } },
       ),
+    openSnoozeMenu: (cardId, at) => set({ snoozeMenu: { cardId, at } }),
+    closeSnoozeMenu: () => set({ snoozeMenu: null }),
+    snoozeCard: async (cardId, choice) => {
+      const mac = get().thisMac;
+      set({ snoozeMenu: null });
+      try {
+        if (changesOff(mac) && isView(mac)) throw new Error(changesOffWords(mac));
+        noteCardPress([cardId]);
+        const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const result = await window.infinitary.cards.snooze(cardId, { choice, zone });
+        if (result.refusal) throw new Error(result.refusal);
+      } catch (error) {
+        set((s) => ({
+          cardActionErrors: {
+            ...s.cardActionErrors,
+            [cardId]: error instanceof Error ? error.message : String(error),
+          },
+        }));
+      }
+    },
     minimizeCard: async (cardId) => {
       const mac = get().thisMac;
       try {

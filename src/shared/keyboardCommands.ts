@@ -619,6 +619,53 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [{ key: "m", meta: true, alt: true, shift: true }],
   },
+  // Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
+  // first opens the time menu on the shown card or the list's lit row, the
+  // other three take a time with no key of their own, for the window's
+  // `run` and a voice command.
+  "cards.snooze": {
+    get label() {
+      return m.commandCardsSnooze();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsSnoozeWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "s", meta: true, shift: true }],
+  },
+  "cards.snooze-hour": {
+    get label() {
+      return m.commandCardsSnoozeHour();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "cards.snooze-tonight": {
+    get label() {
+      return m.commandCardsSnoozeTonight();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "cards.snooze-tomorrow": {
+    get label() {
+      return m.commandCardsSnoozeTomorrow();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
   "cards.done": {
     get label() {
       return m.commandCardsDone();

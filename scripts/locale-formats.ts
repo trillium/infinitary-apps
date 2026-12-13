@@ -18,6 +18,7 @@ import ts from "typescript";
 export const FIXED_LOCALE_PLACES: Readonly<Record<string, string>> = {
   "src/core/prompts/timeZone.ts": "reads a zone's offset out of the formatter's own English words",
   "src/core/orchestrator/calendar.ts": "reads wall-clock numbers out of the formatter's parts",
+  "src/shared/cardSnooze.ts": "reads wall-clock numbers out of the formatter's parts, for a zone's day and hour",
   "src/core/runbooks/parts/map.js": "a part of the served guidance, which stays English",
 };
 

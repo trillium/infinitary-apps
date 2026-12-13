@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "모든 카드 치워 두기",
   "uiCardPutEveryCardAsideRest": "모든 카드 치워 두기 · 각 카드는 작업에서 기다리다가 바뀌면 다시 나와요",
   "uiCardRestore": "카드 복원",
+  "uiCardSnoozedUntil": "{when}까지 다시 알림",
   "uiCardStackNew": {
     "plural": "count",
     "other": "새 카드 {count}개"
@@ -95,6 +96,10 @@
   "uiSlotLow": "간단",
   "uiSlotMedium": "보통",
   "uiSlotPremium": "프리미엄",
+  "uiSnoozeHour": "1시간",
+  "uiSnoozeMenuLabel": "카드를 다시 알릴 시간",
+  "uiSnoozeTomorrow": "내일",
+  "uiSnoozeTonight": "오늘 밤",
   "uiSubscriptionPinModel": "모델 고정",
   "uiSubscriptionUnpinModel": "모델 고정 해제",
   "uiTaskFactsAllDone": "모두 완료",

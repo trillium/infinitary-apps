@@ -1690,6 +1690,7 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "schedules", "paced", "INTEGER"),
   // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
   (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
+  (db) => addColumn(db, "cards", "snoozed_until", "INTEGER"), // docs/saved-data-compatibility.md, "Snoozed cards"
 ];
 
 export function addPluginKind(db: AppDatabase): void {

@@ -34,6 +34,7 @@
   "uiCardPutEveryCardAside": "Apartar todas las tarjetas",
   "uiCardPutEveryCardAsideRest": "Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie",
   "uiCardRestore": "Restaurar la tarjeta",
+  "uiCardSnoozedUntil": "Pospuesta hasta {when}",
   "uiCardStackNew": {
     "plural": "count",
     "one": "{count} nueva",
@@ -101,6 +102,10 @@
   "uiSlotLow": "Simple",
   "uiSlotMedium": "Normal",
   "uiSlotPremium": "Premium",
+  "uiSnoozeHour": "1 hora",
+  "uiSnoozeMenuLabel": "Posponer tarjeta hasta",
+  "uiSnoozeTomorrow": "Mañana",
+  "uiSnoozeTonight": "Esta noche",
   "uiSubscriptionPinModel": "Fijar modelo",
   "uiSubscriptionUnpinModel": "Desfijar modelo",
   "uiTaskFactsAllDone": "Todo hecho",

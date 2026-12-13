@@ -1,3 +1,4 @@
+import { type SnoozeChoice, snoozeOffered } from "@shared/cardSnooze";
 import { cardTakesReplies } from "@shared/cards";
 import { switches } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
@@ -152,6 +153,24 @@ function cardRefusal(s: RefusalState): string | null {
   return shownEntry(s) ? null : m.refuseNoCardIsShown();
 }
 
+/**
+ * A snooze is a change on the first mate's computer, as Put aside is, and
+ * only an open card takes one: not a record, a window panel or an ended card.
+ */
+function snoozeRefusal(s: RefusalState, choice?: SnoozeChoice): string | null {
+  const refused = cardRefusal(s);
+  if (refused) return refused;
+  const entry = shownEntry(s);
+  if (!entry || isHeldEntry(entry) || entry.ended) return m.refuseOnlyAnOpenCardCanBeSnoozed();
+  if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
+  if (choice === "tonight") {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!snoozeOffered(Date.now(), zone).includes("tonight"))
+      return m.refuseTonightIsOfferedUntil8();
+  }
+  return null;
+}
+
 /** Finding words: in a card, a past card or a task's record or Crewmate tab, never a task's browser. */
 function findRefusal(s: RefusalState): string | null {
   const refused = cardRefusal(s);
@@ -273,6 +292,10 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.done",
   "cards.decline",
   "cards.minimize",
+  "cards.snooze",
+  "cards.snooze-hour",
+  "cards.snooze-tonight",
+  "cards.snooze-tomorrow",
   "cards.maximize",
   "cards.thread",
   "cards.thread-new",
@@ -399,12 +422,18 @@ const REFUSALS: Readonly<
   "views.left": () => null,
   "views.right": () => null,
   "cards.minimize": cardRefusal,
+  "cards.snooze": (s) => snoozeRefusal(s),
+  "cards.snooze-hour": (s) => snoozeRefusal(s),
+  "cards.snooze-tonight": (s) => snoozeRefusal(s, "tonight"),
+  "cards.snooze-tomorrow": (s) => snoozeRefusal(s),
   // Every entry aside, or on an empty stage every card put aside back
   // (INF-4002); each is a change on the first mate's computer.
   "cards.minimize-all": (s) => {
     if (s.view !== "home") return m.refuseSettingsIsOpen();
     if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
-    return shownEntry(s) || cardsPutAside(s).length > 0 ? null : m.refuseNoCardIsShownOrPutAside();
+    return shownEntry(s) || cardsPutAside(s).some((card) => card.snoozedUntil === undefined)
+      ? null
+      : m.refuseNoCardIsShownOrPutAside();
   },
   "cards.done": (s, facts) =>
     cardRefusal(s) ?? (facts.answerDoneReady ? null : m.refuseThisCardHasNoDoneOrGot()),

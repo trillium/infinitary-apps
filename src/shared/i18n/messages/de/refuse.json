@@ -26,6 +26,7 @@
   "refuseNoUpdateIsSavingWorkNow": "Gerade sichert kein Update Arbeit",
   "refuseNoUpdateWasLetGo": "Kein Update wurde zurückgestellt",
   "refuseNothingIsBeingFound": "In dieser Karte wird gerade nichts gesucht",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Nur eine offene Karte kann zurückgestellt werden",
   "refuseOnlyOneFirstMate": "Hier gibt es nur einen ersten Offizier",
   "refuseRunbooksFolderOn": "Dein Leitfäden-Ordner ist auf {computer}",
   "refuseSecretsIsNotInThisBuild": "Geheimnisse ist in diesem Build nicht enthalten",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "Diese Karte arbeitet gerade",
   "refuseThisCardTakesNoReply": "Diese Karte nimmt keine Antwort an",
   "refuseThisIsTheOnlyCard": "Das ist die einzige Karte",
+  "refuseTonightIsOfferedUntil8": "Heute Abend gibt es von 4:00 bis 20:00 Uhr",
   "refuseUpdatesAreOffInThisBuild": "Updates sind in diesem Build ausgeschaltet"
 }

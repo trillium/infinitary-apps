@@ -42070,6 +42070,161 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `task, record, tab, open`;
   }
+  function commandCardsSnooze() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة`;
+      case "de":
+        return `Karte zurückstellen`;
+      case "es":
+        return `Posponer tarjeta`;
+      case "fr":
+        return `Reporter la carte`;
+      case "ja":
+        return `カードをスヌーズ`;
+      case "ko":
+        return `카드 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão`;
+      case "ru":
+        return `Отложить карточку`;
+      case "vi":
+        return `Hoãn thẻ`;
+      case "zh-Hans":
+        return `推迟卡片`;
+      case "zh-Hant":
+        return `延後卡片`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card‬`;
+    }
+    return `Snooze card`;
+  }
+  function commandCardsSnoozeHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة ساعة واحدة`;
+      case "de":
+        return `Karte 1 Stunde zurückstellen`;
+      case "es":
+        return `Posponer tarjeta 1 hora`;
+      case "fr":
+        return `Reporter la carte d’une heure`;
+      case "ja":
+        return `カードを1時間スヌーズ`;
+      case "ko":
+        return `카드를 1시간 뒤에 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão por 1 hora`;
+      case "ru":
+        return `Отложить карточку на 1 час`;
+      case "vi":
+        return `Hoãn thẻ 1 giờ`;
+      case "zh-Hans":
+        return `将卡片推迟 1 小时`;
+      case "zh-Hant":
+        return `將卡片延後 1 小時`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ƒöŕ 1 ĥöûŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card for 1 hour‬`;
+    }
+    return `Snooze card for 1 hour`;
+  }
+  function commandCardsSnoozeTomorrow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى الغد`;
+      case "de":
+        return `Karte bis morgen zurückstellen`;
+      case "es":
+        return `Posponer tarjeta hasta mañana`;
+      case "fr":
+        return `Reporter la carte à demain`;
+      case "ja":
+        return `カードを明日までスヌーズ`;
+      case "ko":
+        return `카드를 내일 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão até amanhã`;
+      case "ru":
+        return `Отложить карточку до завтра`;
+      case "vi":
+        return `Hoãn thẻ đến ngày mai`;
+      case "zh-Hans":
+        return `将卡片推迟到明天`;
+      case "zh-Hant":
+        return `將卡片延後到明天`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ţöɱöŕŕöŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until tomorrow‬`;
+    }
+    return `Snooze card until tomorrow`;
+  }
+  function commandCardsSnoozeTonight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى الليلة`;
+      case "de":
+        return `Karte bis heute Abend zurückstellen`;
+      case "es":
+        return `Posponer tarjeta hasta esta noche`;
+      case "fr":
+        return `Reporter la carte à ce soir`;
+      case "ja":
+        return `カードを今夜までスヌーズ`;
+      case "ko":
+        return `카드를 오늘 밤에 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão até hoje à noite`;
+      case "ru":
+        return `Отложить карточку до вечера`;
+      case "vi":
+        return `Hoãn thẻ đến tối nay`;
+      case "zh-Hans":
+        return `将卡片推迟到今晚`;
+      case "zh-Hant":
+        return `將卡片延後到今晚`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ţöñîĝĥţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until tonight‬`;
+    }
+    return `Snooze card until tonight`;
+  }
+  function commandCardsSnoozeWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا, تذكير, تأجيل, إخفاء`;
+      case "de":
+        return `später, erinnern, aufschieben, verschieben, ausblenden`;
+      case "es":
+        return `después, recordar, aplazar, posponer, ocultar`;
+      case "fr":
+        return `plus tard, rappel, différer, reporter, masquer`;
+      case "ja":
+        return `あとで, リマインド, 延期, 先送り, 隠す`;
+      case "ko":
+        return `나중에, 알림, 미루기, 연기, 숨기기`;
+      case "pt-BR":
+        return `depois, lembrar, adiar, postergar, ocultar`;
+      case "ru":
+        return `позже, напомнить, отложить, отсрочить, скрыть`;
+      case "vi":
+        return `sau, nhắc, hoãn, trì hoãn, ẩn`;
+      case "zh-Hans":
+        return `稍后, 提醒, 延后, 推迟, 隐藏`;
+      case "zh-Hant":
+        return `稍後, 提醒, 延後, 推遲, 隱藏`;
+      case "en-XA":
+        return `[ļáţéŕ, ŕéɱîñð, ðéƒéŕ, þöšţþöñé, þûţ öƒƒ, ĥîðé, šļééþ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮later, remind, defer, postpone, put off, hide, sleep‬`;
+    }
+    return `later, remind, defer, postpone, put off, hide, sleep`;
+  }
   function commandCardsSound() {
     switch (currentLanguage()) {
       case "ar":
@@ -96594,6 +96749,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing is being found in this card`;
   }
+  function refuseOnlyAnOpenCardCanBeSnoozed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تأجيل إلا بطاقة مفتوحة`;
+      case "de":
+        return `Nur eine offene Karte kann zurückgestellt werden`;
+      case "es":
+        return `Solo se puede posponer una tarjeta abierta`;
+      case "fr":
+        return `Seule une carte ouverte peut être reportée`;
+      case "ja":
+        return `スヌーズできるのは開いているカードだけです`;
+      case "ko":
+        return `열려 있는 카드만 다시 알림을 설정할 수 있어요`;
+      case "pt-BR":
+        return `Só um cartão aberto pode ser adiado`;
+      case "ru":
+        return `Отложить можно только открытую карточку`;
+      case "vi":
+        return `Chỉ có thể hoãn thẻ đang mở`;
+      case "zh-Hans":
+        return `只能推迟未结束的卡片`;
+      case "zh-Hant":
+        return `只能延後未結束的卡片`;
+      case "en-XA":
+        return `[Öñļý áñ öþéñ çáŕð çáñ ƀé šñööžéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only an open card can be snoozed‬`;
+    }
+    return `Only an open card can be snoozed`;
+  }
   function refuseOnlyOneFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -97774,6 +97960,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This is the only card‬`;
     }
     return `This is the only card`;
+  }
+  function refuseTonightIsOfferedUntil8() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً`;
+      case "de":
+        return `Heute Abend gibt es von 4:00 bis 20:00 Uhr`;
+      case "es":
+        return `Esta noche se ofrece de 4:00 a 20:00`;
+      case "fr":
+        return `Ce soir est proposé de 4 h à 20 h`;
+      case "ja":
+        return `「今夜」は午前4:00から午後8:00まで選べます`;
+      case "ko":
+        return `오늘 밤은 오전 4:00부터 오후 8:00까지 고를 수 있어요`;
+      case "pt-BR":
+        return `Hoje à noite é oferecido das 4:00 às 20:00`;
+      case "ru":
+        return `«Сегодня вечером» доступно с 4:00 до 20:00`;
+      case "vi":
+        return `Lựa chọn tối nay có từ 4:00 đến 20:00`;
+      case "zh-Hans":
+        return `「今晚」可在凌晨 4:00 到晚上 8:00 之间选择`;
+      case "zh-Hant":
+        return `「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇`;
+      case "en-XA":
+        return `[Ţöñîĝĥţ îš öƒƒéŕéð ƒŕöɱ 4:00 ÅṀ ûñţîļ 8:00 ÞṀ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tonight is offered from 4:00 AM until 8:00 PM‬`;
+    }
+    return `Tonight is offered from 4:00 AM until 8:00 PM`;
   }
   function refuseUpdatesAreOffInThisBuild() {
     switch (currentLanguage()) {
@@ -196428,6 +196645,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Restore card`;
   }
+  function uiCardSnoozedUntil(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مؤجلة حتى ${when}`;
+      case "de":
+        return `Zurückgestellt bis ${when}`;
+      case "es":
+        return `Pospuesta hasta ${when}`;
+      case "fr":
+        return `Reportée jusqu’à ${when}`;
+      case "ja":
+        return `${when}までスヌーズ中`;
+      case "ko":
+        return `${when}까지 다시 알림`;
+      case "pt-BR":
+        return `Adiado até ${when}`;
+      case "ru":
+        return `Отложена до ${when}`;
+      case "vi":
+        return `Hoãn đến ${when}`;
+      case "zh-Hans":
+        return `已推迟到${when}`;
+      case "zh-Hant":
+        return `已延後到${when}`;
+      case "en-XA":
+        return `[Šñööžéð ûñţîļ ${when} ~~~~~]`;
+      case "ar-XB":
+        return `‮Snoozed until ‬${when}`;
+    }
+    return `Snoozed until ${when}`;
+  }
   function uiCardStackNew(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -198448,6 +198697,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Premium‬`;
     }
     return `Premium`;
+  }
+  function uiSnoozeHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعة واحدة`;
+      case "de":
+        return `1 Stunde`;
+      case "es":
+        return `1 hora`;
+      case "fr":
+        return `1 heure`;
+      case "ja":
+        return `1時間`;
+      case "ko":
+        return `1시간`;
+      case "pt-BR":
+        return `1 hora`;
+      case "ru":
+        return `1 час`;
+      case "vi":
+        return `1 giờ`;
+      case "zh-Hans":
+        return `1 小时`;
+      case "zh-Hant":
+        return `1 小時`;
+      case "en-XA":
+        return `[1 ĥöûŕ ~~]`;
+      case "ar-XB":
+        return `‮1 hour‬`;
+    }
+    return `1 hour`;
+  }
+  function uiSnoozeMenuLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى`;
+      case "de":
+        return `Karte zurückstellen bis`;
+      case "es":
+        return `Posponer tarjeta hasta`;
+      case "fr":
+        return `Reporter la carte jusqu’à`;
+      case "ja":
+        return `カードをスヌーズする時間`;
+      case "ko":
+        return `카드를 다시 알릴 시간`;
+      case "pt-BR":
+        return `Adiar cartão até`;
+      case "ru":
+        return `Отложить карточку до`;
+      case "vi":
+        return `Hoãn thẻ đến`;
+      case "zh-Hans":
+        return `将卡片推迟到`;
+      case "zh-Hant":
+        return `將卡片延後到`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until‬`;
+    }
+    return `Snooze card until`;
+  }
+  function uiSnoozeTomorrow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غدًا`;
+      case "de":
+        return `Morgen`;
+      case "es":
+        return `Mañana`;
+      case "fr":
+        return `Demain`;
+      case "ja":
+        return `明日`;
+      case "ko":
+        return `내일`;
+      case "pt-BR":
+        return `Amanhã`;
+      case "ru":
+        return `Завтра`;
+      case "vi":
+        return `Ngày mai`;
+      case "zh-Hans":
+        return `明天`;
+      case "zh-Hant":
+        return `明天`;
+      case "en-XA":
+        return `[Ţöɱöŕŕöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Tomorrow‬`;
+    }
+    return `Tomorrow`;
+  }
+  function uiSnoozeTonight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الليلة`;
+      case "de":
+        return `Heute Abend`;
+      case "es":
+        return `Esta noche`;
+      case "fr":
+        return `Ce soir`;
+      case "ja":
+        return `今夜`;
+      case "ko":
+        return `오늘 밤`;
+      case "pt-BR":
+        return `Hoje à noite`;
+      case "ru":
+        return `Сегодня вечером`;
+      case "vi":
+        return `Tối nay`;
+      case "zh-Hans":
+        return `今晚`;
+      case "zh-Hant":
+        return `今晚`;
+      case "en-XA":
+        return `[Ţöñîĝĥţ ~~~]`;
+      case "ar-XB":
+        return `‮Tonight‬`;
+    }
+    return `Tonight`;
   }
   function uiSubscriptionPinModel() {
     switch (currentLanguage()) {
@@ -206900,6 +207273,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsShowFilesWords,
     commandCardsShowInfo,
     commandCardsShowInfoWords,
+    commandCardsSnooze,
+    commandCardsSnoozeHour,
+    commandCardsSnoozeTomorrow,
+    commandCardsSnoozeTonight,
+    commandCardsSnoozeWords,
     commandCardsSound,
     commandCardsSoundWords,
     commandCardsThread,
@@ -208502,6 +208880,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoUpdateIsSavingWorkNow,
     refuseNoUpdateWasLetGo,
     refuseNothingIsBeingFound,
+    refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
@@ -208540,6 +208919,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseThisCardIsWorking,
     refuseThisCardTakesNoReply,
     refuseThisIsTheOnlyCard,
+    refuseTonightIsOfferedUntil8,
     refuseUpdatesAreOffInThisBuild,
     resetCommandDone,
     resetCommandHelp,
@@ -211519,6 +211899,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
     uiCardRestore,
+    uiCardSnoozedUntil,
     uiCardStackNew,
     uiCardStackNext,
     uiCardStackPrevious,
@@ -211581,6 +211962,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiSlotLow,
     uiSlotMedium,
     uiSlotPremium,
+    uiSnoozeHour,
+    uiSnoozeMenuLabel,
+    uiSnoozeTomorrow,
+    uiSnoozeTonight,
     uiSubscriptionPinModel,
     uiSubscriptionUnpinModel,
     uiTaskFactsAllDone,
@@ -212816,6 +213201,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsShowFilesWords": [],
     "commandCardsShowInfo": [],
     "commandCardsShowInfoWords": [],
+    "commandCardsSnooze": [],
+    "commandCardsSnoozeHour": [],
+    "commandCardsSnoozeTomorrow": [],
+    "commandCardsSnoozeTonight": [],
+    "commandCardsSnoozeWords": [],
     "commandCardsSound": [],
     "commandCardsSoundWords": [],
     "commandCardsThread": [],
@@ -214418,6 +214808,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoUpdateIsSavingWorkNow": [],
     "refuseNoUpdateWasLetGo": [],
     "refuseNothingIsBeingFound": [],
+    "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
@@ -214456,6 +214847,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseThisCardIsWorking": [],
     "refuseThisCardTakesNoReply": [],
     "refuseThisIsTheOnlyCard": [],
+    "refuseTonightIsOfferedUntil8": [],
     "refuseUpdatesAreOffInThisBuild": [],
     "resetCommandDone": [],
     "resetCommandHelp": [],
@@ -217435,6 +217827,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
     "uiCardRestore": [],
+    "uiCardSnoozedUntil": ["when"],
     "uiCardStackNew": ["count"],
     "uiCardStackNext": [],
     "uiCardStackPrevious": [],
@@ -217497,6 +217890,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiSlotLow": [],
     "uiSlotMedium": [],
     "uiSlotPremium": [],
+    "uiSnoozeHour": [],
+    "uiSnoozeMenuLabel": [],
+    "uiSnoozeTomorrow": [],
+    "uiSnoozeTonight": [],
     "uiSubscriptionPinModel": [],
     "uiSubscriptionUnpinModel": [],
     "uiTaskFactsAllDone": [],
@@ -218223,6 +218620,53 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       repeat: false,
       risk: "view",
       keys: [{ key: "m", meta: true, alt: true, shift: true }]
+    },
+    // Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
+    // first opens the time menu on the shown card or the list's lit row, the
+    // other three take a time with no key of their own, for the window's
+    // `run` and a voice command.
+    "cards.snooze": {
+      get label() {
+        return commandCardsSnooze();
+      },
+      get searchWords() {
+        return searchWords(commandCardsSnoozeWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "s", meta: true, shift: true }]
+    },
+    "cards.snooze-hour": {
+      get label() {
+        return commandCardsSnoozeHour();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
+    "cards.snooze-tonight": {
+      get label() {
+        return commandCardsSnoozeTonight();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
+    "cards.snooze-tomorrow": {
+      get label() {
+        return commandCardsSnoozeTomorrow();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
     },
     "cards.done": {
       get label() {
@@ -221019,6 +221463,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     awaiting: cardAwaitingSchema.optional(),
     /** Captain-only saved stack visibility, independent of author holds and task gates. */
     minimized: literal(true).optional(),
+    /**
+     * Epoch ms a put-aside card was snoozed until (docs/card-threads.md, "Snooze"):
+     * only ever beside `minimized`. Any return clears both; the host returns
+     * the card on top when the time comes. `CardService` is its one writer.
+     */
+    snoozedUntil: number().int().positive().optional(),
     /**
      * A reply kept shown at send time (docs/card-threads.md), or a legacy reply:
      * it sorts after new arrivals while awaiting its author, in reply order. The author's
@@ -235114,6 +235564,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     answerSince: number().optional(),
     /** Desktop presentation only; not a decision, gate or task status. */
     minimizedCardId: string().optional(),
+    /** When the minimized card is snoozed until, epoch ms (docs/card-threads.md, "Snooze"). */
+    snoozedUntil: number().optional(),
     /** Its waiting card settles with a merge: only that card's own button merges. Absent otherwise. */
     waitingCardMerges: literal(true).optional(),
     /**
@@ -238512,9 +238964,13 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const associated = (card) => card.taskId === task.id || card.id === task.waitingCardId;
     const authorWorking = task.status === "active" && (task.workPosture?.state === "active" || !task.workPosture && task.activity === "running" || cards.some((card) => associated(card) && card.awaiting === "answer"));
     const minimized = authorWorking ? void 0 : cards.find((card) => card.minimized && associated(card));
-    if (task.minimizedCardId !== minimized?.id) {
-      const { minimizedCardId: _old, ...raw } = task;
-      task = { ...raw, ...minimized ? { minimizedCardId: minimized.id } : {} };
+    if (task.minimizedCardId !== minimized?.id || task.snoozedUntil !== minimized?.snoozedUntil) {
+      const { minimizedCardId: _old, snoozedUntil: _until, ...raw } = task;
+      task = {
+        ...raw,
+        ...minimized ? { minimizedCardId: minimized.id } : {},
+        ...minimized?.snoozedUntil ? { snoozedUntil: minimized.snoozedUntil } : {}
+      };
     }
     const waitingCard = task.waitingCardId && (task.status === "open" || task.status === "active") ? cards.find(
       (card) => isReadyDecision(card) && (card.taskId === task.id || card.id === task.waitingCardId)

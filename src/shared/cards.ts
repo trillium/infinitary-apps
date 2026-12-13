@@ -745,6 +745,12 @@ export const cardSchema = z.strictObject({
   /** Captain-only saved stack visibility, independent of author holds and task gates. */
   minimized: z.literal(true).optional(),
   /**
+   * Epoch ms a put-aside card was snoozed until (docs/card-threads.md, "Snooze"):
+   * only ever beside `minimized`. Any return clears both; the host returns
+   * the card on top when the time comes. `CardService` is its one writer.
+   */
+  snoozedUntil: z.number().int().positive().optional(),
+  /**
    * A reply kept shown at send time (docs/card-threads.md), or a legacy reply:
    * it sorts after new arrivals while awaiting its author, in reply order. The author's
    * close-out clears it, returning the card to its original place. Host stamp,

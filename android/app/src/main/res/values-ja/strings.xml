@@ -1278,6 +1278,11 @@
     <string name="commandCardsShowFilesWords">タスク, 記録, タブ, ファイル, 画像, 録画, ダウンロード</string>
     <string name="commandCardsShowInfo">情報を表示</string>
     <string name="commandCardsShowInfoWords">タスク, 記録, タブ, 開く</string>
+    <string name="commandCardsSnooze">カードをスヌーズ</string>
+    <string name="commandCardsSnoozeHour">カードを1時間スヌーズ</string>
+    <string name="commandCardsSnoozeTomorrow">カードを明日までスヌーズ</string>
+    <string name="commandCardsSnoozeTonight">カードを今夜までスヌーズ</string>
+    <string name="commandCardsSnoozeWords">あとで, リマインド, 延期, 先送り, 隠す</string>
     <string name="commandCardsSound">カードのサウンドを再生または一時停止</string>
     <string name="commandCardsSoundWords">カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション</string>
     <string name="commandCardsThread">カードのスレッドを表示/非表示</string>
@@ -2860,6 +2865,7 @@
     <string name="nowPanelRowNoNewWork">新しい作業は受けません</string>
     <string name="nowPanelRowPutOff">後回し</string>
     <string name="nowPanelRowRestarting">再起動中</string>
+    <string name="nowPanelRowSnoozedUntil">%1$sまでスヌーズ中</string>
     <string name="nowPanelRowStart">開始</string>
     <string name="nowPanelRowStarting">開始中</string>
     <string name="nowPanelRowTryAgain">もう一度試す</string>
@@ -4236,6 +4242,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">作業を保存中のアップデートはありません</string>
     <string name="refuseNoUpdateWasLetGo">見送られたアップデートはありません</string>
     <string name="refuseNothingIsBeingFound">このカードでは何も検索していません</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">スヌーズできるのは開いているカードだけです</string>
     <string name="refuseOnlyOneFirstMate">ここにある一等航海士は1人だけです</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
@@ -4274,6 +4281,7 @@
     <string name="refuseThisCardIsWorking">このカードは処理中です</string>
     <string name="refuseThisCardTakesNoReply">このカードは返信を受け付けません</string>
     <string name="refuseThisIsTheOnlyCard">カードはこれだけです</string>
+    <string name="refuseTonightIsOfferedUntil8">「今夜」は午前4:00から午後8:00まで選べます</string>
     <string name="refuseUpdatesAreOffInThisBuild">このビルドではアップデートが無効です</string>
     <string name="resetCommandDone">Infinitary をリセットしました。次に開くとようこそ画面が表示されます。</string>
     <string name="resetCommandHelp">本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。</string>
@@ -7387,6 +7395,7 @@
     <string name="uiCardPutEveryCardAside">すべてのカードを脇に置く</string>
     <string name="uiCardPutEveryCardAsideRest">すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります</string>
     <string name="uiCardRestore">カードを元に戻す</string>
+    <string name="uiCardSnoozedUntil">%1$sまでスヌーズ中</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s件の新着</item>
     </plurals>
@@ -7451,6 +7460,10 @@
     <string name="uiSlotLow">簡単</string>
     <string name="uiSlotMedium">普通</string>
     <string name="uiSlotPremium">プレミアム</string>
+    <string name="uiSnoozeHour">1時間</string>
+    <string name="uiSnoozeMenuLabel">カードをスヌーズする時間</string>
+    <string name="uiSnoozeTomorrow">明日</string>
+    <string name="uiSnoozeTonight">今夜</string>
     <string name="uiSubscriptionPinModel">モデルを固定</string>
     <string name="uiSubscriptionUnpinModel">モデルの固定を解除</string>
     <string name="uiTaskFactsAllDone">すべて完了</string>

@@ -1394,6 +1394,11 @@
     <string name="commandCardsShowFilesWords">tarefa, registro, aba, arquivos, imagens, gravações, downloads</string>
     <string name="commandCardsShowInfo">Mostrar Informações</string>
     <string name="commandCardsShowInfoWords">tarefa, registro, aba, abrir</string>
+    <string name="commandCardsSnooze">Adiar cartão</string>
+    <string name="commandCardsSnoozeHour">Adiar cartão por 1 hora</string>
+    <string name="commandCardsSnoozeTomorrow">Adiar cartão até amanhã</string>
+    <string name="commandCardsSnoozeTonight">Adiar cartão até hoje à noite</string>
+    <string name="commandCardsSnoozeWords">depois, lembrar, adiar, postergar, ocultar</string>
     <string name="commandCardsSound">Tocar ou pausar o som do cartão</string>
     <string name="commandCardsSoundWords">cartão, som, áudio, ouvir, tocar, pausar, narração</string>
     <string name="commandCardsThread">Mostrar ou ocultar a conversa do cartão</string>
@@ -3058,6 +3063,7 @@
     <string name="nowPanelRowNoNewWork">não recebe trabalho novo</string>
     <string name="nowPanelRowPutOff">adiado</string>
     <string name="nowPanelRowRestarting">reiniciando</string>
+    <string name="nowPanelRowSnoozedUntil">Adiado até %1$s</string>
     <string name="nowPanelRowStart">Iniciar</string>
     <string name="nowPanelRowStarting">iniciando</string>
     <string name="nowPanelRowTryAgain">Tentar de novo</string>
@@ -4566,6 +4572,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">Nenhuma atualização está salvando trabalho agora</string>
     <string name="refuseNoUpdateWasLetGo">Nenhuma atualização foi deixada de lado</string>
     <string name="refuseNothingIsBeingFound">Nada está sendo buscado neste cartão</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Só um cartão aberto pode ser adiado</string>
     <string name="refuseOnlyOneFirstMate">Só há um imediato aqui</string>
     <string name="refuseRunbooksFolderOn">Sua pasta de manuais está em %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Segredos não está nesta versão</string>
@@ -4604,6 +4611,7 @@
     <string name="refuseThisCardIsWorking">Este cartão está trabalhando</string>
     <string name="refuseThisCardTakesNoReply">Este cartão não aceita resposta</string>
     <string name="refuseThisIsTheOnlyCard">Este é o único cartão</string>
+    <string name="refuseTonightIsOfferedUntil8">Hoje à noite é oferecido das 4:00 às 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">As atualizações estão desativadas nesta versão</string>
     <string name="resetCommandDone">O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.</string>
     <string name="resetCommandHelp">Apaga tudo o que o Infinitary guarda aqui, depois que você confirmar que é você.</string>
@@ -7851,6 +7859,7 @@
     <string name="uiCardPutEveryCardAside">Deixar todos os cartões de lado</string>
     <string name="uiCardPutEveryCardAsideRest">Deixar todos os cartões de lado · cada um aguarda em Tarefas, volta quando mudar</string>
     <string name="uiCardRestore">Restaurar o cartão</string>
+    <string name="uiCardSnoozedUntil">Adiado até %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s novo</item>
         <item quantity="many">%1$s novos</item>
@@ -7917,6 +7926,10 @@
     <string name="uiSlotLow">Simples</string>
     <string name="uiSlotMedium">Normal</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 hora</string>
+    <string name="uiSnoozeMenuLabel">Adiar cartão até</string>
+    <string name="uiSnoozeTomorrow">Amanhã</string>
+    <string name="uiSnoozeTonight">Hoje à noite</string>
     <string name="uiSubscriptionPinModel">Fixar modelo</string>
     <string name="uiSubscriptionUnpinModel">Desafixar modelo</string>
     <string name="uiTaskFactsAllDone">Tudo concluído</string>

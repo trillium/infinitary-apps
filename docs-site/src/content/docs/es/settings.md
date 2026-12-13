@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "7c080db9059e33bf"
+    "bdd9897f9d316760"
   "#the-sections":
     "acc8f324980df860"
   "#general":
@@ -21,6 +21,7 @@ description: Lo que contiene cada sección de Configuración, con General y Apar
 ---
 
 Abre Configuración con ⌘, (Ctrl+, en Linux y Windows), el botón **Configuración** de la parte superior de la ventana, o **Abrir Configuración** en la búsqueda de comandos.
+Escribir el nombre de una sección en la búsqueda de comandos abre esa sección.
 Las secciones aparecen en la columna de la izquierda.
 Las flechas arriba y abajo se mueven entre ellas, y Escape o **Atrás** salen de Configuración.
 

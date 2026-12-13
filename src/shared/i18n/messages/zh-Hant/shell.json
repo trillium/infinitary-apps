@@ -22,6 +22,8 @@
   "shellCommandSearchLabel": "搜尋指令和卡片",
   "shellCommandSearchList": "指令和卡片",
   "shellCommandSearchNoMatch": "沒有符合的項目",
+  "shellCommandSearchPanelRow": "{panel}：{command}",
+  "shellCommandSearchSectionRow": "設定：{section}",
   "shellComposerNoticeDismiss": "關閉通知",
   "shellConversationAnswered": "已回答",
   "shellConversationCards": "卡片",

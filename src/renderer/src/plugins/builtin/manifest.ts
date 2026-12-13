@@ -1,3 +1,5 @@
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { type PluginManifest, parsePluginManifest } from "@shared/plugins/manifest";
 import {
@@ -103,9 +105,19 @@ const SECTION_LABELS = {
   observe: m.panelSettingsObserve,
 } satisfies Record<string, () => string>;
 
+function sectionLabel(id: string): (() => string) | undefined {
+  return (SECTION_LABELS as Record<string, (() => string) | undefined>)[id];
+}
+
+/** The section's English tab words, read from the catalog, not from a label already worded. */
+export function englishSectionLabel(id: string): string | undefined {
+  const word = sectionLabel(id);
+  return word === undefined ? undefined : inLanguage(SOURCE_LANGUAGE, word);
+}
+
 function wordSectionLabels(manifest: PluginManifest): PluginManifest {
   for (const section of manifest.contributes.settingsSections) {
-    const word = (SECTION_LABELS as Record<string, (() => string) | undefined>)[section.id];
+    const word = sectionLabel(section.id);
     if (word) Object.defineProperty(section, "label", { get: word, enumerable: true });
   }
   return manifest;

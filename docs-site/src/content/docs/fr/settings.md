@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "7c080db9059e33bf"
+    "bdd9897f9d316760"
   "#the-sections":
     "acc8f324980df860"
   "#general":
@@ -21,6 +21,7 @@ description: Ce que contient chaque section des Réglages, avec Général et App
 ---
 
 Ouvrez les Réglages avec ⌘, (Ctrl+, sous Linux et Windows), le bouton **Réglages** en haut de la fenêtre, ou **Ouvrir les Réglages** dans la recherche de commandes.
+Saisir le nom d’une section dans la recherche de commandes ouvre cette section.
 Les sections sont listées sur la gauche.
 Les flèches haut et bas passent de l’une à l’autre, et Escape ou **Retour** quitte les Réglages.
 

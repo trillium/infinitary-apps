@@ -11,15 +11,28 @@ It grows in like a popover, from `--scale-pop` over `--dur-quick`, and fades out
 **The field.**
 An `Input` at `size="lg"`, placeholder matching the dialog name, with the caret in it on open.
 It is a combobox: the field keeps focus the whole time and names the chosen row (`aria-activedescendant`).
-What is typed narrows the list to the commands whose words hold every typed word, in any order and case: a command's label, and the other words it is found by (release notes find Show what's new).
+What is typed narrows the list to commands that match every typed word, in any order and case.
+A word matches when it sits inside a label or another word, or at the start of that text's words.
+A word of 5 letters or more that misses both still matches one wrong letter, and that near miss ranks below a real word match.
+Spaced single letters match letters in order inside one text, the label or one other word, below those tiers.
+An unspaced fragment matches only a Settings section that way, when no word matched.
+Inside a tier, commands keep the catalog's order, then sections in tab order; in the letters-in-order tier sections come first, so s t s i g e chooses Settings: Intelligence even when a command label holds those letters.
 
 **The rows.**
-One row per command, in the catalog's order: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.
+One row per command: its words at `--text-base`, `--fg-2`, and at the row's end its first key in one `KeyCap` (`⇧⌘L`), or nothing for a command chosen only by name.
+An empty query lists them in the catalog's order.
+Once words are typed, a closer match ranks above a farther one.
 The chosen row has an `--accent-dim` fill and its words in `--fg-1`; it is the panel's only accent.
 A command that cannot run now stays on the list: its words in `--fg-3`, and under them, at `--text-sm` / `--fg-3`, the reason in a few plain words ("This is the only card", "A recording is running").
 Choosing it runs nothing.
 No match leaves one quiet line, "No matches", at `--text-sm` / `--fg-3`.
-A panel's own commands follow the app's, each panel's under its title: the title as the uppercase tracked micro label (`--text-xs`, weight 500, `--tracking-label`, `--fg-3`) above its rows, never a row itself, and typing the panel's title finds them.
+An empty query lists a panel's own commands under its title: the title as the uppercase tracked micro label (`--text-xs`, weight 500, `--tracking-label`, `--fg-3`) above its rows, never a row itself, and typing the panel's title finds them.
+Once words are typed, that heading is gone and the row reads the panel's title and the command, from one catalog message.
+Once words are typed, each Settings section this window offers is a row that reads Settings and the section's name, from one catalog message, with no heading and no key.
+A hidden section is absent.
+A section whose only command opens it is not listed again while that command is already listed.
+Typing the section's name, its English name, or subscriptions for Intelligence, finds it, including one wrong letter in a word of 5 letters or more, and that near miss ranks below a real word match.
+Enter closes search and opens that section, focusing its panel, and runs nothing else.
 Open cards follow under a Cards micro label, only after words are typed.
 Each word can match the title, project, task key or author.
 A row has the card title and a `--text-sm` / `--fg-3` line for the project (First mate for its own cards), task key when present, and Shown, New, Put aside or Other project.

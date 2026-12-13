@@ -22,6 +22,8 @@
   "shellCommandSearchLabel": "Buscar comandos e cartões",
   "shellCommandSearchList": "Comandos e cartões",
   "shellCommandSearchNoMatch": "Nenhum resultado",
+  "shellCommandSearchPanelRow": "{panel}: {command}",
+  "shellCommandSearchSectionRow": "Ajustes: {section}",
   "shellComposerNoticeDismiss": "Dispensar aviso",
   "shellConversationAnswered": "Respondidos",
   "shellConversationCards": "Cartões",

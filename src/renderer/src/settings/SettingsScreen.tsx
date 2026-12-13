@@ -117,12 +117,15 @@ export function sectionsOnAPhone<T extends Pick<SettingsSectionContribution, "id
   );
 }
 
+/** The same offered list the tab column draws, hidden sections absent. */
+export function useOfferedSettingsSections(): SettingsSectionContribution[] {
+  const thisMac = useShellStore((s) => s.thisMac);
+  return sectionsFor(useOfferedSections(useContributions(pluginHost.settingsSections)), thisMac);
+}
+
 export function SettingsScreen() {
   const thisMac = useShellStore((s) => s.thisMac);
-  const offered = sectionsFor(
-    useOfferedSections(useContributions(pluginHost.settingsSections)),
-    thisMac,
-  );
+  const offered = useOfferedSettingsSections();
   const phone = usePhoneWidth();
   const touchOnly = useTouchOnly();
   const pageOpen = useShellStore((s) => s.settingsPage);

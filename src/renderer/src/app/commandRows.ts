@@ -1,5 +1,6 @@
 import { currentLanguage, inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import * as m from "@shared/i18n/messages.generated";
 import {
   allCommandIds,
   type Bindings,
@@ -18,6 +19,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import type { KeySystem } from "@shared/platform";
+import { letterSequenceTier, matchTier, queryWords } from "./commandMatch";
 
 /**
  * Command search's list (docs/keyboard.md): the window's commands by name,
@@ -40,6 +42,43 @@ export type CommandRow = {
   /** Its first key as a hint shows it, or none for a command chosen only by name. */
   keys: string | undefined;
   refusal: string | null;
+};
+
+/** A Settings section this window offers, in the tab column's order. */
+export type SettingsSearchSection = {
+  id: string;
+  label: string;
+  /** The tab's English label, so a person who knows that name still finds it. */
+  englishLabel: string;
+};
+
+/** A section row: the tab's words, and no key. Choosing it only opens that section. */
+export type SettingsSectionRow = {
+  sectionId: string;
+  label: string;
+  refusal: null;
+};
+
+export type SearchListRow = CommandRow | SettingsSectionRow;
+
+/**
+ * Sections whose only command opens that section. A row for the section is
+ * left out while that command is already listed, so the list does not say
+ * the same open twice.
+ */
+const SECTION_ONLY_OPEN: Record<string, WindowCommandId> = {
+  keyboard: "settings.keyboard",
+  panels: "settings.panels",
+  runbooks: "settings.runbooks",
+  usage: "settings.usage",
+  automation: "settings.automation",
+  integrations: "settings.integrations",
+  secrets: "settings.secrets",
+};
+
+/** Intelligence's id stays subscriptions, and that word finds the section. */
+const SECTION_ID_WORD: Record<string, string> = {
+  subscriptions: "subscriptions",
 };
 
 /**
@@ -83,59 +122,128 @@ export function commandOffered(id: CommandId, sections: CommandSections): boolea
   return section === undefined || sections[section] === true;
 }
 
+type CommandCandidate = {
+  row: CommandRow;
+  words: readonly string[];
+};
+
 /**
- * The rows for what is typed, each read against the window as it is now and
- * its key from the installed keys; a command this build does not offer is
- * never among them. The window's commands come first, in the catalog's
- * order with the app's own panels' among them, in the catalog's words and
- * found by their English as a catalog command is; then each other panel's,
- * under its title, found by it and by the other words its manifest names.
+ * Every offered command, unfiltered, in catalog order. The window's commands
+ * come first, with the app's own panels among them. Each other panel's
+ * follows under its title.
  */
-export function commandRows(
-  query: string,
+function commandCandidates(
   refusal: (id: WindowCommandId | PanelCommandId) => string | null,
   bindings: Bindings,
-  sections: CommandSections = {},
-  panels: readonly PanelCommand[] = [],
-  /** Whose words a key is drawn in (docs/keyboard.md, "Keys on each system"). */
-  system: KeySystem = "mac",
-  /** A catalog command's label as the window stands, in place of its catalog label. */
-  labels: Partial<Record<WindowCommandId, string>> = {},
-): CommandRow[] {
+  sections: CommandSections,
+  panels: readonly PanelCommand[],
+  system: KeySystem,
+  labels: Partial<Record<WindowCommandId, string>>,
+): CommandCandidate[] {
   const searched = new Set<string>(SEARCHED_COMMANDS);
-  return allCommandIds(panels).flatMap((id): CommandRow[] => {
+  return allCommandIds(panels).flatMap((id): CommandCandidate[] => {
     if (isCatalogCommand(id)) {
       const command: KeyboardCommand = KEYBOARD_COMMANDS[id];
       if (!searched.has(id) || !commandOffered(id, sections)) return [];
       const windowId = id as WindowCommandId;
       const label = labels[windowId] ?? command.label;
-      if (!commandMatches(label, query, catalogSearchWords(command))) return [];
       return [
         {
-          id: windowId,
-          label,
-          keys: keyHint(id, bindings, system),
-          refusal: refusal(windowId),
+          row: {
+            id: windowId,
+            label,
+            keys: keyHint(id, bindings, system),
+            refusal: refusal(windowId),
+          },
+          words: catalogSearchWords(command),
         },
       ];
     }
     const command = panels.find((candidate) => candidate.id === id);
     if (!command) return [];
     const entry = panelCommandEntry(command, system);
-    const words = command.own
-      ? catalogSearchWords(entry)
-      : [command.panel, ...(entry.searchWords ?? [])];
-    if (!commandMatches(entry.label, query, words)) return [];
     return [
       {
-        id: command.id,
-        label: entry.label,
-        ...(command.own ? {} : { panel: command.panel }),
-        keys: keyHint(command.id, bindings, system),
-        refusal: refusal(command.id),
+        row: {
+          id: command.id,
+          label: entry.label,
+          ...(command.own ? {} : { panel: command.panel }),
+          keys: keyHint(command.id, bindings, system),
+          refusal: refusal(command.id),
+        },
+        words: command.own
+          ? catalogSearchWords(entry)
+          : [command.panel, ...(entry.searchWords ?? [])],
       },
     ];
   });
+}
+
+function sectionRowLabel(name: string): string {
+  return m.shellCommandSearchSectionRow({ section: name });
+}
+
+function sectionWords(section: SettingsSearchSection): string[] {
+  const words = [
+    section.englishLabel,
+    inLanguage(SOURCE_LANGUAGE, () => sectionRowLabel(section.englishLabel)),
+  ];
+  const idWord = SECTION_ID_WORD[section.id];
+  if (idWord) words.push(idWord);
+  return words;
+}
+
+/** The tier of rows that matched only by letters typed in order (MatchTier 4). */
+const LETTERS_TIER = 4;
+
+/**
+ * Commands and offered Settings sections, ranked together once words are
+ * typed. An empty query is today's command list, with no section row.
+ * Inside a tier, commands keep today's order, then sections in tab order,
+ * except the letters-in-order tier, where sections come first: a growing
+ * catalog of command labels will sooner or later hold the letters of a
+ * section name, and typing those letters must still open the section.
+ */
+export function searchRows(
+  query: string,
+  refusal: (id: WindowCommandId | PanelCommandId) => string | null,
+  bindings: Bindings,
+  sections: CommandSections = {},
+  panels: readonly PanelCommand[] = [],
+  system: KeySystem = "mac",
+  labels: Partial<Record<WindowCommandId, string>> = {},
+  settings: readonly SettingsSearchSection[] = [],
+): SearchListRow[] {
+  const candidates = commandCandidates(refusal, bindings, sections, panels, system, labels);
+  if (queryWords(query).length === 0) return candidates.map((candidate) => candidate.row);
+  const ranked: { tier: 1 | 2 | 3 | 4; kind: 0 | 1; index: number; row: SearchListRow }[] = [];
+  candidates.forEach((candidate, index) => {
+    const tier = matchTier(query, candidate.row.label, candidate.words);
+    if (tier === null) return;
+    ranked.push({ tier, kind: 0, index, row: candidate.row });
+  });
+  const listed = new Set(ranked.flatMap((item) => ("id" in item.row ? [item.row.id] : [])));
+  settings.forEach((section, index) => {
+    const onlyOpen = SECTION_ONLY_OPEN[section.id];
+    if (onlyOpen !== undefined && listed.has(onlyOpen)) return;
+    const label = sectionRowLabel(section.label);
+    const words = sectionWords(section);
+    const tier = matchTier(query, label, words) ?? letterSequenceTier(query, label, words);
+    if (tier === null) return;
+    ranked.push({
+      tier,
+      kind: 1,
+      index,
+      row: { sectionId: section.id, label, refusal: null },
+    });
+  });
+  ranked.sort(
+    (left, right) =>
+      left.tier - right.tier ||
+      (left.tier === LETTERS_TIER ? right.kind - left.kind : left.kind - right.kind) ||
+      left.index - right.index,
+  );
+  return ranked.map((item) => item.row);
 }
 
 /** The row an arrow moves to, wrapping at either end; -1 when there are none. */

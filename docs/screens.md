@@ -18,6 +18,7 @@ The record names each screen's computer from the paired device the connection is
 ## What a program does with them
 
 The connector's `screens` ability, ticked per service on its connect card like the other abilities, serves two tools.
+Only a connect card asks for it, so a service connected before the ability existed gets it once the captain removes it in Settings, Integrations and it connects again.
 `screens` lists every screen, on view first and then newest, with its computer, kind, whether it is on view, when it last changed and its front card.
 A service that also holds `read` gets each front card with its title, version and buttons and questions, which `choose` takes; one without it gets the card's id alone.
 `screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as a screen changes after it.

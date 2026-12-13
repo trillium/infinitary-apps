@@ -13,6 +13,7 @@ import { SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button } from "../design";
 
 /** The line under a service's name; null when the ticks say it all. */
@@ -273,7 +274,7 @@ function AnswerPageRow({
       )
       .then(async ({ address }) => {
         if (address === null) return setStatus(m.settingsConnectorAnswerFailed());
-        await navigator.clipboard.writeText(address);
+        await copyText(address);
         setStatus(m.settingsConnectorAnswerCopied());
       })
       .catch(() => setStatus(m.settingsConnectorAnswerFailed()))
@@ -309,12 +310,7 @@ function AnswerPageRow({
       </div>
       <label className="fm-connector-tick">
         <span>{m.settingsConnectorAnswerBase()}</span>
-        <input
-          type="url"
-          value={base}
-          placeholder="https://"
-          onChange={(event) => setBase(event.target.value)}
-        />
+        <input type="url" value={base} onChange={(event) => setBase(event.target.value)} />
       </label>
       <p className="fm-integrations-door-note">{m.settingsConnectorAnswerNote()}</p>
       {status && (

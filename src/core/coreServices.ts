@@ -33,7 +33,6 @@ import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
 import type { Connector } from "./connector/connector";
-import type { ConnectorAnswers } from "./connector/homeAnswers";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
 import type { startCorrections } from "./decisions/startCorrections";
@@ -279,10 +278,7 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
-  /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
-  /** A client's answer page: its key and its listener (docs/connector.md, "A client's answer page"). */
-  connectorAnswers: ConnectorAnswers;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */

@@ -234,6 +234,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DISCOVERY_STRANDED_LIMIT: physical("bound discovery probes stuck in a read past their kill; a new discovery waits for one to exit"),
     DISK_READ_BUDGET_MS: physical("leave disk availability unknown on a slow filesystem; other resource facts and placement do not wait for it"),
   },
+  "src/core/connector/answerServer.ts": {
+    FORM_MAX_BYTES: physical(
+      "a press over 64 KiB is refused with a 400 and nothing is sent; a form's questions and words are far smaller, so send fewer words",
+    ),
+  },
   "src/core/claude/claudeCostReports.ts": {
     CLAUDE_COST_REPORT_BODY_MAX: physical("a local export over 1 MiB is refused; terminal usage accounting remains available"),
     CLAUDE_FORWARD_BODY_MAX: physical(

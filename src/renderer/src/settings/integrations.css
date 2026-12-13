@@ -480,3 +480,18 @@
   font-size: var(--text-xs);
   color: var(--fg-2);
 }
+
+/* The project a connected program is limited to: the same field look as the other Settings dropdowns. */
+.fm-connector-tick select {
+  color: var(--fg-1);
+  background: var(--surface-input);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  padding: 4px 10px;
+  font: inherit;
+  font-size: var(--text-xs);
+}
+.fm-connector-tick select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "7de590329809f243"
+    "397d8a6948f88499"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -92,9 +92,6 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
   Você ainda pode redimensionar cada cartão.
 - **Manter os cartões maximizados** mantém todos os cartões maximizados depois que você maximiza um, até você restaurar um.
 - **Nomes dos modelos da tripulação** mostra os nomes dos modelos enquanto seus tripulantes usam só uma órbita.
-- **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
-  Vem desligado e aparece enquanto você tiver dois projetos ou mais.
-  A busca de comandos e o seu imediato também podem alterá-lo.
 - **Véu da janela**, no Mac, define quanto da cor do tema cobre o fundo desfocado.
   40% é o padrão, o que mantém o texto legível sobre uma área de trabalho clara.
 - **Tema** é **Escuro**, **Claro** ou um de treze temas com o nome que o autor deu, como **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
@@ -105,6 +102,9 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
 - **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
   Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
+- **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
+  Vem desligado e aparece enquanto você tiver dois projetos ou mais.
+  A busca de comandos e o seu imediato também podem alterá-lo.
 
 ### Fontes {#fonts}
 

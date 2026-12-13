@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "7de590329809f243"
+    "397d8a6948f88499"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -92,9 +92,6 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
   Vous pouvez toujours redimensionner chaque carte.
 - **Garder les cartes agrandies** garde chaque carte agrandie après que vous en avez agrandi une, jusqu’à ce que vous en restauriez une.
 - **Noms des modèles de l’équipage** affiche le nom des modèles tant que vos équipiers n’utilisent qu’une seule orbite.
-- **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
-  Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
-  La recherche de commandes et votre second peuvent aussi le basculer.
 - **Voile de la fenêtre**, sur un Mac, règle la part de la couleur du thème qui recouvre l’arrière-plan flouté.
   40 % est la valeur par défaut, qui garde le texte lisible sur un bureau clair.
 - **Thème** est **Sombre**, **Clair** ou l’un de treize thèmes sous le nom que leur a donné leur auteur, comme **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
@@ -105,6 +102,9 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
 - **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
   Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
+- **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
+  Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
+  La recherche de commandes et votre second peuvent aussi le basculer.
 
 ### Polices {#fonts}
 

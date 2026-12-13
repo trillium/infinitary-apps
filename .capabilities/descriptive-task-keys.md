@@ -24,5 +24,5 @@ No upstream file handles project key names. Adjacent: 7b3df1d00 annotates a sele
 
 Keep. TaskKey.tsx is a conflict file. 4f5ce2d05 also raised crewPrograms.test.ts's whole-file timeout to 15 s; upstream's per-test COMBINE_BUDGET is the same fix, so the whole-file setting is dropped (by the upstream merge c8823ea9c, named in the catch-up entry) and docs/test-cohorts.md takes upstream's row.
 
-On Appearance, this switch and upstream's Show views side by side on wide windows sit below the theme tiles, so the tiles still show at the smallest window; upstream keeps its switch above them.
-Keep that order in AppearanceTab.tsx and in the Appearance list of docs-site's settings page in every language when upstream changes either.
+On Appearance, this switch and upstream's Show views side by side on wide windows and Group crew animation by project sit below the theme tiles, so the tiles still show at the smallest window, with two projects or more too; upstream keeps both of its switches above them.
+Keep that order in AppearanceTab.tsx and in the Appearance list of docs-site's settings page in every language when upstream changes any of them.

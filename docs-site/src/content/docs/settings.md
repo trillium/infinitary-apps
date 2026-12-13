@@ -73,9 +73,6 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
   You can still resize each card.
 - **Keep cards maximized** keeps every card maximized after you maximize one, until you restore one.
 - **Crew model names** shows model names while your crewmates use only one orbit.
-- **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
-  It is off by default, and shows while you have two projects or more.
-  Command search and your first mate can switch it too.
 - **Window wash**, on a Mac, sets how much of the theme color covers the blurred background.
   40% is the default, which keeps words readable over a bright desktop.
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.
@@ -86,6 +83,9 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
 - **Write task keys with project names** is off by default.
   Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
+- **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
+  It is off by default, and shows while you have two projects or more.
+  Command search and your first mate can switch it too.
 
 ### Fonts
 

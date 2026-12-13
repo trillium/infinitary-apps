@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "7de590329809f243"
+    "397d8a6948f88499"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -92,9 +92,6 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
   Du kannst jede Karte trotzdem in der Größe ändern.
 - **Karten maximiert lassen** hält jede Karte maximiert, nachdem du eine maximiert hast, bis du eine wiederherstellst.
 - **Modellnamen der Crew** zeigt Modellnamen, während deine Crewmitglieder nur eine Umlaufbahn nutzen.
-- **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
-  Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
-  Auch die Befehlssuche und dein erster Offizier können es umschalten.
 - **Fenstertönung** legt auf einem Mac fest, wie viel von der Farbe des Designs den unscharfen Hintergrund bedeckt.
   40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
@@ -105,6 +102,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
 - **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
   Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
+- **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
+  Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
+  Auch die Befehlssuche und dein erster Offizier können es umschalten.
 
 ### Schriften {#fonts}
 

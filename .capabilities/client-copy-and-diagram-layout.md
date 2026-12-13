@@ -14,7 +14,7 @@ The captain shows a client a read-only page of a project's decisions, and wants 
 
 ## Where it lives
 
-src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
+src/core/clientCopy, src/shared/clientCopy.ts, src/shared/workClientCopyRequests.ts, src/shared/glimmervoidLayout, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ git grep for clientCopy, client copy and glimmervoid over upstream main finds no
 
 ## For the merge
 
-Keep. src/core/prompts/cardContract.ts conflicts with upstream's move of figure-drawing rules into the first mate's figures guide: keep the diagram sentence as its own part read by the crewmate and the figures guide, served only where the drawing computer has diagrams. src/core/orchestrator/taskPlacement.ts carries a `diagrams` flag that scripts/second-copies-ledger.ts counts (17 uses).
+Keep. src/core/prompts/cardContract.ts conflicts with upstream's move of figure-drawing rules into the first mate's figures guide: keep the diagram sentence as its own part read by the crewmate and the figures guide, served only where the drawing computer has diagrams. src/core/orchestrator/taskPlacement.ts carries a `diagrams` flag that scripts/second-copies-ledger.ts counts (17 uses). The client copy work request and its page limit live in src/shared/workClientCopyRequests.ts, spread into `workRequests`, and the placed spec's `clientCopy` field is one line, so src/shared/work.ts stays under the 1,800-line warning line beside upstream's growth.

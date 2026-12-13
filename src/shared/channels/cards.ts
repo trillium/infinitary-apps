@@ -141,8 +141,8 @@ export const cardChannels = {
   },
   // Which open card a window or a phone shows in front, and whether the
   // screen is on view (`screens.md`; docs/screens.md): the first mate keeps
-  // each screen's latest word, named by its own connection, until that
-  // connection drops, and a program the captain allowed reads them.
+  // each screen's latest word, named by its own connection, until its goodbye
+  // or that connection drops, and a program the captain allowed reads them.
   "inf:screens:shown": {
     effect: "change",
     surface: "core",

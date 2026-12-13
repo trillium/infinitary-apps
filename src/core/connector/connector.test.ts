@@ -747,7 +747,6 @@ describe("chat channels without threads", () => {
     expect(replies).toEqual([["card-ship", { text: "wait, staging" }]]);
   });
 
-  // FORK-453's review: a chat numbered a Something else row as an option, which a press then refused.
   it("numbers only the options a press accepts, never a Something else row", async () => {
     cards[0] = {
       ...(cards[0] as (typeof cards)[number]),

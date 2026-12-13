@@ -56,6 +56,7 @@ import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import { homeMoveHandlers } from "./homeMove/handlers";
@@ -162,25 +163,7 @@ export type CoreDispatch = <C extends CoreInvokeChannel>(
   viewer?: BrowserViewer,
 ) => Promise<InvokeResponse<C>>;
 
-/**
- * The requests that need to know who watches: the pictures go to it alone.
- * Only a window asks them, so `infinitary-axi` reaches none (`commandReaches`).
- */
-export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:browser:watch",
-  "inf:browser:unwatch",
-  "inf:browser:size",
-  // This computer's window, named by its own connection: it says it is
-  // open, and holds the crew's saved work while it installs an update.
-  "inf:own-window:here",
-  "inf:update:hold",
-  // A window in a program of its own, named by its connection, says whether it is in front
-  // and whether someone is at its computer.
-  "inf:window:front",
-  "inf:window:someone-here",
-  // A window or a phone, named by its connection, says which card it shows in front.
-  "inf:screens:shown",
-]);
+export { VIEWER_CHANNELS };
 
 /** A request that names the window asking it, asked by something that is not a window. */
 const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";

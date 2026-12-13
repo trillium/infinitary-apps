@@ -42,6 +42,12 @@ Module mocks, stubbed globals/environment, and the Claude SDK's import-time `NoD
 The guard clears `NoDefaultCurrentDirectoryInExePath` before its snapshot, so that write fails on a computer whose shell already sets it to `1`, as crew shells do, and not only on CI (`tests/run-temp-root.test.ts`).
 New unit files default to guarded sharing; add state-mutating files to the isolated list.
 
+Every project's workers run on the Node that started Vitest.
+Where that Node bundles OpenSSL 4 or newer, as Node 26 does, each worker starts with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`.
+That file sets the signature algorithms a TLS server lists when it asks for a client certificate to OpenSSL 3.5's, the list Node 24 sends in CI.
+OpenSSL 4 lists 33, and a Mac's own curl (LibreSSL 3.3.6) refuses a list of more than 32 with a decode error.
+The tests that join a computer through a stand-in that runs that curl (`tests/helpers/standInFirstmate.ts`) reach the home's listener, which asks for that certificate; the app serves the listener on Electron's BoringSSL.
+
 
 `pnpm test --project <name> <files>` runs one project's files; use `--project unit --project unit-isolated` for the complete unit cohort; a bare file path finds its project on its own.
 

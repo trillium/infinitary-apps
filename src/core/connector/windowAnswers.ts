@@ -48,20 +48,24 @@ export function windowAnswers(
       return {
         refusal: `Card ${card.id} asks no question ${one.name}; questions: ${[...asked.keys()].join(", ") || "none"}`,
       };
+    // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
     if (picks.has(one.name)) return { refusal: `Answer ${one.name} once, with all its values` };
     const offered = question.options.map((option) => option.value);
     if (offered.length > 0 || question.writeIn) {
       const unknown = one.values.find((value) => !offered.includes(value));
       if (unknown !== undefined)
+        // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
         return {
           refusal: `${unknown} is not an option of ${one.name}; options: ${offered.join(", ") || "none"}${question.writeIn ? ", or your own words as written" : ""}`,
         };
     }
     if (one.written !== undefined && !question.writeIn)
+      // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
       return {
         refusal: `${one.name} has no Something else row, so it takes no written words; ${offered.length > 0 ? `pick from ${offered.join(", ")}` : "give the words as its value"}`,
       };
     if (question.kind === "radio" && one.values.length + (one.written === undefined ? 0 : 1) > 1)
+      // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
       return { refusal: `${one.name} takes one option` };
     picks.set(one.name, one);
   }

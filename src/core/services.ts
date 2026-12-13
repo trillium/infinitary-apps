@@ -1658,7 +1658,7 @@ export async function createServices(
     timeline,
     auth,
     vault,
-    ruleStates: () => homeRouting.ruleStates(),
+    useWhenRead: () => homeRouting.useWhenRead(),
     setKeepGoingOnCredits: (...args) => setKeepGoingOnCredits(...args),
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     claudeSignInEnded: claudeCards.signInEnded,

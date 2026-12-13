@@ -772,7 +772,7 @@ export function AccountRow({
         >
           <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", flex: 1, minWidth: 0 }}>
             <b>{m.settingsUseWhenWhyTitle()}</b>{" "}
-            {whyWords(useWhen.state, useWhen.rule, account.pinned)}
+            {whyWords(useWhen.state, useWhen.rule, account.pinned, useWhen.toolOutcome)}
           </span>
           <Button variant="ghost" size="sm" onClick={() => setWhyOpen(false)}>
             {m.settingsUseWhenDone()}

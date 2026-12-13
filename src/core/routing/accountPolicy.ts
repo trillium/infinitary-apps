@@ -110,6 +110,13 @@ export type AccountSelectionInput = {
    * captain; every real pick uses the catalog mode.
    */
   accountMode?: AccountMode;
+  /**
+   * The person's Recommendation tool's order, best first, as account ids
+   * (docs/use-when.md, "Asking my tool"). Past the pin and every rule, the
+   * first allowed account in it wins over the usual ranking; absent, or with
+   * none of its accounts allowed, the usual ranking decides.
+   */
+  recommended?: readonly string[];
 };
 
 export type AccountSelectionDecision = {
@@ -325,6 +332,19 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
     reasons.push(
       `skipped ${flagship.label}: reserved for the first mate (floor ${floor}%, ${remaining})`,
     );
+  }
+
+  if (input.recommended) {
+    const named = input.recommended
+      .map((id) => alternatives.find((candidate) => candidate.accountId === id))
+      .find((candidate) => candidate !== undefined);
+    if (named) {
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      reasons.push(`picked ${named.label}: first allowed account my tool recommended`);
+      return { accountId: named.accountId, reasons };
+    }
+    // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+    reasons.push("my tool recommended no allowed account; the usual ranking decides");
   }
 
   const measured = alternatives.filter(

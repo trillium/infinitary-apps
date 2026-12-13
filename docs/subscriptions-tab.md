@@ -102,6 +102,8 @@ It is a setting chosen now and then rather than an action a person repeats, so i
 
 Every row carries a Use when line under it, with a tag beside the name, an Agents working count, an editor, and in the row menu Prefer for crew work for an hour or until switched back and Why this account; `docs/use-when.md`, "In Settings", owns the behavior.
 
+Below the account groups, a Recommendation tool row sets the program or address that ranks a provider's accounts before a pick, and the Use when condition Only when my tool recommends it reads it (`docs/use-when.md`, "Asking my tool").
+
 ## Use on
 
 Every connected account has a Use on setting: All projects, the default, or Selected projects, a list of project ids (`useOn` on the account; `src/shared/accountUseOn.ts`).

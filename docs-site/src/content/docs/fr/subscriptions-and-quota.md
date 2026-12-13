@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2e414e76342ae38c"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -211,10 +211,20 @@ Ses réglages viennent en premier, chacun avec un interrupteur qui montre s’il
   Un compte limité indique combien, par exemple **2 projets**.
 - **Utiliser quand** décide quand ce compte peut servir, sur une ligne sous chaque ligne de compte, sur cet ordinateur et sur chaque ordinateur qui exécute du travail : **Selon les règles ci-dessous** ou **Seulement quand je le dis**.
   Sous **Selon les règles ci-dessous**, **Ajouter une condition** propose ces types : **Heures et jours**, **Garder une part pour vous**, **Jusqu’à une part par plage**, **Agents à la fois**, **Personne ici**, **Le travail de qui** ; un compte ne sert que tant que toutes les conditions sont remplies, et chacune a un bouton pour la retirer.
+  Il propose aussi **Seulement quand mon outil le recommande**, qui ne laisse servir un compte que tant que votre outil de recommandation le nomme.
   L'étiquette de la ligne dit ce qui retient le compte en ce moment, comme **attend 23:00** ou **plein · 3 sur 3**, et la ligne indique combien d'agents y travaillent.
   L’interrupteur **Privilégier pour le travail de l’équipage** tient jusqu’à ce que vous le désactiviez, **Privilégier pour le travail de l’équipage pendant une heure** tient une heure, et **Revenir aux règles** met fin à l’un comme à l’autre.
   **Pourquoi ce compte** dans le menu dit quelle règle a écarté le compte.
 - **Déconnecter** retire le compte d’Infinitary.
+
+La ligne **Outil de recommandation**, dans les réglages sous la liste des comptes, nomme un programme ou une adresse à vous qui classe les comptes d’un fournisseur avant qu’Infinitary en choisisse un : **Aucun outil**, **Une adresse** ou **Une commande**.
+Infinitary lui envoie le fournisseur, les noms et clés des comptes autorisés et de qui est le travail, jamais une connexion.
+Il répond en 2 secondes par une liste de noms ou de clés, le meilleur d’abord, et son premier compte autorisé l’emporte sur le classement habituel.
+**Privilégier pour le travail de l’équipage**, **En pause**, **Utiliser pour** et les autres conditions de **Utiliser quand** de chaque compte s’appliquent toujours d’abord.
+Un outil muet, lent ou en échec laisse le classement habituel, et **Pourquoi ce compte** le dit.
+Infinitary demande au plus une fois toutes les 30 secondes par fournisseur.
+Une adresse http simple n’est utilisée qu’après **Autoriser une adresse http simple**, et une commande s’exécute comme vous depuis le chemin indiqué, sans shell.
+Sous Windows, le chemin de la commande doit être un programme (un fichier .exe), car un fichier .cmd ou .bat ne peut pas démarrer sans shell.
 
 Le travail d’un projet n’utilise que les comptes réglés sur **Tous les projets** ou qui le nomment, sur cet ordinateur et sur vos autres ordinateurs.
 Le travail lié à aucun projet, comme la conversation de votre second, n’utilise que les comptes réglés sur **Tous les projets**, et votre second reste sur le compte que vous choisissez pour lui.

@@ -293,11 +293,23 @@ export class Router {
        * other model is left out of routing there.
        */
       crewMode?: (machineId: string) => ApprovalMode;
+      /**
+       * Asks the person's Recommendation tool about the accounts that hold
+       * the condition Only when my tool recommends it, on a computer or on
+       * this Mac, before routing reads them, so the router's gate and the
+       * pick that follows read one answer (`AccountSelector.askConditioned`).
+       */
+      askTools?: (taskId?: string, deviceId?: string) => Promise<void>;
     },
   ) {}
 
   /** Read and score history apart from the window before the synchronous policy runs. */
-  async prepare(options: RouteOptions = {}): Promise<PreparedRouteOptions> {
+  async prepare(
+    options: RouteOptions = {},
+    /** The task whose work the tool is asked for, where `options` do not name it yet (a start's, a review's builder). */
+    askingFor: string | undefined = options.taskId,
+  ): Promise<PreparedRouteOptions> {
+    await this.options.askTools?.(askingFor, options.pool?.deviceId);
     const rows = options.pool
       ? (options.pool.readings ?? [])
       : (this.options.quota.latest()?.providers ?? []);

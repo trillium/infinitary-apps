@@ -38,6 +38,8 @@ export const useWhenConditionSchema = z.discriminatedUnion("k", [
   z.strictObject({ k: z.literal("away"), minutes: z.number().int().min(1).max(1440) }),
   /** Only crew work, or only the first mate. */
   z.strictObject({ k: z.literal("only"), who: z.enum(["crew", "firstmate"]) }),
+  /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+  z.strictObject({ k: z.literal("tool") }),
 ]);
 export type UseWhenCondition = z.infer<typeof useWhenConditionSchema>;
 
@@ -80,6 +82,13 @@ export type UseWhenFacts = {
   lastHereAt?: number;
   /** Someone is at the captain's computers right now. */
   hereNow: boolean;
+  /**
+   * What the Recommendation tool said of the account: `listed` names it,
+   * `unlisted` answered without it, `silent` gave no usable answer and `unset`
+   * means no tool is set. Absent, the tool is not read (the ask itself
+   * gathers the accounts every other condition allows).
+   */
+  tool?: "listed" | "unlisted" | "silent" | "unset";
 };
 
 export type UseWhenVerdict =
@@ -100,6 +109,8 @@ export type UseWhenVerdict =
       by: UseWhenCondition | "say";
       noReading?: true;
       used?: number;
+      /** Why the tool condition skipped the account, when it did. */
+      tool?: "unlisted" | "silent" | "unset";
     };
 
 /** The first hours condition of a rule; its stretches are the share condition's. */
@@ -195,6 +206,9 @@ export function conditionWords(condition: UseWhenCondition): string {
     case "only":
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       return condition.who === "crew" ? "only crew work" : "only the first mate";
+    case "tool":
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      return "only when my tool recommends it";
   }
 }
 
@@ -314,6 +328,21 @@ export function evaluateUseWhen(
           return { ok: false, why: conditionWords(condition), by: condition };
         break;
       }
+      case "tool": {
+        if (facts.tool === undefined || facts.tool === "listed") break;
+        return {
+          ok: false,
+          // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+          why:
+            facts.tool === "unlisted"
+              ? `${conditionWords(condition)}: it did not name this account`
+              : facts.tool === "unset"
+                ? `${conditionWords(condition)}: no tool is set`
+                : `${conditionWords(condition)}: it gave no answer`,
+          by: condition,
+          tool: facts.tool,
+        };
+      }
     }
   }
   return { ok: true };
@@ -394,6 +423,7 @@ export const useWhenStateSchema = z.strictObject({
   by: z.union([useWhenConditionSchema, z.literal("say")]).optional(),
   noReading: z.literal(true).optional(),
   used: z.number().optional(),
+  tool: z.enum(["unlisted", "silent", "unset"]).optional(),
   until: z.number().optional(),
   agents: z.number().int().min(0),
   preferred: z.boolean(),

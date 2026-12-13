@@ -6,6 +6,7 @@ import type {
 } from "@shared/accountUseWhen";
 import { formatDate, formatDateTime, formatList, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import type { RecommendationOutcomes } from "@shared/recommendationTool";
 
 /**
  * The words Use when speaks on a row and on the phone's page
@@ -61,6 +62,8 @@ function conditionSummary(condition: UseWhenCondition, rule: AccountUseWhen): st
       return condition.who === "crew"
         ? m.settingsUseWhenSumCrew()
         : m.settingsUseWhenSumFirstMate();
+    case "tool":
+      return m.settingsUseWhenSumTool();
   }
 }
 
@@ -101,6 +104,12 @@ export function stateTag(
       return m.settingsUseWhenTagAway();
     case "only":
       return m.settingsUseWhenTagFirstMate();
+    case "tool":
+      return state.tool === "unlisted"
+        ? m.settingsUseWhenTagToolUnlisted()
+        : state.tool === "unset"
+          ? m.settingsUseWhenTagToolUnset()
+          : m.settingsUseWhenTagToolSilent();
   }
 }
 
@@ -109,11 +118,33 @@ export function whyWords(
   state: UseWhenState | undefined,
   rule: AccountUseWhen | undefined,
   pinned: boolean,
+  toolOutcome?: RecommendationOutcomes[string],
 ): string {
   // A preference passes every condition but the agent cap, so a full account is skipped even when preferred.
-  if (state && !state.ok && state.by) return skippedWords(state, rule);
-  if (state?.preferred || (pinned && state === undefined)) return m.settingsUseWhenWhyPreferred();
-  return m.settingsUseWhenWhyAllowed();
+  const own =
+    state && !state.ok && state.by
+      ? skippedWords(state, rule)
+      : state?.preferred || (pinned && state === undefined)
+        ? m.settingsUseWhenWhyPreferred()
+        : m.settingsUseWhenWhyAllowed();
+  const tool = toolWords(toolOutcome);
+  return tool ? `${own} ${tool}` : own;
+}
+
+/** What a tool that did not answer left behind: the usual ranking decides. */
+function toolWords(outcome: RecommendationOutcomes[string] | undefined): string | null {
+  switch (outcome) {
+    case "silent":
+      return m.settingsUseWhenToolSilentRanking();
+    case "slow":
+      return m.settingsUseWhenToolSlowRanking();
+    case "failed":
+      return m.settingsUseWhenToolFailedRanking();
+    case "refused":
+      return m.settingsUseWhenToolRefusedRanking();
+    default:
+      return null;
+  }
 }
 
 function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): string {
@@ -143,6 +174,12 @@ function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): st
         return m.settingsUseWhenWhyAway({ minutes: String(by.minutes) });
       case "only":
         return m.settingsUseWhenWhyFirstMate();
+      case "tool":
+        return state.tool === "unlisted"
+          ? m.settingsUseWhenWhyToolUnlisted()
+          : state.tool === "unset"
+            ? m.settingsUseWhenWhyToolUnset()
+            : m.settingsUseWhenWhyToolSilent();
     }
   })();
   return state.until !== undefined

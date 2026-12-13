@@ -330,11 +330,14 @@ export class ModelReroutes {
           (key, account) => this.failedOpens.get(taskId)?.has(`${key}@${account}`) === true,
         );
       const prepare = (serving: ServedPool | undefined) =>
-        router.prepare({
-          ...(serving ? { pool: ranked(serving) } : {}),
-          ...(avoidProvider ? { avoidProvider } : {}),
-          images,
-        });
+        router.prepare(
+          {
+            ...(serving ? { pool: ranked(serving) } : {}),
+            ...(avoidProvider ? { avoidProvider } : {}),
+            images,
+          },
+          taskId,
+        );
       const prepared = await prepare(pool);
       // A replacement no account there serves is passed over for the next,
       // and so is one that opened on another model or an account that does

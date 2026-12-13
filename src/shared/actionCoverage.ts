@@ -165,6 +165,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
   "inf:auth:cancel": ["credential", "Sign-in cancellation"],
+  "inf:accounts:recommendation-tool": [
+    "consent",
+    "Names a program the app runs as the captain, or an address that receives the allowed accounts' names; the captain's own choice",
+  ],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:check": ["credential", "Sign-in check"],

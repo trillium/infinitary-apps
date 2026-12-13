@@ -133,11 +133,14 @@ export async function switchTaskAccount(
       const builder = shape.kind === "review" ? shape.basis : undefined;
       const avoidProvider = builder ? router.servedProvider(builder) : undefined;
       const rerouted = await router.inOrder(async () => {
-        const prepared = await router.prepare({
-          ...(pool ? { pool } : {}),
-          ...(avoidProvider ? { avoidProvider } : {}),
-          images,
-        });
+        const prepared = await router.prepare(
+          {
+            ...(pool ? { pool } : {}),
+            ...(avoidProvider ? { avoidProvider } : {}),
+            images,
+          },
+          taskId,
+        );
         const preview = router.preview(record.prompt, shape, { ...prepared, taskId });
         const choice = preview.result.choice;
         if (!choice || preview.requiresReasoningWait) return { kind: "none" as const };

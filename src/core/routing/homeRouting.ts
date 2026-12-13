@@ -3,6 +3,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedProviderOf } from "@shared/quota";
+import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks } from "../computers/accountChoice";
@@ -26,6 +27,7 @@ import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
+import { RecommendationTool } from "./recommendationTool";
 import { Router } from "./router";
 import { type ProjectTasks, taskProjects } from "./taskProjects";
 
@@ -56,8 +58,8 @@ export type HomeRouting = {
    * once they exist: what each last said.
    */
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
-  /** Each account's Use when state on this Mac and on every computer, by account key. */
-  ruleStates: () => UseWhenStates;
+  /** What the window's Use when read answers: each account's state on this Mac and every computer, by account key, and how the tool's last answer for each provider went. */
+  useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
 };
 
 export function startHomeRouting(options: {
@@ -235,8 +237,13 @@ export function startHomeRouting(options: {
     options.tasks,
     options.accountOf,
   );
+  const recommendation = new RecommendationTool({
+    setting: () => settings.recommendationTool(),
+    now: ticker.now,
+  });
   const accounts = new AccountSelector({
     useWhen,
+    recommendation,
     pool: vault,
     placedWork,
     quota,
@@ -253,6 +260,7 @@ export function startHomeRouting(options: {
     decisions: ledger,
     marks: new SelectionMarks(ticker.now),
     useWhen,
+    recommendation,
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
@@ -271,12 +279,23 @@ export function startHomeRouting(options: {
     servesRules: (provider, taskId, modelId, placed) =>
       accounts.servesRules(provider, taskId, modelId, placed),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
+    askTools: (taskId, deviceId) => selectors.at(deviceId ?? null).askConditioned(taskId),
     crewAccount: (provider, model, placed, taskId) =>
       accounts.crewAccount(provider, model, placed, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
     ...(options.crewMode ? { crewMode: options.crewMode } : {}),
   });
+  const ruleStates = () => {
+    const states: UseWhenStates = {};
+    const lay = (deviceId: string | null) => {
+      for (const [id, state] of Object.entries(selectors.at(deviceId).ruleStates()))
+        states[accountKeyOn(deviceId, id)] = state;
+    };
+    lay(null);
+    for (const device of computerSignIns.view?.() ?? []) lay(device.deviceId);
+    return states;
+  };
   return {
     availableModels,
     capabilityFor,
@@ -287,16 +306,7 @@ export function startHomeRouting(options: {
     accounts,
     selectors,
     router,
-    ruleStates: () => {
-      const states: UseWhenStates = {};
-      const lay = (deviceId: string | null) => {
-        for (const [id, state] of Object.entries(selectors.at(deviceId).ruleStates()))
-          states[accountKeyOn(deviceId, id)] = state;
-      };
-      lay(null);
-      for (const device of computerSignIns.view?.() ?? []) lay(device.deviceId);
-      return states;
-    },
+    useWhenRead: () => ({ state: ruleStates(), toolOutcomes: recommendation.outcomes() }),
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();
       computerSignIns.lastSaid = (deviceId) => signIns.lastSaid(deviceId);

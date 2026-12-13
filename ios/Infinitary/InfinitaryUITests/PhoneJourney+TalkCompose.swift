@@ -276,7 +276,7 @@ extension PhoneJourney {
     /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
     /// link; a tap on it closes the sheet and brings the card forward; a card put aside comes back by the same tap; and
     /// on an iPad a keyboard reaches the line and Return opens the card. Data: this part's test home, one first mate card
-    /// and one saved reply naming it. Resources: this part's own simulator.
+    /// and saved replies naming it, one alone and one beside a web address. Resources: this part's own simulator.
     private func verifyConversationCardLink() async throws {
         _ = try await home("empty-cards")
         let named = try await home("conversation-names-card")
@@ -288,14 +288,18 @@ extension PhoneJourney {
         // Round 0 meets the card on the stage, round 1 the card put aside by round 0, and on an iPad round 2 opens it
         // from the keyboard.
         let rounds = UIDevice.current.userInterfaceIdiom == .pad ? 3 : 2
+        // The card is named in two replies and the id in each would match, so each link is read inside the reply that holds it.
+        func line(_ words: String) -> XCUIElement {
+            app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        }
         for round in 0..<rounds {
             tapOnPhone(reply)
-            let link = app.links[id]
+            let link = line("card-in-front").links[id]
             XCTAssertTrue(link.waitForPresence(timeout: 10), "A kept card's id is a link in the Conversation: \(app.debugDescription)")
             XCTAssertFalse(app.links["card-in-front"].exists, "An id no card has stays words")
             if round == 0 { picture("conversation-card-link") }
             if round == 2 {
-                let words = app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", id)).firstMatch
+                let words = line("chart catalogue")
                 var focused = false
                 for _ in 0..<12 where !focused {
                     // Tab and Return carry no app key command, so pressPhoneKey would wait for a registration that never comes; the
@@ -325,7 +329,7 @@ extension PhoneJourney {
         // The reply also writes a board task's key: a tap on it closes the sheet and opens that task's record.
         let taskKey = try XCTUnwrap(named["taskKey"] as? String)
         tapOnPhone(reply)
-        let keyLink = app.links[taskKey]
+        let keyLink = line("charts the berths").links[taskKey]
         XCTAssertTrue(keyLink.waitForPresence(timeout: 10), "A board task's key is a link in the Conversation: \(app.debugDescription)")
         tapOnPhone(keyLink)
         XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")

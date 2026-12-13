@@ -99,7 +99,7 @@ export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: Fm
  * left waiting for the Cards view and then pressed, so two card acts follow a message; `conversation-crew-card`, a
  * crewmate's note to type a line under, which is not a message; and `conversation-mate-card`, a first mate card to
  * type a line under, which is also a message and keeps its reply line. `conversation-names-card` is not answered:
- * it is a first mate card with a saved reply that names it by its id and a board task by its key, for the
+ * it is a first mate card with saved replies that name it by its id and a board task by its key, for the
  * Conversation's links.
  */
 export function raiseConversationCard(core: Core, command?: string) {
@@ -143,9 +143,10 @@ export function raiseConversationCard(core: Core, command?: string) {
         body: "<p>Three berths are free on the north quay.</p>",
         actions: [{ id: "ok", label: "Looks right", default: true }],
       });
-      // A task on the board whose key an earlier reply writes, which the phone links and opens as its record. The key has a
-      // reply of its own, older than the card's: written in the card's reply, XCTest read the key link with no frame or the
-      // card id came up unlinked, depending on where the key sat.
+      // A task on the board whose key an earlier reply writes, which the phone links and opens as its record. Each link is
+      // in a reply of its own except the keyboard's pair: XCTest read a link in a reply that holds two with no frame or
+      // missed the other altogether, depending on where each sat, so a tap is made on a reply with one link and the
+      // reply with a card and a web address is read by its keyboard path alone.
       const task = seedTask(core.services.tasks, {
         id: "phone-conversation-linked-task",
         title: "Chart the mooring berths",
@@ -162,15 +163,21 @@ export function raiseConversationCard(core: Core, command?: string) {
       };
       answer(
         "reading-names-key",
-        Date.now() - 2000,
+        Date.now() - 3000,
         "Who charts the berths?",
         `${task.key} charts the berths.`,
+      );
+      answer(
+        "reading-names-pair",
+        Date.now() - 2000,
+        "Which chart shows the mooring plan?",
+        `The chart catalogue at ${THREAD_ADDRESS} lists card ${named.id}.`,
       );
       answer(
         "reading-names-card",
         Date.now(),
         "Where is the mooring plan?",
-        `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}.`,
+        `It is card ${named.id}, and card-in-front is no card.`,
       );
       return { ...named, taskKey: task.key, taskTitle: task.title };
     }

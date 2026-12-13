@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aa4944aa09866776"
+    "5a0421639f73fca2"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,6 +366,8 @@ Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoch
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
+Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
+Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton que seule ta fenêtre presse.
 Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.

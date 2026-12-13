@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aa4944aa09866776"
+    "5a0421639f73fca2"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,6 +366,8 @@ Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlaub
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
+Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
+Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die nur dein Fenster drückt.
 Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.

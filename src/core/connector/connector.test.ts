@@ -27,7 +27,9 @@ let cards: {
     id: string;
     label: string;
     danger?: boolean;
-    effect?: { kind: string; after?: string };
+    default?: boolean;
+    until?: unknown;
+    effect?: { kind: string; after?: string; target?: string };
   }[];
   files?: { id: string; name: string; bytes: number }[];
 }[];
@@ -46,7 +48,15 @@ let takenBack: unknown[];
 let takeBackAnswer: unknown;
 let noted: unknown[][];
 let sends: number;
-let pastCards: { id: string; body: string; files?: unknown[] }[] = [];
+let pastCards: {
+  id: string;
+  body: string;
+  files?: unknown[];
+  ending?: unknown;
+  answers?: unknown[];
+}[] = [];
+/** What the core does to the stage after a press, as a closing choice or a revision would. */
+let afterPress: ((card: string, action: string) => void) | undefined;
 
 function open(): Connector {
   const connector = new Connector({
@@ -61,11 +71,8 @@ function open(): Connector {
         return cards;
       case "inf:cards:act": {
         const [card, action, , chrome] = args as [string, string, string, unknown];
-        const chosen = cards
-          .find((one) => one.id === card)
-          ?.actions.find((one) => one.id === action);
-        const holds = (await import("../askedFromTheCommand")).connectorNow();
         pressed.push({ card, action, chrome, through: throughNow() });
+        afterPress?.(card, action);
         return {};
       }
       case "inf:cards:reply":
@@ -120,6 +127,7 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
   pastCards = [];
+  afterPress = undefined;
   pressed = [];
   replies = [];
   said = [];
@@ -223,7 +231,9 @@ describe("pressing a card", () => {
       {
         card: "card-ship",
         action: "go",
-        chrome: { answers: [{ name: "where", values: ["staging"], changed: true }] },
+        chrome: {
+          answers: [{ name: "where", values: ["staging"], labels: ["staging"], changed: true }],
+        },
         through: "connector:chatbot",
       },
     ]);
@@ -281,6 +291,90 @@ describe("pressing a card", () => {
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("redrawn");
     expect(pressed).toEqual([]);
+    // The report's ask: "a version conflict if the card changed since it was read", carrying the card as it is now.
+    const conflict = JSON.parse(result.content[0].text);
+    expect(conflict).toMatchObject({
+      conflict: "version",
+      read: "old/l1",
+      now: { state: "open", id: "card-ship", version: "o1/l1", buttons: ["go", "merge"] },
+    });
+  });
+
+  it("answers a version conflict carrying how the card ended when it closed since it was read", async () => {
+    const connector = await connected();
+    cards = [];
+    pastCards = [
+      {
+        id: "card-ship",
+        body: "<p>Pick one.</p>",
+        ending: { how: "dismissed", at: 1_797_000_000_000, by: "captain" },
+        answers: [],
+      },
+    ];
+    const result = await call(connector, "chatbot", "choose", {
+      card: "card-ship",
+      version: "o1/l1",
+      button: "go",
+    });
+    expect(result.isError).toBe(true);
+    expect(JSON.parse(result.content[0].text)).toMatchObject({
+      conflict: "version",
+      read: "o1/l1",
+      now: { state: "closed", ending: { how: "dismissed", by: "captain" } },
+    });
+    expect(pressed).toEqual([]);
+  });
+
+  // The captain's words: "press a card's button ... and return the new card state".
+  it("answers with the card as it stands after a press that redrew it", async () => {
+    const connector = await connected();
+    afterPress = (card) => {
+      const index = cards.findIndex((one) => one.id === card);
+      cards[index] = { ...(cards[index] as (typeof cards)[number]), offerId: "o2" };
+    };
+    const result = await call(connector, "chatbot", "choose", {
+      card: "card-ship",
+      version: "o1/l1",
+      button: "go",
+      answers: [{ name: "where", values: ["prod"] }],
+    });
+    expect(JSON.parse(result.content[0].text)).toMatchObject({
+      card: "card-ship",
+      pressed: "Go",
+      now: { state: "open", version: "o2/l1", buttons: ["go", "merge"] },
+    });
+  });
+
+  it("answers a Not until press with the closed card, how it ended and when it comes back", async () => {
+    const until = { kind: "date", at: "2026-12-14T17:00:00.000Z" };
+    cards[0]?.actions.push({ id: "tomorrow", label: "Not until tomorrow", until });
+    const connector = await connected();
+    afterPress = (card, action) => {
+      cards = cards.filter((one) => one.id !== card);
+      pastCards.push({
+        id: card,
+        body: "<p>Pick one.</p>",
+        ending: {
+          how: "chose",
+          at: 1_797_000_000_000,
+          actionId: action,
+          label: "Not until tomorrow",
+          by: "captain",
+        },
+        answers: [],
+      });
+    };
+    const result = await call(connector, "chatbot", "choose", {
+      card: "card-ship",
+      version: "o1/l1",
+      button: "tomorrow",
+    });
+    expect(JSON.parse(result.content[0].text).now).toEqual({
+      state: "closed",
+      ending: { how: "chose", label: "Not until tomorrow", by: "captain" },
+      answers: [],
+      comes_back: until,
+    });
   });
 
   it("refuses files that would not fit the door's 1 MiB request", async () => {
@@ -310,6 +404,146 @@ describe("pressing a card", () => {
     expect(pressed).toEqual([]);
   });
 
+  describe("as the window's footer click sends it", () => {
+    // The captain's words: "as the main window does". The window's footer sends every
+    // question's answer, holds its default button until every required one has an answer,
+    // and sends a skippable question's Default marked skipped (frameFormScript.ts, answerOf).
+    const EXPORT_CARD = `<p>The nightly export can write to the new bucket from tonight.</p>
+<fieldset><legend>Where should tonight's export go?</legend>
+<label><input type="radio" name="target" value="new-bucket" required> The new bucket</label>
+<label><input type="radio" name="target" value="old-bucket" required> The old bucket</label>
+</fieldset>
+<fieldset><legend>Keep a copy in the old bucket for a week?</legend>
+<label><input type="radio" name="keep_copy" value="yes" data-inf-recommended> Yes, keep a copy</label>
+<label><input type="radio" name="keep_copy" value="no"> No</label>
+<label><input type="radio" name="keep_copy" value="other" data-inf-write-in> Something else</label>
+</fieldset>
+<label>Run name <input type="text" name="run_name" value="nightly-export"></label>
+<input type="hidden" name="plan" value="export-v2">`;
+
+    beforeEach(() => {
+      cards = [
+        {
+          id: "card-export",
+          title: "Start tonight's export?",
+          body: EXPORT_CARD,
+          offerId: "o1",
+          lifecycleId: "l1",
+          status: "ready",
+          actions: [
+            { id: "later", label: "Not tonight" },
+            { id: "start", label: "Start the export", default: true },
+          ],
+        },
+      ];
+    });
+
+    it("holds the default button until the required question has an answer, and presses another without it", async () => {
+      const connector = await connected();
+      const held = await call(connector, "chatbot", "choose", {
+        card: "card-export",
+        version: "o1/l1",
+        button: "start",
+      });
+      expect(held.isError).toBe(true);
+      expect(held.content[0].text).toContain("target");
+      expect(pressed).toEqual([]);
+
+      const later = await call(connector, "chatbot", "choose", {
+        card: "card-export",
+        version: "o1/l1",
+        button: "later",
+      });
+      expect(later.isError).toBeUndefined();
+      expect(pressed.map((one) => one.action)).toEqual(["later"]);
+    });
+
+    it("sends each question the program left out as the window sends it untouched", async () => {
+      const connector = await connected();
+      await call(connector, "chatbot", "choose", {
+        card: "card-export",
+        version: "o1/l1",
+        button: "start",
+        answers: [{ name: "target", values: ["new-bucket"] }],
+        words: "Watch the first run.",
+      });
+      expect(pressed[0]?.chrome).toEqual({
+        answers: [
+          { name: "target", values: ["new-bucket"], labels: ["The new bucket"], changed: true },
+          {
+            name: "keep_copy",
+            values: ["yes"],
+            labels: ["Yes, keep a copy"],
+            changed: false,
+            skipped: true,
+          },
+          { name: "run_name", values: ["nightly-export"], changed: false },
+          { name: "plan", values: ["export-v2"], changed: false },
+          { name: "anything_else", values: [], changed: true, written: "Watch the first run." },
+        ],
+      });
+    });
+
+    it("refuses an answer the window could not send", async () => {
+      const connector = await connected();
+      const unoffered = await call(connector, "chatbot", "choose", {
+        card: "card-export",
+        version: "o1/l1",
+        button: "start",
+        answers: [{ name: "target", values: ["archive"] }],
+      });
+      const written = await call(connector, "chatbot", "choose", {
+        card: "card-export",
+        version: "o1/l1",
+        button: "start",
+        answers: [{ name: "target", values: [], written: "the archive" }],
+      });
+      expect(unoffered.content[0].text).toContain("archive is not an option of target");
+      expect(written.content[0].text).toContain("target has no Something else row");
+      expect(pressed).toEqual([]);
+    });
+
+    it("lists each question's recommended and prefilled answers, and marks a button only the window presses", async () => {
+      cards[0]?.actions.push({
+        id: "settings",
+        label: "Open Settings",
+        effect: { kind: "open", target: "settings" },
+      });
+      const connector = await connected();
+      const read = JSON.parse(
+        (await call(connector, "chatbot", "card", { card: "card-export" })).content[0].text,
+      );
+      expect(read.questions).toEqual([
+        {
+          name: "target",
+          kind: "radio",
+          options: ["new-bucket", "old-bucket"],
+          writeIn: false,
+          required: true,
+        },
+        {
+          name: "keep_copy",
+          kind: "radio",
+          options: ["yes", "no"],
+          writeIn: true,
+          required: false,
+          recommended: ["yes"],
+        },
+        {
+          name: "run_name",
+          kind: "text",
+          options: [],
+          writeIn: false,
+          required: false,
+          prefilled: ["nightly-export"],
+        },
+      ]);
+      expect(
+        read.actions.map((one: { id: string; window_only?: true }) => one.window_only),
+      ).toEqual([undefined, undefined, true]);
+    });
+  });
+
   it("refuses a tool of an ability the captain did not tick", async () => {
     const connector = open();
     await connector.handle("chatbot", rpc(1, "tools/list"));
@@ -325,6 +559,40 @@ describe("pressing a card", () => {
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("was not allowed to answer");
     expect(pressed).toEqual([]);
+  });
+});
+
+// The report's ask: "If a gap is intentional, the tool descriptions should say which choices are held back and why."
+describe("what the tool descriptions tell a program", () => {
+  async function listed(service: string, abilities: string[], grants: string[]) {
+    const connector = open();
+    await connector.handle(service, rpc(1, "tools/list"));
+    connector.allow(service, [
+      { name: "abilities", values: abilities, changed: true },
+      { name: "grants", values: grants, changed: true },
+    ]);
+    const tools = JSON.parse(await connector.handle(service, rpc(2, "tools/list"))).result
+      .tools as { name: string; description: string }[];
+    return new Map(tools.map((tool) => [tool.name, tool.description]));
+  }
+
+  it("tells a program not allowed to answer why it has no choose, and names none", async () => {
+    const tools = await listed("reader", ["read", "talk"], []);
+    expect(tools.has("choose")).toBe(false);
+    expect(tools.get("card")).toContain("the captain did not allow it to answer cards");
+    expect(tools.get("card")).not.toContain("before choose");
+    expect(tools.get("talk_to_first_mate")).toContain("presses no button");
+    expect(tools.get("chat_send")).toContain("which this program may not do");
+  });
+
+  it("names the grants a program holds and the consents it would be refused", async () => {
+    const tools = await listed("presser", [...CONNECTOR_ABILITIES], ["merge"]);
+    const choose = tools.get("choose") ?? "";
+    expect(choose).toContain("this program holds merge,");
+    expect(choose).toContain("discard (dropping a change unmerged)");
+    expect(choose).not.toContain("merge (a Merge)");
+    expect(choose).toContain("window_only");
+    expect(tools.get("card")).toContain("before choose");
   });
 });
 

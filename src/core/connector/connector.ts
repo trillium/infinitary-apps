@@ -12,7 +12,7 @@ import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
-import { type ConnectorHost, ConnectorTools, ToolRefused } from "./connectorTools";
+import { type ConnectorHost, ConnectorTools, ToolConflict, ToolRefused } from "./connectorTools";
 import { ConnectorGrantRefused } from "./grants";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
 
@@ -178,13 +178,15 @@ export class Connector {
         case "tools/list": {
           const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
+          const kept = this.store.get(service);
+          const allowed = { abilities: kept?.abilities ?? [], grants: kept?.grants ?? [] };
           return reply(id, {
             result: {
               tools: this.tools.tools
-                .filter((tool) => this.store.get(service)?.abilities.includes(tool.ability))
+                .filter((tool) => allowed.abilities.includes(tool.ability))
                 .map((tool) => ({
                   name: tool.name,
-                  description: tool.description,
+                  description: this.tools.describe(tool, allowed),
                   inputSchema: z.toJSONSchema(tool.input, { io: "input" }),
                 })),
             },
@@ -206,9 +208,17 @@ export class Connector {
               !(error instanceof Error)
             )
               throw error;
-            return reply(id, {
-              result: { isError: true, content: [{ type: "text", text: error.message }] },
-            });
+            // A version conflict is read as data: the card as it is now rides the refusal.
+            const text =
+              error instanceof ToolConflict
+                ? JSON.stringify({
+                    conflict: "version",
+                    message: error.message,
+                    read: error.read,
+                    now: error.now,
+                  })
+                : error.message;
+            return reply(id, { result: { isError: true, content: [{ type: "text", text }] } });
           }
         }
         default:

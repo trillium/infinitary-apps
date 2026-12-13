@@ -143,8 +143,9 @@ export function raiseConversationCard(core: Core, command?: string) {
         body: "<p>Three berths are free on the north quay.</p>",
         actions: [{ id: "ok", label: "Looks right", default: true }],
       });
-      // A task on the board whose key the reply writes, which the phone links and opens as its record. The key comes before the long
-      // address, so it is not the last line of the sheet: XCTest read the key link there with no frame (phone run 49109629159).
+      // A task on the board whose key an earlier reply writes, which the phone links and opens as its record. The key has a
+      // reply of its own, older than the card's: written in the card's reply, XCTest read the key link with no frame or the
+      // card id came up unlinked, depending on where the key sat.
       const task = seedTask(core.services.tasks, {
         id: "phone-conversation-linked-task",
         title: "Chart the mooring berths",
@@ -152,17 +153,20 @@ export function raiseConversationCard(core: Core, command?: string) {
         shape: { kind: "research", deliverable: "answer" },
       });
       const { capture } = core.services.tasks;
-      capture.openAsk({
-        id: "reading-names-card",
-        at: Date.now(),
-        text: "Where is the mooring plan?",
-      });
-      capture.setAskReply("reading-names-card", {
-        text: `It is card ${named.id}, and card-in-front is no card. ${task.key} charts the berths. The chart catalogue is at ${THREAD_ADDRESS}.`,
-      });
-      capture.setAskDelivery("reading-names-card", "covered");
-      capture.closeAsk("reading-names-card", "closed");
-      capture.markAnswered("reading-names-card", null);
+      const answer = (id: string, at: number, question: string, reply: string) => {
+        capture.openAsk({ id, at, text: question });
+        capture.setAskReply(id, { text: reply });
+        capture.setAskDelivery(id, "covered");
+        capture.closeAsk(id, "closed");
+        capture.markAnswered(id, null);
+      };
+      answer("reading-names-key", Date.now() - 2000, "Who charts the berths?", `${task.key} charts the berths.`);
+      answer(
+        "reading-names-card",
+        Date.now(),
+        "Where is the mooring plan?",
+        `It is card ${named.id}, and card-in-front is no card. The chart catalogue is at ${THREAD_ADDRESS}.`,
+      );
       return { ...named, taskKey: task.key, taskTitle: task.title };
     }
     case "conversation-mate-card":

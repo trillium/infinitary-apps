@@ -191,21 +191,8 @@ export function phoneSentRowControls(core: Core) {
       );
       // FORK-26's reply tiles: a card the conversation message's turn showed, answered before that message exists so
       // the strip's newest round stays the message.
-      const tiled = { title: "Which caption goes under the cover?" };
-      const tiledId = core.services.supervisor.addFirstmateCard({
-        id: "phone-sent-tiled",
-        title: tiled.title,
-        body: "<p>The caption sits under the harbour entrance.</p>",
-        actions: [
-          { id: "short", label: "Short caption", default: true },
-          { id: "long", label: "Long caption" },
-        ],
-      });
-      cards.closeOut({ kind: "firstmate" }, "turn-end");
-      cards.flushBroadcast();
-      await firstmateTurn(() =>
-        core.dispatch("inf:cards:act", [tiledId, "short", "chrome", { answers: [] }]),
-      );
+      const tiled = { title: past.title };
+      const tiledId = pastId;
       const conversation = { words: "Both entrances, and the build log from this morning." };
       asks.words = await converse(conversation.words);
       const capture = core.services.tasks.capture;

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CLIENT_TOOLS } from "@shared/connector";
@@ -159,9 +159,80 @@ describe("what a client is served", () => {
     const file = join(dir, "connector", "connector.json");
     const kept = JSON.parse(readFileSync(file, "utf8"));
     kept.services[0].abilities = ["read", "answer", "talk", "run"];
+    kept.services[0].clientAbilities = ["read", "answer", "talk", "run"];
     kept.services[0].grants = ["merge"];
     writeFileSync(file, JSON.stringify(kept));
     expect(start().store.views()[0]).toMatchObject({ abilities: ["read", "answer"], grants: [] });
+  });
+});
+
+/**
+ * docs/saved-data-compatibility.md, "A connected program's one-project limit":
+ * a build from before the limit reads `abilities` and `grants` and drops every
+ * field it does not know, `project` among them, when it writes the file back.
+ */
+describe("across a switch to another build", () => {
+  const file = () => join(dir, "connector", "connector.json");
+
+  it("serves a client nothing once a build from before the limit rewrote the file", async () => {
+    await client();
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    const { project: _project, clientAbilities: _abilities, ...older } = kept.services[0];
+    writeFileSync(file(), JSON.stringify({ version: 1, services: [older] }));
+    const connector = start();
+    const listed = JSON.parse(await connector.handle("acme-client", rpc(2, "tools/list")));
+    expect(listed.result.tools).toEqual([]);
+    const read = await call(connector, "cards", {});
+    expect(read.isError).toBe(true);
+    expect(connector.store.views()[0]).toEqual(
+      expect.objectContaining({ state: "connected", abilities: [], grants: [] }),
+    );
+    expect(connector.store.views()[0]).not.toHaveProperty("project");
+  });
+
+  it("keeps a client limited with its abilities across a restart of the same build", async () => {
+    const connector = await client();
+    connector.tick("acme-client", { ability: "answer", on: false });
+    const again = start();
+    const listed = JSON.parse(await again.handle("acme-client", rpc(2, "tools/list")));
+    expect(listed.result.tools.map((one: { name: string }) => one.name).sort()).toEqual([
+      "card",
+      "card_media",
+      "cards",
+    ]);
+    expect(again.store.views()[0]).toMatchObject({
+      abilities: ["read"],
+      grants: [],
+      project: "p-acme",
+    });
+  });
+
+  it("keeps a client's abilities from a file the limit's first build wrote", () => {
+    mkdirSync(join(dir, "connector"), { recursive: true });
+    writeFileSync(
+      file(),
+      JSON.stringify({
+        version: 1,
+        services: [
+          {
+            name: "acme-client",
+            state: "connected",
+            paused: false,
+            abilities: ["read"],
+            grants: [],
+            asked: { abilities: ["read", "answer"], grants: [] },
+            project: "p-acme",
+            picks: [],
+            channels: {},
+          },
+        ],
+      }),
+    );
+    expect(start().store.views()[0]).toMatchObject({
+      abilities: ["read"],
+      grants: [],
+      project: "p-acme",
+    });
   });
 });
 

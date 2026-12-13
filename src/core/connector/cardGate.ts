@@ -4,6 +4,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskDeliveries } from "../tasks/taskDeliveries";
 import {
   ConnectorGrantRefused,
+  ConnectorOutOfScope,
   ConnectorWindowOnly,
   consentKindsOf,
   windowOnlyReason,
@@ -11,7 +12,9 @@ import {
 
 /**
  * A connected service presses a consent only on its named grant, and never a
- * window-only button (docs/connector.md, "Consents"). The card's lookups are
+ * window-only button (docs/connector.md, "Consents"). A client limited to one
+ * project presses only cards of that project's tasks, and holds no consent
+ * ("A client of one project"). The card's lookups are
  * read only for a service's press from the chrome, so they cost nothing else.
  */
 export function connectorCardGate(
@@ -24,6 +27,8 @@ export function connectorCardGate(
 ): void {
   const service = connectorNow();
   if (!service) return;
+  if (service.project !== undefined && associated?.projectId !== service.project)
+    throw new ConnectorOutOfScope(service.service, card.id);
   const windowOnly = windowOnlyReason(chosen);
   if (windowOnly) throw new ConnectorWindowOnly(service.service, card.id, windowOnly);
   if (source !== "chrome") return;

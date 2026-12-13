@@ -4328,6 +4328,7 @@
 "settingsConnectorCardNotNow" = "ليس الآن";
 "settingsConnectorCardPress" = "يمكنه الضغط من تلقاء نفسه";
 "settingsConnectorCardTitle" = "هل تسمح لـ %1$@ باستخدام Infinitary؟";
+"settingsConnectorClientOf" = "عميل %1$@: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من %2$@. لا يضغط أي موافقة.";
 "settingsConnectorGrants" = "يمكنه الضغط على: %1$@";
 "settingsConnectorIntro" = "برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.";
 "settingsConnectorKindAllows" = "نعم محفوظة كإذن";
@@ -4345,6 +4346,8 @@
 "settingsConnectorPause" = "إيقاف مؤقت";
 "settingsConnectorPaused" = "متوقف مؤقتًا";
 "settingsConnectorPick" = "أراد الضغط على %2$@، وهذا يحتاج إلى إذن %1$@";
+"settingsConnectorProject" = "تقييد بمشروع واحد";
+"settingsConnectorProjectNone" = "بلا تقييد";
 "settingsConnectorRefused" = "غير مسموح";
 "settingsConnectorRemove" = "إزالة";
 "settingsConnectorResume" = "استئناف";

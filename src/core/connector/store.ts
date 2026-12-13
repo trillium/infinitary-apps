@@ -2,6 +2,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSy
 import { dirname, join } from "node:path";
 import {
   type ChatTagKind,
+  CLIENT_ABILITIES,
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
@@ -79,6 +80,8 @@ type Service = {
   grants: ConsentKind[];
   /** What the service asked for, for the connect card's rows. */
   asked: { abilities: ConnectorAbility[]; grants: ConsentKind[] };
+  /** The one project a client is limited to; its abilities are read and answer and it holds no grant. */
+  project?: string;
   connectedAt?: number;
   lastUsedAt?: number;
   card?: string;
@@ -98,16 +101,19 @@ function serviceOf(raw: unknown): Service | undefined {
   if (typeof one.name !== "string" || !CONNECTOR_NAME.test(one.name)) return undefined;
   const state = one.state === "connected" || one.state === "refused" ? one.state : "pending";
   const asked = (one.asked ?? {}) as Record<string, unknown>;
+  const project = typeof one.project === "string" && one.project ? one.project : undefined;
   return {
     name: one.name,
     state,
     paused: one.paused === true,
-    abilities: listOf(one.abilities, CONNECTOR_ABILITIES),
-    grants: listOf(one.grants, CONSENT_KINDS),
+    // A client keeps only what its limit allows, whatever an edited file says.
+    abilities: listOf(one.abilities, project ? CLIENT_ABILITIES : CONNECTOR_ABILITIES),
+    grants: project ? [] : listOf(one.grants, CONSENT_KINDS),
     asked: {
       abilities: listOf(asked.abilities, CONNECTOR_ABILITIES),
       grants: listOf(asked.grants, CONSENT_KINDS),
     },
+    ...(project ? { project } : {}),
     ...(typeof one.connectedAt === "number" ? { connectedAt: one.connectedAt } : {}),
     ...(typeof one.lastUsedAt === "number" ? { lastUsedAt: one.lastUsedAt } : {}),
     ...(typeof one.card === "string" ? { card: one.card } : {}),
@@ -276,11 +282,21 @@ export class ConnectorStore {
   tick(name: string, tick: ConnectorTick): boolean {
     const service = this.get(name);
     if (!service || service.state !== "connected") return false;
-    if ("ability" in tick) {
+    if ("project" in tick) {
+      if (tick.project === null) delete service.project;
+      else {
+        service.project = tick.project;
+        service.abilities = [...CLIENT_ABILITIES];
+        service.grants = [];
+      }
+    } else if ("ability" in tick) {
+      if (service.project && !(CLIENT_ABILITIES as readonly string[]).includes(tick.ability))
+        return false;
       service.abilities = CONNECTOR_ABILITIES.filter((one) =>
         one === tick.ability ? tick.on : service.abilities.includes(one),
       );
     } else {
+      if (service.project) return false;
       service.grants = CONSENT_KINDS.filter((one) =>
         one === tick.grant ? tick.on : service.grants.includes(one),
       );
@@ -325,6 +341,7 @@ export class ConnectorStore {
       paused: service.paused,
       abilities: service.abilities,
       grants: service.grants,
+      ...(service.project ? { project: service.project } : {}),
       ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
       picks: service.picks,
     }));

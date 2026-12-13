@@ -5058,6 +5058,7 @@
     <string name="settingsConnectorCardNotNow">Nicht jetzt</string>
     <string name="settingsConnectorCardPress">Es darf auf eigenes Wort drücken</string>
     <string name="settingsConnectorCardTitle">%1$s die Nutzung von Infinitary erlauben?</string>
+    <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
     <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.</string>
     <string name="settingsConnectorKindAllows">Ein Ja, das als erlaubt gilt</string>
@@ -5075,6 +5076,8 @@
     <string name="settingsConnectorPause">Pausieren</string>
     <string name="settingsConnectorPaused">Pausiert</string>
     <string name="settingsConnectorPick">Wollte %2$s drücken, was die Freigabe %1$s braucht</string>
+    <string name="settingsConnectorProject">Auf ein Projekt beschränken</string>
+    <string name="settingsConnectorProjectNone">Keine Beschränkung</string>
     <string name="settingsConnectorRefused">Nicht erlaubt</string>
     <string name="settingsConnectorRemove">Entfernen</string>
     <string name="settingsConnectorResume">Fortsetzen</string>

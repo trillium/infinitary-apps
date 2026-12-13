@@ -5786,6 +5786,7 @@
     <string name="settingsConnectorCardNotNow">ليس الآن</string>
     <string name="settingsConnectorCardPress">يمكنه الضغط من تلقاء نفسه</string>
     <string name="settingsConnectorCardTitle">هل تسمح لـ %1$s باستخدام Infinitary؟</string>
+    <string name="settingsConnectorClientOf">عميل %1$s: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من %2$s. لا يضغط أي موافقة.</string>
     <string name="settingsConnectorGrants">يمكنه الضغط على: %1$s</string>
     <string name="settingsConnectorIntro">برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.</string>
     <string name="settingsConnectorKindAllows">نعم محفوظة كإذن</string>
@@ -5803,6 +5804,8 @@
     <string name="settingsConnectorPause">إيقاف مؤقت</string>
     <string name="settingsConnectorPaused">متوقف مؤقتًا</string>
     <string name="settingsConnectorPick">أراد الضغط على %2$s، وهذا يحتاج إلى إذن %1$s</string>
+    <string name="settingsConnectorProject">تقييد بمشروع واحد</string>
+    <string name="settingsConnectorProjectNone">بلا تقييد</string>
     <string name="settingsConnectorRefused">غير مسموح</string>
     <string name="settingsConnectorRemove">إزالة</string>
     <string name="settingsConnectorResume">استئناف</string>

@@ -4509,6 +4509,7 @@ settingsConnectorCardMay
 settingsConnectorCardNotNow		
 settingsConnectorCardPress		
 settingsConnectorCardTitle	service	
+settingsConnectorClientOf	project,service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
 settingsConnectorKindAllows		
@@ -4526,6 +4527,8 @@ settingsConnectorNoGrants
 settingsConnectorPause		
 settingsConnectorPaused		
 settingsConnectorPick	kind,label	
+settingsConnectorProject		
+settingsConnectorProjectNone		
 settingsConnectorRefused		
 settingsConnectorRemove		
 settingsConnectorResume		

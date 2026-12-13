@@ -65,6 +65,23 @@ A validation approval is the button of a task's requested validation permission,
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
 
+## A client of one project
+
+A connected service the captain limits to one project, with the project row in Settings, Integrations (the `project` tick of `inf:connector:allowed`), is a client.
+A client sees and presses every open card of that project's tasks, with no offer mark on each card, and a press acts at once, marked From the client's name like any service's.
+The host enforces the limit, never the program's own care:
+
+- `ConnectorStore.tick` keeps a client's abilities at `CLIENT_ABILITIES` (`read`, `answer`) and its grants empty, and refuses ticks of any other ability or consent; a file edited to say otherwise is read back the same way.
+- `Connector` lists and `ConnectorTools.call` serves only `CLIENT_TOOLS`: `card`, `cards`, `card_media`, `choose` and `done`.
+  Its `holds` answers false for every consent kind, so it is never given a grant.
+- Every read goes through `ConnectorTools.cards(service)`, which keeps the cards whose `taskId` is a task of the project on the board, and `pastOf` does the same for a past card; a task the board does not list leaves its cards out.
+  `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
+- `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
+- A client reads no task id and no author: its card reads and past cards leave them out.
+  A client never hears the chat relay's replies and reports.
+
+Removing the project from the service lifts the limit but leaves its abilities as the client had them, so the captain ticks the rest again.
+
 ## Whose change it is
 
 `asTheConnector(service, holds, work)` (`askedFromTheCommand.ts`) runs a tool; `throughNow()` then marks what it records `connector:<service>` (`Through`, `src/shared/through.ts`), and the window draws From that name.
@@ -88,7 +105,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 ## What is kept
 
-`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, last use, the presses its grants did not cover, and its channels.
+`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.

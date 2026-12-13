@@ -5240,6 +5240,7 @@
     <string name="settingsConnectorCardNotNow">Pas maintenant</string>
     <string name="settingsConnectorCardPress">Il peut appuyer, de son propre chef</string>
     <string name="settingsConnectorCardTitle">Autoriser %1$s à utiliser Infinitary ?</string>
+    <string name="settingsConnectorClientOf">Client de %1$s : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$s. N\'appuie sur aucun consentement.</string>
     <string name="settingsConnectorGrants">Peut appuyer sur : %1$s</string>
     <string name="settingsConnectorIntro">Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n\'appuie sur un consentement qu\'avec l\'autorisation que vous avez nommée.</string>
     <string name="settingsConnectorKindAllows">Un oui gardé comme autorisé</string>
@@ -5257,6 +5258,8 @@
     <string name="settingsConnectorPause">Mettre en pause</string>
     <string name="settingsConnectorPaused">En pause</string>
     <string name="settingsConnectorPick">A voulu appuyer sur %2$s, qui demande l\'autorisation %1$s</string>
+    <string name="settingsConnectorProject">Limiter à un projet</string>
+    <string name="settingsConnectorProjectNone">Aucune limite</string>
     <string name="settingsConnectorRefused">Non autorisé</string>
     <string name="settingsConnectorRemove">Retirer</string>
     <string name="settingsConnectorResume">Reprendre</string>

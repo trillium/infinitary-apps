@@ -5422,6 +5422,7 @@
     <string name="settingsConnectorCardNotNow">Не сейчас</string>
     <string name="settingsConnectorCardPress">Она может нажимать сама</string>
     <string name="settingsConnectorCardTitle">Разрешить программе %1$s использовать Infinitary?</string>
+    <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
     <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.</string>
     <string name="settingsConnectorKindAllows">«Да», сохранённое как разрешение</string>
@@ -5439,6 +5440,8 @@
     <string name="settingsConnectorPause">Пауза</string>
     <string name="settingsConnectorPaused">На паузе</string>
     <string name="settingsConnectorPick">Хотела нажать «%2$s», для этого нужно разрешение «%1$s»</string>
+    <string name="settingsConnectorProject">Ограничить проектом</string>
+    <string name="settingsConnectorProjectNone">Без ограничений</string>
     <string name="settingsConnectorRefused">Не разрешено</string>
     <string name="settingsConnectorRemove">Удалить</string>
     <string name="settingsConnectorResume">Продолжить</string>

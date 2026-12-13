@@ -4515,6 +4515,7 @@ public enum PhoneMessages {
     public static func `settingsConnectorCardNotNow`() -> String { PhoneWords.format("settingsConnectorCardNotNow", []) }
     public static func `settingsConnectorCardPress`() -> String { PhoneWords.format("settingsConnectorCardPress", []) }
     public static func `settingsConnectorCardTitle`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardTitle", [`service`]) }
+    public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
     public static func `settingsConnectorKindAllows`() -> String { PhoneWords.format("settingsConnectorKindAllows", []) }
@@ -4532,6 +4533,8 @@ public enum PhoneMessages {
     public static func `settingsConnectorPause`() -> String { PhoneWords.format("settingsConnectorPause", []) }
     public static func `settingsConnectorPaused`() -> String { PhoneWords.format("settingsConnectorPaused", []) }
     public static func `settingsConnectorPick`(`kind`: String, `label`: String) -> String { PhoneWords.format("settingsConnectorPick", [`kind`, `label`]) }
+    public static func `settingsConnectorProject`() -> String { PhoneWords.format("settingsConnectorProject", []) }
+    public static func `settingsConnectorProjectNone`() -> String { PhoneWords.format("settingsConnectorProjectNone", []) }
     public static func `settingsConnectorRefused`() -> String { PhoneWords.format("settingsConnectorRefused", []) }
     public static func `settingsConnectorRemove`() -> String { PhoneWords.format("settingsConnectorRemove", []) }
     public static func `settingsConnectorResume`() -> String { PhoneWords.format("settingsConnectorResume", []) }
@@ -11717,6 +11720,7 @@ extension PhoneWords {
         "settingsConnectorCardNotNow": [],
         "settingsConnectorCardPress": [],
         "settingsConnectorCardTitle": ["service"],
+        "settingsConnectorClientOf": ["project", "service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
         "settingsConnectorKindAllows": [],
@@ -11734,6 +11738,8 @@ extension PhoneWords {
         "settingsConnectorPause": [],
         "settingsConnectorPaused": [],
         "settingsConnectorPick": ["kind", "label"],
+        "settingsConnectorProject": [],
+        "settingsConnectorProjectNone": [],
         "settingsConnectorRefused": [],
         "settingsConnectorRemove": [],
         "settingsConnectorResume": [],

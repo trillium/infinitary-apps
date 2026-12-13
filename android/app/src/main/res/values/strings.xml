@@ -5058,6 +5058,7 @@
     <string name="settingsConnectorCardNotNow">Not now</string>
     <string name="settingsConnectorCardPress">It may press, on its own word</string>
     <string name="settingsConnectorCardTitle">Allow %1$s to use Infinitary?</string>
+    <string name="settingsConnectorClientOf">Client of %1$s: sees and presses every open card of that project\'s tasks at once, marked From %2$s. Presses no consents.</string>
     <string name="settingsConnectorGrants">May press: %1$s</string>
     <string name="settingsConnectorIntro">Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.</string>
     <string name="settingsConnectorKindAllows">A yes kept as allowed</string>
@@ -5075,6 +5076,8 @@
     <string name="settingsConnectorPause">Pause</string>
     <string name="settingsConnectorPaused">Paused</string>
     <string name="settingsConnectorPick">Wanted to press %2$s, which needs the %1$s grant</string>
+    <string name="settingsConnectorProject">Limit to a project</string>
+    <string name="settingsConnectorProjectNone">No limit</string>
     <string name="settingsConnectorRefused">Not allowed</string>
     <string name="settingsConnectorRemove">Remove</string>
     <string name="settingsConnectorResume">Resume</string>

@@ -116896,6 +116896,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allow ${service} to use Infinitary?`;
   }
+  function settingsConnectorClientOf(input2) {
+    const project = input2.project;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عميل ${project}: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من ${service}. لا يضغط أي موافقة.`;
+      case "de":
+        return `Client von ${project}: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von ${service}. Drückt keine Zustimmungen.`;
+      case "es":
+        return `Cliente de ${project}: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De ${service}. No pulsa consentimientos.`;
+      case "fr":
+        return `Client de ${project} : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De ${service}. N'appuie sur aucun consentement.`;
+      case "ja":
+        return `${project} のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。${service} からと表示されます。同意は押しません。`;
+      case "ko":
+        return `${project}의 클라이언트: 그 프로젝트 작업의 열린 카드를 모두 보고 즉시 누릅니다. ${service}에서 보낸 것으로 표시됩니다. 동의는 누르지 않습니다.`;
+      case "pt-BR":
+        return `Cliente de ${project}: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De ${service}. Não pressiona consentimentos.`;
+      case "ru":
+        return `Клиент проекта ${project}: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От ${service}. Не нажимает согласий.`;
+      case "vi":
+        return `Máy khách của ${project}: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ ${service}. Không bấm sự đồng ý nào.`;
+      case "zh-Hans":
+        return `${project} 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 ${service}。不按任何同意。`;
+      case "zh-Hant":
+        return `${project} 的用戶端：可查看並按下該專案任務的每張未結卡片，立即生效，標示為來自 ${service}。不按任何同意。`;
+      case "en-XA":
+        return `[Çļîéñţ öƒ ${project}: šééš áñð þŕéššéš éṽéŕý öþéñ çáŕð öƒ ţĥáţ þŕöĵéçţ'š ţášķš áţ öñçé, ɱáŕķéð Ƒŕöɱ ${service}. Þŕéššéš ñö çöñšéñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Client of ‬${project}‮: sees and presses every open card of that project's tasks at once, marked From ‬${service}‮. Presses no consents.‬`;
+    }
+    return `Client of ${project}: sees and presses every open card of that project's tasks at once, marked From ${service}. Presses no consents.`;
+  }
   function settingsConnectorGrants(input2) {
     const kinds = input2.kinds;
     switch (currentLanguage()) {
@@ -117426,6 +117459,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wanted to press ‬${label}‮, which needs the ‬${kind}‮ grant‬`;
     }
     return `Wanted to press ${label}, which needs the ${kind} grant`;
+  }
+  function settingsConnectorProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقييد بمشروع واحد`;
+      case "de":
+        return `Auf ein Projekt beschränken`;
+      case "es":
+        return `Limitar a un proyecto`;
+      case "fr":
+        return `Limiter à un projet`;
+      case "ja":
+        return `プロジェクトに限定`;
+      case "ko":
+        return `프로젝트로 제한`;
+      case "pt-BR":
+        return `Limitar a um projeto`;
+      case "ru":
+        return `Ограничить проектом`;
+      case "vi":
+        return `Giới hạn trong một dự án`;
+      case "zh-Hans":
+        return `限定一个项目`;
+      case "zh-Hant":
+        return `限定一個專案`;
+      case "en-XA":
+        return `[Ļîɱîţ ţö á þŕöĵéçţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Limit to a project‬`;
+    }
+    return `Limit to a project`;
+  }
+  function settingsConnectorProjectNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا تقييد`;
+      case "de":
+        return `Keine Beschränkung`;
+      case "es":
+        return `Sin límite`;
+      case "fr":
+        return `Aucune limite`;
+      case "ja":
+        return `制限なし`;
+      case "ko":
+        return `제한 없음`;
+      case "pt-BR":
+        return `Sem limite`;
+      case "ru":
+        return `Без ограничений`;
+      case "vi":
+        return `Không giới hạn`;
+      case "zh-Hans":
+        return `不限定`;
+      case "zh-Hant":
+        return `不限定`;
+      case "en-XA":
+        return `[Ñö ļîɱîţ ~~~]`;
+      case "ar-XB":
+        return `‮No limit‬`;
+    }
+    return `No limit`;
   }
   function settingsConnectorRefused() {
     switch (currentLanguage()) {
@@ -209013,6 +209108,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorCardNotNow,
     settingsConnectorCardPress,
     settingsConnectorCardTitle,
+    settingsConnectorClientOf,
     settingsConnectorGrants,
     settingsConnectorIntro,
     settingsConnectorKindAllows,
@@ -209030,6 +209126,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorPause,
     settingsConnectorPaused,
     settingsConnectorPick,
+    settingsConnectorProject,
+    settingsConnectorProjectNone,
     settingsConnectorRefused,
     settingsConnectorRemove,
     settingsConnectorResume,
@@ -214926,6 +215024,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorCardNotNow": [],
     "settingsConnectorCardPress": [],
     "settingsConnectorCardTitle": ["service"],
+    "settingsConnectorClientOf": ["project", "service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
     "settingsConnectorKindAllows": [],
@@ -214943,6 +215042,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorPause": [],
     "settingsConnectorPaused": [],
     "settingsConnectorPick": ["kind", "label"],
+    "settingsConnectorProject": [],
+    "settingsConnectorProjectNone": [],
     "settingsConnectorRefused": [],
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],

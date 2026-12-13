@@ -54,6 +54,9 @@ struct PhoneLinkedLine: View {
     var openTask: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var choosing = false
+    /// Bound like every other focusable row on the phone (`PhoneComputerPage`'s): without a focus binding the line took no
+    /// Tab on an iPad in the Conversation sheet.
+    @FocusState private var ringed: Bool
     @Environment(\.openURL) private var openURL
 
     private func openCard(_ id: String) {
@@ -103,8 +106,9 @@ struct PhoneLinkedLine: View {
             // An iPad keyboard cannot reach a link inside text, so a line that holds a link is itself one Tab stop:
             // Return opens it, or asks which when the line holds several (docs/keyboard.md, "A new feature").
             .focusable(!items.isEmpty)
-            .onKeyPress(.return) {
-                guard !items.isEmpty else { return .ignored }
+            .focused($ringed)
+            .onKeyPress(keys: [.return], phases: .down) { press in
+                guard !items.isEmpty, press.modifiers.isDisjoint(with: [.command, .option, .control]) else { return .ignored }
                 if items.count == 1 { follow(items[0]) } else { choosing = true }
                 return .handled
             }

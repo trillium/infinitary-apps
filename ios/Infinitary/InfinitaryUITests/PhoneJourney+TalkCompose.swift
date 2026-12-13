@@ -304,7 +304,9 @@ extension PhoneJourney {
                 // with links: the task's key, the card beside a web address, then the card alone. Tab rings the first and Down
                 // moves to the second, so Return's choice is the proof that the ring stood on it.
                 app.typeKey("\t", modifierFlags: [])
+                picture("conversation-line-after-tab")
                 app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+                picture("conversation-line-after-down")
                 // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
                 // LF is the physical Return key; the typist sends no HID event for CR (pressPhoneKey's note).
                 app.typeKey("\n", modifierFlags: [])

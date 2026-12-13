@@ -4,8 +4,8 @@
       "id": "card-ids-as-links",
       "kind": "feature",
       "area": "cards",
-      "title": "Card ids in the conversation open the card, on iPhone, iPad and Mac",
-      "body": "When the first mate names a card by its id in the conversation or in a card's thread, the id is now a link. Tap it on iPhone or iPad, or click it or press Enter on a Mac, and the card comes forward, comes back from aside, or opens as a past card. The conversation's words also link web addresses and, on the Mac, task keys, as a card's thread already did.",
+      "title": "Card ids in the Conversation and card threads open the card, on iPhone, iPad, Mac and the web view",
+      "body": "When the first mate or a crewmate names a card by its id in the Conversation or in a card's thread, and the computer keeps that card, the id is now a link. Tap it on iPhone or iPad, or click it or press Enter on a Mac or in the web view, and the card comes forward, comes back from aside, or opens as a past card. The same words link web addresses and the keys of tasks, and a task key opens its record. An id the computer keeps no card for stays plain text.",
       "docsSite": [
         "iphone-and-ipad"
       ],

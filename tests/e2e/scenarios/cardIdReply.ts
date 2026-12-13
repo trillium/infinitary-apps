@@ -13,9 +13,7 @@ export const cardIdTarget = { id: "" };
 
 export const cardIdReply: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }): ScenarioAnswer | undefined => {
+  ({ isFirstmate, wantsStream, latestUserTail }): ScenarioAnswer | undefined => {
     if (!isFirstmate || !wantsStream || !latestUserTail.includes(CARD_ID_ASK)) return undefined;
-    return hasToolResults
-      ? { text: `The chart is on ${cardIdTarget.id}, and ${NOT_A_CARD} is only a phrase.` }
-      : { calls: [{ name: "emote", args: { emote: "salute" } }] };
+    return { text: `The chart is on ${cardIdTarget.id}, and ${NOT_A_CARD} is only a phrase.` };
   };

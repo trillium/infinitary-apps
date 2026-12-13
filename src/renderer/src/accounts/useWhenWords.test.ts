@@ -87,6 +87,15 @@ describe("a row's Use when words", () => {
     expect(whyWords(allowed, undefined, false, "slow")).toBe(
       "Its rules allow it now. My tool did not answer within 2 seconds, so the usual ranking decides.",
     );
+    expect(whyWords(allowed, undefined, false, "silent")).toBe(
+      "Its rules allow it now. My tool gave no answer, so the usual ranking decides.",
+    );
+    expect(whyWords(allowed, undefined, false, "failed")).toBe(
+      "Its rules allow it now. My tool failed, so the usual ranking decides.",
+    );
+    expect(whyWords(allowed, undefined, false, "refused")).toBe(
+      "Its rules allow it now. My tool is not used as saved, so the usual ranking decides.",
+    );
     expect(whyWords(allowed, undefined, false, "answered")).toBe("Its rules allow it now.");
     const rule = { use: "rules" as const, when: [{ k: "tool" as const }] };
     const unlisted = {

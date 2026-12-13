@@ -1,7 +1,7 @@
 # A connected program reads and moves the cards each screen shows
 
-- Status: kept (compared with upstream main 7fdd090c2)
-- Commits: none yet; the commit that lands this change is named here once it lands
+- Status: kept (compared with upstream main 7fdd090c2, and with upstream main e217a3e23 and release v0.8.18 3941e74d6)
+- Commits: `762d55bea`
 - Upstream change: none
 - Present in the tree: `src/core/devices/screens.ts` `src/shared/screens.ts` `docs/screens.md` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift`
 
@@ -20,6 +20,8 @@ src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connector
 ## Checked against upstream
 
 Upstream has no connector, so nothing there reads or moves screens; upstream's card stack and phone deck draw no program's press.
+
+Upstream main e217a3e23 and v0.8.18 still have no src/core/connector, src/core/devices/screens.ts, src/shared/screens.ts or `screens` contract change, and no `show_card`.
 
 ## For the merge
 

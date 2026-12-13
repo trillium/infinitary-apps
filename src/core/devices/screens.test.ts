@@ -107,6 +107,20 @@ describe("the screens a program reads", () => {
     expect(kept.list().map((one) => one.screen)).toEqual(["window-c"]);
   });
 
+  // Review of FORK-403: a window that asks its first mate directly is its own viewer, which the app
+  // says is gone once per page, so each page's screen must leave when that page goes.
+  it("drops the screen of a window that asks directly each time one of its pages goes", () => {
+    const { kept } = screens();
+    const window = connection();
+    kept.shown(window, undefined, { screen: "window-a", card: "card-release", visible: true });
+    window.drop();
+    expect(kept.list()).toEqual([]);
+    kept.shown(window, undefined, { screen: "window-d", card: "card-deploy", visible: true });
+    expect(kept.list().map((one) => one.screen)).toEqual(["window-d"]);
+    window.drop();
+    expect(kept.list()).toEqual([]);
+  });
+
   it("wakes a program waiting after a revision once a screen shows another card", async () => {
     const { kept } = screens();
     const window = connection();

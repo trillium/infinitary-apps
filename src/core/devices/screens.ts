@@ -176,6 +176,8 @@ export class Screens {
   }
 
   private gone(viewer: BrowserViewer): void {
+    // A window's viewer outlives its page and is heard going once per page; its next page's first word listens again.
+    this.heard.delete(viewer);
     let dropped = false;
     for (const [screen, entry] of this.entries)
       if (entry.viewer === viewer) {

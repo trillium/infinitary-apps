@@ -174,16 +174,22 @@ export function wordOf(task: PanelTaskRow): string {
   return "";
 }
 
-/** The time a snoozed card returns: the clock today, with the day beyond it. */
+/**
+ * The time a snoozed card returns: the clock today, the weekday within a week,
+ * the date beyond it; the list and command search say it the same way
+ * (`snoozeWords.ts`), which the panel's bundle cannot import.
+ */
 function snoozedWhen(until: number, now = Date.now()): string {
   const day = new Date(now);
   day.setHours(0, 0, 0, 0);
   const at = new Date(until);
   // The frame document's language, as the panel's own messages read it.
   const locale = (typeof document === "undefined" ? "" : document.documentElement.lang) || "en";
-  return until < day.getTime() + 24 * 3_600_000
-    ? at.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" })
-    : at.toLocaleString(locale, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const clock = { hour: "numeric", minute: "2-digit" } as const;
+  if (until < day.getTime() + 24 * 3_600_000) return at.toLocaleTimeString(locale, clock);
+  return until < day.getTime() + 6 * 24 * 3_600_000
+    ? at.toLocaleString(locale, { weekday: "short", ...clock })
+    : at.toLocaleString(locale, { month: "short", day: "numeric", ...clock });
 }
 
 /** What a resting row's posture says of who holds its next move. */

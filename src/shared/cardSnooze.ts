@@ -103,7 +103,7 @@ export function snoozeTime(
   request: SnoozeRequest,
   now: number,
 ): { at: number } | { refusal: string } {
-  // i18n-exempt: answered to a terminal or the first mate's tools, never drawn in the window
+  // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
   const refusals = {
     zone: "That time zone is not one this computer knows.",
     tonight: "Tonight is offered only from 4:00 AM until 8:00 PM; choose 1 hour or tomorrow.",
@@ -144,7 +144,7 @@ export function parseSnoozeUntil(text: string, zone: string): SnoozeRequest | { 
     if (isTimeZone(zone)) return { at: instantOf(wall, zone) };
   }
   const at = withOffset ? Date.parse(text.trim()) : Number.NaN;
-  // i18n-exempt: answered to a terminal, never drawn in the window
+  // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
   if (Number.isNaN(at))
     return {
       refusal: "--until takes 1h, tonight, tomorrow or a date and time such as 2026-12-14T09:00.",

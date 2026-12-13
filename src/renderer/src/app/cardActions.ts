@@ -981,7 +981,13 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         noteCardPress([cardId]);
         const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const result = await window.infinitary.cards.snooze(cardId, { choice, zone });
-        if (result.refusal) throw new Error(result.refusal);
+        // The home's refusal is English; the window words it from what it asked.
+        if (result.refusal)
+          throw new Error(
+            choice === "tonight"
+              ? m.refuseTonightIsOfferedUntil8()
+              : m.refuseOnlyAnOpenCardCanBeSnoozed(),
+          );
       } catch (error) {
         set((s) => ({
           cardActionErrors: {

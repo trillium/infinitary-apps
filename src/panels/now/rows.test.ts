@@ -355,6 +355,18 @@ describe("the Tasks panel's rows", () => {
     expect(projectNameOf(current, task({ projectId: "gone" }))).toBe("");
   });
 
+  // FORK-440: a snoozed card's row says when it returns, with the date once it is past a week.
+  it("says when a snoozed card returns: the clock today, the date past a week", () => {
+    const row = (until: number) =>
+      wordOf(task({ id: "minimized:c", key: "", minimizedCardId: "c", snoozedUntil: until }));
+    const soon = new Date();
+    soon.setHours(soon.getHours() + 1);
+    expect(row(soon.getTime())).toMatch(/^Snoozed until \d{1,2}:\d{2}/);
+    const later = Date.now() + 20 * 24 * 3_600_000;
+    const date = new Date(later).toLocaleDateString("en", { month: "short", day: "numeric" });
+    expect(row(later)).toContain(date);
+  });
+
   // INF-8452's review: the captain's answer "Show it under Working, marked
   // first mate, Start off" names the row's mark as well as its group.
   it("marks a task assigned to the first mate, handed or not, with the words first mate", () => {

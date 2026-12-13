@@ -994,9 +994,12 @@ export class CardService {
         : undefined;
     const answered = question !== undefined && answersMessage === question.id;
     const settles = answered || (!interim && !asking);
-    if (who === "firstmate" && settles && !contributed) this.setMinimized(cardId, false);
-    if (who === "crewmate" && settles && !contributed) this.backAtTurnEnd(cardId);
-    if (answered && contributed) this.setMinimized(cardId, false);
+    // A snoozed card comes back when it is due, whoever writes (docs/card-threads.md, "Snooze").
+    const snoozed = this.cards.get(cardId)?.snoozedUntil !== undefined;
+    if (who === "firstmate" && settles && !contributed && !snoozed)
+      this.setMinimized(cardId, false);
+    if (who === "crewmate" && settles && !contributed && !snoozed) this.backAtTurnEnd(cardId);
+    if (answered && contributed && !snoozed) this.setMinimized(cardId, false);
     const card = this.cards.get(cardId);
     // The captain writes about the version the stage shows him; an author,
     // or the host's line for its revision, about the newest one it wrote.
@@ -1151,18 +1154,18 @@ export class CardService {
   /**
    * Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
    * card leaves the stack as a minimized one does and carries `until`.
-   * Snoozing again replaces the time. Answers a refusal, or undefined once
-   * it is snoozed; an ended card, which its author closed, takes none.
+   * Snoozing again replaces the time. Answers the time it returns, or a
+   * refusal: an ended card, which its author closed, takes none.
    */
   snooze(cardId: string, request: SnoozeRequest): { until: number } | { refusal: string } {
-    // i18n-exempt: answered to the terminal and the first mate's tools, never drawn in the window
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
     const refuse = (refusal: string) => ({ refusal });
     const card = this.cards.get(cardId);
-    // i18n-exempt: answered to the terminal and the first mate's tools, never drawn in the window
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
     if (!card) return refuse(`No open card ${cardId}.`);
-    // i18n-exempt: answered to the terminal and the first mate's tools, never drawn in the window
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
     if (card.ended) return refuse("This card ended; there is nothing to snooze.");
-    // i18n-exempt: answered to the terminal and the first mate's tools, never drawn in the window
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
     if (!onStage(card))
       return refuse("This card is not on the stack yet; it can be snoozed once it shows.");
     const timed = snoozeTime(request, this.host.now());
@@ -1185,7 +1188,14 @@ export class CardService {
     for (const card of [...this.cards.values()]) {
       if (!card.snoozedUntil || card.snoozedUntil > now) continue;
       const { minimized: _aside, snoozedUntil: _due, ...rest } = card;
-      this.saveCard({ ...rest, priority: this.topPriority(card.priority) });
+      const back = { ...rest, priority: this.topPriority(card.priority) };
+      this.saveCard(back);
+      // A fresh availability makes the returned version an update the captain has not seen,
+      // so the stack marks it new and a phone push for it is not withdrawn as already read.
+      this.evidence.noteStage({ head: back, shown: back }, "restore", {
+        source: "host",
+        answer: true,
+      });
       moved = true;
     }
     if (!moved) return;

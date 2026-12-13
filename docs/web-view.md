@@ -65,6 +65,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
 - **What a page may ask.**
   A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
+  A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
   The channels that are this computer's window's own (windows, system dialogs, folder pickers, microphone, Reset, Quit, joining another Mac) are answered with what a browser can honestly say, or refused with "This is not available in the web view".
@@ -92,7 +93,6 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The view switch rests open.**
   On such a device the card view switch beside the pager shows every view it offers, its track and the lit view on its circle at all times (`ViewSegments` in `CardStack.tsx`), where a computer shows only the lit view until the pointer or the keyboard comes to it: a finger enters the switch only while it is down, so the other views would show only during a tap.
 - **A list row's quick actions rest shown.**
-  A view that only watches refuses Snooze as it refuses Put aside (`inf:cards:snooze`, `changesOff`); a page that changes things reaches it through the same minus and key as the Mac.
   On such a device a card list row shows its Put aside minus, and a note's check, in place of the time it arrived at all times (`data-card-list-touch` in `CardList.tsx`, `cardList.css`), where a computer shows them only under the pointer: no pointer rests on a row there, and buttons hidden under the time would still take a tap where it reads, putting a card aside or marking a note done unseen.
 - **A wide table scrolls inside its card.**
   On such a device a table in a card's body takes the width of its content and scrolls sideways inside the body (`FRAME_BASE_STYLE`), where it was cut at the body's edge.

@@ -353,7 +353,7 @@ The main process's own commands, the size keys, are never refused by the page.
   On an empty stage it brings back every card put aside; cards the project focus holds back are neither put aside nor brought back.
   It refuses while Settings is open, in a view with changes off, and when no card is shown or put aside.
   A ⌥-click on a card's minus or a click on the resting list title bar's minus puts every card aside too, and the minus's label says so.
-- `cards.snooze`, Snooze card (⇧⌘S), opens a menu of times (1 hour, Tonight, Tomorrow, each with the clock time it brings the card back) on the shown card, or on the list's lit row, over the card's minus; ↑ and ↓ move, Enter picks and Esc closes.
+- `cards.snooze`, Snooze card (⇧⌘S), opens a menu of times (1 hour, Tonight, Tomorrow, each with the clock time it brings the card back) on the shown card, or on the list's lit row, over the card's minus; ↑ and ↓ move, Enter picks, 1 to 3 pick the time at that place in the list and Esc closes.
   `cards.snooze-hour`, `cards.snooze-tonight` and `cards.snooze-tomorrow` take a time with no menu and no default key, so `window run` and a voice command reach each by id.
   All four are risk `view`; they refuse while Settings is open, with no card shown, on a record or a window panel or an ended card, and in a view with changes off, and Tonight also refuses from 8:00 PM until 4:00 AM (`docs/card-threads.md`, "Snooze").
   Holding or right-clicking a card's minus opens the same menu.

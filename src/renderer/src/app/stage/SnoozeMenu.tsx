@@ -1,6 +1,7 @@
 import { type SnoozeChoice, snoozeAt, snoozeOffered } from "@shared/cardSnooze";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { useEffect } from "react";
 import { PointMenu } from "../../design/core/PointMenu";
 import { useShellStore } from "../store";
 
@@ -33,6 +34,23 @@ export function SnoozeMenu() {
         if (open) void snoozeCard(open.cardId, choice);
       },
     };
+  });
+  // 1 to 3 pick the nth time offered, as the menu's rows read top to bottom.
+  const picks = items.map((item) => item.onSelect);
+  const cardOpen = open !== null && open !== undefined;
+  useEffect(() => {
+    if (!cardOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const pick = /^[1-9]$/.test(event.key) ? picks[Number(event.key) - 1] : undefined;
+      if (!pick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      pick();
+      close();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   });
   return (
     <PointMenu label={m.uiSnoozeMenuLabel()} items={items} at={open?.at ?? null} onClose={close} />

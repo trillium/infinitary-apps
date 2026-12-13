@@ -25,14 +25,14 @@ export type CardSize = {
     "data-key-command"?: AnyCommandId | undefined;
   };
   /**
-   * Put every card aside (INF-4002): what a click on the minus does with ⌥
-   * (Alt) held, as ⌥ on a Mac window's own minimize does to every window.
-   */
-  /**
    * Snooze (docs/card-threads.md, "Snooze"): the minus held down or right-clicked
    * opens the time menu at the press. Absent where the entry takes no snooze.
    */
   snooze?: (at: { x: number; y: number }) => void;
+  /**
+   * Put every card aside (INF-4002): what a click on the minus does with ⌥
+   * (Alt) held, as ⌥ on a Mac window's own minimize does to every window.
+   */
   minimizeAll?: {
     run: () => void;
     keys?: string | undefined;

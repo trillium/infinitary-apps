@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { snoozeOffered } from "../../src/shared/cardSnooze";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { SHOWN_ENTRY, showCard, shownCard } from "./stack";
@@ -9,7 +10,7 @@ import { pressWindowKey } from "./windowKeys";
 /**
  * FORK-440 (the captain: "snooze a card until later, get it out of the
  * stack ... and it comes back when due"): ⇧⌘S opens the time menu on the
- * shown card, 1 hour snoozes it, ⌥⇧⌘M on an empty stack leaves it asleep,
+ * shown card, 1 picks 1 hour, a right-click on the minus opens it too, ⌥⇧⌘M on an empty stack leaves it asleep,
  * and a start after its time brings it back on top.
  * Data: two first mate cards in a private home. Signal: the stage's entries
  * and the saved cards' put-aside and snooze fields. Hidden Electron with the
@@ -71,19 +72,31 @@ test("⇧⌘S snoozes the shown card for an hour, and it returns on top once its
   const first = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = first;
-    await test.step("⇧⌘S opens the time menu and 1 hour puts the card aside until then", async () => {
+    await test.step("⇧⌘S opens the time menu and the 1 key picks 1 hour, which puts the card aside until then", async () => {
       await showCard(page, DECISION);
       const before = Date.now();
       await pressWindowKey(app, "s", ["meta", "shift"]);
       const menu = page.getByRole("menu", { name: "Snooze card until" });
       await expect(menu).toBeVisible();
-      await expect(menu.getByRole("menuitem")).toHaveCount(3);
-      await menu.getByRole("menuitem", { name: /^1 hour/ }).click();
+      // Tonight is offered from 4:00 AM to 8:00 PM, so the count follows the clock.
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      await expect(menu.getByRole("menuitem")).toHaveCount(snoozeOffered(Date.now(), zone).length);
+      await page.keyboard.press("1");
       await expect(shownCard(page, DECISION)).toBeHidden();
       await expect.poll(async () => (await saved(page))["launch-choice"]?.minimized).toBe(true);
       const until = (await saved(page))["launch-choice"]?.snoozedUntil as number;
       expect(until).toBeGreaterThanOrEqual(before + 3_600_000);
       expect(until).toBeLessThanOrEqual(Date.now() + 3_600_000);
+    });
+
+    await test.step("a right-click on the minus opens the same menu, and Esc closes it with the card still shown", async () => {
+      await showCard(page, NOTE);
+      await page.locator(`${SHOWN_ENTRY} [data-card-leave]`).first().click({ button: "right" });
+      const menu = page.getByRole("menu", { name: "Snooze card until" });
+      await expect(menu).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+      await expect(shownCard(page, NOTE)).toBeVisible();
     });
 
     await test.step("⌥⇧⌘M puts the other card aside and brings back only it, never the snoozed one", async () => {

@@ -57,7 +57,7 @@ describe("snoozing a card", () => {
     expect(onStage(card)).toBe(true);
     const hold = stackHold(card, {});
     expect(hold).toEqual({ why: "aside", until: card.snoozedUntil });
-    expect(stackHoldWords(hold!, () => "")).toBe(
+    expect(stackHoldWords(hold as NonNullable<typeof hold>, () => "")).toBe(
       "snoozed by the captain until 2026-12-14T05:00:00.000Z: off their stack until then; it comes back on its own, and you bring it back early only when the captain asks",
     );
     expect(w.make().get(w.id)).toMatchObject({ minimized: true, snoozedUntil: card.snoozedUntil });
@@ -68,6 +68,11 @@ describe("snoozing a card", () => {
     const w = world();
     const other = w.cards.emitCrewmateCard("launch", { ...decision, id: "second-choice" }, "m");
     w.cards.closeOut({ kind: "crewmate", taskId: "launch" }, "idle");
+    // The usual case: the captain looked at the card, then snoozed it.
+    const shown = () => w.cards.snapshot().find((card) => card.id === w.id) as Card;
+    const looked = shown();
+    w.cards.seenUpdate(w.id, looked.lifecycleId as string, looked.currentUpdateId as string);
+    expect(shown().currentUpdateSeen).toBe(true);
     w.cards.snooze(w.id, { choice: "hour", zone: LA });
     const due = START + HOUR;
     w.at(due - 1);
@@ -79,13 +84,14 @@ describe("snoozing a card", () => {
     expect(back.minimized).toBeUndefined();
     expect(back.snoozedUntil).toBeUndefined();
     expect(back.priority).toBeGreaterThan((w.cards.get(other) as Card).priority);
+    expect(shown().currentUpdateSeen).toBe(false);
     // A restart reads the same: nothing is left snoozed.
     expect(w.make().get(w.id)).toMatchObject({ priority: back.priority });
     expect(w.make().get(w.id)?.snoozedUntil).toBeUndefined();
     w.cards.dispose();
   });
 
-  it("keeps the snooze through its author's revision and answer, and ends it when the captain brings the card back", () => {
+  it("keeps the snooze through its author's revision and its first mate's and crewmate's thread lines, and ends it when the captain brings the card back", () => {
     const w = world();
     w.cards.snooze(w.id, { choice: "tomorrow", zone: LA });
     const until = w.cards.get(w.id)?.snoozedUntil;
@@ -101,6 +107,10 @@ describe("snoozing a card", () => {
       minimized: true,
       snoozedUntil: until,
     });
+    w.cards.addMessage(w.id, "firstmate", "Signed in; go on to step 2.");
+    w.cards.addMessage(w.id, "crewmate", "Done with the review.");
+    w.cards.closeOut({ kind: "crewmate", taskId: "launch" }, "report");
+    expect(w.cards.get(w.id)).toMatchObject({ minimized: true, snoozedUntil: until });
     w.cards.setMinimized(w.id, false);
     expect(w.cards.get(w.id)?.minimized).toBeUndefined();
     expect(w.cards.get(w.id)?.snoozedUntil).toBeUndefined();
@@ -116,6 +126,18 @@ describe("snoozing a card", () => {
       refusal: "No open card no-such-card.",
     });
     expect(w.cards.snooze(w.id, { at: START - 1 })).toEqual({ refusal: "That time has passed." });
+    w.cards.dispose();
+  });
+
+  it("refuses an author's button named snooze, which is the app's own", () => {
+    const w = world();
+    expect(() =>
+      w.cards.emitCrewmateCard(
+        "launch",
+        { ...decision, id: "own-snooze", actions: [{ id: "snooze", label: "Later" }] },
+        "m",
+      ),
+    ).toThrow('Card refused: action id "snooze" belongs to the app');
     w.cards.dispose();
   });
 });

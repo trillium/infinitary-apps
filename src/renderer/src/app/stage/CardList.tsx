@@ -814,12 +814,31 @@ export function AsideRow({
         <RowPriority facts={row} />
         <RowKey facts={row} />
       </span>
-      <span style={{ ...titleLine(phone), fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {row.title}
-        {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+      <span
+        style={{
+          ...titleLine(phone),
+          fontSize: "var(--text-sm)",
+          color: "var(--fg-2)",
+          // The title is cut first, so the time a snoozed card returns stays whole.
+          ...(card.snoozedUntil !== undefined && !phone
+            ? { display: "flex", gap: "var(--space-2)", overflow: "hidden", textOverflow: "clip" }
+            : {}),
+        }}
+      >
+        <span
+          style={
+            card.snoozedUntil !== undefined && !phone ? { ...ellipsis, minWidth: 0 } : undefined
+          }
+        >
+          {row.title}
+          {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+        </span>
         {card.snoozedUntil !== undefined && (
-          <span data-list-snoozed="" style={{ color: "var(--fg-3)" }}>
-            {`  ${snoozedUntilWords(card.snoozedUntil)}`}
+          <span
+            data-list-snoozed=""
+            style={{ color: "var(--fg-3)", flexShrink: 0, whiteSpace: "nowrap" }}
+          >
+            {snoozedUntilWords(card.snoozedUntil)}
           </span>
         )}
       </span>

@@ -75,6 +75,7 @@ import {
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
   CARD_PROJECTS,
+  CARD_SNOOZE,
   cardPushFor,
   carriesFileKinds,
   decisionsFor,
@@ -717,6 +718,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
         // An older desktop reads a card strictly; a phone without the change ignores the field.
         projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
+        // An older desktop reads a card strictly; a phone without the change ignores the field.
+        snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -1014,6 +1017,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           planSteps: false,
           askedReplied: false,
           projects: false,
+          snooze: false,
         },
         sharedCards: false,
         actionReads: {

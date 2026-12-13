@@ -1557,6 +1557,7 @@
     <string name="crewmateQueued">排队中</string>
     <string name="crewmateReport">汇报</string>
     <string name="crewmateRoutedAgain">%1$s 已不在设置中的任何级别里，所以这个任务现在改用 %2$s</string>
+    <string name="crewmateRoutedByRule">%1$s 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 %2$s</string>
     <string name="crewmateRunning">运行中…</string>
     <string name="crewmateSendsTo">发给船员</string>
     <string name="crewmateShowCard">显示卡片</string>
@@ -1579,7 +1580,9 @@
     <string name="crewmateUnreadable">无法读取这名船员的对话。</string>
     <string name="crewmateWaiting">等你处理</string>
     <string name="crewmateWaitsForModel">%1$s 已不在设置中的任何级别里，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手</string>
+    <string name="crewmateWaitsForModelByRule">%1$s 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手</string>
     <string name="crewmateWaitsForUpdate">%2$s 已不在设置中的任何级别里，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s 的“使用时机”规则现在不允许使用它，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWorking">处理中…</string>
     <string name="devicesAbilityCardControlOff">在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允许 %1$s 控制你的大副？</string>

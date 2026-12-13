@@ -451,6 +451,19 @@ describe("the shared task facts", () => {
     ]);
   });
 
+  it("lists no skipped model beside a model the captain named or pinned", () => {
+    const hours = { k: "hours", from: 23, to: 7, days: "every" } as const;
+    for (const decidedBy of ["named", "pinned"] as const) {
+      const choice: ModelChoice = {
+        decidedBy,
+        floorPercent: 10,
+        candidates: [],
+        ruledOut: [{ model: "fm-mock/mock-1", by: hours }],
+      };
+      expect(taskFactsOf(detail({ modelChoice: choice }), names).why?.skipped).toEqual([]);
+    }
+  });
+
   it("names a branch on a plain Git host, and the checks before any change", () => {
     expect(
       taskFactsOf(

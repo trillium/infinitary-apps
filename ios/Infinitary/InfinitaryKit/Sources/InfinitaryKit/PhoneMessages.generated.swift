@@ -1434,6 +1434,7 @@ public enum PhoneMessages {
     public static func `crewmateQueued`() -> String { PhoneWords.format("crewmateQueued", []) }
     public static func `crewmateReport`() -> String { PhoneWords.format("crewmateReport", []) }
     public static func `crewmateRoutedAgain`(`left`: String, `model`: String) -> String { PhoneWords.format("crewmateRoutedAgain", [`left`, `model`]) }
+    public static func `crewmateRoutedByRule`(`left`: String, `model`: String) -> String { PhoneWords.format("crewmateRoutedByRule", [`left`, `model`]) }
     public static func `crewmateRunning`() -> String { PhoneWords.format("crewmateRunning", []) }
     public static func `crewmateSendsTo`() -> String { PhoneWords.format("crewmateSendsTo", []) }
     public static func `crewmateShowCard`() -> String { PhoneWords.format("crewmateShowCard", []) }
@@ -1456,7 +1457,9 @@ public enum PhoneMessages {
     public static func `crewmateUnreadable`() -> String { PhoneWords.format("crewmateUnreadable", []) }
     public static func `crewmateWaiting`() -> String { PhoneWords.format("crewmateWaiting", []) }
     public static func `crewmateWaitsForModel`(`left`: String) -> String { PhoneWords.format("crewmateWaitsForModel", [`left`]) }
+    public static func `crewmateWaitsForModelByRule`(`left`: String) -> String { PhoneWords.format("crewmateWaitsForModelByRule", [`left`]) }
     public static func `crewmateWaitsForUpdate`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdate", [`computer`, `left`]) }
+    public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
@@ -8688,6 +8691,7 @@ extension PhoneWords {
         "crewmateQueued": [],
         "crewmateReport": [],
         "crewmateRoutedAgain": ["left", "model"],
+        "crewmateRoutedByRule": ["left", "model"],
         "crewmateRunning": [],
         "crewmateSendsTo": [],
         "crewmateShowCard": [],
@@ -8710,7 +8714,9 @@ extension PhoneWords {
         "crewmateUnreadable": [],
         "crewmateWaiting": [],
         "crewmateWaitsForModel": ["left"],
+        "crewmateWaitsForModelByRule": ["left"],
         "crewmateWaitsForUpdate": ["computer", "left"],
+        "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],

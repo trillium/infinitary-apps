@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "eingereiht";
 "crewmateReport" = "Bericht";
 "crewmateRoutedAgain" = "%1$@ ist in den Einstellungen auf keiner Stufe mehr, deshalb nutzt diese Aufgabe jetzt %2$@";
+"crewmateRoutedByRule" = "Die Regel „Verwenden wenn“ von %1$@ erlaubt es jetzt nicht, deshalb nutzt diese Aufgabe jetzt %2$@";
 "crewmateRunning" = "läuft …";
 "crewmateSendsTo" = "an das Crewmitglied";
 "crewmateShowCard" = "Karte anzeigen";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "Die Unterhaltung dieses Crewmitglieds konnte nicht gelesen werden.";
 "crewmateWaiting" = "Wartet auf dich";
 "crewmateWaitsForModel" = "%1$@ ist in den Einstellungen auf keiner Stufe mehr, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann";
+"crewmateWaitsForModelByRule" = "Die Regel „Verwenden wenn“ von %1$@ erlaubt es jetzt nicht, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann";
 "crewmateWaitsForUpdate" = "%2$@ ist in den Einstellungen auf keiner Stufe mehr, und %1$@ braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin";
+"crewmateWaitsForUpdateByRule" = "Die Regel „Verwenden wenn“ von %2$@ erlaubt es jetzt nicht, und %1$@ braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin";
 "crewmateWorking" = "Arbeitet …";
 "devicesAbilityCardControlOff" = "Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.";
 "devicesAbilityCardControlOffTitle" = "Soll %1$@ deinen ersten Offizier nicht mehr steuern?";

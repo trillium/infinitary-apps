@@ -1683,6 +1683,7 @@
     <string name="crewmateQueued">en cola</string>
     <string name="crewmateReport">Informe</string>
     <string name="crewmateRoutedAgain">%1$s ya no está en ningún nivel de Configuración, así que esta tarea ahora usa %2$s</string>
+    <string name="crewmateRoutedByRule">La regla «Usar cuando» de %1$s no lo permite ahora, así que esta tarea ahora usa %2$s</string>
     <string name="crewmateRunning">en curso…</string>
     <string name="crewmateSendsTo">para el tripulante</string>
     <string name="crewmateShowCard">Mostrar la tarjeta</string>
@@ -1705,7 +1706,9 @@
     <string name="crewmateUnreadable">No se pudieron leer las notas de este tripulante.</string>
     <string name="crewmateWaiting">Esperándote</string>
     <string name="crewmateWaitsForModel">%1$s ya no está en ningún nivel de Configuración y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda</string>
+    <string name="crewmateWaitsForModelByRule">La regla «Usar cuando» de %1$s no lo permite ahora y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda</string>
     <string name="crewmateWaitsForUpdate">%2$s ya no está en ningún nivel de Configuración y %1$s necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces</string>
+    <string name="crewmateWaitsForUpdateByRule">La regla «Usar cuando» de %2$s no lo permite ahora y %1$s necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces</string>
     <string name="crewmateWorking">Trabajando…</string>
     <string name="devicesAbilityCardControlOff">Infinitary abierto allí deja de mostrar a tu primer oficial. Sigue aceptando trabajo.</string>
     <string name="devicesAbilityCardControlOffTitle">¿Dejar que %1$s deje de controlar a tu primer oficial?</string>

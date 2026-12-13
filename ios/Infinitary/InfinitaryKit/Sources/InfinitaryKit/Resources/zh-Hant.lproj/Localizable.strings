@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "已排入佇列";
 "crewmateReport" = "回報";
 "crewmateRoutedAgain" = "%1$@ 已不在設定中的任何等級裡，所以這個任務現在改用 %2$@";
+"crewmateRoutedByRule" = "%1$@ 的「使用時機」規則現在不允許使用它，所以這個任務現在改用 %2$@";
 "crewmateRunning" = "執行中…";
 "crewmateSendsTo" = "給船員";
 "crewmateShowCard" = "顯示卡片";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "無法讀取這位船員的對話。";
 "crewmateWaiting" = "等你處理";
 "crewmateWaitsForModel" = "%1$@ 已不在設定中的任何等級裡，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手";
+"crewmateWaitsForModelByRule" = "%1$@ 的「使用時機」規則現在不允許使用它，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手";
 "crewmateWaitsForUpdate" = "%2$@ 已不在設定中的任何等級裡，而 %1$@ 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時";
+"crewmateWaitsForUpdateByRule" = "%2$@ 的「使用時機」規則現在不允許使用它，而 %1$@ 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時";
 "crewmateWorking" = "處理中…";
 "devicesAbilityCardControlOff" = "在那裡開啟的 Infinitary 不再顯示你的大副。它仍會接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允許 %1$@ 控制你的大副？";

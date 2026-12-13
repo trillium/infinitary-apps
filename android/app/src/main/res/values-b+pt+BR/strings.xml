@@ -1683,6 +1683,7 @@
     <string name="crewmateQueued">na fila</string>
     <string name="crewmateReport">Relatório</string>
     <string name="crewmateRoutedAgain">%1$s não está mais em nenhum nível dos Ajustes, então esta tarefa agora usa %2$s</string>
+    <string name="crewmateRoutedByRule">A regra “Usar quando” de %1$s não o permite agora, então esta tarefa agora usa %2$s</string>
     <string name="crewmateRunning">executando…</string>
     <string name="crewmateSendsTo">ao tripulante</string>
     <string name="crewmateShowCard">Mostrar o cartão</string>
@@ -1705,7 +1706,9 @@
     <string name="crewmateUnreadable">Não foi possível ler a sessão deste tripulante.</string>
     <string name="crewmateWaiting">Aguardando você</string>
     <string name="crewmateWaitsForModel">%1$s não está mais em nenhum nível dos Ajustes e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
+    <string name="crewmateWaitsForModelByRule">A regra “Usar quando” de %1$s não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
     <string name="crewmateWaitsForUpdate">%2$s não está mais em nenhum nível dos Ajustes e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
+    <string name="crewmateWaitsForUpdateByRule">A regra “Usar quando” de %2$s não o permite agora e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
     <string name="crewmateWorking">Trabalhando…</string>
     <string name="devicesAbilityCardControlOff">O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.</string>
     <string name="devicesAbilityCardControlOffTitle">Impedir que %1$s controle seu imediato?</string>

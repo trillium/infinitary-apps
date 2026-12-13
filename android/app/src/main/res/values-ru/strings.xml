@@ -1746,6 +1746,7 @@
     <string name="crewmateQueued">в очереди</string>
     <string name="crewmateReport">Отчёт</string>
     <string name="crewmateRoutedAgain">Модели %1$s больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$s</string>
+    <string name="crewmateRoutedByRule">Правило «Использовать когда» модели %1$s сейчас её не разрешает, поэтому эта задача теперь использует модель %2$s</string>
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">члену экипажа</string>
     <string name="crewmateShowCard">Показать карточку</string>
@@ -1768,7 +1769,9 @@
     <string name="crewmateUnreadable">Не удалось прочитать разговор этого члена экипажа.</string>
     <string name="crewmateWaiting">Ждёт вас</string>
     <string name="crewmateWaitsForModel">Модели %1$s больше нет ни на одном уровне в Настройках, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится</string>
+    <string name="crewmateWaitsForModelByRule">Правило «Использовать когда» модели %1$s сейчас её не разрешает, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится</string>
     <string name="crewmateWaitsForUpdate">Модели %2$s больше нет ни на одном уровне в Настройках, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
+    <string name="crewmateWaitsForUpdateByRule">Правило «Использовать когда» модели %2$s сейчас её не разрешает, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
     <string name="crewmateWorking">Работает…</string>
     <string name="devicesAbilityCardControlOff">Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.</string>
     <string name="devicesAbilityCardControlOffTitle">Запретить компьютеру %1$s управлять вашим старпомом?</string>

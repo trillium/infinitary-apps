@@ -50608,6 +50608,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, so this task now uses ${model}`;
   }
+  function crewmateRoutedByRule(input2) {
+    const left = input2.left;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، لذا تستخدم هذه المهمة الآن ${model}`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, deshalb nutzt diese Aufgabe jetzt ${model}`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora, así que esta tarea ahora usa ${model}`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant, donc cette tâche utilise désormais ${model}`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えないため、このタスクは今後 ${model} を使います`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없어서 이 작업은 이제 ${model}을(를) 사용합니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora, então esta tarefa agora usa ${model}`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, поэтому эта задача теперь использует модель ${model}`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, nên tác vụ này hiện dùng ${model}`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 ${model}`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，所以這個任務現在改用 ${model}`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, šö ţĥîš ţášķ ñöŵ ûšéš ${model} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, so this task now uses ‬${model}`;
+    }
+    return `${left}'s Use when rule does not allow it now, so this task now uses ${model}`;
+  }
   function crewmateRunning() {
     switch (currentLanguage()) {
       case "ar":
@@ -51301,6 +51334,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can`;
   }
+  function crewmateWaitsForModelByRule(input2) {
+    const left = input2.left;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えず、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, áñð ñö öţĥéŕ ɱöðéļ öñ ýöûŕ ļéṽéļš çáñ ţáķé ţĥîš ţášķ, šö îţ ŵáîţš ûñţîļ öñé çáñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can‬`;
+    }
+    return `${left}'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can`;
+  }
   function crewmateWaitsForUpdate(input2) {
     const computer = input2.computer;
     const left = input2.left;
@@ -51333,6 +51398,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${left}‮ is on no level in Settings any more, and ‬${computer}‮ needs an update before this task can move to another model there, so it waits until then‬`;
     }
     return `${left} is on no level in Settings any more, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
+  }
+  function crewmateWaitsForUpdateByRule(input2) {
+    const computer = input2.computer;
+    const left = input2.left;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، ويحتاج ${computer} إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, und ${computer} braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora y ${computer} necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant, et ${computer} doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えません。${computer} を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없습니다. ${computer}을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora e ${computer} precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, а компьютеру ${computer} нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, và ${computer} cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，而 ${computer} 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，而 ${computer} 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, áñð ${computer} ñééðš áñ ûþðáţé ƀéƒöŕé ţĥîš ţášķ çáñ ɱöṽé ţö áñöţĥéŕ ɱöðéļ ţĥéŕé, šö îţ ŵáîţš ûñţîļ ţĥéñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, and ‬${computer}‮ needs an update before this task can move to another model there, so it waits until then‬`;
+    }
+    return `${left}'s Use when rule does not allow it now, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
   }
   function crewmateWorking() {
     switch (currentLanguage()) {
@@ -208563,6 +208661,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateQueued,
     crewmateReport,
     crewmateRoutedAgain,
+    crewmateRoutedByRule,
     crewmateRunning,
     crewmateSendsTo,
     crewmateShowCard,
@@ -208585,7 +208684,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateUnreadable,
     crewmateWaiting,
     crewmateWaitsForModel,
+    crewmateWaitsForModelByRule,
     crewmateWaitsForUpdate,
+    crewmateWaitsForUpdateByRule,
     crewmateWorking,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
@@ -214526,6 +214627,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateQueued": [],
     "crewmateReport": [],
     "crewmateRoutedAgain": ["left", "model"],
+    "crewmateRoutedByRule": ["left", "model"],
     "crewmateRunning": [],
     "crewmateSendsTo": [],
     "crewmateShowCard": [],
@@ -214548,7 +214650,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateUnreadable": [],
     "crewmateWaiting": [],
     "crewmateWaitsForModel": ["left"],
+    "crewmateWaitsForModelByRule": ["left"],
     "crewmateWaitsForUpdate": ["computer", "left"],
+    "crewmateWaitsForUpdateByRule": ["computer", "left"],
     "crewmateWorking": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],

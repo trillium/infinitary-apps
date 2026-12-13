@@ -294,6 +294,19 @@ describe("a model's own Use when rule in routing", () => {
     ]);
   });
 
+  it("saves no skipped model for a task that names its model", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+    expect(preview(named(GPT.id)).selection?.ruledOut).toBeUndefined();
+  });
+
+  it("saves no skipped model for a choice a Try first pin decided", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS }, pinned: true });
+    const { result, selection } = preview(UNCLEAR);
+    expect(result.choice).toEqual(GPT);
+    expect(selection?.decidedBy).toBe("pinned");
+    expect(selection?.ruledOut).toBeUndefined();
+  });
+
   it("saves no skipped model when every model's rule allows it", () => {
     const { preview } = setup({
       rules: { [key(OPUS)]: NIGHTS },

@@ -1620,6 +1620,7 @@
     <string name="crewmateQueued">queued</string>
     <string name="crewmateReport">Report</string>
     <string name="crewmateRoutedAgain">%1$s is on no level in Settings any more, so this task now uses %2$s</string>
+    <string name="crewmateRoutedByRule">%1$s\'s Use when rule does not allow it now, so this task now uses %2$s</string>
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the crewmate</string>
     <string name="crewmateShowCard">Show the card</string>
@@ -1642,7 +1643,9 @@
     <string name="crewmateUnreadable">This crewmate\'s session could not be read.</string>
     <string name="crewmateWaiting">Waiting on you</string>
     <string name="crewmateWaitsForModel">%1$s is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can</string>
+    <string name="crewmateWaitsForModelByRule">%1$s\'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can</string>
     <string name="crewmateWaitsForUpdate">%2$s is on no level in Settings any more, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s\'s Use when rule does not allow it now, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
     <string name="crewmateWorking">Working…</string>
     <string name="devicesAbilityCardControlOff">Infinitary open there stops showing your first mate. It keeps taking work.</string>
     <string name="devicesAbilityCardControlOffTitle">Stop %1$s controlling your first mate?</string>

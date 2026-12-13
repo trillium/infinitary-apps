@@ -1872,6 +1872,7 @@
     <string name="crewmateQueued">في قائمة الانتظار</string>
     <string name="crewmateReport">التقرير</string>
     <string name="crewmateRoutedAgain">لم يعد %1$s في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$s</string>
+    <string name="crewmateRoutedByRule">قاعدة «الاستخدام عندما» لـ%1$s لا تسمح به الآن، لذا تستخدم هذه المهمة الآن %2$s</string>
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى فرد الطاقم</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
@@ -1894,7 +1895,9 @@
     <string name="crewmateUnreadable">تعذّرت قراءة محادثة فرد الطاقم هذا.</string>
     <string name="crewmateWaiting">بانتظارك</string>
     <string name="crewmateWaitsForModel">لم يعد %1$s في أي مستوى في الإعدادات، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها</string>
+    <string name="crewmateWaitsForModelByRule">قاعدة «الاستخدام عندما» لـ%1$s لا تسمح به الآن، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها</string>
     <string name="crewmateWaitsForUpdate">لم يعد %2$s في أي مستوى في الإعدادات، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
+    <string name="crewmateWaitsForUpdateByRule">قاعدة «الاستخدام عندما» لـ%2$s لا تسمح به الآن، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWorking">جارٍ العمل…</string>
     <string name="devicesAbilityCardControlOff">يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.</string>
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>

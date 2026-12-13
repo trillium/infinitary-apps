@@ -1557,6 +1557,7 @@
     <string name="crewmateQueued">待機中</string>
     <string name="crewmateReport">報告</string>
     <string name="crewmateRoutedAgain">%1$s は設定のどのレベルにもなくなったため、このタスクは今後 %2$s を使います</string>
+    <string name="crewmateRoutedByRule">%1$s は使用条件のルールで今は使えないため、このタスクは今後 %2$s を使います</string>
     <string name="crewmateRunning">実行中…</string>
     <string name="crewmateSendsTo">乗組員へ</string>
     <string name="crewmateShowCard">カードを表示</string>
@@ -1579,7 +1580,9 @@
     <string name="crewmateUnreadable">この乗組員の会話を読み込めませんでした。</string>
     <string name="crewmateWaiting">あなた待ち</string>
     <string name="crewmateWaitsForModel">%1$s は設定のどのレベルにもなくなり、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます</string>
+    <string name="crewmateWaitsForModelByRule">%1$s は使用条件のルールで今は使えず、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます</string>
     <string name="crewmateWaitsForUpdate">%2$s は設定のどのレベルにもなくなりました。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s は使用条件のルールで今は使えません。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
     <string name="crewmateWorking">作業中…</string>
     <string name="devicesAbilityCardControlOff">そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s から一等航海士を操作できないようにしますか？</string>

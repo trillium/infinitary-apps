@@ -1683,6 +1683,7 @@
     <string name="crewmateQueued">en attente</string>
     <string name="crewmateReport">Rapport</string>
     <string name="crewmateRoutedAgain">%1$s n’est plus dans aucun niveau des Réglages, donc cette tâche utilise désormais %2$s</string>
+    <string name="crewmateRoutedByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant, donc cette tâche utilise désormais %2$s</string>
     <string name="crewmateRunning">en cours…</string>
     <string name="crewmateSendsTo">à l’équipier</string>
     <string name="crewmateShowCard">Afficher la carte</string>
@@ -1705,7 +1706,9 @@
     <string name="crewmateUnreadable">La conversation de cet équipier n’a pas pu être lue.</string>
     <string name="crewmateWaiting">En attente de vous</string>
     <string name="crewmateWaitsForModel">%1$s n’est plus dans aucun niveau des Réglages et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
+    <string name="crewmateWaitsForModelByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
     <string name="crewmateWaitsForUpdate">%2$s n’est plus dans aucun niveau des Réglages, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
+    <string name="crewmateWaitsForUpdateByRule">La règle « Utiliser quand » de %2$s ne l’autorise pas maintenant, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
     <string name="crewmateWorking">En cours…</string>
     <string name="devicesAbilityCardControlOff">Infinitary ouvert là-bas n\'affiche plus votre second. Il continue à prendre du travail.</string>
     <string name="devicesAbilityCardControlOffTitle">Empêcher %1$s de contrôler votre second ?</string>

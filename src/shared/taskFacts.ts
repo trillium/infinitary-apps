@@ -208,12 +208,12 @@ function modelWhyOf(
   const choice = task.modelChoice;
   // A model the captain named or pinned is said by the line alone.
   const compared = choice && choice.decidedBy !== "named" && choice.decidedBy !== "pinned";
-  const skipped = (choice?.ruledOut ?? []).map((held) => ({
+  const skipped = (compared ? (choice.ruledOut ?? []) : []).map((held) => ({
     name: modelName(held.model),
     by: held.by,
     ...(held.until !== undefined ? { until: held.until } : {}),
   }));
-  if (!line && !compared && skipped.length === 0) return null;
+  if (!line && !compared) return null;
   const own = task.modelReason?.named || task.modelReason?.pinned;
   return {
     line,

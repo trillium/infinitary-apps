@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "en attente";
 "crewmateReport" = "Rapport";
 "crewmateRoutedAgain" = "%1$@ n’est plus dans aucun niveau des Réglages, donc cette tâche utilise désormais %2$@";
+"crewmateRoutedByRule" = "La règle « Utiliser quand » de %1$@ ne l’autorise pas maintenant, donc cette tâche utilise désormais %2$@";
 "crewmateRunning" = "en cours…";
 "crewmateSendsTo" = "à l’équipier";
 "crewmateShowCard" = "Afficher la carte";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "La conversation de cet équipier n’a pas pu être lue.";
 "crewmateWaiting" = "En attente de vous";
 "crewmateWaitsForModel" = "%1$@ n’est plus dans aucun niveau des Réglages et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse";
+"crewmateWaitsForModelByRule" = "La règle « Utiliser quand » de %1$@ ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse";
 "crewmateWaitsForUpdate" = "%2$@ n’est plus dans aucun niveau des Réglages, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
+"crewmateWaitsForUpdateByRule" = "La règle « Utiliser quand » de %2$@ ne l’autorise pas maintenant, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
 "crewmateWorking" = "En cours…";
 "devicesAbilityCardControlOff" = "Infinitary ouvert là-bas n'affiche plus votre second. Il continue à prendre du travail.";
 "devicesAbilityCardControlOffTitle" = "Empêcher %1$@ de contrôler votre second ?";

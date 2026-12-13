@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "na fila";
 "crewmateReport" = "Relatório";
 "crewmateRoutedAgain" = "%1$@ não está mais em nenhum nível dos Ajustes, então esta tarefa agora usa %2$@";
+"crewmateRoutedByRule" = "A regra “Usar quando” de %1$@ não o permite agora, então esta tarefa agora usa %2$@";
 "crewmateRunning" = "executando…";
 "crewmateSendsTo" = "ao tripulante";
 "crewmateShowCard" = "Mostrar o cartão";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "Não foi possível ler a sessão deste tripulante.";
 "crewmateWaiting" = "Aguardando você";
 "crewmateWaitsForModel" = "%1$@ não está mais em nenhum nível dos Ajustes e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa";
+"crewmateWaitsForModelByRule" = "A regra “Usar quando” de %1$@ não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa";
 "crewmateWaitsForUpdate" = "%2$@ não está mais em nenhum nível dos Ajustes e %1$@ precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá";
+"crewmateWaitsForUpdateByRule" = "A regra “Usar quando” de %2$@ não o permite agora e %1$@ precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá";
 "crewmateWorking" = "Trabalhando…";
 "devicesAbilityCardControlOff" = "O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.";
 "devicesAbilityCardControlOffTitle" = "Impedir que %1$@ controle seu imediato?";

@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "đang xếp hàng";
 "crewmateReport" = "Báo cáo";
 "crewmateRoutedAgain" = "%1$@ không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$@";
+"crewmateRoutedByRule" = "Quy tắc “Dùng khi” của %1$@ hiện không cho phép dùng nó, nên tác vụ này hiện dùng %2$@";
 "crewmateRunning" = "đang chạy…";
 "crewmateSendsTo" = "tới thủy thủ";
 "crewmateShowCard" = "Hiện thẻ";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "Không thể đọc cuộc trò chuyện của thủy thủ này.";
 "crewmateWaiting" = "Đang chờ bạn";
 "crewmateWaitsForModel" = "%1$@ không còn nằm ở mức nào trong Cài đặt nữa, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp";
+"crewmateWaitsForModelByRule" = "Quy tắc “Dùng khi” của %1$@ hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp";
 "crewmateWaitsForUpdate" = "%2$@ không còn nằm ở mức nào trong Cài đặt nữa, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
+"crewmateWaitsForUpdateByRule" = "Quy tắc “Dùng khi” của %2$@ hiện không cho phép dùng nó, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
 "crewmateWorking" = "Đang làm việc…";
 "devicesAbilityCardControlOff" = "Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.";
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";

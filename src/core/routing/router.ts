@@ -691,7 +691,8 @@ export class Router {
       useWhenUntil,
       useWhenCause,
       modelRuleReasons,
-      modelRuledOut: modelRuledOut.flatMap((model) => {
+      // Only the models the levels hold were ever compared for this task.
+      modelRuledOut: modelRuledOut.filter(heldByLevels).flatMap((model) => {
         const verdict = modelVerdict(model);
         return verdict.ok || verdict.by === undefined || verdict.by === "say"
           ? []
@@ -885,7 +886,10 @@ export class Router {
               floorPercent: CREW_NEAR_FLOOR_PERCENT,
               computer: pool?.place ?? "home",
               ...(decision.turns ? { turns: true as const } : {}),
-              ...(ruledModels.length > 0 ? { ruledOut: ruledModels } : {}),
+              // A model the person named or pinned shows no comparison, so no skipped models either.
+              ...(ruledModels.length > 0 && decision.decidedBy !== "pin"
+                ? { ruledOut: ruledModels }
+                : {}),
               ...(decision.reviewer
                 ? {
                     reviewer: {

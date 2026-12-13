@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "待機中";
 "crewmateReport" = "報告";
 "crewmateRoutedAgain" = "%1$@ は設定のどのレベルにもなくなったため、このタスクは今後 %2$@ を使います";
+"crewmateRoutedByRule" = "%1$@ は使用条件のルールで今は使えないため、このタスクは今後 %2$@ を使います";
 "crewmateRunning" = "実行中…";
 "crewmateSendsTo" = "乗組員へ";
 "crewmateShowCard" = "カードを表示";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "この乗組員の会話を読み込めませんでした。";
 "crewmateWaiting" = "あなた待ち";
 "crewmateWaitsForModel" = "%1$@ は設定のどのレベルにもなくなり、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます";
+"crewmateWaitsForModelByRule" = "%1$@ は使用条件のルールで今は使えず、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます";
 "crewmateWaitsForUpdate" = "%2$@ は設定のどのレベルにもなくなりました。%1$@ を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます";
+"crewmateWaitsForUpdateByRule" = "%2$@ は使用条件のルールで今は使えません。%1$@ を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます";
 "crewmateWorking" = "作業中…";
 "devicesAbilityCardControlOff" = "そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。";
 "devicesAbilityCardControlOffTitle" = "%1$@ から一等航海士を操作できないようにしますか？";

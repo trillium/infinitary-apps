@@ -1366,6 +1366,7 @@
 "crewmateQueued" = "queued";
 "crewmateReport" = "Report";
 "crewmateRoutedAgain" = "%1$@ is on no level in Settings any more, so this task now uses %2$@";
+"crewmateRoutedByRule" = "%1$@'s Use when rule does not allow it now, so this task now uses %2$@";
 "crewmateRunning" = "running…";
 "crewmateSendsTo" = "to the crewmate";
 "crewmateShowCard" = "Show the card";
@@ -1388,7 +1389,9 @@
 "crewmateUnreadable" = "This crewmate's session could not be read.";
 "crewmateWaiting" = "Waiting on you";
 "crewmateWaitsForModel" = "%1$@ is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can";
+"crewmateWaitsForModelByRule" = "%1$@'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can";
 "crewmateWaitsForUpdate" = "%2$@ is on no level in Settings any more, and %1$@ needs an update before this task can move to another model there, so it waits until then";
+"crewmateWaitsForUpdateByRule" = "%2$@'s Use when rule does not allow it now, and %1$@ needs an update before this task can move to another model there, so it waits until then";
 "crewmateWorking" = "Working…";
 "devicesAbilityCardControlOff" = "Infinitary open there stops showing your first mate. It keeps taking work.";
 "devicesAbilityCardControlOffTitle" = "Stop %1$@ controlling your first mate?";

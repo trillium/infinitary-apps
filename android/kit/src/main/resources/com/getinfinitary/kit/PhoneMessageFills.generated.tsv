@@ -1428,6 +1428,7 @@ crewmateProgress
 crewmateQueued		
 crewmateReport		
 crewmateRoutedAgain	left,model	
+crewmateRoutedByRule	left,model	
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
@@ -1450,7 +1451,9 @@ crewmateUndelivered
 crewmateUnreadable		
 crewmateWaiting		
 crewmateWaitsForModel	left	
+crewmateWaitsForModelByRule	left	
 crewmateWaitsForUpdate	computer,left	
+crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	

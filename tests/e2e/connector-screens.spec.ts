@@ -23,7 +23,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * - Promised result: `screens` names this window with the card it shows in
  *   front and that card's choices; `show_card` brings the other card to the
  *   front of this window; `choose` draws the pressed choice on the window's
- *   button before the card leaves.
+ *   button before the card leaves; a window that goes leaves the list.
  * - Also walked: the connect card lists the screens ability.
  * - Not walked here: a phone's screen (the phone journey's Screens part), and
  *   the refusals and the ability's gate (src/core/connector/connectorScreens.test.ts).
@@ -194,4 +194,22 @@ test("a program reads the window's front card, brings another to the front and i
   await expect(shownEntry(page).getByRole("button", { name: "Hold the release" })).toBeDisabled();
   await pressing;
   await expectNoCard(page, RELEASE.title);
+
+  // Review of this change: every window here reaches the first mate over one connection, so a
+  // window that goes must say its goodbye. A page loaded again under a new screen id goes as a
+  // closed window does and comes back as the window opened after it: only the new one is listed.
+  const gone = ((await tool(line, "screens", {})) as { screens: ScreenRow[] }).screens[0]?.screen;
+  expect(gone).toBeTruthy();
+  await page.evaluate(() => sessionStorage.removeItem("infinitary.screenId"));
+  await page.reload();
+  await expect(shownCard(page, DEPLOY.title)).toBeVisible();
+  await expect
+    .poll(
+      async () =>
+        ((await tool(line, "screens", {})) as { screens: ScreenRow[] }).screens.map(
+          (row) => row.screen === gone,
+        ),
+      { timeout: 15_000 },
+    )
+    .toEqual([false]);
 });

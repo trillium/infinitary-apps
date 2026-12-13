@@ -106,6 +106,7 @@ import { projectsListedFrom } from "./projectsListed";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
+import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
@@ -502,6 +503,7 @@ export class ViewBackend {
    * watch per task, asked again whenever this connection is welcomed again.
    */
   private readonly browsers: BrowserWatches;
+  private readonly screens: WindowScreens;
   /** The sign-in there whose return this computer waits for, and its listener while it has one. */
   private signInReturn: { id: string; caught: boolean; server: Server | null } | null = null;
   /** Take over from the copy this Mac keeps, while the first mate is out of reach. */
@@ -552,10 +554,12 @@ export class ViewBackend {
       (channel, args) => this.link.invoke(channel, args),
       () => this.homeLacks(BROWSER_FROM_ANY_VIEW),
     );
+    this.screens = new WindowScreens((channel, args) => this.link.invoke(channel, args));
     if (options.from) {
       this.caughtUp = options.from.caughtUp;
       this.linkBack = options.from.linkBack;
       options.from.browsers.handTo(this.browsers);
+      options.from.screens.handTo(this.screens);
     }
     this.taking =
       options.workDir && options.record.grant.kind === "mac"
@@ -909,6 +913,8 @@ export class ViewBackend {
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
+    if (viewer && channel === "inf:screens:shown")
+      return (await this.screens.said(rawArgs, viewer)) as InvokeResponse<C>;
     if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
       const input = secretActionSchema.safeParse(rawArgs[0]);
       if (input.success && input.data.kind === "clear-copy") {

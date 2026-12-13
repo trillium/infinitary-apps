@@ -21,12 +21,16 @@ const actionIdSchema = z.string().min(1).max(256);
  * draws in front, or null when it draws none, and whether the screen itself
  * is on view - a window in front and not hidden, a phone app in the
  * foreground. A screen says it again each time either changes and at each
- * welcome; a screen that closes says null.
+ * welcome. `closed` is a window's goodbye, which the app it runs in says for
+ * it over the connection it reported on when the window closes, loads
+ * another page or starts over on another first mate, since every window of
+ * one app shares that connection; the first mate then drops the screen.
  */
 export const screenShownSchema = z.strictObject({
   screen: screenIdSchema,
   card: cardIdSchema.nullable(),
   visible: z.boolean(),
+  closed: z.literal(true).optional(),
 });
 export type ScreenShown = z.infer<typeof screenShownSchema>;
 

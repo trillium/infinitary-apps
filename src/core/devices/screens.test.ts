@@ -5,9 +5,9 @@ import { Screens } from "./screens";
 
 /**
  * docs/screens.md: the first mate keeps which card each window and phone
- * shows in front, named by the connection that said it, until that
- * connection drops (FORK-403: a program reads what card is in front on any
- * computer, the iPhone included).
+ * shows in front, named by the connection that said it, until its goodbye
+ * or that connection drops (FORK-403: a program reads what card is in front
+ * on any computer, the iPhone included).
  */
 
 type Connection = BrowserViewer & { drop(): void };
@@ -78,6 +78,33 @@ describe("the screens a program reads", () => {
     expect(kept.list().map((one) => one.screen)).toEqual(["phone-a", "window-b"]);
     phone.drop();
     expect(kept.list().map((one) => one.screen)).toEqual(["window-b"]);
+  });
+
+  // Review of FORK-403: every window of one app shares its connection, so a window closed while the
+  // app runs leaves only through the goodbye that app says for it.
+  it("drops a window's screen at its goodbye on the connection it reported on, and keeps one held by another", () => {
+    const { kept } = screens();
+    const studio = connection();
+    kept.shown(studio, "dev-studio", { screen: "window-b", card: "card-release", visible: true });
+    kept.shown(studio, "dev-studio", { screen: "window-c", card: "card-deploy", visible: false });
+    const before = kept.revision();
+    kept.shown(studio, "dev-studio", {
+      screen: "window-b",
+      card: null,
+      visible: false,
+      closed: true,
+    });
+    expect(kept.list().map((one) => one.screen)).toEqual(["window-c"]);
+    expect(kept.revision()).toBe(before + 1);
+    const again = connection();
+    kept.shown(again, "dev-studio", { screen: "window-c", card: "card-deploy", visible: true });
+    kept.shown(studio, "dev-studio", {
+      screen: "window-c",
+      card: null,
+      visible: false,
+      closed: true,
+    });
+    expect(kept.list().map((one) => one.screen)).toEqual(["window-c"]);
   });
 
   it("wakes a program waiting after a revision once a screen shows another card", async () => {

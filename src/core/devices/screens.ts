@@ -30,11 +30,11 @@ type Entry = {
 };
 
 /**
- * How many screens one connection keeps: a window that opens and closes
- * many times over one connection never grows the list past it, the oldest
- * word going first.
+ * How many screens one connection keeps, the oldest word going first: every
+ * window of one app shares its connection and says a goodbye when it goes,
+ * so this only bounds a connection whose windows went without one.
  */
-const SCREENS_PER_CONNECTION = 16;
+const SCREENS_PER_CONNECTION = 8;
 
 export type ScreensOptions = {
   /** Every paired device: computers, Macs that control this one, phones. */
@@ -57,11 +57,11 @@ export function screenOnly(): never {
 
 /**
  * The screens that show this first mate's cards (docs/screens.md): each
- * window and each phone says which open card it draws in front on its own
+ * window and each phone says which open card it draws in front on its
  * connection (`inf:screens:shown`), which names the computer or phone it is
- * on, and its word is kept until that connection drops. What a program asks
- * of them goes out as one `inf:screens:show` frame each screen reads for
- * itself.
+ * on, and its word is kept until its goodbye or that connection drops.
+ * What a program asks of them goes out as one `inf:screens:show` frame each
+ * screen reads for itself.
  */
 export class Screens {
   private readonly entries = new Map<string, Entry>();
@@ -86,6 +86,13 @@ export class Screens {
 
   /** A screen's word, from the connection or window `viewer` on `device` (undefined for this computer's own). */
   shown(viewer: BrowserViewer, device: string | undefined, shown: ScreenShown): void {
+    if (shown.closed) {
+      // A goodbye drops only the screen this connection holds: one that came back on another stays.
+      if (this.entries.get(shown.screen)?.viewer !== viewer) return;
+      this.entries.delete(shown.screen);
+      this.changed();
+      return;
+    }
     if (!this.heard.has(viewer)) {
       this.heard.add(viewer);
       viewer.onGone(() => this.gone(viewer));

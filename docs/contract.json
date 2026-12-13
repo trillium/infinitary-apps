@@ -37865,6 +37865,10 @@
               },
               "visible": {
                 "type": "boolean"
+              },
+              "closed": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [

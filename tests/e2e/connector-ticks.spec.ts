@@ -6,7 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
-import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
+import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * Settings, Integrations: a connected program's abilities and consents
@@ -71,13 +71,13 @@ test("Space on a connected program's ticks saves its answer ability and a consen
   await expect(answer).not.toBeChecked();
   await expect(read).toBeChecked();
 
-  await untilFocused(answer);
+  await focusOn(answer);
   await pressKey(answer, " ");
   await expect(answer).toBeChecked();
   await expect.poll(async () => (await service())?.abilities).toEqual(["read", "talk", "answer"]);
 
   const merge = tab.locator('[data-connector="duet"] [data-connector-grant="merge"]');
-  await untilFocused(merge);
+  await focusOn(merge);
   await pressKey(merge, " ");
   await expect(merge).toBeChecked();
   await expect(tab.locator('[data-connector="duet"]')).toContainText(KIND_WORDS.merge());

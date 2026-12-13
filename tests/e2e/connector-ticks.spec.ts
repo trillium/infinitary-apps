@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { ABILITY_WORDS, KIND_WORDS } from "../../src/shared/connectorWords";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -98,7 +99,11 @@ test("Space on a connected program's ticks saves its answer ability and a consen
     await resizeWindow(app, page, { width: 1200, height: 1100 });
     await heroShot(app, page, {
       region: tab.locator('[data-connector="duet"]'),
-      anchors: [tab.locator("[data-connectors-section] .fm-integrations-inbox-title")],
+      anchors: [
+        tab
+          .locator("[data-connectors-section]")
+          .getByText(m.settingsConnectorTitle(), { exact: true }),
+      ],
       name: "connector-allowed",
     });
   }

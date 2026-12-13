@@ -275,7 +275,7 @@ export class ConnectorStore {
    */
   tick(name: string, tick: ConnectorTick): boolean {
     const service = this.get(name);
-    if (!service || service.state !== "connected") return false;
+    if (service?.state !== "connected") return false;
     if ("ability" in tick) {
       service.abilities = CONNECTOR_ABILITIES.filter((one) =>
         one === tick.ability ? tick.on : service.abilities.includes(one),

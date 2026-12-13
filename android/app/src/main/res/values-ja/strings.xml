@@ -4867,6 +4867,7 @@
     <string name="settingsConnectorAbilityNotes">受信箱にメモを残す</string>
     <string name="settingsConnectorAbilityRead">カード、タスク、会話を読む</string>
     <string name="settingsConnectorAbilityRun">タスクを開始、停止、キュー登録する</string>
+    <string name="settingsConnectorAbilityScreens">各画面に表示中のカードを確認し、カードを前面に出す</string>
     <string name="settingsConnectorAbilityTalk">ファーストメイトやクルーと話す</string>
     <string name="settingsConnectorCardAllow">許可</string>
     <string name="settingsConnectorCardFrom">その変更は「%1$s から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。</string>

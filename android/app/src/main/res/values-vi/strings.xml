@@ -4867,6 +4867,7 @@
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
+    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước</string>
     <string name="settingsConnectorAbilityTalk">Trò chuyện với thuyền phó và thủy thủ đoàn của bạn</string>
     <string name="settingsConnectorCardAllow">Cho phép</string>
     <string name="settingsConnectorCardFrom">Các thay đổi nó thực hiện được ghi là Từ %1$s. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.</string>

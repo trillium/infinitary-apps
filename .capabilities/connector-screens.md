@@ -1,0 +1,26 @@
+# A connected program reads and moves the cards each screen shows
+
+- Status: kept (compared with upstream main 7fdd090c2)
+- Commits: none yet; the commit that lands this change is named here once it lands
+- Upstream change: none
+- Present in the tree: `src/core/devices/screens.ts` `src/shared/screens.ts` `docs/screens.md` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift`
+
+## What
+
+Each desktop window, iPhone and iPad tells the first mate which open card it shows in front. A connected service with the new screens ability reads every screen with its front card and choices (`screens`), and brings an open card to the front of one screen (`show_card`). A service's press on a card is drawn on every screen that shows it before the card leaves. Views and phones that do not list the `screens` contract change get no frame and read services without the ability.
+
+## Why
+
+A program driving the card flow, with a phone or a window as what the captain watches, needs to know what is on screen, put the next card there, and have its presses seen.
+
+## Where it lives
+
+src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/core/connector/homeConnector.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift, tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
+
+## Checked against upstream
+
+Upstream has no connector, so nothing there reads or moves screens; upstream's card stack and phone deck draw no program's press.
+
+## For the merge
+
+Keep. It rides on the connector entry (axi-connector.md) and the `screens` contract change.

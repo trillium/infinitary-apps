@@ -3548,6 +3548,7 @@
   {"said":{"m":"settingsConnectorAbilityNotes"},"words":"Drop notes in the inbox"},
   {"said":{"m":"settingsConnectorAbilityRead"},"words":"Read your cards, tasks and conversation"},
   {"said":{"m":"settingsConnectorAbilityRun"},"words":"Start, stop and queue tasks"},
+  {"said":{"m":"settingsConnectorAbilityScreens"},"words":"See which card each screen shows and bring one to the front"},
   {"said":{"m":"settingsConnectorAbilityTalk"},"words":"Talk to your first mate and your crew"},
   {"said":{"m":"settingsConnectorCardAllow"},"words":"Allow"},
   {"said":{"m":"settingsConnectorCardFrom","a":{"service":"‹service›"}},"words":"Changes it makes read From ‹service›. Settings, Integrations lists it, with Pause and Remove."},

@@ -23,6 +23,8 @@ import {
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
   PHONE_TAILSCALE,
+  SCREENS_ABILITY_UNREAD,
+  SCREENS_CHANGE,
   SETTINGS_CURRENT,
   SIDE_BY_SIDE_VIEWS,
   SIGN_IN_ATTEMPTS,
@@ -153,6 +155,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
     // The connected services list, which an older view's strict integrations view cannot read.
     ...(readsConnector(hello.changes) ? [] : ["connectors"]),
+    // A service's screens ability, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, SCREENS_CHANGE) ? [] : [SCREENS_ABILITY_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
   ];

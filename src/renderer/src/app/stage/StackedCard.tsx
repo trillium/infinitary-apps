@@ -204,6 +204,8 @@ export function StackedCard({
   style,
 }: StackedCardProps) {
   const pending = useShellStore((s) => s.pendingCardActions[card.id]);
+  // A program's press, drawn on its button before the card leaves (docs/screens.md).
+  const programPress = useShellStore((s) => s.programPresses[card.id]);
   const [refusedState, setRefusedState] = useState<{ cardId: string; href: string } | null>(null);
   const refusedLink = refusedState?.cardId === card.id ? refusedState.href : null;
   const noteRefusedLink = (href: string) => setRefusedState({ cardId: card.id, href });
@@ -561,7 +563,11 @@ export function StackedCard({
                       : {}),
                   }}
                   pending={pending?.actionId === action.id}
-                  disabled={Boolean(pending)}
+                  // The program's button stays lit while the others wait for its press.
+                  data-program-press={programPress === action.id ? "" : undefined}
+                  disabled={
+                    Boolean(pending) || (programPress !== undefined && programPress !== action.id)
+                  }
                   off={actionOff !== null || filesFirst}
                   note={
                     noticeCovers
@@ -576,6 +582,8 @@ export function StackedCard({
                   aria-disabled={unanswered && action.default ? true : undefined}
                   // The offer this footer belongs to rides the click, read now.
                   onClick={(event) => {
+                    // A program's press on this card is under way.
+                    if (programPress !== undefined) return;
                     if (unanswered && action.default) {
                       void collect(true);
                       return;

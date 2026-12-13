@@ -4319,6 +4319,7 @@
 "settingsConnectorAbilityNotes" = "받은 편지함에 메모 남기기";
 "settingsConnectorAbilityRead" = "카드, 작업, 대화 읽기";
 "settingsConnectorAbilityRun" = "작업 시작, 중지, 대기열 추가";
+"settingsConnectorAbilityScreens" = "각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기";
 "settingsConnectorAbilityTalk" = "일등항해사와 크루에게 말하기";
 "settingsConnectorCardAllow" = "허용";
 "settingsConnectorCardFrom" = "변경은 '%1$@에서'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.";

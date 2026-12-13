@@ -47,6 +47,7 @@ import type { DevicePairing } from "./devices/pairing";
 import type { PhoneDoor } from "./devices/phoneDoor";
 import type { RemoteLogin } from "./devices/remoteLogin";
 import type { ResetFarewells } from "./devices/resetFarewells";
+import type { Screens } from "./devices/screens";
 import type { SshConnections } from "./devices/sshConnections";
 import type { CardFileReads } from "./files/cardFileReads";
 import type { FirstRunService } from "./firstRun";
@@ -141,6 +142,8 @@ export type CoreServices = {
   cardDrafts: CardDrafts;
   /** Where the captain's input comes from: the computer or phone whose window sent it (docs/devices.md). */
   captainPlaces: CaptainPlaces;
+  /** Which card each window and phone shows in front, which a program the captain allowed reads (docs/screens.md). */
+  screens: Screens;
   /** Whether someone is at a computer that shows this first mate, which holds a phone's pushes (docs/phone-push.md). */
   someoneHere: SomeoneHere;
   auth: PiAuthService;

@@ -27,6 +27,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
+| [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |

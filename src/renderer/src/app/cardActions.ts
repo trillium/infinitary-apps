@@ -68,6 +68,11 @@ import type { ShellGet, ShellSet } from "./store";
 export type CardSlice = {
   /** Set before invoking IPC: footer and embedded actions share one guard. */
   pendingCardActions: Record<string, { actionId: string }>;
+  /**
+   * The button a program pressed on each card, drawn pressed until the press
+   * ends or the card leaves (./screenReport.ts, docs/screens.md "A program's press").
+   */
+  programPresses: Record<string, string>;
   cardActionErrors: Record<string, string>;
   /**
    * The latest reading of each card body's own form (inline decisions,
@@ -372,6 +377,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   };
   return {
     pendingCardActions: {},
+    programPresses: {},
     cardActionErrors: {},
     cardAnswers: savedCardAnswers(),
     threads: {},

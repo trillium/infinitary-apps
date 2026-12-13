@@ -904,6 +904,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           pendingCardActions: Object.fromEntries(
             Object.entries(s.pendingCardActions).filter(([id]) => present.has(id)),
           ),
+          programPresses: Object.fromEntries(
+            Object.entries(s.programPresses).filter(([id]) => present.has(id)),
+          ),
           cardActionErrors: Object.fromEntries(
             Object.entries(s.cardActionErrors).filter(([id]) => present.has(id)),
           ),

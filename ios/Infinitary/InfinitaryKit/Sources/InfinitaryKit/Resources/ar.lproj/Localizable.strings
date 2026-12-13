@@ -4319,6 +4319,7 @@
 "settingsConnectorAbilityNotes" = "ترك ملاحظات في صندوق الوارد";
 "settingsConnectorAbilityRead" = "قراءة بطاقاتك ومهامك والمحادثة";
 "settingsConnectorAbilityRun" = "بدء المهام وإيقافها ووضعها في الطابور";
+"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة";
 "settingsConnectorAbilityTalk" = "التحدث إلى مساعدك الأول وطاقمك";
 "settingsConnectorCardAllow" = "سماح";
 "settingsConnectorCardFrom" = "تظهر تغييراته بعبارة من %1$@. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.";

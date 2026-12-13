@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "5a0421639f73fca2"
+    "950efe9d18d33655"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
 
 Um programa que fala MCP pode usar o Infinitary pelo comando: adicione `infinitary-axi mcp --as <name>` às configurações de MCP dele, com um nome curto à sua escolha.
 A primeira chamada dele exibe um cartão que pergunta se ele é permitido.
-O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões e executar tarefas, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
+O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas e ver qual cartão cada tela mostra, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
 Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **Permitir**.
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 
@@ -372,6 +372,9 @@ Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidad
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique, e as aprovações de Secrets ficam na janela, não importa o que você marque.
+
+Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
+Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
 
 ## Sites privados {#private-sites}
 

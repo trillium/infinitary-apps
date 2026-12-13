@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "connector-screens",
+      "kind": "feature",
+      "title": "A connected program sees which card is in front and shows its presses",
+      "body": "A program you connected through infinitary-axi mcp can now read which card each window, iPhone and iPad shows in front, with its choices, and bring an open card to the front of one of them, once you tick See which card each screen shows on its connect card. When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait. A program you connected before this update gets it once you tick it under that program in Settings, Integrations.",
+      "area": "cards",
+      "picture": {
+        "dark": "connector-screens-dark.webp",
+        "light": "connector-screens-light.webp",
+        "alt": "The decision Choose the release window with its Tomorrow morning button ringed as a program's press, and its other buttons dimmed"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

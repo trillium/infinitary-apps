@@ -1,0 +1,78 @@
+import { CONNECTOR_ABILITIES } from "@shared/connector";
+import { SCREENS, type ScreenShow } from "@shared/screens";
+import { expect, it } from "vitest";
+import { connectClient } from "../../../tests/helpers/connectionClient";
+import { changed, home } from "../../../tests/helpers/connectionHome";
+import type { CoreDispatch } from "../dispatcher";
+
+// The screens on the connection (docs/screens.md, `screens.md`), with a stand-in core as
+// src/core/connection/connection.test.ts drives it.
+
+// FORK-403: a program's show and press go only to the screens that read them, outside the
+// numbering, so a stream of them never moves a dropped window's place in the journal.
+it("sends what a program asks of the screens live to a view whose hello lists the change, and none to one that does not", async () => {
+  const at = await home();
+  const listing = await connectClient(await at.join(), { changes: [SCREENS] });
+  const other = await connectClient(await at.join(), { changes: [] });
+  const first = await connectClient(await at.join());
+  changed(at.events);
+  await first.push(() => true);
+  const cursor = first.cursor();
+
+  const show: ScreenShow = { card: "card-release-window", press: "morning" };
+  at.events.emit("inf:screens:show", show);
+  changed(at.events);
+
+  for (const view of [listing, other]) await view.push((push) => push.seq === cursor.seq + 1);
+  expect(listing.lives).toEqual([{ channel: "inf:screens:show", payload: show }]);
+  expect(listing.pushes.map((push) => push.channel)).not.toContain("inf:screens:show");
+  expect(other.lives).toEqual([]);
+  expect(other.pushes.map((push) => push.channel)).not.toContain("inf:screens:show");
+  await first.close();
+});
+
+// FORK-403: the captain ticks a program's screens ability on its connect card, and an older
+// desktop view decodes a service's abilities as a closed list, so the home leaves `screens`
+// off what it sends a view that does not list the change - the list, and (its review) the
+// answer to pausing or removing a service, which carries the same list.
+it("leaves a service's screens ability off a view that cannot read it", async () => {
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "kiosk",
+        state: "connected",
+        paused: false,
+        abilities: [...CONNECTOR_ABILITIES],
+        grants: [],
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (
+        channel === "inf:integrations:list" ||
+        channel === "inf:connector:pause" ||
+        channel === "inf:connector:remove"
+      )
+        return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const older = await connectClient(await at.join(), { changes: ["connector-services"] });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", SCREENS],
+  });
+  const olderReads = {
+    ...view,
+    connectors: [{ ...view.connectors[0], abilities: ["read", "notes", "talk", "answer", "run"] }],
+  };
+  expect(await older.invoke("inf:integrations:list", [])).toEqual(olderReads);
+  expect(await older.invoke("inf:connector:pause", ["kiosk", true])).toEqual(olderReads);
+  expect(await older.invoke("inf:connector:remove", ["kiosk"])).toEqual(olderReads);
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  expect(await current.invoke("inf:connector:pause", ["kiosk", true])).toEqual(view);
+  for (const one of [older, current]) await one.close();
+});

@@ -157,6 +157,11 @@ enum PhoneTab: CaseIterable {
     }
 }
 
+struct PhoneScreenFront: Equatable {
+    let card: String?
+    let visible: Bool
+}
+
 /// Shared shell slots. The composer has one structural identity across tabs and window layouts.
 /// Home owns its card stack; the joined workspace supplies Tasks and the message composer.
 struct PhoneWorkspace<Tasks: View, Composer: View>: View {
@@ -285,6 +290,13 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private enum Rail: Hashable { case tasks, activity, panels }
     /// The wide layout (an iPad on its side, an open Duo) always shows the stage with its sidebar, without losing the compact tab selection.
     private var shown: PhoneTab { wideBar || homeAhead ? .home : selection }
+    /// Home's shown card from the computer's stack, while Home shows and no task record stands over it, and whether the
+    /// app is in the foreground: what the computer's screens hear of this one.
+    private var screenFront: PhoneScreenFront {
+        var card: String?
+        if messageContext.cardsVisible, messageContext.taskID == nil, case .current(let id) = messageContext.card { card = id }
+        return PhoneScreenFront(card: card, visible: scenePhase == .active)
+    }
     private var tabs: [PhoneTab] {
         PhoneTab.allCases.filter { ($0 != .tasks || tasks != nil) && ($0 != .panels || panels.available) }
     }
@@ -413,6 +425,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
+        // The card this screen shows in front, as a program reads the screens (docs/screens.md).
+        .onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
         .onChange(of: shown) { _, tab in if tab != .home { dismissPhoneKeyboard() } }

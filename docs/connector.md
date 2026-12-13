@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 21 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks and relays chats that have no threads.
+Through 23 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, and reads and moves the cards each screen shows (`docs/screens.md`).
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -16,11 +16,11 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 ## Connecting
 
 A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
-It lists the five abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
+It lists the six abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
 
-## The 21 tools
+## The 23 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -29,12 +29,14 @@ Until the captain answers, every call is refused naming the card.
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` |
 | notes | `note` |
+| screens | `screens`, `show_card` |
 
 A tool is served only when its ability is ticked.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
 It carries every answer, the card's field as words, files and pictures, and answers with the card as it stands after the press: still open at its new version, or closed with how it ended.
+Every screen that shows the card draws a `choose` press before it is sent, whatever the service's abilities (`docs/screens.md`, "A program's press").
 It sends what the window's footer click sends (`windowAnswers.ts`): every question the card asks, a question it leaves out as the window sends it untouched (a skippable one as its Default, marked skipped), and each option's label.
 It refuses an option the question does not offer, words on a question with no Something else row or past the 500 characters that row holds, and more than one value on a question that takes one; blank words are no answer, and it holds the default button until every required question has an answer, as the window does.
 A Not until is a button of the card like any other; its answer says when the card comes back.
@@ -93,5 +95,5 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 
 ## A new feature
 
-A new tool goes in `connectorTools.ts` under one of the five abilities and in the table above.
+A new tool goes in `connectorTools.ts` under one of the six abilities and in the table above.
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page.

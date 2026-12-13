@@ -8,19 +8,21 @@ import {
   type ConnectorAbility,
   type ConsentKind,
 } from "@shared/connector";
+import { PRESS_SHOWN_MS } from "@shared/screens";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
+import type { Screens } from "../devices/screens";
 import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
- * The 21 tools a connected service calls (docs/connector.md, "The tools").
+ * The 23 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
  * (`ConnectorHost.dispatch`), marked From the service, and each is in one of
- * five abilities the captain ticked on the connect card.
+ * six abilities the captain ticked on the connect card.
  */
 
 export type ConnectorHost = {
@@ -28,6 +30,10 @@ export type ConnectorHost = {
   dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
+  /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
+  screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
+  /** Waits `ms` milliseconds; a press waits `PRESS_SHOWN_MS` this way while the screens draw it. */
+  wait?: (ms: number) => Promise<void>;
   now?: () => number;
 };
 
@@ -74,7 +80,10 @@ type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly Consen
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
-const FIRSTMATE_WAIT_SECONDS = 50;
+/** The longest a firstmate or screens call waits for something new before it answers, in seconds. */
+const CALL_WAIT_SECONDS = 50;
+/** How long show_card waits for the screen to say it shows the card, in milliseconds. */
+const SHOWN_WAIT_MS = 5_000;
 
 const text = (max = 20_000) => z.string().min(1).max(max);
 const answer = z.strictObject({
@@ -166,31 +175,41 @@ function cardDetail(card: Card, full: boolean): Record<string, unknown> {
     ...(card.files?.length
       ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
       : {}),
-    actions: (card.actions ?? []).map((one) => ({
-      id: one.id,
-      label: one.label,
-      ...(one.default ? { default: true } : {}),
-      ...(one.danger ? { danger: true } : {}),
-      ...(one.until ? { not_until: one.until } : {}),
-      ...(one.effect ? { effect: one.effect.kind } : {}),
-      ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
-    })),
-    questions: askedOf(card.body).map((one) => {
-      const recommended = one.options.filter((option) => option.recommended);
-      const picked = one.options.filter((option) => option.picked);
-      return {
-        name: one.name,
-        kind: one.kind,
-        options: one.options.map((option) => option.value),
-        writeIn: one.writeIn,
-        ...(one.multiple ? { multiple: true } : {}),
-        required: one.required,
-        ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
-        ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
-        ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
-      };
-    }),
+    actions: buttonsOf(card),
+    questions: questionsAskedOf(card),
   };
+}
+
+/** A card's buttons as `choose` names them, wherever a service reads the card. */
+function buttonsOf(card: Card): Record<string, unknown>[] {
+  return (card.actions ?? []).map((one) => ({
+    id: one.id,
+    label: one.label,
+    ...(one.default ? { default: true } : {}),
+    ...(one.danger ? { danger: true } : {}),
+    ...(one.until ? { not_until: one.until } : {}),
+    ...(one.effect ? { effect: one.effect.kind } : {}),
+    ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
+  }));
+}
+
+/** A card's questions as `choose` takes their answers (`windowAnswers.ts`). */
+function questionsAskedOf(card: Card): Record<string, unknown>[] {
+  return askedOf(card.body).map((one) => {
+    const recommended = one.options.filter((option) => option.recommended);
+    const picked = one.options.filter((option) => option.picked);
+    return {
+      name: one.name,
+      kind: one.kind,
+      options: one.options.map((option) => option.value),
+      writeIn: one.writeIn,
+      ...(one.multiple ? { multiple: true } : {}),
+      required: one.required,
+      ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
+      ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
+      ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
+    };
+  });
 }
 
 /** How a closed card ended, from its past card, or undefined for a card the app never closed. */
@@ -263,6 +282,52 @@ export class ConnectorTools {
   ) {
     this.now = host.now ?? Date.now;
     this.tools = this.build();
+  }
+
+  private wait(ms: number): Promise<void> {
+    return this.host.wait ? this.host.wait(ms) : new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private screensKept(): NonNullable<ConnectorHost["screens"]> {
+    if (!this.host.screens) throw new ToolRefused("This first mate keeps no screens");
+    return this.host.screens;
+  }
+
+  /**
+   * Every screen and the card it shows: the card's title, version, buttons
+   * and questions only for a service also allowed to read cards.
+   */
+  private async screenRows(service: string): Promise<Record<string, unknown>> {
+    const screens = this.screensKept();
+    const reads = this.store.get(service)?.abilities.includes("read") === true;
+    const cards = reads ? await this.cards() : [];
+    return {
+      revision: screens.revision(),
+      screens: screens.list().map((one) => {
+        const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
+        return {
+          screen: one.screen,
+          on: one.on,
+          kind: one.kind,
+          visible: one.visible,
+          since: new Date(one.since).toISOString(),
+          card: card
+            ? {
+                id: card.id,
+                title: card.title,
+                version: versionOf(card),
+                actions: buttonsOf(card),
+                questions: questionsAskedOf(card),
+              }
+            : one.card,
+        };
+      }),
+      ...(reads
+        ? {}
+        : {
+            note: "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
+          }),
+    };
   }
 
   private async cards(): Promise<Card[]> {
@@ -360,13 +425,26 @@ export class ConnectorTools {
       ...(input.files?.length ? { files: input.files } : {}),
       ...(input.images?.length ? { images: input.images } : {}),
     };
-    const result = (await this.host.dispatch("inf:cards:act", [
-      open.id,
-      button.id,
-      "chrome",
-      answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
-      { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-    ])) as { refusal?: string; effect?: { target?: string } };
+    // Every screen that shows the card draws the press first, so the captain
+    // sees which button the service pressed before the card leaves
+    // (docs/screens.md, "A program's press").
+    const screens = this.host.screens;
+    const drawn = screens?.press(open.id, button.id) ?? "none";
+    if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
+    let result: { refusal?: string; effect?: { target?: string } };
+    try {
+      result = (await this.host.dispatch("inf:cards:act", [
+        open.id,
+        button.id,
+        "chrome",
+        answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
+        { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
+      ])) as { refusal?: string; effect?: { target?: string } };
+    } finally {
+      // After the act's own card push, so a card the press closed is gone
+      // before its button would be drawn unpressed.
+      if (drawn !== "none") screens?.release(open.id, button.id);
+    }
     if (result.refusal) throw new ToolRefused(result.refusal);
     const now = await this.stateOf(open.id);
     return {
@@ -872,7 +950,7 @@ export class ConnectorTools {
           task: task.optional(),
           project: text(64).optional(),
           files: files.optional(),
-          wait_seconds: z.number().int().min(0).max(FIRSTMATE_WAIT_SECONDS).optional(),
+          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
         run: async (input: {
           words: string;
@@ -895,7 +973,7 @@ export class ConnectorTools {
           // round carrying these words appears; the round before this send is the one to tell apart.
           const prior = (await lastTurn())?.askId;
           await this.say(input.words, input);
-          const seconds = input.wait_seconds ?? FIRSTMATE_WAIT_SECONDS;
+          const seconds = input.wait_seconds ?? CALL_WAIT_SECONDS;
           const deadline = this.now() + seconds * 1000;
           // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
           const mine = (turn: Turn) =>
@@ -1071,6 +1149,50 @@ export class ConnectorTools {
           ])) as { ok: boolean; text?: string };
           if (!done.ok) throw new ToolRefused(done.text ?? "Refused.");
           return { task: input.key, [input.button]: "yes" };
+        },
+      }),
+      t({
+        name: "screens",
+        ability: "screens",
+        description:
+          "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on. Name the revision it answered as after, with wait_seconds, to wait for the next change.",
+        input: z.strictObject({
+          after: z.number().int().nonnegative().optional(),
+          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
+        }),
+        run: async (input: { after?: number; wait_seconds?: number }, caller) => {
+          if (input.after !== undefined && input.wait_seconds)
+            await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
+          return this.screenRows(caller.service);
+        },
+      }),
+      t({
+        name: "show_card",
+        ability: "screens",
+        description:
+          "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it.",
+        input: z.strictObject({ screen: text(64), card: text(256) }),
+        run: async (input: { screen: string; card: string }) => {
+          const screens = this.screensKept();
+          const target = () => screens.list().find((one) => one.screen === input.screen);
+          if (!target())
+            throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
+          await this.openCard(input.card);
+          if (target()?.card === input.card)
+            return { screen: input.screen, card: input.card, shown: "already" };
+          screens.front(input.screen, input.card);
+          // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
+          const until = Date.now() + SHOWN_WAIT_MS;
+          while (target()?.card !== input.card && Date.now() < until)
+            await screens.changedAfter(screens.revision(), until - Date.now());
+          return target()?.card === input.card
+            ? { screen: input.screen, card: input.card, shown: "yes" }
+            : {
+                screen: input.screen,
+                card: input.card,
+                shown: "not yet",
+                note: "The screen was asked but has not said it shows the card; screens says what it shows now.",
+              };
         },
       }),
       t({

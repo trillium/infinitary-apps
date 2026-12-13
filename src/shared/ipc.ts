@@ -55,6 +55,7 @@ import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { releaseNotesViewSchema } from "./releaseTracking";
 import { computerResourcesSchema } from "./resources";
+import { screenShowSchema } from "./screens";
 import { sharingViewSchema } from "./sharing";
 import { deviceSignInEventSchema, deviceSignInsSchema } from "./signIns";
 import { standbyViewsSchema } from "./standby";
@@ -383,6 +384,11 @@ export const pushContract = {
   // frame to each view whose hello lists `card-drafts`, never numbered or
   // kept (docs/connection.md, "Live pushes").
   "inf:cards:draft": { payload: cardDraftSchema, surface: "core" },
+  // What a program asks of the screens that show the cards: a card to the
+  // front of one screen, or a button drawn pressed on every screen that
+  // shows its card - a `live` frame to each view whose hello lists
+  // `screens`, never numbered or kept (docs/screens.md).
+  "inf:screens:show": { payload: screenShowSchema, surface: "core" },
   // The captain clicked a card's notification: the window takes which card
   // (`inf:cards:take-notified`) and brings it to the front (src/main/notifiedCard.ts).
   "inf:cards:notified": { payload: z.object({}), surface: "host" },

@@ -27,6 +27,8 @@ object PhoneContract {
     const val catchUpShown = "catch-up-shown"
     const val removalNotice = "removal-notice"
     const val draftQuietMs = 400
+    const val screens = "screens"
+    const val pressShownMs = 700
     const val phonePush = "phone-push"
     const val phonePushWithdraw = "phone-push-withdraw"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"
@@ -110,11 +112,12 @@ enum class PhoneCardRequest(val raw: String) {
     `drafts`("inf:cards:drafts"),
     `draft`("inf:cards:draft"),
     `file`("inf:cards:file"),
+    `screenShown`("inf:screens:shown"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft` -> true
+            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `screenShown` -> true
             else -> false
         }
 

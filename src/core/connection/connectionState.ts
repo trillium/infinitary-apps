@@ -47,6 +47,8 @@ export type Client = {
   readings: Unnumbered;
   /** How it is sent a card's draft (`CARD_DRAFTS_CHANGE`): live once its hello lists the change, else not at all. */
   drafts: Unnumbered;
+  /** How it is sent what a program asks of the screens (`SCREENS_CHANGE`), as `drafts` is. */
+  screens: Unnumbered;
   access: ContractAccess;
   closing: boolean;
   /** What the home writes to it, paced by its answers. */

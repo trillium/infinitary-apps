@@ -116379,6 +116379,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start, stop and queue tasks`;
   }
+  function settingsConnectorAbilityScreens() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة`;
+      case "de":
+        return `Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen`;
+      case "es":
+        return `Ver qué tarjeta muestra cada pantalla y traer una al frente`;
+      case "fr":
+        return `Voir quelle carte chaque écran affiche et en mettre une au premier plan`;
+      case "ja":
+        return `各画面に表示中のカードを確認し、カードを前面に出す`;
+      case "ko":
+        return `각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기`;
+      case "pt-BR":
+        return `Ver qual cartão cada tela mostra e trazer um para a frente`;
+      case "ru":
+        return `Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд`;
+      case "vi":
+        return `Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước`;
+      case "zh-Hans":
+        return `查看每个屏幕显示的卡片，并将一张卡片调到最前`;
+      case "zh-Hant":
+        return `查看每個螢幕顯示的卡片，並將一張卡片調到最前`;
+      case "en-XA":
+        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš áñð ƀŕîñĝ öñé ţö ţĥé ƒŕöñţ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See which card each screen shows and bring one to the front‬`;
+    }
+    return `See which card each screen shows and bring one to the front`;
+  }
   function settingsConnectorAbilityTalk() {
     switch (currentLanguage()) {
       case "ar":
@@ -208738,6 +208769,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAbilityNotes,
     settingsConnectorAbilityRead,
     settingsConnectorAbilityRun,
+    settingsConnectorAbilityScreens,
     settingsConnectorAbilityTalk,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
@@ -214650,6 +214682,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAbilityNotes": [],
     "settingsConnectorAbilityRead": [],
     "settingsConnectorAbilityRun": [],
+    "settingsConnectorAbilityScreens": [],
     "settingsConnectorAbilityTalk": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
@@ -231832,6 +231865,8 @@ ${startersHtml()}`;
       crewmateFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
+      /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
+      screens: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**

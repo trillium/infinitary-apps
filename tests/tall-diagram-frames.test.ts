@@ -29,9 +29,24 @@ const STEPS = {
   ],
 };
 
-const body = drawCardDiagrams(
-  `<figure aria-label="Five steps"><script type="application/json" data-inf-diagram>${JSON.stringify(STEPS)}</script></figure>`,
-).body;
+// The scenario's card: a wire that skips a level (write to build) and an aside wired to a step.
+const SKIP_AND_ASIDE = {
+  boxes: [
+    ...STEPS.boxes.map((box) => ({ ...box, width: 70 })),
+    { id: "cache", title: "Cache", lines: ["warm"], place: "aside", width: 70 },
+  ],
+  wires: [...STEPS.wires, { from: "write", to: "build" }, { from: "build", to: "cache" }],
+};
+
+const CARDS = [
+  ["five steps", STEPS],
+  ["a skip-level wire and an aside", SKIP_AND_ASIDE],
+] as const;
+
+const bodyOf = (diagram: unknown) =>
+  drawCardDiagrams(
+    `<figure aria-label="Steps"><script type="application/json" data-inf-diagram>${JSON.stringify(diagram)}</script></figure>`,
+  ).body;
 
 // The frame's body keeps 4 px of padding each side, so a card column of `width` is a frame 8 px wider
 // (`FRAME_BASE_STYLE`, `padding: var(--space-1)`).
@@ -42,7 +57,12 @@ const ENGINES: [string, BrowserType][] = [
   ["webkit", webkit],
 ];
 
-describe.each(ENGINES)("a step diagram in %s", (_name, engine) => {
+describe.each(
+  ENGINES.flatMap(([name, engine]) =>
+    CARDS.map(([card, diagram]) => [card, name, engine, diagram] as const),
+  ),
+)("a step diagram of %s in %s", (_card, _name, engine, diagram) => {
+  const body = bodyOf(diagram);
   let browser: Browser;
   beforeAll(async () => {
     browser = await engine.launch();

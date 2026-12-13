@@ -361,7 +361,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
 Son premier appel affiche une carte qui demande s'il est autorisé.
-La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes et lancer des tâches, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches et voir quelle carte chaque écran affiche, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
@@ -372,6 +372,9 @@ Sous **Services connectés**, dans le même cadre, chaque programme montre ses c
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
+
+Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
+Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
 
 ## Sites privés {#private-sites}
 

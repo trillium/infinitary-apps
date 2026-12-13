@@ -361,7 +361,7 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 
 Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
 Su primera llamada muestra una tarjeta que pregunta si lo permites.
-La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas y ejecutar tareas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
+La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas y ver qué tarjeta muestra cada pantalla, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
 Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
 Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene rechazado hasta que lo quites.
 
@@ -372,6 +372,9 @@ En **Servicios conectados**, en el mismo cuadro, cada programa muestra sus capac
 Marcas o desmarcas cualquiera de ellas ahí en cualquier momento, sin quitar el programa.
 Desmarcar una se aplica en la siguiente llamada del programa, y las herramientas de una capacidad recién marcada aparecen cuando el programa vuelve a listar sus herramientas, por ejemplo al reiniciarse.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic, y las aprobaciones de Secrets siguen en la ventana marques lo que marques.
+
+Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
+Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
 
 ## Sitios privados {#private-sites}
 

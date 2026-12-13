@@ -328,7 +328,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards and run tasks, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks and see which card each screen shows, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
@@ -339,6 +339,9 @@ Under **Connected services** in the same box, each program shows its abilities a
 You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
+
+A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
+When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 
 ## Private sites
 

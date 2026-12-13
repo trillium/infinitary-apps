@@ -148,7 +148,7 @@ describe("which programs may see and move the screens", () => {
       version: "o1/l1",
       actions: [
         { id: "morning", label: "Tomorrow morning", default: true },
-        { id: "merge", label: "Merge" },
+        { id: "merge", label: "Merge", effect: "merge" },
       ],
       questions: [
         { name: "region", kind: "radio", options: ["us", "eu"], writeIn: false, required: false },

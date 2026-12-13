@@ -12,7 +12,7 @@ import { PRESS_SHOWN_MS } from "@shared/screens";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
-import { plainWords, questionFormsOf } from "../axi/cardWords";
+import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
 import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
@@ -169,31 +169,41 @@ function cardDetail(card: Card, full: boolean): Record<string, unknown> {
     ...(card.files?.length
       ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
       : {}),
-    actions: (card.actions ?? []).map((one) => ({
-      id: one.id,
-      label: one.label,
-      ...(one.default ? { default: true } : {}),
-      ...(one.danger ? { danger: true } : {}),
-      ...(one.until ? { not_until: one.until } : {}),
-      ...(one.effect ? { effect: one.effect.kind } : {}),
-      ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
-    })),
-    questions: askedOf(card.body).map((one) => {
-      const recommended = one.options.filter((option) => option.recommended);
-      const picked = one.options.filter((option) => option.picked);
-      return {
-        name: one.name,
-        kind: one.kind,
-        options: one.options.map((option) => option.value),
-        writeIn: one.writeIn,
-        ...(one.multiple ? { multiple: true } : {}),
-        required: one.required,
-        ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
-        ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
-        ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
-      };
-    }),
+    actions: buttonsOf(card),
+    questions: questionsAskedOf(card),
   };
+}
+
+/** A card's buttons as `choose` names them, wherever a service reads the card. */
+function buttonsOf(card: Card): Record<string, unknown>[] {
+  return (card.actions ?? []).map((one) => ({
+    id: one.id,
+    label: one.label,
+    ...(one.default ? { default: true } : {}),
+    ...(one.danger ? { danger: true } : {}),
+    ...(one.until ? { not_until: one.until } : {}),
+    ...(one.effect ? { effect: one.effect.kind } : {}),
+    ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
+  }));
+}
+
+/** A card's questions as `choose` takes their answers (`windowAnswers.ts`). */
+function questionsAskedOf(card: Card): Record<string, unknown>[] {
+  return askedOf(card.body).map((one) => {
+    const recommended = one.options.filter((option) => option.recommended);
+    const picked = one.options.filter((option) => option.picked);
+    return {
+      name: one.name,
+      kind: one.kind,
+      options: one.options.map((option) => option.value),
+      writeIn: one.writeIn,
+      ...(one.multiple ? { multiple: true } : {}),
+      required: one.required,
+      ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
+      ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
+      ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
+    };
+  });
 }
 
 /** How a closed card ended, from its past card, or undefined for a card the app never closed. */
@@ -296,13 +306,8 @@ export class ConnectorTools {
                 id: card.id,
                 title: card.title,
                 version: versionOf(card),
-                actions: (card.actions ?? []).map((action) => ({
-                  id: action.id,
-                  label: action.label,
-                  ...(action.default ? { default: true } : {}),
-                  ...(action.danger ? { danger: true } : {}),
-                })),
-                questions: questionFormsOf(card.body),
+                actions: buttonsOf(card),
+                questions: questionsAskedOf(card),
               }
             : one.card,
         };

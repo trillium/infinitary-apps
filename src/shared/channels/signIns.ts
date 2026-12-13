@@ -15,7 +15,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
-import { connectorNameSchema } from "../connector";
+import { connectorNameSchema, connectorTickSchema } from "../connector";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -552,6 +552,13 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([connectorNameSchema, z.boolean()]),
+    response: integrationsViewSchema,
+  },
+  "inf:connector:allowed": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([connectorNameSchema, connectorTickSchema]),
     response: integrationsViewSchema,
   },
   "inf:connector:remove": {

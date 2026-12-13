@@ -605,6 +605,7 @@ describe("ipc contract", () => {
       "inf:claude-policy:get",
       "inf:computers:presence",
       "inf:computers:resources",
+      "inf:connector:allowed",
       "inf:connector:pause",
       "inf:connector:remove",
       "inf:conversation:last-turn",

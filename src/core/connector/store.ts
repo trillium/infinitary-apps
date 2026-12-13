@@ -6,6 +6,7 @@ import {
   CONSENT_KINDS,
   type ConnectorAbility,
   type ConnectorServiceView,
+  type ConnectorTick,
   type ConsentKind,
 } from "@shared/connector";
 import { CONNECTOR_NAME } from "@shared/through";
@@ -262,6 +263,28 @@ export class ConnectorStore {
     const service = this.get(name);
     if (!service) return false;
     service.paused = paused;
+    this.save();
+    return true;
+  }
+
+  /**
+   * One tick or clear in Settings, applied to the lists as they stand now so a
+   * second press never undoes the first. Only a connected service changes: a
+   * pending one is answered on its card, and a refused one is removed and
+   * connected again.
+   */
+  tick(name: string, tick: ConnectorTick): boolean {
+    const service = this.get(name);
+    if (!service || service.state !== "connected") return false;
+    if ("ability" in tick) {
+      service.abilities = CONNECTOR_ABILITIES.filter((one) =>
+        one === tick.ability ? tick.on : service.abilities.includes(one),
+      );
+    } else {
+      service.grants = CONSENT_KINDS.filter((one) =>
+        one === tick.grant ? tick.on : service.grants.includes(one),
+      );
+    }
     this.save();
     return true;
   }

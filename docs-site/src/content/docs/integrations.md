@@ -333,7 +333,9 @@ Each one is ticked as the program asked, and you tick or clear it before **Allow
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
-Under **Connected services** in the same box, each program shows what it may press and when it last asked, with **Pause** and **Remove**.
+Under **Connected services** in the same box, each program shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
+You tick or clear any of them there at any time, without removing the program.
+Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
 
 ## Private sites

@@ -229,6 +229,48 @@ describe("pressing a card", () => {
     ]);
   });
 
+  it("serves choose again once Settings ticks answer on a connected service, with no new connect card", async () => {
+    const connector = await connected();
+    const press = () =>
+      call(connector, "chatbot", "choose", { card: "card-ship", version: "o1/l1", button: "go" });
+    const listed = async () =>
+      JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list"))).result.tools.map(
+        (one: { name: string }) => one.name,
+      );
+
+    connector.tick("chatbot", { ability: "answer", on: false });
+    const without = await press();
+    expect(without.isError).toBe(true);
+    expect(without.content[0].text).toMatch(/answer/i);
+    expect(pressed).toEqual([]);
+    expect(await listed()).not.toContain("choose");
+
+    connector.tick("chatbot", { ability: "answer", on: true });
+    const raisedBefore = raised.length;
+    expect(await listed()).toContain("choose");
+    const result = await press();
+    expect(result.isError).toBeUndefined();
+    expect(pressed).toHaveLength(1);
+    expect(raised).toHaveLength(raisedBefore);
+  });
+
+  it("applies each tick to the lists as they stand, so a second press never undoes the first", async () => {
+    const connector = await connected(["merge"]);
+    connector.tick("chatbot", { grant: "merge", on: false });
+    connector.tick("chatbot", { grant: "discard", on: true });
+    expect(connector.store.get("chatbot")?.grants).toEqual(["discard"]);
+    connector.tick("chatbot", { grant: "merge", on: true });
+    expect(connector.store.get("chatbot")?.grants).toEqual(["merge", "discard"]);
+  });
+
+  it("changes nothing on a service that is pending or unknown", async () => {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    expect(connector.tick("chatbot", { ability: "answer", on: true })).toBe(false);
+    expect(connector.tick("nobody", { ability: "answer", on: true })).toBe(false);
+    expect(connector.store.get("chatbot")?.state).toBe("pending");
+  });
+
   it("refuses a press naming a version the card was redrawn from", async () => {
     const connector = await connected();
     const result = await call(connector, "chatbot", "choose", {

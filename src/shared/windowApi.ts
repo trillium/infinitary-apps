@@ -56,6 +56,7 @@ import type {
   ClaudeTokenMintAnswer,
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
+import type { ConnectorTick } from "./connector";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -1541,6 +1542,7 @@ export type FirstmateApi = {
     /** Link the inbox's command into /usr/local/bin, where that is free and writable. */
     linkInbox: () => Promise<IntegrationsView>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
+    setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (

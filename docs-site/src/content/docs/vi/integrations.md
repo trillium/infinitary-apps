@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "aa4944aa09866776"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,7 +366,9 @@ Mỗi mục được đánh dấu theo yêu cầu của chương trình, và b�
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
-Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy những gì nó được bấm và lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
+Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
+Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
+Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm, và các phê duyệt Bí mật vẫn ở trong cửa sổ dù bạn đánh dấu gì.
 
 ## Trang riêng tư {#private-sites}

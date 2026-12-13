@@ -1288,6 +1288,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.pause(name, paused);
       return services.integrations.changed();
     },
+    "inf:connector:allowed": (name, tick) => {
+      services.connector.tick(name, tick);
+      return services.integrations.changed();
+    },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);
       return services.integrations.changed();

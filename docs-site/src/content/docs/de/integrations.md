@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "aa4944aa09866776"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,7 +366,9 @@ Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlaub
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
-Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm, was es drücken darf und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
+Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
+Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
+Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
 
 ## Private Websites {#private-sites}

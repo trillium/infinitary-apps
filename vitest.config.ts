@@ -297,6 +297,17 @@ const withPrograms = integrationWorkers({
   memoryBytes: jobMemory(),
 });
 
+// A test runs the home's listener, which asks each device for a certificate,
+// on the Node that runs Vitest; the app serves it on Electron's BoringSSL.
+// OpenSSL 4, Node 26's, lists more signature algorithms in that request than
+// a Mac's own curl reads, so its workers send OpenSSL 3.5's list, as Node 24
+// does (tests/helpers/certificateRequest.cnf). A worker's OpenSSL reads its
+// configuration once, as it starts, so it is a start argument.
+const certificateRequest =
+  Number(process.versions.openssl.split(".")[0]) >= 4
+    ? [`--openssl-config=${resolve(__dirname, "tests/helpers/certificateRequest.cnf")}`]
+    : [];
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -312,6 +323,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    execArgv: certificateRequest,
     // A test's time limit, and a wait's window, count load time and end by
     // their wall cap; a run that grades budgets keeps the wall clock
     // (tests/helpers/budgets.ts, INF-1083): waitWindow.ts starts the clock,

@@ -3,7 +3,7 @@ import { KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ConnectorsSectionView } from "./ConnectorsSection";
+import { abilitiesToTick, ConnectorsSectionView } from "./ConnectorsSection";
 
 /**
  * docs/connector.md, "What is kept": Settings lists a connected service with
@@ -20,12 +20,15 @@ const SERVICE: ConnectorServiceView = {
   picks: [],
 };
 
-const render = (service: ConnectorServiceView, homeTakesTicks = true) =>
+const HOME = ["connector-allowed", "screens"];
+
+const render = (service: ConnectorServiceView, homeTakesTicks = true, homeChanges = HOME) =>
   renderToStaticMarkup(
     <ConnectorsSectionView
       services={[service]}
       onView={() => {}}
       homeTakesTicks={homeTakesTicks}
+      abilities={abilitiesToTick(homeChanges)}
     />,
   );
 
@@ -60,5 +63,13 @@ describe("a connected service's ticks", () => {
 
   it("draws no empty state line for a connected, unpaused service", () => {
     expect(render(SERVICE)).not.toContain("data-connector-state");
+  });
+
+  // docs/screens.md: a home built before screens refuses a screens tick, so the window offers none there.
+  it("offers the screens tick only on a home that keeps screens", () => {
+    expect(tickOf(render(SERVICE), "data-connector-ability", "screens")).toBeDefined();
+    const older = render(SERVICE, true, ["connector-allowed"]);
+    expect(tickOf(older, "data-connector-ability", "screens")).toBeUndefined();
+    expect(tickOf(older, "data-connector-ability", "read")).toContain('checked=""');
   });
 });

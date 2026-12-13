@@ -47,6 +47,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
+| [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
 
 ## How it was checked
 

@@ -65,6 +65,8 @@ export const connectorServiceViewSchema = z.strictObject({
   grants: z.array(z.enum(CONSENT_KINDS)),
   /** The id of the one project a client is limited to; absent for a service with no limit. */
   project: z.string().max(128).optional(),
+  /** True while the client has an answer page key (docs/connector.md, "A client's answer page"); the key itself is never in a view. */
+  answerLink: z.boolean().optional(),
   /** Milliseconds since the epoch of the service's last call; absent before its first. */
   lastUsedAt: z.number().int().nonnegative().optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */

@@ -1066,6 +1066,10 @@ export function createApi(
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
+      connectorAnswerLink: (name, how, base) =>
+        base === undefined
+          ? invoke("inf:connector:answer-link", name, how)
+          : invoke("inf:connector:answer-link", name, how, base),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "connector-answer-page",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Give a client a private page to answer its project's cards",
+      "body": "In Settings, Integrations, a program limited to one project can have a link. Whoever holds it sees that project's open cards and presses their buttons from a web page, marked From the client's name; consents stay yours, and a new link ends the old one.",
+      "noPicture": "Recorded without a picture; a release review takes one if this becomes a highlight.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

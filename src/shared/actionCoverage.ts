@@ -201,6 +201,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain removes a connected service and its grants in Settings; never a first mate operation",
   ],
+  "inf:connector:answer-link": [
+    "consent",
+    "The captain makes, copies or ends a client's answer page address in Settings; the key opens that client's cards to whoever holds it, so a service never makes its own and the first mate has no tool for it",
+  ],
   "inf:integrations:forget-place": [
     "consent",
     "The captain's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",

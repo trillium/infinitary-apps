@@ -1,3 +1,4 @@
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
@@ -70,6 +71,28 @@ type Channel = {
   used?: number;
 };
 
+/** The shape of an answer page's key: 32 random bytes, base64url. */
+export const ANSWER_KEY = /^[A-Za-z0-9_-]{43}$/;
+
+/**
+ * An address a proxy answers the page on: https, or http on this computer's own
+ * address, with no credentials, query or fragment, and no trailing slash.
+ */
+export function cleanBase(raw: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    return undefined;
+  }
+  const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) return undefined;
+  if (url.username || url.password || url.search || url.hash) return undefined;
+  return `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
+}
+
+const digestOf = (key: string): Buffer => createHash("sha256").update(key).digest();
+
 type Pick = ConnectorServiceView["picks"][number];
 
 type Service = {
@@ -82,6 +105,10 @@ type Service = {
   asked: { abilities: ConnectorAbility[]; grants: ConsentKind[] };
   /** The one project a client is limited to; its abilities are read and answer and it holds no grant. */
   project?: string;
+  /** The key in the address of a client's answer page (docs/connector.md, "A client's answer page"); only a client has one. */
+  answerKey?: string;
+  /** The public address that reaches the listener, such as a proxy's; absent when the page is read only on this computer. */
+  answerBase?: string;
   connectedAt?: number;
   lastUsedAt?: number;
   card?: string;
@@ -131,6 +158,13 @@ function serviceOf(raw: unknown): Service | undefined {
       grants: listOf(asked.grants, CONSENT_KINDS),
     },
     ...(project ? { project } : {}),
+    // A key outlives only the limit it was made for.
+    ...(project && typeof one.answerKey === "string" && ANSWER_KEY.test(one.answerKey)
+      ? { answerKey: one.answerKey }
+      : {}),
+    ...(project && typeof one.answerBase === "string" && cleanBase(one.answerBase)
+      ? { answerBase: cleanBase(one.answerBase) as string }
+      : {}),
     ...(typeof one.connectedAt === "number" ? { connectedAt: one.connectedAt } : {}),
     ...(typeof one.lastUsedAt === "number" ? { lastUsedAt: one.lastUsedAt } : {}),
     ...(typeof one.card === "string" ? { card: one.card } : {}),
@@ -300,8 +334,11 @@ export class ConnectorStore {
     const service = this.get(name);
     if (!service || service.state !== "connected") return false;
     if ("project" in tick) {
-      if (tick.project === null) delete service.project;
-      else {
+      if (tick.project === null) {
+        delete service.project;
+        delete service.answerKey;
+        delete service.answerBase;
+      } else {
         service.project = tick.project;
         service.abilities = [...CLIENT_ABILITIES];
         service.grants = [];
@@ -320,6 +357,56 @@ export class ConnectorStore {
     }
     this.save();
     return true;
+  }
+
+  /**
+   * A new answer page key for a connected client, ending the one it had: one
+   * key per client. Undefined for a service that is not a connected client.
+   */
+  makeAnswerKey(name: string, base?: string): string | undefined {
+    const service = this.get(name);
+    if (!service || service.state !== "connected" || !service.project) return undefined;
+    service.answerKey = randomBytes(32).toString("base64url");
+    const clean = base === undefined ? undefined : cleanBase(base);
+    if (clean) service.answerBase = clean;
+    else delete service.answerBase;
+    this.save();
+    return service.answerKey;
+  }
+
+  /** The client's answer page key and the public address in front of it, for Copy link. */
+  answerKeyOf(name: string): { key: string; base?: string } | undefined {
+    const service = this.get(name);
+    return service?.answerKey
+      ? { key: service.answerKey, ...(service.answerBase ? { base: service.answerBase } : {}) }
+      : undefined;
+  }
+
+  /** Ends a client's answer page: its address answers nothing from now on. */
+  removeAnswerKey(name: string): boolean {
+    const service = this.get(name);
+    if (!service?.answerKey) return false;
+    delete service.answerKey;
+    delete service.answerBase;
+    this.save();
+    return true;
+  }
+
+  /** The connected, unpaused client a key opens, matched by digest in constant time against every kept key. */
+  byAnswerKey(key: string): string | undefined {
+    if (!ANSWER_KEY.test(key)) return undefined;
+    const asked = digestOf(key);
+    let found: string | undefined;
+    for (const service of this.services) {
+      if (!service.answerKey || !timingSafeEqual(asked, digestOf(service.answerKey))) continue;
+      if (service.state === "connected" && !service.paused && service.project) found = service.name;
+    }
+    return found;
+  }
+
+  /** Whether any client holds a key, so the listener runs only while one could open. */
+  hasAnswerKeys(): boolean {
+    return this.services.some((one) => one.answerKey !== undefined);
   }
 
   remove(name: string): boolean {
@@ -359,6 +446,7 @@ export class ConnectorStore {
       abilities: service.abilities,
       grants: service.grants,
       ...(service.project ? { project: service.project } : {}),
+      ...(service.answerKey ? { answerLink: true } : {}),
       ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
       picks: service.picks,
     }));

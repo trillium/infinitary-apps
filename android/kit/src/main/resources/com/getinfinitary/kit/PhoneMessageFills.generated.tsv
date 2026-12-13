@@ -1067,6 +1067,18 @@ cardTradeoffTable
 cardUseSavedReset		
 cardUseSavedResets		
 cardWhyOnlyYou	reason	
+clientAnswerAll		
+clientAnswerChanged		
+clientAnswerEmpty		
+clientAnswerFailed		
+clientAnswerNotFound		
+clientAnswerOwnerOnly		
+clientAnswerRequired		
+clientAnswerSent	choice	
+clientAnswerSomethingElse		
+clientAnswerTitle		
+clientAnswerWords		
+clientAnswerYours		
 clientCopyAnswers	answers	
 clientCopyChange	number	
 clientCopyChanges		
@@ -4548,6 +4560,15 @@ settingsConnectorAbilityRead
 settingsConnectorAbilityRun		
 settingsConnectorAbilityScreens		
 settingsConnectorAbilityTalk		
+settingsConnectorAnswerBase		
+settingsConnectorAnswerCopied		
+settingsConnectorAnswerCopy		
+settingsConnectorAnswerEnd		
+settingsConnectorAnswerFailed		
+settingsConnectorAnswerMake		
+settingsConnectorAnswerNew		
+settingsConnectorAnswerNote		
+settingsConnectorAnswerPage		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	

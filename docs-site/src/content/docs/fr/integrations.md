@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "687c5a549bd60a3f"
+    "2afa310838591ed0"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -382,6 +382,10 @@ Une commande qui presse un bouton d'une carte, comme un choix numéroté, ne s'e
 Choisissez un projet dans la ligne **Limiter à un projet** pour faire du programme un client de ce projet.
 Il voit alors chaque carte ouverte des tâches de ce projet et y répond aussitôt, marqué **De** son nom, et rien d'autre ; ses cases de capacités et de consentements cèdent la place à une note nommant le projet, et aucun consentement n'est jamais pressé pour lui.
 Choisissez **Aucune limite** pour lever la limite.
+
+Dans la ligne **Page de réponses** d'un client, appuyez sur **Créer un lien** pour mettre sa page en ligne et copier son adresse ; saisissez d'abord une adresse publique si un proxy fait face à cet ordinateur.
+Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuyer sur leurs boutons, chacun marqué **De** le nom du client ; un bouton qui demande l'un de vos consentements reste à vous.
+**Copier le lien** copie de nouveau la même adresse, **Nouveau lien** la remplace et termine l'ancienne, et **Terminer le lien** ferme la page.
 
 ## Sites privés {#private-sites}
 

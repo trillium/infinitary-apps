@@ -1118,7 +1118,11 @@ export async function createServices(
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
-  const { connector, screens } = startHomeConnector({
+  const {
+    connector,
+    screens,
+    answers: connectorAnswers,
+  } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
@@ -1128,6 +1132,7 @@ export async function createServices(
     consent: supervisor.hostOps,
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
+    style: () => host.clientCopyStyle?.() ?? "",
   });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
@@ -1736,6 +1741,7 @@ export async function createServices(
     integrationInbox,
     connector,
     commandRelay: new CommandRelay(),
+    connectorAnswers,
     secrets,
     secretBrings,
     savedOutsideData,

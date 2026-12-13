@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "687c5a549bd60a3f"
+    "2afa310838591ed0"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -382,6 +382,10 @@ Un comando que pulsa un botón de una tarjeta, como una opción numerada, solo s
 Elige un proyecto en la fila **Limitar a un proyecto** para que el programa sea cliente de ese proyecto.
 Entonces ve y responde al instante cada tarjeta abierta de las tareas de ese proyecto, marcada **De** su nombre, y nada más; sus casillas de capacidades y consentimientos dan paso a una nota con el nombre del proyecto, y nunca se pulsa un consentimiento por él.
 Elige **Sin límite** para quitarlo.
+
+En la fila **Página de respuestas** de un cliente, pulsa **Crear enlace** para poner su página en línea y copiar su dirección; escribe antes una dirección pública si un proxy da acceso a este ordenador.
+Quien tenga el enlace ve las tarjetas abiertas de ese proyecto y puede pulsar sus botones, cada uno marcado **De** con el nombre del cliente; un botón que necesita uno de tus consentimientos sigue siendo solo tuyo.
+**Copiar enlace** vuelve a copiar la misma dirección, **Enlace nuevo** la reemplaza y termina la anterior, y **Terminar enlace** cierra la página.
 
 ## Sitios privados {#private-sites}
 

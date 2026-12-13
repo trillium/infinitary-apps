@@ -9,18 +9,15 @@ import {
   addCardContributions,
   addCardFiles,
   addCardLiveReads,
+  addCardSnooze,
   clearInterimAnswers,
 } from "./cardMigrations";
 import { addOriginalCaptainText } from "./correctionMigrations";
 import { addCrewResponses } from "./inboxMigrations";
 import { migrateChanges } from "./migrateChanges";
-import {
-  addHousekeepingIndexes,
-  addPluginKind,
-  guardStableWriteAsks,
-  MIGRATIONS,
-} from "./migrations";
+import { addHousekeepingIndexes, guardStableWriteAsks, MIGRATIONS } from "./migrations";
 import { stampPlanChainTicks } from "./planChainTicks";
+import { addPluginKind } from "./pluginKindMigration";
 import { privateCopy } from "./privateCopy";
 import { createQueryIndexes, markDeferredQueryIndexes } from "./queryIndexes";
 import { moveReleaseWaitsToTags } from "./releaseWaitMigration";
@@ -90,6 +87,7 @@ export const CARD_ANSWERER_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardAnswere
 export const CARD_AFTER_MERGE_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardAfterMerge) + 1;
 export const CARD_FILES_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardFiles) + 1;
 export const CARD_LIVE_READS_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardLiveReads) + 1;
+export const CARD_SNOOZE_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardSnooze) + 1;
 export const PLUGIN_KIND_MIGRATION_VERSION = MIGRATIONS.indexOf(addPluginKind) + 1;
 
 /** Named boundaries keep upgrade fixtures tied to their migration, not the newest release. */

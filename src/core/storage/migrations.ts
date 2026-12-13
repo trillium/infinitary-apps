@@ -8,6 +8,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardSnooze,
   clearInterimAnswers,
   migrateCardEffects,
   migrateOneMergeEffect,
@@ -31,6 +32,7 @@ import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
 import { addNotesCarried } from "./notesCarriedMigration";
 import { stampPlanChainTicks } from "./planChainTicks";
+import { addPluginKind } from "./pluginKindMigration";
 import { addProjectFileRuleColumns } from "./projectFileMigration";
 import { addProjectFileSettingsColumn } from "./projectFileSettingsMigration";
 import { guardReaderOffers } from "./readerOffersMigration";
@@ -1690,12 +1692,8 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "schedules", "paced", "INTEGER"),
   // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
   (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
-  (db) => addColumn(db, "cards", "snoozed_until", "INTEGER"), // docs/saved-data-compatibility.md, "Snoozed cards"
+  addCardSnooze,
 ];
-
-export function addPluginKind(db: AppDatabase): void {
-  addColumn(db, "plugins", "kind", "TEXT NOT NULL DEFAULT 'panel'");
-}
 
 export function addHousekeepingIndexes(db: AppDatabase): void {
   db.exec(`

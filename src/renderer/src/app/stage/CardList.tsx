@@ -836,7 +836,13 @@ export function AsideRow({
         {card.snoozedUntil !== undefined && (
           <span
             data-list-snoozed=""
-            style={{ color: "var(--fg-3)", flexShrink: 0, whiteSpace: "nowrap" }}
+            style={{
+              color: "var(--fg-3)",
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+              // Off the phone the title cell's flex gap spaces it; there the words run on.
+              ...(phone ? { marginInlineStart: "var(--space-2)" } : {}),
+            }}
           >
             {snoozedUntilWords(card.snoozedUntil)}
           </span>

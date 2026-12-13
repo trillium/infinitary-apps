@@ -1,7 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
-import { snoozeOffered } from "../../src/shared/cardSnooze";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { SHOWN_ENTRY, showCard, shownCard } from "./stack";
@@ -78,15 +77,28 @@ test("⇧⌘S snoozes the shown card for an hour, and it returns on top once its
       await pressWindowKey(app, "s", ["meta", "shift"]);
       const menu = page.getByRole("menu", { name: "Snooze card until" });
       await expect(menu).toBeVisible();
-      // Tonight is offered from 4:00 AM to 8:00 PM, so the count follows the clock.
-      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      await expect(menu.getByRole("menuitem")).toHaveCount(snoozeOffered(Date.now(), zone).length);
+      // Tonight is offered from 4:00 AM to 8:00 PM: three times then, two otherwise.
+      const hour = new Date().getHours();
+      await expect(menu.getByRole("menuitem")).toHaveCount(hour >= 4 && hour < 20 ? 3 : 2);
       await page.keyboard.press("1");
       await expect(shownCard(page, DECISION)).toBeHidden();
       await expect.poll(async () => (await saved(page))["launch-choice"]?.minimized).toBe(true);
       const until = (await saved(page))["launch-choice"]?.snoozedUntil as number;
       expect(until).toBeGreaterThanOrEqual(before + 3_600_000);
       expect(until).toBeLessThanOrEqual(Date.now() + 3_600_000);
+    });
+
+    await test.step("holding the minus for half a second opens the menu, and the release does not put the card aside", async () => {
+      await showCard(page, NOTE);
+      const minus = page.locator(`${SHOWN_ENTRY} [data-card-leave]`).first();
+      await minus.hover();
+      await page.mouse.down();
+      const menu = page.getByRole("menu", { name: "Snooze card until" });
+      await expect(menu).toBeVisible({ timeout: 3000 });
+      await page.mouse.up();
+      await expect(shownCard(page, NOTE)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
     });
 
     await test.step("a right-click on the minus opens the same menu, and Esc closes it with the card still shown", async () => {

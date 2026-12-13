@@ -162,4 +162,16 @@ describe("CardList snoozed row", () => {
     expect(html).toContain("data-list-snoozed");
     expect(html).toContain("Snoozed until");
   });
+
+  it("keeps a space between the title and the time on a phone's width", () => {
+    const asleep = {
+      ...sampleCard("c-zy", "Review the snoozed notes"),
+      minimized: true as const,
+      snoozedUntil: Date.now() + 3_600_000,
+    };
+    const html = renderToStaticMarkup(
+      <AsideRow card={asleep} working={false} phone onPress={() => {}} />,
+    );
+    expect(html).toMatch(/data-list-snoozed="" style="[^"]*margin-inline-start:var\(--space-2\)/);
+  });
 });

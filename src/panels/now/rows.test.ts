@@ -1,5 +1,5 @@
 import type { PanelProject, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { RECORD_NEXT_LABELS } from "../../shared/recordBar";
 import { taskMovesOf } from "../../shared/taskMoves";
@@ -357,14 +357,18 @@ describe("the Tasks panel's rows", () => {
 
   // FORK-440: a snoozed card's row says when it returns, with the date once it is past a week.
   it("says when a snoozed card returns: the clock today, the date past a week", () => {
-    const row = (until: number) =>
-      wordOf(task({ id: "minimized:c", key: "", minimizedCardId: "c", snoozedUntil: until }));
-    const soon = new Date();
-    soon.setHours(soon.getHours() + 1);
-    expect(row(soon.getTime())).toMatch(/^Snoozed until \d{1,2}:\d{2}/);
-    const later = Date.now() + 20 * 24 * 3_600_000;
-    const date = new Date(later).toLocaleDateString("en", { month: "short", day: "numeric" });
-    expect(row(later)).toContain(date);
+    vi.useFakeTimers();
+    // Noon, so an hour on lands the same day wherever the test runs.
+    vi.setSystemTime(new Date(2026, 11, 13, 12, 0));
+    try {
+      const row = (until: number) =>
+        wordOf(task({ id: "minimized:c", key: "", minimizedCardId: "c", snoozedUntil: until }));
+      expect(row(new Date(2026, 11, 13, 13, 0).getTime())).toMatch(/^Snoozed until \d{1,2}:00/);
+      expect(row(new Date(2026, 11, 14, 9, 0).getTime())).toMatch(/^Snoozed until Mon/);
+      expect(row(new Date(2026, 11, 28, 9, 0).getTime())).toContain("Dec 28");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   // INF-8452's review: the captain's answer "Show it under Working, marked

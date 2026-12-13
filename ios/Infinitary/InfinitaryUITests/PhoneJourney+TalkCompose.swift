@@ -298,12 +298,15 @@ extension PhoneJourney {
                 let words = app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", id)).firstMatch
                 var focused = false
                 for _ in 0..<12 where !focused {
-                    try await pressPhoneKey(XCUIKeyboardKey.tab.rawValue, modifiers: [], in: app)
+                    // Tab and Return carry no app key command, so pressPhoneKey would wait for a registration that never comes; the
+                    // visible result (focus, the choice) is the proof, as for the crew scene's browsing keys.
+                    app.typeKey("\t", modifierFlags: [])
                     focused = words.value(forKey: "hasKeyboardFocus") as? Bool == true
                 }
                 XCTAssertTrue(focused, "Tab reaches the line that holds links: \(app.debugDescription)")
                 // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
-                try await pressPhoneKey(XCUIKeyboardKey.return.rawValue, modifiers: [], in: app)
+                // LF is the physical Return key; the typist sends no HID event for CR (pressPhoneKey's note).
+                app.typeKey("\n", modifierFlags: [])
                 let choice = app.buttons[try XCTUnwrap(named["title"] as? String)]
                 XCTAssertTrue(choice.waitForPresence(timeout: 10), "Return on a line with two links asks which: \(app.debugDescription)")
                 tapOnPhone(choice)

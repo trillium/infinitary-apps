@@ -422,7 +422,7 @@ describe("drawCardDiagrams, tall drawing", () => {
     const refusals = refusalOf(
       figure({
         boxes: [
-          { id: "a", title: "Thisistoolongtofitanywherewhole", place: "step", width: 100 },
+          { id: "a", title: "Thisistoolongtofitwhole", place: "step", width: 100 },
           { id: "b", title: "B", place: "step", width: 400 },
           { id: "c", title: "C", place: "step", width: 400 },
         ],
@@ -434,6 +434,40 @@ describe("drawCardDiagrams, tall drawing", () => {
     );
     expect(refusals.join(" ")).toContain("(left-to-right drawing)");
     expect(refusals.join(" ")).not.toContain("(top-to-bottom drawing)");
+  });
+
+  it("keeps the wide drawing alone, and says why, when only the top-to-bottom drawing has a fault", () => {
+    const { body, notes } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "Abcdefghijklmnopqrstuvwxyzabcd", place: "step", width: 300 },
+          { id: "b", title: "B", place: "step", width: 300 },
+        ],
+        wires: [{ from: "a", to: "b" }],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(1);
+    expect(body).not.toContain("data-inf-drawing");
+    expect(body).not.toContain("<style");
+    expect(notes.join(" ")).toContain("keeps one drawing: its top-to-bottom drawing");
+  });
+
+  it("draws a flow whose wires skip a level in both drawings", () => {
+    const { body } = drawCardDiagrams(
+      figure({
+        boxes: [
+          { id: "a", title: "Start", place: "step", width: 150 },
+          { id: "b", title: "Middle", place: "step", width: 150 },
+          { id: "c", title: "Finish", place: "step", width: 150 },
+        ],
+        wires: [
+          { from: "a", to: "b" },
+          { from: "b", to: "c" },
+          { from: "a", to: "c" },
+        ],
+      }),
+    );
+    expect(body.match(/<svg /g)).toHaveLength(2);
   });
 
   it("gives two diagrams drawn by separate calls different pairs, so one's size rule never switches the other", () => {

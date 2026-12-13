@@ -75,6 +75,8 @@ const TALL_CONTENT_WIDTH = 296;
 /** Steps share a level's row only when each gets at least this much width. */
 const TALL_MIN_SIDE_BY_SIDE_WIDTH = 120;
 const TALL_SIDE_GAP = 20;
+/** Each side of a top-to-bottom column stays free for wires that go around a box (they run 14 units off its edge). */
+const TALL_WIRE_LANE = 16;
 const TALL_LEVEL_GAP = 60;
 
 type DiagramPlace =
@@ -356,7 +358,9 @@ interface TallLayout {
 // gets TALL_MIN_SIDE_BY_SIDE_WIDTH, else the whole level stacks in order; asides stack below.
 // Frames add padding on both sides, so boxes get less room when the diagram has one.
 function tallLayoutOf(input: DiagramInput, wires: readonly Wire[]): TallLayout {
-  const available = TALL_CONTENT_WIDTH - (input.frames?.length ? FRAME_PADDING * 2 : 0);
+  const available =
+    TALL_CONTENT_WIDTH - TALL_WIRE_LANE * 2 - (input.frames?.length ? FRAME_PADDING * 2 : 0);
+  const columnX = MARGIN + TALL_WIRE_LANE;
   const stepBoxes = input.boxes.filter((box) => box.place === "plan");
   const sizedById = new Map<string, SizedBox>();
   const positionById = new Map<string, WirePoint>();
@@ -381,7 +385,7 @@ function tallLayoutOf(input: DiagramInput, wires: readonly Wire[]): TallLayout {
           const equal = { ...sized, height, box: { ...sized.box, height } };
           sizedById.set(sized.box.id, equal);
           positionById.set(sized.box.id, {
-            x: MARGIN + index * (shared + TALL_SIDE_GAP),
+            x: columnX + index * (shared + TALL_SIDE_GAP),
             y: nextY,
           });
         }
@@ -393,7 +397,7 @@ function tallLayoutOf(input: DiagramInput, wires: readonly Wire[]): TallLayout {
       for (const [index, box] of boxes.entries()) {
         const sized = sizedOf(box, available);
         sizedById.set(box.id, sized);
-        positionById.set(box.id, { x: MARGIN, y: nextY });
+        positionById.set(box.id, { x: columnX, y: nextY });
         nextY += sized.height;
         lowestBottom = Math.max(lowestBottom, nextY);
         nextY += index === count - 1 ? TALL_LEVEL_GAP : BOX_GAP;
@@ -518,9 +522,10 @@ function placedBoxesOf(
     boxesById.size > 0 && !band.stacksAsidesBelow
       ? Math.round(rightmostEdgeOf(boxesById) + FREE_GAP)
       : MARGIN;
+  const asideX = band.stacksAsidesBelow ? MARGIN + TALL_WIRE_LANE : stackX;
   let nextY = band.bottom;
   for (const sized of asideBoxes) {
-    boxesById.set(sized.box.id, placedAt(sized, stackX, nextY, null));
+    boxesById.set(sized.box.id, placedAt(sized, asideX, nextY, null));
     nextY += sized.height + BOX_GAP;
   }
   const leftover = placedNear(stuck, boxesById);

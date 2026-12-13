@@ -771,6 +771,38 @@ describe("layoutDiagram, direction down", () => {
     expect(n2.y).toBeGreaterThan(n1.y + n1.height);
   });
 
+  // FORK-116 review: a wire that goes around a box needs room beside the column, or the drawing passes 320 units.
+  it("keeps wires that skip a level, go around stacked steps, or join an aside within the wire lane", () => {
+    const layout = layoutDiagram({
+      direction: "down",
+      boxes: [
+        step("a", "Start"),
+        step("b", "Alpha"),
+        step("c", "Bravo"),
+        step("d", "Charlie"),
+        step("e", "Finish"),
+        { id: "n", title: "A note", place: "aside" },
+      ],
+      wires: [
+        wire("a", "b"),
+        wire("a", "c"),
+        wire("a", "d"),
+        wire("b", "e"),
+        wire("c", "e"),
+        wire("d", "e"),
+        wire("a", "e"),
+        wire("a", "n"),
+      ],
+    });
+    const xs = [
+      ...layout.boxes.flatMap((box) => [box.x, box.x + box.width]),
+      ...layout.wires.flatMap((laid) => [laid.start, laid.end, ...laid.bends].map((p) => p.x)),
+    ];
+    // Crossings are notes; a box overlap or a wire through a box would carry a fault.
+    expect(layout.allWarnings.filter((warning) => warning.fault !== undefined)).toEqual([]);
+    expect(Math.max(...xs) - Math.min(...xs) + 24).toBeLessThanOrEqual(300);
+  });
+
   it("leaves the left-to-right layout as it was when no direction is given", () => {
     const across = layoutDiagram(fiveSteps);
     expect(widthOf(across)).toBeGreaterThan(500);

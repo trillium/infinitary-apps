@@ -495,8 +495,8 @@ function authorHostStyleRefusal(body: string): string | null {
  *
  * A diagram whose boxes are all steps or asides and whose wide drawing is past
  * DIAGRAM_TALL_FROM_WIDTH units is also drawn top to bottom, hidden, beside the wide one,
- * with one host-marked style that shows it in a narrow frame. A fault in either drawing
- * refuses the card and names which drawing.
+ * with one host-marked style that shows it in a narrow frame. A fault in the wide drawing
+ * refuses the card; a fault only in the tall one keeps the wide drawing alone, and a note says why.
  */
 export function drawCardDiagrams(body: string): DrawnDiagrams {
   const authored = authorHostStyleRefusal(body);
@@ -537,15 +537,37 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
       const wideWidth = extentOf(wideSingle).width;
       const needsTall = wideWidth > DIAGRAM_TALL_FROM_WIDTH && hasTallDrawing(diagram);
       const wideLayout = wideSingle;
+      let drawsTall = needsTall;
+      let tallLayout: DiagramLayout | null = null;
+      let tallReport: DiagramReport | null = null;
+      if (needsTall) {
+        tallLayout = layoutOf(label, diagram, wireIds, true);
+        tallReport = classified(label, diagram, tallLayout, "down", DIAGRAM_TALL_MAX_WIDTH);
+      }
       const wideReport = classified(
         label,
         diagram,
         wideLayout,
-        needsTall ? "across" : "single",
+        drawsTall ? "across" : "single",
         DIAGRAM_MAX_WIDTH,
       );
-      refusals.push(...wideReport.faults);
-      notes.push(...wideReport.notes);
+      // A wide drawing that is fine and draws today is never refused for a fault only the tall copy has.
+      if (tallReport && tallReport.faults.length > 0 && wideReport.faults.length === 0) {
+        drawsTall = false;
+        const single = classified(label, diagram, wideLayout, "single", DIAGRAM_MAX_WIDTH);
+        notes.push(...single.notes);
+        notes.push(
+          // i18n-exempt: served to the agent that wrote the diagram, so it stays English
+          `Diagram "${label}" keeps one drawing: its top-to-bottom drawing would not draw cleanly (${tallReport.faults.join(" ")}), so on a phone this one shows shrunk. Fix that to give it a narrow-card drawing.`,
+        );
+      } else {
+        refusals.push(...wideReport.faults);
+        notes.push(...wideReport.notes);
+        if (tallReport) {
+          refusals.push(...tallReport.faults);
+          notes.push(...tallReport.notes);
+        }
+      }
       if (wideWidth > DIAGRAM_TALL_FROM_WIDTH && !needsTall)
         notes.push(
           // i18n-exempt: served to the agent that wrote the diagram, so it stays English
@@ -553,12 +575,8 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
         );
       if (block.startIndex == null || block.endIndex == null) continue;
       let svg: string;
-      if (needsTall) {
+      if (drawsTall && tallLayout) {
         const pair = pairOf(label, diagram);
-        const tallLayout = layoutOf(label, diagram, wireIds, true);
-        const tallReport = classified(label, diagram, tallLayout, "down", DIAGRAM_TALL_MAX_WIDTH);
-        refusals.push(...tallReport.faults);
-        notes.push(...tallReport.notes);
         svg =
           svgOf(label, diagram, wideLayout, {
             // i18n-exempt: markup attributes, never read as words

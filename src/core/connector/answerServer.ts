@@ -57,19 +57,17 @@ export class AnswerServer {
 
   /**
    * Listens on loopback at `port`, or at a port the system picks when another
-   * program holds it, unless `fixed`: a public address names `port`, so a
-   * different one would send the client's key to whatever holds that port.
-   * Calls made while a start is under way share it.
+   * program holds it. Calls made while a start is under way share it.
    */
-  listen(port: number, fixed = false): Promise<number> {
+  listen(port: number): Promise<number> {
     if (this.listening !== undefined) return Promise.resolve(this.listening);
-    this.starting ??= this.start(port, fixed).finally(() => {
+    this.starting ??= this.start(port).finally(() => {
       this.starting = undefined;
     });
     return this.starting;
   }
 
-  private async start(port: number, fixed: boolean): Promise<number> {
+  private async start(port: number): Promise<number> {
     const epoch = this.epoch;
     const server = createServer((request, response) => {
       void this.answer(request, response).catch(() => {
@@ -80,7 +78,7 @@ export class AnswerServer {
     server.requestTimeout = 10_000;
     server.headersTimeout = 10_000;
     const bound = await bind(server, port).catch((error: NodeJS.ErrnoException) =>
-      error.code === "EADDRINUSE" && port !== 0 && !fixed ? bind(server, 0) : Promise.reject(error),
+      error.code === "EADDRINUSE" && port !== 0 ? bind(server, 0) : Promise.reject(error),
     );
     if (epoch !== this.epoch) {
       server.close();

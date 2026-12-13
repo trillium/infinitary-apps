@@ -115,7 +115,7 @@ The page is the client's own tools, drawn:
 - A card whose questions exist only in its script has no typed question to draw: the client sees its words and buttons and the page sends no answers, so a default button that waits on a required question is held, as the window holds it.
 
 A client's address is the listener's own address on this computer unless the key was made with a public address, such as a TLS proxy's, which is kept with the key (`https`, or `http` on this computer's own address, with no credentials, query or fragment).
-A public address names the listener's own port, so while a key keeps one the listener never falls back to another port: when that port is taken there is no link, and Settings says so.
+A public address names the listener's own port, so a key that keeps one gets a link only while the listener is on that port: when it is taken and the listener runs on another, there is no link, and Settings says so.
 A new link with no address typed keeps the address already kept, a typed address the check rejects makes no link, and End link clears it.
 A key also ends when its client is moved to another project.
 Reaching the listener from outside is a step in front of it that this page does not take: a proxy on a server the captain runs, carried to this computer by their own relay, each hop keyed.

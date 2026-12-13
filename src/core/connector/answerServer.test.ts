@@ -266,6 +266,18 @@ describe("what a press does", () => {
     expect(JSON.stringify(acts[0]?.chrome)).not.toContain('"values":["a"]');
   });
 
+  it("draws no questions or words field when no button can be pressed, and keeps the disabled one", async () => {
+    open[0] = {
+      ...card("card-in", "t-in", QUESTION),
+      actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
+    } as never;
+    const good = await link();
+    const html = await (await fetch(`${good}c/card-in`)).text();
+    expect(html).not.toContain("<form");
+    expect(html).not.toContain("<textarea");
+    expect(html).toMatch(/<button[^>]*disabled[^>]*>Merge<\/button>/);
+  });
+
   it("draws no form on a card with no button", async () => {
     open[0] = { ...card("card-in", "t-in"), actions: [] };
     const good = await link();
@@ -395,11 +407,11 @@ describe("the address Settings copies", () => {
       port,
     );
     try {
-      expect(await fresh.link("acme-client", "make", "https://answers.example.test")).toBeNull();
-      expect(fresh.server.port).toBeUndefined();
-      expect(await fresh.link("acme-client", "remove")).toBeNull();
+      // Either order: the listener on a fallback port, then a public address, gets no link.
       expect(await fresh.link("acme-client", "make")).toMatch(/^http:\/\/127\.0\.0\.1:\d+\//);
       expect(fresh.server.port).not.toBe(port);
+      expect(await fresh.link("acme-client", "make", "https://answers.example.test")).toBeNull();
+      expect(await fresh.link("acme-client", "copy")).toBeNull();
     } finally {
       fresh.server.close();
       taken.close();

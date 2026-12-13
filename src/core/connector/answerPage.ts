@@ -194,11 +194,13 @@ function questionMarkup(question: QuestionReading): string {
  * for consent, is drawn disabled. A consent button the page cannot tell from
  * the card alone (an allows-marked yes, a validation request's or a step
  * card's buttons) is drawn pressable and ends in the owner-only refusal.
- * A card with no button draws no form: nothing could send it.
+ * A card with no pressable button draws no questions or words field, which
+ * nothing could send; its disabled buttons stay visible.
  */
 export function cardPage(options: { card: Card; style: string; notice?: Notice }): string {
   const { card, style, notice } = options;
   const version = versionOf(card);
+  let pressable = false;
   const buttons = (card.actions ?? [])
     .map((action) => {
       // A client holds no consent, so a button that asks for one is drawn like a window-only one.
@@ -209,17 +211,20 @@ export function cardPage(options: { card: Card; style: string; notice?: Notice }
           .length > 0
           ? " disabled"
           : "";
+      if (!disabled) pressable = true;
       const marked = action.default ? ' class="default"' : "";
       return `<button type="submit" name="${FIELD.button}" value="${escapeHtml(action.id)}"${marked}${disabled}>${escapeHtml(action.label)}</button>`;
     })
     .join("");
   const form = !buttons
     ? ""
-    : `<form method="post" action=""><h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
-      `<input type="hidden" name="${FIELD.version}" value="${escapeHtml(version)}">` +
-      `${askedOf(card.body).map(questionMarkup).join("")}` +
-      `<label>${escapeHtml(m.clientAnswerWords())}<textarea name="${FIELD.words}" rows="3"></textarea></label>` +
-      `<div class="buttons">${buttons}</div></form>`;
+    : !pressable
+      ? `<div class="buttons">${buttons}</div>`
+      : `<form method="post" action=""><h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
+        `<input type="hidden" name="${FIELD.version}" value="${escapeHtml(version)}">` +
+        `${askedOf(card.body).map(questionMarkup).join("")}` +
+        `<label>${escapeHtml(m.clientAnswerWords())}<textarea name="${FIELD.words}" rows="3"></textarea></label>` +
+        `<div class="buttons">${buttons}</div></form>`;
   const main =
     `<p><a href="../">${escapeHtml(m.clientAnswerAll())}</a></p><h1>${escapeHtml(card.title)}</h1>` +
     `${notice ? `<p class="notice" role="alert">${escapeHtml(NOTICE_WORDS[notice]())}</p>` : ""}` +

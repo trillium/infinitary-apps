@@ -15,12 +15,7 @@ export class ConnectorAnswers {
   constructor(
     private readonly store: Pick<
       ConnectorStore,
-      | "makeAnswerKey"
-      | "answerKeyOf"
-      | "removeAnswerKey"
-      | "hasAnswerKeys"
-      | "hasAnswerBases"
-      | "byAnswerKey"
+      "makeAnswerKey" | "answerKeyOf" | "removeAnswerKey" | "hasAnswerKeys" | "byAnswerKey"
     >,
     options: Pick<AnswerServerOptions, "tools" | "style">,
     private readonly port: number = ANSWER_PAGE_PORT,
@@ -30,8 +25,7 @@ export class ConnectorAnswers {
 
   /** Starts the listener when a key could open and stops it when none can; a listener that cannot start is not fatal. */
   async sync(): Promise<void> {
-    if (this.store.hasAnswerKeys())
-      await this.server.listen(this.port, this.store.hasAnswerBases()).catch(() => undefined);
+    if (this.store.hasAnswerKeys()) await this.server.listen(this.port).catch(() => undefined);
     else this.server.close();
   }
 
@@ -54,6 +48,8 @@ export class ConnectorAnswers {
     await this.sync();
     const port = this.server.port;
     if (port === undefined) return null;
+    // A public address's proxy forwards to the fixed port; on any other the key would reach another program.
+    if (kept.base && this.port !== 0 && port !== this.port) return null;
     return `${kept.base ?? `http://127.0.0.1:${port}`}/a/${kept.key}/`;
   }
 }

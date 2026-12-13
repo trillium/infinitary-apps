@@ -411,11 +411,6 @@ export class ConnectorStore {
   }
 
   /** Whether any client holds a key, so the listener runs only while one could open. */
-  /** Whether some key names a public address, which points at the listener's own port. */
-  hasAnswerBases(): boolean {
-    return this.services.some((one) => one.answerKey !== undefined && one.answerBase !== undefined);
-  }
-
   hasAnswerKeys(): boolean {
     return this.services.some((one) => one.answerKey !== undefined);
   }

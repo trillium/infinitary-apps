@@ -1,0 +1,73 @@
+import XCTest
+
+/// The screens part (scripts/phone-test-plan.ts): its test and the steps only it takes.
+extension PhoneJourney {
+    /// docs/screens.md, and the captain: "the ability for an API to have the knowledge of what card is present as the
+    /// first card on any given machine including the iPhone" and "the ability to the choices on the card displaying
+    /// animations". Data: two decisions on the test home's real core, and a program the captain allowed to see the screens,
+    /// read cards and answer them, connected through the core's real connector (tests/helpers/phoneScreens.ts).
+    /// Completion: the program reads the phone's front card with its title and buttons, and no card while Tasks shows;
+    /// it brings the second card to the phone's front; the press it sends is drawn on that card's button, the others
+    /// waiting, until the press ends; and its press through the connector takes the card off the phone. It fails when
+    /// the phone says nothing of its front card, says a card while Tasks shows, ignores a program's show, draws no press
+    /// or keeps it after it ends, or keeps a card the program answered.
+    func testScreens() async throws {
+        try await launchJoined()
+        let first = try await home("screens-connect")
+        let firstID = try XCTUnwrap(first["cardId"] as? String)
+        let firstTitle = try XCTUnwrap(first["title"] as? String)
+        XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 15), app.debugDescription)
+
+        let reading = try await screensWait(firstID)
+        let read = try XCTUnwrap(reading["row"] as? [String: Any])
+        XCTAssertEqual(read["kind"] as? String, "phone")
+        XCTAssertEqual(read["visible"] as? Bool, true)
+        let card = try XCTUnwrap(read["card"] as? [String: Any])
+        XCTAssertEqual(card["title"] as? String, firstTitle)
+        XCTAssertEqual((card["actions"] as? [[String: Any]])?.compactMap { $0["label"] as? String },
+                       ["Tomorrow morning", "Publish now"])
+
+        tab("Tasks")
+        try await screensWait(nil)
+        tab("Home")
+        try await screensWait(firstID)
+
+        let second = try await home("screens-second")
+        let secondID = try XCTUnwrap(second["cardId"] as? String)
+        let secondTitle = try XCTUnwrap(second["title"] as? String)
+        let shown = try await home("screens-show", body: try Self.json(["card": secondID]))
+        XCTAssertEqual(shown["shown"] as? String, "yes", "\(shown)")
+        XCTAssertTrue(cardHeading(secondTitle).waitForPresence(timeout: 10), app.debugDescription)
+
+        let book = app.buttons["card-action-book"]
+        let later = app.buttons["card-action-later"]
+        waitUntilEnabled(later)
+        let pressed = try await home("screens-press", body: try Self.json(["card": secondID, "button": "book"]))
+        XCTAssertEqual(pressed["drawn"] as? String, "seen", "\(pressed)")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: book, timeout: 10), .completed,
+                       "The phone never drew the program's press\n\(app.debugDescription)")
+        XCTAssertFalse(later.isEnabled, "The card's other buttons wait while a program's press is drawn")
+        picture("screens-program-press")
+
+        _ = try await home("screens-release", body: try Self.json(["card": secondID, "button": "book"]))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == false"), object: book, timeout: 10), .completed,
+                       "The phone kept drawing a press that ended")
+        waitUntilEnabled(later)
+        XCTAssertTrue(cardHeading(secondTitle).exists, "A press that ended leaves its card on the phone")
+
+        let chose = try await home("screens-choose", body: try Self.json(["button": "book"]))
+        XCTAssertEqual(chose["pressed"] as? String, "Book the crane", "\(chose)")
+        XCTAssertTrue(cardHeading(secondTitle).waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 10), app.debugDescription)
+        try await screensWait(firstID)
+    }
+
+    /// Waits until the program's screens tool lists the phone showing `card` in front, nil for none, and answers its row.
+    @discardableResult private func screensWait(_ card: String?) async throws -> [String: Any] {
+        try await home("screens-wait", body: try Self.json(["card": card.map { $0 as Any } ?? NSNull()]))
+    }
+
+    private static func json(_ value: [String: Any]) throws -> String {
+        String(decoding: try JSONSerialization.data(withJSONObject: value), as: UTF8.self)
+    }
+}

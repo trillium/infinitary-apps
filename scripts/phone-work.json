@@ -63,6 +63,12 @@
       "launches": 2
     }
   },
+  "screens": {
+    "iphone": {
+      "reads": 300,
+      "launches": 1
+    }
+  },
   "cards-run": {
     "iphone": {
       "reads": 372,

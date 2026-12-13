@@ -3,10 +3,10 @@ import { type DeviceView, isPhone } from "@shared/devices";
 import type { ScreenShow, ScreenShown } from "@shared/screens";
 import type { BrowserViewer } from "../browser/browserViews";
 
-/** One screen as a program reads it (docs/screens.md, "Reading the screens"). */
 /** Where a program's press was drawn (`Screens.press`). */
 export type PressDrawn = "seen" | "hidden" | "none";
 
+/** One screen as a program reads it (docs/screens.md, "Reading the screens"). */
 export type ScreenView = {
   screen: string;
   /** The computer or phone it is on, by the name the person gave it. */

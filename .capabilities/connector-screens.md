@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 7fdd090c2)
 - Commits: none yet; the commit that lands this change is named here once it lands
 - Upstream change: none
-- Present in the tree: `src/core/devices/screens.ts` `src/shared/screens.ts` `docs/screens.md`
+- Present in the tree: `src/core/devices/screens.ts` `src/shared/screens.ts` `docs/screens.md` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift`
 
 ## What
 
@@ -15,7 +15,7 @@ A program driving the card flow, with a phone or a window as what the captain wa
 
 ## Where it lives
 
-src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit (the phone's report and press), tests/e2e/connector-screens.spec.ts, docs/screens.md, docs/connector.md
+src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift, tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
 
 ## Checked against upstream
 

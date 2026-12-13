@@ -92,6 +92,7 @@ import { seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
 import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
+import { phoneScreensControls } from "./phoneScreens";
 import { phoneSecondHome } from "./phoneSecondHome";
 import { secretAskShown } from "./phoneSecretAsk";
 import { phoneSecretBringCommand } from "./phoneSecretBrings";
@@ -331,6 +332,7 @@ export async function startPhoneHome(
   const views = new Set<string>();
   const cardRequests: { channel: string; args: unknown }[] = [];
   const newCards = phoneNewCards(core);
+  const screens = phoneScreensControls(core);
   /** INF-5445 piece 2: each change the phone sent to a card's draft, as it arrived. */
   const draftChanges: unknown[] = [];
   let draftCardId = "";
@@ -599,7 +601,7 @@ export async function startPhoneHome(
     without: readonly string[] = [],
   ) => {
     const connection = startConnection({
-      dispatch: async (channel, args, actor) => {
+      dispatch: async (channel, args, actor, viewer) => {
         if (channel === "inf:conversation:state" || channel === "inf:computers:presence") {
           sceneObservationReads += 1;
           if (!sceneSupport) throw new Error("This older home has no scene observation reads");
@@ -671,7 +673,8 @@ export async function startPhoneHome(
             homeUpdate = { ...homeUpdate, step: "offered", waitingFor: [] };
           return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         }
-        const result = await core.dispatch(channel, args, actor);
+        // A phone's word of what it shows is kept on its own connection, which `viewer` names.
+        const result = await core.dispatch(channel, args, actor, viewer);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
         if (lost === "after") await connection.close();
@@ -1232,6 +1235,28 @@ export async function startPhoneHome(
           break;
         case "GET panel-state":
           result = await panels.state();
+          break;
+        // The screens part (docs/screens.md): a program reads the phone's front card, moves it and presses a button.
+        case "POST screens-connect":
+          result = await screens.connect();
+          break;
+        case "POST screens-second":
+          result = screens.second();
+          break;
+        case "POST screens-wait":
+          result = await screens.wait(await controlBody(request));
+          break;
+        case "POST screens-show":
+          result = await screens.show(await controlBody(request));
+          break;
+        case "POST screens-press":
+          result = screens.press(await controlBody(request));
+          break;
+        case "POST screens-release":
+          result = screens.release(await controlBody(request));
+          break;
+        case "POST screens-choose":
+          result = await screens.choose(await controlBody(request));
           break;
         // INF-5531 piece 2's phone part: a crewmate's card that reads live, a task added under it, and its end.
         case "POST live-card":

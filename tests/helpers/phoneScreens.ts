@@ -1,0 +1,132 @@
+import type { Core } from "@core/index";
+import { clearPhoneCards } from "./phoneCrewCards";
+
+/** The program the part connects, as a kiosk would through `infinitary-axi mcp`. */
+const SERVICE = "harbour-kiosk";
+
+/** The card the phone shows first, and the one a program brings to its front. */
+export const PHONE_SCREENS_FIRST = {
+  id: "phone-screens-report",
+  title: "Publish the harbour survey report",
+  body: "<p>The survey report is ready. Publishing it sends the link to the harbour office.</p>",
+  actions: [
+    { id: "tomorrow", label: "Tomorrow morning" },
+    { id: "publish", label: "Publish now", default: true },
+  ],
+};
+export const PHONE_SCREENS_SECOND = {
+  id: "phone-screens-crane",
+  title: "Book the crane for Thursday",
+  body: "<p>The crane company holds Thursday until noon.</p>",
+  actions: [
+    { id: "later", label: "Ask again later" },
+    { id: "book", label: "Book the crane", default: true },
+  ],
+};
+
+type ScreenRow = {
+  screen: string;
+  on: string;
+  kind: "window" | "phone";
+  visible: boolean;
+  card: null | {
+    id: string;
+    title: string;
+    version: string;
+    actions: { id: string; label: string }[];
+  };
+};
+
+/**
+ * The screens part's computer side (ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md): a
+ * program the captain allowed to see the screens, read cards and answer them, connected to the test home's real core
+ * through its real connector, reads which card the phone shows in front, brings another card to its front and presses
+ * a button on it. Every reading and move goes through the connector's own tools; `press` and `release` send the same
+ * frames the connector's press sends, held until the part says, since the connector holds a press for its drawn time
+ * alone.
+ */
+export function phoneScreensControls(core: Core) {
+  const connector = core.services.connector;
+  let id = 0;
+  const rpc = (method: string, params: unknown) =>
+    JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params });
+  const call = async (name: string, args: unknown): Promise<Record<string, unknown>> => {
+    const out = JSON.parse(
+      await connector.handle(SERVICE, rpc("tools/call", { name, arguments: args })),
+    );
+    const text = out.result?.content?.[0]?.text ?? out.error?.message;
+    if (out.error || out.result?.isError) throw new Error(`${name} was refused: ${text}`);
+    return JSON.parse(text);
+  };
+  const phoneRow = async (): Promise<ScreenRow> => {
+    const read = (await call("screens", {})) as { screens: ScreenRow[] };
+    const row = read.screens.find((one) => one.kind === "phone");
+    if (!row) throw new Error(`No phone among the screens: ${JSON.stringify(read.screens)}`);
+    return row;
+  };
+  const raise = (card: typeof PHONE_SCREENS_FIRST) => {
+    // The core names the card itself (`card-fm-` before the id given).
+    const cardId = core.services.supervisor.addFirstmateCard(card);
+    core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    core.services.supervisor.cards.flushBroadcast();
+    return { cardId, title: card.title };
+  };
+
+  return {
+    /** Connects the program with its connect card's ticks, clears Home and puts up the first card. */
+    async connect() {
+      await connector.handle(SERVICE, rpc("tools/list", {}));
+      connector.allow(SERVICE, [
+        { name: "abilities", values: ["screens", "read", "answer"], changed: true },
+        { name: "grants", values: [], changed: true },
+      ]);
+      await clearPhoneCards(core);
+      return raise(PHONE_SCREENS_FIRST);
+    },
+    /** Puts up the second card behind the one the phone shows. */
+    second() {
+      return raise(PHONE_SCREENS_SECOND);
+    },
+    /**
+     * Waits, on the connector's own screens tool, until the phone is listed showing `card` in front (null: none), and
+     * answers its row.
+     */
+    async wait(body: string) {
+      const { card } = JSON.parse(body) as { card: string | null };
+      const until = Date.now() + 20_000;
+      let read = (await call("screens", {})) as { revision: number; screens: ScreenRow[] };
+      for (;;) {
+        const row = read.screens.find((one) => one.kind === "phone");
+        if (row && (row.card?.id ?? null) === card) return { row };
+        if (Date.now() > until)
+          throw new Error(
+            `The phone never showed ${card} in front: ${JSON.stringify(read.screens)}`,
+          );
+        read = (await call("screens", { after: read.revision, wait_seconds: 5 })) as typeof read;
+      }
+    },
+    /** The program brings `card` to the phone's front with show_card. */
+    async show(body: string) {
+      const { card } = JSON.parse(body) as { card: string };
+      return call("show_card", { screen: (await phoneRow()).screen, card });
+    },
+    /** The frame the connector's press sends before it presses `button` on `card`, held until `release`. */
+    press(body: string) {
+      const { card, button } = JSON.parse(body) as { card: string; button: string };
+      return { drawn: core.services.screens.press(card, button) };
+    },
+    /** The frame the connector sends when its press ends without the card leaving, as a refused press does. */
+    release(body: string) {
+      const { card, button } = JSON.parse(body) as { card: string; button: string };
+      core.services.screens.release(card, button);
+      return { released: button };
+    },
+    /** The program presses `button` on the card the phone shows, at the version the screens tool read. */
+    async choose(body: string) {
+      const { button } = JSON.parse(body) as { button: string };
+      const row = await phoneRow();
+      if (!row.card) throw new Error("The phone shows no card to press");
+      return call("choose", { card: row.card.id, version: row.card.version, button });
+    },
+  };
+}

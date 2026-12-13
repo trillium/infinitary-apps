@@ -498,8 +498,9 @@ export class CardActions {
         ? this.merges.mergeBehind(card, associated)
         : undefined;
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
-      // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
-      // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
+      // A Secrets card drawn again, as when a use joined or left its rows, offers
+      // new passes: a click on its older offer answers no row, and the card
+      // shows its current list (docs/secrets.md, "Uses that wait together").
       if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
@@ -559,7 +560,8 @@ export class CardActions {
             card.taskId ? this.core.buildRows.offeredChoices(card.taskId, card.id) : () => [],
           )
         : [];
-    // A Secrets card's rows: a box read as no answer runs nothing; an allow with no row ticked allows nothing.
+    // A Secrets card's rows: a box read as no answer it offers runs nothing,
+    // and an allow with every row unticked allows nothing.
     const rows =
       card.author === "host" &&
       chosen.effect?.kind === "host" &&
@@ -1053,8 +1055,9 @@ export class CardActions {
         this.carriedOut(card, carried, decisionTaskId);
       } else if (kept || written) this.carriedOut(card, choice, decisionTaskId);
     };
-    // Review carefully (INF-562): the captain's care lands on the record first,
-    // so its notice waits on the crewmate's lane ahead of the choice below.
+    // Review carefully (INF-562): the captain's care lands on the record
+    // first, so its notice waits on the crewmate's lane ahead of the choice
+    // that starts it below, the way any choice on its card does.
     if (
       chosen.care &&
       card.taskId &&
@@ -1062,7 +1065,8 @@ export class CardActions {
       this.merges.careFromCard(card, card.taskId, chosen.label, chosen.care)
     )
       void this.merges.reviewFromCard(card, card.taskId, chosen.label);
-    // Merge anyway (INF-1137 friction 6): his click passes the checks at the card's version first.
+    // Merge anyway (INF-1137 friction 6): his click passes the checks at
+    // the card's version before the merge below runs, so it merges now.
     if (exception && card.taskId && !closedAnswer)
       this.merges.passChecksFromCard(card, exception, chosen.label, anythingElseOf(answers));
     // The merge card's click (INF-2744): the one merge effect, whichever
@@ -1261,9 +1265,10 @@ export class CardActions {
       // choice is the builder's to act on, with no first mate turn between.
       this.reviewChoice(card, card.taskId, source, choice, kept);
     } else if (card.taskId && !closedAnswer && card.author !== "host") {
-      // The action round-trip: a declared choice on a crewmate's card reaches its
-      // running session as a steering message. A host card's choice with no effect
-      // only closes it; the minus keeps it pending.
+      // The action round-trip: a declared choice on a crewmate's card
+      // reaches its still-running session as a steering message. A host
+      // card's choice with no effect only closes that card. The minus
+      // instead keeps it pending.
       this.steerChoice(card.taskId, card, source, choice, undefined, kept);
     } else tellFirstmate();
     return {};

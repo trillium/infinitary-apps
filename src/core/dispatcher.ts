@@ -101,9 +101,10 @@ import { windowRunChannels } from "./windowRunChannels";
 import { projectPageFile } from "./workspace/projectPage";
 
 /**
- * Who asks the core: the captain or Firstmate (`ActionActor`), or a paired computer that runs work,
- * about a conversation it holds for this home (src/shared/work.ts). Only the connection stamps a
- * device, from the pairing its socket proved.
+ * Who asks the core: the captain or Firstmate (`ActionActor`), or a paired
+ * computer that runs work, about a conversation it holds for this home
+ * (src/shared/work.ts). Only the connection stamps a device, from the
+ * pairing its socket proved.
  */
 export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 

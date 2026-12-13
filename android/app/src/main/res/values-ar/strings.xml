@@ -5806,7 +5806,7 @@
     <string name="settingsConnectorKindValidation">الموافقة على طلب تحقق</string>
     <string name="settingsConnectorLastUsed">آخر استخدام %1$s</string>
     <string name="settingsConnectorNetworkFailed">تعذّر الاستماع على المنفذ %1$s: %2$s</string>
-    <string name="settingsConnectorNetworkLead">يفتح المنفذ %1$s على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkLead">يفتح المنفذ %1$s على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkListening">يستمع على 127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkSwitch">السماح للخدمات في شبكتي الخاصة بالاتصال</string>
     <string name="settingsConnectorNeverUsed">لم يُستخدم بعد</string>

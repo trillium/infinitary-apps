@@ -4896,7 +4896,7 @@
     <string name="settingsConnectorKindValidation">検証リクエストを承認する</string>
     <string name="settingsConnectorLastUsed">最終使用 %1$s</string>
     <string name="settingsConnectorNetworkFailed">ポート %1$s で待ち受けできません: %2$s</string>
-    <string name="settingsConnectorNetworkLead">このコンピュータだけでポート %1$s を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkLead">このコンピュータだけでポート %1$s を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkListening">127.0.0.1:%1$s で待ち受け中</string>
     <string name="settingsConnectorNetworkSwitch">プライベートネットワークのサービスの接続を許可する</string>
     <string name="settingsConnectorNeverUsed">未使用</string>

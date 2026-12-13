@@ -4896,7 +4896,7 @@
     <string name="settingsConnectorKindValidation">검증 요청 승인</string>
     <string name="settingsConnectorLastUsed">마지막 사용 %1$s</string>
     <string name="settingsConnectorNetworkFailed">포트 %1$s에서 대기할 수 없습니다: %2$s</string>
-    <string name="settingsConnectorNetworkLead">이 컴퓨터에서만 포트 %1$s를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkLead">이 컴퓨터에서만 포트 %1$s를 엽니다. 직접 쓰는 Tailscale Serve가 이 포트를 가리키게 하세요. 예: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkListening">127.0.0.1:%1$s에서 대기 중</string>
     <string name="settingsConnectorNetworkSwitch">내 개인 네트워크의 서비스가 연결되게 하기</string>
     <string name="settingsConnectorNeverUsed">아직 사용 안 함</string>

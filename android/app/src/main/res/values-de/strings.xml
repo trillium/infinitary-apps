@@ -5078,7 +5078,7 @@
     <string name="settingsConnectorKindValidation">Eine Validierungsanfrage genehmigen</string>
     <string name="settingsConnectorLastUsed">Zuletzt benutzt %1$s</string>
     <string name="settingsConnectorNetworkFailed">Port %1$s konnte nicht geöffnet werden: %2$s</string>
-    <string name="settingsConnectorNetworkLead">Öffnet Port %1$s nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkLead">Öffnet Port %1$s nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkListening">Lauscht auf 127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkSwitch">Dienste in meinem privaten Netzwerk verbinden lassen</string>
     <string name="settingsConnectorNeverUsed">Noch nicht benutzt</string>

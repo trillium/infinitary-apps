@@ -4896,7 +4896,7 @@
     <string name="settingsConnectorKindValidation">核准驗證要求</string>
     <string name="settingsConnectorLastUsed">上次使用 %1$s</string>
     <string name="settingsConnectorNetworkFailed">無法監聽連接埠 %1$s：%2$s</string>
-    <string name="settingsConnectorNetworkLead">只在這部電腦上開啟連接埠 %1$s。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 http://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkLead">只在這部電腦上開啟連接埠 %1$s。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkListening">正在監聽 127.0.0.1:%1$s</string>
     <string name="settingsConnectorNetworkSwitch">允許我私人網路中的服務連線</string>
     <string name="settingsConnectorNeverUsed">尚未使用</string>

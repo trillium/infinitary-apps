@@ -1,7 +1,7 @@
 # The phone app built as the fork's own alpha beside the App Store app
 
 - Status: kept (compared with upstream main c24fdfca9 and release v0.8.17 df7f49162)
-- Commits: `5a382286c` `7bba73384`
+- Commits: `5a382286c`
 - Upstream change: none
 
 ## What

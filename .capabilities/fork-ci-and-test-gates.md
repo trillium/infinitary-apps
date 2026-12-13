@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384`
 - Upstream change: none
 
 ## What
@@ -12,6 +12,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
+
+The phone keyboard helper answers a key's readiness only from the app's newest keyboard-focus registration, so once a recreated window context's registration is read, a chord that context dropped fails before it is pressed.
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
@@ -34,6 +36,8 @@ scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts,
 
 ios/Infinitary/InfinitaryUITests/PhoneWaits.swift (staysAway, phoneStaysUnsatisfied), PhoneWaitsTests.swift, PhoneJourney+PanelFiles.swift, PhoneJourney+Homes.swift, PhoneJourney+Rest.swift (verifyPastMessageContext), docs/ios.md
 
+tests/helpers/phoneKeyboard.ts, tests/phone-keyboard.test.ts
+
 vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
 ## Checked against upstream
@@ -52,5 +56,7 @@ Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProjec
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
 check:changed's main block changed upstream (its own hold's payload, `say`); keep the release-notes re-check beside those lines.
+
+Keep the newest-registration readiness logic in tests/helpers/phoneKeyboard.ts; upstream also edits that helper (0abe05478c, f3c06c25b7).
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.

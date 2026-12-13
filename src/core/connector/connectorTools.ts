@@ -80,7 +80,8 @@ type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly Consen
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
-const FIRSTMATE_WAIT_SECONDS = 50;
+/** The longest a firstmate or screens call waits for something new before it answers, in seconds. */
+const CALL_WAIT_SECONDS = 50;
 /** How long show_card waits for the screen to say it shows the card, in milliseconds. */
 const SHOWN_WAIT_MS = 5_000;
 
@@ -906,7 +907,7 @@ export class ConnectorTools {
           task: task.optional(),
           project: text(64).optional(),
           files: files.optional(),
-          wait_seconds: z.number().int().min(0).max(FIRSTMATE_WAIT_SECONDS).optional(),
+          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
         run: async (input: {
           words: string;
@@ -929,7 +930,7 @@ export class ConnectorTools {
           // round carrying these words appears; the round before this send is the one to tell apart.
           const prior = (await lastTurn())?.askId;
           await this.say(input.words, input);
-          const seconds = input.wait_seconds ?? FIRSTMATE_WAIT_SECONDS;
+          const seconds = input.wait_seconds ?? CALL_WAIT_SECONDS;
           const deadline = this.now() + seconds * 1000;
           // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
           const mine = (turn: Turn) =>
@@ -1110,7 +1111,7 @@ export class ConnectorTools {
           "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on. Name the revision it answered as after, with wait_seconds, to wait for the next change.",
         input: z.strictObject({
           after: z.number().int().nonnegative().optional(),
-          wait_seconds: z.number().int().min(0).max(50).optional(),
+          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
         run: async (input: { after?: number; wait_seconds?: number }, caller) => {
           if (input.after !== undefined && input.wait_seconds)

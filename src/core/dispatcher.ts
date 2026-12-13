@@ -43,6 +43,7 @@ import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
+import { screenOnly } from "./devices/screens";
 import { accountHandlers, viewsWithUseWhen } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
@@ -187,10 +188,6 @@ const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown
 const WINDOW_ONLY = "Only a window says whether it is in front or someone is at its computer.";
-
-/** Which card a screen shows, said by something that is not a window or a phone. */
-// i18n-exempt: an error for a caller that is not a screen, never shown
-const SCREEN_ONLY = "Only a window or a phone says which card it shows.";
 
 export type CoreDispatcherOptions = {
   services: CoreServices;
@@ -955,9 +952,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:window:someone-here": () => {
       throw new Error(WINDOW_ONLY);
     },
-    "inf:screens:shown": () => {
-      throw new Error(SCREEN_ONLY);
-    },
+    "inf:screens:shown": screenOnly,
 
     "inf:update:check": () => services.updateChecker.checkNow(),
     "inf:update:channel": (channel) => {
@@ -1634,13 +1629,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     channel: CoreInvokeChannel,
     rawArgs: unknown,
     viewer: BrowserViewer,
-    view: string | undefined,
+    actor: CoreActor | undefined,
   ): Promise<unknown> => {
-    if (channel === "inf:screens:shown") {
-      const [shown] = parseInvokeRequest("inf:screens:shown", rawArgs);
-      services.screens.shown(viewer, view, shown);
-      return { ok: true };
-    }
+    if (channel === "inf:screens:shown")
+      return services.screens.said(viewer, actor, ...parseInvokeRequest(channel, rawArgs));
     if (channel === "inf:browser:watch") {
       const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
       return browserViews.watch(viewer, taskId);
@@ -1684,12 +1676,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<InvokeResponse<C>> => {
     if (isWorkInvokeChannel(channel)) return answerWork(channel, rawArgs, actor);
     if (viewer && VIEWER_CHANNELS.has(channel) && (actor ?? { kind: "captain" }).kind === "captain")
-      return answerViewer(
-        channel,
-        rawArgs,
-        viewer,
-        actor?.kind === "captain" ? actor.view : undefined,
-      ) as Promise<InvokeResponse<C>>;
+      return answerViewer(channel, rawArgs, viewer, actor) as Promise<InvokeResponse<C>>;
     // A paired phone's own word, handed only by that phone (`./phoneAsks.ts`).
     if (isPhoneAsk(channel))
       return answerPhoneAsk(services, channel, rawArgs, actor) as Promise<InvokeResponse<C>>;

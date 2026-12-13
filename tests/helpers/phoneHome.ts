@@ -673,7 +673,6 @@ export async function startPhoneHome(
             homeUpdate = { ...homeUpdate, step: "offered", waitingFor: [] };
           return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         }
-        // A phone's word of what it shows is kept on its own connection, which `viewer` names.
         const result = await core.dispatch(channel, args, actor, viewer);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
@@ -1235,28 +1234,6 @@ export async function startPhoneHome(
           break;
         case "GET panel-state":
           result = await panels.state();
-          break;
-        // The screens part (docs/screens.md): a program reads the phone's front card, moves it and presses a button.
-        case "POST screens-connect":
-          result = await screens.connect();
-          break;
-        case "POST screens-second":
-          result = screens.second();
-          break;
-        case "POST screens-wait":
-          result = await screens.wait(await controlBody(request));
-          break;
-        case "POST screens-show":
-          result = await screens.show(await controlBody(request));
-          break;
-        case "POST screens-press":
-          result = screens.press(await controlBody(request));
-          break;
-        case "POST screens-release":
-          result = screens.release(await controlBody(request));
-          break;
-        case "POST screens-choose":
-          result = await screens.choose(await controlBody(request));
           break;
         // INF-5531 piece 2's phone part: a crewmate's card that reads live, a task added under it, and its end.
         case "POST live-card":
@@ -3362,30 +3339,28 @@ export async function startPhoneHome(
           result = { ok: true, before: { ...readings } };
           await removeEveryDevice(core, await controlBody(request));
           break;
-        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures and the new cards answer every other request.
-        default:
-          result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
+        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the screens part and the new cards answer every other request.
+        default: {
+          const key = `${request.method} ${command}`;
+          result = await phoneCrewCardCommand(core, key);
           result ??=
-            (await google.answer(`${request.method} ${command}`)) ??
-            (await phoneAppearanceCommand(core, `${request.method} ${command}`, takeOver)) ??
-            (await phoneSecretBringCommand(core, task.id, root, `${request.method} ${command}`)) ??
-            (await phoneSecretsElsewhere.command(core, `${request.method} ${command}`)) ??
-            (await secretUses.command(`${request.method} ${command}`));
+            (await google.answer(key)) ??
+            (await phoneAppearanceCommand(core, key, takeOver)) ??
+            (await phoneSecretBringCommand(core, task.id, root, key)) ??
+            (await phoneSecretsElsewhere.command(core, key)) ??
+            (await secretUses.command(key));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
-          result ??= await runCard.command(`${request.method} ${command}`);
-          result ??= await launch.command(`${request.method} ${command}`, () =>
-            controlBody(request),
-          );
+          result ??= await runCard.command(key);
+          result ??= await launch.command(key, () => controlBody(request));
           result ??= await sentRows.command(request, command, controlBody);
-          result ??= await newCards.command(
-            `${request.method} ${command}`,
-            await controlBody(request),
-          );
+          result ??= await screens.command(key, () => controlBody(request));
+          result ??= await newCards.command(key, await controlBody(request));
           if (result === undefined) {
             response.writeHead(404).end();
             return;
           }
+        }
       }
       response.end(JSON.stringify(result));
     } catch (error) {

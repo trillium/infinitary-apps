@@ -26,7 +26,7 @@ import { startHomeClaude } from "./claude/homeClaude";
 import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
-import { Connector } from "./connector/connector";
+import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
@@ -35,7 +35,6 @@ import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { startHomeDevices } from "./devices/homeDevices";
-import { Screens } from "./devices/screens";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
@@ -923,13 +922,6 @@ export async function createServices(
     now: ticker.now,
     onPhone: () => emit("inf:window:captain-on-phone", {}),
   });
-  // Which card each window and phone shows in front (docs/screens.md).
-  const screens = new Screens({
-    devices: () => devices.list(),
-    homeName,
-    now: ticker.now,
-    send: (show) => emit("inf:screens:show", show),
-  });
   // What a /feedback report's command reads and keeps (docs/feedback.md).
   const feedbackHost = startHomeFeedback({
     host,
@@ -1122,22 +1114,18 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md).
-  const connector = new Connector({
+  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
+  // screens they read: which card each window and phone shows in front (docs/screens.md).
+  const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
-    host: {
-      note: (text, source) => integrationInbox.door.note({ text, source }),
-      screens,
-    },
+    note: (text, source) => integrationInbox.door.note({ text, source }),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     // i18n-exempt: the reason is kept on the record for the crew, in English
     withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
-  });
-  integrations.connectorsThrough(() => connector.store.views());
-  connector.store.onChange(() => integrations.changed());
-  supervisor.hostOps.setConnectorConsent({
-    allow: (service, answers) => connector.allow(service, answers),
-    decline: (service) => connector.decline(service),
+    integrations,
+    consent: supervisor.hostOps,
+    emit,
+    screens: { devices: () => devices.list(), homeName, now: ticker.now },
   });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,

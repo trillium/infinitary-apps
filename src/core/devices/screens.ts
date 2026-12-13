@@ -36,8 +36,24 @@ type Entry = {
  */
 const SCREENS_PER_CONNECTION = 16;
 
-/** The longest a program waits for a screen to say something new, in milliseconds. */
-export const SCREENS_WAIT_MAX_MS = 50_000;
+export type ScreensOptions = {
+  /** Every paired device: computers, Macs that control this one, phones. */
+  devices: () => readonly Pick<DeviceView, "id" | "name" | "system">[];
+  /** The first mate's own computer's name; undefined when none could be read. */
+  homeName?: () => string | undefined;
+  now: () => number;
+  /** Sends one frame to every view that reads screens. */
+  send: (show: ScreenShow) => void;
+};
+
+/** Which card a screen shows, said by something that is not a window or a phone. */
+// i18n-exempt: an error for a caller that is not a screen, never shown
+const SCREEN_ONLY = "Only a window or a phone says which card it shows.";
+
+/** The answer to `inf:screens:shown` from a caller with no connection of its own to name the screen by. */
+export function screenOnly(): never {
+  throw new Error(SCREEN_ONLY);
+}
 
 /**
  * The screens that show this first mate's cards (docs/screens.md): each
@@ -53,17 +69,20 @@ export class Screens {
   private revisionNow = 0;
   private readonly waiting = new Set<() => void>();
 
-  constructor(
-    private readonly options: {
-      /** Every paired device: computers, Macs that control this one, phones. */
-      devices: () => readonly Pick<DeviceView, "id" | "name" | "system">[];
-      /** The first mate's own computer's name; undefined when none could be read. */
-      homeName?: () => string | undefined;
-      now: () => number;
-      /** Sends one frame to every view that reads screens. */
-      send: (show: ScreenShow) => void;
-    },
-  ) {}
+  constructor(private readonly options: ScreensOptions) {}
+
+  /**
+   * `inf:screens:shown` from the connection or window `viewer`: a paired
+   * view's word names its device, the captain's `view`.
+   */
+  said(
+    viewer: BrowserViewer,
+    actor: { kind: string; view?: string } | undefined,
+    shown: ScreenShown,
+  ) {
+    this.shown(viewer, actor?.kind === "captain" ? actor.view : undefined, shown);
+    return { ok: true as const };
+  }
 
   /** A screen's word, from the connection or window `viewer` on `device` (undefined for this computer's own). */
   shown(viewer: BrowserViewer, device: string | undefined, shown: ScreenShown): void {
@@ -121,7 +140,7 @@ export class Screens {
         this.waiting.delete(done);
         resolve();
       };
-      const timer = setTimeout(done, Math.min(Math.max(ms, 0), SCREENS_WAIT_MAX_MS));
+      const timer = setTimeout(done, Math.max(ms, 0));
       this.waiting.add(done);
     });
   }

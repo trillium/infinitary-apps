@@ -143,6 +143,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDrafts.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneDraftSync.swift",
+    // The card Home shows, which the session says at each welcome, and a program's press every card's buttons draw.
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/",
     // The last turn's whole-word cut, which every part's message box draws (MessageComposer.swift).
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/WholeWords.swift",

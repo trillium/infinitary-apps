@@ -72,7 +72,7 @@ export function phoneScreensControls(core: Core) {
     return { cardId, title: card.title };
   };
 
-  return {
+  const steps = {
     /** Connects the program with its connect card's ticks, clears Home and puts up the first card. */
     async connect() {
       await connector.handle(SERVICE, rpc("tools/list", {}));
@@ -127,6 +127,15 @@ export function phoneScreensControls(core: Core) {
       const row = await phoneRow();
       if (!row.card) throw new Error("The phone shows no card to press");
       return call("choose", { card: row.card.id, version: row.card.version, button });
+    },
+  };
+
+  return {
+    /** Answers the part's `POST screens-<step>` requests; any other answers undefined, its body left unread. */
+    async command(key: string, body: () => Promise<string>): Promise<unknown> {
+      const name = key.replace(/^POST screens-/, "");
+      if (name === key || !Object.hasOwn(steps, name)) return undefined;
+      return steps[name as keyof typeof steps](await body());
     },
   };
 }

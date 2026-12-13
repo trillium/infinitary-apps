@@ -160,7 +160,12 @@ export function raiseConversationCard(core: Core, command?: string) {
         capture.closeAsk(id, "closed");
         capture.markAnswered(id, null);
       };
-      answer("reading-names-key", Date.now() - 2000, "Who charts the berths?", `${task.key} charts the berths.`);
+      answer(
+        "reading-names-key",
+        Date.now() - 2000,
+        "Who charts the berths?",
+        `${task.key} charts the berths.`,
+      );
       answer(
         "reading-names-card",
         Date.now(),

@@ -407,7 +407,10 @@ describe("the address Settings copies", () => {
       port,
     );
     try {
-      // Either order: the listener on a fallback port, then a public address, gets no link.
+      // Public address first: the listener falls back to another port, so no link is made.
+      expect(await fresh.link("acme-client", "make", "https://answers.example.test")).toBeNull();
+      expect(await fresh.link("acme-client", "remove")).toBeNull();
+      // Fallback first: the listener is on another port, then a public address gets no link.
       expect(await fresh.link("acme-client", "make")).toMatch(/^http:\/\/127\.0\.0\.1:\d+\//);
       expect(fresh.server.port).not.toBe(port);
       expect(await fresh.link("acme-client", "make", "https://answers.example.test")).toBeNull();

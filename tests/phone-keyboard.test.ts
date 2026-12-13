@@ -193,7 +193,7 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
   });
 
   // FORK-379: "a press never goes out on a chord the focused window context no longer registers".
-  it("answers only from the process's newest keyboard-focus context, never a former context's list", async () => {
+  it("once a replacement keyboard-focus context is read, answers only from it, never from the former context's list", async () => {
     vi.useFakeTimers();
     const reader = new PhoneKeyRegistrations();
     const backslash = { key: "\\", modifiers: ["cmd"] };

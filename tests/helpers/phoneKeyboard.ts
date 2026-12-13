@@ -21,6 +21,9 @@ export class PhoneKeyRegistrations {
    * front, UIKit recreates its window's context under a new token and backboardd logs no removal of the former one.
    * In phone run 48783585962 the former context 0x7BB5B722 still held Command-backslash after 0x4F4D0262 replaced it
    * without that key, and backboardd routed the press to 0x4F4D0262, where nothing matched.
+   * This refuses such a chord only once the replacement has been read. In that run 0x4F4D0262 registered only after the
+   * readiness request attached the keyboard, so a wait begun before its line is read still finds 0x7BB5B722 as the
+   * newest and answers from it (FORK-396).
    */
   private registrations = new Map<number, Registration>();
   private listeners = new Set<() => void>();
@@ -69,7 +72,7 @@ export class PhoneKeyRegistrations {
     }
     const pid = Number(header[1]);
     const token = header[2].toLowerCase();
-    // An empty or narrower replacement removes readiness; a former context's command list is never a fallback.
+    // Once read, an empty or narrower replacement removes readiness; a former context's command list is never a fallback.
     this.registrations.set(pid, {
       pid,
       token,

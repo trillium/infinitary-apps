@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2e414e76342ae38c"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -207,10 +207,20 @@ Seine Einstellungen stehen oben, jede mit einem Schalter, der zeigt, ob sie an i
   Ein eingeschränktes Konto zeigt, wie viele es sind, etwa **2 Projekte**.
 - **Verwenden wenn** legt fest, wann dieses Konto arbeiten darf, in einer Zeile unter jeder Kontozeile auf diesem Computer und auf jedem Computer, der Arbeit ausführt: **Nach den Regeln unten** oder **Nur wenn ich es sage**.
   Unter **Nach den Regeln unten** bietet **Bedingung hinzufügen** diese Arten an: **Zeiten und Tage**, **Anteil für dich zurückhalten**, **Bis zu einem Anteil pro Zeitraum**, **Agenten gleichzeitig**, **Niemand da**, **Wessen Arbeit**; ein Konto arbeitet nur, solange jede Bedingung erfüllt ist, und jede hat eine Schaltfläche zum Entfernen.
+  Außerdem bietet es **Nur wenn mein Tool es empfiehlt**; damit arbeitet ein Konto nur, solange dein Empfehlungs-Tool es nennt.
   Das Etikett der Zeile sagt, was das Konto gerade hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und die Zeile nennt, wie viele Agenten darauf arbeiten.
   Der Schalter **Für Crew-Arbeit bevorzugen** gilt, bis du ihn zurückschaltest, **Eine Stunde für Crew-Arbeit bevorzugen** gilt eine Stunde, und **Zu den Regeln zurückschalten** beendet beides.
   **Warum dieses Konto** im Menü nennt die Regel, die das Konto übersprungen hat.
 - **Trennen** entfernt das Konto aus Infinitary.
+
+Die Zeile **Empfehlungs-Tool** in den Einstellungen unter der Kontoliste nennt ein eigenes Programm oder eine eigene Adresse, die die Konten eines Anbieters ordnet, bevor Infinitary eines wählt: **Kein Tool**, **Eine Adresse** oder **Ein Befehl**.
+Infinitary sendet ihm den Anbieter, die Namen und Schlüssel der erlaubten Konten und wessen Arbeit es ist, nie eine Anmeldung.
+Es antwortet binnen 2 Sekunden mit einer Liste von Namen oder Schlüsseln, das Beste zuerst, und sein erstes erlaubtes Konto geht der üblichen Rangfolge vor.
+**Für Crew-Arbeit bevorzugen**, **Pausiert**, **Verwenden für** und die übrigen Bedingungen von **Verwenden wenn** jedes Kontos gelten weiterhin zuerst.
+Ein Tool, das schweigt, zu langsam ist oder ausfällt, lässt die übliche Rangfolge gelten, und **Warum dieses Konto** sagt das.
+Infinitary fragt höchstens alle 30 Sekunden je Anbieter.
+Eine einfache http-Adresse wird erst nach **Eine einfache http-Adresse erlauben** genutzt, und ein Befehl läuft als du vom angegebenen Pfad aus, ohne Shell.
+Unter Windows muss der Pfad des Befehls ein Programm sein (eine .exe-Datei), da eine .cmd- oder .bat-Datei ohne Shell nicht starten kann.
 
 Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf diesem Computer und auf deinen anderen Computern.
 Arbeit, die zu keinem Projekt gehört, etwa die Unterhaltung deines ersten Offiziers, nutzt nur Konten mit **Alle Projekte**, und dein erster Offizier bleibt auf dem Konto, das du für ihn wählst.

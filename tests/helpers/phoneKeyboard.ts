@@ -16,7 +16,16 @@ const signature = (chord: PhoneChord) => `${[...chord.modifiers].sort().join("|"
 
 /** INF-355: an app-side keyCommands array is not the event router's acknowledgement. */
 export class PhoneKeyRegistrations {
-  private registrations = new Map<string, Registration>();
+  /**
+   * FORK-379: backboardd's newest keyboard-focus registration of each process, by PID. When the app comes back to the
+   * front, UIKit recreates its window's context under a new token and backboardd logs no removal of the former one.
+   * In phone run 48783585962 the former context 0x7BB5B722 still held Command-backslash after 0x4F4D0262 replaced it
+   * without that key, and backboardd routed the press to 0x4F4D0262, where nothing matched.
+   * This refuses such a chord only once the replacement has been read. In that run 0x4F4D0262 registered only after the
+   * readiness request attached the keyboard, so a wait begun before its line is read still finds 0x7BB5B722 as the
+   * newest and answers from it (FORK-396).
+   */
+  private registrations = new Map<number, Registration>();
   private listeners = new Set<() => void>();
   private failure: Error | undefined;
 
@@ -63,8 +72,8 @@ export class PhoneKeyRegistrations {
     }
     const pid = Number(header[1]);
     const token = header[2].toLowerCase();
-    // An empty replacement removes readiness; a former command list is never a fallback.
-    this.registrations.set(`${pid}:${token}`, {
+    // Once read, an empty or narrower replacement removes readiness; a former context's command list is never a fallback.
+    this.registrations.set(pid, {
       pid,
       token,
       keys,
@@ -85,10 +94,8 @@ export class PhoneKeyRegistrations {
           reject(this.failure);
           return;
         }
-        const registration = [...this.registrations.values()].find(
-          (entry) => entry.pid === pid && entry.keys.has(signature(chord)),
-        );
-        if (registration) {
+        const registration = this.registrations.get(pid);
+        if (registration?.keys.has(signature(chord))) {
           finish();
           resolve({ pid, token: registration.token, timestamp: registration.timestamp, ...chord });
         }
@@ -96,7 +103,15 @@ export class PhoneKeyRegistrations {
       // A failure deadline, not a delay before sending: only an observed acknowledgement resolves.
       const deadline = budgetTimer(() => {
         finish();
-        reject(new Error(`No backboard registration for app ${pid}, ${signature(chord)}`));
+        const newest = this.registrations.get(pid);
+        reject(
+          new Error(
+            `No backboard registration for app ${pid}, ${signature(chord)}` +
+              (newest
+                ? ` (its newest keyboard-focus context, ${newest.token}, does not hold it)`
+                : ""),
+          ),
+        );
       }, 30_000);
       this.listeners.add(check);
       check();

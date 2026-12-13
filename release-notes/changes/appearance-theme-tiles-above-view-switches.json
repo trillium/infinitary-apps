@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "appearance-theme-tiles-above-view-switches",
+      "reason": "Show views side by side on wide windows, Write task keys with project names and Group crew animation by project move below the theme tiles on Appearance, so the tiles show at the smallest window. All three rows are new since the last release and their own notes cover them, so a person meets them only in this place."
+    }
+  ]
+}

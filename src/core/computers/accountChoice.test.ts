@@ -1,11 +1,17 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import type { AccountView } from "@shared/accounts";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING } from "@shared/claudeClient";
 import type { ComputerSignIns } from "@shared/signIns";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { RecommendationTool } from "../routing/recommendationTool";
 import { type AccountDecisionInput, DecisionStore } from "../storage/decisionStore";
 import { AccountSelectors, SelectionMarks } from "./accountChoice";
+
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 /**
  * The captain's ask, applied on a computer that runs work by the same
@@ -255,5 +261,60 @@ describe("taking turns among equal accounts across a restart", () => {
     const after = selectorsOver();
     expect(await pick(after, NOW + 120_000)).toBe(one);
     db.close();
+  });
+});
+
+describe("asking my tool for a computer that runs work's pick", () => {
+  // FORK-246: the one Recommendation tool ranks every computer's accounts, named by their keys there.
+  it("picks the account the tool names by its key on that computer, over the roomier one", async () => {
+    const bodies: unknown[] = [];
+    const server = createServer((request, response) => {
+      let text = "";
+      request.on("data", (chunk) => {
+        text += chunk;
+      });
+      request.on("end", () => {
+        bodies.push(JSON.parse(text));
+        response.end(`["small@${DEVICE}"]`);
+      });
+    });
+    server.keepAliveTimeout = 0;
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const { port } = server.address() as AddressInfo;
+      const signIns = there([claude("big"), claude("small")], { big: 90, small: 20 });
+      const tool = new RecommendationTool({
+        setting: () => ({
+          kind: "http",
+          url: `http://127.0.0.1:${port}/recommend`,
+          allowPlainHttp: true,
+        }),
+        now: () => NOW,
+      });
+      const selectors = new AccountSelectors({
+        home: () => null,
+        said: () => signIns,
+        projectOf: () => null,
+        decisions: { recordAccount: () => 0, latestRouting: () => undefined },
+        marks: new SelectionMarks(() => NOW),
+        recommendation: tool,
+        now: () => NOW,
+      });
+      const picked = await selectors.at(DEVICE).pickForSpawn("t1", PROVIDER, { model: OPUS });
+      expect(picked.accountId).toBe("small");
+      expect(bodies).toEqual([
+        {
+          provider: PROVIDER,
+          accounts: [
+            { label: "big@example.com", key: `big@${DEVICE}` },
+            { label: "small@example.com", key: `small@${DEVICE}` },
+          ],
+          work: "crew",
+        },
+      ]);
+    } finally {
+      server.closeAllConnections();
+      server.close();
+    }
   });
 });

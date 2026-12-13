@@ -245,32 +245,6 @@ export function AppearanceTab() {
           }
         />
         <SettingRow
-          id="side-by-side-views"
-          error={errorFor("sideBySideViews")}
-          title={m.settingsAppearanceSideBySide()}
-          description={m.settingsAppearanceSideBySideDescription()}
-          control={
-            <Switch
-              checked={sideBySideViews}
-              aria-label={m.settingsAppearanceSideBySide()}
-              onChange={setSideBySideViews}
-            />
-          }
-        />
-        <SettingRow
-          id="task-key-names"
-          error={errorFor("taskKeyNames")}
-          title={m.settingsAppearanceTaskKeyNames()}
-          description={m.settingsAppearanceTaskKeyNamesDescription()}
-          control={
-            <Switch
-              checked={taskKeyNames}
-              aria-label={m.settingsAppearanceTaskKeyNames()}
-              onChange={setTaskKeyNames}
-            />
-          }
-        />
-        <SettingRow
           id="crew-model-names"
           error={errorFor("showCrewModelNames")}
           title={m.settingsAppearanceCrewModelNames()}
@@ -283,21 +257,6 @@ export function AppearanceTab() {
             />
           }
         />
-        {(projectsShown || crewGrouping === "project") && (
-          <SettingRow
-            id="crew-grouping"
-            error={errorFor("crewGrouping")}
-            title={m.settingsAppearanceCrewGrouping()}
-            description={m.settingsAppearanceCrewGroupingDescription()}
-            control={
-              <Switch
-                checked={crewGrouping === "project"}
-                aria-label={m.settingsAppearanceCrewGrouping()}
-                onChange={(on) => setCrewGrouping(on ? "project" : "computer")}
-              />
-            }
-          />
-        )}
         {/* Only a window over the system's material has a wash (docs/translucent-window.md);
             it takes the theme's color (docs/themes.md), so it sits just above the tiles. */}
         {desktop.material && (
@@ -335,7 +294,9 @@ export function AppearanceTab() {
             }
           />
         )}
-        {/* The tiles are tall: below the rows above, so they stay on screen in the smallest window. */}
+        {/* The tiles are tall: above them sit only the rows a Mac window always shows, so the
+            tiles still show in the smallest window. A new row, or one that shows only for some
+            people, goes below them, as the view switches and the grouping switch here do. */}
         <SettingRow
           id="theme"
           error={errorFor("theme")}
@@ -344,6 +305,47 @@ export function AppearanceTab() {
           detail={<ThemeTiles />}
           control={null}
         />
+        <SettingRow
+          id="side-by-side-views"
+          error={errorFor("sideBySideViews")}
+          title={m.settingsAppearanceSideBySide()}
+          description={m.settingsAppearanceSideBySideDescription()}
+          control={
+            <Switch
+              checked={sideBySideViews}
+              aria-label={m.settingsAppearanceSideBySide()}
+              onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
+          id="task-key-names"
+          error={errorFor("taskKeyNames")}
+          title={m.settingsAppearanceTaskKeyNames()}
+          description={m.settingsAppearanceTaskKeyNamesDescription()}
+          control={
+            <Switch
+              checked={taskKeyNames}
+              aria-label={m.settingsAppearanceTaskKeyNames()}
+              onChange={setTaskKeyNames}
+            />
+          }
+        />
+        {(projectsShown || crewGrouping === "project") && (
+          <SettingRow
+            id="crew-grouping"
+            error={errorFor("crewGrouping")}
+            title={m.settingsAppearanceCrewGrouping()}
+            description={m.settingsAppearanceCrewGroupingDescription()}
+            control={
+              <Switch
+                checked={crewGrouping === "project"}
+                aria-label={m.settingsAppearanceCrewGrouping()}
+                onChange={(on) => setCrewGrouping(on ? "project" : "computer")}
+              />
+            }
+          />
+        )}
         {/* Below the rows above, so they stay on screen in the smallest window. */}
         <FontRows />
         {/* Last, so the rows above stay on screen in the smallest window. */}

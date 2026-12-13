@@ -7,7 +7,7 @@ source:
   "#general":
     "29a5c99d0d2bd918"
   "#appearance":
-    "f1b29547f2427ce8"
+    "397d8a6948f88499"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -111,13 +111,7 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Standardgröße der Karten** legt fest, wie Karten sich öffnen: **Normal**, **Breit**, **Voll** oder **Maximiert**.
   Du kannst jede Karte trotzdem in der Größe ändern.
 - **Karten maximiert lassen** hält jede Karte maximiert, nachdem du eine maximiert hast, bis du eine wiederherstellst.
-- **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
-- **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
-  Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
 - **Modellnamen der Crew** zeigt Modellnamen, während deine Crewmitglieder nur eine Umlaufbahn nutzen.
-- **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
-  Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
-  Auch die Befehlssuche und dein erster Offizier können es umschalten.
 - **Fenstertönung** legt auf einem Mac fest, wie viel von der Farbe des Designs den unscharfen Hintergrund bedeckt.
   40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
@@ -125,6 +119,12 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
   Für ein eigenes Design beschreibst du es deinem ersten Offizier, etwa „ein altes grünes Terminal“: Er speichert es unter **Deine** und wendet es sofort an, und Infinitary hält jede Farbe gut lesbar.
   **Eigenes beschreiben** beginnt diese Nachricht, und **Entfernen** löscht das eigene Design, das du gerade trägst.
   Deine Designs gibt es auf jedem Computer, deshalb nimmt **Entfernen** eines von allen, und ein Computer, der es trug, kehrt zu **Dunkel** oder **Hell** zurück.
+- **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
+- **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
+  Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
+- **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
+  Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
+  Auch die Befehlssuche und dein erster Offizier können es umschalten.
 
 ### Schriften {#fonts}
 

@@ -168561,6 +168561,440 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reasoning choices unavailable`;
   }
+  function settingsRecToolAddressLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العنوان`;
+      case "de":
+        return `Adresse`;
+      case "es":
+        return `Dirección`;
+      case "fr":
+        return `Adresse`;
+      case "ja":
+        return `アドレス`;
+      case "ko":
+        return `주소`;
+      case "pt-BR":
+        return `Endereço`;
+      case "ru":
+        return `Адрес`;
+      case "vi":
+        return `Địa chỉ`;
+      case "zh-Hans":
+        return `地址`;
+      case "zh-Hant":
+        return `位址`;
+      case "en-XA":
+        return `[Åððŕéšš ~~~]`;
+      case "ar-XB":
+        return `‮Address‬`;
+    }
+    return `Address`;
+  }
+  function settingsRecToolCommandHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل بصفتك، بلا shell وبلا وسائط. يقرأ الطلب بصيغة JSON من الإدخال القياسي ويطبع الجواب.`;
+      case "de":
+        return `Läuft als du, ohne Shell und ohne Argumente. Es liest die Anfrage als JSON von der Standardeingabe und gibt die Antwort aus.`;
+      case "es":
+        return `Se ejecuta como tú, sin shell y sin argumentos. Lee la petición como JSON por su entrada estándar e imprime la respuesta.`;
+      case "fr":
+        return `S’exécute comme vous, sans shell ni argument. Il lit la demande en JSON sur son entrée standard et affiche la réponse.`;
+      case "ja":
+        return `シェルなし、引数なしで、あなたとして実行されます。要求を標準入力で JSON として読み、答えを出力します。`;
+      case "ko":
+        return `셸과 인자 없이 사용자 권한으로 실행됩니다. 요청을 표준 입력으로 JSON으로 읽고 답을 출력합니다.`;
+      case "pt-BR":
+        return `Roda como você, sem shell e sem argumentos. Lê o pedido como JSON na entrada padrão e imprime a resposta.`;
+      case "ru":
+        return `Запускается от вашего имени, без оболочки и без аргументов. Читает запрос как JSON со стандартного ввода и выводит ответ.`;
+      case "vi":
+        return `Chạy với tư cách bạn, không có shell và không có đối số. Nó đọc yêu cầu dưới dạng JSON từ đầu vào chuẩn và in ra câu trả lời.`;
+      case "zh-Hans":
+        return `以你的身份运行，不使用 shell，也不带参数。它从标准输入读取 JSON 请求并输出答案。`;
+      case "zh-Hant":
+        return `以你的身分執行，不使用 shell，也不帶引數。它從標準輸入讀取 JSON 請求並輸出答案。`;
+      case "en-XA":
+        return `[Ŕûñš áš ýöû, ŵîţĥ ñö šĥéļļ áñð ñö áŕĝûɱéñţš. Îţ ŕéáðš ţĥé ŕéǫûéšţ áš ĴŠÖÑ öñ îţš šţáñðáŕð îñþûţ áñð þŕîñţš ţĥé áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs as you, with no shell and no arguments. It reads the request as JSON on its standard input and prints the answer.‬`;
+    }
+    return `Runs as you, with no shell and no arguments. It reads the request as JSON on its standard input and prints the answer.`;
+  }
+  function settingsRecToolDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل أن يختار Infinitary حسابًا، يمكنه أن يسأل أداتك الخاصة أيّها يستخدم. يرسل المزوّد وأسماء الحسابات المسموح بها ومفاتيحها وعمل من هو، ولا يرسل أبدًا بيانات تسجيل دخول. تجيب أداتك خلال ثانيتين بقائمة JSON من الأسماء أو المفاتيح، الأفضل أولًا، ويتقدّم أول حساب مسموح به فيها على الترتيب المعتاد. الأداة الصامتة أو البطيئة تُبقي الترتيب المعتاد. يسأل Infinitary مرة واحدة كل 30 ثانية على الأكثر لكل مزوّد.`;
+      case "de":
+        return `Bevor Infinitary ein Konto wählt, kann es dein eigenes Tool fragen, welches es nehmen soll. Es sendet den Anbieter, die Namen und Schlüssel der erlaubten Konten und wessen Arbeit es ist, nie eine Anmeldung. Dein Tool antwortet binnen 2 Sekunden mit einer JSON-Liste von Namen oder Schlüsseln, das Beste zuerst, und sein erstes erlaubtes Konto geht der üblichen Rangfolge vor. Ein schweigendes oder langsames Tool lässt die übliche Rangfolge gelten. Infinitary fragt höchstens alle 30 Sekunden je Anbieter.`;
+      case "es":
+        return `Antes de elegir una cuenta, Infinitary puede preguntar a tu propia herramienta cuál usar. Envía el proveedor, los nombres y claves de las cuentas permitidas y de quién es el trabajo, nunca un inicio de sesión. Tu herramienta responde con una lista JSON de nombres o claves, la mejor primero, en 2 segundos, y su primera cuenta permitida se impone al orden habitual. Una herramienta en silencio o lenta deja el orden habitual. Infinitary pregunta como mucho una vez cada 30 segundos por proveedor.`;
+      case "fr":
+        return `Avant de choisir un compte, Infinitary peut demander à votre propre outil lequel utiliser. Il envoie le fournisseur, les noms et clés des comptes autorisés et de qui est le travail, jamais une connexion. Votre outil répond en 2 secondes par une liste JSON de noms ou de clés, le meilleur d’abord, et son premier compte autorisé l’emporte sur le classement habituel. Un outil muet ou lent laisse le classement habituel. Infinitary demande au plus une fois toutes les 30 secondes par fournisseur.`;
+      case "ja":
+        return `Infinitary はアカウントを選ぶ前に、あなた自身のツールにどれを使うか尋ねられます。送るのはプロバイダ、許可されたアカウントの名前とキー、誰の作業かだけで、サインイン情報は送りません。ツールは2秒以内に、名前またはキーの JSON リストを、よいものから順に返します。その最初の許可されたアカウントが通常の順位より優先されます。応答しない、または遅いツールの場合は通常の順位のままです。問い合わせはプロバイダごとに30秒に1回までです。`;
+      case "ko":
+        return `Infinitary는 계정을 고르기 전에 사용자의 도구에 어떤 계정을 쓸지 물어볼 수 있습니다. 보내는 것은 제공자, 허용된 계정의 이름과 키, 누구의 작업인지뿐이며 로그인 정보는 보내지 않습니다. 도구는 2초 안에 이름 또는 키의 JSON 목록을 좋은 순서대로 답합니다. 그 목록에서 처음으로 허용된 계정이 평소 순위보다 우선합니다. 응답이 없거나 느린 도구는 평소 순위를 그대로 둡니다. 제공자마다 30초에 한 번까지만 묻습니다.`;
+      case "pt-BR":
+        return `Antes de escolher uma conta, o Infinitary pode perguntar à sua própria ferramenta qual usar. Ele envia o provedor, os nomes e as chaves das contas permitidas e de quem é o trabalho, nunca um login. Sua ferramenta responde em até 2 segundos com uma lista JSON de nomes ou chaves, a melhor primeiro, e a primeira conta permitida dela vale mais que a ordem de sempre. Uma ferramenta calada ou lenta mantém a ordem de sempre. O Infinitary pergunta no máximo uma vez a cada 30 segundos por provedor.`;
+      case "ru":
+        return `Перед выбором учётной записи Infinitary может спросить ваш собственный инструмент, какую использовать. Он получает провайдера, названия и ключи разрешённых записей и чью работу выполняют, но никогда не данные для входа. Ваш инструмент отвечает за 2 секунды списком JSON из названий или ключей, лучшая первой, и первая разрешённая запись из него важнее обычного порядка. Молчащий или медленный инструмент оставляет обычный порядок. Infinitary спрашивает не чаще раза в 30 секунд по каждому провайдеру.`;
+      case "vi":
+        return `Trước khi chọn tài khoản, Infinitary có thể hỏi công cụ của chính bạn nên dùng tài khoản nào. Nó gửi nhà cung cấp, tên và khóa của các tài khoản được phép và công việc của ai, không bao giờ gửi thông tin đăng nhập. Công cụ của bạn trả lời trong 2 giây bằng một danh sách JSON gồm tên hoặc khóa, cái tốt nhất đứng đầu, và tài khoản được phép đầu tiên trong đó được ưu tiên hơn thứ tự thông thường. Công cụ im lặng hoặc chậm sẽ để nguyên thứ tự thông thường. Infinitary hỏi tối đa một lần mỗi 30 giây cho mỗi nhà cung cấp.`;
+      case "zh-Hans":
+        return `在选择账号之前，Infinitary 可以询问你自己的工具该用哪一个。它发送的只有提供方、允许使用的账号名称和密钥标识，以及这是谁的工作，绝不发送登录凭据。你的工具在 2 秒内返回名称或标识的 JSON 列表，最佳的排在前面，其中第一个允许使用的账号优先于通常的排序。无响应或过慢的工具会让通常的排序照常生效。每个提供方最多每 30 秒询问一次。`;
+      case "zh-Hant":
+        return `在選擇帳號之前，Infinitary 可以詢問你自己的工具該用哪一個。它傳送的只有提供者、允許使用的帳號名稱與金鑰識別，以及這是誰的工作，絕不傳送登入憑證。你的工具在 2 秒內回傳名稱或識別的 JSON 清單，最佳的排在前面，其中第一個允許使用的帳號優先於一般的排序。無回應或過慢的工具會讓一般的排序照常生效。每個提供者最多每 30 秒詢問一次。`;
+      case "en-XA":
+        return `[Ɓéƒöŕé Îñƒîñîţáŕý þîçķš áñ áççöûñţ, îţ çáñ ášķ ýöûŕ öŵñ ţööļ ŵĥîçĥ ţö ûšé. Îţ šéñðš ţĥé þŕöṽîðéŕ, ţĥé áļļöŵéð áççöûñţš' ñáɱéš áñð ķéýš, áñð ŵĥöšé ŵöŕķ îţ îš, ñéṽéŕ á šîĝñ-îñ. Ýöûŕ ţööļ áñšŵéŕš á ĴŠÖÑ ļîšţ öƒ ñáɱéš öŕ ķéýš, ƀéšţ ƒîŕšţ, ŵîţĥîñ 2 šéçöñðš, áñð îţš ƒîŕšţ áļļöŵéð áççöûñţ ŵîñš öṽéŕ ţĥé ûšûáļ ŕáñķîñĝ. Å šîļéñţ öŕ šļöŵ ţööļ ļéáṽéš ţĥé ûšûáļ ŕáñķîñĝ. Îñƒîñîţáŕý ášķš áţ ɱöšţ öñçé éṽéŕý 30 šéçöñðš ƒöŕ éáçĥ þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Before Infinitary picks an account, it can ask your own tool which to use. It sends the provider, the allowed accounts' names and keys, and whose work it is, never a sign-in. Your tool answers a JSON list of names or keys, best first, within 2 seconds, and its first allowed account wins over the usual ranking. A silent or slow tool leaves the usual ranking. Infinitary asks at most once every 30 seconds for each provider.‬`;
+    }
+    return `Before Infinitary picks an account, it can ask your own tool which to use. It sends the provider, the allowed accounts' names and keys, and whose work it is, never a sign-in. Your tool answers a JSON list of names or keys, best first, within 2 seconds, and its first allowed account wins over the usual ranking. A silent or slow tool leaves the usual ranking. Infinitary asks at most once every 30 seconds for each provider.`;
+  }
+  function settingsRecToolKindAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان`;
+      case "de":
+        return `Eine Adresse`;
+      case "es":
+        return `Una dirección`;
+      case "fr":
+        return `Une adresse`;
+      case "ja":
+        return `アドレス`;
+      case "ko":
+        return `주소`;
+      case "pt-BR":
+        return `Um endereço`;
+      case "ru":
+        return `Адрес`;
+      case "vi":
+        return `Một địa chỉ`;
+      case "zh-Hans":
+        return `地址`;
+      case "zh-Hant":
+        return `位址`;
+      case "en-XA":
+        return `[Åñ áððŕéšš ~~~~]`;
+      case "ar-XB":
+        return `‮An address‬`;
+    }
+    return `An address`;
+  }
+  function settingsRecToolKindCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أمر`;
+      case "de":
+        return `Ein Befehl`;
+      case "es":
+        return `Un comando`;
+      case "fr":
+        return `Une commande`;
+      case "ja":
+        return `コマンド`;
+      case "ko":
+        return `명령`;
+      case "pt-BR":
+        return `Um comando`;
+      case "ru":
+        return `Команда`;
+      case "vi":
+        return `Một lệnh`;
+      case "zh-Hans":
+        return `命令`;
+      case "zh-Hant":
+        return `指令`;
+      case "en-XA":
+        return `[Å çöɱɱáñð ~~~]`;
+      case "ar-XB":
+        return `‮A command‬`;
+    }
+    return `A command`;
+  }
+  function settingsRecToolKindLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السؤال عبر`;
+      case "de":
+        return `Fragen per`;
+      case "es":
+        return `Preguntar con`;
+      case "fr":
+        return `Demander par`;
+      case "ja":
+        return `問い合わせ先`;
+      case "ko":
+        return `질문 방식`;
+      case "pt-BR":
+        return `Perguntar por`;
+      case "ru":
+        return `Спрашивать`;
+      case "vi":
+        return `Hỏi bằng`;
+      case "zh-Hans":
+        return `询问方式`;
+      case "zh-Hant":
+        return `詢問方式`;
+      case "en-XA":
+        return `[Åšķ ~]`;
+      case "ar-XB":
+        return `‮Ask‬`;
+    }
+    return `Ask`;
+  }
+  function settingsRecToolKindNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدون أداة`;
+      case "de":
+        return `Kein Tool`;
+      case "es":
+        return `Ninguna herramienta`;
+      case "fr":
+        return `Aucun outil`;
+      case "ja":
+        return `ツールなし`;
+      case "ko":
+        return `도구 없음`;
+      case "pt-BR":
+        return `Nenhuma ferramenta`;
+      case "ru":
+        return `Без инструмента`;
+      case "vi":
+        return `Không có công cụ`;
+      case "zh-Hans":
+        return `无工具`;
+      case "zh-Hant":
+        return `無工具`;
+      case "en-XA":
+        return `[Ñö ţööļ ~~~]`;
+      case "ar-XB":
+        return `‮No tool‬`;
+    }
+    return `No tool`;
+  }
+  function settingsRecToolPathLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسار البرنامج`;
+      case "de":
+        return `Pfad zum Programm`;
+      case "es":
+        return `Ruta del programa`;
+      case "fr":
+        return `Chemin du programme`;
+      case "ja":
+        return `プログラムのパス`;
+      case "ko":
+        return `프로그램 경로`;
+      case "pt-BR":
+        return `Caminho do programa`;
+      case "ru":
+        return `Путь к программе`;
+      case "vi":
+        return `Đường dẫn tới chương trình`;
+      case "zh-Hans":
+        return `程序路径`;
+      case "zh-Hant":
+        return `程式路徑`;
+      case "en-XA":
+        return `[Þáţĥ ţö ţĥé þŕöĝŕáɱ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Path to the program‬`;
+    }
+    return `Path to the program`;
+  }
+  function settingsRecToolPlainHttp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بعنوان http عادي`;
+      case "de":
+        return `Eine einfache http-Adresse erlauben`;
+      case "es":
+        return `Permitir una dirección http simple`;
+      case "fr":
+        return `Autoriser une adresse http simple`;
+      case "ja":
+        return `通常の http アドレスを許可`;
+      case "ko":
+        return `일반 http 주소 허용`;
+      case "pt-BR":
+        return `Permitir um endereço http simples`;
+      case "ru":
+        return `Разрешить обычный адрес http`;
+      case "vi":
+        return `Cho phép địa chỉ http thường`;
+      case "zh-Hans":
+        return `允许普通 http 地址`;
+      case "zh-Hant":
+        return `允許一般 http 位址`;
+      case "en-XA":
+        return `[Åļļöŵ á þļáîñ ĥţţþ áððŕéšš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow a plain http address‬`;
+    }
+    return `Allow a plain http address`;
+  }
+  function settingsRecToolProblemBadAddress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل عنوان http أو https.`;
+      case "de":
+        return `Gib eine http- oder https-Adresse an.`;
+      case "es":
+        return `Indica una dirección http o https.`;
+      case "fr":
+        return `Indiquez une adresse http ou https.`;
+      case "ja":
+        return `http または https のアドレスを指定してください。`;
+      case "ko":
+        return `http 또는 https 주소를 입력하세요.`;
+      case "pt-BR":
+        return `Informe um endereço http ou https.`;
+      case "ru":
+        return `Укажите адрес http или https.`;
+      case "vi":
+        return `Hãy nhập địa chỉ http hoặc https.`;
+      case "zh-Hans":
+        return `请输入 http 或 https 地址。`;
+      case "zh-Hant":
+        return `請輸入 http 或 https 位址。`;
+      case "en-XA":
+        return `[Ĝîṽé áñ ĥţţþ öŕ ĥţţþš áððŕéšš. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give an http or https address.‬`;
+    }
+    return `Give an http or https address.`;
+  }
+  function settingsRecToolProblemBadPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل المسار كاملًا بدءًا من المجلد الأعلى.`;
+      case "de":
+        return `Gib den ganzen Pfad an, ab dem obersten Ordner.`;
+      case "es":
+        return `Indica la ruta completa, desde la carpeta superior.`;
+      case "fr":
+        return `Indiquez le chemin complet, depuis le dossier racine.`;
+      case "ja":
+        return `最上位のフォルダから始まるパス全体を指定してください。`;
+      case "ko":
+        return `최상위 폴더부터 시작하는 전체 경로를 입력하세요.`;
+      case "pt-BR":
+        return `Informe o caminho inteiro, a partir da pasta de nível mais alto.`;
+      case "ru":
+        return `Укажите полный путь, начиная с корневой папки.`;
+      case "vi":
+        return `Hãy nhập toàn bộ đường dẫn, bắt đầu từ thư mục trên cùng.`;
+      case "zh-Hans":
+        return `请输入完整路径，从顶层文件夹开始。`;
+      case "zh-Hant":
+        return `請輸入完整路徑，從最上層資料夾開始。`;
+      case "en-XA":
+        return `[Ĝîṽé ţĥé ŵĥöļé þáţĥ, šţáŕţîñĝ áţ ţĥé ţöþ ƒöļðéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give the whole path, starting at the top folder.‬`;
+    }
+    return `Give the whole path, starting at the top folder.`;
+  }
+  function settingsRecToolProblemPlainHttp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يُستخدم عنوان http العادي حتى تسمح به.`;
+      case "de":
+        return `Eine einfache http-Adresse wird erst genutzt, wenn du sie erlaubst.`;
+      case "es":
+        return `Una dirección http simple no se usa hasta que la permitas.`;
+      case "fr":
+        return `Une adresse http simple n’est utilisée qu’une fois autorisée.`;
+      case "ja":
+        return `通常の http アドレスは、許可するまで使われません。`;
+      case "ko":
+        return `일반 http 주소는 허용하기 전에는 사용되지 않습니다.`;
+      case "pt-BR":
+        return `Um endereço http simples só é usado depois que você permitir.`;
+      case "ru":
+        return `Обычный адрес http не используется, пока вы его не разрешите.`;
+      case "vi":
+        return `Địa chỉ http thường chưa được dùng cho đến khi bạn cho phép.`;
+      case "zh-Hans":
+        return `普通 http 地址在你允许之前不会被使用。`;
+      case "zh-Hant":
+        return `一般 http 位址在你允許之前不會被使用。`;
+      case "en-XA":
+        return `[Å þļáîñ ĥţţþ áððŕéšš îš ñöţ ûšéð ûñţîļ ýöû áļļöŵ îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A plain http address is not used until you allow it.‬`;
+    }
+    return `A plain http address is not used until you allow it.`;
+  }
+  function settingsRecToolSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "de":
+        return `Sichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function settingsRecToolTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداة التوصية`;
+      case "de":
+        return `Empfehlungs-Tool`;
+      case "es":
+        return `Herramienta de recomendación`;
+      case "fr":
+        return `Outil de recommandation`;
+      case "ja":
+        return `おすすめツール`;
+      case "ko":
+        return `추천 도구`;
+      case "pt-BR":
+        return `Ferramenta de recomendação`;
+      case "ru":
+        return `Инструмент рекомендаций`;
+      case "vi":
+        return `Công cụ đề xuất`;
+      case "zh-Hans":
+        return `推荐工具`;
+      case "zh-Hant":
+        return `推薦工具`;
+      case "en-XA":
+        return `[Ŕéçöɱɱéñðáţîöñ ţööļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recommendation tool‬`;
+    }
+    return `Recommendation tool`;
+  }
   function settingsRunbookArchitectureDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -192541,6 +192975,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Counted from its reading when each stretch of its hours begins.`;
   }
+  function settingsUseWhenHintTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج إلى أداة توصية تُضبط ضمن الاشتراكات. ما دامت الأداة صامتة أو بطيئة أو تفشل، يستريح هذا الحساب.`;
+      case "de":
+        return `Braucht ein Empfehlungs-Tool, das unter Abos festgelegt wird. Solange das Tool schweigt, zu langsam ist oder ausfällt, ruht dieses Konto.`;
+      case "es":
+        return `Necesita una herramienta de recomendación, definida en Suscripciones. Mientras la herramienta esté en silencio, lenta o falle, esta cuenta descansa.`;
+      case "fr":
+        return `Nécessite un outil de recommandation, réglé dans Abonnements. Tant que l’outil reste muet, lent ou en échec, ce compte se repose.`;
+      case "ja":
+        return `おすすめツールが必要です。「サブスクリプション」で設定します。ツールが応答しない、遅い、または失敗している間は、このアカウントは休みます。`;
+      case "ko":
+        return `추천 도구가 필요합니다. 구독에서 설정합니다. 도구가 응답하지 않거나 느리거나 실패하는 동안 이 계정은 쉽니다.`;
+      case "pt-BR":
+        return `Precisa de uma ferramenta de recomendação, definida em Assinaturas. Enquanto a ferramenta estiver calada, lenta ou falhando, esta conta descansa.`;
+      case "ru":
+        return `Нужен инструмент рекомендаций, он задаётся в разделе «Подписки». Пока инструмент молчит, медлит или даёт сбой, эта учётная запись отдыхает.`;
+      case "vi":
+        return `Cần một công cụ đề xuất, đặt trong Gói đăng ký. Khi công cụ im lặng, chậm hoặc lỗi, tài khoản này sẽ nghỉ.`;
+      case "zh-Hans":
+        return `需要在“订阅”中设置推荐工具。工具无响应、过慢或出错时，此账号停用。`;
+      case "zh-Hant":
+        return `需要在「訂閱」中設定推薦工具。工具無回應、過慢或出錯時，此帳號停用。`;
+      case "en-XA":
+        return `[Ñééðš á Ŕéçöɱɱéñðáţîöñ ţööļ, šéţ ûñðéŕ Šûƀšçŕîþţîöñš. Ŵĥîļé ţĥé ţööļ îš šîļéñţ, šļöŵ öŕ ƒáîļîñĝ, ţĥîš áççöûñţ ŕéšţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs a Recommendation tool, set under Subscriptions. While the tool is silent, slow or failing, this account rests.‬`;
+    }
+    return `Needs a Recommendation tool, set under Subscriptions. While the tool is silent, slow or failing, this account rests.`;
+  }
   function settingsUseWhenKindAgents() {
     switch (currentLanguage()) {
       case "ar":
@@ -192726,6 +193191,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Up to a share each stretch‬`;
     }
     return `Up to a share each stretch`;
+  }
+  function settingsUseWhenKindTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط عندما تقترحه أداتي`;
+      case "de":
+        return `Nur wenn mein Tool es empfiehlt`;
+      case "es":
+        return `Solo cuando mi herramienta lo recomiende`;
+      case "fr":
+        return `Seulement quand mon outil le recommande`;
+      case "ja":
+        return `自分のツールが推奨したときだけ`;
+      case "ko":
+        return `내 도구가 추천할 때만`;
+      case "pt-BR":
+        return `Só quando minha ferramenta recomendar`;
+      case "ru":
+        return `Только когда мой инструмент рекомендует`;
+      case "vi":
+        return `Chỉ khi công cụ của tôi đề xuất`;
+      case "zh-Hans":
+        return `仅当我的工具推荐时`;
+      case "zh-Hant":
+        return `僅當我的工具推薦時`;
+      case "en-XA":
+        return `[Öñļý ŵĥéñ ɱý ţööļ ŕéçöɱɱéñðš îţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only when my tool recommends it‬`;
+    }
+    return `Only when my tool recommends it`;
   }
   function settingsUseWhenLabel() {
     switch (currentLanguage()) {
@@ -193376,6 +193872,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `up to ${points}% a night`;
   }
+  function settingsUseWhenSumTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداتي تقترحه`;
+      case "de":
+        return `mein Tool empfiehlt es`;
+      case "es":
+        return `mi herramienta la recomienda`;
+      case "fr":
+        return `mon outil le recommande`;
+      case "ja":
+        return `自分のツールが推奨`;
+      case "ko":
+        return `내 도구가 추천`;
+      case "pt-BR":
+        return `minha ferramenta recomenda`;
+      case "ru":
+        return `мой инструмент рекомендует`;
+      case "vi":
+        return `công cụ của tôi đề xuất`;
+      case "zh-Hans":
+        return `我的工具推荐`;
+      case "zh-Hant":
+        return `我的工具推薦`;
+      case "en-XA":
+        return `[ɱý ţööļ ŕéçöɱɱéñðš îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool recommends it‬`;
+    }
+    return `my tool recommends it`;
+  }
   function settingsUseWhenSwitchBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -193660,6 +194187,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `when you say`;
   }
+  function settingsUseWhenTagToolSilent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداتي صامتة`;
+      case "de":
+        return `mein Tool schweigt`;
+      case "es":
+        return `mi herramienta no responde`;
+      case "fr":
+        return `mon outil est muet`;
+      case "ja":
+        return `ツールが応答なし`;
+      case "ko":
+        return `도구가 응답 없음`;
+      case "pt-BR":
+        return `minha ferramenta está calada`;
+      case "ru":
+        return `мой инструмент молчит`;
+      case "vi":
+        return `công cụ của tôi im lặng`;
+      case "zh-Hans":
+        return `我的工具无响应`;
+      case "zh-Hant":
+        return `我的工具無回應`;
+      case "en-XA":
+        return `[ɱý ţööļ îš šîļéñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool is silent‬`;
+    }
+    return `my tool is silent`;
+  }
+  function settingsUseWhenTagToolUnlisted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مقترح`;
+      case "de":
+        return `nicht empfohlen`;
+      case "es":
+        return `no recomendada`;
+      case "fr":
+        return `non recommandé`;
+      case "ja":
+        return `推奨されていません`;
+      case "ko":
+        return `추천되지 않음`;
+      case "pt-BR":
+        return `não recomendada`;
+      case "ru":
+        return `не рекомендована`;
+      case "vi":
+        return `không được đề xuất`;
+      case "zh-Hans":
+        return `未被推荐`;
+      case "zh-Hant":
+        return `未被推薦`;
+      case "en-XA":
+        return `[ñöţ ŕéçöɱɱéñðéð ~~~~~]`;
+      case "ar-XB":
+        return `‮not recommended‬`;
+    }
+    return `not recommended`;
+  }
+  function settingsUseWhenTagToolUnset() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُضبط أداة`;
+      case "de":
+        return `kein Tool festgelegt`;
+      case "es":
+        return `sin herramienta`;
+      case "fr":
+        return `aucun outil réglé`;
+      case "ja":
+        return `ツール未設定`;
+      case "ko":
+        return `도구 미설정`;
+      case "pt-BR":
+        return `nenhuma ferramenta definida`;
+      case "ru":
+        return `инструмент не задан`;
+      case "vi":
+        return `chưa đặt công cụ`;
+      case "zh-Hans":
+        return `未设置工具`;
+      case "zh-Hant":
+        return `未設定工具`;
+      case "en-XA":
+        return `[ñö ţööļ šéţ ~~~~]`;
+      case "ar-XB":
+        return `‮no tool set‬`;
+    }
+    return `no tool set`;
+  }
   function settingsUseWhenTagUsedDay(input2) {
     const used = input2.used;
     switch (currentLanguage()) {
@@ -193755,6 +194375,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮waits for ‬${time2}`;
     }
     return `waits for ${time2}`;
+  }
+  function settingsUseWhenToolFailedRanking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشلت أداتي، فيقرر الترتيب المعتاد.`;
+      case "de":
+        return `Mein Tool ist ausgefallen, daher gilt die übliche Rangfolge.`;
+      case "es":
+        return `Mi herramienta falló, así que decide el orden habitual.`;
+      case "fr":
+        return `Mon outil a échoué, c’est donc le classement habituel qui décide.`;
+      case "ja":
+        return `ツールが失敗したため、通常の順位で決まります。`;
+      case "ko":
+        return `도구가 실패하여 평소 순위로 정합니다.`;
+      case "pt-BR":
+        return `Minha ferramenta falhou, então vale a ordem de sempre.`;
+      case "ru":
+        return `Мой инструмент дал сбой, поэтому решает обычный порядок.`;
+      case "vi":
+        return `Công cụ của tôi bị lỗi, nên thứ tự thông thường quyết định.`;
+      case "zh-Hans":
+        return `我的工具出错了，因此按通常的排序决定。`;
+      case "zh-Hant":
+        return `我的工具出錯了，因此依一般的排序決定。`;
+      case "en-XA":
+        return `[Ṁý ţööļ ƒáîļéð, šö ţĥé ûšûáļ ŕáñķîñĝ ðéçîðéš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My tool failed, so the usual ranking decides.‬`;
+    }
+    return `My tool failed, so the usual ranking decides.`;
+  }
+  function settingsUseWhenToolRefusedRanking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُستخدم أداتي كما هي محفوظة، فيقرر الترتيب المعتاد.`;
+      case "de":
+        return `Mein Tool wird so, wie es gesichert ist, nicht genutzt, daher gilt die übliche Rangfolge.`;
+      case "es":
+        return `Mi herramienta no se usa tal como está guardada, así que decide el orden habitual.`;
+      case "fr":
+        return `Mon outil n’est pas utilisé tel qu’il est enregistré, c’est donc le classement habituel qui décide.`;
+      case "ja":
+        return `保存されたままではツールを使えないため、通常の順位で決まります。`;
+      case "ko":
+        return `저장된 대로는 도구를 쓸 수 없어 평소 순위로 정합니다.`;
+      case "pt-BR":
+        return `Minha ferramenta não é usada como está salva, então vale a ordem de sempre.`;
+      case "ru":
+        return `Мой инструмент нельзя использовать в сохранённом виде, поэтому решает обычный порядок.`;
+      case "vi":
+        return `Công cụ của tôi không dùng được như đã lưu, nên thứ tự thông thường quyết định.`;
+      case "zh-Hans":
+        return `我的工具无法按已保存的设置使用，因此按通常的排序决定。`;
+      case "zh-Hant":
+        return `我的工具無法依已儲存的設定使用，因此依一般的排序決定。`;
+      case "en-XA":
+        return `[Ṁý ţööļ îš ñöţ ûšéð áš šáṽéð, šö ţĥé ûšûáļ ŕáñķîñĝ ðéçîðéš. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My tool is not used as saved, so the usual ranking decides.‬`;
+    }
+    return `My tool is not used as saved, so the usual ranking decides.`;
+  }
+  function settingsUseWhenToolSilentRanking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُجب أداتي، فيقرر الترتيب المعتاد.`;
+      case "de":
+        return `Mein Tool hat nicht geantwortet, daher gilt die übliche Rangfolge.`;
+      case "es":
+        return `Mi herramienta no respondió, así que decide el orden habitual.`;
+      case "fr":
+        return `Mon outil n’a pas répondu, c’est donc le classement habituel qui décide.`;
+      case "ja":
+        return `ツールが応答しなかったため、通常の順位で決まります。`;
+      case "ko":
+        return `도구가 응답하지 않아 평소 순위로 정합니다.`;
+      case "pt-BR":
+        return `Minha ferramenta não respondeu, então vale a ordem de sempre.`;
+      case "ru":
+        return `Мой инструмент не ответил, поэтому решает обычный порядок.`;
+      case "vi":
+        return `Công cụ của tôi không trả lời, nên thứ tự thông thường quyết định.`;
+      case "zh-Hans":
+        return `我的工具没有回答，因此按通常的排序决定。`;
+      case "zh-Hant":
+        return `我的工具沒有回答，因此依一般的排序決定。`;
+      case "en-XA":
+        return `[Ṁý ţööļ ĝáṽé ñö áñšŵéŕ, šö ţĥé ûšûáļ ŕáñķîñĝ ðéçîðéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My tool gave no answer, so the usual ranking decides.‬`;
+    }
+    return `My tool gave no answer, so the usual ranking decides.`;
+  }
+  function settingsUseWhenToolSlowRanking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُجب أداتي خلال ثانيتين، فيقرر الترتيب المعتاد.`;
+      case "de":
+        return `Mein Tool hat nicht binnen 2 Sekunden geantwortet, daher gilt die übliche Rangfolge.`;
+      case "es":
+        return `Mi herramienta no respondió en 2 segundos, así que decide el orden habitual.`;
+      case "fr":
+        return `Mon outil n’a pas répondu en 2 secondes, c’est donc le classement habituel qui décide.`;
+      case "ja":
+        return `ツールが2秒以内に応答しなかったため、通常の順位で決まります。`;
+      case "ko":
+        return `도구가 2초 안에 응답하지 않아 평소 순위로 정합니다.`;
+      case "pt-BR":
+        return `Minha ferramenta não respondeu em 2 segundos, então vale a ordem de sempre.`;
+      case "ru":
+        return `Мой инструмент не ответил за 2 секунды, поэтому решает обычный порядок.`;
+      case "vi":
+        return `Công cụ của tôi không trả lời trong 2 giây, nên thứ tự thông thường quyết định.`;
+      case "zh-Hans":
+        return `我的工具未在 2 秒内回答，因此按通常的排序决定。`;
+      case "zh-Hant":
+        return `我的工具未在 2 秒內回答，因此依一般的排序決定。`;
+      case "en-XA":
+        return `[Ṁý ţööļ ðîð ñöţ áñšŵéŕ ŵîţĥîñ 2 šéçöñðš, šö ţĥé ûšûáļ ŕáñķîñĝ ðéçîðéš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮My tool did not answer within 2 seconds, so the usual ranking decides.‬`;
+    }
+    return `My tool did not answer within 2 seconds, so the usual ranking decides.`;
   }
   function settingsUseWhenWhoCrew() {
     switch (currentLanguage()) {
@@ -194340,6 +195084,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Why this account‬`;
     }
     return `Why this account`;
+  }
+  function settingsUseWhenWhyToolSilent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُجب أداتي في الوقت المناسب`;
+      case "de":
+        return `mein Tool hat nicht rechtzeitig geantwortet`;
+      case "es":
+        return `mi herramienta no respondió a tiempo`;
+      case "fr":
+        return `mon outil n’a pas répondu à temps`;
+      case "ja":
+        return `ツールが時間内に応答しませんでした`;
+      case "ko":
+        return `내 도구가 제때 응답하지 않았습니다`;
+      case "pt-BR":
+        return `minha ferramenta não respondeu a tempo`;
+      case "ru":
+        return `мой инструмент не ответил вовремя`;
+      case "vi":
+        return `công cụ của tôi không trả lời kịp`;
+      case "zh-Hans":
+        return `我的工具未及时回答`;
+      case "zh-Hant":
+        return `我的工具未及時回答`;
+      case "en-XA":
+        return `[ɱý ţööļ ĝáṽé ñö áñšŵéŕ îñ ţîɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool gave no answer in time‬`;
+    }
+    return `my tool gave no answer in time`;
+  }
+  function settingsUseWhenWhyToolUnlisted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تقترحه أداتي`;
+      case "de":
+        return `mein Tool hat es nicht empfohlen`;
+      case "es":
+        return `mi herramienta no la recomendó`;
+      case "fr":
+        return `mon outil ne l’a pas recommandé`;
+      case "ja":
+        return `ツールが推奨しませんでした`;
+      case "ko":
+        return `내 도구가 추천하지 않았습니다`;
+      case "pt-BR":
+        return `minha ferramenta não a recomendou`;
+      case "ru":
+        return `мой инструмент её не рекомендовал`;
+      case "vi":
+        return `công cụ của tôi không đề xuất nó`;
+      case "zh-Hans":
+        return `我的工具没有推荐它`;
+      case "zh-Hant":
+        return `我的工具沒有推薦它`;
+      case "en-XA":
+        return `[ɱý ţööļ ðîð ñöţ ŕéçöɱɱéñð îţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool did not recommend it‬`;
+    }
+    return `my tool did not recommend it`;
+  }
+  function settingsUseWhenWhyToolUnset() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُضبط أداة توصية`;
+      case "de":
+        return `kein Empfehlungs-Tool festgelegt`;
+      case "es":
+        return `no hay herramienta de recomendación`;
+      case "fr":
+        return `aucun outil de recommandation réglé`;
+      case "ja":
+        return `おすすめツールが設定されていません`;
+      case "ko":
+        return `추천 도구가 설정되지 않았습니다`;
+      case "pt-BR":
+        return `nenhuma ferramenta de recomendação definida`;
+      case "ru":
+        return `инструмент рекомендаций не задан`;
+      case "vi":
+        return `chưa đặt công cụ đề xuất`;
+      case "zh-Hans":
+        return `未设置推荐工具`;
+      case "zh-Hant":
+        return `未設定推薦工具`;
+      case "en-XA":
+        return `[ñö Ŕéçöɱɱéñðáţîöñ ţööļ îš šéţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no Recommendation tool is set‬`;
+    }
+    return `no Recommendation tool is set`;
   }
   function settingsVersionNoNewChanges() {
     switch (currentLanguage()) {
@@ -222772,6 +223609,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsReasoningSaveFailed,
     settingsReasoningSavedUnavailable,
     settingsReasoningUnavailable,
+    settingsRecToolAddressLabel,
+    settingsRecToolCommandHint,
+    settingsRecToolDescription,
+    settingsRecToolKindAddress,
+    settingsRecToolKindCommand,
+    settingsRecToolKindLabel,
+    settingsRecToolKindNone,
+    settingsRecToolPathLabel,
+    settingsRecToolPlainHttp,
+    settingsRecToolProblemBadAddress,
+    settingsRecToolProblemBadPath,
+    settingsRecToolProblemPlainHttp,
+    settingsRecToolSave,
+    settingsRecToolTitle,
     settingsRunbookArchitectureDescription,
     settingsRunbookArchitectureName,
     settingsRunbookBatchesDescription,
@@ -223506,12 +224357,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenHintKeep,
     settingsUseWhenHintStretchDay,
     settingsUseWhenHintStretchNight,
+    settingsUseWhenHintTool,
     settingsUseWhenKindAgents,
     settingsUseWhenKindAway,
     settingsUseWhenKindHours,
     settingsUseWhenKindKeep,
     settingsUseWhenKindOnly,
     settingsUseWhenKindStretch,
+    settingsUseWhenKindTool,
     settingsUseWhenLabel,
     settingsUseWhenMark,
     settingsUseWhenMenuPreferHour,
@@ -223530,6 +224383,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenSumKeep,
     settingsUseWhenSumStretchDay,
     settingsUseWhenSumStretchNight,
+    settingsUseWhenSumTool,
     settingsUseWhenSwitchBack,
     settingsUseWhenTagAria,
     settingsUseWhenTagAway,
@@ -223539,9 +224393,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenTagKeeps,
     settingsUseWhenTagNoReading,
     settingsUseWhenTagSay,
+    settingsUseWhenTagToolSilent,
+    settingsUseWhenTagToolUnlisted,
+    settingsUseWhenTagToolUnset,
     settingsUseWhenTagUsedDay,
     settingsUseWhenTagUsedNight,
     settingsUseWhenTagWaitsFor,
+    settingsUseWhenToolFailedRanking,
+    settingsUseWhenToolRefusedRanking,
+    settingsUseWhenToolSilentRanking,
+    settingsUseWhenToolSlowRanking,
     settingsUseWhenWhoCrew,
     settingsUseWhenWhoFirstMate,
     settingsUseWhenWhyAgents,
@@ -223558,6 +224419,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenWhyStretchDay,
     settingsUseWhenWhyStretchNight,
     settingsUseWhenWhyTitle,
+    settingsUseWhenWhyToolSilent,
+    settingsUseWhenWhyToolUnlisted,
+    settingsUseWhenWhyToolUnset,
     settingsVersionNoNewChanges,
     settingsVersionNoNotes,
     settingsVersionNotes,
@@ -229065,6 +229929,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsReasoningSaveFailed": [],
     "settingsReasoningSavedUnavailable": ["reasoning"],
     "settingsReasoningUnavailable": [],
+    "settingsRecToolAddressLabel": [],
+    "settingsRecToolCommandHint": [],
+    "settingsRecToolDescription": [],
+    "settingsRecToolKindAddress": [],
+    "settingsRecToolKindCommand": [],
+    "settingsRecToolKindLabel": [],
+    "settingsRecToolKindNone": [],
+    "settingsRecToolPathLabel": [],
+    "settingsRecToolPlainHttp": [],
+    "settingsRecToolProblemBadAddress": [],
+    "settingsRecToolProblemBadPath": [],
+    "settingsRecToolProblemPlainHttp": [],
+    "settingsRecToolSave": [],
+    "settingsRecToolTitle": [],
     "settingsRunbookArchitectureDescription": [],
     "settingsRunbookArchitectureName": [],
     "settingsRunbookBatchesDescription": [],
@@ -229799,12 +230677,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenHintKeep": [],
     "settingsUseWhenHintStretchDay": [],
     "settingsUseWhenHintStretchNight": [],
+    "settingsUseWhenHintTool": [],
     "settingsUseWhenKindAgents": [],
     "settingsUseWhenKindAway": [],
     "settingsUseWhenKindHours": [],
     "settingsUseWhenKindKeep": [],
     "settingsUseWhenKindOnly": [],
     "settingsUseWhenKindStretch": [],
+    "settingsUseWhenKindTool": [],
     "settingsUseWhenLabel": [],
     "settingsUseWhenMark": ["rule"],
     "settingsUseWhenMenuPreferHour": [],
@@ -229823,6 +230703,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenSumKeep": ["pct"],
     "settingsUseWhenSumStretchDay": ["points"],
     "settingsUseWhenSumStretchNight": ["points"],
+    "settingsUseWhenSumTool": [],
     "settingsUseWhenSwitchBack": [],
     "settingsUseWhenTagAria": ["tag", "why"],
     "settingsUseWhenTagAway": [],
@@ -229832,9 +230713,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenTagKeeps": ["pct"],
     "settingsUseWhenTagNoReading": [],
     "settingsUseWhenTagSay": [],
+    "settingsUseWhenTagToolSilent": [],
+    "settingsUseWhenTagToolUnlisted": [],
+    "settingsUseWhenTagToolUnset": [],
     "settingsUseWhenTagUsedDay": ["used"],
     "settingsUseWhenTagUsedNight": ["used"],
     "settingsUseWhenTagWaitsFor": ["time"],
+    "settingsUseWhenToolFailedRanking": [],
+    "settingsUseWhenToolRefusedRanking": [],
+    "settingsUseWhenToolSilentRanking": [],
+    "settingsUseWhenToolSlowRanking": [],
     "settingsUseWhenWhoCrew": [],
     "settingsUseWhenWhoFirstMate": [],
     "settingsUseWhenWhyAgents": ["max"],
@@ -229851,6 +230739,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenWhyStretchDay": ["points"],
     "settingsUseWhenWhyStretchNight": ["points"],
     "settingsUseWhenWhyTitle": [],
+    "settingsUseWhenWhyToolSilent": [],
+    "settingsUseWhenWhyToolUnlisted": [],
+    "settingsUseWhenWhyToolUnset": [],
     "settingsVersionNoNewChanges": [],
     "settingsVersionNoNotes": ["name"],
     "settingsVersionNotes": ["name"],
@@ -244729,7 +245620,9 @@ ${startersHtml()}`;
     /** Nobody at the captain's computers for `minutes` minutes. */
     strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
     /** Only crew work, or only the first mate. */
-    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) })
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
+    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+    strictObject({ k: literal("tool") })
   ]);
   const accountUseWhenSchema = strictObject({
     use: _enum(["rules", "say"]),
@@ -244749,6 +245642,7 @@ ${startersHtml()}`;
     by: union([useWhenConditionSchema, literal("say")]).optional(),
     noReading: literal(true).optional(),
     used: number().optional(),
+    tool: _enum(["unlisted", "silent", "unset"]).optional(),
     until: number().optional(),
     agents: number().int().min(0),
     preferred: boolean()

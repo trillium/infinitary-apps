@@ -27045,6 +27045,18 @@
                                         "k",
                                         "who"
                                       ]
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "k": {
+                                          "type": "string",
+                                          "const": "tool"
+                                        }
+                                      },
+                                      "required": [
+                                        "k"
+                                      ]
                                     }
                                   ]
                                 }
@@ -50338,6 +50350,18 @@
                           "k",
                           "who"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "tool"
+                          }
+                        },
+                        "required": [
+                          "k"
+                        ]
                       }
                     ]
                   }
@@ -50733,6 +50757,18 @@
                           "required": [
                             "k",
                             "who"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
                           ]
                         }
                       ]
@@ -51134,6 +51170,18 @@
                           "required": [
                             "k",
                             "who"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
                           ]
                         }
                       ]
@@ -52178,6 +52226,19 @@
                             "who"
                           ],
                           "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
+                          ],
+                          "additionalProperties": false
                         }
                       ]
                     }
@@ -52216,6 +52277,89 @@
           },
           "where": {
             "type": "string"
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:accounts:recommendation-tool": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "allowPlainHttp": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url",
+                  "allowPlainHttp"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "command"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "kind",
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -52379,6 +52523,18 @@
                           "k",
                           "who"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "k": {
+                            "type": "string",
+                            "const": "tool"
+                          }
+                        },
+                        "required": [
+                          "k"
+                        ]
                       }
                     ]
                   }
@@ -52540,6 +52696,18 @@
                             "k",
                             "who"
                           ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
+                          ]
                         }
                       ]
                     },
@@ -52555,6 +52723,14 @@
                 },
                 "used": {
                   "type": "number"
+                },
+                "tool": {
+                  "type": "string",
+                  "enum": [
+                    "unlisted",
+                    "silent",
+                    "unset"
+                  ]
                 },
                 "until": {
                   "type": "number"
@@ -52572,6 +52748,78 @@
                 "ok",
                 "agents",
                 "preferred"
+              ]
+            }
+          },
+          "recommendationTool": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "allowPlainHttp": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url",
+                  "allowPlainHttp"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "command"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "kind",
+                  "path"
+                ]
+              }
+            ]
+          },
+          "toolOutcomes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "answered",
+                "silent",
+                "slow",
+                "failed",
+                "refused"
               ]
             }
           }
@@ -157501,6 +157749,19 @@
                                   "who"
                                 ],
                                 "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "k": {
+                                    "type": "string",
+                                    "const": "tool"
+                                  }
+                                },
+                                "required": [
+                                  "k"
+                                ],
+                                "additionalProperties": false
                               }
                             ]
                           }
@@ -178170,6 +178431,18 @@
                                         "k",
                                         "who"
                                       ]
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "k": {
+                                          "type": "string",
+                                          "const": "tool"
+                                        }
+                                      },
+                                      "required": [
+                                        "k"
+                                      ]
                                     }
                                   ]
                                 }
@@ -180726,6 +180999,19 @@
                                       "required": [
                                         "k",
                                         "who"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "k": {
+                                          "type": "string",
+                                          "const": "tool"
+                                        }
+                                      },
+                                      "required": [
+                                        "k"
                                       ],
                                       "additionalProperties": false
                                     }
@@ -186530,6 +186816,19 @@
                               "required": [
                                 "k",
                                 "who"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
                               ],
                               "additionalProperties": false
                             }

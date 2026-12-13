@@ -466,6 +466,7 @@ An older build refuses the profile on its migration history ("Before services st
 ## Use when
 
 Use when (`docs/use-when.md`) adds three settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key) and `account-use-when-stretch` (the percent left a share condition counts from, by account key).
+The Recommendation tool adds one more settings row, `recommendation-tool` (none, an address or a command path); a build that does not know it ignores the row, and a saved Use when rule with the condition `{ "k": "tool" }` fails to parse there, so that one account's rule reads as By the rules with no condition (`SettingsStore.accountUseWhen` leaves out an entry that does not parse).
 `SettingsStore` is the only writer.
 An account with no row is By the rules with no condition, and a Prefer with no end holds until switched back, as every account and preference saved before.
 A rule an older build cannot read is left out, never the others; an older build ignores all three rows and serves every account as before.

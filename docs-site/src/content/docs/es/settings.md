@@ -7,7 +7,7 @@ source:
   "#general":
     "29a5c99d0d2bd918"
   "#appearance":
-    "f1b29547f2427ce8"
+    "397d8a6948f88499"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -111,13 +111,7 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Tamaño predeterminado de las tarjetas** elige cómo se abren las tarjetas: **Habitual**, **Ancha**, **Completa** o **Maximizada**.
   Aun así puedes cambiar el tamaño de cada tarjeta.
 - **Mantener las tarjetas maximizadas** mantiene maximizada cada tarjeta después de que maximizas una, hasta que restauras una.
-- **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
-- **Escribir las claves de tareas con el nombre del proyecto** viene desactivado.
-  Si lo activas, una clave de tarea dice `lighthouse-4` en lugar de `LIGH-4`; solo cambia cómo se escriben las claves, y ambas formas encuentran la tarea.
 - **Nombres de los modelos de la tripulación** muestra los nombres de los modelos mientras tus tripulantes usan una sola órbita.
-- **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
-  Viene desactivado y aparece mientras tengas dos proyectos o más.
-  También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
 - **Velo de la ventana**, en una Mac, define cuánto del color del tema cubre el fondo difuminado.
   40 % es el valor predeterminado, que mantiene el texto legible sobre un escritorio claro.
 - **Tema** es **Oscuro**, **Claro** o uno de trece temas con el nombre que les dio su autor, como **Dracula**, **Catppuccin Mocha** o **Rosé Pine Dawn**.
@@ -125,6 +119,12 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
   Para tener un tema propio, descríbeselo a tu primer oficial, por ejemplo «una terminal verde antigua»: lo guarda en **Tuyos** y lo aplica al instante, e Infinitary mantiene cada color fácil de leer.
   **Describe el tuyo** empieza ese mensaje, y **Quitar** borra el tema tuyo que tienes puesto.
   Tus temas están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo tenía puesto vuelve a **Oscuro** o **Claro**.
+- **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
+- **Escribir las claves de tareas con el nombre del proyecto** viene desactivado.
+  Si lo activas, una clave de tarea dice `lighthouse-4` en lugar de `LIGH-4`; solo cambia cómo se escriben las claves, y ambas formas encuentran la tarea.
+- **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
+  Viene desactivado y aparece mientras tengas dos proyectos o más.
+  También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
 
 ### Fuentes {#fonts}
 

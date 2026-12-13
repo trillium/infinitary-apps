@@ -6098,6 +6098,20 @@ settingsReasoningNone
 settingsReasoningSaveFailed		
 settingsReasoningSavedUnavailable	reasoning	
 settingsReasoningUnavailable		
+settingsRecToolAddressLabel		
+settingsRecToolCommandHint		
+settingsRecToolDescription		
+settingsRecToolKindAddress		
+settingsRecToolKindCommand		
+settingsRecToolKindLabel		
+settingsRecToolKindNone		
+settingsRecToolPathLabel		
+settingsRecToolPlainHttp		
+settingsRecToolProblemBadAddress		
+settingsRecToolProblemBadPath		
+settingsRecToolProblemPlainHttp		
+settingsRecToolSave		
+settingsRecToolTitle		
 settingsRunbookArchitectureDescription		
 settingsRunbookArchitectureName		
 settingsRunbookBatchesDescription		
@@ -6832,12 +6846,14 @@ settingsUseWhenHintHours
 settingsUseWhenHintKeep		
 settingsUseWhenHintStretchDay		
 settingsUseWhenHintStretchNight		
+settingsUseWhenHintTool		
 settingsUseWhenKindAgents		
 settingsUseWhenKindAway		
 settingsUseWhenKindHours		
 settingsUseWhenKindKeep		
 settingsUseWhenKindOnly		
 settingsUseWhenKindStretch		
+settingsUseWhenKindTool		
 settingsUseWhenLabel		
 settingsUseWhenMark	rule	
 settingsUseWhenMenuPreferHour		
@@ -6856,6 +6872,7 @@ settingsUseWhenSumHoursDays	days,from,to
 settingsUseWhenSumKeep	pct	
 settingsUseWhenSumStretchDay	points	
 settingsUseWhenSumStretchNight	points	
+settingsUseWhenSumTool		
 settingsUseWhenSwitchBack		
 settingsUseWhenTagAria	tag,why	
 settingsUseWhenTagAway		
@@ -6865,9 +6882,16 @@ settingsUseWhenTagHours
 settingsUseWhenTagKeeps	pct	
 settingsUseWhenTagNoReading		
 settingsUseWhenTagSay		
+settingsUseWhenTagToolSilent		
+settingsUseWhenTagToolUnlisted		
+settingsUseWhenTagToolUnset		
 settingsUseWhenTagUsedDay	used	
 settingsUseWhenTagUsedNight	used	
 settingsUseWhenTagWaitsFor	time	
+settingsUseWhenToolFailedRanking		
+settingsUseWhenToolRefusedRanking		
+settingsUseWhenToolSilentRanking		
+settingsUseWhenToolSlowRanking		
 settingsUseWhenWhoCrew		
 settingsUseWhenWhoFirstMate		
 settingsUseWhenWhyAgents	max	max
@@ -6884,6 +6908,9 @@ settingsUseWhenWhySkippedUntil	reason,time
 settingsUseWhenWhyStretchDay	points	
 settingsUseWhenWhyStretchNight	points	
 settingsUseWhenWhyTitle		
+settingsUseWhenWhyToolSilent		
+settingsUseWhenWhyToolUnlisted		
+settingsUseWhenWhyToolUnset		
 settingsVersionNoNewChanges		
 settingsVersionNoNotes	name	
 settingsVersionNotes	name	

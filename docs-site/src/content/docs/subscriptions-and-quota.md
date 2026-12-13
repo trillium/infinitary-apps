@@ -158,10 +158,20 @@ Its settings come first, each with a switch that shows whether it is on; picking
   A limited account shows how many, such as **2 projects**.
 - **Use when** sets when this account may serve, on a line under every account row on this computer and on each computer that runs work: **By the rules below**, or **Only when I say**.
   Under **By the rules below**, **Add a condition** offers **Hours and days**, **Keep a share for you**, **Up to a share each stretch**, **Agents at once**, **Nobody here** and **Whose work**; an account serves only while every condition holds, and each one has a button to remove it.
+  It also offers **Only when my tool recommends it**, which lets an account serve only while your Recommendation tool names it.
   The row's tag says what holds it now, such as **waits for 11 PM** or **full · 3 of 3**, and the row says how many agents work on it.
   The **Prefer for crew work** switch holds until you switch it back, **Prefer for crew work for an hour** holds for an hour, and **Switch back to the rules** ends either.
   **Why this account** in the menu says which rule skipped the account.
 - **Disconnect** removes the account from Infinitary.
+
+The **Recommendation tool** row, in Settings under the account list, names a program or an address of your own that ranks a provider's accounts before Infinitary picks one: **No tool**, **An address** or **A command**.
+Infinitary sends it the provider, the allowed accounts' names and keys and whose work it is, never a sign-in.
+It answers a list of names or keys, best first, within 2 seconds, and its first allowed account wins over the usual ranking.
+**Prefer for crew work**, **Paused**, **Use on** and each account's other **Use when** conditions still apply first.
+A tool that is silent, slow or failing leaves the usual ranking, and **Why this account** says so.
+Infinitary asks at most once every 30 seconds for each provider.
+A plain http address is used only after **Allow a plain http address**, and a command runs as you from the path you give, with no shell.
+On Windows the command path must be a program (an .exe file), since a .cmd or .bat file cannot start without a shell.
 
 A project's work uses only accounts set to **All projects** or that list it, on this computer and on your other computers.
 Work tied to no project, such as your first mate's own conversation, uses only accounts set to **All projects**, and your first mate stays on the account you pick for it.

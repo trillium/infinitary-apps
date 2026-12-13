@@ -16,6 +16,7 @@ type AccountHandlers = {
     | "inf:accounts:pin"
     | "inf:accounts:use-when"
     | "inf:accounts:use-when:read"
+    | "inf:accounts:recommendation-tool"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -114,11 +115,20 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         ...(where ? { where } : {}),
       };
     },
-    "inf:accounts:use-when:read": () => ({
-      rules: services.settings.accountUseWhen(),
-      preferEnds: services.settings.preferEnds(),
-      state: services.ruleStates(),
-    }),
+    "inf:accounts:use-when:read": () => {
+      const { state, toolOutcomes } = services.useWhenRead();
+      return {
+        rules: services.settings.accountUseWhen(),
+        preferEnds: services.settings.preferEnds(),
+        state,
+        recommendationTool: services.settings.recommendationTool(),
+        toolOutcomes,
+      };
+    },
+    "inf:accounts:recommendation-tool": (setting) => {
+      services.settings.setRecommendationTool(setting);
+      return { ok: true as const };
+    },
     "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
       const target = deviceId ?? undefined;
       // Prefer for crew work gains an end: an hour from now, or until switched back.

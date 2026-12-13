@@ -299,7 +299,10 @@ export class TaskMoves {
       taskId,
       source.record.shape ?? undefined,
     );
-    const prepared = await this.options.router?.prepare({ ...(pool ? { pool } : {}), images });
+    const prepared = await this.options.router?.prepare(
+      { ...(pool ? { pool } : {}), images },
+      taskId,
+    );
     return this.preparedMove(taskId, { model, level }, prepared && { ...prepared, taskId });
   }
 
@@ -311,7 +314,8 @@ export class TaskMoves {
     const router = this.options.router;
     const pool = await this.poolWhere(taskId);
     const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
-    const prepared = router && (await router.prepare({ ...(pool ? { pool } : {}), images }));
+    const prepared =
+      router && (await router.prepare({ ...(pool ? { pool } : {}), images }, taskId));
     if (!router || !prepared) return { ok: false, text: AUTO_OFF };
     const options = { ...prepared, taskId };
     const { override_model_id: _named, ...shape } = this.host.queuedShape(record);
@@ -346,7 +350,7 @@ export class TaskMoves {
     return router.inOrder(async () => {
       const current = this.options.tasks.get(taskId);
       if (!current || current.status !== "active") return undefined;
-      const prepared = await router.prepare({ ...(pool ? { pool } : {}), images });
+      const prepared = await router.prepare({ ...(pool ? { pool } : {}), images }, taskId);
       const shape = repairShape(this.host.queuedShape(current), taskId);
       const preview = router.preview(current.prompt, shape, { ...prepared, taskId });
       const choice = preview.result.choice;

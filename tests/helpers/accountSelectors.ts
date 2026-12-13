@@ -31,6 +31,9 @@ export function computerSelectors(
     projectOf?: (taskId: string) => string | null;
     /** The read projection each computer's selector runs its reads in (`AccountSelectorsOptions.readFacts`). */
     readFacts?: AccountSelectorsOptions["readFacts"];
+    /** The Use when rules every computer's accounts read, and the Recommendation tool they ask. */
+    useWhen?: AccountSelectorsOptions["useWhen"];
+    recommendation?: AccountSelectorsOptions["recommendation"];
   } = {},
 ): AccountSelectors {
   const now = options.now ?? Date.now;
@@ -46,6 +49,8 @@ export function computerSelectors(
     marks: new SelectionMarks(now),
     now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
+    ...(options.useWhen ? { useWhen: options.useWhen } : {}),
+    ...(options.recommendation ? { recommendation: options.recommendation } : {}),
   });
 }
 

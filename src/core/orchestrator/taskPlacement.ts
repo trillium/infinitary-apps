@@ -229,7 +229,7 @@ export class TaskPlacement {
       return undefined;
     }
     return router.inOrder(async () => {
-      const options = await router.prepare({ ...route, ...(pool ? { pool } : {}) });
+      const options = await router.prepare({ ...route, ...(pool ? { pool } : {}) }, taskId);
       const routed = decideHeld(router, taskId, prompt, shape, options, (bucket) =>
         this.host.heldModel(machine ?? LOCAL_MACHINE_ID, bucket),
       );

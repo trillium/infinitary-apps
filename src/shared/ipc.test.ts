@@ -532,6 +532,7 @@ describe("ipc contract", () => {
       "inf:accounts:keep-going",
       "inf:accounts:list",
       "inf:accounts:pin",
+      "inf:accounts:recommendation-tool",
       "inf:accounts:remove",
       "inf:accounts:rename",
       "inf:accounts:set-enabled",

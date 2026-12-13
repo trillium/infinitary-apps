@@ -17,7 +17,7 @@ source:
   "#amazon-bedrock-through-your-organization":
     "7018e53e6dc805ec"
   "#choose-which-account-does-what":
-    "2e414e76342ae38c"
+    "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#when-an-allowance-runs-out":
@@ -207,10 +207,20 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
   Uma conta limitada mostra quantos são, por exemplo **2 projetos**.
 - **Usar quando** define quando esta conta pode servir, em uma linha sob cada linha de conta neste computador e em cada computador que executa trabalho: **Pelas regras abaixo** ou **Só quando eu disser**.
   Em **Pelas regras abaixo**, **Adicionar uma condição** oferece estes tipos: **Horas e dias**, **Guardar uma parte para você**, **Até uma parte por período**, **Agentes ao mesmo tempo**, **Ninguém por perto**, **De quem é o trabalho**; uma conta só serve enquanto todas as condições valem, e cada uma tem um botão para removê-la.
+  Ela também oferece **Só quando minha ferramenta recomendar**, com a qual uma conta só serve enquanto a sua ferramenta de recomendação a nomeia.
   A etiqueta da linha diz o que segura a conta agora, como **espera até 23:00** ou **cheia · 3 de 3**, e a linha mostra quantos agentes trabalham nela.
   O interruptor **Preferir para o trabalho da tripulação** vale até você desligá-lo, **Preferir para o trabalho da tripulação por uma hora** vale por uma hora, e **Voltar às regras** encerra qualquer um dos dois.
   **Por que esta conta** no menu diz qual regra pulou a conta.
 - **Desconectar** remove a conta do Infinitary.
+
+A linha **Ferramenta de recomendação**, nas configurações sob a lista de contas, indica um programa ou endereço seu que ordena as contas de um provedor antes de o Infinitary escolher uma: **Nenhuma ferramenta**, **Um endereço** ou **Um comando**.
+O Infinitary envia a ele o provedor, os nomes e as chaves das contas permitidas e de quem é o trabalho, nunca um login.
+Ele responde em até 2 segundos com uma lista de nomes ou chaves, a melhor primeiro, e a primeira conta permitida dela vale mais que a ordem de sempre.
+**Preferir para o trabalho da tripulação**, **Pausada**, **Usar em** e as outras condições de **Usar quando** de cada conta continuam valendo primeiro.
+Uma ferramenta calada, lenta ou com falha mantém a ordem de sempre, e **Por que esta conta** diz isso.
+O Infinitary pergunta no máximo uma vez a cada 30 segundos por provedor.
+Um endereço http simples só é usado depois de **Permitir um endereço http simples**, e um comando roda como você a partir do caminho informado, sem shell.
+No Windows, o caminho do comando deve ser um programa (um arquivo .exe), porque um arquivo .cmd ou .bat não inicia sem shell.
 
 O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, neste computador e nos seus outros computadores.
 O trabalho que não é de nenhum projeto, como a conversa do seu imediato, usa só contas em **Todos os projetos**, e seu imediato fica na conta que você escolhe para ele.

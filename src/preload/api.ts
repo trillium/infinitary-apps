@@ -949,6 +949,10 @@ export function createApi(
             : invoke("inf:accounts:use-when", accountId, rule),
         ),
       useWhen: () => invoke("inf:accounts:use-when:read"),
+      setRecommendationTool: (setting) =>
+        readableRequest("inf:accounts:recommendation-tool", () =>
+          invoke("inf:accounts:recommendation-tool", setting),
+        ),
       keepGoing: (accountId, on, deviceId) =>
         readableRequest("inf:accounts:keep-going", () =>
           deviceId

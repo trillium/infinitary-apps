@@ -71,6 +71,35 @@ const afterRelaunch = {
   eventMessage:
     'new key command registrations for pid:80895 environment: keyboardFocus; token: 0x8BD835D2; keyCommands: {\n    cmd|opt|shft: (v),\n    cmd: ("?", f, v, g, w, x, i, ",", a, "[", c, (4F:rightArrow), (50:leftArrow), (52:upArrow), (51:downArrow), z, e),\n    glb|ctrl|opt|shft|capslock|numpad: (" "),\n    cmd|shft: (k, "]", g, z),\n    glb: (e, d),\n    cmd|opt: (w, f),\n    cmd|ctrl: (" ")\n}',
 };
+// FORK-379: the app's two registrations in phone run 48783585962's cards-media part, as the runner's subscription kept
+// them. After a browser round trip UIKit recreated the window's context under a new token whose list no longer held
+// Command-backslash, and backboardd routed that press to the new context, where nothing matched.
+const beforeRoundTrip = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:00.106757-0800",
+  eventMessage: String.raw`new key command registrations for pid:12992 environment: keyboardFocus; token: 0x7BB5B722; keyCommands: {
+    cmd|opt|shft: (v, "]"),
+    cmd: ((51:downArrow), (52:upArrow), ",", c, e, f, g, 1, "?", v, 2, i, w, 3, "[", x, "\\", z, a, (4F:rightArrow), (50:leftArrow)),
+    glb|ctrl|opt|shft|capslock|numpad: (" "),
+    cmd|shft: (m, k, p, "[", "]", z, g),
+    glb: (e, d),
+    cmd|opt: (f, s, w),
+    cmd|ctrl: (s, " ")
+}`,
+};
+const afterRoundTrip = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:22.202773-0800",
+  eventMessage: `new key command registrations for pid:12992 environment: keyboardFocus; token: 0x4F4D0262; keyCommands: {
+    cmd|opt|shft: (v, "]"),
+    cmd: ("?", f, v, 1, g, w, 2, a, x, ",", 3, i, "[", (4F:rightArrow), z, c, (51:downArrow), (52:upArrow), (50:leftArrow), e),
+    glb|ctrl|opt|shft|capslock|numpad: (" "),
+    cmd|shft: (m, k, p, "[", "]", z, g),
+    glb: (e, d),
+    cmd|opt: (f, s, w),
+    cmd|ctrl: (s, " ")
+}`,
+};
 const pid = Number(/pid:(\d+)/.exec(registration.eventMessage)?.[1]);
 const dismiss = { key: "k", modifiers: ["shft", "cmd"] };
 
@@ -160,6 +189,31 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     );
     await vi.runAllTimersAsync();
     await Promise.all([missing, relaunched]);
+    reader.close();
+  });
+
+  // FORK-379: "a press never goes out on a chord the focused window context no longer registers".
+  it("once a replacement keyboard-focus context is read, answers only from it, never from the former context's list", async () => {
+    vi.useFakeTimers();
+    const reader = new PhoneKeyRegistrations();
+    const backslash = { key: "\\", modifiers: ["cmd"] };
+    reader.receive(beforeRoundTrip);
+    await expect(reader.wait(12992, backslash)).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x7bb5b722",
+      ...backslash,
+    });
+    reader.receive(afterRoundTrip);
+    const refused = expect(reader.wait(12992, backslash)).rejects.toThrow(
+      "No backboard registration for app 12992, cmd:\\ (its newest keyboard-focus context, 0x4f4d0262, does not hold it)",
+    );
+    await expect(reader.wait(12992, { key: "[", modifiers: ["cmd"] })).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x4f4d0262",
+      timestamp: afterRoundTrip.timestamp,
+    });
+    await vi.runAllTimersAsync();
+    await refused;
     reader.close();
   });
 

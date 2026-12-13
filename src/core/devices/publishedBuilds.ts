@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { DeviceChip } from "@shared/devices";
+import type { BuildFlavor } from "@shared/userDataFolders";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import { BUILDS_FILE, BUILDS_URL, parseBuilds } from "../update/releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl } from "../update/releaseSource";
@@ -33,8 +34,9 @@ import { LINUX_APP_FILE } from "./farSystems";
  * bytes are kept only once they match, in this computer's own folder, and
  * checked again each time they are used; another version's are deleted.
  *
- * Only an installed release reads the tap. A development run reads a stand-in
- * tap a test names (`standInTapFetch`), or nothing, so it keeps link pairing.
+ * Only an installed release that takes updates reads the tap
+ * (`publishedBuildsFor`). A development run reads a stand-in tap a test names
+ * (`standInTapFetch`), or nothing, so it keeps link pairing.
  */
 
 export type PublishedKind = "zip" | "appimage" | "deb";
@@ -344,6 +346,29 @@ export async function sha256Of(path: string): Promise<string | null> {
 
 /** Where the tap's releases download from, which a stand-in tap's folder mirrors. */
 const RELEASES_PREFIX = `https://github.com/${TAP_REPO}/releases/download/`;
+
+/**
+ * The published builds this app reads for another computer, or null where it
+ * reads none (docs/devices.md, "Infinitary for another system"): an installed
+ * release reads the public tap, and a development run only a stand-in tap a
+ * test names. A build stamped to take no updates reads none, stand-in or not
+ * (docs/alpha.md, "A build that takes no updates"): its version number can
+ * match a published release's, and every computer it adds or updates would
+ * then get that release's build in place of its own.
+ */
+export function publishedBuildsFor(
+  app: { packaged: boolean; flavor: BuildFlavor; updatesOff?: boolean; version: string },
+  options: { dir: string; standInTap?: string },
+): PublishedBuilds | null {
+  if (app.updatesOff) return null;
+  const { standInTap } = options;
+  if (!(app.packaged && app.flavor === "release") && !standInTap) return null;
+  return new PublishedBuilds({
+    version: app.version,
+    dir: options.dir,
+    ...(standInTap ? { fetchImpl: standInTapFetch(standInTap) } : {}),
+  });
+}
 
 /**
  * A development run's stand-in for the public tap (docs/devices.md,

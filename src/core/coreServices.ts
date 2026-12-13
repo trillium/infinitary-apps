@@ -9,6 +9,7 @@ import type { ModelCheckOutcome } from "@shared/modelCheck";
 import type { OffPanel, PanelRemoveAnswer } from "@shared/personal/panelRemoval";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
+import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import type { SavedResetResult } from "@shared/savedResets";
 import type {
   UsageQuery,
@@ -149,7 +150,7 @@ export type CoreServices = {
    * Every account's Use when state as the pick reads it now, by account key
    * (`accountKeyOn`), on this Mac and on each computer that runs work.
    */
-  ruleStates: () => UseWhenStates;
+  useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

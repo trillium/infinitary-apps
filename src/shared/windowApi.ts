@@ -167,6 +167,7 @@ import type {
   RoutingSettings,
 } from "./quota";
 import type { ReadArgs, ReadGrant, ReadName, ReadResult } from "./reads";
+import type { RecommendationOutcomes, RecommendationToolSetting } from "./recommendationTool";
 import type { ReleaseNotesView, ShownReleaseNote } from "./releaseTracking";
 import type {
   PackageUpdateAddressQuestion,
@@ -1407,7 +1408,11 @@ export type FirstmateApi = {
       rules: AccountUseWhenMap;
       preferEnds: PreferEnds;
       state?: UseWhenStates;
+      recommendationTool?: RecommendationToolSetting;
+      toolOutcomes?: RecommendationOutcomes;
     }>;
+    /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
+    setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;

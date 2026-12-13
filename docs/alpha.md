@@ -233,6 +233,10 @@ The build passes the fork's version on the command line, as the file's header sh
 - **Nothing is read, downloaded or installed.**
   The host (`createElectronHost`) creates no native updater for a stamped build, and `createInstalledUpdateChecker` answers every check, install and follow from the stamp alone: no request to the feed, the tap or the builds file, on any system.
   Only a packaged run reads the stamp, so `pnpm dev` and its update from source ("Updates from source") are untouched.
+- **Other computers get this build.**
+  A stamped home reads no published build for another computer either (`publishedBuildsFor`, `src/core/devices/publishedBuilds.ts`): a Mac it adds or updates gets its own copy, and its command for another Mac names no download.
+  Its version number can match a published release's, which would otherwise hand that computer the release's build.
+  It has no build to send a computer of another system, such as Linux (`docs/devices.md`, "Infinitary for another system").
 - **Settings says so.**
   The status carries `off: true` and no offer.
   The Version row and the update notice say "Updates are off in this build.

@@ -116,9 +116,15 @@ export class Connector {
           if (error instanceof ToolRefused) return { refused: error.message };
           throw error;
         }),
+      // A client of one project is served no resources, so it hears none.
       hears: (service) => {
         const found = this.store.get(service);
-        return found?.state === "connected" && !found.paused && found.abilities.includes("read");
+        return (
+          found?.state === "connected" &&
+          !found.paused &&
+          found.abilities.includes("read") &&
+          found.project === undefined
+        );
       },
     });
   }
@@ -215,9 +221,15 @@ export class Connector {
     return true;
   }
 
-  /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
+  /**
+   * Settings' tick on a connected service: its next call reads the new lists,
+   * with no new connect card, and a tick that lets it hear again, such as read
+   * ticked back or its project limit lifted, tells it what changed meanwhile.
+   */
   tick(service: string, tick: ConnectorTick): boolean {
-    return this.store.tick(service, tick);
+    if (!this.store.tick(service, tick)) return false;
+    this.watch.hearsAgain(service);
+    return true;
   }
 
   remove(service: string): boolean {
@@ -452,7 +464,11 @@ export class Connector {
 
   /** Why a service that may otherwise call tools cannot read resources. */
   private cannotRead(service: string): string | undefined {
-    if (this.store.get(service)?.abilities.includes("read")) return undefined;
+    const found = this.store.get(service);
+    if (found?.project !== undefined)
+      // i18n-exempt: answered to the connected program in English
+      return `${service} is limited to one project, so it reads cards with ${CLIENT_TOOLS.join(", ")} and is served no resources`;
+    if (found?.abilities.includes("read")) return undefined;
     // i18n-exempt: answered to the connected program in English
     return `${service} was not allowed to read; resources are in that ability`;
   }

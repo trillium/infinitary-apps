@@ -977,9 +977,7 @@ export class ConnectorTools {
             };
           const cards = await this.cards(caller.service);
           return {
-            cards: cards
-              .slice(0, input.limit ?? ROWS * 2)
-              .map((one) => cardSummary(one, client)),
+            cards: cards.slice(0, input.limit ?? ROWS * 2).map((one) => cardSummary(one, client)),
           };
         },
       }),

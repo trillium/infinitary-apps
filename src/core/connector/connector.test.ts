@@ -1323,6 +1323,27 @@ describe("resources", () => {
     expect(Date.now() - asked).toBeLessThan(1000);
   });
 
+  // docs/connector.md, "Resources": Settings ticks abilities in place, so
+  // read ticked again is a way to hear again, as a resume is.
+  it("answers a waiting listen at once when read is ticked again in Settings", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://cards" });
+
+    connector.tick("reader", { ability: "read", on: false });
+    cards[0] = { ...cards[0], title: "Ship it now?" } as (typeof cards)[number];
+    connector.pushed("inf:cards");
+    expect((await listen(1000)).lines).toEqual([]);
+
+    const waiting = listen(3000);
+    const ticked = Date.now();
+    connector.tick("reader", { ability: "read", on: true });
+    expect((await waiting).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+    ]);
+    expect(Date.now() - ticked).toBeLessThan(1000);
+  });
+
   // INA-115's approved plan: a subscription tells the service when its
   // resource changed, and a card that is gone with no past card is one.
   it("tells a subscribed session when its card is gone", async () => {

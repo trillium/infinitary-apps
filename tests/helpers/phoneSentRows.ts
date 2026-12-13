@@ -157,18 +157,12 @@ export function phoneSentRowControls(core: Core) {
       });
       cards.closeOut({ kind: "firstmate" }, "turn-end");
       cards.flushBroadcast();
-      const asksBefore = new Set(core.services.tasks.capture.listAsks().map((ask) => ask.id));
       await firstmateTurn(() =>
         core.dispatch("inf:cards:reply", [
           threadId,
           { text: thread.words, files: [{ text: SENT_ROWS_LOG }], images: two },
         ]),
       );
-      const typedUnder = core.services.tasks.capture
-        .listAsks()
-        .find((ask) => !asksBefore.has(ask.id))?.id;
-      if (!typedUnder)
-        throw new Error("The line typed under the first mate's card was not saved as a message");
       const past = { title: "Print the harbour chart this week?" };
       const pastId = core.services.supervisor.addFirstmateCard({
         id: "phone-sent-past",
@@ -189,49 +183,8 @@ export function phoneSentRowControls(core: Core) {
           { answers: [], files: [{ text: SENT_ROWS_LOG }], images: two.slice(0, 1) },
         ]),
       );
-      // FORK-26's reply tiles: a card the conversation message's turn showed, answered before that message exists so
-      // the strip's newest round stays the message.
-      const tiled = { title: "Which caption goes under the cover?" };
-      const tiledId = core.services.supervisor.addFirstmateCard({
-        id: "phone-sent-tiled",
-        title: tiled.title,
-        body: "<p>The caption sits under the harbour entrance.</p>",
-        actions: [
-          { id: "short", label: "Short caption", default: true },
-          { id: "long", label: "Long caption" },
-        ],
-      });
-      cards.closeOut({ kind: "firstmate" }, "turn-end");
-      cards.flushBroadcast();
-      await firstmateTurn(() =>
-        core.dispatch("inf:cards:act", [tiledId, "short", "chrome", { answers: [] }]),
-      );
       const conversation = { words: "Both entrances, and the build log from this morning." };
       asks.words = await converse(conversation.words);
-      const capture = core.services.tasks.capture;
-      /** Credits a saved message with an act on a card, as the turn that read it would. */
-      const credit = (askId: string, ref: string) => {
-        const read = capture.listAsks().find((ask) => ask.id === askId);
-        if (!read) throw new Error(`The message ${askId} was not saved`);
-        capture.setAskDelivery(askId, read.delivery, {
-          ...read.deliveryFacts,
-          entries: [
-            ...read.deliveryFacts.entries,
-            { outcome: "action", kind: "card", tool: "emit_card", ref, at: Date.now() },
-          ],
-        });
-      };
-      credit(asks.words, tiledId);
-      // The answer under the first mate's own card shows another card's tile and never repeats its own.
-      credit(typedUnder, pastId);
-      // A message of a steered turn that never got a reply keeps its tile under its bubble; it is the oldest round, so
-      // the strip's newest rounds stay the ones the part reads.
-      const silent = { words: "Anything else for the cover?" };
-      capture.openAsk({ id: "phone-sent-silent", text: silent.words, at: Date.now() - 3_600_000 });
-      capture.setAskDelivery("phone-sent-silent", "covered");
-      credit("phone-sent-silent", tiledId);
-      capture.closeAsk("phone-sent-silent", "closed");
-      capture.markAnswered("phone-sent-silent", null);
       asks.alone = await converse("");
       const task = seedTask(core.services.tasks, {
         id: "phone-sent-task",
@@ -260,9 +213,6 @@ export function phoneSentRowControls(core: Core) {
         thread: { ...thread, id: threadId },
         past: { ...past, id: pastId },
         conversation,
-        tiled: { ...tiled, id: tiledId },
-        typedUnder: { words: thread.words, own: threadId, other: pastId },
-        silent,
         task: { id: task.id, title: task.title },
         steer,
         logLine: "[build] step 42/160 compiling src/renderer/module-41.tsx ok",

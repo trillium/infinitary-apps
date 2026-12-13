@@ -189,11 +189,23 @@ export function phoneSentRowControls(core: Core) {
           { answers: [], files: [{ text: SENT_ROWS_LOG }], images: two.slice(0, 1) },
         ]),
       );
-      // FORK-26's reply tiles: the conversation message's turn is credited with an act on the past card. Showing and
-      // answering one more card here, beside the oldest message below, made the sheet draw the last turn's rounds
-      // instead of its page once the computer went out of reach; either one alone did not.
-      const tiled = { title: past.title };
-      const tiledId = pastId;
+      // FORK-26's reply tiles: a card the conversation message's turn showed, answered before that message exists so
+      // the strip's newest round stays the message.
+      const tiled = { title: "Which caption goes under the cover?" };
+      const tiledId = core.services.supervisor.addFirstmateCard({
+        id: "phone-sent-tiled",
+        title: tiled.title,
+        body: "<p>The caption sits under the harbour entrance.</p>",
+        actions: [
+          { id: "short", label: "Short caption", default: true },
+          { id: "long", label: "Long caption" },
+        ],
+      });
+      cards.closeOut({ kind: "firstmate" }, "turn-end");
+      cards.flushBroadcast();
+      await firstmateTurn(() =>
+        core.dispatch("inf:cards:act", [tiledId, "short", "chrome", { answers: [] }]),
+      );
       const conversation = { words: "Both entrances, and the build log from this morning." };
       asks.words = await converse(conversation.words);
       const capture = core.services.tasks.capture;

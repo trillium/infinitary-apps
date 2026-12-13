@@ -85,7 +85,7 @@ import { appBundleOf, joinCommand } from "./joinCommand";
 import { NearbyMacs } from "./nearby";
 import { DevicePairing } from "./pairing";
 import { PhoneDoor } from "./phoneDoor";
-import { PublishedBuilds, standInTapFetch } from "./publishedBuilds";
+import { publishedBuildsFor } from "./publishedBuilds";
 import { RemoteLogin } from "./remoteLogin";
 import { ResetFarewells, removeThereOverSsh } from "./resetFarewells";
 import { pauseTasksFor } from "./saveThere";
@@ -422,20 +422,22 @@ export async function startHomeDevices(options: {
   const flavor = host.app.flavor ?? (packaged ? "release" : "dev");
   // The Firstmate a computer of another system gets from this one
   // (docs/devices.md, "Infinitary for another system"): this app's own when it
-  // suits, else the one published for that system at this version. Only an
-  // installed release reads the public tap; a development run reads a
-  // stand-in tap a test names, or none, and so keeps link pairing.
-  const tapStandIn = standIns.publishedTap;
+  // suits, else the one published for that system at this version, from the
+  // builds `publishedBuildsFor` lets it read.
   const farBuilds = new FarBuilds({
     own: () => appBundle,
-    published:
-      (packaged && flavor === "release") || tapStandIn
-        ? new PublishedBuilds({
-            version: host.app.version,
-            dir: join(paths.devicesDir, "builds"),
-            ...(tapStandIn ? { fetchImpl: standInTapFetch(tapStandIn) } : {}),
-          })
-        : null,
+    published: publishedBuildsFor(
+      {
+        packaged,
+        flavor,
+        version: host.app.version,
+        ...(host.app.updatesOff ? { updatesOff: true } : {}),
+      },
+      {
+        dir: join(paths.devicesDir, "builds"),
+        ...(standIns.publishedTap ? { standInTap: standIns.publishedTap } : {}),
+      },
+    ),
     chip: thisDeviceSystem().chip ?? null,
   });
   const farBuild: HomeDevices["farBuild"] = async (system, chip, kind) => {
@@ -487,8 +489,9 @@ export async function startHomeDevices(options: {
     // A command for another Mac downloads this computer's published version
     // there first, looked up without downloading it here, and its link lasts
     // long enough for that download and the copy from here it falls back to
-    // (docs/devices.md, "Joining by a command"); a development or
-    // unpublished one gets it from here, with a link of the usual lifetime.
+    // (docs/devices.md, "Joining by a command"); a development build, one
+    // stamped to take no updates, or an unpublished one gets it from here,
+    // with a link of the usual lifetime.
     const mac = farSystemNamed("macos");
     const [download, updateX64, updateArm64] =
       request.command === "another-mac" && mac

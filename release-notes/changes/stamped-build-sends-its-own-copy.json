@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "stamped-build-sends-its-own-copy",
+      "reason": "A build stamped infinitaryUpdates off, which only a person's own local package carries, no longer looks up a published build for a computer it adds or updates and always sends its own copy; no released copy changes."
+    }
+  ]
+}

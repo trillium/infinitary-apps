@@ -50,7 +50,10 @@ export function ownBuildOf(path: string | null): OwnBuild | null {
 export type FarBuildsOptions = {
   /** This computer's own app, or null when it cannot send itself (`appBundleOf`). */
   own: () => string | null;
-  /** The published builds, or null where none may be read: a development run with no stand-in tap. */
+  /**
+   * The published builds, or null where none may be read (`publishedBuildsFor`):
+   * a development run with no stand-in tap, or a build stamped to take no updates.
+   */
   published: PublishedBuilds | null;
   /** This computer's own chip, which its own AppImage runs on. */
   chip: DeviceChip | null;
@@ -67,7 +70,10 @@ export class FarBuilds {
     return this.ownFor(far, chip) !== null || this.options.published !== null;
   }
 
-  /** Whether it reads the published builds at all: an installed release, or a test's stand-in tap. */
+  /**
+   * Whether it reads the published builds at all: an installed release that
+   * takes updates, or a test's stand-in tap (`publishedBuildsFor`).
+   */
   readsPublished(): boolean {
     return this.options.published !== null;
   }
@@ -77,7 +83,10 @@ export class FarBuilds {
     return this.ownFor(far, chip) === null;
   }
 
-  /** A Mac may fetch this version itself; development and unpublished builds still send. */
+  /**
+   * A Mac may fetch this version itself; development builds, builds stamped to
+   * take no updates and unpublished versions still send.
+   */
   async downloadFor(far: FarSystem, chip: DeviceChip) {
     if (far.system !== "macos") return null;
     try {

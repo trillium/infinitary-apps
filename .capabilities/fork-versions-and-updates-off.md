@@ -6,15 +6,15 @@
 
 ## What
 
-A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree.
+A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree.
 
 ## Why
 
-The fork's builds must not be replaced by upstream's updater, and a fork release must be traceable to the upstream version it is built on.
+The fork's builds must not be replaced by upstream's updater, no computer a fork home adds or updates may get upstream's build, and a fork release must be traceable to the upstream version it is built on.
 
 ## Where it lives
 
-electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, .github/workflows/release.yml, docs/rebuild.md
+electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, src/core/devices/publishedBuilds.ts (publishedBuildsFor) and its use in src/core/devices/homeDevices.ts, .github/workflows/release.yml, docs/rebuild.md
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ Upstream has no commit touching src/core/update or scripts/rebuild.sh since the 
 
 ## For the merge
 
-Keep. The fork's squashed catch-up a80307f93 already carries release.yml changes cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 (their added lines are present). Still outstanding are 86238d130 (3 of 6 added release.yml lines present) and 7d0baf1fa (none present); take them at the merge and keep the fork's version gate.
+Keep. Upstream main since the recorded sync point adds a Windows zip to the published builds (`PublishedWant` gains `windows`); keep `publishedBuildsFor`'s stamp check and route any new published kind through it. The fork's squashed catch-up a80307f93 already carries release.yml changes cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 (their added lines are present). Still outstanding are 86238d130 (3 of 6 added release.yml lines present) and 7d0baf1fa (none present); take them at the merge and keep the fork's version gate.

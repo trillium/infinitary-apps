@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "aab905de0a2400a1"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
-Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen und sehen, welche Karte jeder Bildschirm zeigt, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
+Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 

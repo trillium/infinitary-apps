@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "aab905de0a2400a1"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
 Son premier appel affiche une carte qui demande s'il est autorisé.
-La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches et voir quelle carte chaque écran affiche, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 

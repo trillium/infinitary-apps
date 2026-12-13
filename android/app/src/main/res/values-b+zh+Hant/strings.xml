@@ -4251,7 +4251,6 @@
     <string name="refuseNoPanelsToGoTo">沒有可前往的面板</string>
     <string name="refuseNoPictureIsOpen">請先開啟卡片中的圖片或檔案</string>
     <string name="refuseNoReleaseNotesYet">還沒有版本說明</string>
-    <string name="refuseNoTasksToGoTo">沒有可前往的任務</string>
     <string name="refuseNoTrailInABrowser">只有 Infinitary 的視窗會保留操作軌跡</string>
     <string name="refuseNoUpdateIsAvailable">沒有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前沒有更新正在儲存工作</string>

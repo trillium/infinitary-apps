@@ -4251,7 +4251,6 @@
     <string name="refuseNoPanelsToGoTo">移動できるパネルがありません</string>
     <string name="refuseNoPictureIsOpen">まずカードの画像かファイルを開いてください</string>
     <string name="refuseNoReleaseNotesYet">リリースノートはまだありません</string>
-    <string name="refuseNoTasksToGoTo">移動できるタスクがありません</string>
     <string name="refuseNoTrailInABrowser">操作履歴を残すのは Infinitary のウインドウだけです</string>
     <string name="refuseNoUpdateIsAvailable">利用可能なアップデートはありません</string>
     <string name="refuseNoUpdateIsSavingWorkNow">作業を保存中のアップデートはありません</string>

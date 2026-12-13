@@ -4416,7 +4416,6 @@
     <string name="refuseNoPanelsToGoTo">No panels to go to</string>
     <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
-    <string name="refuseNoTasksToGoTo">No tasks to go to</string>
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>

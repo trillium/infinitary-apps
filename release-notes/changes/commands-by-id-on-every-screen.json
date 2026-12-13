@@ -3,10 +3,11 @@
     {
       "id": "commands-by-id-on-every-screen",
       "kind": "feature",
-      "area": "keyboard",
+      "area": "other",
       "title": "Run any Infinitary command by name from a script or voice control, on any screen",
       "body": "infinitary-axi window run now takes every command in command search, including Done, Decline, the update and automation commands, and the new Go to a task and Go to a panel. Give --target a card id, task key or panel id to go straight there, and --on to pick this computer, another computer, your iPhone or a browser page. window commands lists each command's keys and what it takes, and an assistant you connect can do the same with its new screens ability, which you tick on its connect card.",
-      "noDocsSite": "No docs site page describes the window commands of infinitary-axi, and the connector page does not list its abilities.",
+      "docsSite": ["integrations"],
+      "noPicture": "The change runs from a terminal, a script or a voice command; the two new pickers and the connect card tick reuse the existing list and tick rows.",
       "provenance": { "origin": "change" }
     }
   ],

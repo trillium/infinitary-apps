@@ -4746,7 +4746,6 @@
     <string name="refuseNoPanelsToGoTo">Нет панелей для перехода</string>
     <string name="refuseNoPictureIsOpen">Сначала откройте изображение или файл в карточке</string>
     <string name="refuseNoReleaseNotesYet">Примечаний к выпуску пока нет</string>
-    <string name="refuseNoTasksToGoTo">Нет задач для перехода</string>
     <string name="refuseNoTrailInABrowser">Историю действий ведёт только окно Infinitary</string>
     <string name="refuseNoUpdateIsAvailable">Обновлений нет</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>

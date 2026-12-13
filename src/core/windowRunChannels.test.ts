@@ -1,7 +1,8 @@
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
-import type { ViewWindows } from "./viewWindows";
+import { NoWindow, type ViewWindows } from "./viewWindows";
 import { resolveScreen, windowRunChannels } from "./windowRunChannels";
 
 /**
@@ -25,7 +26,7 @@ function channels(options: { live?: Set<string>; result?: unknown } = {}) {
     ask: async (window: Asked["window"], channel: string, args: unknown[]) => {
       asked.push({ window, channel, args });
       if (options.live && !options.live.has(window.deviceId))
-        throw new Error(WINDOW_ASK_WORDS.noWindow(window.name));
+        throw new NoWindow(WINDOW_ASK_WORDS.noWindow(window.name));
       return { result: options.result ?? { ran: true, message: "ran" } };
     },
   } as unknown as ViewWindows;
@@ -88,17 +89,51 @@ describe("running a command on a screen", () => {
     expect(core.asked[0]?.args).toEqual(["cards.next", false, "browser"]);
   });
 
-  it("says Infinitary is not open on a screen with no live connection, at once", async () => {
+  it("says Infinitary is not open there, or the window is older, when a screen has no live window", async () => {
     const core = channels({ live: new Set([LOCAL_CLIENT]) });
-    expect(await core["inf:window:run"]("cards.next", false, "iphone")).toMatchObject({
+    expect(await core["inf:window:run"]("cards.next", false, "mini")).toEqual({
       ran: false,
       why: "closed",
-      message: "Infinitary is not open on iphone.",
+      message: WINDOW_RUN_WORDS.notReached("mini"),
     });
-    expect(await core["inf:window:run"]("cards.next", false, "mini")).toMatchObject({
+    expect(await core["inf:window:run"]("cards.next", false, "phone:Pocket")).toMatchObject({
       why: "closed",
-      message: "Infinitary is not open on mini.",
+      message: WINDOW_RUN_WORDS.notReached("phone:Pocket"),
     });
+  });
+
+  it("says Infinitary is not open at once for the browser when no page is connected, and for a phone that is not connected", async () => {
+    const noPage = windowRunChannels(
+      {
+        ask: async () => {
+          throw new Error(WINDOW_RUN_WORDS.noPage);
+        },
+      } as unknown as ViewWindows,
+      { devices: () => devices, ownName: () => "Studio" },
+    );
+    expect(await noPage["inf:window:run"]("cards.next", false, "browser")).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notOpen("a browser"),
+    });
+    const none = windowRunChannels(
+      { ask: async () => ({ result: {} }) } as unknown as ViewWindows,
+      {
+        devices: () => [],
+        ownName: () => "Studio",
+      },
+    );
+    expect(await none["inf:window:run"]("cards.next", false, "iphone")).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notOpen("iphone"),
+    });
+  });
+
+  it("sends a dry run's fifth word to the window", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.done", false, "mini", undefined, true);
+    expect(core.asked[0]?.args).toEqual(["cards.done", false, "here", undefined, true]);
   });
 
   it("says an id, a target for a command that takes none, and a screen no screen has are the caller's mistakes", async () => {
@@ -116,12 +151,16 @@ describe("running a command on a screen", () => {
     expect(core.asked).toEqual([]);
   });
 
-  it("lists a screen's commands, and refuses a screen that is not open in words", async () => {
+  it("lists a screen's commands, says an unknown screen as the caller's mistake, and a screen with no window in words", async () => {
     const core = channels({ result: { commands: [{ id: "cards.next", label: "Next card" }] } });
     expect((await core["inf:window:commands"]("mini")).commands).toHaveLength(1);
+    expect(await core["inf:window:commands"]("toaster")).toEqual({
+      commands: [],
+      unknownScreen: WINDOW_RUN_WORDS.noScreen("toaster"),
+    });
     const shut = channels({ live: new Set() });
     await expect(shut["inf:window:commands"]("mini")).rejects.toThrow(
-      "Infinitary is not open on mini.",
+      WINDOW_RUN_WORDS.notReached("mini"),
     );
   });
 });

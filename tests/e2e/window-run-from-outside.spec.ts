@@ -28,7 +28,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   unknown screen exits 2, a screen with no live connection exits 1.
  * - Also walked: the Subscriptions tab draws the Claude setup-token folder section,
  *   one of the fork's own features.
- * - Data: none beyond the mock provider's defaults.
+ * - Data: two host notes, seeded for the card gone to by its id.
  * - Completion signal: the shell's answers, read from the command's output.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: none; the link goes into a scratch folder through

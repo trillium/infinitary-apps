@@ -26,7 +26,7 @@ import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
-import { goToPlace, type PlaceRow, placeRows } from "./goTo";
+import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
@@ -104,7 +104,10 @@ function SearchPanel({
   const focus = useProjectFocus();
   const { projectNames } = focus;
   const { labels } = useTaskKeyNames();
-  useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
+  useEffect(
+    () => (open && (includeCards || picks === "task") ? taskKeyIndex.hold() : undefined),
+    [open, includeCards, picks],
+  );
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
 
   const places = picks === null ? [] : placeRows(picks, query);
@@ -199,11 +202,9 @@ function SearchPanel({
       closeCommandSearch();
       projectFocus.pick(row.projectId);
     } else if ("cardId" in row) {
-      const now = useShellStore.getState();
-      const card = now.cards.find((candidate) => candidate.id === row.cardId);
-      if (!card || !searchableCard(card) || cardSearchRefusal(card, now.thisMac) !== null) return;
+      if (noPlaceWords("card", row.cardId) !== null) return;
       closeCommandSearch();
-      if (now.focusCard(card.id) && now.view !== "home") now.setView("home");
+      goToPlace("card", row.cardId);
     } else {
       if (row.refusal !== null) return;
       closeCommandSearch();

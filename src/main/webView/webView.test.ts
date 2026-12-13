@@ -594,3 +594,40 @@ describe("watch unless the run asks for full reach", () => {
     ws.close();
   });
 });
+
+describe("the page a browser command goes to", () => {
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+
+  it("is undefined with no page, then the page the person used last, which a page's own requests and logs do not change", async () => {
+    const { web } = await serve();
+    expect(web.activePage()).toBeUndefined();
+    const first = await welcomed(web);
+    await settle();
+    const second = await welcomed(web);
+    const toSecond = next(second);
+    web.activePage()?.page.send("inf:probe", { n: 1 });
+    expect(await toSecond).toEqual({ kind: "push", channel: "inf:probe", payload: { n: 1 } });
+
+    await settle();
+    first.send(JSON.stringify({ kind: "active" }));
+    await settle();
+    const toFirst = next(first);
+    web.activePage()?.page.send("inf:probe", { n: 2 });
+    expect(await toFirst).toEqual({ kind: "push", channel: "inf:probe", payload: { n: 2 } });
+
+    // The second page's request and log lines are not a person's use of it.
+    await settle();
+    const answered = next(second);
+    second.send(
+      JSON.stringify({ kind: "invoke", id: 1, channel: "inf:app:healthcheck", args: [] }),
+    );
+    expect(await answered).toMatchObject({ kind: "answer", ok: true });
+    sent(second, "p2", [entry(1, "boom")]);
+    await settle();
+    const stillFirst = next(first);
+    web.activePage()?.page.send("inf:probe", { n: 3 });
+    expect(await stillFirst).toMatchObject({ payload: { n: 3 } });
+    first.close();
+    second.close();
+  });
+});

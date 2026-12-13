@@ -1,14 +1,15 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { WindowTargetKind } from "@shared/windowRun";
+import type { TaskView } from "@shared/tasks";
+import { WINDOW_RUN_WORDS, type WindowTargetKind } from "@shared/windowRun";
+import { taskKeyIndex } from "../cards/taskLinks";
 import { pluginHost } from "../plugins/host";
 import { railStore } from "../plugins/railStore";
-import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { cardSearchRefusal, searchableCard } from "./cardSearchRows";
 import { commandMatches } from "./commandRows";
 import { useShellStore } from "./store";
 
 /**
- * Going to a place by name: a card by its id, a task by its key and a panel
+ * Going to a place by name: a card by its id, a task by its key (a picker row by its id) and a panel
  * by its id. Command search's pickers choose one by what a person types;
  * `window run --target` names it outright (docs/keyboard.md, "From outside
  * the window"). Both go through here, so a place is reached one way.
@@ -27,24 +28,39 @@ function sameKey(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
 }
 
-/** A task of the board on screen by its key, or by the id the key stands for. */
-function taskOf(target: string) {
-  return boardOnScreen()?.tasks.find((task) => sameKey(task.key, target) || task.id === target);
+const TASK_WAIT_MS = 2_500;
+
+/**
+ * The task a key names, found as a task's key link is: the board's rows,
+ * else the exact-key read that finds closed work too (`taskKeyIndex`). It
+ * waits for those reads, so it answers a run that names a real key.
+ */
+export async function taskNamed(target: string): Promise<TaskView | undefined> {
+  const key = target.trim();
+  const stop = taskKeyIndex.watch([key.toUpperCase()]);
+  try {
+    const found = () =>
+      taskKeyIndex.byId(key) ??
+      taskKeyIndex.task(key.toUpperCase()) ??
+      taskKeyIndex.rows().find((row) => sameKey(row.key, key));
+    const until = Date.now() + TASK_WAIT_MS;
+    while (!found() && Date.now() < until) await new Promise((done) => setTimeout(done, 50));
+    return found();
+  } finally {
+    stop();
+  }
 }
 
 export function placeRows(kind: PlaceRow["kind"], query: string): PlaceRow[] {
   if (kind === "task") {
-    const board = boardOnScreen();
-    const projects = new Map((board?.projects ?? []).map((project) => [project.id, project.name]));
-    return (board?.tasks ?? []).flatMap((task) => {
-      const project = projects.get(task.projectId) ?? "";
-      if (!commandMatches(task.title, query, [task.key, project])) return [];
+    return taskKeyIndex.rows().flatMap((task) => {
+      if (!commandMatches(task.title, query, [task.key])) return [];
       return [
         {
           kind,
           placeId: task.id,
           label: task.title,
-          context: [project, task.key].filter(Boolean).join(" · "),
+          context: task.key,
           refusal: null,
         },
       ];
@@ -67,7 +83,8 @@ export function noPlaceWords(kind: WindowTargetKind, target: string): string | n
     if (!card || !searchableCard(card)) return m.refuseNoCardsAreOpen();
     return cardSearchRefusal(card, s.thisMac);
   }
-  if (kind === "task") return taskOf(target) ? null : m.refuseNoTasksToGoTo();
+  if (kind === "task")
+    return taskKeyIndex.byId(target) ? null : WINDOW_RUN_WORDS.noTarget(kind, target);
   return pluginHost.sidePanels.get(target) ? null : m.refuseNoPanelsToGoTo();
 }
 
@@ -79,7 +96,7 @@ export function noPlaceWords(kind: WindowTargetKind, target: string): string | n
 export function placeExists(kind: WindowTargetKind, target: string): boolean {
   const s = useShellStore.getState();
   if (kind === "card") return s.cards.some((card) => card.id === target);
-  if (kind === "task") return taskOf(target) !== undefined;
+  if (kind === "task") return taskKeyIndex.byId(target) !== undefined;
   return pluginHost.sidePanels.get(target) !== undefined;
 }
 
@@ -88,11 +105,12 @@ export function goToPlace(kind: WindowTargetKind, target: string): boolean {
   if (noPlaceWords(kind, target) !== null) return false;
   const s = useShellStore.getState();
   if (kind === "card") {
-    if (s.focusCard(target) && s.view !== "home") s.setView("home");
+    if (!s.focusCard(target)) return false;
+    if (s.view !== "home") s.setView("home");
     return true;
   }
   if (kind === "task") {
-    const task = taskOf(target);
+    const task = taskKeyIndex.byId(target);
     if (!task) return false;
     if (s.view !== "home") s.setView("home");
     s.openRecord(task.id);

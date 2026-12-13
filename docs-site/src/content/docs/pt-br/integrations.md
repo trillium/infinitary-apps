@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "aab905de0a2400a1"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
 
 Um programa que fala MCP pode usar o Infinitary pelo comando: adicione `infinitary-axi mcp --as <name>` às configurações de MCP dele, com um nome curto à sua escolha.
 A primeira chamada dele exibe um cartão que pergunta se ele é permitido.
-O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas e ver qual cartão cada tela mostra, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
+O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas, ver qual cartão cada tela mostra e executar os comandos do Infinitary nas suas telas, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
 Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **Permitir**.
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 

@@ -3924,7 +3924,6 @@ public enum PhoneMessages {
     public static func `refuseNoPanelsToGoTo`() -> String { PhoneWords.format("refuseNoPanelsToGoTo", []) }
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
-    public static func `refuseNoTasksToGoTo`() -> String { PhoneWords.format("refuseNoTasksToGoTo", []) }
     public static func `refuseNoTrailInABrowser`() -> String { PhoneWords.format("refuseNoTrailInABrowser", []) }
     public static func `refuseNoUpdateIsAvailable`() -> String { PhoneWords.format("refuseNoUpdateIsAvailable", []) }
     public static func `refuseNoUpdateIsSavingWorkNow`() -> String { PhoneWords.format("refuseNoUpdateIsSavingWorkNow", []) }
@@ -11180,7 +11179,6 @@ extension PhoneWords {
         "refuseNoPanelsToGoTo": [],
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
-        "refuseNoTasksToGoTo": [],
         "refuseNoTrailInABrowser": [],
         "refuseNoUpdateIsAvailable": [],
         "refuseNoUpdateIsSavingWorkNow": [],

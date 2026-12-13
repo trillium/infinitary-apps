@@ -4251,7 +4251,6 @@
     <string name="refuseNoPanelsToGoTo">이동할 패널이 없습니다</string>
     <string name="refuseNoPictureIsOpen">먼저 카드의 사진이나 파일을 여세요</string>
     <string name="refuseNoReleaseNotesYet">아직 릴리스 노트가 없어요</string>
-    <string name="refuseNoTasksToGoTo">이동할 작업이 없습니다</string>
     <string name="refuseNoTrailInABrowser">조작 내역은 Infinitary 창에만 남아요</string>
     <string name="refuseNoUpdateIsAvailable">사용 가능한 업데이트가 없어요</string>
     <string name="refuseNoUpdateIsSavingWorkNow">지금 작업을 저장 중인 업데이트가 없어요</string>

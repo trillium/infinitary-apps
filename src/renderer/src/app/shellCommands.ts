@@ -68,7 +68,7 @@ import { commandOffered, commandRows } from "./commandRows";
 import { mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
-import { goToPlace, noPlaceWords, placeExists } from "./goTo";
+import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
@@ -1023,7 +1023,7 @@ function unknownRun(ask: Extract<WindowRunAsk, { kind: "run" }>): WindowRunAnswe
   if (ask.target === undefined) return null;
   if (kind === undefined)
     return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.takesNoTarget(ask.command) };
-  return placeExists(kind, ask.target)
+  return kind === "task" || placeExists(kind, ask.target)
     ? null
     : { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.noTarget(kind, ask.target) };
 }
@@ -1049,6 +1049,9 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
           : null;
   if (!button) return { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
   const action = button.dataset.cardActionId;
+  // Only a note's own Done has no card action; a saved answer's Done is another button the window presses.
+  if (!action && button.dataset.noteDone === undefined)
+    return { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
   return {
     ran: false,
     message: WINDOW_RUN_WORDS.wouldPress,
@@ -1064,7 +1067,7 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
  * command given a target goes straight there; a message command runs only
  * while a message field has the caret.
  */
-export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
+export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
   const { panels, bindings } = installedKeymap();
   const s = useShellStore.getState();
   const sections = { devices: s.devicesShown, secrets: s.secretsShown };
@@ -1111,6 +1114,10 @@ export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);
   const id = ask.command;
+  if (ask.dry === true)
+    return WINDOW_PRESS_COMMANDS.includes(id)
+      ? buttonOf(id, isCatalogCommand(id) ? windowCommandRefusal(id as WindowCommandId) : null)
+      : { ran: false, message: WINDOW_RUN_WORDS.notAPress(id) };
   if (isCatalogCommand(id) && KEYBOARD_COMMANDS[id].scope !== "window") {
     const stopped = messageCommandRefusal(id);
     if (stopped !== null) return { ran: false, message: stopped };
@@ -1119,13 +1126,19 @@ export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
       : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
   }
   const windowId = id as WindowCommandId | PanelCommandId;
-  if (ask.dry === true && WINDOW_PRESS_COMMANDS.includes(id))
-    return buttonOf(id, windowCommandRefusal(windowId));
   // A catalog command is offered only where its section is: the list's rule.
   if (isCatalogCommand(windowId) && !commandOffered(windowId, sections))
     return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.unknown(id) };
   const stopped = windowCommandRefusal(windowId);
   if (stopped !== null) return { ran: false, message: stopped };
+  if (target === "task" && ask.target !== undefined) {
+    const task = await taskNamed(ask.target);
+    if (!task)
+      return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.noTarget(target, ask.target) };
+    return goToPlace(target, task.id)
+      ? { ran: true, message: WINDOW_RUN_WORDS.ran }
+      : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
+  }
   if (target !== undefined && ask.target !== undefined) {
     const words = noPlaceWords(target, ask.target);
     if (words !== null) return { ran: false, message: words };
@@ -1161,16 +1174,15 @@ export function followShellCommands(): () => void {
   });
   // A command asked from outside the window answers by the ask's id.
   const stopRuns = window.infinitary.keyboard.onRunAsked(({ id, ask }) => {
-    let answer: WindowRunAnswer;
-    try {
-      answer = answerWindowRun(ask);
-    } catch (error) {
-      answer = {
-        ran: false,
-        message: String(error instanceof Error ? error.message : error).slice(0, 400),
-      };
-    }
-    void window.infinitary.keyboard.answerRun(id, answer).catch(() => {});
+    void answerWindowRun(ask)
+      .catch(
+        (error): WindowRunAnswer => ({
+          ran: false,
+          message: String(error instanceof Error ? error.message : error).slice(0, 400),
+        }),
+      )
+      .then((answer) => window.infinitary.keyboard.answerRun(id, answer))
+      .catch(() => {});
   });
   const stop = () => {
     stopCommands();

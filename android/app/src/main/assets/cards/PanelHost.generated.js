@@ -97002,37 +97002,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No release notes yet`;
   }
-  function refuseNoTasksToGoTo() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا توجد مهام للانتقال إليها`;
-      case "de":
-        return `Keine Aufgaben zum Wechseln`;
-      case "es":
-        return `No hay tareas a las que ir`;
-      case "fr":
-        return `Aucune tâche où aller`;
-      case "ja":
-        return `移動できるタスクがありません`;
-      case "ko":
-        return `이동할 작업이 없습니다`;
-      case "pt-BR":
-        return `Nenhuma tarefa para ir`;
-      case "ru":
-        return `Нет задач для перехода`;
-      case "vi":
-        return `Không có tác vụ để đi tới`;
-      case "zh-Hans":
-        return `没有可前往的任务`;
-      case "zh-Hant":
-        return `沒有可前往的任務`;
-      case "en-XA":
-        return `[Ñö ţášķš ţö ĝö ţö ~~~~~~]`;
-      case "ar-XB":
-        return `‮No tasks to go to‬`;
-    }
-    return `No tasks to go to`;
-  }
   function refuseNoTrailInABrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -210046,7 +210015,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoPanelsToGoTo,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
-    refuseNoTasksToGoTo,
     refuseNoTrailInABrowser,
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
@@ -216011,7 +215979,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoPanelsToGoTo": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
-    "refuseNoTasksToGoTo": [],
     "refuseNoTrailInABrowser": [],
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],

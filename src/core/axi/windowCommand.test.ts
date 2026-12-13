@@ -149,6 +149,19 @@ describe("infinitary-axi window", () => {
     expect(shut.text).toContain("Infinitary is not open on iphone.");
   });
 
+  it("commands exits 2 for a screen no screen has, with the core's words", async () => {
+    const { open } = connection({
+      "inf:window:commands": {
+        commands: [],
+        unknownScreen:
+          "toaster is not a screen: use here, a computer's name, iphone, phone:<name> or browser.",
+      },
+    });
+    const out = await run(open, ["window", "commands", "--on", "toaster"]);
+    expect(out.exitCode).toBe(2);
+    expect(out.text).toContain("toaster is not a screen");
+  });
+
   it("commands refuses --target, which only run takes", async () => {
     const { open, asked } = connection({});
     const out = await run(open, ["window", "commands", "--target", "x"]);

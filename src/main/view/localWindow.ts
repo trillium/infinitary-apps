@@ -12,6 +12,7 @@ import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc
 import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
+import { askOf } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { WindowScreens } from "./windowScreens";
 
@@ -87,28 +88,6 @@ const DOOR_RETRY_MS: readonly number[] = [
   500,
   1_000,
 ];
-
-/**
- * The ask the shell page or the web view's page hears for a window ask's
- * words: the command, whether to front it, the screen (`here` or `browser`)
- * and the target a go-to command goes to (`window-run-screens.md`).
- */
-function askOf(
-  asked: "inf:window:run" | "inf:window:commands",
-  args: readonly unknown[],
-): WindowRunAsk {
-  const screen =
-    args[asked === "inf:window:run" ? 2 : 0] === "browser" ? ({ screen: "browser" } as const) : {};
-  if (asked === "inf:window:commands") return { kind: "list", ...screen };
-  return {
-    kind: "run",
-    command: String(args[0]),
-    ...(args[1] === true ? { front: true } : {}),
-    ...(typeof args[3] === "string" ? { target: args[3] } : {}),
-    ...(args[4] === true ? { dry: true } : {}),
-    ...screen,
-  };
-}
 
 export class LocalWindow {
   private readonly link: Link;

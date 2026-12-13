@@ -156,7 +156,7 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## Commands
 
-A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page that spoke last, whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
+A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
 With no page connected the answer is `Infinitary is not open on a browser.` at once.
 A page that only watches takes the commands that navigate or view and a panel's, which only move what it already shows, and says `window run` cannot press or change from it for any other; a page with full reach runs them as the window does.
 

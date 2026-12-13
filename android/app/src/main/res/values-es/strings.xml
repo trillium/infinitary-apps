@@ -4581,7 +4581,6 @@
     <string name="refuseNoPanelsToGoTo">No hay paneles a los que ir</string>
     <string name="refuseNoPictureIsOpen">Abre primero una imagen o un archivo de una tarjeta</string>
     <string name="refuseNoReleaseNotesYet">Aún no hay notas de la versión</string>
-    <string name="refuseNoTasksToGoTo">No hay tareas a las que ir</string>
     <string name="refuseNoTrailInABrowser">Solo la ventana de Infinitary guarda un historial de interacciones</string>
     <string name="refuseNoUpdateIsAvailable">No hay ninguna actualización disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Ninguna actualización está guardando trabajo ahora</string>

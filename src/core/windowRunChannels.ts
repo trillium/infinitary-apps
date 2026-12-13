@@ -1,5 +1,4 @@
 import { isPhoneSystem } from "@shared/deviceNames";
-import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import {
   BROWSER_SCREEN,
   HERE_SCREEN,
@@ -14,7 +13,7 @@ import {
 } from "@shared/windowRun";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { contractChange } from "./connection/contractChanges";
-import type { ViewWindows } from "./viewWindows";
+import { NoWindow, type ViewWindows } from "./viewWindows";
 
 /** A window or phone that takes a run for a target or another screen (`window-run-screens.md`). */
 export const WINDOW_RUN_SCREENS = contractChange("window-run-screens");
@@ -79,18 +78,13 @@ export function resolveScreen(
   return { device: { deviceId: computer.id, name: computer.name }, label: word };
 }
 
-/** A screen that is not connected, in the words of the one answer the caller reads. */
-function closed(screen: Screen): WindowRunResult {
-  return { ran: false, why: "closed", message: WINDOW_RUN_WORDS.notOpen(screen.label) };
-}
-
-function absent(error: unknown, screen: Screen): boolean {
-  const said = error instanceof Error ? error.message : "";
-  return (
-    screen.device.deviceId === "" ||
-    said === WINDOW_ASK_WORDS.noWindow(screen.device.name) ||
-    said === WINDOW_RUN_WORDS.noPage
-  );
+/** Why a screen was not reached, in words, or null when the error is another's. */
+function notReached(error: unknown, screen: Screen): string | null {
+  if (screen.device.deviceId === "") return WINDOW_RUN_WORDS.notOpen(screen.label);
+  if (error instanceof NoWindow) return WINDOW_RUN_WORDS.notReached(screen.label);
+  if (error instanceof Error && error.message === WINDOW_RUN_WORDS.noPage)
+    return WINDOW_RUN_WORDS.notOpen(screen.label);
+  return null;
 }
 
 /**
@@ -149,7 +143,8 @@ export function windowRunChannels(
           return { ran: false, why: "unknown", message: error.message };
         throw error;
       }
-      if (screen.device.deviceId === "") return closed(screen);
+      if (screen.device.deviceId === "")
+        return { ran: false, why: "closed", message: WINDOW_RUN_WORDS.notOpen(screen.label) };
       try {
         const { result } = await viewWindows.ask(
           screen.device,
@@ -160,12 +155,19 @@ export function windowRunChannels(
         );
         return windowRunResultSchema.parse(result);
       } catch (error) {
-        if (absent(error, screen)) return closed(screen);
+        const words = notReached(error, screen);
+        if (words !== null) return { ran: false, why: "closed", message: words };
         throw error;
       }
     },
     "inf:window:commands": async (on?: string) => {
-      const screen = screenOf(on);
+      let screen: Screen;
+      try {
+        screen = screenOf(on);
+      } catch (error) {
+        if (error instanceof UnknownScreen) return { commands: [], unknownScreen: error.message };
+        throw error;
+      }
       if (screen.device.deviceId === "") throw new Error(WINDOW_RUN_WORDS.notOpen(screen.label));
       try {
         const { result } = await viewWindows.ask(
@@ -177,7 +179,8 @@ export function windowRunChannels(
         );
         return windowCommandsSchema.parse(result);
       } catch (error) {
-        if (absent(error, screen)) throw new Error(WINDOW_RUN_WORDS.notOpen(screen.label));
+        const words = notReached(error, screen);
+        if (words !== null) throw new Error(words);
         throw error;
       }
     },

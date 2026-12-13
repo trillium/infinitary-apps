@@ -919,12 +919,13 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
     if (args.flags["--front"] === true) invalid("--front belongs to window run");
     // i18n-exempt: a terminal command's answer, never shown in the window
     if (args.flags["--target"] !== undefined) invalid("--target belongs to window run");
-    const { commands } = await read<WindowCommands>(
+    const { commands, unknownScreen } = await read<WindowCommands>(
       connection,
       "window",
       "inf:window:commands",
       on ? [on] : [],
     );
+    if (unknownScreen !== undefined) invalid(unknownScreen);
     return printed(
       args,
       listed(

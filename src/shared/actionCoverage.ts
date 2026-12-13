@@ -455,7 +455,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:window:run": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "Runs one of this computer's window commands for a program the captain runs; a window's own act, never a setting",
+    "Runs one of a screen's window commands for a program the captain runs; a window's own act, never a setting",
   ],
   "inf:window:front": [
     "window",

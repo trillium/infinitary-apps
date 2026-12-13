@@ -111,6 +111,8 @@ export type WindowCommandRow = z.infer<typeof windowCommandRowSchema>;
 
 export const windowCommandsSchema = z.strictObject({
   commands: z.array(windowCommandRowSchema).max(2000),
+  /** Said by the core, never a screen, when `--on` names no screen: the caller's mistake (exit 2). */
+  unknownScreen: z.string().max(400).optional(),
 });
 export type WindowCommands = z.infer<typeof windowCommandsSchema>;
 
@@ -129,12 +131,16 @@ export const WINDOW_RUN_WORDS = {
   noTarget: (kind: WindowTargetKind, target: string) =>
     `No ${kind} is named ${target}. window run goes to one by its ${TARGET_NAMES[kind]}.`,
   notOpen: (screen: string) => `Infinitary is not open on ${screen}.`,
+  notReached: (screen: string) =>
+    `Infinitary is not open on ${screen}, or the window there is from before it could be asked this.`,
   severalPhones: (screen: string) =>
     `More than one phone is connected, so ${screen} is not one: use phone:<name>.`,
   noScreen: (screen: string) =>
     `${screen} is not a screen: use here, a computer's name, iphone, phone:<name> or browser.`,
   watchOnly: (id: string) =>
     `${id} presses or changes something, and this browser page only watches. Open it with full reach, or run it on another screen.`,
+  notAPress: (id: string) =>
+    `${id} presses no card button, so a dry run says nothing and runs nothing.`,
   wouldPress: "would press",
   noPage: "Infinitary's window has no page to run it in now. Open the window, then try again.",
   noAnswer: "Infinitary's window did not answer in time, so the command may or may not have run.",

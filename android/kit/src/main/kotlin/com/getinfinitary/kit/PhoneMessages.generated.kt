@@ -3924,7 +3924,6 @@ object PhoneMessages {
     fun `refuseNoPanelsToGoTo`(): String = PhoneWords.format("refuseNoPanelsToGoTo", listOf())
     fun `refuseNoPictureIsOpen`(): String = PhoneWords.format("refuseNoPictureIsOpen", listOf())
     fun `refuseNoReleaseNotesYet`(): String = PhoneWords.format("refuseNoReleaseNotesYet", listOf())
-    fun `refuseNoTasksToGoTo`(): String = PhoneWords.format("refuseNoTasksToGoTo", listOf())
     fun `refuseNoTrailInABrowser`(): String = PhoneWords.format("refuseNoTrailInABrowser", listOf())
     fun `refuseNoUpdateIsAvailable`(): String = PhoneWords.format("refuseNoUpdateIsAvailable", listOf())
     fun `refuseNoUpdateIsSavingWorkNow`(): String = PhoneWords.format("refuseNoUpdateIsSavingWorkNow", listOf())

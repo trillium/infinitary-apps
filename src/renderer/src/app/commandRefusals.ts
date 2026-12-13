@@ -31,7 +31,6 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
-import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
@@ -403,7 +402,7 @@ const REFUSALS: Readonly<
   "project-focus.clear": (_s, facts) =>
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
-  "tasks.go-to": () => (boardOnScreen()?.tasks.length ? null : m.refuseNoTasksToGoTo()),
+  "tasks.go-to": () => null,
   "panels.go-to": () => (pluginHost.sidePanels.list().length > 0 ? null : m.refuseNoPanelsToGoTo()),
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,

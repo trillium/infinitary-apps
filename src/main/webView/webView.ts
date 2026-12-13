@@ -179,7 +179,7 @@ export type WebView = {
   token: string;
   reach: WebViewReach;
   /**
-   * The page that spoke last, for a window command asked for the browser
+   * The page the person used last, for a window command asked for the browser
    * (`window run --on browser`); undefined while no page is connected.
    */
   activePage(): { page: WebViewRunPage; reach: WebViewReach } | undefined;
@@ -674,8 +674,11 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       }
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (!welcomed) return void ws.close(4401, "Hello first.");
-      const page = pages.get(ws);
-      if (page) page.spoke = Date.now();
+      if (asked.kind === "active") {
+        const page = pages.get(ws);
+        if (page) page.spoke = Date.now();
+        return;
+      }
       if (asked.kind === "log") return report(asked.page, asked.entries);
       void answer(asked.id, asked.channel, asked.args);
     });

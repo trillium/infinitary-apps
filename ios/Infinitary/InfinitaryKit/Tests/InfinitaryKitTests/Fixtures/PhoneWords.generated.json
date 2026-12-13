@@ -2913,7 +2913,6 @@
   {"said":{"m":"refuseNoPanelsToGoTo"},"words":"No panels to go to"},
   {"said":{"m":"refuseNoPictureIsOpen"},"words":"Open a picture or a file in a card first"},
   {"said":{"m":"refuseNoReleaseNotesYet"},"words":"No release notes yet"},
-  {"said":{"m":"refuseNoTasksToGoTo"},"words":"No tasks to go to"},
   {"said":{"m":"refuseNoTrailInABrowser"},"words":"Only Infinitary's window keeps an interaction trail"},
   {"said":{"m":"refuseNoUpdateIsAvailable"},"words":"No update is available"},
   {"said":{"m":"refuseNoUpdateIsSavingWorkNow"},"words":"No update is saving work now"},

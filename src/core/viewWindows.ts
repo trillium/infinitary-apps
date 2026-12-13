@@ -34,6 +34,9 @@ type Waiting = {
  * does not answer in time may or may not have made the change, and the caller
  * says so.
  */
+/** The window asked has no live connection that lists this ask. */
+export class NoWindow extends Error {}
+
 export class ViewWindows {
   private readonly waiting = new Map<string, Waiting>();
 
@@ -90,7 +93,7 @@ export class ViewWindows {
       )
     ) {
       this.waiting.delete(asked.id);
-      throw new Error(WINDOW_ASK_WORDS.noWindow(window.name));
+      throw new NoWindow(WINDOW_ASK_WORDS.noWindow(window.name));
     }
     const answer = await answered;
     if (!answer) throw new Error(WINDOW_ASK_WORDS.noAnswer(window.name));

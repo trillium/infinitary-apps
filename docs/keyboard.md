@@ -68,7 +68,7 @@ Each command in `KEYBOARD_COMMANDS` has:
 - a scope, where it works (below), and for a window command who runs it: the main process itself, or the shell page it tells (`runs`);
 - a repeat rule: whether a held key runs it again or only the first press does;
 - a risk, what running it may change: `view` (how the window looks), `edit` (the focused field's words), `navigate` (where focus is and what the window shows, with nothing saved) or `close` (a card it closes).
-  A navigate command that changes saved or running state or writes a file goes in `STATE_CHANGES` (`src/shared/windowRun.ts`), which `infinitary-axi window run` refuses;
+  `infinitary-axi window run` takes every one of them (`docs/keyboard.md`, "From outside the window");
 - its default keys, the first of which a menu and a hint show; a window command may have none and is then chosen by name in command search.
 - optionally other words command search finds it by (`searchWords`), the words a person might type for it that its label does not hold.
 - optionally the Settings section it acts in (`section`), which this build may not offer: command search and Keyboard settings list it only where that section shows (`commandOffered`, read from the shell's `devicesShown` and `secretsShown`), and it is refused anywhere else.
@@ -845,7 +845,7 @@ A main-process command chosen there (a size step) is asked of the main process b
 - **Never the crew's.**
   The verb is the person's own command (`docs/axi-commands.md`, "Never the crew's"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
 - **Older sides.**
-  A window or phone that does not list `window-run-screens` is never asked a screen or a target (`src/shared/contract-changes/window-run-screens.md`); it takes the command alone.
+  A window or phone that does not list `window-run-screens` is never asked a screen, a target or a dry ask, and is never asked at all: the caller is told Infinitary is not open there, or that its window is from before it could be asked this (`src/shared/contract-changes/window-run-screens.md`).
 
 ## Two-key shortcuts
 

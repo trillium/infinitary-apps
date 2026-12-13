@@ -4416,7 +4416,6 @@
     <string name="refuseNoPanelsToGoTo">Keine Bereiche zum Wechseln</string>
     <string name="refuseNoPictureIsOpen">Öffne zuerst ein Bild oder eine Datei in einer Karte</string>
     <string name="refuseNoReleaseNotesYet">Noch keine Versionshinweise</string>
-    <string name="refuseNoTasksToGoTo">Keine Aufgaben zum Wechseln</string>
     <string name="refuseNoTrailInABrowser">Nur das Fenster von Infinitary führt einen Interaktionsverlauf</string>
     <string name="refuseNoUpdateIsAvailable">Kein Update verfügbar</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Gerade sichert kein Update Arbeit</string>

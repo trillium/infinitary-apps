@@ -955,6 +955,7 @@ export class Shell {
         ? { dial: (grant) => dialHome(grant, homeDialOptions(workDir, grant)) }
         : {}),
       ...this.tailscale.viewOptions(),
+      ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
       joined: store,
       lookStore: this.options.joined,
       record,

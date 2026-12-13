@@ -83,6 +83,7 @@ import {
   type WindowKeyReminders,
 } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS, windowAskSchema } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
 import {
   type DeviceWorkSetup,
   deviceWorkSetupSchema,
@@ -92,6 +93,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
+import { askOf } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -387,6 +389,8 @@ export type ViewBackendOptions = {
   onSetUpWork?: () => void;
   /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** A window command the first mate asks of this Mac's window, answered by its shell page (`../windowRuns.ts`). */
+  windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
    * version"): no window of it in front and none holding words not yet sent.
@@ -689,9 +693,13 @@ export class ViewBackend {
                       options.reachDial ?? pinnedReach,
                       options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
                     )
-                  : WINDOW_ONLY_CHANNELS.has(asked)
-                    ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                    : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                  : asked === "inf:window:run" || asked === "inf:window:commands"
+                    ? options.windowRuns
+                      ? options.windowRuns(askOf(asked, args))
+                      : Promise.reject(new Error(WINDOW_RUN_WORDS.noPage))
+                    : WINDOW_ONLY_CHANNELS.has(asked)
+                      ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                      : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.

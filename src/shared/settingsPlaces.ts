@@ -272,6 +272,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsSubscriptionsPersonalResourcesTitle,
   },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   {
     section: "subscriptions",
     item: "cost-limit",

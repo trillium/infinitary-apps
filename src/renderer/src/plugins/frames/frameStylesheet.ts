@@ -599,18 +599,41 @@ export const FRAME_BASE_STYLE = `
   [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::before, [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::after {
     white-space: normal; max-width: 100%;
   }
-  /* A narrow plane's cells are too slim for a pill or a ring: a tag becomes
-     small words beside the option's, broken only between words, and a pick
-     shows by its accent border alone. */
-  [data-inf-tradeoff-plane] { container-type: inline-size; }
+  /* Each heading's level on a listed option: its name, then three pips
+     filled up to the level, the recommended option's in the accent. */
+  [data-inf-tradeoff-levels] { display: none; }
+  [data-inf-tradeoff-level] {
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; color: var(--fg-3);
+  }
+  [data-inf-tradeoff-level] > i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); }
+  [data-inf-tradeoff-level] > i:first-of-type { margin-inline-start: var(--space-1); }
+  [data-inf-tradeoff-level] > i:first-of-type, [data-inf-tradeoff-level="medium"] > i:nth-of-type(2),
+  [data-inf-tradeoff-level="high"] > i { background: var(--fg-2); }
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-level] > i:first-of-type,
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-level="medium"] > i:nth-of-type(2),
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-level="high"] > i { background: var(--accent); }
+  /* A plane too narrow for three readable columns, as on a phone, lists its
+     options instead, one under another in the order the plane reads them,
+     each the card's width at the body's size with its pill tags, each pill
+     whole on its line as on an option row, and each heading's level under
+     its words. The ring hangs in the indent, as an
+     option row's radio does, so wrapped words and the levels start under
+     the first word. */
+  [data-inf-tradeoff-chart="scatter"] { container-type: inline-size; }
   @container (max-width: 480px) {
-    [data-inf-tradeoff-cell] > [data-inf-tradeoff-pick] { padding: var(--space-1); }
-    [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::before, [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::after {
-      padding: 0; border: 0; background: none; font-size: 10px;
+    [data-inf-tradeoff-axis] { display: none; }
+    [data-inf-tradeoff-plane] { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; border: 0; }
+    [data-inf-tradeoff-cell] { display: contents; }
+    [data-inf-tradeoff-cell] > [data-inf-tradeoff-pick] {
+      padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 11px + var(--space-1));
+      font-size: var(--text-base);
     }
-    [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::before { display: inline; white-space: nowrap; }
-    [data-inf-tradeoff-cell] [data-inf-tradeoff-ring] { display: none; }
-    [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::after { display: block; margin: 0; }
+    [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::before, [data-inf-tradeoff-cell] [data-inf-tradeoff-words]::after {
+      white-space: nowrap;
+    }
+    [data-inf-tradeoff-cell] [data-inf-tradeoff-ring] { margin-inline-start: calc(-11px - var(--space-1)); }
+    [data-inf-tradeoff-levels] { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); }
   }
   [data-inf-tradeoff-recommended][data-inf-tradeoff-pick], [data-inf-tradeoff-default][data-inf-tradeoff-pick] { border-color: var(--accent-dim); }
   [data-inf-tradeoff-pick][data-inf-tradeoff-picked] { border-color: var(--accent); color: var(--fg-1); }

@@ -256,6 +256,45 @@ async function raiseSurveyQuestions(core: Core, preview: boolean) {
   return { title, questions };
 }
 
+/**
+ * The captain's report of a review card on the iPhone whose tradeoff chart
+ * was "extremely large, too large for the graph it shows and the item
+ * choices as small in comparison": a decision asking one question with a
+ * two-heading tradeoff table of three options, one As built and one
+ * Recommended, then its Something else row. Answers the card's title, the
+ * question's legend and the Something else row's words.
+ */
+async function raiseTradeoffCard(core: Core) {
+  await clearPhoneCards(core);
+  const title = "Review of the gauge reader: one choice waits";
+  const question = "How should the gauge reader be tried before merge?";
+  const other = "Something else";
+  core.services.supervisor.addFirstmateCard({
+    id: "phone-tradeoff-card",
+    title,
+    body: `<p>The review left one choice open: how the tide gauge's new reader is tried before it merges.</p>
+      <fieldset><legend>${question}</legend>
+      <label><input type="radio" name="trial" value="switch" required data-inf-current> Switch the server to the branch build, as planned</label>
+      <label><input type="radio" name="trial" value="load" required data-inf-recommended> Load only the new reader to try it; install it after merge</label>
+      <label><input type="radio" name="trial" value="checks" required> Merge on the build checks; check the server after merge</label>
+      <label><input type="radio" name="trial" value="other" required data-inf-write-in> ${other}</label>
+      <table data-inf-tradeoff>
+      <tr><td></td><th>Reliability</th><th>Assurance</th></tr>
+      <tr data-inf-option="switch"><td>Switch the server</td><td data-inf-level="low">the server runs a branch build</td><td data-inf-level="high">tried live before merge</td></tr>
+      <tr data-inf-option="load"><td>Load only the reader</td><td data-inf-level="high">the server stays as it is</td><td data-inf-level="medium">the reader tried alone</td></tr>
+      <tr data-inf-option="checks"><td>Merge on checks</td><td data-inf-level="high">nothing changes before merge</td><td data-inf-level="low">tried only after merge</td></tr>
+      </table></fieldset>
+      <p>Recommended: load only the reader; the server stays up while the reader is tried.</p>`,
+    actions: [
+      { id: "send", label: "Send my choice", default: true },
+      { id: "wait", label: "Not now" },
+    ],
+  });
+  core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  core.services.supervisor.cards.flushBroadcast();
+  return { title, question, other };
+}
+
 async function raiseSurveyPreviewSettings(core: Core) {
   await clearPhoneCards(core);
   const title = "Try a harbour chart scale";
@@ -314,6 +353,7 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "question-card": (core) => raiseSurveyQuestions(core, false),
   "preview-question-card": (core) => raiseSurveyQuestions(core, true),
   "preview-settings-card": raiseSurveyPreviewSettings,
+  "tradeoff-card": raiseTradeoffCard,
   "batch-setup-card": raiseBatchSetupCard,
   "task-files-fixture": (core) => raiseTaskFiles(core, clearPhoneCards),
 };

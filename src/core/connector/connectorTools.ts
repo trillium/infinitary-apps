@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { CARD_WRITTEN_MAX } from "@shared/cardAnswers";
+import type { QuestionReading } from "@shared/cardQuestions";
 import type { CardAction, PastCard } from "@shared/cards";
 import {
   type ChatTagKind,
@@ -9,7 +11,7 @@ import {
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
-import { plainWords, questionFormsOf } from "../axi/cardWords";
+import { plainWords } from "../axi/cardWords";
 import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
@@ -175,6 +177,7 @@ function cardDetail(card: Card, full: boolean): Record<string, unknown> {
         kind: one.kind,
         options: one.options.map((option) => option.value),
         writeIn: one.writeIn,
+        ...(one.multiple ? { multiple: true } : {}),
         required: one.required,
         ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
         ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
@@ -226,14 +229,16 @@ function heldBack(allowed: Allowed): string {
   ].join(" ");
 }
 
+/** A question's options by the numbers a chat picks them with, which are exactly the values a press accepts. */
+function numbered(question: QuestionReading): string {
+  return question.options.map((option, index) => `${index + 1} ${option.value}`).join(", ");
+}
+
 /** What a chat shows for one card: its title, buttons by number and its questions. */
 function cardLine(tag: string, card: Card): string {
   const buttons = (card.actions ?? []).map((one, index) => `${index + 1} ${one.label}`).join(" · ");
-  const questions = questionFormsOf(card.body)
-    .map(
-      (one) =>
-        `${one.name}${one.options.length > 0 ? `: ${one.options.map((option, index) => `${index + 1} ${option}`).join(", ")}` : ""}`,
-    )
+  const questions = askedOf(card.body)
+    .map((one) => `${one.name}${one.options.length > 0 ? `: ${numbered(one)}` : ""}`)
     .join("; ");
   return `${tag} ${card.title}\n${cutText(plainWords(card.body), 600)}${buttons ? `\nButtons: ${buttons}` : ""}${questions ? `\nQuestions: ${questions}` : ""}`;
 }
@@ -260,12 +265,16 @@ export class ConnectorTools {
     return card;
   }
 
+  /** How a card the app closed ended, or undefined when it never closed it. */
+  private async endedOf(id: string): Promise<Record<string, unknown> | undefined> {
+    return endedState((await this.host.dispatch("inf:cards:past", [id])) as PastCard | null);
+  }
+
   /** The card as it stands now: open with its version, or closed with how it ended. */
   private async stateOf(id: string): Promise<Record<string, unknown>> {
     const open = (await this.cards()).find((one) => one.id === id);
     if (open) return { state: "open", ...cardDetail(open, false) };
-    const past = (await this.host.dispatch("inf:cards:past", [id])) as PastCard | null;
-    return endedState(past) ?? { state: "closed" };
+    return (await this.endedOf(id)) ?? { state: "closed" };
   }
 
   /**
@@ -276,9 +285,7 @@ export class ConnectorTools {
   private async cardAt(id: string, version: string): Promise<Card> {
     const open = (await this.cards()).find((one) => one.id === id);
     if (!open) {
-      const ended = endedState(
-        (await this.host.dispatch("inf:cards:past", [id])) as PastCard | null,
-      );
+      const ended = await this.endedOf(id);
       if (ended)
         throw new ToolConflict(
           `Card ${id} closed since you read it, so nothing was pressed`,
@@ -528,12 +535,12 @@ export class ConnectorTools {
       if (tag.version === undefined)
         throw new ToolRefused(`${tag.tag} is not a card message, so it has no button to press`);
       const answers = tag.answers ?? [];
-      const missing = questionFormsOf(open.body).filter(
+      const missing = askedOf(open.body).filter(
         (one) => one.required && !answers.some((given) => given.name === one.name),
       );
       if (missing.length > 0 && !chosen.until)
         throw new ToolRefused(
-          `${tag.tag} needs an answer first; send "${tag.tag} <question> <option number>" for: ${missing.map((one) => `${one.name} (${one.options.map((option, index) => `${index + 1} ${option}`).join(", ")})`).join("; ")}`,
+          `${tag.tag} needs an answer first; send "${tag.tag} <question> <option number>" for: ${missing.map((one) => `${one.name} (${numbered(one)})`).join("; ")}`,
         );
       return this.press(caller, {
         card: open.id,
@@ -543,17 +550,15 @@ export class ConnectorTools {
       });
     }
     const question = /^(\S+)\s+(\d+(?:\s*,\s*\d+)*)$/.exec(rest);
-    const form = question
-      ? questionFormsOf(open.body).find((one) => one.name === question[1])
-      : undefined;
+    const form = question ? askedOf(open.body).find((one) => one.name === question[1]) : undefined;
     if (question && form) {
       const values = (question?.[2] ?? "")
         .split(",")
-        .map((one) => form.options[Number(one.trim()) - 1])
+        .map((one) => form.options[Number(one.trim()) - 1]?.value)
         .filter((one): one is string => one !== undefined);
       if (values.length === 0)
         throw new ToolRefused(
-          `${question[1]} has no option ${question[2]}; options: ${form.options.map((one, index) => `${index + 1} ${one}`).join(", ")}`,
+          `${question[1]} has no option ${question[2]}; options: ${numbered(form)}`,
         );
       this.store.keepAnswer(service, channel, tag.tag, { name: form.name, values });
       return {
@@ -746,7 +751,7 @@ export class ConnectorTools {
         ability: "answer",
         description: (allowed) =>
           [
-            "Press a button on a card as the window's footer click does: name the version card gave, answer questions by name with the option values card lists (written for a Something else row), and add the card's field as words, files and pictures.",
+            `Press a button on a card as the window's footer click does: name the version card gave, answer questions by name with the option values card lists, one value unless card marks the question multiple (written, up to ${CARD_WRITTEN_MAX} characters, for a Something else row), and add the card's field as words, files and pictures.`,
             "A question you leave out sends what the window sends untouched: what it arrives picked or prefilled with, or the Default of an optional question with a recommended option. The default button waits until every required question has an answer; another button sends what there is. Not until is a button like any other.",
             "Answers with now, the card as it stands after the press: open with its new version, or closed with how it ended and the answers recorded. A card redrawn or closed since you read it is not pressed; the answer is a version conflict carrying the card as it is now.",
             heldBack(allowed),

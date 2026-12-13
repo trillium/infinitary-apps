@@ -167,6 +167,8 @@ export type QuestionReading = {
   kind: string;
   required: boolean;
   writeIn: boolean;
+  /** It takes more than one value: checkboxes, or a select written `multiple`. */
+  multiple: boolean;
   options: QuestionOption[];
   prefilled: string[];
 };
@@ -201,6 +203,7 @@ export function questionReadings(body: string): QuestionReading[] {
       kind,
       required: false,
       writeIn: false,
+      multiple: false,
       options: [],
       prefilled: [],
     };
@@ -221,6 +224,8 @@ export function questionReadings(body: string): QuestionReading[] {
         if (["submit", "button", "reset", "image", "file"].includes(type)) continue;
         const entry = question(name, type);
         if (attrs.required !== undefined) entry.required = true;
+        if (type === "checkbox" || (type === "select" && attrs.multiple !== undefined))
+          entry.multiple = true;
         if (type === "radio" || type === "checkbox") {
           if (hasHook(attrs, "write-in")) {
             entry.writeIn = true;

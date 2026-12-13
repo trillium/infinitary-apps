@@ -503,6 +503,71 @@ describe("pressing a card", () => {
       expect(pressed).toEqual([]);
     });
 
+    it("sends blank written words as none, trims written words and refuses words past what a Something else row holds", async () => {
+      cards[0] = {
+        ...(cards[0] as (typeof cards)[number]),
+        body: `<fieldset><legend>Which bucket?</legend>
+<label><input type="radio" name="bucket" value="new" required> The new bucket</label>
+<label><input type="radio" name="bucket" value="other" required data-inf-write-in> Something else</label>
+</fieldset>`,
+      };
+      const connector = await connected();
+      const press = (written: string) =>
+        call(connector, "chatbot", "choose", {
+          card: "card-export",
+          version: "o1/l1",
+          button: "start",
+          answers: [{ name: "bucket", values: [], written }],
+        });
+      const blank = await press("   ");
+      expect(blank.content[0].text).toContain("waits for an answer to bucket");
+      // The window's Something else field holds 500 characters (CARD_WRITTEN_MAX, frameFormScript.ts).
+      const long = await press("x".repeat(501));
+      expect(long.content[0].text).toContain("run past 500 characters");
+      expect(pressed).toEqual([]);
+
+      await press("  the archive bucket  ");
+      expect(pressed[0]?.chrome).toEqual({
+        answers: [{ name: "bucket", values: [], changed: true, written: "the archive bucket" }],
+      });
+    });
+
+    it("takes one value on a single select or a text field, and marks a multiple select multiple", async () => {
+      cards[0] = {
+        ...(cards[0] as (typeof cards)[number]),
+        body: `<label>Region <select name="region"><option value="">Choose</option><option value="eu">Europe</option><option value="us">United States</option></select></label>
+<label>Teams <select name="teams" multiple><option value="web">Web</option><option value="data">Data</option></select></label>
+<label>Run name <input type="text" name="run_name"></label>`,
+      };
+      const connector = await connected();
+      const press = (name: string, values: string[]) =>
+        call(connector, "chatbot", "choose", {
+          card: "card-export",
+          version: "o1/l1",
+          button: "later",
+          answers: [{ name, values }],
+        });
+      expect((await press("region", ["eu", "us"])).content[0].text).toContain(
+        "region takes one value",
+      );
+      expect((await press("run_name", ["a", "b"])).content[0].text).toContain(
+        "run_name takes one value",
+      );
+      expect(pressed).toEqual([]);
+      expect((await press("teams", ["web", "data"])).isError).toBeUndefined();
+
+      const read = JSON.parse(
+        (await call(connector, "chatbot", "card", { card: "card-export" })).content[0].text,
+      );
+      expect(
+        read.questions.map((one: { name: string; multiple?: true }) => [one.name, one.multiple]),
+      ).toEqual([
+        ["region", undefined],
+        ["teams", true],
+        ["run_name", undefined],
+      ]);
+    });
+
     it("lists each question's recommended and prefilled answers, and marks a button only the window presses", async () => {
       cards[0]?.actions.push({
         id: "settings",
@@ -680,6 +745,31 @@ describe("chat channels without threads", () => {
     expect([button.isError, answer.isError]).toEqual([true, true]);
     expect(pressed).toEqual([]);
     expect(replies).toEqual([["card-ship", { text: "wait, staging" }]]);
+  });
+
+  // FORK-453's review: a chat numbered a Something else row as an option, which a press then refused.
+  it("numbers only the options a press accepts, never a Something else row", async () => {
+    cards[0] = {
+      ...(cards[0] as (typeof cards)[number]),
+      body: `<fieldset><legend>Where should it go?</legend>
+<label><input type="radio" name="where" value="staging"> staging</label>
+<label><input type="radio" name="where" value="prod"> prod</label>
+<label><input type="radio" name="where" value="other" data-inf-write-in> Something else</label>
+</fieldset>`,
+    };
+    const connector = await chat();
+    const first = JSON.parse(
+      text(await call(connector, "chatbot", "chat_updates", { channel: "room" })),
+    );
+    expect(first.items[0].text).toMatch(/Questions: where: 1 staging, 2 prod$/);
+    const third = await call(connector, "chatbot", "chat_send", {
+      channel: "room",
+      words: "C1 where 3",
+    });
+    expect(third.content[0].text).toContain("where has no option 3");
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 where 2" });
+    await call(connector, "chatbot", "chat_send", { channel: "room", words: "C1 1" });
+    expect(pressed).toMatchObject([{ chrome: { answers: [{ name: "where", values: ["prod"] }] } }]);
   });
 
   it("asks only for the questions a card marks required before a button press", async () => {

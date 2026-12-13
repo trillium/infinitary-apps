@@ -1,3 +1,4 @@
+import { CARD_WRITTEN_MAX, withAnythingElse } from "@shared/cardAnswers";
 import { type QuestionReading, questionReadings } from "@shared/cardQuestions";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer } from "@shared/cards";
 
@@ -12,8 +13,11 @@ export type GivenAnswer = { name: string; values: string[]; written?: string };
 
 /** The questions a program may answer: every named control but a hidden field, which the window never lets anyone change. */
 export function askedOf(body: string): QuestionReading[] {
-  return questionReadings(body).filter((one) => one.kind !== "hidden");
+  return answerable(questionReadings(body));
 }
+
+const answerable = (readings: readonly QuestionReading[]): QuestionReading[] =>
+  readings.filter((one) => one.kind !== "hidden");
 
 const sameValues = (one: readonly string[], other: readonly string[]): boolean =>
   JSON.stringify([...one].sort()) === JSON.stringify([...other].sort());
@@ -24,8 +28,9 @@ const sameValues = (one: readonly string[], other: readonly string[]): boolean =
  * it holds untouched, and a skippable one (optional, with a recommended
  * option, nothing picked) its Default marked skipped. `missing` names each
  * required question still without an answer, which holds the default button
- * as the window holds it. A value the question does not offer, or words for
- * a question with no Something else row, are refused, since the window
+ * as the window holds it. A value the question does not offer, words for a
+ * question with no Something else row or past what that row holds, and more
+ * than one value on a question that takes one are refused, since the window
  * cannot send them.
  */
 export function windowAnswers(
@@ -34,7 +39,7 @@ export function windowAnswers(
   words: string | undefined,
 ): { answers: CardAnswer[]; missing: string[] } | { refusal: string } {
   const readings = questionReadings(card.body);
-  const asked = new Map(askedOf(card.body).map((one) => [one.name, one]));
+  const asked = new Map(answerable(readings).map((one) => [one.name, one]));
   const picks = new Map<string, GivenAnswer>();
   // The card's field outranks an answer named anything_else, as the window's withAnythingElse has it.
   let field = words;
@@ -50,6 +55,13 @@ export function windowAnswers(
       };
     // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
     if (picks.has(one.name)) return { refusal: `Answer ${one.name} once, with all its values` };
+    // The window trims a Something else row's words, and sends blank words as none.
+    const written = one.written?.trim() || undefined;
+    if (written !== undefined && written.length > CARD_WRITTEN_MAX)
+      // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
+      return {
+        refusal: `${one.name}'s written words run past ${CARD_WRITTEN_MAX} characters, the most a Something else row holds`,
+      };
     const offered = question.options.map((option) => option.value);
     if (offered.length > 0 || question.writeIn) {
       const unknown = one.values.find((value) => !offered.includes(value));
@@ -59,15 +71,15 @@ export function windowAnswers(
           refusal: `${unknown} is not an option of ${one.name}; options: ${offered.join(", ") || "none"}${question.writeIn ? ", or your own words as written" : ""}`,
         };
     }
-    if (one.written !== undefined && !question.writeIn)
+    if (written !== undefined && !question.writeIn)
       // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
       return {
         refusal: `${one.name} has no Something else row, so it takes no written words; ${offered.length > 0 ? `pick from ${offered.join(", ")}` : "give the words as its value"}`,
       };
-    if (question.kind === "radio" && one.values.length + (one.written === undefined ? 0 : 1) > 1)
+    if (!question.multiple && one.values.length + (written === undefined ? 0 : 1) > 1)
       // i18n-exempt: a refusal goes back to the connected program in English, as the tools' own words do
-      return { refusal: `${one.name} takes one option` };
-    picks.set(one.name, one);
+      return { refusal: `${one.name} takes one value` };
+    picks.set(one.name, { name: one.name, values: one.values, ...(written ? { written } : {}) });
   }
   const answers: CardAnswer[] = [];
   const missing: string[] = [];
@@ -119,7 +131,5 @@ export function windowAnswers(
     const answered = answer.values.length > 0 || answer.written !== undefined;
     if (question.required && !answer.skipped && !answered) missing.push(question.name);
   }
-  if (field?.trim())
-    answers.push({ name: ANYTHING_ELSE_ANSWER, values: [], changed: true, written: field.trim() });
-  return { answers, missing };
+  return { answers: withAnythingElse(answers, field ?? ""), missing };
 }

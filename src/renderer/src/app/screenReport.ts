@@ -138,6 +138,9 @@ export function startScreenReport(
     // A press's release sent while the link was down is never sent again: a
     // press still drawn would leave the card's buttons waiting until it leaves.
     if (Object.keys(get().programPresses).length > 0) set({ programPresses: {} });
+    // Asked only over a loaded stack, as ./cardDrafts.ts asks: before it a view may not yet
+    // know it is one, and would ask its home a healthcheck it never answers views.
+    if (!get().cardsSnapshotLoaded) return;
     try {
       keeps = await homeKeepsScreens();
     } catch {

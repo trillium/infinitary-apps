@@ -129,6 +129,7 @@ describe("a window's report of its front card", () => {
     });
     useShellStore.setState({ thisMac: HOME });
     state().applyCards([RELEASE, DEPLOY]);
+    useShellStore.setState({ cardsSnapshotLoaded: true });
     stop = startScreenReport(state, useShellStore.setState, useShellStore.subscribe);
     return { reported, hear: (show: ScreenShow) => hear(show) };
   }

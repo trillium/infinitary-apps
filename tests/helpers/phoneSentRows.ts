@@ -189,9 +189,9 @@ export function phoneSentRowControls(core: Core) {
           { answers: [], files: [{ text: SENT_ROWS_LOG }], images: two.slice(0, 1) },
         ]),
       );
-      // FORK-26's reply tiles: the conversation message's turn is credited with an act on the past card. A further card
-      // shown and answered here made the sheet draw the last turn's rounds instead of its page once the computer went
-      // out of reach (the phone runs that named it), so no card is added for the tile.
+      // FORK-26's reply tiles: the conversation message's turn is credited with an act on the past card. Showing and
+      // answering one more card here, beside the oldest message below, made the sheet draw the last turn's rounds
+      // instead of its page once the computer went out of reach; either one alone did not.
       const tiled = { title: past.title };
       const tiledId = pastId;
       const conversation = { words: "Both entrances, and the build log from this morning." };

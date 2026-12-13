@@ -543,8 +543,9 @@ Matching bytes are kept in `devices/builds/<version>/<system>-<chip>/`, checked 
 The other computer checks the copy against the same SHA-256 when it arrives (`sha256sum`, or a Mac's `shasum`), so a copy cut short is never kept.
 The same build answers a computer that names its system where it gets Infinitary (above, "Getting Infinitary from this Mac"): the command run on a Linux computer, and a computer updated over the connection, which this computer gets and checks before it asks the update order, so its copy starts at once.
 
-Only an installed release reads the tap.
-A development run, or an installed build that is no release, reads none, so it adds a computer of another system only by a link pasted at that computer's first launch (`docs/view.md`, "Joining"); a test stands in its own tap with `INFINITARY_PUBLISHED_TAP`, a folder laid out as the tap's releases (`standInTapFetch`), which a packaged app never reads.
+Only an installed release that takes updates reads the tap (`publishedBuildsFor`).
+A development run, an installed build that is no release, or a build stamped to take no updates (`docs/alpha.md`, "A build that takes no updates") reads none, so it adds a computer of another system only by a link pasted at that computer's first launch (`docs/view.md`, "Joining"); a test stands in its own tap with `INFINITARY_PUBLISHED_TAP`, a folder laid out as the tap's releases (`standInTapFetch`), which a packaged app never reads.
+A Mac such a build adds or updates gets this computer's own copy, never a download.
 
 ### Another first mate's Mac
 
@@ -1742,7 +1743,7 @@ How the computer builds and starts it is in `docs/helper.md`, "Building the home
 A Mac a command added - a Mac elsewhere that keeps its own copy - on a contract from `WORK_DOWNLOAD_SINCE` on, whatever its major (`takesDownload`), downloads this Mac's published version itself before it is sent anything; its entry's `otherVersion` says so with `downloads`.
 One on an older contract keeps the update order alone, now counted, and takes the download order only from the update after (captain's direction B on INF-322: every work computer).
 
-1. After "Updating Infinitary on Mac mini.", this Mac looks up its version in the published builds without downloading it here, with the five-second lookup a Mac reached by its address uses (`FarBuilds.downloadFor`); a development, unpublished or offline version is sent at once, as above.
+1. After "Updating Infinitary on Mac mini.", this Mac looks up its version in the published builds without downloading it here, with the five-second lookup a Mac reached by its address uses (`FarBuilds.downloadFor`); a development build, one stamped to take no updates, or an unpublished or offline version is sent at once, as above.
 2. It asks the download order, `fm:firstmate:update-download`, with the address and the published SHA-256 (`downloadOrders`, `src/shared/workUpdate.ts`), whatever that computer's major (`anyVersion`).
    Its name and shape never change across majors, nor in either spelling (`FROZEN_CHANNELS`), as the update order's do not.
 3. That computer downloads it with the instructions a Mac reached by its address runs (`MAC_DOWNLOAD`; `downloadHere`, `src/core/helper/update.ts`): its own curl over HTTPS, the published SHA-256, its own ditto and its own codesign against the release's publisher, into a private folder in its work folder that goes whatever happens.

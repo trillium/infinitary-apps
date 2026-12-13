@@ -92,6 +92,16 @@ import Testing
         #expect(home.screens.presses.isEmpty)
     }
 
+    // Review of FORK-403: a press's release sent while the link was down is never sent again, so a press drawn when the
+    // phone went out of reach would leave the card's buttons waiting until the card leaves.
+    @Test func aWelcomeEndsAPressWhoseReleaseWasMissed() {
+        let home = Home()
+        _ = home.screens.heard(.object(["card": .string("card-release-window"), "press": .string("morning")]))
+        #expect(home.screens.presses == ["card-release-window": "morning"])
+        home.screens.welcome()
+        #expect(home.screens.presses.isEmpty)
+    }
+
     @Test func keepsOneScreenIdAcrossStarts() throws {
         let suite = "PhoneScreensTests-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))

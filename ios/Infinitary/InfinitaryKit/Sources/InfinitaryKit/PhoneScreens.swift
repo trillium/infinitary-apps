@@ -43,8 +43,10 @@ import Observation
         say()
     }
 
-    /// The connection reached a computer, or it now takes changes: it hears what the screen shows again.
+    /// The connection reached a computer, or it now takes changes: it hears what the screen shows again. A press's
+    /// release sent while the link was down is never sent again, so no press stays drawn past a welcome.
     public func welcome() {
+        presses = [:]
         sent = nil
         say()
     }

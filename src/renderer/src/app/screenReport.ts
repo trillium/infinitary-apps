@@ -135,6 +135,9 @@ export function startScreenReport(
     return (await window.infinitary.app.healthcheck()).changes?.includes(SCREENS) ?? false;
   };
   const welcome = async () => {
+    // A press's release sent while the link was down is never sent again: a
+    // press still drawn would leave the card's buttons waiting until it leaves.
+    if (Object.keys(get().programPresses).length > 0) set({ programPresses: {} });
     try {
       keeps = await homeKeepsScreens();
     } catch {

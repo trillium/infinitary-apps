@@ -154,6 +154,18 @@ describe("a window's report of its front card", () => {
     expect(reported.at(-1)).toEqual({ screen: "window-kept", card: null, visible: true });
   });
 
+  // Review of FORK-403: a press's release sent while the link was down is never sent again, so a
+  // press drawn then would leave the card's other buttons waiting until the card leaves.
+  it("ends a press still drawn when the link to the first mate comes back", async () => {
+    const { hear } = windowOver([SCREENS]);
+    await settle();
+    hear({ card: "card-release", press: "morning" });
+    expect(state().programPresses).toEqual({ "card-release": "morning" });
+    useShellStore.setState({ thisMac: { ...HOME, linkBack: 1 } as ThisMac });
+    await settle();
+    expect(state().programPresses).toEqual({});
+  });
+
   it("tells a first mate that keeps no screens nothing", async () => {
     const { reported } = windowOver([]);
     await settle();

@@ -306,11 +306,11 @@ A Linux home with none to send still makes it, since a Linux computer with Infin
   Where the join set up nothing in the background, or setting it up failed, the command says nothing about after logout, and the join's own words say how the work runs.
   It checks this Mac's key with the system's own curl (a Mac's `/usr/bin/curl`, Linux's on its search path, `--pinnedpubkey`), saying "Could not reach MacBook Pro at 192.168.1.20." or "Something answered at 192.168.1.20, but not the computer that made this command." before anything else, then asks its yes; a Linux computer with no curl says "This command needs curl to get Infinitary from MacBook Pro." and "Install curl, then run it again."
   Only after a yes does it get Infinitary.
-  On a Mac, when this Mac's version is published, the command first asks this Mac whether its code is still open, which sends nothing and spends nothing (`check`, below), then downloads that version there itself from its public release over HTTPS with the instructions a Mac reached by its address runs (`MAC_DOWNLOAD`, below, "Downloading on a Mac reached by its address"): its own curl, the published SHA-256, its own ditto and its own codesign against the release's publisher.
+  On a Mac, when this Mac's version is published and this Mac reads the published builds (`publishedBuildsFor`, below, "Infinitary for another system"), the command first asks this Mac whether its code is still open, which sends nothing and spends nothing (`check`, below), then downloads that version there itself from its public release over HTTPS with the instructions a Mac reached by its address runs (`MAC_DOWNLOAD`, below, "Downloading on a Mac reached by its address"): its own curl, the published SHA-256, its own ditto and its own codesign against the release's publisher.
   Its count rewrites one Terminal line in place, "Downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" when the release states no size, and the line ends ", done." once the copy is checked and unpacked.
   The download stops after two minutes with no byte moving, or once what is left of the link is only what a copy from this Mac needs on a slow network, so that copy and the join still finish in time (captain's choice on INF-369): a minute to unpack it and join, plus the download's stated size at 1 MB a second, since this Mac's copy is the same app, compressed alike.
   One that failed or stopped says "Could not download Infinitary, so getting it from MacBook Pro instead.", and one that did not match its checksum or publisher "The download did not match, so getting Infinitary from MacBook Pro instead.".
-  Otherwise - a development or unpublished version, Linux, or after that line - it gets Infinitary from this Mac with the link's code, naming its own system and chip ("Getting Infinitary from MacBook Pro… done."), unpacks it in a temporary folder - a Mac the home's gzipped tar, or a published zip with its own ditto; Linux keeps the AppImage as it came, in its own cache folder rather than a shared `/tmp`.
+  Otherwise - a development or unpublished version, a build stamped to take no updates, Linux, or after that line - it gets Infinitary from this Mac with the link's code, naming its own system and chip ("Getting Infinitary from MacBook Pro… done."), unpacks it in a temporary folder - a Mac the home's gzipped tar, or a published zip with its own ditto; Linux keeps the AppImage as it came, in its own cache folder rather than a shared `/tmp`.
   Either way it starts that copy as `work join --fetched <app> <link>`, which joins without asking again and keeps the copy (`docs/helper.md`, "Joining").
   The temporary folder is deleted whatever the join answered, and when the command is stopped part way.
   A used, expired or stopped command says so ("That command was used already.
@@ -1602,7 +1602,7 @@ Every route of `Computers.update` - over Remote Login, over the connection and M
 
 ### Downloading on a Mac reached by its address
 
-Add and Update first look up this computer's version in the published builds, without downloading its zip here.
+Add and Update first look up this computer's version in the published builds, where this computer reads them (`publishedBuildsFor`, above, "Infinitary for another system"), without downloading its zip here.
 This computer sends fixed shell instructions, the address and the published SHA-256 over its existing SSH path; an older Mac needs no new helper to read them.
 That Mac downloads the universal zip itself over HTTPS, checks its checksum and unpacks it in a private temporary folder.
 Before starting it, `codesign --verify --deep --strict -R` verifies its Developer ID signature against the release's accepted teams and app identifier in `packaging/release-identity.json` (`src/shared/releaseRequirement.ts`), also read by the release gate.
@@ -1612,7 +1612,7 @@ Each second it reports received bytes and the final release response's Content-L
 Devices and one rewritten feed line say "Mac mini is downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" without a known total.
 If fetching, checking or unpacking fails, this computer immediately sends its own copy, explains the fallback and counts bytes sent for Add and Update.
 The row clears the failed download count and returns to preparing while this computer gets the fallback build, before the sent count begins.
-A development, unpublished or offline version sends its copy directly.
+A development build, one stamped to take no updates, or an unpublished or offline version sends its copy directly.
 Two minutes without byte movement stops a Mac transfer; heartbeats never renew that deadline, and moving transfers have no thirty-minute ceiling.
 The idle clock ends when the transfer finishes, before signature checking, unpacking and start work.
 Preparation, the home's own fallback fetch, and silent start/join work use the existing thirty-minute backstop instead.

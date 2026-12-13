@@ -8,7 +8,7 @@ import { publishedBuildsFor } from "./publishedBuilds";
 // FORK-392: a fork's own build never hands another computer a build from
 // outside the fork. Its version number can match a published release's, as
 // 0.8.17 does here with that release's real checksum file, so the stamp alone
-// keeps a Mac it adds downloading the release in place of this Mac's copy.
+// keeps a Mac it adds from downloading the release in place of this Mac's copy.
 const version = "0.8.17";
 const zip = "https://downloads.getinfinitary.com/releases/v0.8.17/Infinitary-0.8.17-universal.zip";
 const zipSha256 = "7bf236b8fe29ade451129cc310a9180725f0e3b87433e5b75adcce78ff544739";

@@ -489,8 +489,9 @@ export async function startHomeDevices(options: {
     // A command for another Mac downloads this computer's published version
     // there first, looked up without downloading it here, and its link lasts
     // long enough for that download and the copy from here it falls back to
-    // (docs/devices.md, "Joining by a command"); a development or
-    // unpublished one gets it from here, with a link of the usual lifetime.
+    // (docs/devices.md, "Joining by a command"); a development build, one
+    // stamped to take no updates, or an unpublished one gets it from here,
+    // with a link of the usual lifetime.
     const mac = farSystemNamed("macos");
     const [download, updateX64, updateArm64] =
       request.command === "another-mac" && mac

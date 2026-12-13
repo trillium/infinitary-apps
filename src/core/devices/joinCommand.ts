@@ -79,7 +79,8 @@ export type JoinCommandInput = {
    * Where this Mac's version is published for a Mac, with its SHA-256, and
    * when the link stops working, in milliseconds since 1970: the command
    * downloads it there first. Absent for a development or unpublished
-   * version, which the command gets from this Mac.
+   * version, or a build stamped to take no updates, which the command gets
+   * from this Mac.
    */
   download?: UpdateDownload & { expiresAt: number };
   /**

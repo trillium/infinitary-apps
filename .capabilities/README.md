@@ -67,6 +67,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
+| [Card ids in the Conversation and card threads open their card](card-id-links.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` |
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
 | [A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt](ollama-native-window.md) | kept | none |

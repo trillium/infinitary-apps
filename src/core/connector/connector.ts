@@ -136,6 +136,11 @@ export class Connector {
     return this.store.pause(service, paused);
   }
 
+  /** Settings' ticks on a connected service: its next call reads the new abilities and grants, with no new connect card. */
+  setAllowed(service: string, abilities: ConnectorAbility[], grants: ConsentKind[]): boolean {
+    return this.store.setAllowed(service, abilities, grants);
+  }
+
   remove(service: string): boolean {
     const had = this.store.remove(service);
     if (had) this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`);

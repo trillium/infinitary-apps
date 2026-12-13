@@ -1373,6 +1373,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.pause(name, paused);
       return services.integrations.changed();
     },
+    "inf:connector:allowed": (name, allowed) => {
+      services.connector.setAllowed(name, allowed.abilities, allowed.grants);
+      return services.integrations.changed();
+    },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);
       return services.integrations.changed();

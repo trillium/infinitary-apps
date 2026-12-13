@@ -1,4 +1,9 @@
-import type { ConnectorServiceView } from "@shared/connector";
+import {
+  CONNECTOR_ABILITIES,
+  CONSENT_KINDS,
+  type ConnectorAllowed,
+  type ConnectorServiceView,
+} from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -21,6 +26,8 @@ export function ConnectorsSection({
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
     void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
+  const onAllowed = (name: string, allowed: ConnectorAllowed) =>
+    void window.infinitary.integrations.setConnectorAllowed(name, allowed).then(onView);
   const onRemove = (name: string) =>
     void window.infinitary.integrations.removeConnector(name).then(onView);
   return (
@@ -53,25 +60,63 @@ export function ConnectorsSection({
                 ? m.settingsConnectorRefused()
                 : service.paused
                   ? m.settingsConnectorPaused()
-                  : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ")}
+                  : null}
           </p>
           {service.state === "connected" && (
-            <p className="fm-integrations-door-note" data-connector-grants="">
-              {service.grants.length > 0
-                ? m.settingsConnectorGrants({
-                    kinds: service.grants.map((one) => KIND_WORDS[one]()).join(" · "),
-                  })
-                : m.settingsConnectorNoGrants()}
-              {" · "}
-              {service.lastUsedAt === undefined
-                ? m.settingsConnectorNeverUsed()
-                : m.settingsConnectorLastUsed({
-                    when: formatDateTime(service.lastUsedAt, {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    }),
-                  })}
-            </p>
+            <>
+              <fieldset className="fm-integrations-door-note" data-connector-abilities="">
+                <legend>{m.settingsConnectorCardMay()}</legend>
+                {CONNECTOR_ABILITIES.map((one) => (
+                  <label key={one} style={{ display: "flex", gap: "var(--space-2)" }}>
+                    <input
+                      type="checkbox"
+                      data-connector-ability={one}
+                      checked={service.abilities.includes(one)}
+                      onChange={(event) =>
+                        onAllowed(service.name, {
+                          abilities: CONNECTOR_ABILITIES.filter((kept) =>
+                            kept === one ? event.target.checked : service.abilities.includes(kept),
+                          ),
+                          grants: service.grants,
+                        })
+                      }
+                    />
+                    <span>{ABILITY_WORDS[one]()}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <fieldset className="fm-integrations-door-note" data-connector-grants="">
+                <legend>{m.settingsConnectorCardPress()}</legend>
+                {CONSENT_KINDS.map((one) => (
+                  <label key={one} style={{ display: "flex", gap: "var(--space-2)" }}>
+                    <input
+                      type="checkbox"
+                      data-connector-grant={one}
+                      checked={service.grants.includes(one)}
+                      onChange={(event) =>
+                        onAllowed(service.name, {
+                          abilities: service.abilities,
+                          grants: CONSENT_KINDS.filter((kept) =>
+                            kept === one ? event.target.checked : service.grants.includes(kept),
+                          ),
+                        })
+                      }
+                    />
+                    <span>{KIND_WORDS[one]()}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <p className="fm-integrations-door-note">
+                {service.lastUsedAt === undefined
+                  ? m.settingsConnectorNeverUsed()
+                  : m.settingsConnectorLastUsed({
+                      when: formatDateTime(service.lastUsedAt, {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      }),
+                    })}
+              </p>
+            </>
           )}
           {service.picks.slice(-3).map((pick) => (
             <p

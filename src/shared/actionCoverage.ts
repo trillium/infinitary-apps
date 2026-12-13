@@ -181,6 +181,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain stops a connected service in Settings; a service never pauses or resumes itself, and the first mate has no tool for it",
   ],
+  "inf:connector:allowed": [
+    "consent",
+    "The captain ticks or clears a connected service's abilities and grants in Settings; a service never widens its own, and the first mate has no tool for it",
+  ],
   "inf:connector:remove": [
     "consent",
     "The captain removes a connected service and its grants in Settings; never a first mate operation",

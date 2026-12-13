@@ -78,6 +78,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, last use, the presses its grants did not cover, and its channels.
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
+A connected service's abilities and consents are ticks there too: `inf:connector:allowed` replaces both lists in place, takes effect on the service's next call and raises no new connect card, and it changes only a connected service.
 
 ## A new feature
 

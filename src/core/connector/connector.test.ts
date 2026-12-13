@@ -229,6 +229,42 @@ describe("pressing a card", () => {
     ]);
   });
 
+  it("serves choose again once Settings ticks answer on a connected service, with no new connect card", async () => {
+    const connector = await connected();
+    const press = () =>
+      call(connector, "chatbot", "choose", { card: "card-ship", version: "o1/l1", button: "go" });
+
+    connector.setAllowed(
+      "chatbot",
+      CONNECTOR_ABILITIES.filter((one) => one !== "answer"),
+      [],
+    );
+    const without = await press();
+    expect(without.isError ?? true).toBe(true);
+    expect(pressed).toEqual([]);
+
+    connector.setAllowed("chatbot", [...CONNECTOR_ABILITIES], []);
+    const raisedBefore = raised.length;
+    const result = await press();
+    expect(result.isError).toBeUndefined();
+    expect(pressed).toHaveLength(1);
+    expect(raised).toHaveLength(raisedBefore);
+  });
+
+  it("keeps a granted consent only while Settings leaves it ticked", async () => {
+    const connector = await connected(["merge"]);
+    connector.setAllowed("chatbot", [...CONNECTOR_ABILITIES], ["discard"]);
+    expect(connector.store.get("chatbot")?.grants).toEqual(["discard"]);
+  });
+
+  it("changes nothing on a service that is pending or unknown", async () => {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    expect(connector.setAllowed("chatbot", [...CONNECTOR_ABILITIES], [])).toBe(false);
+    expect(connector.setAllowed("nobody", [...CONNECTOR_ABILITIES], [])).toBe(false);
+    expect(connector.store.get("chatbot")?.state).toBe("pending");
+  });
+
   it("refuses a press naming a version the card was redrawn from", async () => {
     const connector = await connected();
     const result = await call(connector, "chatbot", "choose", {

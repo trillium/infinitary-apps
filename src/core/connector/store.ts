@@ -266,6 +266,16 @@ export class ConnectorStore {
     return true;
   }
 
+  /** The captain's new ticks on a connected service, kept without a new connect card; a pending or refused one is answered on its card only. */
+  setAllowed(name: string, abilities: ConnectorAbility[], grants: ConsentKind[]): boolean {
+    const service = this.get(name);
+    if (!service || service.state !== "connected") return false;
+    service.abilities = listOf(abilities, CONNECTOR_ABILITIES);
+    service.grants = listOf(grants, CONSENT_KINDS);
+    this.save();
+    return true;
+  }
+
   remove(name: string): boolean {
     const before = this.services.length;
     this.services = this.services.filter((one) => one.name !== name);

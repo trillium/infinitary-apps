@@ -56,6 +56,13 @@ export const connectorServiceViewSchema = z.strictObject({
     )
     .max(20),
 });
+/** What the captain leaves ticked on a connected service in Settings: the same two lists the connect card sets. */
+export const connectorAllowedSchema = z.strictObject({
+  abilities: z.array(z.enum(CONNECTOR_ABILITIES)),
+  grants: z.array(z.enum(CONSENT_KINDS)),
+});
+export type ConnectorAllowed = z.infer<typeof connectorAllowedSchema>;
+
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
 
 /** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */

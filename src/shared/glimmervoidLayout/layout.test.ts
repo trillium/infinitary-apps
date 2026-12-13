@@ -796,11 +796,16 @@ describe("layoutDiagram, direction down", () => {
     });
     const xs = [
       ...layout.boxes.flatMap((box) => [box.x, box.x + box.width]),
-      ...layout.wires.flatMap((laid) => [laid.start, laid.end, ...laid.bends].map((p) => p.x)),
+      // A routed wire's detour corners are only in its path.
+      ...layout.wires.flatMap((laid) =>
+        (laid.path.match(/-?\d+(?:\.\d+)?/g) ?? [])
+          .map(Number)
+          .filter((_, index) => index % 2 === 0),
+      ),
     ];
     // Crossings are notes; a box overlap or a wire through a box would carry a fault.
     expect(layout.allWarnings.filter((warning) => warning.fault !== undefined)).toEqual([]);
-    expect(Math.max(...xs) - Math.min(...xs) + 24).toBeLessThanOrEqual(300);
+    expect(Math.max(...xs) - Math.min(...xs) + 24).toBeLessThanOrEqual(320);
   });
 
   it("leaves the left-to-right layout as it was when no direction is given", () => {

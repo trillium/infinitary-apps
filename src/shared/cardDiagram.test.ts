@@ -468,6 +468,21 @@ describe("drawCardDiagrams, tall drawing", () => {
       }),
     );
     expect(body.match(/<svg /g)).toHaveLength(2);
+    // Every point of every routed path lies inside its drawing's viewBox, so no detour is clipped.
+    for (const svg of body.match(/<svg [\s\S]*?<\/svg>/g) ?? []) {
+      const [x = 0, y = 0, width = 0, height = 0] = (/viewBox="([^"]+)"/.exec(svg)?.[1] ?? "")
+        .split(" ")
+        .map(Number);
+      for (const path of svg.matchAll(/<path d="(M[^"]+)" fill="none"/g)) {
+        const numbers = (path[1]?.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+        for (let index = 0; index + 1 < numbers.length; index += 2) {
+          expect(numbers[index]).toBeGreaterThanOrEqual(x);
+          expect(numbers[index]).toBeLessThanOrEqual(x + width);
+          expect(numbers[index + 1]).toBeGreaterThanOrEqual(y);
+          expect(numbers[index + 1]).toBeLessThanOrEqual(y + height);
+        }
+      }
+    }
   });
 
   it("gives two diagrams drawn by separate calls different pairs, so one's size rule never switches the other", () => {

@@ -6,7 +6,7 @@ The captain chose the drawing the app makes from the diagram's data over one the
 What the crewmate and the first mate are now told:
 
 - The paragraph in `CARD_AUTHORING` that offers a diagram as data (FORK-99) gains a sentence after it: a diagram whose boxes are all `"step"` or `"aside"` is also drawn top to bottom and shown on a narrow card. That sentence stays the only home of the diagram rules.
-- Nothing else is said. The app writes the second drawing and its size rule; a fault in either drawing refuses the card and names which one, and the `emit_card` answer says why a diagram with a box placed at a point or near another keeps one drawing.
+- Nothing else is said. The app writes the second drawing and its size rule; a fault in the left-to-right drawing refuses the card and names which drawing; a fault only in the top-to-bottom one keeps the left-to-right drawing alone, and the answer says why; and the `emit_card` answer says why a diagram with a box placed at a point or near another keeps one drawing.
 
 No sentence is removed; the diagram sentence only gains one after it.
 The fixed context grows by about 25 tokens (characters / 4).

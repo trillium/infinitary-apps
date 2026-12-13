@@ -74,9 +74,9 @@ const TITLE_FIT_WIDTH_MAX = 960;
 const TALL_CONTENT_WIDTH = 296;
 /** Steps share a level's row only when each gets at least this much width. */
 const TALL_MIN_SIDE_BY_SIDE_WIDTH = 120;
-const TALL_SIDE_GAP = 20;
-/** Each side of a top-to-bottom column stays free for wires that go around a box (they run 14 units off its edge). */
-const TALL_WIRE_LANE = 16;
+const TALL_SIDE_GAP = 16;
+/** Each side of a top-to-bottom column stays free for wires that go around a box (the router's detours run 14 or 19 units off its edge). */
+const TALL_WIRE_LANE = 19;
 const TALL_LEVEL_GAP = 60;
 
 type DiagramPlace =

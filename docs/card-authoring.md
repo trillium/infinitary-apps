@@ -791,7 +791,7 @@ A diagram whose boxes are all `"step"` or `"aside"` and whose left-to-right draw
 The Mac's usual card and an iPad held upright keep the wide drawing; a reader that ignores the rule keeps it too, since only the tall drawing is hidden inline.
 The tall drawing runs dependency levels downward; a level's steps sit side by side at one shared height when each gets at least 120 units, and otherwise stack in order as 2a, 2b; aside boxes stack below the steps; it is at most 320 units wide, so its labels draw at 11.3 px in a 288 px column (`tallLayoutOf`, `src/shared/glimmervoidLayout/layout.ts`).
 Wire `sides` written for the wide drawing are not applied to the tall one.
-The top-to-bottom column leaves 16 units free on each side of its boxes, so a wire that skips a level or goes around a box stays inside the 320 units.
+The top-to-bottom column leaves 19 units free on each side of its boxes, so a wire that skips a level or goes around a box stays inside the 320 units.
 A fault in the left-to-right drawing refuses the card and names the drawing, `(left-to-right drawing)` or `(top-to-bottom drawing)` when both have one; crossings, bends and crowded sides are noted for both.
 A fault only in the top-to-bottom drawing never refuses a card that draws today: the card keeps its left-to-right drawing alone, and the emit answer says why.
 A diagram with an `at` or `near` box keeps one drawing, and the `emit_card` answer says why.

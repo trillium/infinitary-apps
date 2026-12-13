@@ -362,6 +362,12 @@ function extentOf(layout: DiagramLayout): { x: number; y: number; width: number;
       xs.push(point.x);
       ys.push(point.y);
     }
+    // A routed wire's detour corners live only in its path; left out, the viewBox clips them.
+    const numbers = wire.path.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+    for (let index = 0; index + 1 < numbers.length; index += 2) {
+      xs.push(numbers[index] ?? 0);
+      ys.push(numbers[index + 1] ?? 0);
+    }
     if (wire.label) {
       const half = lineWidthOf(wire.label) / 2;
       xs.push(wire.labelAt.x - half, wire.labelAt.x + half);

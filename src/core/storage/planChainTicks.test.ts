@@ -43,6 +43,8 @@ const PHONE_QUESTION =
 function savedProfile() {
   const dir = tmpUserData();
   const older = openDatabase(dir, PLAN_CHAIN_TICKS_VERSION - 1);
+  // Today's card writer names the later `snoozed_until` column, lent to the older schema here; its own migration leaves a column already there.
+  older.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
   const tasks = new TaskService({ db: older, now: () => 1_000 });
   const cards = new CardStore(older);
   const plan = (id: string, chain: PlanChain, body: string) => {

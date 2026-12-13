@@ -829,14 +829,14 @@ A main-process command chosen there (a size step) is asked of the main process b
 - **Where.**
   `--on <screen>` names it: `here` (the default, the computer where the first mate lives), a computer's name, `iphone` (the one iPhone or iPad) or `phone:<name>`, or `browser`.
   The core sends a run to a computer's window as a window ask (`docs/view.md`, "What the first mate asks of a window") through `ViewWindows`, as `window run` always did; to a phone over its connection; and to the web view's page last used, through the window on the computer serving it (`WindowRuns`'s `browser`, `src/main/windowRuns.ts`; `docs/web-view.md`, "Commands").
-  A screen with no live connection is answered at once with `Infinitary is not open on <screen>.`, never after a wait.
+  A screen with no live connection is answered at once, never after a wait: `Infinitary is not open on <screen>.` for a browser or phone not connected, and for a paired computer or phone whose window is absent or from before it could be asked this, that it is not open or its window is from before it.
   A page that only watches takes the commands that navigate or view and the panels', since those move the page it already shows; a press follows the page's reach.
 - **To a place.**
   `cards.go-to` goes to a card, `tasks.go-to` to a task and `panels.go-to` to a panel (`WINDOW_TARGETS`, `src/shared/windowRun.ts`).
-  Chosen in command search each opens a picker over the cards, the tasks of the board on screen, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way.
+  Chosen in command search each opens a picker over the cards, the tasks of the board and, by their exact key, closed ones, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way.
   A target that names nothing the screen has is the caller's mistake, said apart from the screen's own refusal (`unknownRun`).
 - **Answers.**
-  `ran` and exit 0; the screen's words and exit 1; `Infinitary is not open on <screen>.` and exit 1; an id, target or screen that is nothing exits 2 (`why: "unknown"` of the result).
+  `ran` and exit 0; the screen's words and exit 1; the words above for a screen not open and exit 1; an id, target or screen that is nothing exits 2 (`why: "unknown"` of the result).
 - **In front.**
   `window run <id> --front` asks the window on this computer to come to the front before the command runs (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the catalog's refusal comes first, so an unknown name never fronts the window, and a window kept hidden stays hidden.
 - **Pressing a card's button.**

@@ -1396,10 +1396,11 @@ export class ConnectorTools {
           "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name> or browser.",
         input: z.strictObject({ screen: text(80).optional() }),
         run: async (input: { screen?: string }) => {
-          const { commands } = (await this.host.dispatch(
+          const { commands, unknownScreen } = (await this.host.dispatch(
             "inf:window:commands",
             input.screen ? [input.screen] : [],
           )) as WindowCommands;
+          if (unknownScreen) throw new ToolRefused(unknownScreen);
           return {
             commands: commands.slice(0, ROWS * 20).map((one) => ({
               id: one.id,

@@ -109,6 +109,8 @@ function open(): Connector {
       case "inf:window:run":
         windowRuns.push(args);
         return windowAnswer;
+      case "inf:window:commands":
+        return windowAnswer;
       case "inf:tasks:board":
         return { tasks: [] };
       default:
@@ -779,6 +781,18 @@ describe("window commands by id (the commands ability)", () => {
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("No card is open to press.");
     expect(pressed).toEqual([]);
+  });
+
+  it("lists a screen's commands, and says the words for a screen that is nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { commands: [{ id: "cards.next", label: "Next card", keys: ["J"] }] };
+    const listed = await call(connector, "chatbot", "window_commands", { screen: "browser" });
+    expect(listed.isError).toBeUndefined();
+    expect(listed.content[0].text).toContain("cards.next");
+    windowAnswer = { commands: [], unknownScreen: "toaster is not a screen: use here." };
+    const refused = await call(connector, "chatbot", "window_commands", { screen: "toaster" });
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("toaster is not a screen");
   });
 
   it("refuses window_run until the captain ticks commands, even with screens ticked", async () => {

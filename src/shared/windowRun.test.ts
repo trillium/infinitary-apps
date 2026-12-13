@@ -18,18 +18,6 @@ describe("which window commands run from outside the window", () => {
     for (const id of COMMAND_IDS) expect(windowRunRefusal(id), id).toBeNull();
   });
 
-  it("takes the ones that closed, edited or changed state before", () => {
-    for (const id of [
-      "cards.done",
-      "cards.decline",
-      "cards.choice-1",
-      "automation.pause-all",
-      "updates.now",
-      "message.take-back",
-    ])
-      expect(windowRunRefusal(id), id).toBeNull();
-  });
-
   it("refuses a name no catalog or panel has", () => {
     expect(windowRunRefusal("nothing.here")).toContain("not a window command");
   });

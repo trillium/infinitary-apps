@@ -360,7 +360,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     CORE_INVOKE_CHANNELS.filter((c) => !PROGRAM_ONLY_CHANNELS.has(c)),
   );
   const clients = new Set<WebSocket>();
-  // Each connected page's send, and when it last spoke: the newest is the one a browser run goes to.
+  // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
   const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
   const kept: ClientLogLine[] = [];
   const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME_BYTES });

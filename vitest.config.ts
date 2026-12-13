@@ -183,6 +183,8 @@ const isolatedUnit = [
   // window store has already loaded unmocked.
   "src/renderer/src/app/cardDrafts.test.ts",
   "src/renderer/src/app/commandRefusals.test.ts",
+  "src/renderer/src/app/goTo.test.ts",
+  "src/renderer/src/app/windowRunDry.test.ts",
   "src/renderer/src/app/composer.test.ts",
   "src/renderer/src/app/savedCardAnswers.test.ts",
   "src/renderer/src/app/stack.test.ts",

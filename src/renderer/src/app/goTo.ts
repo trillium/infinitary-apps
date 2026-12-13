@@ -84,7 +84,7 @@ export function noPlaceWords(kind: WindowTargetKind, target: string): string | n
     return cardSearchRefusal(card, s.thisMac);
   }
   if (kind === "task")
-    return taskKeyIndex.byId(target) ? null : WINDOW_RUN_WORDS.noTarget(kind, target);
+    return taskKeyIndex.keyOf(target) ? null : WINDOW_RUN_WORDS.noTarget(kind, target);
   return pluginHost.sidePanels.get(target) ? null : m.refuseNoPanelsToGoTo();
 }
 
@@ -96,7 +96,7 @@ export function noPlaceWords(kind: WindowTargetKind, target: string): string | n
 export function placeExists(kind: WindowTargetKind, target: string): boolean {
   const s = useShellStore.getState();
   if (kind === "card") return s.cards.some((card) => card.id === target);
-  if (kind === "task") return taskKeyIndex.byId(target) !== undefined;
+  if (kind === "task") return taskKeyIndex.keyOf(target) !== undefined;
   return pluginHost.sidePanels.get(target) !== undefined;
 }
 
@@ -110,10 +110,8 @@ export function goToPlace(kind: WindowTargetKind, target: string): boolean {
     return true;
   }
   if (kind === "task") {
-    const task = taskKeyIndex.byId(target);
-    if (!task) return false;
     if (s.view !== "home") s.setView("home");
-    s.openRecord(task.id);
+    s.openRecord(target);
     return true;
   }
   if (s.view !== "home") s.setView("home");

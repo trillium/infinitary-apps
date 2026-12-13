@@ -23,6 +23,9 @@ type Waiting = {
   resolve: (answer: WindowAnswer) => void;
 };
 
+/** The window asked has no live connection that lists this ask. */
+export class NoWindow extends Error {}
+
 /**
  * The windows the home asks (docs/view.md, "What the first mate asks of a
  * window"): one ask goes to one computer's window as a live frame, and that
@@ -34,9 +37,6 @@ type Waiting = {
  * does not answer in time may or may not have made the change, and the caller
  * says so.
  */
-/** The window asked has no live connection that lists this ask. */
-export class NoWindow extends Error {}
-
 export class ViewWindows {
   private readonly waiting = new Map<string, Waiting>();
 

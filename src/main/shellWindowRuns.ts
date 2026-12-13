@@ -12,7 +12,7 @@ function askedWindow() {
 type BrowserPage = ReturnType<NonNullable<ConstructorParameters<typeof WindowRuns>[0]["browser"]>>;
 let browserPage: () => BrowserPage = () => undefined;
 
-/** Names where an ask for the browser goes: the web view's newest page (`webView/start.ts`). */
+/** Names where an ask for the browser goes: the web view's page the person used last (`webView/start.ts`). */
 export function serveBrowserRuns(page: () => BrowserPage): void {
   browserPage = page;
 }

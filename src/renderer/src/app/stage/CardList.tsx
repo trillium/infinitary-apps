@@ -742,6 +742,8 @@ function ListRow({
               size={28}
               tabIndex={-1}
               data-answer-done-control=""
+              // The lit row's check is always a note's Done (`doneOf`): a window command reads it so.
+              data-note-done=""
               onClick={(event) => {
                 event.stopPropagation();
                 onDone(entry);

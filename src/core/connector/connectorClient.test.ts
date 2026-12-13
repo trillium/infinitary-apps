@@ -209,7 +209,6 @@ describe("what a client reads", () => {
     expect(theirs.isError).toBe(true);
   });
 
-  // The past list joined the cards tool after the limit did; it holds the same limit.
   it("lists only its project's cards among those closed most recently, with no task or author", async () => {
     const connector = await client();
     const listed = body(await call(connector, "cards", { past: true }));
@@ -310,8 +309,7 @@ describe("the card gate for a client", () => {
   });
 });
 
-// The resources and their updates joined the connector after the limit did:
-// a client reads cards only through its five tools, so no resource, and no
+// A client reads cards only through its five tools, so no resource, and no
 // update about another project's card, reaches it.
 describe("resources for a client", () => {
   it("serves it no resources and tells it no update, then tells what it missed once the limit is lifted", async () => {

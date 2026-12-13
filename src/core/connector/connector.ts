@@ -5,6 +5,7 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorTick,
   type ConsentKind,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
@@ -134,6 +135,11 @@ export class Connector {
   /** Settings' Pause and Remove. */
   pause(service: string, paused: boolean): boolean {
     return this.store.pause(service, paused);
+  }
+
+  /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
+  tick(service: string, tick: ConnectorTick): boolean {
+    return this.store.tick(service, tick);
   }
 
   remove(service: string): boolean {

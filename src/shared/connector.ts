@@ -56,6 +56,17 @@ export const connectorServiceViewSchema = z.strictObject({
     )
     .max(20),
 });
+/**
+ * One tick or clear of a connected service's ability or consent in Settings.
+ * It names the change, not the whole list, so two presses made before the
+ * first answer arrives both land.
+ */
+export const connectorTickSchema = z.union([
+  z.strictObject({ ability: z.enum(CONNECTOR_ABILITIES), on: z.boolean() }),
+  z.strictObject({ grant: z.enum(CONSENT_KINDS), on: z.boolean() }),
+]);
+export type ConnectorTick = z.infer<typeof connectorTickSchema>;
+
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
 
 /** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */

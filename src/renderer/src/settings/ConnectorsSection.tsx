@@ -1,26 +1,65 @@
-import type { ConnectorServiceView } from "@shared/connector";
+import {
+  CONNECTOR_ABILITIES,
+  CONSENT_KINDS,
+  type ConnectorServiceView,
+  type ConnectorTick,
+} from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
+import { useEffect, useState } from "react";
 import { Button } from "../design";
+
+/** The line under a service's name; null when the ticks say it all. */
+function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
+  if (service.state === "pending") return m.settingsConnectorWaiting();
+  if (service.state === "refused") return m.settingsConnectorRefused();
+  if (service.paused) return m.settingsConnectorPaused();
+  return ticks ? null : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ");
+}
 
 /**
  * The services connected through `infinitary-axi mcp` (docs/connector.md):
- * what each may press, when it last asked, Pause and Remove. Nothing shows
+ * what each may do and press as ticks, when it last asked, Pause and Remove. Nothing shows
  * until a service has connected; each press hands back the Integrations
  * tab's new view.
  */
-export function ConnectorsSection({
+export function ConnectorsSection(props: {
+  services: readonly ConnectorServiceView[] | undefined;
+  onView: (view: IntegrationsView) => void;
+}) {
+  // A home built before `connector-allowed` refuses the request, so its ticks stay read-only words.
+  const [homeTakesTicks, setHomeTakesTicks] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void window.infinitary.app
+      .healthcheck()
+      .then((home) => {
+        if (live) setHomeTakesTicks(home.changes?.includes("connector-allowed") ?? false);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return <ConnectorsSectionView {...props} homeTakesTicks={homeTakesTicks} />;
+}
+
+export function ConnectorsSectionView({
   services,
   onView,
+  homeTakesTicks,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
+  homeTakesTicks: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
     void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
+  const onTick = (name: string, tick: ConnectorTick) =>
+    void window.infinitary.integrations.setConnectorAllowed(name, tick).then(onView);
   const onRemove = (name: string) =>
     void window.infinitary.integrations.removeConnector(name).then(onView);
   return (
@@ -46,23 +85,61 @@ export function ConnectorsSection({
               </Button>
             </span>
           </div>
-          <p className="fm-integrations-door-note" data-connector-state={service.state}>
-            {service.state === "pending"
-              ? m.settingsConnectorWaiting()
-              : service.state === "refused"
-                ? m.settingsConnectorRefused()
-                : service.paused
-                  ? m.settingsConnectorPaused()
-                  : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ")}
-          </p>
+          {stateWords(service, homeTakesTicks) !== null && (
+            <p className="fm-integrations-door-note" data-connector-state={service.state}>
+              {stateWords(service, homeTakesTicks)}
+            </p>
+          )}
+          {service.state === "connected" && homeTakesTicks && (
+            <>
+              <fieldset className="fm-connector-ticks" data-connector-abilities="">
+                <legend className="fm-integrations-door-note">
+                  {m.settingsConnectorCardMay()}
+                </legend>
+                {CONNECTOR_ABILITIES.map((one) => (
+                  <label key={one} className="fm-connector-tick">
+                    <input
+                      type="checkbox"
+                      data-connector-ability={one}
+                      checked={service.abilities.includes(one)}
+                      onChange={(event) =>
+                        onTick(service.name, { ability: one, on: event.target.checked })
+                      }
+                    />
+                    <span>{ABILITY_WORDS[one]()}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <fieldset className="fm-connector-ticks" data-connector-grants="">
+                <legend className="fm-integrations-door-note">
+                  {m.settingsConnectorCardPress()}
+                </legend>
+                {CONSENT_KINDS.map((one) => (
+                  <label key={one} className="fm-connector-tick">
+                    <input
+                      type="checkbox"
+                      data-connector-grant={one}
+                      checked={service.grants.includes(one)}
+                      onChange={(event) =>
+                        onTick(service.name, { grant: one, on: event.target.checked })
+                      }
+                    />
+                    <span>{KIND_WORDS[one]()}</span>
+                  </label>
+                ))}
+              </fieldset>
+            </>
+          )}
           {service.state === "connected" && (
-            <p className="fm-integrations-door-note" data-connector-grants="">
-              {service.grants.length > 0
-                ? m.settingsConnectorGrants({
-                    kinds: service.grants.map((one) => KIND_WORDS[one]()).join(" · "),
-                  })
-                : m.settingsConnectorNoGrants()}
-              {" · "}
+            <p className="fm-integrations-door-note" data-connector-use="">
+              {!homeTakesTicks &&
+                `${
+                  service.grants.length > 0
+                    ? m.settingsConnectorGrants({
+                        kinds: service.grants.map((one) => KIND_WORDS[one]()).join(" · "),
+                      })
+                    : m.settingsConnectorNoGrants()
+                } · `}
               {service.lastUsedAt === undefined
                 ? m.settingsConnectorNeverUsed()
                 : m.settingsConnectorLastUsed({

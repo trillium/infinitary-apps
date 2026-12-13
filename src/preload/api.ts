@@ -1052,6 +1052,7 @@ export function createApi(
       signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
       linkInbox: () => invoke("inf:integrations:inbox-link"),
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
+      setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>

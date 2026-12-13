@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "f0f74a0ea10f3fb4"
+    "aa4944aa09866776"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -366,7 +366,9 @@ Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoch
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
-Sous **Services connectés**, dans le même cadre, chaque programme montre ce qu'il peut presser et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
+Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
+Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
+Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
 
 ## Sites privés {#private-sites}

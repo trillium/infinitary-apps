@@ -227,11 +227,6 @@ export function phoneSentRowControls(core: Core) {
       // A message of a steered turn that never got a reply keeps its tile under its bubble; it is the oldest round, so
       // the strip's newest rounds stay the ones the part reads.
       const silent = { words: "Anything else for the cover?" };
-      capture.openAsk({ id: "phone-sent-silent", text: silent.words, at: Date.now() - 3_600_000 });
-      capture.setAskDelivery("phone-sent-silent", "covered");
-      credit("phone-sent-silent", tiledId);
-      capture.closeAsk("phone-sent-silent", "closed");
-      capture.markAnswered("phone-sent-silent", null);
       asks.alone = await converse("");
       const task = seedTask(core.services.tasks, {
         id: "phone-sent-task",

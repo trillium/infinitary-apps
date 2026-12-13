@@ -5054,6 +5054,7 @@
     <string name="settingsConnectorCardAllow">Erlauben</string>
     <string name="settingsConnectorCardFrom">Seine Änderungen erscheinen als Von %1$s. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.</string>
     <string name="settingsConnectorCardIntro">Ein Programm auf diesem Computer namens %1$s möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.</string>
+    <string name="settingsConnectorCardIntroNetwork">Ein Programm in deinem privaten Netzwerk namens %1$s möchte sich bei Infinitary anmelden. Jedes Ding unten ist nur erlaubt, solange es angehakt ist.</string>
     <string name="settingsConnectorCardMay">Es darf</string>
     <string name="settingsConnectorCardNotNow">Nicht jetzt</string>
     <string name="settingsConnectorCardPress">Es darf auf eigenes Wort drücken</string>
@@ -5061,6 +5062,11 @@
     <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
     <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.</string>
+    <string name="settingsConnectorKeyDone">Fertig</string>
+    <string name="settingsConnectorKeyMake">Schlüssel erstellen</string>
+    <string name="settingsConnectorKeyName">Name des Dienstes</string>
+    <string name="settingsConnectorKeyShown">Schlüssel für %1$s. Kopiere ihn jetzt: Er wird nur einmal gezeigt.</string>
+    <string name="settingsConnectorKeys">Schlüssel und Anmeldungen: %1$s</string>
     <string name="settingsConnectorKindAllows">Ein Ja, das als erlaubt gilt</string>
     <string name="settingsConnectorKindBrowser">Den Browser einer Aufgabe übergeben</string>
     <string name="settingsConnectorKindDanger">Eine zerstörerische Schaltfläche drücken, etwa eine Aufgabe fallen lassen</string>
@@ -5071,6 +5077,10 @@
     <string name="settingsConnectorKindRequiredAction">Eine erforderliche Aktion bestätigen</string>
     <string name="settingsConnectorKindValidation">Eine Validierungsanfrage genehmigen</string>
     <string name="settingsConnectorLastUsed">Zuletzt benutzt %1$s</string>
+    <string name="settingsConnectorNetworkFailed">Port %1$s konnte nicht geöffnet werden: %2$s</string>
+    <string name="settingsConnectorNetworkLead">Öffnet Port %1$s nur auf diesem Computer. Richte dein eigenes Tailscale Serve darauf, zum Beispiel: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">Lauscht auf 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">Dienste in meinem privaten Netzwerk verbinden lassen</string>
     <string name="settingsConnectorNeverUsed">Noch nicht benutzt</string>
     <string name="settingsConnectorNoGrants">Bestätigt keine Einwilligungen</string>
     <string name="settingsConnectorPause">Pausieren</string>
@@ -5081,6 +5091,8 @@
     <string name="settingsConnectorRefused">Nicht erlaubt</string>
     <string name="settingsConnectorRemove">Entfernen</string>
     <string name="settingsConnectorResume">Fortsetzen</string>
+    <string name="settingsConnectorSignInEnded">Diese Anmeldung ist beendet. Starte sie im Programm neu.</string>
+    <string name="settingsConnectorSignInWaiting">Warte darauf, dass du %1$s auf seiner Karte in Infinitary erlaubst. Diese Seite geht von selbst weiter.</string>
     <string name="settingsConnectorTitle">Verbundene Dienste</string>
     <string name="settingsConnectorWaiting">Wartet auf deine Antwort auf seiner Karte</string>
     <string name="settingsControllingAway">%1$s ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.</string>

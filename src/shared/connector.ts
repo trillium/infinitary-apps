@@ -55,6 +55,8 @@ export const connectorServiceViewSchema = z.strictObject({
   grants: z.array(z.enum(CONSENT_KINDS)),
   /** The id of the one project a client is limited to; absent for a service with no limit. */
   project: z.string().max(128).optional(),
+  /** Keys and sign-ins of the service that still work; absent from a build before the private network. */
+  keys: z.number().int().nonnegative().optional(),
   /** Milliseconds since the epoch of the service's last call; absent before its first. */
   lastUsedAt: z.number().int().nonnegative().optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
@@ -84,6 +86,33 @@ export const connectorTickSchema = z.union([
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
+
+/** What the integrations view reads of the private network switch; an empty answer leaves it out. */
+export type ConnectorNetworkRead = () => { connectorNetwork?: ConnectorNetworkView };
+
+/** The connector's port for services on the private network, as Settings shows it (docs/connector.md). */
+export type ConnectorNetworkView = {
+  on: boolean;
+  port: number;
+  listening: boolean;
+  /** Why it could not listen, as the system said it, such as EADDRINUSE. */
+  error?: string | undefined;
+};
+/** Typed by hand: the contract's inferred type is at the compiler's printing limit. */
+export const connectorNetworkViewSchema: z.ZodType<ConnectorNetworkView> = z.strictObject({
+  on: z.boolean(),
+  port: z.number().int().min(1).max(65535),
+  listening: z.boolean(),
+  error: z.string().max(200).optional(),
+});
+
+/** The two requests of the private network door, typed by hand for the same reason. */
+export const connectorNetworkRequest: z.ZodType<[boolean]> = z.tuple([z.boolean()]);
+export const connectorKeyRequest: z.ZodType<[string]> = z.tuple([connectorNameSchema]);
+export const connectorKeyResponse: z.ZodType<{ name: string; key?: string }> = z.strictObject({
+  name: connectorNameSchema,
+  key: z.string().min(1).max(200).optional(),
+});
 
 /** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */
 export const CHAT_TAG_KINDS = ["C", "F", "T"] as const;

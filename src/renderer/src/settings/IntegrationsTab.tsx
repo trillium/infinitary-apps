@@ -889,7 +889,11 @@ export function IntegrationsTab() {
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
-      <ConnectorsSection services={view.connectors} onView={setView} />
+      <ConnectorsSection
+        services={view.connectors}
+        network={view.connectorNetwork}
+        onView={setView}
+      />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (

@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "允许";
 "settingsConnectorCardFrom" = "它的更改会显示为“来自 %1$@”。设置中的集成会列出它，并提供暂停和移除。";
 "settingsConnectorCardIntro" = "这台电脑上名为 %1$@ 的程序请求通过 MCP 命令连接。下面每一项只在勾选时才被允许。";
+"settingsConnectorCardIntroNetwork" = "你私有网络中名为 %1$@ 的程序请求登录 Infinitary。下面每一项只在勾选时才被允许。";
 "settingsConnectorCardMay" = "它可以";
 "settingsConnectorCardNotNow" = "暂不";
 "settingsConnectorCardPress" = "它可以自行按下";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "%1$@ 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 %2$@。不按任何同意。";
 "settingsConnectorGrants" = "可按下：%1$@";
 "settingsConnectorIntro" = "你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。";
+"settingsConnectorKeyDone" = "完成";
+"settingsConnectorKeyMake" = "生成密钥";
+"settingsConnectorKeyName" = "服务名称";
+"settingsConnectorKeyShown" = "%1$@ 的密钥。请现在复制：它只显示一次。";
+"settingsConnectorKeys" = "密钥和登录：%1$@";
 "settingsConnectorKindAllows" = "作为已允许保留的“是”";
 "settingsConnectorKindBrowser" = "交出任务的浏览器";
 "settingsConnectorKindDanger" = "按下破坏性按钮，例如放弃任务";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "确认必需的操作";
 "settingsConnectorKindValidation" = "批准验证请求";
 "settingsConnectorLastUsed" = "上次使用 %1$@";
+"settingsConnectorNetworkFailed" = "无法监听端口 %1$@：%2$@";
+"settingsConnectorNetworkLead" = "只在这台电脑上打开端口 %1$@。请让你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "正在监听 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "允许我的私有网络中的服务连接";
 "settingsConnectorNeverUsed" = "尚未使用";
 "settingsConnectorNoGrants" = "不按任何同意";
 "settingsConnectorPause" = "暂停";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "不允许";
 "settingsConnectorRemove" = "移除";
 "settingsConnectorResume" = "继续";
+"settingsConnectorSignInEnded" = "此次登录已结束。请从程序重新开始。";
+"settingsConnectorSignInWaiting" = "正在等你在 Infinitary 的卡片上允许 %1$@。此页面会自动继续。";
 "settingsConnectorTitle" = "已连接的服务";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
 "settingsControllingAway" = "%1$@ 无法联系，所以在你在那里移除之前，它仍会列出这台电脑。";

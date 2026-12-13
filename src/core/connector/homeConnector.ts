@@ -1,8 +1,9 @@
-import type { ConnectorServiceView } from "@shared/connector";
+import type { ConnectorNetworkRead, ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
 import { Connector, type ConnectorOptions } from "./connector";
+import { ConnectorNetwork, type ConnectorNetworkOptions } from "./network";
 
 /**
  * The services the captain connected through `infinitary-axi mcp`
@@ -15,11 +16,15 @@ export function startHomeConnector(options: {
   note: ConnectorOptions["host"]["note"];
   raiseCard: ConnectorOptions["raiseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
-  integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
+  integrations: {
+    connectorsThrough(read: () => ConnectorServiceView[], network: ConnectorNetworkRead): void;
+    changed(): void;
+  };
+  network: ConnectorNetworkOptions;
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
   emit: CoreEventSink;
   screens: Omit<ScreensOptions, "send">;
-}): { connector: Connector; screens: Screens } {
+}): { connector: Connector; connectorNetwork: ConnectorNetwork; screens: Screens } {
   const screens = new Screens({
     ...options.screens,
     send: (show) => options.emit("inf:screens:show", show),
@@ -30,11 +35,16 @@ export function startHomeConnector(options: {
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
   });
-  options.integrations.connectorsThrough(() => connector.store.views());
   connector.store.onChange(() => options.integrations.changed());
   options.consent.setConnectorConsent({
     allow: (service, answers) => connector.allow(service, answers),
     decline: (service) => connector.decline(service),
   });
-  return { connector, screens };
+  const connectorNetwork = new ConnectorNetwork(connector, options.network);
+  options.integrations.connectorsThrough(
+    () => connector.store.views(),
+    () => ({ connectorNetwork: connectorNetwork.status() }),
+  );
+  void connectorNetwork.apply().then(() => options.integrations.changed());
+  return { connector, connectorNetwork, screens };
 }

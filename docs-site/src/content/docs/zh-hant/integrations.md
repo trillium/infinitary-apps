@@ -28,6 +28,8 @@ source:
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
+  "#let-a-service-on-your-private-network-connect":
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -379,6 +381,15 @@ Gmail 自動化會在郵件抵達後約六分鐘內得知哪個對話收到了�
 在**限定一個專案**一列選擇專案，程式就成為該專案的用戶端。
 它隨後可查看並立即回答該專案任務的每張未結卡片，並標示為**來自**它的名稱，其他都看不到；它的能力和同意勾選會換成一則寫明專案的說明，也不會替它按任何同意。
 選擇**不限定**即可解除。
+
+### 連線你私人網路中的服務 {#let-a-service-on-your-private-network-connect}
+
+在**已連線的服務**中開啟**允許我私人網路中的服務連線**，Infinitary 就只在這部電腦的 47680 連接埠監聽。
+讓你自己的 Tailscale Serve 指向該連接埠，例如 `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`；Infinitary 自己不會向網路開放任何東西。
+服務隨後使用 Tailscale Serve 給它的 `/mcp` 位址。
+它依 MCP 的要求登入：第一次登入會出現與上文相同的卡片，**允許**就是核准。
+改用金鑰的服務從**產生金鑰**取得金鑰，金鑰只顯示一次。新名稱會先彈出同樣的卡片，你允許後才會出現金鑰；已獲允許的服務的金鑰可以做該服務能做的事。
+對服務按**移除**，會刪掉它的金鑰與登入。
 
 ## 私人網站 {#private-sites}
 

@@ -4872,6 +4872,7 @@
     <string name="settingsConnectorCardAllow">Cho phép</string>
     <string name="settingsConnectorCardFrom">Các thay đổi nó thực hiện được ghi là Từ %1$s. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.</string>
     <string name="settingsConnectorCardIntro">Một chương trình trên máy tính này tên %1$s đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.</string>
+    <string name="settingsConnectorCardIntroNetwork">Một chương trình trong mạng riêng của bạn tên %1$s xin đăng nhập vào Infinitary. Mỗi mục bên dưới chỉ được phép khi còn được đánh dấu.</string>
     <string name="settingsConnectorCardMay">Nó có thể</string>
     <string name="settingsConnectorCardNotNow">Để sau</string>
     <string name="settingsConnectorCardPress">Nó có thể bấm, theo đúng lời của chính nó</string>
@@ -4879,6 +4880,11 @@
     <string name="settingsConnectorClientOf">Máy khách của %1$s: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$s. Không bấm sự đồng ý nào.</string>
     <string name="settingsConnectorGrants">Có thể bấm: %1$s</string>
     <string name="settingsConnectorIntro">Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.</string>
+    <string name="settingsConnectorKeyDone">Xong</string>
+    <string name="settingsConnectorKeyMake">Tạo khóa</string>
+    <string name="settingsConnectorKeyName">Tên dịch vụ</string>
+    <string name="settingsConnectorKeyShown">Khóa của %1$s. Hãy sao chép ngay: khóa chỉ hiện một lần.</string>
+    <string name="settingsConnectorKeys">Khóa và lần đăng nhập: %1$s</string>
     <string name="settingsConnectorKindAllows">Một lời đồng ý được giữ làm đã cho phép</string>
     <string name="settingsConnectorKindBrowser">Giao trình duyệt của một tác vụ</string>
     <string name="settingsConnectorKindDanger">Bấm một nút phá hủy, chẳng hạn bỏ qua một tác vụ</string>
@@ -4889,6 +4895,10 @@
     <string name="settingsConnectorKindRequiredAction">Xác nhận một hành động bắt buộc</string>
     <string name="settingsConnectorKindValidation">Chấp thuận một yêu cầu kiểm chứng</string>
     <string name="settingsConnectorLastUsed">Dùng lần cuối %1$s</string>
+    <string name="settingsConnectorNetworkFailed">Không thể lắng nghe ở cổng %1$s: %2$s</string>
+    <string name="settingsConnectorNetworkLead">Chỉ mở cổng %1$s trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">Đang lắng nghe tại 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">Cho phép dịch vụ trong mạng riêng của tôi kết nối</string>
     <string name="settingsConnectorNeverUsed">Chưa dùng</string>
     <string name="settingsConnectorNoGrants">Không bấm sự đồng ý nào</string>
     <string name="settingsConnectorPause">Tạm dừng</string>
@@ -4899,6 +4909,8 @@
     <string name="settingsConnectorRefused">Không được phép</string>
     <string name="settingsConnectorRemove">Gỡ bỏ</string>
     <string name="settingsConnectorResume">Tiếp tục</string>
+    <string name="settingsConnectorSignInEnded">Lần đăng nhập này đã kết thúc. Hãy bắt đầu lại từ chương trình.</string>
+    <string name="settingsConnectorSignInWaiting">Đang chờ bạn cho phép %1$s trên thẻ của nó trong Infinitary. Trang này tự tiếp tục.</string>
     <string name="settingsConnectorTitle">Dịch vụ đã kết nối</string>
     <string name="settingsConnectorWaiting">Đang chờ bạn trả lời trên thẻ của nó</string>
     <string name="settingsControllingAway">%1$s đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.</string>

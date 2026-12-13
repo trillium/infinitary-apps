@@ -76,6 +76,17 @@ export class Connector {
     return { abilities: [...CONNECTOR_ABILITIES], grants: [] };
   }
 
+  /**
+   * A sign-in by OAuth asks to be this service: its connect card goes up
+   * while it is unanswered, and what the captain answered is returned.
+   */
+  beginSignIn(service: string): "pending" | "connected" | "refused" {
+    const { service: found, created } = this.store.ensure(service, this.asked());
+    if (created) this.store.markNetwork(service);
+    if (found.state === "pending" && (created || !found.card)) this.cardOf(service);
+    return found.state;
+  }
+
   private cardOf(service: string): void {
     const found = this.store.get(service);
     if (!found) return;
@@ -87,7 +98,7 @@ export class Connector {
       title: m.settingsConnectorCardTitle({ service }),
       meta: FIRSTMATE_CARD_META,
       body: [
-        `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
+        `<p>${escapeHtml((found.viaNetwork ? m.settingsConnectorCardIntroNetwork : m.settingsConnectorCardIntro)({ service }))}</p>`,
         `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), found.asked.abilities.includes(one))).join("")}</fieldset>`,
         `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${CONSENT_KINDS.map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one))).join("")}</fieldset>`,
         `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
@@ -131,6 +142,18 @@ export class Connector {
 
   decline(service: string): void {
     this.store.refuse(service);
+  }
+
+  /**
+   * Settings' Make a key. A connected service's key carries its own abilities and
+   * grants and is shown once; a new name raises the connect card instead, and the
+   * key is made when Settings asks again after the captain's Allow.
+   */
+  makeKey(service: string): string | undefined {
+    const found = this.store.get(service);
+    if (found?.state === "connected") return this.store.makeKey(service);
+    if (!found) this.beginSignIn(service);
+    return undefined;
   }
 
   /** Settings' Pause and Remove. */

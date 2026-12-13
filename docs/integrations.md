@@ -588,7 +588,7 @@ Asked to turn the inbox on, the first mate's `integration-add` with the kind `in
 The switch is the inbox's pause (INF-1567, the captain's direction C: "the switch is the pause, and Delete moves to Data"): off sets the connection's `paused` setting, the same one a row's Pause sets, so the command refuses every verb with "infinitary-axi is off", the rule's look is refused and it is told nothing, and the key and the log stay; on clears it, and the same line works again.
 Deleting it, in the tab's Data section, deletes the key, the log, the old name's last run and the folders it warned about (`inf:integrations:remove`), and the command is off until it is turned on again.
 A development or test run may name the link's folder with `INFINITARY_INBOX_LINK_DIR`, so nothing touches the real `/usr/local/bin`.
-The inbox has no replies to a sender, attachments, voice, phone or network door, and no bundled bridge.
+The inbox has no replies to a sender, attachments, voice or phone door, and no bundled bridge; its only network reach is the connector's `note` tool, which a service on the private network uses with its key or sign-in (`docs/connector.md`, "The private network").
 
 ## Settings -> Integrations
 

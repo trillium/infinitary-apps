@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Permitir";
 "settingsConnectorCardFrom" = "Sus cambios aparecen como De %1$@. Ajustes, Integraciones lo lista, con Pausar y Quitar.";
 "settingsConnectorCardIntro" = "Un programa de este ordenador llamado %1$@ pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.";
+"settingsConnectorCardIntroNetwork" = "Un programa de tu red privada llamado %1$@ pidió iniciar sesión en Infinitary. Cada cosa de abajo se permite solo mientras esté marcada.";
 "settingsConnectorCardMay" = "Puede";
 "settingsConnectorCardNotNow" = "Ahora no";
 "settingsConnectorCardPress" = "Puede pulsar, por su cuenta";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Cliente de %1$@: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$@. No pulsa consentimientos.";
 "settingsConnectorGrants" = "Puede pulsar: %1$@";
 "settingsConnectorIntro" = "Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.";
+"settingsConnectorKeyDone" = "Listo";
+"settingsConnectorKeyMake" = "Crear una clave";
+"settingsConnectorKeyName" = "Nombre del servicio";
+"settingsConnectorKeyShown" = "Clave de %1$@. Cópiala ahora: solo se muestra una vez.";
+"settingsConnectorKeys" = "Claves e inicios de sesión: %1$@";
 "settingsConnectorKindAllows" = "Un sí guardado como permitido";
 "settingsConnectorKindBrowser" = "Entregar el navegador de una tarea";
 "settingsConnectorKindDanger" = "Pulsar un botón destructivo, como abandonar una tarea";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Confirmar una acción necesaria";
 "settingsConnectorKindValidation" = "Aprobar una solicitud de validación";
 "settingsConnectorLastUsed" = "Último uso %1$@";
+"settingsConnectorNetworkFailed" = "No se pudo escuchar en el puerto %1$@: %2$@";
+"settingsConnectorNetworkLead" = "Abre el puerto %1$@ solo en este ordenador. Apunta tu propio Tailscale Serve a él, por ejemplo: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Escuchando en 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Dejar que se conecten servicios de mi red privada";
 "settingsConnectorNeverUsed" = "Aún sin usar";
 "settingsConnectorNoGrants" = "No pulsa consentimientos";
 "settingsConnectorPause" = "Pausar";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "No permitido";
 "settingsConnectorRemove" = "Quitar";
 "settingsConnectorResume" = "Reanudar";
+"settingsConnectorSignInEnded" = "Este inicio de sesión terminó. Vuelve a empezarlo desde el programa.";
+"settingsConnectorSignInWaiting" = "Esperando a que permitas %1$@ en su tarjeta de Infinitary. Esta página sigue sola.";
 "settingsConnectorTitle" = "Servicios conectados";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
 "settingsControllingAway" = "%1$@ está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.";

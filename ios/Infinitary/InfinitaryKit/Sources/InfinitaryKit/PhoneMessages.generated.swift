@@ -4511,6 +4511,7 @@ public enum PhoneMessages {
     public static func `settingsConnectorCardAllow`() -> String { PhoneWords.format("settingsConnectorCardAllow", []) }
     public static func `settingsConnectorCardFrom`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardFrom", [`service`]) }
     public static func `settingsConnectorCardIntro`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntro", [`service`]) }
+    public static func `settingsConnectorCardIntroNetwork`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntroNetwork", [`service`]) }
     public static func `settingsConnectorCardMay`() -> String { PhoneWords.format("settingsConnectorCardMay", []) }
     public static func `settingsConnectorCardNotNow`() -> String { PhoneWords.format("settingsConnectorCardNotNow", []) }
     public static func `settingsConnectorCardPress`() -> String { PhoneWords.format("settingsConnectorCardPress", []) }
@@ -4518,6 +4519,11 @@ public enum PhoneMessages {
     public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
+    public static func `settingsConnectorKeyDone`() -> String { PhoneWords.format("settingsConnectorKeyDone", []) }
+    public static func `settingsConnectorKeyMake`() -> String { PhoneWords.format("settingsConnectorKeyMake", []) }
+    public static func `settingsConnectorKeyName`() -> String { PhoneWords.format("settingsConnectorKeyName", []) }
+    public static func `settingsConnectorKeyShown`(`service`: String) -> String { PhoneWords.format("settingsConnectorKeyShown", [`service`]) }
+    public static func `settingsConnectorKeys`(`count`: String) -> String { PhoneWords.format("settingsConnectorKeys", [`count`]) }
     public static func `settingsConnectorKindAllows`() -> String { PhoneWords.format("settingsConnectorKindAllows", []) }
     public static func `settingsConnectorKindBrowser`() -> String { PhoneWords.format("settingsConnectorKindBrowser", []) }
     public static func `settingsConnectorKindDanger`() -> String { PhoneWords.format("settingsConnectorKindDanger", []) }
@@ -4528,6 +4534,10 @@ public enum PhoneMessages {
     public static func `settingsConnectorKindRequiredAction`() -> String { PhoneWords.format("settingsConnectorKindRequiredAction", []) }
     public static func `settingsConnectorKindValidation`() -> String { PhoneWords.format("settingsConnectorKindValidation", []) }
     public static func `settingsConnectorLastUsed`(`when`: String) -> String { PhoneWords.format("settingsConnectorLastUsed", [`when`]) }
+    public static func `settingsConnectorNetworkFailed`(`port`: String, `reason`: String) -> String { PhoneWords.format("settingsConnectorNetworkFailed", [`port`, `reason`]) }
+    public static func `settingsConnectorNetworkLead`(`port`: String) -> String { PhoneWords.format("settingsConnectorNetworkLead", [`port`]) }
+    public static func `settingsConnectorNetworkListening`(`port`: String) -> String { PhoneWords.format("settingsConnectorNetworkListening", [`port`]) }
+    public static func `settingsConnectorNetworkSwitch`() -> String { PhoneWords.format("settingsConnectorNetworkSwitch", []) }
     public static func `settingsConnectorNeverUsed`() -> String { PhoneWords.format("settingsConnectorNeverUsed", []) }
     public static func `settingsConnectorNoGrants`() -> String { PhoneWords.format("settingsConnectorNoGrants", []) }
     public static func `settingsConnectorPause`() -> String { PhoneWords.format("settingsConnectorPause", []) }
@@ -4538,6 +4548,8 @@ public enum PhoneMessages {
     public static func `settingsConnectorRefused`() -> String { PhoneWords.format("settingsConnectorRefused", []) }
     public static func `settingsConnectorRemove`() -> String { PhoneWords.format("settingsConnectorRemove", []) }
     public static func `settingsConnectorResume`() -> String { PhoneWords.format("settingsConnectorResume", []) }
+    public static func `settingsConnectorSignInEnded`() -> String { PhoneWords.format("settingsConnectorSignInEnded", []) }
+    public static func `settingsConnectorSignInWaiting`(`service`: String) -> String { PhoneWords.format("settingsConnectorSignInWaiting", [`service`]) }
     public static func `settingsConnectorTitle`() -> String { PhoneWords.format("settingsConnectorTitle", []) }
     public static func `settingsConnectorWaiting`() -> String { PhoneWords.format("settingsConnectorWaiting", []) }
     public static func `settingsControllingAway`(`name`: String) -> String { PhoneWords.format("settingsControllingAway", [`name`]) }
@@ -11716,6 +11728,7 @@ extension PhoneWords {
         "settingsConnectorCardAllow": [],
         "settingsConnectorCardFrom": ["service"],
         "settingsConnectorCardIntro": ["service"],
+        "settingsConnectorCardIntroNetwork": ["service"],
         "settingsConnectorCardMay": [],
         "settingsConnectorCardNotNow": [],
         "settingsConnectorCardPress": [],
@@ -11723,6 +11736,11 @@ extension PhoneWords {
         "settingsConnectorClientOf": ["project", "service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
+        "settingsConnectorKeyDone": [],
+        "settingsConnectorKeyMake": [],
+        "settingsConnectorKeyName": [],
+        "settingsConnectorKeyShown": ["service"],
+        "settingsConnectorKeys": ["count"],
         "settingsConnectorKindAllows": [],
         "settingsConnectorKindBrowser": [],
         "settingsConnectorKindDanger": [],
@@ -11733,6 +11751,10 @@ extension PhoneWords {
         "settingsConnectorKindRequiredAction": [],
         "settingsConnectorKindValidation": [],
         "settingsConnectorLastUsed": ["when"],
+        "settingsConnectorNetworkFailed": ["port", "reason"],
+        "settingsConnectorNetworkLead": ["port"],
+        "settingsConnectorNetworkListening": ["port"],
+        "settingsConnectorNetworkSwitch": [],
         "settingsConnectorNeverUsed": [],
         "settingsConnectorNoGrants": [],
         "settingsConnectorPause": [],
@@ -11743,6 +11765,8 @@ extension PhoneWords {
         "settingsConnectorRefused": [],
         "settingsConnectorRemove": [],
         "settingsConnectorResume": [],
+        "settingsConnectorSignInEnded": [],
+        "settingsConnectorSignInWaiting": ["service"],
         "settingsConnectorTitle": [],
         "settingsConnectorWaiting": [],
         "settingsControllingAway": ["name"],

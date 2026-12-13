@@ -5782,6 +5782,7 @@
     <string name="settingsConnectorCardAllow">سماح</string>
     <string name="settingsConnectorCardFrom">تظهر تغييراته بعبارة من %1$s. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.</string>
     <string name="settingsConnectorCardIntro">طلب برنامج على هذا الكمبيوتر اسمه %1$s الاتصال عبر أمر MCP. كل بند أدناه مسموح فقط ما دام محددًا.</string>
+    <string name="settingsConnectorCardIntroNetwork">طلب برنامج في شبكتك الخاصة اسمه %1$s تسجيل الدخول إلى Infinitary. كل بند أدناه مسموح فقط ما دام محددًا.</string>
     <string name="settingsConnectorCardMay">يمكنه</string>
     <string name="settingsConnectorCardNotNow">ليس الآن</string>
     <string name="settingsConnectorCardPress">يمكنه الضغط من تلقاء نفسه</string>
@@ -5789,6 +5790,11 @@
     <string name="settingsConnectorClientOf">عميل %1$s: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من %2$s. لا يضغط أي موافقة.</string>
     <string name="settingsConnectorGrants">يمكنه الضغط على: %1$s</string>
     <string name="settingsConnectorIntro">برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.</string>
+    <string name="settingsConnectorKeyDone">تم</string>
+    <string name="settingsConnectorKeyMake">إنشاء مفتاح</string>
+    <string name="settingsConnectorKeyName">اسم الخدمة</string>
+    <string name="settingsConnectorKeyShown">مفتاح %1$s. انسخه الآن: يظهر مرة واحدة فقط.</string>
+    <string name="settingsConnectorKeys">المفاتيح وتسجيلات الدخول: %1$s</string>
     <string name="settingsConnectorKindAllows">نعم محفوظة كإذن</string>
     <string name="settingsConnectorKindBrowser">تسليم متصفح مهمة</string>
     <string name="settingsConnectorKindDanger">الضغط على زر مدمّر، مثل إسقاط مهمة</string>
@@ -5799,6 +5805,10 @@
     <string name="settingsConnectorKindRequiredAction">تأكيد إجراء مطلوب</string>
     <string name="settingsConnectorKindValidation">الموافقة على طلب تحقق</string>
     <string name="settingsConnectorLastUsed">آخر استخدام %1$s</string>
+    <string name="settingsConnectorNetworkFailed">تعذّر الاستماع على المنفذ %1$s: %2$s</string>
+    <string name="settingsConnectorNetworkLead">يفتح المنفذ %1$s على هذا الحاسوب فقط. وجّه Tailscale Serve الخاص بك إليه، مثلًا: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">يستمع على 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">السماح للخدمات في شبكتي الخاصة بالاتصال</string>
     <string name="settingsConnectorNeverUsed">لم يُستخدم بعد</string>
     <string name="settingsConnectorNoGrants">لا يضغط على أي موافقة</string>
     <string name="settingsConnectorPause">إيقاف مؤقت</string>
@@ -5809,6 +5819,8 @@
     <string name="settingsConnectorRefused">غير مسموح</string>
     <string name="settingsConnectorRemove">إزالة</string>
     <string name="settingsConnectorResume">استئناف</string>
+    <string name="settingsConnectorSignInEnded">انتهى تسجيل الدخول هذا. ابدأه من جديد من البرنامج.</string>
+    <string name="settingsConnectorSignInWaiting">في انتظار أن تسمح لـ %1$s على بطاقته في Infinitary. تتابع هذه الصفحة تلقائيًا.</string>
     <string name="settingsConnectorTitle">الخدمات المتصلة</string>
     <string name="settingsConnectorWaiting">بانتظار ردك على بطاقته</string>
     <string name="settingsControllingAway">%1$s خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.</string>

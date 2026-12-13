@@ -1364,6 +1364,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.tick(name, tick);
       return services.integrations.changed();
     },
+    "inf:connector:network": async (on) => {
+      services.connector.store.setNetwork(on);
+      await services.connectorNetwork.apply();
+      return services.integrations.changed();
+    },
+    "inf:connector:key": (name) => {
+      const key = services.connector.makeKey(name);
+      return { name, ...(key ? { key } : {}) };
+    },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);
       return services.integrations.changed();

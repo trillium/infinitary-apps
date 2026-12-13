@@ -4324,6 +4324,7 @@
 "settingsConnectorCardAllow" = "Cho phép";
 "settingsConnectorCardFrom" = "Các thay đổi nó thực hiện được ghi là Từ %1$@. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.";
 "settingsConnectorCardIntro" = "Một chương trình trên máy tính này tên %1$@ đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.";
+"settingsConnectorCardIntroNetwork" = "Một chương trình trong mạng riêng của bạn tên %1$@ xin đăng nhập vào Infinitary. Mỗi mục bên dưới chỉ được phép khi còn được đánh dấu.";
 "settingsConnectorCardMay" = "Nó có thể";
 "settingsConnectorCardNotNow" = "Để sau";
 "settingsConnectorCardPress" = "Nó có thể bấm, theo đúng lời của chính nó";
@@ -4331,6 +4332,11 @@
 "settingsConnectorClientOf" = "Máy khách của %1$@: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$@. Không bấm sự đồng ý nào.";
 "settingsConnectorGrants" = "Có thể bấm: %1$@";
 "settingsConnectorIntro" = "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.";
+"settingsConnectorKeyDone" = "Xong";
+"settingsConnectorKeyMake" = "Tạo khóa";
+"settingsConnectorKeyName" = "Tên dịch vụ";
+"settingsConnectorKeyShown" = "Khóa của %1$@. Hãy sao chép ngay: khóa chỉ hiện một lần.";
+"settingsConnectorKeys" = "Khóa và lần đăng nhập: %1$@";
 "settingsConnectorKindAllows" = "Một lời đồng ý được giữ làm đã cho phép";
 "settingsConnectorKindBrowser" = "Giao trình duyệt của một tác vụ";
 "settingsConnectorKindDanger" = "Bấm một nút phá hủy, chẳng hạn bỏ qua một tác vụ";
@@ -4341,6 +4347,10 @@
 "settingsConnectorKindRequiredAction" = "Xác nhận một hành động bắt buộc";
 "settingsConnectorKindValidation" = "Chấp thuận một yêu cầu kiểm chứng";
 "settingsConnectorLastUsed" = "Dùng lần cuối %1$@";
+"settingsConnectorNetworkFailed" = "Không thể lắng nghe ở cổng %1$@: %2$@";
+"settingsConnectorNetworkLead" = "Chỉ mở cổng %1$@ trên máy này. Hãy trỏ Tailscale Serve của bạn vào đó, ví dụ: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$@";
+"settingsConnectorNetworkListening" = "Đang lắng nghe tại 127.0.0.1:%1$@";
+"settingsConnectorNetworkSwitch" = "Cho phép dịch vụ trong mạng riêng của tôi kết nối";
 "settingsConnectorNeverUsed" = "Chưa dùng";
 "settingsConnectorNoGrants" = "Không bấm sự đồng ý nào";
 "settingsConnectorPause" = "Tạm dừng";
@@ -4351,6 +4361,8 @@
 "settingsConnectorRefused" = "Không được phép";
 "settingsConnectorRemove" = "Gỡ bỏ";
 "settingsConnectorResume" = "Tiếp tục";
+"settingsConnectorSignInEnded" = "Lần đăng nhập này đã kết thúc. Hãy bắt đầu lại từ chương trình.";
+"settingsConnectorSignInWaiting" = "Đang chờ bạn cho phép %1$@ trên thẻ của nó trong Infinitary. Trang này tự tiếp tục.";
 "settingsConnectorTitle" = "Dịch vụ đã kết nối";
 "settingsConnectorWaiting" = "Đang chờ bạn trả lời trên thẻ của nó";
 "settingsControllingAway" = "%1$@ đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.";

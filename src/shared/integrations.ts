@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { connectorServiceViewSchema } from "./connector";
+import { connectorNetworkViewSchema, connectorServiceViewSchema } from "./connector";
 import {
   hostOfServerIntegration,
   isServerIntegration,
@@ -458,9 +458,16 @@ export const integrationsViewSchema = z
       .optional(),
     /** The outside services the captain connected through `infinitary-axi mcp` (docs/connector.md). */
     connectors: z.array(connectorServiceViewSchema).max(64).optional(),
+    /** Whether the connector listens for services on the private network (docs/connector.md). */
+    connectorNetwork: connectorNetworkViewSchema.optional(),
   })
   .strict();
 export type IntegrationsView = z.infer<typeof integrationsViewSchema>;
+/**
+ * The same schema typed by its alias: a channel that names it prints short,
+ * which keeps the contract's inferred type under the compiler's printing limit.
+ */
+export const integrationsViewReply: z.ZodType<IntegrationsView> = integrationsViewSchema;
 
 /**
  * The longest scope key or words a kept place holds: a Gmail place names

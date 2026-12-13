@@ -4872,6 +4872,7 @@
     <string name="settingsConnectorCardAllow">許可</string>
     <string name="settingsConnectorCardFrom">その変更は「%1$s から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。</string>
     <string name="settingsConnectorCardIntro">このコンピュータの %1$s というプログラムが、MCP コマンドでの接続を求めています。下の項目は、チェックされている間だけ許可されます。</string>
+    <string name="settingsConnectorCardIntroNetwork">プライベートネットワーク上の %1$s というプログラムが Infinitary へのサインインを求めています。下の各項目は、チェックが入っている間だけ許可されます。</string>
     <string name="settingsConnectorCardMay">できること</string>
     <string name="settingsConnectorCardNotNow">今はしない</string>
     <string name="settingsConnectorCardPress">自分の判断で押せるもの</string>
@@ -4879,6 +4880,11 @@
     <string name="settingsConnectorClientOf">%1$s のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$s からと表示されます。同意は押しません。</string>
     <string name="settingsConnectorGrants">押せる同意: %1$s</string>
     <string name="settingsConnectorIntro">MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。</string>
+    <string name="settingsConnectorKeyDone">完了</string>
+    <string name="settingsConnectorKeyMake">キーを作る</string>
+    <string name="settingsConnectorKeyName">サービス名</string>
+    <string name="settingsConnectorKeyShown">%1$s のキーです。表示は一度だけなので、今コピーしてください。</string>
+    <string name="settingsConnectorKeys">キーとサインイン: %1$s</string>
     <string name="settingsConnectorKindAllows">許可として残る「はい」</string>
     <string name="settingsConnectorKindBrowser">タスクのブラウザを引き渡す</string>
     <string name="settingsConnectorKindDanger">タスクの削除など、元に戻せないボタンを押す</string>
@@ -4889,6 +4895,10 @@
     <string name="settingsConnectorKindRequiredAction">必要な操作を確認する</string>
     <string name="settingsConnectorKindValidation">検証リクエストを承認する</string>
     <string name="settingsConnectorLastUsed">最終使用 %1$s</string>
+    <string name="settingsConnectorNetworkFailed">ポート %1$s で待ち受けできません: %2$s</string>
+    <string name="settingsConnectorNetworkLead">このコンピュータだけでポート %1$s を開きます。ご自身の Tailscale Serve をここに向けてください。例: tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">127.0.0.1:%1$s で待ち受け中</string>
+    <string name="settingsConnectorNetworkSwitch">プライベートネットワークのサービスの接続を許可する</string>
     <string name="settingsConnectorNeverUsed">未使用</string>
     <string name="settingsConnectorNoGrants">同意は押しません</string>
     <string name="settingsConnectorPause">一時停止</string>
@@ -4899,6 +4909,8 @@
     <string name="settingsConnectorRefused">許可されていません</string>
     <string name="settingsConnectorRemove">削除</string>
     <string name="settingsConnectorResume">再開</string>
+    <string name="settingsConnectorSignInEnded">このサインインは終了しました。プログラムからやり直してください。</string>
+    <string name="settingsConnectorSignInWaiting">Infinitary のカードで %1$s を許可するのを待っています。このページは自動で進みます。</string>
     <string name="settingsConnectorTitle">接続済みのサービス</string>
     <string name="settingsConnectorWaiting">カードでのあなたの返答を待っています</string>
     <string name="settingsControllingAway">%1$s と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。</string>

@@ -28,6 +28,8 @@ source:
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
     "a8587f9d3ccb5fe3"
+  "#let-a-service-on-your-private-network-connect":
+    "0e66e31aa05ac7b7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -379,6 +381,15 @@ Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse
 Escolha um projeto na linha **Limitar a um projeto** para tornar o programa cliente desse projeto.
 Ele passa a ver e responder na hora cada cartão aberto das tarefas desse projeto, marcado **De** seu nome, e nada além disso; as caixas de capacidades e consentimentos dão lugar a uma nota com o nome do projeto, e nenhum consentimento é pressionado por ele.
 Escolha **Sem limite** para remover a restrição.
+
+### Conectar um serviço da sua rede privada {#let-a-service-on-your-private-network-connect}
+
+Ative **Deixar serviços da minha rede privada se conectarem** em **Serviços conectados**, e o Infinitary escuta somente na porta 47680 deste computador.
+Aponte o seu próprio Tailscale Serve para essa porta, por exemplo `tailscale serve --bg --https=443 https+insecure://127.0.0.1:47680`; o Infinitary não abre nada para a rede por conta própria.
+Um serviço usa então o endereço `/mcp` que o Tailscale Serve lhe dá.
+Ele entra do jeito que o MCP pede: a primeira entrada mostra o mesmo cartão de cima, e **Permitir** é a aprovação.
+Um serviço que usa uma chave recebe uma em **Criar uma chave**, que a mostra uma só vez. Um nome novo mostra primeiro o mesmo cartão, e a chave aparece depois que você o permite; a chave de um serviço já permitido faz o que esse serviço pode fazer.
+**Remover** em um serviço tira as chaves e as entradas dele.
 
 ## Sites privados {#private-sites}
 

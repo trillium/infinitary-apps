@@ -4872,6 +4872,7 @@
     <string name="settingsConnectorCardAllow">允許</string>
     <string name="settingsConnectorCardFrom">它的變更會顯示為「來自 %1$s」。設定中的整合會列出它，並提供暫停和移除。</string>
     <string name="settingsConnectorCardIntro">這台電腦上名為 %1$s 的程式要求透過 MCP 指令連線。下面每一項只在勾選時才被允許。</string>
+    <string name="settingsConnectorCardIntroNetwork">你私人網路中名為 %1$s 的程式要求登入 Infinitary。下列每一項只在勾選時才被允許。</string>
     <string name="settingsConnectorCardMay">它可以</string>
     <string name="settingsConnectorCardNotNow">暫不</string>
     <string name="settingsConnectorCardPress">它可以自行按下</string>
@@ -4879,6 +4880,11 @@
     <string name="settingsConnectorClientOf">%1$s 的用戶端：可查看並按下該專案任務的每張未結卡片，立即生效，標示為來自 %2$s。不按任何同意。</string>
     <string name="settingsConnectorGrants">可按下：%1$s</string>
     <string name="settingsConnectorIntro">你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只能憑你指定的授權按下對應的同意。</string>
+    <string name="settingsConnectorKeyDone">完成</string>
+    <string name="settingsConnectorKeyMake">產生金鑰</string>
+    <string name="settingsConnectorKeyName">服務名稱</string>
+    <string name="settingsConnectorKeyShown">%1$s 的金鑰。請現在複製：它只會顯示一次。</string>
+    <string name="settingsConnectorKeys">金鑰與登入：%1$s</string>
     <string name="settingsConnectorKindAllows">作為已允許保留的「是」</string>
     <string name="settingsConnectorKindBrowser">交出任務的瀏覽器</string>
     <string name="settingsConnectorKindDanger">按下破壞性按鈕，例如捨棄任務</string>
@@ -4889,6 +4895,10 @@
     <string name="settingsConnectorKindRequiredAction">確認必要的操作</string>
     <string name="settingsConnectorKindValidation">核准驗證要求</string>
     <string name="settingsConnectorLastUsed">上次使用 %1$s</string>
+    <string name="settingsConnectorNetworkFailed">無法監聽連接埠 %1$s：%2$s</string>
+    <string name="settingsConnectorNetworkLead">只在這部電腦上開啟連接埠 %1$s。請讓你自己的 Tailscale Serve 指向它，例如：tailscale serve --bg --https=443 https+insecure://127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkListening">正在監聽 127.0.0.1:%1$s</string>
+    <string name="settingsConnectorNetworkSwitch">允許我私人網路中的服務連線</string>
     <string name="settingsConnectorNeverUsed">尚未使用</string>
     <string name="settingsConnectorNoGrants">不按任何同意</string>
     <string name="settingsConnectorPause">暫停</string>
@@ -4899,6 +4909,8 @@
     <string name="settingsConnectorRefused">不允許</string>
     <string name="settingsConnectorRemove">移除</string>
     <string name="settingsConnectorResume">繼續</string>
+    <string name="settingsConnectorSignInEnded">此次登入已結束。請從程式重新開始。</string>
+    <string name="settingsConnectorSignInWaiting">正在等你在 Infinitary 的卡片上允許 %1$s。此頁面會自動繼續。</string>
     <string name="settingsConnectorTitle">已連線的服務</string>
     <string name="settingsConnectorWaiting">正在卡片上等你回答</string>
     <string name="settingsControllingAway">%1$s 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。</string>

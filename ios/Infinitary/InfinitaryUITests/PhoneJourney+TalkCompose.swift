@@ -276,7 +276,7 @@ extension PhoneJourney {
     /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
     /// link; a tap on it closes the sheet and brings the card forward; a card put aside comes back by the same tap; and
     /// on an iPad a keyboard reaches the line and Return opens the card. Data: this part's test home, one first mate card
-    /// and saved replies naming it, one alone and one beside a web address. Resources: this part's own simulator.
+    /// and saved replies naming it, one alone and one beside a web address, and an earlier reply (reading-names-key) with a board task's key. Resources: this part's own simulator.
     private func verifyConversationCardLink() async throws {
         _ = try await home("empty-cards")
         let named = try await home("conversation-names-card")
@@ -326,7 +326,7 @@ extension PhoneJourney {
             tapOnPhone(close)
             XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
         }
-        // The reply also writes a board task's key: a tap on it closes the sheet and opens that task's record.
+        // An earlier reply (reading-names-key) writes a board task's key: a tap on it closes the sheet and opens that task's record.
         let taskKey = try XCTUnwrap(named["taskKey"] as? String)
         tapOnPhone(reply)
         let keyLink = line("charts the berths").links[taskKey]

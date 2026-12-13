@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#use-when-on-a-model":
-    "d15bd7abea9b7036"
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +253,8 @@ Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten 
 **Agenten gleichzeitig** zählt jedes Crewmitglied und jedes Review, das auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
 Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
 Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
+Auch **Warum dieses Modell** im Eintrag einer Aufgabe nennt jedes Modell, das eine Regel übergangen hat.
+Eine Aufgabe, die schon auf einem Modell läuft, wechselt bei ihrem nächsten Zug zu einem anderen, sobald dessen **Zeiten und Tage** oder **Niemand da** nicht mehr gelten; ein volles **Agenten gleichzeitig** versetzt eine laufende Aufgabe nie.
 Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.
 Bleibt kein Modell übrig, wartet die Aufgabe und sagt, bis wann.
 Ein Anteil einer Zuteilung, den du zurückhalten willst, bleibt am Konto, unter **Verwenden wenn** in seiner Zeile.

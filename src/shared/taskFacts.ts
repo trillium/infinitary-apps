@@ -1,3 +1,4 @@
+import type { UseWhenCondition } from "./accountUseWhen";
 import { currentCheckState, currentCheckSummary } from "./checkSnapshot";
 import { type ChecksSpan, checksSpanOf, runChecksSpanOf } from "./checksSpan";
 import type { FactDotState } from "./factDot";
@@ -123,6 +124,8 @@ export type TaskModelWhy = {
   choice: string | null;
   /** No comparison was saved and the captain's own choice did not decide (before INF-1714). */
   unrecorded: boolean;
+  /** Models a model's own Use when rule passed over for this choice, named, with the condition and when it allows again. */
+  skipped: { name: string; by: UseWhenCondition; until?: number }[];
   /** The compared models, named, ranked as decided; null when none was saved. */
   comparison: {
     floorPercent: number;
@@ -205,11 +208,17 @@ function modelWhyOf(
   const choice = task.modelChoice;
   // A model the captain named or pinned is said by the line alone.
   const compared = choice && choice.decidedBy !== "named" && choice.decidedBy !== "pinned";
-  if (!line && !compared) return null;
+  const skipped = (choice?.ruledOut ?? []).map((held) => ({
+    name: modelName(held.model),
+    by: held.by,
+    ...(held.until !== undefined ? { until: held.until } : {}),
+  }));
+  if (!line && !compared && skipped.length === 0) return null;
   const own = task.modelReason?.named || task.modelReason?.pinned;
   return {
     line,
     unrecorded: !choice && !own,
+    skipped,
     choice: compared ? modelChoiceLine(choice, modelName) : null,
     comparison: compared
       ? {

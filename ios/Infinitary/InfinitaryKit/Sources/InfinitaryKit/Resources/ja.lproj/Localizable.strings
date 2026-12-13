@@ -6804,6 +6804,7 @@
 "uiTaskFactsChecks" = "チェック";
 "uiTaskFactsDifficulty" = "難易度";
 "uiTaskFactsModel" = "モデル";
+"uiTaskFactsModelSkipped" = "使用条件のルールで見送ったモデル";
 "uiTaskFactsNow" = "現在";
 "uiTaskFactsOpen" = "開く";
 "uiTaskFactsPlanCount" = "%1$@/%2$@";

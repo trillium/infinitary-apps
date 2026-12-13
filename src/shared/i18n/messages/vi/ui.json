@@ -117,6 +117,7 @@
     "other": "còn {count} mục"
   },
   "uiTaskFactsModel": "Mô hình",
+  "uiTaskFactsModelSkipped": "Bị bỏ qua bởi quy tắc “Dùng khi”",
   "uiTaskFactsNow": "Hiện tại",
   "uiTaskFactsOpen": "Mở",
   "uiTaskFactsPlanCount": "{done} / {total}",

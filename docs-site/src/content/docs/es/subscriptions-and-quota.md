@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#use-when-on-a-model":
-    "d15bd7abea9b7036"
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +253,8 @@ Define cuándo el enrutamiento puede asignar trabajo a ese modelo: **Horas y dí
 **Agentes a la vez** cuenta cada tripulante y cada revisión que trabaja en ese modelo, en todas sus cuentas y en todos los ordenadores.
 El enrutamiento omite un modelo cuya regla no se cumple, como omite un modelo que no puede usar, y el siguiente modelo de ese nivel, o el siguiente nivel, se queda el trabajo.
 La etiqueta del modelo dice qué lo retiene, por ejemplo **espera hasta las 23:00** o **lleno · 3 de 3**, y **Por qué este modelo** nombra la regla.
+El **Por qué este modelo** del registro de una tarea también enumera cada modelo que una regla omitió.
+Una tarea que ya se ejecuta en un modelo pasa a otro en su siguiente turno cuando dejan de cumplirse las **Horas y días** o **Nadie aquí** de ese modelo; un **Agentes a la vez** lleno nunca mueve una tarea en marcha.
 Un modelo que nombras para una tarea, o que pones en **Probar primero**, se ejecuta igualmente, diga lo que diga su regla.
 Si no queda ningún modelo, la tarea espera y dice hasta cuándo.
 La parte de una asignación que quieres reservar sigue en la cuenta, bajo **Usar cuando** en su fila.

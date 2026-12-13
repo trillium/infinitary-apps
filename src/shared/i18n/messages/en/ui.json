@@ -122,6 +122,7 @@
     "other": "{count} more"
   },
   "uiTaskFactsModel": "Model",
+  "uiTaskFactsModelSkipped": "Passed over by its Use when rule",
   "uiTaskFactsNow": "Now",
   "uiTaskFactsOpen": "Open",
   "uiTaskFactsPlanCount": "{done} of {total}",

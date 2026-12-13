@@ -6806,6 +6806,7 @@
 "uiTaskFactsChecks" = "검사";
 "uiTaskFactsDifficulty" = "난이도";
 "uiTaskFactsModel" = "모델";
+"uiTaskFactsModelSkipped" = "사용 조건 규칙으로 건너뛴 모델";
 "uiTaskFactsNow" = "지금";
 "uiTaskFactsOpen" = "열기";
 "uiTaskFactsPlanCount" = "%2$@개 중 %1$@개";

@@ -8,7 +8,7 @@
 
 Every connected account keeps a Use when rule (By the rules with conditions, or Only when I say), read by the one account pick right after Use on, with an end on Prefer for crew work; a Recommendation tool the pick asks first can add the condition Only when my tool recommends it and put its first allowed account over the usual ranking.
 
-A model keeps its own Use when rule too, on its panel in Settings, Intelligence, Models: hours and days, at most N agents at once across all its accounts, and nobody here. Routing passes over a model whose rule does not hold at every start, review and move, as it passes over a held model; a model a task names or Settings pins still runs; with none left the task waits and says until when; Why this model names the rule.
+A model keeps its own Use when rule too, on its panel in Settings, Intelligence, Models: hours and days, at most N agents at once across all its accounts, and nobody here. Routing passes over a model whose rule does not hold at every start, review and move, as it passes over a held model; a model a task names or Settings pins still runs; with none left the task waits and says until when; a task already running on a model moves at its next turn once its hours or nobody here stop holding; Why this model, on the model and on a task, names the rule.
 
 ## Why
 

@@ -89110,6 +89110,153 @@
                   "kept",
                   "away"
                 ]
+              },
+              "ruledOut": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "by": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "hours"
+                            },
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 23
+                            },
+                            "to": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 23
+                            },
+                            "days": {
+                              "type": "string",
+                              "enum": [
+                                "every",
+                                "weekdays",
+                                "weekends"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "from",
+                            "to",
+                            "days"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "keep"
+                            },
+                            "pct": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 99
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "pct"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "stretch"
+                            },
+                            "points": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "points"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "agents"
+                            },
+                            "max": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 20
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "max"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "away"
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1440
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "minutes"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "only"
+                            },
+                            "who": {
+                              "type": "string",
+                              "enum": [
+                                "crew",
+                                "firstmate"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "k",
+                            "who"
+                          ]
+                        }
+                      ]
+                    },
+                    "until": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "model",
+                    "by"
+                  ]
+                }
               }
             },
             "required": [

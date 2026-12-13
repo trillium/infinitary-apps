@@ -122,6 +122,7 @@
     "other": "{count} weitere"
   },
   "uiTaskFactsModel": "Modell",
+  "uiTaskFactsModelSkipped": "Übersprungen wegen der Regel „Verwenden wenn“",
   "uiTaskFactsNow": "Jetzt",
   "uiTaskFactsOpen": "Öffnen",
   "uiTaskFactsPlanCount": "{done} von {total}",

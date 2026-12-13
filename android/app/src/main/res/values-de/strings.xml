@@ -7754,6 +7754,7 @@
         <item quantity="other">%1$s weitere</item>
     </plurals>
     <string name="uiTaskFactsModel">Modell</string>
+    <string name="uiTaskFactsModelSkipped">Übersprungen wegen der Regel „Verwenden wenn“</string>
     <string name="uiTaskFactsNow">Jetzt</string>
     <string name="uiTaskFactsOpen">Öffnen</string>
     <string name="uiTaskFactsPlanCount">%1$s von %2$s</string>

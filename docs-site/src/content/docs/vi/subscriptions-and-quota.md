@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#use-when-on-a-model":
-    "d15bd7abea9b7036"
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +253,8 @@ Dòng này đặt lúc nào định tuyến được giao việc cho mô hình �
 **Tác tử cùng lúc** đếm mọi thủy thủ và lượt rà soát đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
 Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
 Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
+**Vì sao chọn mô hình này** trong hồ sơ của chính tác vụ cũng liệt kê từng mô hình mà một quy tắc đã bỏ qua.
+Một tác vụ đang chạy trên một mô hình sẽ chuyển sang mô hình khác ở lượt kế tiếp khi **Giờ và ngày** hoặc **Không có ai ở đây** của mô hình đó không còn thỏa; **Số tác nhân cùng lúc** đã đầy không bao giờ chuyển một tác vụ đang chạy.
 Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.
 Khi không còn mô hình nào, tác vụ chờ và nói chờ đến lúc nào.
 Phần hạn mức cần giữ lại vẫn nằm ở tài khoản, trong **Dùng khi** ở dòng của nó.

@@ -7517,6 +7517,7 @@
         <item quantity="other">ほか%1$s件</item>
     </plurals>
     <string name="uiTaskFactsModel">モデル</string>
+    <string name="uiTaskFactsModelSkipped">使用条件のルールで見送ったモデル</string>
     <string name="uiTaskFactsNow">現在</string>
     <string name="uiTaskFactsOpen">開く</string>
     <string name="uiTaskFactsPlanCount">%1$s/%2$s</string>

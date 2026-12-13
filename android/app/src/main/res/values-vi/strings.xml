@@ -7517,6 +7517,7 @@
         <item quantity="other">còn %1$s mục</item>
     </plurals>
     <string name="uiTaskFactsModel">Mô hình</string>
+    <string name="uiTaskFactsModelSkipped">Bị bỏ qua bởi quy tắc “Dùng khi”</string>
     <string name="uiTaskFactsNow">Hiện tại</string>
     <string name="uiTaskFactsOpen">Mở</string>
     <string name="uiTaskFactsPlanCount">%1$s / %2$s</string>

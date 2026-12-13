@@ -6251,6 +6251,7 @@
   {"said":{"m":"uiTaskFactsFoldedMore","a":{"count":2}},"words":"2 more"},
   {"said":{"m":"uiTaskFactsFoldedMore","a":{"count":1234}},"words":"1,234 more"},
   {"said":{"m":"uiTaskFactsModel"},"words":"Model"},
+  {"said":{"m":"uiTaskFactsModelSkipped"},"words":"Passed over by its Use when rule"},
   {"said":{"m":"uiTaskFactsNow"},"words":"Now"},
   {"said":{"m":"uiTaskFactsOpen"},"words":"Open"},
   {"said":{"m":"uiTaskFactsPlanCount","a":{"done":"‹done›","total":"‹total›"}},"words":"‹done› of ‹total›"},

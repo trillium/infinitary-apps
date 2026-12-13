@@ -7046,6 +7046,7 @@ object PhoneMessages {
     fun `uiTaskFactsFoldedDone`(`count`: Int): String = PhoneWords.format("uiTaskFactsFoldedDone", listOf(`count`), count = `count`)
     fun `uiTaskFactsFoldedMore`(`count`: Int): String = PhoneWords.format("uiTaskFactsFoldedMore", listOf(`count`), count = `count`)
     fun `uiTaskFactsModel`(): String = PhoneWords.format("uiTaskFactsModel", listOf())
+    fun `uiTaskFactsModelSkipped`(): String = PhoneWords.format("uiTaskFactsModelSkipped", listOf())
     fun `uiTaskFactsNow`(): String = PhoneWords.format("uiTaskFactsNow", listOf())
     fun `uiTaskFactsOpen`(): String = PhoneWords.format("uiTaskFactsOpen", listOf())
     fun `uiTaskFactsPlanCount`(`done`: String, `total`: String): String = PhoneWords.format("uiTaskFactsPlanCount", listOf(`done`, `total`))

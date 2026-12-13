@@ -8702,6 +8702,7 @@
         <item quantity="other">%1$s أخرى</item>
     </plurals>
     <string name="uiTaskFactsModel">النموذج</string>
+    <string name="uiTaskFactsModelSkipped">تم تخطّيه بسبب قاعدة «الاستخدام عندما»</string>
     <string name="uiTaskFactsNow">الآن</string>
     <string name="uiTaskFactsOpen">فتح</string>
     <string name="uiTaskFactsPlanCount">%1$s من %2$s</string>

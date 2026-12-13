@@ -7046,6 +7046,7 @@ public enum PhoneMessages {
     public static func `uiTaskFactsFoldedDone`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedDone", [`count`]) }
     public static func `uiTaskFactsFoldedMore`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedMore", [`count`]) }
     public static func `uiTaskFactsModel`() -> String { PhoneWords.format("uiTaskFactsModel", []) }
+    public static func `uiTaskFactsModelSkipped`() -> String { PhoneWords.format("uiTaskFactsModelSkipped", []) }
     public static func `uiTaskFactsNow`() -> String { PhoneWords.format("uiTaskFactsNow", []) }
     public static func `uiTaskFactsOpen`() -> String { PhoneWords.format("uiTaskFactsOpen", []) }
     public static func `uiTaskFactsPlanCount`(`done`: String, `total`: String) -> String { PhoneWords.format("uiTaskFactsPlanCount", [`done`, `total`]) }
@@ -14299,6 +14300,7 @@ extension PhoneWords {
         "uiTaskFactsFoldedDone": ["count"],
         "uiTaskFactsFoldedMore": ["count"],
         "uiTaskFactsModel": [],
+        "uiTaskFactsModelSkipped": [],
         "uiTaskFactsNow": [],
         "uiTaskFactsOpen": [],
         "uiTaskFactsPlanCount": ["done", "total"],

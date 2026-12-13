@@ -285,4 +285,61 @@ describe("a model's own Use when rule in routing", () => {
     const freed = setup({ rules, active: [] }).router.routingState();
     expect(freed).not.toBe(full);
   });
+
+  // FORK-245, the captain's choice on the review: the task's Why this model names each skipped model.
+  it("saves each model a rule passed over as a typed fact on the routing selection", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS } });
+    expect(preview(UNCLEAR).selection?.ruledOut).toEqual([
+      { model: key(OPUS), by: NIGHTS.when[0], until: at(23) },
+    ]);
+  });
+
+  it("saves no skipped model when every model's rule allows it", () => {
+    const { preview } = setup({
+      rules: { [key(OPUS)]: NIGHTS },
+      now: new Date(2026, 11, 9, 23, 30),
+    });
+    expect(preview(UNCLEAR).selection?.ruledOut).toBeUndefined();
+  });
+});
+
+// FORK-245, the captain's choice on the review: a running task moves at its next turn once hours or nobody here stop holding.
+describe("a running task on a model whose own rule stops holding", () => {
+  const cap: ModelUseWhen = { when: [{ k: "agents", max: 1 }] };
+
+  it("must route again once the model's hours no longer hold", () => {
+    expect(setup({ rules: { [key(OPUS)]: NIGHTS } }).router.modelRuleStops(OPUS)).toBe(true);
+    expect(
+      setup({
+        rules: { [key(OPUS)]: NIGHTS },
+        now: new Date(2026, 11, 9, 23, 30),
+      }).router.modelRuleStops(OPUS),
+    ).toBe(false);
+  });
+
+  it("must route again while someone is here and the model asks for nobody here", () => {
+    const rules = { [key(OPUS)]: { when: [{ k: "away", minutes: 10 }] } } as Record<
+      string,
+      ModelUseWhen
+    >;
+    expect(setup({ rules, here: true }).router.modelRuleStops(OPUS)).toBe(true);
+    expect(setup({ rules, here: false }).router.modelRuleStops(OPUS)).toBe(false);
+  });
+
+  it("keeps its slot when only the agent cap is full", () => {
+    const { router } = setup({
+      rules: { [key(OPUS)]: cap },
+      active: [
+        { id: "task-9", model: OPUS.id },
+        { id: "other", model: OPUS.id },
+      ],
+    });
+    expect(router.modelRuleStops(OPUS)).toBe(false);
+  });
+
+  it("keeps a model set to Try first, which passes over its rule", () => {
+    const rules = { [key(GPT)]: NIGHTS };
+    expect(setup({ rules, pinned: true }).router.modelRuleStops(GPT)).toBe(false);
+    expect(setup({ rules }).router.modelRuleStops(GPT)).toBe(true);
+  });
 });

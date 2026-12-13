@@ -6804,6 +6804,7 @@
 "uiTaskFactsChecks" = "Các kiểm tra";
 "uiTaskFactsDifficulty" = "Độ khó";
 "uiTaskFactsModel" = "Mô hình";
+"uiTaskFactsModelSkipped" = "Bị bỏ qua bởi quy tắc “Dùng khi”";
 "uiTaskFactsNow" = "Hiện tại";
 "uiTaskFactsOpen" = "Mở";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";

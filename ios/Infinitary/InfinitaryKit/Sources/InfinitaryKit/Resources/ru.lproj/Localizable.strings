@@ -6804,6 +6804,7 @@
 "uiTaskFactsChecks" = "Проверки";
 "uiTaskFactsDifficulty" = "Сложность";
 "uiTaskFactsModel" = "Модель";
+"uiTaskFactsModelSkipped" = "Пропущены правилом «Использовать когда»";
 "uiTaskFactsNow" = "Сейчас";
 "uiTaskFactsOpen" = "Открыть";
 "uiTaskFactsPlanCount" = "%1$@ из %2$@";

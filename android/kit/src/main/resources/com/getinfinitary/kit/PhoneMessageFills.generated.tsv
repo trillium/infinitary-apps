@@ -7040,6 +7040,7 @@ uiTaskFactsDifficulty
 uiTaskFactsFoldedDone	count	count
 uiTaskFactsFoldedMore	count	count
 uiTaskFactsModel		
+uiTaskFactsModelSkipped		
 uiTaskFactsNow		
 uiTaskFactsOpen		
 uiTaskFactsPlanCount	done,total	

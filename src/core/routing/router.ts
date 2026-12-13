@@ -280,7 +280,7 @@ export class Router {
        * (`ModelRules.verdict`, docs/use-when.md, "On a model"). A model the
        * task names or a Settings pin names is never read by it.
        */
-      modelRules?: Pick<ModelRules, "verdict">;
+      modelRules?: Pick<ModelRules, "verdict" | "stopsRunning">;
       /**
        * The account of this Mac a crewmate on that model would bind now
        * (`AccountSelector.crewAccount`): the model is ranked by its reading.
@@ -691,6 +691,18 @@ export class Router {
       useWhenUntil,
       useWhenCause,
       modelRuleReasons,
+      modelRuledOut: modelRuledOut.flatMap((model) => {
+        const verdict = modelVerdict(model);
+        return verdict.ok || verdict.by === undefined || verdict.by === "say"
+          ? []
+          : [
+              {
+                model: offeringKey(model),
+                by: verdict.by,
+                ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+              },
+            ];
+      }),
       approvalOnly,
       preferMissing: Boolean(shape.review_model && !prefer),
       preferHeld: shape.review_model
@@ -717,6 +729,7 @@ export class Router {
       useWhenUntil,
       useWhenCause,
       modelRuleReasons,
+      modelRuledOut: ruledModels,
       approvalOnly,
       preferMissing,
       preferHeld,
@@ -872,6 +885,7 @@ export class Router {
               floorPercent: CREW_NEAR_FLOOR_PERCENT,
               computer: pool?.place ?? "home",
               ...(decision.turns ? { turns: true as const } : {}),
+              ...(ruledModels.length > 0 ? { ruledOut: ruledModels } : {}),
               ...(decision.reviewer
                 ? {
                     reviewer: {
@@ -961,6 +975,15 @@ export class Router {
     if (routable.models.some((model) => servedModelKey(model) === key)) return true;
     // Left out while an account here has not said what it serves: not known.
     return available === undefined && this.options.poolRead?.() === false ? undefined : false;
+  }
+
+  /**
+   * Whether a task routed (not named) to `ref` must route again because the
+   * model's own hours or nobody-here rule no longer holds; its agent cap
+   * never moves a running task (`ModelRules.stopsRunning`).
+   */
+  modelRuleStops(ref: PiModelRef): boolean {
+    return this.options.modelRules?.stopsRunning(ref) === true;
   }
 
   /**

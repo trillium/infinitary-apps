@@ -142,6 +142,7 @@
     "other": "{count} أخرى"
   },
   "uiTaskFactsModel": "النموذج",
+  "uiTaskFactsModelSkipped": "تم تخطّيه بسبب قاعدة «الاستخدام عندما»",
   "uiTaskFactsNow": "الآن",
   "uiTaskFactsOpen": "فتح",
   "uiTaskFactsPlanCount": "{done} من {total}",

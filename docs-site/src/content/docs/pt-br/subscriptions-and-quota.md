@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#use-when-on-a-model":
-    "d15bd7abea9b7036"
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +253,8 @@ Ela define quando o roteamento pode colocar trabalho nesse modelo: **Horas e dia
 **Agentes ao mesmo tempo** conta cada tripulante e cada revisão que trabalha nesse modelo, em todas as contas dele e em todos os computadores.
 O roteamento pula um modelo cuja regra não vale, como pula um modelo que não pode usar, e o próximo modelo daquele nível, ou o próximo nível, fica com o trabalho.
 A etiqueta do modelo diz o que o segura, como **espera até 23:00** ou **cheia · 3 de 3**, e **Por que este modelo** nomeia a regra.
+O **Por que este modelo** do registro de uma tarefa também lista cada modelo que uma regra pulou.
+Uma tarefa que já roda em um modelo passa para outro na próxima vez dela quando as **Horas e dias** ou o **Ninguém aqui** desse modelo deixam de valer; um **Agentes ao mesmo tempo** cheio nunca move uma tarefa em andamento.
 Um modelo que você nomeia para uma tarefa, ou define como **Tentar primeiro**, ainda roda, seja qual for a regra dele.
 Quando não sobra nenhum modelo, a tarefa espera e diz até quando.
 A parte de uma franquia a reservar continua na conta, em **Usar quando** na linha dela.

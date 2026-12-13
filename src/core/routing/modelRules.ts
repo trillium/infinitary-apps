@@ -59,6 +59,26 @@ export class ModelRules {
     });
   }
 
+  /**
+   * Whether the model's rule, apart from its cap, no longer lets a task that
+   * already runs on it keep it (docs/use-when.md, "On a model"): a running
+   * task keeps its slot, so the agent cap never moves it, but its hours and
+   * nobody-here conditions do at its next turn or reopen. A model set to Try
+   * first passes over its rule.
+   */
+  stopsRunning(model: ModelRef): boolean {
+    if (this.source.pinned?.(model)) return false;
+    const rule = this.ruleOf(model);
+    if (!rule) return false;
+    const lastHereAt = this.source.lastHereAt();
+    return !evaluateModelRule(rule, {
+      now: new Date(this.source.now()),
+      agents: 0,
+      hereNow: this.source.hereNow(),
+      ...(lastHereAt !== undefined ? { lastHereAt } : {}),
+    }).ok;
+  }
+
   /** What a row says of the model now: its verdict and the agents working on it. */
   state(model: ModelRef): ModelRuleState {
     // A model set to Try first runs whatever its rule says, as routing reads it.

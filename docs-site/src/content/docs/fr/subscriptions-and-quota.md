@@ -21,7 +21,7 @@ source:
   "#new-models":
     "b1f2cf4c64080fe7"
   "#use-when-on-a-model":
-    "d15bd7abea9b7036"
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -253,6 +253,8 @@ Elle fixe quand le routage peut confier du travail à ce modèle : **Heures et j
 **Agents à la fois** compte chaque équipier et chaque revue qui travaillent sur ce modèle, sur tous ses comptes et sur chaque ordinateur.
 Le routage écarte un modèle dont la règle ne tient pas, comme il écarte un modèle qu'il ne peut pas utiliser, et le modèle suivant du même niveau, ou le niveau suivant, prend le travail.
 L'étiquette du modèle dit ce qui le retient, par exemple **attend 23:00** ou **plein · 3 sur 3**, et **Pourquoi ce modèle** nomme la règle.
+Le **Pourquoi ce modèle** du dossier d'une tâche énumère aussi chaque modèle qu'une règle a écarté.
+Une tâche déjà en cours sur un modèle passe à un autre à son prochain tour dès que les **Heures et jours** ou **Personne ici** de ce modèle ne tiennent plus ; un **Agents en même temps** plein ne déplace jamais une tâche en cours.
 Un modèle que tu nommes pour une tâche, ou que tu règles sur **Essayer en priorité**, tourne quand même, quoi que dise sa règle.
 Quand il ne reste aucun modèle, la tâche attend et dit jusqu'à quand.
 Une part d'allocation à garder reste sur le compte, sous **Utiliser quand** dans sa ligne.

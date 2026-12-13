@@ -6804,6 +6804,7 @@
 "uiTaskFactsChecks" = "Überprüfungen";
 "uiTaskFactsDifficulty" = "Schwierigkeit";
 "uiTaskFactsModel" = "Modell";
+"uiTaskFactsModelSkipped" = "Übersprungen wegen der Regel „Verwenden wenn“";
 "uiTaskFactsNow" = "Jetzt";
 "uiTaskFactsOpen" = "Öffnen";
 "uiTaskFactsPlanCount" = "%1$@ von %2$@";

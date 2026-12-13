@@ -91,6 +91,50 @@ it("routes a reopened task again, once and said once, when its model left every 
   expect(reroutedNotes(h, taskId)).toHaveLength(1);
 });
 
+// FORK-245, the captain's choice: a running task moves at its next turn once its model's hours stop holding.
+it("routes a reopened task again once its model's own Use when hours stop holding", async () => {
+  const routing = realRouting();
+  routing.setHour(23);
+  const crewmate = fakeCrewmate({ model: sol });
+  const h = setup(crewmate, { realRouter: routing.make });
+  routing.limitToNights(sol);
+  const { taskId } = await h.supervisor.intake.commission({
+    title: "Read the project",
+    intent: intentOf("read the project and report"),
+  });
+  await tick();
+  expect(h.specs[0]?.model).toEqual(sol);
+  crewmate.finishPrompt();
+  await tick();
+  await h.supervisor.disposeAll();
+
+  routing.setHour(14);
+
+  const reopened = await relaunchAndSteer(h, taskId);
+  expect(reopened?.model).toEqual(terra);
+  expect(routedModels(h, taskId)).toEqual([sol.id, terra.id]);
+});
+
+it("keeps a reopened task on its model while its own Use when hours still hold", async () => {
+  const routing = realRouting();
+  routing.setHour(23);
+  const crewmate = fakeCrewmate({ model: sol });
+  const h = setup(crewmate, { realRouter: routing.make });
+  routing.limitToNights(sol);
+  const { taskId } = await h.supervisor.intake.commission({
+    title: "Read the project",
+    intent: intentOf("read the project and report"),
+  });
+  await tick();
+  crewmate.finishPrompt();
+  await tick();
+  await h.supervisor.disposeAll();
+
+  const reopened = await relaunchAndSteer(h, taskId);
+  expect(reopened?.model).toEqual(sol);
+  expect(routedModels(h, taskId)).toEqual([sol.id]);
+});
+
 it("opens the context-limit restart's new conversation on a model a level holds", async () => {
   const routing = realRouting();
   const crewmate = fakeCrewmate({ model: sol });

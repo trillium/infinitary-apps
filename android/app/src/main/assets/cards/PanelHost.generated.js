@@ -200516,6 +200516,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Model`;
   }
+  function uiTaskFactsModelSkipped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تخطّيه بسبب قاعدة «الاستخدام عندما»`;
+      case "de":
+        return `Übersprungen wegen der Regel „Verwenden wenn“`;
+      case "es":
+        return `Omitidos por su regla «Usar cuando»`;
+      case "fr":
+        return `Ignorés à cause de leur règle « Utiliser quand »`;
+      case "ja":
+        return `使用条件のルールで見送ったモデル`;
+      case "ko":
+        return `사용 조건 규칙으로 건너뛴 모델`;
+      case "pt-BR":
+        return `Ignorados pela regra “Usar quando”`;
+      case "ru":
+        return `Пропущены правилом «Использовать когда»`;
+      case "vi":
+        return `Bị bỏ qua bởi quy tắc “Dùng khi”`;
+      case "zh-Hans":
+        return `因“使用时机”规则被跳过的模型`;
+      case "zh-Hant":
+        return `因「使用時機」規則被略過的模型`;
+      case "en-XA":
+        return `[Þáššéð öṽéŕ ƀý îţš Ûšé ŵĥéñ ŕûļé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed over by its Use when rule‬`;
+    }
+    return `Passed over by its Use when rule`;
+  }
   function uiTaskFactsNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -213236,6 +213267,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsFoldedDone,
     uiTaskFactsFoldedMore,
     uiTaskFactsModel,
+    uiTaskFactsModelSkipped,
     uiTaskFactsNow,
     uiTaskFactsOpen,
     uiTaskFactsPlanCount,
@@ -219198,6 +219230,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsFoldedDone": ["count"],
     "uiTaskFactsFoldedMore": ["count"],
     "uiTaskFactsModel": [],
+    "uiTaskFactsModelSkipped": [],
     "uiTaskFactsNow": [],
     "uiTaskFactsOpen": [],
     "uiTaskFactsPlanCount": ["done", "total"],
@@ -235149,7 +235182,18 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Set when the reviewer placement changed which model a review got
      * (INF-9161); the candidate it passed over carries `passedOver`.
      */
-    reviewer: reviewerOutcomeSchema.optional()
+    reviewer: reviewerOutcomeSchema.optional(),
+    /**
+     * Models a model's own Use when rule passed over for this choice, with the
+     * condition that held each one and when it next allows it.
+     */
+    ruledOut: array(
+      object({
+        model: string(),
+        by: useWhenConditionSchema,
+        until: number().optional()
+      })
+    ).optional()
   });
   const folderRefreshCauseSchema = _enum([
     "missing",

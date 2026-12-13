@@ -7517,6 +7517,7 @@
         <item quantity="other">還有 %1$s 項</item>
     </plurals>
     <string name="uiTaskFactsModel">模型</string>
+    <string name="uiTaskFactsModelSkipped">因「使用時機」規則被略過的模型</string>
     <string name="uiTaskFactsNow">目前</string>
     <string name="uiTaskFactsOpen">開啟</string>
     <string name="uiTaskFactsPlanCount">%1$s/%2$s</string>

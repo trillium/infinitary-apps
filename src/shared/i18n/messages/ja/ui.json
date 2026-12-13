@@ -117,6 +117,7 @@
     "other": "ほか{count}件"
   },
   "uiTaskFactsModel": "モデル",
+  "uiTaskFactsModelSkipped": "使用条件のルールで見送ったモデル",
   "uiTaskFactsNow": "現在",
   "uiTaskFactsOpen": "開く",
   "uiTaskFactsPlanCount": "{done}/{total}",

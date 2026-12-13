@@ -202,6 +202,8 @@ It sets when routing may place work on that model: **Hours and days**, **Agents 
 **Agents at once** counts every crewmate and review working on that model, across all its accounts and on every computer.
 Routing passes over a model whose rule does not hold, as it passes over a model it cannot use, and the next model at that level, or the next level, takes the work.
 The model's tag says what holds it, such as **waits for 11 PM** or **full · 3 of 3**, and **Why this model** names the rule.
+The **Why this model** on a task's own record also lists each model a rule passed over.
+A task already running on a model moves to another at its next turn once that model's **Hours and days** or **Nobody here** stop holding; a full **Agents at once** never moves a running task.
 A model you name for a task, or set to **Try first**, still runs whatever its rule says.
 When no model is left, the task waits and says until when.
 A share of an allowance to keep stays on the account, under **Use when** on its row.

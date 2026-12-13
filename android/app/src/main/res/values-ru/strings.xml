@@ -8228,6 +8228,7 @@
         <item quantity="other">ещё %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Модель</string>
+    <string name="uiTaskFactsModelSkipped">Пропущены правилом «Использовать когда»</string>
     <string name="uiTaskFactsNow">Сейчас</string>
     <string name="uiTaskFactsOpen">Открыть</string>
     <string name="uiTaskFactsPlanCount">%1$s из %2$s</string>

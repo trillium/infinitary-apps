@@ -6804,6 +6804,7 @@
 "uiTaskFactsChecks" = "الفحوصات";
 "uiTaskFactsDifficulty" = "الصعوبة";
 "uiTaskFactsModel" = "النموذج";
+"uiTaskFactsModelSkipped" = "تم تخطّيه بسبب قاعدة «الاستخدام عندما»";
 "uiTaskFactsNow" = "الآن";
 "uiTaskFactsOpen" = "فتح";
 "uiTaskFactsPlanCount" = "%1$@ من %2$@";

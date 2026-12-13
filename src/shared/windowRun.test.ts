@@ -14,7 +14,6 @@ describe("which window commands run from outside the window", () => {
 
   // Commands that change saved or running state or write a file, with no confirm after them.
   const changing = [
-    "updates.now",
     "updates.later",
     "automation.pause-all",
     "browser.control",
@@ -23,7 +22,7 @@ describe("which window commands run from outside the window", () => {
     "trail.export",
   ];
 
-  it("refuses the commands whose catalog risk is close or edit and the seven that change state, and runs the rest", () => {
+  it("refuses the commands whose catalog risk is close or edit and the six that change state, and runs the rest", () => {
     for (const id of searched) {
       const risk = KEYBOARD_COMMANDS[id].risk;
       const refusal = windowRunRefusal(id);
@@ -33,8 +32,8 @@ describe("which window commands run from outside the window", () => {
     }
   });
 
-  it("refuses Update now, which installs and restarts with no wait for running work", () => {
-    expect(windowRunRefusal("updates.now")).toContain("restarts the app");
+  it("refuses updates.now, which the catalog no longer has, as no window command", () => {
+    expect(windowRunRefusal("updates.now")).toContain("not a window command");
   });
 
   it("refuses Pause all automations, which pauses and saves every automation", () => {

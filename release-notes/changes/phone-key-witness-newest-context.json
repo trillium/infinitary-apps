@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-key-witness-newest-context",
+      "reason": "The phone journeys' key readiness check answers only from the app's newest keyboard-focus registration, so once a recreated window context's registration is read, a chord that context dropped fails before it is pressed; it changes only how the phone checks run, and the app does nothing differently."
+    }
+  ]
+}

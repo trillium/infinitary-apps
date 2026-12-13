@@ -16,7 +16,7 @@ A program allowed to answer cards answers them as the window does. `choose` send
 
 A button only the window presses is refused with the reason for its kind (`windowOnlyReason` in src/core/connector/grants.ts): the connect card's own buttons and the app's choices that spend, install, reach or keep a secret set what a program may do, spend or keep secret; a standing write makes a yes standing for later writes; and an open button, such as Open Settings, opens a window screen only the person at the window opens, so a program's press would close the card with nothing opened. The same buttons are refused as before.
 
-A program finds any task by its key or words, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the board's matches, then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reaches a past card of its project at any age and another project's task in the same words as an unknown key.
+A program finds any task by its key, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the newest matches of its words, the board's and then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reads a past card of its project at any age, and is refused another project's task in the same words as an unknown key.
 
 ## Why
 

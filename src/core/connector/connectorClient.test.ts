@@ -13,8 +13,9 @@ import { ConnectorOutOfScope } from "./grants";
  * docs/connector.md, "A client of one project": a service the captain limited
  * to one project sees and presses that project's open cards and nothing else,
  * with no consent. The real store and tools run; the contract's own requests
- * are stood in by one table of cards, one board of the recorded tasks and
- * one past card of each project.
+ * are stood in by one table of cards, one board of the recorded tasks, one
+ * past card of each project, a past first mate card about the project's task
+ * and that task's record of the cards it showed.
  */
 
 const PICTURE = "shot-0123456789abcdef0123456789abcdef.png";
@@ -59,6 +60,31 @@ const past = {
   answers: [],
 };
 const pastOut = { ...past, id: "card-old-out", taskId: "t-out", taskKey: "OTHER-1" };
+// The first mate's card about ACME-1, filed under no task.
+const pastHost = {
+  id: "card-old-host",
+  author: "firstmate",
+  title: "ACME-1 is waiting on you",
+  actions: [{ id: "got-it", label: "Got it", effect: { kind: "close" } }],
+  body: "<p>ACME-1 needs your answer.</p>",
+  ending: { how: "chosen", label: "Got it" },
+  answers: [],
+};
+// What ACME-1's record lists as the cards it showed, newest first: its own
+// and the first mate's about it, open and past.
+const shownByAcme = [
+  { id: "card-in", kind: "decision", title: "Title of card-in", state: "open", at: 4_000 },
+  { id: "card-host", kind: "note", title: "Title of card-host", state: "open", at: 3_000 },
+  { id: "card-old-in", kind: "decision", title: "Old", state: "closed", ending: "Go", at: 2_000 },
+  {
+    id: "card-old-host",
+    kind: "note",
+    title: "ACME-1 is waiting on you",
+    state: "closed",
+    ending: "Got it",
+    at: 1_000,
+  },
+];
 
 function start(): Connector {
   const connector = new Connector({
@@ -86,7 +112,9 @@ function start(): Connector {
         });
         return {};
       case "inf:cards:past":
-        return [past, pastOut].find((one) => one.id === args[0]) ?? null;
+        return [past, pastOut, pastHost].find((one) => one.id === args[0]) ?? null;
+      case "inf:tasks:detail":
+        return { cards: args[0] === "t-in" ? shownByAcme : [] };
       case "inf:cards:thread":
         return [{ who: "crewmate", text: "internal" }];
       case "inf:cards:picture":
@@ -207,6 +235,15 @@ describe("what a client reads", () => {
     expect(mine.card).toMatchObject({ id: "card-old-in", title: "Old", ending: { how: "chosen" } });
     const theirs = await call(connector, "card", { card: "card-old-out" });
     expect(theirs.isError).toBe(true);
+  });
+
+  // Intent (FORK-481, keeping FORK-473's limit): a client lists its project's
+  // task's cards, open and past, but not the first mate's cards about that
+  // task, which belong to no project.
+  it("lists its project's task's own cards, open and past, and leaves out the first mate's cards about it", async () => {
+    const connector = await client();
+    const listed = body(await call(connector, "cards", { task: "ACME-1" }));
+    expect(listed.cards.map((one: { id: string }) => one.id)).toEqual(["card-in", "card-old-in"]);
   });
 
   it("reads a picture only under a card of its project that lists it", async () => {

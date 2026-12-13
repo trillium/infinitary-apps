@@ -379,9 +379,9 @@ export class ConnectorTools {
   }
 
   /**
-   * The ids of the tasks of one project, from the board. A client's every
-   * read goes through this, so a task the board does not list leaves its
-   * cards out rather than in.
+   * The ids of the tasks of one project, from the board. A client's open
+   * card reads go through this, so a task the board does not list leaves its
+   * open cards out rather than in; past cards go through `pastOf`.
    */
   private async tasksIn(project: string): Promise<Set<string>> {
     const board = (await this.host.dispatch("inf:tasks:board", [])) as {
@@ -474,9 +474,9 @@ export class ConnectorTools {
   }
 
   /**
-   * Every task whose key, title or goal holds the words, open or closed at
-   * any age: the task with exactly that key first, then the board's live
-   * and recent rows, then the closed history the board no longer lists.
+   * The task with exactly that key first, open or closed at any age, then
+   * the newest tasks whose key, title or goal holds the words: the board's
+   * live and recent rows, then the closed history the board no longer lists.
    * Each read alone misses tasks: the history leaves out every row the board
    * lists, and its newest-first cap can cut an older task whose key newer
    * goals name.
@@ -997,7 +997,7 @@ export class ConnectorTools {
         name: "tasks",
         ability: "read",
         description:
-          "The task board: live work and work closed this week. With search, every task whose key, title or goal holds the words, open, closed at any age or dropped; the task with exactly that key comes first.",
+          "The task board: live work and work closed this week. With search, the task with exactly that key comes first, open, closed at any age or dropped; then the newest tasks whose key, title or goal holds the words, so narrower words reach older ones.",
         input: z.strictObject({ search: text(200).optional() }),
         run: async (input: { search?: string }) => {
           const rows = input.search

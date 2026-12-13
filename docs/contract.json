@@ -52995,6 +52995,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -53750,6 +53754,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -53880,6 +53888,27 @@
                 "required": [
                   "grant",
                   "on"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "project"
                 ],
                 "additionalProperties": false
               }
@@ -54556,6 +54585,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -55308,6 +55341,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -56115,6 +56152,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -56878,6 +56919,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -57978,6 +58023,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -58729,6 +58778,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -59498,6 +59551,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -60263,6 +60320,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -61076,6 +61137,10 @@
                         ]
                       }
                     },
+                    "project": {
+                      "type": "string",
+                      "maxLength": 128
+                    },
                     "lastUsedAt": {
                       "type": "integer",
                       "minimum": 0,
@@ -61833,6 +61898,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -62594,6 +62663,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -63375,6 +63448,10 @@
                           "danger"
                         ]
                       }
+                    },
+                    "project": {
+                      "type": "string",
+                      "maxLength": 128
                     },
                     "lastUsedAt": {
                       "type": "integer",
@@ -64193,6 +64270,10 @@
                     ]
                   }
                 },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -64937,6 +65018,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -167768,6 +167853,10 @@
                       "danger"
                     ]
                   }
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 128
                 },
                 "lastUsedAt": {
                   "type": "integer",

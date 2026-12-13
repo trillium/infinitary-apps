@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "950efe9d18d33655"
+    "a8587f9d3ccb5fe3"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,10 @@ Un consentement que tu n'as pas coché est refusé à ce programme et laissé à
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
+
+Choisissez un projet dans la ligne **Limiter à un projet** pour faire du programme un client de ce projet.
+Il voit alors chaque carte ouverte des tâches de ce projet et y répond aussitôt, marqué **De** son nom, et rien d'autre ; ses cases de capacités et de consentements cèdent la place à une note nommant le projet, et aucun consentement n'est jamais pressé pour lui.
+Choisissez **Aucune limite** pour lever la limite.
 
 ## Sites privés {#private-sites}
 

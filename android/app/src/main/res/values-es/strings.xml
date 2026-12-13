@@ -5240,6 +5240,7 @@
     <string name="settingsConnectorCardNotNow">Ahora no</string>
     <string name="settingsConnectorCardPress">Puede pulsar, por su cuenta</string>
     <string name="settingsConnectorCardTitle">¿Permitir que %1$s use Infinitary?</string>
+    <string name="settingsConnectorClientOf">Cliente de %1$s: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$s. No pulsa consentimientos.</string>
     <string name="settingsConnectorGrants">Puede pulsar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.</string>
     <string name="settingsConnectorKindAllows">Un sí guardado como permitido</string>
@@ -5257,6 +5258,8 @@
     <string name="settingsConnectorPause">Pausar</string>
     <string name="settingsConnectorPaused">En pausa</string>
     <string name="settingsConnectorPick">Quiso pulsar %2$s, que necesita el permiso %1$s</string>
+    <string name="settingsConnectorProject">Limitar a un proyecto</string>
+    <string name="settingsConnectorProjectNone">Sin límite</string>
     <string name="settingsConnectorRefused">No permitido</string>
     <string name="settingsConnectorRemove">Quitar</string>
     <string name="settingsConnectorResume">Reanudar</string>

@@ -4328,6 +4328,7 @@
 "settingsConnectorCardNotNow" = "Nicht jetzt";
 "settingsConnectorCardPress" = "Es darf auf eigenes Wort drücken";
 "settingsConnectorCardTitle" = "%1$@ die Nutzung von Infinitary erlauben?";
+"settingsConnectorClientOf" = "Client von %1$@: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$@. Drückt keine Zustimmungen.";
 "settingsConnectorGrants" = "Darf bestätigen: %1$@";
 "settingsConnectorIntro" = "Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.";
 "settingsConnectorKindAllows" = "Ein Ja, das als erlaubt gilt";
@@ -4345,6 +4346,8 @@
 "settingsConnectorPause" = "Pausieren";
 "settingsConnectorPaused" = "Pausiert";
 "settingsConnectorPick" = "Wollte %2$@ drücken, was die Freigabe %1$@ braucht";
+"settingsConnectorProject" = "Auf ein Projekt beschränken";
+"settingsConnectorProjectNone" = "Keine Beschränkung";
 "settingsConnectorRefused" = "Nicht erlaubt";
 "settingsConnectorRemove" = "Entfernen";
 "settingsConnectorResume" = "Fortsetzen";

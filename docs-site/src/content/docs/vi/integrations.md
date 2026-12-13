@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "950efe9d18d33655"
+    "a8587f9d3ccb5fe3"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,10 @@ Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chư
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
+
+Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
+Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.
+Chọn **Không giới hạn** để bỏ giới hạn.
 
 ## Trang riêng tư {#private-sites}
 

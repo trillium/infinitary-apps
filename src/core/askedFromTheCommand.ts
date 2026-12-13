@@ -16,6 +16,8 @@ export type Asking =
       service: string;
       /** Whether the service holds the grant for a consent kind (`@shared/connector`). */
       holds: (kind: string) => boolean;
+      /** The one project a client is limited to; absent for a service with no limit. */
+      project?: string;
     };
 
 const asking = new AsyncLocalStorage<Asking>();
@@ -32,8 +34,9 @@ export function asTheConnector<T>(
   service: string,
   holds: (kind: string) => boolean,
   work: () => T,
+  project?: string,
 ): T {
-  return asking.run({ kind: "connector", service, holds }, work);
+  return asking.run({ kind: "connector", service, holds, ...(project ? { project } : {}) }, work);
 }
 
 export function askedFromTheCommand(): boolean {
@@ -41,9 +44,13 @@ export function askedFromTheCommand(): boolean {
 }
 
 /** The connected service asking now, when one is. */
-export function connectorNow(): { service: string; holds: (kind: string) => boolean } | undefined {
+export function connectorNow():
+  | { service: string; holds: (kind: string) => boolean; project?: string }
+  | undefined {
   const now = asking.getStore();
-  return now?.kind === "connector" ? { service: now.service, holds: now.holds } : undefined;
+  return now?.kind === "connector"
+    ? { service: now.service, holds: now.holds, ...(now.project ? { project: now.project } : {}) }
+    : undefined;
 }
 
 /**

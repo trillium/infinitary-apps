@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "950efe9d18d33655"
+    "a8587f9d3ccb5fe3"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,10 @@ Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
+
+Wähle im Feld **Auf ein Projekt beschränken** ein Projekt, damit das Programm zum Client dieses Projekts wird.
+Es sieht und beantwortet dann jede offene Karte der Aufgaben dieses Projekts sofort und mit **Von** seinem Namen gekennzeichnet, und sonst nichts; seine Häkchen für Fähigkeiten und Zustimmungen weichen einer Notiz mit dem Projektnamen, und für es wird nie eine Zustimmung gedrückt.
+Wähle **Keine Beschränkung**, um das aufzuheben.
 
 ## Private Websites {#private-sites}
 

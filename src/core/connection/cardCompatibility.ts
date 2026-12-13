@@ -144,6 +144,12 @@ export const SCREENS_CHANGE = contractChange(SCREENS);
 /** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
 export const SCREENS_ABILITY_UNREAD = "screensAbility";
 
+/** A service limited to one project (`connector-client-project.md`). */
+export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
+
+/** What `unreadLook` names for a view that cannot read a service's `project`. */
+export const CLIENT_PROJECT_UNREAD = "clientProject";
+
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
 
@@ -391,8 +397,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         : listed;
       const named = unread.includes("connectors")
         ? (without(rows, ["connectors"]) as Listed)
-        : unread.includes(SCREENS_ABILITY_UNREAD)
-          ? withoutScreensAbility(rows as Listed & { connectors?: object[] })
+        : unread.includes(SCREENS_ABILITY_UNREAD) || unread.includes(CLIENT_PROJECT_UNREAD)
+          ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...named, signingIn: without(listed.signingIn, ["attempt"]) }
@@ -459,20 +465,31 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (unread.includes("runsRevision") ||
       unread.includes("signInAttempt") ||
       unread.includes("connectors") ||
-      unread.includes(SCREENS_ABILITY_UNREAD))
+      unread.includes(SCREENS_ABILITY_UNREAD) ||
+      unread.includes(CLIENT_PROJECT_UNREAD))
   );
 }
 
-/** The connected services as a view before `screens.md` reads them: with no `screens` ability, which its list does not hold. */
-function withoutScreensAbility<T extends { connectors?: object[] }>(listed: T): T {
+/**
+ * The connected services as a view before `screens.md` or
+ * `connector-client-project.md` reads them: with no `screens` ability and no
+ * `project`, which its strict list does not hold.
+ */
+function withoutNewerServiceFields<T extends { connectors?: object[] }>(
+  listed: T,
+  unread: readonly string[],
+): T {
   if (!listed.connectors) return listed;
   return {
     ...listed,
     connectors: listed.connectors.map((row) => {
-      const { abilities } = row as { abilities?: unknown };
-      return Array.isArray(abilities)
-        ? { ...row, abilities: abilities.filter((one) => one !== "screens") }
+      const kept = unread.includes(CLIENT_PROJECT_UNREAD)
+        ? (without(row, ["project"]) as object)
         : row;
+      const { abilities } = kept as { abilities?: unknown };
+      return unread.includes(SCREENS_ABILITY_UNREAD) && Array.isArray(abilities)
+        ? { ...kept, abilities: abilities.filter((one) => one !== "screens") }
+        : kept;
     }),
   };
 }

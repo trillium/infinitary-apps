@@ -73,3 +73,42 @@ describe("a connected service's ticks", () => {
     expect(tickOf(older, "data-connector-ability", "read")).toContain('checked=""');
   });
 });
+
+/** docs/connector.md, "A client of one project": Settings shows each client's project and no consent ticks. */
+describe("a client of one project", () => {
+  const PROJECTS = [
+    { id: "p-acme", name: "Acme site" },
+    { id: "p-other", name: "Other" },
+  ];
+  const html = (service: ConnectorServiceView, projects: typeof PROJECTS | null = PROJECTS) =>
+    renderToStaticMarkup(
+      <ConnectorsSectionView
+        services={[service]}
+        onView={() => {}}
+        homeTakesTicks
+        abilities={abilitiesToTick(HOME)}
+        projects={projects ?? undefined}
+      />,
+    );
+
+  it("names the project and draws no ability or consent tick", () => {
+    const out = html({ ...SERVICE, abilities: ["read", "answer"], grants: [], project: "p-acme" });
+    expect(out.replaceAll("&#x27;", "'")).toContain(
+      m.settingsConnectorClientOf({ project: "Acme site", service: SERVICE.name }),
+    );
+    expect(out).toMatch(/<option value="p-acme" selected=""/);
+    expect(out).not.toContain("data-connector-ability");
+    expect(out).not.toContain("data-connector-grant");
+  });
+
+  it("offers the project row to a service with no limit, beside its ticks", () => {
+    const out = html(SERVICE);
+    expect(out).toContain("data-connector-project");
+    expect(out).not.toContain("data-connector-client");
+    expect(out).toContain("data-connector-ability");
+  });
+
+  it("offers no project row on a home that lacks the change", () => {
+    expect(html(SERVICE, null)).not.toContain("data-connector-project");
+  });
+});

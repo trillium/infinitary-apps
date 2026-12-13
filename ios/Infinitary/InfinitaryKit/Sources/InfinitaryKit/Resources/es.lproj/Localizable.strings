@@ -4328,6 +4328,7 @@
 "settingsConnectorCardNotNow" = "Ahora no";
 "settingsConnectorCardPress" = "Puede pulsar, por su cuenta";
 "settingsConnectorCardTitle" = "¿Permitir que %1$@ use Infinitary?";
+"settingsConnectorClientOf" = "Cliente de %1$@: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$@. No pulsa consentimientos.";
 "settingsConnectorGrants" = "Puede pulsar: %1$@";
 "settingsConnectorIntro" = "Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.";
 "settingsConnectorKindAllows" = "Un sí guardado como permitido";
@@ -4345,6 +4346,8 @@
 "settingsConnectorPause" = "Pausar";
 "settingsConnectorPaused" = "En pausa";
 "settingsConnectorPick" = "Quiso pulsar %2$@, que necesita el permiso %1$@";
+"settingsConnectorProject" = "Limitar a un proyecto";
+"settingsConnectorProjectNone" = "Sin límite";
 "settingsConnectorRefused" = "No permitido";
 "settingsConnectorRemove" = "Quitar";
 "settingsConnectorResume" = "Reanudar";

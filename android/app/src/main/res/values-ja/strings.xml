@@ -4876,6 +4876,7 @@
     <string name="settingsConnectorCardNotNow">今はしない</string>
     <string name="settingsConnectorCardPress">自分の判断で押せるもの</string>
     <string name="settingsConnectorCardTitle">%1$s に Infinitary の使用を許可しますか？</string>
+    <string name="settingsConnectorClientOf">%1$s のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$s からと表示されます。同意は押しません。</string>
     <string name="settingsConnectorGrants">押せる同意: %1$s</string>
     <string name="settingsConnectorIntro">MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。</string>
     <string name="settingsConnectorKindAllows">許可として残る「はい」</string>
@@ -4893,6 +4894,8 @@
     <string name="settingsConnectorPause">一時停止</string>
     <string name="settingsConnectorPaused">一時停止中</string>
     <string name="settingsConnectorPick">%2$s を押そうとしましたが、%1$s の許可が必要です</string>
+    <string name="settingsConnectorProject">プロジェクトに限定</string>
+    <string name="settingsConnectorProjectNone">制限なし</string>
     <string name="settingsConnectorRefused">許可されていません</string>
     <string name="settingsConnectorRemove">削除</string>
     <string name="settingsConnectorResume">再開</string>

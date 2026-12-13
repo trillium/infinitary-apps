@@ -833,7 +833,7 @@ A main-process command chosen there (a size step) is asked of the main process b
   A page that only watches takes the commands that navigate or view and the panels', since those move the page it already shows; a press follows the page's reach.
 - **To a place.**
   `cards.go-to` goes to a card, `tasks.go-to` to a task and `panels.go-to` to a panel (`WINDOW_TARGETS`, `src/shared/windowRun.ts`).
-  Chosen in command search each opens a picker over the cards, the tasks of the board and, by their exact key, closed ones, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way.
+  Chosen in command search each opens a picker over the cards, the tasks of the board, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way, and a task `--target` also finds a closed task by its exact key.
   A target that names nothing the screen has is the caller's mistake, said apart from the screen's own refusal (`unknownRun`).
 - **Answers.**
   `ran` and exit 0; the screen's words and exit 1; the words above for a screen not open and exit 1; an id, target or screen that is nothing exits 2 (`why: "unknown"` of the result).

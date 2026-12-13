@@ -299,15 +299,12 @@ extension PhoneJourney {
             XCTAssertFalse(app.links["card-in-front"].exists, "An id no card has stays words")
             if round == 0 { picture("conversation-card-link") }
             if round == 2 {
-                let words = line("chart catalogue")
-                var focused = false
-                for _ in 0..<12 where !focused {
-                    // Tab and Return carry no app key command, so pressPhoneKey would wait for a registration that never comes; the
-                    // visible result (focus, the choice) is the proof, as for the crew scene's browsing keys.
-                    app.typeKey("\t", modifierFlags: [])
-                    focused = words.value(forKey: "hasKeyboardFocus") as? Bool == true
-                }
-                XCTAssertTrue(focused, "Tab reaches the line that holds links: \(app.debugDescription)")
+                // As PhoneKeys owns, each unmodified key is one actual input with a visible result as its proof, and the ring is
+                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it). The Conversation holds three lines
+                // with links: the task's key, the card beside a web address, then the card alone. Tab rings the first and Down
+                // moves to the second, so Return's choice is the proof that the ring stood on it.
+                app.typeKey("\t", modifierFlags: [])
+                app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
                 // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
                 // LF is the physical Return key; the typist sends no HID event for CR (pressPhoneKey's note).
                 app.typeKey("\n", modifierFlags: [])

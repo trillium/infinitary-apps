@@ -930,6 +930,8 @@
     <string name="cardLeaveHide">Ẩn</string>
     <string name="cardLeaveHidePanelRest">Ẩn · chế độ xem vẫn có thể mở lại</string>
     <string name="cardLeaveHideRest">Ẩn · tác vụ vẫn tiếp tục</string>
+    <string name="cardLinkChoose">Mở liên kết nào?</string>
+    <string name="cardLinkGone">Thẻ đó không còn nữa.</string>
     <string name="cardLinkRefused">Infinitary không mở địa chỉ này</string>
     <string name="cardLinkRefusedDismiss">Bỏ qua</string>
     <string name="cardModelCreditsMove">Chuyển thuyền phó của bạn sang %1$s cho đến lúc đó?</string>

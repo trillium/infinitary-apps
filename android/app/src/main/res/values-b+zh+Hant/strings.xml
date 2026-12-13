@@ -930,6 +930,8 @@
     <string name="cardLeaveHide">隱藏</string>
     <string name="cardLeaveHidePanelRest">隱藏 · 這個檢視仍可使用</string>
     <string name="cardLeaveHideRest">隱藏 · 任務繼續進行</string>
+    <string name="cardLinkChoose">要打開哪個連結？</string>
+    <string name="cardLinkGone">該卡片已不存在。</string>
     <string name="cardLinkRefused">Infinitary 沒有開啟此位址</string>
     <string name="cardLinkRefusedDismiss">關閉</string>
     <string name="cardModelCreditsMove">在那之前把你的大副改用 %1$s 嗎？</string>

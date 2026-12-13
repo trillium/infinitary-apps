@@ -1020,6 +1020,8 @@
     <string name="cardLeaveHide">Masquer</string>
     <string name="cardLeaveHidePanelRest">Masquer · la vue reste disponible</string>
     <string name="cardLeaveHideRest">Masquer · la tâche continue</string>
+    <string name="cardLinkChoose">Quel lien ouvrir ?</string>
+    <string name="cardLinkGone">Cette carte n’existe plus.</string>
     <string name="cardLinkRefused">Infinitary n’a pas ouvert cette adresse</string>
     <string name="cardLinkRefusedDismiss">Ignorer</string>
     <string name="cardModelCreditsMove">Passer votre second à %1$s d’ici là ?</string>

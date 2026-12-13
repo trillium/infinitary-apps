@@ -11,6 +11,7 @@ import { type Core, startCore } from "../index";
 import { INBOX_ID } from "../integrations/providers/inbox";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { seedTask } from "../tasks/seedTask";
 import { openCommandDoor } from "./commandDoor";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -139,6 +140,53 @@ function probeCard(
 
 const reading = (result: { result?: { content?: { text: string }[] } }) =>
   result.result?.content?.[0]?.text ?? "";
+
+/** A connected program allowed to read, with no consent. */
+async function reader(service: string) {
+  const mcp = client(service);
+  await mcp.call("tools/list");
+  allowOnCard(service, []);
+  const use = async (name: string, args: Record<string, unknown>) => {
+    const answer = await mcp.call("tools/call", { name, arguments: args });
+    return { refused: answer.result?.isError === true, text: reading(answer) };
+  };
+  return {
+    mcp,
+    use,
+    read: async (name: string, args: Record<string, unknown>) =>
+      JSON.parse((await use(name, args)).text),
+  };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Runs `seed` with the clock set `days` days back, so what it closes closed
+ * before the task board's week and only the record's own reads reach it.
+ */
+function daysAgo<T>(days: number, seed: () => T): T {
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() - days * DAY_MS });
+  try {
+    return seed();
+  } finally {
+    vi.useRealTimers();
+  }
+}
+
+/** A task that showed one card, its card closed by its crewmate, then merged. */
+function mergedWithCard(id: string, title: string, repoId?: string): string {
+  const tasks = core.services.tasks;
+  const cards = core.services.supervisor.cards;
+  seedTask(tasks, { id, title, status: "running", ...(repoId ? { repoId } : {}) });
+  const card = cards.emitCrewmateCard(
+    id,
+    { title: `${title}: ready`, body: `<p>${title} is ready to merge.</p>`, actions: [] },
+    "route",
+  );
+  cards.close(card, { kind: "crewmate", taskId: id });
+  tasks.close(id, { status: "done", reason: "merged", actor: "host" });
+  return card;
+}
 
 describe("infinitary-axi mcp --as <name>", () => {
   it("is refused until the captain presses Allow on the connect card, then serves the 23 tools", async () => {
@@ -295,5 +343,135 @@ describe("infinitary-axi mcp --as <name>", () => {
     });
     expect(dashed.status).toBe(2);
     expect(dashed.stdout).toContain("VALIDATION_ERROR");
+  }, 120_000);
+});
+
+// Intent (FORK-481): a program connected through the connector searches and
+// reads closed, dropped and past tasks and cards, and finds a task by its key;
+// FORK-473's limit keeps a client to its own project.
+describe("a connected program's reach into closed and past work", () => {
+  it("finds live, merged, dropped and older tasks by key or words, reads each by key, and lists a task's past cards", async () => {
+    const tasks = core.services.tasks;
+    const older = daysAgo(10, () =>
+      seedTask(tasks, { id: "reach-older", title: "Map the old ferry slips", status: "cancelled" }),
+    );
+    seedTask(tasks, { id: "reach-live", title: "Chart the harbour soundings", status: "running" });
+    const shipped = mergedWithCard("reach-merged", "Let programs answer harbour cards");
+    seedTask(tasks, {
+      id: "reach-dropped",
+      title: "Let programs answer harbour cards, first try",
+      status: "cancelled",
+    });
+    // More closed tasks name the older key in their goals than the closed
+    // history's search returns, all closed after it.
+    for (let n = 0; n < 55; n += 1)
+      seedTask(tasks, {
+        id: `reach-mention-${n}`,
+        title: `Harbour follow-up ${n}`,
+        goal: `Carry on from ${older.key}.`,
+        status: "cancelled",
+      });
+    const keyOf = (id: string) => tasks.get(id)?.key ?? id;
+    const shown = core.services.taskProtocol.board().tasks.map((one) => one.id);
+    expect(shown).toContain("reach-merged");
+    expect(shown).not.toContain("reach-older");
+
+    const { mcp, use, read } = await reader("reach-chat");
+    try {
+      const first = async (words: string) =>
+        ((await read("tasks", { search: words })).tasks as Record<string, unknown>[])[0];
+      expect(await first(keyOf("reach-merged"))).toEqual({
+        key: keyOf("reach-merged"),
+        title: "Let programs answer harbour cards",
+        status: "done",
+        closed_reason: "merged",
+      });
+      expect(await first(keyOf("reach-dropped"))).toMatchObject({
+        key: keyOf("reach-dropped"),
+        status: "dropped",
+        closed_reason: "cancelled",
+      });
+      expect(await first(keyOf("reach-live"))).toMatchObject({
+        key: keyOf("reach-live"),
+        status: "active",
+      });
+      expect(await first(older.key)).toMatchObject({ key: older.key, status: "dropped" });
+      const byWords = (await read("tasks", { search: "answer harbour cards" })).tasks as {
+        key: string;
+      }[];
+      expect(byWords.map((one) => one.key)).toEqual(
+        expect.arrayContaining([keyOf("reach-merged"), keyOf("reach-dropped")]),
+      );
+
+      expect(await read("task", { key: keyOf("reach-merged").toLowerCase() })).toMatchObject({
+        key: keyOf("reach-merged"),
+        status: "done",
+        closedReason: "merged",
+      });
+      expect(await read("task", { key: older.key })).toMatchObject({
+        key: older.key,
+        status: "dropped",
+      });
+      const unknown = await use("task", { key: "NOPE-404" });
+      expect(unknown.refused).toBe(true);
+      expect(unknown.text).toContain("No task NOPE-404");
+
+      const listed = await read("cards", { past: true, task: keyOf("reach-merged") });
+      expect(listed.cards).toEqual([
+        expect.objectContaining({ id: shipped, state: "closed", ending: expect.any(String) }),
+      ]);
+      const past = await read("card", { card: shipped });
+      expect(past.past).toBe(true);
+      expect(past.card).toMatchObject({
+        id: shipped,
+        title: "Let programs answer harbour cards: ready",
+      });
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+
+  it("lets a program limited to one project read that project's past cards closed before the board's week, and nothing of another project's", async () => {
+    const tasks = core.services.tasks;
+    const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    tasks.projects.ensureForRepo({ id: "repo-quay", name: "quay" });
+    const mine = daysAgo(10, () =>
+      mergedWithCard("client-harbour", "Paint the harbour bollards", "repo-harbour"),
+    );
+    const theirs = daysAgo(10, () =>
+      mergedWithCard("client-quay", "Paint the quay bollards", "repo-quay"),
+    );
+    const keyOf = (id: string) => tasks.get(id)?.key ?? id;
+    const shown = core.services.taskProtocol.board().tasks.map((one) => one.id);
+    expect(shown).not.toContain("client-harbour");
+
+    const { mcp, use, read } = await reader("harbour-client");
+    try {
+      expect(core.services.connector.tick("harbour-client", { project: harbour.id })).toBe(true);
+      const listed = (await mcp.call("tools/list")).result?.tools as { name: string }[];
+      expect(listed.map((one) => one.name).sort()).toEqual([
+        "card",
+        "card_media",
+        "cards",
+        "choose",
+        "done",
+      ]);
+
+      const past = await read("card", { card: mine });
+      expect(past.past).toBe(true);
+      expect(past.card).toMatchObject({ id: mine, title: "Paint the harbour bollards: ready" });
+      expect(past.card).not.toHaveProperty("taskId");
+      const own = await read("cards", { past: true, task: keyOf("client-harbour") });
+      expect(own.cards).toEqual([expect.objectContaining({ id: mine, state: "closed" })]);
+
+      const other = await use("card", { card: theirs });
+      expect(other).toEqual({ refused: true, text: `No card ${theirs}` });
+      const otherTask = await use("cards", { past: true, task: keyOf("client-quay") });
+      const noTask = await use("cards", { past: true, task: "NOPE-404" });
+      expect(otherTask.refused).toBe(true);
+      expect(otherTask.text).toBe(noTask.text.replace("NOPE-404", keyOf("client-quay")));
+    } finally {
+      mcp.close();
+    }
   }, 120_000);
 });

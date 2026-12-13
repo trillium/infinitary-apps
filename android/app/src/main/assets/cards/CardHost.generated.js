@@ -232540,7 +232540,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     // right edge leftward. A digit with ⌘ never types, so a reply and a card
     // body keep their characters. The button's own click still decides: an
     // unanswered question is not sent, and a pending or disabled button does
-    // not run.
+    // not run. The fork's Talon file speaks them as `choice <number_small>`
+    // and reads their keys by these ids (scripts/talon-keyboard.ts), so the
+    // ids keep their names.
     "cards.choice-1": {
       get label() {
         return commandCardsChoice1();

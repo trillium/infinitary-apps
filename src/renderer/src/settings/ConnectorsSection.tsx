@@ -139,7 +139,8 @@ export function ConnectorsSectionView({
   const waitingState = services?.find((one) => one.name === waitingFor)?.state;
   useEffect(() => {
     if (!waitingFor) return;
-    if (waitingState === "pending") return;
+    // Settings opens on an empty view until the list arrives; a missing list is not a removed service.
+    if (waitingState === "pending" || (!services && !network)) return;
     // Cleared first, so a second render before the answer arrives asks for no second key.
     keyAwaited = undefined;
     setWaitingForState(undefined);
@@ -150,7 +151,7 @@ export function ConnectorsSectionView({
           if (made.key) setShown({ service: waitingFor, key: made.key });
           void integrationsApi().list().then(onView);
         });
-  }, [waitingFor, waitingState, onView]);
+  }, [waitingFor, waitingState, services, network, onView]);
   if (!services?.length && !network) return null;
   return (
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">

@@ -661,6 +661,73 @@ describe("what the tool descriptions tell a program", () => {
   });
 });
 
+// Source: the goal of FORK-458, that answers on a reply reach the card's author as the window's
+// reply does, or the reply stops offering them and says why; a program the captain did not allow
+// to answer cards takes the second way.
+describe("replying under a card", () => {
+  type Listed = { name: string; description: string; inputSchema: { properties?: object } };
+
+  async function allowed(abilities: string[]) {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: abilities, changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    return connector;
+  }
+
+  it("tells a program not allowed to answer cards why its reply takes no answers, refuses them and still sends its words", async () => {
+    const connector = await allowed(["read", "talk"]);
+    const tools = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list"))).result
+      .tools as Listed[];
+
+    const refused = await call(connector, "chatbot", "reply", {
+      card: "card-ship",
+      words: "prod, after the backup",
+      answers: [{ name: "where", values: ["prod"] }],
+    });
+    const words = await call(connector, "chatbot", "reply", {
+      card: "card-ship",
+      words: "wait, staging",
+    });
+
+    const reply = tools.find((tool) => tool.name === "reply");
+    expect(reply?.description).toContain("This program may not send answers with a reply");
+    expect(Object.keys(reply?.inputSchema.properties ?? {})).toEqual(["card", "words", "files"]);
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("chatbot was not allowed to answer cards");
+    expect(words.isError).toBeUndefined();
+    expect(replies).toEqual([["card-ship", { text: "wait, staging" }]]);
+  });
+
+  it("offers answers on reply to a program allowed to answer cards, and refuses what the window's reply cannot send", async () => {
+    const connector = await allowed([...CONNECTOR_ABILITIES]);
+    const tools = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list"))).result
+      .tools as Listed[];
+
+    const field = await call(connector, "chatbot", "reply", {
+      card: "card-ship",
+      words: "prod",
+      answers: [{ name: "anything_else", values: [], written: "prod" }],
+    });
+    const unoffered = await call(connector, "chatbot", "reply", {
+      card: "card-ship",
+      words: "somewhere new",
+      answers: [{ name: "where", values: ["archive"] }],
+    });
+
+    expect(
+      Object.keys(tools.find((tool) => tool.name === "reply")?.inputSchema.properties ?? {}),
+    ).toEqual(["card", "words", "answers", "files"]);
+    expect(field.isError).toBe(true);
+    expect(field.content[0].text).toContain("anything_else is the card's own field");
+    expect(unoffered.isError).toBe(true);
+    expect(unoffered.content[0].text).toContain("archive is not an option of where");
+    expect(replies).toEqual([]);
+  });
+});
+
 describe("chat channels without threads", () => {
   async function chat() {
     const connector = open();

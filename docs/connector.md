@@ -42,6 +42,8 @@ A Not until is a button of the card like any other; its answer says when the car
 A chat numbers the same options, so every number it offers is one a press accepts.
 The tool descriptions follow the program's own abilities and grants: a program without answer reads that it may not press a card's buttons and why, and `choose` names the consents it holds and lacks.
 `talk_to_first_mate` with a card presses nothing there: the first mate reads the words beside the card.
+`reply` writes in a card's thread and presses nothing; its answers are what the window's reply sends with the captain's words, the same as a press's but without the card's field, since the reply's words are what that field holds.
+Answers on a reply need the answer ability, because giving a card's questions answers is answering cards: a program without it is not offered them in `reply`'s input, reads why in its description, and is refused with that reason if it sends them anyway, while its words alone still reach the thread.
 `talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
 `card` lists the pictures, demos and files a card carries by the names `card_media` reads, for a live card and for a past one; the pictures a window attaches to a choice are not served there.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.

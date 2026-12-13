@@ -187,7 +187,7 @@ export class Connector {
                 .map((tool) => ({
                   name: tool.name,
                   description: this.tools.describe(tool, allowed),
-                  inputSchema: z.toJSONSchema(tool.input, { io: "input" }),
+                  inputSchema: z.toJSONSchema(this.tools.inputOf(tool, allowed), { io: "input" }),
                 })),
             },
           });

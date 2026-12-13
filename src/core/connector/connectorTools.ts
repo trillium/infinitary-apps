@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { CARD_WRITTEN_MAX } from "@shared/cardAnswers";
+import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
 import type { CardAction, PastCard } from "@shared/cards";
 import {
@@ -111,6 +111,12 @@ type Tool = {
   /** Words that depend on what this program was allowed take it; the rest are the same for every program. */
   description: string | ((allowed: Allowed) => string);
   input: z.ZodType;
+  /**
+   * The input tools/list shows a program that may send less than input reads.
+   * input still reads the rest, so a call that sends it anyway is refused by
+   * the run with the reason, not by the schema.
+   */
+  offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
 };
 
@@ -214,6 +220,10 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
 const NOT_ANSWERING =
   "This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+
+/** Why a program not allowed to answer sends a reply's words without answers, said on reply. */
+const NOT_ANSWERING_IN_REPLY =
+  "This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and only the captain can allow it, in Infinitary's Settings, Integrations.";
 
 /** The buttons a program cannot press and why, from the grants the captain gave it. */
 function heldBack(allowed: Allowed): string {
@@ -369,6 +379,28 @@ export class ConnectorTools {
         : {}),
       now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
     };
+  }
+
+  /**
+   * The answers a reply carries, as the window's reply sends its reading:
+   * every question the card asks, with the program's picks in place of the
+   * untouched state and the card's field left out, since the reply's words
+   * are what that field holds. Giving a card's questions answers is
+   * answering cards, so a program without that ability is refused.
+   */
+  private replyAnswers(caller: Caller, open: Card, given: GivenAnswer[]): CardAnswer[] {
+    if (given.length === 0) return [];
+    if (this.store.get(caller.service)?.abilities.includes("answer") !== true)
+      throw new ToolRefused(
+        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and only the captain can allow answering cards, in Infinitary's Settings, Integrations`,
+      );
+    if (given.some((one) => one.name === ANYTHING_ELSE_ANSWER))
+      throw new ToolRefused(
+        `${ANYTHING_ELSE_ANSWER} is the card's own field, and a reply's words are what that field holds; give them as words`,
+      );
+    const read = windowAnswers(open, given, undefined);
+    if ("refusal" in read) throw new ToolRefused(read.refusal);
+    return read.answers;
   }
 
   private async say(
@@ -578,6 +610,12 @@ export class ConnectorTools {
   private build(): Tool[] {
     const t = (tool: Tool): Tool => tool;
     const task = text(64);
+    const replyInput = z.strictObject({
+      card: text(128),
+      words: text(),
+      answers: z.array(answer).max(100).optional(),
+      files: files.optional(),
+    });
     return [
       t({
         name: "home",
@@ -888,21 +926,25 @@ export class ConnectorTools {
       t({
         name: "reply",
         ability: "talk",
-        description: "Write in a card's thread, with files.",
-        input: z.strictObject({
-          card: text(128),
-          words: text(),
-          answers: z.array(answer).max(100).optional(),
-          files: files.optional(),
-        }),
-        run: async (input: { card: string; words: string; answers?: unknown; files?: unknown }) => {
-          await this.openCard(input.card);
+        description: (allowed) =>
+          allowed.abilities.includes("answer")
+            ? `Write in a card's thread, with files; it presses no button and the card stays open. answers sends your picks for the card's questions beside the words, as the captain's reply from the window does: question names and the option values card lists, one value unless card marks the question multiple, written (up to ${CARD_WRITTEN_MAX} characters) for a Something else row, and a question you leave out goes as the window sends it untouched. The card's author reads them as context for your words, not as a choice.`
+            : `Write in a card's thread, with files; it presses no button. ${NOT_ANSWERING_IN_REPLY}`,
+        input: replyInput,
+        offered: (allowed) =>
+          allowed.abilities.includes("answer") ? replyInput : replyInput.omit({ answers: true }),
+        run: async (
+          input: { card: string; words: string; answers?: GivenAnswer[]; files?: unknown },
+          caller,
+        ) => {
+          const open = await this.openCard(input.card);
+          const answers = this.replyAnswers(caller, open, input.answers ?? []);
           await this.host.dispatch("inf:cards:reply", [
             input.card,
             {
               text: input.words,
               ...(input.files ? { files: input.files } : {}),
-              ...(input.answers ? { answers: input.answers } : {}),
+              ...(answers.length > 0 ? { answers } : {}),
             },
           ]);
           return { card: input.card, replied: "yes" };
@@ -1044,6 +1086,10 @@ export class ConnectorTools {
   /** A tool's description for one program, from what the captain allowed it. */
   describe(tool: Tool, allowed: Allowed): string {
     return typeof tool.description === "string" ? tool.description : tool.description(allowed);
+  }
+
+  inputOf(tool: Tool, allowed: Allowed): z.ZodType {
+    return tool.offered ? tool.offered(allowed) : tool.input;
   }
 
   /** One tool call, as the captain's request from this service. */

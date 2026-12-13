@@ -10,6 +10,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
 
+Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
+
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
@@ -28,6 +30,8 @@ The rest part's 2-second check passed the same way, by running out a load-clock 
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
+Node 26 bundles OpenSSL 4, whose TLS server lists 33 client-certificate signature algorithms. A Mac's LibreSSL 3.3.6 curl refuses more than 32 with a decode error, so `cardAdds.test.ts` and about 100 TLS and remote-login tests failed on a Mac under Node 26 while passing under Node 24.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -40,6 +44,8 @@ tests/helpers/phoneKeyboard.ts, tests/phone-keyboard.test.ts
 
 vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
+tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -51,6 +57,8 @@ Upstream main 4bd512887 has the rest part's load-clock check too (PhoneJourney+R
 
 Upstream main ca8c765a7c still keys key registrations by process and token and answers from any context that holds the chord, so the fork carries the newest-registration fix from 7bba73384 (tests/helpers/phoneKeyboard.ts).
 
+Upstream main cffdf54592 has no `execArgv` or OpenSSL configuration in its vitest.config.ts and no `tests/helpers/certificateRequest.cnf`; the certificate-request change was not pushed upstream, so it is fork-only.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 ## For the merge
@@ -60,5 +68,7 @@ Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 check:changed's main block changed upstream (its own hold's payload, `say`); keep the release-notes re-check beside those lines.
 
 Keep the newest-registration readiness logic in tests/helpers/phoneKeyboard.ts; upstream has not changed that helper or tests/phone-keyboard.test.ts since the sync point.
+
+Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certificateRequest.cnf through a conflict there: without them, a test that fetches a Mac's curl under Node 26 fails again.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.

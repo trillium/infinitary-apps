@@ -76,6 +76,8 @@ describe("the pages' note on the card stack", () => {
       title: "Review",
     });
     const pageId = /pg-[0-9a-f]{12}/.exec(text)?.[0] as string;
+    // The stack sends on a timer; the window's own press path sends at once, as here.
+    h.supervisor.cards.flushBroadcast();
     const pressed = h.supervisor.cardActions.act(
       cardPageNoteId(pageId),
       "open-card-page",
@@ -86,10 +88,15 @@ describe("the pages' note on the card stack", () => {
       target: "card-page",
       cardPage: { address: expect.stringContaining(`/p/${pageId}#`) },
     });
+    // The note the press took down comes back on the next turn of the event loop.
+    await new Promise((turned) => setImmediate(turned));
+    h.supervisor.cards.flushBroadcast();
+    const sent = JSON.stringify(h.cardBroadcasts);
+    expect(sent).toContain(cardPageNoteId(pageId));
     // The address rides the press's answer alone, never the note, the tool text or a later broadcast.
     const key = (pressed.effect as { cardPage: { address: string } }).cardPage.address.split(
       "#",
     )[1] as string;
-    expect(JSON.stringify([text, h.cardBroadcasts])).not.toContain(key);
+    expect(`${text}${sent}`).not.toContain(key);
   });
 });

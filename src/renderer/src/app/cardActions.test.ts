@@ -4,6 +4,7 @@ import {
   CARD_ANSWER_TEXT_MAX,
   CARD_ANSWERS_TOO_LONG,
   type Card,
+  type CardAction,
   type ShellEffect,
   type TurnImage,
 } from "@shared/cards";
@@ -1078,28 +1079,42 @@ describe("card action receipts", () => {
       },
     );
 
-    it("keeps a choice that opens Settings here on its card until the answer", async () => {
-      const settings = {
-        ...ready,
-        actions: [
-          {
-            id: "open",
-            label: "Open settings",
-            default: true,
-            effect: { kind: "open", target: "settings" },
-          },
-        ],
-      } satisfies Card;
-      const ipc = twoCards(settings);
-      const sent = useShellStore.getState().actOnCard("choice", "open");
-      await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
-      expect(shownId()).toBe("choice");
-      expect(useShellStore.getState().pendingCardActions.choice).toEqual({ actionId: "open" });
-      ipc.resolve({ effect: { kind: "open", target: "settings" } });
-      await sent;
-      expect(drawnIds()).toEqual(["next"]);
-      expect(useShellStore.getState().view).toBe("settings");
-    });
+    // The computers' update card's Update it runs `update-computer`, which the core answers
+    // with Devices open on that computer's row (docs/devices.md, "From any view").
+    it.each([
+      [
+        "an open effect that opens Settings",
+        { kind: "open", target: "settings" },
+        { kind: "open", target: "settings" },
+        null,
+      ],
+      [
+        "the host's update-computer op, which opens Devices",
+        { kind: "host", op: "update-computer", arg: "mac-mini" },
+        { kind: "open", target: "devices", item: "mac-mini" },
+        "devices",
+      ],
+    ] satisfies [string, CardAction["effect"], ShellEffect, string | null][])(
+      "keeps %s here on its card until the answer",
+      async (_name, effect, answer, section) => {
+        const opens = {
+          ...ready,
+          actions: [{ id: "open", label: "Open it", default: true, effect }],
+        } satisfies Card;
+        const ipc = twoCards(opens);
+        const sent = useShellStore.getState().actOnCard("choice", "open");
+        await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+        expect(shownId()).toBe("choice");
+        expect(useShellStore.getState().pendingCardActions.choice).toEqual({ actionId: "open" });
+        ipc.resolve({ effect: answer });
+        await sent;
+        expect(drawnIds()).toEqual(["next"]);
+        expect(useShellStore.getState()).toMatchObject({
+          view: "settings",
+          settingsSection: section,
+        });
+      },
+    );
 
     it("takes a note off the stack as its press goes, and brings it back when the press fails", async () => {
       const note = card({ id: "note", status: "ready", body: "The release went out." });

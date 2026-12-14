@@ -524,7 +524,7 @@ The window keeps the choice as a `choose` intent of the shared intent table (`sr
 A refused or failed choice draws the owner's last list again, and its card comes to the front with the refusal as its alert: its picks, words, notes, files and pictures are kept and its buttons are ready.
 It takes the keys only when nothing was pressed since; while the captain types in the card now shown or reads the conversation, it waits behind as a new card.
 A note's own button, Got it, Done or an ended card's Close, leaves the same way, as a `close` intent.
-A choice that opens something in this window, an `open` effect or a host op that opens Subscriptions, waits on its card for its answer as before (`waitsForAnswer` in `src/shared/cardShellClicks.ts`), and so does a button in the card's body.
+A choice that opens something in this window, an `open` effect or a host op that opens Subscriptions or Devices, waits on its card for its answer as before (`waitsForAnswer` in `src/shared/cardShellClicks.ts`), and so does a button in the card's body.
 The card overlay keeps its panel until the last card's choice is accepted (`stackEmptied` in `src/renderer/src/app/stack.ts`), so a refusal there still has a card to come back to.
 The phone predicts a choice the same way (`docs/ios.md`, "Changes show at the tap").
 The window's draft of the card stays while its choice is on its way (`src/renderer/src/app/cardDrafts.ts`), so words not yet sent to the first mate's computer come back with it.

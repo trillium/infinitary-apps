@@ -5885,6 +5885,7 @@
     <string name="secretsAskDropShow">Mostrar pasta de entrega</string>
     <string name="secretsAskDropTarget">Solte um arquivo aqui</string>
     <string name="secretsAskDropTemplate">Salvar modelo</string>
+    <string name="secretsAskDropTemplateNotSaved">Não foi possível salvar o modelo.</string>
     <string name="secretsAskDropTemplateSaved">%1$s salvo em Downloads.</string>
     <string name="secretsAskDropTitle">Ou responda com um arquivo</string>
     <string name="secretsAskDropTooLarge">O Infinitary não pegou o arquivo: ele tem mais de 8 MiB.</string>

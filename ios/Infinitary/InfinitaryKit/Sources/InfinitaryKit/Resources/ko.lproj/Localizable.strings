@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "놓는 폴더 보기";
 "secretsAskDropTarget" = "여기에 파일 놓기";
 "secretsAskDropTemplate" = "템플릿 저장";
+"secretsAskDropTemplateNotSaved" = "템플릿을 저장하지 못했습니다.";
 "secretsAskDropTemplateSaved" = "%1$@을(를) 다운로드에 저장했습니다.";
 "secretsAskDropTitle" = "또는 파일로 답하기";
 "secretsAskDropTooLarge" = "Infinitary가 이 파일을 가져가지 않았습니다. 8 MiB보다 큽니다.";

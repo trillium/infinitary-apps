@@ -5885,6 +5885,7 @@
     <string name="secretsAskDropShow">Afficher le dossier de dépôt</string>
     <string name="secretsAskDropTarget">Déposez un fichier ici</string>
     <string name="secretsAskDropTemplate">Enregistrer le modèle</string>
+    <string name="secretsAskDropTemplateNotSaved">Impossible d’enregistrer le modèle.</string>
     <string name="secretsAskDropTemplateSaved">%1$s enregistré dans Téléchargements.</string>
     <string name="secretsAskDropTitle">Ou répondre avec un fichier</string>
     <string name="secretsAskDropTooLarge">Infinitary n\'a pas pris ce fichier : il dépasse 8 Mio.</string>

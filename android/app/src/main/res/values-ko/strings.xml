@@ -5479,6 +5479,7 @@
     <string name="secretsAskDropShow">놓는 폴더 보기</string>
     <string name="secretsAskDropTarget">여기에 파일 놓기</string>
     <string name="secretsAskDropTemplate">템플릿 저장</string>
+    <string name="secretsAskDropTemplateNotSaved">템플릿을 저장하지 못했습니다.</string>
     <string name="secretsAskDropTemplateSaved">%1$s을(를) 다운로드에 저장했습니다.</string>
     <string name="secretsAskDropTitle">또는 파일로 답하기</string>
     <string name="secretsAskDropTooLarge">Infinitary가 이 파일을 가져가지 않았습니다. 8 MiB보다 큽니다.</string>

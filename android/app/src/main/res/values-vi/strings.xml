@@ -5479,6 +5479,7 @@
     <string name="secretsAskDropShow">Hiện thư mục thả tệp</string>
     <string name="secretsAskDropTarget">Thả tệp vào đây</string>
     <string name="secretsAskDropTemplate">Lưu mẫu</string>
+    <string name="secretsAskDropTemplateNotSaved">Không thể lưu mẫu.</string>
     <string name="secretsAskDropTemplateSaved">Đã lưu %1$s vào Tải xuống.</string>
     <string name="secretsAskDropTitle">Hoặc trả lời bằng một tệp</string>
     <string name="secretsAskDropTooLarge">Infinitary không nhận tệp này: nó lớn hơn 8 MiB.</string>

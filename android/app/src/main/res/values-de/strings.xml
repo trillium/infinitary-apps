@@ -5682,6 +5682,7 @@
     <string name="secretsAskDropShow">Ablageordner zeigen</string>
     <string name="secretsAskDropTarget">Datei hier ablegen</string>
     <string name="secretsAskDropTemplate">Vorlage sichern</string>
+    <string name="secretsAskDropTemplateNotSaved">Die Vorlage konnte nicht gespeichert werden.</string>
     <string name="secretsAskDropTemplateSaved">%1$s in Downloads gespeichert.</string>
     <string name="secretsAskDropTitle">Oder mit einer Datei antworten</string>
     <string name="secretsAskDropTooLarge">Infinitary hat die Datei nicht übernommen: Sie ist größer als 8 MiB.</string>

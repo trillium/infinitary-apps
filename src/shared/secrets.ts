@@ -1901,6 +1901,9 @@ export const SECRET_ASK_CARD_WORDS = {
   get dropTemplate() {
     return m.secretsAskDropTemplate();
   },
+  dropTemplateNotSaved() {
+    return m.secretsAskDropTemplateNotSaved();
+  },
   dropTemplateSaved(name: string) {
     return m.secretsAskDropTemplateSaved({ name });
   },

@@ -220,8 +220,8 @@ function DropStrip({
     try {
       const saved = await window.infinitary.secrets.saveTemplate(drop.pass);
       setSaid(words.dropTemplateSaved(saved.savedAs));
-    } catch {
-      setSaid(words.dropRefused("changed"));
+    } catch (error) {
+      setSaid(error instanceof Error && error.message ? error.message : words.dropTemplateNotSaved());
     }
   };
   const button: React.CSSProperties = {

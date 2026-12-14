@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Mostrar carpeta de entrega";
 "secretsAskDropTarget" = "Suelta un archivo aquí";
 "secretsAskDropTemplate" = "Guardar plantilla";
+"secretsAskDropTemplateNotSaved" = "No se pudo guardar la plantilla.";
 "secretsAskDropTemplateSaved" = "Se guardó %1$@ en Descargas.";
 "secretsAskDropTitle" = "O responde con un archivo";
 "secretsAskDropTooLarge" = "Infinitary no tomó el archivo: pesa más de 8 MiB.";

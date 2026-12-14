@@ -5479,6 +5479,7 @@
     <string name="secretsAskDropShow">显示投放文件夹</string>
     <string name="secretsAskDropTarget">将文件拖到这里</string>
     <string name="secretsAskDropTemplate">保存模板</string>
+    <string name="secretsAskDropTemplateNotSaved">无法保存模板。</string>
     <string name="secretsAskDropTemplateSaved">已将 %1$s 保存到“下载”。</string>
     <string name="secretsAskDropTitle">或用文件回答</string>
     <string name="secretsAskDropTooLarge">Infinitary 没有接收该文件：它超过 8 MiB。</string>

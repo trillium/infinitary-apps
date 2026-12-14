@@ -5479,6 +5479,7 @@
     <string name="secretsAskDropShow">顯示投放資料夾</string>
     <string name="secretsAskDropTarget">將檔案拖到這裡</string>
     <string name="secretsAskDropTemplate">儲存範本</string>
+    <string name="secretsAskDropTemplateNotSaved">無法儲存範本。</string>
     <string name="secretsAskDropTemplateSaved">已將 %1$s 儲存到「下載」。</string>
     <string name="secretsAskDropTitle">或以檔案回答</string>
     <string name="secretsAskDropTooLarge">Infinitary 沒有接收該檔案：它超過 8 MiB。</string>

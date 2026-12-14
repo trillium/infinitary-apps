@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Показать папку для файлов";
 "secretsAskDropTarget" = "Сбросьте файл сюда";
 "secretsAskDropTemplate" = "Сохранить шаблон";
+"secretsAskDropTemplateNotSaved" = "Не удалось сохранить шаблон.";
 "secretsAskDropTemplateSaved" = "%1$@ сохранён в «Загрузках».";
 "secretsAskDropTitle" = "Или ответить файлом";
 "secretsAskDropTooLarge" = "Infinitary не взял файл: он больше 8 МиБ.";

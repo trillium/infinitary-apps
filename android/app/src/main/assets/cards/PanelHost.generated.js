@@ -138922,6 +138922,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save template`;
   }
+  function secretsAskDropTemplateNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ القالب.`;
+      case "de":
+        return `Die Vorlage konnte nicht gespeichert werden.`;
+      case "es":
+        return `No se pudo guardar la plantilla.`;
+      case "fr":
+        return `Impossible d’enregistrer le modèle.`;
+      case "ja":
+        return `テンプレートを保存できませんでした。`;
+      case "ko":
+        return `템플릿을 저장하지 못했습니다.`;
+      case "pt-BR":
+        return `Não foi possível salvar o modelo.`;
+      case "ru":
+        return `Не удалось сохранить шаблон.`;
+      case "vi":
+        return `Không thể lưu mẫu.`;
+      case "zh-Hans":
+        return `无法保存模板。`;
+      case "zh-Hant":
+        return `無法儲存範本。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ţéɱþļáţé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the template.‬`;
+    }
+    return `Could not save the template.`;
+  }
   function secretsAskDropTemplateSaved(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -284652,6 +284683,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskDropShow,
     secretsAskDropTarget,
     secretsAskDropTemplate,
+    secretsAskDropTemplateNotSaved,
     secretsAskDropTemplateSaved,
     secretsAskDropTitle,
     secretsAskDropTooLarge,
@@ -292339,6 +292371,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskDropShow": [],
     "secretsAskDropTarget": [],
     "secretsAskDropTemplate": [],
+    "secretsAskDropTemplateNotSaved": [],
     "secretsAskDropTemplateSaved": ["name"],
     "secretsAskDropTitle": [],
     "secretsAskDropTooLarge": [],

@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Hiện thư mục thả tệp";
 "secretsAskDropTarget" = "Thả tệp vào đây";
 "secretsAskDropTemplate" = "Lưu mẫu";
+"secretsAskDropTemplateNotSaved" = "Không thể lưu mẫu.";
 "secretsAskDropTemplateSaved" = "Đã lưu %1$@ vào Tải xuống.";
 "secretsAskDropTitle" = "Hoặc trả lời bằng một tệp";
 "secretsAskDropTooLarge" = "Infinitary không nhận tệp này: nó lớn hơn 8 MiB.";

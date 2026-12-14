@@ -32,6 +32,7 @@ import { SECRET_ASK_WORDS } from "./commandWords";
 import type { CustodySetup } from "./custody";
 import { canonical, sha256 } from "./custody";
 import { dropValues, readDropFile } from "./dropRead";
+import { fromAnotherWindow } from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
 import { OPENING_STORAGE, storageOf } from "./storageState";
@@ -104,8 +105,8 @@ export type AskHost = {
     taskOpen?: (task: string) => boolean;
     /** Where an ask's drop folder goes (`SecretDrops`); none offers no drop. */
     dropRoot?: string;
-    /** Shows a folder in the computer's file manager (the first mate's window). */
-    reveal?: (folder: string) => void;
+    /** A secret kept from a dropped file, for the feed: the names kept and the file's base name. */
+    keptFromFile?: (names: string[], file: string) => void;
   };
   /** Every pass the controller holds, which its `decide` and this `keep` spend. */
   offers: Map<string, Pass>;
@@ -553,6 +554,8 @@ export class SecretAsks {
     for (const [id, one] of this.host.offers)
       if (one.group === offer.group) this.host.offers.delete(id);
     const typed: Buffer[] = [];
+    /** The fields whose value came from a dropped file and not from the typed values, by file. */
+    const fromFile = new Map<string, string>();
     const buffers = new Map<string, Buffer>();
     for (const field of ask.fields) {
       const text = values.get(field.id);
@@ -560,7 +563,14 @@ export class SecretAsks {
         const buffer = Buffer.from(text);
         typed.push(buffer);
         buffers.set(field.id, buffer);
-      } else buffers.set(field.id, held?.get(field.id)?.value as Buffer);
+      } else {
+        // A copy, so a newer drop that replaces the held value zero-fills its own buffer
+        // while this Save is still writing.
+        const buffer = Buffer.from(held?.get(field.id)?.value as Buffer);
+        typed.push(buffer);
+        buffers.set(field.id, buffer);
+        fromFile.set(field.id, held?.get(field.id)?.file ?? "");
+      }
     }
     values.clear();
     let kept: (KeptSecret & { field: string })[] = [];
@@ -593,7 +603,7 @@ export class SecretAsks {
         kept = done.kept;
         left = done.left;
         trouble = done.trouble;
-        await this.journalDropped(owner.protected, ask, kept, held).catch(() => undefined);
+        await this.journalDropped(owner.protected, ask, kept, fromFile).catch(() => undefined);
       }
     } catch {
       trouble = "unavailable";
@@ -607,15 +617,13 @@ export class SecretAsks {
       }
     }
     const plain = kept.map(({ field: _, ...secret }) => secret);
-    const fromFile =
-      plain.length > 0 && kept.every((one) => this.wasDropped.has(`${ask.key}:${one.field}`));
-    for (const one of kept) this.wasDropped.delete(`${ask.key}:${one.field}`);
+    const allFromFile = plain.length > 0 && kept.every((one) => fromFile.has(one.field));
     if (!trouble) {
       this.endAsk(ask.key, {
         ask: ask.id,
         state: "kept",
         secrets: [...ask.already, ...plain],
-        ...(fromFile ? { from: "file" as const } : {}),
+        ...(allFromFile ? { from: "file" as const } : {}),
       });
       return { kept: true };
     }
@@ -648,20 +656,20 @@ export class SecretAsks {
     };
   }
 
-  /** Fields whose held value came from a dropped file, so the end says `from: "file"`. */
-  private readonly wasDropped = new Set<string>();
-
   /** The drop folder's own words for a window: its template, or showing the folder. */
   async dropRequest(input: SecretKeepFileInput): Promise<SecretKeepFile> {
     const words = SECRET_ASK_CARD_WORDS;
     const offer = this.host.offers.get(input.pass);
     const ask = offer?.place === "keep" && offer.ask ? this.asks.get(offer.ask) : undefined;
     if (!offer || !ask || !this.drops) return { taken: false, words: words.gone };
+    // A path or a folder names the first mate's own computer: a window elsewhere, or the
+    // web view, sends the file's bytes instead and never makes this computer read or show one.
+    if ((input.path !== undefined || input.show) && fromAnotherWindow())
+      return { taken: false, words: words.dropRefused("not-a-file") };
     if (input.show) {
       const folder = await this.drops.open(ask.key).catch(() => undefined);
       if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
-      this.host.options.reveal?.(folder);
-      return { taken: false };
+      return { taken: false, folder };
     }
     if (input.template) return { taken: false, template: askTemplate(ask) };
     const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
@@ -727,11 +735,7 @@ export class SecretAsks {
     const ask = this.asks.get(key);
     if (!ask) return SECRET_ASK_CARD_WORDS.gone;
     const base = basename(name);
-    const got = dropValues(
-      bytes,
-      base,
-      ask.fields.filter((field) => !this.held.get(key)?.has(field.id)),
-    );
+    const got = dropValues(bytes, base, ask.fields);
     if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);
     if (got.extra.length > 0) {
       for (const value of got.values.values()) value.fill(0);
@@ -742,7 +746,6 @@ export class SecretAsks {
     for (const [field, value] of got.values) {
       held.get(field)?.value.fill(0);
       held.set(field, { value, file: base });
-      this.wasDropped.add(`${key}:${field}`);
     }
     // The file goes as soon as its values are held, so it is never left lying about.
     const removed = remove ? await remove().catch(() => false) : true;
@@ -765,8 +768,6 @@ export class SecretAsks {
     for (const one of this.held.get(key)?.values() ?? []) one.value.fill(0);
     this.held.delete(key);
     this.dropNotes.delete(key);
-    for (const mark of [...this.wasDropped])
-      if (mark.startsWith(`${key}:`)) this.wasDropped.delete(mark);
     void this.drops?.close(key);
   }
 
@@ -775,15 +776,18 @@ export class SecretAsks {
     owner: ProtectedSecrets,
     ask: WaitingSecretAsk,
     kept: readonly (KeptSecret & { field: string })[],
-    held: Map<string, { value: Buffer; file: string }> | undefined,
+    fromFile: ReadonlyMap<string, string>,
   ): Promise<void> {
-    const byFile = new Map<string, string[]>();
+    const byFile = new Map<string, { refs: string[]; names: string[] }>();
     for (const one of kept) {
-      const file = held?.get(one.field)?.file;
-      if (file && this.wasDropped.has(`${ask.key}:${one.field}`))
-        byFile.set(file, [...(byFile.get(file) ?? []), one.ref]);
+      const file = fromFile.get(one.field);
+      if (!file) continue;
+      const at = byFile.get(file) ?? { refs: [], names: [] };
+      at.refs.push(one.ref);
+      at.names.push(one.name);
+      byFile.set(file, at);
     }
-    for (const [file, refs] of byFile) {
+    for (const [file, { refs, names }] of byFile) {
       const request = randomUUID();
       const facts = { ask: ask.key, file, refs };
       await owner.journalBring({
@@ -800,11 +804,7 @@ export class SecretAsks {
       });
       await owner.journalBring({ kind: "consumed", request });
       await owner.journalBring({ kind: "completed", request, exitCode: 0 });
+      this.host.options.keptFromFile?.(names, file);
     }
-  }
-
-  /** Stops the drop watchers when Secrets shuts down, leaving folders for the next start to scan. */
-  stopDrops(): void {
-    this.drops?.stop();
   }
 }

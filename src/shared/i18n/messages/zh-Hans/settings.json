@@ -2433,7 +2433,7 @@
   "settingsSecretsHistoryExported": "历史记录已导出。",
   "settingsSecretsKeptDecisionModels": "Infinitary 为你开启的决定模型保存此密钥，并在发送时不再询问：用密钥开启该模型即表示你已同意。在设置 → 智能中替换或移除。",
   "settingsSecretsKeptForProgram": "Infinitary 为你在集成中添加的服务器保存此项，并在服务器每次启动时直接交给它，不再询问：随服务器一起添加即表示你已同意。在那里移除该服务器即可忘记它。",
-  "settingsSecretsKeptFromDroppedFile": "来自拖入的文件",
+  "settingsSecretsKeptFromDroppedFile": "来自拖入的文件: {file}",
   "settingsSecretsKeptLeftOver": "已没有报告连接使用此请求头，忘记它不会丢失任何东西。",
   "settingsSecretsKeptLiveVoice": "Infinitary 为 Gemini 实时语音模型保存此密钥，并在发送时不再询问：在设置 → 智能中添加它即表示你已同意。在那里替换或移除。",
   "settingsSecretsKeptSignIn": "Infinitary 为你在集成中完成的登录保存此项，并在使用时不再询问：登录即表示你已同意。在那里退出登录即可移除。",

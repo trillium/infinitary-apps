@@ -1141,6 +1141,8 @@ export function createApi(
       rehearse: (input) => invoke("inf:secrets:rehearse", input),
       keep: (input) => invoke("inf:secrets:keep", input),
       keepFile: (input) => invoke("inf:secrets:keep-file", input),
+      openDrop: (pass) =>
+        readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
       pathOf: (file) => {
         try {
           return files.pathForFile(file);

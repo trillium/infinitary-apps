@@ -149910,6 +149910,9 @@
           },
           "template": {
             "type": "string"
+          },
+          "folder": {
+            "type": "string"
           }
         },
         "required": [

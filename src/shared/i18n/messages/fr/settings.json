@@ -2531,7 +2531,7 @@
   "settingsSecretsHistoryExported": "Historique exporté.",
   "settingsSecretsKeptDecisionModels": "Infinitary garde cette clé pour un modèle de décision que vous avez activé et l’envoie sans demander : activer le modèle avec sa clé valait accord. Remplacez-la ou retirez-la dans Réglages → Intelligence.",
   "settingsSecretsKeptForProgram": "Infinitary conserve ceci pour un serveur que vous avez ajouté dans Intégrations et le donne au serveur à chaque démarrage, sans demander : l’ajouter avec le serveur valait accord. Retirez le serveur là-bas pour l’oublier.",
-  "settingsSecretsKeptFromDroppedFile": "Conservé depuis un fichier déposé",
+  "settingsSecretsKeptFromDroppedFile": "Conservé depuis un fichier déposé: {file}",
   "settingsSecretsKeptLeftOver": "Aucune connexion de rapports n’utilise plus cet en-tête : l’oublier ne fait rien perdre.",
   "settingsSecretsKeptLiveVoice": "Infinitary garde cette clé pour les modèles de voix en direct Gemini et l’envoie sans demander : l’ajouter dans Réglages → Intelligence valait accord. Remplacez-la ou retirez-la là-bas.",
   "settingsSecretsKeptSignIn": "Infinitary conserve ceci pour une connexion que vous avez faite dans Intégrations et l’utilise sans demander : vous connecter valait accord. Déconnectez-vous là-bas pour le retirer.",

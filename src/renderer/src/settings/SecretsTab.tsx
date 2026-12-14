@@ -1630,7 +1630,7 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
                   SECRET_COPY_WORDS.byYou
                 )
               ) : item.dropped ? (
-                m.settingsSecretsKeptFromDroppedFile()
+                m.settingsSecretsKeptFromDroppedFile({ file: item.dropped })
               ) : (
                 <span className="fm-secrets-mono">{item.program}</span>
               )}

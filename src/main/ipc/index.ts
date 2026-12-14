@@ -459,6 +459,19 @@ export function registerIpc(options: IpcOptions): void {
     return { ok: true as const };
   });
 
+  handleInvoke("inf:app:open-secret-drop", rendererSource, async (_event, pass) => {
+    // The folder is on the first mate's computer, so only a window there opens it.
+    if (shell.thisMac().role === "view")
+      throw new Error("Open this folder on the computer where your first mate lives.");
+    const answer = await shell.dispatch("inf:secrets:keep-file", [{ pass, show: true }]);
+    const folder = (answer as { folder?: string }).folder;
+    if (!folder)
+      throw new Error((answer as { words?: string }).words ?? "This ask is no longer waiting.");
+    const error = await systemShell.openPath(folder);
+    if (error) throw new Error("The system could not open this folder. Try again.");
+    return { ok: true as const };
+  });
+
   handleInvoke("inf:app:open-kept-files", rendererSource, async () => {
     // The Kept working files folder is on the first mate's computer, so only a window there opens it.
     const services = shell.core()?.services;

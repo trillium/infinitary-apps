@@ -165,8 +165,8 @@ export type SecretsSettingsOptions = {
   asksFile?: string;
   /** Where each waiting ask's drop folder is made (`SecretDrops`); none offers no drop. */
   dropRoot?: string;
-  /** Shows a folder in this computer's file manager, for Show drop folder. */
-  reveal?: (folder: string) => void;
+  /** A secret kept from a dropped file, for the feed: the names kept and the file's base name. */
+  keptFromFile?: (names: string[], file: string) => void;
   /**
    * An ask ended (docs/secrets.md, "Asking to keep a secret"): its asker, a
    * task or the first mate (null), hears once through its inbox, never a value.

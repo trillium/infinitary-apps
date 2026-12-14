@@ -724,6 +724,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "Shows the Kept working files folder on the first mate's computer whose window asked",
   ],
+  "inf:app:open-secret-drop": [
+    "window",
+    "Shows an ask card's drop folder on the first mate's computer whose window asked",
+  ],
   "inf:app:open-runbook-folder": [
     "window",
     "Shows a runbook's folder on the computer whose window asked",

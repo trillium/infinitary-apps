@@ -1,7 +1,7 @@
 import { constants, type Stats } from "node:fs";
 import { open, stat } from "node:fs/promises";
 import type { WaitingSecretAsk } from "./asks";
-import { envName } from "./askTemplate";
+import { templateNames } from "./askTemplate";
 import { BRING_VALUE_MAX_BYTES, judged, readLines, readValue, zeroFill } from "./bringReaders";
 
 /** The largest file taken, in bytes. */
@@ -100,7 +100,8 @@ export function dropValues(
   fields: readonly WaitingSecretAsk["fields"][number][],
 ): DropValues {
   const lines = readLines(bytes);
-  const names = new Map(fields.map((field) => [envName(field.name), field]));
+  const own = templateNames(fields);
+  const names = new Map(fields.map((field) => [own.get(field.id) ?? "", field]));
   const named = [...lines.keys()].filter((name) => names.has(name));
   const values = new Map<string, Buffer>();
   try {

@@ -5,6 +5,7 @@ import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { asAView } from "../askedFromAView";
 import type { SecretAskEnded } from "./asks";
 import { askTemplate, envName } from "./askTemplate";
 import {
@@ -249,14 +250,88 @@ describe("answering an ask with a dropped file", () => {
     expect(f.heard[0]).toMatchObject({ state: "kept", from: "file" });
   });
 
-  it("refuses a spent pass", async () => {
+  it("refuses a pass a Save already spent", async () => {
     const f = fixture();
     await f.settings.askToKeep("task-a", {
       id: "cred",
       reason: "Charge cards",
       secrets: [SECRETS[0] as (typeof SECRETS)[0]],
     });
-    const answer = await f.settings.keepFile({ pass: "not-a-pass", template: true });
+    const { pass } = f.keepOf();
+    const only = f.keepOf().fields[0];
+    if (!only) throw new Error("The card lost a field.");
+    expect(await f.settings.keep({ pass, values: [{ field: only.id, value: TOKEN }] })).toEqual({
+      kept: true,
+    });
+    const answer = await f.settings.keepFile({ pass, template: true });
     expect(answer).toEqual({ taken: false, words: SECRET_ASK_CARD_WORDS.gone });
+  });
+
+  it("replaces a held value when the same file is dropped again, and records a typed value as typed", async () => {
+    const f = fixture();
+    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS });
+    const send = (text: string) =>
+      f.settings.keepFile({
+        pass: f.keepOf().pass,
+        name: "creds.env",
+        bytes: Buffer.from(text).toString("base64"),
+      });
+    expect(await send(`STRIPE_KEY=${TOKEN}_old\n`)).toEqual({ taken: true });
+    expect(await send(`STRIPE_KEY=${TOKEN}_new\n`)).toEqual({ taken: true });
+    const keep = f.keepOf();
+    const signing = keep.fields.find((field) => field.name === "Signing key");
+    if (!signing) throw new Error("The card lost a field.");
+    expect(
+      await f.settings.keep({
+        pass: keep.pass,
+        values: [{ field: signing.id, value: "typed-invented-441" }],
+      }),
+    ).toEqual({ kept: true });
+    const view = await f.settings.view();
+    // One use line: the dropped value's. The one the captain typed carries no file name.
+    expect(view.history.map((item) => item.dropped).sort()).toEqual(["creds.env"]);
+    expect(f.heard[0]).toMatchObject({ state: "kept" });
+    expect(f.heard[0]).not.toMatchObject({ from: "file" });
+  });
+
+  it("gives the same secret in two places two names in its template and reads both", () => {
+    const fields = [
+      { id: "s1", name: "Stripe key", place: "Test" },
+      { id: "s2", name: "Stripe key", place: "Live" },
+    ];
+    const template = askTemplate({ fields });
+    expect(template).toContain("STRIPE_KEY_TEST=\n");
+    expect(template).toContain("STRIPE_KEY_LIVE=\n");
+    const read = dropValues(
+      Buffer.from("STRIPE_KEY_TEST=a1\nSTRIPE_KEY_LIVE=b2\n"),
+      "t.env",
+      fields,
+    );
+    if (!("values" in read)) throw new Error("Nothing was read.");
+    expect([...read.values.entries()].map(([id, value]) => [id, value.toString()])).toEqual([
+      ["s1", "a1"],
+      ["s2", "b2"],
+    ]);
+  });
+
+  it("never reads or shows a path for a window on another computer", async () => {
+    const f = fixture();
+    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS });
+    const { pass } = f.keepOf();
+    const src = join(scratchDir("drop-src-"), "own.env");
+    await writeFile(src, `STRIPE_KEY=${TOKEN}\n`);
+    const refused = { taken: false, words: SECRET_ASK_CARD_WORDS.dropRefused("not-a-file") };
+    expect(
+      await asAView(() => f.settings.keepFile({ pass, path: src, name: "own.env" }), {
+        view: "other-mac",
+      }),
+    ).toEqual(refused);
+    expect(
+      await asAView(() => f.settings.keepFile({ pass, show: true }), { view: "other-mac" }),
+    ).toEqual(refused);
+    expect((await readFile(src, "utf8")).includes(TOKEN)).toBe(true);
+    // This computer's own window is shown the folder to open.
+    const own = await f.settings.keepFile({ pass, show: true });
+    expect(own).toEqual({ taken: false, folder: await folderOf(f.dropRoot) });
   });
 });

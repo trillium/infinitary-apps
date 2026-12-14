@@ -1,7 +1,6 @@
-import { execFile } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import type { Card } from "@shared/cards";
-import type { Said } from "@shared/i18n/said";
+import { type Said, said } from "@shared/i18n/said";
 import type { SecretsInstall } from "@shared/secrets";
 import type { CoreEventSink } from "../events";
 import type { HostCapabilities } from "../host";
@@ -18,13 +17,6 @@ import type { WorkingCopy } from "./recipient";
 import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
-
-/** Opens a folder in this computer's file manager; a failure leaves nothing to say. */
-function revealFolder(folder: string): void {
-  const platform = hostPlatform();
-  const program = platform === "darwin" ? "open" : platform === "win32" ? "explorer" : "xdg-open";
-  execFile(program, [folder], { env: hostEnv() }, () => undefined);
-}
 
 /**
  * A task's working copy for Secrets (docs/secrets.md, "A decision that
@@ -193,7 +185,6 @@ export function startSecrets(options: {
       ? {
           asksFile: join(userData, "secret-asks.json"),
           dropRoot: join(userData, "secrets-drop"),
-          reveal: revealFolder,
         }
       : {}),
     asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
@@ -205,6 +196,8 @@ export function startSecrets(options: {
     ...(options.controller ? { controller: options.controller } : {}),
     ...(options.computerName ? { computerName: options.computerName } : {}),
     ...(options.homeName ? { homeName: options.homeName } : {}),
+    keptFromFile: (names, file) =>
+      options.note?.(said("secretsDroppedKept", { secrets: names.join(", "), file })),
     changedElsewhere: (change) =>
       options.note?.(
         secretChangeLine(change, options.computerName?.(change.window) ?? change.window),

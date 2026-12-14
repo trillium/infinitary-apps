@@ -1,26 +1,43 @@
+import * as m from "@shared/i18n/messages.generated";
+import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import type { WaitingSecretAsk } from "./asks";
+
+type Field = WaitingSecretAsk["fields"][number];
+
+/**
+ * The `.env` name each field has in a template, by field id. A name two
+ * fields share (one secret in two places) takes its place after it, or its
+ * position, so a file's line always names one field; the template and the
+ * reader of a dropped file both come here.
+ */
+export function templateNames(fields: readonly Pick<Field, "id" | "name" | "place">[]) {
+  const names = new Map<string, string>();
+  const used = new Set<string>();
+  for (const [at, field] of fields.entries()) {
+    const base = envName(field.name);
+    const clashes = fields.filter((other) => envName(other.name) === base).length > 1;
+    let name = clashes ? `${base}_${field.place ? envName(field.place) : at + 1}` : base;
+    while (used.has(name)) name = `${name}_${at + 1}`;
+    used.add(name);
+    names.set(field.id, name);
+  }
+  return names;
+}
 
 /** What the host writes for a template: names, places, scopes and file marks, never a value. */
 export function askTemplate(ask: Pick<WaitingSecretAsk, "fields">): string {
-  // i18n-exempt: a comment line of the .env-style file the host writes, English like the format itself
-  const lines = [
-    "# Fill in each value, then drop this file on the ask card or in its drop folder.",
-    "# A line that stays empty is read as nothing; delete it to leave that secret out.",
-  ];
+  const words = SECRET_ASK_CARD_WORDS;
+  const names = templateNames(ask.fields);
+  const lines = [`# ${m.secretsAskTemplateIntro()}`, `# ${m.secretsAskTemplateEmpty()}`];
   for (const field of ask.fields) {
     lines.push("");
-    // i18n-exempt: a comment line of the .env-style file the host writes, English like the format itself
-    if (field.place) lines.push(`# Place: ${oneLine(field.place)}`);
-    // i18n-exempt: a comment line of the .env-style file the host writes, English like the format itself
-    if (field.scope) lines.push(`# Needs: ${oneLine(field.scope)}`);
+    if (field.place) lines.push(`# ${oneLine(words.place(field.place))}`);
+    if (field.scope) lines.push(`# ${oneLine(words.scope(field.scope))}`);
     if (field.file === undefined) {
-      lines.push(`${envName(field.name)}=`);
+      lines.push(`${names.get(field.id)}=`);
     } else {
-      // i18n-exempt: a comment line of the .env-style file the host writes, English like the format itself
       lines.push(
-        field.file === true
-          ? "# Arrives as a whole file: drop it as it is, not copied into this file."
-          : `# Arrives as a whole file named like ${oneLine(field.file)}: drop it as it is, not copied into this file.`,
+        `# ${oneLine(words.file(field.file))}. ${m.secretsAskTemplateAsIs()}`,
         `# ${oneLine(field.name)}`,
       );
     }

@@ -2433,7 +2433,7 @@
   "settingsSecretsHistoryExported": "履歴を書き出しました。",
   "settingsSecretsKeptDecisionModels": "Infinitary はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → インテリジェンス で行ってください。",
   "settingsSecretsKeptForProgram": "Infinitary は連携で追加したサーバーのためにこれを保管し、サーバーが起動するたびに確認せずに渡します。サーバーと一緒に追加したことが同意です。忘れるには連携でサーバーを削除してください。",
-  "settingsSecretsKeptFromDroppedFile": "ドロップされたファイルから保存",
+  "settingsSecretsKeptFromDroppedFile": "ドロップされたファイルから保存: {file}",
   "settingsSecretsKeptLeftOver": "このヘッダーを使うレポート接続はもうないため、削除しても失われるものはありません。",
   "settingsSecretsKeptLiveVoice": "Infinitary は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → インテリジェンス でキーを追加したことが同意です。置き換えや削除はそこで行ってください。",
   "settingsSecretsKeptSignIn": "Infinitary は連携でサインインしたときのためにこれを保管し、確認せずに使います。サインインしたことが同意です。削除するには連携でサインアウトしてください。",

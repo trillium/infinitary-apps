@@ -2,6 +2,7 @@ import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * The masked fields of an ask to keep a secret (docs/secrets.md, "Asking to
@@ -186,6 +187,12 @@ function DropStrip({
   const [said, setSaid] = useState<string>();
   const [over, setOver] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
+  if (isWebViewPage())
+    return (
+      <p style={{ margin: 0, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+        {words.dropWebWhere}
+      </p>
+    );
   const send = async (file: File) => {
     setSaid(undefined);
     const path = drop.local ? window.infinitary.secrets.pathOf(file) : "";
@@ -200,6 +207,7 @@ function DropStrip({
             },
       );
       if (answer.words) setSaid(answer.words);
+      else if (!path) setSaid(words.dropCopyStays);
     } catch {
       setSaid(words.dropRefused("changed"));
     }
@@ -276,7 +284,7 @@ function DropStrip({
           type="button"
           style={button}
           disabled={disabled}
-          onClick={() => void window.infinitary.secrets.keepFile({ pass: drop.pass, show: true })}
+          onClick={() => void window.infinitary.secrets.openDrop(drop.pass)}
         >
           {words.dropShow}
         </button>

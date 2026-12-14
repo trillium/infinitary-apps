@@ -412,13 +412,14 @@ The asker may give each secret a `scope`, one line saying what the key must be a
 A home that does not list that contract change gets the ask without them (`offerAsks`, `secretUses.ts`).
 The card then draws a drop strip under its fields, as host chrome outside the card's body (`SecretAskFields.tsx`): a drag target, Choose file, Show drop folder on the first mate's own computer, and Save template when the ask has several secrets or a scope or file mark.
 Save template is written by the host from the ask's names, places, scopes and file marks (`askTemplate.ts`) and never holds a value; it is saved where the captain chooses, never into the watched folder.
-`SecretDrops` (`secretDrops.ts`, owned by `SecretsSettings`) makes `<userData>/secrets-drop/<ask>/` at 0700 while an ask waits, keeps the root out of Time Machine and Spotlight, scans it once when it opens, watches it only while the ask waits, and removes the folder when the ask ends.
+`SecretDrops` (`secretDrops.ts`, owned by `SecretsSettings`) makes `<userData>/secrets-drop/<ask>/` at 0700 while an ask waits, keeps the root out of Time Machine and Spotlight, scans it once when it opens, watches it only while the ask waits, removes the folder when the ask ends and keeps the root between asks.
 A file is taken by `readDropFile` (`dropRead.ts`) only when storage is open: it skips dot files and partial downloads, waits 300 ms for size and time to hold, opens with no follow, and refuses a link, a folder, another user's file, more than 8 MiB, or anything that is not text; a value is at most 1 MiB.
 A file that names a waiting secret in `NAME=value` lines gives each named one, and anything else is the whole value of the one waiting file secret (by its mark) or the one waiting secret; a file that names a secret the card does not ask for is not taken and stays, and a partial file gives what it holds.
-Choose file and the drag target send the same file to `inf:secrets:keep-file` with the card's Save pass, by path on the first mate's own computer and as bytes from another window or the phone; the home reads it the same way.
-The file is removed as soon as the home holds its values, and the card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.
+Choose file and the drag target send the same file to `inf:secrets:keep-file` with the card's Save pass, by path on the first mate's own computer and as bytes from another computer's window; the home reads it the same way, and a browser draws no strip but says where to drop the file.
+The home removes a file in its drop folder as soon as it holds its values; the original a window sent as bytes stays on that device, and the card says so.
+The card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.
 The held values live only in memory, so a restart or the ask's end drops them, and nothing writes them anywhere.
-The journal marks the use `dropped` with the file's base name, Use history says "Kept from a dropped file", and `secrets-ask-ended` carries `from: "file"`, never the value, its length or a digest.
+The journal marks the use `dropped` with the file's base name, Use history says "Kept from a dropped file" with that name, the feed says which secrets were kept from which file, and `secrets-ask-ended` carries `from: "file"`, never the value, its length or a digest.
 The crew is told to give a scope, mark a file and never read the drop folder (`ask_secret`, `ask --secrets`).
 
 ### Bringing secrets from another tool

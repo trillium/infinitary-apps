@@ -1723,6 +1723,8 @@ export const secretKeepFileSchema = z.strictObject({
   taken: z.boolean(),
   words: z.string().optional(),
   template: z.string().optional(),
+  /** The ask's drop folder, answered to Show drop folder for the first mate's own window to open. */
+  folder: z.string().optional(),
 });
 export type SecretKeepFile = z.infer<typeof secretKeepFileSchema>;
 
@@ -1901,6 +1903,13 @@ export const SECRET_ASK_CARD_WORDS = {
   },
   get dropNote() {
     return m.secretsAskDropNote();
+  },
+  get dropCopyStays() {
+    return m.secretsAskDropCopyStays();
+  },
+  /** Said in place of the strip in a browser, which cannot hand the home a file path. */
+  get dropWebWhere() {
+    return m.secretsAskDropWebWhere();
   },
   dropFilled: (file: string) => m.secretsAskDropFilled({ file }),
   scope: (scope: string) => m.secretsAskScope({ scope }),

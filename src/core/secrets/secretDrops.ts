@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { type FSWatcher, watch } from "node:fs";
-import { chmod, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
@@ -11,13 +11,17 @@ import { partialName } from "./dropRead";
  * (docs/secrets.md, "Answering with a file"): `<root>/<ask>/`, made at 0700
  * while the ask waits, watched only then, scanned once when it opens and
  * removed when the ask ends. The root is kept out of Time Machine and
- * Spotlight. This only names files that appear; `SecretAsks` reads them.
+ * Spotlight, and kept (empty) between asks. This only names files that appear;
+ * `SecretAsks` reads them.
  * `SecretsSettings` owns it.
  */
 export class SecretDrops {
   private readonly watchers = new Map<string, FSWatcher>();
   private excluded = false;
-  /** Paths already handed over, so one landing seen twice is read once. */
+  /**
+   * Files already handed over, by name with size and time, so one landing seen
+   * twice is read once while the same name dropped again, changed, is read again.
+   */
   private readonly seen = new Map<string, Set<string>>();
 
   constructor(
@@ -28,11 +32,6 @@ export class SecretDrops {
   /** The folder of an ask, by the ask's book key. */
   folder(ask: string): string {
     return join(this.root, ask.replace(/[^A-Za-z0-9._-]/g, "_"));
-  }
-
-  /** Whether an ask's folder is open. */
-  isOpen(ask: string): boolean {
-    return this.watchers.has(ask);
   }
 
   /** Makes the folder and starts watching it; scans what is already there once. */
@@ -63,16 +62,7 @@ export class SecretDrops {
     this.watchers.delete(ask);
     this.seen.delete(ask);
     await rm(this.folder(ask), { recursive: true, force: true }).catch(() => undefined);
-    if (this.watchers.size === 0) {
-      this.excluded = false;
-      await rm(this.root, { recursive: true, force: true }).catch(() => undefined);
-    }
-  }
-
-  /** Stops every watcher, leaving folders for the next start to scan. */
-  stop(): void {
-    for (const watcher of this.watchers.values()) watcher.close();
-    this.watchers.clear();
+    // The empty root stays, so its exclusion is made once, not again for each ask.
   }
 
   private async scan(ask: string): Promise<void> {
@@ -80,9 +70,13 @@ export class SecretDrops {
     const seen = this.seen.get(ask) ?? new Set<string>();
     this.seen.set(ask, seen);
     for (const name of names.sort()) {
-      if (partialName(name) || seen.has(name)) continue;
-      seen.add(name);
-      this.found(ask, join(this.folder(ask), name));
+      if (partialName(name)) continue;
+      const path = join(this.folder(ask), name);
+      const info = await stat(path).catch(() => undefined);
+      const mark = `${name}:${info?.size}:${info?.mtimeMs}`;
+      if (seen.has(mark)) continue;
+      seen.add(mark);
+      this.found(ask, path);
     }
   }
 
@@ -95,9 +89,8 @@ export class SecretDrops {
     );
     if (hostPlatform() !== "darwin") return;
     // A sticky exclusion needs no administrator and can take ten seconds on a
-    // busy Mac, so it is never awaited: the card must not wait for it. A file
-    // sits in the folder for well under a second, and a failure only leaves
-    // the folder in a backup.
+    // busy Mac, so it is never awaited: the card must not wait for it. Until it
+    // lands, or if it fails, a file waiting in the folder can reach a backup.
     execFile("tmutil", ["addexclusion", this.root], { env: hostEnv() }, () => undefined);
   }
 }

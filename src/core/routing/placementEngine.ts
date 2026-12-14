@@ -520,6 +520,56 @@ export function floorHold(candidates: readonly PlacementEvaluation[]): RouteResu
   return held[0]?.result;
 }
 
+/** The limit a waiting task names (`limitHold`), as a This computer start's route names it. */
+export type LimitHold = Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">;
+
+/**
+ * The limit a task no computer took waits on (docs/use-when.md,
+ * docs/subscriptions-tab.md, "Use on"): a computer that could otherwise
+ * take it was refused only because Use when or Use on keeps every model it
+ * could take there (`RouteResult.useWhenOnly`, `useOnOnly`), and none waits
+ * only for room or for the level it asked for, which end the wait their own
+ * way. Use when is named first, since it ends by itself, with the soonest
+ * moment its rules allow the task on any such computer, and with none when
+ * one of them names none. Undefined when the wait is anything else.
+ */
+export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold | undefined {
+  const rejections = candidates.map((row) => row.rejections);
+  if (
+    placementFloorHold(rejections) ||
+    rejections.some(
+      (row) => row.length > 0 && row.every((reason) => ROOM_REJECTIONS.includes(reason)),
+    )
+  )
+    return undefined;
+  const held = candidates.flatMap((row) => {
+    const limit = row.model ? routeLimit(row.model.result) : undefined;
+    return limit && row.rejections.length === 1 && row.rejections[0] === "model-unavailable"
+      ? [limit]
+      : [];
+  });
+  if (held.length === 0) return undefined;
+  const ruled = held.filter((limit) => limit.useWhenOnly);
+  if (ruled.length === 0) return { useOnOnly: true };
+  const until = ruled.flatMap((limit) =>
+    limit.useWhenUntil === undefined ? [] : [limit.useWhenUntil],
+  );
+  return {
+    useWhenOnly: true,
+    ...(until.length === ruled.length ? { useWhenUntil: Math.min(...until) } : {}),
+  };
+}
+
+/** The limit one computer's route names alone (`RouteResult.useWhenOnly`, `useOnOnly`). */
+export function routeLimit(result: RouteResult): LimitHold | undefined {
+  if (result.useWhenOnly)
+    return {
+      useWhenOnly: true,
+      ...(result.useWhenUntil !== undefined ? { useWhenUntil: result.useWhenUntil } : {}),
+    };
+  return result.useOnOnly ? { useOnOnly: true } : undefined;
+}
+
 /**
  * The computer a task no computer took waits on for its own sign-in where
  * the project lives (INF-9012): one refused for that sign-in, and otherwise

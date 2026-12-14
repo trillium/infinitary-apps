@@ -1143,6 +1143,10 @@ export function createApi(
       keepFile: (input) => invoke("inf:secrets:keep-file", input),
       openDrop: (pass) =>
         readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
+      removeCopy: (path) =>
+        readableRequest("inf:app:remove-dropped-file", () =>
+          invoke("inf:app:remove-dropped-file", path),
+        ),
       pathOf: (file) => {
         try {
           return files.pathForFile(file);

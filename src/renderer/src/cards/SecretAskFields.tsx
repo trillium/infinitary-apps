@@ -171,8 +171,9 @@ export function SecretAskFields({
  * The drop strip (host chrome, like the fields): a drag target, Choose file,
  * Show drop folder on the first mate's own computer, and Save template. A
  * file goes to the home by its path when this window is the home's own, and
- * as bytes from another computer; the home reads it, removes it and fills
- * the card, and nothing here ever holds a value.
+ * as bytes from another computer, which then removes its own copy once the
+ * home answers taken; the home reads it and fills the card, and nothing here
+ * ever holds a value.
  */
 function DropStrip({
   cardId,
@@ -195,7 +196,8 @@ function DropStrip({
     );
   const send = async (file: File) => {
     setSaid(undefined);
-    const path = drop.local ? window.infinitary.secrets.pathOf(file) : "";
+    const own = window.infinitary.secrets.pathOf(file);
+    const path = drop.local ? own : "";
     try {
       const answer = await window.infinitary.secrets.keepFile(
         path
@@ -207,7 +209,9 @@ function DropStrip({
             },
       );
       if (answer.words) setSaid(answer.words);
-      else if (!path) setSaid(words.dropCopyStays);
+      else if (!path && own)
+        // The first mate's computer holds the values and cannot reach this computer's copy.
+        await window.infinitary.secrets.removeCopy(own).catch(() => setSaid(words.dropNotRemoved));
     } catch {
       setSaid(words.dropRefused("changed"));
     }

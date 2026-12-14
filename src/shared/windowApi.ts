@@ -296,6 +296,8 @@ export type FirstmateApi = {
     keepFile: (input: SecretKeepFileInput) => Promise<SecretKeepFile>;
     /** Shows an ask's drop folder; only a window on the first mate's computer can. */
     openDrop: (pass: string) => Promise<{ ok: true }>;
+    /** Removes this computer's copy of a file whose bytes the first mate's computer took. */
+    removeCopy: (path: string) => Promise<{ ok: true }>;
     /** The path of a dropped or chosen file on this computer, or "" when it has none. */
     pathOf: (file: File) => string;
     /** Bring into Secrets on a bring card: its pass and the ticked rows, never a value. */

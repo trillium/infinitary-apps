@@ -1904,9 +1904,6 @@ export const SECRET_ASK_CARD_WORDS = {
   get dropNote() {
     return m.secretsAskDropNote();
   },
-  get dropCopyStays() {
-    return m.secretsAskDropCopyStays();
-  },
   /** Said in place of the strip in a browser, which cannot hand the home a file path. */
   get dropWebWhere() {
     return m.secretsAskDropWebWhere();

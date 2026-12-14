@@ -113,6 +113,14 @@ export const shellChannels = {
     request: z.tuple([z.string().min(1).max(64)]),
     response: okSchema,
   },
+  // The captain's own copy of a file a window sent as bytes to the first mate's
+  // computer, removed on the window's computer once the home answers taken.
+  "inf:app:remove-dropped-file": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().min(1).max(4096)]),
+    response: okSchema,
+  },
   // The notice over the window opened beside Infinitary started by a command
   // that stopped (docs/run.md, "When the command stops"): Start it here
   // starts the app again as this computer's own first mate, and answers

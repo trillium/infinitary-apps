@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
@@ -70,6 +70,16 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
       card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate }),
     ).toBeVisible();
     await expect(card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropShow })).toBeVisible();
+    // Save template gives the captain a file of names and scopes, never a value.
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate }).click(),
+    ]);
+    const template = readFileSync((await download.path()) ?? "", "utf8");
+    expect(template).toContain("APP_STORE_KEY=");
+    expect(template).toContain(KEY.scope);
+    expect(template).toContain("AuthKey_*.p8");
+    expect(template).not.toContain(KEY.value);
 
     // The home made the ask's folder, 0700, under the data folder.
     const root = join(userDataDir, "secrets-drop");

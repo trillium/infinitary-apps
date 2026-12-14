@@ -91,13 +91,14 @@ export type DropValues =
  * What a file holds for an ask's fields. A file naming any waiting secret is
  * read as `NAME=value` lines (the first mate's template uses each name's
  * `.env` form); anything else is the whole value of the one waiting file
- * secret, or of the one waiting secret. Names the ask does not wait for are
+ * secret, or of the one waiting secret (`held` ones are not waiting). Names the ask does not wait for are
  * left out and listed in `extra`, which the caller refuses without keeping.
  */
 export function dropValues(
   bytes: Buffer,
   base: string,
   fields: readonly WaitingSecretAsk["fields"][number][],
+  held: ReadonlySet<string> = new Set(),
 ): DropValues {
   const lines = readLines(bytes);
   const own = templateNames(fields);
@@ -119,11 +120,14 @@ export function dropValues(
       if (values.size === 0) return { refused: "nothing" };
       return { values, extra };
     }
-    const files = fields.filter((field) => field.file !== undefined);
+    // A whole file goes to a secret still waiting; once every one is held, any may be replaced.
+    const waiting = fields.filter((field) => !held.has(field.id));
+    const open = waiting.length > 0 ? waiting : fields;
+    const files = open.filter((field) => field.file !== undefined);
     const marked = files.filter(
       (field) => typeof field.file !== "string" || matchesMark(field.file, base),
     );
-    const target = marked.length === 1 ? marked[0] : fields.length === 1 ? fields[0] : undefined;
+    const target = marked.length === 1 ? marked[0] : open.length === 1 ? open[0] : undefined;
     if (!target) return { refused: "which" };
     const value = target.file !== undefined ? judged(bytes) : readValue(bytes, "newline");
     if (!Buffer.isBuffer(value)) return { refused: value === "not-text" ? "not-text" : "empty" };

@@ -5,7 +5,7 @@ import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { asAView } from "../askedFromAView";
+import { asAView, asAWebPage } from "../askedFromAView";
 import type { SecretAskEnded } from "./asks";
 import { askTemplate, envName } from "./askTemplate";
 import {
@@ -44,41 +44,53 @@ async function folderOf(root: string) {
   return join(root, name);
 }
 
-function fixture() {
+function fixture(options: { asksFile?: string } = {}) {
   const custody = disposableCustody();
   const dir = scratchDir("secret-drop-");
   const dropRoot = join(scratchDir("secret-drop-root-"), "secrets-drop");
   const cards: Raised[] = [];
   const heard: SecretAskEnded[] = [];
-  const settings = new SecretsSettings({
-    open: (initialize) =>
-      ProtectedSecrets.open({
-        dir,
-        custody,
-        initialize,
-        environment: () => ({}),
-        now: () => 1000,
-        authentication: { available: async () => true, confirm: async () => true },
-      }),
-    unlock: async () => false,
-    raise: (card) => {
-      cards.push(card);
-    },
-    withdraw: () => {},
-    changed: () => {},
-    asked: (_task, ended) => {
-      heard.push(ended);
-    },
-    dropRoot,
-    now: () => 1000,
-  });
+  const make = () =>
+    new SecretsSettings({
+      open: (initialize) =>
+        ProtectedSecrets.open({
+          dir,
+          custody,
+          initialize,
+          environment: () => ({}),
+          now: () => 1000,
+          authentication: { available: async () => true, confirm: async () => true },
+        }),
+      unlock: async () => {
+        custody.state = "open";
+        return true;
+      },
+      raise: (card) => {
+        cards.push(card);
+      },
+      withdraw: () => {},
+      changed: () => {},
+      asked: (_task, ended) => {
+        heard.push(ended);
+      },
+      dropRoot,
+      ...(options.asksFile ? { asksFile: options.asksFile } : {}),
+      now: () => 1000,
+    });
+  const settings = make();
+  const press = async (label: string) => {
+    const effect = cards.at(-1)?.actions.find((action) => action.label === label)?.effect;
+    if (effect?.kind !== "host" || effect.op !== "secrets-decision" || !effect.arg)
+      throw new Error("No trusted action with that label.");
+    await settings.decide(effect.arg);
+  };
   const keepOf = () => {
     const card = cards.at(-1);
     const keep = card && secretKeepFields({ ...card, author: "host" });
     if (!keep) throw new Error("The card asks for no secret.");
     return keep;
   };
-  return { settings, cards, heard, keepOf, dropRoot, dir };
+  return { settings, make, custody, press, cards, heard, keepOf, dropRoot, dir };
 }
 
 const SECRETS = [
@@ -250,7 +262,7 @@ describe("answering an ask with a dropped file", () => {
     expect(f.heard[0]).toMatchObject({ state: "kept", from: "file" });
   });
 
-  it("refuses a pass a Save already spent", async () => {
+  it("refuses a pass a Save already spent, and one a re-raised card replaced", async () => {
     const f = fixture();
     await f.settings.askToKeep("task-a", {
       id: "cred",
@@ -267,7 +279,7 @@ describe("answering an ask with a dropped file", () => {
     expect(answer).toEqual({ taken: false, words: SECRET_ASK_CARD_WORDS.gone });
   });
 
-  it("replaces a held value when the same file is dropped again, and records a typed value as typed", async () => {
+  it("replaces a held value when a file is dropped again, and records a value typed over a dropped one as typed", async () => {
     const f = fixture();
     await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS });
     const send = (text: string) =>
@@ -279,8 +291,10 @@ describe("answering an ask with a dropped file", () => {
     expect(await send(`STRIPE_KEY=${TOKEN}_old\n`)).toEqual({ taken: true });
     expect(await send(`STRIPE_KEY=${TOKEN}_new\n`)).toEqual({ taken: true });
     const keep = f.keepOf();
-    const signing = keep.fields.find((field) => field.name === "Signing key");
-    if (!signing) throw new Error("The card lost a field.");
+    const [stripe, signing] = keep.fields;
+    if (!stripe || !signing) throw new Error("The card lost a field.");
+    expect(stripe.filled).toBe("creds.env");
+    // Save keeps the newer drop for Stripe; Signing key is typed.
     expect(
       await f.settings.keep({
         pass: keep.pass,
@@ -288,10 +302,116 @@ describe("answering an ask with a dropped file", () => {
       }),
     ).toEqual({ kept: true });
     const view = await f.settings.view();
-    // One use line: the dropped value's. The one the captain typed carries no file name.
-    expect(view.history.map((item) => item.dropped).sort()).toEqual(["creds.env"]);
+    expect(view.history.map((item) => item.dropped)).toEqual(["creds.env"]);
+    const kept = await f.settings.view();
+    expect(kept.entries.map((entry) => entry.label).sort()).toEqual(["Signing key", "Stripe key"]);
+  });
+
+  it("records a value typed over a dropped file as typed, not kept from the file", async () => {
+    const f = fixture();
+    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS });
+    await f.settings.keepFile({
+      pass: f.keepOf().pass,
+      name: "creds.env",
+      bytes: Buffer.from(`STRIPE_KEY=${TOKEN}\n`).toString("base64"),
+    });
+    const keep = f.keepOf();
+    const [stripe, signing] = keep.fields;
+    if (!stripe || !signing) throw new Error("The card lost a field.");
+    expect(
+      await f.settings.keep({
+        pass: keep.pass,
+        values: [
+          { field: stripe.id, value: "typed-over-441" },
+          { field: signing.id, value: "typed-signing-441" },
+        ],
+      }),
+    ).toEqual({ kept: true });
+    expect((await f.settings.view()).history.some((item) => item.dropped)).toBe(false);
     expect(f.heard[0]).toMatchObject({ state: "kept" });
     expect(f.heard[0]).not.toMatchObject({ from: "file" });
+  });
+
+  it("sends a whole file to a secret still waiting, even when the other was filled from a template", () => {
+    const fields = [
+      { id: "s1", name: "Stripe key", place: "" },
+      { id: "s2", name: "Webhook secret", place: "" },
+    ];
+    const whole = dropValues(Buffer.from(`${TOKEN}\n`), "token.txt", fields, new Set(["s1"]));
+    if (!("values" in whole)) throw new Error("Nothing was read.");
+    expect([...whole.values.entries()].map(([id, value]) => [id, value.toString()])).toEqual([
+      ["s2", TOKEN],
+    ]);
+    // Neither held and two waiting: it cannot tell which one the file is for.
+    expect(dropValues(Buffer.from(`${TOKEN}\n`), "token.txt", fields)).toEqual({
+      refused: "which",
+    });
+  });
+
+  it("leaves a file in its folder while storage is locked and reads it once Unlock opens it", async () => {
+    const f = fixture();
+    await f.settings.put({
+      ref: "webhook",
+      label: "Webhook secret",
+      value: "whsec_invented",
+      expectedVersion: 0,
+      expectedRevision: null,
+      environment: "",
+    });
+    f.custody.state = "locked";
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
+    const folder = await folderOf(f.dropRoot);
+    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
+    await new Promise((done) => setTimeout(done, 800));
+    expect(await readdir(folder)).toEqual(["creds.env"]);
+    await f.press(SECRET_ASK_CARD_WORDS.unlock);
+    await wait(() => f.keepOf().fields.some((field) => field.filled));
+    expect(await readdir(folder)).toEqual([]);
+  });
+
+  it("scans a folder once when a restarted home resumes the ask and reads a file left there", async () => {
+    const asksFile = join(scratchDir("secret-asks-book-"), "secret-asks.json");
+    const f = fixture({ asksFile });
+    await f.settings.put({
+      ref: "webhook",
+      label: "Webhook secret",
+      value: "whsec_invented",
+      expectedVersion: 0,
+      expectedRevision: null,
+      environment: "",
+    });
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
+    const folder = await folderOf(f.dropRoot);
+    f.custody.state = "locked";
+    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
+    await new Promise((done) => setTimeout(done, 800));
+    f.custody.state = "open";
+    const restarted = f.make();
+    await restarted.resumeAsks();
+    await wait(() => f.keepOf().fields.some((field) => field.filled));
+    expect(await readdir(folder)).toEqual([]);
+  });
+
+  it("takes a drop while storage has never been set up, because Save sets it up", async () => {
+    const f = fixture();
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
+    const folder = await folderOf(f.dropRoot);
+    expect(await readdir(f.dir)).toEqual([]);
+    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
+    await wait(() => f.keepOf().fields.some((field) => field.filled));
+    expect(await f.settings.keep({ pass: f.keepOf().pass, values: [] })).toEqual({ kept: true });
   });
 
   it("gives the same secret in two places two names in its template and reads both", () => {
@@ -329,6 +449,14 @@ describe("answering an ask with a dropped file", () => {
     expect(
       await asAView(() => f.settings.keepFile({ pass, show: true }), { view: "other-mac" }),
     ).toEqual(refused);
+    // A web page takes no file at all: no path, no bytes, no folder.
+    for (const input of [
+      { pass, path: src, name: "own.env" },
+      { pass, show: true },
+      { pass, name: "own.env", bytes: Buffer.from(`STRIPE_KEY=${TOKEN}\n`).toString("base64") },
+    ])
+      expect(await asAWebPage(() => f.settings.keepFile(input))).toEqual(refused);
+    expect(f.keepOf().fields.some((field) => field.filled)).toBe(false);
     expect((await readFile(src, "utf8")).includes(TOKEN)).toBe(true);
     // This computer's own window is shown the folder to open.
     const own = await f.settings.keepFile({ pass, show: true });

@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { lstat, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
@@ -469,6 +469,18 @@ export function registerIpc(options: IpcOptions): void {
       throw new Error((answer as { words?: string }).words ?? "This ask is no longer waiting.");
     const error = await systemShell.openPath(folder);
     if (error) throw new Error("The system could not open this folder. Try again.");
+    return { ok: true as const };
+  });
+
+  handleInvoke("inf:app:remove-dropped-file", rendererSource, async (_event, path) => {
+    // The captain's own copy of a file this window sent to the first mate's computer as
+    // bytes, removed once that computer holds its values. A link, a folder or another
+    // user's file is never removed.
+    const info = await lstat(path).catch(() => undefined);
+    const uid = process.getuid?.();
+    if (!info?.isFile() || (uid !== undefined && info.uid !== uid))
+      throw new Error("This file could not be removed. Delete it yourself.");
+    await rm(path);
     return { ok: true as const };
   });
 

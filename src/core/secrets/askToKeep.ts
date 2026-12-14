@@ -11,6 +11,7 @@ import {
   type SecretKeepInput,
   type SecretKeepOffer,
 } from "@shared/secrets";
+import { askedFromAWebPage } from "../askedFromAView";
 import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
 import { secretAskBody, secretAskCardId, secretAskTitle } from "./askCard";
@@ -148,6 +149,8 @@ export class SecretAsks {
   private readonly held = new Map<string, Map<string, { value: Buffer; file: string }>>();
   /** Why the newest drop on an ask was not taken, said on its card. */
   private readonly dropNotes = new Map<string, string>();
+  /** Asks whose Save is writing now: a file landing meanwhile waits in its folder until it ends. */
+  private readonly saving = new Set<string>();
 
   constructor(private readonly host: AskHost) {
     this.asks = new SecretAskBook(host.options.asksFile);
@@ -573,6 +576,7 @@ export class SecretAsks {
       }
     }
     values.clear();
+    this.saving.add(ask.key);
     let kept: (KeptSecret & { field: string })[] = [];
     let left: WaitingSecretAsk["fields"] = [];
     let trouble: KeepTrouble | undefined;
@@ -608,6 +612,7 @@ export class SecretAsks {
     } catch {
       trouble = "unavailable";
     } finally {
+      this.saving.delete(ask.key);
       for (const buffer of typed) buffer.fill(0);
       buffers.clear();
       // A held value that was kept is gone from memory; one still to keep stays for the next Save.
@@ -647,6 +652,8 @@ export class SecretAsks {
     this.asks.put(next);
     await this.raiseAsk(next, trouble, true);
     this.host.options.changed();
+    // A file that landed while Save wrote is read now, like one left in the folder.
+    void this.drops?.rescan(ask.key);
     return {
       kept: false,
       words:
@@ -662,9 +669,13 @@ export class SecretAsks {
     const offer = this.host.offers.get(input.pass);
     const ask = offer?.place === "keep" && offer.ask ? this.asks.get(offer.ask) : undefined;
     if (!offer || !ask || !this.drops) return { taken: false, words: words.gone };
-    // A path or a folder names the first mate's own computer: a window elsewhere, or the
-    // web view, sends the file's bytes instead and never makes this computer read or show one.
-    if ((input.path !== undefined || input.show) && fromAnotherWindow())
+    // A path or a folder names the first mate's own computer: a window elsewhere sends the
+    // file's bytes instead and never makes this computer read or show one. A web page takes
+    // no file at all and only reads the template.
+    if (
+      ((input.path !== undefined || input.show) && fromAnotherWindow()) ||
+      ((input.path !== undefined || input.show || input.bytes !== undefined) && askedFromAWebPage())
+    )
       return { taken: false, words: words.dropRefused("not-a-file") };
     if (input.show) {
       const folder = await this.drops.open(ask.key).catch(() => undefined);
@@ -701,7 +712,7 @@ export class SecretAsks {
 
   /** A file landed in an ask's folder: take it when storage is open, else leave it for the next scan. */
   private async ingest(key: string, path: string): Promise<void> {
-    if (!this.asks.get(key)) return;
+    if (!this.asks.get(key) || this.saving.has(key)) return;
     const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
     if (!owner || !(await this.takesDrops(owner))) return;
     const why = await this.take(key, path);
@@ -735,7 +746,7 @@ export class SecretAsks {
     const ask = this.asks.get(key);
     if (!ask) return SECRET_ASK_CARD_WORDS.gone;
     const base = basename(name);
-    const got = dropValues(bytes, base, ask.fields);
+    const got = dropValues(bytes, base, ask.fields, new Set(this.held.get(key)?.keys()));
     if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);
     if (got.extra.length > 0) {
       for (const value of got.values.values()) value.fill(0);

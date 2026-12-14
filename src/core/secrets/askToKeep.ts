@@ -374,7 +374,6 @@ export class SecretAsks {
       if (!unlock && !answered) notice = lock.title;
     } else if (unreadable) {
       lock = words.unreadable(trouble === "stillUnreadable");
-      if (!answered) notice = lock.title;
     } else if (trouble && !answered)
       notice = words[trouble as "recovery" | "unavailable" | "stale"];
     if (noScreen) notice = words.noScreen(this.host.options.homeName?.() ?? HOME.The);

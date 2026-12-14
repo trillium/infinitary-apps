@@ -61,7 +61,8 @@ export function oneLine(script: string): string {
  * Makes a private folder for a copy on a Mac with the Mac's own mktemp: GNU
  * coreutils' mktemp, first on the search path of a Mac set up with nix-darwin
  * or Homebrew's gnubin, reads `-t firstmate` as a template with too few X's
- * and refuses it, where the Mac's own makes `$TMPDIR/firstmate.XXXXXXXX`.
+ * and refuses it, where the Mac's own makes `firstmate.XXXXXXXX` in that
+ * user's own temporary folder.
  */
 export const MAC_TEMP_FOLDER = "/usr/bin/mktemp -d -t firstmate";
 

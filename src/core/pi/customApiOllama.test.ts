@@ -1,6 +1,9 @@
+import { readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
+import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
-import { input, vault } from "./customApiAccountsFixture";
+import { AccountVault } from "./accountVault";
+import { input, vault, vaults } from "./customApiAccountsFixture";
 import { ollamaFetch } from "./customApiOllama";
 import { CustomApiError } from "./customApiPolicy";
 import { createCustomApiTransport } from "./customApiTransport";
@@ -336,4 +339,38 @@ it("reaches only the connection's own server, whatever address the native module
   ).rejects.toThrow(new CustomApiError("address").message);
   expect(api.at("/api/pull")).toHaveLength(0);
   transport.close();
+});
+
+it("moves a connection saved before Ollama was remembered onto the native path on its first turn, asking the server once", async () => {
+  const api = await ollama();
+  const world = vault();
+  const connected = await world.vault.customConnect(connect(api.baseUrl));
+  await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  const account = await world.vault.customSave(connected.view?.draftId ?? "", false);
+  // The file as an earlier build wrote it: no Ollama fact kept on the connection.
+  const target = join(world.paths.accountsDir, account.providerId, account.id, "custom-auth.json");
+  const saved = JSON.parse(readFileSync(target, "utf8"));
+  delete saved.ollama;
+  writeFileSync(target, JSON.stringify(saved));
+
+  const restarted = AccountVault.create(world.paths);
+  vaults.push(restarted);
+  await restarted.warm();
+  const runtime = await restarted.runtimeFor(account.id);
+  const model = runtime.getModel(account.providerId, MODEL);
+  if (!model) throw new Error("Saved model is missing");
+  const turn = async (word: string) => {
+    const reply = await runtime.completeSimple(model, {
+      messages: [{ role: "user", content: word, timestamp: Date.now() }],
+    });
+    expect(reply.stopReason).toBe("stop");
+  };
+  await turn("first");
+  const asked = api.at("/api/version").length;
+  expect(asked).toBeGreaterThan(0);
+  await turn("second");
+  expect(api.at("/api/version")).toHaveLength(asked);
+  expect(JSON.parse(readFileSync(target, "utf8")).ollama).toBe(true);
+  expect(api.requests.some((request) => request.path === "/v1/chat/completions")).toBe(false);
+  expect(api.at("/api/chat").every((chat) => chat.body.truncate === false)).toBe(true);
 });

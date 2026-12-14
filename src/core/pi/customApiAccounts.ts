@@ -80,6 +80,12 @@ type Stored = {
   proofs: Record<string, CustomModelProof>;
   capabilities?: Record<string, CustomCapabilities>;
   reviewedCertificates: CustomApiView["certificates"];
+  /**
+   * Whether the server answered as an Ollama that keeps a prompt whole when
+   * this connection was saved or first opened. Unset on a connection saved
+   * before this was kept: its first turn asks once (`moveToNative`).
+   */
+  ollama?: boolean;
 };
 type Draft = Stored & {
   id: string;
@@ -142,6 +148,8 @@ type Live = {
   voices?: Set<WebSocket>;
   /** Its fresh check in flight (`recheck`); Disconnect aborts it. */
   rechecking?: AbortController;
+  /** The one question of whether this saved connection is a current Ollama, shared by turns that wait on it. */
+  moving?: Promise<void>;
   /**
    * Whether what it follows - the connection file's newest reading, or what
    * the first mate's computer last sent - still says what was approved here.
@@ -661,6 +669,7 @@ export class CustomApiAccountOwner {
       proofs: { ...draft.proofs },
       capabilities: draft.capabilities,
       reviewedCertificates: draft.reviewedCertificates,
+      ollama: draft.ollama === true,
     };
     this.write(ref, stored);
     // Before the account is listed, so its models are first served already kept to Simple.
@@ -1071,6 +1080,7 @@ export class CustomApiAccountOwner {
           live.active++;
           try {
             await this.admit(live, signal);
+            await this.moveToNative(live, modelId, signal);
             if (!this.proofMatches(live.stored, modelId)) throw new CustomApiError("incompatible");
             const candidate = this.candidate(live.stored, modelId);
             live.transport ??= createCustomApiTransport({
@@ -1144,6 +1154,48 @@ export class CustomApiAccountOwner {
    * transport lives and one model at a time. Preparing again reuses the alias
    * the Save check made; a model changed on the server prepares a new one.
    */
+  /**
+   * A connection saved before the fact was kept asks its server once, on its
+   * first turn: a current Ollama is checked again on its native path (which
+   * prepares the 64K alias) and runs there from then on; any other answer is
+   * saved so it is never asked again. A server that does not answer, or an
+   * Ollama too old to keep a prompt whole, stays unasked-for and is asked
+   * again the next time the connection opens.
+   */
+  private moveToNative(live: Live, modelId: string, signal?: AbortSignal): Promise<void> {
+    if (live.stored.ollama !== undefined || "abort" in live.stored) return Promise.resolve();
+    live.moving ??= (async () => {
+      const stored = live.stored;
+      const transport = createCustomApiTransport({
+        ...this.candidate(stored, modelId),
+        generation: "turn",
+      });
+      let found: Awaited<ReturnType<typeof detectOllama>>;
+      try {
+        found = await detectOllama(
+          transport,
+          signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
+        );
+      } catch {
+        return;
+      } finally {
+        transport.close();
+      }
+      if (live.stored !== stored || live.closed) return;
+      if (found && !found.native) return;
+      stored.ollama = found?.native === true;
+      this.write(live.ref, stored);
+      if (!stored.ollama) return;
+      live.transport?.close();
+      live.transport = undefined;
+      live.ollama = undefined;
+      await this.recheck(live.ref.accountId).catch(() => undefined);
+    })().finally(() => {
+      live.moving = undefined;
+    });
+    return live.moving;
+  }
+
   private async liveProfile(
     live: Live,
     transport: CustomApiTransport,
@@ -1500,7 +1552,7 @@ function limitsOf(
 function nativeOllama(stored: Stored): boolean {
   return "abort" in stored
     ? (stored as Draft).ollama === true
-    : Object.values(stored.proofs).some((proof) => proof.ollama === true);
+    : stored.ollama === true || Object.values(stored.proofs).some((proof) => proof.ollama === true);
 }
 
 function failureOf(error: unknown, stage: CustomApiFailure["stage"]): CustomApiFailure {

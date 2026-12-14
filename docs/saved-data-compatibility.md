@@ -263,8 +263,8 @@ An older app drops the object when it reads the file, so the model's fingerprint
 
 ## Custom connections to Ollama
 
-A model proof in `custom-auth.json` gains the optional `ollama: true` when the model was checked on Ollama's native path (`docs/custom-api.md`, "Ollama's native path"), and its fingerprint binds it.
-A connection checked before this field keeps its proofs and runs on Ollama's `/v1` route, which can cut a long prompt, until it is edited and saved again; a connection saved paused before any check never goes native.
+`custom-auth.json` gains the optional `ollama` (true when the server answered as a current Ollama, false when it did not), and a model proof gains `ollama: true` when the model was checked on Ollama's native path (`docs/custom-api.md`, "Ollama's native path"); its fingerprint binds the proof.
+A connection saved before `ollama` existed reads it as unset: its first turn asks the server once, writes the answer, and a current Ollama is checked again natively, so it moves without being saved again. A server that does not answer, or an Ollama older than 0.34.2, stays unset and is asked again the next time the connection opens.
 An older app drops the field, reads the proof as unmatched and checks the line again on `/v1`.
 If it does, the connection holds `/v1` again and this build, reading no `ollama` proof, runs `/v1` with the 65,536-token size the native Save stored, which `/v1` does not honor, until the person saves it again.
 Save creates one model of its own in the person's Ollama for each model, with a name that starts `fm3000-context-`, and never changes or deletes one it did not create.

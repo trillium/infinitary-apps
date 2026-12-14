@@ -629,11 +629,13 @@ A connection whose server answers as Ollama therefore runs on Ollama's native AP
   Wherever a native line is read, checked or run (`limitsOf`), those are its sizes: a size typed, listed or stated by a connection file never replaces them.
   A preparation stops with the caller's cancel; a recheck's also stops at a four-minute bound, reported as a timeout.
   A native reply's usage goes through the same step as on the other protocols, so a count Ollama leaves out stays unknown and the line's price applies; a line that reads no pictures sends the same placeholder words Chat Completions writes for them.
-  The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again, and a saved connection's turns go native only when its proofs say so.
+  The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again.
   A catalog profile's reasoning levels do not apply: native chat keeps the model's own thinking default, and Find when checking is not run.
   A background `recheck` of a saved Ollama connection prepares the alias again before it checks.
 - **A turn** prepares its model's alias once for as long as the connection's transport lives (an earlier Save's alias is reused, so it is a few reads), then sends native chat with `truncate: false` and `shift: false` on every request.
   An oversized prompt is refused by the server's tokenizer and arrives as the context overflow a rolling session compacts and retries on; it is never shortened.
   Ollama's own refusal (HTTP 400, "the prompt is longer than the context length currently available to the model") is recognized as that overflow on native chat (`ollamaPromptTooLong`), since Pi's overflow patterns do not know those words; the developer-only local first mate's stream words it for Pi the same way.
   A reply that ends on its length limit is a length stop, as on the other protocols.
+- **A connection saved before the fact was kept** (`ollama` unset in `custom-auth.json`) asks its server once, on its first turn (`moveToNative`): a current Ollama is saved as `ollama: true` and its lines are checked again natively, so it moves without being saved again; any other answer is saved and never asked again, and a server that does not answer or an Ollama older than 0.34.2 stays unset and is asked the next time the connection opens.
+  A hosted Ollama that answers a version below 0.34.2 is refused at Save like any old Ollama.
 - **Home checks do not stand in** for an Ollama line: it is prepared and checked on the computer that runs it.

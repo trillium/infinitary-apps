@@ -306,7 +306,8 @@ export const CARD_CANVAS_STYLE = `
     display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
     column-gap: var(--space-2); align-items: start;
   }
-  html[data-inf-canvas-pictures="own"] .inf-pictures::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures:not([data-inf-new])::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > img { grid-row: 1; }
   html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
   html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
     position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);

@@ -45,7 +45,13 @@ const BODY = `
   <figure class="inf-pictures" id="group">
     <img id="g1" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="First" src="${shot("First")}">
     <img id="g2" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Second" src="${shot("Second")}">
+    <img id="g3" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Third" src="${shot("Third")}">
     <figcaption id="gcap">${WORDS}</figcaption>
+  </figure>
+  <figure class="inf-pictures" id="fresh" data-inf-new>
+    <img id="n1" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="One" src="${shot("One")}">
+    <img id="n2" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Two" src="${shot("Two")}">
+    <img id="n3" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Three" src="${shot("Three")}">
   </figure>
   <h3 id="checked">Checked</h3>
   <p id="tail">${WORDS}</p>
@@ -262,7 +268,7 @@ test("the map draws a block per picture and line and a box for the view; a tap o
       hidden: map.getAttribute("aria-hidden"),
     };
   }, null);
-  expect(drawn.pictures).toBe(4);
+  expect(drawn.pictures).toBe(8);
   expect(drawn.blocks).toBeGreaterThan(5);
   expect(drawn).toMatchObject({ views: 1, hidden: "true" });
 
@@ -301,14 +307,28 @@ test("a group of pictures at their own size is a row with its caption under it",
   expect(second.top).toBe(first.top);
   expect(caption.top).toBeGreaterThanOrEqual(first.top + SHOT_HEIGHT);
   expect(caption.left).toBe(first.left);
+  // A third picture stays in the row, and a group marked new keeps its New tag with three in a row too.
+  const third = await rect("g3");
+  expect(third.top).toBe(first.top);
+  expect(third.left).toBeGreaterThan(second.left + SHOT_WIDTH);
+  const fresh = await Promise.all(["n1", "n3"].map((id) => rect(id)));
+  expect(fresh[1]?.top).toBe(fresh[0]?.top);
+  expect(
+    await inFrame(
+      () => getComputedStyle(document.getElementById("fresh") as Element, "::before").content,
+      null,
+    ),
+  ).toBe('"New"');
 });
 
 test("after a zoom key the map is redrawn for the new page, so its box and jumps stay true", async () => {
   await mounted(STAMP);
-  await press("-");
-  const fitted = await inFrame(() => {
+  // Read in the same turn as the key, before any later resize could redraw the map for it.
+  const zoomed = await inFrame(() => {
+    document.body.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "-", bubbles: true, cancelable: true }),
+    );
     const map = document.querySelector("[data-inf-canvas-map]") as SVGSVGElement;
-    const view = map.querySelector("rect.v") as SVGRectElement;
     const [, , width, height] = (map.getAttribute("viewBox") as string).split(" ").map(Number);
     const at = map.getBoundingClientRect();
     map.dispatchEvent(
@@ -319,25 +339,21 @@ test("after a zoom key the map is redrawn for the new page, so its box and jumps
         pointerId: 1,
       }),
     );
-    return new Promise<Record<string, number>>((done) =>
-      requestAnimationFrame(() =>
-        done({
-          pageWidth: Number.parseFloat(document.documentElement.style.width),
-          pageHeight: Number.parseFloat(document.documentElement.style.height),
-          mapWidth: width as number,
-          mapHeight: height as number,
-          boxWidth: Number(view.getAttribute("width")),
-          y: window.scrollY,
-          max: document.documentElement.scrollHeight - window.innerHeight,
-        }),
-      ),
-    );
+    return {
+      pageWidth: Number.parseFloat(document.documentElement.style.width),
+      pageHeight: Number.parseFloat(document.documentElement.style.height),
+      mapWidth: width as number,
+      mapHeight: height as number,
+      boxWidth: Number((map.querySelector("rect.v") as Element).getAttribute("width")),
+      y: window.scrollY,
+      max: document.documentElement.scrollHeight - window.innerHeight,
+    };
   }, null);
-  // The map covers the page as it is now, and its box is the view.
-  expect(fitted.mapWidth).toBe(fitted.pageWidth);
-  expect(fitted.mapHeight).toBe(fitted.pageHeight);
-  expect(fitted.boxWidth).toBe(PHONE_WIDTH);
-  expect(fitted.y).toBeGreaterThan((fitted.max as number) * 0.8);
+  // The map covers the page as it is now, its box is the view, and a tap at its foot reaches the page's foot.
+  expect(zoomed.mapWidth).toBe(zoomed.pageWidth);
+  expect(zoomed.mapHeight).toBe(zoomed.pageHeight);
+  expect(zoomed.boxWidth).toBe(PHONE_WIDTH);
+  expect(zoomed.y).toBeGreaterThan(zoomed.max * 0.8);
 });
 
 test("map off draws no map", async () => {

@@ -89,14 +89,13 @@ export function noPlaceWords(kind: WindowTargetKind, target: string): string | n
 }
 
 /**
- * Whether `target` names a place that exists on this screen at all, apart
- * from whether it may be gone to now: a caller's wrong word is told apart
- * from the screen's own refusal.
+ * Whether `target` names a card or panel that exists on this screen at all,
+ * apart from whether it may be gone to now: a caller's wrong word is told
+ * apart from the screen's own refusal. A task's key is looked up on the
+ * board when it is gone to (`taskNamed`), so a task is never asked here.
  */
-export function placeExists(kind: WindowTargetKind, target: string): boolean {
-  const s = useShellStore.getState();
-  if (kind === "card") return s.cards.some((card) => card.id === target);
-  if (kind === "task") return taskKeyIndex.keyOf(target) !== undefined;
+export function placeExists(kind: "card" | "panel", target: string): boolean {
+  if (kind === "card") return useShellStore.getState().cards.some((card) => card.id === target);
   return pluginHost.sidePanels.get(target) !== undefined;
 }
 

@@ -67,7 +67,6 @@ describe("going to a task by its key", () => {
   });
 
   it("says a task no key names is the caller's mistake and opens nothing", () => {
-    expect(placeExists("task", "t-none")).toBe(false);
     expect(noPlaceWords("task", "t-none")).toBe(WINDOW_RUN_WORDS.noTarget("task", "t-none"));
     expect(goToPlace("task", "t-none")).toBe(false);
     expect(opened).toEqual([]);

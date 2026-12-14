@@ -22,8 +22,8 @@ import {
   customApiHostname,
   normalizeCustomApiBase,
 } from "./customApiPolicy";
-
 import { CustomApiTokenError, type CustomTokenCommand, customApiToken } from "./customApiToken";
+import { ollamaPromptTooLong } from "./ollamaStream";
 
 const MAX_BYTES = 1024 * 1024;
 /**
@@ -414,7 +414,14 @@ export function createCustomApiTransport(
               // an overflow, which Pi compacts on, from any other server error,
               // and to keep a short excerpt of a refusal's reason.
               if (category === "server" && !listing) {
-                classifyServerError(reply, status, fail, heard, (text) => !echoes(text));
+                classifyServerError(
+                  reply,
+                  status,
+                  fail,
+                  heard,
+                  (text) => !echoes(text),
+                  operation === "ollama/chat",
+                );
                 return;
               }
               fail(
@@ -632,6 +639,7 @@ function classifyServerError(
   fail: (error: CustomApiError) => void,
   heard: () => void,
   safe: (text: string) => boolean,
+  ollamaChat = false,
 ): void {
   const chunks: Buffer[] = [];
   let bytes = 0;
@@ -641,10 +649,12 @@ function classifyServerError(
     settled = true;
     const text = Buffer.concat(chunks).toString("utf8");
     chunks.length = 0;
-    const overflow = isContextOverflow({
-      stopReason: "error",
-      errorMessage: text,
-    } as AssistantMessage);
+    const overflow =
+      isContextOverflow({
+        stopReason: "error",
+        errorMessage: text,
+      } as AssistantMessage) ||
+      (ollamaChat && ollamaPromptTooLong(text));
     if (overflow) fail(new CustomApiError("context-limit", status));
     // Only a 4xx is a refusal whose reason may be shown; a 5xx keeps no text.
     else if (status < 400 || status >= 500) fail(new CustomApiError("server", status));

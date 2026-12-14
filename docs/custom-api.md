@@ -634,5 +634,6 @@ A connection whose server answers as Ollama therefore runs on Ollama's native AP
   A background `recheck` of a saved Ollama connection prepares the alias again before it checks.
 - **A turn** prepares its model's alias once for as long as the connection's transport lives (an earlier Save's alias is reused, so it is a few reads), then sends native chat with `truncate: false` and `shift: false` on every request.
   An oversized prompt is refused by the server's tokenizer and arrives as the context overflow a rolling session compacts and retries on; it is never shortened.
+  Ollama's own refusal (HTTP 400, "the prompt is longer than the context length currently available to the model") is recognized as that overflow on native chat (`ollamaPromptTooLong`), since Pi's overflow patterns do not know those words; the developer-only local first mate's stream words it for Pi the same way.
   A reply that ends on its length limit is a length stop, as on the other protocols.
 - **Home checks do not stand in** for an Ollama line: it is prepared and checked on the computer that runs it.

@@ -18,6 +18,14 @@ import { rememberReportedCounts, reportedCounts } from "./usagePresence";
 export const LOCAL_OUTPUT_TOKENS = 8192;
 export const LOCAL_CONTEXT_RESERVE = LOCAL_OUTPUT_TOKENS + 4096;
 
+/**
+ * What Ollama 0.34.2 and newer answer, with HTTP 400, to a chat past its window
+ * under shift:false. Pi's overflow patterns do not know these words.
+ */
+export function ollamaPromptTooLong(text: string): boolean {
+  return /prompt is longer than the context length/i.test(text);
+}
+
 const outOfRoom = new WeakSet<object>();
 /** Whether this failed reply is the one ended on its length limit, so a custom connection reports it as that stop. */
 export function endedOutOfRoom(message: object): boolean {
@@ -127,7 +135,12 @@ export function ollamaStream(
         });
         if (!response.ok) {
           const body = (await response.json().catch(() => ({}))) as { error?: string };
-          throw new Error(body.error || `Local model request failed (${response.status}).`);
+          // A too-long prompt is worded as an overflow Pi recognizes, so a session shortens its conversation and retries.
+          throw new Error(
+            ollamaPromptTooLong(body.error ?? "")
+              ? `context_length_exceeded: ${body.error}`
+              : body.error || `Local model request failed (${response.status}).`,
+          );
         }
         if (!response.body) throw new Error("The local model returned no response.");
         stream.push({ type: "start", partial: message });

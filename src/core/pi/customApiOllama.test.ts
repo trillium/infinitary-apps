@@ -225,7 +225,9 @@ it("fails a prompt the server will not hold, visibly, instead of cutting it", as
   const model = runtime.getModel(account.providerId, MODEL);
   if (!model) throw new Error("Checked model is missing");
   // The server's own answer to a conversation past the window, which truncate:false makes it give.
-  api.failChats("prompt too long; exceeded max context length by 900 tokens");
+  api.failChats(
+    "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+  );
   const reply = await runtime.completeSimple(model, {
     messages: [{ role: "user", content: "A very long conversation.", timestamp: Date.now() }],
   });

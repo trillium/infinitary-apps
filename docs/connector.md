@@ -57,7 +57,7 @@ Answers on a reply need the answer ability, because giving a card's questions an
 `tasks` lists the board, live work and work closed this week; with `search` the task with exactly that key always comes first, open, closed at any age or dropped, from the key index (`inf:tasks:keys`), so newer tasks naming a key in their goals never push that key's own task out.
 After it come the newest tasks whose key, title or goal holds the words: the board's matches, then the closed work the board leaves out (`inf:tasks:search`, its newest 50), up to 80 rows; older matches drop out, and narrower words reach them.
 Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
-`cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
+`cards` with a task's key, with or without `past`, lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
 `card_media` answers as MCP content the client can show: a picture or a whole GIF as an image, a whole sound clip as audio, and anything else, such as a recording, a part of one or a file, as an embedded resource with a text item giving its size, and the next offset when the part does not reach the end.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 

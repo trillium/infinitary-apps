@@ -198,6 +198,26 @@ it("leaves an ineligible package alone and asks for its password only after a cl
   expect(readInstalled(at.dataDir)).toEqual({ service, app: null });
 });
 
+// A click must ask the package route when the kept-copy check refuses, as Devices' own Update it does.
+it("asks a password instead of repeating the refusal when a click meets a refused kept-copy check", async () => {
+  const { at, service, unit } = await joinedPackage(false, true);
+  await expect.poll(() => at.nudged.raised.length).toBeGreaterThan(0);
+  expect(at.nudged.updates).toEqual([]);
+  const nudge = at.nudge;
+  if (!nudge) throw new Error("the world has no nudge");
+  expect(nudge.clicked(at.deviceId, false)).toBe(true);
+  await expect.poll(() => at.nudged.raised.at(-1)?.body ?? "").toContain("can only be given on");
+  const card = at.nudged.raised.at(-1);
+  expect(card?.body).not.toContain("The last update was refused.");
+  expect(card?.actions[0]?.effect).toEqual({
+    kind: "open",
+    target: "devices",
+    update: at.deviceId,
+  });
+  expect(at.feed().join("\n")).not.toContain("keeps no copy");
+  expect(readFileSync(service.file, "utf8")).toBe(unit);
+});
+
 it("leaves the original package selected when the watcher cannot arm", async () => {
   const { at, service, unit, record, systemdRun } = await joinedPackage(true, false);
   writeFileSync(systemdRun, "#!/bin/sh\nexit 1\n");

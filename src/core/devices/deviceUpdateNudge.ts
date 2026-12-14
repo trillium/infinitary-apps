@@ -32,6 +32,7 @@ import type {
   PackageUpdateAddressQuestion,
   RemoteLoginConfirmQuestion,
   RemoteLoginPasswordQuestion,
+  RemoteLoginUpdateOptions,
 } from "@shared/remoteLogin";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
@@ -91,7 +92,7 @@ export type DeviceUpdateNudgeOptions = {
    */
   update: (
     deviceId: string,
-    options?: { now: true },
+    options?: Pick<RemoteLoginUpdateOptions, "now" | "packageFallback" | "connection">,
   ) => Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -368,11 +369,12 @@ export class DeviceUpdateNudge {
 
   /**
    * The captain's click on Update it, Update now or Match, from any view
-   * (`update-computer`): the same update the app runs by itself, started
-   * now, with its card down while it goes. A refusal puts the card up again
-   * with what refused it; a question only this computer can answer (a
-   * password, a changed host, an update address) puts it up again in the
-   * form that opens Devices on the row. Update now waits for no running work.
+   * (`update-computer`): the update the app runs by itself, plus the package
+   * route a Devices press asks, started now, with its card down while it
+   * goes. A refusal puts the card up again with what refused it; a question
+   * only this computer can answer (a password, a changed host, an update
+   * address) puts it up again in the form that opens Devices on the row.
+   * Update now waits for no running work.
    * Answers whether it started: a computer already being updated, or one
    * the list no longer holds, starts nothing.
    */
@@ -388,14 +390,22 @@ export class DeviceUpdateNudge {
       ? sourceMatchGap({ commit: other.source.commit })
       : deviceUpdateGap({ homeApp: this.options.homeApp(), other });
     this.askedHere.delete(deviceId);
-    this.run(deviceId, gap, now ? { now: true } : undefined, true);
+    // The update by itself leaves the package route out. A click passes it, or a
+    // joined Linux computer whose copy this connection cannot replace repeats
+    // that refusal. Computers.update ignores these options otherwise.
+    this.run(
+      deviceId,
+      gap,
+      { packageFallback: true, connection: true, ...(now ? { now: true } : {}) },
+      true,
+    );
     return true;
   }
 
   private run(
     deviceId: string,
     gap: string,
-    options: { now: true } | undefined,
+    options: Pick<RemoteLoginUpdateOptions, "now" | "packageFallback" | "connection"> | undefined,
     clicked = false,
   ): void {
     this.tried.set(deviceId, gap);

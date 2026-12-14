@@ -249,7 +249,7 @@ describe("matching a computer to this computer's source", () => {
 });
 
 // FORK-182: the captain's click on a computer's update card, from any view, runs the update the
-// app runs by itself.
+// app runs by itself, and also asks the package route a Devices press asks.
 describe("the update a click on the computer's card runs", () => {
   const mini = deviceViewSchema.parse({
     id: "mac-mini",
@@ -263,7 +263,9 @@ describe("the update a click on the computer's card runs", () => {
   const gap = "0.8.4>0.8.3";
 
   function clickHome(
-    update: (options?: { now: true }) => Promise<unknown>,
+    update: (
+      options?: { now?: true; packageFallback?: true; connection?: true },
+    ) => Promise<unknown>,
     device: DeviceView = mini,
   ) {
     const raised = new Map<string, { body: string; actions: { effect?: unknown }[] }>();
@@ -275,7 +277,10 @@ describe("the update a click on the computer's card runs", () => {
       devices: () => [device],
       homeApp: () => "0.8.4",
       allowSource: (deviceId) => allowed.push(deviceId),
-      update: (async (_deviceId: string, options?: { now: true }) => {
+      update: (async (
+        _deviceId: string,
+        options?: { now?: true; packageFallback?: true; connection?: true },
+      ) => {
         calls.push(options);
         return update(options);
       }) as never,
@@ -301,7 +306,7 @@ describe("the update a click on the computer's card runs", () => {
     const h = clickHome(async () => mini);
     expect(h.nudge.clicked("mac-mini", true)).toBe(true);
     await tick();
-    expect(h.calls).toEqual([{ now: true }]);
+    expect(h.calls).toEqual([{ packageFallback: true, connection: true, now: true }]);
     expect(h.raised.size).toBe(0);
   });
 
@@ -331,6 +336,7 @@ describe("the update a click on the computer's card runs", () => {
     const h = clickHome(async () => ({ asks: "password", address: "me@mini.local" }));
     h.nudge.clicked("mac-mini", false);
     await tick();
+    expect(h.calls).toEqual([{ packageFallback: true, connection: true }]);
     const card = h.raised.get(deviceUpdateCardId("mac-mini"));
     expect(card?.body).toContain("can only be given on");
     expect(card?.actions[0]?.effect).toEqual({

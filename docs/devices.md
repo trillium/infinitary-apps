@@ -697,6 +697,7 @@ Update it, Update now (after an update by itself its save let go) and Match carr
 Its argument is the computer's id, with `now:` in front for Update now (`updateComputerArg`).
 The click runs the update the app runs by itself (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, Update now cuts what its save waited for, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
 A refusal raises the card again with what refused it, still carrying the op, so the next press is the phone's too.
+A click also passes the package fallback and the connection, so a joined Linux computer whose copy this connection cannot replace asks for a password or an update address on this computer instead of repeating that refusal.
 A click whose save was let go at its limit raises it again offering Update now, so the phone can finish the update it started.
 A question only this Mac can answer, a password, a changed host to confirm or an update address, raises it again as the form that opens Devices on the row (`askedHere`), saying that it is given on this computer, which a view that controls this Mac names by that Mac's own name.
 A computer that needs Remote Login, a command, a package line or an install there keeps the open effect from the start, as does one whose version is not an update over the connection.

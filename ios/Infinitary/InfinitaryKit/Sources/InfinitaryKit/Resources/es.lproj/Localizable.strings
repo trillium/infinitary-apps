@@ -6149,10 +6149,11 @@
 "settingsGeneralStartAtLogin" = "Abrir al iniciar sesión";
 "settingsGeneralStartAtLoginDescription" = "Abre Infinitary cuando inicias sesión.";
 "settingsGeneralWebView" = "Vista web";
+"settingsGeneralWebViewBeside" = "Esta ventana está junto a un comando que ejecuta a tu primer oficial, así que lo que ves aquí es la vista web de ese comando y sus enlaces.";
 "settingsGeneralWebViewCode" = "Código del enlace de la vista web, para abrirla con la cámara del teléfono";
 "settingsGeneralWebViewCopied" = "Copiado";
 "settingsGeneralWebViewCopy" = "Copiar enlace";
-"settingsGeneralWebViewDescription" = "Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.";
+"settingsGeneralWebViewDescription" = "Abre Infinitary en un navegador de este equipo o de otro dispositivo de tu red de Tailscale. Está activada por defecto y se queda como la dejes aquí.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Esta ejecución se inició con INFINITARY_WEB_VIEW, así que la vista web también se inicia cada vez que arranca Infinitary.";
@@ -6162,6 +6163,10 @@
 "settingsGeneralWebViewListeningWatch" = "Escuchando en %1$@. Una página solo observa.";
 "settingsGeneralWebViewNoTailnet" = "Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.";
 "settingsGeneralWebViewProblem" = "La vista web no se inició: %1$@";
+"settingsGeneralWebViewReach" = "Alcance de la página";
+"settingsGeneralWebViewReachDescription" = "Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.";
+"settingsGeneralWebViewReachFull" = "Actuar como tú";
+"settingsGeneralWebViewReachWatch" = "Observar";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Tus paneles";

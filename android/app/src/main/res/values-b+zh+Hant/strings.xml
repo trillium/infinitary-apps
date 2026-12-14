@@ -6856,10 +6856,11 @@
         <item quantity="other">已清除 %1$s 項任務。</item>
     </plurals>
     <string name="settingsGeneralWebView">網頁檢視</string>
+    <string name="settingsGeneralWebViewBeside">此視窗位於執行你的大副的指令旁邊，所以這裡顯示的是該指令的網頁檢視與連結。</string>
     <string name="settingsGeneralWebViewCode">網頁檢視連結的 QR 碼，用手機相機開啟</string>
     <string name="settingsGeneralWebViewCopied">已拷貝</string>
     <string name="settingsGeneralWebViewCopy">拷貝連結</string>
-    <string name="settingsGeneralWebViewDescription">在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。</string>
+    <string name="settingsGeneralWebViewDescription">在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。預設為開啟，並保持你在這裡設定的狀態。</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">這次執行是以 INFINITARY_WEB_VIEW 啟動的，因此每次啟動 Infinitary 時網頁檢視也會啟動。</string>
@@ -6869,6 +6870,10 @@
     <string name="settingsGeneralWebViewListeningWatch">正在監聽 %1$s。網頁只能檢視。</string>
     <string name="settingsGeneralWebViewNoTailnet">這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。</string>
     <string name="settingsGeneralWebViewProblem">網頁檢視未能啟動：%1$s</string>
+    <string name="settingsGeneralWebViewReach">頁面權限</string>
+    <string name="settingsGeneralWebViewReachDescription">「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。</string>
+    <string name="settingsGeneralWebViewReachFull">以你的身分操作</string>
+    <string name="settingsGeneralWebViewReachWatch">只看</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">你的面板</string>

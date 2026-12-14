@@ -800,6 +800,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "This computer's system-wide key for the card overlay, held by this computer's keyboard and set where the person presses it",
   ],
+  "inf:webview:reach": [
+    "window",
+    "This computer's web view reach, which decides whether a page may act as the person; set where the person sees the web view's links, never by a page or a command",
+  ],
   "inf:webview:set": [
     "window",
     "This computer's web view switch, which hands out a link holding the run's token; set where the person sees the link, never by a page or a command",

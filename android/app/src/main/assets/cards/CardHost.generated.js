@@ -182534,6 +182534,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Web view`;
   }
+  function settingsGeneralWebViewBeside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه النافذة بجانب أمر يشغّل ضابطك الأول، لذا ما تراه هنا هو عرض الويب لذلك الأمر وروابطه.`;
+      case "de":
+        return `Dieses Fenster steht neben einem Befehl, der deinen ersten Maat ausführt, daher zeigt es dessen Webansicht und Links.`;
+      case "es":
+        return `Esta ventana está junto a un comando que ejecuta a tu primer oficial, así que lo que ves aquí es la vista web de ese comando y sus enlaces.`;
+      case "fr":
+        return `Cette fenêtre est à côté d'une commande qui exécute votre premier officier ; ce que vous voyez ici est donc la vue web de cette commande et ses liens.`;
+      case "ja":
+        return `このウィンドウは、最初の航海士を実行しているコマンドの隣にあります。ここに表示されるのは、そのコマンドのウェブビューとリンクです。`;
+      case "ko":
+        return `이 창은 첫 번째 항해사를 실행하는 명령 옆에 있으므로, 여기에 보이는 것은 그 명령의 웹 보기와 링크입니다.`;
+      case "pt-BR":
+        return `Esta janela fica ao lado de um comando que executa seu primeiro oficial, então o que você vê aqui é a visualização web desse comando e seus links.`;
+      case "ru":
+        return `Это окно работает рядом с командой, которая запускает вашего первого помощника, поэтому здесь показан веб-просмотр этой команды и её ссылки.`;
+      case "vi":
+        return `Cửa sổ này nằm cạnh một lệnh đang chạy trợ lý đầu tiên của bạn, nên những gì bạn thấy ở đây là chế độ xem web của lệnh đó và các liên kết của nó.`;
+      case "zh-Hans":
+        return `此窗口位于运行你的大副的命令旁边，所以这里显示的是该命令的网页视图和链接。`;
+      case "zh-Hant":
+        return `此視窗位於執行你的大副的指令旁邊，所以這裡顯示的是該指令的網頁檢視與連結。`;
+      case "en-XA":
+        return `[Ţĥîš ŵîñðöŵ šîţš ƀéšîðé á çöɱɱáñð ţĥáţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, šö ŵĥáţ ýöû šéé ĥéŕé îš ţĥáţ çöɱɱáñð'š ŵéƀ ṽîéŵ áñð ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This window sits beside a command that runs your first mate, so what you see here is that command's web view and links.‬`;
+    }
+    return `This window sits beside a command that runs your first mate, so what you see here is that command's web view and links.`;
+  }
   function settingsGeneralWebViewCode() {
     switch (currentLanguage()) {
       case "ar":
@@ -182630,33 +182661,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.`;
+        return `افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale لديك. يعمل افتراضيًا ويبقى كما تتركه هنا.`;
       case "de":
-        return `Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.`;
+        return `Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie ist standardmäßig an und bleibt so, wie du sie hier einstellst.`;
       case "es":
-        return `Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.`;
+        return `Abre Infinitary en un navegador de este equipo o de otro dispositivo de tu red de Tailscale. Está activada por defecto y se queda como la dejes aquí.`;
       case "fr":
-        return `Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle démarre et s’arrête ici pendant que l’app continue de tourner.`;
+        return `Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle est activée par défaut et reste comme vous la laissez ici.`;
       case "ja":
-        return `このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。`;
+        return `このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開けます。既定でオンで、ここで設定したとおりに保たれます。`;
       case "ko":
-        return `이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.`;
+        return `이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 기본으로 켜져 있으며 여기서 설정한 대로 유지됩니다.`;
       case "pt-BR":
-        return `Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.`;
+        return `Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela vem ativada por padrão e fica como você a deixar aqui.`;
       case "ru":
-        return `Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.`;
+        return `Откройте Infinitary в браузере на этом компьютере или на другом устройстве в вашей сети Tailscale. По умолчанию он включён и остаётся таким, каким вы его здесь оставите.`;
       case "vi":
-        return `Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.`;
+        return `Mở Infinitary trong trình duyệt trên máy này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Mặc định chế độ này bật và giữ nguyên theo cách bạn đặt ở đây.`;
       case "zh-Hans":
-        return `在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。应用保持运行，在这里即可开启或关闭。`;
+        return `在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。它默认开启，并保持你在这里设定的状态。`;
       case "zh-Hant":
-        return `在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。`;
+        return `在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。預設為開啟，並保持你在這裡設定的狀態。`;
       case "en-XA":
-        return `[Öþéñ Îñƒîñîţáŕý îñ á ƀŕöŵšéŕ öñ ţĥîš çöɱþûţéŕ öŕ öñ áñöţĥéŕ ðéṽîçé öñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. Îţ šţáŕţš áñð šţöþš ĥéŕé ŵĥîļé ţĥé áþþ ķééþš ŕûññîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ Îñƒîñîţáŕý îñ á ƀŕöŵšéŕ öñ ţĥîš çöɱþûţéŕ öŕ öñ áñöţĥéŕ ðéṽîçé öñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. Îţ îš öñ ƀý ðéƒáûļţ, áñð îţ šţáýš áš ýöû ļéáṽé îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.‬`;
+        return `‮Open Infinitary in a browser on this computer or on another device on your Tailscale network. It is on by default, and it stays as you leave it here.‬`;
     }
-    return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.`;
+    return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It is on by default, and it stays as you leave it here.`;
   }
   function settingsGeneralWebViewKeyless() {
     switch (currentLanguage()) {
@@ -182896,6 +182927,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The web view did not start: ‬${reason}`;
     }
     return `The web view did not start: ${reason}`;
+  }
+  function settingsGeneralWebViewReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صلاحية الصفحة`;
+      case "de":
+        return `Reichweite der Seite`;
+      case "es":
+        return `Alcance de la página`;
+      case "fr":
+        return `Portée de la page`;
+      case "ja":
+        return `ページの権限`;
+      case "ko":
+        return `페이지 권한`;
+      case "pt-BR":
+        return `Alcance da página`;
+      case "ru":
+        return `Доступ страницы`;
+      case "vi":
+        return `Quyền của trang`;
+      case "zh-Hans":
+        return `页面权限`;
+      case "zh-Hant":
+        return `頁面權限`;
+      case "en-XA":
+        return `[Þáĝé ŕéáçĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Page reach‬`;
+    }
+    return `Page reach`;
+  }
+  function settingsGeneralWebViewReachDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.`;
+      case "de":
+        return `Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.`;
+      case "es":
+        return `Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.`;
+      case "fr":
+        return `Observer laisse une page seulement lire. Agir comme vous laisse une page faire tout ce que vous pouvez. Le changer pendant que la vue web est active la relance, avec de nouveaux liens.`;
+      case "ja":
+        return `「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。ウェブビューがオンのときに変更すると、新しいリンクで再起動します。`;
+      case "ko":
+        return `보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.`;
+      case "pt-BR":
+        return `Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.`;
+      case "ru":
+        return `«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-просмотре, он запустится заново с новыми ссылками.`;
+      case "vi":
+        return `Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.`;
+      case "zh-Hans":
+        return `“只看”让页面只能读取。“以你的身份操作”让页面能做你能做的一切。网页视图开启时更改会重新启动它，并生成新链接。`;
+      case "zh-Hant":
+        return `「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。`;
+      case "en-XA":
+        return `[Ŵáţçĥ ļéţš á þáĝé öñļý ŕéáð. Åçţ áš ýöû ļéţš á þáĝé ðö ŵĥáţéṽéŕ ýöû çáñ. Çĥáñĝîñĝ îţ ŵĥîļé ţĥé ŵéƀ ṽîéŵ îš öñ šţáŕţš îţ áĝáîñ, ŵîţĥ ñéŵ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.‬`;
+    }
+    return `Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.`;
+  }
+  function settingsGeneralWebViewReachFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصرف كأنك أنت`;
+      case "de":
+        return `Wie du handeln`;
+      case "es":
+        return `Actuar como tú`;
+      case "fr":
+        return `Agir comme vous`;
+      case "ja":
+        return `あなたとして操作`;
+      case "ko":
+        return `나처럼 실행`;
+      case "pt-BR":
+        return `Agir como você`;
+      case "ru":
+        return `Действовать как вы`;
+      case "vi":
+        return `Hành động như bạn`;
+      case "zh-Hans":
+        return `以你的身份操作`;
+      case "zh-Hant":
+        return `以你的身分操作`;
+      case "en-XA":
+        return `[Åçţ áš ýöû ~~~~]`;
+      case "ar-XB":
+        return `‮Act as you‬`;
+    }
+    return `Act as you`;
+  }
+  function settingsGeneralWebViewReachWatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاهدة`;
+      case "de":
+        return `Zusehen`;
+      case "es":
+        return `Observar`;
+      case "fr":
+        return `Observer`;
+      case "ja":
+        return `見るだけ`;
+      case "ko":
+        return `보기만`;
+      case "pt-BR":
+        return `Observar`;
+      case "ru":
+        return `Наблюдать`;
+      case "vi":
+        return `Quan sát`;
+      case "zh-Hans":
+        return `只看`;
+      case "zh-Hant":
+        return `只看`;
+      case "en-XA":
+        return `[Ŵáţçĥ ~~]`;
+      case "ar-XB":
+        return `‮Watch‬`;
+    }
+    return `Watch`;
   }
   function settingsGeneralWordsAct() {
     switch (currentLanguage()) {
@@ -286017,6 +286172,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralStartAtLoginDescription,
     settingsGeneralTasksPurged,
     settingsGeneralWebView,
+    settingsGeneralWebViewBeside,
     settingsGeneralWebViewCode,
     settingsGeneralWebViewCopied,
     settingsGeneralWebViewCopy,
@@ -286030,6 +286186,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewListeningWatch,
     settingsGeneralWebViewNoTailnet,
     settingsGeneralWebViewProblem,
+    settingsGeneralWebViewReach,
+    settingsGeneralWebViewReachDescription,
+    settingsGeneralWebViewReachFull,
+    settingsGeneralWebViewReachWatch,
     settingsGeneralWordsAct,
     settingsGeneralWordsActDescription,
     settingsGeneralYourPanels,
@@ -293777,6 +293937,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralStartAtLoginDescription": [],
     "settingsGeneralTasksPurged": ["count"],
     "settingsGeneralWebView": [],
+    "settingsGeneralWebViewBeside": [],
     "settingsGeneralWebViewCode": [],
     "settingsGeneralWebViewCopied": [],
     "settingsGeneralWebViewCopy": [],
@@ -293790,6 +293951,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewListeningWatch": ["addresses"],
     "settingsGeneralWebViewNoTailnet": [],
     "settingsGeneralWebViewProblem": ["reason"],
+    "settingsGeneralWebViewReach": [],
+    "settingsGeneralWebViewReachDescription": [],
+    "settingsGeneralWebViewReachFull": [],
+    "settingsGeneralWebViewReachWatch": [],
     "settingsGeneralWordsAct": [],
     "settingsGeneralWordsActDescription": [],
     "settingsGeneralYourPanels": [],

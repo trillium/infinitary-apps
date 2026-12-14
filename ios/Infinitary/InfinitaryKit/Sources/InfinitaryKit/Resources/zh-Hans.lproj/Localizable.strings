@@ -6149,10 +6149,11 @@
 "settingsGeneralStartAtLogin" = "登录时启动";
 "settingsGeneralStartAtLoginDescription" = "登录时启动 Infinitary。";
 "settingsGeneralWebView" = "网页视图";
+"settingsGeneralWebViewBeside" = "此窗口位于运行你的大副的命令旁边，所以这里显示的是该命令的网页视图和链接。";
 "settingsGeneralWebViewCode" = "网页视图链接的二维码，用手机相机打开";
 "settingsGeneralWebViewCopied" = "已复制";
 "settingsGeneralWebViewCopy" = "复制链接";
-"settingsGeneralWebViewDescription" = "在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。应用保持运行，在这里即可开启或关闭。";
+"settingsGeneralWebViewDescription" = "在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。它默认开启，并保持你在这里设定的状态。";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "本次运行是用 INFINITARY_WEB_VIEW 启动的，因此每次启动 Infinitary 时网页视图也会启动。";
@@ -6162,6 +6163,10 @@
 "settingsGeneralWebViewListeningWatch" = "正在监听 %1$@。网页只能查看。";
 "settingsGeneralWebViewNoTailnet" = "这台电脑没有 Tailscale 地址，因此只有这台电脑能打开。";
 "settingsGeneralWebViewProblem" = "网页视图未能启动：%1$@";
+"settingsGeneralWebViewReach" = "页面权限";
+"settingsGeneralWebViewReachDescription" = "“只看”让页面只能读取。“以你的身份操作”让页面能做你能做的一切。网页视图开启时更改会重新启动它，并生成新链接。";
+"settingsGeneralWebViewReachFull" = "以你的身份操作";
+"settingsGeneralWebViewReachWatch" = "只看";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "你的面板";

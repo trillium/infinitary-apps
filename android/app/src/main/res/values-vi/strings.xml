@@ -6856,10 +6856,11 @@
         <item quantity="other">Đã xóa %1$s tác vụ.</item>
     </plurals>
     <string name="settingsGeneralWebView">Chế độ xem web</string>
+    <string name="settingsGeneralWebViewBeside">Cửa sổ này nằm cạnh một lệnh đang chạy trợ lý đầu tiên của bạn, nên những gì bạn thấy ở đây là chế độ xem web của lệnh đó và các liên kết của nó.</string>
     <string name="settingsGeneralWebViewCode">Mã của liên kết chế độ xem web, để mở bằng camera điện thoại</string>
     <string name="settingsGeneralWebViewCopied">Đã sao chép</string>
     <string name="settingsGeneralWebViewCopy">Sao chép liên kết</string>
-    <string name="settingsGeneralWebViewDescription">Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.</string>
+    <string name="settingsGeneralWebViewDescription">Mở Infinitary trong trình duyệt trên máy này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Mặc định chế độ này bật và giữ nguyên theo cách bạn đặt ở đây.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.</string>
@@ -6869,6 +6870,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Đang lắng nghe tại %1$s. Một trang chỉ được xem.</string>
     <string name="settingsGeneralWebViewNoTailnet">Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.</string>
     <string name="settingsGeneralWebViewProblem">Chế độ xem web không bật được: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Quyền của trang</string>
+    <string name="settingsGeneralWebViewReachDescription">Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.</string>
+    <string name="settingsGeneralWebViewReachFull">Hành động như bạn</string>
+    <string name="settingsGeneralWebViewReachWatch">Quan sát</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>

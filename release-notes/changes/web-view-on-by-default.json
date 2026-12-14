@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "web-view-on-by-default",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "The web view is on by default and stays on after a restart",
+      "body": "Where Infinitary runs your first mate, the web view now starts by itself on this computer and your Tailscale network, and a page you open acts as you. An install, a restart or a crash no longer leaves it off; turning it off in Settings, General, Web view stays off. A new Page reach choice there picks Watch or Act as you. A window opened beside a background run shows that run's web view, links and code, and starts no second one.",
+      "picture": {
+        "dark": "web-view-on-by-default-dark.webp",
+        "light": "web-view-on-by-default-light.webp",
+        "alt": "Settings, General, Web view: the switch on, the page reach choice with Watch and Act as you, and the link for this computer"
+      },
+      "noDocsSite": "No docs site page covers the web view.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

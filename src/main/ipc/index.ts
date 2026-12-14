@@ -129,7 +129,7 @@ export type IpcOptions = {
   /** The card overlay's switch, key and panel (docs/card-overlay.md). */
   cardOverlay: CardOverlayHost;
   /** The web view's switch (docs/web-view.md, "The setting"). */
-  webView: WebViewControl;
+  webView: Omit<WebViewControl, "logPage">;
   host: HostCapabilities;
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
@@ -348,6 +348,7 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:webview:state", rendererSource, () => webView.state());
   handleInvoke("inf:webview:set", rendererSource, (_event, on) => webView.set(on));
   handleInvoke("inf:webview:keyless:set", rendererSource, (_event, on) => webView.setKeyless(on));
+  handleInvoke("inf:webview:reach", rendererSource, (_event, reach) => webView.setReach(reach));
   handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
   handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.

@@ -5,7 +5,11 @@ It is a second transport for the window's API beside Electron's IPC: the same re
 
 ## Turning it on
 
-Off unless the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
+On by default in the one process that runs an installed home's own first mate on the account's own data folder: the windowless run, or a window that runs the first mate itself (`webViewSwitchKind`, `src/main/webView/start.ts`).
+With nothing saved it listens on `tailnet` and a page acts as the person (`full`), so an install, a restart, a crash or Start it here never leaves it off.
+A person's Off in Settings is saved and stays off across starts.
+Every other process serves nothing unless asked: `pnpm dev` and other runs from source, an isolated or test home, a window that views another computer's home, a computer that only runs work, and a window beside a command (below), so no journey listens on the port unasked.
+It then starts when the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
 
 - Settings → General → Web view starts and stops it while the app keeps running ("The setting").
 - `tailnet` serves loopback and every Tailscale address on this Mac's interfaces, IPv4 and IPv6, so a short name such as `http://m1studio0:47624/` works whichever family it resolves to (`webViewAsksAllTailnet`, `tailnetInterfaceAddresses`).
@@ -16,18 +20,31 @@ Off unless the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
   The address then goes through `listenAddresses` (`docs/connection.md`, "When and where it listens"), so it must be on one of this Mac's own interfaces now.
 
 `INFINITARY_WEB_VIEW_PORT` names the port (47624 by default).
-`INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach; without it a page watches ("What a page may ask").
-The environment variable wins at launch and starts the web view with its own value; the switch then stops and restarts it with that value.
+`INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach, `watch` only reads; with neither and nothing saved a page acts as the person where the web view is on by default, and watches elsewhere ("What a page may ask").
+The environment variables win at launch: a value that asks for it starts the web view with its own address, and `0`, `false`, `off` or `no` keeps it off for the run, whatever is saved.
+The switch then stops and restarts it with that value.
 
 ## The setting
 
 Settings → General → Web view is a switch with, while it is on, each link with a Copy button and a QR code of the Tailscale link a phone reads.
 Turning it on starts the web view at once with `tailnet`, unless the run set `INFINITARY_WEB_VIEW`, whose value is used instead.
 Turning it off closes it, and every open page is dropped.
-The choice is saved in `<user data>/web-view.json` (`{"on": true, "keyless": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
-Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off drops every page opened with no key at once and refuses every keyless device, with the running links unchanged; a saved choice that cannot be read is off, and a file with no choice in it is on.
+Under the switch, Page reach is a saved pick between Watch and Act as you.
+Picking one saves it and, while the web view listens, starts it again with it, so its links change.
+Under them, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off drops every page opened with no key at once and refuses every keyless device, with the running links unchanged.
+The choices are saved in `<user data>/web-view.json` (`{"on": true, "reach": "full", "keyless": true}`, `on` and `reach` only once a person chose them), written by `src/main/webView/control.ts` alone.
+A field not saved reads as its default, so a file from before the reach pick, holding `on` alone, keeps its on or off and takes the default reach; a file that cannot be read is off, keyless devices too, since every doubt refuses.
+A saved on starts it at launch; a start that fails leaves the switch off and says why.
 The run token changes at every start, so the links change too; the section reads them again after each change.
-`inf:webview:state`, `inf:webview:set` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
+`inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
+
+## A window beside a command
+
+A window opened beside a command (`docs/run.md`) runs no first mate and starts no second server on the port.
+Its Settings → General → Web view shows and sets the command's: the switch, Page reach, Open with no link from your own devices, each link and the phone's code.
+The command publishes its state, links and token included, to `<data folder>/web-view/state.json`, and takes the window's asks from `<data folder>/web-view/ask.json` (`src/main/webView/beside.ts`); both are readable by this account alone, like the link key beside them, and a state whose command is gone reads as not listening.
+The window reads and asks through `inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set`, host channels of this computer's own window, so a browser page is refused them and never sees a link.
+A command that does not answer an ask within 15 seconds is said not to have answered.
 
 ## The link
 
@@ -77,7 +94,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   Answers do not count, so a page on a slow link keeps its connection while it reads the large pictures sent with a message.
 - **What a page may ask.**
   A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
-  `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
+  Reach `full`, from `INFINITARY_WEB_VIEW_REACH=full` or the saved Page reach, lifts that, so the page acts as the captain.
   A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.

@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { WebViewState } from "@shared/webViewSetting";
+import type { WebViewReachChoice, WebViewState } from "@shared/webViewSetting";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
 import { Button, Switch } from "../design";
@@ -7,6 +7,8 @@ import { PhoneCode } from "./PhoneCode";
 import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 import "./devices.css";
+
+const WEB_VIEW_REACHES = ["watch", "full"] as const;
 
 /** How long a copied link says so. */
 const COPIED_MS = 2000;
@@ -81,23 +83,61 @@ function LinkRow({ link }: { link: string }) {
  */
 export function WebViewSection() {
   const save = useSettingSave(() => window.infinitary.webView.state());
-  const state = save.value;
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
   // Refused to a browser page, which is the web view itself.
-  if (state === null) return null;
+  if (save.value === null) return null;
+  return (
+    <WebViewSectionView
+      state={save.value}
+      saving={save.saving}
+      error={save.error}
+      onSwitch={(on) => void save.save(() => window.infinitary.webView.set(on))}
+      onReach={(reach) => void save.save(() => window.infinitary.webView.setReach(reach))}
+      onKeyless={(on) => void save.save(() => window.infinitary.webView.setKeyless(on))}
+    />
+  );
+}
+
+export function WebViewSectionView({
+  state,
+  saving,
+  error,
+  onSwitch,
+  onReach,
+  onKeyless,
+}: {
+  state: WebViewState;
+  saving: boolean;
+  error: string | null;
+  onSwitch: (on: boolean) => void;
+  onReach: (reach: WebViewReachChoice) => void;
+  onKeyless: (on: boolean) => void;
+}) {
   return (
     <div data-web-view="" style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
       <SettingRow
         id="web-view"
-        error={save.error}
+        error={error}
         title={m.settingsGeneralWebView()}
         description={webViewWords(state)}
         detail={
-          state.fromLaunch ? (
-            <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
-              {m.settingsGeneralWebViewLaunch()}
+          state.fromLaunch || state.beside ? (
+            <div style={{ display: "grid", gap: "var(--space-1)" }}>
+              {state.beside && (
+                <div
+                  data-web-view-beside=""
+                  style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}
+                >
+                  {m.settingsGeneralWebViewBeside()}
+                </div>
+              )}
+              {state.fromLaunch && (
+                <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
+                  {m.settingsGeneralWebViewLaunch()}
+                </div>
+              )}
             </div>
           ) : undefined
         }
@@ -105,8 +145,8 @@ export function WebViewSection() {
           <Switch
             aria-label={m.settingsGeneralWebView()}
             checked={state.on}
-            disabled={save.saving}
-            onChange={(on) => void save.save(() => window.infinitary.webView.set(on))}
+            disabled={saving}
+            onChange={onSwitch}
           />
         }
         below={
@@ -133,16 +173,46 @@ export function WebViewSection() {
         }
       />
       <SettingRow
+        id="web-view-reach"
+        error={null}
+        title={m.settingsGeneralWebViewReach()}
+        description={m.settingsGeneralWebViewReachDescription()}
+        control={
+          <fieldset
+            aria-label={m.settingsGeneralWebViewReach()}
+            style={{ display: "flex", gap: "var(--space-2)", border: 0, margin: 0, padding: 0 }}
+          >
+            {WEB_VIEW_REACHES.map((reach) => (
+              <Button
+                key={reach}
+                type="button"
+                variant={state.savedReach === reach ? "primary" : "secondary"}
+                aria-pressed={state.savedReach === reach}
+                data-web-view-reach={reach}
+                disabled={saving}
+                onClick={() => {
+                  if (state.savedReach !== reach) onReach(reach);
+                }}
+              >
+                {reach === "full"
+                  ? m.settingsGeneralWebViewReachFull()
+                  : m.settingsGeneralWebViewReachWatch()}
+              </Button>
+            ))}
+          </fieldset>
+        }
+      />
+      <SettingRow
         id="web-view-keyless"
-        error={save.error}
+        error={error}
         title={m.settingsGeneralWebViewKeyless()}
         description={m.settingsGeneralWebViewKeylessDescription()}
         control={
           <Switch
             aria-label={m.settingsGeneralWebViewKeyless()}
             checked={state.keyless}
-            disabled={save.saving}
-            onChange={(on) => void save.save(() => window.infinitary.webView.setKeyless(on))}
+            disabled={saving}
+            onChange={onKeyless}
           />
         }
       />

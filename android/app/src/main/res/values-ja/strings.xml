@@ -6856,10 +6856,11 @@
         <item quantity="other">%1$s件のタスクを消去しました。</item>
     </plurals>
     <string name="settingsGeneralWebView">Webビュー</string>
+    <string name="settingsGeneralWebViewBeside">このウィンドウは、最初の航海士を実行しているコマンドの隣にあります。ここに表示されるのは、そのコマンドのウェブビューとリンクです。</string>
     <string name="settingsGeneralWebViewCode">Webビューのリンクのコード。スマートフォンのカメラで開けます</string>
     <string name="settingsGeneralWebViewCopied">コピーしました</string>
     <string name="settingsGeneralWebViewCopy">リンクをコピー</string>
-    <string name="settingsGeneralWebViewDescription">このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。</string>
+    <string name="settingsGeneralWebViewDescription">このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開けます。既定でオンで、ここで設定したとおりに保たれます。</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。</string>
@@ -6869,6 +6870,10 @@
     <string name="settingsGeneralWebViewListeningWatch">%1$sで待ち受け中です。ページは見るだけです。</string>
     <string name="settingsGeneralWebViewNoTailnet">このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。</string>
     <string name="settingsGeneralWebViewProblem">Webビューを開始できませんでした: %1$s</string>
+    <string name="settingsGeneralWebViewReach">ページの権限</string>
+    <string name="settingsGeneralWebViewReachDescription">「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。ウェブビューがオンのときに変更すると、新しいリンクで再起動します。</string>
+    <string name="settingsGeneralWebViewReachFull">あなたとして操作</string>
+    <string name="settingsGeneralWebViewReachWatch">見るだけ</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">あなたのパネル</string>

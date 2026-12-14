@@ -6149,10 +6149,11 @@
 "settingsGeneralStartAtLogin" = "Khởi chạy khi đăng nhập";
 "settingsGeneralStartAtLoginDescription" = "Mở Infinitary khi bạn đăng nhập vào máy tính.";
 "settingsGeneralWebView" = "Chế độ xem web";
+"settingsGeneralWebViewBeside" = "Cửa sổ này nằm cạnh một lệnh đang chạy trợ lý đầu tiên của bạn, nên những gì bạn thấy ở đây là chế độ xem web của lệnh đó và các liên kết của nó.";
 "settingsGeneralWebViewCode" = "Mã của liên kết chế độ xem web, để mở bằng camera điện thoại";
 "settingsGeneralWebViewCopied" = "Đã sao chép";
 "settingsGeneralWebViewCopy" = "Sao chép liên kết";
-"settingsGeneralWebViewDescription" = "Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.";
+"settingsGeneralWebViewDescription" = "Mở Infinitary trong trình duyệt trên máy này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Mặc định chế độ này bật và giữ nguyên theo cách bạn đặt ở đây.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.";
@@ -6162,6 +6163,10 @@
 "settingsGeneralWebViewListeningWatch" = "Đang lắng nghe tại %1$@. Một trang chỉ được xem.";
 "settingsGeneralWebViewNoTailnet" = "Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.";
 "settingsGeneralWebViewProblem" = "Chế độ xem web không bật được: %1$@";
+"settingsGeneralWebViewReach" = "Quyền của trang";
+"settingsGeneralWebViewReachDescription" = "Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.";
+"settingsGeneralWebViewReachFull" = "Hành động như bạn";
+"settingsGeneralWebViewReachWatch" = "Quan sát";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Bảng của bạn";

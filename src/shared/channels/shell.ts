@@ -22,7 +22,7 @@ import {
   voiceClipSchema,
   voiceStatusSchema,
 } from "../voice";
-import { webViewStateSchema } from "../webViewSetting";
+import { webViewReachSchema, webViewStateSchema } from "../webViewSetting";
 import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
@@ -243,6 +243,13 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  // The reach a page of the web view gets, saved and, while it listens, applied by starting it again.
+  "inf:webview:reach": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([webViewReachSchema]),
     response: webViewStateSchema,
   },
   // The overlay's page starts: the card the newest notification was about, never taken from the

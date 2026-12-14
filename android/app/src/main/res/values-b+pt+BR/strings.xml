@@ -7320,10 +7320,11 @@
         <item quantity="other">%1$s tarefas excluídas.</item>
     </plurals>
     <string name="settingsGeneralWebView">Visualização web</string>
+    <string name="settingsGeneralWebViewBeside">Esta janela fica ao lado de um comando que executa seu primeiro oficial, então o que você vê aqui é a visualização web desse comando e seus links.</string>
     <string name="settingsGeneralWebViewCode">Código do link da visualização web, para abrir com a câmera do celular</string>
     <string name="settingsGeneralWebViewCopied">Copiado</string>
     <string name="settingsGeneralWebViewCopy">Copiar link</string>
-    <string name="settingsGeneralWebViewDescription">Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.</string>
+    <string name="settingsGeneralWebViewDescription">Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela vem ativada por padrão e fica como você a deixar aqui.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.</string>
@@ -7333,6 +7334,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Ouvindo em %1$s. Uma página só observa.</string>
     <string name="settingsGeneralWebViewNoTailnet">Este computador não tem endereço Tailscale, então só ele pode abrir.</string>
     <string name="settingsGeneralWebViewProblem">A visualização web não iniciou: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Alcance da página</string>
+    <string name="settingsGeneralWebViewReachDescription">Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.</string>
+    <string name="settingsGeneralWebViewReachFull">Agir como você</string>
+    <string name="settingsGeneralWebViewReachWatch">Observar</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Seus painéis</string>

@@ -6149,10 +6149,11 @@
 "settingsGeneralStartAtLogin" = "로그인 시 시작";
 "settingsGeneralStartAtLoginDescription" = "로그인하면 Infinitary를 실행해요.";
 "settingsGeneralWebView" = "웹 보기";
+"settingsGeneralWebViewBeside" = "이 창은 첫 번째 항해사를 실행하는 명령 옆에 있으므로, 여기에 보이는 것은 그 명령의 웹 보기와 링크입니다.";
 "settingsGeneralWebViewCode" = "웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다";
 "settingsGeneralWebViewCopied" = "복사됨";
 "settingsGeneralWebViewCopy" = "링크 복사";
-"settingsGeneralWebViewDescription" = "이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.";
+"settingsGeneralWebViewDescription" = "이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 기본으로 켜져 있으며 여기서 설정한 대로 유지됩니다.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "이번 실행은 INFINITARY_WEB_VIEW로 시작되었으므로 Infinitary가 시작될 때마다 웹 보기도 시작됩니다.";
@@ -6162,6 +6163,10 @@
 "settingsGeneralWebViewListeningWatch" = "%1$@에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.";
 "settingsGeneralWebViewNoTailnet" = "이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.";
 "settingsGeneralWebViewProblem" = "웹 보기를 시작하지 못했습니다: %1$@";
+"settingsGeneralWebViewReach" = "페이지 권한";
+"settingsGeneralWebViewReachDescription" = "보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.";
+"settingsGeneralWebViewReachFull" = "나처럼 실행";
+"settingsGeneralWebViewReachWatch" = "보기만";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "내 패널";

@@ -10,7 +10,7 @@ import {
 export const ANTIGRAVITY_ACP_WORDS: AcpWords = {
   stopped: () => m.accountsAntigravityStopped(),
   stoppedSaying: (detail) => m.accountsAntigravityStoppedSaying({ detail }),
-  // i18n-exempt: unchanged fallback for a refusal that carried no words
+  // i18n-exempt: an error's message standing in for the program's own refusal words
   refused: () => "Antigravity refused the request.",
 };
 

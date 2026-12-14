@@ -63,7 +63,7 @@ A missing program, an older one, one that says it has no MCP over HTTP or never 
 ## The protocol
 
 The protocol client, the loopback tool server and the readings of what the protocol carries live in `src/core/acp/` and name no program, so any program that speaks the protocol can share them.
-What is Antigravity's stays in `src/core/antigravity/` and is handed to them: the words a stopped program is told with (`ANTIGRAVITY_ACP_WORDS`), how each tool is listed (`agyServedTool`), and the Gemini-only model choice (`antigravityModelChoice.ts`).
+What is Antigravity's stays in `src/core/antigravity/`: the session hands the shared code the words a stopped program is told with (`ANTIGRAVITY_ACP_WORDS`) and how each tool is listed (`agyServedTool`), and the Gemini-only model choice (`antigravityModelChoice.ts`) is called by the session itself.
 
 The Agent Client Protocol is JSON-RPC 2.0, one message per line on the program's stdin and stdout (`src/core/acp/acpConnection.ts`).
 A session opens with `session/new`, or reopens its recorded conversation with `session/resume` (or `session/load` on a program that offers only that), and chooses its model and thinking level with `session/set_config_option`.

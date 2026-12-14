@@ -3,6 +3,7 @@
  * where the program installs itself (`agyExecutable.ts` looks in the home's
  * `~/.local/bin` first), playing `tests/helpers/agyCommandStandIn.ts`.
  * @journey-area src/core/antigravity/
+ * @journey-area src/core/acp/
  */
 
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

@@ -18,7 +18,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import type { Card } from "../../src/shared/cards";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
-import { bodyIn } from "./frames";
+import { bodyIn, cardBody } from "./frames";
 import { closeApp, hermeticEnv, launchApp } from "./launch";
 import { readSavedData } from "./savedData";
 
@@ -182,11 +182,12 @@ function listenEntry(): string {
     `require("electron").contextBridge.executeInMainWorld({
       func: () => {
         const said = [];
+        const stops = [];
         const speech = {
           speaking: false,
           pending: false,
           getVoices: () => [],
-          cancel: () => {},
+          cancel: () => stops.push(said.length),
           speak: (utterance) => {
             said.push({ text: utterance.text, lang: utterance.lang });
             setTimeout(() => utterance.onend?.(new Event("end")), 0);
@@ -194,6 +195,7 @@ function listenEntry(): string {
         };
         Object.defineProperty(window, "speechSynthesis", { configurable: true, value: speech });
         Object.defineProperty(window, "listenSaid", { value: said });
+        Object.defineProperty(window, "listenStops", { value: stops });
       },
     });`,
   );
@@ -236,6 +238,16 @@ async function said(page: Page): Promise<string[]> {
   return page.evaluate(() =>
     (window as unknown as { listenSaid: { text: string }[] }).listenSaid.map((one) => one.text),
   );
+}
+
+/** How many times Listen stopped the computer's speech since it opened. */
+async function stops(page: Page): Promise<number> {
+  return page.evaluate(() => (window as unknown as { listenStops: number[] }).listenStops.length);
+}
+
+/** The lines handed to speech after the first `from`. */
+async function saidSince(page: Page, from: number): Promise<string[]> {
+  return (await said(page)).slice(from);
 }
 
 async function say(page: Page, words: string): Promise<void> {
@@ -329,6 +341,56 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
           .toHaveLength(1);
         await say(page, "back");
         await expect(page.locator("[data-listen-title]")).toHaveText(PLAN.title);
+      });
+
+      await test.step("the steering words and keys do what they name, and press nothing", async () => {
+        let from = (await said(page)).length;
+        await say(page, "choices");
+        await expect.poll(() => saidSince(page, from)).toContain(m.listenSaysChoices());
+        from = (await said(page)).length;
+        await say(page, "repeat");
+        await expect.poll(() => saidSince(page, from)).toContain(m.listenSaysChoices());
+
+        const stopped = await stops(page);
+        from = (await said(page)).length;
+        await say(page, "stop");
+        await expect.poll(() => stops(page)).toBe(stopped + 1);
+        await page.keyboard.press("Escape");
+        await expect.poll(() => stops(page)).toBe(stopped + 2);
+        expect(await saidSince(page, from)).toEqual([]);
+
+        from = (await said(page)).length;
+        await page.keyboard.press("PageUp");
+        await expect.poll(() => saidSince(page, from)).toContain(m.listenSaysFirst());
+        await expect(page.locator("[data-listen-title]")).toHaveText(PLAN.title);
+
+        from = (await said(page)).length;
+        await say(page, "purple elephant");
+        await expect
+          .poll(() => saidSince(page, from))
+          .toContain(m.listenSaysUnheard({ words: "purple elephant" }));
+        expect(
+          readSavedData(userDataDir, (db) => new CardStore(db).resolutionOf(PLAN_ID)),
+        ).toBeUndefined();
+
+        // The whole card again from its title, which starts its exchange over at its question.
+        from = (await said(page)).length;
+        await say(page, "summary");
+        await expect
+          .poll(() => saidSince(page, from))
+          .toEqual(
+            expect.arrayContaining([
+              planLine,
+              ...POINTS,
+              'When does your Mac show "+ A phone" with its code to scan?',
+            ]),
+          );
+      });
+
+      await test.step("the main window still shows the whole card, its words included", async () => {
+        const body = cardBody(firstMate.page, PLAN.title);
+        await expect(body.getByText("It cannot be one change", { exact: false })).toBeVisible();
+        await expect(body.locator("figure svg")).toHaveCount(3);
       });
 
       await test.step("a spoken answer picks the option and presses the button after a yes", async () => {

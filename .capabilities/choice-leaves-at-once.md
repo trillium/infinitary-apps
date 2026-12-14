@@ -15,7 +15,7 @@ The captain asked that a choice move them to the next card and run in the backgr
 
 ## Where it lives
 
-src/shared/cardShellClicks.ts (`waitsForAnswer`), src/renderer/src/app (stackActions `leaveForChoice`, `settleChoice`, `choiceIntents` and the fold in `applyCards`; stack `stackEmptied`; cardActions `actOnCard`, `pressNote` and `kickBack`; cardDrafts `heldCardIds`, which keeps a card's draft while its choice is on its way), src/renderer/src/overlay/CardOverlay.tsx, docs/card-threads.md ("A choice leaves at once"), docs/card-overlay.md, cardActions.test.ts, cardDrafts.test.ts, stackActions.test.ts and tests/e2e/card-action-feedback.spec.ts
+src/shared/cardShellClicks.ts (`waitsForAnswer`), src/renderer/src/app (stackActions `leaveForChoice`, `settleChoice`, `choiceIntents` and the fold in `applyCards`; stack `stackEmptied`; cardActions `actOnCard`, `pressNote` and `kickBack`; cardDrafts `heldCardIds`, which keeps a card's draft while its choice is on its way), src/renderer/src/overlay/CardOverlay.tsx, docs/card-threads.md ("A choice leaves at once"), docs/card-overlay.md, cardActions.test.ts, cardDrafts.test.ts, stackEmptied.test.ts and tests/e2e/card-action-feedback.spec.ts
 
 ## Checked against upstream
 

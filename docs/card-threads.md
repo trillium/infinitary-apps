@@ -528,7 +528,7 @@ A choice that opens something in this window, an `open` effect or a host op that
 The card overlay keeps its panel until the last card's choice is accepted (`stackEmptied` in `src/renderer/src/app/stack.ts`), so a refusal there still has a card to come back to.
 The phone predicts a choice the same way (`docs/ios.md`, "Changes show at the tap").
 The window's draft of the card stays while its choice is on its way (`src/renderer/src/app/cardDrafts.ts`), so words not yet sent to the first mate's computer come back with it.
-`cardActions.test.ts` owns the leave, the kick-back and the choices that wait, `cardDrafts.test.ts` the kept draft, `stackActions.test.ts` the overlay's empty stack, and `card-action-feedback.spec.ts` drives the leave and the kick-back through the real core, a real refusal included.
+`cardActions.test.ts` owns the leave, the kick-back and the choices that wait, `cardDrafts.test.ts` the kept draft, `stackEmptied.test.ts` the overlay's empty stack, and `card-action-feedback.spec.ts` drives the leave and the kick-back through the real core, a real refusal included.
 
 ## Tests
 

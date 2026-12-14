@@ -6,6 +6,7 @@
   "listenNoCards": "No cards are waiting.",
   "listenNoFigures": "This card has no charts.",
   "listenPosition": "Card {position} of {count}",
+  "listenRiskChart": "How risky this change is",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "Card {position} of {count}: {title}",
   "listenSaysChanged": "This card changed.",
@@ -35,6 +36,7 @@
   "listenWaiting": "Waiting for your first mate on this computer",
   "listenWordsBack": "back, previous, previous card, go back",
   "listenWordsChoices": "choices, options, what are my choices",
+  "listenWordsDown": "down, scroll down",
   "listenWordsFiller": "option, number, choice, pick, press, choose, select, the, and",
   "listenWordsNext": "next, next card",
   "listenWordsNo": "no, nope, cancel, don't",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "skip, skip it, leave it",
   "listenWordsStop": "stop, quiet, hush, pause",
   "listenWordsSummary": "summary, read it again, from the top, start over",
+  "listenWordsUp": "up, scroll up",
   "listenWordsYes": "yes, yeah, yep, send, send it, confirm"
 }

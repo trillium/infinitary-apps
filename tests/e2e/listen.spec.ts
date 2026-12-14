@@ -11,15 +11,19 @@ import {
 } from "@playwright/test";
 import type { ChangePresentation } from "@shared/changePresentation";
 import * as m from "@shared/i18n/messages.generated";
-import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
+import { RISK_DIMENSIONS, RISK_LABELS, type RiskDeclaration } from "@shared/risk";
 import { tieredPresentationCardBody } from "../../src/core/forge/presentationTiers";
+import { appPathsFor } from "../../src/core/paths";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { listenLink } from "../../src/listen/main/link";
+import { LocalWindow } from "../../src/main/view/localWindow";
 import type { Card } from "../../src/shared/cards";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { bodyIn, cardBody } from "./frames";
 import { closeApp, hermeticEnv, launchApp } from "./launch";
+import { MOCK_RISK } from "./mockProvider";
 import { readSavedData } from "./savedData";
 
 /**
@@ -28,12 +32,15 @@ import { readSavedData } from "./savedData";
  * maybe a summary of each generalized point the card is trying to make, and
  * then maybe the choices. And then all of those things are done by audio."
  * Data: INF-16's accepted-plan card as the first mate kept it (three drawn
- * figures, an optional question, three buttons) and INF-1595's merge story
- * as a note. Stand-ins: the Claude client, a script that keeps what it was
- * asked and answers the plan card, and the computer's speech, which keeps
- * each line Listen hands it instead of speaking it. Completion: the
+ * figures, an optional question, three buttons), INF-1595's merge story
+ * as a note, and the same story as the merge card of a task that merges on
+ * its own, which carries the story's risk (the journeys' own declaration)
+ * and no buttons. Stand-ins: the Claude client, a script that keeps what it
+ * was asked and answers the plan card, and the computer's speech, which
+ * keeps each line Listen hands it instead of speaking it. Completion: the
  * window's figure frame, the lines handed to speech, the client's calls,
- * Listen's kept summaries and the press the first mate saved.
+ * Listen's kept summaries, the press the first mate saved and the main
+ * window's answer to a window command asked with Listen open.
  */
 
 const PLAN = JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf64.json", "utf8")) as {
@@ -48,6 +55,7 @@ const STORY = (
 ).revisions[1] as Partial<ChangePresentation> & { title: string };
 const PLAN_ID = "card-listen-plan";
 const NOTE_ID = "card-listen-note";
+const MERGE_ID = "card-listen-merge";
 /** A heading of the plan card only the condensing client sees. */
 const PLAN_HEADING = "Six pieces, and what each one needs first";
 /** The words that open the paragraph under that heading: prose only the main window draws. */
@@ -119,6 +127,15 @@ function seedCards(userDataDir: string): void {
       title: STORY.title,
       body: storyBody(),
       actions: [],
+    } as Card);
+    store.upsert({
+      ...base,
+      id: MERGE_ID,
+      priority: 10,
+      title: STORY.title,
+      body: storyBody(),
+      actions: [],
+      risk: { declared: MOCK_RISK },
     } as Card);
   } finally {
     db.close();
@@ -260,7 +277,7 @@ async function say(page: Page, words: string): Promise<void> {
   await field.press("Enter");
 }
 
-const planLine = m.listenSaysCard({ position: "1", count: "2", title: PLAN.title });
+const planLine = m.listenSaysCard({ position: "1", count: "3", title: PLAN.title });
 const NEXT = PLAN.actions.find((one) => one.default)?.label ?? "";
 
 test("a card's figures show alone, its condensed points and choices are spoken, and a spoken answer presses it", async () => {
@@ -280,7 +297,7 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
         const { page } = first;
         await expect(page.locator("[data-listen-title]")).toHaveText(PLAN.title);
         await expect(page.locator("[data-listen-position]")).toHaveText(
-          m.listenPosition({ position: "1", count: "2" }),
+          m.listenPosition({ position: "1", count: "3" }),
         );
         // The card's three drawings, and none of its words outside them.
         const frame = bodyIn(page.locator("[data-listen-figures]"));
@@ -318,6 +335,8 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
           "--tools",
         ]);
         expect(asked[0]?.input).toContain(PLAN_HEADING);
+        // None of the person's own Claude settings, hooks or memory is read.
+        expect(asked[0]?.args).toContain("--setting-sources=");
         const kept = JSON.parse(readFileSync(join(listenData, "summaries.json"), "utf8")) as Record<
           string,
           { points: string[] }
@@ -343,8 +362,43 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
         await expect
           .poll(async () => (await said(page)).filter((line) => line.startsWith("Why: ")))
           .toHaveLength(1);
+
+        // The merge card's risk chart, which its chrome draws from its risk and never its body.
+        await say(page, "next");
+        await expect(page.locator("[data-listen-position]")).toHaveText(
+          m.listenPosition({ position: "3", count: "3" }),
+        );
+        await expect(page.locator("[data-listen-empty]")).toBeHidden();
+        const risk = bodyIn(page.locator("[data-listen-figures]")).locator(
+          "figure[data-listen-risk]",
+        );
+        await expect(risk.locator("circle")).toHaveCount(RISK_DIMENSIONS.length);
+        await expect(risk.locator("text")).toHaveText(
+          RISK_DIMENSIONS.map((dimension) => RISK_LABELS[dimension].label),
+        );
+        await expect(risk.locator("figcaption")).toHaveText(m.listenRiskChart());
+
+        await page.keyboard.press("PageUp");
         await say(page, "back");
         await expect(page.locator("[data-listen-title]")).toHaveText(PLAN.title);
+      });
+
+      await test.step("a key and a word bring the figures below the window into view", async () => {
+        const figures = page.locator("[data-listen-figures]");
+        const scrolled = () => figures.evaluate((element) => element.scrollTop);
+        // The plan card's three drawings stand taller than the window shows at once.
+        expect(
+          await figures.evaluate((element) => element.scrollHeight > element.clientHeight),
+        ).toBe(true);
+        expect(await scrolled()).toBe(0);
+        await page.keyboard.press("ArrowDown");
+        await expect.poll(scrolled).toBeGreaterThan(0);
+        await say(page, "up");
+        await expect.poll(scrolled).toBe(0);
+        await say(page, "scroll down");
+        await expect.poll(scrolled).toBeGreaterThan(0);
+        await page.keyboard.press("ArrowUp");
+        await expect.poll(scrolled).toBe(0);
       });
 
       await test.step("the steering words and keys do what they name, and press nothing", async () => {
@@ -397,6 +451,24 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
         await expect(body.locator("figure svg")).toHaveCount(3);
       });
 
+      await test.step("with Listen open after it, the main window still answers window commands", async () => {
+        // A third client of the door that, as Listen, answers no window ask:
+        // the first mate asks the newest window that does, which is the main
+        // window only while Listen lists none of those changes.
+        const asker = new LocalWindow({
+          door: appPathsFor(userDataDir).localDoorDir,
+          broadcast: () => {},
+          link: listenLink,
+        });
+        try {
+          await asker.ready();
+          const { commands } = await asker.dispatch("inf:window:commands", []);
+          expect(commands.map((one) => one.id)).toContain("cards.show-cards");
+        } finally {
+          asker.close();
+        }
+      });
+
       await test.step("a spoken answer picks the option and presses the button after a yes", async () => {
         await say(page, "one");
         await expect.poll(() => said(page)).toContain(m.listenSaysAnswered({ answer: OPTION_A }));
@@ -415,10 +487,12 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
         ]);
       });
 
-      await test.step("the note left is acknowledged with its own button's words", async () => {
+      await test.step("the note is acknowledged with its own button's words", async () => {
         await expect(page.locator("[data-listen-title]")).toHaveText(STORY.title);
         await say(page, "got it");
-        await expect.poll(() => said(page)).toContain(m.listenNoCards());
+        await expect
+          .poll(() => said(page))
+          .toContain(m.listenSaysCard({ position: "1", count: "1", title: STORY.title }));
         expect(
           readSavedData(userDataDir, (db) => new CardStore(db).resolutionOf(NOTE_ID)?.action),
         ).toBe("close");

@@ -6,6 +6,7 @@
   "listenNoCards": "Карточек в ожидании нет.",
   "listenNoFigures": "В этой карточке нет графиков.",
   "listenPosition": "Карточка {position} из {count}",
+  "listenRiskChart": "Насколько рискованно это изменение",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "Карточка {position} из {count}: {title}",
   "listenSaysChanged": "Эта карточка изменилась.",
@@ -35,6 +36,7 @@
   "listenWaiting": "Ждём вашего старпома на этом компьютере",
   "listenWordsBack": "назад, предыдущая, предыдущая карточка",
   "listenWordsChoices": "варианты, какие варианты",
+  "listenWordsDown": "вниз, ниже",
   "listenWordsFiller": "вариант, номер, выбери, нажми, и",
   "listenWordsNext": "дальше, следующая, следующая карточка",
   "listenWordsNo": "нет, отмена, не надо",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "пропустить, пропусти",
   "listenWordsStop": "стоп, хватит, тише, пауза",
   "listenWordsSummary": "кратко, сначала, прочитай заново",
+  "listenWordsUp": "вверх, выше",
   "listenWordsYes": "да, ага, отправить, отправь, подтвердить"
 }

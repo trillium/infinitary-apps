@@ -95,10 +95,23 @@ export class ListenHome {
         // A picture the home no longer holds is left out of the figure, as figuresOf leaves any without bytes.
       }
     }
-    return figuresOf(card.body, pictures);
+    return figuresOf(card.body, pictures, card.risk);
   }
 
+  /**
+   * Presses a button, or a note's own. A request the first mate cannot take,
+   * or one it fails with an error rather than a refusal, answers in that
+   * error's words, so the captain hears why and every word still works.
+   */
   async act(press: ListenAct): Promise<ListenActResult> {
+    try {
+      return await this.press(press);
+    } catch (error) {
+      return { refusal: error instanceof Error ? error.message : String(error) };
+    }
+  }
+
+  private async press(press: ListenAct): Promise<ListenActResult> {
     const card = this.card(press.cardId);
     if (!card) return { refusal: m.listenSaysGone() };
     const submission = { id: `listen-${randomUUID()}`, ...press.version };

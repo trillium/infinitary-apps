@@ -9,6 +9,8 @@ The main window is unchanged and still shows every card whole.
 
 Listen is its own Electron app in `src/listen/`, built by `electron.vite.listen.config.ts` into `out/listen/`.
 It reaches the first mate through the local door (`docs/connection.md`, "The local door"), with the same `LocalWindow` link Infinitary's own window uses, so it acts as the captain's own window.
+Its hello lists every contract change the window lists but `window-asks` and `home-move-reach-devices` (`LISTEN_CHANGES`, `src/listen/main/link.ts`).
+The first mate sends an ask meant for this computer's window to the newest connection listing those (`docs/view.md`, "What the first mate asks of a window"), and Listen answers none, so the main window is still the one asked however late Listen connects.
 It therefore runs on the computer where the first mate lives, and reaches no other computer's first mate.
 It reads the window's card stack (`inf:cards:list` and the `inf:cards` push), each card's pictures (`inf:cards:picture`) and the captain's look (`inf:settings:appearance:get` and the `inf:shell:preferences` push).
 It presses a button with `inf:cards:act`, and a note's own button with `inf:cards:note-done`, the same requests the window sends.
@@ -25,9 +27,11 @@ Listen keeps its own folder, `<app data>/infinitary-listen`, which holds its kep
 
 The window shows one card at a time: a line with the card's place in the stack and its title, its figures, and the field the person's dictation types into.
 A figure is a `<figure>`, a drawing or picture outside one, or a tradeoff table the app draws as a chart, captioned with its question (`figuresOf`).
+A merge card's risk chart, which the main window's card chrome draws from the card's risk and never its body (`docs/card-authoring.md`, "The risk chart"), comes first, drawn from the same geometry (`riskRadarGeometry`) twice as large, with every axis named and the caption "How risky this change is".
 A figure folded in a `<details>` stays away, as the rest of what a card folds is for reading.
 The card's paragraphs, headings, questions and buttons are never drawn.
 A card with no figure shows the quiet line "This card has no charts."
+Figures taller than the window scroll: the Down and Up arrow keys, or the words down and up, bring the next or the previous stretch into view, and each card opens at its top.
 
 The figures are drawn in a frame that runs no script and loads nothing from outside (`figureDocument`).
 A figure's scripts, event handlers, links and controls are taken out before it is drawn.
@@ -39,8 +43,11 @@ The window and its figures follow the captain's light or dark look as the main w
 When a card comes to the front, Listen says "Card 2 of 5" and its title, then the card's main points, then its questions and its choices.
 The points come from the Claude client on the same computer, which condenses the card into a few short spoken sentences, its answer first (`claudeCondense`).
 The client runs headless with a small fast model, no tools, no saved session and nothing but the card's words on its input.
+It reads none of the person's own Claude settings, hooks or memory, as the app's own Claude sessions read none (`--setting-sources=` with no source, and `CLAUDE_SESSION_ENV`).
+One card is condensed at a time, and the card shown now goes next: a card paged past before its turn is condensed when it is shown again, so paging through cards starts no client per card.
 The words it reads are the card's title, its sections in order, its figures' captions, its questions and what it folds, with its buttons named so it leaves them out (`modelText`).
 A card is condensed once: Listen keeps its points in `summaries.json` in its own folder, keyed by the card's title, body and language, and keeps the newest 300 cards.
+A folder Listen cannot write keeps the points for that run only, and the card is still spoken.
 A card whose words change is condensed again.
 
 With no Claude client, or one that fails, answers in another shape or takes longer than 30 seconds, Listen speaks the card's outline instead: its lead sentence and each section's first sentence (`outlinePoints`).
@@ -58,10 +65,10 @@ A card's questions come first, one at a time, each with its options by number; a
 A button that needs a question answered first says so and asks it.
 Every press waits for a spoken yes, except a note's Got it, which is sent at once.
 A button only the main window presses, one that opens a screen of the window or sets what a service may do, is named as such and never pressed.
-After a press, Listen says what it sent and moves to the next card; a refusal is said with the reason, and the choices are offered again.
+After a press, Listen says what it sent and moves to the next card; a refusal, or an error such as the first mate out of reach, is said with its reason, and the choices are offered again.
 
-These words work at any time: repeat (the question or choices again), summary (the whole card from its title), choices, next, back and stop; skip passes an optional question.
-Escape stops speaking, and Page Down and Page Up move to the next and the previous card.
+These words work at any time: repeat (the question or choices again), summary (the whole card from its title), choices, next, back, stop, down and up; skip passes an optional question.
+Escape stops speaking, Page Down and Page Up move to the next and the previous card, and the Down and Up arrows scroll the figures.
 The words Listen hears are in the catalog (`src/shared/i18n/messages/*/listen.json`), in every catalog language.
 
 ## Running it
@@ -81,4 +88,5 @@ Each condensing is one call to a small model, which counts against that account'
 ## Tests
 
 `tests/e2e/listen.spec.ts` launches the main app on an isolated folder and Listen on its local door, with a stand-in Claude client that counts its calls and a recorder in place of the computer's voice.
+With Listen open, it also asks the first mate for the window's commands and reads the main window's answer.
 The unit tests beside each file in `src/listen/` own what each part decides: which figures are drawn, the outline, the words heard, the spoken exchange, kept summaries and refused presses.

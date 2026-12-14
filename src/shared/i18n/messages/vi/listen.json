@@ -6,6 +6,7 @@
   "listenNoCards": "Không có thẻ nào đang chờ.",
   "listenNoFigures": "Thẻ này không có biểu đồ.",
   "listenPosition": "Thẻ {position} trên {count}",
+  "listenRiskChart": "Mức rủi ro của thay đổi này",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "Thẻ {position} trên {count}: {title}",
   "listenSaysChanged": "Thẻ này đã thay đổi.",
@@ -35,6 +36,7 @@
   "listenWaiting": "Đang chờ thuyền phó của bạn trên máy tính này",
   "listenWordsBack": "quay lại, trước, thẻ trước",
   "listenWordsChoices": "lựa chọn, các lựa chọn, tùy chọn",
+  "listenWordsDown": "xuống, cuộn xuống",
   "listenWordsFiller": "số, lựa chọn, chọn, nhấn, và",
   "listenWordsNext": "tiếp, tiếp theo, thẻ tiếp theo",
   "listenWordsNo": "không, hủy, thôi",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "bỏ qua",
   "listenWordsStop": "dừng, dừng lại, im lặng, tạm dừng",
   "listenWordsSummary": "tóm tắt, từ đầu, đọc lại",
+  "listenWordsUp": "lên, cuộn lên",
   "listenWordsYes": "có, vâng, gửi, gửi đi, xác nhận"
 }

@@ -6,7 +6,6 @@
  */
 
 export class Speaker {
-  private run = 0;
   private language = "en";
 
   constructor(
@@ -26,13 +25,11 @@ export class Speaker {
 
   /** Says the lines after whatever is being said now. */
   add(lines: readonly string[]): void {
-    const run = this.run;
     for (const line of lines) {
       const text = line.trim();
       if (!text) continue;
       const item = this.transcript.ownerDocument.createElement("li");
       item.textContent = text;
-      item.dataset.run = String(run);
       this.transcript.append(item);
       if (!this.speech) continue;
       const utterance = new SpeechSynthesisUtterance(text);
@@ -49,12 +46,7 @@ export class Speaker {
   }
 
   stop(): void {
-    this.run += 1;
     this.speech?.cancel();
-  }
-
-  speaking(): boolean {
-    return this.speech?.speaking === true || this.speech?.pending === true;
   }
 
   /** The computer's default voice for the language, else its first one for it. */

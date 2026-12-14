@@ -6,6 +6,7 @@
   "listenNoCards": "기다리는 카드가 없습니다.",
   "listenNoFigures": "이 카드에는 차트가 없습니다.",
   "listenPosition": "카드 {position}/{count}",
+  "listenRiskChart": "이 변경의 위험도",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "카드 {count}장 중 {position}번째: {title}",
   "listenSaysChanged": "이 카드가 바뀌었습니다.",
@@ -35,6 +36,7 @@
   "listenWaiting": "이 컴퓨터의 일등항해사를 기다리는 중",
   "listenWordsBack": "이전, 뒤로, 이전 카드",
   "listenWordsChoices": "선택지, 옵션, 선택지는",
+  "listenWordsDown": "아래, 아래로, 스크롤 다운",
   "listenWordsFiller": "번, 번호, 옵션, 선택, 그리고",
   "listenWordsNext": "다음, 다음 카드",
   "listenWordsNo": "아니요, 아니, 취소",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "건너뛰기, 건너뛰어, 넘어가",
   "listenWordsStop": "멈춰, 정지, 그만, 조용히",
   "listenWordsSummary": "요약, 처음부터, 다시 읽어",
+  "listenWordsUp": "위, 위로, 스크롤 업",
   "listenWordsYes": "예, 네, 응, 보내기, 보내, 확인"
 }

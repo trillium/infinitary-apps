@@ -6,6 +6,7 @@
   "listenNoCards": "待っているカードはありません。",
   "listenNoFigures": "このカードには図表がありません。",
   "listenPosition": "カード {position}/{count}",
+  "listenRiskChart": "この変更のリスク",
   "listenSaysAnswered": "{answer}。",
   "listenSaysCard": "カード {count} 枚中 {position} 枚目：{title}",
   "listenSaysChanged": "このカードが変わりました。",
@@ -35,6 +36,7 @@
   "listenWaiting": "このコンピューターの一等航海士を待っています",
   "listenWordsBack": "戻る、前、前のカード",
   "listenWordsChoices": "選択肢、選択肢は",
+  "listenWordsDown": "下、下へ、スクロールダウン",
   "listenWordsFiller": "番、番号、番目、オプション、選択、と",
   "listenWordsNext": "次、次へ、次のカード",
   "listenWordsNo": "いいえ、いや、キャンセル、やめる",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "スキップ、飛ばす",
   "listenWordsStop": "止めて、ストップ、停止、静かに",
   "listenWordsSummary": "要約、最初から、もう一度読んで",
+  "listenWordsUp": "上、上へ、スクロールアップ",
   "listenWordsYes": "はい、うん、送信、送って、確定"
 }

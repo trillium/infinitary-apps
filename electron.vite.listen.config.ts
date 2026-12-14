@@ -47,7 +47,6 @@ export default defineConfig({
   },
   renderer: {
     root: resolve(__dirname, "src/listen/renderer"),
-    server: { port: 5574, strictPort: true },
     build: {
       outDir: "out/listen/renderer",
       // The typefaces stay files: the page's font-src refuses a data: address.

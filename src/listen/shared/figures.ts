@@ -1,8 +1,12 @@
 import { CARD_PICTURE_HOST, parseCardPictureFileName } from "@shared/cardPictures";
+import type { RiskAssessment } from "@shared/cards";
 import { hasHook } from "@shared/codeNames";
 import { APP_FRAME_SCHEME } from "@shared/csp";
+import * as m from "@shared/i18n/messages.generated";
+import { RISK_LABELS, riskStep, riskTone } from "@shared/risk";
 import { withTradeoffCharts } from "@shared/tradeoffChart";
 import { DomUtils, parseDocument } from "htmlparser2";
+import { radarPoint, riskRadarGeometry } from "../../renderer/src/design/cards/riskRadar";
 import { type AnyNode, type Element, isElement } from "./dom";
 
 /**
@@ -10,7 +14,9 @@ import { type AnyNode, type Element, isElement } from "./dom";
  * would have to read (docs/listen.md, "What the window shows"). A figure is
  * a `<figure>`, a drawing or picture standing outside one, or a tradeoff
  * table the app draws as a chart; a figure folded in a `<details>` stays
- * folded away, as the rest of what a card folds is for reading.
+ * folded away, as the rest of what a card folds is for reading. A merge
+ * card's risk chart, which the card's chrome draws from its risk and never
+ * its body, comes first.
  */
 
 /** Elements that only work with a script or a person's typing, which a drawn figure never runs. */
@@ -43,9 +49,13 @@ export function pictureNamesOf(body: string): string[] {
  * its question. `pictures` gives each minted picture name its bytes as a
  * `data:` address; a picture with none, or one from anywhere else, is left out.
  */
-export function figuresOf(body: string, pictures: ReadonlyMap<string, string>): CardFigures {
+export function figuresOf(
+  body: string,
+  pictures: ReadonlyMap<string, string>,
+  risk?: RiskAssessment,
+): CardFigures {
   const { nodes, captions } = figureNodes(body);
-  const out: string[] = [];
+  const out: string[] = risk ? [riskFigure(risk)] : [];
   for (const node of nodes) {
     inertOf(node, pictures);
     if (node.name === "img" && node.attribs.src === undefined) continue;
@@ -60,6 +70,47 @@ export function figuresOf(body: string, pictures: ReadonlyMap<string, string>): 
     );
   }
   return { html: out.join("\n"), count: out.length };
+}
+
+/** How many times the main window's size Listen draws the risk chart, which has the window to itself. */
+const RISK_SCALE = 2;
+
+/**
+ * A merge card's risk chart as the main window draws it (`RiskChart`): its
+ * rings, axes, the shape of its seven levels and a dot per level in that
+ * level's color. With no pointer resting on a dot to name it, every axis
+ * keeps its name in view, and the figure says what it shows.
+ */
+function riskFigure(risk: RiskAssessment): string {
+  const { cx, cy, radius, axes, width, height } = riskRadarGeometry();
+  const ring = (step: number) =>
+    axes.map((axis) => radarPoint({ cx, cy }, (radius * step) / 3, axis.angle).join(",")).join(" ");
+  const dots = axes.map((axis) => {
+    const level = risk.declared[axis.dimension].level;
+    return {
+      level,
+      at: radarPoint({ cx, cy }, (radius * riskStep(level)) / 3, axis.angle),
+    };
+  });
+  const lines = [
+    ...[1, 2, 3].map(
+      (step) => `<polygon points="${ring(step)}" fill="none" style="stroke: var(--line-1)"/>`,
+    ),
+    ...axes.map((axis) => {
+      const [x, y] = radarPoint({ cx, cy }, radius, axis.angle);
+      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="stroke: var(--line-1)"/>`;
+    }),
+    `<polygon points="${dots.map((dot) => dot.at.join(",")).join(" ")}" stroke-width="1.25" stroke-linejoin="round" style="fill: var(--accent-dim); stroke: var(--accent)"/>`,
+    ...axes.map(
+      (axis) =>
+        `<text data-risk-axis="${axis.dimension}" x="${axis.label.x}" y="${axis.label.y}" text-anchor="${axis.label.anchor}" style="fill: var(--fg-2); font-family: var(--font-mono); font-size: 11px">${escapeText(RISK_LABELS[axis.dimension].label)}</text>`,
+    ),
+    ...dots.map(
+      (dot) =>
+        `<circle cx="${dot.at[0]}" cy="${dot.at[1]}" r="4" stroke-width="1.5" style="fill: var(--${riskTone(dot.level)}); stroke: var(--bg-0)"/>`,
+    ),
+  ];
+  return `<figure data-listen-risk><svg width="${width * RISK_SCALE}" height="${height * RISK_SCALE}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join("")}</svg><figcaption>${escapeText(m.listenRiskChart())}</figcaption></figure>`;
 }
 
 function figureNodes(body: string): { nodes: Element[]; captions: Map<Element, string> } {

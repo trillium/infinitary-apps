@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { HomeOutOfReachError } from "@core/devices/homeLink";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
@@ -27,13 +28,13 @@ const BASE = {
   createdAt: 1_797_000_000_000,
 } as const;
 
-/** A home whose first mate keeps every channel it was asked on. */
-function home(cards: Card[]) {
+/** A home whose first mate keeps every channel it was asked on, and answers each as `answer` does. */
+function home(cards: Card[], answer: () => Promise<unknown> = () => Promise.resolve({})) {
   const asked: string[] = [];
   const listen = new ListenHome(
     (channel) => {
       asked.push(channel);
-      return Promise.resolve({});
+      return answer();
     },
     new Summaries(join(scratchDir("listen-kept-"), "summaries.json"), undefined),
     () => "en",
@@ -79,5 +80,23 @@ describe("ListenHome.act", () => {
       await listen.act({ cardId: card.id, version: {}, buttonId: "start-next", answers: [] }),
     ).toEqual({ refusal: m.listenSaysFirstAnswer() });
     expect(asked).toEqual([]);
+  });
+
+  it("answers a press the first mate could not take in the error's own words", async () => {
+    // FORK-580's review: an error, unlike a refusal, left the spoken exchange
+    // waiting on its press, and every word after it was dropped.
+    const card = {
+      ...BASE,
+      id: "card-plan",
+      title: PLAN.title,
+      body: PLAN.body,
+      actions: PLAN.actions,
+    } as Card;
+    const out = new HomeOutOfReachError();
+    const { asked, listen } = home([card], () => Promise.reject(out));
+    expect(
+      await listen.act({ cardId: card.id, version: {}, buttonId: "abandon", answers: [] }),
+    ).toEqual({ refusal: out.message });
+    expect(asked).toEqual(["inf:cards:act"]);
   });
 });

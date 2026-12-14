@@ -35,6 +35,8 @@
     "src/listen/main/**/*.ts",
     "src/listen/preload/**/*.ts",
     "src/listen/shared/**/*.ts",
+    // The risk chart's geometry, which Listen's main process draws a merge card's risk chart from.
+    "src/renderer/src/design/cards/riskRadar.ts",
     "electron.vite.config.ts",
     "electron.vite.listen.config.ts",
     "vitest.config.ts",

@@ -6,6 +6,7 @@
   "listenNoCards": "No hay tarjetas esperando.",
   "listenNoFigures": "Esta tarjeta no tiene gráficos.",
   "listenPosition": "Tarjeta {position} de {count}",
+  "listenRiskChart": "Cuánto riesgo tiene este cambio",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "Tarjeta {position} de {count}: {title}",
   "listenSaysChanged": "Esta tarjeta cambió.",
@@ -35,6 +36,7 @@
   "listenWaiting": "Esperando a tu primer oficial en esta computadora",
   "listenWordsBack": "atrás, anterior, tarjeta anterior, volver",
   "listenWordsChoices": "opciones, qué opciones hay",
+  "listenWordsDown": "abajo, bajar",
   "listenWordsFiller": "opción, número, elige, pulsa, la, el, y",
   "listenWordsNext": "siguiente, siguiente tarjeta",
   "listenWordsNo": "no, cancelar, mejor no",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "omitir, omítela, saltar",
   "listenWordsStop": "para, detente, silencio, pausa",
   "listenWordsSummary": "resumen, desde el principio, léela otra vez",
+  "listenWordsUp": "arriba, subir",
   "listenWordsYes": "sí, si, vale, enviar, envíala, confirmar"
 }

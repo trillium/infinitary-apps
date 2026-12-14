@@ -6,6 +6,7 @@
   "listenNoCards": "Keine Karten warten.",
   "listenNoFigures": "Diese Karte hat keine Diagramme.",
   "listenPosition": "Karte {position} von {count}",
+  "listenRiskChart": "Wie riskant diese Änderung ist",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "Karte {position} von {count}: {title}",
   "listenSaysChanged": "Diese Karte hat sich geändert.",
@@ -35,6 +36,7 @@
   "listenWaiting": "Warte auf deinen ersten Offizier auf diesem Computer",
   "listenWordsBack": "zurück, vorherige, vorherige karte",
   "listenWordsChoices": "auswahl, optionen, was kann ich wählen",
+  "listenWordsDown": "runter, nach unten",
   "listenWordsFiller": "option, nummer, wahl, wähle, drücke, die, der, das, und",
   "listenWordsNext": "weiter, nächste, nächste karte",
   "listenWordsNo": "nein, abbrechen, lieber nicht",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "überspringen, auslassen",
   "listenWordsStop": "stopp, stop, ruhe, pause",
   "listenWordsSummary": "zusammenfassung, von vorn, nochmal von vorn",
+  "listenWordsUp": "hoch, nach oben",
   "listenWordsYes": "ja, jawohl, senden, abschicken, bestätigen"
 }

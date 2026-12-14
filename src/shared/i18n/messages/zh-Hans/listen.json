@@ -6,6 +6,7 @@
   "listenNoCards": "没有等待中的卡片。",
   "listenNoFigures": "这张卡片没有图表。",
   "listenPosition": "第 {position} 张，共 {count} 张",
+  "listenRiskChart": "这项更改的风险",
   "listenSaysAnswered": "{answer}。",
   "listenSaysCard": "第 {position} 张卡片，共 {count} 张：{title}",
   "listenSaysChanged": "这张卡片已更改。",
@@ -35,6 +36,7 @@
   "listenWaiting": "正在等待这台电脑上的大副",
   "listenWordsBack": "上一张, 上一个, 返回",
   "listenWordsChoices": "选项, 有哪些选项",
+  "listenWordsDown": "向下, 往下",
   "listenWordsFiller": "号, 编号, 选项, 选, 和",
   "listenWordsNext": "下一张, 下一个, 下一张卡片",
   "listenWordsNo": "不, 不是, 取消, 算了",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "跳过",
   "listenWordsStop": "停, 停止, 安静, 暂停",
   "listenWordsSummary": "摘要, 从头开始, 重新读",
+  "listenWordsUp": "向上, 往上",
   "listenWordsYes": "是, 是的, 好, 发送, 确认"
 }

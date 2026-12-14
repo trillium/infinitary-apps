@@ -6,6 +6,7 @@
   "listenNoCards": "لا بطاقات بانتظارك.",
   "listenNoFigures": "لا رسوم بيانية في هذه البطاقة.",
   "listenPosition": "البطاقة {position} من {count}",
+  "listenRiskChart": "مدى خطورة هذا التغيير",
   "listenSaysAnswered": "{answer}.",
   "listenSaysCard": "البطاقة {position} من {count}: {title}",
   "listenSaysChanged": "تغيّرت هذه البطاقة.",
@@ -35,6 +36,7 @@
   "listenWaiting": "بانتظار نائب القبطان على هذا الحاسوب",
   "listenWordsBack": "السابقة، البطاقة السابقة، رجوع",
   "listenWordsChoices": "الخيارات، ما الخيارات",
+  "listenWordsDown": "تحت، انزل، مرر للأسفل",
   "listenWordsFiller": "خيار، رقم، اختر، اضغط، و",
   "listenWordsNext": "التالية، البطاقة التالية، التالي",
   "listenWordsNo": "لا، إلغاء، ألغ",
@@ -44,5 +46,6 @@
   "listenWordsSkip": "تخط، تخطَّ، تجاوز",
   "listenWordsStop": "توقف، قف، صمت، إيقاف",
   "listenWordsSummary": "ملخص، من البداية، اقرأها مجددًا",
+  "listenWordsUp": "فوق، اصعد، مرر للأعلى",
   "listenWordsYes": "نعم، أجل، أرسل، إرسال، تأكيد"
 }

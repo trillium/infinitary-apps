@@ -6,7 +6,7 @@ import { currentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { languageOverride, speakChoice, startLanguage } from "@shared/i18n/start";
 import { RELEASE_USER_DATA_FOLDER } from "@shared/userDataFolders";
-import { app, BrowserWindow, ipcMain, shell } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import { LocalWindow } from "../../main/view/localWindow";
 import {
   LISTEN_CHANNELS,
@@ -15,6 +15,7 @@ import {
   type ListenTheme,
 } from "../shared/view";
 import { ListenHome, listenActSchema } from "./home";
+import { listenLink } from "./link";
 import { claudeCondense, Summaries } from "./summaries";
 
 /**
@@ -64,6 +65,7 @@ const home = new ListenHome(
 
 const link = new LocalWindow({
   door: appPathsFor(homeFolder).localDoorDir,
+  link: listenLink,
   broadcast: (channel, payload) => {
     if (channel === "inf:cards" && home.take(payload)) send();
     // The captain's look, changed in any window, reaches Listen at once.
@@ -126,18 +128,12 @@ function openWindow(): void {
     },
   });
   window.once("ready-to-show", () => window?.show());
-  // Listen opens nothing itself: a link a figure names opens in the person's browser, never here.
-  window.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:/.test(url)) void shell.openExternal(url);
-    return { action: "deny" };
-  });
+  window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", (event) => event.preventDefault());
   window.on("closed", () => {
     window = null;
   });
-  const devServer = env.ELECTRON_RENDERER_URL;
-  if (devServer && !app.isPackaged) void window.loadURL(devServer);
-  else void window.loadFile(join(__dirname, "../renderer/index.html"));
+  void window.loadFile(join(__dirname, "../renderer/index.html"));
 }
 
 ipcMain.on(LISTEN_CHANNELS.ready, () => send());

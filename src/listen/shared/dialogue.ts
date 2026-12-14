@@ -39,6 +39,8 @@ export type Turn = {
   stop?: true;
   /** Say the card again from its title. */
   again?: true;
+  /** Bring the figures below or above the ones in view into view. */
+  scroll?: "down" | "up";
 };
 
 /** The questions Listen asks aloud: those with options or words for an answer. */
@@ -162,6 +164,9 @@ function command(dialogue: Dialogue, said: Command, text: string): Turn {
       return { dialogue, say: [], move: "next" };
     case "back":
       return { dialogue, say: [], move: "back" };
+    case "down":
+    case "up":
+      return { dialogue, say: [], scroll: said };
     case "choices": {
       const next = withStage(dialogue, { at: "choices" });
       return { dialogue: next, say: promptOf(next) };

@@ -44,7 +44,8 @@ const status = element<HTMLElement>("[data-listen-status]");
 const frame = document.createElement("iframe");
 frame.tabIndex = -1;
 frame.hidden = true;
-element<HTMLElement>("[data-listen-figures]").prepend(frame);
+const figures = element<HTMLElement>("[data-listen-figures]");
+figures.prepend(frame);
 const empty = element<HTMLElement>("[data-listen-empty]");
 const form = element<HTMLFormElement>("[data-listen-form]");
 const field = element<HTMLInputElement>("[data-listen-said]");
@@ -137,6 +138,7 @@ function open(at: number, lead: string[] = []): void {
   }
   shown = { id: card.id, at };
   known.add(card.id);
+  figures.scrollTop = 0;
   dialogue = begin(card);
   title.textContent = card.title;
   drawPosition();
@@ -192,9 +194,16 @@ async function press(act: ListenAct): Promise<void> {
   open(Math.min(at, cards.length - 1), turn.say);
 }
 
+/** Brings the next or the previous stretch of a card's figures into view, keeping a little of the last. */
+function scroll(way: "down" | "up"): void {
+  const by = Math.round(figures.clientHeight * 0.8);
+  figures.scrollBy({ top: way === "down" ? by : -by });
+}
+
 function apply(turn: Turn): void {
   dialogue = turn.dialogue;
   if (turn.stop) speaker.stop();
+  if (turn.scroll) scroll(turn.scroll);
   if (turn.say.length > 0) speaker.say(turn.say);
   if (turn.again && shown) open(shown.at);
   if (turn.move) move(turn.move);
@@ -263,6 +272,9 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key === "PageUp") {
     event.preventDefault();
     move("back");
+  } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    scroll(event.key === "ArrowDown" ? "down" : "up");
   }
 });
 

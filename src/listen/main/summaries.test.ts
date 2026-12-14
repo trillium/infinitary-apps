@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -64,6 +64,45 @@ describe("Summaries", () => {
     expect(asked).toEqual(["en"]);
     await new Summaries(file, condense).pointsOf(PLAN, BUTTONS, "en");
     expect(asked).toEqual(["en", "en"]);
+  });
+});
+
+describe("Summaries, paging through cards", () => {
+  // FORK-580's review: each card brought to the front started its own client
+  // at once, so saying next through a stack started one client per card.
+  const card = (n: number) => ({ title: `${PLAN.title} ${n}`, body: PLAN.body });
+
+  it("condenses one card at a time, the card shown now next, and a card paged past not at all", async () => {
+    const asked: string[] = [];
+    const answers: ((points: string[]) => void)[] = [];
+    const condense: Condense = (text) => {
+      asked.push(text.split("\n")[0] ?? "");
+      return new Promise((resolve) => answers.push(resolve));
+    };
+    const summaries = new Summaries(join(scratchDir("listen-kept-"), "summaries.json"), condense);
+    const first = summaries.pointsOf(card(1), BUTTONS, "en");
+    const passed = summaries.pointsOf(card(2), BUTTONS, "en");
+    const shown = summaries.pointsOf(card(3), BUTTONS, "en");
+    expect(asked).toHaveLength(1);
+    expect(await passed).toEqual({ points: outlinePoints(PLAN.body), source: "outline" });
+    answers[0]?.(POINTS);
+    expect(await first).toEqual({ points: POINTS, source: "model" });
+    await expect.poll(() => asked.length).toBe(2);
+    expect(asked[1]).toContain(card(3).title);
+    answers[1]?.(POINTS);
+    expect(await shown).toEqual({ points: POINTS, source: "model" });
+    expect(asked).toHaveLength(2);
+  });
+
+  it("still answers the points when its folder cannot be written", async () => {
+    const blocked = join(scratchDir("listen-kept-"), "a-file");
+    writeFileSync(blocked, "");
+    const { condense } = counted(POINTS);
+    const summaries = new Summaries(join(blocked, "summaries.json"), condense);
+    expect(await summaries.pointsOf(PLAN, BUTTONS, "en")).toEqual({
+      points: POINTS,
+      source: "model",
+    });
   });
 });
 

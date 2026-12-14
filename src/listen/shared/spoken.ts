@@ -18,6 +18,8 @@ export const COMMANDS = [
   "stop",
   "choices",
   "skip",
+  "down",
+  "up",
 ] as const;
 export type Command = (typeof COMMANDS)[number];
 
@@ -51,6 +53,8 @@ export function catalogWords(): SpokenWords {
       stop: wordList(m.listenWordsStop()),
       choices: wordList(m.listenWordsChoices()),
       skip: wordList(m.listenWordsSkip()),
+      down: wordList(m.listenWordsDown()),
+      up: wordList(m.listenWordsUp()),
     },
     numbers: wordList(m.listenWordsNumbers()),
     ordinals: wordList(m.listenWordsOrdinals()),

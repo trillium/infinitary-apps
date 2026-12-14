@@ -29,10 +29,29 @@ export type Condense = (text: string, language: string) => Promise<string[] | un
 
 type Kept = { points: string[]; at: number };
 
+/** A card waiting for its turn at the client. */
+type Waiting = {
+  key: string;
+  text: string;
+  language: string;
+  outline: () => ListenPoints;
+  done: (points: ListenPoints) => void;
+  answer: Promise<ListenPoints>;
+};
+
 export class Summaries {
   private kept: Record<string, Kept> = {};
   private loaded = false;
-  private readonly running = new Map<string, Promise<ListenPoints>>();
+  /** The card at the client now, and its answer. */
+  private running: { key: string; answer: Promise<ListenPoints> } | undefined;
+  /**
+   * The one card waiting for the client: the newest asked, which is the card
+   * shown now. A card paged past before its turn answers with its outline,
+   * which the window drops as it shows another card, and is condensed when
+   * it is shown again; so paging through cards starts one client after the
+   * one already running, never one per card.
+   */
+  private waiting: Waiting | undefined;
   /** Cards the model failed on in this run, which the outline speaks until Listen starts again. */
   private readonly failed = new Set<string>();
 
@@ -56,21 +75,41 @@ export class Summaries {
     if (kept) return Promise.resolve({ points: kept.points, source: "model" });
     const outline = (): ListenPoints => ({ points: outlinePoints(card.body), source: "outline" });
     if (!this.condense || this.failed.has(key)) return Promise.resolve(outline());
-    const known = this.running.get(key);
-    if (known) return known;
-    const run = this.condense(modelText(card, buttons), language)
+    if (this.running?.key === key) return this.running.answer;
+    if (this.waiting?.key === key) return this.waiting.answer;
+    const passed = this.waiting;
+    let done: (points: ListenPoints) => void = () => {};
+    const answer = new Promise<ListenPoints>((resolve) => {
+      done = resolve;
+    });
+    this.waiting = { key, text: modelText(card, buttons), language, outline, done, answer };
+    passed?.done(passed.outline());
+    this.next();
+    return answer;
+  }
+
+  /** Hands the waiting card to the client once no other card is there. */
+  private next(): void {
+    const turn = this.waiting;
+    const condense = this.condense;
+    if (this.running || !turn || !condense) return;
+    this.waiting = undefined;
+    const answer = condense(turn.text, turn.language)
       .catch(() => undefined)
-      .then((points) => {
-        this.running.delete(key);
+      .then((points): ListenPoints => {
         if (!points) {
-          this.failed.add(key);
-          return outline();
+          this.failed.add(turn.key);
+          return turn.outline();
         }
-        this.keep(key, points);
-        return { points, source: "model" as const };
+        this.keep(turn.key, points);
+        return { points, source: "model" };
+      })
+      .finally(() => {
+        this.running = undefined;
+        this.next();
       });
-    this.running.set(key, run);
-    return run;
+    this.running = { key: turn.key, answer };
+    void answer.then(turn.done);
   }
 
   private load(): void {
@@ -93,11 +132,15 @@ export class Summaries {
         .sort((a, b) => (this.kept[a]?.at ?? 0) - (this.kept[b]?.at ?? 0))
         .slice(0, keys.length - KEPT_MOST))
         delete this.kept[old];
-    mkdirSync(dirname(this.file), { recursive: true });
-    const draft = `${this.file}.${process.pid}.draft`;
-    writeFileSync(draft, JSON.stringify(this.kept));
-    // A rename replaces the file whole, so a Listen stopped mid-write leaves the last full copy.
-    renameSync(draft, this.file);
+    try {
+      mkdirSync(dirname(this.file), { recursive: true });
+      const draft = `${this.file}.${process.pid}.draft`;
+      writeFileSync(draft, JSON.stringify(this.kept));
+      // A rename replaces the file whole, so a Listen stopped mid-write leaves the last full copy.
+      renameSync(draft, this.file);
+    } catch {
+      // A folder Listen cannot write keeps the points for this run only; the card is still spoken.
+    }
   }
 }
 
@@ -146,12 +189,14 @@ export function claudeCondense(options: {
   configDir?: string;
   timeoutMs?: number;
 }): Condense {
-  return (text, language) =>
-    new Promise((resolve) => {
-      // Found at each card, so a client installed while Listen runs is used from the next card.
-      const executable = resolveClaudeExecutable(hostEnv());
-      if (!executable) return resolve(undefined);
-      mkdirSync(options.scratch, { recursive: true });
+  return async (text, language) => {
+    // Found at each card, so a client installed while Listen runs is used from the next card.
+    const executable = resolveClaudeExecutable(hostEnv());
+    if (!executable) return undefined;
+    // Its module brings the Agent SDK, which sets the environment as it loads: it loads only for a run.
+    const { CLAUDE_SESSION_ENV } = await import("@core/claude/claudeSessionOptions");
+    mkdirSync(options.scratch, { recursive: true });
+    return new Promise((resolve) => {
       const child = spawn(
         executable,
         [
@@ -165,12 +210,15 @@ export function claudeCondense(options: {
           "--strict-mcp-config",
           "--no-session-persistence",
           "--disable-slash-commands",
+          // No source at all, as the app's own Claude sessions read none: the
+          // person's settings, hooks and memory stay out of every condensing.
+          "--setting-sources=",
           "--system-prompt",
           instructions(language),
         ],
         {
           cwd: options.scratch,
-          env: claudeEnvFor(hostEnv(), options.configDir),
+          env: { ...claudeEnvFor(hostEnv(), options.configDir), ...CLAUDE_SESSION_ENV },
           stdio: ["pipe", "pipe", "pipe"],
         },
       );
@@ -202,4 +250,5 @@ export function claudeCondense(options: {
       child.stdin.on("error", () => undefined);
       child.stdin.end(text);
     });
+  };
 }

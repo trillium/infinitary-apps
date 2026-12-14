@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "Nota";
 "uiCardKindTask" = "Tarefa";
 "uiCardListLabel" = "Cartões esperando por você";
+"uiCardListNoProject" = "Sem projeto";
 "uiCardListShow" = "Lista";
 "uiCardListStack" = "Pilha";
 "uiCardListTitle" = "Aguardando você";

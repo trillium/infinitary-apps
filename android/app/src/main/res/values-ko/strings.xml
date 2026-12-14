@@ -7452,6 +7452,7 @@
         <item quantity="other">카드 %1$s개</item>
     </plurals>
     <string name="uiCardListLabel">기다리는 카드</string>
+    <string name="uiCardListNoProject">프로젝트 없음</string>
     <string name="uiCardListShow">목록</string>
     <string name="uiCardListStack">스택</string>
     <string name="uiCardListTitle">선장님을 기다림</string>

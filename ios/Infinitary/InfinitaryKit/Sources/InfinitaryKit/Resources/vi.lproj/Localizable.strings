@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "Ghi chú";
 "uiCardKindTask" = "Tác vụ";
 "uiCardListLabel" = "Các thẻ đang chờ bạn";
+"uiCardListNoProject" = "Không thuộc dự án nào";
 "uiCardListShow" = "Danh sách";
 "uiCardListStack" = "Xếp chồng";
 "uiCardListTitle" = "Đang chờ bạn";

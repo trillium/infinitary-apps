@@ -7920,6 +7920,7 @@
         <item quantity="other">%1$s cartões</item>
     </plurals>
     <string name="uiCardListLabel">Cartões esperando por você</string>
+    <string name="uiCardListNoProject">Sem projeto</string>
     <string name="uiCardListShow">Lista</string>
     <string name="uiCardListStack">Pilha</string>
     <string name="uiCardListTitle">Aguardando você</string>

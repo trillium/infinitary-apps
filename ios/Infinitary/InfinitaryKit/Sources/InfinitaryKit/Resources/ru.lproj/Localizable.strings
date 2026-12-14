@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "Заметка";
 "uiCardKindTask" = "Задача";
 "uiCardListLabel" = "Карточки, которые ждут вас";
+"uiCardListNoProject" = "Без проекта";
 "uiCardListShow" = "Список";
 "uiCardListStack" = "Стопка";
 "uiCardListTitle" = "Ждут вас";

@@ -24,6 +24,7 @@
     "other": "{count} tarjetas"
   },
   "uiCardListLabel": "Tarjetas que te esperan",
+  "uiCardListNoProject": "Sin proyecto",
   "uiCardListShow": "Lista",
   "uiCardListStack": "Pila",
   "uiCardListTitle": "Esperándote",

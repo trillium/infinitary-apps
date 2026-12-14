@@ -7452,6 +7452,7 @@
         <item quantity="other">%1$s枚のカード</item>
     </plurals>
     <string name="uiCardListLabel">対応を待つカード</string>
+    <string name="uiCardListNoProject">プロジェクトなし</string>
     <string name="uiCardListShow">リスト</string>
     <string name="uiCardListStack">スタック</string>
     <string name="uiCardListTitle">あなた待ち</string>

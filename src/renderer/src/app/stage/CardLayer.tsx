@@ -78,6 +78,7 @@ import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
 import { useCommandKeys } from "../keyHints";
 import { oncePressesHeard, pressesSoFar } from "../presses";
+import { projectOfTask } from "../projectFocus";
 import { firstTabbable, lastTabbable } from "../regions";
 import { foldRails, type ShellLayout, useShellLayout } from "../shellLayout";
 import {
@@ -104,6 +105,7 @@ import { TOP_BAR_HEIGHT } from "../TopBar";
 import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";
+import { listOrder, steppedRow } from "./cardListGroups";
 import { COLUMN_ATTRIBUTE, lastColumn } from "./columnFocus";
 import { EntrySurface } from "./EntrySurface";
 import {
@@ -1231,8 +1233,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // Paging remembers which way the arrow went, for the slide (../../cards/stageMoves),
   // and the page number slides the same way, going round included (INF-4541).
   const page = (dir: 1 | -1) => {
-    // The resting list's arrows light the next row, and open nothing.
-    if (listing) return lightListRow(pagedIndex(index, shown.length, dir));
+    // The resting list's arrows light the next row in the order it draws
+    // them, group by group, and open nothing.
+    if (listing) return lightListRow(steppedRow(listOrder(shown, projectOfTask).order, index, dir));
     // From the conversation an arrow steps to the stack, at the entry it held.
     if (conversationOn) {
       turned.current = null;

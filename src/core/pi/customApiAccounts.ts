@@ -1174,7 +1174,9 @@ export class CustomApiAccountOwner {
       try {
         found = await detectOllama(
           transport,
-          signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
+          signal
+            ? AbortSignal.any([signal, AbortSignal.timeout(15_000)])
+            : AbortSignal.timeout(15_000),
         );
       } catch {
         return;

@@ -4,8 +4,8 @@
       "id": "update-there-in-your-language",
       "kind": "fix",
       "area": "devices",
-      "title": "Asking you to update Infinitary on another Mac now speaks your language",
-      "body": "When this computer controls your first mate on a Mac with an older Infinitary, Settings, command search, the first screen and a card's buttons said \"Update Infinitary on MacBook Pro to do this from here.\" in English, whatever language you chose. They now say it in your language.",
+      "title": "Settings and command search ask in your language to update an older Mac",
+      "body": "When this computer controls your first mate on a Mac with an older Infinitary, Settings, command search, the first screen and a card's buttons that open Settings said \"Update Infinitary on MacBook Pro to do this from here.\" in English, whatever language you chose. They now say it in your language.",
       "picture": {
         "dark": "update-there-in-your-language-dark.webp",
         "light": "update-there-in-your-language-light.webp",

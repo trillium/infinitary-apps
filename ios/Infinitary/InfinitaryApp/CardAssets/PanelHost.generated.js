@@ -6488,6 +6488,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "firstmate-account": true,
     "crew-slots": true,
     "crew-speed": true,
+    "crew-simple-only": true,
     "crew-reasoning": true,
     "crew-slots-reset": true,
     "model-pins": true,

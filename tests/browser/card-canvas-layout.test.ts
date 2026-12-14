@@ -315,10 +315,13 @@ test("a group of pictures at their own size is a row with its caption under it",
   expect(fresh[1]?.top).toBe(fresh[0]?.top);
   expect(
     await inFrame(
-      () => getComputedStyle(document.getElementById("fresh") as Element, "::before").content,
+      () => {
+        const tag = getComputedStyle(document.getElementById("fresh") as Element, "::before");
+        return `${tag.content} ${tag.display}`;
+      },
       null,
     ),
-  ).toBe('"New"');
+  ).toMatch(/^"New" (?!none)/);
 });
 
 test("after a zoom key the map is redrawn for the new page, so its box and jumps stay true", async () => {

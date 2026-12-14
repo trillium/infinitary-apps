@@ -253,6 +253,10 @@
     "ipad": 195081,
     "iphone": 195252
   },
+  "cards-snooze": {
+    "ipad": 60000,
+    "iphone": 60000
+  },
   "hats": {
     "iphone": 236730
   },

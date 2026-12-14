@@ -238,6 +238,10 @@ export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string 
     part: "hats",
     why: "Cursorless hats ship on iPhone and iPad only (docs/hats.md, \"On the iPhone\"); the Android app draws no hats, so it has nothing for the part to check",
   },
+  {
+    part: "cards-snooze",
+    why: "the Android app does not snooze a card yet; Phase 2 builds the time menu on a hold of the minus and its check (docs/android.md)",
+  },
 ];
 
 /** The rows with every optional field in view, for code that reads a field only some rows carry. */

@@ -1962,7 +1962,12 @@ Once the newest round is complete on screen for 15 seconds (a completed reply, o
 A tap anywhere else on a round opens the Conversation sheet at that round, with its medium and large sizes, the page size on an iPad, and Done dismissal.
 Its Everything view draws every round oldest first with day and time marks, the captain's words whole, the first mate's whole replies, a card's tile before each act on it and the card author's answer under a line typed there; a message also keeps a tile for each card its turn showed, revised, closed or answered, from the round's `cards`, each opening its card: under its reply, while the reply is coming, under an earlier message of a steered turn that gets no reply, and under the answer to a line typed under the first mate's own card, which leaves out that card's own tile (`PhoneConversationTile`, `conversation-reply-cards`); scrolling to the top reads the page before (30 rounds a page).
 Its Cards view lists the cards waiting on the captain, newest first and those put aside included, then the cards they answered, each once with their newest act on it.
-A snoozed card is a card put aside on every surface: the phone draws it with the cards put aside and leaves it off Home, its counts and the widget until its time, and a tap that brings it back ends the snooze; the phone's own menu of times waits on its own change.
+A snoozed card is a card put aside on every surface: the phone leaves it off Home, its counts and the widget until its time, and a tap that brings it back ends the snooze.
+A hold of half a second on a card's minus, on its face or its thread, or Shift-Command-S from a hardware keyboard, opens the Snooze menu of 1 hour, Tonight and Tomorrow (`PhoneSnooze`, `cards-snooze`); a tap on the minus still puts the card aside.
+The times are the Mac's (`src/shared/cardSnooze.ts`), asked in the phone's time zone: `PhoneSnoozeClock` and the test fixture `PhoneSnooze.generated.json` are generated from that file by `scripts/generate-phone-contract.ts`, and Tonight shows only between 4 AM and 8 PM.
+A pick sends `inf:cards:snooze` with the card and `{ choice, zone }`; the card leaves at the tap as Put aside does, carrying the return time, and a refusal brings it back with the computer's words in the change notice.
+Tasks rows and the record's Cards tab read Snoozed until the time (today's clock, a weekday within a week, a date beyond), and a tap on the row brings the card back early.
+A computer that does not list `card-snooze` in its changes shows no menu and no shortcut, and an ended card, a past card and a read-only phone show none either.
 A tile opens its card on Home:
 one on the stage comes forward,
 one put aside comes back first,
@@ -3291,6 +3296,10 @@ Cancel and a refusal,
 and the system viewer with its share sheet,
 on the iPhone and the iPad,
 INF-7850),
+`cards-snooze` (the Snooze menu on a hold of the minus,
+the card leaving at the tap,
+its Snoozed until row in Tasks and its early return,
+and Shift-Command-S on the iPad),
 `address` (join by its address),
 `pick` (a card pager pick across a workspace redraw),
 `cards-revise` (a revision while the thread shows,

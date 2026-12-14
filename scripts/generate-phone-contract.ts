@@ -144,6 +144,8 @@ const cardRequests = {
   log: "inf:cards:log",
   // INF-944 item 3: opening a minimized card on the phone brings it back on the Mac too.
   minimize: "inf:cards:minimize",
+  // Snooze is Put aside until a time (docs/card-threads.md, "Snooze"). The phone sends it only once its home lists the change.
+  snooze: "inf:cards:snooze",
   // INF-2794: every live note's one button, Done or Got it.
   noteDone: "inf:cards:note-done",
   // INF-5445 piece 2: each open card's unsent draft, read at each welcome and changed once the captain pauses.
@@ -212,6 +214,8 @@ try {
   // INF-4425: a skipped question's answer marked skipped, which the phone reads and sends once its home lists it.
   const answerSkippedChange = "card-answer-skipped";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${answerSkippedChange}.md`))) throw new Error(`No contract change ${answerSkippedChange}`);
+  const cardSnoozeChange = "card-snooze";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardSnoozeChange}.md`))) throw new Error(`No contract change ${cardSnoozeChange}`);
   const answeredByCrewmateChange = "card-answered-by-crewmate";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${answeredByCrewmateChange}.md`))) throw new Error(`No contract change ${answeredByCrewmateChange}`);
   // A phone lists it, so its home sends it the panels that read settings (`settings-current`).
@@ -512,6 +516,7 @@ public enum PhoneContract {
     public static let secretsBring = ${JSON.stringify(secretsBringChange)}
     public static let secretBringCardPrefix = ${JSON.stringify(bringCardPrefix)}
     public static let cardAnswerSkipped = ${JSON.stringify(answerSkippedChange)}
+    public static let cardSnooze = ${JSON.stringify(cardSnoozeChange)}
     public static let cardAnsweredByCrewmate = ${JSON.stringify(answeredByCrewmateChange)}
     public static let settingsCurrent = ${JSON.stringify(settingsCurrentChange)}
     public static let cardDrafts = ${JSON.stringify(cardDraftsChange)}
@@ -868,7 +873,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     ...Object.entries({
       frameParts: partsChange, cardAnnotations: annotationsChange, boardWithoutClosed: boardWithoutClosedChange,
       secretsAsk: secretsAskChange, secretsBring: secretsBringChange, secretBringCardPrefix: bringCardPrefix,
-      cardAnswerSkipped: answerSkippedChange, cardAnsweredByCrewmate: answeredByCrewmateChange, settingsCurrent: settingsCurrentChange,
+      cardAnswerSkipped: answerSkippedChange, cardSnooze: cardSnoozeChange, cardAnsweredByCrewmate: answeredByCrewmateChange, settingsCurrent: settingsCurrentChange,
       cardDrafts: cardDraftsChange, endedCardDrafts: endedCardDraftsChange, broughtOverPicks: broughtOverPicksChange, reviewModelMenu: reviewModelMenuChange, feedPushStamp: feedPushStampChange, choiceAttachments: choiceAttachmentsChange, catchUpShown: catchUpShownChange,
       removalNotice: removalNoticeChange,
     }).map(([name, value]) => ktConst(name, value)),
@@ -1079,6 +1084,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     `${ktHeader("scripts/generate-phone-contract.ts", "docs/contract.json, the computer's word owners and the message catalog", "kit")}\n${ktContract}\n${ktCardRequests}${ktRequests}${ktRefusals}${ktLimits}${ktGroups}${ktRowWords}${ktRowMoves}${ktRecordWords}${ktPastWords}${ktSsh}${ktAddressRule}${ktDiagnostics}${ktDecision}${ktGoogle}${ktPanel}${ktStandby}${ktWindowRun}`,
   );
   keepGenerated(`${ANDROID_APP}/PhoneCardWords.generated.kt`, await phoneCardWordsKotlin(runner));
+  await writeSnoozeFixture(runner);
 } finally { await runner.close(); }
 
 /**
@@ -1098,6 +1104,7 @@ async function phoneCardWords(runner: Awaited<ReturnType<typeof openModuleRunner
   const revised = await load<typeof import("../src/renderer/src/cards/revisedLine.ts")>("src/renderer/src/cards/revisedLine.ts");
   const notes = await load<typeof import("../src/shared/cardNotes.ts")>("src/shared/cardNotes.ts");
   const named = await load<typeof import("../src/shared/namedList.ts")>("src/shared/namedList.ts");
+  const catalog = await load<typeof import("../src/shared/i18n/messages.generated.ts")>("src/shared/i18n/messages.generated.ts");
   const text = (words: string) => swiftWords(words);
   /** The owner's words with each sample swapped for the Swift value it stands for; a sample must appear exactly once. */
   const fill = (words: string, samples: Record<string, string> | [string, string][]) =>
@@ -1157,6 +1164,13 @@ enum PhoneCardWords {
     static let decline = ${text(leave.DECLINE_LABEL)}
     static let putAside = ${text(leave.CARD_LEAVE.note.label)}
     static let putAsideRest = ${text(leave.CARD_LEAVE.note.restWords)}
+    static let snoozeMenu = ${text(catalog.uiSnoozeMenuLabel())}
+    static let hour = ${text(catalog.uiSnoozeHour())}
+    static let tonight = ${text(catalog.uiSnoozeTonight())}
+    static let tomorrow = ${text(catalog.uiSnoozeTomorrow())}
+    static func snoozedUntil(_ when: String) -> String {
+        ${fill(catalog.uiCardSnoozedUntil({ when: "__WHEN__" }), { __WHEN__: "when" })}
+    }
     static let requiredActionsLead = ${text(required.REQUIRED_ACTIONS_LEAD)}
     static let captainStepsLead = ${text(required.CAPTAIN_STEPS_LEAD)}
     static let afterMergeLead = ${text(afterMerge.AFTER_MERGE_LEAD)}
@@ -1253,6 +1267,7 @@ async function phoneCardWordsKotlin(runner: Awaited<ReturnType<typeof openModule
   const revised = await load<typeof import("../src/renderer/src/cards/revisedLine.ts")>("src/renderer/src/cards/revisedLine.ts");
   const notes = await load<typeof import("../src/shared/cardNotes.ts")>("src/shared/cardNotes.ts");
   const named = await load<typeof import("../src/shared/namedList.ts")>("src/shared/namedList.ts");
+  const catalog = await load<typeof import("../src/shared/i18n/messages.generated.ts")>("src/shared/i18n/messages.generated.ts");
   const text = (words: string) => kotlinWords(words);
   const fill = (words: string, samples: Record<string, string> | [string, string][]) =>
     kotlinWords(words, Array.isArray(samples) ? Object.fromEntries(samples) : samples);
@@ -1305,6 +1320,11 @@ async function phoneCardWordsKotlin(runner: Awaited<ReturnType<typeof openModule
     word("decline", text(leave.DECLINE_LABEL)),
     word("putAside", text(leave.CARD_LEAVE.note.label)),
     word("putAsideRest", text(leave.CARD_LEAVE.note.restWords)),
+    word("snoozeMenu", text(catalog.uiSnoozeMenuLabel())),
+    word("hour", text(catalog.uiSnoozeHour())),
+    word("tonight", text(catalog.uiSnoozeTonight())),
+    word("tomorrow", text(catalog.uiSnoozeTomorrow())),
+    `    fun snoozedUntil(at: String): String = ${fill(catalog.uiCardSnoozedUntil({ when: "__WHEN__" }), { __WHEN__: "at" })}`,
     word("requiredActionsLead", text(required.REQUIRED_ACTIONS_LEAD)),
     word("captainStepsLead", text(required.CAPTAIN_STEPS_LEAD)),
     word("afterMergeLead", text(afterMerge.AFTER_MERGE_LEAD)),
@@ -1385,4 +1405,44 @@ internal object PhoneCardWords {
 ${lines.join("\n")}
 }
 `;
+}
+
+/** The phone's snooze clocks and the times they return, copied from src/shared/cardSnooze.ts. */
+async function writeSnoozeFixture(runner: Awaited<ReturnType<typeof openModuleRunner>>): Promise<void> {
+  const snooze = await runner.import<typeof import("../src/shared/cardSnooze.ts")>(join(REPO_ROOT, "src/shared/cardSnooze.ts"));
+  const zone = "America/Los_Angeles";
+  const names: [string, string][] = [
+    ["afternoon", "2026-06-15T22:00:00.000Z"],
+    ["just before eight", "2026-06-16T02:59:00.000Z"],
+    ["at eight", "2026-06-16T03:00:00.000Z"],
+    ["after eight", "2026-06-16T03:30:00.000Z"],
+    ["small hours", "2026-06-15T08:00:00.000Z"],
+    ["day turn", "2026-06-15T11:00:00.000Z"],
+  ];
+  const cases = names.map(([name, iso]) => {
+    const now = Date.parse(iso);
+    const offered = snooze.snoozeOffered(now, zone);
+    const at: Record<string, number | null> = {};
+    for (const choice of snooze.SNOOZE_CHOICES) at[choice] = snooze.snoozeAt(choice, now, zone) ?? null;
+    return { name, now, offered, at };
+  });
+  const clock = snooze.SNOOZE_CLOCK;
+  keepGenerated(
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSnoozeClock.generated.swift",
+    `// Generated by scripts/generate-phone-contract.ts from src/shared/cardSnooze.ts; never edit by hand.
+public enum PhoneSnoozeClock {
+    public static let hourMs: Double = ${clock.hourMs}
+    public static let dayTurnsAt = ${clock.dayTurnsAt}
+    public static let tonightAt = ${clock.tonightAt}
+    public static let tonightOfferedBefore = ${clock.tonightOfferedBefore}
+    public static let tomorrowAt = ${clock.tomorrowAt}
+}
+`,
+    "node scripts/generate-phone-contract.ts",
+  );
+  keepGenerated(
+    "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneSnooze.generated.json",
+    JSON.stringify({ zone, clock, cases }, null, 2) + "\n",
+    "node scripts/generate-phone-contract.ts",
+  );
 }

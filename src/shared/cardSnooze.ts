@@ -19,6 +19,14 @@ const DAY_TURNS_AT = 4;
 const TONIGHT_AT = 21;
 const TONIGHT_OFFERED_BEFORE = 20;
 const TOMORROW_AT = 8;
+/** The clocks the phone generator copies, so its menu uses these hours and no others. */
+export const SNOOZE_CLOCK = {
+  hourMs: HOUR_MS,
+  dayTurnsAt: DAY_TURNS_AT,
+  tonightAt: TONIGHT_AT,
+  tonightOfferedBefore: TONIGHT_OFFERED_BEFORE,
+  tomorrowAt: TOMORROW_AT,
+} as const;
 /** A snooze this far out is a typo, not a plan. */
 export const SNOOZE_LONGEST_MS = 366 * 24 * HOUR_MS;
 

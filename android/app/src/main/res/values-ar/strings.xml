@@ -8016,11 +8016,11 @@
         <item quantity="other">مُحيت %1$s مهمة.</item>
     </plurals>
     <string name="settingsGeneralWebView">عرض الويب</string>
-    <string name="settingsGeneralWebViewBeside">هذه النافذة بجانب أمر يشغّل ضابطك الأول، لذا ما تراه هنا هو عرض الويب لذلك الأمر وروابطه.</string>
+    <string name="settingsGeneralWebViewBeside">نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.</string>
     <string name="settingsGeneralWebViewCode">رمز رابط عرض الويب، لفتحه بكاميرا الهاتف</string>
     <string name="settingsGeneralWebViewCopied">تم النسخ</string>
     <string name="settingsGeneralWebViewCopy">نسخ الرابط</string>
-    <string name="settingsGeneralWebViewDescription">افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale لديك. يعمل افتراضيًا ويبقى كما تتركه هنا.</string>
+    <string name="settingsGeneralWebViewDescription">افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.</string>

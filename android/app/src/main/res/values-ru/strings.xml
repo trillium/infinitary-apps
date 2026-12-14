@@ -7552,11 +7552,11 @@
         <item quantity="other">%1$s задачи удалены безвозвратно.</item>
     </plurals>
     <string name="settingsGeneralWebView">Веб-вид</string>
-    <string name="settingsGeneralWebViewBeside">Это окно работает рядом с командой, которая запускает вашего первого помощника, поэтому здесь показан веб-просмотр этой команды и её ссылки.</string>
+    <string name="settingsGeneralWebViewBeside">Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.</string>
     <string name="settingsGeneralWebViewCode">Код ссылки веб-вида, чтобы открыть её камерой телефона</string>
     <string name="settingsGeneralWebViewCopied">Скопировано</string>
     <string name="settingsGeneralWebViewCopy">Скопировать ссылку</string>
-    <string name="settingsGeneralWebViewDescription">Откройте Infinitary в браузере на этом компьютере или на другом устройстве в вашей сети Tailscale. По умолчанию он включён и остаётся таким, каким вы его здесь оставите.</string>
+    <string name="settingsGeneralWebViewDescription">Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Этот запуск начат с INFINITARY_WEB_VIEW, поэтому веб-вид включается и при каждом запуске Infinitary.</string>
@@ -7567,7 +7567,7 @@
     <string name="settingsGeneralWebViewNoTailnet">У этого компьютера нет адреса Tailscale, поэтому открыть его можно только на нём.</string>
     <string name="settingsGeneralWebViewProblem">Веб-вид не включился: %1$s</string>
     <string name="settingsGeneralWebViewReach">Доступ страницы</string>
-    <string name="settingsGeneralWebViewReachDescription">«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-просмотре, он запустится заново с новыми ссылками.</string>
+    <string name="settingsGeneralWebViewReachDescription">«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-виде, он запустится заново с новыми ссылками.</string>
     <string name="settingsGeneralWebViewReachFull">Действовать как вы</string>
     <string name="settingsGeneralWebViewReachWatch">Наблюдать</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>

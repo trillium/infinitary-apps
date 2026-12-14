@@ -1286,11 +1286,11 @@
     "other": "مُحيت {count} مهمة."
   },
   "settingsGeneralWebView": "عرض الويب",
-  "settingsGeneralWebViewBeside": "هذه النافذة بجانب أمر يشغّل ضابطك الأول، لذا ما تراه هنا هو عرض الويب لذلك الأمر وروابطه.",
+  "settingsGeneralWebViewBeside": "نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.",
   "settingsGeneralWebViewCode": "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف",
   "settingsGeneralWebViewCopied": "تم النسخ",
   "settingsGeneralWebViewCopy": "نسخ الرابط",
-  "settingsGeneralWebViewDescription": "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale لديك. يعمل افتراضيًا ويبقى كما تتركه هنا.",
+  "settingsGeneralWebViewDescription": "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.",
   "settingsGeneralWebViewLaunch": "بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.",
   "settingsGeneralWebViewLinkFor": "رابط {address}",
   "settingsGeneralWebViewLinksNote": "ينشئ كل بدء روابط جديدة. يستطيع أي شخص لديه الرابط فتح عرض الويب، لذا شاركه مع أجهزتك أنت فقط.",

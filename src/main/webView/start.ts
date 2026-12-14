@@ -15,8 +15,8 @@ import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
 import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
-import { besideWebViewControl, statePublisher, watchAsks } from "./beside";
-import { createWebViewControl, type WebViewControl } from "./control";
+import { besideWebViewControl } from "./beside";
+import { createWebViewControl, type WebViewControl, type WebViewSwitch } from "./control";
 import { TailnetName } from "./tailnetName";
 import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
@@ -137,7 +137,6 @@ export function webViewControlFor(
 ): WebViewControl {
   const asked = settingFrom(process.env, "WEB_VIEW");
   const reachWord = settingFrom(process.env, "WEB_VIEW_REACH");
-  const publisher = statePublisher(options.dataDir);
   const control = createWebViewControl({
     file: join(options.dataDir, "web-view.json"),
     launchSetting: webViewAsked(asked) ? asked : undefined,
@@ -146,26 +145,22 @@ export function webViewControlFor(
     defaultOn: options.defaultOn,
     start: (setting, reach, keyless) => begin(options, setting, reach, keyless),
     tailnetName: new TailnetName(),
-    publish: options.defaultOn ? (state) => publisher.write(state) : undefined,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
-  if (!options.defaultOn) return control;
-  // Only the process that runs the first mate answers a window beside it.
-  const stop = watchAsks({ dataDir: options.dataDir, control, publisher });
-  return {
-    ...control,
-    close: async () => {
-      stop();
-      await control.close();
-      publisher.remove();
-    },
-  };
+  return control;
 }
 
-/** The switch of a window beside a command: the command's web view, never one of its own. */
-export function webViewBesideCommand(dataDir: string): Omit<WebViewControl, "logPage"> {
-  const beside = besideWebViewControl({ dataDir });
-  return { ...beside, open: async () => {}, close: async () => {} };
+/** The switch of a window beside a command: the command's web view, asked over the local door, never one of its own. */
+export function webViewBesideCommand(shell: Shell, dataDir: string): WebViewSwitch {
+  return besideWebViewControl({
+    dataDir,
+    ask: {
+      state: () => shell.dispatch("inf:run-web-view:state", []),
+      set: (on) => shell.dispatch("inf:run-web-view:set", [on]),
+      setReach: (reach) => shell.dispatch("inf:run-web-view:reach", [reach]),
+      setKeyless: (on) => shell.dispatch("inf:run-web-view:keyless", [on]),
+    },
+  });
 }
 
 /**

@@ -159,6 +159,7 @@ import {
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
+import type { WebViewControl, WebViewSwitch } from "./webView/control";
 import { webViewBesideCommand, webViewControlFor, webViewSwitchKind } from "./webView/start";
 import { WindowDoor } from "./windowDoor";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
@@ -914,11 +915,22 @@ export async function startApp(
           ...(standbyLock ? { standbyLock: standbyLock.custody } : {}),
           ...(approver ? { approver } : {}),
         });
-      // The web view's switch is made further down; the log page's address reads it when asked.
-      let webViewSwitch: ReturnType<typeof webViewControlFor> | null = null;
+      // The web view this process serves is made further down; the log page's address reads it when asked.
+      const serving: { current: WebViewControl | null } = { current: null };
+      const servedWebView = () => {
+        if (!serving.current) throw new Error("This first mate serves no web view.");
+        return serving.current;
+      };
       const host = createElectronHost({
-        webViewPage: () => webViewSwitch?.logPage() ?? null,
+        webViewPage: () => serving.current?.logPage() ?? null,
         resetForController: resets.forController,
+        // The control exists once the shell does; a window beside this process asks it then.
+        webView: {
+          state: () => servedWebView().state(),
+          set: (on) => servedWebView().set(on),
+          setReach: (reach) => servedWebView().setReach(reach),
+          setKeyless: (on) => servedWebView().setKeyless(on),
+        },
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
         prepareUpdateRestart: async () => {
@@ -1507,7 +1519,7 @@ export async function startApp(
         runsFirstMate: Boolean(shell.core()),
         besideRun,
       });
-      const ownWebView =
+      const served =
         switchKind === "beside"
           ? null
           : webViewControlFor({
@@ -1518,14 +1530,14 @@ export async function startApp(
               cardOverlay,
               defaultOn: switchKind === "default",
             });
-      const webView = ownWebView ?? webViewBesideCommand(dataDir);
+      serving.current = served;
+      const webView: WebViewSwitch = served ?? webViewBesideCommand(shell, dataDir);
       // The yes of the work this computer runs for another first mate, read and answered here.
       const workLocalYes = new WorkLocalYes({
         workDir: work.place.dataDir,
         broadcast: (state) => broadcast("inf:local-yes:work", state),
       });
       workLocalYes.start();
-      webViewSwitch = ownWebView;
       registerIpc({
         workLocalYes,
         rendererSource,

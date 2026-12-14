@@ -62,7 +62,7 @@ import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
 import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
-import type { WebViewControl } from "../webView/control";
+import type { WebViewSwitch } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -129,7 +129,7 @@ export type IpcOptions = {
   /** The card overlay's switch, key and panel (docs/card-overlay.md). */
   cardOverlay: CardOverlayHost;
   /** The web view's switch (docs/web-view.md, "The setting"). */
-  webView: Omit<WebViewControl, "logPage">;
+  webView: WebViewSwitch;
   host: HostCapabilities;
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */

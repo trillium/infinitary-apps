@@ -6149,11 +6149,11 @@
 "settingsGeneralStartAtLogin" = "サインイン時に起動";
 "settingsGeneralStartAtLoginDescription" = "サインインしたときに Infinitary を起動します。";
 "settingsGeneralWebView" = "Webビュー";
-"settingsGeneralWebViewBeside" = "このウィンドウは、最初の航海士を実行しているコマンドの隣にあります。ここに表示されるのは、そのコマンドのウェブビューとリンクです。";
+"settingsGeneralWebViewBeside" = "一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。";
 "settingsGeneralWebViewCode" = "Webビューのリンクのコード。スマートフォンのカメラで開けます";
 "settingsGeneralWebViewCopied" = "コピーしました";
 "settingsGeneralWebViewCopy" = "リンクをコピー";
-"settingsGeneralWebViewDescription" = "このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開けます。既定でオンで、ここで設定したとおりに保たれます。";
+"settingsGeneralWebViewDescription" = "このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。";
@@ -6164,7 +6164,7 @@
 "settingsGeneralWebViewNoTailnet" = "このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。";
 "settingsGeneralWebViewProblem" = "Webビューを開始できませんでした: %1$@";
 "settingsGeneralWebViewReach" = "ページの権限";
-"settingsGeneralWebViewReachDescription" = "「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。ウェブビューがオンのときに変更すると、新しいリンクで再起動します。";
+"settingsGeneralWebViewReachDescription" = "「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。";
 "settingsGeneralWebViewReachFull" = "あなたとして操作";
 "settingsGeneralWebViewReachWatch" = "見るだけ";
 "settingsGeneralWordsAct" = "Your words act like your clicks";

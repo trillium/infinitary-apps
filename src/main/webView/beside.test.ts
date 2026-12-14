@@ -1,26 +1,29 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { commandReaches } from "@core/axi/commandDoor";
+import { webViewHandlers } from "@core/dispatcher/webViewHandlers";
+import { PROGRAM_ONLY_CHANNELS } from "@shared/ipc";
 import { WEB_VIEW_OFF } from "@shared/webViewSetting";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { besideWebViewControl, statePublisher, watchAsks } from "./beside";
+import { besideWebViewControl } from "./beside";
 import { createWebViewControl } from "./control";
+import { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 
-const stops: Array<() => void> = [];
-afterEach(() => {
-  for (const stop of stops.splice(0)) stop();
-});
-
-/** One command's control with its published state and ask watch, and the window beside it. */
+/** One command's control answering through the core's handlers, and the window beside it asking them. */
 function pair() {
   const dataDir = scratchDir("web-view-beside-");
-  const publisher = statePublisher(dataDir);
   const started: string[] = [];
   const control = createWebViewControl({
     file: join(dataDir, "web-view.json"),
     launchSetting: undefined,
     defaultOn: true,
+    tailnetName: new TailnetName({
+      nameOf: async () => "desk.tail1234.ts.net",
+      addressesOf: async () => ["100.101.102.103"],
+      now: () => 0,
+    }),
     start: async (setting, reach) => {
       started.push(`${setting}/${reach}`);
       const web: WebView = {
@@ -30,14 +33,23 @@ function pair() {
         token: "t",
         reach,
         clientLogs: () => [],
+        activePage: () => undefined,
+        dropKeyless: () => {},
         close: async () => {},
       };
       return web;
     },
-    publish: (state) => publisher.write(state),
   });
-  stops.push(watchAsks({ dataDir, control, publisher, intervalMs: 10 }));
-  const window = besideWebViewControl({ dataDir, answerWaitMs: 2000 });
+  const handlers = webViewHandlers({ webView: control });
+  const window = besideWebViewControl({
+    dataDir,
+    ask: {
+      state: async () => handlers["inf:run-web-view:state"](),
+      set: async (on) => handlers["inf:run-web-view:set"](on),
+      setReach: async (reach) => handlers["inf:run-web-view:reach"](reach),
+      setKeyless: async (on) => handlers["inf:run-web-view:keyless"](on),
+    },
+  });
   return { dataDir, control, started, window };
 }
 
@@ -45,7 +57,7 @@ describe("a window beside a command", () => {
   it("shows the command's links and reach and starts no web view of its own", async () => {
     const { control, started, window } = pair();
     await control.open();
-    expect(window.state()).toMatchObject({
+    expect(await window.state()).toMatchObject({
       on: true,
       beside: true,
       reach: "full",
@@ -64,38 +76,76 @@ describe("a window beside a command", () => {
     expect(started).toEqual(["tailnet/full", "tailnet/full", "tailnet/watch"]);
   });
 
-  it("says it is off, listening nowhere, when no command has published", () => {
+  it("sets the command's no-link switch through the command, with its web view still running", async () => {
+    const { control, started, window } = pair();
+    await control.open();
+    expect(await window.state()).toMatchObject({ keyless: true });
+    expect(await window.setKeyless(false)).toMatchObject({
+      on: true,
+      keyless: false,
+      beside: true,
+    });
+    expect(control.state().keyless).toBe(false);
+    expect(started).toEqual(["tailnet/full"]);
+  });
+
+  it("keeps the links in the command's memory: only the saved choice is written", async () => {
+    const { control, dataDir, window } = pair();
+    await control.open();
+    await window.set(false);
+    await window.set(true);
+    await window.setReach("watch");
+    await window.setKeyless(false);
+    await window.state();
+    expect(readdirSync(dataDir, { recursive: true })).toEqual(["web-view.json"]);
+  });
+
+  it("says it is off, listening nowhere, while no command answers", async () => {
     const dataDir = scratchDir("web-view-beside-");
-    const window = besideWebViewControl({ dataDir });
-    expect(window.state()).toMatchObject({
+    const window = besideWebViewControl({
+      dataDir,
+      ask: {
+        state: async () => {
+          throw new Error("out of reach");
+        },
+        set: async () => {
+          throw new Error("out of reach");
+        },
+        setReach: async () => {
+          throw new Error("out of reach");
+        },
+        setKeyless: async () => {
+          throw new Error("out of reach");
+        },
+      },
+    });
+    expect(await window.state()).toMatchObject({
       ...WEB_VIEW_OFF,
       saved: true,
       reach: "full",
       savedReach: "full",
       beside: true,
+      keyless: true,
     });
+    await expect(window.set(true)).rejects.toThrow("out of reach");
+  });
+});
+
+describe("the command's web view channels", () => {
+  it("are asked only by the window's own program, never a page or a command", () => {
+    for (const channel of [
+      "inf:run-web-view:state",
+      "inf:run-web-view:set",
+      "inf:run-web-view:reach",
+      "inf:run-web-view:keyless",
+    ] as const) {
+      expect(PROGRAM_ONLY_CHANNELS.has(channel)).toBe(true);
+      expect(commandReaches(channel)).toBe(false);
+    }
   });
 
-  it("does not read a state a command that ended left behind as listening", () => {
-    const dataDir = scratchDir("web-view-beside-");
-    mkdirSync(join(dataDir, "web-view"));
-    const dead = 2 ** 22 + 12345;
-    writeFileSync(
-      join(dataDir, "web-view", "state.json"),
-      JSON.stringify({
-        pid: dead,
-        answered: null,
-        state: { ...WEB_VIEW_OFF, on: true, links: ["http://127.0.0.1:47624/#token=old"] },
-      }),
-    );
-    expect(besideWebViewControl({ dataDir }).state()).toMatchObject({ on: false, links: [] });
-  });
-
-  it("says the command did not answer, and leaves no ask behind", async () => {
-    const dataDir = scratchDir("web-view-beside-");
-    const window = besideWebViewControl({ dataDir, answerWaitMs: 150 });
-    const state = await window.set(true);
-    expect(state.problem).toMatch(/did not answer/);
-    expect(existsSync(join(dataDir, "web-view", "ask.json"))).toBe(false);
+  it("refuse where the process serves no web view", () => {
+    const handlers = webViewHandlers({});
+    expect(() => handlers["inf:run-web-view:state"]()).toThrow(/serves no web view/);
   });
 });

@@ -6149,11 +6149,11 @@
 "settingsGeneralStartAtLogin" = "Bei Anmeldung starten";
 "settingsGeneralStartAtLoginDescription" = "Infinitary öffnen, wenn du dich anmeldest.";
 "settingsGeneralWebView" = "Webansicht";
-"settingsGeneralWebViewBeside" = "Dieses Fenster steht neben einem Befehl, der deinen ersten Maat ausführt, daher zeigt es dessen Webansicht und Links.";
+"settingsGeneralWebViewBeside" = "Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.";
 "settingsGeneralWebViewCode" = "Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons";
 "settingsGeneralWebViewCopied" = "Kopiert";
 "settingsGeneralWebViewCopy" = "Link kopieren";
-"settingsGeneralWebViewDescription" = "Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie ist standardmäßig an und bleibt so, wie du sie hier einstellst.";
+"settingsGeneralWebViewDescription" = "Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Dieser Lauf wurde mit INFINITARY_WEB_VIEW gestartet, daher startet die Webansicht auch bei jedem Start von Infinitary.";

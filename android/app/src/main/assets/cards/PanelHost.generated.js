@@ -183001,33 +183001,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewBeside() {
     switch (currentLanguage()) {
       case "ar":
-        return `هذه النافذة بجانب أمر يشغّل ضابطك الأول، لذا ما تراه هنا هو عرض الويب لذلك الأمر وروابطه.`;
+        return `نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.`;
       case "de":
-        return `Dieses Fenster steht neben einem Befehl, der deinen ersten Maat ausführt, daher zeigt es dessen Webansicht und Links.`;
+        return `Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.`;
       case "es":
-        return `Esta ventana está junto a un comando que ejecuta a tu primer oficial, así que lo que ves aquí es la vista web de ese comando y sus enlaces.`;
+        return `Tu primer oficial se ejecuta en segundo plano en este ordenador, así que esta ventana muestra la vista web de esa ejecución y sus enlaces.`;
       case "fr":
-        return `Cette fenêtre est à côté d'une commande qui exécute votre premier officier ; ce que vous voyez ici est donc la vue web de cette commande et ses liens.`;
+        return `Votre second tourne en arrière-plan sur cet ordinateur ; cette fenêtre montre donc la vue web de cette exécution et ses liens.`;
       case "ja":
-        return `このウィンドウは、最初の航海士を実行しているコマンドの隣にあります。ここに表示されるのは、そのコマンドのウェブビューとリンクです。`;
+        return `一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。`;
       case "ko":
-        return `이 창은 첫 번째 항해사를 실행하는 명령 옆에 있으므로, 여기에 보이는 것은 그 명령의 웹 보기와 링크입니다.`;
+        return `일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.`;
       case "pt-BR":
-        return `Esta janela fica ao lado de um comando que executa seu primeiro oficial, então o que você vê aqui é a visualização web desse comando e seus links.`;
+        return `Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.`;
       case "ru":
-        return `Это окно работает рядом с командой, которая запускает вашего первого помощника, поэтому здесь показан веб-просмотр этой команды и её ссылки.`;
+        return `Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.`;
       case "vi":
-        return `Cửa sổ này nằm cạnh một lệnh đang chạy trợ lý đầu tiên của bạn, nên những gì bạn thấy ở đây là chế độ xem web của lệnh đó và các liên kết của nó.`;
+        return `Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.`;
       case "zh-Hans":
-        return `此窗口位于运行你的大副的命令旁边，所以这里显示的是该命令的网页视图和链接。`;
+        return `你的大副在这台电脑上于后台运行，所以此窗口显示的是该次运行的网页视图和链接。`;
       case "zh-Hant":
-        return `此視窗位於執行你的大副的指令旁邊，所以這裡顯示的是該指令的網頁檢視與連結。`;
+        return `你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。`;
       case "en-XA":
-        return `[Ţĥîš ŵîñðöŵ šîţš ƀéšîðé á çöɱɱáñð ţĥáţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, šö ŵĥáţ ýöû šéé ĥéŕé îš ţĥáţ çöɱɱáñð'š ŵéƀ ṽîéŵ áñð ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš îñ ţĥé ƀáçķĝŕöûñð öñ ţĥîš çöɱþûţéŕ, šö ţĥîš ŵîñðöŵ šĥöŵš ţĥáţ ŕûñ'š ŵéƀ ṽîéŵ áñð ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This window sits beside a command that runs your first mate, so what you see here is that command's web view and links.‬`;
+        return `‮Your first mate runs in the background on this computer, so this window shows that run's web view and links.‬`;
     }
-    return `This window sits beside a command that runs your first mate, so what you see here is that command's web view and links.`;
+    return `Your first mate runs in the background on this computer, so this window shows that run's web view and links.`;
   }
   function settingsGeneralWebViewCode() {
     switch (currentLanguage()) {
@@ -183125,33 +183125,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale لديك. يعمل افتراضيًا ويبقى كما تتركه هنا.`;
+        return `افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.`;
       case "de":
-        return `Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie ist standardmäßig an und bleibt so, wie du sie hier einstellst.`;
+        return `Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.`;
       case "es":
-        return `Abre Infinitary en un navegador de este equipo o de otro dispositivo de tu red de Tailscale. Está activada por defecto y se queda como la dejes aquí.`;
+        return `Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.`;
       case "fr":
-        return `Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle est activée par défaut et reste comme vous la laissez ici.`;
+        return `Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle démarre et s’arrête ici pendant que l’app continue de tourner.`;
       case "ja":
-        return `このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開けます。既定でオンで、ここで設定したとおりに保たれます。`;
+        return `このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。`;
       case "ko":
-        return `이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 기본으로 켜져 있으며 여기서 설정한 대로 유지됩니다.`;
+        return `이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.`;
       case "pt-BR":
-        return `Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela vem ativada por padrão e fica como você a deixar aqui.`;
+        return `Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.`;
       case "ru":
-        return `Откройте Infinitary в браузере на этом компьютере или на другом устройстве в вашей сети Tailscale. По умолчанию он включён и остаётся таким, каким вы его здесь оставите.`;
+        return `Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.`;
       case "vi":
-        return `Mở Infinitary trong trình duyệt trên máy này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Mặc định chế độ này bật và giữ nguyên theo cách bạn đặt ở đây.`;
+        return `Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.`;
       case "zh-Hans":
-        return `在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。它默认开启，并保持你在这里设定的状态。`;
+        return `在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。应用保持运行，在这里即可开启或关闭。`;
       case "zh-Hant":
-        return `在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。預設為開啟，並保持你在這裡設定的狀態。`;
+        return `在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。`;
       case "en-XA":
-        return `[Öþéñ Îñƒîñîţáŕý îñ á ƀŕöŵšéŕ öñ ţĥîš çöɱþûţéŕ öŕ öñ áñöţĥéŕ ðéṽîçé öñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. Îţ îš öñ ƀý ðéƒáûļţ, áñð îţ šţáýš áš ýöû ļéáṽé îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ Îñƒîñîţáŕý îñ á ƀŕöŵšéŕ öñ ţĥîš çöɱþûţéŕ öŕ öñ áñöţĥéŕ ðéṽîçé öñ ýöûŕ Ţáîļšçáļé ñéţŵöŕķ. Îţ šţáŕţš áñð šţöþš ĥéŕé ŵĥîļé ţĥé áþþ ķééþš ŕûññîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open Infinitary in a browser on this computer or on another device on your Tailscale network. It is on by default, and it stays as you leave it here.‬`;
+        return `‮Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.‬`;
     }
-    return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It is on by default, and it stays as you leave it here.`;
+    return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.`;
   }
   function settingsGeneralWebViewKeyless() {
     switch (currentLanguage()) {
@@ -183434,13 +183434,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `Observer laisse une page seulement lire. Agir comme vous laisse une page faire tout ce que vous pouvez. Le changer pendant que la vue web est active la relance, avec de nouveaux liens.`;
       case "ja":
-        return `「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。ウェブビューがオンのときに変更すると、新しいリンクで再起動します。`;
+        return `「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。`;
       case "ko":
         return `보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.`;
       case "pt-BR":
         return `Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.`;
       case "ru":
-        return `«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-просмотре, он запустится заново с новыми ссылками.`;
+        return `«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-виде, он запустится заново с новыми ссылками.`;
       case "vi":
         return `Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.`;
       case "zh-Hans":

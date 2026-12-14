@@ -65,6 +65,7 @@ import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
+import { webViewHandlers } from "./dispatcher/webViewHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import type { CoreEventSink } from "./events";
@@ -1361,6 +1362,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...accounts,
     ...modelRules,
     ...resetHandlers(services, host),
+    ...webViewHandlers(host),
 
     // The sign-ins where projects live (git integration PR 1.2): the
     // service pushes the whole view as `inf:forges` after every change.

@@ -1223,11 +1223,11 @@
     "other": "{count} tarefas excluídas."
   },
   "settingsGeneralWebView": "Visualização web",
-  "settingsGeneralWebViewBeside": "Esta janela fica ao lado de um comando que executa seu primeiro oficial, então o que você vê aqui é a visualização web desse comando e seus links.",
+  "settingsGeneralWebViewBeside": "Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.",
   "settingsGeneralWebViewCode": "Código do link da visualização web, para abrir com a câmera do celular",
   "settingsGeneralWebViewCopied": "Copiado",
   "settingsGeneralWebViewCopy": "Copiar link",
-  "settingsGeneralWebViewDescription": "Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela vem ativada por padrão e fica como você a deixar aqui.",
+  "settingsGeneralWebViewDescription": "Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.",
   "settingsGeneralWebViewLaunch": "Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.",
   "settingsGeneralWebViewLinkFor": "Link de {address}",
   "settingsGeneralWebViewLinksNote": "Cada início cria novos links. Quem tiver um link pode abrir a visualização web, então compartilhe só com os seus próprios dispositivos.",

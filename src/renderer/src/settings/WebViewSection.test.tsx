@@ -50,9 +50,8 @@ describe("the web view section's reach pick", () => {
 
   it("marks the saved reach pressed, whether or not it listens", () => {
     const markup = draw({ ...WEB_VIEW_OFF, savedReach: "full" });
-    expect(markup).toMatch(/data-web-view-reach="full"[^>]*/);
-    expect(markup).toMatch(/aria-pressed="true"[^>]*data-web-view-reach="full"/);
-    expect(markup).toMatch(/aria-pressed="false"[^>]*data-web-view-reach="watch"/);
+    expect(markup).toMatch(/<input[^>]*checked=""[^>]*value="full"/);
+    expect(markup).not.toMatch(/<input[^>]*checked=""[^>]*value="watch"/);
   });
 
   it("says the web view is a command's when the window sits beside one", () => {

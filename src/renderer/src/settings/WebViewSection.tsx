@@ -2,13 +2,11 @@ import * as m from "@shared/i18n/messages.generated";
 import type { WebViewReachChoice, WebViewState } from "@shared/webViewSetting";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
-import { Button, Switch } from "../design";
+import { Button, GroupedPills, Switch } from "../design";
 import { PhoneCode } from "./PhoneCode";
 import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 import "./devices.css";
-
-const WEB_VIEW_REACHES = ["watch", "full"] as const;
 
 /** How long a copied link says so. */
 const COPIED_MS = 2000;
@@ -178,28 +176,19 @@ export function WebViewSectionView({
         title={m.settingsGeneralWebViewReach()}
         description={m.settingsGeneralWebViewReachDescription()}
         control={
-          <fieldset
-            aria-label={m.settingsGeneralWebViewReach()}
-            style={{ display: "flex", gap: "var(--space-2)", border: 0, margin: 0, padding: 0 }}
-          >
-            {WEB_VIEW_REACHES.map((reach) => (
-              <Button
-                key={reach}
-                type="button"
-                variant={state.savedReach === reach ? "primary" : "secondary"}
-                aria-pressed={state.savedReach === reach}
-                data-web-view-reach={reach}
-                disabled={saving}
-                onClick={() => {
-                  if (state.savedReach !== reach) onReach(reach);
-                }}
-              >
-                {reach === "full"
-                  ? m.settingsGeneralWebViewReachFull()
-                  : m.settingsGeneralWebViewReachWatch()}
-              </Button>
-            ))}
-          </fieldset>
+          <GroupedPills
+            name={m.settingsGeneralWebViewReach()}
+            htmlName="web-view-reach"
+            value={state.savedReach}
+            options={[
+              { value: "watch", label: m.settingsGeneralWebViewReachWatch() },
+              { value: "full", label: m.settingsGeneralWebViewReachFull() },
+            ]}
+            disabled={saving}
+            onChange={(reach) => {
+              if (reach !== state.savedReach) onReach(reach);
+            }}
+          />
         }
       />
       <SettingRow

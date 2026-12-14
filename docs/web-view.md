@@ -42,9 +42,11 @@ The run token changes at every start, so the links change too; the section reads
 
 A window opened beside a command (`docs/run.md`) runs no first mate and starts no second server on the port.
 Its Settings → General → Web view shows and sets the command's: the switch, Page reach, Open with no link from your own devices, each link and the phone's code.
-The command publishes its state, links and token included, to `<data folder>/web-view/state.json`, and takes the window's asks from `<data folder>/web-view/ask.json` (`src/main/webView/beside.ts`); both are readable by this account alone, like the link key beside them, and a state whose command is gone reads as not listening.
-The window reads and asks through `inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set`, host channels of this computer's own window, so a browser page is refused them and never sees a link.
-A command that does not answer an ask within 15 seconds is said not to have answered.
+The window asks the command's first mate over its local door, through `inf:run-web-view:state`, `inf:run-web-view:set`, `inf:run-web-view:reach` and `inf:run-web-view:keyless` (`reach: "home"`, answered by `webViewHandlers` from the command's own control, `src/core/dispatcher/webViewHandlers.ts`).
+They are program-only core channels (`PROGRAM_ONLY_CHANNELS`): neither a page of the web view, the window's own page nor `infinitary-axi` is served them, and a paired view is refused as for every home channel.
+So the run's token stays in the command's memory, behind the checks the local door already makes, and is written nowhere.
+The window's page reaches them through `inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set`, host channels of this computer's own window, so a browser page is refused and never sees a link.
+While no command answers, the section shows the web view as not listening, with the saved reach and no-link switch.
 
 ## The link
 
@@ -93,7 +95,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   Once more than 32 MiB of pushes wait for one page, the server drops its connection, as the home's connection does for a device (`docs/connection.md`, close code 4408); the page reloads when it is back ("How it is built").
   Answers do not count, so a page on a slow link keeps its connection while it reads the large pictures sent with a message.
 - **What a page may ask.**
-  A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
+  A page watches unless its reach is full, which is the default where the web view is on by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   Reach `full`, from `INFINITARY_WEB_VIEW_REACH=full` or the saved Page reach, lifts that, so the page acts as the captain.
   A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**

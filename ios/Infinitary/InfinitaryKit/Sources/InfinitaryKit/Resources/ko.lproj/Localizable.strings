@@ -6149,11 +6149,11 @@
 "settingsGeneralStartAtLogin" = "로그인 시 시작";
 "settingsGeneralStartAtLoginDescription" = "로그인하면 Infinitary를 실행해요.";
 "settingsGeneralWebView" = "웹 보기";
-"settingsGeneralWebViewBeside" = "이 창은 첫 번째 항해사를 실행하는 명령 옆에 있으므로, 여기에 보이는 것은 그 명령의 웹 보기와 링크입니다.";
+"settingsGeneralWebViewBeside" = "일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.";
 "settingsGeneralWebViewCode" = "웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다";
 "settingsGeneralWebViewCopied" = "복사됨";
 "settingsGeneralWebViewCopy" = "링크 복사";
-"settingsGeneralWebViewDescription" = "이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 기본으로 켜져 있으며 여기서 설정한 대로 유지됩니다.";
+"settingsGeneralWebViewDescription" = "이 컴퓨터나 Tailscale 네트워크의 다른 기기에서 브라우저로 Infinitary를 엽니다. 앱을 계속 실행한 채 여기서 켜고 끌 수 있습니다.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "이번 실행은 INFINITARY_WEB_VIEW로 시작되었으므로 Infinitary가 시작될 때마다 웹 보기도 시작됩니다.";

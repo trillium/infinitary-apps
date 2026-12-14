@@ -7088,11 +7088,11 @@
         <item quantity="other">%1$s Aufgaben endgültig gelöscht.</item>
     </plurals>
     <string name="settingsGeneralWebView">Webansicht</string>
-    <string name="settingsGeneralWebViewBeside">Dieses Fenster steht neben einem Befehl, der deinen ersten Maat ausführt, daher zeigt es dessen Webansicht und Links.</string>
+    <string name="settingsGeneralWebViewBeside">Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.</string>
     <string name="settingsGeneralWebViewCode">Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons</string>
     <string name="settingsGeneralWebViewCopied">Kopiert</string>
     <string name="settingsGeneralWebViewCopy">Link kopieren</string>
-    <string name="settingsGeneralWebViewDescription">Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie ist standardmäßig an und bleibt so, wie du sie hier einstellst.</string>
+    <string name="settingsGeneralWebViewDescription">Öffne Infinitary in einem Browser auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk. Sie startet und stoppt hier, während die App weiterläuft.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
     <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Dieser Lauf wurde mit INFINITARY_WEB_VIEW gestartet, daher startet die Webansicht auch bei jedem Start von Infinitary.</string>

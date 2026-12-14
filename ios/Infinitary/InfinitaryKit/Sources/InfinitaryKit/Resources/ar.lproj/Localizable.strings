@@ -6149,11 +6149,11 @@
 "settingsGeneralStartAtLogin" = "البدء عند تسجيل الدخول";
 "settingsGeneralStartAtLoginDescription" = "تشغيل Infinitary عند تسجيل دخولك.";
 "settingsGeneralWebView" = "عرض الويب";
-"settingsGeneralWebViewBeside" = "هذه النافذة بجانب أمر يشغّل ضابطك الأول، لذا ما تراه هنا هو عرض الويب لذلك الأمر وروابطه.";
+"settingsGeneralWebViewBeside" = "نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.";
 "settingsGeneralWebViewCode" = "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف";
 "settingsGeneralWebViewCopied" = "تم النسخ";
 "settingsGeneralWebViewCopy" = "نسخ الرابط";
-"settingsGeneralWebViewDescription" = "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale لديك. يعمل افتراضيًا ويبقى كما تتركه هنا.";
+"settingsGeneralWebViewDescription" = "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
 "settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.";

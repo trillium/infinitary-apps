@@ -14,6 +14,21 @@ import type { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 import { WEB_VIEW_TAILNET_WORD } from "./webView";
 
+/** What Settings drives: this process's own web view, or the command's a window beside it shows. */
+export type WebViewSwitch = {
+  state(): WebViewState | Promise<WebViewState>;
+  /** Starts or stops the web view and saves the choice; answers the state it reached. */
+  set(on: boolean): Promise<WebViewState>;
+  /** Saves the reach and, while listening, starts again with it; answers the state it reached. */
+  setReach(reach: WebViewReachChoice): Promise<WebViewState>;
+  /** Saves whether your own tailnet devices open the page with no link, and answers the state; a running page follows at once. */
+  setKeyless(on: boolean): Promise<WebViewState>;
+  /** Opens the web view at launch when the run or the saved choice asks. */
+  open(): Promise<void>;
+  /** Stops the web view without changing the saved choice, as quitting does. */
+  close(): Promise<void>;
+};
+
 /**
  * The web view's switch (docs/web-view.md, "The setting"): starts and stops
  * the web view while the app keeps running, keeps the person's choice in one
@@ -29,20 +44,10 @@ import { WEB_VIEW_TAILNET_WORD } from "./webView";
  * later, with no such setting, listens on loopback and every Tailscale address
  * this Mac has. Each start makes a new token, so the links change with it.
  */
-export type WebViewControl = {
+export type WebViewControl = Omit<WebViewSwitch, "state"> & {
   state(): WebViewState;
   /** Where a device opens the log page, as `host:port`, or null while the web view is off. */
   logPage(): string | null;
-  /** Starts or stops the web view and saves the choice; answers the state it reached. */
-  set(on: boolean): Promise<WebViewState>;
-  /** Saves the reach and, while listening, starts again with it; answers the state it reached. */
-  setReach(reach: WebViewReachChoice): Promise<WebViewState>;
-  /** Saves whether your own tailnet devices open the page with no link, and answers the state; a running page follows at once. */
-  setKeyless(on: boolean): Promise<WebViewState>;
-  /** Opens the web view at launch when the run or the saved choice asks. */
-  open(): Promise<void>;
-  /** Stops the web view without changing the saved choice, as quitting does. */
-  close(): Promise<void>;
 };
 
 export type WebViewControlOptions = {
@@ -62,8 +67,6 @@ export type WebViewControlOptions = {
    */
   start: (setting: string, reach: WebViewReachChoice, keyless: () => boolean) => Promise<WebView>;
   tailnetName: TailnetName;
-  /** Told the state after every change, for the window beside this command. */
-  publish?: (state: WebViewState) => void;
   log?: (line: string) => void;
 };
 
@@ -133,8 +136,6 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
           keyless: saved.keyless,
         };
 
-  const changed = () => options.publish?.(state());
-
   const save = (patch: Partial<SavedWebView>) => {
     saved = { ...saved, ...patch };
     try {
@@ -186,10 +187,9 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
     },
     open: () =>
       later(async () => {
-        if (options.launchOff) return changed();
-        if (options.launchSetting === undefined && !savedOn()) return changed();
+        if (options.launchOff) return;
+        if (options.launchSetting === undefined && !savedOn()) return;
         await begin();
-        changed();
       }),
     set: (on) =>
       later(async () => {
@@ -202,7 +202,6 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
           save({ on: false });
           await end();
         }
-        changed();
         return state();
       }),
     setReach: (reach) =>
@@ -213,7 +212,6 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
           await end();
           await begin();
         }
-        changed();
         return state();
       }),
     setKeyless: (on) =>
@@ -221,13 +219,11 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
         save({ keyless: on });
         // Pages already let in with no key are dropped at once when the switch goes off.
         if (!on) running?.dropKeyless();
-        changed();
         return state();
       }),
     close: () =>
       later(async () => {
         await end();
-        changed();
       }),
   };
 }

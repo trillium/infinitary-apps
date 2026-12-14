@@ -513,6 +513,17 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     document: z.string(),
     block: z.number().int().nonnegative().max(1_000_000),
     blocks: z.number().int().nonnegative().max(1_000_000),
+    /** The page's size in points at its zoom, which a host that grows the frame to the canvas sizes it to. */
+    width: z.number().int().nonnegative().max(1_000_000).optional(),
+    height: z.number().int().nonnegative().max(1_000_000).optional(),
+  }),
+  /** A hosted canvas asks its host to move the view so that its top left is at this place of the page, in points. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("canvas-scroll"),
+    document: z.string(),
+    left: z.number().finite().nonnegative().max(1_000_000),
+    top: z.number().finite().nonnegative().max(1_000_000),
   }),
   /** Where a block is in the document, answering the host's `canvas-block` of that number; no place when the body has no such block. */
   z.object({
@@ -847,6 +858,20 @@ export type HostMessage =
       document: string;
       seq: number;
       block: number;
+    }
+  /**
+   * What a hosted canvas shows (`hosted` in its stamp): the rectangle of the
+   * page in view, in the frame's own points, and the web view's magnification.
+   */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "canvas-visible";
+      document: string;
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+      scale: number;
     }
   /** A part that opened full screen is back: its state as the full-screen copy left it, as JSON. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "expanded"; index: number; state: string }

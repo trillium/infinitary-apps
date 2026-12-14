@@ -219907,7 +219907,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       type: literal("canvas-view"),
       document: string(),
       block: number().int().nonnegative().max(1e6),
-      blocks: number().int().nonnegative().max(1e6)
+      blocks: number().int().nonnegative().max(1e6),
+      /** The page's size in points at its zoom, which a host that grows the frame to the canvas sizes it to. */
+      width: number().int().nonnegative().max(1e6).optional(),
+      height: number().int().nonnegative().max(1e6).optional()
+    }),
+    /** A hosted canvas asks its host to move the view so that its top left is at this place of the page, in points. */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-scroll"),
+      document: string(),
+      left: number().finite().nonnegative().max(1e6),
+      top: number().finite().nonnegative().max(1e6)
     }),
     /** Where a block is in the document, answering the host's `canvas-block` of that number; no place when the body has no such block. */
     object({
@@ -220162,6 +220173,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     map: boolean(),
     /** `reading` opens at reading size at `at`; `fit` opens at the whole width. */
     start: _enum(["reading", "fit"]),
+    /**
+     * The host grows the frame to the whole canvas and pans and pinches it with
+     * the phone's own scroll view, telling the frame what is in view
+     * (`canvas-visible`) and taking its requests to move (`canvas-scroll`).
+     * Absent, the frame is the view and scrolls itself.
+     */
+    hosted: boolean().optional(),
     /** Where it opens: the nth picture the body's pictures list holds, or the nth block. */
     at: union([
       strictObject({ picture: number().int().nonnegative() }),
@@ -220170,6 +220188,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless the host stamped one.
   var canvasOn = false;
+  var canvasHosted = false;
+  var canvasShown = null;
+  var canvasOnShown = function () {};
+  // What the host says is in view, in the frame's own points.
+  var canvasSeen = function (data) {
+    var fields = ["left", "top", "width", "height", "scale"];
+    for (var i = 0; i < fields.length; i++) if (typeof data[fields[i]] !== "number" || !isFinite(data[fields[i]])) return;
+    if (data.width <= 0 || data.height <= 0 || data.scale <= 0) return;
+    canvasShown = { left: data.left, top: data.top, width: data.width, height: data.height, scale: data.scale };
+    canvasOnShown();
+  };
+  // The rectangle of the page in view: left and top in page points, ox and oy the view's offset in the layout viewport.
+  var canvasView = function () {
+    if (canvasHosted && canvasShown) return { left: canvasShown.left, top: canvasShown.top, width: canvasShown.width, height: canvasShown.height, scale: canvasShown.scale, ox: canvasShown.left, oy: canvasShown.top };
+    var vv = window.visualViewport;
+    if (!vv) return { left: window.scrollX, top: window.scrollY, width: window.innerWidth, height: window.innerHeight, scale: 1, ox: 0, oy: 0 };
+    return { left: window.scrollX + vv.offsetLeft, top: window.scrollY + vv.offsetTop, width: vv.width, height: vv.height, scale: vv.scale || 1, ox: vv.offsetLeft, oy: vv.offsetTop };
+  };
   var CANVAS_BLOCKS = "h1,h2,h3,h4,h5,h6,p,ul,ol,dl,table,pre,blockquote,details,figure,img,svg";
   var canvasBlocks = function () {
     return Array.prototype.filter.call(document.body.querySelectorAll(CANVAS_BLOCKS), function (block) {
@@ -220179,13 +220215,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   // The block the view rests on: the one whose top is nearest a third of the way down the view.
   var canvasNearest = function () {
     var blocks = canvasBlocks();
-    var target = window.innerHeight * 0.3;
+    var seen = canvasView();
+    var target = seen.top + seen.height * 0.3;
     var best = -1;
     var gap = Infinity;
     for (var i = 0; i < blocks.length; i++) {
       var box = blocks[i].getBoundingClientRect();
       if (!box.width || !box.height) continue;
-      var away = Math.abs(box.top - target);
+      var away = Math.abs(box.top + window.scrollY - target);
       if (away < gap) { gap = away; best = i; }
     }
     return { block: best, blocks: blocks.length };
@@ -220209,8 +220246,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     root.setAttribute("data-inf-canvas-pictures", settings.pictures === "mac" ? "mac" : "own");
     root.style.setProperty("--inf-canvas-width", settings.width + "px");
     var zoom = 1;
-    var vv = function () {
-      return window.visualViewport || { offsetLeft: 0, offsetTop: 0, width: window.innerWidth, height: window.innerHeight, scale: 1 };
+    canvasHosted = settings.hosted === true;
+    // Moves the view so its top left is at a place of the page.
+    var scrollView = function (left, top) {
+      left = Math.max(0, left);
+      top = Math.max(0, top);
+      if (canvasHosted) {
+        post({ type: "canvas-scroll", left: left, top: top });
+        return;
+      }
+      var seen = canvasView();
+      window.scrollTo(left - seen.ox, top - seen.oy);
     };
     var contentWidth = function () { return Math.max(settings.width, document.body.scrollWidth); };
     // The page is the body at its zoom: its own box says how far it scrolls.
@@ -220223,20 +220269,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // Zooms about the middle of what the person sees, so the same words stay in view.
     var zoomTo = function (next) {
       next = clampZoom(next);
-      var view = vv();
-      var cx = (window.scrollX + view.offsetLeft + view.width / 2) / zoom;
-      var cy = (window.scrollY + view.offsetTop + view.height / 2) / zoom;
+      var view = canvasView();
+      var cx = (view.left + view.width / 2) / zoom;
+      var cy = (view.top + view.height / 2) / zoom;
       zoom = next;
       sizePage();
-      window.scrollTo(cx * zoom - view.offsetLeft - view.width / 2, cy * zoom - view.offsetTop - view.height / 2);
+      scrollView(cx * zoom - view.width / 2, cy * zoom - view.height / 2);
       // The map is drawn in the page's own size, which the zoom just changed.
       drawMap();
       settled();
     };
-    var fitZoom = function () { return clampZoom(window.innerWidth / contentWidth()); };
+    // The window's width in points is the view's width in the frame's points times the web view's magnification.
+    var fitZoom = function () { var view = canvasView(); return clampZoom(view.width * view.scale / contentWidth()); };
     var panBy = function (dx, dy) {
-      var scale = vv().scale || 1;
-      window.scrollBy(dx / scale, dy / scale);
+      var view = canvasView();
+      scrollView(view.left + dx / view.scale, view.top + dy / view.scale);
     };
 
     // The overview map: a block per picture and line of words, and a box for the view.
@@ -220251,16 +220298,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     };
     var drawBox = function () {
       if (!map || !box) return;
-      var view = vv();
-      box.setAttribute("x", window.scrollX + view.offsetLeft);
-      box.setAttribute("y", window.scrollY + view.offsetTop);
+      var view = canvasView();
+      box.setAttribute("x", view.left);
+      box.setAttribute("y", view.top);
       box.setAttribute("width", view.width);
       box.setAttribute("height", view.height);
       // Fixed to the layout viewport, so a pinch would carry it off: it follows the visual one at its own size.
       var scale = view.scale || 1;
       var width = parseFloat(map.style.width) || 0;
       var height = parseFloat(map.style.height) || 0;
-      map.style.transform = "translate(" + (view.offsetLeft + view.width - (width + 8) / scale) + "px," + (view.offsetTop + view.height - (height + 8) / scale) + "px) scale(" + 1 / scale + ")";
+      map.style.transform = "translate(" + (view.ox + view.width - (width + 8) / scale) + "px," + (view.oy + view.height - (height + 8) / scale) + "px) scale(" + 1 / scale + ")";
     };
     var drawMap = function () {
       if (!settings.map) return;
@@ -220272,10 +220319,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         root.appendChild(map);
         var jump = function (event) {
           var at = map.getBoundingClientRect();
-          var view = vv();
-          var x = (event.clientX - at.left) / ratio;
-          var y = (event.clientY - at.top) / ratio;
-          window.scrollTo(x - view.width / 2 - view.offsetLeft, y - view.height / 2 - view.offsetTop);
+          var view = canvasView();
+          // The map is drawn at 1/scale of its size, so a place on it is a share of its box, not a count of pixels.
+          var x = (event.clientX - at.left) / at.width * (map.viewBox.baseVal.width);
+          var y = (event.clientY - at.top) / at.height * (map.viewBox.baseVal.height);
+          scrollView(x - view.width / 2, y - view.height / 2);
         };
         var dragging = false;
         map.addEventListener("pointerdown", function (event) {
@@ -220314,17 +220362,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 
     // Where the view rests, told to the host once it stops moving.
     var told = -2;
+    var toldSize = "";
     var settleTimer = 0;
     var settled = function () {
       clearTimeout(settleTimer);
       settleTimer = setTimeout(function () {
         var rest = canvasNearest();
-        if (rest.block === told) return;
+        var size = Math.ceil(contentWidth() * zoom) + "x" + Math.ceil(document.body.scrollHeight * zoom);
+        if (rest.block === told && size === toldSize) return;
         told = rest.block;
-        post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks });
+        toldSize = size;
+        post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks, width: Math.ceil(contentWidth() * zoom), height: Math.ceil(document.body.scrollHeight * zoom) });
       }, 250);
     };
     var onMove = function () { drawBox(); settled(); };
+    canvasOnShown = onMove;
     window.addEventListener("scroll", onMove, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("scroll", onMove);
@@ -220348,7 +220400,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       sizePage();
       var found = target ? target.getBoundingClientRect() : null;
       var lead = settings.start === "fit" ? 40 : 56;
-      window.scrollTo(found && settings.start !== "fit" ? Math.max(0, found.left + window.scrollX - 16) : 0, found ? Math.max(0, found.top + window.scrollY - lead) : 0);
+      scrollView(found && settings.start !== "fit" ? found.left + window.scrollX - 16 : 0, found ? found.top + window.scrollY - lead : 0);
       drawMap();
       settled();
     };
@@ -220359,6 +220411,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       // Words and pictures that still load move what the view is placed against.
       var loading = [];
       if (document.fonts && document.fonts.ready) loading.push(document.fonts.ready);
+      // A hosted canvas fits the width of what the host says is in view.
+      if (canvasHosted && !canvasShown) loading.push(new Promise(function (resolve) {
+        var before = canvasOnShown;
+        canvasOnShown = function () { canvasOnShown = before; before(); resolve(); };
+      }));
       Array.prototype.forEach.call(document.images, function (image) {
         if (image.complete) return;
         loading.push(new Promise(function (resolve) {
@@ -223706,6 +223763,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.block)) return;
       var place = canvasPlace(data.block);
       post({ type: "canvas-block-at", seq: data.seq, top: place ? place.top : undefined, height: place ? place.height : undefined });
+    } else if (data.type === "canvas-visible") {
+      if (data.document !== documentId) return;
+      canvasSeen(data);
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -224145,7 +224205,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-ECRFRv/4m3PTjQ26kIXsxiYC++SRYeGrKRgonzHoRcg=";
+  const FRAME_BRIDGE_SHA256 = "sha256-vqYLuNbXRSegzadmKfZUetsPygrkC1or6v7NKHO1tGA=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

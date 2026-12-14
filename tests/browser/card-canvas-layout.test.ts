@@ -72,7 +72,10 @@ const STAMP: CanvasStamp = {
 type Heard = { type: string; [key: string]: unknown };
 
 /** The host end of the last frame mounted: what a card asks of its canvas copy. */
-const host = { ask: (_block: number) => {} };
+const host = {
+  ask: (_block: number) => {},
+  show: (_view: { left: number; top: number; width: number; height: number; scale: number }) => {},
+};
 
 function inFrame<T, A>(read: (argument: A) => T, argument: A): Promise<Awaited<T>> {
   return commands.evaluateInFrame(FRAME, read.toString(), argument) as Promise<Awaited<T>>;
@@ -93,6 +96,7 @@ async function mounted(stamp: CanvasStamp | null): Promise<Heard[]> {
       const post = (message: object) =>
         frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
       host.ask = (block) => post({ type: "canvas-block", document: data.document, seq: 1, block });
+      host.show = (view) => post({ type: "canvas-visible", document: data.document, ...view });
       post({ type: "keys", pictures: true, escape: true });
       post({ type: "initialize", document: data.document });
     }
@@ -314,13 +318,10 @@ test("a group of pictures at their own size is a row with its caption under it",
   const fresh = await Promise.all(["n1", "n2"].map((id) => rect(id)));
   expect(fresh[1]?.top).toBe(fresh[0]?.top);
   expect(
-    await inFrame(
-      () => {
-        const tag = getComputedStyle(document.getElementById("fresh") as Element, "::before");
-        return `${tag.content} ${tag.display}`;
-      },
-      null,
-    ),
+    await inFrame(() => {
+      const tag = getComputedStyle(document.getElementById("fresh") as Element, "::before");
+      return `${tag.content} ${tag.display}`;
+    }, null),
   ).toMatch(/^"New" (?!none)/);
 });
 
@@ -387,4 +388,71 @@ test("the frame tells the host which block the view rests on, and where a block 
   );
   expect(place.top).toBe(heading);
   expect(place.seq).toBe(1);
+});
+
+test("a hosted canvas follows what its host says is in view and asks the host to move", async () => {
+  const heard = await mounted({ ...STAMP, hosted: true });
+  const page = await inFrame(() => document.documentElement.getBoundingClientRect().height, null);
+  // The phone's web view pinched to twice the size and rests two thirds down the page.
+  const top = Math.round(page * 0.66);
+  host.show({ left: 100, top, width: 170, height: 300, scale: 2 });
+  await expect
+    .poll(() =>
+      inFrame(() => {
+        const box = document.querySelector("[data-inf-canvas-map] rect.v") as SVGRectElement;
+        return [box.getAttribute("x"), box.getAttribute("y"), box.getAttribute("width")].join(",");
+      }, null),
+    )
+    .toBe(`100,${top},170`);
+
+  // The start asks the host to place the view first; the tap's ask is the one after it.
+  const scrolls = () => heard.filter((message) => message.type === "canvas-scroll");
+  await expect.poll(() => scrolls().length).toBeGreaterThan(0);
+  const before = scrolls().length;
+  // A tap at the foot of the map asks the host for the foot of the page, centred on the tap.
+  await inFrame(() => {
+    const map = document.querySelector("[data-inf-canvas-map]") as SVGSVGElement;
+    const at = map.getBoundingClientRect();
+    map.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        clientX: at.left + at.width / 2,
+        clientY: at.bottom - 1,
+        pointerId: 1,
+      }),
+    );
+  }, null);
+  await expect.poll(() => scrolls().length).toBeGreaterThan(before);
+  const asked = scrolls().at(-1) as Heard;
+  expect(asked.top as number).toBeGreaterThan(page - 300);
+  expect(asked.top as number).toBeLessThanOrEqual(page);
+
+  // Fitting the width reads the window's width in points: 170 frame points seen at twice the size.
+  await press("f");
+  const wide = await inFrame(() => Math.max(750, document.body.scrollWidth), null);
+  expect(await zoom()).toBeCloseTo((170 * 2) / wide, 2);
+
+  // The place the view rests on is read against what the host says is in view.
+  host.show({
+    left: 0,
+    top: await inFrame(
+      () =>
+        (document.getElementById("last") as Element).getBoundingClientRect().top +
+        window.scrollY -
+        40,
+      null,
+    ),
+    width: 170,
+    height: 300,
+    scale: 2,
+  });
+  await expect.poll(() => settledViews(heard).at(-1)?.block).toBeGreaterThan(0);
+  host.ask(settledViews(heard).at(-1)?.block as number);
+  await expect.poll(() => heard.find((message) => message.type === "canvas-block-at")).toBeTruthy();
+  const place = heard.find((message) => message.type === "canvas-block-at") as Heard;
+  const last = await inFrame(
+    () => (document.getElementById("last") as Element).getBoundingClientRect().top + window.scrollY,
+    null,
+  );
+  expect(place.top as number).toBeCloseTo(last, 0);
 });

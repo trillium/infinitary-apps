@@ -554,6 +554,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.block)) return;
       var place = canvasPlace(data.block);
       post({ type: "canvas-block-at", seq: data.seq, top: place ? place.top : undefined, height: place ? place.height : undefined });
+    } else if (data.type === "canvas-visible") {
+      if (data.document !== documentId) return;
+      canvasSeen(data);
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -1000,4 +1003,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-ECRFRv/4m3PTjQ26kIXsxiYC++SRYeGrKRgonzHoRcg=";
+export const FRAME_BRIDGE_SHA256 = "sha256-vqYLuNbXRSegzadmKfZUetsPygrkC1or6v7NKHO1tGA=";

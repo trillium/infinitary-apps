@@ -27,6 +27,13 @@ export const canvasStampSchema = z.strictObject({
   map: z.boolean(),
   /** `reading` opens at reading size at `at`; `fit` opens at the whole width. */
   start: z.enum(["reading", "fit"]),
+  /**
+   * The host grows the frame to the whole canvas and pans and pinches it with
+   * the phone's own scroll view, telling the frame what is in view
+   * (`canvas-visible`) and taking its requests to move (`canvas-scroll`).
+   * Absent, the frame is the view and scrolls itself.
+   */
+  hosted: z.boolean().optional(),
   /** Where it opens: the nth picture the body's pictures list holds, or the nth block. */
   at: z
     .union([

@@ -5,8 +5,8 @@
       "kind": "fix",
       "area": "devices",
       "title": "A Mac with other command-line tools first can be added and updated by its address",
-      "body": "When a Mac finds other command-line tools ahead of the ones macOS comes with, adding it by its address and updating it over the connection now work as on any other Mac. Before, either one stopped at once, saying it could not set up or update Infinitary there, and nothing changed on that Mac.",
-      "noPicture": "No view changes: adding or updating such a Mac now shows the existing steps through to joined or updated instead of the line saying it could not be set up.",
+      "body": "When a Mac finds other command-line tools ahead of the ones macOS comes with, adding and updating it by its address now work as on any other Mac. Before, either one stopped at once, saying it could not set up or update Infinitary there, and nothing changed on that Mac.",
+      "noPicture": "No view changes: adding or updating such a Mac now shows the existing steps through to joined or updated instead of the line saying it could not be set up or updated.",
       "provenance": { "origin": "change" }
     }
   ],

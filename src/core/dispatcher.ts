@@ -1295,6 +1295,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.slots.view();
     },
 
+    "inf:models:simple-only:set": (key, on) => {
+      services.slots.setSimpleOnly(key, on);
+      emit("inf:models:changed", { ok: true });
+      return services.slots.view();
+    },
+
     "inf:models:speed:set": (key, speed) => {
       services.slots.setSpeed(key, speed);
       emit("inf:models:changed", { ok: true });

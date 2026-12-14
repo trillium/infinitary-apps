@@ -6114,6 +6114,10 @@
     <string name="settingsLevelsRemoveAllLine">Il cesse immédiatement de prendre en charge %1$s.</string>
     <string name="settingsLevelsRemoveAllNone">Il n’est dans aucun niveau.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Retirer seulement de %1$s</string>
+    <string name="settingsLevelsSimpleOnly">Travail simple uniquement</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Limiter %1$s au travail simple</string>
+    <string name="settingsLevelsSimpleOnlyNote">Place ce modèle uniquement en Simple. Normale, Difficile et Premium le refusent, et une demande qui retombe en Simple l’ignore. Un modèle épinglé ou que vous nommez l’atteint toujours.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s est réglé sur Travail simple uniquement ; il ne peut donc se trouver qu’en Simple. Désactivez Travail simple uniquement dans son panneau du tableau des modèles pour le placer en Normale, Difficile ou Premium.</string>
     <string name="settingsLevelsTurnOff">Désépingler</string>
     <string name="settingsLevelsTurnOffLabel">Désépingler %1$s</string>
     <string name="settingsLevelsUsedAt">Prend en charge %1$s.</string>

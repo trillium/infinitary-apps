@@ -825,6 +825,9 @@ export function SubscriptionsTab() {
                 onSetSlotMembership={(key, slot, on) =>
                   slotSave.save(() => window.infinitary.models.setSlotMembership(key, slot, on))
                 }
+                onSetSimpleOnly={(key, on) =>
+                  slotSave.save(() => window.infinitary.models.setSimpleOnly(key, on))
+                }
                 onSetSpeed={(key, speed) =>
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
                 }

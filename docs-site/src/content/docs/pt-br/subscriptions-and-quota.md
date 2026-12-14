@@ -296,6 +296,13 @@ Quando o servidor não informa nenhum tamanho, um modelo cujo perfil de raciocí
 **Salvar** verifica cada modelo antes que sua tripulação possa usá-lo.
 Depois, você escolhe no quadro **Modelos** se sua tripulação usa esses modelos.
 
+### Limitar um modelo a trabalho simples
+
+Ative **Somente trabalho simples** na linha de um modelo dentro da conexão dele, ou no painel dele no quadro **Modelos**, para limitá-lo às suas tarefas mais simples, como um modelo gratuito no seu próprio computador.
+O quadro então o coloca somente em **Simples** e o recusa em **Normal**, **Difícil** e **Premium**, dizendo onde desativá-lo.
+Quando uma tarefa **Normal** ou **Premium** cai para **Simples**, sua tripulação pula esse modelo; um modelo que você fixe ou nomeie ainda o alcança.
+Desative-o em qualquer um dos dois lugares para colocar o modelo onde quiser de novo.
+
 ### Os certificados da sua organização {#your-organizations-certificates}
 
 Se o servidor da sua organização usa um certificado da própria autoridade certificadora, **Salvar** avisa que não foi possível verificar o certificado do servidor e mostra **Certificados da organização**.

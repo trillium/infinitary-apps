@@ -5720,6 +5720,10 @@
     <string name="settingsLevelsRemoveAllLine">すぐに%1$sの担当をやめます。</string>
     <string name="settingsLevelsRemoveAllNone">どのレベルにも入っていません。</string>
     <string name="settingsLevelsRemoveFromLevelOnly">%1$s からのみ外す</string>
+    <string name="settingsLevelsSimpleOnly">簡単な作業のみ</string>
+    <string name="settingsLevelsSimpleOnlyLabel">%1$sを簡単な作業に限定する</string>
+    <string name="settingsLevelsSimpleOnlyNote">このモデルを「簡単」にのみ置きます。「普通」「難しい」「プレミアム」では受け付けず、「簡単」に下がった依頼でも対象外になります。固定したモデルや名前を指定したモデルには引き続き届きます。</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$sは「簡単な作業のみ」に設定されているため、「簡単」にしか置けません。「普通」「難しい」「プレミアム」に置くには、モデルボードのパネルで「簡単な作業のみ」をオフにしてください。</string>
     <string name="settingsLevelsTurnOff">固定を解除</string>
     <string name="settingsLevelsTurnOffLabel">%1$s の固定を解除</string>
     <string name="settingsLevelsUsedAt">%1$sを担当します。</string>

@@ -132,6 +132,14 @@ export const modelChannels = {
     request: z.tuple([z.string(), slotSchema, z.boolean()]),
     response: modelSlotsViewSchema,
   },
+  "inf:models:simple-only:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    /** key, on - keeps one offering to simple work, or lets it go. */
+    request: z.tuple([z.string(), z.boolean()]),
+    response: modelSlotsViewSchema,
+  },
   "inf:models:speed:set": {
     effect: "change",
     surface: "core",

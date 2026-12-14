@@ -716,6 +716,7 @@ describe("ipc contract", () => {
       "inf:models:reasoning:set",
       "inf:models:slots",
       "inf:models:slots:reset",
+      "inf:models:simple-only:set",
       "inf:models:slots:set",
       "inf:models:speed:set",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.

@@ -183,6 +183,7 @@ export function ModelLevels({
   isPinned,
   onTogglePin,
   onSetSlotMembership,
+  onSetSimpleOnly,
   onSetReasoning,
   onSetSpeed,
 }: {
@@ -195,6 +196,8 @@ export function ModelLevels({
   /** Resolves false when the write was refused, so a move stops after its first half. */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  /** Keeps one model to simple work, or lets it go (docs/routing.md, "Simple work only"). */
+  onSetSimpleOnly?: (key: string, on: boolean) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -630,6 +633,19 @@ export function ModelLevels({
           })}
         </fieldset>
         <SpeedControl model={model} onSave={onSetSpeed} />
+        {onSetSimpleOnly && (
+          <div className="fm-models-panel-row">
+            <div>
+              <span>{m.settingsLevelsSimpleOnly()}</span>
+              <span>{m.settingsLevelsSimpleOnlyNote()}</span>
+            </div>
+            <Switch
+              checked={model.simpleOnly === true}
+              aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.label })}
+              onChange={() => void onSetSimpleOnly(key, model.simpleOnly !== true)}
+            />
+          </div>
+        )}
         <div className="fm-models-panel-row">
           <div>
             <span>

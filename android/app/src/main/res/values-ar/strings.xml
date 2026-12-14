@@ -6705,6 +6705,10 @@
     <string name="settingsLevelsRemoveAllLine">يتوقف عن تولي %1$s فورًا.</string>
     <string name="settingsLevelsRemoveAllNone">ليس في أي مستوى.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">الإزالة من %1$s فقط</string>
+    <string name="settingsLevelsSimpleOnly">أعمال بسيطة فقط</string>
+    <string name="settingsLevelsSimpleOnlyLabel">حصر %1$s في الأعمال البسيطة</string>
+    <string name="settingsLevelsSimpleOnlyNote">يضع هذا النموذج في المستوى «بسيطة» فقط. ترفضه المستويات «عادية» و«صعبة» و«ممتاز»، وتتجاوزه أي مهمة تتراجع إلى «بسيطة». ويظل النموذج المثبّت أو الذي تسمّيه متاحًا.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">تم ضبط %1$s على «أعمال بسيطة فقط»، لذا يمكن وضعه في «بسيطة» فقط. أوقف «أعمال بسيطة فقط» من لوحته في لوحة النماذج لوضعه في «عادية» أو «صعبة» أو «ممتاز».</string>
     <string name="settingsLevelsTurnOff">إلغاء التثبيت</string>
     <string name="settingsLevelsTurnOffLabel">إلغاء تثبيت %1$s</string>
     <string name="settingsLevelsUsedAt">يتولى %1$s.</string>

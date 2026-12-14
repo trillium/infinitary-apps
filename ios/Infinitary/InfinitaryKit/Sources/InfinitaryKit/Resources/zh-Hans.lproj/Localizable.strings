@@ -5127,6 +5127,10 @@
 "settingsLevelsRemoveAllLine" = "立即停止处理%1$@。";
 "settingsLevelsRemoveAllNone" = "它不在任何级别中。";
 "settingsLevelsRemoveFromLevelOnly" = "仅从 %1$@ 中移除";
+"settingsLevelsSimpleOnly" = "仅限简单工作";
+"settingsLevelsSimpleOnlyLabel" = "将 %1$@ 限定为简单工作";
+"settingsLevelsSimpleOnlyNote" = "仅把此模型放在“简单”。“普通”“困难”“顶级”会拒绝它，退回到“简单”的请求也会跳过它。已置顶或你指定名称的模型仍可使用它。";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ 已设为仅限简单工作，只能放在“简单”。要放到“普通”“困难”或“顶级”，请在模型看板的该模型面板中关闭“仅限简单工作”。";
 "settingsLevelsTurnOff" = "取消固定";
 "settingsLevelsTurnOffLabel" = "取消固定 %1$@";
 "settingsLevelsUsedAt" = "处理%1$@。";

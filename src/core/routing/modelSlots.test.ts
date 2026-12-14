@@ -1008,3 +1008,81 @@ describe("per-offering, served-level reasoning choices", () => {
     db.close();
   });
 });
+
+describe("ModelSlots - Simple work only (docs/routing.md)", () => {
+  const free = { provider: "fm-custom-0123456789abcdef", id: "gemma-free" };
+  const freeKey = offeringKey(free);
+  const custom: AccountModels = {
+    accountId: "acct-custom",
+    accountLabel: "local",
+    providerId: free.provider,
+    models: [free],
+  };
+
+  it("places a model only at Simple, and refuses Normal, Hard and Premium with where to change it", () => {
+    const { slots } = build([custom]);
+    slots.reconcile();
+    slots.setSlotMembership(freeKey, "medium", true);
+    slots.setSimpleOnly(freeKey, true);
+    expect(slots.slotsOf(free)).toEqual(["low"]);
+    for (const level of ["medium", "high", "premium"] as const) {
+      expect(() => slots.setSlotMembership(freeKey, level, true), level).toThrow(
+        /Simple work only in its panel on the Models board/,
+      );
+    }
+    expect(slots.slotsOf(free)).toEqual(["low"]);
+    expect(slots.view().models[0]).toMatchObject({ slots: ["low"], simpleOnly: true });
+  });
+
+  it("moves a placed model to Simple when the fact goes on, and leaves it where it was when it goes off", () => {
+    const { slots } = build([custom]);
+    slots.reconcile();
+    slots.setSlotMembership(freeKey, "high", true);
+    slots.setSimpleOnly(freeKey, true);
+    expect(slots.slotsOf(free)).toEqual(["low"]);
+    slots.setSimpleOnly(freeKey, false);
+    slots.setSlotMembership(freeKey, "medium", true);
+    expect(slots.slotsOf(free)).toEqual(["low", "medium"]);
+    expect(slots.view().models[0]?.simpleOnly).toBeUndefined();
+  });
+
+  it("places a model kept to simple work at Simple when it is first served, and a seen one stays where it is", () => {
+    const { slots, setAccounts } = build([]);
+    slots.setSimpleOnly(freeKey, true);
+    setAccounts([custom]);
+    slots.reconcile();
+    expect(slots.slotsOf(free)).toEqual(["low"]);
+    slots.setSlotMembership(freeKey, "low", false);
+    slots.reconcile();
+    expect(slots.slotsOf(free)).toEqual([]);
+  });
+
+  it("tags its rows for the ladder at Simple only, even when the record holds more", () => {
+    const { slots, settings } = build([custom]);
+    slots.reconcile();
+    settings.setModelSlots({
+      ...settings.getModelSlots(),
+      assignments: { [freeKey]: ["high", "low"] },
+      simpleOnly: [freeKey],
+    });
+    expect(slots.routable([free]).models).toEqual([{ ...free, slot: "low", simpleOnly: true }]);
+  });
+
+  it("keeps the record an older build opens: slots only, the fact an older build drops", () => {
+    const { slots, settings } = build([custom]);
+    slots.reconcile();
+    slots.setSlotMembership(freeKey, "low", true);
+    slots.setSimpleOnly(freeKey, true);
+    const saved = settings.getModelSlots();
+    expect(saved.version).toBe(1);
+    expect(saved.assignments[freeKey]).toEqual(["low"]);
+    expect(saved.simpleOnly).toEqual([freeKey]);
+  });
+
+  it("forgets the fact with its provider", () => {
+    const { slots, settings } = build([custom]);
+    slots.setSimpleOnly(freeKey, true);
+    slots.forgetProvider(free.provider);
+    expect(settings.getModelSlots().simpleOnly).toBeUndefined();
+  });
+});

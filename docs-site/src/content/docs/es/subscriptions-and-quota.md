@@ -296,6 +296,13 @@ Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamie
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.
 
+### Limitar un modelo al trabajo simple
+
+Activa **Solo trabajo simple** en la línea de un modelo dentro de su conexión, o en su panel del tablero **Modelos**, para limitarlo a tus tareas más sencillas, como un modelo gratuito en tu propio ordenador.
+El tablero lo coloca entonces solo en **Simple** y lo rechaza en **Normal**, **Difícil** y **Premium**, indicando dónde desactivarlo.
+Cuando una tarea **Normal** o **Premium** cae a **Simple**, tu tripulación omite ese modelo; un modelo que fijes o nombres sigue llegando a él.
+Desactívalo en cualquiera de los dos sitios para volver a colocar el modelo donde quieras.
+
 ### Los certificados de tu organización {#your-organizations-certificates}
 
 Si el servidor de tu organización usa un certificado de su propia autoridad de certificación, **Guardar** indica que no se pudo verificar el certificado del servidor y muestra **Certificados de la organización**.

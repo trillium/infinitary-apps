@@ -246,6 +246,10 @@ export const REQUEST_COPY = {
     fallback: "Could not save model slots. Please try again.",
     prefix: "Could not save model slots: ",
   },
+  "inf:models:simple-only:set": {
+    fallback: "Could not save Simple work only. Please try again.",
+    prefix: "Could not save Simple work only: ",
+  },
   "inf:models:slots:reset": {
     fallback: "Could not reset model slots. Please try again.",
     prefix: "Could not reset model slots: ",

@@ -203,6 +203,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
    Off = in no slot.
    The fallback ladder is slotted → starter map virtually → every listed model at medium → the whole signed-in pool: a shortlist is a preference, never a way to brick routing.
    Pins bypass it - naming a model is its own placement.
+   **Simple work only** (`ModelSlotsState.simpleOnly`, keyed provider/id like every other field, so any provider's model may carry it): while it is on, the board places the model only at Simple (saved value `low`, `SIMPLE_ONLY_SLOT`) and `setSlotMembership` refuses Normal, Hard and Premium with the catalog line `settingsLevelsSimpleOnlyRefusal`, which names the model's panel on the Models board as the place to turn it off.
+   Turning it on moves a placed model to Simple and leaves one in no level out; a model first served while it is on (`reconcile`) is placed at Simple, as the starter map would place a newcomer, and keeps today's ranking there: a paid model with an allowance reading ranks ahead, and models no allowance is read for take turns.
+   `ModelSlots.routable` tags each row of such a model (`SlottedRef.simpleOnly`), and `route()` skips it when a request above Simple falls to Simple (`BUCKET_FALLBACK` lets Normal and Premium fall there, Hard never does), adding `skipped <provider/id>: kept to simple work, and this <level> request fell to simple` to the routing reasons and `skipped: kept to simple work` to the candidate's status.
+   A Simple request, a pin and a model a person names (`override_model_id`) still reach it, and the first mate's automatic pick never chooses a custom model whatever the fact says.
+   The switch is `Simple work only` in the model's panel on the board and on a checked custom model's line (`inf:models:simple-only:set`); it is reachable from the keyboard like every switch.
    Per-account control is the account's pause, not a second toggle.
    Every skip and every rung lands in `routing_decisions` / `account_decisions`; never quiet it.
  - **The tier itself** is COMPUTED from the work's SHAPE, never judged (captain-approved 2026-09-18, `fm3000-intelligence-bucket-routing-s1/report.md`).

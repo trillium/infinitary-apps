@@ -6114,6 +6114,10 @@
     <string name="settingsLevelsRemoveAllLine">Ele deixa de executar %1$s imediatamente.</string>
     <string name="settingsLevelsRemoveAllNone">Ele não está em nenhum nível.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Remover só de %1$s</string>
+    <string name="settingsLevelsSimpleOnly">Somente trabalho simples</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Limitar %1$s a trabalho simples</string>
+    <string name="settingsLevelsSimpleOnlyNote">Coloca este modelo somente em Simples. Normal, Difícil e Premium o recusam, e um pedido que cai para Simples o ignora. Um modelo fixado ou que você nomeie ainda o alcança.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s está em Somente trabalho simples, então só pode ficar em Simples. Desative Somente trabalho simples no painel dele no quadro de modelos para colocá-lo em Normal, Difícil ou Premium.</string>
     <string name="settingsLevelsTurnOff">Desafixar</string>
     <string name="settingsLevelsTurnOffLabel">Desafixar %1$s</string>
     <string name="settingsLevelsUsedAt">Executa %1$s.</string>

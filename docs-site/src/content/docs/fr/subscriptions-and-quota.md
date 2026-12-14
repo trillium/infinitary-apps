@@ -296,6 +296,13 @@ Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonn
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.
 
+### Limiter un modèle au travail simple
+
+Activez **Travail simple uniquement** sur la ligne d’un modèle dans sa connexion, ou dans son panneau du tableau **Modèles**, pour le réserver à vos tâches les plus simples, comme un modèle gratuit sur votre propre ordinateur.
+Le tableau ne le place alors qu’en **Simple** et le refuse en **Normale**, **Difficile** et **Premium**, en indiquant où le désactiver.
+Lorsqu’une tâche **Normale** ou **Premium** retombe en **Simple**, votre équipage ignore ce modèle ; un modèle que vous épinglez ou nommez l’atteint toujours.
+Désactivez-le à l’un des deux endroits pour pouvoir de nouveau le placer n’importe où.
+
 ### Les certificats de votre organisation {#your-organizations-certificates}
 
 Si le serveur de votre organisation utilise un certificat de sa propre autorité de certification, **Enregistrer** indique que le certificat du serveur n’a pas pu être vérifié et affiche **Certificats de l’organisation**.

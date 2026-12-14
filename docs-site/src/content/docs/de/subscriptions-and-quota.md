@@ -296,6 +296,13 @@ Nennt der Server gar keine Größen, bietet ein Modell, dessen Denkaufwand-Profi
 **Speichern** prüft jedes Modell, bevor deine Crew es nutzen kann.
 Danach wählst du auf der **Modelltafel**, ob deine Crew diese Modelle nutzt.
 
+### Ein Modell auf einfache Arbeit beschränken
+
+Schalte **Nur einfache Arbeit** in der Zeile eines Modells in seiner Verbindung oder in seinem Bereich auf der **Modelltafel** ein, um es auf deine einfachsten Aufgaben zu beschränken, etwa ein kostenloses Modell auf deinem eigenen Computer.
+Die Tafel setzt dieses Modell dann nur auf **Einfach** und lehnt **Normal**, **Schwer** und **Premium** dafür ab; dabei steht, wo du den Schalter ausschaltest.
+Fällt eine **Normal**- oder **Premium**-Aufgabe auf **Einfach** zurück, überspringt deine Crew dieses Modell; ein angeheftetes oder von dir genanntes Modell erreicht sie weiterhin.
+Schalte es an einer der beiden Stellen aus, um das Modell wieder überall zu platzieren.
+
 ### Die Zertifikate deiner Organisation {#your-organizations-certificates}
 
 Nutzt der Server deiner Organisation ein Zertifikat ihrer eigenen Zertifizierungsstelle, meldet **Speichern**, dass das Zertifikat des Servers nicht überprüft werden konnte, und zeigt **Zertifikate der Organisation**.

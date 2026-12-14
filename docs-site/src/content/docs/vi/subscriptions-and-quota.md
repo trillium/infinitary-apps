@@ -296,6 +296,13 @@ Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy lu
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
 
+### Giới hạn một mô hình ở việc đơn giản
+
+Bật **Chỉ việc đơn giản** ở dòng của mô hình trong kết nối của nó, hoặc trong bảng của mô hình trên bảng **Mô hình**, để chỉ dùng nó cho các việc đơn giản nhất, chẳng hạn mô hình miễn phí trên máy của bạn.
+Bảng khi đó chỉ đặt mô hình này ở **Đơn giản** và từ chối **Thường**, **Khó** và **Cao cấp** cho nó, đồng thời nói nơi tắt công tắc.
+Khi một việc **Thường** hoặc **Cao cấp** rơi xuống **Đơn giản**, thủy thủ đoàn bỏ qua mô hình này; mô hình bạn ghim hoặc nêu tên vẫn dùng được.
+Tắt ở một trong hai nơi để lại đặt mô hình ở bất cứ đâu.
+
 ### Chứng chỉ của tổ chức bạn {#your-organizations-certificates}
 
 Nếu máy chủ của tổ chức bạn dùng chứng chỉ do cơ quan cấp chứng chỉ riêng của tổ chức cấp, **Lưu** sẽ báo không xác minh được chứng chỉ của máy chủ và hiện **Chứng chỉ tổ chức**.

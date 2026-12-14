@@ -4,7 +4,7 @@ import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Badge, Button, StatusDot } from "../design";
+import { Badge, Button, StatusDot, Switch } from "../design";
 import { BudgetLine, BudgetSheet, openBudgetSheet, useBudgetSheet } from "../settings/BudgetSheet";
 import { SpendLine } from "./AccountSpend";
 import { CustomAllowance, CustomReaderTag } from "./CustomAllowance";
@@ -100,6 +100,7 @@ export function CustomConnection({
   useOn,
   disconnect,
   firstmate,
+  simpleOnly,
   crewUse,
   budget,
   children,
@@ -133,6 +134,14 @@ export function CustomConnection({
   disconnect: { warning: string; label: string; run: () => void };
   /** The first mate's own computer's Firstmate choice for one model. */
   firstmate?: (model: CustomApiView["models"][number], running: boolean) => React.ReactNode;
+  /**
+   * The first mate's computer's Simple work only choice for one checked model
+   * (docs/routing.md, "Simple work only"); absent where the model is not placed here.
+   */
+  simpleOnly?: {
+    on: (model: CustomApiView["models"][number]) => boolean;
+    set: (model: CustomApiView["models"][number], on: boolean) => void;
+  };
   crewUse: string;
   /**
    * Saves or removes its spending budget (docs/custom-api.md, "A spending
@@ -321,6 +330,16 @@ export function CustomConnection({
               checkedFind={model.checked && model.reasoningChoice === "find"}
             />
             {model.checkedOnHome && <CustomCheckedOnHome home={home.this} />}
+            {simpleOnly && model.checked && (
+              <div className="fm-custom-simple-only">
+                <Switch
+                  checked={simpleOnly.on(model)}
+                  aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.name ?? model.id })}
+                  onChange={() => simpleOnly.set(model, !simpleOnly.on(model))}
+                />
+                <span>{m.settingsLevelsSimpleOnly()}</span>
+              </div>
+            )}
           </span>
           <span className="fm-custom-status">
             <StatusDot
@@ -521,6 +540,7 @@ export function CustomApiAccountsSection() {
   }>();
   const computers = useDeviceSignIns();
   const [file, setFile] = useState<CustomApiFileView>();
+  const [simpleOnlyKeys, setSimpleOnlyKeys] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState("");
   const refresh = useCallback(() => {
     void useShellStore.getState().loadFirstRun();
@@ -536,6 +556,17 @@ export function CustomApiAccountsSection() {
       })
       .catch(() => setError(m.accountsCustomApiListFailed()));
     window.infinitary.quota.snapshot().then(setSnapshot, () => {});
+    window.infinitary.models.slots().then(
+      (board) =>
+        setSimpleOnlyKeys(
+          new Set(
+            [...board.models, ...board.byName]
+              .filter((row) => row.simpleOnly)
+              .map((row) => `${row.provider}/${row.id}`),
+          ),
+        ),
+      () => {},
+    );
     // On its own: a home too old to read a connection file still lists every connection.
     window.infinitary.accounts.custom.file().then(setFile, () => setFile(undefined));
   }, []);
@@ -685,6 +716,14 @@ export function CustomApiAccountsSection() {
                   }}
                 />
               );
+            }}
+            simpleOnly={{
+              on: (model) => simpleOnlyKeys.has(`${provider}/${model.id}`),
+              set: (model, on) =>
+                void window.infinitary.models
+                  .setSimpleOnly(`${provider}/${model.id}`, on)
+                  .then(refresh)
+                  .catch(failed(m.accountsCustomApiChangeFailed())),
             }}
             crewUse={m.accountsCustomApiCrewUse()}
             {...(accountId

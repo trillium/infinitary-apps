@@ -1175,6 +1175,8 @@ export type FirstmateApi = {
     slots: () => Promise<ModelSlotsView>;
     /** Adds or removes one slot from an offering's membership; returns the refreshed view. */
     setSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<ModelSlotsView>;
+    /** Keeps one offering to simple work (docs/routing.md, "Simple work only"), or lets it go. */
+    setSimpleOnly: (key: string, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
     setReasoning: (
       key: string,

@@ -574,3 +574,11 @@
   color: var(--fg-2);
   border-color: var(--accent);
 }
+
+.fm-custom-simple-only {
+  align-items: center;
+  color: var(--fg-2);
+  display: inline-flex;
+  font-size: var(--text-xs);
+  gap: var(--space-2);
+}

@@ -13,9 +13,10 @@ import { ConnectorOutOfScope } from "./grants";
  * docs/connector.md, "A client of one project": a service the captain limited
  * to one project sees and presses that project's open cards and nothing else,
  * with no consent. The real store and tools run; the contract's own requests
- * are stood in by one table of cards, one board of the recorded tasks, one
- * past card of each project, a past first mate card about the project's task
- * and that task's record of the cards it showed.
+ * are stood in by one table of cards, one board of the recorded tasks, a key
+ * index that also holds a task closed before the board's week, one past card
+ * of each project and one of that older task, a past first mate card about the
+ * project's task and that task's record of the cards it showed.
  */
 
 const PICTURE = "shot-0123456789abcdef0123456789abcdef.png";
@@ -62,6 +63,22 @@ const past = {
   answers: [],
 };
 const pastOut = { ...past, id: "card-old-out", taskId: "t-out", taskKey: "OTHER-1" };
+// ACME-0 closed before the board's week, so only the key index still holds it.
+const closedLongAgo = {
+  id: "t-in-old",
+  key: "ACME-0",
+  projectId: "p-acme",
+  title: "Older",
+  status: "done",
+};
+const pastOfOldTask = {
+  ...past,
+  id: "card-older-in",
+  taskId: "t-in-old",
+  taskKey: "ACME-0",
+  title: "Older",
+  ending: { how: "chose", at: Date.parse("2026-12-13T20:00:00.000Z"), label: "Go" },
+};
 // The first mate's card about ACME-1, filed under no task.
 const pastHost = {
   id: "card-old-host",
@@ -92,7 +109,10 @@ function start(): Connector {
   const connector = new Connector({
     dataDir: dir,
     // The cards closed most recently, newest first, as the core's past list reads them.
-    host: { note: () => ({}), closedCards: (limit) => [past, pastOut].slice(0, limit) as never },
+    host: {
+      note: () => ({}),
+      closedCards: (limit) => [past, pastOut, pastOfOldTask].slice(0, limit) as never,
+    },
     raiseCard: () => {},
     withdrawCard: () => {},
   });
@@ -102,10 +122,10 @@ function start(): Connector {
         return open;
       case "inf:tasks:board":
         return board;
-      // The record's key index, which here holds the board's two tasks.
+      // The record's key index: the board's two tasks and one closed before the board's week.
       case "inf:tasks:keys": {
         const keys = (args[0] as string[]).map((one) => one.toUpperCase());
-        return board.tasks.filter((one) => keys.includes(one.key));
+        return [...board.tasks, closedLongAgo].filter((one) => keys.includes(one.key));
       }
       case "inf:cards:act":
         pressed.push({
@@ -323,7 +343,9 @@ describe("what a client reads", () => {
     expect(listed.cards.map((one: { id: string }) => one.id)).toEqual(["card-in", "card-old-in"]);
   });
 
-  it("lists only its project's cards among those closed most recently, with no task or author", async () => {
+  // Intent (docs/connector.md, "A client of one project"): the past list
+  // keeps a client's project's cards whatever their task's age, as card does.
+  it("lists only its project's cards among those closed most recently, whatever their task's age, with no task or author", async () => {
     const connector = await client();
     const listed = body(await call(connector, "cards", { past: true }));
     expect(listed.past).toEqual([
@@ -333,6 +355,13 @@ describe("what a client reads", () => {
         ended: "chose",
         chose: "Go",
         at: "2026-12-13T21:00:00.000Z",
+      },
+      {
+        id: "card-older-in",
+        title: "Older",
+        ended: "chose",
+        chose: "Go",
+        at: "2026-12-13T20:00:00.000Z",
       },
     ]);
   });

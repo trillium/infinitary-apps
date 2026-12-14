@@ -87,7 +87,7 @@ The host enforces the limit, never the program's own care:
 - `Connector` lists and `ConnectorTools.call` serves only `CLIENT_TOOLS`: `card`, `cards`, `card_media`, `choose` and `done`.
   Its `holds` answers false for every consent kind, so it is never given a grant.
 - An open card is read through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board; a past card is read through `pastOf`, which reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
-  `cards` with `past` lists, through `closedOf`, only the cards whose task is a task of the project on the board.
+  `cards` with `past` lists, through `closedOf`, only the cards `pastOf` would keep, reading their tasks from the key index in one read.
   `cards` with a task lists only a task of the project and, of its cards, only the open ones `cards(service)` keeps and the past ones `pastOf` keeps; another project's task is refused in the same words as a key no task has.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.

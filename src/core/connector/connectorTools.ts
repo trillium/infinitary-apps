@@ -562,13 +562,33 @@ export class ConnectorTools {
     return task?.id === past.taskId && task.projectId === project ? past : null;
   }
 
-  /** The cards closed most recently, newest first; for a client, those of its project's tasks among them. */
+  /**
+   * The cards closed most recently, newest first; for a client, only those
+   * `pastOf` keeps. Their tasks come from the key index in one read, so a
+   * card whose task closed before the board's week is still its project's.
+   */
   private async closedOf(service: string, limit: number): Promise<PastCard[]> {
     const closed = this.host.closedCards?.(limit) ?? [];
     const project = this.projectOf(service);
     if (project === undefined) return closed;
-    const tasks = await this.tasksIn(project);
-    return closed.filter((one) => one.taskId !== undefined && tasks.has(one.taskId));
+    const keys = [
+      ...new Set(
+        closed.flatMap((one) =>
+          one.taskId !== undefined &&
+          one.taskKey !== undefined &&
+          KEYS_REQUEST.safeParse([[one.taskKey]]).success
+            ? [one.taskKey.toUpperCase()]
+            : [],
+        ),
+      ),
+    ];
+    if (keys.length === 0) return [];
+    const found = (await this.host.dispatch("inf:tasks:keys", [keys])) as TaskRow[];
+    const byKey = new Map(found.map((task) => [task.key.toUpperCase(), task]));
+    return closed.filter((one) => {
+      const task = one.taskKey === undefined ? undefined : byKey.get(one.taskKey.toUpperCase());
+      return task !== undefined && task.id === one.taskId && task.projectId === project;
+    });
   }
 
   private async openCard(id: string, service: string): Promise<Card> {

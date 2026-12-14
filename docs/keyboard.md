@@ -798,14 +798,14 @@ Each word can match the title, project, task key or author.
 Card rows show the title, project (or First mate for its own cards), task key if there is one, and whether the card is shown, new, put aside or in another project.
 Rows follow the pager's order, then the put-aside cards by newest creation, then cards held by the project focus.
 Enter or a click closes search and focuses the card, bringing it back from aside or letting it through without changing project focus (`focusCard`).
+A put-aside card in a read-only view still matches but says why it cannot come back.
+If a selected result disappears while either search is open, Enter does not open another result in its place.
+Select a new result or change the query to continue.
 
 While the top bar's project pill shows, **Projects** follows the window's commands and the first mates, before the cards: Focus on <name> for each project the pill offers, in its order, with the project's key under it (`projectSearchRows`, `src/renderer/src/app/projectSearchRows.ts`).
 A row is found by its words, filter by project, focus, its name and its key, the way a command is, or by its name's letters in order with anything between them, so "filter by project qlab" finds quota-lab (`holdsInOrder`, the captain's "a VSCode fuzzy search eg command K 'filter by project <name>'").
 The letters-in-order match reads only a project's name, since a few letters in order would find most of the window's long command labels too, and the rows whose words hold every typed word come before the ones only that match found, so Enter takes the closer match.
 Enter or a click focuses the window on that project as a pick in the pill's row does (`projectFocus.pick`); the focused project's row says "It is focused now" and runs nothing.
-A put-aside card in a read-only view still matches but says why it cannot come back.
-If a selected result disappears while either search is open, Enter does not open another result in its place.
-Select a new result or change the query to continue.
 
 **Go to a card** opens the same dialog as **Search open cards**, with all open cards and no commands before you type; it has no default key and refuses if no cards are open.
 While it is open its keys reach nothing underneath, and the window's other commands refuse ("Command search is open").

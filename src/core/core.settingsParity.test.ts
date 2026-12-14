@@ -1081,8 +1081,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   // The approved plan for moving the window by voice: `infinitary-axi window
-  // run` asks this computer's own window as a window ask, and the core says no
-  // to a close or an edit before the window is asked at all.
+  // run` asks this computer's own window as a window ask.
   // docs/keyboard.md, "From outside the window": every catalog command runs as its key would, a
   // press and a state change included, and the window says whether it can; only a name that is no
   // command is refused before the window is asked.

@@ -191,7 +191,7 @@ export function phoneSentRowControls(core: Core) {
       );
       // FORK-26's reply tiles: the conversation message's turn is credited with an act on the past card. Showing and
       // answering one more card here, beside the oldest message below, made the sheet draw the last turn's rounds
-      // instead of its page once the computer went out of reach; either one alone did not.
+      // instead of its page once the computer went out of reach; either one alone did not. FORK-504 owns that drop.
       const tiled = { title: past.title };
       const tiledId = pastId;
       const conversation = { words: "Both entrances, and the build log from this morning." };

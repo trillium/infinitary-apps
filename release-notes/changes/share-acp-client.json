@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-acp-client",
+      "reason": "Move the Agent Client Protocol client, its tool server and its readings out of the Antigravity folder so a second program can share them; nothing a person sees changes."
+    }
+  ]
+}

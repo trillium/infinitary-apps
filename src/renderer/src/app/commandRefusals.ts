@@ -25,6 +25,7 @@ import {
 import {
   changesOff,
   changesOffWords,
+  homeTakesSnooze,
   isView,
   updateThereWords,
   waitsForUpdate,
@@ -163,6 +164,7 @@ function snoozeRefusal(s: RefusalState, choice?: SnoozeChoice): string | null {
   const entry = shownEntry(s);
   if (!entry || isHeldEntry(entry) || entry.ended) return m.refuseOnlyAnOpenCardCanBeSnoozed();
   if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
+  if (isView(s.thisMac) && !homeTakesSnooze(s.thisMac)) return updateThereWords(s.thisMac);
   if (choice === "tonight") {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (!snoozeOffered(Date.now(), zone).includes("tonight"))

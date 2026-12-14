@@ -49,7 +49,9 @@ import {
   changesOffWords,
   doneThereWords,
   fileOtherMacWords,
+  homeTakesSnooze,
   isView,
+  updateThereWords,
 } from "../devices/viewWords";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { openReaderSheet } from "../settings/AllowanceReaderSheet";
@@ -978,6 +980,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       set({ snoozeMenu: null });
       try {
         if (changesOff(mac) && isView(mac)) throw new Error(changesOffWords(mac));
+        if (isView(mac) && !homeTakesSnooze(mac)) throw new Error(updateThereWords(mac));
         noteCardPress([cardId]);
         const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const result = await window.infinitary.cards.snooze(cardId, { choice, zone });

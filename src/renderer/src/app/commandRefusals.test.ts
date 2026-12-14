@@ -738,6 +738,17 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.snooze", { ...HOME, thisMac: view }, CLEAR)).toBe(
       "Changes are off until Mac mini is back",
     );
+    // A view whose home lacks card-snooze offers none, and says to update there.
+    expect(
+      commandRefusal("cards.snooze", { ...HOME, thisMac: { ...view, contact: "in-reach" } }, CLEAR),
+    ).toBe("Update Infinitary on Mac mini to do this from here.");
+    expect(
+      commandRefusal(
+        "cards.snooze",
+        { ...HOME, thisMac: { ...view, contact: "in-reach", cardSnooze: true } },
+        CLEAR,
+      ),
+    ).toBeNull();
     // Tonight is offered from 4:00 AM until 8:00 PM, whatever the zone.
     vi.useFakeTimers();
     try {

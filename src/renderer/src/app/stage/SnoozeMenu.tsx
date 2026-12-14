@@ -3,6 +3,7 @@ import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect } from "react";
 import { PointMenu } from "../../design/core/PointMenu";
+import { homeTakesSnooze } from "../../devices/viewWords";
 import { useShellStore } from "../store";
 
 const LABELS: Record<SnoozeChoice, () => string> = {
@@ -60,7 +61,8 @@ export function SnoozeMenu() {
 /** The time menu opens at a press, else over the corner's minus, else mid-window; a held entry or ended card takes none. */
 export function useSnoozeOpener(card: { id: string; ended?: unknown; held: boolean } | undefined) {
   const openSnoozeMenu = useShellStore((s) => s.openSnoozeMenu);
-  const snoozable = Boolean(card && !card.held && !card.ended);
+  const homeSnoozes = useShellStore((s) => homeTakesSnooze(s.thisMac));
+  const snoozable = Boolean(card && !card.held && !card.ended && homeSnoozes);
   const openSnooze = (at?: { x: number; y: number }) => {
     if (!card || !snoozable) return;
     const minus = document

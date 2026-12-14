@@ -1,4 +1,4 @@
-import { CARD_NOTE_PLACES } from "@core/connection/cardCompatibility";
+import { CARD_NOTE_PLACES, CARD_SNOOZE } from "@core/connection/cardCompatibility";
 import { contractChange, listsChange } from "@core/connection/contractChanges";
 import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { homeTakesChoiceAttachments } from "@shared/choiceCarried";
@@ -20,6 +20,7 @@ export type HomeCardReads = Pick<
   | "seenUpdates"
   | "cardDrafts"
   | "screens"
+  | "cardSnooze"
 >;
 
 /**
@@ -40,5 +41,6 @@ export function homeCardReads(
     ...(readsSeenUpdate(version ?? undefined, changes ?? undefined) ? { seenUpdates: true } : {}),
     ...(listsChange(changes, CARD_DRAFTS_CHANGE) ? { cardDrafts: true } : {}),
     ...(listsChange(changes, SCREENS_CHANGE) ? { screens: true } : {}),
+    ...(listsChange(changes, CARD_SNOOZE) ? { cardSnooze: true } : {}),
   };
 }

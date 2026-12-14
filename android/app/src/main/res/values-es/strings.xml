@@ -1020,7 +1020,6 @@
     <string name="cardLeaveHide">Ocultar</string>
     <string name="cardLeaveHidePanelRest">Ocultar · la vista sigue disponible</string>
     <string name="cardLeaveHideRest">Ocultar · la tarea sigue</string>
-    <string name="cardLinkChoose">¿Qué enlace quieres abrir?</string>
     <string name="cardLinkGone">Esa tarjeta ya no está.</string>
     <string name="cardLinkRefused">Infinitary no abrió esta dirección</string>
     <string name="cardLinkRefusedDismiss">Descartar</string>

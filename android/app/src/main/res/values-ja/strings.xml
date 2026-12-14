@@ -930,7 +930,6 @@
     <string name="cardLeaveHide">隠す</string>
     <string name="cardLeaveHidePanelRest">隠す · ビューは引き続き使えます</string>
     <string name="cardLeaveHideRest">隠す · タスクは続行します</string>
-    <string name="cardLinkChoose">どのリンクを開きますか？</string>
     <string name="cardLinkGone">そのカードはもうありません。</string>
     <string name="cardLinkRefused">Infinitary はこのアドレスを開きませんでした</string>
     <string name="cardLinkRefusedDismiss">閉じる</string>

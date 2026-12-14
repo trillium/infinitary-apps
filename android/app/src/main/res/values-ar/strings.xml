@@ -1155,7 +1155,6 @@
     <string name="cardLeaveHide">إخفاء</string>
     <string name="cardLeaveHidePanelRest">إخفاء · يبقى العرض متاحًا</string>
     <string name="cardLeaveHideRest">إخفاء · تستمر المهمة</string>
-    <string name="cardLinkChoose">أي رابط تريد فتحه؟</string>
     <string name="cardLinkGone">لم تعد هذه البطاقة موجودة.</string>
     <string name="cardLinkRefused">لم يفتح Infinitary هذا العنوان</string>
     <string name="cardLinkRefusedDismiss">تجاهل</string>

@@ -975,7 +975,6 @@
     <string name="cardLeaveHide">Ausblenden</string>
     <string name="cardLeaveHidePanelRest">Ausblenden · die Ansicht bleibt verfügbar</string>
     <string name="cardLeaveHideRest">Ausblenden · die Aufgabe geht weiter</string>
-    <string name="cardLinkChoose">Welchen Link soll ich öffnen?</string>
     <string name="cardLinkGone">Diese Karte gibt es nicht mehr.</string>
     <string name="cardLinkRefused">Infinitary hat diese Adresse nicht geöffnet</string>
     <string name="cardLinkRefusedDismiss">Ausblenden</string>

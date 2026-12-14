@@ -843,7 +843,6 @@ object PhoneMessages {
     fun `cardLeaveHide`(): String = PhoneWords.format("cardLeaveHide", listOf())
     fun `cardLeaveHidePanelRest`(): String = PhoneWords.format("cardLeaveHidePanelRest", listOf())
     fun `cardLeaveHideRest`(): String = PhoneWords.format("cardLeaveHideRest", listOf())
-    fun `cardLinkChoose`(): String = PhoneWords.format("cardLinkChoose", listOf())
     fun `cardLinkGone`(): String = PhoneWords.format("cardLinkGone", listOf())
     fun `cardLinkRefused`(): String = PhoneWords.format("cardLinkRefused", listOf())
     fun `cardLinkRefusedDismiss`(): String = PhoneWords.format("cardLinkRefusedDismiss", listOf())

@@ -1065,7 +1065,6 @@
     <string name="cardLeaveHide">Скрыть</string>
     <string name="cardLeaveHidePanelRest">Скрыть · вид остаётся доступен</string>
     <string name="cardLeaveHideRest">Скрыть · задача продолжается</string>
-    <string name="cardLinkChoose">Какую ссылку открыть?</string>
     <string name="cardLinkGone">Этой карточки больше нет.</string>
     <string name="cardLinkRefused">Infinitary не открыл этот адрес</string>
     <string name="cardLinkRefusedDismiss">Закрыть</string>

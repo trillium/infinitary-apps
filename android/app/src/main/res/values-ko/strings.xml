@@ -930,7 +930,6 @@
     <string name="cardLeaveHide">숨기기</string>
     <string name="cardLeaveHidePanelRest">숨기기 · 보기는 계속 쓸 수 있어요</string>
     <string name="cardLeaveHideRest">숨기기 · 작업은 계속돼요</string>
-    <string name="cardLinkChoose">어떤 링크를 열까요?</string>
     <string name="cardLinkGone">그 카드는 더 이상 없어요.</string>
     <string name="cardLinkRefused">Infinitary가 이 주소를 열지 않았어요</string>
     <string name="cardLinkRefusedDismiss">닫기</string>

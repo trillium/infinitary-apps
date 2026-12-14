@@ -35,6 +35,7 @@ export const MAC_UNIT_FILES = [
   "src/core/devices/remoteLoginUpdate.test.ts",
   "src/core/devices/joinCommand.test.ts",
   "src/core/devices/computerUpdate.test.ts",
+  "src/core/devices/macDownloadOwnStat.test.ts",
   // The automatic fseventsd restart's reader and its program: the reader answers nothing off
   // macOS, and the program is built only on a Mac (scripts/build-load-supervisor.ts).
   "src/core/placed/fseventsdAutoRestart.integration.test.ts",

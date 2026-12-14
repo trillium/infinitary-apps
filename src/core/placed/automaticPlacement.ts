@@ -460,10 +460,10 @@ export class AutomaticPlacement {
           model,
           // The home starts a task with no routed model on its runtime default;
           // a computer that runs work refuses one (`CrewStarts.startTask`). A
-          // limit that keeps every model from the task holds it at home too,
-          // as a This computer start is held (`heldWithNoModel`).
-          runtimeDefault:
-            computer.computerId === null && !model?.result.useWhenOnly && !model?.result.useOnOnly,
+          // limit that keeps every model from the task - Use when, Use on or
+          // the crew's approval mode - holds it at home too, as a This
+          // computer start is held (`heldWithNoModel`).
+          runtimeDefault: computer.computerId === null && !(model && routeLimit(model.result)),
         };
       });
       // With the use off, no kept answer counts: today's rules choose alone.

@@ -837,7 +837,11 @@ export function StackedCard({
                   fields={secretAsk.fields}
                   drop={
                     secretAsk.drop
-                      ? { pass: secretAsk.pass, template: Boolean(secretAsk.template), local: !isView(thisMac) }
+                      ? {
+                          pass: secretAsk.pass,
+                          template: Boolean(secretAsk.template),
+                          local: !isView(thisMac),
+                        }
                       : undefined
                   }
                   disabled={Boolean(pending) || offWords !== null}

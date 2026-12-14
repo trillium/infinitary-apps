@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, stat, symlink, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, stat, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
@@ -7,7 +7,13 @@ import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { SecretAskEnded } from "./asks";
 import { askTemplate, envName } from "./askTemplate";
-import { DROP_FILE_MAX_BYTES, dropValues, matchesMark, partialName, readDropFile } from "./dropRead";
+import {
+  DROP_FILE_MAX_BYTES,
+  dropValues,
+  matchesMark,
+  partialName,
+  readDropFile,
+} from "./dropRead";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
@@ -81,9 +87,9 @@ const SECRETS = [
 
 describe("dropped file parts", () => {
   it("skips dot files and partial downloads, and matches a file mark by its name", () => {
-    expect(["a.env", ".hidden", "k.p8.crdownload", "k.part", "x~", "k.download"].map(partialName)).toEqual(
-      [false, true, true, true, true, true],
-    );
+    expect(
+      ["a.env", ".hidden", "k.p8.crdownload", "k.part", "x~", "k.download"].map(partialName),
+    ).toEqual([false, true, true, true, true, true]);
     expect(matchesMark("AuthKey_*.p8", "AuthKey_ABC123.p8")).toBe(true);
     expect(matchesMark("AuthKey_*.p8", "AuthKey_ABC123.p8.bak")).toBe(false);
     expect(matchesMark("a.b", "axb")).toBe(false);
@@ -122,7 +128,9 @@ describe("dropped file parts", () => {
     // Two waiting secrets and no mark that fits: it cannot tell which one the file is for.
     expect(dropValues(Buffer.from("plain"), "other.txt", fields)).toEqual({ refused: "which" });
     // A single waiting secret takes the one-line file.
-    const one = dropValues(Buffer.from(`${TOKEN}\n`), "token.txt", [fields[0] as (typeof fields)[0]]);
+    const one = dropValues(Buffer.from(`${TOKEN}\n`), "token.txt", [
+      fields[0] as (typeof fields)[0],
+    ]);
     if (!("values" in one)) throw new Error("Nothing was read.");
     expect(one.values.get("s1")?.toString()).toBe(TOKEN);
   });
@@ -138,9 +146,9 @@ describe("dropped file parts", () => {
     expect(await readDropFile(join(dir, "folder"), { settle })).toEqual({ refused: "not-a-file" });
     expect(await readDropFile(join(dir, "big.bin"), { settle })).toEqual({ refused: "too-large" });
     expect(await readDropFile(join(dir, "missing"), { settle })).toEqual({ refused: "gone" });
-    expect(await readDropFile(join(dir, "plain.env"), { owner: process.getuid?.() ?? 0, settle })).toEqual(
-      Buffer.from("A=1\n"),
-    );
+    expect(
+      await readDropFile(join(dir, "plain.env"), { owner: process.getuid?.() ?? 0, settle }),
+    ).toEqual(Buffer.from("A=1\n"));
     const other = (process.getuid?.() ?? 0) + 1;
     expect(await readDropFile(join(dir, "plain.env"), { owner: other, settle })).toEqual({
       refused: "other-owner",
@@ -164,7 +172,11 @@ describe("answering an ask with a dropped file", () => {
   it("fills the card from a file in the folder, removes it, and Save keeps it with a dropped use line", async () => {
     const f = fixture();
     expect(
-      await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS }),
+      await f.settings.askToKeep("task-a", {
+        id: "cred",
+        reason: "Charge cards",
+        secrets: SECRETS,
+      }),
     ).toEqual({ ask: "cred", state: "waiting" });
     expect(f.keepOf().drop).toBe(true);
     expect(f.keepOf().template).toBe(true);
@@ -219,7 +231,11 @@ describe("answering an ask with a dropped file", () => {
 
   it("fills a card from bytes sent by another computer's window, and its template carries no value", async () => {
     const f = fixture();
-    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: [SECRETS[0] as (typeof SECRETS)[0]] });
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
     const { pass } = f.keepOf();
     const template = await f.settings.keepFile({ pass, template: true });
     expect(template.template).toContain("STRIPE_KEY=");
@@ -235,7 +251,11 @@ describe("answering an ask with a dropped file", () => {
 
   it("refuses a spent pass", async () => {
     const f = fixture();
-    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: [SECRETS[0] as (typeof SECRETS)[0]] });
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
     const answer = await f.settings.keepFile({ pass: "not-a-pass", template: true });
     expect(answer).toEqual({ taken: false, words: SECRET_ASK_CARD_WORDS.gone });
   });

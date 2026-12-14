@@ -43,9 +43,7 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
     }, TASK);
     const [bin] = shell.path;
     if (!bin) throw new Error("The task channel supplied no command folder.");
-    const secrets = JSON.stringify([
-      { name: KEY.name, scope: KEY.scope, file: "AuthKey_*.p8" },
-    ]);
+    const secrets = JSON.stringify([{ name: KEY.name, scope: KEY.scope, file: "AuthKey_*.p8" }]);
     const asked = await promisify(execFile)(
       join(bin, SECRETS_COMMAND),
       ["ask", "--secrets", secrets, "--reason", REASON, "--id", "testflight-key"],
@@ -75,7 +73,9 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
 
     // The home made the ask's folder, 0700, under the data folder.
     const root = join(userDataDir, "secrets-drop");
-    await expect.poll(() => existsSync(root) && readdirSync(root).some((n) => !n.startsWith("."))).toBe(true);
+    await expect
+      .poll(() => existsSync(root) && readdirSync(root).some((n) => !n.startsWith(".")))
+      .toBe(true);
     const folder = join(root, readdirSync(root).filter((n) => !n.startsWith("."))[0] ?? "");
     const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
     const picture = evidence && test.info().repeatEachIndex === 0;

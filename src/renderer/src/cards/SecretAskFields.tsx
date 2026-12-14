@@ -105,8 +105,18 @@ export function SecretAskFields({
               ) : null}
             </div>
             {field.scope || field.file !== undefined ? (
-              <p style={{ margin: "0 0 6px", fontSize: "var(--text-xs)", color: "var(--fg-3)", overflowWrap: "anywhere" }}>
-                {[field.scope ? words.scope(field.scope) : "", field.file !== undefined ? words.file(field.file) : ""]
+              <p
+                style={{
+                  margin: "0 0 6px",
+                  fontSize: "var(--text-xs)",
+                  color: "var(--fg-3)",
+                  overflowWrap: "anywhere",
+                }}
+              >
+                {[
+                  field.scope ? words.scope(field.scope) : "",
+                  field.file !== undefined ? words.file(field.file) : "",
+                ]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
@@ -114,28 +124,36 @@ export function SecretAskFields({
             {field.filled ? (
               <p
                 data-secret-ask-filled={field.id}
-                style={{ margin: 0, padding: "8px 12px", border: "1px solid var(--line-2)", borderRadius: "var(--radius-m)", color: "var(--fg-1)", fontSize: "var(--text-sm)", overflowWrap: "anywhere" }}
+                style={{
+                  margin: 0,
+                  padding: "8px 12px",
+                  border: "1px solid var(--line-2)",
+                  borderRadius: "var(--radius-m)",
+                  color: "var(--fg-1)",
+                  fontSize: "var(--text-sm)",
+                  overflowWrap: "anywhere",
+                }}
               >
                 {words.dropFilled(field.filled)}
               </p>
             ) : (
-            <SecretField
-              id={id}
-              data-secret-ask-field={field.id}
-              placeholder={words.placeholder}
-              handle={(handle) => {
-                if (handle) inputs.current.set(field.id, handle);
-                else inputs.current.delete(field.id);
-              }}
-              disabled={disabled}
-              onKeyDown={(event) => {
-                if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-                event.preventDefault();
-                const next = fields[at + 1];
-                if (next) inputs.current.get(next.id)?.focus();
-                else onKeep();
-              }}
-            />
+              <SecretField
+                id={id}
+                data-secret-ask-field={field.id}
+                placeholder={words.placeholder}
+                handle={(handle) => {
+                  if (handle) inputs.current.set(field.id, handle);
+                  else inputs.current.delete(field.id);
+                }}
+                disabled={disabled}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+                  event.preventDefault();
+                  const next = fields[at + 1];
+                  if (next) inputs.current.get(next.id)?.focus();
+                  else onKeep();
+                }}
+              />
             )}
           </div>
         );
@@ -244,7 +262,12 @@ function DropStrip({
           if (file) void send(file);
         }}
       />
-      <button type="button" style={button} disabled={disabled} onClick={() => picker.current?.click()}>
+      <button
+        type="button"
+        style={button}
+        disabled={disabled}
+        onClick={() => picker.current?.click()}
+      >
         {words.dropChoose}
       </button>
       {drop.local ? (
@@ -258,7 +281,12 @@ function DropStrip({
         </button>
       ) : null}
       {drop.template ? (
-        <button type="button" style={button} disabled={disabled} onClick={() => void saveTemplate()}>
+        <button
+          type="button"
+          style={button}
+          disabled={disabled}
+          onClick={() => void saveTemplate()}
+        >
           {words.dropTemplate}
         </button>
       ) : null}

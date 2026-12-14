@@ -5054,10 +5054,28 @@ secretsAskByFirstMate
 secretsAskCheckAgain		
 secretsAskClosed		
 secretsAskDontSave		
+secretsAskDropChanged		
+secretsAskDropChoose		
+secretsAskDropExtra		
+secretsAskDropFilled	file	
+secretsAskDropNotFile		
+secretsAskDropNotRemoved		
+secretsAskDropNotText		
+secretsAskDropNote		
+secretsAskDropNothing		
+secretsAskDropShow		
+secretsAskDropTarget		
+secretsAskDropTemplate		
+secretsAskDropTitle		
+secretsAskDropTooLarge		
+secretsAskDropWaits		
+secretsAskDropWhich		
 secretsAskElsewhere		
 secretsAskEmpty		
 secretsAskEnded		
 secretsAskFields		
+secretsAskFileAny		
+secretsAskFilePattern	pattern	
 secretsAskGone		
 secretsAskHowMany		
 secretsAskHowOne		
@@ -5081,6 +5099,7 @@ secretsAskReplaceTwo	first,second
 secretsAskReplaces	version	
 secretsAskSaveMany		
 secretsAskSaveOne		
+secretsAskScope	scope	
 secretsAskSetUpKeyring		
 secretsAskStale		
 secretsAskStillLocked		
@@ -7468,6 +7487,7 @@ settingsSecretsForgottenThere	mac
 settingsSecretsHistoryExported		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
+settingsSecretsKeptFromDroppedFile		
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		

@@ -1490,6 +1490,7 @@ function secretsAskEndedWords(ended: SecretAskEnded): string {
         `${one.name}${one.place ? ` (place ${one.place})` : ""} as reference ${one.ref}, version ${one.version}`,
     )
     .join("; ");
+  // i18n-exempt: served to the asker, never shown to a person
   return `${lead}: kept in Secrets${ended.from === "file" ? " from a file the captain dropped (you never read it)" : ""}: ${kept}. Use a secret by its reference; each use still asks the captain unless a saved decision allows it. You never receive a value.`;
 }
 

@@ -75,7 +75,9 @@ export function secretAskHowProblem(input: SecretAskInput): string | undefined {
 
 /** A scope reads as one short line of text. */
 function oneLine(value: unknown): boolean {
-  return typeof value === "string" && value.trim() !== "" && value.length <= 200 && !/[\r\n]/.test(value);
+  return (
+    typeof value === "string" && value.trim() !== "" && value.length <= 200 && !/[\r\n]/.test(value)
+  );
 }
 
 /** A file mark's name pattern: a bare file name with `*` and `?`, never a path. */

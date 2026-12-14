@@ -868,11 +868,16 @@ it("leaves the drop strip, scope and file marks off the Keep offer of a view tha
     ],
   };
   const frame = JSON.stringify({
-    actions: [{ id: "pass", effect: { kind: "host", op: "secrets-keep", arg: JSON.stringify(offer) } }],
+    actions: [
+      { id: "pass", effect: { kind: "host", op: "secrets-keep", arg: JSON.stringify(offer) } },
+    ],
   });
   const read = (changes: string[]) => {
     const out = JSON.parse(
-      frameWithoutUnreadActions(frame, actionReadsFor({ protocolVersion: PROTOCOL_VERSION, changes })),
+      frameWithoutUnreadActions(
+        frame,
+        actionReadsFor({ protocolVersion: PROTOCOL_VERSION, changes }),
+      ),
     ) as { actions: { effect: { arg: string } }[] };
     return JSON.parse(out.actions[0]?.effect.arg ?? "{}");
   };

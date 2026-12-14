@@ -1714,6 +1714,7 @@ export const secretKeepFileInputSchema = z
     (input) =>
       [input.path, input.bytes, input.show, input.template].filter((one) => one !== undefined)
         .length === 1,
+    // i18n-exempt: a refusal reason for the log, never shown to a person
     { message: "Name one of a path, bytes, show or template." },
   );
 export type SecretKeepFileInput = z.infer<typeof secretKeepFileInputSchema>;

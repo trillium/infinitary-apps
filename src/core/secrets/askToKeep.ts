@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { rm } from "node:fs/promises";
+import { basename } from "node:path";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import {
@@ -11,15 +13,9 @@ import {
 } from "@shared/secrets";
 import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
-import { type KeepTrouble, keepFields } from "./askKeepLoop";
-import { askTemplate } from "./askTemplate";
-import { canonical, sha256 } from "./custody";
-import { SecretDrops } from "./secretDrops";
-import { dropValues, readDropFile } from "./dropRead";
-import { basename } from "node:path";
-import { rm } from "node:fs/promises";
 import { secretAskBody, secretAskCardId, secretAskTitle } from "./askCard";
 import { secretAskHow } from "./askHow";
+import { type KeepTrouble, keepFields } from "./askKeepLoop";
 import {
   type KeptSecret,
   type SecretAskAnswer,
@@ -31,11 +27,15 @@ import {
   type WaitingSecretAsk,
 } from "./asks";
 import { namedSecrets } from "./authority";
+import { askTemplate } from "./askTemplate";
 import { SECRET_ASK_WORDS } from "./commandWords";
 import type { CustodySetup } from "./custody";
+import { canonical, sha256 } from "./custody";
+import { dropValues, readDropFile } from "./dropRead";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
 import { OPENING_STORAGE, storageOf } from "./storageState";
+import { SecretDrops } from "./secretDrops";
 
 /** What an ask reads of Secrets' protected owner (`SecretsSettings`' own). */
 type AskOwner = { protected: ProtectedSecrets };
@@ -151,7 +151,10 @@ export class SecretAsks {
   constructor(private readonly host: AskHost) {
     this.asks = new SecretAskBook(host.options.asksFile);
     if (host.options.dropRoot)
-      this.drops = new SecretDrops(host.options.dropRoot, (key, path) => void this.ingest(key, path));
+      this.drops = new SecretDrops(
+        host.options.dropRoot,
+        (key, path) => void this.ingest(key, path),
+      );
   }
 
   /**
@@ -604,7 +607,8 @@ export class SecretAsks {
       }
     }
     const plain = kept.map(({ field: _, ...secret }) => secret);
-    const fromFile = plain.length > 0 && kept.every((one) => this.wasDropped.has(`${ask.key}:${one.field}`));
+    const fromFile =
+      plain.length > 0 && kept.every((one) => this.wasDropped.has(`${ask.key}:${one.field}`));
     for (const one of kept) this.wasDropped.delete(`${ask.key}:${one.field}`);
     if (!trouble) {
       this.endAsk(ask.key, {
@@ -661,8 +665,7 @@ export class SecretAsks {
     }
     if (input.template) return { taken: false, template: askTemplate(ask) };
     const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
-    if (!owner || !(await this.takesDrops(owner)))
-      return { taken: false, words: words.dropWaits };
+    if (!owner || !(await this.takesDrops(owner))) return { taken: false, words: words.dropWaits };
     const folder = await this.drops.open(ask.key).catch(() => undefined);
     if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
     if (input.path !== undefined) {
@@ -724,7 +727,11 @@ export class SecretAsks {
     const ask = this.asks.get(key);
     if (!ask) return SECRET_ASK_CARD_WORDS.gone;
     const base = basename(name);
-    const got = dropValues(bytes, base, ask.fields.filter((field) => !this.held.get(key)?.has(field.id)));
+    const got = dropValues(
+      bytes,
+      base,
+      ask.fields.filter((field) => !this.held.get(key)?.has(field.id)),
+    );
     if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);
     if (got.extra.length > 0) {
       for (const value of got.values.values()) value.fill(0);
@@ -758,7 +765,8 @@ export class SecretAsks {
     for (const one of this.held.get(key)?.values() ?? []) one.value.fill(0);
     this.held.delete(key);
     this.dropNotes.delete(key);
-    for (const mark of [...this.wasDropped]) if (mark.startsWith(`${key}:`)) this.wasDropped.delete(mark);
+    for (const mark of [...this.wasDropped])
+      if (mark.startsWith(`${key}:`)) this.wasDropped.delete(mark);
     void this.drops?.close(key);
   }
 

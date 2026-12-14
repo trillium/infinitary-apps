@@ -8,6 +8,8 @@ source:
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
+  "#answer-a-crewmates-ask-with-a-file":
+    "f8bb221b0db9e04b"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
@@ -92,6 +94,14 @@ Nhập hoặc dán từng giá trị vào ô ẩn mà Infinitary vẽ trên th�
 Thủy thủ nhận được tên của bí mật, không bao giờ nhận được giá trị, và mỗi lần dùng vẫn sẽ hỏi bạn.
 
 Chỉ nhập bí mật vào ô do Infinitary vẽ, không bao giờ nhập vào ô trả lời của một thẻ hay ô tin nhắn của bạn.
+
+### Trả lời yêu cầu của thành viên đội bằng một tệp {#answer-a-crewmates-ask-with-a-file}
+
+Thay vì gõ một giá trị, bạn có thể trả lời cùng thẻ đó bằng một tệp thông tin xác thực.
+Khi đó thẻ có vùng thả tệp, **Chọn tệp** và, trên máy tính nơi trợ lý thứ nhất của bạn ở, **Hiện thư mục thả tệp**.
+**Lưu mẫu** cho bạn một tệp có tên từng bí mật và những gì nó cần được phép làm, không có giá trị nào, để bạn điền.
+Thả tệp thông tin xác thực lên thẻ hoặc vào thư mục: Infinitary đọc, xóa tệp và điền vào thẻ, rồi bạn chọn **Lưu bí mật** để lưu.
+Thành viên đội không bao giờ đọc tệp hay thư mục này.
 
 ## Sao chép một giá trị {#copy-a-value}
 

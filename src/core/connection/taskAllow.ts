@@ -363,7 +363,10 @@ function plainKeepOffer(action: unknown, reads: ActionReads): unknown {
   const arg = (effect as { arg?: unknown }).arg;
   if (typeof arg !== "string") return action;
   try {
-    const offer = JSON.parse(arg) as { fields?: Record<string, unknown>[] } & Record<string, unknown>;
+    const offer = JSON.parse(arg) as { fields?: Record<string, unknown>[] } & Record<
+      string,
+      unknown
+    >;
     const { drop: _d, template: _t, ...rest } = offer;
     const plain = {
       ...rest,

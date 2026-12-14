@@ -8,6 +8,8 @@ source:
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
+  "#answer-a-crewmates-ask-with-a-file":
+    "f8bb221b0db9e04b"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
@@ -92,6 +94,14 @@ Tapez ou collez chaque valeur dans le champ masqué qu’Infinitary dessine sur 
 L’équipier reçoit le nom du secret, jamais sa valeur, et chaque utilisation vous demande toujours.
 
 Ne tapez un secret que dans un champ dessiné par Infinitary, jamais dans le champ de réponse d’une carte ni dans votre zone de message.
+
+### Répondre à la demande d'un équipier avec un fichier {#answer-a-crewmates-ask-with-a-file}
+
+Au lieu de saisir une valeur, vous pouvez répondre à la même carte avec un fichier d'identifiants.
+La carte propose alors une zone de dépôt, **Choisir un fichier** et, sur l'ordinateur où vit votre premier maître, **Afficher le dossier de dépôt**.
+**Enregistrer le modèle** vous donne un fichier avec le nom de chaque secret et ce qu'il doit pouvoir faire, sans aucune valeur, à remplir.
+Déposez votre fichier d'identifiants sur la carte ou dans le dossier : Infinitary le lit, le supprime et remplit la carte, et vous choisissez **Enregistrer le secret** pour le conserver.
+L'équipier ne lit jamais le fichier ni le dossier.
 
 ## Copier une valeur {#copy-a-value}
 

@@ -5060,10 +5060,28 @@ public enum PhoneMessages {
     public static func `secretsAskCheckAgain`() -> String { PhoneWords.format("secretsAskCheckAgain", []) }
     public static func `secretsAskClosed`() -> String { PhoneWords.format("secretsAskClosed", []) }
     public static func `secretsAskDontSave`() -> String { PhoneWords.format("secretsAskDontSave", []) }
+    public static func `secretsAskDropChanged`() -> String { PhoneWords.format("secretsAskDropChanged", []) }
+    public static func `secretsAskDropChoose`() -> String { PhoneWords.format("secretsAskDropChoose", []) }
+    public static func `secretsAskDropExtra`() -> String { PhoneWords.format("secretsAskDropExtra", []) }
+    public static func `secretsAskDropFilled`(`file`: String) -> String { PhoneWords.format("secretsAskDropFilled", [`file`]) }
+    public static func `secretsAskDropNotFile`() -> String { PhoneWords.format("secretsAskDropNotFile", []) }
+    public static func `secretsAskDropNotRemoved`() -> String { PhoneWords.format("secretsAskDropNotRemoved", []) }
+    public static func `secretsAskDropNotText`() -> String { PhoneWords.format("secretsAskDropNotText", []) }
+    public static func `secretsAskDropNote`() -> String { PhoneWords.format("secretsAskDropNote", []) }
+    public static func `secretsAskDropNothing`() -> String { PhoneWords.format("secretsAskDropNothing", []) }
+    public static func `secretsAskDropShow`() -> String { PhoneWords.format("secretsAskDropShow", []) }
+    public static func `secretsAskDropTarget`() -> String { PhoneWords.format("secretsAskDropTarget", []) }
+    public static func `secretsAskDropTemplate`() -> String { PhoneWords.format("secretsAskDropTemplate", []) }
+    public static func `secretsAskDropTitle`() -> String { PhoneWords.format("secretsAskDropTitle", []) }
+    public static func `secretsAskDropTooLarge`() -> String { PhoneWords.format("secretsAskDropTooLarge", []) }
+    public static func `secretsAskDropWaits`() -> String { PhoneWords.format("secretsAskDropWaits", []) }
+    public static func `secretsAskDropWhich`() -> String { PhoneWords.format("secretsAskDropWhich", []) }
     public static func `secretsAskElsewhere`() -> String { PhoneWords.format("secretsAskElsewhere", []) }
     public static func `secretsAskEmpty`() -> String { PhoneWords.format("secretsAskEmpty", []) }
     public static func `secretsAskEnded`() -> String { PhoneWords.format("secretsAskEnded", []) }
     public static func `secretsAskFields`() -> String { PhoneWords.format("secretsAskFields", []) }
+    public static func `secretsAskFileAny`() -> String { PhoneWords.format("secretsAskFileAny", []) }
+    public static func `secretsAskFilePattern`(`pattern`: String) -> String { PhoneWords.format("secretsAskFilePattern", [`pattern`]) }
     public static func `secretsAskGone`() -> String { PhoneWords.format("secretsAskGone", []) }
     public static func `secretsAskHowMany`() -> String { PhoneWords.format("secretsAskHowMany", []) }
     public static func `secretsAskHowOne`() -> String { PhoneWords.format("secretsAskHowOne", []) }
@@ -5087,6 +5105,7 @@ public enum PhoneMessages {
     public static func `secretsAskReplaces`(`version`: String) -> String { PhoneWords.format("secretsAskReplaces", [`version`]) }
     public static func `secretsAskSaveMany`() -> String { PhoneWords.format("secretsAskSaveMany", []) }
     public static func `secretsAskSaveOne`() -> String { PhoneWords.format("secretsAskSaveOne", []) }
+    public static func `secretsAskScope`(`scope`: String) -> String { PhoneWords.format("secretsAskScope", [`scope`]) }
     public static func `secretsAskSetUpKeyring`() -> String { PhoneWords.format("secretsAskSetUpKeyring", []) }
     public static func `secretsAskStale`() -> String { PhoneWords.format("secretsAskStale", []) }
     public static func `secretsAskStillLocked`() -> String { PhoneWords.format("secretsAskStillLocked", []) }
@@ -7474,6 +7493,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
     public static func `settingsSecretsKeptDecisionModels`() -> String { PhoneWords.format("settingsSecretsKeptDecisionModels", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
+    public static func `settingsSecretsKeptFromDroppedFile`() -> String { PhoneWords.format("settingsSecretsKeptFromDroppedFile", []) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
     public static func `settingsSecretsKeptLiveVoice`() -> String { PhoneWords.format("settingsSecretsKeptLiveVoice", []) }
     public static func `settingsSecretsKeptSignIn`() -> String { PhoneWords.format("settingsSecretsKeptSignIn", []) }
@@ -14166,10 +14186,28 @@ extension PhoneWords {
         "secretsAskCheckAgain": [],
         "secretsAskClosed": [],
         "secretsAskDontSave": [],
+        "secretsAskDropChanged": [],
+        "secretsAskDropChoose": [],
+        "secretsAskDropExtra": [],
+        "secretsAskDropFilled": ["file"],
+        "secretsAskDropNotFile": [],
+        "secretsAskDropNotRemoved": [],
+        "secretsAskDropNotText": [],
+        "secretsAskDropNote": [],
+        "secretsAskDropNothing": [],
+        "secretsAskDropShow": [],
+        "secretsAskDropTarget": [],
+        "secretsAskDropTemplate": [],
+        "secretsAskDropTitle": [],
+        "secretsAskDropTooLarge": [],
+        "secretsAskDropWaits": [],
+        "secretsAskDropWhich": [],
         "secretsAskElsewhere": [],
         "secretsAskEmpty": [],
         "secretsAskEnded": [],
         "secretsAskFields": [],
+        "secretsAskFileAny": [],
+        "secretsAskFilePattern": ["pattern"],
         "secretsAskGone": [],
         "secretsAskHowMany": [],
         "secretsAskHowOne": [],
@@ -14193,6 +14231,7 @@ extension PhoneWords {
         "secretsAskReplaces": ["version"],
         "secretsAskSaveMany": [],
         "secretsAskSaveOne": [],
+        "secretsAskScope": ["scope"],
         "secretsAskSetUpKeyring": [],
         "secretsAskStale": [],
         "secretsAskStillLocked": [],
@@ -16580,6 +16619,7 @@ extension PhoneWords {
         "settingsSecretsHistoryExported": [],
         "settingsSecretsKeptDecisionModels": [],
         "settingsSecretsKeptForProgram": [],
+        "settingsSecretsKeptFromDroppedFile": [],
         "settingsSecretsKeptLeftOver": [],
         "settingsSecretsKeptLiveVoice": [],
         "settingsSecretsKeptSignIn": [],

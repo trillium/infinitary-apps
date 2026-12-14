@@ -1,8 +1,8 @@
 import { constants, type Stats } from "node:fs";
 import { open, stat } from "node:fs/promises";
-import { BRING_VALUE_MAX_BYTES, judged, readLines, readValue, zeroFill } from "./bringReaders";
-import { envName } from "./askTemplate";
 import type { WaitingSecretAsk } from "./asks";
+import { envName } from "./askTemplate";
+import { BRING_VALUE_MAX_BYTES, judged, readLines, readValue, zeroFill } from "./bringReaders";
 
 /** The largest file taken, in bytes. */
 export const DROP_FILE_MAX_BYTES = 8 * 1024 * 1024;
@@ -76,7 +76,10 @@ export async function readDropFile(
 
 /** A pattern like `AuthKey_*.p8` as a test of a file's base name. */
 export function matchesMark(pattern: string, name: string): boolean {
-  const source = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".");
+  const source = pattern
+    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+    .replace(/\*/g, ".*")
+    .replace(/\?/g, ".");
   return new RegExp(`^${source}$`).test(name);
 }
 

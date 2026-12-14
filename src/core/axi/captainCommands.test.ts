@@ -398,7 +398,12 @@ describe("infinitary-axi", () => {
     const card = await search(word, "--kind", "card");
     // A card's row names the card by its own id, so it can be opened, and its task by key.
     expect(card.results).toContainEqual(
-      expect.objectContaining({ kind: "card", id: "card-stall-axi-read", task: key, state: "open" }),
+      expect.objectContaining({
+        kind: "card",
+        id: "card-stall-axi-read",
+        task: key,
+        state: "open",
+      }),
     );
     // The project filter takes the project's key and the time filter a span back from now.
     const projectKey = key.split("-")[0] as string;

@@ -13,6 +13,8 @@ export { hasQueryIndex, indexedBy };
 
 import { UNFILED_CHAIN, UNRESOLVED_SEND } from "./taskDeliveryStore";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
+import { ORIGIN_EVENT, STOP_LINE } from "./taskEventStore";
+import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
 
 /**
  * The task events whose words are the captain's or the crewmate's own, never
@@ -21,8 +23,6 @@ import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
  */
 // i18n-exempt: SQL, never shown to a person
 export const TASK_WORDS_EVENTS = `(kind = 'report' OR (actor = 'captain' AND kind IN ('steered', 'ask')))`;
-import { ORIGIN_EVENT, STOP_LINE } from "./taskEventStore";
-import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
 
 /**
  * The tables optional query indexes span, paired with the column whose pages

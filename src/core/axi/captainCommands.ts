@@ -431,13 +431,16 @@ function instantOf(flag: string, raw: string): number {
   const span = /^(\d{1,4})([hdw])$/i.exec(raw);
   const at = span
     ? Date.now() -
-      Number(span[1]) * ({ h: 3_600_000, d: 86_400_000, w: 604_800_000 }[span[2]!.toLowerCase()] ?? 0)
+      Number(span[1]) *
+        ({ h: 3_600_000, d: 86_400_000, w: 604_800_000 }[span[2]!.toLowerCase()] ?? 0)
     : /^\d{10,}$/.test(raw)
       ? Number(raw)
       : Date.parse(raw);
   if (!Number.isFinite(at) || at < 0)
     // i18n-exempt: a terminal command's help and refusals, never shown in the window
-    invalid(`${flag} takes a date such as 2026-12-01, or a span back such as 14d, not ${raw}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
+    invalid(`${flag} takes a date such as 2026-12-01, or a span back such as 14d, not ${raw}`, [
+      `Usage: ${C} ${SEARCH_USAGE}`,
+    ]);
   return at;
 }
 
@@ -540,8 +543,11 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(answer.next ? [`${C} search ${JSON.stringify(words)} --cursor ${answer.next}`] : []),
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(rows.some((row) => row.kind === "card") ? [`${C} card show <id>`] : []),
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(rows.some((row) => row.kind === "task") ? [`${C} task show <key>`] : []),
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(rows.some((row) => row.kind === "knowledge") ? [`${C} knowledge show <id>`] : []),
     ],
   );

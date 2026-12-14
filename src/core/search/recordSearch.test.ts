@@ -5,12 +5,12 @@ import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { CardStore } from "../storage/cardStore";
+import { createQueryIndexes } from "../storage/queryIndexes";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { createQueryIndexes } from "../storage/queryIndexes";
 import { CARD_FINGERPRINTS, RecordIndexer, TASK_FINGERPRINTS } from "./recordIndexer";
-import { SearchService } from "./searchService";
 import { matchFor, SearchIndex } from "./searchIndex";
+import { SearchService } from "./searchService";
 import { visibleWords } from "./visibleWords";
 
 /**
@@ -231,7 +231,9 @@ describe("the index file", () => {
   it("reads each task's own-words events through the partial index", () => {
     const { db } = fixture();
     createQueryIndexes(db);
-    const plan = (db.prepare(`EXPLAIN QUERY PLAN ${TASK_FINGERPRINTS}`).all() as { detail: string }[])
+    const plan = (
+      db.prepare(`EXPLAIN QUERY PLAN ${TASK_FINGERPRINTS}`).all() as { detail: string }[]
+    )
       .map((row) => row.detail)
       .join("\n");
     expect(plan).toContain("task_events_search_words");
@@ -285,7 +287,10 @@ describe("the search service's project filter", () => {
     const { service: search, project } = service();
     for (const wanted of [project.key, project.name, project.id, project.key.toLowerCase()]) {
       const answer = await search.read({ words: "struggle", project: wanted });
-      expect(answer.rows.map((row) => row.id).sort(), wanted).toEqual(["card-review", "task-review"]);
+      expect(answer.rows.map((row) => row.id).sort(), wanted).toEqual([
+        "card-review",
+        "task-review",
+      ]);
       expect(answer.rows.every((row) => row.project === project.name)).toBe(true);
     }
     expect((await search.read({ words: "struggle", project: "NOSUCH" })).rows).toEqual([]);

@@ -98,7 +98,8 @@ export class RecordIndexer {
       for (const row of this.record.prepare(sql).all() as Fingerprint[]) {
         const name = `${kind}:${row.id}`;
         live.add(name);
-        if (known.get(name) !== row.fp) queue.push({ kind, id: row.id, fingerprint: row.fp, at: row.at ?? 0 });
+        if (known.get(name) !== row.fp)
+          queue.push({ kind, id: row.id, fingerprint: row.fp, at: row.at ?? 0 });
       }
     };
     scan("card", CARD_FINGERPRINTS);

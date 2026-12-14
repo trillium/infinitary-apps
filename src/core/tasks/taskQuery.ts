@@ -400,7 +400,10 @@ async function searchedTasks(
     status === input.status ||
     (input.status === "live" && (status === "open" || status === "active")) ||
     (input.status === "closed" && (status === "done" || status === "dropped"));
-  const limit = Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT));
+  const limit = Math.max(
+    1,
+    Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT),
+  );
   const skip = Math.max(0, Math.floor(input.skip ?? 0));
   // A card's task shows once and a status filter drops rows, so the search is read to its end (or the page cap) for the total and the order a list pages through.
   const ids: string[] = [];

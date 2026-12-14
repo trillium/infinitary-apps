@@ -490,7 +490,10 @@ describe("the tasks query's search", () => {
             );
             // Two keys to a page, as a search that pages answers.
             const from = Number(cursor ?? 0);
-            return { keys: keys.slice(from, from + 2), next: from + 2 < keys.length ? String(from + 2) : null };
+            return {
+              keys: keys.slice(from, from + 2),
+              next: from + 2 < keys.length ? String(from + 2) : null,
+            };
           },
         },
       );
@@ -510,9 +513,9 @@ describe("the tasks query's search", () => {
     expect((await run({ search: "x", status: "live" })).rows.map((row) => row.task_id)).toEqual([
       "live",
     ]);
-    expect(
-      (await run({ search: "x", limit: 1, skip: 1 })).rows.map((row) => row.task_id),
-    ).toEqual(["old"]);
+    expect((await run({ search: "x", limit: 1, skip: 1 })).rows.map((row) => row.task_id)).toEqual([
+      "old",
+    ]);
   });
 
   it("keeps the status filter and finds nothing without a search to ask", async () => {

@@ -48,6 +48,10 @@ The tool descriptions follow the program's own abilities and grants: a program w
 Answers on a reply need the answer ability, because giving a card's questions answers is answering cards: a program without it is not offered them in `reply`'s input, reads why in its description, and is refused with that reason if it sends them anyway, while its words alone still reach the thread.
 `talk_to_first_mate` waits up to 50 seconds for the reply line and any new card, and answers with the message's id (the newest round's `askId` once the round with its words appears), which `take_back` names.
 `card` lists the pictures, demos and files a card carries by the names `card_media` reads, for a live card and for a past one; the pictures a window attaches to a choice are not served there.
+`tasks` lists the board, live work and work closed this week; with `search` the task with exactly that key always comes first, open, closed at any age or dropped, from the key index (`inf:tasks:keys`), so newer tasks naming a key in their goals never push that key's own task out.
+After it come the newest tasks whose key, title or goal holds the words: the board's matches, then the closed work the board leaves out (`inf:tasks:search`, its newest 50), up to 80 rows; older matches drop out, and narrower words reach them.
+Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
+`cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents
@@ -74,7 +78,8 @@ The host enforces the limit, never the program's own care:
 - `ConnectorStore.tick` keeps a client's abilities at `CLIENT_ABILITIES` (`read`, `answer`) and its grants empty, and refuses ticks of any other ability or consent; a file edited to say otherwise is read back the same way.
 - `Connector` lists and `ConnectorTools.call` serves only `CLIENT_TOOLS`: `card`, `cards`, `card_media`, `choose` and `done`.
   Its `holds` answers false for every consent kind, so it is never given a grant.
-- Every read goes through `ConnectorTools.cards(service)`, which keeps the cards whose `taskId` is a task of the project on the board, and `pastOf` does the same for a past card; a task the board does not list leaves its cards out.
+- An open card is read through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board; a past card is read through `pastOf`, which reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
+  `cards` with a task lists only a task of the project and, of its cards, only the open ones `cards(service)` keeps and the past ones `pastOf` keeps; another project's task is refused in the same words as a key no task has.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
 - A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.
@@ -106,6 +111,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 ## What is kept
 
 `connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
+A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.

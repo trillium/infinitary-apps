@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CLIENT_TOOLS } from "@shared/connector";
@@ -13,7 +13,9 @@ import { ConnectorOutOfScope } from "./grants";
  * docs/connector.md, "A client of one project": a service the captain limited
  * to one project sees and presses that project's open cards and nothing else,
  * with no consent. The real store and tools run; the contract's own requests
- * are stood in by one table of cards, one board and one past card.
+ * are stood in by one table of cards, one board of the recorded tasks, one
+ * past card of each project, a past first mate card about the project's task
+ * and that task's record of the cards it showed.
  */
 
 const PICTURE = "shot-0123456789abcdef0123456789abcdef.png";
@@ -58,6 +60,31 @@ const past = {
   answers: [],
 };
 const pastOut = { ...past, id: "card-old-out", taskId: "t-out", taskKey: "OTHER-1" };
+// The first mate's card about ACME-1, filed under no task.
+const pastHost = {
+  id: "card-old-host",
+  author: "firstmate",
+  title: "ACME-1 is waiting on you",
+  actions: [{ id: "got-it", label: "Got it", effect: { kind: "close" } }],
+  body: "<p>ACME-1 needs your answer.</p>",
+  ending: { how: "chosen", label: "Got it" },
+  answers: [],
+};
+// What ACME-1's record lists as the cards it showed, newest first: its own
+// and the first mate's about it, open and past.
+const shownByAcme = [
+  { id: "card-in", kind: "decision", title: "Title of card-in", state: "open", at: 4_000 },
+  { id: "card-host", kind: "note", title: "Title of card-host", state: "open", at: 3_000 },
+  { id: "card-old-in", kind: "decision", title: "Old", state: "closed", ending: "Go", at: 2_000 },
+  {
+    id: "card-old-host",
+    kind: "note",
+    title: "ACME-1 is waiting on you",
+    state: "closed",
+    ending: "Got it",
+    at: 1_000,
+  },
+];
 
 function start(): Connector {
   const connector = new Connector({
@@ -72,6 +99,11 @@ function start(): Connector {
         return open;
       case "inf:tasks:board":
         return board;
+      // The record's key index, which here holds the board's two tasks.
+      case "inf:tasks:keys": {
+        const keys = (args[0] as string[]).map((one) => one.toUpperCase());
+        return board.tasks.filter((one) => keys.includes(one.key));
+      }
       case "inf:cards:act":
         pressed.push({
           card: args[0] as string,
@@ -80,7 +112,9 @@ function start(): Connector {
         });
         return {};
       case "inf:cards:past":
-        return [past, pastOut].find((one) => one.id === args[0]) ?? null;
+        return [past, pastOut, pastHost].find((one) => one.id === args[0]) ?? null;
+      case "inf:tasks:detail":
+        return { cards: args[0] === "t-in" ? shownByAcme : [] };
       case "inf:cards:thread":
         return [{ who: "crewmate", text: "internal" }];
       case "inf:cards:picture":
@@ -159,9 +193,80 @@ describe("what a client is served", () => {
     const file = join(dir, "connector", "connector.json");
     const kept = JSON.parse(readFileSync(file, "utf8"));
     kept.services[0].abilities = ["read", "answer", "talk", "run"];
+    kept.services[0].clientAbilities = ["read", "answer", "talk", "run"];
     kept.services[0].grants = ["merge"];
     writeFileSync(file, JSON.stringify(kept));
     expect(start().store.views()[0]).toMatchObject({ abilities: ["read", "answer"], grants: [] });
+  });
+});
+
+/**
+ * docs/saved-data-compatibility.md, "A connected program's one-project limit":
+ * a build from before the limit reads `abilities` and `grants` and drops every
+ * field it does not know, `project` among them, when it writes the file back.
+ */
+describe("across a switch to another build", () => {
+  const file = () => join(dir, "connector", "connector.json");
+
+  it("serves a client nothing once a build from before the limit rewrote the file", async () => {
+    await client();
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    const { project: _project, clientAbilities: _abilities, ...older } = kept.services[0];
+    writeFileSync(file(), JSON.stringify({ version: 1, services: [older] }));
+    const connector = start();
+    const listed = JSON.parse(await connector.handle("acme-client", rpc(2, "tools/list")));
+    expect(listed.result.tools).toEqual([]);
+    const read = await call(connector, "cards", {});
+    expect(read.isError).toBe(true);
+    expect(connector.store.views()[0]).toEqual(
+      expect.objectContaining({ state: "connected", abilities: [], grants: [] }),
+    );
+    expect(connector.store.views()[0]).not.toHaveProperty("project");
+  });
+
+  it("keeps a client limited with its abilities across a restart of the same build", async () => {
+    const connector = await client();
+    connector.tick("acme-client", { ability: "answer", on: false });
+    const again = start();
+    const listed = JSON.parse(await again.handle("acme-client", rpc(2, "tools/list")));
+    expect(listed.result.tools.map((one: { name: string }) => one.name).sort()).toEqual([
+      "card",
+      "card_media",
+      "cards",
+    ]);
+    expect(again.store.views()[0]).toMatchObject({
+      abilities: ["read"],
+      grants: [],
+      project: "p-acme",
+    });
+  });
+
+  it("keeps a client's abilities from a file the limit's first build wrote", () => {
+    mkdirSync(join(dir, "connector"), { recursive: true });
+    writeFileSync(
+      file(),
+      JSON.stringify({
+        version: 1,
+        services: [
+          {
+            name: "acme-client",
+            state: "connected",
+            paused: false,
+            abilities: ["read"],
+            grants: [],
+            asked: { abilities: ["read", "answer"], grants: [] },
+            project: "p-acme",
+            picks: [],
+            channels: {},
+          },
+        ],
+      }),
+    );
+    expect(start().store.views()[0]).toMatchObject({
+      abilities: ["read"],
+      grants: [],
+      project: "p-acme",
+    });
   });
 });
 
@@ -201,6 +306,15 @@ describe("what a client reads", () => {
     expect(mine.card).toMatchObject({ id: "card-old-in", title: "Old", ending: { how: "chosen" } });
     const theirs = await call(connector, "card", { card: "card-old-out" });
     expect(theirs.isError).toBe(true);
+  });
+
+  // Intent (FORK-481, keeping FORK-473's limit): a client lists its project's
+  // task's cards, open and past, but not the first mate's cards about that
+  // task, which belong to no project.
+  it("lists its project's task's own cards, open and past, and leaves out the first mate's cards about it", async () => {
+    const connector = await client();
+    const listed = body(await call(connector, "cards", { task: "ACME-1" }));
+    expect(listed.cards.map((one: { id: string }) => one.id)).toEqual(["card-in", "card-old-in"]);
   });
 
   it("reads a picture only under a card of its project that lists it", async () => {

@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers and the window-only refusal reasons with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc`, and the commit titled fix(connector): find closed, dropped and past tasks and cards by key
 - Upstream change: none
 
 ## What
@@ -16,6 +16,8 @@ A program allowed to answer cards answers them as the window does. `choose` send
 
 A button only the window presses is refused with the reason for its kind (`windowOnlyReason` in src/core/connector/grants.ts): the connect card's own buttons and the app's choices that spend, install, reach or keep a secret set what a program may do, spend or keep secret; a standing write makes a yes standing for later writes; and an open button, such as Open Settings, opens a window screen only the person at the window opens, so a program's press would close the card with nothing opened. The same buttons are refused as before.
 
+A program finds any task by its key, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the newest matches of its words, the board's and then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reads a past card of its project at any age, and is refused another project's task in the same words as an unknown key.
+
 ## Why
 
 Other agent tools on the computer can use the crew's commands through MCP.
@@ -23,6 +25,8 @@ Other agent tools on the computer can use the crew's commands through MCP.
 Before the ticks, Pause and Remove were a connected service's only changes, so allowing an ability missed on the connect card meant removing the program and connecting it again.
 
 Before the card answers, `choose` sent the answers as the program gave them rather than as the window's footer would, answered without the card as it stood after the press, and every reply under a card that carried answers was refused. Before the refusal reasons, every window-only button gave the setting reason, which is true only of the connect card's buttons and the app's own spending, installing, reaching and secret choices.
+
+Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
 
 ## Where it lives
 
@@ -32,6 +36,8 @@ The ticks add `ConnectorStore.tick` and `connectorTickSchema`, src/renderer/src/
 
 The card answers add src/core/connector/windowAnswers.ts and change src/core/connector/connectorTools.ts and connector.ts; they move `recommendedAnswers`' reading of a card's questions into `questionReadings` in upstream's src/shared/cardQuestions.ts, which src/core/pi/cardLint.ts imports, and add to the docs site's Integrations page in every language. The refusal reasons change src/core/connector/grants.ts and cardGate.ts. Their tests are in src/core/connector/connector.test.ts and src/core/orchestrator/cardActions.connector.test.ts.
 
+The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
+
 ## Checked against upstream
 
 No upstream file serves infinitary-axi as a connector. Upstream's MCP work since the sync point (b79ba621e, f2b8220bc) is about the crew signing in to web MCP servers and limiting loopback MCP addresses, the other direction.
@@ -39,6 +45,8 @@ No upstream file serves infinitary-axi as a connector. Upstream's MCP work since
 Upstream main e217a3e23 and v0.8.18 still have no src/core/connector, no `inf:connector` channel and no Connected services section on the docs site's Integrations page, so the ticks extend the fork's own connector.
 
 The card answers and the refusal reasons were compared with the same two: neither has src/core/connector or `questionReadings`. Upstream's own way to answer a card from outside the window is `infinitary-axi card act` (docs/axi-commands.md), run from the person's own shell with the window's authority; it has no grants, no held-back choices and no window-only refusals, which belong to the fork's connector. Upstream's `recommendedAnswers` in cardLint.ts still reads the questions itself; v0.8.18's one change to cardLint.ts leaves a ready plan's Critique button out of a decision's button count.
+
+The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
 
 ## For the merge
 

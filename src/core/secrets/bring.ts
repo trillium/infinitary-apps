@@ -1007,18 +1007,27 @@ export class SecretBrings {
       return;
     }
     // What was named before the store opened is read now, so a name already kept replaces it.
+    const next = await this.reread(current, owner, state);
+    this.book.put(next);
+    this.raise(next);
+  }
+
+  /** The bring with its rows read against what Secrets keeps now, a kept name and place unticked. */
+  private async reread(
+    bring: WaitingBring,
+    owner: ProtectedSecrets | undefined,
+    state: string,
+  ): Promise<WaitingBring> {
     const entries =
       state === "available" && owner
         ? (await owner.metadata().catch(() => [])).filter((one) => one.discoverable)
         : [];
-    const next = {
-      ...current,
-      rows: current.rows
-        ? current.rows.map((row) => this.row(row.id, row.source, row.name, row.place, entries))
+    return {
+      ...bring,
+      rows: bring.rows
+        ? bring.rows.map((row) => this.row(row.id, row.source, row.name, row.place, entries))
         : null,
     };
-    this.book.put(next);
-    this.raise(next);
   }
 
   private taskStillOpen(bring: WaitingBring): boolean {
@@ -1084,7 +1093,7 @@ export class SecretBrings {
     if (!this.taskStillOpen(bring)) return { brought: false, words: words.closed };
     const picked = new Set(input.picked);
     if (bring.unlocks && !picked.size) return { brought: false, words: words.gone };
-    const rows = bring.rows;
+    let rows = bring.rows;
     if ([...picked].some((id) => !rows.some((row) => row.id === id && !row.cannot)))
       return { brought: false, words: words.gone };
     const signed: RemoteDecision | undefined = input.decision && {
@@ -1100,26 +1109,6 @@ export class SecretBrings {
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : null;
     if (!owner || state !== "available")
       return { brought: false, words: state === "locked" ? words.locked : words.unavailable };
-    // A card raised while locked read its rows with no kept names: read them now that the
-    // store is open and raise the card again, so a name already kept shows as a replacement.
-    if (this.locked.has(bring.key)) {
-      this.locked.delete(bring.key);
-      const entries =
-        state === "available"
-          ? (await owner.metadata().catch(() => [])).filter((one) => one.discoverable)
-          : [];
-      const current = this.book.get(bring.key);
-      if (!current) return { brought: false, words: words.gone };
-      const next = {
-        ...current,
-        rows: current.rows
-          ? current.rows.map((row) => this.row(row.id, row.source, row.name, row.place, entries))
-          : null,
-      };
-      this.book.put(next);
-      this.raise(next);
-      return { brought: false, words: words.gone };
-    }
     // Recheck after the awaits: another press, withdrawal or expiry may have won.
     if (
       this.running.has(bring.key) ||
@@ -1130,6 +1119,23 @@ export class SecretBrings {
     // Spent before anything runs, so a second press in flight does nothing.
     this.running.add(bring.key);
     for (const [id, one] of this.offers) if (one.key === bring.key) this.offers.delete(id);
+    // A card raised while locked read its rows with no kept names. Read them now that the store
+    // is open: bring at once when nothing changed, else show the replacement and wait for a press.
+    if (this.locked.has(bring.key)) {
+      this.locked.delete(bring.key);
+      const fresh = await this.reread(bring, owner, state);
+      const changed = fresh.rows?.some((row, at) => {
+        const was = rows[at];
+        return row.ticked !== was?.ticked || row.replaces?.ref !== was?.replaces?.ref;
+      });
+      this.book.put(fresh);
+      if (changed) {
+        this.running.delete(bring.key);
+        this.raise(fresh);
+        return { brought: false, words: "" };
+      }
+      rows = fresh.rows ?? rows;
+    }
     let values = this.held.get(bring.key);
     this.held.delete(bring.key);
     let captured: SourceOutput | undefined;

@@ -287,8 +287,9 @@ describe("a bring on storage that cannot keep it now", () => {
     ]);
     // Unlocked from Settings; the first press reads the kept names and raises the card again.
     f.custody.state = "open";
-    expect(await f.brings.bringInto({ pass: first.pass, picked: ["s1"] })).toMatchObject({
+    expect(await f.brings.bringInto({ pass: first.pass, picked: ["s1"] })).toEqual({
       brought: false,
+      words: "",
     });
     const second = f.offerOf();
     expect(second.rows.map((row) => [row.name, row.ticked, row.replaces?.ref])).toEqual([
@@ -299,6 +300,25 @@ describe("a bring on storage that cannot keep it now", () => {
     });
     const kept = (await f.command.list()).filter((one) => one.label === "TOKEN");
     expect(kept.map((one) => [one.ref, one.version])).toEqual([["kept-token", "2"]]);
+  });
+
+  it("where nothing can unlock a locked store, one press brings once it is unlocked elsewhere when no name is kept", async () => {
+    const f = fixture(undefined, { unlockable: false });
+    f.custody.state = "locked";
+    await f.brings.commandFor("task-a").bring({
+      id: "b",
+      reason: "Move the staging keys",
+      from: {
+        tool: "Automic Vault",
+        source: { run: ["/usr/bin/printf", "TOKEN=stand-in-new\\0"] },
+        reads: "env0",
+        secrets: [{ name: "TOKEN", place: "Staging" }],
+      },
+    });
+    f.custody.state = "open";
+    const { pass } = f.offerOf();
+    expect(await f.brings.bringInto({ pass, picked: ["s1"] })).toEqual({ brought: true });
+    expect((await f.command.list()).map((one) => one.label)).toEqual(["TOKEN"]);
   });
 
   it("an Unlock that meets a store still opening keeps the card and says so, never key-unreadable", async () => {

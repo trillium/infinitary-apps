@@ -90,8 +90,18 @@ export class SearchIndex {
     this.db = SearchIndex.open(path);
   }
 
+  /** The file is disposable: one SQLite cannot open or set up is deleted and made new, as one of another format is. */
   private static open(path: string): Database.Database {
     mkdirSync(dirname(path), { recursive: true });
+    try {
+      return SearchIndex.openOnce(path);
+    } catch {
+      SearchIndex.removeFiles(path);
+      return SearchIndex.openOnce(path);
+    }
+  }
+
+  private static openOnce(path: string): Database.Database {
     let db = new Database(path);
     const format = SearchIndex.formatOf(db);
     if (format !== undefined && format !== SEARCH_INDEX_FORMAT) {
@@ -99,6 +109,9 @@ export class SearchIndex {
       SearchIndex.removeFiles(path);
       db = new Database(path);
     }
+    // A removed record's words must not linger in the file's free pages.
+    // i18n-exempt: SQL, never shown to a person
+    db.pragma("secure_delete = ON");
     // i18n-exempt: SQL, never shown to a person
     db.pragma("journal_mode = WAL");
     // i18n-exempt: SQL, never shown to a person

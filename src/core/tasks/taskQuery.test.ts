@@ -483,11 +483,14 @@ describe("the tasks query's search", () => {
         () => undefined,
         () => undefined,
         {
-          search: async ({ words }) => {
+          search: async ({ words, cursor }) => {
             asked.push(words);
-            return keysFor(words).map((entry) =>
+            const keys = keysFor(words).map((entry) =>
               entry.startsWith("@") ? keyOf(entry.slice(1)) : entry,
             );
+            // Two keys to a page, as a search that pages answers.
+            const from = Number(cursor ?? 0);
+            return { keys: keys.slice(from, from + 2), next: from + 2 < keys.length ? String(from + 2) : null };
           },
         },
       );
@@ -499,7 +502,17 @@ describe("the tasks query's search", () => {
     const found = await run({ search: "quokka ledger" });
     expect(found.rows.map((row) => row.task_id)).toEqual(["third", "old", "live"]);
     expect(found.total).toBe(3);
-    expect(asked).toEqual(["quokka ledger"]);
+    expect(asked).toEqual(["quokka ledger", "quokka ledger", "quokka ledger"]);
+  });
+
+  it("pages the search until a filtered page is full, and skips as a list does", async () => {
+    const { run } = searched(() => ["@third", "@old", "@third", "@live"]);
+    expect((await run({ search: "x", status: "live" })).rows.map((row) => row.task_id)).toEqual([
+      "live",
+    ]);
+    expect(
+      (await run({ search: "x", limit: 1, skip: 1 })).rows.map((row) => row.task_id),
+    ).toEqual(["old"]);
   });
 
   it("keeps the status filter and finds nothing without a search to ask", async () => {

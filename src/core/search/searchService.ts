@@ -24,7 +24,7 @@ type KnowledgeFinder = {
 
 export type SearchDeps = {
   reader: RecordReader;
-  projects: () => readonly { id: string; name: string }[];
+  projects: () => readonly { id: string; key: string; name: string }[];
   /** The captain's knowledge, where this build keeps it. */
   knowledge: () => KnowledgeFinder | undefined;
   log?: (message: string) => void;
@@ -92,7 +92,10 @@ export class SearchService {
     const wanted = args.project?.trim().toLowerCase();
     const project = wanted
       ? projects.find(
-          (each) => each.id.toLowerCase() === wanted || each.name.toLowerCase() === wanted,
+          (each) =>
+            each.id.toLowerCase() === wanted ||
+            each.key.toLowerCase() === wanted ||
+            each.name.toLowerCase() === wanted,
         )
       : undefined;
     // A project that names none is not "every project": nothing is in it.
@@ -157,8 +160,7 @@ export class SearchService {
     }
     ranked.sort((a, b) => Number(b.named) - Number(a.named) || (b.when ?? 0) - (a.when ?? 0));
     const page = ranked.slice(offset, offset + limit).map(({ named: _named, ...row }) => row);
-    const next =
-      offset + limit < Math.min(total, ranked.length) ? encodeCursor(offset + limit) : null;
+    const next = offset + limit < total ? encodeCursor(offset + limit) : null;
     return { rows: page, total, next, building };
   }
 }
@@ -176,12 +178,12 @@ function decodeCursor(cursor: string | undefined): number {
 /** The home's search, over its record, projects and knowledge. */
 export function homeSearch(
   reader: RecordReader,
-  repos: { list(): readonly { id: string; name: string }[] },
+  projects: { list(): readonly { id: string; key: string; name: string }[] },
   knowledge: { window?: KnowledgeFinder } | undefined,
 ): SearchService {
   return new SearchService({
     reader,
-    projects: () => repos.list(),
+    projects: () => projects.list(),
     knowledge: () => knowledge?.window,
   });
 }

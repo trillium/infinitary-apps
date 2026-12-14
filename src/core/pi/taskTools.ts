@@ -1409,6 +1409,19 @@ function tasksQueryRun(
       if (!onReadCard) return { text: "Card reads are not available here." };
       return { text: await callWithSignal(onReadCard, [card], signal) };
     }
+    if (
+      params.search &&
+      (params.key ||
+        params.field ||
+        params.projects ||
+        params.text ||
+        params.parent ||
+        params.side_effect !== undefined ||
+        params.tag !== undefined)
+    )
+      return {
+        text: "search combines only with project, status, skip, limit and next; give the others without it.",
+      };
     if ((params.field !== undefined || params.offset !== undefined) && !params.key) {
       return { text: "field and offset apply only with a key." };
     }

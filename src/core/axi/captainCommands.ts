@@ -423,14 +423,21 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
 }
 
 const SEARCH_USAGE =
-  "search <words> [--kind card|task|knowledge (repeat or comma-separate)] [--state open|closed|any] [--project <key>] [--since <date>] [--until <date>] [--limit <n>] [--cursor <cursor>] [--json]";
+  "search <words> [--kind card|task|knowledge (repeat or comma-separate)] [--state open|closed|any] [--project <key>] [--since <date|14d>] [--until <date|14d>] [--limit <n>] [--cursor <cursor>] [--json]";
 
 /** A date flag as milliseconds: a whole number of them, or a date or time the clock reads. */
 function instantOf(flag: string, raw: string): number {
-  const at = /^\d{10,}$/.test(raw) ? Number(raw) : Date.parse(raw);
+  // A span back from now: 36h, 14d or 2w.
+  const span = /^(\d{1,4})([hdw])$/i.exec(raw);
+  const at = span
+    ? Date.now() -
+      Number(span[1]) * ({ h: 3_600_000, d: 86_400_000, w: 604_800_000 }[span[2]!.toLowerCase()] ?? 0)
+    : /^\d{10,}$/.test(raw)
+      ? Number(raw)
+      : Date.parse(raw);
   if (!Number.isFinite(at) || at < 0)
     // i18n-exempt: a terminal command's help and refusals, never shown in the window
-    invalid(`${flag} takes a date such as 2026-12-01, not ${raw}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
+    invalid(`${flag} takes a date such as 2026-12-01, or a span back such as 14d, not ${raw}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
   return at;
 }
 
@@ -502,7 +509,8 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
   ]);
   const rows = answer.rows.map((row) => ({
     kind: row.kind,
-    id: row.key ?? row.id,
+    id: row.kind === "task" ? (row.key ?? row.id) : row.id,
+    task: row.kind === "card" ? (row.key ?? "") : "",
     title: row.title,
     state: row.state,
     project: row.project ?? "",
@@ -513,7 +521,7 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
   const shown = listed(
     "results",
     rows,
-    ["kind", "id", "title", "state", "project", "when", "where", "snippet"],
+    ["kind", "id", "task", "title", "state", "project", "when", "where", "snippet"],
     { ...args, flags: { ...args.flags, "--limit": String(ROWS) } },
     // i18n-exempt: a terminal command's help and refusals, never shown in the window
     `0 results match ${words}`,
@@ -532,7 +540,9 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(answer.next ? [`${C} search ${JSON.stringify(words)} --cursor ${answer.next}`] : []),
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
-      ...(rows.length > 0 ? [`${C} task show <key>`, `${C} knowledge show <id>`] : []),
+      ...(rows.some((row) => row.kind === "card") ? [`${C} card show <id>`] : []),
+      ...(rows.some((row) => row.kind === "task") ? [`${C} task show <key>`] : []),
+      ...(rows.some((row) => row.kind === "knowledge") ? [`${C} knowledge show <id>`] : []),
     ],
   );
 }

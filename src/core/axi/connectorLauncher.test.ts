@@ -189,7 +189,7 @@ function mergedWithCard(id: string, title: string, repoId?: string): string {
 }
 
 describe("infinitary-axi mcp --as <name>", () => {
-  it("is refused until the captain presses Allow on the connect card, then serves the 23 tools", async () => {
+  it("is refused until the captain presses Allow on the connect card, then serves the 24 tools", async () => {
     const mcp = client("scripted-chat");
     try {
       const refused = await mcp.call("tools/list");

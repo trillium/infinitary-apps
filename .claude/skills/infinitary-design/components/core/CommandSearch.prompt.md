@@ -25,6 +25,7 @@ Each word can match the title, project, task key or author.
 A row has the card title and a `--text-sm` / `--fg-3` line for the project (First mate for its own cards), task key when present, and Shown, New, Put aside (Snoozed until its time for a snoozed card) or Other project.
 List them in pager order, then put aside newest card first, then held by project focus.
 A put-aside card on a view with changes off stays listed with its refusal beneath the context.
+After the cards, once two characters are typed, come micro-labelled groups from the one search (`docs/search.md`), up to five rows each: Cards (open cards whose body words matched), Earlier cards (closed cards, Enter shows one as a past card), Tasks (Enter opens the task's record) and Knowledge (Enter opens the entry); each row's second line is the project, the task key and the matching words.
 Go to a card opens the same search with only cards, all listed before any words are typed.
 Under the list one hint at `--text-xs` / `--fg-3`: "Arrow keys choose · Enter runs · Escape goes back".
 

@@ -17,7 +17,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
 import { openKnowledgeEntry } from "../plugins/point/openKnowledge";
-import { openTask, openTaskFromKey } from "../plugins/point/openTask";
+import { openTask } from "../plugins/point/openTask";
 import {
   type CardSearchRow,
   cardSearchRefusal,
@@ -480,7 +480,7 @@ const VISUALLY_HIDDEN: React.CSSProperties = {
 
 /**
  * Puts what the one search found in front of the captain: an open card comes
- * forward, a task, an earlier card's task or a knowledge entry opens its record.
+ * forward, a task, an earlier card shows as a past card, a task or a knowledge entry opens its record.
  */
 function openEverythingRow(row: EverythingSearchRow): void {
   const shell = useShellStore.getState();
@@ -490,14 +490,8 @@ function openEverythingRow(row: EverythingSearchRow): void {
     void openTask({ taskId: row.recordId }).catch(() => undefined);
   } else if (row.group === "knowledge") {
     openKnowledgeEntry({ id: row.recordId, scope: "captain" }, focusPanelCard);
-  } else if (row.key) {
-    // A closed card has no place on the stage: its task's record holds what it said.
-    void window.infinitary.plugins
-      .read("tasks.keys", { keys: [row.key] })
-      .then((tasks) => {
-        const task = tasks.find((candidate) => candidate.key === row.key);
-        if (task) return openTaskFromKey(task);
-      })
-      .catch(() => undefined);
+  } else {
+    shell.setView("home");
+    shell.openPastCard(row.recordId);
   }
 }

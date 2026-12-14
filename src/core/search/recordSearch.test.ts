@@ -1,13 +1,15 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { CardStore } from "../storage/cardStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { RecordIndexer } from "./recordIndexer";
+import { createQueryIndexes } from "../storage/queryIndexes";
+import { CARD_FINGERPRINTS, RecordIndexer, TASK_FINGERPRINTS } from "./recordIndexer";
+import { SearchService } from "./searchService";
 import { matchFor, SearchIndex } from "./searchIndex";
 import { visibleWords } from "./visibleWords";
 
@@ -28,7 +30,7 @@ const CARD_BODY = `<p>Three findings, in order of leverage.</p>
 <figure aria-label="Approvals follow the recommendation"><svg viewBox="0 0 10 10"><text>Approval share 93%</text></svg>
 <figcaption>Most picks matched the recommended option</figcaption></figure>
 <p>You struggle most with being the gate: every standing direction stops at the first mate.</p>
-<details><summary>History of the period</summary>Messages and card choices were evaluated over 13 days.</details>`;
+<details><summary>History and review of the period</summary>Messages and card choices were evaluated over 13 days.</details>`;
 
 let dir: string;
 beforeEach(() => {
@@ -79,6 +81,15 @@ function fixture() {
     body: "<p>Teal or amber?</p>",
     createdAt: NOW,
   });
+  // A newer card whose body alone holds "struggle", so a title hit must outrank it for the right reason.
+  cards.upsert({
+    ...card,
+    id: "card-late",
+    taskId: undefined,
+    title: "Late note",
+    body: "<p>They struggle again with colors.</p>",
+    createdAt: NOW + DAY,
+  });
   return { db, tasks, cards };
 }
 
@@ -95,7 +106,6 @@ describe("one search over cards and tasks", () => {
     const { index } = indexOf(db);
     for (const words of ["struggle", "history", "evaluate", "review", "gate rules", "13 days"]) {
       const found = index.search({ words, window: 20 }).hits.map((hit) => `${hit.kind}:${hit.id}`);
-      if (words === "review") continue;
       expect(found, words).toContain("card:card-review");
     }
     expect(
@@ -126,17 +136,26 @@ describe("one search over cards and tasks", () => {
     const { db } = fixture();
     const { index } = indexOf(db);
     const rows = index.search({ words: "struggle", window: 20 }).hits;
-    expect(rows[0]).toMatchObject({
-      kind: "card",
-      id: "card-review",
-      titleHit: true,
-      state: "closed",
-    });
-    expect(index.search({ words: "struggle", state: "open", window: 20 }).hits).toEqual([]);
+    // card-late is newer than the review card and the task, yet only a title hit puts the review card first.
+    expect(rows.map((row) => `${row.kind}:${row.id}`)).toEqual([
+      "card:card-review",
+      "card:card-late",
+      "task:task-review",
+    ]);
+    expect(rows[0]).toMatchObject({ titleHit: true, state: "closed" });
+    expect(rows[1]).toMatchObject({ titleHit: false });
+    expect(
+      index.search({ words: "struggle", state: "open", window: 20 }).hits.map((h) => h.id),
+    ).toEqual(["card-late"]);
+    const pageOne = index.search({ words: "struggle", window: 2 });
+    expect(pageOne.total).toBe(3);
+    expect(pageOne.hits.map((h) => h.id)).toEqual(["card-review", "card-late"]);
+    const wider = index.search({ words: "struggle", window: 3 }).hits;
+    expect(wider.slice(2).map((h) => h.id)).toEqual(["task-review"]);
     expect(
       index.search({ words: "struggle", kinds: ["task"], window: 20 }).hits.map((h) => h.kind),
     ).toEqual(["task"]);
-    expect(index.search({ words: "struggle", since: NOW + DAY, window: 20 }).hits).toEqual([]);
+    expect(index.search({ words: "struggle", since: NOW + 2 * DAY, window: 20 }).hits).toEqual([]);
     expect(index.search({ words: "teal", state: "open", window: 20 }).total).toBe(1);
   });
 
@@ -189,13 +208,97 @@ describe("one search over cards and tasks", () => {
     rmSync(`${path}-wal`, { force: true });
     rmSync(`${path}-shm`, { force: true });
     const second = indexOf(db);
-    expect(second.index.search({ words: "struggle", window: 20 }).total).toBe(2);
+    expect(second.index.search({ words: "struggle", window: 20 }).total).toBe(3);
     second.indexer.purge();
     expect(existsSync(path)).toBe(true);
     expect(second.index.search({ words: "struggle", window: 20 }).total).toBe(0);
     expect(second.indexer.building).toBe(true);
     while (second.indexer.step(1_000).more);
-    expect(second.index.search({ words: "struggle", window: 20 }).total).toBe(2);
+    expect(second.index.search({ words: "struggle", window: 20 }).total).toBe(3);
+  });
+});
+
+describe("the index file", () => {
+  it("is made new when SQLite cannot open what is there", () => {
+    const { db } = fixture();
+    const path = join(dir, "search", "record-search.db");
+    mkdirSync(join(dir, "search"), { recursive: true });
+    writeFileSync(path, "this is not a database, only text that has been in the way ".repeat(200));
+    const { index } = indexOf(db);
+    expect(index.search({ words: "struggle", window: 20 }).total).toBe(3);
+  });
+
+  it("reads each task's own-words events through the partial index", () => {
+    const { db } = fixture();
+    createQueryIndexes(db);
+    const plan = (db.prepare(`EXPLAIN QUERY PLAN ${TASK_FINGERPRINTS}`).all() as { detail: string }[])
+      .map((row) => row.detail)
+      .join("\n");
+    expect(plan).toContain("task_events_search_words");
+    expect(CARD_FINGERPRINTS).toContain("created_at AS at");
+  });
+
+  it("does not plan again while a queue is draining, then picks the write up once it is empty", () => {
+    const { db, cards } = fixture();
+    const index = new SearchIndex(join(dir, "search", "record-search.db"));
+    const indexer = new RecordIndexer(db, index);
+    const prepared = vi.spyOn(db, "prepare");
+    expect(indexer.step(0).more).toBe(true);
+    cards.upsert({ ...(cards.get("card-open") as Card), body: "<p>Violet only.</p>" });
+    const during = prepared.mock.calls.filter(([sql]) => sql.includes("AS fp")).length;
+    while (indexer.step(1_000).more);
+    // The write made mid-build is not replanned until the queue empties, and then it is.
+    expect(prepared.mock.calls.filter(([sql]) => sql.includes("AS fp")).length).toBe(during);
+    indexer.step(1_000);
+    expect(index.search({ words: "violet", window: 20 }).total).toBe(1);
+  });
+});
+
+describe("the search service's project filter", () => {
+  // A project filter names a project by its key, name or id; every card and task carries the id (proj-<repo id> or scratch).
+  function service() {
+    const { db, tasks } = fixture();
+    const { index, indexer } = indexOf(db);
+    const reader = {
+      searchable: true,
+      searchStep: async () => ({ more: false, building: false }),
+      searchPurge: async () => ({ more: false, building: false }),
+      search: async (input: Parameters<typeof index.search>[0] & { projectId?: string }) => ({
+        ...index.search(input),
+        building: indexer.building,
+      }),
+    };
+    const projectOf = tasks.get("task-review")?.projectId as string;
+    const project = tasks.projects.get(projectOf);
+    expect(project).toBeDefined();
+    return {
+      project: project as NonNullable<typeof project>,
+      service: new SearchService({
+        reader: reader as never,
+        projects: () => tasks.projects.list(),
+        knowledge: () => undefined,
+      }),
+    };
+  }
+
+  it("finds a project's records by its key, name or id, names each row's project, and finds none for another", async () => {
+    const { service: search, project } = service();
+    for (const wanted of [project.key, project.name, project.id, project.key.toLowerCase()]) {
+      const answer = await search.read({ words: "struggle", project: wanted });
+      expect(answer.rows.map((row) => row.id).sort(), wanted).toEqual(["card-review", "task-review"]);
+      expect(answer.rows.every((row) => row.project === project.name)).toBe(true);
+    }
+    expect((await search.read({ words: "struggle", project: "NOSUCH" })).rows).toEqual([]);
+  });
+
+  it("pages with the cursor it returns", async () => {
+    const { service: search } = service();
+    const first = await search.read({ words: "struggle", limit: 2 });
+    expect(first.rows).toHaveLength(2);
+    expect(first.next).not.toBeNull();
+    const second = await search.read({ words: "struggle", limit: 2, cursor: first.next as string });
+    expect(second.rows.map((row) => row.id)).toEqual(["task-review"]);
+    expect(second.next).toBeNull();
   });
 });
 

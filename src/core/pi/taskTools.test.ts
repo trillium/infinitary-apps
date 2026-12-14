@@ -534,6 +534,15 @@ describe("task tools", () => {
     const miss = await byName.get("tasks")?.execute("q2", {});
     expect(miss?.content[0]?.text).toBe("No tasks match.");
   });
+
+  it("tasks refuses the filters a search does not combine with, and asks nothing", async () => {
+    const { delegate, byName } = toolset();
+    const refused = await byName
+      .get("tasks")
+      ?.execute("s1", { search: "quokka", text: "meter", parent: "SCR-1" });
+    expect(refused?.content[0]?.text).toContain("search combines only with");
+    expect(delegate.query).not.toHaveBeenCalled();
+  });
 });
 
 describe("update_task policies", () => {

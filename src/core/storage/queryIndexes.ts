@@ -13,6 +13,14 @@ export { hasQueryIndex, indexedBy };
 
 import { UNFILED_CHAIN, UNRESOLVED_SEND } from "./taskDeliveryStore";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
+
+/**
+ * The task events whose words are the captain's or the crewmate's own, never
+ * the host's or a served brief. The search indexer's fingerprint query and the
+ * partial index that serves it must carry this exact text, or SQLite scans.
+ */
+// i18n-exempt: SQL, never shown to a person
+export const TASK_WORDS_EVENTS = `(kind = 'report' OR (actor = 'captain' AND kind IN ('steered', 'ask')))`;
 import { ORIGIN_EVENT, STOP_LINE } from "./taskEventStore";
 import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
 
@@ -185,6 +193,11 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     name: "task_events_compaction",
     table: "task_events",
     sql: `CREATE INDEX task_events_compaction ON task_events (task_id, at) WHERE ${COMPACTION_CANDIDATE}`,
+  },
+  {
+    name: "task_events_search_words",
+    table: "task_events",
+    sql: `CREATE INDEX task_events_search_words ON task_events (task_id, id) WHERE ${TASK_WORDS_EVENTS}`,
   },
   {
     name: "task_events_actor_at",

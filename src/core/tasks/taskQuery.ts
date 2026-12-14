@@ -106,7 +106,12 @@ export type TaskQueryReach = {
   /** The words of a task's newest card, served as its body is (`servedNewestWords`). */
   cardWords?: (taskId: string) => string | undefined;
   /** The keys of the tasks whose own words or cards' words hold `words`, best first. */
-  search?: (input: { words: string; projectId?: string; limit: number }) => Promise<string[]>;
+  search?: (input: {
+    words: string;
+    projectId?: string;
+    limit: number;
+    cursor?: string;
+  }) => Promise<{ keys: string[]; next: string | null }>;
 };
 
 /** Closing metadata keeps distinct bodies; a body equal to the newest card is not repeated. */
@@ -352,6 +357,8 @@ export function taskListRow(row: TaskQueryRow): TaskListRow {
 
 export const TASK_QUERY_DEFAULT_LIMIT = 30;
 export const TASK_QUERY_MAX_LIMIT = 100;
+/** The most pages of the one search a tasks query reads to fill its page. */
+const SEARCH_TASK_PAGES = 10;
 
 function statusText(record: TaskRecord): string {
   if (record.status === "active") return record.activity ?? "active";
@@ -370,7 +377,7 @@ export async function queryTasksAsync(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
   const [tasks, input, , , , reach] = args;
-  if (input.search !== undefined) return searchedTasks(args);
+  if (input.search !== undefined && !input.ids) return searchedTasks(args);
   const result = await selectAndQuery(...args);
   // Only a key read shows first_tag: a list row is compact, so a list's git reads would be thrown away.
   const row = input.key ? result.rows[0] : undefined;
@@ -393,23 +400,29 @@ async function searchedTasks(
     status === input.status ||
     (input.status === "live" && (status === "open" || status === "active")) ||
     (input.status === "closed" && (status === "done" || status === "dropped"));
-  const keys = await reach.search({
-    words: input.search ?? "",
-    ...(project ? { projectId: project.id } : {}),
-    limit: TASK_QUERY_MAX_LIMIT,
-  });
+  const limit = Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT));
+  const skip = Math.max(0, Math.floor(input.skip ?? 0));
+  // A card's task shows once and a status filter drops rows, so the search is read to its end (or the page cap) for the total and the order a list pages through.
   const ids: string[] = [];
-  for (const key of keys) {
-    const record = tasks.resolve(key);
-    if (record && wanted(record.status) && !ids.includes(record.id)) ids.push(record.id);
+  let cursor: string | undefined;
+  for (let pages = 0; pages < SEARCH_TASK_PAGES; pages += 1) {
+    const found = await reach.search({
+      words: input.search ?? "",
+      ...(project ? { projectId: project.id } : {}),
+      limit: 50,
+      ...(cursor ? { cursor } : {}),
+    });
+    for (const key of found.keys) {
+      const record = tasks.resolve(key);
+      if (record && wanted(record.status) && !ids.includes(record.id)) ids.push(record.id);
+    }
+    if (!found.next) break;
+    cursor = found.next;
   }
-  const page = ids.slice(
-    0,
-    Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT)),
-  );
+  const page = ids.slice(skip, skip + limit);
   if (page.length === 0) return { rows: [], total: 0 };
   const read = queryTasks(tasks, { ids: page }, repoName, newestBody, resolution, reach);
-  return { ...read, total: ids.length };
+  return { ...read, total: ids.length, ...(input.snapshot ? { order: ids } : {}) };
 }
 
 async function withFirstTag(

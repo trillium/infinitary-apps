@@ -23,7 +23,7 @@ import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
- * The 23 tools a connected service calls (docs/connector.md, "The tools").
+ * The 24 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
  * (`ConnectorHost.dispatch`), marked From the service, and each is in one of
  * six abilities the captain ticked on the connect card.
@@ -1010,7 +1010,7 @@ export class ConnectorTools {
         name: "search",
         ability: "read",
         description:
-          "One search over every card (open and closed, from any author), every task in any state and the captain's saved knowledge, matching the words in a record's body as well as its title. Each row names its kind, id, key, title, state, project, when it last changed, where the words matched and a snippet; a title or key hit comes first, then newer. Words must all appear, so use a few distinctive ones. Narrow with kinds, state (open, closed or any), project, since and until (milliseconds since the epoch); pass a row page's next as cursor for more.",
+          "One search over every card (open and closed, from any author), every task in any state and the captain's saved knowledge, matching the words in a record's body as well as its title. Each row names its kind, id, key, title, state, project, when it last changed, where the words matched and a snippet; a title or key hit comes first, then newer. Words must all appear exactly (English word forms), so use a few distinctive ones; when nothing is found, try related words and a since date, as the record may use other words. Narrow with kinds, state (open, closed or any), project, since and until (milliseconds since the epoch); pass a row page's next as cursor for more.",
         input: z.strictObject({
           words: text(200),
           kinds: z

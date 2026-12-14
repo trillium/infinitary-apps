@@ -396,9 +396,17 @@ describe("infinitary-axi", () => {
     );
     if (!word) throw new Error("the stall card's body has no word its title lacks");
     const card = await search(word, "--kind", "card");
+    // A card's row names the card by its own id, so it can be opened, and its task by key.
     expect(card.results).toContainEqual(
-      expect.objectContaining({ kind: "card", id: key, state: "open" }),
+      expect.objectContaining({ kind: "card", id: "card-stall-axi-read", task: key, state: "open" }),
     );
+    // The project filter takes the project's key and the time filter a span back from now.
+    const projectKey = key.split("-")[0] as string;
+    const inProject = await search("quokka", "ledger", "--project", projectKey, "--since", "14d");
+    expect(inProject.results.map((row) => row.id)).toEqual([key]);
+    expect(inProject.results[0]?.project).not.toBe("");
+    expect((await search("quokka", "ledger", "--project", "NOSUCH")).results).toEqual([]);
+    expect((await search("quokka", "ledger", "--since", "0h")).results).toEqual([]);
     // The kind filter is a filter: the goal's word finds no card.
     expect((await search("quokka", "--kind", "card")).results).toEqual([]);
     const refused = await run(["search", "quokka", "--state", "later"]);

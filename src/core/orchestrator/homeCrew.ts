@@ -356,14 +356,15 @@ export function startHomeCrew({
         }),
     },
     taskSelection: host.recordProcess ? (input) => recordReader.tasks(input) : undefined,
-    taskSearch: async ({ words, projectId, limit }) => {
-      const { rows } = await search.read({
+    taskSearch: async ({ words, projectId, limit, cursor }) => {
+      const { rows, next } = await search.read({
         words,
         kinds: ["task", "card"],
         ...(projectId ? { project: projectId } : {}),
+        ...(cursor ? { cursor } : {}),
         limit: Math.min(limit, 50),
       });
-      return rows.flatMap((row) => (row.key ? [row.key] : []));
+      return { keys: rows.flatMap((row) => (row.key ? [row.key] : [])), next };
     },
     // Whoever observes a typed cut-off records it on the account.
     noteCutOff,

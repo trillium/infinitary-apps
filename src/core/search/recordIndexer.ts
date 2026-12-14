@@ -1,16 +1,13 @@
 import type { AppDatabase } from "../storage/db";
+import { TASK_WORDS_EVENTS } from "../storage/queryIndexes";
 import type { IndexedDoc, SearchIndex } from "./searchIndex";
 import { visibleWords } from "./visibleWords";
 
-/** Task events whose words are the captain's or the crewmate's own, never the host's or a served brief. */
-// i18n-exempt: SQL, never shown to a person
-const TASK_WORDS_EVENTS = `(kind = 'report' OR (actor = 'captain' AND kind IN ('steered', 'ask')))`;
-
-type Fingerprint = { id: string; fp: string };
+type Fingerprint = { id: string; fp: string; at: number };
 
 // i18n-exempt: SQL, never shown to a person
 export const CARD_FINGERPRINTS = `
-  SELECT c.id AS id,
+  SELECT c.id AS id, c.created_at AS at,
     octet_length(c.title) || '|' || octet_length(c.body) || '|' || COALESCE(c.resolved_at, 0) || '|'
     || COALESCE(octet_length(c.answers_json), 0) || '|' || COALESCE(octet_length(c.ended_json), 0) || '|'
     || COALESCE(octet_length(c.chosen_action), 0) || '|' || COALESCE(c.task_id, '') || '|'
@@ -25,7 +22,7 @@ export const CARD_FINGERPRINTS = `
 
 // i18n-exempt: SQL, never shown to a person
 export const TASK_FINGERPRINTS = `
-  SELECT t.id AS id,
+  SELECT t.id AS id, t.created_at AS at,
     t.status || '|' || COALESCE(t.updated_at, 0) || '|' || COALESCE(t.closed_at, 0) || '|'
     || octet_length(t.title) || '|' || COALESCE(octet_length(s.goal), 0) || '|'
     || COALESCE(octet_length(s.intent_json), 0) || '|' || COALESCE(octet_length(t.outcome_summary), 0)
@@ -35,7 +32,7 @@ export const TASK_FINGERPRINTS = `
   LEFT JOIN (SELECT task_id, COUNT(*) AS n, MAX(id) AS last FROM task_events
              WHERE ${TASK_WORDS_EVENTS} GROUP BY task_id) e ON e.task_id = t.id`;
 
-type Work = { kind: "card" | "task"; id: string; fingerprint: string };
+type Work = { kind: "card" | "task"; id: string; fingerprint: string; at: number };
 
 /**
  * Keeps the search index current with the record (docs/search.md): it reads
@@ -74,7 +71,8 @@ export class RecordIndexer {
   /** One slice of work, at most `budgetMs` long past its first row; whether more is waiting. */
   step(budgetMs: number): { more: boolean; building: boolean } {
     const version = this.record.pragma("data_version", { simple: true }) as number;
-    if (version !== this.seen) {
+    // A queue still draining is not replanned: its rows are what the last plan found, and a write since is planned once it empties.
+    if (version !== this.seen && this.queue.length === 0) {
       this.seen = version;
       this.plan();
     }
@@ -100,13 +98,13 @@ export class RecordIndexer {
       for (const row of this.record.prepare(sql).all() as Fingerprint[]) {
         const name = `${kind}:${row.id}`;
         live.add(name);
-        if (known.get(name) !== row.fp) queue.push({ kind, id: row.id, fingerprint: row.fp });
+        if (known.get(name) !== row.fp) queue.push({ kind, id: row.id, fingerprint: row.fp, at: row.at ?? 0 });
       }
     };
     scan("card", CARD_FINGERPRINTS);
     scan("task", TASK_FINGERPRINTS);
     // Newest last, so pop() indexes the newest first and a search is useful before the build ends.
-    queue.sort((a, b) => this.stamp(a) - this.stamp(b));
+    queue.sort((a, b) => a.at - b.at);
     this.queue = queue;
     const gone = [...known.keys()].filter((name) => !live.has(name));
     if (gone.length > 0)
@@ -117,15 +115,6 @@ export class RecordIndexer {
         }
       });
     if (queue.length > 0 && known.size === 0) this.index.setComplete(false);
-  }
-
-  private stamp(work: Work): number {
-    const table = work.kind === "card" ? "cards" : "tasks";
-    const row = this.record
-      // i18n-exempt: SQL, never shown to a person
-      .prepare(`SELECT created_at AS at FROM ${table} WHERE id = ?`)
-      .get(work.id) as { at: number } | undefined;
-    return row?.at ?? 0;
   }
 
   private card(work: Work): IndexedDoc | undefined {

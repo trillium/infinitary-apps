@@ -328,7 +328,12 @@ export type CrewSupervisorOptions = {
     input: import("../storage/taskSelection").TaskSelectionInput,
   ) => Promise<import("../storage/taskSelection").TaskSelection>;
   /** The keys of the tasks the one search finds for words (docs/search.md); absent, a search field finds nothing. */
-  taskSearch?: (input: { words: string; projectId?: string; limit: number }) => Promise<string[]>;
+  taskSearch?: (input: {
+    words: string;
+    projectId?: string;
+    limit: number;
+    cursor?: string;
+  }) => Promise<{ keys: string[]; next: string | null }>;
   automaticPlacement?: AutomaticPlacement;
   /**
    * Starts the process a program's script runs in (docs/programs.md).

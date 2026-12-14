@@ -337,7 +337,7 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       "the search indexer's pass over every card's lengths and counts, off the main thread, only when another connection changed the record (docs/search.md); it reads no body, so it costs the index of one pass, not the cards' text",
   },
   [statementKey(TASK_FINGERPRINTS)]: {
-    walks: ["SCAN task_events USING INDEX task_events_task", "SCAN t"],
+    walks: ["SCAN task_events USING INDEX task_events_search_words", "SCAN t"],
     reason:
       "the search indexer's pass over every task's lengths and its reports' count, off the main thread, only when another connection changed the record (docs/search.md)",
   },

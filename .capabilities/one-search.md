@@ -8,7 +8,7 @@
 
 One read, `inf:search:everything`, finds a card (open or closed, from any author), a task in any state and a knowledge entry by the words in its body as well as its title. Every word must appear; title and key hits come first, then newer. A search index in a file of its own beside the record (`search/record-search.db`, SQLite FTS5 with the knowledge index's porter tokenizer) is written only by the record process, which reads the record through its own read-only connection in slices of at most 40 ms; deleting it, or the Settings purge and reset, loses nothing because it is rebuilt. The record's saved format does not change.
 
-The doors: command search lists Cards, Earlier cards, Tasks and Knowledge after its commands; `infinitary-axi search`; the connector's `search` tool under the read ability, limited to a project's cards and tasks for a client of one project; and a `search` parameter on the `tasks` tool of the first mate and every crewmate, sent to a computer that runs work only when its home lists the `tasks-search` change.
+The doors: command search lists Cards, Earlier cards, Tasks and Knowledge after its commands; `infinitary-axi search`; the connector's `search` tool under the read ability, which a client limited to one project is refused; and a `search` parameter on the `tasks` tool of the first mate and every crewmate, sent to a computer that runs work only when its home lists the `tasks-search` change.
 
 ## Why
 

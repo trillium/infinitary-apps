@@ -207,7 +207,7 @@ Knowledge is the only source for personal context, saved references and standing
 - Reading remains a deliberate `search` or `get`, and is not a declared use.
 - Natural requests to remember or forget use `record_knowledge`; the old tools and active store are gone.
 
-Search requires a title or alias word hit, or at least two distinct query words in the body; words match whole stemmed terms, never loose prefixes.
+Search requires a title or alias word hit, or at least two distinct query words in the body (the one search over cards, tasks and knowledge, `docs/search.md`, reads this index and asks for one body word through it); words match whole stemmed terms, never loose prefixes.
 Conditions are kept and read but not indexed, and bare numbers are not search terms.
 The query keeps up to sixteen distinct non-stopwords; below the matching bar a search finds nothing.
 

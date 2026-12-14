@@ -423,7 +423,7 @@ export async function createServices(
     broadcastEvent: (event) => broadcastEvent(event),
     now: ticker.now,
   });
-  const search = homeSearch(recordReader, repos, knowledge);
+  const search = homeSearch(recordReader, tasks.projects, knowledge);
   // The durable inbox (design A): rows a dead process left in-flight go
   // back to pending before anything can drain - the boot half of
   // ack-after-handling (at-least-once; a rare duplicate over a silent loss).

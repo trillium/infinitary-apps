@@ -338,7 +338,9 @@ describe("ipc contract", () => {
       "inf:app:open-external",
       "inf:app:open-kept-files",
       "inf:app:open-runbook-folder",
+      "inf:app:open-secret-drop",
       "inf:app:quit",
+      "inf:app:remove-dropped-file",
       // Reset Infinitary quits this program and starts it again (docs/reset.md).
       "inf:app:reset",
       "inf:app:restart-command",

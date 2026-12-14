@@ -858,6 +858,7 @@
     <string name="cardClaudeOwnFolderTitle">%1$s にもう一度サインインしてください</string>
     <string name="cardClaudeOwnFolderTitleThere">%2$s の %1$s にもう一度サインインしてください</string>
     <string name="cardClaudeOwnFolderUseToken">セットアップトークンを使う</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">%1$s のセットアップトークンを使う</string>
     <string name="cardClaudeOwnFolderWho">同じログインのままにするため、%2$s の %1$s としてサインインしてください。</string>
     <string name="cardClaudeSwitchBody">%1$s の利用枠を使い切りました。この作業はそこで動いています。</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1390,6 +1391,11 @@
     <string name="commandCardsShowInfoWords">タスク, 記録, タブ, 開く</string>
     <string name="commandCardsShowTimeline">タイムラインを表示</string>
     <string name="commandCardsShowTimelineWords">タスク, 記録, タブ, 時間, レーン, 待ち, 所要時間</string>
+    <string name="commandCardsSnooze">カードをスヌーズ</string>
+    <string name="commandCardsSnoozeHour">カードを1時間スヌーズ</string>
+    <string name="commandCardsSnoozeTomorrow">カードを明日までスヌーズ</string>
+    <string name="commandCardsSnoozeTonight">カードを今夜までスヌーズ</string>
+    <string name="commandCardsSnoozeWords">あとで, リマインド, 延期, 先送り, 隠す</string>
     <string name="commandCardsSound">カードのサウンドを再生または一時停止</string>
     <string name="commandCardsSoundWords">カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション</string>
     <string name="commandCardsThread">カードのスレッドを表示/非表示</string>
@@ -3101,6 +3107,7 @@
     <string name="nowPanelRowNoNewWork">新しい作業は受けません</string>
     <string name="nowPanelRowPutOff">後回し</string>
     <string name="nowPanelRowRestarting">再起動中</string>
+    <string name="nowPanelRowSnoozedUntil">%1$sまでスヌーズ中</string>
     <string name="nowPanelRowStart">開始</string>
     <string name="nowPanelRowStarting">開始中</string>
     <string name="nowPanelRowTryAgain">もう一度試す</string>
@@ -4514,6 +4521,7 @@
     <string name="refuseNoUpdateIsAvailable">利用可能なアップデートはありません</string>
     <string name="refuseNoUpdateIsSavingWorkNow">作業を保存中のアップデートはありません</string>
     <string name="refuseNothingIsBeingFound">このカードでは何も検索していません</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">スヌーズできるのは開いているカードだけです</string>
     <string name="refuseOnlyOneFirstMate">ここにある一等航海士は1人だけです</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
@@ -4553,6 +4561,7 @@
     <string name="refuseThisCardIsWorking">このカードは処理中です</string>
     <string name="refuseThisCardTakesNoReply">このカードは返信を受け付けません</string>
     <string name="refuseThisIsTheOnlyCard">カードはこれだけです</string>
+    <string name="refuseTonightIsOfferedUntil8">「今夜」は午前4:00から午後8:00まで選べます</string>
     <string name="refuseUpdatesAreOffInThisBuild">このビルドではアップデートが無効です</string>
     <string name="resetCommandDone">Infinitary をリセットしました。次に開くとようこそ画面が表示されます。</string>
     <string name="resetCommandHelp">本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。</string>
@@ -4715,6 +4724,7 @@
     <string name="secretsAskStillNoKeyringHow">もう一度「キーリングを設定」を押し、Linux コンピュータの確認画面でパスワードを選んでください。</string>
     <string name="secretsAskStillNoKeyringTitle">シークレットの保管場所にまだキーリングがありません</string>
     <string name="secretsAskStillNoStoreTitle">まだシークレットの保管場所がありません</string>
+    <string name="secretsAskStillUnreadableTitle">シークレットはまだ鍵を読み取れません</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">%1$s 件のシークレットを追加しますか？</item>
     </plurals>
@@ -4722,6 +4732,8 @@
     <string name="secretsAskTitleTwo">%1$s と %2$s をシークレットに追加しますか？</string>
     <string name="secretsAskUnavailable">シークレットは今これを保存できませんでした。何も保存されていません。もう一度「保存」を押してください。</string>
     <string name="secretsAskUnlock">ロック解除</string>
+    <string name="secretsAskUnreadableHow">シークレットは、システムのシークレット保管場所に置いた鍵を読み取れなかったため、まだ何も保存できません。保管場所のロックを解除するか修復してから、「もう一度確認」を押してください。鍵が失われた場合は、設定 → シークレットを開いて復旧してください。</string>
+    <string name="secretsAskUnreadableTitle">シークレットは鍵を読み取れません</string>
     <string name="secretsBringApproveHere">この取り込みは保管中のキーをプログラムに渡すため、シークレットの使用を承認するよう設定した電話、Mac、Windows PC、または一等航海士のコンピューターでの承認が必要です。何も実行されていません。</string>
     <string name="secretsBringCannotEmpty">元の場所で空のため、保管できません。</string>
     <string name="secretsBringCannotNotText">テキストではないため、保管できません。</string>
@@ -5649,6 +5661,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">このコンピューター</string>
     <string name="settingsDevicesThisComputerAloneDetail">%1$sが応答すると、ほかのデバイスが表示されます。</string>
+    <string name="settingsDevicesTokenGo">開始</string>
+    <string name="settingsDevicesTokenLink">リンクを開いて Claude にサインインし、ページに表示されたコードをコピーしてください。</string>
+    <string name="settingsDevicesTokenNameLabel">Claude アカウントのメールアドレス（トークンファイルの名前になります）</string>
+    <string name="settingsDevicesTokenNoFolder">このコンピュータにはセットアップトークンのフォルダがないため、追加できません。</string>
+    <string name="settingsDevicesTokenPaste">Claude のページに表示されたコードを貼り付けてください。</string>
+    <string name="settingsDevicesTokenProvider">セットアップトークン</string>
+    <string name="settingsDevicesTokenTitle">セットアップトークンを作成 %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。</string>
+    <string name="settingsDevicesTokenUpdate">%1$s の Infinitary を更新すると、そこにトークンを追加できます。</string>
     <string name="settingsDevicesTryAgain">再試行</string>
     <string name="settingsDevicesTryAgainFailed">再試行できませんでした。</string>
     <string name="settingsDevicesTryAgainNamed">%1$s への接続を再試行</string>
@@ -7839,6 +7860,7 @@
     <string name="uiCardPutEveryCardAside">すべてのカードを脇に置く</string>
     <string name="uiCardPutEveryCardAsideRest">すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります</string>
     <string name="uiCardRestore">カードを元に戻す</string>
+    <string name="uiCardSnoozedUntil">%1$sまでスヌーズ中</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s件の新着</item>
     </plurals>
@@ -7903,6 +7925,10 @@
     <string name="uiSlotLow">簡単</string>
     <string name="uiSlotMedium">普通</string>
     <string name="uiSlotPremium">プレミアム</string>
+    <string name="uiSnoozeHour">1時間</string>
+    <string name="uiSnoozeMenuLabel">カードをスヌーズする時間</string>
+    <string name="uiSnoozeTomorrow">明日</string>
+    <string name="uiSnoozeTonight">今夜</string>
     <string name="uiSubscriptionPinModel">モデルを固定</string>
     <string name="uiSubscriptionUnpinModel">モデルの固定を解除</string>
     <string name="uiTaskFactsAllDone">すべて完了</string>
@@ -8047,6 +8073,7 @@
     <string name="viewSecretsUpdateThere">ここからシークレットを管理するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewSignInAnotherUpdateThere">ここから別のコンピューターの Google アカウントを切り替えるには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewTrailUpdateThere">ここから操作履歴を読むには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewUpdateThere">ここからこの操作を行うには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewWorkAppPlace">このコンピューターは %1$s の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。</string>
     <string name="viewWorkBackgroundOff">このコンピューターは %1$s の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。</string>
     <string name="viewWorkFolded">このコンピューターの作業: 理由を見る</string>

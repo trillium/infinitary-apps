@@ -148,6 +148,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Captain-only saved card presentation; the first mate may restore through show-card, never minimize",
   ],
+  "inf:cards:snooze": [
+    "window",
+    "Captain-only saved card presentation, like put aside; an agent never snoozes, and the first mate brings a snoozed card back only when asked",
+  ],
   "inf:cards:show-past": [
     "not-a-setting",
     "Compatible closed-card gesture; the asked show-card action uses inf:cards:show for live and closed cards",

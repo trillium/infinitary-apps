@@ -160,6 +160,12 @@ type ShellCore = {
    */
   pendingUseSavedReset: string | null;
   /**
+   * A sign-in card's Use a setup token with no token to copy: Settings ->
+   * Intelligence starts the mint for `name` on `computer` (this Mac's own when
+   * absent) on arrival (`setup-token-mint-on-work`).
+   */
+  pendingMintToken: { name: string; computer?: string } | null;
+  /**
    * A run-out card's Use saved resets on their own that needs Codex to sign
    * in first: the account's row turns it on on arrival, by the account's key.
    */
@@ -272,6 +278,7 @@ type ShellCore = {
   clearSettingsLanding: () => void;
   clearAccountArrival: () => void;
   clearPendingUseSavedReset: () => void;
+  clearPendingMintToken: () => void;
   clearPendingUseSavedResets: () => void;
   clearPendingForgeSignIn: () => void;
   clearPendingDeviceArrival: () => void;
@@ -403,6 +410,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   settingsLanding: null,
   accountArrival: null,
   pendingUseSavedReset: null,
+  pendingMintToken: null,
   pendingUseSavedResets: null,
   pendingForgeSignIn: null,
   pendingDeviceArrival: null,
@@ -689,6 +697,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   clearSettingsLanding: () => set({ settingsLanding: null }),
   clearAccountArrival: () => set({ accountArrival: null }),
   clearPendingUseSavedReset: () => set({ pendingUseSavedReset: null }),
+  clearPendingMintToken: () => set({ pendingMintToken: null }),
   clearPendingUseSavedResets: () => set({ pendingUseSavedResets: null }),
   clearPendingForgeSignIn: () => set({ pendingForgeSignIn: null }),
   clearPendingDeviceArrival: () => set({ pendingDeviceArrival: null }),
@@ -832,7 +841,9 @@ useShellStore.subscribe((state, previous) =>
 
 // A card's landed sign-in lives only while Settings stays open (INF-8749):
 // one left for a computer that never reported starts nothing on a later visit.
+// A card's landed setup-token mint (INA-445) leaves the same way.
 useShellStore.subscribe((state, previous) => {
-  if (previous.view === "settings" && state.view !== "settings" && state.accountArrival)
-    useShellStore.setState({ accountArrival: null });
+  if (previous.view !== "settings" || state.view === "settings") return;
+  if (state.accountArrival) useShellStore.setState({ accountArrival: null });
+  if (state.pendingMintToken) useShellStore.setState({ pendingMintToken: null });
 });

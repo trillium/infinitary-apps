@@ -33,11 +33,14 @@ import {
   type UseReceipt,
   validInjection,
 } from "../secrets/requests";
+import type { SecretsStorage } from "../secrets/storageState";
 import { type SecretBringsHome, SecretBringsThere } from "./secretBrings";
 
 /** How this computer reaches the home's Secrets for one task: the work requests, nothing else. */
 export type SecretUsesHome = {
   list(): Promise<SecretReference[]>;
+  /** Where storage stands on the home; none from a home built before it. */
+  storage?(): Promise<SecretsStorage | undefined>;
   use(input: PlacedSecretUseInput): Promise<PlacedSecretUseAnswer>;
   take(request: string): Promise<PlacedSecretTakeAnswer>;
 };
@@ -183,6 +186,10 @@ export class SecretUsesThere implements SecretsCommand {
 
   list(): Promise<SecretReference[]> {
     return this.options.home.list();
+  }
+
+  storage(): Promise<SecretsStorage | undefined> {
+    return this.options.home.storage?.() ?? Promise.resolve(undefined);
   }
 
   receipts(): UseReceipt[] {

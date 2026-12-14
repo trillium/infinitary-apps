@@ -161,6 +161,10 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const claude = account.providerId === CLAUDE_PROVIDER_ID;
       const antigravity = account.providerId === ANTIGRAVITY_PROVIDER_ID;
       const organization = claude ? vault.organizationSync(account.id) : undefined;
+      const identity = claude ? vault.identitySync(account.id) : undefined;
+      const tokenLogin = claude
+        ? vault.setupTokens.rowFacts(account.id).tokenLogin?.login
+        : undefined;
       return {
         id: account.id,
         providerId: account.providerId,
@@ -177,6 +181,8 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
           (vault.accessSync(account.id) !== undefined || vault.setupTokens.has(account.id)),
         spent: vault.heldSpent(account.id),
         ...(organization ? { organization } : {}),
+        ...(identity ? { identity } : {}),
+        ...(tokenLogin ? { tokenLogin } : {}),
       };
     }),
     allowance: options.homeQuota.quota.latest() ?? null,

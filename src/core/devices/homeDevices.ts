@@ -174,6 +174,7 @@ export type HomeDevices = {
   attachSignIns: (
     changed: (deviceId: string) => void,
     accountSignInEnded?: (deviceId: string, accountId: string) => void,
+    tokenMintEnded?: (deviceId: string, name: string, outcome: string) => void,
   ) => void;
   /** Your devices and each computer's setup and update cards, once the supervisor holds the stack. */
   attachCrew: (crew: DevicesCrew) => { computers: Computers; setup: DeviceSetup };
@@ -325,6 +326,7 @@ export async function startHomeDevices(options: {
   // cut-off it names holds its tasks there, and its end lets them go on.
   let onDeviceSignIns: (deviceId: string) => void = () => {};
   let onAccountSignInEnded: (deviceId: string, accountId: string) => void = () => {};
+  let onTokenMintEnded: (deviceId: string, name: string, outcome: string) => void = () => {};
   // A development picture's addresses.
   const standInAddresses = standIns.addresses;
   const interfaces = () => (standInAddresses ? interfacesFromAddresses(standInAddresses) : {});
@@ -774,6 +776,7 @@ export async function startHomeDevices(options: {
     broadcastEvent,
     changed: (deviceId) => onDeviceSignIns(deviceId),
     accountSignInEnded: (deviceId, accountId) => onAccountSignInEnded(deviceId, accountId),
+    tokenMintEnded: (deviceId, name, outcome) => onTokenMintEnded(deviceId, name, outcome),
     unanswered: (deviceId) => deviceSetup?.refresh(deviceId),
     protectedIds: options.protectedIds,
     ...(options.laid ? { laid: options.laid } : {}),
@@ -810,9 +813,10 @@ export async function startHomeDevices(options: {
       observePressure = observe;
       observeDisk = disk;
     },
-    attachSignIns: (changed, accountSignInEnded) => {
+    attachSignIns: (changed, accountSignInEnded, tokenMintEnded) => {
       onDeviceSignIns = changed;
       if (accountSignInEnded) onAccountSignInEnded = accountSignInEnded;
+      if (tokenMintEnded) onTokenMintEnded = tokenMintEnded;
     },
     attachCrew: ({ supervisor, placed, repos, ticker }) => {
       // Your devices, and Remove for a computer that runs work (docs/devices.md).

@@ -1416,7 +1416,7 @@ export async function createServices(
     router,
     broadcastEvent,
     offerAnswers,
-    // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
+    homeWho: homeName,
     adoptsSetupTokens: (computer) =>
       computer === null
         ? tokenDir !== undefined
@@ -1610,6 +1610,7 @@ export async function createServices(
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
     claudeTokens: claudeTokenFoldersFor({
       onAccounts: adoptTokenAccounts,
+      mint: { onFailed: (account) => claudeCards.mintEnded(null, account) },
       rowOf: (file) => vault.setupTokens.fileFacts(file),
     }),
     costLimit: {

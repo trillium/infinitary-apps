@@ -600,6 +600,7 @@ describe("ipc contract", () => {
       "inf:cards:seen-update",
       "inf:cards:show",
       "inf:cards:show-past",
+      "inf:cards:snooze",
       "inf:cards:thread",
       "inf:cards:typeface",
       "inf:claude-policy:get",

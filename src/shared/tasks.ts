@@ -558,6 +558,8 @@ const taskViewShape = {
   answerSince: z.number().optional(),
   /** Desktop presentation only; not a decision, gate or task status. */
   minimizedCardId: z.string().optional(),
+  /** When the minimized card is snoozed until, epoch ms (docs/card-threads.md, "Snooze"). */
+  snoozedUntil: z.number().optional(),
   /** Its waiting card settles with a merge: only that card's own button merges. Absent otherwise. */
   waitingCardMerges: z.literal(true).optional(),
   /**

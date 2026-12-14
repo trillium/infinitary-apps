@@ -245,6 +245,13 @@ export class CardEmits {
    * could never see come true is refused with its fix.
    */
   private putOffsChecked(input: EmittedCardInput): EmittedCardInput {
+    // `snooze` is the app's own button id on every card (`card act <id> snooze`);
+    // an author's button of that id would answer as the captain's snooze.
+    const taken = input.actions.find((action) => action.id === "snooze");
+    if (taken)
+      throw new Error(
+        `Card refused: action id "snooze" belongs to the app, which lets the captain snooze any card. Give the button another id. Nothing was shown.`,
+      );
     if (!input.actions.some((action) => action.until)) return input;
     const now = this.host.now();
     const actions = input.actions.map((action) => {
@@ -520,10 +527,14 @@ export class CardEmits {
         !answer &&
         existing.lifecycleId !== undefined &&
         this.host.cardStore.quiet.next(resolved, existing.lifecycleId, withAppDecline(revised));
-      const aside = existing.minimized === true && (stillAsked || quiet);
+      // A snoozed card stays snoozed through its author's revision: it comes
+      // back when it is due, as the captain asked (docs/card-threads.md, "Snooze").
+      const snoozed = existing.minimized === true && existing.snoozedUntil !== undefined;
+      const aside = existing.minimized === true && (stillAsked || quiet || snoozed);
       const stamped = this.stack.evidence.stamp({
         ...revised,
         ...(aside ? { minimized: true as const } : {}),
+        ...(snoozed ? { snoozedUntil: existing.snoozedUntil } : {}),
         ...(existing.awaiting ? { awaiting: existing.awaiting } : {}),
         ...(existing.sentBackAt !== undefined ? { sentBackAt: existing.sentBackAt } : {}),
       });

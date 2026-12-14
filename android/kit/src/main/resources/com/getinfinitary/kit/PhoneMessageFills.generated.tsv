@@ -777,6 +777,7 @@ cardClaudeOwnFolderSignIn
 cardClaudeOwnFolderTitle	account	
 cardClaudeOwnFolderTitleThere	account,where	
 cardClaudeOwnFolderUseToken		
+cardClaudeOwnFolderUseTokenFrom	who	
 cardClaudeOwnFolderWho	account,organization	
 cardClaudeSwitchBody	from	
 cardClaudeSwitchIdle	count	count
@@ -1257,6 +1258,11 @@ commandCardsShowInfo
 commandCardsShowInfoWords		
 commandCardsShowTimeline		
 commandCardsShowTimelineWords		
+commandCardsSnooze		
+commandCardsSnoozeHour		
+commandCardsSnoozeTomorrow		
+commandCardsSnoozeTonight		
+commandCardsSnoozeWords		
 commandCardsSound		
 commandCardsSoundWords		
 commandCardsThread		
@@ -2880,6 +2886,7 @@ nowPanelRowNewCount	count	count
 nowPanelRowNoNewWork		
 nowPanelRowPutOff		
 nowPanelRowRestarting		
+nowPanelRowSnoozedUntil	when	
 nowPanelRowStart		
 nowPanelRowStarting		
 nowPanelRowTryAgain		
@@ -4161,6 +4168,7 @@ refuseNoTrailInABrowser
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
 refuseNothingIsBeingFound		
+refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
@@ -4200,6 +4208,7 @@ refuseThisCardIsPlayingNoSound
 refuseThisCardIsWorking		
 refuseThisCardTakesNoReply		
 refuseThisIsTheOnlyCard		
+refuseTonightIsOfferedUntil8		
 refuseUpdatesAreOffInThisBuild		
 resetCommandDone		
 resetCommandHelp		
@@ -4352,11 +4361,14 @@ secretsAskStillLockedTitle
 secretsAskStillNoKeyringHow		
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
+secretsAskStillUnreadableTitle		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
 secretsAskUnavailable		
 secretsAskUnlock		
+secretsAskUnreadableHow		
+secretsAskUnreadableTitle		
 secretsBringApproveHere		
 secretsBringCannotEmpty		
 secretsBringCannotNotText		
@@ -5246,6 +5258,15 @@ settingsDevicesTasks	count	count
 settingsDevicesTasksWait	count	count
 settingsDevicesThisComputerAlone		
 settingsDevicesThisComputerAloneDetail	name	
+settingsDevicesTokenGo		
+settingsDevicesTokenLink		
+settingsDevicesTokenNameLabel		
+settingsDevicesTokenNoFolder		
+settingsDevicesTokenPaste		
+settingsDevicesTokenProvider		
+settingsDevicesTokenTitle	where	
+settingsDevicesTokenUnavailable	who	
+settingsDevicesTokenUpdate	who	
 settingsDevicesTryAgain		
 settingsDevicesTryAgainFailed		
 settingsDevicesTryAgainNamed	device	
@@ -7352,6 +7373,7 @@ uiCardPreviousQuestion
 uiCardPutEveryCardAside		
 uiCardPutEveryCardAsideRest		
 uiCardRestore		
+uiCardSnoozedUntil	when	
 uiCardStackNew	count	count
 uiCardStackNext		
 uiCardStackPrevious		
@@ -7414,6 +7436,10 @@ uiSlotHigh
 uiSlotLow		
 uiSlotMedium		
 uiSlotPremium		
+uiSnoozeHour		
+uiSnoozeMenuLabel		
+uiSnoozeTomorrow		
+uiSnoozeTonight		
 uiSubscriptionPinModel		
 uiSubscriptionUnpinModel		
 uiTaskFactsAllDone		
@@ -7544,6 +7570,7 @@ viewReturnPasteSend	mac
 viewSecretsUpdateThere	mac	
 viewSignInAnotherUpdateThere	mac	
 viewTrailUpdateThere	mac	
+viewUpdateThere	mac	
 viewWorkAppPlace	home	
 viewWorkBackgroundOff	home	
 viewWorkFolded		

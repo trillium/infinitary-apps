@@ -897,6 +897,7 @@
     <string name="cardClaudeOwnFolderTitle">Sign in to %1$s once more</string>
     <string name="cardClaudeOwnFolderTitleThere">Sign in to %1$s %2$s once more</string>
     <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Use the setup token from %1$s</string>
     <string name="cardClaudeOwnFolderWho">Sign in as %1$s in %2$s, so the account keeps the same login.</string>
     <string name="cardClaudeSwitchBody">%1$s ran out of allowance. This work runs on it.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1455,6 +1456,11 @@
     <string name="commandCardsShowInfoWords">task, record, tab, open</string>
     <string name="commandCardsShowTimeline">Show Timeline</string>
     <string name="commandCardsShowTimelineWords">task, record, tab, time, lanes, waits, how long</string>
+    <string name="commandCardsSnooze">Snooze card</string>
+    <string name="commandCardsSnoozeHour">Snooze card for 1 hour</string>
+    <string name="commandCardsSnoozeTomorrow">Snooze card until tomorrow</string>
+    <string name="commandCardsSnoozeTonight">Snooze card until tonight</string>
+    <string name="commandCardsSnoozeWords">later, remind, defer, postpone, put off, hide, sleep</string>
     <string name="commandCardsSound">Play or pause the card\'s sound</string>
     <string name="commandCardsSoundWords">card, sound, audio, listen, play, pause, narration</string>
     <string name="commandCardsThread">Show or hide the card\'s thread</string>
@@ -3210,6 +3216,7 @@
     <string name="nowPanelRowNoNewWork">takes no new work</string>
     <string name="nowPanelRowPutOff">put off</string>
     <string name="nowPanelRowRestarting">restarting</string>
+    <string name="nowPanelRowSnoozedUntil">Snoozed until %1$s</string>
     <string name="nowPanelRowStart">Start</string>
     <string name="nowPanelRowStarting">starting</string>
     <string name="nowPanelRowTryAgain">Try again</string>
@@ -4689,6 +4696,7 @@
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
     <string name="refuseRunbooksFolderOn">Your runbooks folder is on %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets is not in this build</string>
@@ -4728,6 +4736,7 @@
     <string name="refuseThisCardIsWorking">This card is working</string>
     <string name="refuseThisCardTakesNoReply">This card takes no reply</string>
     <string name="refuseThisIsTheOnlyCard">This is the only card</string>
+    <string name="refuseTonightIsOfferedUntil8">Tonight is offered from 4:00 AM until 8:00 PM</string>
     <string name="refuseUpdatesAreOffInThisBuild">Updates are off in this build</string>
     <string name="resetCommandDone">Infinitary is reset. It opens on the welcome screen next time.</string>
     <string name="resetCommandHelp">Deletes everything Infinitary keeps here, once you confirm it is you.</string>
@@ -4895,6 +4904,7 @@
     <string name="secretsAskStillNoKeyringHow">Press Set up keyring again and choose a password in the prompt on the Linux computer.</string>
     <string name="secretsAskStillNoKeyringTitle">Your secret store still has no keyring</string>
     <string name="secretsAskStillNoStoreTitle">Still no secret store</string>
+    <string name="secretsAskStillUnreadableTitle">Secrets still cannot read its key</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Add %1$s secret?</item>
         <item quantity="other">Add %1$s secrets?</item>
@@ -4903,6 +4913,8 @@
     <string name="secretsAskTitleTwo">Add %1$s and %2$s to Secrets?</string>
     <string name="secretsAskUnavailable">Secrets could not save this now. Nothing was saved; try Save again.</string>
     <string name="secretsAskUnlock">Unlock</string>
+    <string name="secretsAskUnreadableHow">Secrets could not read the key it keeps in your system\'s secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.</string>
+    <string name="secretsAskUnreadableTitle">Secrets cannot read its key</string>
     <string name="secretsBringApproveHere">This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate\'s computer. Nothing ran.</string>
     <string name="secretsBringCannotEmpty">Empty in the source, so it cannot be kept.</string>
     <string name="secretsBringCannotNotText">Not text, so it cannot be kept.</string>
@@ -5849,6 +5861,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">This computer</string>
     <string name="settingsDevicesThisComputerAloneDetail">Your other devices show once %1$s answers.</string>
+    <string name="settingsDevicesTokenGo">Start</string>
+    <string name="settingsDevicesTokenLink">Open the link, sign in to Claude and copy the code its page shows.</string>
+    <string name="settingsDevicesTokenNameLabel">The Claude account\'s email, which names the token file</string>
+    <string name="settingsDevicesTokenNoFolder">This computer keeps no folder of setup tokens, so it cannot add one.</string>
+    <string name="settingsDevicesTokenPaste">Paste the code Claude\'s page shows.</string>
+    <string name="settingsDevicesTokenProvider">Setup token</string>
+    <string name="settingsDevicesTokenTitle">Make a setup token %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s keeps no folder of setup tokens, so no token can be added there.</string>
+    <string name="settingsDevicesTokenUpdate">Update Infinitary on %1$s to add a token there.</string>
     <string name="settingsDevicesTryAgain">Try again</string>
     <string name="settingsDevicesTryAgainFailed">Could not try again.</string>
     <string name="settingsDevicesTryAgainNamed">Try again to reach %1$s</string>
@@ -8081,6 +8102,7 @@
     <string name="uiCardPutEveryCardAside">Put every card aside</string>
     <string name="uiCardPutEveryCardAsideRest">Put every card aside · each waits in Tasks, back when it changes</string>
     <string name="uiCardRestore">Restore card</string>
+    <string name="uiCardSnoozedUntil">Snoozed until %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s new</item>
         <item quantity="other">%1$s new</item>
@@ -8146,6 +8168,10 @@
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normal</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 hour</string>
+    <string name="uiSnoozeMenuLabel">Snooze card until</string>
+    <string name="uiSnoozeTomorrow">Tomorrow</string>
+    <string name="uiSnoozeTonight">Tonight</string>
     <string name="uiSubscriptionPinModel">Pin model</string>
     <string name="uiSubscriptionUnpinModel">Unpin model</string>
     <string name="uiTaskFactsAllDone">All done</string>
@@ -8297,6 +8323,7 @@
     <string name="viewSecretsUpdateThere">Update Infinitary on %1$s to manage Secrets from here.</string>
     <string name="viewSignInAnotherUpdateThere">Update Infinitary on %1$s to switch another computer\'s Google account from here.</string>
     <string name="viewTrailUpdateThere">Update Infinitary on %1$s to read its interaction trail from here.</string>
+    <string name="viewUpdateThere">Update Infinitary on %1$s to do this from here.</string>
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
     <string name="viewWorkFolded">This computer\'s work: see why</string>

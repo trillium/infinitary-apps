@@ -61,6 +61,7 @@ import {
   type SecretsCommand,
   type UseCheckInput,
 } from "../secrets/requests";
+import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
 import { answerAppToolOp } from "./appToolCalls";
@@ -366,6 +367,15 @@ function interruptedOutcome(command: { tool: string; argv: string[] }, message: 
     operation === "claim" ? "CLAIM_UNAVAILABLE" : "RECEIPT_UNAVAILABLE",
   );
   return { ...answer, stdout: `${answer.stdout}retrySeconds: ${RESOURCE_REFRESH_MS / 1000}\n` };
+}
+
+/** The state beside an answer, and the words naming its repair; a list always names it, any other answer only when storage is not open. */
+function storedAnswer(
+  storage: SecretsStorage | undefined,
+  always = false,
+): { storage?: SecretsStorageState; help?: string } {
+  if (!storage || (storage.state === "open" && !always)) return {};
+  return { storage: storage.state, ...(storage.help ? { help: storage.help } : {}) };
 }
 
 /** A command that did not answer within its minute. */
@@ -1334,10 +1344,20 @@ export class AxiChannel {
     if (!catalog) return { unavailable: true };
     try {
       switch (message.op) {
-        case "secrets.list":
-          return { secrets: await catalog.list(), requests: secrets?.receipts() ?? [] };
+        case "secrets.list": {
+          // The state comes first: an empty list is nothing kept only where storage is open.
+          const storage = await catalog.storage?.();
+          return {
+            secrets: storage?.state === "opening" ? [] : await catalog.list(),
+            requests: secrets?.receipts() ?? [],
+            ...storedAnswer(storage, true),
+          };
+        }
         case "secrets.show": {
           const ref = (message.input as { ref: string }).ref;
+          const storage = await catalog.storage?.();
+          if (storage && storage.state !== "open")
+            return { unavailable: true, ...storedAnswer(storage) };
           const secret = (await catalog.list()).find((secret) => secret.ref === ref);
           return secret ? { secret } : { unavailable: true };
         }
@@ -1350,7 +1370,12 @@ export class AxiChannel {
             ...(message.input as UseCheckInput),
             ...(cwd ? { cwd } : {}),
           });
-          return { check, help: checkWords(check) };
+          // A pre-check that cannot read storage says which state and what repairs it.
+          const storage =
+            "problem" in check && check.problem === "unavailable"
+              ? await secrets.storage?.()
+              : undefined;
+          return { check, help: checkWords(check), ...storedAnswer(storage) };
         }
         case "secrets.inject": {
           // The shell's working folder, as its launcher reported it: where relative
@@ -1360,6 +1385,8 @@ export class AxiChannel {
             ...(cwd ? { cwd } : {}),
           });
           if (receipt.state !== "unavailable") return { receipt };
+          const storage = await secrets.storage?.();
+          if (storage && storage.state !== "open") return { receipt, ...storedAnswer(storage) };
           // A request that failed a check raised no card; the pre-check names
           // which, unless no allow could be carried out where Secrets is kept.
           return {
@@ -1380,6 +1407,9 @@ export class AxiChannel {
                 ? { bring: answer.bring, state: answer.state }
                 : answer,
             help: answer.state === "unavailable" ? answer.help : SECRET_BRING_WORDS.waiting,
+            ...(answer.state === "unavailable" && answer.storage
+              ? { storage: answer.storage }
+              : {}),
           };
         }
         case "secrets.status": {
@@ -1407,6 +1437,9 @@ export class AxiChannel {
           // The help line is said once, beside the ask, never inside it too.
           return {
             ask: answer.state === "unavailable" ? { ask: answer.ask, state: answer.state } : answer,
+            ...(answer.state === "unavailable" && answer.storage
+              ? { storage: answer.storage }
+              : {}),
             help:
               answer.state === "unavailable"
                 ? answer.help

@@ -27903,6 +27903,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use a setup token`;
   }
+  function cardClaudeOwnFolderUseTokenFrom(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام رمز الإعداد من ${who}`;
+      case "de":
+        return `Setup-Token von ${who} verwenden`;
+      case "es":
+        return `Usar el token de configuración de ${who}`;
+      case "fr":
+        return `Utiliser le jeton de configuration de ${who}`;
+      case "ja":
+        return `${who} のセットアップトークンを使う`;
+      case "ko":
+        return `${who}의 설정 토큰 사용`;
+      case "pt-BR":
+        return `Usar o token de configuração de ${who}`;
+      case "ru":
+        return `Использовать токен настройки с ${who}`;
+      case "vi":
+        return `Dùng mã thiết lập từ ${who}`;
+      case "zh-Hans":
+        return `使用 ${who} 上的设置令牌`;
+      case "zh-Hant":
+        return `使用 ${who} 上的設定權杖`;
+      case "en-XA":
+        return `[Ûšé ţĥé šéţûþ ţöķéñ ƒŕöɱ ${who} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the setup token from ‬${who}`;
+    }
+    return `Use the setup token from ${who}`;
+  }
   function cardClaudeOwnFolderWho(input2) {
     const account = input2.account;
     const organization = input2.organization;
@@ -45014,6 +45046,161 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮task, record, tab, time, lanes, waits, how long‬`;
     }
     return `task, record, tab, time, lanes, waits, how long`;
+  }
+  function commandCardsSnooze() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة`;
+      case "de":
+        return `Karte zurückstellen`;
+      case "es":
+        return `Posponer tarjeta`;
+      case "fr":
+        return `Reporter la carte`;
+      case "ja":
+        return `カードをスヌーズ`;
+      case "ko":
+        return `카드 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão`;
+      case "ru":
+        return `Отложить карточку`;
+      case "vi":
+        return `Hoãn thẻ`;
+      case "zh-Hans":
+        return `推迟卡片`;
+      case "zh-Hant":
+        return `延後卡片`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card‬`;
+    }
+    return `Snooze card`;
+  }
+  function commandCardsSnoozeHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة ساعة واحدة`;
+      case "de":
+        return `Karte 1 Stunde zurückstellen`;
+      case "es":
+        return `Posponer tarjeta 1 hora`;
+      case "fr":
+        return `Reporter la carte d’une heure`;
+      case "ja":
+        return `カードを1時間スヌーズ`;
+      case "ko":
+        return `카드를 1시간 뒤에 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão por 1 hora`;
+      case "ru":
+        return `Отложить карточку на 1 час`;
+      case "vi":
+        return `Hoãn thẻ 1 giờ`;
+      case "zh-Hans":
+        return `将卡片推迟 1 小时`;
+      case "zh-Hant":
+        return `將卡片延後 1 小時`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ƒöŕ 1 ĥöûŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card for 1 hour‬`;
+    }
+    return `Snooze card for 1 hour`;
+  }
+  function commandCardsSnoozeTomorrow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى الغد`;
+      case "de":
+        return `Karte bis morgen zurückstellen`;
+      case "es":
+        return `Posponer tarjeta hasta mañana`;
+      case "fr":
+        return `Reporter la carte à demain`;
+      case "ja":
+        return `カードを明日までスヌーズ`;
+      case "ko":
+        return `카드를 내일 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão até amanhã`;
+      case "ru":
+        return `Отложить карточку до завтра`;
+      case "vi":
+        return `Hoãn thẻ đến ngày mai`;
+      case "zh-Hans":
+        return `将卡片推迟到明天`;
+      case "zh-Hant":
+        return `將卡片延後到明天`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ţöɱöŕŕöŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until tomorrow‬`;
+    }
+    return `Snooze card until tomorrow`;
+  }
+  function commandCardsSnoozeTonight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى الليلة`;
+      case "de":
+        return `Karte bis heute Abend zurückstellen`;
+      case "es":
+        return `Posponer tarjeta hasta esta noche`;
+      case "fr":
+        return `Reporter la carte à ce soir`;
+      case "ja":
+        return `カードを今夜までスヌーズ`;
+      case "ko":
+        return `카드를 오늘 밤에 다시 알림`;
+      case "pt-BR":
+        return `Adiar cartão até hoje à noite`;
+      case "ru":
+        return `Отложить карточку до вечера`;
+      case "vi":
+        return `Hoãn thẻ đến tối nay`;
+      case "zh-Hans":
+        return `将卡片推迟到今晚`;
+      case "zh-Hant":
+        return `將卡片延後到今晚`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ţöñîĝĥţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until tonight‬`;
+    }
+    return `Snooze card until tonight`;
+  }
+  function commandCardsSnoozeWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا, تذكير, تأجيل, إخفاء`;
+      case "de":
+        return `später, erinnern, aufschieben, verschieben, ausblenden`;
+      case "es":
+        return `después, recordar, aplazar, posponer, ocultar`;
+      case "fr":
+        return `plus tard, rappel, différer, reporter, masquer`;
+      case "ja":
+        return `あとで, リマインド, 延期, 先送り, 隠す`;
+      case "ko":
+        return `나중에, 알림, 미루기, 연기, 숨기기`;
+      case "pt-BR":
+        return `depois, lembrar, adiar, postergar, ocultar`;
+      case "ru":
+        return `позже, напомнить, отложить, отсрочить, скрыть`;
+      case "vi":
+        return `sau, nhắc, hoãn, trì hoãn, ẩn`;
+      case "zh-Hans":
+        return `稍后, 提醒, 延后, 推迟, 隐藏`;
+      case "zh-Hant":
+        return `稍後, 提醒, 延後, 推遲, 隱藏`;
+      case "en-XA":
+        return `[ļáţéŕ, ŕéɱîñð, ðéƒéŕ, þöšţþöñé, þûţ öƒƒ, ĥîðé, šļééþ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮later, remind, defer, postpone, put off, hide, sleep‬`;
+    }
+    return `later, remind, defer, postpone, put off, hide, sleep`;
   }
   function commandCardsSound() {
     switch (currentLanguage()) {
@@ -104448,6 +104635,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing is being found in this card`;
   }
+  function refuseOnlyAnOpenCardCanBeSnoozed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تأجيل إلا بطاقة مفتوحة`;
+      case "de":
+        return `Nur eine offene Karte kann zurückgestellt werden`;
+      case "es":
+        return `Solo se puede posponer una tarjeta abierta`;
+      case "fr":
+        return `Seule une carte ouverte peut être reportée`;
+      case "ja":
+        return `スヌーズできるのは開いているカードだけです`;
+      case "ko":
+        return `열려 있는 카드만 다시 알림을 설정할 수 있어요`;
+      case "pt-BR":
+        return `Só um cartão aberto pode ser adiado`;
+      case "ru":
+        return `Отложить можно только открытую карточку`;
+      case "vi":
+        return `Chỉ có thể hoãn thẻ đang mở`;
+      case "zh-Hans":
+        return `只能推迟未结束的卡片`;
+      case "zh-Hant":
+        return `只能延後未結束的卡片`;
+      case "en-XA":
+        return `[Öñļý áñ öþéñ çáŕð çáñ ƀé šñööžéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only an open card can be snoozed‬`;
+    }
+    return `Only an open card can be snoozed`;
+  }
   function refuseOnlyOneFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -105659,6 +105877,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This is the only card‬`;
     }
     return `This is the only card`;
+  }
+  function refuseTonightIsOfferedUntil8() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً`;
+      case "de":
+        return `Heute Abend gibt es von 4:00 bis 20:00 Uhr`;
+      case "es":
+        return `Esta noche se ofrece de 4:00 a 20:00`;
+      case "fr":
+        return `Ce soir est proposé de 4 h à 20 h`;
+      case "ja":
+        return `「今夜」は午前4:00から午後8:00まで選べます`;
+      case "ko":
+        return `오늘 밤은 오전 4:00부터 오후 8:00까지 고를 수 있어요`;
+      case "pt-BR":
+        return `Hoje à noite é oferecido das 4:00 às 20:00`;
+      case "ru":
+        return `«Сегодня вечером» доступно с 4:00 до 20:00`;
+      case "vi":
+        return `Lựa chọn tối nay có từ 4:00 đến 20:00`;
+      case "zh-Hans":
+        return `「今晚」可在凌晨 4:00 到晚上 8:00 之间选择`;
+      case "zh-Hant":
+        return `「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇`;
+      case "en-XA":
+        return `[Ţöñîĝĥţ îš öƒƒéŕéð ƒŕöɱ 4:00 ÅṀ ûñţîļ 8:00 ÞṀ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tonight is offered from 4:00 AM until 8:00 PM‬`;
+    }
+    return `Tonight is offered from 4:00 AM until 8:00 PM`;
   }
   function refuseUpdatesAreOffInThisBuild() {
     switch (currentLanguage()) {
@@ -110798,6 +111047,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Still no secret store`;
   }
+  function secretsAskStillUnreadableTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال «الأسرار» غير قادر على قراءة مفتاحه`;
+      case "de":
+        return `Geheimnisse kann seinen Schlüssel immer noch nicht lesen`;
+      case "es":
+        return `Secretos sigue sin poder leer su clave`;
+      case "fr":
+        return `Secrets ne peut toujours pas lire sa clé`;
+      case "ja":
+        return `シークレットはまだ鍵を読み取れません`;
+      case "ko":
+        return `비밀 정보가 아직 키를 읽을 수 없어요`;
+      case "pt-BR":
+        return `Segredos ainda não consegue ler a chave`;
+      case "ru":
+        return `Секреты всё ещё не могут прочитать свой ключ`;
+      case "vi":
+        return `Bí mật vẫn chưa đọc được khóa của nó`;
+      case "zh-Hans":
+        return `机密仍无法读取它的密钥`;
+      case "zh-Hant":
+        return `機密仍無法讀取它的金鑰`;
+      case "en-XA":
+        return `[Šéçŕéţš šţîļļ çáññöţ ŕéáð îţš ķéý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets still cannot read its key‬`;
+    }
+    return `Secrets still cannot read its key`;
+  }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -111034,6 +111314,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Unlock‬`;
     }
     return `Unlock`;
+  }
+  function secretsAskUnreadableHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع «الأسرار» قراءة المفتاح الذي يحتفظ به في مخزن الأسرار بنظامك، لذا لا يمكنه حفظ أي شيء بعد. افتح قفل مخزن الأسرار أو أصلحه ثم اضغط «التحقق مرة أخرى». إذا فُقد المفتاح، فافتح الإعدادات ← الأسرار للاسترداد.`;
+      case "de":
+        return `Geheimnisse konnte den Schlüssel im Geheimnisspeicher deines Systems nicht lesen und kann daher noch nichts speichern. Entsperre oder repariere den Geheimnisspeicher und drücke dann Erneut prüfen. Ist der Schlüssel verloren, öffne Einstellungen → Geheimnisse zur Wiederherstellung.`;
+      case "es":
+        return `Secretos no pudo leer la clave que guarda en el almacén de secretos de tu sistema, así que aún no puede guardar nada. Desbloquea o repara el almacén de secretos y pulsa Comprobar de nuevo. Si la clave se perdió, abre Ajustes → Secretos para recuperarla.`;
+      case "fr":
+        return `Secrets n'a pas pu lire la clé qu'il garde dans le stockage des secrets de votre système, donc il ne peut encore rien enregistrer. Déverrouillez ou réparez le stockage des secrets, puis appuyez sur Vérifier à nouveau. Si la clé est perdue, ouvrez Réglages → Secrets pour la récupérer.`;
+      case "ja":
+        return `シークレットは、システムのシークレット保管場所に置いた鍵を読み取れなかったため、まだ何も保存できません。保管場所のロックを解除するか修復してから、「もう一度確認」を押してください。鍵が失われた場合は、設定 → シークレットを開いて復旧してください。`;
+      case "ko":
+        return `비밀 정보가 시스템 비밀 저장소에 둔 키를 읽지 못해서 아직 아무것도 저장할 수 없어요. 비밀 저장소를 잠금 해제하거나 고친 다음 다시 확인을 누르세요. 키를 잃어버렸다면 설정 → 비밀 정보를 열어 복구하세요.`;
+      case "pt-BR":
+        return `Segredos não conseguiu ler a chave que guarda no armazenamento de segredos do seu sistema, então ainda não pode salvar nada. Desbloqueie ou conserte o armazenamento de segredos e toque em Verificar de novo. Se a chave foi perdida, abra Ajustes → Segredos para recuperar.`;
+      case "ru":
+        return `Секреты не смогли прочитать ключ из системного хранилища секретов, поэтому пока ничего сохранить нельзя. Разблокируйте или почините хранилище секретов, затем нажмите «Проверить снова». Если ключ утерян, откройте Настройки → Секреты, чтобы восстановить.`;
+      case "vi":
+        return `Bí mật không đọc được khóa nó giữ trong kho bí mật của hệ thống, nên chưa thể lưu gì. Hãy mở khóa hoặc sửa kho bí mật rồi nhấn Kiểm tra lại. Nếu khóa đã mất, mở Cài đặt → Bí mật để khôi phục.`;
+      case "zh-Hans":
+        return `机密无法读取存放在系统机密存储中的密钥，所以暂时无法保存任何内容。请解锁或修复机密存储，然后按“再次检查”。如果密钥已丢失，请打开设置 → 机密进行恢复。`;
+      case "zh-Hant":
+        return `機密無法讀取存放在系統機密儲存區中的金鑰，所以暫時無法儲存任何內容。請解鎖或修復機密儲存區，然後按「再次檢查」。如果金鑰已遺失，請打開設定 → 機密進行復原。`;
+      case "en-XA":
+        return `[Šéçŕéţš çöûļð ñöţ ŕéáð ţĥé ķéý îţ ķééþš îñ ýöûŕ šýšţéɱ'š šéçŕéţ šţöŕé, šö îţ çáññöţ šáṽé áñýţĥîñĝ ýéţ. Ûñļöçķ öŕ ŕéþáîŕ ţĥé šéçŕéţ šţöŕé, ţĥéñ þŕéšš Çĥéçķ áĝáîñ. Îƒ ţĥé ķéý ŵáš ļöšţ, öþéñ Šéţţîñĝš → Šéçŕéţš ţö ŕéçöṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets could not read the key it keeps in your system's secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.‬`;
+    }
+    return `Secrets could not read the key it keeps in your system's secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.`;
+  }
+  function secretsAskUnreadableTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع «الأسرار» قراءة مفتاحه`;
+      case "de":
+        return `Geheimnisse kann seinen Schlüssel nicht lesen`;
+      case "es":
+        return `Secretos no puede leer su clave`;
+      case "fr":
+        return `Secrets ne peut pas lire sa clé`;
+      case "ja":
+        return `シークレットは鍵を読み取れません`;
+      case "ko":
+        return `비밀 정보가 키를 읽을 수 없어요`;
+      case "pt-BR":
+        return `Segredos não consegue ler a chave`;
+      case "ru":
+        return `Секреты не могут прочитать свой ключ`;
+      case "vi":
+        return `Bí mật không đọc được khóa của nó`;
+      case "zh-Hans":
+        return `机密无法读取它的密钥`;
+      case "zh-Hant":
+        return `機密無法讀取它的金鑰`;
+      case "en-XA":
+        return `[Šéçŕéţš çáññöţ ŕéáð îţš ķéý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets cannot read its key‬`;
+    }
+    return `Secrets cannot read its key`;
   }
   function secretsBringApproveHere() {
     switch (currentLanguage()) {
@@ -140449,6 +140791,288 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your other devices show once ‬${name}‮ answers.‬`;
     }
     return `Your other devices show once ${name} answers.`;
+  }
+  function settingsDevicesTokenGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ`;
+      case "de":
+        return `Starten`;
+      case "es":
+        return `Empezar`;
+      case "fr":
+        return `Commencer`;
+      case "ja":
+        return `開始`;
+      case "ko":
+        return `시작`;
+      case "pt-BR":
+        return `Começar`;
+      case "ru":
+        return `Начать`;
+      case "vi":
+        return `Bắt đầu`;
+      case "zh-Hans":
+        return `开始`;
+      case "zh-Hant":
+        return `開始`;
+      case "en-XA":
+        return `[Šţáŕţ ~~]`;
+      case "ar-XB":
+        return `‮Start‬`;
+    }
+    return `Start`;
+  }
+  function settingsDevicesTokenLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الرابط وسجّل الدخول إلى Claude وانسخ الرمز الذي تعرضه صفحته.`;
+      case "de":
+        return `Öffne den Link, melde dich bei Claude an und kopiere den Code, den die Seite anzeigt.`;
+      case "es":
+        return `Abre el enlace, inicia sesión en Claude y copia el código que muestra su página.`;
+      case "fr":
+        return `Ouvrez le lien, connectez-vous à Claude et copiez le code affiché sur sa page.`;
+      case "ja":
+        return `リンクを開いて Claude にサインインし、ページに表示されたコードをコピーしてください。`;
+      case "ko":
+        return `링크를 열고 Claude에 로그인한 다음 페이지에 나온 코드를 복사하세요.`;
+      case "pt-BR":
+        return `Abra o link, faça login no Claude e copie o código que a página mostra.`;
+      case "ru":
+        return `Откройте ссылку, войдите в Claude и скопируйте код, который покажет страница.`;
+      case "vi":
+        return `Mở liên kết, đăng nhập Claude và sao chép mã hiện ra trên trang.`;
+      case "zh-Hans":
+        return `打开链接，登录 Claude，然后复制页面显示的代码。`;
+      case "zh-Hant":
+        return `開啟連結，登入 Claude，然後複製頁面顯示的代碼。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ļîñķ, šîĝñ îñ ţö Çļáûðé áñð çöþý ţĥé çöðé îţš þáĝé šĥöŵš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the link, sign in to Claude and copy the code its page shows.‬`;
+    }
+    return `Open the link, sign in to Claude and copy the code its page shows.`;
+  }
+  function settingsDevicesTokenNameLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البريد الإلكتروني لحساب Claude الذي يسمّي ملف الرمز`;
+      case "de":
+        return `Die E-Mail-Adresse des Claude-Kontos, nach der die Token-Datei benannt wird`;
+      case "es":
+        return `El correo de la cuenta de Claude, que da nombre al archivo del token`;
+      case "fr":
+        return `L'e-mail du compte Claude, qui nomme le fichier du jeton`;
+      case "ja":
+        return `Claude アカウントのメールアドレス（トークンファイルの名前になります）`;
+      case "ko":
+        return `Claude 계정의 이메일, 토큰 파일 이름이 돼요`;
+      case "pt-BR":
+        return `O e-mail da conta do Claude, que dá nome ao arquivo do token`;
+      case "ru":
+        return `Email аккаунта Claude, по которому называется файл токена`;
+      case "vi":
+        return `Email của tài khoản Claude, dùng làm tên tệp mã`;
+      case "zh-Hans":
+        return `Claude 账户的邮箱，用作令牌文件的名称`;
+      case "zh-Hant":
+        return `Claude 帳號的電子郵件，作為權杖檔案的名稱`;
+      case "en-XA":
+        return `[Ţĥé Çļáûðé áççöûñţ'š éɱáîļ, ŵĥîçĥ ñáɱéš ţĥé ţöķéñ ƒîļé ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Claude account's email, which names the token file‬`;
+    }
+    return `The Claude account's email, which names the token file`;
+  }
+  function settingsDevicesTokenNoFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.`;
+      case "de":
+        return `Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.`;
+      case "es":
+        return `Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.`;
+      case "fr":
+        return `Cet ordinateur n'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.`;
+      case "ja":
+        return `このコンピュータにはセットアップトークンのフォルダがないため、追加できません。`;
+      case "ko":
+        return `이 컴퓨터에는 설정 토큰 폴더가 없어서 추가할 수 없어요.`;
+      case "pt-BR":
+        return `Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.`;
+      case "ru":
+        return `На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.`;
+      case "vi":
+        return `Máy này không có thư mục mã thiết lập nên không thể thêm mã.`;
+      case "zh-Hans":
+        return `这台电脑没有设置令牌文件夹，所以无法添加。`;
+      case "zh-Hant":
+        return `這台電腦沒有設定權杖資料夾，所以無法新增。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ķééþš ñö ƒöļðéŕ öƒ šéţûþ ţöķéñš, šö îţ çáññöţ áðð öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer keeps no folder of setup tokens, so it cannot add one.‬`;
+    }
+    return `This computer keeps no folder of setup tokens, so it cannot add one.`;
+  }
+  function settingsDevicesTokenPaste() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصق الرمز الذي تعرضه صفحة Claude.`;
+      case "de":
+        return `Füg den Code ein, den die Claude-Seite anzeigt.`;
+      case "es":
+        return `Pega el código que muestra la página de Claude.`;
+      case "fr":
+        return `Collez le code affiché par la page de Claude.`;
+      case "ja":
+        return `Claude のページに表示されたコードを貼り付けてください。`;
+      case "ko":
+        return `Claude 페이지에 나온 코드를 붙여 넣으세요.`;
+      case "pt-BR":
+        return `Cole o código que a página do Claude mostra.`;
+      case "ru":
+        return `Вставьте код, который покажет страница Claude.`;
+      case "vi":
+        return `Dán mã hiện ra trên trang của Claude.`;
+      case "zh-Hans":
+        return `粘贴 Claude 页面显示的代码。`;
+      case "zh-Hant":
+        return `貼上 Claude 頁面顯示的代碼。`;
+      case "en-XA":
+        return `[Þášţé ţĥé çöðé Çļáûðé'š þáĝé šĥöŵš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paste the code Claude's page shows.‬`;
+    }
+    return `Paste the code Claude's page shows.`;
+  }
+  function settingsDevicesTokenProvider() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
+  }
+  function settingsDevicesTokenTitle(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء رمز إعداد ${where}`;
+      case "de":
+        return `Einrichtungstoken erstellen ${where}`;
+      case "es":
+        return `Crear un token de configuración ${where}`;
+      case "fr":
+        return `Créer un jeton de configuration ${where}`;
+      case "ja":
+        return `セットアップトークンを作成 ${where}`;
+      case "ko":
+        return `설정 토큰 만들기 ${where}`;
+      case "pt-BR":
+        return `Criar um token de configuração ${where}`;
+      case "ru":
+        return `Создание токена настройки ${where}`;
+      case "vi":
+        return `Tạo mã thông báo thiết lập ${where}`;
+      case "zh-Hans":
+        return `创建设置令牌 ${where}`;
+      case "zh-Hant":
+        return `建立設定權杖 ${where}`;
+      case "en-XA":
+        return `[Ṁáķé á šéţûþ ţöķéñ ${where} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make a setup token ‬${where}`;
+    }
+    return `Make a setup token ${where}`;
+  }
+  function settingsDevicesTokenUnavailable(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ ${who} بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.`;
+      case "de":
+        return `${who} hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.`;
+      case "es":
+        return `${who} no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.`;
+      case "fr":
+        return `${who} n'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.`;
+      case "ja":
+        return `${who} にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。`;
+      case "ko":
+        return `${who}에는 설정 토큰 폴더가 없어서 토큰을 추가할 수 없어요.`;
+      case "pt-BR":
+        return `${who} não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.`;
+      case "ru":
+        return `На ${who} нет папки токенов настройки, поэтому добавить там токен нельзя.`;
+      case "vi":
+        return `${who} không có thư mục mã thiết lập nên không thể thêm mã ở đó.`;
+      case "zh-Hans":
+        return `${who} 没有设置令牌文件夹，所以无法在那里添加令牌。`;
+      case "zh-Hant":
+        return `${who} 沒有設定權杖資料夾，所以無法在那裡新增權杖。`;
+      case "en-XA":
+        return `[${who} ķééþš ñö ƒöļðéŕ öƒ šéţûþ ţöķéñš, šö ñö ţöķéñ çáñ ƀé áððéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${who}‮ keeps no folder of setup tokens, so no token can be added there.‬`;
+    }
+    return `${who} keeps no folder of setup tokens, so no token can be added there.`;
+  }
+  function settingsDevicesTokenUpdate(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${who} لإضافة رمز هناك.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${who}, um dort ein Token hinzuzufügen.`;
+      case "es":
+        return `Actualiza Infinitary en ${who} para añadir un token allí.`;
+      case "fr":
+        return `Mettez à jour Infinitary sur ${who} pour y ajouter un jeton.`;
+      case "ja":
+        return `${who} の Infinitary を更新すると、そこにトークンを追加できます。`;
+      case "ko":
+        return `${who}에서 토큰을 추가하려면 그곳의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${who} para adicionar um token lá.`;
+      case "ru":
+        return `Обновите Infinitary на ${who}, чтобы добавить там токен.`;
+      case "vi":
+        return `Hãy cập nhật Infinitary trên ${who} để thêm mã ở đó.`;
+      case "zh-Hans":
+        return `请更新 ${who} 上的 Infinitary，才能在那里添加令牌。`;
+      case "zh-Hant":
+        return `請更新 ${who} 上的 Infinitary，才能在那裡新增權杖。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${who} ţö áðð á ţöķéñ ţĥéŕé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${who}‮ to add a token there.‬`;
+    }
+    return `Update Infinitary on ${who} to add a token there.`;
   }
   function settingsDevicesTryAgain() {
     switch (currentLanguage()) {
@@ -209729,6 +210353,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Restore card`;
   }
+  function uiCardSnoozedUntil(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مؤجلة حتى ${when}`;
+      case "de":
+        return `Zurückgestellt bis ${when}`;
+      case "es":
+        return `Pospuesta hasta ${when}`;
+      case "fr":
+        return `Reportée jusqu’à ${when}`;
+      case "ja":
+        return `${when}までスヌーズ中`;
+      case "ko":
+        return `${when}까지 다시 알림`;
+      case "pt-BR":
+        return `Adiado até ${when}`;
+      case "ru":
+        return `Отложена до ${when}`;
+      case "vi":
+        return `Hoãn đến ${when}`;
+      case "zh-Hans":
+        return `已推迟到${when}`;
+      case "zh-Hant":
+        return `已延後到${when}`;
+      case "en-XA":
+        return `[Šñööžéð ûñţîļ ${when} ~~~~~]`;
+      case "ar-XB":
+        return `‮Snoozed until ‬${when}`;
+    }
+    return `Snoozed until ${when}`;
+  }
   function uiCardStackNew(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -211749,6 +212405,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Premium‬`;
     }
     return `Premium`;
+  }
+  function uiSnoozeHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعة واحدة`;
+      case "de":
+        return `1 Stunde`;
+      case "es":
+        return `1 hora`;
+      case "fr":
+        return `1 heure`;
+      case "ja":
+        return `1時間`;
+      case "ko":
+        return `1시간`;
+      case "pt-BR":
+        return `1 hora`;
+      case "ru":
+        return `1 час`;
+      case "vi":
+        return `1 giờ`;
+      case "zh-Hans":
+        return `1 小时`;
+      case "zh-Hant":
+        return `1 小時`;
+      case "en-XA":
+        return `[1 ĥöûŕ ~~]`;
+      case "ar-XB":
+        return `‮1 hour‬`;
+    }
+    return `1 hour`;
+  }
+  function uiSnoozeMenuLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأجيل البطاقة حتى`;
+      case "de":
+        return `Karte zurückstellen bis`;
+      case "es":
+        return `Posponer tarjeta hasta`;
+      case "fr":
+        return `Reporter la carte jusqu’à`;
+      case "ja":
+        return `カードをスヌーズする時間`;
+      case "ko":
+        return `카드를 다시 알릴 시간`;
+      case "pt-BR":
+        return `Adiar cartão até`;
+      case "ru":
+        return `Отложить карточку до`;
+      case "vi":
+        return `Hoãn thẻ đến`;
+      case "zh-Hans":
+        return `将卡片推迟到`;
+      case "zh-Hant":
+        return `將卡片延後到`;
+      case "en-XA":
+        return `[Šñööžé çáŕð ûñţîļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Snooze card until‬`;
+    }
+    return `Snooze card until`;
+  }
+  function uiSnoozeTomorrow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غدًا`;
+      case "de":
+        return `Morgen`;
+      case "es":
+        return `Mañana`;
+      case "fr":
+        return `Demain`;
+      case "ja":
+        return `明日`;
+      case "ko":
+        return `내일`;
+      case "pt-BR":
+        return `Amanhã`;
+      case "ru":
+        return `Завтра`;
+      case "vi":
+        return `Ngày mai`;
+      case "zh-Hans":
+        return `明天`;
+      case "zh-Hant":
+        return `明天`;
+      case "en-XA":
+        return `[Ţöɱöŕŕöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Tomorrow‬`;
+    }
+    return `Tomorrow`;
+  }
+  function uiSnoozeTonight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الليلة`;
+      case "de":
+        return `Heute Abend`;
+      case "es":
+        return `Esta noche`;
+      case "fr":
+        return `Ce soir`;
+      case "ja":
+        return `今夜`;
+      case "ko":
+        return `오늘 밤`;
+      case "pt-BR":
+        return `Hoje à noite`;
+      case "ru":
+        return `Сегодня вечером`;
+      case "vi":
+        return `Tối nay`;
+      case "zh-Hans":
+        return `今晚`;
+      case "zh-Hant":
+        return `今晚`;
+      case "en-XA":
+        return `[Ţöñîĝĥţ ~~~]`;
+      case "ar-XB":
+        return `‮Tonight‬`;
+    }
+    return `Tonight`;
   }
   function uiSubscriptionPinModel() {
     switch (currentLanguage()) {
@@ -216409,6 +217189,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to read its interaction trail from here.`;
   }
+  function viewUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لتنفيذ هذا من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um das von hier aus zu tun.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para hacer esto desde aquí.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour faire cela d’ici.`;
+      case "ja":
+        return `ここからこの操作を行うには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 이 작업을 하려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para fazer isso daqui.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы делать это отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để làm việc này từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里执行此操作。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡執行此操作。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ðö ţĥîš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to do this from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to do this from here.`;
+  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -219805,6 +220617,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardClaudeOwnFolderTitle,
     cardClaudeOwnFolderTitleThere,
     cardClaudeOwnFolderUseToken,
+    cardClaudeOwnFolderUseTokenFrom,
     cardClaudeOwnFolderWho,
     cardClaudeSwitchBody,
     cardClaudeSwitchIdle,
@@ -220285,6 +221098,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsShowInfoWords,
     commandCardsShowTimeline,
     commandCardsShowTimelineWords,
+    commandCardsSnooze,
+    commandCardsSnoozeHour,
+    commandCardsSnoozeTomorrow,
+    commandCardsSnoozeTonight,
+    commandCardsSnoozeWords,
     commandCardsSound,
     commandCardsSoundWords,
     commandCardsThread,
@@ -222035,6 +222853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
     refuseNothingIsBeingFound,
+    refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
@@ -222074,6 +222893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseThisCardIsWorking,
     refuseThisCardTakesNoReply,
     refuseThisIsTheOnlyCard,
+    refuseTonightIsOfferedUntil8,
     refuseUpdatesAreOffInThisBuild,
     resetCommandDone,
     resetCommandHelp,
@@ -222226,11 +223046,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringHow,
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
+    secretsAskStillUnreadableTitle,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
     secretsAskUnavailable,
     secretsAskUnlock,
+    secretsAskUnreadableHow,
+    secretsAskUnreadableTitle,
     secretsBringApproveHere,
     secretsBringCannotEmpty,
     secretsBringCannotNotText,
@@ -223120,6 +223943,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesTasksWait,
     settingsDevicesThisComputerAlone,
     settingsDevicesThisComputerAloneDetail,
+    settingsDevicesTokenGo,
+    settingsDevicesTokenLink,
+    settingsDevicesTokenNameLabel,
+    settingsDevicesTokenNoFolder,
+    settingsDevicesTokenPaste,
+    settingsDevicesTokenProvider,
+    settingsDevicesTokenTitle,
+    settingsDevicesTokenUnavailable,
+    settingsDevicesTokenUpdate,
     settingsDevicesTryAgain,
     settingsDevicesTryAgainFailed,
     settingsDevicesTryAgainNamed,
@@ -225226,6 +226058,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
     uiCardRestore,
+    uiCardSnoozedUntil,
     uiCardStackNew,
     uiCardStackNext,
     uiCardStackPrevious,
@@ -225288,6 +226121,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiSlotLow,
     uiSlotMedium,
     uiSlotPremium,
+    uiSnoozeHour,
+    uiSnoozeMenuLabel,
+    uiSnoozeTomorrow,
+    uiSnoozeTonight,
     uiSubscriptionPinModel,
     uiSubscriptionUnpinModel,
     uiTaskFactsAllDone,
@@ -225418,6 +226255,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
     viewTrailUpdateThere,
+    viewUpdateThere,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -226129,6 +226967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardClaudeOwnFolderTitle": ["account"],
     "cardClaudeOwnFolderTitleThere": ["account", "where"],
     "cardClaudeOwnFolderUseToken": [],
+    "cardClaudeOwnFolderUseTokenFrom": ["who"],
     "cardClaudeOwnFolderWho": ["account", "organization"],
     "cardClaudeSwitchBody": ["from"],
     "cardClaudeSwitchIdle": ["count"],
@@ -226609,6 +227448,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsShowInfoWords": [],
     "commandCardsShowTimeline": [],
     "commandCardsShowTimelineWords": [],
+    "commandCardsSnooze": [],
+    "commandCardsSnoozeHour": [],
+    "commandCardsSnoozeTomorrow": [],
+    "commandCardsSnoozeTonight": [],
+    "commandCardsSnoozeWords": [],
     "commandCardsSound": [],
     "commandCardsSoundWords": [],
     "commandCardsThread": [],
@@ -228359,6 +229203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
     "refuseNothingIsBeingFound": [],
+    "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
@@ -228398,6 +229243,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseThisCardIsWorking": [],
     "refuseThisCardTakesNoReply": [],
     "refuseThisIsTheOnlyCard": [],
+    "refuseTonightIsOfferedUntil8": [],
     "refuseUpdatesAreOffInThisBuild": [],
     "resetCommandDone": [],
     "resetCommandHelp": [],
@@ -228550,11 +229396,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringHow": [],
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
+    "secretsAskStillUnreadableTitle": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
     "secretsAskUnavailable": [],
     "secretsAskUnlock": [],
+    "secretsAskUnreadableHow": [],
+    "secretsAskUnreadableTitle": [],
     "secretsBringApproveHere": [],
     "secretsBringCannotEmpty": [],
     "secretsBringCannotNotText": [],
@@ -229444,6 +230293,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesTasksWait": ["count"],
     "settingsDevicesThisComputerAlone": [],
     "settingsDevicesThisComputerAloneDetail": ["name"],
+    "settingsDevicesTokenGo": [],
+    "settingsDevicesTokenLink": [],
+    "settingsDevicesTokenNameLabel": [],
+    "settingsDevicesTokenNoFolder": [],
+    "settingsDevicesTokenPaste": [],
+    "settingsDevicesTokenProvider": [],
+    "settingsDevicesTokenTitle": ["where"],
+    "settingsDevicesTokenUnavailable": ["who"],
+    "settingsDevicesTokenUpdate": ["who"],
     "settingsDevicesTryAgain": [],
     "settingsDevicesTryAgainFailed": [],
     "settingsDevicesTryAgainNamed": ["device"],
@@ -231550,6 +232408,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
     "uiCardRestore": [],
+    "uiCardSnoozedUntil": ["when"],
     "uiCardStackNew": ["count"],
     "uiCardStackNext": [],
     "uiCardStackPrevious": [],
@@ -231612,6 +232471,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiSlotLow": [],
     "uiSlotMedium": [],
     "uiSlotPremium": [],
+    "uiSnoozeHour": [],
+    "uiSnoozeMenuLabel": [],
+    "uiSnoozeTomorrow": [],
+    "uiSnoozeTonight": [],
     "uiSubscriptionPinModel": [],
     "uiSubscriptionUnpinModel": [],
     "uiTaskFactsAllDone": [],
@@ -231742,6 +232605,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
     "viewTrailUpdateThere": ["mac"],
+    "viewUpdateThere": ["mac"],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],
@@ -232338,6 +233202,53 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       repeat: false,
       risk: "view",
       keys: [{ key: "m", meta: true, alt: true, shift: true }]
+    },
+    // Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
+    // first opens the time menu on the shown card or the list's lit row, the
+    // other three take a time with no key of their own, for the window's
+    // `run` and a voice command.
+    "cards.snooze": {
+      get label() {
+        return commandCardsSnooze();
+      },
+      get searchWords() {
+        return searchWords(commandCardsSnoozeWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "s", meta: true, shift: true }]
+    },
+    "cards.snooze-hour": {
+      get label() {
+        return commandCardsSnoozeHour();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
+    "cards.snooze-tonight": {
+      get label() {
+        return commandCardsSnoozeTonight();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    },
+    "cards.snooze-tomorrow": {
+      get label() {
+        return commandCardsSnoozeTomorrow();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
     },
     "cards.done": {
       get label() {
@@ -234521,6 +235432,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     FSEVENTSD_AUTO_OFF_OP,
     "restore-account",
     "use-setup-token",
+    "mint-setup-token",
     "move-flagship",
     "decline-move-back",
     "decline-offer",
@@ -235344,6 +236256,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** Captain-only saved stack visibility, independent of author holds and task gates. */
     minimized: literal(true).optional(),
     /**
+     * Epoch ms a put-aside card was snoozed until (docs/card-threads.md, "Snooze"):
+     * only ever beside `minimized`. Any return clears both; the host returns
+     * the card on top when the time comes. `CardService` is its one writer.
+     */
+    snoozedUntil: number().int().positive().optional(),
+    /**
      * A reply kept shown at send time (docs/card-threads.md), or a legacy reply:
      * it sorts after new arrivals while awaiting its author, in reply order. The author's
      * close-out clears it, returning the card to its original place. Host stamp,
@@ -235577,6 +236495,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       docked: literal(true).optional()
     }).optional(),
     restoreAccountId: string().optional(),
+    /** Opens Add a token with the mint started (`setup-token-mint-on-work`); `computer` is absent for this Mac's own. */
+    mintToken: object({ name: string().min(1).max(200), computer: string().optional() }).optional(),
     /**
      * Settings -> Intelligence uses one saved Codex reset of this account on
      * arrival, by its key (`accountKey`), with Codex signing in on its row
@@ -241996,7 +242916,7 @@ ${FRAME_KEYBOARD_SCRIPT}
        * (`card-annotations`), a note's place (`card-note-places`), a button
        * that carries the field (`choice-attachments`), the Crewmate tab's
        * files (`crewmate-tab-files`), the exact update seen
-       * (`card-current-update-seen`) and shared card drafts (`card-drafts`).
+       * (`card-current-update-seen`), shared card drafts (`card-drafts`) and snoozing a card (`card-snooze`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
@@ -242006,6 +242926,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       cardDrafts: literal(true).optional(),
       /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
       screens: literal(true).optional(),
+      /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
+      cardSnooze: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**
@@ -245057,7 +245979,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Absent when nothing moved, and from a computer or to a home older than
      * `antigravity-moved-on-sign-ins`.
      */
-    antigravityMoved: antigravityMovedSchema.optional()
+    antigravityMoved: antigravityMovedSchema.optional(),
+    /**
+     * It can make a setup token here: the contract change
+     * `setup-token-mint-on-work`, and a token folder this computer adopts from.
+     * Absent from a computer older than that change.
+     */
+    canAddToken: boolean().optional()
   });
   const signInStepSchema = discriminatedUnion("kind", [
     /** It waits for the captain: a choice, a code to paste back, or a key. */
@@ -245086,6 +246014,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       error: string().optional()
     })
   ]);
+  const setupTokenMintSchema = object({
+    name: string().min(1).max(200)
+  });
   ({
     "inf:sign-ins:list": {
       request: tuple([])
@@ -245104,7 +246035,16 @@ ${FRAME_KEYBOARD_SCRIPT}
           type: _enum(["oauth", "api_key"]),
           accountId: string().min(1).max(256).optional(),
           enterpriseHost: string().min(1).max(253).optional(),
-          another: literal(true).optional()
+          another: literal(true).optional(),
+          /**
+           * Makes a Claude setup token there instead of signing in
+           * (`setup-token-mint-on-work`): the guided mint of
+           * `src/core/claude/claudeTokenMint.ts`, run on that computer. Its link
+           * and paste-back step come as `inf:work:sign-in` steps and the code
+           * goes back in `inf:sign-ins:answer`; the token goes from the client to
+           * `<name>.token` in that computer's token folder and nowhere else.
+           */
+          setupToken: setupTokenMintSchema.optional()
         })
       ])
     },
@@ -245374,6 +246314,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     providerId: string(),
     accountId: string().optional(),
     target: _enum(["account", "forge"]),
+    /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
+    setupToken: setupTokenMintSchema.optional(),
     notice: authNoticeSchema.optional(),
     link: string().optional()
   }).and(
@@ -245456,6 +246398,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     useOn: boolean().optional(),
     allowNewProject: boolean().optional(),
+    /**
+     * It makes a setup token for its own token folder from a code pasted back
+     * (the contract change `setup-token-mint-on-work`, and it said it can).
+     * Absent means it does not, so Add a token is not offered there.
+     */
+    setupTokenMint: boolean().optional(),
     /** Active sign-ins and failures awaiting Done; absent on an older home. */
     flows: array(deviceSignInFlowSchema).optional()
   });
@@ -249930,6 +250878,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     answerSince: number().optional(),
     /** Desktop presentation only; not a decision, gate or task status. */
     minimizedCardId: string().optional(),
+    /** When the minimized card is snoozed until, epoch ms (docs/card-threads.md, "Snooze"). */
+    snoozedUntil: number().optional(),
     /** Its waiting card settles with a merge: only that card's own button merges. Absent otherwise. */
     waitingCardMerges: literal(true).optional(),
     /**
@@ -253489,9 +254439,13 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const associated = (card) => card.taskId === task.id || card.id === task.waitingCardId;
     const authorWorking = task.status === "active" && (task.workPosture?.state === "active" || !task.workPosture && task.activity === "running" || cards.some((card) => associated(card) && card.awaiting === "answer"));
     const minimized = authorWorking ? void 0 : cards.find((card) => card.minimized && associated(card));
-    if (task.minimizedCardId !== minimized?.id) {
-      const { minimizedCardId: _old, ...raw } = task;
-      task = { ...raw, ...minimized ? { minimizedCardId: minimized.id } : {} };
+    if (task.minimizedCardId !== minimized?.id || task.snoozedUntil !== minimized?.snoozedUntil) {
+      const { minimizedCardId: _old, snoozedUntil: _until, ...raw } = task;
+      task = {
+        ...raw,
+        ...minimized ? { minimizedCardId: minimized.id } : {},
+        ...minimized?.snoozedUntil ? { snoozedUntil: minimized.snoozedUntil } : {}
+      };
     }
     const waitingCard = task.waitingCardId && (task.status === "open" || task.status === "active") ? cards.find(
       (card) => isReadyDecision(card) && (card.taskId === task.id || card.id === task.waitingCardId)

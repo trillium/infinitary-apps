@@ -283,6 +283,7 @@ private struct PhoneConversationRoundView: View {
             } else if working {
                 mate(nil, problem: false, crewmate: false)
             }
+            replyCards
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("conversation-round-\(round.id)")
@@ -330,6 +331,23 @@ private struct PhoneConversationRoundView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// The cards the turn acted on, under the round's reply or answer (or under the bubble when none came), each opening its card: lined up with the answer's words rather than
+    /// the first mate's mark, as on the Mac.
+    @ViewBuilder private var replyCards: some View {
+        if !round.cards.isEmpty {
+            VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+                ForEach(round.cards, id: \.id) { card in
+                    PhoneConversationTile(id: card.id, title: card.title, presentation: card.presentation,
+                                          taskKey: card.taskKey, open: openCard)
+                }
+            }
+            // The mark's 16 points plus the gap to its words, as the Mac's `calc(14px + --space-2)`.
+            .padding(.leading, PhoneTheme.space4 + PhoneTheme.space2)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("conversation-reply-cards")
         }
     }
 

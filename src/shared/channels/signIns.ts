@@ -60,7 +60,7 @@ import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
-import { signInIdSchema } from "../signIns";
+import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
 import { type ChannelDeclaration, okSchema } from "./common";
 
@@ -222,6 +222,8 @@ export const signInChannels = {
         .strictObject({
           enterpriseHost: z.string().min(1).max(253).optional(),
           deviceId: DEVICE,
+          /** Makes a Claude setup token on that computer, not a sign-in (`setup-token-mint-on-work`). */
+          setupToken: setupTokenMintSchema.optional(),
         })
         .optional(),
     ]),

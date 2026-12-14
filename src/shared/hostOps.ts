@@ -64,6 +64,7 @@ export const HOST_OPS = [
   FSEVENTSD_AUTO_OFF_OP,
   "restore-account",
   "use-setup-token",
+  "mint-setup-token",
   "move-flagship",
   "decline-move-back",
   "decline-offer",

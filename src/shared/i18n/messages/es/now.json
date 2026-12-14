@@ -173,6 +173,7 @@
   "nowPanelRowNoNewWork": "no recibe trabajo nuevo",
   "nowPanelRowPutOff": "pospuesto",
   "nowPanelRowRestarting": "reiniciándose",
+  "nowPanelRowSnoozedUntil": "Pospuesta hasta {when}",
   "nowPanelRowStart": "Iniciar",
   "nowPanelRowStarting": "iniciando",
   "nowPanelRowTryAgain": "Volver a intentar",

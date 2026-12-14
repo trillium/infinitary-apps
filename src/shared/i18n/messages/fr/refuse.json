@@ -25,6 +25,7 @@
   "refuseNoUpdateIsAvailable": "Aucune mise à jour n’est disponible",
   "refuseNoUpdateIsSavingWorkNow": "Aucune mise à jour n’enregistre de travail en ce moment",
   "refuseNothingIsBeingFound": "Aucune recherche n’est en cours dans cette carte",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Seule une carte ouverte peut être reportée",
   "refuseOnlyOneFirstMate": "Un seul second est gardé ici",
   "refuseRunbooksFolderOn": "Votre dossier de procédures est sur {computer}",
   "refuseSecretsIsNotInThisBuild": "Secrets n’est pas inclus dans cette version",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "Cette carte est en cours de traitement",
   "refuseThisCardTakesNoReply": "Cette carte n’accepte pas de réponse",
   "refuseThisIsTheOnlyCard": "C’est la seule carte",
+  "refuseTonightIsOfferedUntil8": "Ce soir est proposé de 4 h à 20 h",
   "refuseUpdatesAreOffInThisBuild": "Les mises à jour sont désactivées dans cette version"
 }

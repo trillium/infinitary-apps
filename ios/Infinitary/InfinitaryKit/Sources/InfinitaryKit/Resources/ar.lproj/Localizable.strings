@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "سجّل الدخول إلى %1$@ مرة أخرى";
 "cardClaudeOwnFolderTitleThere" = "سجّل الدخول إلى %1$@ %2$@ مرة أخرى";
 "cardClaudeOwnFolderUseToken" = "استخدام رمز إعداد";
+"cardClaudeOwnFolderUseTokenFrom" = "استخدام رمز الإعداد من %1$@";
 "cardClaudeOwnFolderWho" = "سجّل الدخول باسم %1$@ في %2$@، ليبقى الحساب على تسجيل الدخول نفسه.";
 "cardClaudeSwitchBody" = "نفدت حصة %1$@. هذا العمل يعمل عليها.";
 "cardClaudeSwitchKeepWaiting" = "متابعة الانتظار";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "مهمة, سجل, علامة تبويب, فتح";
 "commandCardsShowTimeline" = "عرض الخط الزمني";
 "commandCardsShowTimelineWords" = "مهمة, سجل, علامة تبويب, الوقت, المسارات, الانتظار, المدة";
+"commandCardsSnooze" = "تأجيل البطاقة";
+"commandCardsSnoozeHour" = "تأجيل البطاقة ساعة واحدة";
+"commandCardsSnoozeTomorrow" = "تأجيل البطاقة حتى الغد";
+"commandCardsSnoozeTonight" = "تأجيل البطاقة حتى الليلة";
+"commandCardsSnoozeWords" = "لاحقًا, تذكير, تأجيل, إخفاء";
 "commandCardsSound" = "تشغيل صوت البطاقة أو إيقافه مؤقتًا";
 "commandCardsSoundWords" = "بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد";
 "commandCardsThread" = "إظهار سلسلة البطاقة أو إخفاؤها";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "لا يقبل عملًا جديدًا";
 "nowPanelRowPutOff" = "مؤجَّلة";
 "nowPanelRowRestarting" = "قيد إعادة التشغيل";
+"nowPanelRowSnoozedUntil" = "مؤجلة حتى %1$@";
 "nowPanelRowStart" = "بدء";
 "nowPanelRowStarting" = "جارٍ البدء";
 "nowPanelRowTryAgain" = "إعادة المحاولة";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
 "refuseNothingIsBeingFound" = "لا يجري البحث عن شيء في هذه البطاقة";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "لا يمكن تأجيل إلا بطاقة مفتوحة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "هذه البطاقة قيد العمل";
 "refuseThisCardTakesNoReply" = "هذه البطاقة لا تقبل ردًا";
 "refuseThisIsTheOnlyCard" = "هذه البطاقة الوحيدة";
+"refuseTonightIsOfferedUntil8" = "خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً";
 "refuseUpdatesAreOffInThisBuild" = "التحديثات متوقفة في هذا الإصدار";
 "resetCommandDone" = "أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.";
 "resetCommandHelp" = "يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "اضغط «إعداد سلسلة المفاتيح» مرة أخرى واختر كلمة مرور في نافذة حاسوب Linux.";
 "secretsAskStillNoKeyringTitle" = "لا يزال مخزن الأسرار بلا سلسلة مفاتيح";
 "secretsAskStillNoStoreTitle" = "لا يوجد مخزن للأسرار بعد";
+"secretsAskStillUnreadableTitle" = "لا يزال «الأسرار» غير قادر على قراءة مفتاحه";
 "secretsAskTitleOne" = "هل تضيف %1$@ إلى الأسرار؟";
 "secretsAskTitleTwo" = "هل تضيف %1$@ و%2$@ إلى الأسرار؟";
 "secretsAskUnavailable" = "تعذّر على الأسرار حفظ هذا الآن. لم يُحفظ شيء؛ جرّب «حفظ» مرة أخرى.";
 "secretsAskUnlock" = "فتح القفل";
+"secretsAskUnreadableHow" = "لم يستطع «الأسرار» قراءة المفتاح الذي يحتفظ به في مخزن الأسرار بنظامك، لذا لا يمكنه حفظ أي شيء بعد. افتح قفل مخزن الأسرار أو أصلحه ثم اضغط «التحقق مرة أخرى». إذا فُقد المفتاح، فافتح الإعدادات ← الأسرار للاسترداد.";
+"secretsAskUnreadableTitle" = "لا يستطيع «الأسرار» قراءة مفتاحه";
 "secretsBringApproveHere" = "هذا الجلب يعطي برنامجه مفتاحًا محفوظًا، لذا يحتاج إلى موافقتك من هاتف أو جهاز Mac أو حاسوب Windows مُعَدّ للموافقة على استخدام الأسرار، أو من حاسوب نائب القبطان. لم يُشغَّل شيء.";
 "secretsBringCannotEmpty" = "فارغ في المصدر، لذا لا يمكن الاحتفاظ به.";
 "secretsBringCannotNotText" = "ليس نصًا، لذا لا يمكن الاحتفاظ به.";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "يأخذ العمل فقط";
 "settingsDevicesThisComputerAlone" = "هذا الحاسوب";
 "settingsDevicesThisComputerAloneDetail" = "تظهر أجهزتك الأخرى عندما يستجيب %1$@.";
+"settingsDevicesTokenGo" = "ابدأ";
+"settingsDevicesTokenLink" = "افتح الرابط وسجّل الدخول إلى Claude وانسخ الرمز الذي تعرضه صفحته.";
+"settingsDevicesTokenNameLabel" = "البريد الإلكتروني لحساب Claude الذي يسمّي ملف الرمز";
+"settingsDevicesTokenNoFolder" = "لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.";
+"settingsDevicesTokenPaste" = "الصق الرمز الذي تعرضه صفحة Claude.";
+"settingsDevicesTokenProvider" = "رمز الإعداد";
+"settingsDevicesTokenTitle" = "إنشاء رمز إعداد %1$@";
+"settingsDevicesTokenUnavailable" = "لا يحتفظ %1$@ بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.";
+"settingsDevicesTokenUpdate" = "حدّث Infinitary على %1$@ لإضافة رمز هناك.";
 "settingsDevicesTryAgain" = "المحاولة مجددًا";
 "settingsDevicesTryAgainFailed" = "تعذّرت المحاولة مجددًا.";
 "settingsDevicesTryAgainNamed" = "محاولة الوصول إلى %1$@ مجددًا";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "وضع كل البطاقات جانبًا";
 "uiCardPutEveryCardAsideRest" = "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر";
 "uiCardRestore" = "استعادة البطاقة";
+"uiCardSnoozedUntil" = "مؤجلة حتى %1$@";
 "uiCardStackNext" = "البطاقة التالية";
 "uiCardStackPrevious" = "البطاقة السابقة";
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "بسيطة";
 "uiSlotMedium" = "عادية";
 "uiSlotPremium" = "ممتاز";
+"uiSnoozeHour" = "ساعة واحدة";
+"uiSnoozeMenuLabel" = "تأجيل البطاقة حتى";
+"uiSnoozeTomorrow" = "غدًا";
+"uiSnoozeTonight" = "الليلة";
 "uiSubscriptionPinModel" = "تثبيت النموذج";
 "uiSubscriptionUnpinModel" = "إلغاء تثبيت النموذج";
 "uiTaskFactsAllDone" = "اكتمل كل شيء";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
 "viewTrailUpdateThere" = "حدّث Infinitary على %1$@ لقراءة سجل تفاعلاته من هنا.";
+"viewUpdateThere" = "حدّث Infinitary على %1$@ لتنفيذ هذا من هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "عمل هذا الحاسوب: اعرف السبب";

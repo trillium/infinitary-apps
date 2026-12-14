@@ -105,6 +105,10 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
 | `cards.minimize-all`, Put every card aside or bring them back | window, run by the shell page | ⌥⇧⌘M |
+| `cards.snooze`, Snooze card | window, run by the shell page | ⇧⌘S |
+| `cards.snooze-hour`, Snooze card for 1 hour | window, run by the shell page | none |
+| `cards.snooze-tonight`, Snooze card until tonight | window, run by the shell page | none |
+| `cards.snooze-tomorrow`, Snooze card until tomorrow | window, run by the shell page | none |
 | `cards.done`, Press the note's Done or Got it | window, run by the shell page | none: chosen by name |
 | `cards.decline`, End the card with none of its choices | window, run by the shell page | none: chosen by name (decline, no, not now, none, reject, dismiss, close, settled and no longer needed find it too) |
 | `cards.maximize`, Maximize or restore card | window, run by the shell page | none: chosen by name (full, screen, enlarge, expand and bigger find it too) |
@@ -349,6 +353,11 @@ The main process's own commands, the size keys, are never refused by the page.
   On an empty stage it brings back every card put aside; cards the project focus holds back are neither put aside nor brought back.
   It refuses while Settings is open, in a view with changes off, and when no card is shown or put aside.
   A ⌥-click on a card's minus or a click on the resting list title bar's minus puts every card aside too, and the minus's label says so.
+- `cards.snooze`, Snooze card (⇧⌘S), opens a menu of times (1 hour, Tonight, Tomorrow, each with the clock time it brings the card back) on the shown card, or on the list's lit row, over the card's minus; ↑ and ↓ move, Enter picks, 1 to 3 pick the time at that place in the list and Esc closes.
+  `cards.snooze-hour`, `cards.snooze-tonight` and `cards.snooze-tomorrow` take a time with no menu and no default key, so `window run` and a voice command reach each by id.
+  All four are risk `view`; they refuse while Settings is open, with no card shown, on a record or a window panel or an ended card, and in a view with changes off, and Tonight also refuses from 8:00 PM until 4:00 AM (`docs/card-threads.md`, "Snooze").
+  Holding or right-clicking a card's minus opens the same menu.
+  On an empty stage `cards.minimize-all` brings back the cards put aside and leaves snoozed ones to their time.
 - `cards.done`, Press the note's Done or Got it, presses the shown note's footer button, or the host’s Done in an answer's record, and refuses when the card has neither.
 - `cards.decline`, End the card with none of its choices, presses the shown decision's way to say no: its author's own marked choice or the app's Decline (INF-3108, `docs/card-authoring.md`); it refuses when the card has neither.
 - `cards.maximize`, Maximize or restore card, is the card's size control (the design skill's `components/cards/ResponseCard.prompt.md`, "Maximize"), with focus on that control after it.

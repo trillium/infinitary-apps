@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ Escape를 누르면 선택에서 커서로 돌아오고 한 번 더 누르면 �
 - **모든 카드 치워 두기 또는 다시 꺼내기**: ⌥⇧⌘M(Linux와 Windows에서는 Ctrl+Alt+Shift+M).
 
 카드를 다시 꺼내려면 작업에서 그 작업을 클릭하세요.
+
+## 카드 다시 알림 {#snoozing-a-card}
+
+카드의 빼기 버튼을 길게 누르거나 오른쪽 클릭하거나 **카드 다시 알림**(⇧⌘S, Linux와 Windows에서는 Ctrl+Shift+S)을 누르면 고른 시각까지 카드를 치워 둡니다. **1시간**, 오후 9:00의 **오늘 밤**(오후 8:00까지 선택 가능), 오전 8:00의 **내일** 중에서 고를 수 있습니다.
+하루는 오전 4:00에 바뀌므로 오전 1:00의 내일은 같은 날 아침이며, 시각은 이 화면의 시간대를 따릅니다.
+카드는 스택에서 빠지고 목록의 치워 둔 그룹과 작업의 내 응답 대기 아래에 **까지 다시 알림**으로 표시됩니다.
+시각이 되면 새 카드로 맨 위에 돌아오며, 일찍 열면 다시 알림이 끝납니다.
+터미널에서는 `infinitary-axi card act <card id> snooze --until tomorrow`가 같은 일을 하고, `--until`을 생략하면 1시간입니다.
 
 ## 카드 최대화하기 {#maximizing-a-card}
 

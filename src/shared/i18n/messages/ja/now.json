@@ -159,6 +159,7 @@
   "nowPanelRowNoNewWork": "新しい作業は受けません",
   "nowPanelRowPutOff": "後回し",
   "nowPanelRowRestarting": "再起動中",
+  "nowPanelRowSnoozedUntil": "{when}までスヌーズ中",
   "nowPanelRowStart": "開始",
   "nowPanelRowStarting": "開始中",
   "nowPanelRowTryAgain": "もう一度試す",

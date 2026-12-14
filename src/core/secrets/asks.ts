@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node
 import { dirname } from "node:path";
 import { z } from "zod";
 import { secretAskHow } from "./askHow";
+import type { SecretsStorageState } from "./storageState";
 
 /**
  * Asking the captain to keep a secret (docs/secrets.md, "Asking to keep a
@@ -33,7 +34,7 @@ export type SecretAskAnswer =
   | { ask: string; state: "waiting"; without?: "how" }
   /** Every secret it names is already kept under that name and place: no card. */
   | { ask: string; state: "kept"; secrets: KeptSecret[] }
-  | { ask: string; state: "unavailable"; help: string };
+  | { ask: string; state: "unavailable"; help: string; storage?: SecretsStorageState };
 
 /** What the asker hears once, through its inbox, when the ask ends. */
 export type SecretAskEnded =

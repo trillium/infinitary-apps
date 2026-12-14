@@ -94,3 +94,14 @@ it("omits a visible card that its author ended", () => {
   });
   expect(cardSearchRows({ ...shell, cards: [ended] }, "installer", () => ({}))).toEqual([]);
 });
+
+// Snooze: a snoozed card's row says when it comes back, not just "Put aside".
+it("says when a snoozed card returns", () => {
+  const until = Date.now() + 3_600_000;
+  const snoozed = decision("zz", "Review the snoozed notes", 1, {
+    minimized: true,
+    snoozedUntil: until,
+  });
+  const rows = cardSearchRows({ ...shell, cards: [snoozed] }, "snoozed", () => ({}));
+  expect(rows[0]?.context).toMatch(/^Snoozed until /);
+});

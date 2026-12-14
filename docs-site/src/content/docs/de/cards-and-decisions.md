@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ Bei einer Entscheidung bleibt die Arbeit, die auf diese Entscheidung wartet, ang
 - **Alle Karten beiseitelegen oder zurückholen**: ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows).
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
+
+## Eine Karte zurückstellen {#snoozing-a-card}
+
+Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⇧⌘S, Strg+Umschalt+S unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
+Der Tag wechselt um 4:00 Uhr, daher meint Morgen um 1:00 Uhr denselben Morgen, und die Zeiten folgen der Zeitzone dieses Bildschirms.
+Die Karte verlässt deinen Stapel und wartet in der Beiseite-Gruppe der Liste und unter Wartet auf dich in Aufgaben, markiert mit **Zurückgestellt bis** ihrer Zeit.
+Sobald die Zeit da ist, kommt sie als neue Karte nach oben zurück; öffnest du sie früher, endet das Zurückstellen.
+Im Terminal macht `infinitary-axi card act <card id> snooze --until tomorrow` dasselbe, und ohne `--until` wird für 1 Stunde zurückgestellt.
 
 ## Eine Karte maximieren {#maximizing-a-card}
 

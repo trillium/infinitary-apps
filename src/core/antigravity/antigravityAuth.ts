@@ -21,14 +21,10 @@ import {
   statusFromHealth,
 } from "../accounts/accountBackend";
 import type { CredentialHealth, RenewalOutcome } from "../accounts/credentialHealth";
+import { AcpTimeout, isRecord } from "../acp/acpConnection";
+import { type OfferedModel, versionAtLeast, versionOf } from "../acp/acpReading";
 import { hostEnv } from "../hostEnv";
-import { AcpConnection, AcpTimeout, isRecord } from "./acpConnection";
-import {
-  isOfferedAntigravityModel,
-  type OfferedModel,
-  versionAtLeast,
-  versionOf,
-} from "./acpReading";
+import { openAgyConnection } from "./acpWords";
 import { antigravityAppFound, resolveAgyExecutable } from "./agyExecutable";
 import {
   ANTIGRAVITY_TIER_FILE,
@@ -42,6 +38,7 @@ import {
   wipeAntigravityFolder,
   writeAntigravityFolder,
 } from "./antigravityFolder";
+import { isOfferedAntigravityModel } from "./antigravityModelChoice";
 import { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravitySession";
 import { checkSignIn, SIGN_IN_CHECK_MS } from "./antigravitySignInCheck";
 import { usageEnv } from "./antigravityUsage";
@@ -599,7 +596,7 @@ async function programServed(
   clientVersion: string,
   waitMs: number,
 ): Promise<boolean> {
-  const acp = new AcpConnection(launch, async () => null);
+  const acp = openAgyConnection(launch, async () => null);
   try {
     const init = await acp.request(
       "initialize",
@@ -633,8 +630,13 @@ async function acpLogoutFolder(
     geminiDir,
     env,
   });
-  const acp = new AcpConnection(
-    { command: program.command, args: launch.args, cwd: geminiDir, env: launch.env },
+  const acp = openAgyConnection(
+    {
+      command: program.command,
+      args: launch.args,
+      cwd: geminiDir,
+      env: launch.env,
+    },
     async () => null,
   );
   try {

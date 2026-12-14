@@ -859,6 +859,49 @@ describe("the home's connection", () => {
     await phone.close();
   });
 
+  // FORK-448: a snoozed card carries `snoozedUntil`, which a desktop from before the change
+  // decodes strictly, so its copy leaves it out; a current desktop and the phone read it.
+  it("leaves a snoozed card's return time out for a desktop that does not list card-snooze", async () => {
+    const card = cardSchema.parse({
+      id: "card-stall-snoozed",
+      taskId: "f5fc9658",
+      title: "Approve the plan?",
+      author: "crewmate",
+      priority: 20,
+      meta: "crewmate",
+      body: "<p>Ready to build.</p>",
+      actions: [{ id: "yes", label: "Approve", default: true }],
+      status: "ready",
+      createdAt: 1000,
+      minimized: true,
+      snoozedUntil: 5_000_000,
+    });
+    const at = await home({
+      dispatch: (async (channel) => {
+        if (channel === "inf:cards:list") return [card];
+        throw new Error("Unexpected request");
+      }) as CoreDispatch,
+    });
+    const grant = await at.join();
+    const older = await connectClient(grant, {
+      protocolVersion: PROTOCOL_VERSION,
+      changes: changesWithout("card-snooze") ?? [],
+    });
+    const current = await connectClient(grant, {
+      protocolVersion: PROTOCOL_VERSION,
+      changes: CONTRACT_CHANGES.names,
+    });
+    const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+    const olderDecoder = cardSchema.omit({ snoozedUntil: true }).strict();
+    const { snoozedUntil: _snoozedUntil, ...withoutTime } = card;
+    expect(olderDecoder.parse((await older.invoke("inf:cards:list", []))[0])).toEqual(withoutTime);
+    expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+    expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
+    await older.close();
+    await current.close();
+    await phone.close();
+  });
+
   // INF-2225, INF-2214's approved shared cards: a desktop from before shared
   // cards decodes thread lines strictly, so its copy leaves out who
   // contributed a line, what it answers and whether it is a clarification;

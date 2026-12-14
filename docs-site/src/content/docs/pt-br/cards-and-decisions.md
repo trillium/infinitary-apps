@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ Em uma decisão, o trabalho que aguarda essa decisão continua parado até você
 - **Deixar todos os cartões de lado ou trazê-los de volta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows).
 
 Para trazer um cartão de volta, clique na tarefa dele em Tarefas.
+
+## Adiar um cartão {#snoozing-a-card}
+
+Mantenha pressionado o sinal de menos de um cartão ou clique nele com o botão direito, ou pressione **Adiar cartão** (⇧⌘S, Ctrl+Shift+S no Linux e no Windows), para deixá-lo de lado até o horário que escolher: **1 hora**, **Hoje à noite** às 21:00 (oferecido até as 20:00) ou **Amanhã** às 8:00.
+O dia vira às 4:00, então Amanhã à 1:00 significa a mesma manhã, e os horários seguem o fuso horário desta tela.
+O cartão sai da sua pilha e espera no grupo de cartões deixados de lado da lista e em Esperando por você em Tarefas, marcado com **Adiado até** o horário.
+Quando chega a hora, ele volta ao topo como um cartão novo, e abri-lo antes encerra o adiamento.
+No terminal, `infinitary-axi card act <card id> snooze --until tomorrow` faz o mesmo, e sem `--until` adia por 1 hora.
 
 ## Maximizar um cartão {#maximizing-a-card}
 

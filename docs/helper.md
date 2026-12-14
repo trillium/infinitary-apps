@@ -1558,6 +1558,8 @@ Nothing of the home's sign-ins is sent here, and nothing of these goes to the ho
   Claude’s `mayAsk` is false here because nobody may sit at this screen (below, "Claude's allowance, never asking").
   The same build supplies the Antigravity backend, allowance reader, and background model-offer check; the work computer publishes their results alongside its own account rows.
   They are loaded with the first order about sign-ins, the first conversation, or at start when either store already holds a sign-in, so a computer that signs in to nothing never loads them, and a short-lived GitHub sign-in keeps renewing with nobody asking.
+- **A setup token made here.**
+  A computer that adopts token files lists `canAddToken` and, from `setup-token-mint-on-work`, runs `inf:sign-ins:start` with `setupToken` as a guided mint of its own (`SignInHost.mint`, over `TokenMints`): its link goes home as a notice, the pasted code returns once in the answer, and the token goes from the client to `<name>.token`, mode 600, in this computer's token folder and nowhere else (`docs/claude-client.md`, "A token made on any computer").
 - **The flow runs here, and is drawn at the home.**
   The home asks the orders in `src/shared/signIns.ts`: `inf:sign-ins:list`, `start`, `answer`, `cancel` and `remove`, and for GitHub `forge` and `forge-out`, from `computer-forge-servers` `forge-key` and `forge-browser`, and from `CUSTOM_API_SIGN_INS_SINCE` the `custom-*` orders (`SignInHost`, `src/core/helper/signIns.ts`).
   A custom API connection is typed at the home and kept here: this computer reads the address, fetches the model list, checks each model and saves, so a localhost address is this computer.

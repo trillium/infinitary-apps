@@ -148,6 +148,60 @@ describe("the conversation's read", () => {
     });
   });
 
+  it("keeps the other cards an answer under the first mate's own card acted on, not that card", () => {
+    const { db, cards, tasks, crewCard, tick } = fixture();
+    tick();
+    const own = cards.addFirstmateCard({
+      title: "Your reminders",
+      body: "<p>One reminder on Friday.</p>",
+      actions: [],
+    });
+    const chart = crewCard("chart", "A monthly backlog chart");
+    tick();
+    const line = cards.addMessage(own, "captain", "chart them too");
+    tasks.capture.openAsk({
+      id: "under-card",
+      text: "chart them too",
+      at: line.at,
+      typedUnder: { cardId: own, line: line.id },
+    });
+    tasks.capture.setAskReply("under-card", { text: "The chart is on a card." });
+    for (const ref of [own, chart.id]) {
+      tasks.capture.noteDelivery(["under-card"], {
+        outcome: "action",
+        kind: "reply",
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    }
+
+    const round = readConversation(db).rounds.find((r) => r.kind === "reply");
+    expect(round).toMatchObject({
+      kind: "reply",
+      card: { id: own },
+      cards: [{ id: chart.id, title: "A monthly backlog chart" }],
+    });
+  });
+
+  it("keeps the cards of an earlier message of a steered turn that never got a reply", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "chart my backlog", undefined);
+    message("ask-2", "by month", "The monthly chart is on a card.");
+    const chart = crewCard("chart", "A monthly backlog chart");
+    tasks.capture.noteDelivery(["ask-1", "ask-2"], {
+      outcome: "action",
+      kind: "card",
+      tool: "emit_card",
+      ref: chart.id,
+      at: tick(),
+    });
+
+    const [later, earlier] = readConversation(db).rounds;
+    expect(earlier).toMatchObject({ kind: "message", reply: null, cards: [{ id: chart.id }] });
+    expect(later).toMatchObject({ kind: "message", cards: [{ id: chart.id }] });
+  });
+
   it("gives two lines in a row under one card only the answer that followed each", () => {
     const { db, cards, crewCard, tick } = fixture();
     const asked = crewCard("asked", "Which chart reads best?");
@@ -162,6 +216,84 @@ describe("the conversation's read", () => {
       "reply Which chart reads best?: and a weekly scale -> Bars, weekly.",
       "reply Which chart reads best?: use bars -> none",
     ]);
+  });
+
+  it("keeps the cards a reply acted on under that reply, in order and once each", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "chart my backlog?", "Both ways are on cards.");
+    const weekly = crewCard("weekly", "A weekly backlog chart");
+    const monthly = crewCard("monthly", "A monthly backlog chart");
+    const answered = crewCard("answered", "Which chart reads best?");
+    const closed = crewCard("closed", "An older chart");
+    const refused = crewCard("refused", "A card the write never showed");
+    const note = (kind: "card" | "reply" | "close" | "work", ref: string) =>
+      tasks.capture.noteDelivery(["ask-1"], {
+        outcome: "action",
+        kind,
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    note("card", weekly.id);
+    note("card", monthly.id);
+    // A revision of a card already shown adds no second tile, and work
+    // started for the reply names a task, never a card.
+    note("card", weekly.id);
+    note("work", "panel");
+    // An answer in a card's thread and a close both act on a card, even one
+    // the turn never showed; a refused write changed nothing, so the card it
+    // names keeps no tile.
+    note("reply", answered.id);
+    note("close", closed.id);
+    note("close", weekly.id);
+    tasks.capture.noteDelivery(["ask-1"], {
+      outcome: "refused",
+      tool: "emit_card",
+      reason: "card-refused",
+      ref: refused.id,
+      at: tick(),
+    });
+
+    const [round] = readConversation(db).rounds;
+    expect(round).toMatchObject({
+      kind: "message",
+      reply: { text: "Both ways are on cards." },
+      cards: [
+        { id: weekly.id, title: "A weekly backlog chart" },
+        { id: monthly.id, title: "A monthly backlog chart" },
+        { id: answered.id, title: "Which chart reads best?" },
+        { id: closed.id, title: "An older chart" },
+      ],
+    });
+  });
+
+  it("leaves out a card deleted since and work started for the reply, keeping the card that stands", () => {
+    const { db, tasks, message, crewCard, tick } = fixture();
+    message("ask-1", "and the old chart?", "The new chart is on a card; the old one is gone.");
+    const chart = crewCard("chart", "A monthly backlog chart");
+    const fact = (kind: "card" | "work", ref: string) =>
+      tasks.capture.noteDelivery(["ask-1"], {
+        outcome: "action",
+        kind,
+        tool: "emit_card",
+        ref,
+        at: tick(),
+      });
+    fact("card", "card-deleted-since");
+    fact("work", "panel");
+    fact("card", chart.id);
+
+    // A message whose turn saved no fact at all keeps no tiles.
+    message("ask-2", "and nothing on a card?", "Nothing this time.");
+
+    const [plain, round] = readConversation(db).rounds;
+    if (plain?.kind !== "message") throw new Error("the newest round is the plain message");
+    expect(plain.cards).toBeUndefined();
+    expect(round).toMatchObject({
+      kind: "message",
+      reply: { text: "The new chart is on a card; the old one is gone." },
+      cards: [{ id: chart.id, title: "A monthly backlog chart" }],
+    });
   });
 
   it("pages back from a cursor with no round twice and none skipped", () => {

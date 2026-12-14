@@ -10,7 +10,13 @@ type Card = {
   actions?: { id: string; label?: string; default?: boolean; effect?: unknown }[];
 };
 
-function world(options: { tokens?: boolean } = {}) {
+function world(
+  options: {
+    tokens?: boolean;
+    tokenElsewhere?: (id: string) => string | undefined;
+    mints?: boolean;
+  } = {},
+) {
   const clock = { now: 1_000_000 };
   const state = {
     accounts: [
@@ -33,6 +39,8 @@ function world(options: { tokens?: boolean } = {}) {
     onTerminalLogin: (id) => state.terminal.has(id),
     onAccess: (id) => state.access.has(id),
     ...(options.tokens ? { adoptsSetupTokens: () => true } : {}),
+    ...(options.mints ? { mintsSetupTokens: () => true } : {}),
+    ...(options.tokenElsewhere ? { tokenElsewhere: options.tokenElsewhere } : {}),
     now: () => clock.now,
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
@@ -98,7 +106,7 @@ describe("the card asking an older Claude account to sign in once more", () => {
   // INA-437 / card-setup-token-choice: a Mac that adopts setup-token files
   // offers Use a setup token beside Sign in, with no host effect.
   it("offers Use a setup token beside Sign in only where token files are adopted, and Antigravity never", () => {
-    const withTokens = world({ tokens: true });
+    const withTokens = world({ tokens: true, mints: true });
     withTokens.state.terminal.add("acct_max");
     (
       withTokens.state.accounts as {
@@ -122,7 +130,7 @@ describe("the card asking an older Claude account to sign in once more", () => {
         "use-setup-token",
         "Use a setup token",
         false,
-        { kind: "host", op: "use-setup-token", arg: "acct_max" },
+        { kind: "host", op: "mint-setup-token", arg: "acct_max" },
       ],
     ]);
     expect(withTokens.state.up.get("card-antigravity-own-folder-acct_agy")?.actions).toHaveLength(
@@ -160,6 +168,53 @@ describe("the card asking an older Claude account to sign in once more", () => {
     cards.sync();
     clock.now += TOKEN_PATH_WAIT_MS * 2;
     cards.sync();
+    expect(state.up.size).toBe(0);
+  });
+
+  // INA-445 (setup-token-mint-on-work): the card's token click copies a token another
+  // computer already holds for this login, and with none makes one here.
+  it("names the computer that holds a token for the login, and makes one here when none does", () => {
+    const from = world({ tokens: true, tokenElsewhere: () => "Mac studio" });
+    from.state.terminal.add("acct_max");
+    from.cards.sync();
+    const copy = from.state.up.get("card-claude-own-folder-acct_max")?.actions?.[1];
+    expect(copy?.label).toBe(m.cardClaudeOwnFolderUseTokenFrom({ who: "Mac studio" }));
+    expect(copy?.effect).toEqual({ kind: "host", op: "use-setup-token", arg: "acct_max" });
+
+    const none = world({ tokens: true, mints: true, tokenElsewhere: () => undefined });
+    none.state.terminal.add("acct_max");
+    none.cards.sync();
+    const make = none.state.up.get("card-claude-own-folder-acct_max")?.actions?.[1];
+    expect(make?.label).toBe("Use a setup token");
+    expect(make?.effect).toEqual({ kind: "host", op: "mint-setup-token", arg: "acct_max" });
+  });
+
+  // Review of INA-445: a computer that cannot make a token keeps the first mate's copy path.
+  it("keeps Use a setup token on the first mate's path where the computer cannot make a token", () => {
+    const cannot = world({ tokens: true, tokenElsewhere: () => undefined });
+    cannot.state.terminal.add("acct_max");
+    cannot.cards.sync();
+    const action = cannot.state.up.get("card-claude-own-folder-acct_max")?.actions?.[1];
+    expect(action?.effect).toEqual({ kind: "host", op: "use-setup-token", arg: "acct_max" });
+  });
+
+  // A mint that ends with no token must return the card, as a refused sign-in does.
+  it("asks again when a setup-token path ends with the account still on the Terminal's login", () => {
+    const { state, cards, clock } = world({ tokens: true });
+    state.terminal.add("acct_max");
+    cards.sync();
+    state.up.clear();
+    cards.tokenChosen("acct_max");
+    cards.tokenPathEnded("acct_max");
+    expect(state.up.has("card-claude-own-folder-acct_max")).toBe(true);
+    // The wait it started is over: it does not raise the card a second time later.
+    state.up.clear();
+    clock.now += TOKEN_PATH_WAIT_MS * 2;
+    cards.sync();
+    expect(state.up.size).toBe(0);
+    // An account that moved is not asked.
+    state.terminal.delete("acct_max");
+    cards.tokenPathEnded("acct_max");
     expect(state.up.size).toBe(0);
   });
 

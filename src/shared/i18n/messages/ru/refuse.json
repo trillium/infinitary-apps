@@ -25,6 +25,7 @@
   "refuseNoUpdateIsAvailable": "Обновлений нет",
   "refuseNoUpdateIsSavingWorkNow": "Сейчас никакое обновление не сохраняет работу",
   "refuseNothingIsBeingFound": "Поиск в этой карточке не идёт",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Отложить можно только открытую карточку",
   "refuseOnlyOneFirstMate": "Здесь хранится только один старпом",
   "refuseRunbooksFolderOn": "Папка ваших руководств находится на компьютере {computer}",
   "refuseSecretsIsNotInThisBuild": "Раздела «Секреты» нет в этой сборке",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "Эта карточка ещё выполняет действие",
   "refuseThisCardTakesNoReply": "Эта карточка не принимает ответов",
   "refuseThisIsTheOnlyCard": "Это единственная карточка",
+  "refuseTonightIsOfferedUntil8": "«Сегодня вечером» доступно с 4:00 до 20:00",
   "refuseUpdatesAreOffInThisBuild": "В этой сборке обновления выключены"
 }

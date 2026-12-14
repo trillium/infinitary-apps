@@ -195,6 +195,7 @@ First mate cards about a task carry the task's title in their meta line.
 Cards and record card rows may carry `minimized`, and task rows the desktop presentation-only `minimizedCardId`.
 A view's `inf:cards:minimize` changes saved stack visibility without resolving a card, and its `inf:cards:show` restores an open card or shows a closed card read-only.
 `inf:cards:show-past` answers a closed card.
+A view's `inf:cards:snooze` puts an open card aside with a return time, named by a choice and the view's time zone or by an instant; a card carries `snoozedUntil` beside `minimized` while it waits (`card-snooze.md`).
 
 The optional fourth boolean argument of `inf:cards:reply`, an older view's send-time decision that an ordinary card leaves the stack, is read no more (INF-770).
 Every replied-under card stays, and the home keeps the hold in the existing awaiting and reply-stamp fields; waiting stamped cards keep their place until answered.

@@ -989,7 +989,8 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     bringBackEveryCard: () => {
       const s = get();
       if (changesOff(s.thisMac)) return;
-      const back = cardsPutAside(s);
+      // A snoozed card comes back at its time, not with the cards put aside.
+      const back = cardsPutAside(s).filter((card) => card.snoozedUntil === undefined);
       if (back.length === 0) return;
       void Promise.allSettled(
         back.map((card) => window.infinitary.cards.minimize(card.id, false)),

@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ En una decisión, el trabajo que espera esa decisión sigue detenido hasta que r
 - **Apartar todas las tarjetas o traerlas de vuelta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows).
 
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
+
+## Posponer una tarjeta {#snoozing-a-card}
+
+Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⇧⌘S, Ctrl+Mayús+S en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
+El día cambia a las 4:00, así que Mañana a la 1:00 significa esa misma mañana, y las horas siguen la zona horaria de esta pantalla.
+La tarjeta sale de tu pila y espera en el grupo de apartadas de la lista y en Esperando tu respuesta de Tareas, marcada con **Pospuesta hasta** su hora.
+Cuando llega la hora vuelve arriba como tarjeta nueva, y abrirla antes termina el aplazamiento.
+En una terminal, `infinitary-axi card act <card id> snooze --until tomorrow` hace lo mismo, y sin `--until` pospone 1 hora.
 
 ## Maximizar una tarjeta {#maximizing-a-card}
 

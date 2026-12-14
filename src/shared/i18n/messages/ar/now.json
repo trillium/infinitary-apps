@@ -194,6 +194,7 @@
   "nowPanelRowNoNewWork": "لا يقبل عملًا جديدًا",
   "nowPanelRowPutOff": "مؤجَّلة",
   "nowPanelRowRestarting": "قيد إعادة التشغيل",
+  "nowPanelRowSnoozedUntil": "مؤجلة حتى {when}",
   "nowPanelRowStart": "بدء",
   "nowPanelRowStarting": "جارٍ البدء",
   "nowPanelRowTryAgain": "إعادة المحاولة",

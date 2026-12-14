@@ -1053,6 +1053,7 @@
     <string name="cardClaudeOwnFolderTitle">سجّل الدخول إلى %1$s مرة أخرى</string>
     <string name="cardClaudeOwnFolderTitleThere">سجّل الدخول إلى %1$s %2$s مرة أخرى</string>
     <string name="cardClaudeOwnFolderUseToken">استخدام رمز إعداد</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">استخدام رمز الإعداد من %1$s</string>
     <string name="cardClaudeOwnFolderWho">سجّل الدخول باسم %1$s في %2$s، ليبقى الحساب على تسجيل الدخول نفسه.</string>
     <string name="cardClaudeSwitchBody">نفدت حصة %1$s. هذا العمل يعمل عليها.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1715,6 +1716,11 @@
     <string name="commandCardsShowInfoWords">مهمة, سجل, علامة تبويب, فتح</string>
     <string name="commandCardsShowTimeline">عرض الخط الزمني</string>
     <string name="commandCardsShowTimelineWords">مهمة, سجل, علامة تبويب, الوقت, المسارات, الانتظار, المدة</string>
+    <string name="commandCardsSnooze">تأجيل البطاقة</string>
+    <string name="commandCardsSnoozeHour">تأجيل البطاقة ساعة واحدة</string>
+    <string name="commandCardsSnoozeTomorrow">تأجيل البطاقة حتى الغد</string>
+    <string name="commandCardsSnoozeTonight">تأجيل البطاقة حتى الليلة</string>
+    <string name="commandCardsSnoozeWords">لاحقًا, تذكير, تأجيل, إخفاء</string>
     <string name="commandCardsSound">تشغيل صوت البطاقة أو إيقافه مؤقتًا</string>
     <string name="commandCardsSoundWords">بطاقة، صوت، استماع، تشغيل، إيقاف مؤقت، سرد</string>
     <string name="commandCardsThread">إظهار سلسلة البطاقة أو إخفاؤها</string>
@@ -3646,6 +3652,7 @@
     <string name="nowPanelRowNoNewWork">لا يقبل عملًا جديدًا</string>
     <string name="nowPanelRowPutOff">مؤجَّلة</string>
     <string name="nowPanelRowRestarting">قيد إعادة التشغيل</string>
+    <string name="nowPanelRowSnoozedUntil">مؤجلة حتى %1$s</string>
     <string name="nowPanelRowStart">بدء</string>
     <string name="nowPanelRowStarting">جارٍ البدء</string>
     <string name="nowPanelRowTryAgain">إعادة المحاولة</string>
@@ -5389,6 +5396,7 @@
     <string name="refuseNoUpdateIsAvailable">لا يوجد تحديث متاح</string>
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>
     <string name="refuseNothingIsBeingFound">لا يجري البحث عن شيء في هذه البطاقة</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">لا يمكن تأجيل إلا بطاقة مفتوحة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
@@ -5428,6 +5436,7 @@
     <string name="refuseThisCardIsWorking">هذه البطاقة قيد العمل</string>
     <string name="refuseThisCardTakesNoReply">هذه البطاقة لا تقبل ردًا</string>
     <string name="refuseThisIsTheOnlyCard">هذه البطاقة الوحيدة</string>
+    <string name="refuseTonightIsOfferedUntil8">خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً</string>
     <string name="refuseUpdatesAreOffInThisBuild">التحديثات متوقفة في هذا الإصدار</string>
     <string name="resetCommandDone">أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.</string>
     <string name="resetCommandHelp">يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.</string>
@@ -5615,6 +5624,7 @@
     <string name="secretsAskStillNoKeyringHow">اضغط «إعداد سلسلة المفاتيح» مرة أخرى واختر كلمة مرور في نافذة حاسوب Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">لا يزال مخزن الأسرار بلا سلسلة مفاتيح</string>
     <string name="secretsAskStillNoStoreTitle">لا يوجد مخزن للأسرار بعد</string>
+    <string name="secretsAskStillUnreadableTitle">لا يزال «الأسرار» غير قادر على قراءة مفتاحه</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="zero">هل تضيف %1$s سر؟</item>
         <item quantity="one">هل تضيف سرًا واحدًا؟</item>
@@ -5627,6 +5637,8 @@
     <string name="secretsAskTitleTwo">هل تضيف %1$s و%2$s إلى الأسرار؟</string>
     <string name="secretsAskUnavailable">تعذّر على الأسرار حفظ هذا الآن. لم يُحفظ شيء؛ جرّب «حفظ» مرة أخرى.</string>
     <string name="secretsAskUnlock">فتح القفل</string>
+    <string name="secretsAskUnreadableHow">لم يستطع «الأسرار» قراءة المفتاح الذي يحتفظ به في مخزن الأسرار بنظامك، لذا لا يمكنه حفظ أي شيء بعد. افتح قفل مخزن الأسرار أو أصلحه ثم اضغط «التحقق مرة أخرى». إذا فُقد المفتاح، فافتح الإعدادات ← الأسرار للاسترداد.</string>
+    <string name="secretsAskUnreadableTitle">لا يستطيع «الأسرار» قراءة مفتاحه</string>
     <string name="secretsBringApproveHere">هذا الجلب يعطي برنامجه مفتاحًا محفوظًا، لذا يحتاج إلى موافقتك من هاتف أو جهاز Mac أو حاسوب Windows مُعَدّ للموافقة على استخدام الأسرار، أو من حاسوب نائب القبطان. لم يُشغَّل شيء.</string>
     <string name="secretsBringCannotEmpty">فارغ في المصدر، لذا لا يمكن الاحتفاظ به.</string>
     <string name="secretsBringCannotNotText">ليس نصًا، لذا لا يمكن الاحتفاظ به.</string>
@@ -6649,6 +6661,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">هذا الحاسوب</string>
     <string name="settingsDevicesThisComputerAloneDetail">تظهر أجهزتك الأخرى عندما يستجيب %1$s.</string>
+    <string name="settingsDevicesTokenGo">ابدأ</string>
+    <string name="settingsDevicesTokenLink">افتح الرابط وسجّل الدخول إلى Claude وانسخ الرمز الذي تعرضه صفحته.</string>
+    <string name="settingsDevicesTokenNameLabel">البريد الإلكتروني لحساب Claude الذي يسمّي ملف الرمز</string>
+    <string name="settingsDevicesTokenNoFolder">لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.</string>
+    <string name="settingsDevicesTokenPaste">الصق الرمز الذي تعرضه صفحة Claude.</string>
+    <string name="settingsDevicesTokenProvider">رمز الإعداد</string>
+    <string name="settingsDevicesTokenTitle">إنشاء رمز إعداد %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">لا يحتفظ %1$s بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.</string>
+    <string name="settingsDevicesTokenUpdate">حدّث Infinitary على %1$s لإضافة رمز هناك.</string>
     <string name="settingsDevicesTryAgain">المحاولة مجددًا</string>
     <string name="settingsDevicesTryAgainFailed">تعذّرت المحاولة مجددًا.</string>
     <string name="settingsDevicesTryAgainNamed">محاولة الوصول إلى %1$s مجددًا</string>
@@ -9049,6 +9070,7 @@
     <string name="uiCardPutEveryCardAside">وضع كل البطاقات جانبًا</string>
     <string name="uiCardPutEveryCardAsideRest">وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر</string>
     <string name="uiCardRestore">استعادة البطاقة</string>
+    <string name="uiCardSnoozedUntil">مؤجلة حتى %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="zero">%1$s جديدة</item>
         <item quantity="one">%1$s جديدة</item>
@@ -9118,6 +9140,10 @@
     <string name="uiSlotLow">بسيطة</string>
     <string name="uiSlotMedium">عادية</string>
     <string name="uiSlotPremium">ممتاز</string>
+    <string name="uiSnoozeHour">ساعة واحدة</string>
+    <string name="uiSnoozeMenuLabel">تأجيل البطاقة حتى</string>
+    <string name="uiSnoozeTomorrow">غدًا</string>
+    <string name="uiSnoozeTonight">الليلة</string>
     <string name="uiSubscriptionPinModel">تثبيت النموذج</string>
     <string name="uiSubscriptionUnpinModel">إلغاء تثبيت النموذج</string>
     <string name="uiTaskFactsAllDone">اكتمل كل شيء</string>
@@ -9297,6 +9323,7 @@
     <string name="viewSecretsUpdateThere">حدّث Infinitary على %1$s لإدارة الأسرار من هنا.</string>
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
     <string name="viewTrailUpdateThere">حدّث Infinitary على %1$s لقراءة سجل تفاعلاته من هنا.</string>
+    <string name="viewUpdateThere">حدّث Infinitary على %1$s لتنفيذ هذا من هنا.</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">عمل هذا الحاسوب: اعرف السبب</string>

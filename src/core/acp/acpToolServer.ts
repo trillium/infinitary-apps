@@ -11,16 +11,15 @@ import {
 import { validateToolArgs } from "../session/toolArgs";
 import { type BoundTool, toolContent } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
-import { type AgyServedTool, agyServedTool } from "./toolBudget";
 
 /**
- * The app's tools for one Antigravity session, served to the program over
+ * The app's tools for one ACP program's session, served to the program over
  * this computer's loopback as an MCP server (the protocol's HTTP transport):
  * the same bound tools Pi and Claude serve, by the same names and
  * descriptions, each call checked against its whole schema before it runs.
- * The schemas are listed without their field descriptions, which the
- * instructions carry instead, to stay inside the program's customization
- * budget (`toolBudget.ts`).
+ * How each tool is listed (which schema fields stay) is the owning session's
+ * `serve`: Antigravity lists schemas without field descriptions to stay inside
+ * its customization budget (`antigravity/toolBudget.ts`).
  *
  * Anything on this computer can reach a loopback port, a web page among
  * them, so each session's server has its own 256-bit key, handed to the
@@ -29,6 +28,9 @@ import { type AgyServedTool, agyServedTool } from "./toolBudget";
  * an origin is refused before it is read - the task channel's rules
  * (docs/axi-commands.md, "The channel").
  */
+
+/** A tool as the server lists it to the program. */
+export type AcpServedTool = { name: string; description: string; inputSchema: { type: "object" } };
 
 /** What the program is told to reach: the address and the one header that carries the key. */
 export type AcpToolServerAddress = {
@@ -46,15 +48,16 @@ export class AcpToolServer {
   private port = 0;
   private readonly byName: Map<string, BoundTool>;
   /** The list the program is served, built once: the program's budget counts this. */
-  readonly served: readonly AgyServedTool[];
+  readonly served: readonly AcpServedTool[];
   private listed = false;
 
   constructor(
     tools: readonly BoundTool[],
+    serve: (tool: BoundTool) => AcpServedTool,
     private readonly onCall?: (call: AcpToolCallSeen) => void,
   ) {
     this.byName = new Map(tools.map((tool) => [tool.name, tool]));
-    this.served = tools.map(agyServedTool);
+    this.served = tools.map(serve);
   }
 
   /** Starts listening on a free loopback port; idempotent. */

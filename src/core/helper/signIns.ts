@@ -1,7 +1,9 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import type { ClaudeTokenMint } from "@shared/claudeTokenFolder";
 import * as m from "@shared/i18n/messages.generated";
-import type { AuthPromptView } from "@shared/providers";
+import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
+import { type AuthPromptView, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import {
   type ComputerSignIns,
   isSignInOrderChannel,
@@ -11,6 +13,8 @@ import {
   signInOrders,
 } from "@shared/signIns";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { primeClaudeExecutable } from "../claude/claudeCli";
+import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
 import { SETUP_TOKENS } from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
@@ -22,6 +26,7 @@ import {
 import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { HostKeychain } from "../host";
+import { hostEnv } from "../hostEnv";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import {
   type ComputerAccounts,
@@ -66,6 +71,11 @@ const ACCOUNT_USE_ON = contractChange("account-use-on");
 const ANTIGRAVITY_MOVED = contractChange("antigravity-moved-on-sign-ins");
 /** The home reads the models held on an account's credits (`model-holds-on-rows.md`). */
 const MODEL_HOLD_ROWS = contractChange("model-holds-on-rows");
+/** The home asks this computer to make a setup token from a pasted code (`setup-token-mint-on-work.md`). */
+export const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
+
+/** The guided mint as a sign-in drives it: the home's `TokenMints`, over this computer's token folder. */
+export type HeldMints = Pick<TokenMints, "start" | "watch" | "code" | "cancel">;
 
 /**
  * This computer's account rows as its home reads them: which login a Claude
@@ -105,6 +115,10 @@ export type SignInHostOptions = {
   savedResets?: SavedResetReach;
   /** The contract changes its home listed (`HomeLinkState.homeChanges`); absent, none. */
   homeChanges?: () => readonly string[] | null | undefined;
+  /** Makes a setup token here (`setup-token-mint-on-work`); absent where this computer adopts no token files. */
+  mints?: HeldMints;
+  /** Reads the token folder again once a token is kept, so its account appears without the minute's wait. */
+  adoptTokens?: () => Promise<void>;
 };
 
 export class SignInHost {
@@ -134,6 +148,7 @@ export class SignInHost {
     const showsAntigravity = listsChange(changes, ANTIGRAVITY_ON_COMPUTERS);
     const canRead = (providerId: string) =>
       showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID;
+    const canAddToken = this.options.mints !== undefined && listsChange(changes, SETUP_TOKEN_MINT);
     return signInsReport({
       ...accounts,
       forges: forges.view,
@@ -150,7 +165,7 @@ export class SignInHost {
       antigravityMoved: listsChange(changes, ANTIGRAVITY_MOVED)
         ? accounts.antigravityMoved
         : () => undefined,
-    });
+    }).then((report) => (canAddToken ? { ...report, canAddToken: true } : report));
   }
 
   /** Tells the home its sign-ins again once the model checks a home edit started end. */
@@ -199,7 +214,9 @@ export class SignInHost {
       case "inf:sign-ins:start": {
         const [start] = request as SignInOrderRequest<"inf:sign-ins:start">;
         // Asked again: it is already running.
-        if (!this.running.has(start.signInId)) this.start(start);
+        if (!this.running.has(start.signInId))
+          if (start.setupToken) this.mint(start.signInId, start.setupToken);
+          else this.start(start);
         return { ok: true };
       }
       case "inf:sign-ins:answer": {
@@ -467,6 +484,75 @@ export class SignInHost {
       throw new Error("This computer has no account with that id.");
   }
 
+  /**
+   * Makes a setup token here for the home (`setup-token-mint-on-work`): the
+   * link the client prints goes to the home as a notice, its paste box as a
+   * prompt, and the code comes back once in the answer and goes straight to
+   * the client. The token goes from the client to `<name>.token`; the steps
+   * name only the address and a plain reason.
+   */
+  private mint(
+    signInId: string,
+    token: NonNullable<SignInOrderRequest<"inf:sign-ins:start">[0]["setupToken"]>,
+  ): void {
+    this.run(
+      signInId,
+      async (bridge) => {
+        const { mints } = this.options;
+        if (!mints) throw new Error(m.settingsDevicesTokenNoFolder());
+        const started = await mints.start(token.name, false);
+        if (started.state === "failed") throw new Error(mintWords(started));
+        // A sign-in the home cancelled while the client was being found has no listener to hear it.
+        if (bridge.signal?.aborted) {
+          mints.cancel(started.id);
+          throw new Error("cancelled");
+        }
+        // A sign-in the home cancels stops the client as well.
+        const stop = () => mints.cancel(started.id);
+        bridge.signal?.addEventListener("abort", stop, { once: true });
+        let stopWatching = () => {};
+        try {
+          const finished = await new Promise<ClaudeTokenMint>((resolve) => {
+            let asked = false;
+            stopWatching = mints.watch(started.id, (state) => {
+              if (state.state === "waiting" && state.url && !asked) {
+                asked = true;
+                bridge.notify({
+                  providerId: CLAUDE_PROVIDER_ID,
+                  kind: "auth_url",
+                  message: m.settingsDevicesTokenLink(),
+                  url: state.url,
+                });
+                // The page's code goes to the client once; a cancelled prompt leaves the abort to end the mint.
+                void bridge
+                  .prompt({
+                    promptId: `token-${started.id}`,
+                    providerId: CLAUDE_PROVIDER_ID,
+                    kind: "manual_code",
+                    message: m.settingsDevicesTokenPaste(),
+                  })
+                  .then(
+                    (code) => mints.code(started.id, code),
+                    () => undefined,
+                  );
+              }
+              if (state.state === "done" || state.state === "failed") resolve(state);
+            });
+          });
+          if (finished.state === "failed") throw new Error(mintWords(finished));
+        } finally {
+          stopWatching();
+          bridge.signal?.removeEventListener("abort", stop);
+        }
+        return { kind: "ended", outcome: "signed-in" };
+      },
+      async () => {
+        await this.options.adoptTokens?.();
+        await this.report();
+      },
+    );
+  }
+
   private start(start: SignInOrderRequest<"inf:sign-ins:start">[0]): void {
     const { vault } = this.options.accounts;
     this.run(
@@ -595,8 +681,22 @@ export class SignInHost {
   }
 }
 
+function mintWords(mint: ClaudeTokenMint): string {
+  return MINT_PROBLEM_WORDS[mint.problem ?? "other"]();
+}
+
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+/** The guided mint over this computer's token folder, started the way the home's own is. */
+function makeMints(folder: string, stand?: Partial<MintDeps>): TokenMints {
+  return new TokenMints({
+    folder: () => folder,
+    claude: () => primeClaudeExecutable(),
+    env: () => hostEnv(),
+    ...stand,
+  });
 }
 
 /** This computer's own sign-ins, as the helper holds them once loaded. */
@@ -628,6 +728,8 @@ export async function startSignIns(options: {
   forges?: (options: ComputerForgesOptions) => HeldForges;
   /** The contract changes its home listed (`SignInHostOptions.homeChanges`). */
   homeChanges?: () => readonly string[] | null | undefined;
+  /** Stand-ins for the mint's client and environment; a test never reaches a real sign-in. */
+  mints?: Partial<MintDeps>;
 }): Promise<HeldSignIns> {
   let host: SignInHost | undefined;
   const version = options.appVersion ?? "0.0.0";
@@ -650,9 +752,12 @@ export async function startSignIns(options: {
     onChange: () => void host?.report(),
     log: options.log,
   });
+  const mints = accounts.tokenDir ? makeMints(accounts.tokenDir, options.mints) : undefined;
   host = new SignInHost({
     accounts,
     forges,
+    ...(mints ? { mints } : {}),
+    ...(accounts.adoptTokens ? { adoptTokens: accounts.adoptTokens } : {}),
     tell: options.tell,
     log: options.log,
     savedResets: savedResetReach(accounts.vault, version, options.codex),

@@ -67,6 +67,15 @@ export type ClaudeAccountCardsOptions = {
    * Claude account's card also offers Use a setup token. Fork only.
    */
   adoptsSetupTokens?: () => boolean;
+  /**
+   * The name of another computer whose setup-token row signs in as the same
+   * Claude login as this account (the email, and the organization when both
+   * name one); absent when none does. The card then offers to copy that token
+   * here, and otherwise to make one on this computer.
+   */
+  tokenElsewhere?: (accountId: string) => string | undefined;
+  /** Whether the account's computer can make a setup token itself; its card's button then makes one where no other computer holds one. */
+  mintsSetupTokens?: () => boolean;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -204,6 +213,12 @@ export class ClaudeAccountCards {
               ...(organization ? { organization } : {}),
               ...(where !== undefined ? { where } : {}),
               ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.tokenElsewhere?.(account.id)
+                ? { tokenFrom: this.options.tokenElsewhere(account.id) as string }
+                : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.mintsSetupTokens?.()
+                ? { mint: true }
+                : {}),
             }),
           );
         }
@@ -316,6 +331,16 @@ export class ClaudeAccountCards {
         this.askedToMove.delete(id);
       }
     }
+  }
+
+  /**
+   * A setup-token path for the account ended, a file placed or not. One that
+   * left it on the Terminal's login asks again, as an unfinished sign-in does:
+   * the card's choice answered it, and nothing else offers either path.
+   */
+  tokenPathEnded(accountId: string): void {
+    this.tokenChosenAt.delete(accountId);
+    this.askAgainIfStillOnTerminalLogin(accountId);
   }
 
   private askAgainIfStillOnTerminalLogin(accountId: string): void {

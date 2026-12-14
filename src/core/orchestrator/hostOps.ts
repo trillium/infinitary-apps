@@ -160,6 +160,9 @@ export class HostOps {
     | undefined;
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private setupTokenChosen: ((accountKey: string) => void) | undefined;
+  private mintFor:
+    | ((accountKey: string) => { name: string; computer?: string } | undefined)
+    | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
 
   /** The event screen's offer card turns the screen on (docs/automation.md, "Offering the screen"). */
@@ -170,6 +173,16 @@ export class HostOps {
   /** A Claude sign-in card's Use a setup token opens that account's token path. */
   setSetupTokenChosen(chosen: (accountKey: string) => void): void {
     this.setupTokenChosen = chosen;
+  }
+
+  /**
+   * The token a card's account would be made: the name its file takes and
+   * the computer that makes it (absent for this Mac's own).
+   */
+  setSetupTokenMint(
+    mint: (accountKey: string) => { name: string; computer?: string } | undefined,
+  ): void {
+    this.mintFor = mint;
   }
 
   /** App-raised offer cards record a no across restarts (`OfferAnswers`, INF-9313 part 2). */
@@ -382,6 +395,13 @@ export class HostOps {
         // The first mate is told in `CardActions`, which holds the clicked card.
         if (effect.arg) this.setupTokenChosen?.(effect.arg);
         return {};
+      case "mint-setup-token": {
+        // No other computer holds a token for this login: this computer's own Add a token opens with the mint started.
+        const mint = effect.arg ? this.mintFor?.(effect.arg) : undefined;
+        if (!effect.arg || !mint) return {};
+        this.setupTokenChosen?.(effect.arg);
+        return { effect: { kind: "open", target: "subscriptions", mintToken: mint } };
+      }
       case "restore-account":
         return {
           effect: {

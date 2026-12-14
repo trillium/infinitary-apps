@@ -269,6 +269,9 @@ export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 /** The projects a first mate card's head names (`card-projects.md`). */
 export const CARD_PROJECTS = contractChange("card-projects");
 
+/** A put-aside card's return time and the request that sets it (`card-snooze.md`). */
+export const CARD_SNOOZE = contractChange("card-snooze");
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -584,6 +587,8 @@ export type CardReads = {
   askedReplied?: boolean;
   /** Whether the view reads a first mate card's `projects` (`CARD_PROJECTS`). */
   projects?: boolean;
+  /** Whether the view reads a put-aside card's `snoozedUntil` (`CARD_SNOOZE`). */
+  snooze?: boolean;
 };
 
 function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
@@ -612,10 +617,12 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       actions,
       asked,
       projects,
+      snoozedUntil,
       ...card
     }) => ({
       ...card,
       ...(reads.projects && projects !== undefined ? { projects } : {}),
+      ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),
       ...(!reads.planSteps && typeof card.body === "string"
         ? { body: withoutPlanStepsPanel(card.body) }
@@ -660,7 +667,8 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.fseventsd === true &&
     reads.fseventsdAutomatic === true &&
     reads.askedReplied === true &&
-    reads.projects === true
+    reads.projects === true &&
+    reads.snooze === true
   );
 }
 

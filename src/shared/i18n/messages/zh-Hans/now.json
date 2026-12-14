@@ -159,6 +159,7 @@
   "nowPanelRowNoNewWork": "不接新工作",
   "nowPanelRowPutOff": "已推迟",
   "nowPanelRowRestarting": "正在重启",
+  "nowPanelRowSnoozedUntil": "已推迟到{when}",
   "nowPanelRowStart": "开始",
   "nowPanelRowStarting": "正在开始",
   "nowPanelRowTryAgain": "重试",

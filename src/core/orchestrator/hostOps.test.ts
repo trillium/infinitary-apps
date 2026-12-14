@@ -1,6 +1,6 @@
 /**
  * The host's own operations as `HostOps` runs them (docs/task-board.md,
- * "Moves"; docs/cards.md for the app's own cards): each host card's
+ * "Moves"; docs/card-threads.md for the app's own cards): each host card's
  * operation reaching the owner that answers it, and the task record's and
  * task board's lifecycle buttons with every refusal they answer before
  * anything is written. These cases pin the behaviour no other test reaches.
@@ -129,6 +129,34 @@ describe("the host's own operations, as HostOps runs them", () => {
     expect(click("c-restore-any", { kind: "host", op: "restore-account" })).toEqual({
       effect: { kind: "open", target: "subscriptions" },
     });
+  });
+
+  // INA-445 (setup-token-mint-on-work): with no token held elsewhere for the card's login,
+  // the card's click opens this computer's own Add a token with the mint started.
+  it("opens Settings with the token mint named by the card's account, and does nothing for an account that has none", () => {
+    const h = setup(fakeCrewmate());
+    const chosen = vi.fn();
+    h.supervisor.hostOps.setSetupTokenChosen(chosen);
+    h.supervisor.hostOps.setSetupTokenMint((key) =>
+      key === "acct-max" ? { name: "alex@example.com" } : undefined,
+    );
+    const click = (id: string, arg: string) =>
+      h.supervisor.cardActions.act(
+        hostCard(h, id, { kind: "host", op: "mint-setup-token", arg }),
+        "go",
+        "chrome",
+      );
+    expect(click("c-mint", "acct-max")).toEqual({
+      effect: {
+        kind: "open",
+        target: "subscriptions",
+        mintToken: { name: "alex@example.com" },
+      },
+    });
+    expect(chosen).toHaveBeenCalledWith("acct-max");
+    chosen.mockClear();
+    expect(click("c-mint-none", "acct-gone")).toEqual({});
+    expect(chosen).not.toHaveBeenCalled();
   });
 
   it("does nothing for a host card's click that names nothing, and says so when a Move or Start is refused", async () => {

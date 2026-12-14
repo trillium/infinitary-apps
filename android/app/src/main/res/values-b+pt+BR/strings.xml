@@ -936,6 +936,7 @@
     <string name="cardClaudeOwnFolderTitle">Entre em %1$s mais uma vez</string>
     <string name="cardClaudeOwnFolderTitleThere">Entre em %1$s %2$s mais uma vez</string>
     <string name="cardClaudeOwnFolderUseToken">Usar um token de configuração</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Usar o token de configuração de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Entre como %1$s em %2$s, para que a conta mantenha o mesmo login.</string>
     <string name="cardClaudeSwitchBody">%1$s esgotou a franquia. Este trabalho roda nela.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1520,6 +1521,11 @@
     <string name="commandCardsShowInfoWords">tarefa, registro, aba, abrir</string>
     <string name="commandCardsShowTimeline">Mostrar linha do tempo</string>
     <string name="commandCardsShowTimelineWords">tarefa, registro, aba, tempo, faixas, esperas, duração</string>
+    <string name="commandCardsSnooze">Adiar cartão</string>
+    <string name="commandCardsSnoozeHour">Adiar cartão por 1 hora</string>
+    <string name="commandCardsSnoozeTomorrow">Adiar cartão até amanhã</string>
+    <string name="commandCardsSnoozeTonight">Adiar cartão até hoje à noite</string>
+    <string name="commandCardsSnoozeWords">depois, lembrar, adiar, postergar, ocultar</string>
     <string name="commandCardsSound">Tocar ou pausar o som do cartão</string>
     <string name="commandCardsSoundWords">cartão, som, áudio, ouvir, tocar, pausar, narração</string>
     <string name="commandCardsThread">Mostrar ou ocultar a conversa do cartão</string>
@@ -3319,6 +3325,7 @@
     <string name="nowPanelRowNoNewWork">não recebe trabalho novo</string>
     <string name="nowPanelRowPutOff">adiado</string>
     <string name="nowPanelRowRestarting">reiniciando</string>
+    <string name="nowPanelRowSnoozedUntil">Adiado até %1$s</string>
     <string name="nowPanelRowStart">Iniciar</string>
     <string name="nowPanelRowStarting">iniciando</string>
     <string name="nowPanelRowTryAgain">Tentar de novo</string>
@@ -4864,6 +4871,7 @@
     <string name="refuseNoUpdateIsAvailable">Nenhuma atualização disponível</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Nenhuma atualização está salvando trabalho agora</string>
     <string name="refuseNothingIsBeingFound">Nada está sendo buscado neste cartão</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Só um cartão aberto pode ser adiado</string>
     <string name="refuseOnlyOneFirstMate">Só há um imediato aqui</string>
     <string name="refuseRunbooksFolderOn">Sua pasta de manuais está em %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Segredos não está nesta versão</string>
@@ -4903,6 +4911,7 @@
     <string name="refuseThisCardIsWorking">Este cartão está trabalhando</string>
     <string name="refuseThisCardTakesNoReply">Este cartão não aceita resposta</string>
     <string name="refuseThisIsTheOnlyCard">Este é o único cartão</string>
+    <string name="refuseTonightIsOfferedUntil8">Hoje à noite é oferecido das 4:00 às 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">As atualizações estão desativadas nesta versão</string>
     <string name="resetCommandDone">O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.</string>
     <string name="resetCommandHelp">Apaga tudo o que o Infinitary guarda aqui, depois que você confirmar que é você.</string>
@@ -5075,6 +5084,7 @@
     <string name="secretsAskStillNoKeyringHow">Pressione Configurar chaveiro de novo e escolha uma senha no aviso do computador Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">Seu armazenamento de segredos continua sem chaveiro</string>
     <string name="secretsAskStillNoStoreTitle">Ainda sem armazenamento de segredos</string>
+    <string name="secretsAskStillUnreadableTitle">Segredos ainda não consegue ler a chave</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Adicionar %1$s segredo?</item>
         <item quantity="many">Adicionar %1$s segredos?</item>
@@ -5084,6 +5094,8 @@
     <string name="secretsAskTitleTwo">Adicionar %1$s e %2$s a Segredos?</string>
     <string name="secretsAskUnavailable">Segredos não conseguiu salvar isso agora. Nada foi salvo; tente Salvar de novo.</string>
     <string name="secretsAskUnlock">Desbloquear</string>
+    <string name="secretsAskUnreadableHow">Segredos não conseguiu ler a chave que guarda no armazenamento de segredos do seu sistema, então ainda não pode salvar nada. Desbloqueie ou conserte o armazenamento de segredos e toque em Verificar de novo. Se a chave foi perdida, abra Ajustes → Segredos para recuperar.</string>
+    <string name="secretsAskUnreadableTitle">Segredos não consegue ler a chave</string>
     <string name="secretsBringApproveHere">Esta importação entrega uma chave guardada ao programa, então precisa da sua aprovação em um celular, Mac ou PC com Windows configurado para aprovar usos de segredos, ou no computador do imediato. Nada foi executado.</string>
     <string name="secretsBringCannotEmpty">Está vazio na origem, então não pode ser guardado.</string>
     <string name="secretsBringCannotNotText">Não é texto, então não pode ser guardado.</string>
@@ -6049,6 +6061,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Este computador</string>
     <string name="settingsDevicesThisComputerAloneDetail">Seus outros dispositivos aparecem quando %1$s responder.</string>
+    <string name="settingsDevicesTokenGo">Começar</string>
+    <string name="settingsDevicesTokenLink">Abra o link, faça login no Claude e copie o código que a página mostra.</string>
+    <string name="settingsDevicesTokenNameLabel">O e-mail da conta do Claude, que dá nome ao arquivo do token</string>
+    <string name="settingsDevicesTokenNoFolder">Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.</string>
+    <string name="settingsDevicesTokenPaste">Cole o código que a página do Claude mostra.</string>
+    <string name="settingsDevicesTokenProvider">Token de configuração</string>
+    <string name="settingsDevicesTokenTitle">Criar um token de configuração %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.</string>
+    <string name="settingsDevicesTokenUpdate">Atualize o Infinitary em %1$s para adicionar um token lá.</string>
     <string name="settingsDevicesTryAgain">Tentar de novo</string>
     <string name="settingsDevicesTryAgainFailed">Não foi possível tentar de novo.</string>
     <string name="settingsDevicesTryAgainNamed">Tentar alcançar %1$s de novo</string>
@@ -8323,6 +8344,7 @@
     <string name="uiCardPutEveryCardAside">Deixar todos os cartões de lado</string>
     <string name="uiCardPutEveryCardAsideRest">Deixar todos os cartões de lado · cada um aguarda em Tarefas, volta quando mudar</string>
     <string name="uiCardRestore">Restaurar o cartão</string>
+    <string name="uiCardSnoozedUntil">Adiado até %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s novo</item>
         <item quantity="many">%1$s novos</item>
@@ -8389,6 +8411,10 @@
     <string name="uiSlotLow">Simples</string>
     <string name="uiSlotMedium">Normal</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 hora</string>
+    <string name="uiSnoozeMenuLabel">Adiar cartão até</string>
+    <string name="uiSnoozeTomorrow">Amanhã</string>
+    <string name="uiSnoozeTonight">Hoje à noite</string>
     <string name="uiSubscriptionPinModel">Fixar modelo</string>
     <string name="uiSubscriptionUnpinModel">Desafixar modelo</string>
     <string name="uiTaskFactsAllDone">Tudo concluído</string>
@@ -8547,6 +8573,7 @@
     <string name="viewSecretsUpdateThere">Atualize o Infinitary em %1$s para gerenciar Segredos daqui.</string>
     <string name="viewSignInAnotherUpdateThere">Atualize o Infinitary em %1$s para trocar daqui a conta do Google de outro computador.</string>
     <string name="viewTrailUpdateThere">Atualize o Infinitary em %1$s para ler o histórico de interações dele daqui.</string>
+    <string name="viewUpdateThere">Atualize o Infinitary em %1$s para fazer isso daqui.</string>
     <string name="viewWorkAppPlace">Este computador não pode fazer trabalho para %1$s: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.</string>
     <string name="viewWorkBackgroundOff">Este computador não pode fazer trabalho para %1$s: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.</string>
     <string name="viewWorkFolded">Trabalho deste computador: ver por quê</string>

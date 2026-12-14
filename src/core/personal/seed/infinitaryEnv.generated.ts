@@ -291,6 +291,8 @@ declare module "@infinitary/contracts" {
     answerSince?: number;
     /** Desktop presentation only; leaves task status and operational waiting unchanged. */
     minimizedCardId?: string;
+    /** When that card, snoozed, returns: epoch ms. */
+    snoozedUntil?: number;
     /** Its waiting card settles with a merge: only that card's own button merges. */
     waitingCardMerges?: true;
     /** Its crewmate said it waits on the captain, card or no card. */

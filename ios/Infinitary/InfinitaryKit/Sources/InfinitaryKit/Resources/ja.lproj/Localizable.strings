@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "%1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderTitleThere" = "%2$@ の %1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderUseToken" = "セットアップトークンを使う";
+"cardClaudeOwnFolderUseTokenFrom" = "%1$@ のセットアップトークンを使う";
 "cardClaudeOwnFolderWho" = "同じログインのままにするため、%2$@ の %1$@ としてサインインしてください。";
 "cardClaudeSwitchBody" = "%1$@ の利用枠を使い切りました。この作業はそこで動いています。";
 "cardClaudeSwitchKeepWaiting" = "このまま待つ";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "タスク, 記録, タブ, 開く";
 "commandCardsShowTimeline" = "タイムラインを表示";
 "commandCardsShowTimelineWords" = "タスク, 記録, タブ, 時間, レーン, 待ち, 所要時間";
+"commandCardsSnooze" = "カードをスヌーズ";
+"commandCardsSnoozeHour" = "カードを1時間スヌーズ";
+"commandCardsSnoozeTomorrow" = "カードを明日までスヌーズ";
+"commandCardsSnoozeTonight" = "カードを今夜までスヌーズ";
+"commandCardsSnoozeWords" = "あとで, リマインド, 延期, 先送り, 隠す";
 "commandCardsSound" = "カードのサウンドを再生または一時停止";
 "commandCardsSoundWords" = "カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション";
 "commandCardsThread" = "カードのスレッドを表示/非表示";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "新しい作業は受けません";
 "nowPanelRowPutOff" = "後回し";
 "nowPanelRowRestarting" = "再起動中";
+"nowPanelRowSnoozedUntil" = "%1$@までスヌーズ中";
 "nowPanelRowStart" = "開始";
 "nowPanelRowStarting" = "開始中";
 "nowPanelRowTryAgain" = "もう一度試す";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "利用可能なアップデートはありません";
 "refuseNoUpdateIsSavingWorkNow" = "作業を保存中のアップデートはありません";
 "refuseNothingIsBeingFound" = "このカードでは何も検索していません";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "スヌーズできるのは開いているカードだけです";
 "refuseOnlyOneFirstMate" = "ここにある一等航海士は1人だけです";
 "refuseRunbooksFolderOn" = "ランブックのフォルダは %1$@ にあります";
 "refuseSecretsIsNotInThisBuild" = "このビルドにはシークレットがありません";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "このカードは処理中です";
 "refuseThisCardTakesNoReply" = "このカードは返信を受け付けません";
 "refuseThisIsTheOnlyCard" = "カードはこれだけです";
+"refuseTonightIsOfferedUntil8" = "「今夜」は午前4:00から午後8:00まで選べます";
 "refuseUpdatesAreOffInThisBuild" = "このビルドではアップデートが無効です";
 "resetCommandDone" = "Infinitary をリセットしました。次に開くとようこそ画面が表示されます。";
 "resetCommandHelp" = "本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "もう一度「キーリングを設定」を押し、Linux コンピュータの確認画面でパスワードを選んでください。";
 "secretsAskStillNoKeyringTitle" = "シークレットの保管場所にまだキーリングがありません";
 "secretsAskStillNoStoreTitle" = "まだシークレットの保管場所がありません";
+"secretsAskStillUnreadableTitle" = "シークレットはまだ鍵を読み取れません";
 "secretsAskTitleOne" = "%1$@ をシークレットに追加しますか？";
 "secretsAskTitleTwo" = "%1$@ と %2$@ をシークレットに追加しますか？";
 "secretsAskUnavailable" = "シークレットは今これを保存できませんでした。何も保存されていません。もう一度「保存」を押してください。";
 "secretsAskUnlock" = "ロック解除";
+"secretsAskUnreadableHow" = "シークレットは、システムのシークレット保管場所に置いた鍵を読み取れなかったため、まだ何も保存できません。保管場所のロックを解除するか修復してから、「もう一度確認」を押してください。鍵が失われた場合は、設定 → シークレットを開いて復旧してください。";
+"secretsAskUnreadableTitle" = "シークレットは鍵を読み取れません";
 "secretsBringApproveHere" = "この取り込みは保管中のキーをプログラムに渡すため、シークレットの使用を承認するよう設定した電話、Mac、Windows PC、または一等航海士のコンピューターでの承認が必要です。何も実行されていません。";
 "secretsBringCannotEmpty" = "元の場所で空のため、保管できません。";
 "secretsBringCannotNotText" = "テキストではないため、保管できません。";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "作業の引き受けのみ";
 "settingsDevicesThisComputerAlone" = "このコンピューター";
 "settingsDevicesThisComputerAloneDetail" = "%1$@が応答すると、ほかのデバイスが表示されます。";
+"settingsDevicesTokenGo" = "開始";
+"settingsDevicesTokenLink" = "リンクを開いて Claude にサインインし、ページに表示されたコードをコピーしてください。";
+"settingsDevicesTokenNameLabel" = "Claude アカウントのメールアドレス（トークンファイルの名前になります）";
+"settingsDevicesTokenNoFolder" = "このコンピュータにはセットアップトークンのフォルダがないため、追加できません。";
+"settingsDevicesTokenPaste" = "Claude のページに表示されたコードを貼り付けてください。";
+"settingsDevicesTokenProvider" = "セットアップトークン";
+"settingsDevicesTokenTitle" = "セットアップトークンを作成 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。";
+"settingsDevicesTokenUpdate" = "%1$@ の Infinitary を更新すると、そこにトークンを追加できます。";
 "settingsDevicesTryAgain" = "再試行";
 "settingsDevicesTryAgainFailed" = "再試行できませんでした。";
 "settingsDevicesTryAgainNamed" = "%1$@ への接続を再試行";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "すべてのカードを脇に置く";
 "uiCardPutEveryCardAsideRest" = "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります";
 "uiCardRestore" = "カードを元に戻す";
+"uiCardSnoozedUntil" = "%1$@までスヌーズ中";
 "uiCardStackNext" = "次のカード";
 "uiCardStackPrevious" = "前のカード";
 "uiCardStackShowNew" = "次の新着カードを表示";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "簡単";
 "uiSlotMedium" = "普通";
 "uiSlotPremium" = "プレミアム";
+"uiSnoozeHour" = "1時間";
+"uiSnoozeMenuLabel" = "カードをスヌーズする時間";
+"uiSnoozeTomorrow" = "明日";
+"uiSnoozeTonight" = "今夜";
 "uiSubscriptionPinModel" = "モデルを固定";
 "uiSubscriptionUnpinModel" = "モデルの固定を解除";
 "uiTaskFactsAllDone" = "すべて完了";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "ここからシークレットを管理するには、%1$@ の Infinitary をアップデートしてください。";
 "viewSignInAnotherUpdateThere" = "ここから別のコンピューターの Google アカウントを切り替えるには、%1$@ の Infinitary をアップデートしてください。";
 "viewTrailUpdateThere" = "ここから操作履歴を読むには、%1$@ の Infinitary をアップデートしてください。";
+"viewUpdateThere" = "ここからこの操作を行うには、%1$@ の Infinitary をアップデートしてください。";
 "viewWorkAppPlace" = "このコンピューターは %1$@ の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。";
 "viewWorkBackgroundOff" = "このコンピューターは %1$@ の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。";
 "viewWorkFolded" = "このコンピューターの作業: 理由を見る";

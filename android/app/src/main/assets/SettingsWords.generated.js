@@ -22205,7 +22205,7 @@ ${events}` : prompt;
        * (`card-annotations`), a note's place (`card-note-places`), a button
        * that carries the field (`choice-attachments`), the Crewmate tab's
        * files (`crewmate-tab-files`), the exact update seen
-       * (`card-current-update-seen`) and shared card drafts (`card-drafts`).
+       * (`card-current-update-seen`), shared card drafts (`card-drafts`) and snoozing a card (`card-snooze`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
@@ -22215,6 +22215,8 @@ ${events}` : prompt;
       cardDrafts: literal(true).optional(),
       /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
       screens: literal(true).optional(),
+      /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
+      cardSnooze: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
       /**
@@ -23885,7 +23887,13 @@ ${events}` : prompt;
      * Absent when nothing moved, and from a computer or to a home older than
      * `antigravity-moved-on-sign-ins`.
      */
-    antigravityMoved: antigravityMovedSchema.optional()
+    antigravityMoved: antigravityMovedSchema.optional(),
+    /**
+     * It can make a setup token here: the contract change
+     * `setup-token-mint-on-work`, and a token folder this computer adopts from.
+     * Absent from a computer older than that change.
+     */
+    canAddToken: boolean().optional()
   });
   const signInStepSchema = discriminatedUnion("kind", [
     /** It waits for the captain: a choice, a code to paste back, or a key. */
@@ -23914,6 +23922,9 @@ ${events}` : prompt;
       error: string().optional()
     })
   ]);
+  const setupTokenMintSchema = object({
+    name: string().min(1).max(200)
+  });
   ({
     "inf:sign-ins:list": {
       request: tuple([])
@@ -23932,7 +23943,16 @@ ${events}` : prompt;
           type: _enum(["oauth", "api_key"]),
           accountId: string().min(1).max(256).optional(),
           enterpriseHost: string().min(1).max(253).optional(),
-          another: literal(true).optional()
+          another: literal(true).optional(),
+          /**
+           * Makes a Claude setup token there instead of signing in
+           * (`setup-token-mint-on-work`): the guided mint of
+           * `src/core/claude/claudeTokenMint.ts`, run on that computer. Its link
+           * and paste-back step come as `inf:work:sign-in` steps and the code
+           * goes back in `inf:sign-ins:answer`; the token goes from the client to
+           * `<name>.token` in that computer's token folder and nowhere else.
+           */
+          setupToken: setupTokenMintSchema.optional()
         })
       ])
     },
@@ -24202,6 +24222,8 @@ ${events}` : prompt;
     providerId: string(),
     accountId: string().optional(),
     target: _enum(["account", "forge"]),
+    /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
+    setupToken: setupTokenMintSchema.optional(),
     notice: authNoticeSchema.optional(),
     link: string().optional()
   }).and(
@@ -24284,6 +24306,12 @@ ${events}` : prompt;
      */
     useOn: boolean().optional(),
     allowNewProject: boolean().optional(),
+    /**
+     * It makes a setup token for its own token folder from a code pasted back
+     * (the contract change `setup-token-mint-on-work`, and it said it can).
+     * Absent means it does not, so Add a token is not offered there.
+     */
+    setupTokenMint: boolean().optional(),
     /** Active sign-ins and failures awaiting Done; absent on an older home. */
     flows: array(deviceSignInFlowSchema).optional()
   });

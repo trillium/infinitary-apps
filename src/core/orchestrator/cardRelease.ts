@@ -127,7 +127,7 @@ export class CardRelease {
       !answer &&
       card.lifecycleId !== undefined &&
       this.host.cardStore.quiet.next(card.id, card.lifecycleId, withAppDecline(card));
-    if (card.minimized && !card.awaiting && written && !quiet) {
+    if (card.minimized && !card.snoozedUntil && !card.awaiting && written && !quiet) {
       const { minimized: _aside, ...back } = card;
       this.ops.saveCard(back);
       card = back;
@@ -198,7 +198,13 @@ export class CardRelease {
     }
     const before = this.stage.of(card).forChecks;
     this.stage.release(card, "forMerge", "forChecks");
-    const { awaiting: _awaiting, sentBackAt: _sentBackAt, minimized: _aside, ...shown } = card;
+    const {
+      awaiting: _awaiting,
+      sentBackAt: _sentBackAt,
+      minimized: _aside,
+      snoozedUntil: _snoozed,
+      ...shown
+    } = card;
     this.host.cardStore.transaction(() => {
       this.host.cardStore.upsert(shown);
       this.evidence.noteStage({ head: shown, shown }, "close-out", {

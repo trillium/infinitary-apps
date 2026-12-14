@@ -2,6 +2,7 @@ import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { commandMatches } from "./commandRows";
+import { snoozedUntilWords } from "./snoozeWords";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
 
@@ -67,7 +68,13 @@ export function cardSearchRows(
         {
           cardId: card.id,
           label: card.title,
-          context: [place, shownKey ?? key, states[state]].filter(Boolean).join(" · "),
+          context: [
+            place,
+            shownKey ?? key,
+            card.snoozedUntil !== undefined ? snoozedUntilWords(card.snoozedUntil) : states[state],
+          ]
+            .filter(Boolean)
+            .join(" · "),
           refusal: cardSearchRefusal(card, thisMac),
         },
       ];

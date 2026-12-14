@@ -30,6 +30,8 @@ export type CardStage = {
   toggleSize: () => void;
   /** Every shown card can be put away without ending work. */
   minimize?: () => void;
+  /** Opens the snooze menu on the shown card; absent where the entry cannot be snoozed. */
+  snooze?: () => void;
   /**
    * The thread's own collapse and the cue that opens it: folds the thread
    * into the card's foot, or puts it beside the card again. Absent while

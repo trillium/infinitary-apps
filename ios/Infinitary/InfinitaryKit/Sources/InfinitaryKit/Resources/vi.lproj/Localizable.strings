@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "Đăng nhập vào %1$@ một lần nữa";
 "cardClaudeOwnFolderTitleThere" = "Đăng nhập vào %1$@ %2$@ một lần nữa";
 "cardClaudeOwnFolderUseToken" = "Dùng mã thiết lập";
+"cardClaudeOwnFolderUseTokenFrom" = "Dùng mã thiết lập từ %1$@";
 "cardClaudeOwnFolderWho" = "Đăng nhập bằng %1$@ trong %2$@, để tài khoản giữ nguyên thông tin đăng nhập cũ.";
 "cardClaudeSwitchBody" = "%1$@ đã hết hạn mức. Công việc này chạy trên tài khoản đó.";
 "cardClaudeSwitchKeepWaiting" = "Tiếp tục chờ";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "tác vụ, hồ sơ, tab, thẻ mục, mở";
 "commandCardsShowTimeline" = "Hiện dòng thời gian";
 "commandCardsShowTimelineWords" = "tác vụ, hồ sơ, tab, thời gian, làn, chờ, bao lâu";
+"commandCardsSnooze" = "Hoãn thẻ";
+"commandCardsSnoozeHour" = "Hoãn thẻ 1 giờ";
+"commandCardsSnoozeTomorrow" = "Hoãn thẻ đến ngày mai";
+"commandCardsSnoozeTonight" = "Hoãn thẻ đến tối nay";
+"commandCardsSnoozeWords" = "sau, nhắc, hoãn, trì hoãn, ẩn";
 "commandCardsSound" = "Phát hoặc tạm dừng âm thanh của thẻ";
 "commandCardsSoundWords" = "thẻ, âm thanh, nghe, phát, tạm dừng, thuyết minh";
 "commandCardsThread" = "Hiện hoặc ẩn chuỗi trao đổi của thẻ";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "không nhận việc mới";
 "nowPanelRowPutOff" = "đã hoãn";
 "nowPanelRowRestarting" = "đang khởi chạy lại";
+"nowPanelRowSnoozedUntil" = "Hoãn đến %1$@";
 "nowPanelRowStart" = "Bắt đầu";
 "nowPanelRowStarting" = "đang khởi chạy";
 "nowPanelRowTryAgain" = "Thử lại";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "Không có bản cập nhật nào";
 "refuseNoUpdateIsSavingWorkNow" = "Hiện không có bản cập nhật nào đang lưu công việc";
 "refuseNothingIsBeingFound" = "Không có nội dung nào đang được tìm trong thẻ này";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "Thẻ này đang xử lý";
 "refuseThisCardTakesNoReply" = "Thẻ này không nhận phản hồi";
 "refuseThisIsTheOnlyCard" = "Đây là thẻ duy nhất";
+"refuseTonightIsOfferedUntil8" = "Lựa chọn tối nay có từ 4:00 đến 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Cập nhật đã tắt trong bản dựng này";
 "resetCommandDone" = "Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.";
 "resetCommandHelp" = "Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "Nhấn Thiết lập chuỗi khóa lần nữa và chọn mật khẩu trong hộp thoại trên máy tính Linux.";
 "secretsAskStillNoKeyringTitle" = "Kho bí mật của bạn vẫn chưa có chuỗi khóa";
 "secretsAskStillNoStoreTitle" = "Vẫn chưa có kho bí mật";
+"secretsAskStillUnreadableTitle" = "Bí mật vẫn chưa đọc được khóa của nó";
 "secretsAskTitleOne" = "Thêm %1$@ vào Bí mật?";
 "secretsAskTitleTwo" = "Thêm %1$@ và %2$@ vào Bí mật?";
 "secretsAskUnavailable" = "Bí mật hiện không thể lưu mục này. Chưa có gì được lưu; hãy thử Lưu lại.";
 "secretsAskUnlock" = "Mở khóa";
+"secretsAskUnreadableHow" = "Bí mật không đọc được khóa nó giữ trong kho bí mật của hệ thống, nên chưa thể lưu gì. Hãy mở khóa hoặc sửa kho bí mật rồi nhấn Kiểm tra lại. Nếu khóa đã mất, mở Cài đặt → Bí mật để khôi phục.";
+"secretsAskUnreadableTitle" = "Bí mật không đọc được khóa của nó";
 "secretsBringApproveHere" = "Thao tác lấy này cấp một khóa đã lưu cho chương trình của nó, nên cần bạn duyệt từ một điện thoại, máy Mac hay máy tính Windows có bật duyệt việc dùng bí mật, hoặc từ máy tính của thuyền phó. Không có gì đã chạy.";
 "secretsBringCannotEmpty" = "Trống ở nguồn, nên không thể lưu giữ.";
 "secretsBringCannotNotText" = "Không phải văn bản, nên không thể lưu giữ.";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "Chỉ nhận công việc";
 "settingsDevicesThisComputerAlone" = "Máy tính này";
 "settingsDevicesThisComputerAloneDetail" = "Các thiết bị khác của bạn sẽ hiện khi %1$@ phản hồi.";
+"settingsDevicesTokenGo" = "Bắt đầu";
+"settingsDevicesTokenLink" = "Mở liên kết, đăng nhập Claude và sao chép mã hiện ra trên trang.";
+"settingsDevicesTokenNameLabel" = "Email của tài khoản Claude, dùng làm tên tệp mã";
+"settingsDevicesTokenNoFolder" = "Máy này không có thư mục mã thiết lập nên không thể thêm mã.";
+"settingsDevicesTokenPaste" = "Dán mã hiện ra trên trang của Claude.";
+"settingsDevicesTokenProvider" = "Mã thiết lập";
+"settingsDevicesTokenTitle" = "Tạo mã thông báo thiết lập %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ không có thư mục mã thiết lập nên không thể thêm mã ở đó.";
+"settingsDevicesTokenUpdate" = "Hãy cập nhật Infinitary trên %1$@ để thêm mã ở đó.";
 "settingsDevicesTryAgain" = "Thử lại";
 "settingsDevicesTryAgainFailed" = "Không thể thử lại.";
 "settingsDevicesTryAgainNamed" = "Thử liên lạc lại với %1$@";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "Gác tất cả thẻ sang một bên";
 "uiCardPutEveryCardAsideRest" = "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi";
 "uiCardRestore" = "Khôi phục kích thước thẻ";
+"uiCardSnoozedUntil" = "Hoãn đến %1$@";
 "uiCardStackNext" = "Thẻ tiếp theo";
 "uiCardStackPrevious" = "Thẻ trước";
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "Đơn giản";
 "uiSlotMedium" = "Thường";
 "uiSlotPremium" = "Cao cấp";
+"uiSnoozeHour" = "1 giờ";
+"uiSnoozeMenuLabel" = "Hoãn thẻ đến";
+"uiSnoozeTomorrow" = "Ngày mai";
+"uiSnoozeTonight" = "Tối nay";
 "uiSubscriptionPinModel" = "Ghim mô hình";
 "uiSubscriptionUnpinModel" = "Bỏ ghim mô hình";
 "uiTaskFactsAllDone" = "Đã xong hết";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "Cập nhật Infinitary trên %1$@ để quản lý Bí mật từ đây.";
 "viewSignInAnotherUpdateThere" = "Cập nhật Infinitary trên %1$@ để đổi tài khoản Google của máy tính khác từ đây.";
 "viewTrailUpdateThere" = "Cập nhật Infinitary trên %1$@ để đọc lịch sử thao tác của nó từ đây.";
+"viewUpdateThere" = "Cập nhật Infinitary trên %1$@ để làm việc này từ đây.";
 "viewWorkAppPlace" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.";
 "viewWorkBackgroundOff" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.";
 "viewWorkFolded" = "Công việc của máy tính này: xem lý do";

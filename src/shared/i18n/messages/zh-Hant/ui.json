@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "把所有卡片放到一旁",
   "uiCardPutEveryCardAsideRest": "把所有卡片放到一旁 · 每張都留在任務中，有變動時再回來",
   "uiCardRestore": "還原卡片",
+  "uiCardSnoozedUntil": "已延後到{when}",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count} 張新的"
@@ -95,6 +96,10 @@
   "uiSlotLow": "簡單",
   "uiSlotMedium": "普通",
   "uiSlotPremium": "頂級",
+  "uiSnoozeHour": "1 小時",
+  "uiSnoozeMenuLabel": "將卡片延後到",
+  "uiSnoozeTomorrow": "明天",
+  "uiSnoozeTonight": "今晚",
   "uiSubscriptionPinModel": "釘選模型",
   "uiSubscriptionUnpinModel": "取消釘選模型",
   "uiTaskFactsAllDone": "全部完成",

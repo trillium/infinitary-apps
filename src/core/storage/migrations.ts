@@ -7,6 +7,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardSnooze,
   clearInterimAnswers,
   migrateCardEffects,
   migrateOneMergeEffect,
@@ -1707,4 +1708,7 @@ export const MIGRATIONS: readonly Migration[] = [
   addQuietLookFacts,
   // A finished task's time, kept; its own comment says what and how to undo it.
   addTaskTimeTotals,
+  // A card's snooze time; docs/saved-data-compatibility.md says what and how to undo it.
+  // It follows upstream's two above because fork homes recorded those at their places first.
+  addCardSnooze,
 ];

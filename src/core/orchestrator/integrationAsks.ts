@@ -232,7 +232,13 @@ export class IntegrationAsks {
     const open = restart ? this.host.cards.get(cardId) : undefined;
     if (open && withoutJoined(open.body) === next.body) return;
     this.host.cards.put(
-      open?.minimized ? { ...next, minimized: true } : next,
+      open?.minimized
+        ? {
+            ...next,
+            minimized: true,
+            ...(open.snoozedUntil ? { snoozedUntil: open.snoozedUntil } : {}),
+          }
+        : next,
       revise ? { revise: true } : {},
     );
   }
@@ -365,7 +371,16 @@ export class IntegrationAsks {
           continue;
         }
         if (sameDrawing(open, next)) continue;
-        this.host.cards.put(open.minimized ? { ...next, minimized: true } : next, { revise: true });
+        this.host.cards.put(
+          open.minimized
+            ? {
+                ...next,
+                minimized: true,
+                ...(open.snoozedUntil ? { snoozedUntil: open.snoozedUntil } : {}),
+              }
+            : next,
+          { revise: true },
+        );
       }
     }
   }

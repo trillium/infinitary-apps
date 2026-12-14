@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "再登入一次 %1$@";
 "cardClaudeOwnFolderTitleThere" = "再次登入%2$@的 %1$@";
 "cardClaudeOwnFolderUseToken" = "使用設定權杖";
+"cardClaudeOwnFolderUseTokenFrom" = "使用 %1$@ 上的設定權杖";
 "cardClaudeOwnFolderWho" = "請以 %2$@ 中的 %1$@ 登入，讓該帳號保持同一登入。";
 "cardClaudeSwitchBody" = "%1$@ 的額度已用完。這些工作在它上面執行。";
 "cardClaudeSwitchKeepWaiting" = "繼續等待";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "任務, 紀錄, 分頁, 開啟";
 "commandCardsShowTimeline" = "顯示時間軸";
 "commandCardsShowTimelineWords" = "任務, 紀錄, 分頁, 時間, 泳道, 等待, 多久";
+"commandCardsSnooze" = "延後卡片";
+"commandCardsSnoozeHour" = "將卡片延後 1 小時";
+"commandCardsSnoozeTomorrow" = "將卡片延後到明天";
+"commandCardsSnoozeTonight" = "將卡片延後到今晚";
+"commandCardsSnoozeWords" = "稍後, 提醒, 延後, 推遲, 隱藏";
 "commandCardsSound" = "播放或暫停卡片的聲音";
 "commandCardsSoundWords" = "卡片, 聲音, 音訊, 收聽, 播放, 暫停, 旁白";
 "commandCardsThread" = "顯示或隱藏卡片的討論串";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "不接新工作";
 "nowPanelRowPutOff" = "已延後";
 "nowPanelRowRestarting" = "正在重新啟動";
+"nowPanelRowSnoozedUntil" = "已延後到%1$@";
 "nowPanelRowStart" = "開始";
 "nowPanelRowStarting" = "啟動中";
 "nowPanelRowTryAgain" = "再試一次";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "沒有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前沒有更新正在儲存工作";
 "refuseNothingIsBeingFound" = "這張卡片中沒有正在尋找的內容";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "只能延後未結束的卡片";
 "refuseOnlyOneFirstMate" = "這裡只有一位大副";
 "refuseRunbooksFolderOn" = "你的作業手冊資料夾在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "這個版本沒有機密功能";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "這張卡片正在處理中";
 "refuseThisCardTakesNoReply" = "這張卡片不接受回覆";
 "refuseThisIsTheOnlyCard" = "這是唯一一張卡片";
+"refuseTonightIsOfferedUntil8" = "「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇";
 "refuseUpdatesAreOffInThisBuild" = "此版本已關閉更新";
 "resetCommandDone" = "Infinitary 已重設。下次開啟時會顯示歡迎畫面。";
 "resetCommandHelp" = "確認是你本人後，刪除 Infinitary 在這裡保存的一切。";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "請再次按「設定金鑰圈」，並在這台 Linux 電腦的提示中選擇一個密碼。";
 "secretsAskStillNoKeyringTitle" = "你的機密儲存區仍然沒有金鑰圈";
 "secretsAskStillNoStoreTitle" = "仍然沒有機密儲存區";
+"secretsAskStillUnreadableTitle" = "機密仍無法讀取它的金鑰";
 "secretsAskTitleOne" = "將 %1$@ 新增到機密？";
 "secretsAskTitleTwo" = "將 %1$@ 和 %2$@ 新增到機密？";
 "secretsAskUnavailable" = "機密暫時無法儲存它。沒有儲存任何內容；請再試一次儲存。";
 "secretsAskUnlock" = "解鎖";
+"secretsAskUnreadableHow" = "機密無法讀取存放在系統機密儲存區中的金鑰，所以暫時無法儲存任何內容。請解鎖或修復機密儲存區，然後按「再次檢查」。如果金鑰已遺失，請打開設定 → 機密進行復原。";
+"secretsAskUnreadableTitle" = "機密無法讀取它的金鑰";
 "secretsBringApproveHere" = "這次帶入會把保存的金鑰交給它的程式，所以需要你在已設定為核准使用機密的手機、Mac 或 Windows 電腦 上核准，或在大副所在的電腦上核准。沒有執行任何內容。";
 "secretsBringCannotEmpty" = "在來源中為空，因此無法保存。";
 "secretsBringCannotNotText" = "不是文字，因此無法保存。";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "只接工作";
 "settingsDevicesThisComputerAlone" = "這台電腦";
 "settingsDevicesThisComputerAloneDetail" = "%1$@ 回應後，你的其他裝置就會顯示。";
+"settingsDevicesTokenGo" = "開始";
+"settingsDevicesTokenLink" = "開啟連結，登入 Claude，然後複製頁面顯示的代碼。";
+"settingsDevicesTokenNameLabel" = "Claude 帳號的電子郵件，作為權杖檔案的名稱";
+"settingsDevicesTokenNoFolder" = "這台電腦沒有設定權杖資料夾，所以無法新增。";
+"settingsDevicesTokenPaste" = "貼上 Claude 頁面顯示的代碼。";
+"settingsDevicesTokenProvider" = "設定權杖";
+"settingsDevicesTokenTitle" = "建立設定權杖 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ 沒有設定權杖資料夾，所以無法在那裡新增權杖。";
+"settingsDevicesTokenUpdate" = "請更新 %1$@ 上的 Infinitary，才能在那裡新增權杖。";
 "settingsDevicesTryAgain" = "再試一次";
 "settingsDevicesTryAgainFailed" = "無法再試一次。";
 "settingsDevicesTryAgainNamed" = "再次嘗試連絡 %1$@";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "把所有卡片放到一旁";
 "uiCardPutEveryCardAsideRest" = "把所有卡片放到一旁 · 每張都留在任務中，有變動時再回來";
 "uiCardRestore" = "還原卡片";
+"uiCardSnoozedUntil" = "已延後到%1$@";
 "uiCardStackNext" = "下一張卡片";
 "uiCardStackPrevious" = "上一張卡片";
 "uiCardStackShowNew" = "顯示下一張新卡片";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "簡單";
 "uiSlotMedium" = "普通";
 "uiSlotPremium" = "頂級";
+"uiSnoozeHour" = "1 小時";
+"uiSnoozeMenuLabel" = "將卡片延後到";
+"uiSnoozeTomorrow" = "明天";
+"uiSnoozeTonight" = "今晚";
 "uiSubscriptionPinModel" = "釘選模型";
 "uiSubscriptionUnpinModel" = "取消釘選模型";
 "uiTaskFactsAllDone" = "全部完成";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡管理機密。";
 "viewSignInAnotherUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。";
 "viewTrailUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡讀取它的操作軌跡。";
+"viewUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能從這裡執行此操作。";
 "viewWorkAppPlace" = "這台電腦無法為 %1$@ 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。";
 "viewWorkBackgroundOff" = "這台電腦無法為 %1$@ 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。";
 "viewWorkFolded" = "這台電腦的工作：查看原因";

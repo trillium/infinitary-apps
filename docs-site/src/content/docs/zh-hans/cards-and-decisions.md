@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 - **把所有卡片放到一边或拿回来**：⌥⇧⌘M（Linux 和 Windows 上为 Ctrl+Alt+Shift+M）。
 
 要把卡片拿回来，请在“任务”中点击它的任务。
+
+## 推迟卡片 {#snoozing-a-card}
+
+长按或右键点击卡片的减号，或按 **推迟卡片**（⇧⌘S，Linux 和 Windows 上为 Ctrl+Shift+S），即可把卡片放到一边，直到你选的时间：**1 小时**、晚上 9:00 的**今晚**（晚上 8:00 前可选）或早上 8:00 的**明天**。
+一天在凌晨 4:00 换日，所以凌晨 1:00 选明天指的是同一天早上，时间按这块屏幕的时区计算。
+卡片会离开卡片堆，并在列表的放到一边分组和任务的“等你处理”下等候，标有**已推迟到**它的时间。
+时间一到，它会作为新卡片回到最上面，提前打开则会结束推迟。
+在终端里，`infinitary-axi card act <card id> snooze --until tomorrow` 效果相同，不带 `--until` 则推迟 1 小时。
 
 ## 最大化卡片 {#maximizing-a-card}
 

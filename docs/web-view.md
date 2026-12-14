@@ -65,6 +65,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
 - **What a page may ask.**
   A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
+  A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
   The channels that are this computer's window's own (windows, system dialogs, folder pickers, microphone, Reset, Quit, joining another Mac) are answered with what a browser can honestly say, or refused with "This is not available in the web view".

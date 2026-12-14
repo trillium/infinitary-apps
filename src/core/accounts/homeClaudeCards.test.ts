@@ -132,7 +132,7 @@ function world() {
     waitsToRun: () => false,
     router: { servedChoice: () => ({ model: CLAUDE_MODEL }) as never },
     supervisor: {
-      hostOps: { setSetupTokenChosen: () => {} },
+      hostOps: { setSetupTokenChosen: () => {}, setSetupTokenMint: () => {} },
       moves: {
         switchAccount: async () => {
           throw new Error("no account there with room serves the work's model");

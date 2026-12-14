@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "Sign in to %1$@ once more";
 "cardClaudeOwnFolderTitleThere" = "Sign in to %1$@ %2$@ once more";
 "cardClaudeOwnFolderUseToken" = "Use a setup token";
+"cardClaudeOwnFolderUseTokenFrom" = "Use the setup token from %1$@";
 "cardClaudeOwnFolderWho" = "Sign in as %1$@ in %2$@, so the account keeps the same login.";
 "cardClaudeSwitchBody" = "%1$@ ran out of allowance. This work runs on it.";
 "cardClaudeSwitchKeepWaiting" = "Keep waiting";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "task, record, tab, open";
 "commandCardsShowTimeline" = "Show Timeline";
 "commandCardsShowTimelineWords" = "task, record, tab, time, lanes, waits, how long";
+"commandCardsSnooze" = "Snooze card";
+"commandCardsSnoozeHour" = "Snooze card for 1 hour";
+"commandCardsSnoozeTomorrow" = "Snooze card until tomorrow";
+"commandCardsSnoozeTonight" = "Snooze card until tonight";
+"commandCardsSnoozeWords" = "later, remind, defer, postpone, put off, hide, sleep";
 "commandCardsSound" = "Play or pause the card's sound";
 "commandCardsSoundWords" = "card, sound, audio, listen, play, pause, narration";
 "commandCardsThread" = "Show or hide the card's thread";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "takes no new work";
 "nowPanelRowPutOff" = "put off";
 "nowPanelRowRestarting" = "restarting";
+"nowPanelRowSnoozedUntil" = "Snoozed until %1$@";
 "nowPanelRowStart" = "Start";
 "nowPanelRowStarting" = "starting";
 "nowPanelRowTryAgain" = "Try again";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "No update is available";
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";
 "refuseNothingIsBeingFound" = "Nothing is being found in this card";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "This card is working";
 "refuseThisCardTakesNoReply" = "This card takes no reply";
 "refuseThisIsTheOnlyCard" = "This is the only card";
+"refuseTonightIsOfferedUntil8" = "Tonight is offered from 4:00 AM until 8:00 PM";
 "refuseUpdatesAreOffInThisBuild" = "Updates are off in this build";
 "resetCommandDone" = "Infinitary is reset. It opens on the welcome screen next time.";
 "resetCommandHelp" = "Deletes everything Infinitary keeps here, once you confirm it is you.";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "Press Set up keyring again and choose a password in the prompt on the Linux computer.";
 "secretsAskStillNoKeyringTitle" = "Your secret store still has no keyring";
 "secretsAskStillNoStoreTitle" = "Still no secret store";
+"secretsAskStillUnreadableTitle" = "Secrets still cannot read its key";
 "secretsAskTitleOne" = "Add %1$@ to Secrets?";
 "secretsAskTitleTwo" = "Add %1$@ and %2$@ to Secrets?";
 "secretsAskUnavailable" = "Secrets could not save this now. Nothing was saved; try Save again.";
 "secretsAskUnlock" = "Unlock";
+"secretsAskUnreadableHow" = "Secrets could not read the key it keeps in your system's secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.";
+"secretsAskUnreadableTitle" = "Secrets cannot read its key";
 "secretsBringApproveHere" = "This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate's computer. Nothing ran.";
 "secretsBringCannotEmpty" = "Empty in the source, so it cannot be kept.";
 "secretsBringCannotNotText" = "Not text, so it cannot be kept.";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "Takes work only";
 "settingsDevicesThisComputerAlone" = "This computer";
 "settingsDevicesThisComputerAloneDetail" = "Your other devices show once %1$@ answers.";
+"settingsDevicesTokenGo" = "Start";
+"settingsDevicesTokenLink" = "Open the link, sign in to Claude and copy the code its page shows.";
+"settingsDevicesTokenNameLabel" = "The Claude account's email, which names the token file";
+"settingsDevicesTokenNoFolder" = "This computer keeps no folder of setup tokens, so it cannot add one.";
+"settingsDevicesTokenPaste" = "Paste the code Claude's page shows.";
+"settingsDevicesTokenProvider" = "Setup token";
+"settingsDevicesTokenTitle" = "Make a setup token %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ keeps no folder of setup tokens, so no token can be added there.";
+"settingsDevicesTokenUpdate" = "Update Infinitary on %1$@ to add a token there.";
 "settingsDevicesTryAgain" = "Try again";
 "settingsDevicesTryAgainFailed" = "Could not try again.";
 "settingsDevicesTryAgainNamed" = "Try again to reach %1$@";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "Put every card aside";
 "uiCardPutEveryCardAsideRest" = "Put every card aside · each waits in Tasks, back when it changes";
 "uiCardRestore" = "Restore card";
+"uiCardSnoozedUntil" = "Snoozed until %1$@";
 "uiCardStackNext" = "Next card";
 "uiCardStackPrevious" = "Previous card";
 "uiCardStackShowNew" = "Show the next new card";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normal";
 "uiSlotPremium" = "Premium";
+"uiSnoozeHour" = "1 hour";
+"uiSnoozeMenuLabel" = "Snooze card until";
+"uiSnoozeTomorrow" = "Tomorrow";
+"uiSnoozeTonight" = "Tonight";
 "uiSubscriptionPinModel" = "Pin model";
 "uiSubscriptionUnpinModel" = "Unpin model";
 "uiTaskFactsAllDone" = "All done";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "Update Infinitary on %1$@ to manage Secrets from here.";
 "viewSignInAnotherUpdateThere" = "Update Infinitary on %1$@ to switch another computer's Google account from here.";
 "viewTrailUpdateThere" = "Update Infinitary on %1$@ to read its interaction trail from here.";
+"viewUpdateThere" = "Update Infinitary on %1$@ to do this from here.";
 "viewWorkAppPlace" = "This computer cannot run work for %1$@: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.";
 "viewWorkBackgroundOff" = "This computer cannot run work for %1$@: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.";
 "viewWorkFolded" = "This computer's work: see why";

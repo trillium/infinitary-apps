@@ -2,15 +2,18 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { HOME } from "@shared/deviceNames";
 import {
   SECRET_BRING_CARD_WORDS,
   type SecretBringAnswer,
   type SecretBringInput,
   type SecretBringOffer,
 } from "@shared/secretBring";
+import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import type { PlacedSecretBringAnswer, PlacedSecretBringInput } from "@shared/workSecrets";
 import { z } from "zod";
 import { askedFromAView } from "../askedFromAView";
+import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
 import type { ChallengeNonce, RemoteDecision } from "./approvals";
 import { bringCardBody, bringCardId, bringCardTitle } from "./bringCard";
@@ -19,12 +22,13 @@ import { type BringRead, readBrought } from "./bringRead";
 import { type BringReads, judged, type ReadValue, zeroFill } from "./bringReaders";
 import { type BoundSource, type BringSourceInput, bindSource } from "./bringSource";
 import { type PreparedBringUnlock, prepareBringUnlock, validBringUses } from "./bringUnlock";
-import { SECRET_BRING_WORDS } from "./commandWords";
+import { SECRET_BRING_WORDS, storageWords } from "./commandWords";
 import { canonical, sha256 } from "./custody";
 import type { ProtectedSecrets } from "./protected";
 import type { LaunchResult, RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 import { newReference } from "./settings";
+import { OPENING_STORAGE, type SecretsStorageState, storageOf } from "./storageState";
 
 /**
  * Bringing secrets from another tool (docs/secrets.md, "Bringing secrets
@@ -80,7 +84,7 @@ export type BroughtSecret = {
 /** What a bring answers at once. */
 export type SecretBringStarted =
   | { bring: string; state: "waiting" }
-  | { bring: string; state: "unavailable"; help: string };
+  | { bring: string; state: "unavailable"; help: string; storage?: SecretsStorageState };
 
 /** What the asker hears once, through its inbox, when the bring ends; `status` reads the same. */
 export type SecretBringEnded =
@@ -280,8 +284,23 @@ class SecretBringBook {
 }
 
 export type SecretBringsOptions = {
-  /** The protected owner, opened (and set up first when `initialize`), or none where it cannot open. */
-  owner: (initialize?: boolean) => Promise<ProtectedSecrets | undefined>;
+  /**
+   * The protected owner, opened (and set up first when `initialize`), or none
+   * where it cannot open; `opening` once the store has taken too long to open
+   * for a command to wait on it.
+   */
+  owner: (initialize?: boolean) => Promise<ProtectedSecrets | undefined | "opening">;
+  /**
+   * Unlocks storage through the system's own prompt and lets go of an owner
+   * that opened locked, so the next read opens it again; whether it unlocked.
+   * None where this computer cannot unlock, so a locked bring's card offers
+   * no Unlock.
+   */
+  unlock?: () => Promise<boolean>;
+  /** Whether the system's prompt has a screen to open on; absent reads as yes. */
+  screen?: () => Promise<boolean>;
+  /** What the card calls the computer that keeps the store, where it has no screen. */
+  homeName?: () => string | undefined;
   /** Whether Secrets is offered here at all. */
   offered: boolean;
   /** The base environment a source starts from; only the recipient's base variables are kept. */
@@ -301,7 +320,7 @@ export type SecretBringsOptions = {
   lifetimeMs?: number;
 };
 
-type Offer = { key: string; kind: "bring" | "read" | "dont" };
+type Offer = { key: string; kind: "bring" | "read" | "dont" | "unlock" };
 
 /**
  * A waiting bring that hands kept keys to its program, as an approving phone
@@ -378,6 +397,8 @@ export class SecretBrings {
   private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
   /** Brings whose press is running: a second press does nothing. */
   private readonly running = new Set<string>();
+  /** Brings whose card holds Unlock in place of Bring, because storage was locked when it was raised. */
+  private readonly locked = new Map<string, { notice: string; unlockable: boolean }>();
   /** Presses waiting on the computer that runs work each bring's source is on. */
   private readonly there = new Map<string, RunThere>();
   /** That computer's `next` calls waiting for a press, by bring. */
@@ -456,13 +477,17 @@ export class SecretBrings {
         ...(facts ? { uses: { ...facts.env } } : {}),
       },
     };
-    return {
-      bring: await this.start(task, request, undefined, {
-        computer,
-        source,
-        ...(facts ? { facts } : {}),
-      }),
-    };
+    const started = await this.start(task, request, undefined, {
+      computer,
+      source,
+      ...(facts ? { facts } : {}),
+    });
+    // That computer's strict answer shape takes the words only, never the typed state.
+    if (started.state === "unavailable") {
+      const { storage: _storage, ...words } = started;
+      return { bring: words };
+    }
+    return { bring: started };
   }
 
   /**
@@ -651,10 +676,11 @@ export class SecretBrings {
   ): Promise<SecretBringStarted> {
     const copied = structuredClone(input);
     if (!validSecretBring(copied)) throw new Error("Invalid bring.");
-    const unavailable = (help: string): SecretBringStarted => ({
+    const unavailable = (help: string, storage?: SecretsStorageState): SecretBringStarted => ({
       bring: copied.id,
       state: "unavailable",
       help,
+      ...(storage ? { storage } : {}),
     });
     if (!this.options.offered) return unavailable(SECRET_BRING_WORDS.notOffered);
     // Kept keys go only to a program whose recipient that computer bound.
@@ -667,7 +693,9 @@ export class SecretBrings {
       if (!this.running.has(key)) this.raise(waiting);
       return { bring: copied.id, state: "waiting" };
     }
-    const owner = await this.options.owner().catch(() => undefined);
+    const within = await this.options.owner().catch(() => undefined);
+    if (within === "opening") return unavailable(OPENING_STORAGE.help ?? "", "opening");
+    const owner = within;
     // Nothing new a crewmate could use is brought where no use can be
     // allowed; a bring already waiting above keeps its card.
     if (owner && (await secretAllowsWhere(owner)) === "nowhere")
@@ -679,8 +707,19 @@ export class SecretBrings {
       ));
     if (typeof bound === "string") return unavailable(SECRET_BRING_WORDS.refused[bound]);
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : "unavailable";
-    if (state !== "available" && state !== "uninitialized")
-      return unavailable(SECRET_BRING_WORDS.cannotRead);
+    // A locked store raises its card with Unlock, as an ask does; one whose key cannot be
+    // read says so and names the repair, since no card could help.
+    const lockedAtStart = state === "locked";
+    if (state !== "available" && state !== "uninitialized" && !lockedAtStart) {
+      const stood = storageOf(state);
+      return unavailable(stood.help ?? SECRET_BRING_WORDS.cannotRead, stood.state);
+    }
+    // What this replaces, and the keys it unlocks, name what only an open store can read.
+    if (
+      lockedAtStart &&
+      (copied.from.uses || copied.from.secrets?.some((secret) => secret.replace !== undefined))
+    )
+      return unavailable(storageWords("locked"), "locked");
     const entries =
       state === "available" && owner
         ? (await owner.metadata().catch(() => [])).filter((one) => one.discoverable)
@@ -767,6 +806,7 @@ export class SecretBrings {
     this.ended.delete(key);
     this.book.put(bring);
     if (prepared) this.unlocks.set(key, prepared);
+    if (lockedAtStart) this.locked.set(key, await this.lockedStanding(false));
     this.arm(key);
     this.raise(bring);
     // Approving devices read `keyBrings` again on a Secrets change, as they do for a waiting use.
@@ -797,6 +837,22 @@ export class SecretBrings {
       });
     }
     return found;
+  }
+
+  /**
+   * What a card says while storage is locked, and whether it can offer
+   * Unlock: where nothing can unlock it, the card says so (as an ask's does)
+   * and keeps Bring, which reads the store fresh.
+   */
+  private async lockedStanding(still: boolean): Promise<{ notice: string; unlockable: boolean }> {
+    const lock = SECRET_ASK_CARD_WORDS.lock(still, hostPlatform() === "darwin");
+    const unlockable =
+      this.options.unlock !== undefined &&
+      (await this.options.screen?.().catch(() => true)) !== false;
+    const notice = unlockable
+      ? `${lock.title}. ${lock.how}`
+      : SECRET_ASK_CARD_WORDS.noScreen(this.options.homeName?.() ?? HOME.The);
+    return { notice, unlockable };
   }
 
   /** A row for one name, unticked when Secrets already keeps that name and place. */
@@ -833,12 +889,19 @@ export class SecretBrings {
 
   private raise(bring: WaitingBring, notice?: string): void {
     for (const [id, offer] of this.offers) if (offer.key === bring.key) this.offers.delete(id);
-    const words = SECRET_BRING_CARD_WORDS;
+    const words = { ...SECRET_BRING_CARD_WORDS, unlock: SECRET_ASK_CARD_WORDS.unlock };
     const dont = randomUUID();
     const go = randomUUID();
     this.offers.set(dont, { key: bring.key, kind: "dont" });
     const reading = bring.rows === null;
-    this.offers.set(go, { key: bring.key, kind: reading ? "read" : "bring" });
+    const lock = this.locked.get(bring.key);
+    // Where nothing can unlock it, the card says so and keeps Bring, as an ask keeps Save.
+    const unlocking = lock?.unlockable === true;
+    this.offers.set(go, {
+      key: bring.key,
+      kind: unlocking ? "unlock" : reading ? "read" : "bring",
+    });
+    notice ??= lock?.notice;
     const rows = bring.rows ?? [];
     const offer: SecretBringOffer = {
       rows: rows.map((row) => ({
@@ -870,31 +933,41 @@ export class SecretBrings {
           declines: true,
           effect: { kind: "host" as const, op: "secrets-decision" as const, arg: dont },
         },
-        ...(reading
+        ...(unlocking
           ? [
               {
                 id: go,
-                label: words.read,
+                label: words.unlock,
                 default: true,
                 variant: "primary" as const,
                 effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
               },
             ]
-          : pickable
+          : reading
             ? [
                 {
                   id: go,
-                  label: words.bring,
+                  label: words.read,
                   default: true,
                   variant: "primary" as const,
-                  effect: {
-                    kind: "host" as const,
-                    op: "secrets-bring" as const,
-                    arg: JSON.stringify(offer),
-                  },
+                  effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
                 },
               ]
-            : []),
+            : pickable
+              ? [
+                  {
+                    id: go,
+                    label: words.bring,
+                    default: true,
+                    variant: "primary" as const,
+                    effect: {
+                      kind: "host" as const,
+                      op: "secrets-bring" as const,
+                      arg: JSON.stringify(offer),
+                    },
+                  },
+                ]
+              : []),
       ],
     });
   }
@@ -914,10 +987,15 @@ export class SecretBrings {
       return;
     }
     if (!this.taskStillOpen(bring)) return;
+    if (offer.kind === "unlock") {
+      await this.unlock(bring);
+      return;
+    }
     this.running.add(bring.key);
     for (const [id, one] of this.offers) if (one.key === bring.key) this.offers.delete(id);
     try {
-      const owner = await this.options.owner(true).catch(() => undefined);
+      const within = await this.options.owner(true).catch(() => undefined);
+      const owner = within === "opening" ? undefined : within;
       // The read runs the source too, so What happened lists it, keeping nothing.
       const use = owner ? await journaled(owner, bring, [], []).catch(() => undefined) : undefined;
       if (!use) {
@@ -944,6 +1022,8 @@ export class SecretBrings {
         this.end(bring.key, { bring: bring.id, state: "kept", secrets: [] });
         return;
       }
+      // These rows stand against the open store, so a card raised while locked needs no re-read.
+      this.locked.delete(bring.key);
       this.held.set(bring.key, read.values);
       const next = { ...bring, rows };
       this.book.put(next);
@@ -953,6 +1033,65 @@ export class SecretBrings {
     } finally {
       this.running.delete(bring.key);
     }
+  }
+
+  /**
+   * Unlock on a locked bring's card: the system's prompt runs, then the card
+   * stands as storage stands now: Bring or Read it once open, Unlock again
+   * with a still-locked notice, or ended where the key cannot be read.
+   */
+  private async unlock(bring: WaitingBring): Promise<void> {
+    // Spent first, so a second press in flight does nothing.
+    for (const [id, one] of this.offers) if (one.key === bring.key) this.offers.delete(id);
+    await this.options.unlock?.().catch(() => false);
+    const within = await this.options.owner().catch(() => undefined);
+    const owner = within === "opening" ? undefined : within;
+    const state = owner ? await owner.status().catch(() => "unavailable" as const) : "unavailable";
+    const current = this.book.get(bring.key);
+    if (!current) return;
+    // Still opening is not unreadable: the card stays, says so, and Unlock can be pressed again.
+    if (within === "opening") {
+      this.locked.set(bring.key, { notice: OPENING_STORAGE.help ?? "", unlockable: true });
+      this.raise(current);
+      return;
+    }
+    if (state === "locked") {
+      this.locked.set(bring.key, await this.lockedStanding(true));
+      this.raise(current);
+      return;
+    }
+    this.locked.delete(bring.key);
+    if (state !== "available" && state !== "uninitialized") {
+      const stood = storageOf(state);
+      this.end(bring.key, {
+        bring: bring.id,
+        state: "withdrawn",
+        why: stood.help ?? SECRET_BRING_WORDS.cannotRead,
+      });
+      return;
+    }
+    // What was named before the store opened is read now, so a name already kept replaces it.
+    const next = await this.reread(current, owner, state);
+    this.book.put(next);
+    this.raise(next);
+  }
+
+  /** The bring with its rows read against what Secrets keeps now, a kept name and place unticked. */
+  private async reread(
+    bring: WaitingBring,
+    owner: ProtectedSecrets | undefined,
+    state: string,
+  ): Promise<WaitingBring> {
+    const entries =
+      state === "available" && owner
+        ? (await owner.metadata().catch(() => [])).filter((one) => one.discoverable)
+        : [];
+    return {
+      ...bring,
+      rows: bring.rows
+        ? bring.rows.map((row) => this.row(row.id, row.source, row.name, row.place, entries))
+        : null,
+    };
   }
 
   private taskStillOpen(bring: WaitingBring): boolean {
@@ -1027,7 +1166,7 @@ export class SecretBrings {
     if (!this.taskStillOpen(bring)) return { brought: false, words: words.closed };
     const picked = new Set(input.picked);
     if (bring.unlocks && !picked.size) return { brought: false, words: words.gone };
-    const rows = bring.rows;
+    let rows = bring.rows;
     if ([...picked].some((id) => !rows.some((row) => row.id === id && !row.cannot)))
       return { brought: false, words: words.gone };
     const signed: RemoteDecision | undefined = input.decision && {
@@ -1038,7 +1177,8 @@ export class SecretBrings {
     // view's press carries its device's signed Allow, and never asks this computer's Touch ID.
     if (bring.unlocks && !signed && askedFromAView())
       return { brought: false, words: words.approveHere() };
-    const owner = await this.options.owner(true).catch(() => undefined);
+    const within = await this.options.owner(true).catch(() => undefined);
+    const owner = within === "opening" ? undefined : within;
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : null;
     if (!owner || state !== "available")
       return { brought: false, words: state === "locked" ? words.locked : words.unavailable };
@@ -1052,6 +1192,23 @@ export class SecretBrings {
     // Spent before anything runs, so a second press in flight does nothing.
     this.running.add(bring.key);
     for (const [id, one] of this.offers) if (one.key === bring.key) this.offers.delete(id);
+    // A card raised while locked read its rows with no kept names. Read them now that the store
+    // is open: bring at once when nothing changed, else show the replacement and wait for a press.
+    if (this.locked.has(bring.key)) {
+      this.locked.delete(bring.key);
+      const fresh = await this.reread(bring, owner, state);
+      const changed = fresh.rows?.some((row, at) => {
+        const was = rows[at];
+        return row.ticked !== was?.ticked || row.replaces?.ref !== was?.replaces?.ref;
+      });
+      this.book.put(fresh);
+      if (changed) {
+        this.running.delete(bring.key);
+        this.raise(fresh);
+        return { brought: false, words: "" };
+      }
+      rows = fresh.rows ?? rows;
+    }
     let values = this.held.get(bring.key);
     this.held.delete(bring.key);
     let captured: SourceOutput | undefined;
@@ -1201,6 +1358,7 @@ export class SecretBrings {
 
   /** The bring ended: its passes stop working, held values are zero-filled, its card goes and its asker hears once. */
   private end(key: string, ended: SecretBringEnded, tell = true): void {
+    this.locked.delete(key);
     const bring = this.book.drop(key);
     const unlock = this.unlocks.get(key);
     this.unlocks.delete(key);

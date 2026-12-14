@@ -1153,6 +1153,7 @@ export class CrewWatch {
     // A hold whose end writes nothing - a failed read, a lane that can no
     // longer deliver - ends on the tick (INF-6241).
     step("held-recheck", () => this.core.cards.recheckHeld());
+    step("snoozed-release", () => this.core.cards.releaseSnoozed());
   }
 
   /**

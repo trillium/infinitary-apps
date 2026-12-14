@@ -208,7 +208,7 @@ import type {
   SecretsView,
 } from "./secrets";
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
-import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
+import type { DeviceSignInEvent, DeviceSignIns, SetupTokenMint } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
@@ -868,6 +868,11 @@ export type FirstmateApi = {
       submission?: CardSubmission,
     ) => Promise<InvokeResponse<"inf:cards:act">>;
     minimize: (cardId: string, minimized: boolean) => Promise<{ ok: true }>;
+    /** Snooze: put the card aside until a time (docs/card-threads.md, "Snooze"). */
+    snooze: (
+      cardId: string,
+      request: { choice: "hour" | "tonight" | "tomorrow"; zone: string } | { at: number },
+    ) => Promise<{ until?: number; refusal?: string }>;
     close: (cardId: string, submission?: CardSubmission) => Promise<{ ok: true }>;
     /**
      * A live note's own button: Done or Got it (INF-2794), with the words
@@ -1369,12 +1374,12 @@ export type FirstmateApi = {
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options: { enterpriseHost?: string; deviceId: string },
+        options: { enterpriseHost?: string; deviceId: string; setupToken?: SetupTokenMint },
       ): Promise<{ signInId: string }>;
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
+        options?: { enterpriseHost?: string; deviceId?: string; setupToken?: SetupTokenMint },
       ): Promise<AccountView | { signInId: string }>;
     };
     /**

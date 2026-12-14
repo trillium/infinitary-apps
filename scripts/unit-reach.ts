@@ -1215,7 +1215,11 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
   // pulled SQLite into the bundle failed merge batch #338 (INF-8265, repaired by INF-8390).
   {
     owns: (path, root) => axiProcessBundle(root).has(path),
-    readers: ["src/core/axi/secretTaskFolder.test.ts", "src/core/axi/secretAskStatus.test.ts"],
+    readers: [
+      "src/core/axi/secretTaskFolder.test.ts",
+      "src/core/axi/secretAskStatus.test.ts",
+      "src/core/axi/secretsStorageList.test.ts",
+    ],
   },
   // The protected Secrets owner keeps its brokered uses and the archives it
   // seals for a backup, a copy or a move in owners behind its own methods, a

@@ -25,6 +25,7 @@
   "refuseNoUpdateIsAvailable": "Không có bản cập nhật nào",
   "refuseNoUpdateIsSavingWorkNow": "Hiện không có bản cập nhật nào đang lưu công việc",
   "refuseNothingIsBeingFound": "Không có nội dung nào đang được tìm trong thẻ này",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Chỉ có thể hoãn thẻ đang mở",
   "refuseOnlyOneFirstMate": "Ở đây chỉ giữ một thuyền phó",
   "refuseRunbooksFolderOn": "Thư mục quy trình của bạn nằm trên {computer}",
   "refuseSecretsIsNotInThisBuild": "Bí mật không có trong bản dựng này",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "Thẻ này đang xử lý",
   "refuseThisCardTakesNoReply": "Thẻ này không nhận phản hồi",
   "refuseThisIsTheOnlyCard": "Đây là thẻ duy nhất",
+  "refuseTonightIsOfferedUntil8": "Lựa chọn tối nay có từ 4:00 đến 20:00",
   "refuseUpdatesAreOffInThisBuild": "Cập nhật đã tắt trong bản dựng này"
 }

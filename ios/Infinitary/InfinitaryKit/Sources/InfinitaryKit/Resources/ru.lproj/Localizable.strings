@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "Войдите в аккаунт %1$@ ещё раз";
 "cardClaudeOwnFolderTitleThere" = "Войдите в аккаунт %1$@ %2$@ ещё раз";
 "cardClaudeOwnFolderUseToken" = "Использовать токен настройки";
+"cardClaudeOwnFolderUseTokenFrom" = "Использовать токен настройки с %1$@";
 "cardClaudeOwnFolderWho" = "Войдите в аккаунт %1$@ в организации %2$@, чтобы у аккаунта остался тот же вход.";
 "cardClaudeSwitchBody" = "У аккаунта %1$@ закончился лимит. Эта работа идёт на нём.";
 "cardClaudeSwitchKeepWaiting" = "Ждать дальше";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "задача, журнал, вкладка, открыть";
 "commandCardsShowTimeline" = "Показать хронологию";
 "commandCardsShowTimelineWords" = "задача, журнал, вкладка, время, дорожки, ожидания, длительность";
+"commandCardsSnooze" = "Отложить карточку";
+"commandCardsSnoozeHour" = "Отложить карточку на 1 час";
+"commandCardsSnoozeTomorrow" = "Отложить карточку до завтра";
+"commandCardsSnoozeTonight" = "Отложить карточку до вечера";
+"commandCardsSnoozeWords" = "позже, напомнить, отложить, отсрочить, скрыть";
 "commandCardsSound" = "Воспроизвести или приостановить звук карточки";
 "commandCardsSoundWords" = "карточка, звук, аудио, слушать, играть, пауза, озвучка";
 "commandCardsThread" = "Показать или скрыть переписку карточки";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "не берёт новую работу";
 "nowPanelRowPutOff" = "отложено";
 "nowPanelRowRestarting" = "перезапускается";
+"nowPanelRowSnoozedUntil" = "Отложена до %1$@";
 "nowPanelRowStart" = "Запустить";
 "nowPanelRowStarting" = "запускается";
 "nowPanelRowTryAgain" = "Повторить";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "Обновлений нет";
 "refuseNoUpdateIsSavingWorkNow" = "Сейчас никакое обновление не сохраняет работу";
 "refuseNothingIsBeingFound" = "Поиск в этой карточке не идёт";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "Эта карточка ещё выполняет действие";
 "refuseThisCardTakesNoReply" = "Эта карточка не принимает ответов";
 "refuseThisIsTheOnlyCard" = "Это единственная карточка";
+"refuseTonightIsOfferedUntil8" = "«Сегодня вечером» доступно с 4:00 до 20:00";
 "refuseUpdatesAreOffInThisBuild" = "В этой сборке обновления выключены";
 "resetCommandDone" = "Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.";
 "resetCommandHelp" = "Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "Снова нажмите «Настроить связку ключей» и задайте пароль в запросе на компьютере с Linux.";
 "secretsAskStillNoKeyringTitle" = "В вашем хранилище секретов всё ещё нет связки ключей";
 "secretsAskStillNoStoreTitle" = "Хранилища секретов всё ещё нет";
+"secretsAskStillUnreadableTitle" = "Секреты всё ещё не могут прочитать свой ключ";
 "secretsAskTitleOne" = "Добавить %1$@ в Секреты?";
 "secretsAskTitleTwo" = "Добавить %1$@ и %2$@ в Секреты?";
 "secretsAskUnavailable" = "Сейчас не удалось сохранить это в Секреты. Ничего не сохранено; нажмите «Сохранить» ещё раз.";
 "secretsAskUnlock" = "Разблокировать";
+"secretsAskUnreadableHow" = "Секреты не смогли прочитать ключ из системного хранилища секретов, поэтому пока ничего сохранить нельзя. Разблокируйте или почините хранилище секретов, затем нажмите «Проверить снова». Если ключ утерян, откройте Настройки → Секреты, чтобы восстановить.";
+"secretsAskUnreadableTitle" = "Секреты не могут прочитать свой ключ";
 "secretsBringApproveHere" = "Этот перенос передаёт сохранённый ключ своей программе, поэтому нужно ваше одобрение с телефона, Mac или ПК с Windows, настроенного на одобрение использования секретов, или с компьютера старпома. Ничего не запущено.";
 "secretsBringCannotEmpty" = "В источнике пусто, поэтому сохранить нельзя.";
 "secretsBringCannotNotText" = "Это не текст, поэтому сохранить нельзя.";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "Только берёт задачи";
 "settingsDevicesThisComputerAlone" = "Этот компьютер";
 "settingsDevicesThisComputerAloneDetail" = "Другие ваши устройства появятся, когда компьютер %1$@ ответит.";
+"settingsDevicesTokenGo" = "Начать";
+"settingsDevicesTokenLink" = "Откройте ссылку, войдите в Claude и скопируйте код, который покажет страница.";
+"settingsDevicesTokenNameLabel" = "Email аккаунта Claude, по которому называется файл токена";
+"settingsDevicesTokenNoFolder" = "На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.";
+"settingsDevicesTokenPaste" = "Вставьте код, который покажет страница Claude.";
+"settingsDevicesTokenProvider" = "Токен настройки";
+"settingsDevicesTokenTitle" = "Создание токена настройки %1$@";
+"settingsDevicesTokenUnavailable" = "На %1$@ нет папки токенов настройки, поэтому добавить там токен нельзя.";
+"settingsDevicesTokenUpdate" = "Обновите Infinitary на %1$@, чтобы добавить там токен.";
 "settingsDevicesTryAgain" = "Повторить";
 "settingsDevicesTryAgainFailed" = "Не удалось повторить.";
 "settingsDevicesTryAgainNamed" = "Снова попробовать связаться с компьютером %1$@";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "Убрать все карточки в сторону";
 "uiCardPutEveryCardAsideRest" = "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится";
 "uiCardRestore" = "Восстановить размер карточки";
+"uiCardSnoozedUntil" = "Отложена до %1$@";
 "uiCardStackNext" = "Следующая карточка";
 "uiCardStackPrevious" = "Предыдущая карточка";
 "uiCardStackShowNew" = "Показать следующую новую карточку";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "Простая";
 "uiSlotMedium" = "Обычная";
 "uiSlotPremium" = "Премиум";
+"uiSnoozeHour" = "1 час";
+"uiSnoozeMenuLabel" = "Отложить карточку до";
+"uiSnoozeTomorrow" = "Завтра";
+"uiSnoozeTonight" = "Сегодня вечером";
 "uiSubscriptionPinModel" = "Закрепить модель";
 "uiSubscriptionUnpinModel" = "Открепить модель";
 "uiTaskFactsAllDone" = "Всё готово";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы управлять Секретами отсюда.";
 "viewSignInAnotherUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы отсюда менять аккаунт Google другого компьютера.";
 "viewTrailUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы читать его историю действий отсюда.";
+"viewUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы делать это отсюда.";
 "viewWorkAppPlace" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.";
 "viewWorkBackgroundOff" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.";
 "viewWorkFolded" = "Работа этого компьютера: узнать почему";

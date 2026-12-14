@@ -203,6 +203,7 @@
   "cardClaudeOwnFolderTitle": "Entre em {account} mais uma vez",
   "cardClaudeOwnFolderTitleThere": "Entre em {account} {where} mais uma vez",
   "cardClaudeOwnFolderUseToken": "Usar um token de configuração",
+  "cardClaudeOwnFolderUseTokenFrom": "Usar o token de configuração de {who}",
   "cardClaudeOwnFolderWho": "Entre como {account} em {organization}, para que a conta mantenha o mesmo login.",
   "cardClaudeSwitchBody": "{from} esgotou a franquia. Este trabalho roda nela.",
   "cardClaudeSwitchIdle": {

@@ -2,7 +2,7 @@ import { type CardCornerWords, cardCornerOf } from "@shared/cardLeave";
 import * as m from "@shared/i18n/messages.generated";
 import type { AnyCommandId } from "@shared/keyboard";
 import type React from "react";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { fixedKeys } from "../core/fixedKeys";
 import { IconButton } from "../core/IconButton";
 import { CardFindButton } from "./CardFind";
@@ -24,6 +24,11 @@ export type CardSize = {
     "aria-keyshortcuts"?: string | undefined;
     "data-key-command"?: AnyCommandId | undefined;
   };
+  /**
+   * Snooze (docs/card-threads.md, "Snooze"): the minus held down or right-clicked
+   * opens the time menu at the press. Absent where the entry takes no snooze.
+   */
+  snooze?: (at: { x: number; y: number }) => void;
   /**
    * Put every card aside (INF-4002): what a click on the minus does with ⌥
    * (Alt) held, as ⌥ on a Mac window's own minimize does to every window.
@@ -71,6 +76,9 @@ const OUTWARD = (
     <path d="M9 21H3v-6" />
   </svg>
 );
+
+/** How long the minus is held before it opens the snooze menu, in ms. */
+const HOLD_MS = 500;
 
 /** Lucide minimize-2: arrows pointing back in. */
 const INWARD = (
@@ -151,6 +159,19 @@ export function CardCorner({
   const [optionHeld, readOption] = useOptionHeld();
   const all = optionHeld ? size?.minimizeAll : undefined;
   const leave = all ?? size?.minimize;
+  const snooze = size?.snooze;
+  // A hold of the minus opens the menu where a right-click is not at hand,
+  // as on touch; the click that ends a hold that opened it is swallowed.
+  const hold = useRef<{ timer: number; opened: boolean } | null>(null);
+  const endHold = () => {
+    if (hold.current) window.clearTimeout(hold.current.timer);
+  };
+  useEffect(
+    () => () => {
+      if (hold.current) window.clearTimeout(hold.current.timer);
+    },
+    [],
+  );
   return (
     <span
       data-card-corner=""
@@ -176,7 +197,30 @@ export function CardCorner({
         keys={leave?.keys}
         aria-keyshortcuts={leave?.["aria-keyshortcuts"]}
         data-key-command={leave?.["data-key-command"]}
+        onContextMenu={(event) => {
+          if (!snooze || all) return;
+          event.preventDefault();
+          snooze({ x: event.clientX, y: event.clientY });
+        }}
+        onPointerDown={(event) => {
+          if (!snooze || all || event.button !== 0) return;
+          endHold();
+          const at = { x: event.clientX, y: event.clientY };
+          const press = { timer: 0, opened: false };
+          press.timer = window.setTimeout(() => {
+            press.opened = true;
+            snooze(at);
+          }, HOLD_MS);
+          hold.current = press;
+        }}
+        onPointerUp={endHold}
+        onPointerLeave={endHold}
+        onPointerCancel={endHold}
         onClick={(event) => {
+          if (hold.current?.opened) {
+            hold.current = null;
+            return;
+          }
           // The click's own ⌥ decides, whatever the label last read.
           if (event.altKey && size?.minimizeAll) size.minimizeAll.run();
           else size?.minimize?.run();

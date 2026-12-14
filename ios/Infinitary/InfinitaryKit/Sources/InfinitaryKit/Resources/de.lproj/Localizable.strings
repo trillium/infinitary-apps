@@ -739,6 +739,7 @@
 "cardClaudeOwnFolderTitle" = "Melde dich noch einmal bei %1$@ an";
 "cardClaudeOwnFolderTitleThere" = "Melde dich %2$@ noch einmal bei %1$@ an";
 "cardClaudeOwnFolderUseToken" = "Setup-Token verwenden";
+"cardClaudeOwnFolderUseTokenFrom" = "Setup-Token von %1$@ verwenden";
 "cardClaudeOwnFolderWho" = "Melde dich als %1$@ in %2$@ an, damit das Konto dieselbe Anmeldung behält.";
 "cardClaudeSwitchBody" = "Das Kontingent von %1$@ ist aufgebraucht. Diese Arbeit läuft darauf.";
 "cardClaudeSwitchKeepWaiting" = "Weiter warten";
@@ -1193,6 +1194,11 @@
 "commandCardsShowInfoWords" = "Aufgabe, Protokoll, Tab, öffnen";
 "commandCardsShowTimeline" = "Zeitleiste anzeigen";
 "commandCardsShowTimelineWords" = "Aufgabe, Protokoll, Tab, Zeit, Bahnen, Wartezeiten, Dauer";
+"commandCardsSnooze" = "Karte zurückstellen";
+"commandCardsSnoozeHour" = "Karte 1 Stunde zurückstellen";
+"commandCardsSnoozeTomorrow" = "Karte bis morgen zurückstellen";
+"commandCardsSnoozeTonight" = "Karte bis heute Abend zurückstellen";
+"commandCardsSnoozeWords" = "später, erinnern, aufschieben, verschieben, ausblenden";
 "commandCardsSound" = "Ton der Karte abspielen oder anhalten";
 "commandCardsSoundWords" = "Karte, Ton, Audio, anhören, abspielen, anhalten, Sprecher";
 "commandCardsThread" = "Verlauf der Karte ein- oder ausblenden";
@@ -2772,6 +2778,7 @@
 "nowPanelRowNoNewWork" = "nimmt keine neue Arbeit an";
 "nowPanelRowPutOff" = "verschoben";
 "nowPanelRowRestarting" = "wird neu gestartet";
+"nowPanelRowSnoozedUntil" = "Zurückgestellt bis %1$@";
 "nowPanelRowStart" = "Starten";
 "nowPanelRowStarting" = "startet";
 "nowPanelRowTryAgain" = "Erneut versuchen";
@@ -3987,6 +3994,7 @@
 "refuseNoUpdateIsAvailable" = "Kein Update verfügbar";
 "refuseNoUpdateIsSavingWorkNow" = "Gerade sichert kein Update Arbeit";
 "refuseNothingIsBeingFound" = "In dieser Karte wird gerade nichts gesucht";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Nur eine offene Karte kann zurückgestellt werden";
 "refuseOnlyOneFirstMate" = "Hier gibt es nur einen ersten Offizier";
 "refuseRunbooksFolderOn" = "Dein Leitfäden-Ordner ist auf %1$@";
 "refuseSecretsIsNotInThisBuild" = "Geheimnisse ist in diesem Build nicht enthalten";
@@ -4026,6 +4034,7 @@
 "refuseThisCardIsWorking" = "Diese Karte arbeitet gerade";
 "refuseThisCardTakesNoReply" = "Diese Karte nimmt keine Antwort an";
 "refuseThisIsTheOnlyCard" = "Das ist die einzige Karte";
+"refuseTonightIsOfferedUntil8" = "Heute Abend gibt es von 4:00 bis 20:00 Uhr";
 "refuseUpdatesAreOffInThisBuild" = "Updates sind in diesem Build ausgeschaltet";
 "resetCommandDone" = "Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.";
 "resetCommandHelp" = "Löscht alles, was Infinitary hier aufbewahrt, sobald du bestätigst, dass du es bist.";
@@ -4173,10 +4182,13 @@
 "secretsAskStillNoKeyringHow" = "Drücke erneut Schlüsselbund einrichten und wähle in der Abfrage auf dem Linux-Computer ein Passwort.";
 "secretsAskStillNoKeyringTitle" = "Dein Geheimnisspeicher hat immer noch keinen Schlüsselbund";
 "secretsAskStillNoStoreTitle" = "Immer noch kein Geheimnisspeicher";
+"secretsAskStillUnreadableTitle" = "Geheimnisse kann seinen Schlüssel immer noch nicht lesen";
 "secretsAskTitleOne" = "%1$@ zu Geheimnisse hinzufügen?";
 "secretsAskTitleTwo" = "%1$@ und %2$@ zu Geheimnisse hinzufügen?";
 "secretsAskUnavailable" = "Geheimnisse konnte das gerade nicht speichern. Nichts wurde gespeichert; versuche es mit Speichern erneut.";
 "secretsAskUnlock" = "Entsperren";
+"secretsAskUnreadableHow" = "Geheimnisse konnte den Schlüssel im Geheimnisspeicher deines Systems nicht lesen und kann daher noch nichts speichern. Entsperre oder repariere den Geheimnisspeicher und drücke dann Erneut prüfen. Ist der Schlüssel verloren, öffne Einstellungen → Geheimnisse zur Wiederherstellung.";
+"secretsAskUnreadableTitle" = "Geheimnisse kann seinen Schlüssel nicht lesen";
 "secretsBringApproveHere" = "Diese Übernahme gibt ihrem Programm einen aufbewahrten Schlüssel, deshalb braucht sie deine Freigabe von einem Telefon, Mac oder Windows-PC, das Geheimnisse freigeben darf, oder vom Computer deines ersten Offiziers. Nichts wurde ausgeführt.";
 "secretsBringCannotEmpty" = "In der Quelle leer, daher kann es nicht behalten werden.";
 "secretsBringCannotNotText" = "Kein Text, daher kann es nicht behalten werden.";
@@ -5047,6 +5059,15 @@
 "settingsDevicesTakesWorkOnly" = "Übernimmt nur Arbeit";
 "settingsDevicesThisComputerAlone" = "Dieser Computer";
 "settingsDevicesThisComputerAloneDetail" = "Deine anderen Geräte erscheinen, sobald %1$@ antwortet.";
+"settingsDevicesTokenGo" = "Starten";
+"settingsDevicesTokenLink" = "Öffne den Link, melde dich bei Claude an und kopiere den Code, den die Seite anzeigt.";
+"settingsDevicesTokenNameLabel" = "Die E-Mail-Adresse des Claude-Kontos, nach der die Token-Datei benannt wird";
+"settingsDevicesTokenNoFolder" = "Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.";
+"settingsDevicesTokenPaste" = "Füg den Code ein, den die Claude-Seite anzeigt.";
+"settingsDevicesTokenProvider" = "Setup-Token";
+"settingsDevicesTokenTitle" = "Einrichtungstoken erstellen %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.";
+"settingsDevicesTokenUpdate" = "Aktualisiere Infinitary auf %1$@, um dort ein Token hinzuzufügen.";
 "settingsDevicesTryAgain" = "Erneut versuchen";
 "settingsDevicesTryAgainFailed" = "Erneuter Versuch nicht möglich.";
 "settingsDevicesTryAgainNamed" = "Erneut versuchen, %1$@ zu erreichen";
@@ -7111,6 +7132,7 @@
 "uiCardPutEveryCardAside" = "Alle Karten beiseitelegen";
 "uiCardPutEveryCardAsideRest" = "Alle Karten beiseitelegen · jede wartet in Aufgaben, kommt zurück, sobald sich etwas ändert";
 "uiCardRestore" = "Karte wiederherstellen";
+"uiCardSnoozedUntil" = "Zurückgestellt bis %1$@";
 "uiCardStackNext" = "Nächste Karte";
 "uiCardStackPrevious" = "Vorherige Karte";
 "uiCardStackShowNew" = "Nächste neue Karte anzeigen";
@@ -7172,6 +7194,10 @@
 "uiSlotLow" = "Einfach";
 "uiSlotMedium" = "Normal";
 "uiSlotPremium" = "Premium";
+"uiSnoozeHour" = "1 Stunde";
+"uiSnoozeMenuLabel" = "Karte zurückstellen bis";
+"uiSnoozeTomorrow" = "Morgen";
+"uiSnoozeTonight" = "Heute Abend";
 "uiSubscriptionPinModel" = "Modell anheften";
 "uiSubscriptionUnpinModel" = "Modell lösen";
 "uiTaskFactsAllDone" = "Alles erledigt";
@@ -7295,6 +7321,7 @@
 "viewSecretsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um Geheimnisse von hier aus zu verwalten.";
 "viewSignInAnotherUpdateThere" = "Aktualisiere Infinitary auf %1$@, um von hier aus das Google-Konto eines anderen Computers zu wechseln.";
 "viewTrailUpdateThere" = "Aktualisiere Infinitary auf %1$@, um seinen Interaktionsverlauf von hier aus zu lesen.";
+"viewUpdateThere" = "Aktualisiere Infinitary auf %1$@, um das von hier aus zu tun.";
 "viewWorkAppPlace" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.";
 "viewWorkBackgroundOff" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.";
 "viewWorkFolded" = "Arbeit dieses Computers: Grund ansehen";

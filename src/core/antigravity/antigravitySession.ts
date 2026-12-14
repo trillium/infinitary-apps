@@ -7,6 +7,23 @@ import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
+import { ACP_AUTH_REQUIRED, AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import {
+  contentText,
+  type ModelChoice,
+  modelChoiceOf,
+  type OfferedModel,
+  openingThinking,
+  type ThinkingChoice,
+  thinkingChoiceOf,
+  toolArgsOf,
+  toolNameOf,
+  toolResultText,
+  usageOf,
+  versionAtLeast,
+  versionOf,
+} from "../acp/acpReading";
+import { AcpToolServer } from "../acp/acpToolServer";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { hostPlatform } from "../platform";
@@ -24,26 +41,7 @@ import type {
 import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
-import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
-import {
-  antigravityModelRefusal,
-  chooseGeminiModel,
-  contentText,
-  isOfferedAntigravityModel,
-  type ModelChoice,
-  modelChoiceOf,
-  type OfferedModel,
-  openingThinking,
-  type ThinkingChoice,
-  thinkingChoiceOf,
-  toolArgsOf,
-  toolNameOf,
-  toolResultText,
-  usageOf,
-  versionAtLeast,
-  versionOf,
-} from "./acpReading";
-import { AcpToolServer } from "./acpToolServer";
+import { type AcpConnection, openAgyConnection } from "./acpWords";
 import { resolveAgyExecutable } from "./agyExecutable";
 import {
   applyAntigravityLink,
@@ -55,11 +53,12 @@ import {
 } from "./antigravityFolder";
 import { antigravityCrewHome } from "./antigravityHomes";
 import { antigravityInstructionsText } from "./antigravityInstructions";
+import * as gemini from "./antigravityModelChoice";
 import { currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityPrompts";
 import { AntigravityRecord } from "./antigravityRecord";
 import { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
 import { CrewGate, writeCrewHooks } from "./crewHooks";
-import { agyCut, agyFieldGuide, agyNotEnabled } from "./toolBudget";
+import { agyCut, agyFieldGuide, agyNotEnabled, agyServedTool } from "./toolBudget";
 
 export { ANTIGRAVITY_WINDOWS_SHELL } from "./antigravityInstructions";
 export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
@@ -293,7 +292,7 @@ export class AntigravitySession implements ModelSession {
     private resumeId: string | undefined,
     private readonly deps: AntigravitySessionDeps,
   ) {
-    this.toolServer = new AcpToolServer(spec.tools);
+    this.toolServer = new AcpToolServer(spec.tools, agyServedTool);
     this.own = new Set(spec.tools.map((tool) => tool.name));
     this.shells = new ShellCalls({ workingCopy: spec.cwd });
     this.fieldGuide = agyFieldGuide(spec.tools);
@@ -525,7 +524,7 @@ export class AntigravitySession implements ModelSession {
       programsOnLink.set(ownSignInLink, (programsOnLink.get(ownSignInLink) ?? 0) + 1);
     let acp: AcpConnection;
     try {
-      acp = new AcpConnection({ ...launch, cwd: this.spec.cwd, env: launchEnv }, (method, params) =>
+      acp = openAgyConnection({ ...launch, cwd: this.spec.cwd, env: launchEnv }, (method, params) =>
         this.answerRequest(method, params),
       );
     } catch (caught) {
@@ -680,7 +679,7 @@ export class AntigravitySession implements ModelSession {
       this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
     }
     const wanted = this.spec.model?.id ?? this.model?.id;
-    const chosen = chooseGeminiModel(choice, wanted);
+    const chosen = gemini.chooseGeminiModel(choice, wanted);
     if (typeof chosen === "string") throw new Error(chosen);
     this.modelConfigId = choice.configId;
     const models =
@@ -746,8 +745,8 @@ export class AntigravitySession implements ModelSession {
           })
         : undefined;
       throw new Error(
-        other && !isOfferedAntigravityModel(other)
-          ? antigravityModelRefusal(other)
+        other && !gemini.isOfferedAntigravityModel(other)
+          ? gemini.antigravityModelRefusal(other)
           : m.accountsAntigravityModelUnconfirmed(),
       );
     }
@@ -999,7 +998,7 @@ export class AntigravitySession implements ModelSession {
       id: choice.current,
       name: this.model?.id === choice.current ? this.model.name : choice.current,
     };
-    if (isOfferedAntigravityModel(known)) {
+    if (gemini.isOfferedAntigravityModel(known)) {
       this.serve(known);
       return;
     }
@@ -1013,7 +1012,7 @@ export class AntigravitySession implements ModelSession {
     if (!live) return;
     const turn = this.turn;
     if (turn.kind === "running") {
-      this.finish(turn, { error: antigravityModelRefusal(known) });
+      this.finish(turn, { error: gemini.antigravityModelRefusal(known) });
     }
     this.live = undefined;
     void live.acp.close(500);

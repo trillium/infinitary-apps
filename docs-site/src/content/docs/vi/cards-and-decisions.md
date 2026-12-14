@@ -24,6 +24,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -213,6 +215,14 @@ Với một quyết định, công việc đang chờ quyết định đó vẫn
 - **Đặt mọi thẻ sang một bên hoặc đưa chúng trở lại**: ⌥⇧⌘M (Ctrl+Alt+Shift+M trên Linux và Windows).
 
 Để đưa một thẻ trở lại, hãy nhấp vào tác vụ của nó trong Tác vụ.
+
+## Hoãn một thẻ {#snoozing-a-card}
+
+Nhấn giữ dấu trừ của thẻ hoặc bấm chuột phải vào đó, hoặc nhấn **Hoãn thẻ** (⇧⌘S, Ctrl+Shift+S trên Linux và Windows) để đặt thẻ sang một bên đến thời điểm bạn chọn: **1 giờ**, **Tối nay** lúc 21:00 (có đến 20:00) hoặc **Ngày mai** lúc 8:00.
+Ngày đổi lúc 4:00, nên Ngày mai lúc 1:00 nghĩa là chính buổi sáng đó, và giờ theo múi giờ của màn hình này.
+Thẻ rời khỏi chồng và chờ trong nhóm thẻ đặt sang một bên của danh sách và dưới Đang chờ bạn trong Tác vụ, đánh dấu **Hoãn đến** thời điểm đó.
+Đến giờ, thẻ quay lại trên cùng như thẻ mới, và mở sớm sẽ kết thúc việc hoãn.
+Trong terminal, `infinitary-axi card act <card id> snooze --until tomorrow` làm điều tương tự, và không có `--until` thì hoãn 1 giờ.
 
 ## Phóng to một thẻ {#maximizing-a-card}
 

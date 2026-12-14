@@ -936,6 +936,7 @@
     <string name="cardClaudeOwnFolderTitle">Connectez-vous encore une fois à %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">Reconnectez-vous une fois à %1$s %2$s</string>
     <string name="cardClaudeOwnFolderUseToken">Utiliser un jeton de configuration</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Utiliser le jeton de configuration de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Connectez-vous en tant que %1$s dans %2$s, pour que le compte garde la même connexion.</string>
     <string name="cardClaudeSwitchBody">%1$s a épuisé son allocation. Ce travail tourne dessus.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1520,6 +1521,11 @@
     <string name="commandCardsShowInfoWords">tâche, fiche, onglet, ouvrir</string>
     <string name="commandCardsShowTimeline">Afficher la chronologie</string>
     <string name="commandCardsShowTimelineWords">tâche, fiche, onglet, temps, couloirs, attentes, durée</string>
+    <string name="commandCardsSnooze">Reporter la carte</string>
+    <string name="commandCardsSnoozeHour">Reporter la carte d’une heure</string>
+    <string name="commandCardsSnoozeTomorrow">Reporter la carte à demain</string>
+    <string name="commandCardsSnoozeTonight">Reporter la carte à ce soir</string>
+    <string name="commandCardsSnoozeWords">plus tard, rappel, différer, reporter, masquer</string>
     <string name="commandCardsSound">Lire ou mettre en pause le son de la carte</string>
     <string name="commandCardsSoundWords">carte, son, audio, écouter, lire, pause, narration</string>
     <string name="commandCardsThread">Afficher ou masquer le fil de la carte</string>
@@ -3319,6 +3325,7 @@
     <string name="nowPanelRowNoNewWork">n’accepte rien de nouveau</string>
     <string name="nowPanelRowPutOff">reporté</string>
     <string name="nowPanelRowRestarting">en cours de redémarrage</string>
+    <string name="nowPanelRowSnoozedUntil">Reportée jusqu’à %1$s</string>
     <string name="nowPanelRowStart">Démarrer</string>
     <string name="nowPanelRowStarting">démarrage</string>
     <string name="nowPanelRowTryAgain">Réessayer</string>
@@ -4864,6 +4871,7 @@
     <string name="refuseNoUpdateIsAvailable">Aucune mise à jour n’est disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Aucune mise à jour n’enregistre de travail en ce moment</string>
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
@@ -4903,6 +4911,7 @@
     <string name="refuseThisCardIsWorking">Cette carte est en cours de traitement</string>
     <string name="refuseThisCardTakesNoReply">Cette carte n’accepte pas de réponse</string>
     <string name="refuseThisIsTheOnlyCard">C’est la seule carte</string>
+    <string name="refuseTonightIsOfferedUntil8">Ce soir est proposé de 4 h à 20 h</string>
     <string name="refuseUpdatesAreOffInThisBuild">Les mises à jour sont désactivées dans cette version</string>
     <string name="resetCommandDone">Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois.</string>
     <string name="resetCommandHelp">Supprime tout ce qu’Infinitary garde ici, une fois que vous avez confirmé que c’est bien vous.</string>
@@ -5075,6 +5084,7 @@
     <string name="secretsAskStillNoKeyringHow">Appuyez de nouveau sur Configurer le trousseau et choisissez un mot de passe dans l\'invite de l\'ordinateur Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">Votre stockage des secrets n\'a toujours pas de trousseau</string>
     <string name="secretsAskStillNoStoreTitle">Toujours aucun stockage des secrets</string>
+    <string name="secretsAskStillUnreadableTitle">Secrets ne peut toujours pas lire sa clé</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Ajouter %1$s secret ?</item>
         <item quantity="many">Ajouter %1$s secrets ?</item>
@@ -5084,6 +5094,8 @@
     <string name="secretsAskTitleTwo">Ajouter %1$s et %2$s à Secrets ?</string>
     <string name="secretsAskUnavailable">Secrets n’a pas pu enregistrer cela pour l’instant. Rien n’a été enregistré ; réessayez Enregistrer.</string>
     <string name="secretsAskUnlock">Déverrouiller</string>
+    <string name="secretsAskUnreadableHow">Secrets n\'a pas pu lire la clé qu\'il garde dans le stockage des secrets de votre système, donc il ne peut encore rien enregistrer. Déverrouillez ou réparez le stockage des secrets, puis appuyez sur Vérifier à nouveau. Si la clé est perdue, ouvrez Réglages → Secrets pour la récupérer.</string>
+    <string name="secretsAskUnreadableTitle">Secrets ne peut pas lire sa clé</string>
     <string name="secretsBringApproveHere">Cette importation donne une clé conservée à son programme : elle demande donc votre approbation depuis un téléphone, un Mac ou un PC Windows configuré pour approuver l’utilisation des secrets, ou depuis l’ordinateur du second. Rien n’a été lancé.</string>
     <string name="secretsBringCannotEmpty">Vide dans la source, il ne peut donc pas être gardé.</string>
     <string name="secretsBringCannotNotText">Ce n’est pas du texte, il ne peut donc pas être gardé.</string>
@@ -6049,6 +6061,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Cet ordinateur</string>
     <string name="settingsDevicesThisComputerAloneDetail">Vos autres appareils s’affichent dès que %1$s répond.</string>
+    <string name="settingsDevicesTokenGo">Commencer</string>
+    <string name="settingsDevicesTokenLink">Ouvrez le lien, connectez-vous à Claude et copiez le code affiché sur sa page.</string>
+    <string name="settingsDevicesTokenNameLabel">L\'e-mail du compte Claude, qui nomme le fichier du jeton</string>
+    <string name="settingsDevicesTokenNoFolder">Cet ordinateur n\'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.</string>
+    <string name="settingsDevicesTokenPaste">Collez le code affiché par la page de Claude.</string>
+    <string name="settingsDevicesTokenProvider">Jeton de configuration</string>
+    <string name="settingsDevicesTokenTitle">Créer un jeton de configuration %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s n\'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.</string>
+    <string name="settingsDevicesTokenUpdate">Mettez à jour Infinitary sur %1$s pour y ajouter un jeton.</string>
     <string name="settingsDevicesTryAgain">Réessayer</string>
     <string name="settingsDevicesTryAgainFailed">Impossible de réessayer.</string>
     <string name="settingsDevicesTryAgainNamed">Réessayer de joindre %1$s</string>
@@ -8323,6 +8344,7 @@
     <string name="uiCardPutEveryCardAside">Mettre toutes les cartes de côté</string>
     <string name="uiCardPutEveryCardAsideRest">Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change</string>
     <string name="uiCardRestore">Restaurer la carte</string>
+    <string name="uiCardSnoozedUntil">Reportée jusqu’à %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s nouvelle</item>
         <item quantity="many">%1$s nouvelles</item>
@@ -8389,6 +8411,10 @@
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normale</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 heure</string>
+    <string name="uiSnoozeMenuLabel">Reporter la carte jusqu’à</string>
+    <string name="uiSnoozeTomorrow">Demain</string>
+    <string name="uiSnoozeTonight">Ce soir</string>
     <string name="uiSubscriptionPinModel">Épingler le modèle</string>
     <string name="uiSubscriptionUnpinModel">Désépingler le modèle</string>
     <string name="uiTaskFactsAllDone">Tout est terminé</string>
@@ -8547,6 +8573,7 @@
     <string name="viewSecretsUpdateThere">Mettez Infinitary à jour sur %1$s pour gérer Secrets d’ici.</string>
     <string name="viewSignInAnotherUpdateThere">Mettez Infinitary à jour sur %1$s pour changer d’ici le compte Google d’un autre ordinateur.</string>
     <string name="viewTrailUpdateThere">Mettez Infinitary à jour sur %1$s pour lire son historique des interactions d’ici.</string>
+    <string name="viewUpdateThere">Mettez Infinitary à jour sur %1$s pour faire cela d’ici.</string>
     <string name="viewWorkAppPlace">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.</string>
     <string name="viewWorkBackgroundOff">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.</string>
     <string name="viewWorkFolded">Travail de cet ordinateur : voir pourquoi</string>

@@ -25,6 +25,7 @@
   "refuseNoUpdateIsAvailable": "沒有可用的更新",
   "refuseNoUpdateIsSavingWorkNow": "目前沒有更新正在儲存工作",
   "refuseNothingIsBeingFound": "這張卡片中沒有正在尋找的內容",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "只能延後未結束的卡片",
   "refuseOnlyOneFirstMate": "這裡只有一位大副",
   "refuseRunbooksFolderOn": "你的作業手冊資料夾在 {computer} 上",
   "refuseSecretsIsNotInThisBuild": "這個版本沒有機密功能",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "這張卡片正在處理中",
   "refuseThisCardTakesNoReply": "這張卡片不接受回覆",
   "refuseThisIsTheOnlyCard": "這是唯一一張卡片",
+  "refuseTonightIsOfferedUntil8": "「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇",
   "refuseUpdatesAreOffInThisBuild": "此版本已關閉更新"
 }

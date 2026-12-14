@@ -1438,6 +1438,7 @@ export class SessionHost {
         log: (line) => this.log(line),
         home: {
           list: () => catalog.list(),
+          storage: async () => catalog.storage?.(),
           use: async (input) =>
             placedSecretUseAnswerSchema.parse(
               await this.call(held, "inf:work:secret-use", { callId: randomUUID(), input }),

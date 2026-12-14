@@ -67,6 +67,21 @@ export const cardChannels = {
     request: z.tuple([z.string(), z.boolean()]),
     response: okSchema,
   },
+  // Snooze (docs/card-threads.md): put aside until a time, named by choice and the
+  // asking screen's time zone, or by an instant. The home reads the clock.
+  "inf:cards:snooze": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      z.string(),
+      z.union([
+        z.object({ choice: z.enum(["hour", "tonight", "tomorrow"]), zone: z.string() }),
+        z.object({ at: z.number() }),
+      ]),
+    ]),
+    response: z.object({ until: z.number().optional(), refusal: z.string().optional() }),
+  },
   "inf:cards:show": {
     effect: "change",
     surface: "core",

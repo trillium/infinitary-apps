@@ -116,6 +116,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
+import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
 import {
@@ -1108,6 +1109,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (isHeldEntry(card)) closeRecord();
     else closeCard(card.id, card);
   };
+  const { snoozable, openSnooze } = useSnoozeOpener(
+    card && { id: card.id, ended: card.ended, held: isHeldEntry(card) },
+  );
   const conversationColumnSize: CardSize = {
     maximized: false,
     corner: cardCornerOf("window-panel"),
@@ -1122,6 +1126,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         toggle: toggleSize,
         ...maximizeKeys,
         minimize: { run: putAside, ...minimizeKeys },
+        ...(snoozable ? { snooze: openSnooze } : {}),
         minimizeAll: {
           // A click with right ⌥ held is not dictation (INF-4002).
           run: () => {
@@ -1304,6 +1309,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             if (!listing) toggleSize(true);
           },
           minimize: putAside,
+          ...(snoozable ? { snooze: () => openSnooze() } : {}),
           ...(foldsThread && !listing
             ? {
                 thread: () =>
@@ -1414,6 +1420,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   return (
     <>
+      <SnoozeMenu />
       {folded && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
         <FoldedRailTabs
           left={layout.left > 0}

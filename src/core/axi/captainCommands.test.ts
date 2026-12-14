@@ -84,6 +84,7 @@ const stuck = [
   "axi-claude",
   "axi-mark",
   "axi-version",
+  "axi-snooze",
 ] as const;
 
 beforeAll(async () => {
@@ -464,6 +465,38 @@ describe("infinitary-axi", () => {
 
     const old = answer((await run(["watch", "--after", "00000000-1", "--for", "0"])).stdout);
     expect(old).toMatchObject({ reloaded: true });
+  });
+
+  // FORK-440: `card act <id> snooze` puts any open card aside with a return
+  // time; bare is an hour, and the time zone is the terminal's own.
+  it("snoozes a card from the terminal: an hour bare, a named time, and refuses words it does not know", async () => {
+    const cardId = "card-stall-axi-snooze";
+    const before = Date.now();
+    const bare = await run(["card", "act", cardId, "snooze"]);
+    expect(bare.exitCode).toBe(0);
+    const until = Date.parse((answer(bare.stdout) as { snoozed_until: string }).snoozed_until);
+    expect(until).toBeGreaterThanOrEqual(before + 3_600_000);
+    expect(until).toBeLessThan(Date.now() + 3_600_000);
+    expect(core.services.supervisor.cards.get(cardId)).toMatchObject({
+      minimized: true,
+      snoozedUntil: until,
+    });
+    expect(sent).toContain("inf:cards:snooze");
+
+    const named = await run(["card", "act", cardId, "snooze", "--until", "2099-01-01T09:00:00Z"]);
+    expect(named.exitCode).toBe(1);
+    expect(named.stdout).toContain("at most a year");
+
+    const day = new Date(Date.now() + 2 * 86_400_000).toISOString();
+    const later = await run(["card", "act", cardId, "snooze", "--until", day]);
+    expect(later.exitCode).toBe(0);
+    expect(core.services.supervisor.cards.get(cardId)?.snoozedUntil).toBe(Date.parse(day));
+
+    const unknown = await run(["card", "act", cardId, "snooze", "--until", "soon"]);
+    expect(unknown.exitCode).toBe(2);
+    expect(unknown.stdout).toContain("--until takes 1h, tonight, tomorrow");
+    const misplaced = await run(["card", "act", cardId, "discard", "--until", "1h"]);
+    expect(misplaced.exitCode).toBe(2);
   });
 
   it("admits only the door's key, never a task's shell, and is off with the inbox's switch", async () => {

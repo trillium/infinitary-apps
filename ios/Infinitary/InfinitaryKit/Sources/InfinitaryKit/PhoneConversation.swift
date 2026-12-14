@@ -50,6 +50,10 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
     public let card: Card?
     /// The first mate's reply line: a message's, or a line typed under its own card's.
     public internal(set) var reply: Reply?
+    /// The cards the first mate showed, revised, closed or answered while it answered this message, in the order it
+    /// acted on them: the tiles under its reply, each opening its card (`src/shared/conversation.ts`). A computer
+    /// from before sends none.
+    public let cards: [Card]
     public let answer: Answer?
     /// The message came from the captain's own command, not a window.
     public let through: Bool
@@ -77,7 +81,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         return files.first?.shownName ?? PhoneMessages.phoneComposerPictureOnly()
     }
 
-    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, reply, answer, through, takenBack, replaces, sent, files, words }
+    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, cards, reply, answer, through, takenBack, replaces, sent, files, words }
 
     public init(from decoder: Decoder) throws {
         let keys = try decoder.container(keyedBy: Keys.self)
@@ -86,6 +90,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         kind = try keys.decode(Kind.self, forKey: .kind)
         you = kind == .choice ? try keys.decode(String.self, forKey: .label) : try keys.decode(String.self, forKey: .you)
         card = kind == .message ? nil : try keys.decode(Card.self, forKey: .card)
+        cards = (try? keys.decodeIfPresent([Card].self, forKey: .cards)).flatMap { $0 } ?? []
         reply = try keys.decodeIfPresent(Reply.self, forKey: .reply)
         answer = try keys.decodeIfPresent(Answer.self, forKey: .answer)
         through = keys.contains(.through)
@@ -102,7 +107,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
 
     /// A message the phone holds before the computer read it: the last turn's.
     init(held round: PhoneLastRound, id: String) {
-        self.id = id; at = 0; kind = .message; you = round.you; card = nil
+        self.id = id; at = 0; kind = .message; you = round.you; card = nil; cards = []
         reply = round.reply.map(Reply.init); answer = nil; through = false; typedAsMessage = false
         takenBack = round.takenBack == true; replaces = nil; askId = round.askId; sentAt = round.sentAt
         sent = nil; files = round.files ?? []; words = round.words

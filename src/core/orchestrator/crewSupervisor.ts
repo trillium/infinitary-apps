@@ -863,6 +863,7 @@ export class CrewSupervisor {
     this.holdReadable = true;
     this.starts.spent.withdrawLeftovers();
     this.cards.recheckHeld("restart");
+    this.cards.releaseSnoozed();
   }
 
   /**

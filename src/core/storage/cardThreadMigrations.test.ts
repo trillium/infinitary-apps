@@ -28,6 +28,7 @@ describe("clearing the answers interim lines kept", () => {
     older.exec("ALTER TABLE cards ADD COLUMN ended_json TEXT");
     older.exec("ALTER TABLE cards ADD COLUMN files_json TEXT");
     older.exec("ALTER TABLE cards ADD COLUMN live_reads_json TEXT");
+    older.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
     // The current thread reader also names the later optional notes column;
     // lend it to this fixture without changing the interim-answer repair.
     older.exec("ALTER TABLE card_messages ADD COLUMN notes_json TEXT");

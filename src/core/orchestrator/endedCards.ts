@@ -130,6 +130,7 @@ function endedView(card: Card): Card {
     awaiting: _awaiting,
     sentBackAt: _sentBackAt,
     minimized: _minimized,
+    snoozedUntil: _snoozedUntil,
     changes: _changes,
     answerDone: _answerDone,
     requiredActions: _requiredActions,

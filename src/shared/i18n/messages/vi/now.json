@@ -159,6 +159,7 @@
   "nowPanelRowNoNewWork": "không nhận việc mới",
   "nowPanelRowPutOff": "đã hoãn",
   "nowPanelRowRestarting": "đang khởi chạy lại",
+  "nowPanelRowSnoozedUntil": "Hoãn đến {when}",
   "nowPanelRowStart": "Bắt đầu",
   "nowPanelRowStarting": "đang khởi chạy",
   "nowPanelRowTryAgain": "Thử lại",

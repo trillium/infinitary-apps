@@ -858,6 +858,7 @@
     <string name="cardClaudeOwnFolderTitle">再登录一次 %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">再次登录%2$s的 %1$s</string>
     <string name="cardClaudeOwnFolderUseToken">使用设置令牌</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">使用 %1$s 上的设置令牌</string>
     <string name="cardClaudeOwnFolderWho">请以 %2$s 中的 %1$s 登录，让该账户保持同一登录。</string>
     <string name="cardClaudeSwitchBody">%1$s 的额度已用完。这些工作在它上面运行。</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -1390,6 +1391,11 @@
     <string name="commandCardsShowInfoWords">任务, 记录, 标签页, 打开</string>
     <string name="commandCardsShowTimeline">显示时间线</string>
     <string name="commandCardsShowTimelineWords">任务, 记录, 标签页, 时间, 泳道, 等待, 多久</string>
+    <string name="commandCardsSnooze">推迟卡片</string>
+    <string name="commandCardsSnoozeHour">将卡片推迟 1 小时</string>
+    <string name="commandCardsSnoozeTomorrow">将卡片推迟到明天</string>
+    <string name="commandCardsSnoozeTonight">将卡片推迟到今晚</string>
+    <string name="commandCardsSnoozeWords">稍后, 提醒, 延后, 推迟, 隐藏</string>
     <string name="commandCardsSound">播放或暂停卡片的声音</string>
     <string name="commandCardsSoundWords">卡片, 声音, 音频, 收听, 播放, 暂停, 旁白</string>
     <string name="commandCardsThread">显示或隐藏卡片的讨论</string>
@@ -3101,6 +3107,7 @@
     <string name="nowPanelRowNoNewWork">不接新工作</string>
     <string name="nowPanelRowPutOff">已推迟</string>
     <string name="nowPanelRowRestarting">正在重启</string>
+    <string name="nowPanelRowSnoozedUntil">已推迟到%1$s</string>
     <string name="nowPanelRowStart">开始</string>
     <string name="nowPanelRowStarting">正在开始</string>
     <string name="nowPanelRowTryAgain">重试</string>
@@ -4514,6 +4521,7 @@
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>
     <string name="refuseNothingIsBeingFound">此卡片中没有正在查找的内容</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">只能推迟未结束的卡片</string>
     <string name="refuseOnlyOneFirstMate">这里只有一位大副</string>
     <string name="refuseRunbooksFolderOn">你的操作手册文件夹在 %1$s 上</string>
     <string name="refuseSecretsIsNotInThisBuild">此版本不包含机密功能</string>
@@ -4553,6 +4561,7 @@
     <string name="refuseThisCardIsWorking">这张卡片正在处理中</string>
     <string name="refuseThisCardTakesNoReply">这张卡片不接受回复</string>
     <string name="refuseThisIsTheOnlyCard">这是唯一一张卡片</string>
+    <string name="refuseTonightIsOfferedUntil8">「今晚」可在凌晨 4:00 到晚上 8:00 之间选择</string>
     <string name="refuseUpdatesAreOffInThisBuild">此版本已关闭更新</string>
     <string name="resetCommandDone">Infinitary 已重置。下次打开时会显示欢迎界面。</string>
     <string name="resetCommandHelp">确认是你本人后，删除 Infinitary 在这里保存的一切。</string>
@@ -4715,6 +4724,7 @@
     <string name="secretsAskStillNoKeyringHow">请再次按“设置密钥环”，并在这台 Linux 电脑的提示中选择一个密码。</string>
     <string name="secretsAskStillNoKeyringTitle">你的机密存储仍然没有密钥环</string>
     <string name="secretsAskStillNoStoreTitle">仍然没有机密存储</string>
+    <string name="secretsAskStillUnreadableTitle">机密仍无法读取它的密钥</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">添加 %1$s 个机密？</item>
     </plurals>
@@ -4722,6 +4732,8 @@
     <string name="secretsAskTitleTwo">将 %1$s 和 %2$s 添加到机密？</string>
     <string name="secretsAskUnavailable">机密暂时无法保存它。没有保存任何内容；请再试一次保存。</string>
     <string name="secretsAskUnlock">解锁</string>
+    <string name="secretsAskUnreadableHow">机密无法读取存放在系统机密存储中的密钥，所以暂时无法保存任何内容。请解锁或修复机密存储，然后按“再次检查”。如果密钥已丢失，请打开设置 → 机密进行恢复。</string>
+    <string name="secretsAskUnreadableTitle">机密无法读取它的密钥</string>
     <string name="secretsBringApproveHere">这次导入会把保存的密钥交给它的程序，所以需要你在已设置为批准机密使用的手机、Mac 或 Windows 电脑 上批准，或在大副所在的电脑上批准。没有运行任何内容。</string>
     <string name="secretsBringCannotEmpty">在来源中为空，因此无法保存。</string>
     <string name="secretsBringCannotNotText">不是文本，因此无法保存。</string>
@@ -5649,6 +5661,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">这台电脑</string>
     <string name="settingsDevicesThisComputerAloneDetail">%1$s 响应后，你的其他设备就会显示。</string>
+    <string name="settingsDevicesTokenGo">开始</string>
+    <string name="settingsDevicesTokenLink">打开链接，登录 Claude，然后复制页面显示的代码。</string>
+    <string name="settingsDevicesTokenNameLabel">Claude 账户的邮箱，用作令牌文件的名称</string>
+    <string name="settingsDevicesTokenNoFolder">这台电脑没有设置令牌文件夹，所以无法添加。</string>
+    <string name="settingsDevicesTokenPaste">粘贴 Claude 页面显示的代码。</string>
+    <string name="settingsDevicesTokenProvider">设置令牌</string>
+    <string name="settingsDevicesTokenTitle">创建设置令牌 %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s 没有设置令牌文件夹，所以无法在那里添加令牌。</string>
+    <string name="settingsDevicesTokenUpdate">请更新 %1$s 上的 Infinitary，才能在那里添加令牌。</string>
     <string name="settingsDevicesTryAgain">重试</string>
     <string name="settingsDevicesTryAgainFailed">无法重试。</string>
     <string name="settingsDevicesTryAgainNamed">再次尝试连接 %1$s</string>
@@ -7839,6 +7860,7 @@
     <string name="uiCardPutEveryCardAside">把所有卡片放到一边</string>
     <string name="uiCardPutEveryCardAsideRest">把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来</string>
     <string name="uiCardRestore">还原卡片</string>
+    <string name="uiCardSnoozedUntil">已推迟到%1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s 张新卡片</item>
     </plurals>
@@ -7903,6 +7925,10 @@
     <string name="uiSlotLow">简单</string>
     <string name="uiSlotMedium">普通</string>
     <string name="uiSlotPremium">顶级</string>
+    <string name="uiSnoozeHour">1 小时</string>
+    <string name="uiSnoozeMenuLabel">将卡片推迟到</string>
+    <string name="uiSnoozeTomorrow">明天</string>
+    <string name="uiSnoozeTonight">今晚</string>
     <string name="uiSubscriptionPinModel">固定模型</string>
     <string name="uiSubscriptionUnpinModel">取消固定模型</string>
     <string name="uiTaskFactsAllDone">全部完成</string>
@@ -8047,6 +8073,7 @@
     <string name="viewSecretsUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里管理机密。</string>
     <string name="viewSignInAnotherUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里切换其他电脑的 Google 账户。</string>
     <string name="viewTrailUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里读取它的操作轨迹。</string>
+    <string name="viewUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里执行此操作。</string>
     <string name="viewWorkAppPlace">这台电脑无法为 %1$s 运行工作：Infinitary 是从磁盘映像或下载文件夹打开的。请把它移到“应用程序”，从那里打开，然后重试。</string>
     <string name="viewWorkBackgroundOff">这台电脑无法为 %1$s 运行工作：Infinitary 不允许在后台运行。在 Mac 上，请在“系统设置” › “通用” › “登录项”中打开它，然后重试。</string>
     <string name="viewWorkFolded">这台电脑的工作：查看原因</string>

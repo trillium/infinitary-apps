@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CardList, CardListHead, rowMark } from "./CardList";
+import { AsideRow, CardList, CardListHead, rowMark } from "./CardList";
 
 const sampleCard = (id: string, title: string): Card => ({
   id,
@@ -145,5 +145,33 @@ describe("CardList title bar", () => {
     button.props.onClick();
     expect(onPutAllAside).toHaveBeenCalledTimes(1);
     expect(onOpen).not.toHaveBeenCalled();
+  });
+});
+
+// Snooze: the put-aside fold names when a snoozed card returns.
+describe("CardList snoozed row", () => {
+  it("says snoozed until beside a snoozed put-aside card", () => {
+    const asleep = {
+      ...sampleCard("c-zz", "Sleeping row"),
+      minimized: true as const,
+      snoozedUntil: Date.now() + 3_600_000,
+    };
+    const html = renderToStaticMarkup(
+      <AsideRow card={asleep} working={false} phone={false} onPress={() => {}} />,
+    );
+    expect(html).toContain("data-list-snoozed");
+    expect(html).toContain("Snoozed until");
+  });
+
+  it("keeps a space between the title and the time on a phone's width", () => {
+    const asleep = {
+      ...sampleCard("c-zy", "Review the snoozed notes"),
+      minimized: true as const,
+      snoozedUntil: Date.now() + 3_600_000,
+    };
+    const html = renderToStaticMarkup(
+      <AsideRow card={asleep} working={false} phone onPress={() => {}} />,
+    );
+    expect(html).toMatch(/data-list-snoozed="" style="[^"]*margin-inline-start:var\(--space-2\)/);
   });
 });

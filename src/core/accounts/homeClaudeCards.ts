@@ -27,6 +27,8 @@ export function startHomeClaudeCards({
   broadcastEvent,
   offerAnswers,
   adoptsSetupTokens,
+  mintsSetupTokens,
+  homeWho,
 }: {
   computerIds: Deps["computerIds"];
   computers: Deps["computers"];
@@ -40,6 +42,8 @@ export function startHomeClaudeCards({
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers?: Deps["offerAnswers"];
   adoptsSetupTokens?: Deps["adoptsSetupTokens"];
+  mintsSetupTokens?: Deps["mintsSetupTokens"];
+  homeWho?: Deps["homeWho"];
 }) {
   const cards = startClaudeAccountCards({
     computerIds,
@@ -65,10 +69,13 @@ export function startHomeClaudeCards({
     cards: supervisor.cards.hostCards,
     offerAnswers,
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
+    ...(mintsSetupTokens ? { mintsSetupTokens } : {}),
+    ...(homeWho ? { homeWho } : {}),
     ticker,
     readFacts: (read) => tasks.readProjection(read),
   });
   supervisor.hostOps.setSetupTokenChosen(cards.tokenChosen);
+  supervisor.hostOps.setSetupTokenMint(cards.mintFor);
   tasks.onChange(cards.tasksChanged);
   return cards;
 }

@@ -25,6 +25,7 @@
   "refuseNoUpdateIsAvailable": "لا يوجد تحديث متاح",
   "refuseNoUpdateIsSavingWorkNow": "لا يوجد تحديث يحفظ العمل الآن",
   "refuseNothingIsBeingFound": "لا يجري البحث عن شيء في هذه البطاقة",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "لا يمكن تأجيل إلا بطاقة مفتوحة",
   "refuseOnlyOneFirstMate": "لا يوجد هنا سوى نائب قبطان واحد",
   "refuseRunbooksFolderOn": "مجلد أدلة التشغيل على {computer}",
   "refuseSecretsIsNotInThisBuild": "الأسرار غير موجودة في هذا الإصدار",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "هذه البطاقة قيد العمل",
   "refuseThisCardTakesNoReply": "هذه البطاقة لا تقبل ردًا",
   "refuseThisIsTheOnlyCard": "هذه البطاقة الوحيدة",
+  "refuseTonightIsOfferedUntil8": "خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً",
   "refuseUpdatesAreOffInThisBuild": "التحديثات متوقفة في هذا الإصدار"
 }

@@ -21,6 +21,14 @@ export function isView(thisMac: ThisMac | null): thisMac is ViewMac {
 }
 
 /**
+ * Whether this app can ask its first mate to snooze a card: its own always does;
+ * a view does only when its home lists `card-snooze` (docs/view.md, "What the cards there read").
+ */
+export function homeTakesSnooze(thisMac: ThisMac | null): boolean {
+  return !isView(thisMac) || thisMac.cardSnooze === true;
+}
+
+/**
  * Whether this app shows a Settings section: all of them where the first mate
  * lives; on a computer that controls another, those a view shows (docs/view.md).
  */
@@ -76,7 +84,7 @@ export function fromHomeWords(mac: ViewMac): string {
 
 /** What this app says of something the first mate there is too old to answer. */
 export function updateThereWords(mac: ViewMac): string {
-  return `Update Infinitary on ${mac.name} to do this from here.`;
+  return m.viewUpdateThere({ mac: mac.name });
 }
 
 /** Whether the first mate there is too old to answer what this version asks of it. */

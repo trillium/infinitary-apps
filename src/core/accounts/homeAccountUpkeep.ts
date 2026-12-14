@@ -59,7 +59,10 @@ export function startHomeAccountUpkeep({
   deviceSetup: Pick<DeviceSetup, "signInsChanged">;
   syncClaudeCards: () => void;
   syncSignInAgain: () => void;
-  claudeCards: { signInEnded: (accountId: string) => void };
+  claudeCards: {
+    signInEnded: (accountId: string) => void;
+    mintEnded: (computer: string | null, name: string, outcome?: string) => void;
+  };
   ticker: Pick<Ticker, "now">;
   quota: Pick<QuotaService, "latest" | "recatalog">;
   firstmate: Pick<FirstmateAgent, "onQuotaRefreshed">;
@@ -99,6 +102,7 @@ export function startHomeAccountUpkeep({
       now: ticker.now,
     }),
     (deviceId, accountId) => claudeCards.signInEnded(accountKey(deviceId, accountId)),
+    (deviceId, name, outcome) => claudeCards.mintEnded(deviceId, name, outcome),
   );
   // The low-frequency liveness sweep (broker refresh posture): a
   // harness-owned auth status read per enabled account on app start and

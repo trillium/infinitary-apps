@@ -1,6 +1,7 @@
 import type { ConnectorServiceView } from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { abilitiesToTick, ConnectorsSectionView } from "./ConnectorsSection";
@@ -20,7 +21,7 @@ const SERVICE: ConnectorServiceView = {
   picks: [],
 };
 
-const HOME = ["connector-allowed", "screens"];
+const HOME = ["connector-allowed", "screens", WINDOW_RUN_SCREENS_CHANGE];
 
 const render = (service: ConnectorServiceView, homeTakesTicks = true, homeChanges = HOME) =>
   renderToStaticMarkup(
@@ -71,6 +72,14 @@ describe("a connected service's ticks", () => {
     const older = render(SERVICE, true, ["connector-allowed"]);
     expect(tickOf(older, "data-connector-ability", "screens")).toBeUndefined();
     expect(tickOf(older, "data-connector-ability", "read")).toContain('checked=""');
+  });
+
+  // window-run-screens.md: a home built before the commands ability refuses its tick, so the window offers none there.
+  it("offers the commands tick only on a home that runs window commands on screens", () => {
+    expect(tickOf(render(SERVICE), "data-connector-ability", "commands")).toBeDefined();
+    const older = render(SERVICE, true, ["connector-allowed", "screens"]);
+    expect(tickOf(older, "data-connector-ability", "commands")).toBeUndefined();
+    expect(tickOf(older, "data-connector-ability", "screens")).toBeDefined();
   });
 });
 

@@ -4,6 +4,7 @@ import {
   HERE_SCREEN,
   IPHONE_SCREEN,
   PHONE_SCREEN_PREFIX,
+  WINDOW_RUN_SCREENS_CHANGE,
   WINDOW_RUN_WORDS,
   type WindowRunResult,
   windowCommandsSchema,
@@ -16,7 +17,7 @@ import { contractChange } from "./connection/contractChanges";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 
 /** A window or phone that takes a run for a target or another screen (`window-run-screens.md`). */
-export const WINDOW_RUN_SCREENS = contractChange("window-run-screens");
+export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 
 /** A computer or phone the first mate is connected to, as a screen names one. */
 export type ScreenDevice = { id: string; name: string; system?: string };

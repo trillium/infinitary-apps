@@ -6,3 +6,6 @@ The result of a run that did not happen may say why: `unknown` for an id or targ
 `inf:keyboard:run-asked` names a run's target in its ask, and a window or phone that lists this change answers a run for any catalog command; a window or phone without it is not asked for a target, and never asked for a screen it does not serve.
 `infinitary-axi window run` and the connector's `window_run` and `window_commands` send them; an older home refuses a request with the extra words, so the words are sent only when a caller names them.
 `inf:window:run` takes a fifth optional word, a dry run: the window says which card button a press command would press, and presses nothing, so a connected program can press it as `choose` does; a window ask may carry five words for it.
+
+A connected service's abilities may hold `commands`, which allows `window_commands` and `window_run`.
+A view whose hello does not list the change reads the services without `commands`, and a window whose home's welcome does not list it offers no `commands` tick.

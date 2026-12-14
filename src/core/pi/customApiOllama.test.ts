@@ -51,6 +51,9 @@ async function ollama(options: Options = {}) {
   const aliases = new Map<string, number>();
   let loaded: { name: string; context_length: number; size: number; size_vram: number } | undefined;
   let chatError = options.chatError;
+  let createHeld: Promise<void> | undefined;
+  let release: (() => void) | undefined;
+  let reached: (() => void) | undefined;
   let answersAs: "ollama" | "plain" | "down" = options.plain ? "plain" : "ollama";
   const base = {
     modelfile: "FROM /models/sha256-original\nPARAMETER temperature 0.7",
@@ -114,6 +117,10 @@ async function ollama(options: Options = {}) {
           });
     }
     if (path === "/api/create") {
+      if (createHeld) {
+        reached?.();
+        await createHeld;
+      }
       aliases.set(String(body.model), (body.parameters as { num_ctx: number }).num_ctx);
       return json({ status: "success" });
     }
@@ -176,6 +183,16 @@ async function ollama(options: Options = {}) {
     port: address.port,
     requests,
     aliases,
+    holdCreate: () => {
+      const held = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      createHeld = held;
+      return new Promise<void>((resolve) => {
+        reached = resolve;
+      });
+    },
+    releaseCreate: () => release?.(),
     answerAs: (next: "ollama" | "plain" | "down") => {
       answersAs = next;
     },
@@ -457,4 +474,17 @@ it("saves that a server answering as something else is not Ollama, and never ask
   api.answerAs("ollama");
   await (await open())("second");
   expect(api.at("/api/version")).toHaveLength(asked);
+});
+
+it("makes a second turn that arrives during the move wait for it instead of refusing it", async () => {
+  const api = await ollama();
+  const { open } = await savedOnChatCompletions(api);
+  api.answerAs("ollama");
+  const held = api.holdCreate();
+  const turn = await open();
+  const first = turn("first");
+  await held;
+  const second = turn("second");
+  api.releaseCreate();
+  await Promise.all([first, second]);
 });

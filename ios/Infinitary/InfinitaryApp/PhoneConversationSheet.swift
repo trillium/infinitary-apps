@@ -94,6 +94,8 @@ struct PhoneConversationSheet: View {
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var position: String?
     @State private var pending: String?
+    /// The round whose reply is ringed for the keyboard: the sheet holds it and the arrows move it (`PhoneLineRing`).
+    @FocusState private var focusedLine: String?
 
     var body: some View {
         NavigationStack {
@@ -143,6 +145,21 @@ struct PhoneConversationSheet: View {
         let model: ObjectIdentifier
     }
 
+    /// The rounds, oldest first, whose reply holds a link: the stops the arrows walk.
+    private var linkedRounds: [String] {
+        model.shown(session.lastTurn).reversed().filter { round in
+            guard let words = round.answer?.text ?? round.reply?.whole else { return false }
+            return !PhoneLinkedLine.items(words, session: session).isEmpty
+        }.map(\.id)
+    }
+
+    private func step(_ by: Int, in linked: [String]) {
+        guard let at = focusedLine.flatMap(linked.firstIndex(of:)) else { return }
+        let next = linked[min(max(at + by, 0), linked.count - 1)]
+        position = next
+        focusedLine = next
+    }
+
     private var everything: some View {
         let rounds = model.shown(session.lastTurn)
         let newestMessage = rounds.first(where: \.sentAsMessage)?.id
@@ -168,7 +185,10 @@ struct PhoneConversationSheet: View {
                     let before = index > 0 ? oldestFirst[index - 1] : nil
                     PhoneConversationRoundView(session: session, round: round, before: before,
                                                working: session.firstmateBusy && round.id == newestMessage,
-                                               openCard: openCard)
+                                               openCard: openCard,
+                                               ring: PhoneLineRing(focus: $focusedLine, id: round.id) { by in
+                                                   step(by, in: linkedRounds)
+                                               })
                         .id(round.id)
                 }
             }
@@ -177,6 +197,10 @@ struct PhoneConversationSheet: View {
         }
         .defaultScrollAnchor(.bottom)
         .scrollPosition(id: $position, anchor: .center)
+        // A keyboard starts on the newest linked reply, nearest the message box, once one has links.
+        .onChange(of: linkedRounds) { _, linked in
+            if focusedLine == nil || !linked.contains(focusedLine ?? "") { focusedLine = linked.last }
+        }
         .onChange(of: rounds.map(\.id)) { _, ids in
             guard let pending, ids.contains(pending) else { return }
             position = pending; self.pending = nil
@@ -259,6 +283,7 @@ private struct PhoneConversationRoundView: View {
     let before: PhoneConversationRound?
     let working: Bool
     let openCard: (String) -> Void
+    let ring: PhoneLineRing
     @State private var showsReplaced = false
 
     var body: some View {
@@ -363,7 +388,7 @@ private struct PhoneConversationRoundView: View {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
             Group {
-                if let words { PhoneLinkedLine(text: words, session: session, open: openCard) }
+                if let words { PhoneLinkedLine(text: words, session: session, open: openCard, ring: ring) }
                 else { Text(PhoneMessages.phoneComposerWorking()) }
             }.font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)

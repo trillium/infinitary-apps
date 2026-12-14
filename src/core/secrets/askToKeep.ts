@@ -716,7 +716,7 @@ export class SecretAsks {
     const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
     if (!owner || !(await this.takesDrops(owner))) return;
     const why = await this.take(key, path);
-    if (why) await this.said(key, why);
+    if (why && !this.saving.has(key)) await this.said(key, why);
   }
 
   /** Reads a file at a path, then removes it once its values are held; returns why it was not taken. */
@@ -745,8 +745,9 @@ export class SecretAsks {
   ): Promise<string | undefined> {
     const ask = this.asks.get(key);
     if (!ask) return SECRET_ASK_CARD_WORDS.gone;
-    // Same step as the held write: a read that began before Save leaves its file for the rescan.
-    if (this.saving.has(key)) return undefined;
+    // Same step as the held write. A window is told to send the file again, so it never
+    // removes a copy whose value was not held; the folder scan keeps its file for later.
+    if (this.saving.has(key)) return SECRET_ASK_CARD_WORDS.dropRefused("changed");
     const base = basename(name);
     const got = dropValues(bytes, base, ask.fields, new Set(this.held.get(key)?.keys()));
     if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);

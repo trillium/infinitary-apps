@@ -6,6 +6,7 @@ import {
   type GatherCardsInput,
 } from "@shared/cardPages";
 import type { Card } from "@shared/cards";
+import { appTool } from "../axi/appToolWords";
 import { cardPageNote } from "./cardPageNote";
 import type { CardPage, CardPageStore } from "./cardPageStore";
 
@@ -74,7 +75,7 @@ export class CardPages {
       // i18n-exempt: served to the model, never shown to a person
       return {
         ok: false,
-        text: "No page made: the captain's private page is not being served yet, so a note could not open it. Show the cards with emit_card for now.",
+        text: `No page made: the captain's private page is not being served yet, so a note could not open it. Show the cards with ${appTool("emit_card")} for now.`,
       };
     }
     const taskId = asker ?? CARD_PAGE_FIRSTMATE_ASKER;
@@ -89,7 +90,7 @@ export class CardPages {
       // i18n-exempt: served to the model, never shown to a person
       return {
         ok: false,
-        text: `No page made: ${refused.map((entry) => `${entry.id} is an unknown card`).join("; ")}. Use the ids emit_card returned, or the ids the tasks tool lists for a card.`,
+        text: `No page made: ${refused.map((entry) => `${entry.id} is an unknown card`).join("; ")}. Use the ids ${appTool("emit_card")} returned, or the ids ${appTool("tasks")} lists for a card.`,
       };
     }
     if (kept.every((id) => this.options.look(id)?.closed)) {

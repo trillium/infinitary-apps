@@ -1,12 +1,5 @@
 {
   "zone": "America/Los_Angeles",
-  "clock": {
-    "hourMs": 3600000,
-    "dayTurnsAt": 4,
-    "tonightAt": 21,
-    "tonightOfferedBefore": 20,
-    "tomorrowAt": 8
-  },
   "cases": [
     {
       "name": "afternoon",

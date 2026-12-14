@@ -1168,9 +1168,6 @@ enum PhoneCardWords {
     static let hour = ${text(catalog.uiSnoozeHour())}
     static let tonight = ${text(catalog.uiSnoozeTonight())}
     static let tomorrow = ${text(catalog.uiSnoozeTomorrow())}
-    static func snoozedUntil(_ when: String) -> String {
-        ${fill(catalog.uiCardSnoozedUntil({ when: "__WHEN__" }), { __WHEN__: "when" })}
-    }
     static let requiredActionsLead = ${text(required.REQUIRED_ACTIONS_LEAD)}
     static let captainStepsLead = ${text(required.CAPTAIN_STEPS_LEAD)}
     static let afterMergeLead = ${text(afterMerge.AFTER_MERGE_LEAD)}
@@ -1320,11 +1317,6 @@ async function phoneCardWordsKotlin(runner: Awaited<ReturnType<typeof openModule
     word("decline", text(leave.DECLINE_LABEL)),
     word("putAside", text(leave.CARD_LEAVE.note.label)),
     word("putAsideRest", text(leave.CARD_LEAVE.note.restWords)),
-    word("snoozeMenu", text(catalog.uiSnoozeMenuLabel())),
-    word("hour", text(catalog.uiSnoozeHour())),
-    word("tonight", text(catalog.uiSnoozeTonight())),
-    word("tomorrow", text(catalog.uiSnoozeTomorrow())),
-    `    fun snoozedUntil(at: String): String = ${fill(catalog.uiCardSnoozedUntil({ when: "__WHEN__" }), { __WHEN__: "at" })}`,
     word("requiredActionsLead", text(required.REQUIRED_ACTIONS_LEAD)),
     word("captainStepsLead", text(required.CAPTAIN_STEPS_LEAD)),
     word("afterMergeLead", text(afterMerge.AFTER_MERGE_LEAD)),
@@ -1442,7 +1434,7 @@ public enum PhoneSnoozeClock {
   );
   keepGenerated(
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneSnooze.generated.json",
-    JSON.stringify({ zone, clock, cases }, null, 2) + "\n",
+    JSON.stringify({ zone, cases }, null, 2) + "\n",
     "node scripts/generate-phone-contract.ts",
   );
 }

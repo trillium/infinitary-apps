@@ -35,8 +35,9 @@ extension PhoneJourney {
         tab("Tasks")
         let row = app.buttons.matching(identifier: "minimized-card").matching(NSPredicate(format: "label == %@", title)).firstMatch
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Snoozed until'")).firstMatch.waitForPresence(timeout: 10),
-                      "The row says when the card returns\n\(app.debugDescription)")
+        let said = NSPredicate { _, _ in (row.value as? String)?.hasPrefix("Snoozed until") == true }
+        XCTAssertEqual(waitForPhonePredicate(said, object: nil, timeout: 10), .completed,
+                       "The row says when the card returns: \(String(describing: row.value))\n\(app.debugDescription)")
         picture("1-tasks-snoozed-until")
         tapOnPhone(row)
         XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), "A tap brings the card back early")

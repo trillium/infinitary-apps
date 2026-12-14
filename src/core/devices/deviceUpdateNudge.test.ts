@@ -263,9 +263,11 @@ describe("the update a click on the computer's card runs", () => {
   const gap = "0.8.4>0.8.3";
 
   function clickHome(
-    update: (
-      options?: { now?: true; packageFallback?: true; connection?: true },
-    ) => Promise<unknown>,
+    update: (options?: {
+      now?: true;
+      packageFallback?: true;
+      connection?: true;
+    }) => Promise<unknown>,
     device: DeviceView = mini,
   ) {
     const raised = new Map<string, { body: string; actions: { effect?: unknown }[] }>();

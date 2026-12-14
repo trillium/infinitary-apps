@@ -6896,6 +6896,7 @@
 "viewSecretsUpdateThere" = "حدّث Infinitary على %1$@ لإدارة الأسرار من هنا.";
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
 "viewTrailUpdateThere" = "حدّث Infinitary على %1$@ لقراءة سجل تفاعلاته من هنا.";
+"viewUpdateThere" = "حدّث Infinitary على %1$@ لتنفيذ هذا من هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
 "viewWorkFolded" = "عمل هذا الحاسوب: اعرف السبب";

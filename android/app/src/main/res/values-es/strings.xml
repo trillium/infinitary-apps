@@ -8098,6 +8098,7 @@
     <string name="viewSecretsUpdateThere">Actualiza Infinitary en %1$s para gestionar Secretos desde aquí.</string>
     <string name="viewSignInAnotherUpdateThere">Actualiza Infinitary en %1$s para cambiar desde aquí la cuenta de Google de otra computadora.</string>
     <string name="viewTrailUpdateThere">Actualiza Infinitary en %1$s para leer su historial de interacciones desde aquí.</string>
+    <string name="viewUpdateThere">Actualiza Infinitary en %1$s para hacer esto desde aquí.</string>
     <string name="viewWorkAppPlace">Esta computadora no puede hacer trabajo para %1$s: Infinitary se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo a Aplicaciones, ábrelo desde allí y vuelve a intentarlo.</string>
     <string name="viewWorkBackgroundOff">Esta computadora no puede hacer trabajo para %1$s: Infinitary no tiene permiso para funcionar en segundo plano. En una Mac, actívalo en Configuración del Sistema › General › Ítems de inicio y vuelve a intentarlo.</string>
     <string name="viewWorkFolded">Trabajo de esta computadora: ver por qué</string>

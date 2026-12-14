@@ -6896,6 +6896,7 @@
 "viewSecretsUpdateThere" = "Atualize o Infinitary em %1$@ para gerenciar Segredos daqui.";
 "viewSignInAnotherUpdateThere" = "Atualize o Infinitary em %1$@ para trocar daqui a conta do Google de outro computador.";
 "viewTrailUpdateThere" = "Atualize o Infinitary em %1$@ para ler o histórico de interações dele daqui.";
+"viewUpdateThere" = "Atualize o Infinitary em %1$@ para fazer isso daqui.";
 "viewWorkAppPlace" = "Este computador não pode fazer trabalho para %1$@: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.";
 "viewWorkBackgroundOff" = "Este computador não pode fazer trabalho para %1$@: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.";
 "viewWorkFolded" = "Trabalho deste computador: ver por quê";

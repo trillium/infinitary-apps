@@ -7141,6 +7141,7 @@ public enum PhoneMessages {
     public static func `viewSecretsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSecretsUpdateThere", [`mac`]) }
     public static func `viewSignInAnotherUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewSignInAnotherUpdateThere", [`mac`]) }
     public static func `viewTrailUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewTrailUpdateThere", [`mac`]) }
+    public static func `viewUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewUpdateThere", [`mac`]) }
     public static func `viewWorkAppPlace`(`home`: String) -> String { PhoneWords.format("viewWorkAppPlace", [`home`]) }
     public static func `viewWorkBackgroundOff`(`home`: String) -> String { PhoneWords.format("viewWorkBackgroundOff", [`home`]) }
     public static func `viewWorkFolded`() -> String { PhoneWords.format("viewWorkFolded", []) }
@@ -14369,6 +14370,7 @@ extension PhoneWords {
         "viewSecretsUpdateThere": ["mac"],
         "viewSignInAnotherUpdateThere": ["mac"],
         "viewTrailUpdateThere": ["mac"],
+        "viewUpdateThere": ["mac"],
         "viewWorkAppPlace": ["home"],
         "viewWorkBackgroundOff": ["home"],
         "viewWorkFolded": [],

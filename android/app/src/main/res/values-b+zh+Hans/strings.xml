@@ -7618,6 +7618,7 @@
     <string name="viewSecretsUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里管理机密。</string>
     <string name="viewSignInAnotherUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里切换其他电脑的 Google 账户。</string>
     <string name="viewTrailUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里读取它的操作轨迹。</string>
+    <string name="viewUpdateThere">请更新 %1$s 上的 Infinitary，才能从这里执行此操作。</string>
     <string name="viewWorkAppPlace">这台电脑无法为 %1$s 运行工作：Infinitary 是从磁盘映像或下载文件夹打开的。请把它移到“应用程序”，从那里打开，然后重试。</string>
     <string name="viewWorkBackgroundOff">这台电脑无法为 %1$s 运行工作：Infinitary 不允许在后台运行。在 Mac 上，请在“系统设置” › “通用” › “登录项”中打开它，然后重试。</string>
     <string name="viewWorkFolded">这台电脑的工作：查看原因</string>

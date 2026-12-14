@@ -6356,6 +6356,7 @@
   {"said":{"m":"viewSecretsUpdateThere","a":{"mac":"‹mac›"}},"words":"Update Infinitary on ‹mac› to manage Secrets from here."},
   {"said":{"m":"viewSignInAnotherUpdateThere","a":{"mac":"‹mac›"}},"words":"Update Infinitary on ‹mac› to switch another computer's Google account from here."},
   {"said":{"m":"viewTrailUpdateThere","a":{"mac":"‹mac›"}},"words":"Update Infinitary on ‹mac› to read its interaction trail from here."},
+  {"said":{"m":"viewUpdateThere","a":{"mac":"‹mac›"}},"words":"Update Infinitary on ‹mac› to do this from here."},
   {"said":{"m":"viewWorkAppPlace","a":{"home":"‹home›"}},"words":"This computer cannot run work for ‹home›: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again."},
   {"said":{"m":"viewWorkBackgroundOff","a":{"home":"‹home›"}},"words":"This computer cannot run work for ‹home›: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again."},
   {"said":{"m":"viewWorkFolded"},"words":"This computer's work: see why"},

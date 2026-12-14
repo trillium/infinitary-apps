@@ -200,7 +200,8 @@ export function questionReadings(body: string): QuestionReading[] {
     for (let up = control.parent; up; up = up.parent) {
       if (up.name?.toLowerCase() !== "fieldset") continue;
       const legend = (up.children ?? []).find(
-        (child) => ELEMENT_TYPES.has(child.type) && (child as ControlNode).name?.toLowerCase() === "legend",
+        (child) =>
+          ELEMENT_TYPES.has(child.type) && (child as ControlNode).name?.toLowerCase() === "legend",
       );
       return legend ? words(legend) : "";
     }

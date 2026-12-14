@@ -627,7 +627,7 @@ A connection whose server answers as Ollama therefore runs on Ollama's native AP
 - **Save's check runs on this path.**
   `check` prepares the alias, then sets the line's sizes from it: context 65,536 and output the typed or listed output cut to 8,192 (`CUSTOM_OLLAMA_OUTPUT`, the first mate's seat's output cap), so Save asks for no typed size and the form takes the sizes back onto the row.
   Wherever a native line is read, checked or run (`limitsOf`), those are its sizes: a size typed, listed or stated by a connection file never replaces them.
-  A preparation stops with the caller's cancel and with the check's four-minute bound.
+  A preparation stops with the caller's cancel; a recheck's also stops at a four-minute bound, reported as a timeout.
   A native reply's usage goes through the same step as on the other protocols, so a count Ollama leaves out stays unknown and the line's price applies; a line that reads no pictures sends the same placeholder words Chat Completions writes for them.
   The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again, and a saved connection's turns go native only when its proofs say so.
   A catalog profile's reasoning levels do not apply: native chat keeps the model's own thinking default, and Find when checking is not run.

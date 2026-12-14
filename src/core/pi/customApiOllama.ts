@@ -14,7 +14,7 @@ import {
   ollamaVersionKeepsPrompt,
   prepareOllama,
 } from "./ollamaProfile";
-import { LOCAL_OUTPUT_TOKENS, ollamaStream } from "./ollamaStream";
+import { endedOutOfRoom, LOCAL_OUTPUT_TOKENS, ollamaStream } from "./ollamaStream";
 import { reportedCounts, reportedCountsOf } from "./usagePresence";
 
 /**
@@ -206,9 +206,8 @@ export async function readCustomApiWithOllama(
   if (message.stopReason === "error" || message.stopReason === "pending") {
     // An oversized prompt is refused, never cut: the session compacts and retries on this.
     if (isContextOverflow(message)) throw new CustomApiError("context-limit");
-    if (!/ran out of room for its answer/.test(message.errorMessage ?? ""))
-      throw new CustomApiError("malformed");
-    // ollamaStream ends a reply on its length limit with an error naming it: read it back: a length stop, as the Pi path reports it.
+    if (!endedOutOfRoom(message)) throw new CustomApiError("malformed");
+    // ollamaStream ends a reply on its length limit with an error naming it: a length stop, as the Pi path reports it.
     message.stopReason = "length";
     delete message.errorMessage;
     const last = events.at(-1);

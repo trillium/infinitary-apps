@@ -506,8 +506,7 @@ export class CustomApiAccountOwner {
       if (draft.ollama && model) {
         ollama = await this.prepareDraftModel(draft, modelId);
         // The line's sizes are the prepared alias's, whatever was typed or listed.
-        model.context = ollama.contextWindow;
-        model.output = Math.min(model.output || CUSTOM_OLLAMA_OUTPUT, CUSTOM_OLLAMA_OUTPUT);
+        Object.assign(model, limitsOf(true, model));
       }
       const candidate = { ...this.candidate(draft, modelId), ...(ollama ? { ollama } : {}) };
       // Find on a line whose model has an exact profile is the person's own
@@ -1482,7 +1481,6 @@ function deniedAnswers(
     exceptionOffered: customApiExceptionAllows(error.addresses),
   };
 }
-/** A draft follows what its server answered; a saved connection, what its checks were made on. */
 /**
  * A native line's sizes are its prepared alias's, which Ollama admits only at
  * this window: a size typed, listed or read from a file never replaces them.
@@ -1498,6 +1496,7 @@ function limitsOf(
   };
 }
 
+/** A draft follows what its server answered; a saved connection, what its checks were made on. */
 function nativeOllama(stored: Stored): boolean {
   return "abort" in stored
     ? (stored as Draft).ollama === true

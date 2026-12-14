@@ -62,7 +62,7 @@ export const ANSWER_PAGE_CSP =
  * A card body's frame: its pictures are the page's own and nothing else loads.
  * Its fields, option rows and buttons are hidden, since the page draws the
  * card's typed questions and buttons itself where they can be pressed, and a
- * copy here would look pressable and send nothing; a question's own words stay.
+ * copy here would look pressable and send nothing; the page draws a question's own words beside its field.
  */
 // i18n-exempt: a policy, not words
 const BODY_CSP = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'";
@@ -70,6 +70,7 @@ const BODY_CSP = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'"
 const BODY_STYLE = `
 :is(input, select, textarea, button, [role="button"]), label:has(input, select, textarea) { display: none !important; }
 fieldset:has(input, select, textarea) { border: 0 !important; padding: 0 !important; margin: 0 !important; }
+fieldset:has(input, select, textarea) > legend { display: none !important; }
 img { max-height: none; }
 `;
 
@@ -125,7 +126,7 @@ iframe.card-body{width:100%;min-height:6rem;border:0;display:block}
 .muted{color:var(--fg-3)}
 .notice{margin:1rem 0;padding:.75rem 1rem;border:1px solid var(--line-1);border-radius:8px;background:var(--bg-2)}
 fieldset{margin:1rem 0;padding:.75rem 1rem;border:1px solid var(--line-1);border-radius:8px}
-legend{font-family:var(--font-mono);font-size:.85em;color:var(--fg-3)}
+legend{font-weight:600;color:var(--fg-1)}
 label{display:block;margin:.25rem 0}
 textarea,input[type=text]{width:100%;box-sizing:border-box;padding:.5rem;font:inherit;color:var(--fg-1);background:var(--bg-0);border:1px solid var(--line-1);border-radius:6px}
 .buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
@@ -185,7 +186,7 @@ function questionMarkup(question: QuestionReading): string {
     inputs.push(
       `<label>${escapeHtml(m.clientAnswerSomethingElse())} <input type="text" name="${escapeHtml(`${FIELD.written}${question.name}`)}"></label>`,
     );
-  return `<fieldset><legend>${escapeHtml(question.name)}${required}</legend>${inputs.join("")}</fieldset>`;
+  return `<fieldset><legend>${escapeHtml(question.prompt || question.name)}${required}</legend>${inputs.join("")}</fieldset>`;
 }
 
 /**

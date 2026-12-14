@@ -188,6 +188,22 @@ describe("what the page shows", () => {
       expect((await fetch(`${good}c/${id}`)).status).toBe(404);
   });
 
+  it("titles each form question with the card's own words, not its control name", async () => {
+    // FORK-474, PERS-25's live check: a help-wanted card showed "lead" and "note".
+    open[0] = card(
+      "card-in",
+      "t-in",
+      '<fieldset><legend>Lead request</legend><label><input type="radio" name="lead" value="yes"> Yes</label></fieldset><label for="note">Anything to change on the poster?</label><textarea id="note" name="note"></textarea>',
+    );
+    const html = await (await fetch(`${await link()}c/card-in`)).text();
+    expect(html).toContain("<legend>Lead request</legend>");
+    expect(html).toContain("<legend>Anything to change on the poster?</legend>");
+    expect(html).not.toContain("<legend>lead</legend>");
+    expect(html).not.toContain("<legend>note</legend>");
+    // The frame hides the card's own legend so only the page's copy beside the field shows.
+    expect(html).toContain("&gt; legend { display: none !important; }");
+  });
+
   it("draws the body in a frame that runs nothing, with the card's typed question and buttons beside it", async () => {
     const good = await link();
     const response = await fetch(`${good}c/card-in`);

@@ -164,6 +164,8 @@ export type QuestionOption = {
  */
 export type QuestionReading = {
   name: string;
+  /** The card's own words for it: its fieldset's legend, else a lone field's label, else empty. */
+  prompt: string;
   kind: string;
   required: boolean;
   writeIn: boolean;
@@ -194,12 +196,24 @@ export function questionReadings(body: string): QuestionReading[] {
       if (up.name?.toLowerCase() === "label") return words(up);
     return "";
   };
+  const legendOf = (control: ControlNode): string => {
+    for (let up = control.parent; up; up = up.parent) {
+      if (up.name?.toLowerCase() !== "fieldset") continue;
+      const legend = (up.children ?? []).find(
+        (child) => ELEMENT_TYPES.has(child.type) && (child as ControlNode).name?.toLowerCase() === "legend",
+      );
+      return legend ? words(legend) : "";
+    }
+    return "";
+  };
   const questions = new Map<string, QuestionReading>();
-  const question = (name: string, kind: string): QuestionReading => {
+  const question = (name: string, kind: string, control: ControlNode): QuestionReading => {
     const known = questions.get(name);
     if (known) return known;
+    const grouped = kind === "radio" || kind === "checkbox";
     const fresh: QuestionReading = {
       name,
+      prompt: legendOf(control) || (grouped ? "" : labelOf(control)),
       kind,
       required: false,
       writeIn: false,
@@ -222,7 +236,7 @@ export function questionReadings(body: string): QuestionReading[] {
         if (attrs.disabled !== undefined) continue;
         const type = tag === "input" ? (attrs.type ?? "text").toLowerCase() : tag;
         if (["submit", "button", "reset", "image", "file"].includes(type)) continue;
-        const entry = question(name, type);
+        const entry = question(name, type, node);
         if (attrs.required !== undefined) entry.required = true;
         if (type === "checkbox" || (type === "select" && attrs.multiple !== undefined))
           entry.multiple = true;

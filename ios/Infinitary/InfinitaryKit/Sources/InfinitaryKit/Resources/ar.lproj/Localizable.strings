@@ -2599,6 +2599,7 @@
 "panelChangeCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
 "panelChangeCrewModelNames" = "إظهار أسماء نماذج الطاقم";
 "panelChangeCrewReasoning" = "مدى تفكير الطاقم";
+"panelChangeCrewSimpleOnly" = "إعداد «أعمال بسيطة فقط» لنموذج";
 "panelChangeCrewSlots" = "نماذج الطاقم";
 "panelChangeCrewSlotsReset" = "إعادة ضبط نماذج الطاقم";
 "panelChangeCrewSpeed" = "سرعة الطاقم";
@@ -5148,6 +5149,10 @@
 "settingsLevelsRemoveAllLine" = "يتوقف عن تولي %1$@ فورًا.";
 "settingsLevelsRemoveAllNone" = "ليس في أي مستوى.";
 "settingsLevelsRemoveFromLevelOnly" = "الإزالة من %1$@ فقط";
+"settingsLevelsSimpleOnly" = "أعمال بسيطة فقط";
+"settingsLevelsSimpleOnlyLabel" = "حصر %1$@ في الأعمال البسيطة";
+"settingsLevelsSimpleOnlyNote" = "يضع هذا النموذج في المستوى «بسيطة» فقط. ترفضه المستويات «عادية» و«صعبة» و«ممتاز»، وتتجاوزه أي مهمة تتراجع إلى «بسيطة». ويظل النموذج المثبّت أو الذي تسمّيه متاحًا.";
+"settingsLevelsSimpleOnlyRefusal" = "تم ضبط %1$@ على «أعمال بسيطة فقط»، لذا يمكن وضعه في «بسيطة» فقط. أوقف «أعمال بسيطة فقط» من لوحته في لوحة النماذج لوضعه في «عادية» أو «صعبة» أو «ممتاز».";
 "settingsLevelsTurnOff" = "إلغاء التثبيت";
 "settingsLevelsTurnOffLabel" = "إلغاء تثبيت %1$@";
 "settingsLevelsUsedAt" = "يتولى %1$@.";

@@ -134,4 +134,18 @@ describe("chip display parts", () => {
       expect(model).toEqual({ providerLabel, label });
     },
   );
+
+  // FORK-471's plan: the board refuses Normal, Hard and Premium for a model kept to Simple, with a reason.
+  it("refuses a drop above Simple for a model kept to simple work, and still allows Simple and Not in use", () => {
+    const kept = { slots: ["low"] as Slot[], simpleOnly: true, label: "Local model" };
+    for (const level of ["medium", "high", "premium"] as const) {
+      expect(dropPlan(kept, "low", level, false)).toEqual({
+        kind: "none",
+        label: m.settingsLevelsSimpleOnlyRefusal({ model: "Local model" }),
+      });
+      expect(dropPlan({ ...kept, slots: [] }, "off", level, false)?.kind).toBe("none");
+    }
+    expect(dropPlan({ ...kept, slots: [] }, "off", "low", false)?.kind).toBe("add");
+    expect(dropPlan(kept, "low", "off", false)?.kind).toBe("remove-all");
+  });
 });

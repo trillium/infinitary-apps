@@ -21,6 +21,7 @@
   "panelChangeCrewGrouping": "クルーのアニメーションをプロジェクトごとにまとめる",
   "panelChangeCrewModelNames": "クルーのモデル名を表示",
   "panelChangeCrewReasoning": "クルーの思考の深さ",
+  "panelChangeCrewSimpleOnly": "モデルの「簡単な作業のみ」設定",
   "panelChangeCrewSlots": "クルーのモデル",
   "panelChangeCrewSlotsReset": "クルーのモデルをリセット",
   "panelChangeCrewSpeed": "クルーの速度",

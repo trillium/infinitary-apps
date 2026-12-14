@@ -1231,3 +1231,49 @@ describe("taking turns among models no allowance is read for (INF-3782)", () => 
     expect(pinned.decidedBy).toBe("pin");
   });
 });
+
+describe("route - a model kept to simple work (docs/routing.md, 'Simple work only')", () => {
+  const free = { provider: "fm-custom-0123456789abcdef", id: "gemma-free" };
+  const paid = { provider: "xai", id: "grok-4.5" };
+  const keptAtSimple: SlottedRef[] = [{ ...free, slot: "low", simpleOnly: true }];
+  const run = (bucket: "premium" | "high" | "medium" | "low", slottedRefs: SlottedRef[]) =>
+    route({ catalog, available: [paid, free], slotted: slottedRefs, pins: [], bucket });
+
+  it("serves a Simple request", () => {
+    expect(run("low", keptAtSimple).choice).toEqual(free);
+  });
+
+  it("is skipped when a Normal or Premium request falls to Simple, and the record says so", () => {
+    for (const bucket of ["medium", "premium"] as const) {
+      const decision = run(bucket, keptAtSimple);
+      expect(decision.choice, bucket).toBeUndefined();
+      expect(decision.reasons).toContain(
+        `skipped ${free.provider}/${free.id}: kept to simple work, and this ${bucket} request fell to simple`,
+      );
+    }
+  });
+
+  it("falls to a catalog model kept to simple work no differently: skipped, never picked", () => {
+    const decision = run("medium", [{ ...paid, slot: "low", simpleOnly: true }]);
+    expect(decision.choice).toBeUndefined();
+    expect(decision.candidates.find((fact) => fact.model === paid.id)?.status).toBe(
+      "skipped: kept to simple work",
+    );
+  });
+
+  it("falls to a model not kept to simple work at the same level", () => {
+    expect(run("medium", [{ ...free, slot: "low" }]).choice).toEqual(free);
+  });
+
+  it("lets a pin reach it from any request", () => {
+    const decision = route({
+      catalog,
+      available: [paid, free],
+      slotted: keptAtSimple,
+      pins: [free],
+      bucket: "high",
+    });
+    expect(decision.choice).toEqual(free);
+    expect(decision.decidedBy).toBe("pin");
+  });
+});

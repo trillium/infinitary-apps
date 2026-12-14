@@ -76,6 +76,7 @@ export function ModelsSection({
   onSetSlotMembership,
   onSetReasoning,
   onSetSpeed,
+  onSetSimpleOnly,
   onResetSlots,
   onSetDecisions,
   onSetDecisionKey,
@@ -100,6 +101,7 @@ export function ModelsSection({
    */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  onSetSimpleOnly?: (key: string, on: boolean) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
   onResetSlots: () => void;
   /** The row, never a key. */
@@ -241,6 +243,7 @@ export function ModelsSection({
             onSetSlotMembership={onSetSlotMembership}
             onSetReasoning={onSetReasoning}
             onSetSpeed={onSetSpeed}
+            onSetSimpleOnly={onSetSimpleOnly}
           />
           {decisions && slots && (
             <DecisionsGroup

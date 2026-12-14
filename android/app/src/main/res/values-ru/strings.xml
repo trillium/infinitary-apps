@@ -3219,6 +3219,7 @@
     <string name="panelChangeCrewGrouping">Группировать анимацию экипажа по проектам</string>
     <string name="panelChangeCrewModelNames">Показывать названия моделей экипажа</string>
     <string name="panelChangeCrewReasoning">Глубина рассуждений экипажа</string>
+    <string name="panelChangeCrewSimpleOnly">Настройка «Только простая работа» для модели</string>
     <string name="panelChangeCrewSlots">Модели экипажа</string>
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
     <string name="panelChangeCrewSpeed">Скорость экипажа</string>
@@ -6332,6 +6333,10 @@
     <string name="settingsLevelsRemoveAllLine">Модель сразу перестанет брать %1$s.</string>
     <string name="settingsLevelsRemoveAllNone">Модель не стоит ни на одном уровне.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Убрать только отсюда (%1$s)</string>
+    <string name="settingsLevelsSimpleOnly">Только простая работа</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Ограничить %1$s простой работой</string>
+    <string name="settingsLevelsSimpleOnlyNote">Размещает эту модель только на уровне «Простая». Уровни «Обычная», «Сложная» и «Премиум» её отклоняют, а запрос, упавший на «Простую», её пропускает. Закреплённая или названная вами модель по-прежнему доступна.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">Для %1$s включено «Только простая работа», поэтому она может быть только на уровне «Простая». Чтобы поставить её на «Обычная», «Сложная» или «Премиум», выключите «Только простая работа» в её панели на доске моделей.</string>
     <string name="settingsLevelsTurnOff">Открепить</string>
     <string name="settingsLevelsTurnOffLabel">Открепить %1$s</string>
     <string name="settingsLevelsUsedAt">Берёт %1$s.</string>

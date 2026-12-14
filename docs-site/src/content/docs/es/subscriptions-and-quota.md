@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -295,6 +297,13 @@ Cada modelo que agregas desde la lista toma los tamaños de contexto y de salida
 Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamiento los indica en el catálogo ofrece **Usar estos tamaños**, que rellena ambos para que los cambies; los límites de tu servidor pueden ser menores que los del catálogo.
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.
+
+### Limitar un modelo al trabajo simple {#keeping-a-model-to-simple-work}
+
+Activa **Solo trabajo simple** en la línea de un modelo dentro de su conexión, o en su panel del tablero **Modelos**, para limitarlo a tus tareas más sencillas, como un modelo gratuito en tu propio ordenador.
+El tablero lo coloca entonces solo en **Simple** y lo rechaza en **Normal**, **Difícil** y **Premium**, indicando dónde desactivarlo.
+Cuando una tarea **Normal** o **Premium** cae a **Simple**, tu tripulación omite ese modelo; un modelo que fijes o nombres sigue llegando a él.
+Desactívalo en cualquiera de los dos sitios para volver a colocar el modelo donde quieras.
 
 ### Los certificados de tu organización {#your-organizations-certificates}
 

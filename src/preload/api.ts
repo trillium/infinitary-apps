@@ -715,6 +715,10 @@ export function createApi(
         readableRequest("inf:models:slots:set", () =>
           invoke("inf:models:slots:set", key, slot, on),
         ),
+      setSimpleOnly: (key, on) =>
+        readableRequest("inf:models:simple-only:set", () =>
+          invoke("inf:models:simple-only:set", key, on),
+        ),
       setSpeed: (key, speed) =>
         readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
       setReasoning: (key, slot, level) =>

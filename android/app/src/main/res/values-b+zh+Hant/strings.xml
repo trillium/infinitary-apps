@@ -2910,6 +2910,7 @@
     <string name="panelChangeCrewGrouping">按專案分組船員動畫</string>
     <string name="panelChangeCrewModelNames">顯示船員的模型名稱</string>
     <string name="panelChangeCrewReasoning">船員的思考深度</string>
+    <string name="panelChangeCrewSimpleOnly">模型的「僅限簡單工作」設定</string>
     <string name="panelChangeCrewSlots">船員的模型</string>
     <string name="panelChangeCrewSlotsReset">重設船員的模型</string>
     <string name="panelChangeCrewSpeed">船員的速度</string>
@@ -5741,6 +5742,10 @@
     <string name="settingsLevelsRemoveAllLine">立即停止處理%1$s。</string>
     <string name="settingsLevelsRemoveAllNone">它不在任何等級中。</string>
     <string name="settingsLevelsRemoveFromLevelOnly">只從 %1$s 移除</string>
+    <string name="settingsLevelsSimpleOnly">僅限簡單工作</string>
+    <string name="settingsLevelsSimpleOnlyLabel">將 %1$s 限定為簡單工作</string>
+    <string name="settingsLevelsSimpleOnlyNote">僅把此模型放在「簡單」。「普通」「困難」「頂級」會拒絕它，退回到「簡單」的請求也會略過它。已置頂或你指定名稱的模型仍可使用它。</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s 已設為僅限簡單工作，只能放在「簡單」。要放到「普通」「困難」或「頂級」，請在模型看板的該模型面板中關閉「僅限簡單工作」。</string>
     <string name="settingsLevelsTurnOff">取消釘選</string>
     <string name="settingsLevelsTurnOffLabel">取消釘選 %1$s</string>
     <string name="settingsLevelsUsedAt">處理%1$s。</string>

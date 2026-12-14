@@ -2599,6 +2599,7 @@
 "panelChangeCrewGrouping" = "Группировать анимацию экипажа по проектам";
 "panelChangeCrewModelNames" = "Показывать названия моделей экипажа";
 "panelChangeCrewReasoning" = "Глубина рассуждений экипажа";
+"panelChangeCrewSimpleOnly" = "Настройка «Только простая работа» для модели";
 "panelChangeCrewSlots" = "Модели экипажа";
 "panelChangeCrewSlotsReset" = "Сбросить модели экипажа";
 "panelChangeCrewSpeed" = "Скорость экипажа";
@@ -5148,6 +5149,10 @@
 "settingsLevelsRemoveAllLine" = "Модель сразу перестанет брать %1$@.";
 "settingsLevelsRemoveAllNone" = "Модель не стоит ни на одном уровне.";
 "settingsLevelsRemoveFromLevelOnly" = "Убрать только отсюда (%1$@)";
+"settingsLevelsSimpleOnly" = "Только простая работа";
+"settingsLevelsSimpleOnlyLabel" = "Ограничить %1$@ простой работой";
+"settingsLevelsSimpleOnlyNote" = "Размещает эту модель только на уровне «Простая». Уровни «Обычная», «Сложная» и «Премиум» её отклоняют, а запрос, упавший на «Простую», её пропускает. Закреплённая или названная вами модель по-прежнему доступна.";
+"settingsLevelsSimpleOnlyRefusal" = "Для %1$@ включено «Только простая работа», поэтому она может быть только на уровне «Простая». Чтобы поставить её на «Обычная», «Сложная» или «Премиум», выключите «Только простая работа» в её панели на доске моделей.";
 "settingsLevelsTurnOff" = "Открепить";
 "settingsLevelsTurnOffLabel" = "Открепить %1$@";
 "settingsLevelsUsedAt" = "Берёт %1$@.";

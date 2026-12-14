@@ -2599,6 +2599,7 @@
 "panelChangeCrewGrouping" = "Crew-Animation nach Projekt gruppieren";
 "panelChangeCrewModelNames" = "Modellnamen der Crew anzeigen";
 "panelChangeCrewReasoning" = "Wie gründlich die Crew nachdenkt";
+"panelChangeCrewSimpleOnly" = "Die Einstellung „Nur einfache Arbeit“ eines Modells";
 "panelChangeCrewSlots" = "Modelle der Crew";
 "panelChangeCrewSlotsReset" = "Modelle der Crew zurücksetzen";
 "panelChangeCrewSpeed" = "Tempo der Crew";
@@ -5148,6 +5149,10 @@
 "settingsLevelsRemoveAllLine" = "Es übernimmt sofort keine %1$@ mehr.";
 "settingsLevelsRemoveAllNone" = "Es ist in keiner Stufe.";
 "settingsLevelsRemoveFromLevelOnly" = "Nur aus %1$@ entfernen";
+"settingsLevelsSimpleOnly" = "Nur einfache Arbeit";
+"settingsLevelsSimpleOnlyLabel" = "%1$@ auf einfache Arbeit beschränken";
+"settingsLevelsSimpleOnlyNote" = "Setzt dieses Modell nur auf Einfach. Normal, Schwer und Premium lehnen es ab, und eine Anfrage, die auf Einfach zurückfällt, überspringt es. Ein Anheften oder ein von Ihnen genanntes Modell erreicht es weiterhin.";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ ist auf „Nur einfache Arbeit“ gesetzt und kann daher nur auf Einfach stehen. Schalten Sie „Nur einfache Arbeit“ im Bereich des Modells auf der Modelltafel aus, um es auf Normal, Schwer oder Premium zu setzen.";
 "settingsLevelsTurnOff" = "Nicht mehr anheften";
 "settingsLevelsTurnOffLabel" = "%1$@ nicht mehr anheften";
 "settingsLevelsUsedAt" = "Übernimmt %1$@.";

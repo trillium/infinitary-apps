@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -295,6 +297,13 @@ Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ c�
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
+
+### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
+
+Bật **Chỉ việc đơn giản** ở dòng của mô hình trong kết nối của nó, hoặc trong bảng của mô hình trên bảng **Mô hình**, để chỉ dùng nó cho các việc đơn giản nhất, chẳng hạn mô hình miễn phí trên máy của bạn.
+Bảng khi đó chỉ đặt mô hình này ở **Đơn giản** và từ chối **Thường**, **Khó** và **Cao cấp** cho nó, đồng thời nói nơi tắt công tắc.
+Khi một việc **Thường** hoặc **Cao cấp** rơi xuống **Đơn giản**, thủy thủ đoàn bỏ qua mô hình này; mô hình bạn ghim hoặc nêu tên vẫn dùng được.
+Tắt ở một trong hai nơi để lại đặt mô hình ở bất cứ đâu.
 
 ### Chứng chỉ của tổ chức bạn {#your-organizations-certificates}
 

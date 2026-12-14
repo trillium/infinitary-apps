@@ -1,0 +1,26 @@
+# Secrets says which state its storage is in and what repairs it
+
+- Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
+- Commits: `de7d2f453`
+- Upstream change: none
+- Present in the tree: `src/core/secrets/storageState.ts` `src/core/secrets/commandWords.ts`
+
+## What
+
+A crewmate's Secrets `list` answers a typed storage state beside the list (`open`, `locked`, `key-unreadable` or `opening`; `SecretsStorageState`), with words naming the repair Settings, Secrets offers (`SECRETS_STORAGE_WORDS`) whenever the state is not `open`. `check` and `inject` answer the same state beside `unavailable` when storage is the cause, and `show` answers it in place of a bare `unavailable`. A bring on a locked store raises its card with Unlock; a bring or an ask on a store whose key cannot be read answers the repair, and the ask's card offers Check again and no Save. A command still waiting on the store's opening after 20 seconds (`STORAGE_OPENING_MS`) answers `opening` and begins nothing. A task on a computer that runs work reads the home's state and repair words through the optional `storage` and `storageHelp` of the `inf:work:secrets` answer (contract change `secrets-storage-state`); a home from before it sends neither, and its list then claims no state.
+
+## Why
+
+A locked or unreadable store listed nothing, which read as nothing kept, and a command waiting on the store's opening ran out its minute with no answer.
+
+## Where it lives
+
+src/core/secrets (storageState, commandWords, bring, askToKeep, settings, asks, requests, wiring), src/core/axi/channel.ts and secretsCommands.ts, src/core/helper (toolCallbacks, secretUses, sessionHost), src/core/orchestrator/crewToolHooks.ts, src/core/placed/placedCallbacks.ts, src/shared/secrets.ts and workSecrets.ts, src/shared/contract-changes/secrets-storage-state.md, docs/secrets.md, and the tests storageState.test.ts, secretsStorageList.test.ts and secretsCommandStorage.test.ts
+
+## Checked against upstream
+
+Upstream main 260ee2de9 and v0.8.18 have no `storageState.ts`, `key-unreadable` or `secrets-storage-state`; their credential adapters answer `locked` inside the store, but a crewmate's list carries no state. Upstream's commits since the recorded sync point in the same files are 9e9bfe8b4 (bring kept keys and keep receipts on a computer that runs work: bring.ts, secretUses.ts, workSecrets.ts), 7426362de and 60bfb9487 (settings.ts and secrets.ts), d4ad4f403 and ad93d9a04 (secrets.ts), and aaed26178, 1cc6bc21b and a85508599 (channel.ts); none answers a storage state.
+
+## For the merge
+
+Keep. Through a conflict in bring.ts, secretUses.ts or workSecrets.ts with 9e9bfe8b4, keep upstream's kept-key bring on a computer that runs work and add the optional `storage` and `storageHelp` to its answer beside it.

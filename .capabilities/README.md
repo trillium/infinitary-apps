@@ -57,6 +57,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
+| [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 
 ## How it was checked
 

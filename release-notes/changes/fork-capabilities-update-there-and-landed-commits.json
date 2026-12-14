@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-update-there-and-landed-commits",
+      "reason": "Adds .capabilities entries for five squash-landed fork commits (the update-there words in the window's language, the shared ACP client, reply card tiles, setup tokens made on any computer and card snooze) so the fork's ledger checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

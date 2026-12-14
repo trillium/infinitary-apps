@@ -16,12 +16,7 @@ import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
-import {
-  type CardSearchRow,
-  cardSearchRefusal,
-  cardSearchRows,
-  searchableCard,
-} from "./cardSearchRows";
+import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";

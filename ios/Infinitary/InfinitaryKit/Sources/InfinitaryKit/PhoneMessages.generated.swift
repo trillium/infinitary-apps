@@ -5072,6 +5072,7 @@ public enum PhoneMessages {
     public static func `secretsAskDropShow`() -> String { PhoneWords.format("secretsAskDropShow", []) }
     public static func `secretsAskDropTarget`() -> String { PhoneWords.format("secretsAskDropTarget", []) }
     public static func `secretsAskDropTemplate`() -> String { PhoneWords.format("secretsAskDropTemplate", []) }
+    public static func `secretsAskDropTemplateSaved`(`name`: String) -> String { PhoneWords.format("secretsAskDropTemplateSaved", [`name`]) }
     public static func `secretsAskDropTitle`() -> String { PhoneWords.format("secretsAskDropTitle", []) }
     public static func `secretsAskDropTooLarge`() -> String { PhoneWords.format("secretsAskDropTooLarge", []) }
     public static func `secretsAskDropWaits`() -> String { PhoneWords.format("secretsAskDropWaits", []) }
@@ -14198,6 +14199,7 @@ extension PhoneWords {
         "secretsAskDropShow": [],
         "secretsAskDropTarget": [],
         "secretsAskDropTemplate": [],
+        "secretsAskDropTemplateSaved": ["name"],
         "secretsAskDropTitle": [],
         "secretsAskDropTooLarge": [],
         "secretsAskDropWaits": [],

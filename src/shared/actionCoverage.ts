@@ -724,6 +724,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "Shows the Kept working files folder on the first mate's computer whose window asked",
   ],
+  "inf:app:save-secret-template": [
+    "window",
+    "Saves an ask card's template into the Downloads of the computer whose window asked",
+  ],
   "inf:app:remove-dropped-file": [
     "window",
     "Removes the file a window sent to the first mate's computer, on the computer whose window asked",

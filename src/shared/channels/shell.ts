@@ -113,6 +113,13 @@ export const shellChannels = {
     request: z.tuple([z.string().min(1).max(64)]),
     response: okSchema,
   },
+  // An ask card's template, saved into Downloads by the host on Save template.
+  "inf:app:save-secret-template": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: z.object({ savedAs: z.string() }),
+  },
   // The captain's own copy of a file a window sent as bytes to the first mate's
   // computer, removed on the window's computer once the home answers taken.
   "inf:app:remove-dropped-file": {

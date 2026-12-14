@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Show drop folder";
 "secretsAskDropTarget" = "Drop a file here";
 "secretsAskDropTemplate" = "Save template";
+"secretsAskDropTemplateSaved" = "Saved %1$@ in Downloads.";
 "secretsAskDropTitle" = "Or answer with a file";
 "secretsAskDropTooLarge" = "Infinitary did not take that file: it is larger than 8 MiB.";
 "secretsAskDropWaits" = "Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.";

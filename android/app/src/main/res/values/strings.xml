@@ -5682,6 +5682,7 @@
     <string name="secretsAskDropShow">Show drop folder</string>
     <string name="secretsAskDropTarget">Drop a file here</string>
     <string name="secretsAskDropTemplate">Save template</string>
+    <string name="secretsAskDropTemplateSaved">Saved %1$s in Downloads.</string>
     <string name="secretsAskDropTitle">Or answer with a file</string>
     <string name="secretsAskDropTooLarge">Infinitary did not take that file: it is larger than 8 MiB.</string>
     <string name="secretsAskDropWaits">Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.</string>

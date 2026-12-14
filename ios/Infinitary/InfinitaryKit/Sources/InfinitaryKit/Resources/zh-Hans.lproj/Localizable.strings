@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "显示投放文件夹";
 "secretsAskDropTarget" = "将文件拖到这里";
 "secretsAskDropTemplate" = "保存模板";
+"secretsAskDropTemplateSaved" = "已将 %1$@ 保存到“下载”。";
 "secretsAskDropTitle" = "或用文件回答";
 "secretsAskDropTooLarge" = "Infinitary 没有接收该文件：它超过 8 MiB。";
 "secretsAskDropWaits" = "密钥存储未打开，因此 Infinitary 没有读取任何内容。请先打开，再次拖入文件。";

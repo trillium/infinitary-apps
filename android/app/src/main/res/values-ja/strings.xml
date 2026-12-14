@@ -5479,6 +5479,7 @@
     <string name="secretsAskDropShow">ドロップフォルダを表示</string>
     <string name="secretsAskDropTarget">ここにファイルをドロップ</string>
     <string name="secretsAskDropTemplate">テンプレートを保存</string>
+    <string name="secretsAskDropTemplateSaved">%1$s をダウンロードに保存しました。</string>
     <string name="secretsAskDropTitle">またはファイルで回答</string>
     <string name="secretsAskDropTooLarge">Infinitary はこのファイルを受け取りませんでした。8 MiB を超えています。</string>
     <string name="secretsAskDropWaits">シークレットの保管場所が開いていないため、何も読み取りませんでした。開いてから、もう一度ドロップしてください。</string>

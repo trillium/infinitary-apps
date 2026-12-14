@@ -6088,6 +6088,7 @@
     <string name="secretsAskDropShow">Показать папку для файлов</string>
     <string name="secretsAskDropTarget">Сбросьте файл сюда</string>
     <string name="secretsAskDropTemplate">Сохранить шаблон</string>
+    <string name="secretsAskDropTemplateSaved">%1$s сохранён в «Загрузках».</string>
     <string name="secretsAskDropTitle">Или ответить файлом</string>
     <string name="secretsAskDropTooLarge">Infinitary не взял файл: он больше 8 МиБ.</string>
     <string name="secretsAskDropWaits">Хранилище секретов не открыто, поэтому Infinitary ничего не прочитал. Откройте его и сбросьте файл снова.</string>

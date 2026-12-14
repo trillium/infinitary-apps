@@ -5072,6 +5072,7 @@ object PhoneMessages {
     fun `secretsAskDropShow`(): String = PhoneWords.format("secretsAskDropShow", listOf())
     fun `secretsAskDropTarget`(): String = PhoneWords.format("secretsAskDropTarget", listOf())
     fun `secretsAskDropTemplate`(): String = PhoneWords.format("secretsAskDropTemplate", listOf())
+    fun `secretsAskDropTemplateSaved`(`name`: String): String = PhoneWords.format("secretsAskDropTemplateSaved", listOf(`name`))
     fun `secretsAskDropTitle`(): String = PhoneWords.format("secretsAskDropTitle", listOf())
     fun `secretsAskDropTooLarge`(): String = PhoneWords.format("secretsAskDropTooLarge", listOf())
     fun `secretsAskDropWaits`(): String = PhoneWords.format("secretsAskDropWaits", listOf())

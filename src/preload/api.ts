@@ -1143,6 +1143,10 @@ export function createApi(
       keepFile: (input) => invoke("inf:secrets:keep-file", input),
       openDrop: (pass) =>
         readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
+      saveTemplate: (pass) =>
+        readableRequest("inf:app:save-secret-template", () =>
+          invoke("inf:app:save-secret-template", pass),
+        ),
       removeCopy: (file) =>
         readableRequest("inf:app:remove-dropped-file", () => {
           // Only a file the person handed to this window has a path to remove.

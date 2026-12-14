@@ -304,6 +304,7 @@ export const REQUEST_COPY = {
   },
   "inf:retention:kept-files:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:retention:kept-files:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:app:save-secret-template": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:app:remove-dropped-file": { fallback: m.secretsAskDropNotRemoved(), prefix: "" },
   "inf:app:open-secret-drop": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
   "inf:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },

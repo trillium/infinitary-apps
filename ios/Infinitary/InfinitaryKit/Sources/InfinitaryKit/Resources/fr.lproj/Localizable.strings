@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Afficher le dossier de dépôt";
 "secretsAskDropTarget" = "Déposez un fichier ici";
 "secretsAskDropTemplate" = "Enregistrer le modèle";
+"secretsAskDropTemplateSaved" = "%1$@ enregistré dans Téléchargements.";
 "secretsAskDropTitle" = "Ou répondre avec un fichier";
 "secretsAskDropTooLarge" = "Infinitary n'a pas pris ce fichier : il dépasse 8 Mio.";
 "secretsAskDropWaits" = "Le stockage des secrets n'est pas ouvert : Infinitary n'a rien lu. Ouvrez-le, puis déposez de nouveau le fichier.";

@@ -138922,6 +138922,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save template`;
   }
+  function secretsAskDropTemplateSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم حفظ ${name} في التنزيلات.`;
+      case "de":
+        return `${name} in Downloads gespeichert.`;
+      case "es":
+        return `Se guardó ${name} en Descargas.`;
+      case "fr":
+        return `${name} enregistré dans Téléchargements.`;
+      case "ja":
+        return `${name} をダウンロードに保存しました。`;
+      case "ko":
+        return `${name}을(를) 다운로드에 저장했습니다.`;
+      case "pt-BR":
+        return `${name} salvo em Downloads.`;
+      case "ru":
+        return `${name} сохранён в «Загрузках».`;
+      case "vi":
+        return `Đã lưu ${name} vào Tải xuống.`;
+      case "zh-Hans":
+        return `已将 ${name} 保存到“下载”。`;
+      case "zh-Hant":
+        return `已將 ${name} 儲存到「下載」。`;
+      case "en-XA":
+        return `[Šáṽéð ${name} îñ Ðöŵñļöáðš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved ‬${name}‮ in Downloads.‬`;
+    }
+    return `Saved ${name} in Downloads.`;
+  }
   function secretsAskDropTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -284620,6 +284652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskDropShow,
     secretsAskDropTarget,
     secretsAskDropTemplate,
+    secretsAskDropTemplateSaved,
     secretsAskDropTitle,
     secretsAskDropTooLarge,
     secretsAskDropWaits,
@@ -292306,6 +292339,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskDropShow": [],
     "secretsAskDropTarget": [],
     "secretsAskDropTemplate": [],
+    "secretsAskDropTemplateSaved": ["name"],
     "secretsAskDropTitle": [],
     "secretsAskDropTooLarge": [],
     "secretsAskDropWaits": [],

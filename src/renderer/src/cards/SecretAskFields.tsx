@@ -217,13 +217,12 @@ function DropStrip({
     }
   };
   const saveTemplate = async () => {
-    const answer = await window.infinitary.secrets.keepFile({ pass: drop.pass, template: true });
-    if (!answer.template) return;
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([answer.template], { type: "text/plain" }));
-    link.download = "secrets-template.env";
-    link.click();
-    URL.revokeObjectURL(link.href);
+    try {
+      const saved = await window.infinitary.secrets.saveTemplate(drop.pass);
+      setSaid(words.dropTemplateSaved(saved.savedAs));
+    } catch {
+      setSaid(words.dropRefused("changed"));
+    }
   };
   const button: React.CSSProperties = {
     font: "inherit",

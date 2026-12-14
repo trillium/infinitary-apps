@@ -6494,6 +6494,7 @@
     <string name="secretsAskDropShow">إظهار مجلد الإفلات</string>
     <string name="secretsAskDropTarget">أفلت ملفًا هنا</string>
     <string name="secretsAskDropTemplate">حفظ القالب</string>
+    <string name="secretsAskDropTemplateSaved">تم حفظ %1$s في التنزيلات.</string>
     <string name="secretsAskDropTitle">أو أجب بملف</string>
     <string name="secretsAskDropTooLarge">لم يأخذ Infinitary الملف: حجمه أكبر من 8 ميبيبايت.</string>
     <string name="secretsAskDropWaits">مخزن الأسرار غير مفتوح، لذا لم يقرأ Infinitary شيئًا. افتحه ثم أفلت الملف مرة أخرى.</string>

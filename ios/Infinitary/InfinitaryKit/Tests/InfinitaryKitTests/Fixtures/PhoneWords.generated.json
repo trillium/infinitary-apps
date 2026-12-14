@@ -4008,6 +4008,7 @@
   {"said":{"m":"secretsAskDropShow"},"words":"Show drop folder"},
   {"said":{"m":"secretsAskDropTarget"},"words":"Drop a file here"},
   {"said":{"m":"secretsAskDropTemplate"},"words":"Save template"},
+  {"said":{"m":"secretsAskDropTemplateSaved","a":{"name":"‹name›"}},"words":"Saved ‹name› in Downloads."},
   {"said":{"m":"secretsAskDropTitle"},"words":"Or answer with a file"},
   {"said":{"m":"secretsAskDropTooLarge"},"words":"Infinitary did not take that file: it is larger than 8 MiB."},
   {"said":{"m":"secretsAskDropWaits"},"words":"Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again."},

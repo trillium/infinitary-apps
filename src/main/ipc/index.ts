@@ -473,6 +473,23 @@ export function registerIpc(options: IpcOptions): void {
     return { ok: true as const };
   });
 
+  handleInvoke("inf:app:save-secret-template", rendererSource, async (_event, pass) => {
+    // The host writes the template the core drew, into this computer's Downloads,
+    // so the window needs no browser download.
+    const answer = (await shell.dispatch("inf:secrets:keep-file", [{ pass, template: true }])) as {
+      template?: string;
+      words?: string;
+    };
+    if (!answer.template) throw new Error(answer.words ?? "This ask is no longer waiting.");
+    const saved = await saveBytesIntoDownloads({
+      folder: app.getPath("downloads"),
+      name: "secrets-template.env",
+      data: Buffer.from(answer.template),
+      mark: markDownload,
+    });
+    return { savedAs: saved.savedAs };
+  });
+
   handleInvoke("inf:app:remove-dropped-file", rendererSource, async (_event, path) => {
     await removeDroppedFile(path);
     return { ok: true as const };

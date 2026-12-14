@@ -4863,6 +4863,7 @@
 "secretsAskDropShow" = "Ablageordner zeigen";
 "secretsAskDropTarget" = "Datei hier ablegen";
 "secretsAskDropTemplate" = "Vorlage sichern";
+"secretsAskDropTemplateSaved" = "%1$@ in Downloads gespeichert.";
 "secretsAskDropTitle" = "Oder mit einer Datei antworten";
 "secretsAskDropTooLarge" = "Infinitary hat die Datei nicht übernommen: Sie ist größer als 8 MiB.";
 "secretsAskDropWaits" = "Der Geheimnisspeicher ist nicht geöffnet, daher hat Infinitary nichts gelesen. Öffne ihn und lege die Datei erneut ab.";

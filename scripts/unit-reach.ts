@@ -658,6 +658,12 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path === "src/core/batches/merge.ts",
     readers: ["src/core/orchestrator/ownBatchesWords.test.ts"],
   },
+  // A Mac's download instructions run under tests/helpers/computerUpdateWorld.ts, three
+  // hops from the test whose one subject is the stat they count with.
+  {
+    owns: (path) => path === "src/core/devices/remoteDownload.ts",
+    readers: ["src/core/devices/macDownloadOwnStat.test.ts"],
+  },
   // An update over the connection runs under tests/helpers/computerUpdateWorld.ts,
   // three hops from the tests that drive it through Computers.update.
   {

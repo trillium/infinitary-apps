@@ -554,7 +554,13 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
                 "--until": until,
                 "--limit": limit,
                 "--cursor": answer.next,
-              }).flatMap(([name, value]) => (value === undefined ? [] : [`${name} ${value}`])),
+              }).flatMap(([name, value]) =>
+                value === undefined
+                  ? []
+                  : [
+                      `${name} ${/^[\w.,:+-]+$/.test(String(value)) ? value : JSON.stringify(String(value))}`,
+                    ],
+              ),
             ].join(" "),
           ]
         : []),

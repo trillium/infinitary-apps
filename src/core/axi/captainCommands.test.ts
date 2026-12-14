@@ -185,7 +185,10 @@ function run(
         },
       },
       (error, stdout) =>
-        done({ stdout, exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0 }),
+        done({
+          stdout,
+          exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0,
+        }),
     );
   });
 }
@@ -214,7 +217,10 @@ function inTheCrewsShell(line: string): Promise<{ stdout: string; exitCode: numb
       const at = text.search(new RegExp(`${end} (\\d+)\n`));
       if (at < 0) return;
       app.stdout.off("data", heard);
-      done({ stdout: text.slice(0, at), exitCode: Number(text.slice(at + end.length + 1).trim()) });
+      done({
+        stdout: text.slice(0, at),
+        exitCode: Number(text.slice(at + end.length + 1).trim()),
+      });
     };
     app.stdout.on("data", heard);
     app.stdin.write(`(${exported}; ${line}); echo "${end} $?"\n`);
@@ -255,7 +261,12 @@ async function leftRunning(
   if (by === "claude") expect(await asClaudeRuns(command, dir, shell)).toBe(0);
   else
     expect(
-      await core.services.jobs.run({ ownerId: owner, command, cwd: dir, shell }),
+      await core.services.jobs.run({
+        ownerId: owner,
+        command,
+        cwd: dir,
+        shell,
+      }),
     ).toMatchObject({ kind: "done", exitCode: 0 });
   return {
     go: async () => {
@@ -346,15 +357,23 @@ describe("infinitary-axi", () => {
     expect(task).toMatchObject({ key, title: "Tidy axi-read" });
 
     const detail = answer((await run(["api", "show", "inf:tasks:detail"])).stdout);
-    expect(detail).toMatchObject({ channel: "inf:tasks:detail", effect: "read", required: 1 });
+    expect(detail).toMatchObject({
+      channel: "inf:tasks:detail",
+      effect: "read",
+      required: 1,
+    });
     // Its one argument is an account's id, or null for none.
     const account = answer(
       (await run(["api", "show", "inf:settings:firstmate-account:set"])).stdout,
     );
-    expect(account).toMatchObject({ args: [{ position: 1, type: "string or null" }] });
+    expect(account).toMatchObject({
+      args: [{ position: 1, type: "string or null" }],
+    });
     const read = await run(["api", "inf:tasks:detail", "axi-read"]);
     expect(read.exitCode).toBe(0);
-    expect(answer(read.stdout)).toMatchObject({ value: { key, title: "Tidy axi-read" } });
+    expect(answer(read.stdout)).toMatchObject({
+      value: { key, title: "Tidy axi-read" },
+    });
     const malformed = await run(["api", "inf:tasks:detail"]);
     expect(malformed.exitCode).toBe(2);
     expect(malformed.stdout).toContain("inf:tasks:detail takes 1 argument, 0 given");
@@ -373,7 +392,10 @@ describe("infinitary-axi", () => {
     const search = async (...args: string[]) => {
       const done = await run(["search", ...args, "--json"]);
       expect(done.exitCode).toBe(0);
-      return JSON.parse(done.stdout) as { results: Record<string, string>[]; count: string };
+      return JSON.parse(done.stdout) as {
+        results: Record<string, string>[];
+        count: string;
+      };
     };
     // The index builds in the core's own process a few seconds after boot.
     await vi.waitFor(async () => expect((await search("quokka ledger")).results).not.toEqual([]), {
@@ -382,7 +404,12 @@ describe("infinitary-axi", () => {
     });
     const goal = await search("quokka", "ledger", "--kind", "task");
     expect(goal.results).toEqual([
-      expect.objectContaining({ kind: "task", id: key, where: "body", state: expect.any(String) }),
+      expect.objectContaining({
+        kind: "task",
+        id: key,
+        where: "body",
+        state: expect.any(String),
+      }),
     ]);
     // Not every word is in the record, so nothing matches.
     expect((await search("quokka", "zeppelin")).results).toEqual([]);
@@ -420,6 +447,18 @@ describe("infinitary-axi", () => {
     expect(paged.stdout).toContain(
       `search \\"${word}\\" --kind card --state open --limit 1 --cursor bzE`,
     );
+    // A value with a space is quoted, so the printed command reads the same filter.
+    const dated = await run([
+      "search",
+      word,
+      "--kind",
+      "card",
+      "--since",
+      "2000-01-01 00:00",
+      "--limit",
+      "1",
+    ]);
+    expect(dated.stdout).toContain('--since \\"2000-01-01 00:00\\" --limit 1');
     const refused = await run(["search", "quokka", "--state", "later"]);
     expect(refused.exitCode).toBe(2);
     expect(refused.stdout).toContain("--state takes open, closed or any");
@@ -441,21 +480,30 @@ describe("infinitary-axi", () => {
     pressedWith.length = 0;
     const pressed = await run(["card", "act", cardId, button.id]);
     expect(pressed.exitCode).toBe(0);
-    expect(answer(pressed.stdout)).toMatchObject({ card: cardId, pressed: button.label });
+    expect(answer(pressed.stdout)).toMatchObject({
+      card: cardId,
+      pressed: button.label,
+    });
     // A press naming no version sends no submission, as before the version.
     expect(pressedWith).toEqual([[cardId, button.id, "chrome", null]]);
     expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).not.toContain(cardId);
     const resolved = core.services.tasks
       .timeline("axi-act")
       .filter((event) => event.kind === "card_resolved");
-    expect(resolved.at(-1)).toMatchObject({ actor: "captain", data: { through: "command" } });
+    expect(resolved.at(-1)).toMatchObject({
+      actor: "captain",
+      data: { through: "command" },
+    });
     const detail = await core.dispatch("inf:tasks:detail", ["axi-act"]);
     expect(JSON.stringify(detail)).toContain(`From ${INFINITARY_COMMAND}.`);
 
     // Closing it again is nothing to do: an answer, exit 0.
     const again = await run(["card", "close", cardId]);
     expect(again.exitCode).toBe(0);
-    expect(answer(again.stdout)).toMatchObject({ card: cardId, closed: "already" });
+    expect(answer(again.stdout)).toMatchObject({
+      card: cardId,
+      closed: "already",
+    });
 
     expect(invokeContract["inf:cards:act"].effect).toBe("change");
     const viaApi = await run(["api", "inf:cards:act", "card-stall-axi-api", button.id, "chrome"]);
@@ -502,21 +550,30 @@ describe("infinitary-axi", () => {
       .find((one) => one.card.id === cardId);
     expect(resolution).toMatchObject({ action: button.id, through: "command" });
 
-    await core.dispatch("inf:converse", [{ text: "From the window's input" }], { kind: "captain" });
+    await core.dispatch("inf:converse", [{ text: "From the window's input" }], {
+      kind: "captain",
+    });
     expect(core.services.tasks.capture.lastTurn()?.through).toBeUndefined();
     expect((await run(["say", "From my terminal too"])).exitCode).toBe(0);
     const turn = core.services.tasks.capture.lastTurn();
-    expect(turn).toMatchObject({ you: "From my terminal too", through: "command" });
+    expect(turn).toMatchObject({
+      you: "From my terminal too",
+      through: "command",
+    });
     expect(turn?.previous?.through).toBeUndefined();
   });
 
   it("watches a change after its cursor, and answers a cursor from before with reloaded", async () => {
     const cardId = "card-stall-axi-watch";
-    const now = answer((await run(["watch", "--for", "0"])).stdout) as { cursor: string };
+    const now = answer((await run(["watch", "--for", "0"])).stdout) as {
+      cursor: string;
+    };
     expect(now.cursor).toMatch(/^[0-9a-f-]{36}-\d+$/);
 
     const watching = run(["watch", "--after", now.cursor, "--only", "cards", "--for", "20"]);
-    await core.dispatch("inf:cards:act", [cardId, "discard", "chrome"], { kind: "captain" });
+    await core.dispatch("inf:cards:act", [cardId, "discard", "chrome"], {
+      kind: "captain",
+    });
     const seen = await watching;
     expect(seen.exitCode).toBe(0);
     // A click in the window is the window's, never the command's.
@@ -526,7 +583,10 @@ describe("infinitary-axi", () => {
         .filter((event) => event.kind === "card_resolved")
         .at(-1)?.data?.through,
     ).toBeUndefined();
-    const changes = answer(seen.stdout) as { changes: { channel: string }[]; cursor: string };
+    const changes = answer(seen.stdout) as {
+      changes: { channel: string }[];
+      cursor: string;
+    };
     expect(changes.changes.map((change) => change.channel)).toContain("inf:cards");
     expect(changes.cursor).not.toBe(now.cursor);
 
@@ -570,8 +630,12 @@ describe("infinitary-axi", () => {
     const door = readLocalDoor(core.paths.localDoorDir);
     if (!door) throw new Error("no local door");
     const elsewhere = scratchDir("infinitary-axi-wrong-");
-    cpSync(core.paths.localDoorDir, join(elsewhere, "local-door"), { recursive: true });
-    writeFileSync(join(elsewhere, "local-door", "key"), `${"0".repeat(64)}\n`, { mode: 0o600 });
+    cpSync(core.paths.localDoorDir, join(elsewhere, "local-door"), {
+      recursive: true,
+    });
+    writeFileSync(join(elsewhere, "local-door", "key"), `${"0".repeat(64)}\n`, {
+      mode: 0o600,
+    });
     const wrong = await run(["allowance"], { INFINITARY_DATA: elsewhere });
     expect(wrong.exitCode).toBe(1);
     expect(wrong.stdout).toContain("code: NO_CHANNEL");
@@ -589,7 +653,10 @@ describe("infinitary-axi", () => {
           method: "POST",
           path: COMMAND_PATH,
           rejectUnauthorized: false,
-          headers: { [LOCAL_DOOR_KEY_HEADER]: door.key, [AXI_KEY_HEADER]: "a task's key" },
+          headers: {
+            [LOCAL_DOOR_KEY_HEADER]: door.key,
+            [AXI_KEY_HEADER]: "a task's key",
+          },
         },
         (response) => {
           let text = "";
@@ -606,7 +673,9 @@ describe("infinitary-axi", () => {
 
     // Switched off in Integrations, every verb refuses and nothing is kept for watch;
     // on again, it answers, and a cursor from before the switch went off reloads (INF-3639 F1).
-    const before = answer((await run(["watch", "--for", "0"])).stdout) as { cursor: string };
+    const before = answer((await run(["watch", "--for", "0"])).stdout) as {
+      cursor: string;
+    };
     core.services.integrations.configure(INBOX_ID, { paused: true });
     try {
       const off = await run(["allowance"]);
@@ -633,7 +702,9 @@ describe("infinitary-axi", () => {
     const button = live?.actions[0];
     if (!live?.offerId || !button) throw new Error("the stall card has no offer or button");
     const read = `${live.offerId}/${live.lifecycleId ?? ""}`;
-    expect(answer((await run(["card", "show", cardId])).stdout)).toMatchObject({ version: read });
+    expect(answer((await run(["card", "show", cardId])).stdout)).toMatchObject({
+      version: read,
+    });
 
     pressedWith.length = 0;
     const malformed = await run(["card", "act", cardId, button.id, "--version", "no-slash"]);
@@ -765,12 +836,17 @@ describe("infinitary-axi", () => {
     const [notice, ...rest] = noted.stdout.split("\n");
     const words = `${INBOX_COMMAND} is now ${INFINITARY_COMMAND}; the old name still works`;
     expect(notice).toBe(`notice: ${words}`);
-    expect(decode(rest.join("\n").split(/\nhelp\[/)[0] ?? "")).toMatchObject({ recorded: true });
+    expect(decode(rest.join("\n").split(/\nhelp\[/)[0] ?? "")).toMatchObject({
+      recorded: true,
+    });
 
     // With --json, the notice is a field of the answer, so the answer still parses.
     const json = await run(["note", "--json", "Deploy started"], {}, INBOX_COMMAND);
     expect(json.exitCode).toBe(0);
-    expect(JSON.parse(json.stdout)).toMatchObject({ notice: words, recorded: true });
+    expect(JSON.parse(json.stdout)).toMatchObject({
+      notice: words,
+      recorded: true,
+    });
 
     // A script written for the old inbox names its folder, not the data folder.
     const inbox = join(userDataDir, "integrations", INBOX_ID);

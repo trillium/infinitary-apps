@@ -19,6 +19,7 @@ type KnowledgeFinder = {
   find(
     query: string,
     limit: number,
+    range: { since?: number; until?: number },
   ): { id: string; title: string; at: number; named: boolean; snippet: string }[];
 };
 
@@ -116,9 +117,11 @@ export class SearchService {
       !args.state?.match(/^(open|closed)$/)
     ) {
       // One more than the window, so a further page shows in the total and the cursor.
-      for (const hit of knowledge.find(args.words, window + 1)) {
-        if (args.since !== undefined && hit.at < args.since) continue;
-        if (args.until !== undefined && hit.at >= args.until) continue;
+      const range = {
+        ...(args.since !== undefined ? { since: args.since } : {}),
+        ...(args.until !== undefined ? { until: args.until } : {}),
+      };
+      for (const hit of knowledge.find(args.words, window + 1, range)) {
         total += 1;
         knowledgeHits += 1;
         ranked.push({

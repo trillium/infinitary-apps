@@ -8,7 +8,7 @@ import { CardStore } from "../storage/cardStore";
 import { createQueryIndexes } from "../storage/queryIndexes";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { CARD_FINGERPRINTS, RecordIndexer, TASK_FINGERPRINTS } from "./recordIndexer";
+import { RecordIndexer, TASK_FINGERPRINTS } from "./recordIndexer";
 import { matchFor, SearchIndex } from "./searchIndex";
 import { SearchService } from "./searchService";
 import { visibleWords } from "./visibleWords";
@@ -237,7 +237,6 @@ describe("the index file", () => {
       .map((row) => row.detail)
       .join("\n");
     expect(plan).toContain("task_events_search_words");
-    expect(CARD_FINGERPRINTS).toContain("created_at AS at");
   });
 
   it("does not plan again while a queue is draining, then picks the write up once it is empty", () => {

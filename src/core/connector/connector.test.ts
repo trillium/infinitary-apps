@@ -47,6 +47,8 @@ let lastTurn: Turn | null;
 let takenBack: unknown[];
 let takeBackAnswer: unknown;
 let noted: unknown[][];
+/** Whom each note-done was dispatched as. */
+let notedThrough: (string | undefined)[];
 let sends: number;
 let pastCards: {
   id: string;
@@ -105,6 +107,7 @@ function open(): Connector {
         return pastCards.find((one) => one.id === args[0]) ?? null;
       case "inf:cards:note-done":
         noted.push(args);
+        notedThrough.push(throughNow());
         return {};
       case "inf:window:run":
         windowRuns.push(args);
@@ -142,6 +145,7 @@ beforeEach(() => {
   takenBack = [];
   takeBackAnswer = { outcome: "taken-back" };
   noted = [];
+  notedThrough = [];
   windowRuns = [];
   windowAnswer = { ran: true, message: "ran" };
   sends = 0;
@@ -772,6 +776,33 @@ describe("window commands by id (the commands ability)", () => {
     expect(pressed.map((one) => [one.card, one.action, one.through])).toEqual([
       ["card-ship", "go", "connector:chatbot"],
     ]);
+  });
+
+  // docs/keyboard.md, "Pressing a card's button": a note's Done has no button, so it ends the note as done does.
+  it("ends a note through its own Done, as the service, when the screen would press no button", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "would press", press: { card: "card-ship" } };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBeUndefined();
+    expect(JSON.parse(result.content[0].text)).toEqual({
+      screen: "here",
+      command: "cards.done",
+      card: "card-ship",
+      done: "yes",
+    });
+    expect(windowRuns).toEqual([["cards.done", false, "here", undefined, true]]);
+    expect(noted).toEqual([
+      [
+        "card-ship",
+        expect.objectContaining({
+          id: expect.stringMatching(/^connector-/),
+          offerId: "o1",
+          lifecycleId: "l1",
+        }),
+      ],
+    ]);
+    expect(notedThrough).toEqual(["connector:chatbot"]);
+    expect(pressed).toEqual([]);
   });
 
   it("says the screen's own words when it cannot run a command, and presses nothing", async () => {

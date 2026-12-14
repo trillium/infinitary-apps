@@ -1118,8 +1118,9 @@ export class ConnectorTools {
         input: z.strictObject({ card: text(128) }),
         run: async (input: { card: string }, caller) => {
           const open = await this.openCard(input.card, caller.service);
-          // The window's minus on a live card puts it aside without telling its author, which
-          // no grant covers; only an ended card closes this way.
+          // Only an ended card closes this way. Putting a live card aside without telling its
+          // author is the window's minus, which a service reaches only as window_run's
+          // cards.minimize under the commands ability.
           if (!open.ended)
             throw new ToolRefused(
               `${input.card} is still live; close_card closes only a card its author ended. Use done on a note, or choose a button`,

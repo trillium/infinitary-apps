@@ -898,6 +898,7 @@ describe("ipc contract", () => {
       "inf:work:events",
       "inf:work:files",
       "inf:work:followup",
+      "inf:work:gather-cards",
       "inf:work:github-read",
       "inf:work:github-write",
       "inf:work:handover-file",

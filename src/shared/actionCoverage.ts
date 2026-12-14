@@ -499,6 +499,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:card": WORK_REQUEST,
   "inf:work:card-refused": WORK_REQUEST,
   "inf:work:close-card": WORK_REQUEST,
+  "inf:work:gather-cards": WORK_REQUEST,
   "inf:work:followup": WORK_REQUEST,
   "inf:work:start-program": WORK_REQUEST,
   "inf:work:progress": WORK_REQUEST,

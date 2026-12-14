@@ -211,7 +211,7 @@ function DropStrip({
       if (answer.words) setSaid(answer.words);
       else if (!path && own)
         // The first mate's computer holds the values and cannot reach this computer's copy.
-        await window.infinitary.secrets.removeCopy(own).catch(() => setSaid(words.dropNotRemoved));
+        await window.infinitary.secrets.removeCopy(file).catch(() => setSaid(words.dropNotRemoved));
     } catch {
       setSaid(words.dropRefused("changed"));
     }

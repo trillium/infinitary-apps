@@ -745,6 +745,8 @@ export class SecretAsks {
   ): Promise<string | undefined> {
     const ask = this.asks.get(key);
     if (!ask) return SECRET_ASK_CARD_WORDS.gone;
+    // Same step as the held write: a read that began before Save leaves its file for the rescan.
+    if (this.saving.has(key)) return undefined;
     const base = basename(name);
     const got = dropValues(bytes, base, ask.fields, new Set(this.held.get(key)?.keys()));
     if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);

@@ -1143,10 +1143,13 @@ export function createApi(
       keepFile: (input) => invoke("inf:secrets:keep-file", input),
       openDrop: (pass) =>
         readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
-      removeCopy: (path) =>
-        readableRequest("inf:app:remove-dropped-file", () =>
-          invoke("inf:app:remove-dropped-file", path),
-        ),
+      removeCopy: (file) =>
+        readableRequest("inf:app:remove-dropped-file", () => {
+          // Only a file the person handed to this window has a path to remove.
+          const path = files.pathForFile(file);
+          if (!path) throw new Error("This file could not be removed. Delete it yourself.");
+          return invoke("inf:app:remove-dropped-file", path);
+        }),
       pathOf: (file) => {
         try {
           return files.pathForFile(file);

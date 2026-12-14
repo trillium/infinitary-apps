@@ -1,4 +1,4 @@
-import { lstat, rm, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
@@ -66,6 +66,7 @@ import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
+import { removeDroppedFile } from "./droppedFile";
 import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
 import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
@@ -473,14 +474,7 @@ export function registerIpc(options: IpcOptions): void {
   });
 
   handleInvoke("inf:app:remove-dropped-file", rendererSource, async (_event, path) => {
-    // The captain's own copy of a file this window sent to the first mate's computer as
-    // bytes, removed once that computer holds its values. A link, a folder or another
-    // user's file is never removed.
-    const info = await lstat(path).catch(() => undefined);
-    const uid = process.getuid?.();
-    if (!info?.isFile() || (uid !== undefined && info.uid !== uid))
-      throw new Error("This file could not be removed. Delete it yourself.");
-    await rm(path);
+    await removeDroppedFile(path);
     return { ok: true as const };
   });
 

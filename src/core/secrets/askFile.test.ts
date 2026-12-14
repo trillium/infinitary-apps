@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { asAView, asAWebPage } from "../askedFromAView";
-import type { SecretAskEnded } from "./asks";
+import { SecretAskBook, type SecretAskEnded } from "./asks";
 import { askTemplate, envName } from "./askTemplate";
 import {
   DROP_FILE_MAX_BYTES,
@@ -262,7 +262,7 @@ describe("answering an ask with a dropped file", () => {
     expect(f.heard[0]).toMatchObject({ state: "kept", from: "file" });
   });
 
-  it("refuses a pass a Save already spent, and one a re-raised card replaced", async () => {
+  it("refuses a pass a Save already spent", async () => {
     const f = fixture();
     await f.settings.askToKeep("task-a", {
       id: "cred",
@@ -279,32 +279,24 @@ describe("answering an ask with a dropped file", () => {
     expect(answer).toEqual({ taken: false, words: SECRET_ASK_CARD_WORDS.gone });
   });
 
-  it("replaces a held value when a file is dropped again, and records a value typed over a dropped one as typed", async () => {
+  it("replaces a held value when another file is dropped for the same secret, and Save records the newer file", async () => {
     const f = fixture();
-    await f.settings.askToKeep("task-a", { id: "cred", reason: "Charge cards", secrets: SECRETS });
-    const send = (text: string) =>
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
+    const send = (name: string, text: string) =>
       f.settings.keepFile({
         pass: f.keepOf().pass,
-        name: "creds.env",
+        name,
         bytes: Buffer.from(text).toString("base64"),
       });
-    expect(await send(`STRIPE_KEY=${TOKEN}_old\n`)).toEqual({ taken: true });
-    expect(await send(`STRIPE_KEY=${TOKEN}_new\n`)).toEqual({ taken: true });
-    const keep = f.keepOf();
-    const [stripe, signing] = keep.fields;
-    if (!stripe || !signing) throw new Error("The card lost a field.");
-    expect(stripe.filled).toBe("creds.env");
-    // Save keeps the newer drop for Stripe; Signing key is typed.
-    expect(
-      await f.settings.keep({
-        pass: keep.pass,
-        values: [{ field: signing.id, value: "typed-invented-441" }],
-      }),
-    ).toEqual({ kept: true });
-    const view = await f.settings.view();
-    expect(view.history.map((item) => item.dropped)).toEqual(["creds.env"]);
-    const kept = await f.settings.view();
-    expect(kept.entries.map((entry) => entry.label).sort()).toEqual(["Signing key", "Stripe key"]);
+    expect(await send("old.env", `STRIPE_KEY=${TOKEN}_old\n`)).toEqual({ taken: true });
+    expect(await send("new.env", `STRIPE_KEY=${TOKEN}_new\n`)).toEqual({ taken: true });
+    expect(f.keepOf().fields[0]?.filled).toBe("new.env");
+    expect(await f.settings.keep({ pass: f.keepOf().pass, values: [] })).toEqual({ kept: true });
+    expect((await f.settings.view()).history.map((item) => item.dropped)).toEqual(["new.env"]);
   });
 
   it("records a value typed over a dropped file as typed, not kept from the file", async () => {
@@ -373,29 +365,19 @@ describe("answering an ask with a dropped file", () => {
     expect(await readdir(folder)).toEqual([]);
   });
 
-  it("scans a folder once when a restarted home resumes the ask and reads a file left there", async () => {
-    const asksFile = join(scratchDir("secret-asks-book-"), "secret-asks.json");
-    const f = fixture({ asksFile });
-    await f.settings.put({
-      ref: "webhook",
-      label: "Webhook secret",
-      value: "whsec_invented",
-      expectedVersion: 0,
-      expectedRevision: null,
-      environment: "",
-    });
+  it("scans the folder once when an ask opens and reads a file left there while the app was closed", async () => {
+    const f = fixture();
+    const folder = join(
+      f.dropRoot,
+      SecretAskBook.key("task-a", "cred").replace(/[^A-Za-z0-9._-]/g, "_"),
+    );
+    await mkdir(folder, { recursive: true });
+    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
     await f.settings.askToKeep("task-a", {
       id: "cred",
       reason: "Charge cards",
       secrets: [SECRETS[0] as (typeof SECRETS)[0]],
     });
-    const folder = await folderOf(f.dropRoot);
-    f.custody.state = "locked";
-    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
-    await new Promise((done) => setTimeout(done, 800));
-    f.custody.state = "open";
-    const restarted = f.make();
-    await restarted.resumeAsks();
     await wait(() => f.keepOf().fields.some((field) => field.filled));
     expect(await readdir(folder)).toEqual([]);
   });

@@ -187,9 +187,10 @@ try {
   // The phone lists it, so its home sends the rules a repository's own files declare, with Apply (docs/project-files.md).
   const projectFileRulesChange = "project-file-rules";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${projectFileRulesChange}.md`))) throw new Error(`No contract change ${projectFileRulesChange}`);
-  // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
+  // The phone lists it, so its home keeps Open the page and End the page on a card page's note (docs/card-pages.md).
   const cardPagesChange = "card-pages";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardPagesChange}.md`))) throw new Error(`No contract change ${cardPagesChange}`);
+  // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
   const planStepsInBodyChange = "plan-steps-in-body";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${planStepsInBodyChange}.md`))) throw new Error(`No contract change ${planStepsInBodyChange}`);
   // The Android phone hands its scene's settled level only to a home that lists both: the Android device kinds and the event.

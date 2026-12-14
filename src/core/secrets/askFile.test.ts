@@ -452,7 +452,7 @@ describe("answering an ask with a dropped file", () => {
     // A web page takes no file at all: no path, no bytes, no folder.
     for (const input of [
       { pass, path: src, name: "own.env" },
-      { pass, show: true },
+      { pass, show: true as const },
       { pass, name: "own.env", bytes: Buffer.from(`STRIPE_KEY=${TOKEN}\n`).toString("base64") },
     ])
       expect(await asAWebPage(() => f.settings.keepFile(input))).toEqual(refused);

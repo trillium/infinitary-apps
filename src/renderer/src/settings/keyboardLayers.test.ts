@@ -97,8 +97,9 @@ describe("keys used when not typing", () => {
       });
       const installed = resolveBindings(read.saved);
       expect(commandFor({ ...press, key: "F13", code: "F13" }, {}, installed)).toBe(id);
+      // The unrelated key must be one no default command holds: ⇧⌘S is Snooze card's.
       const changed = withKeys(read.saved, "settings.open", [
-        { key: "s", meta: true, shift: true },
+        { key: "y", meta: true, shift: true },
       ]);
       expect(keymapRefusal(changed, read.saved)).toBeNull();
       expect(keysOf(resolveBindings(changed), id)).toEqual([functionKey]);

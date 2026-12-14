@@ -25,8 +25,8 @@ struct PhoneKeptMacsTests {
         #expect(kept.shown == renamed && kept.others == [studio, lab])
     }
 
-    /// FORK-561: every Live open sends the welcome's details; with the shared record held, a save of unchanged details
-    /// showed "could not keep the new address" instead of the update line, so an unchanged welcome writes nothing.
+    /// Every Live open sends the welcome's details and a build that holds the shared record refuses every save, so a
+    /// welcome that changes nothing writes nothing.
     @Test func aWelcomeThatChangesNothingIsNotSaved() {
         let kept = PhoneKeptMacs(shown: studio, others: [office])
         #expect(kept.updated(with: studio) == nil)

@@ -265,7 +265,8 @@ struct AddressJoin: Equatable {
     /// What a refused save says: the shared record is one this build leaves, or the usual unlock and retry lines.
     private func saveProblem(_ error: Error, fallback: String? = nil) -> String {
         if error is PhoneKeptMacsHeld { return PhoneMessages.phoneModelSharedListHeld() }
-        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : (fallback ?? PhoneMessages.phoneModelForgetRetry())
+        if let fallback { return fallback }
+        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : PhoneMessages.phoneModelForgetRetry()
     }
 
     /// The list a change starts from. A build that shares re-reads the shared record first, since the other build may have
@@ -301,7 +302,10 @@ struct AddressJoin: Equatable {
         guard !busy else { return }
         guard restore(), let identity else { proposal = nil; return }
         // A shared record this build must leave stops the join before the computer is paired with a key it could not keep.
-        do { _ = try editable() } catch { problem = saveProblem(error); proposal = nil; return }
+        do { _ = try editable() } catch {
+            problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription
+            proposal = nil; return
+        }
         busy = true; proposal = nil; problem = nil; failedTailscaleJoinLink = nil
         joining = Task {
             defer { busy = false; joining = nil; openTapped() }

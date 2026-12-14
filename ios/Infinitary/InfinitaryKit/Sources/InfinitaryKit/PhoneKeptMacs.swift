@@ -36,17 +36,11 @@ public struct PhoneKeptMacs: Equatable, Sendable {
         return true
     }
 
-    /// The shown computer's newer record, such as its new addresses; any other record is left as it is.
-    public mutating func update(_ mac: JoinedMac) {
-        guard shown?.pin == mac.pin else { return }
-        shown = mac
-    }
-
-    /// The list with the shown computer's new details, or nil when they match what is kept: a welcome that changes
+    /// The list with the shown computer's newer record, such as its new addresses, or nil when they match what is kept: a welcome that changes
     /// nothing must not write the shared record, which a build that holds it cannot.
     public func updated(with mac: JoinedMac) -> PhoneKeptMacs? {
         guard shown?.pin == mac.pin, shown != mac else { return nil }
-        var next = self; next.update(mac)
+        var next = self; next.shown = mac
         return next
     }
 

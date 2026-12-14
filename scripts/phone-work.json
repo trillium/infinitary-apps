@@ -470,5 +470,15 @@
       "reads": 268,
       "launches": 2
     }
+  },
+  "cards-snooze": {
+    "iphone": {
+      "reads": 400,
+      "launches": 1
+    },
+    "ipad": {
+      "reads": 400,
+      "launches": 1
+    }
   }
 }

@@ -114,6 +114,7 @@
   "InfinitaryUITests/PhoneJourney/testCardQuestionSteps",
   "InfinitaryUITests/PhoneJourney/testCardRowEdges",
   "InfinitaryUITests/PhoneJourney/testCardShare",
+  "InfinitaryUITests/PhoneJourney/testCardSnooze",
   "InfinitaryUITests/PhoneJourney/testCardTopBar",
   "InfinitaryUITests/PhoneJourney/testCardsSwipeToDecide",
   "InfinitaryUITests/PhoneJourney/testCharacterAndPastChoices",

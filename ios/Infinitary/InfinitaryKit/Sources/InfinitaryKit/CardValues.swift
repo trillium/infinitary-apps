@@ -219,6 +219,8 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     public var isPast: Bool { value["ending"] != .null }
     /// Minimized on the Mac: still open, but off its stack.
     public var minimized: Bool { value["minimized"] == .bool(true) }
+    /// When a snoozed card returns, epoch milliseconds; absent when it was only put aside.
+    public var snoozedUntil: Double? { value["snoozedUntil"].numeric }
     /// The evidence actor may be "frame"; name that frame's author, never the captain. The chosen button's label
     /// reads as the card's buttons do (`label(of:)`), in the phone's language when the card saved its fact.
     /// Keep the stored ending untouched and reuse the shared owner's words after this typed projection.

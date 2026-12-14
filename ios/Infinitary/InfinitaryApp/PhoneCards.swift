@@ -844,6 +844,8 @@ struct PhoneCardPane: View {
     /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?
+    /// The Snooze time menu is open: a hold on the minus or Shift-Command-S opens it.
+    @State var snoozeOpen = false
     /// INF-1919, the captain's pick: the thread lives on the card's back, and the card turns over to show it.
     /// INF-2565: the side, the read count and the face's offer are the stage's, so a revision never turns the card.
     @Binding var side: PhoneCardSide
@@ -1609,11 +1611,29 @@ struct PhoneCardPane: View {
     /// The card's one minus, at the trailing end of its face's head and of its thread's head; Shift-Command-M presses
     /// the one on the side that shows.
     func putAsideButton(_ side: CardSide) -> some View {
-        Button(action: putAside) {
+        let onThisSide = shown && showsBack == (side == .back)
+        let canSnooze = PhoneSnooze.canOpen(homeLists: session.homeSnoozes, past: card.isPast,
+                                            ended: card.value["ended"] != .null, canChange: session.canChange)
+        return Button(action: putAside) {
             Label(card.isPast ? PhoneCardWords.panelLeave : (card.value["corner"]["label"].text ?? PhoneCardWords.putAside), systemImage: "minus")
                 .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
-            .keyboardShortcut(shown && showsBack == (side == .back) ? KeyboardShortcut("m", modifiers: [.command, .shift]) : nil)
+            .keyboardShortcut(onThisSide ? KeyboardShortcut("m", modifiers: [.command, .shift]) : nil)
+            // A hold opens the time menu; a tap still puts the card aside.
+            .highPriorityGesture(canSnooze ? LongPressGesture(minimumDuration: PhoneSnooze.holdSeconds).onEnded { _ in snoozeOpen = true } : nil)
+            .background {
+                if canSnooze && onThisSide {
+                    Button("") { snoozeOpen = true }
+                        .keyboardShortcut("s", modifiers: [.command, .shift]).opacity(0).accessibilityHidden(true)
+                        .accessibilityIdentifier("snooze-shortcut")
+                }
+            }
+            .confirmationDialog(PhoneCardWords.snoozeMenu, isPresented: Binding(get: { snoozeOpen && onThisSide }, set: { snoozeOpen = $0 }),
+                                titleVisibility: .visible) {
+                ForEach(PhoneSnooze.offered(now: Date().timeIntervalSince1970 * 1000, zone: .current), id: \.self) { choice in
+                    Button(snoozeTitle(choice)) { snooze(choice) }.accessibilityIdentifier("snooze-\(choice.rawValue)")
+                }
+            }
             .accessibilityHint(rest(card.isPast ? PhoneCardWords.panelLeaveRest : (card.value["corner"]["restWords"].text ?? PhoneCardWords.putAsideRest)))
             .accessibilityIdentifier(side == .face ? "put-aside-card" : "thread-put-aside")
             .disabled(host.changing || (!card.isPast && !session.canChange))
@@ -1629,6 +1649,14 @@ struct PhoneCardPane: View {
                     .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityIdentifier(side == .face ? "card-report" : "thread-report")
+        }
+    }
+
+    func snoozeTitle(_ choice: PhoneSnooze.Choice) -> String {
+        switch choice {
+        case .hour: PhoneCardWords.hour
+        case .tonight: PhoneCardWords.tonight
+        case .tomorrow: PhoneCardWords.tomorrow
         }
     }
 

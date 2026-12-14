@@ -33,6 +33,15 @@ internal object PhoneCardWords {
         get() = PhoneMessages.`cardLeaveAside`()
     val putAsideRest: String
         get() = PhoneMessages.`cardLeaveAsideRest`()
+    val snoozeMenu: String
+        get() = PhoneMessages.`uiSnoozeMenuLabel`()
+    val hour: String
+        get() = PhoneMessages.`uiSnoozeHour`()
+    val tonight: String
+        get() = PhoneMessages.`uiSnoozeTonight`()
+    val tomorrow: String
+        get() = PhoneMessages.`uiSnoozeTomorrow`()
+    fun snoozedUntil(at: String): String = PhoneMessages.`uiCardSnoozedUntil`(`when` = at)
     val requiredActionsLead: String
         get() = PhoneMessages.`cardRequiredActionsLead`()
     val captainStepsLead: String

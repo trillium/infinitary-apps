@@ -632,6 +632,10 @@ struct PhoneTasks: View {
                     .frame(width: Self.markWidth).accessibilityHidden(true)
                 Text(card.title).font(PhoneFont.body).foregroundStyle(PhoneTheme.text).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                if let until = card.snoozedUntil {
+                    Text(PhoneMessages.nowPanelRowSnoozedUntil(when: PhoneSnooze.when(until, now: Date().timeIntervalSince1970 * 1000, zone: .current, locale: .current)))
+                        .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
+                }
             }.padding(.vertical, PhoneTheme.space3).frame(minHeight: 44)
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).disabled(!session.canChange).accessibilityIdentifier("minimized-card")

@@ -150,6 +150,8 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     /// INF-1517: a card of this task put aside on the Mac, set only by `PhoneBoard.presenting`, as the Mac's own
     /// `presentTask` (src/shared/taskWaiting.ts) sets it for presentation alone.
     public internal(set) var minimizedCardId: String?
+    /// When that card returns, epoch milliseconds, set only by `presenting` beside `minimizedCardId`.
+    public internal(set) var snoozedUntil: Double?
     /// INF-2928 piece 1: what the Mac's Tasks rows read beyond the facts above (src/panels/now/rows.ts), each optional so
     /// an older Mac's rows still decode: the order (`priority`, 0 urgent to 3 low, then `createdAt`; Done by `closedAt`),
     /// the crew filing's origin and whether it is new, and started work sent back to the backlog.
@@ -483,7 +485,9 @@ public struct PhoneBoard: Decodable, Sendable {
                 || (task.workPosture == nil && task.activity == "running")
                 || cards.contains { associated($0) && $0.awaiting == "answer" })
             var shown = task
-            shown.minimizedCardId = authorWorking ? nil : cards.first { $0.minimized && associated($0) }?.id
+            let minimized = authorWorking ? nil : cards.first { $0.minimized && associated($0) }
+            shown.minimizedCardId = minimized?.id
+            shown.snoozedUntil = minimized?.snoozedUntil
             return shown
         }
         return board

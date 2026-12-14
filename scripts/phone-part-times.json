@@ -223,5 +223,9 @@
   "call": {
     "ipad": 123102,
     "iphone": 122935
+  },
+  "cards-snooze": {
+    "ipad": 60000,
+    "iphone": 60000
   }
 }

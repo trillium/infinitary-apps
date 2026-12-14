@@ -1,0 +1,93 @@
+{
+  "zone": "America/Los_Angeles",
+  "clock": {
+    "hourMs": 3600000,
+    "dayTurnsAt": 4,
+    "tonightAt": 21,
+    "tonightOfferedBefore": 20,
+    "tomorrowAt": 8
+  },
+  "cases": [
+    {
+      "name": "afternoon",
+      "now": 1781560800000,
+      "offered": [
+        "hour",
+        "tonight",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781564400000,
+        "tonight": 1781582400000,
+        "tomorrow": 1781622000000
+      }
+    },
+    {
+      "name": "just before eight",
+      "now": 1781578740000,
+      "offered": [
+        "hour",
+        "tonight",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781582340000,
+        "tonight": 1781582400000,
+        "tomorrow": 1781622000000
+      }
+    },
+    {
+      "name": "at eight",
+      "now": 1781578800000,
+      "offered": [
+        "hour",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781582400000,
+        "tonight": null,
+        "tomorrow": 1781622000000
+      }
+    },
+    {
+      "name": "after eight",
+      "now": 1781580600000,
+      "offered": [
+        "hour",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781584200000,
+        "tonight": null,
+        "tomorrow": 1781622000000
+      }
+    },
+    {
+      "name": "small hours",
+      "now": 1781510400000,
+      "offered": [
+        "hour",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781514000000,
+        "tonight": null,
+        "tomorrow": 1781535600000
+      }
+    },
+    {
+      "name": "day turn",
+      "now": 1781521200000,
+      "offered": [
+        "hour",
+        "tonight",
+        "tomorrow"
+      ],
+      "at": {
+        "hour": 1781524800000,
+        "tonight": 1781582400000,
+        "tomorrow": 1781622000000
+      }
+    }
+  ]
+}

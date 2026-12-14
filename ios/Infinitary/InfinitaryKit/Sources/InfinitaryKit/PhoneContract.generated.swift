@@ -18,6 +18,7 @@ public enum PhoneContract {
     public static let secretsBring = "secrets-bring"
     public static let secretBringCardPrefix = "card-secrets-bring-"
     public static let cardAnswerSkipped = "card-answer-skipped"
+    public static let cardSnooze = "card-snooze"
     public static let cardAnsweredByCrewmate = "card-answered-by-crewmate"
     public static let settingsCurrent = "settings-current"
     public static let cardDrafts = "card-drafts"
@@ -124,13 +125,14 @@ public enum PhoneCardRequest: String, Sendable {
     case `data` = "inf:cards:data"
     case `log` = "inf:cards:log"
     case `minimize` = "inf:cards:minimize"
+    case `snooze` = "inf:cards:snooze"
     case `noteDone` = "inf:cards:note-done"
     case `drafts` = "inf:cards:drafts"
     case `draft` = "inf:cards:draft"
     case `file` = "inf:cards:file"
     case `screenShown` = "inf:screens:shown"
     public var changes: Bool {
-        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .screenShown: true; default: false }
+        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .snooze, .noteDone, .draft, .screenShown: true; default: false }
     }
 }
 

@@ -138,6 +138,8 @@ import Observation
     /// The home reads a skipped question's answer marked skipped (`card-answer-skipped`, INF-4425); one that does not reads
     /// answers strictly, so a click and a reply leave the mark out there.
     public private(set) var homeReadsSkips = false
+    /// The home lists `card-snooze`, so a hold on the minus and Shift-Command-S offer a time. An older home shows neither.
+    public private(set) var homeSnoozes = false
     /// INF-5608 piece 2: the home takes a card button's press that carries the field's photos and queued notes
     /// (`choice-attachments`); against one that does not, the buttons wait while either waits, as the Mac's do.
     public private(set) var homeTakesChoiceAttachments = false
@@ -851,7 +853,7 @@ import Observation
     nonisolated static let helloChanges: [String] = [
         PhoneContract.frameParts, PhoneContract.cardAnnotations, PhoneGoogleWords.signInReturn, PhoneGoogleWords.accounts,
         PhoneContract.secretsAsk, PhoneContract.secretsBring,
-        PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
+        PhoneContract.cardAnswerSkipped, PhoneContract.cardSnooze, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
         PhoneContract.removalNotice,
         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
@@ -1326,6 +1328,7 @@ import Observation
             homeTakesSignInReturn = folded || homeChanges.contains(PhoneGoogleWords.signInReturn)
             homeLeavesClosed = folded || homeChanges.contains(PhoneContract.boardWithoutClosed)
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
+            homeSnoozes = homeChanges.contains(PhoneContract.cardSnooze)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)

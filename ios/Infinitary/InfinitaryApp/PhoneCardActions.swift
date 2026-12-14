@@ -164,6 +164,23 @@ extension PhoneCardPane {
         }
     }
 
+    /// Snooze: put aside with a return time. The card leaves at the tap as Put aside does and a refusal brings it back.
+    func snooze(_ choice: PhoneSnooze.Choice) {
+        deckBridge?.flushBeforeTap?()
+        let now = Date().timeIntervalSince1970 * 1000
+        guard let until = PhoneSnooze.at(choice, now: now, zone: .current) else { return }
+        let prepared = PhoneSwipePreparedSend(
+            cardID: card.id, label: snoozeTitle(choice),
+            intent: .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID, until: until),
+            channel: .snooze, args: PhoneSnooze.request(card: card.id, choice: choice, zone: PhoneSnooze.zone),
+            words: "", photos: [], notes: [], clearsDraft: false
+        )
+        perform {
+            let sent = await dispatchPrepared(prepared, flyOff: .downward)
+            if sent { host.chosen = true }
+        }
+    }
+
     /// Plays deck fly-off while the tapped card is still on stage, clears its draft (when carried), and sends through `session.change`.
     private func dispatchPrepared(_ prepared: PhoneSwipePreparedSend, flyOff: PhoneSwipeTapDirection) async -> Bool {
         // INF-11143: a fly-off that Undo, a chevron, the count's menu, the switch or a close took over sends nothing.
@@ -380,14 +397,14 @@ extension PhoneCardPane {
             if card.value["corner"] == .null {
                 return PhoneSwipePreparedSend(
                     cardID: card.id, label: label,
-                    intent: .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID),
+                    intent: .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID, until: nil),
                     channel: .minimize, args: [.string(card.id), .bool(true)],
                     words: "", photos: [], notes: [], clearsDraft: false
                 )
             } else {
                 let kind: PhoneIntent.Kind = card.value["corner"]["operation"] == .string("read")
                     ? .close(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID)
-                    : .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID)
+                    : .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID, until: nil)
                 return PhoneSwipePreparedSend(
                     cardID: card.id, label: label,
                     intent: kind, channel: .close, args: [.string(card.id), card.submission()],

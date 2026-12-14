@@ -10,8 +10,8 @@ public struct PhoneIntent: Sendable, Equatable, Identifiable {
         case close(card: String, lifecycle: String?, offer: String?)
         /// A footer or body choice: the card leaves the stage.
         case choose(card: String, lifecycle: String?, offer: String?)
-        /// Put a card aside: it leaves the stage for its task row.
-        case putAside(card: String, lifecycle: String?, offer: String?)
+        /// Put a card aside: it leaves the stage for its task row. `until` is the return time when the aside is a snooze.
+        case putAside(card: String, lifecycle: String?, offer: String?, until: Double?)
         case bringBack(card: String)
         /// INF-4541: the captain saw this update of the card, so N new and the arrows' dots skip it before the home's
         /// own seen mark comes back.
@@ -172,7 +172,7 @@ public struct PhoneIntentLedger: Sendable {
             guard let card = cards.first(where: { $0.id == id }), same(card.lifecycleID, lifecycle) else { return .holds }
             if card.awaiting != nil && card.sentBackAt == nil { return .holds }
             return same(card.offerID, offer) ? .lacks : .void
-        case let (.putAside(id, lifecycle, offer), .cards(cards)):
+        case let (.putAside(id, lifecycle, offer, _), .cards(cards)):
             guard let card = cards.first(where: { $0.id == id }), same(card.lifecycleID, lifecycle) else { return .holds }
             if card.minimized { return .holds }
             return same(card.offerID, offer) ? .lacks : .void
@@ -255,8 +255,8 @@ public enum PhoneIntentFold {
             switch intent.kind {
             case let .close(id, _, _), let .choose(id, _, _):
                 cards.removeAll { $0.id == id }
-            case let .putAside(id, _, _):
-                cards = cards.map { $0.id == id ? $0.minimizing(true) : $0 }
+            case let .putAside(id, _, _, until):
+                cards = cards.map { $0.id == id ? $0.minimizing(true, until: until) : $0 }
             case let .bringBack(id):
                 cards = cards.map { $0.id == id ? $0.minimizing(false) : $0 }
             case let .seen(id, _, update):
@@ -355,17 +355,23 @@ extension PhoneIntent {
 
     public var cardID: String? {
         switch kind {
-        case let .close(id, _, _), let .choose(id, _, _), let .putAside(id, _, _), let .bringBack(id), let .reply(id, _, _): return id
+        case let .close(id, _, _), let .choose(id, _, _), let .putAside(id, _, _, _), let .bringBack(id), let .reply(id, _, _): return id
         default: return nil
         }
     }
 }
 
 extension PhoneCard {
-    /// The same card, put aside or brought back, as the home writes `minimized`.
-    func minimizing(_ minimized: Bool) -> PhoneCard {
+    /// The same card, put aside or brought back, as the home writes `minimized`. A snooze also writes `snoozedUntil`; bringing it back clears both.
+    func minimizing(_ minimized: Bool, until: Double? = nil) -> PhoneCard {
         guard case .object(var value) = value else { return self }
-        if minimized { value["minimized"] = .bool(true) } else { value.removeValue(forKey: "minimized") }
+        if minimized {
+            value["minimized"] = .bool(true)
+            if let until { value["snoozedUntil"] = .number(until) }
+        } else {
+            value.removeValue(forKey: "minimized")
+            value.removeValue(forKey: "snoozedUntil")
+        }
         return PhoneCard(trusted: .object(value))
     }
 }

@@ -25,7 +25,7 @@ struct PhoneIntentsTests {
         switch json["kind"].text {
         case "close": return .close(card: card, lifecycle: lifecycle, offer: offer)
         case "choose": return .choose(card: card, lifecycle: lifecycle, offer: offer)
-        case "putAside": return .putAside(card: card, lifecycle: lifecycle, offer: offer)
+        case "putAside": return .putAside(card: card, lifecycle: lifecycle, offer: offer, until: json["until"].numeric)
         case "seen": return .seen(card: card, lifecycle: lifecycle, update: json["update"].text!)
         default: return .bringBack(card: card)
         }

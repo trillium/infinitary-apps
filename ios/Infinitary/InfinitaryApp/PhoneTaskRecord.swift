@@ -450,7 +450,7 @@ struct PhoneTaskRecord: View {
                         HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space3) {
                             Text(card.kind == "note" ? PhoneMessages.phoneRecordCardNote() : PhoneMessages.phoneRecordCardDecision()).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
                             Text(card.title).foregroundStyle(PhoneTheme.text).frame(maxWidth: .infinity, alignment: .leading)
-                            Text(card.state == "open" ? (card.minimized == true ? PhoneMessages.phoneRecordCardAside() : PhoneMessages.phoneRecordCardOnStage())
+                            Text(card.state == "open" ? (card.minimized == true ? asideWords(card, now: now) : PhoneMessages.phoneRecordCardOnStage())
                                  : PhoneMessages.phoneRecordCardEnded(age: PhoneTaskFacts.relativeAge(card.at, now: max(now, card.at)), ending: card.ending ?? PhoneMessages.phoneRecordCardClosed()))
                                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
                         }.padding(.vertical, PhoneTheme.space3).frame(minHeight: 44).contentShape(Rectangle())
@@ -460,6 +460,13 @@ struct PhoneTaskRecord: View {
                 }
             }.font(PhoneFont.summary)
         }
+    }
+
+    /// A snoozed card reads Snoozed until its time, as the Mac's Tasks row does; one only put aside keeps its word.
+    private func asideWords(_ card: PhoneTask.CardRow, now: Double) -> String {
+        let until = session.cards.first { $0.id == card.id }?.snoozedUntil
+        return PhoneSnooze.recordLine(minimized: true, until: until, now: now, zone: .current, locale: .current)
+            ?? PhoneMessages.phoneRecordCardAside()
     }
 
     private func show(_ card: PhoneTask.CardRow) {

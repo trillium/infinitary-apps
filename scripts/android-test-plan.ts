@@ -198,6 +198,10 @@ export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string 
     part: "screens",
     why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet",
   },
+  {
+    part: "cards-snooze",
+    why: "the Android app does not snooze a card yet; Phase 2 builds the time menu on a hold of the minus and its check (docs/android.md)",
+  },
 ];
 
 /** The rows with every optional field in view, for code that reads a field only some rows carry. */

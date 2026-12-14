@@ -361,7 +361,7 @@ public struct PhoneTaskList: Sendable {
     }
 
     /// The one dim word a row may carry after its title (the Mac's `wordOf`).
-    public static func word(_ task: PhoneTask) -> String {
+    public static func word(_ task: PhoneTask, now: Double = Date().timeIntervalSince1970 * 1000, zone: TimeZone = .current, locale: Locale = .current) -> String {
         if task.startAttempt?.phase == "preparing" || task.startAttempt?.phase == "checking" || task.activity == "starting" {
             return PhoneTaskRowWords.starting
         }
@@ -371,6 +371,9 @@ public struct PhoneTaskList: Sendable {
         case .you: return PhoneTaskRowWords.putOff
         case .others: return task.workPosture?.maintainers == true ? PhoneTaskRowWords.maintainers : task.workPosture?.outside ?? ""
         case nil: break
+        }
+        if let until = task.snoozedUntil, task.minimizedCardId != nil {
+            return PhoneMessages.nowPanelRowSnoozedUntil(when: PhoneSnooze.when(until, now: now, zone: zone, locale: locale))
         }
         if task.status == "active" {
             let reading = PhoneTaskFacts.status(task)

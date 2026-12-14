@@ -135,6 +135,8 @@ export const PHONE_PARTS = [
   { name: "cards-swipe", test: "testCardsSwipeToDecide", photos: false, devices: ["ipad"], why: "Swipe to decide runs on iPhone and iPad, with its 160 pt decide cap and popover menu on wide screens" },
   // INF-3124: a thread read from its start keeps its place as new lines arrive.
   { name: "cards-place", test: "testThreadKeepsItsPlace", photos: false },
+  // FORK-440: a hold on a card's minus opens the Snooze times; the card leaves at the tap, waits in Tasks with its time, and returns on a tap.
+  { name: "cards-snooze", test: "testCardSnooze", photos: false, devices: ["ipad"], why: "Shift-Command-S opens the time menu from the iPad's hardware keyboard" },
   // INF-3296: notes on a card's parts and selected words, queued and sent as one reply.
   { name: "cards-notes", test: "testCardNotes", photos: false },
   // INF-3881: a card's map opens live in a cover of its own; a finger on the map in the card scrolls the card.

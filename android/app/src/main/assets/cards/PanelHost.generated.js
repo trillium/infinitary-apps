@@ -203110,6 +203110,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to read its interaction trail from here.`;
   }
+  function viewUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لتنفيذ هذا من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um das von hier aus zu tun.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para hacer esto desde aquí.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour faire cela d’ici.`;
+      case "ja":
+        return `ここからこの操作を行うには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 이 작업을 하려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para fazer isso daqui.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы делать это отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để làm việc này từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里执行此操作。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡執行此操作。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ðö ţĥîš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to do this from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to do this from here.`;
+  }
   function viewWorkAppPlace(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -211711,6 +211743,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewSecretsUpdateThere,
     viewSignInAnotherUpdateThere,
     viewTrailUpdateThere,
+    viewUpdateThere,
     viewWorkAppPlace,
     viewWorkBackgroundOff,
     viewWorkFolded,
@@ -217627,6 +217660,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewSecretsUpdateThere": ["mac"],
     "viewSignInAnotherUpdateThere": ["mac"],
     "viewTrailUpdateThere": ["mac"],
+    "viewUpdateThere": ["mac"],
     "viewWorkAppPlace": ["home"],
     "viewWorkBackgroundOff": ["home"],
     "viewWorkFolded": [],

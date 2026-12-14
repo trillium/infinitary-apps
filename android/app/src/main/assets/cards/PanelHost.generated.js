@@ -143673,6 +143673,132 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove from ${level} only`;
   }
+  function settingsLevelsSimpleOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعمال بسيطة فقط`;
+      case "de":
+        return `Nur einfache Arbeit`;
+      case "es":
+        return `Solo trabajo simple`;
+      case "fr":
+        return `Travail simple uniquement`;
+      case "ja":
+        return `簡単な作業のみ`;
+      case "ko":
+        return `간단한 작업만`;
+      case "pt-BR":
+        return `Somente trabalho simples`;
+      case "ru":
+        return `Только простая работа`;
+      case "vi":
+        return `Chỉ việc đơn giản`;
+      case "zh-Hans":
+        return `仅限简单工作`;
+      case "zh-Hant":
+        return `僅限簡單工作`;
+      case "en-XA":
+        return `[Šîɱþļé ŵöŕķ öñļý ~~~~~~]`;
+      case "ar-XB":
+        return `‮Simple work only‬`;
+    }
+    return `Simple work only`;
+  }
+  function settingsLevelsSimpleOnlyLabel(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حصر ${model} في الأعمال البسيطة`;
+      case "de":
+        return `${model} auf einfache Arbeit beschränken`;
+      case "es":
+        return `Limitar ${model} al trabajo simple`;
+      case "fr":
+        return `Limiter ${model} au travail simple`;
+      case "ja":
+        return `${model}を簡単な作業に限定する`;
+      case "ko":
+        return `${model}을(를) 간단한 작업으로 제한`;
+      case "pt-BR":
+        return `Limitar ${model} a trabalho simples`;
+      case "ru":
+        return `Ограничить ${model} простой работой`;
+      case "vi":
+        return `Giới hạn ${model} ở việc đơn giản`;
+      case "zh-Hans":
+        return `将 ${model} 限定为简单工作`;
+      case "zh-Hant":
+        return `將 ${model} 限定為簡單工作`;
+      case "en-XA":
+        return `[Ķééþ ${model} ţö šîɱþļé ŵöŕķ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep ‬${model}‮ to simple work‬`;
+    }
+    return `Keep ${model} to simple work`;
+  }
+  function settingsLevelsSimpleOnlyNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضع هذا النموذج في المستوى «بسيطة» فقط. ترفضه المستويات «عادية» و«صعبة» و«ممتاز»، وتتجاوزه أي مهمة تتراجع إلى «بسيطة». ويظل النموذج المثبّت أو الذي تسمّيه متاحًا.`;
+      case "de":
+        return `Setzt dieses Modell nur auf Einfach. Normal, Schwer und Premium lehnen es ab, und eine Anfrage, die auf Einfach zurückfällt, überspringt es. Ein Anheften oder ein von Ihnen genanntes Modell erreicht es weiterhin.`;
+      case "es":
+        return `Coloca este modelo solo en Simple. Normal, Difícil y Premium lo rechazan, y una solicitud que cae a Simple lo omite. Un modelo fijado o que usted nombre sigue llegando a él.`;
+      case "fr":
+        return `Place ce modèle uniquement en Simple. Normale, Difficile et Premium le refusent, et une demande qui retombe en Simple l’ignore. Un modèle épinglé ou que vous nommez l’atteint toujours.`;
+      case "ja":
+        return `このモデルを「簡単」にのみ置きます。「普通」「難しい」「プレミアム」では受け付けず、「簡単」に下がった依頼でも対象外になります。固定したモデルや名前を指定したモデルには引き続き届きます。`;
+      case "ko":
+        return `이 모델을 간단에만 배치합니다. 보통, 어려움, 프리미엄은 이 모델을 거부하고, 간단으로 내려온 요청도 건너뜁니다. 고정했거나 직접 이름을 지정한 모델은 계속 사용할 수 있습니다.`;
+      case "pt-BR":
+        return `Coloca este modelo somente em Simples. Normal, Difícil e Premium o recusam, e um pedido que cai para Simples o ignora. Um modelo fixado ou que você nomeie ainda o alcança.`;
+      case "ru":
+        return `Размещает эту модель только на уровне «Простая». Уровни «Обычная», «Сложная» и «Премиум» её отклоняют, а запрос, упавший на «Простую», её пропускает. Закреплённая или названная вами модель по-прежнему доступна.`;
+      case "vi":
+        return `Chỉ đặt mô hình này ở mức Đơn giản. Các mức Thường, Khó và Cao cấp từ chối nó, và yêu cầu rơi xuống Đơn giản sẽ bỏ qua nó. Mô hình đã ghim hoặc do bạn nêu tên vẫn dùng được.`;
+      case "zh-Hans":
+        return `仅把此模型放在“简单”。“普通”“困难”“顶级”会拒绝它，退回到“简单”的请求也会跳过它。已置顶或你指定名称的模型仍可使用它。`;
+      case "zh-Hant":
+        return `僅把此模型放在「簡單」。「普通」「困難」「頂級」會拒絕它，退回到「簡單」的請求也會略過它。已置頂或你指定名稱的模型仍可使用它。`;
+      case "en-XA":
+        return `[Þļáçéš ţĥîš ɱöðéļ áţ Šîɱþļé öñļý. Ñöŕɱáļ, Ĥáŕð áñð Þŕéɱîûɱ ŕéƒûšé îţ, áñð á ŕéǫûéšţ ţĥáţ ƒáļļš ƀáçķ ţö Šîɱþļé šķîþš îţ. Å þîñ öŕ á ɱöðéļ ýöû ñáɱé šţîļļ ŕéáçĥéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Places this model at Simple only. Normal, Hard and Premium refuse it, and a request that falls back to Simple skips it. A pin or a model you name still reaches it.‬`;
+    }
+    return `Places this model at Simple only. Normal, Hard and Premium refuse it, and a request that falls back to Simple skips it. A pin or a model you name still reaches it.`;
+  }
+  function settingsLevelsSimpleOnlyRefusal(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم ضبط ${model} على «أعمال بسيطة فقط»، لذا يمكن وضعه في «بسيطة» فقط. أوقف «أعمال بسيطة فقط» من لوحته في لوحة النماذج لوضعه في «عادية» أو «صعبة» أو «ممتاز».`;
+      case "de":
+        return `${model} ist auf „Nur einfache Arbeit“ gesetzt und kann daher nur auf Einfach stehen. Schalten Sie „Nur einfache Arbeit“ im Bereich des Modells auf der Modelltafel aus, um es auf Normal, Schwer oder Premium zu setzen.`;
+      case "es":
+        return `${model} está en Solo trabajo simple, así que solo puede estar en Simple. Desactive Solo trabajo simple en su panel del tablero de modelos para colocarlo en Normal, Difícil o Premium.`;
+      case "fr":
+        return `${model} est réglé sur Travail simple uniquement ; il ne peut donc se trouver qu’en Simple. Désactivez Travail simple uniquement dans son panneau du tableau des modèles pour le placer en Normale, Difficile ou Premium.`;
+      case "ja":
+        return `${model}は「簡単な作業のみ」に設定されているため、「簡単」にしか置けません。「普通」「難しい」「プレミアム」に置くには、モデルボードのパネルで「簡単な作業のみ」をオフにしてください。`;
+      case "ko":
+        return `${model}은(는) 간단한 작업만으로 설정되어 있어 간단에만 둘 수 있습니다. 보통, 어려움, 프리미엄에 두려면 모델 보드의 해당 패널에서 간단한 작업만을 끄세요.`;
+      case "pt-BR":
+        return `${model} está em Somente trabalho simples, então só pode ficar em Simples. Desative Somente trabalho simples no painel dele no quadro de modelos para colocá-lo em Normal, Difícil ou Premium.`;
+      case "ru":
+        return `Для ${model} включено «Только простая работа», поэтому она может быть только на уровне «Простая». Чтобы поставить её на «Обычная», «Сложная» или «Премиум», выключите «Только простая работа» в её панели на доске моделей.`;
+      case "vi":
+        return `${model} đang để Chỉ việc đơn giản nên chỉ có thể ở mức Đơn giản. Hãy tắt Chỉ việc đơn giản trong bảng của mô hình trên bảng Mô hình để đặt nó ở Thường, Khó hoặc Cao cấp.`;
+      case "zh-Hans":
+        return `${model} 已设为仅限简单工作，只能放在“简单”。要放到“普通”“困难”或“顶级”，请在模型看板的该模型面板中关闭“仅限简单工作”。`;
+      case "zh-Hant":
+        return `${model} 已設為僅限簡單工作，只能放在「簡單」。要放到「普通」「困難」或「頂級」，請在模型看板的該模型面板中關閉「僅限簡單工作」。`;
+      case "en-XA":
+        return `[${model} îš šéţ ţö Šîɱþļé ŵöŕķ öñļý, šö îţ çáñ öñļý šîţ áţ Šîɱþļé. Ţûŕñ öƒƒ Šîɱþļé ŵöŕķ öñļý îñ îţš þáñéļ öñ ţĥé Ṁöðéļš ƀöáŕð ţö þļáçé îţ áţ Ñöŕɱáļ, Ĥáŕð öŕ Þŕéɱîûɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ is set to Simple work only, so it can only sit at Simple. Turn off Simple work only in its panel on the Models board to place it at Normal, Hard or Premium.‬`;
+    }
+    return `${model} is set to Simple work only, so it can only sit at Simple. Turn off Simple work only in its panel on the Models board to place it at Normal, Hard or Premium.`;
+  }
   function settingsLevelsTurnOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -209922,6 +210048,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLevelsRemoveAllLine,
     settingsLevelsRemoveAllNone,
     settingsLevelsRemoveFromLevelOnly,
+    settingsLevelsSimpleOnly,
+    settingsLevelsSimpleOnlyLabel,
+    settingsLevelsSimpleOnlyNote,
+    settingsLevelsSimpleOnlyRefusal,
     settingsLevelsTurnOff,
     settingsLevelsTurnOffLabel,
     settingsLevelsUsedAt,
@@ -215838,6 +215968,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLevelsRemoveAllLine": ["levels"],
     "settingsLevelsRemoveAllNone": [],
     "settingsLevelsRemoveFromLevelOnly": ["level"],
+    "settingsLevelsSimpleOnly": [],
+    "settingsLevelsSimpleOnlyLabel": ["model"],
+    "settingsLevelsSimpleOnlyNote": [],
+    "settingsLevelsSimpleOnlyRefusal": ["model"],
     "settingsLevelsTurnOff": [],
     "settingsLevelsTurnOffLabel": ["model"],
     "settingsLevelsUsedAt": ["levels"],
@@ -228204,7 +228338,15 @@ ${FRAME_KEYBOARD_SCRIPT}
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings kept to simple work (docs/routing.md, "Simple work only"),
+     * keyed provider/id like every other field, so any provider's model may
+     * carry it. An offering here sits only at `SIMPLE_ONLY_SLOT`. A build from
+     * before the fact drops it when it next writes the record, and still reads
+     * the offering at that one level, which is the narrower way to read it.
+     */
+    simpleOnly: array(string()).optional()
   });
   record(string(), array(string()));
   const servedStartersSchema = object({
@@ -228223,6 +228365,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     label: string(),
     /** empty = off (in no slot); may carry more than one. */
     slots: array(slotSchema),
+    /** Kept to simple work: the board places it only at Simple and routing never falls to it from another level. */
+    simpleOnly: boolean().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     speed: crewSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */

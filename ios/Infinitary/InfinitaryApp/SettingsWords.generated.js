@@ -18927,7 +18927,15 @@ ${events}` : prompt;
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings kept to simple work (docs/routing.md, "Simple work only"),
+     * keyed provider/id like every other field, so any provider's model may
+     * carry it. An offering here sits only at `SIMPLE_ONLY_SLOT`. A build from
+     * before the fact drops it when it next writes the record, and still reads
+     * the offering at that one level, which is the narrower way to read it.
+     */
+    simpleOnly: array(string()).optional()
   });
   record(string(), array(string()));
   const servedStartersSchema = object({
@@ -18946,6 +18954,8 @@ ${events}` : prompt;
     label: string(),
     /** empty = off (in no slot); may carry more than one. */
     slots: array(slotSchema),
+    /** Kept to simple work: the board places it only at Simple and routing never falls to it from another level. */
+    simpleOnly: boolean().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     speed: crewSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */

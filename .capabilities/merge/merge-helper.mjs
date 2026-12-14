@@ -31,6 +31,7 @@ function parseArgs(argv) {
     else if (a === "--no-train") opts.noTrain = true;
     else if (a === "--no-rerere") opts.noRerere = true;
     else if (a === "--train") opts.train.push(argv[++i]);
+    else if (a === "--train-limit") opts.trainLimit = Number(argv[++i]);
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--result") opts.result = argv[++i];
     else if (a === "--ours") opts.ours = argv[++i];
@@ -55,7 +56,7 @@ function carriedCommit(root) {
 }
 
 /** Step 1: record the carried upstream commit with an ours merge unless it is already an ancestor. */
-function recordCarried(git, root, upstreamRef) {
+function recordCarried(git, root) {
   const carried = carriedCommit(root);
   if (git(["merge-base", "--is-ancestor", carried, "HEAD"]).status === 0) {
     log(`carried ${carried.slice(0, 10)} is already an ancestor`);
@@ -66,7 +67,6 @@ function recordCarried(git, root, upstreamRef) {
   }
   git.out(["merge", "-s", "ours", "--no-edit", "-m", `chore: record upstream commit ${carried.slice(0, 9)} as carried`, carried]);
   log(`recorded ${carried.slice(0, 10)} with merge -s ours`);
-  void upstreamRef;
   return carried;
 }
 
@@ -120,6 +120,30 @@ function mergeCatalogs(git, root, paths) {
     for (const key of merged.keptDeleted) kept.add(key);
   }
   return { done, keptDeleted: [...kept].sort() };
+}
+
+/**
+ * Catalogs git merged without a conflict still lose every key upstream deleted. The fork keeps
+ * those keys (see mergeCatalog), so a clean file is merged by key as well; only a file whose
+ * result differs is rewritten.
+ */
+function keepDeletedInCleanCatalogs(git, root, refs, conflicted, kept) {
+  const changed = git.lines(["diff", "--name-only", "--diff-filter=M", refs.base, refs.theirs]);
+  const rewritten = [];
+  for (const path of changed) {
+    if (!CATALOG.test(path) || conflicted.has(path)) continue;
+    const ours = git.show(`${refs.ours}:${path}`);
+    const theirs = git.show(`${refs.theirs}:${path}`);
+    if (ours === null || theirs === null) continue;
+    const merged = mergeCatalog(git.show(`${refs.base}:${path}`), ours, theirs);
+    const full = join(root, path);
+    if (existsSync(full) && readFileSync(full, "utf8") === merged.text) continue;
+    writeFileSync(full, merged.text);
+    git.out(["add", "--", path]);
+    rewritten.push(path);
+    for (const key of merged.keptDeleted) kept.add(key);
+  }
+  return rewritten;
 }
 
 function spliceDocs(git, root, paths) {
@@ -213,25 +237,31 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing 
   }
   const catalogs = mergeCatalogs(git, root, ofKind("catalog"));
   steps.catalogs = catalogs.done;
-  steps.keptDeleted = catalogs.keptDeleted;
+  const kept = new Set(catalogs.keptDeleted);
+  steps.catalogsKeptDeleted = resultRev ? [] : keepDeletedInCleanCatalogs(git, root, { base, ours, theirs: upstream }, new Set(left), kept);
+  steps.keptDeleted = [...kept].sort();
   const docs = spliceDocs(git, root, ofKind("translated-doc"));
   steps.docs = docs.done;
   steps.docNotes = docs.notes;
 
   if (!resultRev) {
-    // `finish` runs after hand files are resolved, when no conflict is left to say a generator is due.
-    const regenerate = finishing || steps.generated.length > 0 || steps.catalogs.length > 0;
+    // Generators always run: a generated file git merged cleanly can still be stale against the merged sources.
+    const regenerate = true;
     const stillHand = unmerged(git).some((p) => p.startsWith("src/shared/"));
     if (regenerate) {
-      steps.generatorFailures = runGenerators(root);
-      if (stillHand) log("src/shared has conflicts left: run `finish` once they are resolved to regenerate");
+      const failures = runGenerators(root);
+      if (stillHand && failures.length > 0) {
+        steps.generatorsPending = failures;
+        log("src/shared has conflicts left, so a generator could not run: run `finish` once they are resolved");
+      } else steps.generatorFailures = failures;
       const changed = git.lines(["diff", "--name-only"]);
       const marked = generatedSet(git, changed);
       for (const p of changed) if (marked.has(p) && !hasConflictMarkers(readFileSync(join(root, p), "utf8"))) git.out(["add", "--", p]);
     }
-    const toStamp = finishing
-      ? git.lines(["diff", "--name-only", "HEAD"]).filter((p) => classify(p, new Set(), languages) === "translated-doc")
-      : steps.docs;
+    // Stamping says a translator re-read the page, so only the pages `run` spliced get it, never every page the merge brought in.
+    const statePath = join(root, git.out(["rev-parse", "--git-path", "merge-helper-state.json"]).trim());
+    if (!finishing) writeFileSync(statePath, JSON.stringify({ spliced: steps.docs }));
+    const toStamp = finishing && existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")).spliced : steps.docs;
     steps.stamp = stampDocs(git, root, toStamp);
   }
 
@@ -298,7 +328,7 @@ function main() {
   if (opts.fetch) git.out(["fetch", "upstream"]);
   if (git(["rev-parse", "--verify", "-q", `${upstream}^{commit}`]).status !== 0) throw new Error(`no upstream ref ${upstream}; pass --upstream or fetch it`);
 
-  recordCarried(git, root, upstream);
+  recordCarried(git, root);
   const ours = git.out(["rev-parse", "HEAD"]).trim();
   const base = git.out(["merge-base", ours, upstream]).trim();
 
@@ -308,13 +338,16 @@ function main() {
     flags.push("-c", "rerere.autoUpdate=true");
     if (!opts.noTrain) {
       const listed = [...readFileSync(join(HERE, "train-commits.txt"), "utf8").split("\n").filter(Boolean), ...opts.train];
-      const t = train({ git, commits: trainingCommits({ git, listed, upstream }), log });
+      const t = train({ git, commits: trainingCommits({ git, listed, upstream, limit: opts.trainLimit ?? 10 }), log });
       log(`rerere: learned ${t.learned} merge(s) into ${git.out(["rev-parse", "--git-path", "rr-cache"]).trim()}`);
     }
   } else flags.push("-c", "rerere.enabled=false");
 
   const merged = git([...flags, "merge", "--no-commit", "--no-ff", upstream]);
-  if (merged.status !== 0 && unmerged(git).length === 0) throw new Error(`merge failed without conflicts: ${merged.stderr.trim()}`);
+  // git exits nonzero for a merge it stopped, even when rerere then resolved every conflict, so only a merge that left no MERGE_HEAD failed.
+  if (merged.status !== 0 && git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status !== 0) {
+    throw new Error(`merge failed without conflicts: ${merged.stderr.trim()}`);
+  }
   const r = finishPipeline({ git, root, upstream, resultRev: null, ours, base });
   r.rerere = !opts.noRerere;
   if (opts.compare) r.compare = compareTo(git, root, opts.compare, languageFolders(root));
@@ -327,11 +360,13 @@ function report(opts, r, code) {
       generatedTakenFromUpstream: r.steps.generated.length,
       catalogsMergedByKey: r.steps.catalogs.length,
       catalogKeysUpstreamDeletedAndKept: r.steps.keptDeleted,
+      cleanCatalogsKeptDeletedKeys: r.steps.catalogsKeptDeleted ?? [],
       translatedDocsSpliced: r.steps.docs.length,
       docsStamped: r.steps.stamp?.stamped ?? 0,
       docsWaitingOnEnglish: r.steps.stamp?.waiting ?? [],
       handFiles: r.conflicts.length,
       generatorFailures: r.steps.generatorFailures,
+      generatorsPendingOnHandFiles: (r.steps.generatorsPending ?? []).map((f) => f.generator),
       docSpliceNotes: r.steps.docNotes,
       lostForkLines: r.survived.findings,
       lostAnchors: r.survived.lostAnchors,

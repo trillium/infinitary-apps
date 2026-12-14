@@ -34,12 +34,14 @@ before(() => {
   put("scripts/generate-phone-cards.ts", "");
   put("scripts/generate-phone-settings.ts", "");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "old", onlyBase: "base" }));
+  put("src/shared/i18n/messages/en/b.json", json({ stillRead: "The fork's code reads this.", other: "o" }));
   put("out/words.txt", "keepBoth\nonlyBase\n");
   put("src/app.ts", "export const mode = 'base';\nexport const x = 1;\n");
   sh("add", "-A");
   sh("commit", "-qm", "u0");
   const u0 = sh("rev-parse", "HEAD");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "upstream wording", onlyBase: "base", fromUpstream: "u" }));
+  put("src/shared/i18n/messages/en/b.json", json({ other: "o" }));
   put("out/words.txt", "STALE UPSTREAM COPY\n");
   put("src/app.ts", "export const mode = 'upstream';\nexport const x = 1;\n");
   sh("commit", "-qam", "u1");
@@ -72,6 +74,12 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
   });
   assert.equal(readFileSync(join(dir, "out/words.txt"), "utf8"), "fromFork\nfromUpstream\nkeepBoth\nonlyBase\n");
   assert.equal(out.summary.catalogsMergedByKey, 1);
+  // Upstream deleted a key from a catalog the fork never touched: git merges that cleanly, the helper puts the key back.
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "src/shared/i18n/messages/en/b.json"), "utf8")), {
+    other: "o",
+    stillRead: "The fork's code reads this.",
+  });
+  assert.deepEqual(out.summary.catalogKeysUpstreamDeletedAndKept, ["stillRead"]);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
   assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts"]);
   assert.deepEqual(out.conflicts[0].hunks, [

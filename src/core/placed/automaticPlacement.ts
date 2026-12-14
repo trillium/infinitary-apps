@@ -301,10 +301,14 @@ export class AutomaticPlacement {
           offeringKey(preview.result.choice) !== offeringKey(committed) &&
           namesOffering(preview.named?.model ?? "", committed);
         // A limit alone that keeps from it every model it could take on the
-        // computer it chose holds it there with that limit's wait. The home
+        // computer it chose holds it there with that limit's wait, never the
+        // named-model wait, on any computer. With no model named, the home
         // says it as a This computer start does, once it starts there.
-        const limited = preview && id !== null ? routeLimit(preview.result) : undefined;
-        if (limited && (preview?.named ? !preview.named.served : !preview?.result.choice))
+        const limited = preview ? routeLimit(preview.result) : undefined;
+        if (
+          limited &&
+          (preview?.named ? !preview.named.served : id !== null && !preview?.result.choice)
+        )
           return { wait: { kind: "model", words: PLACEMENT_MODEL_WAIT }, limited };
         if (preview?.named && (!preview.named.served || swapped))
           return {

@@ -85,9 +85,11 @@ type Seat = { id: string; rule?: AccountUseWhen; useOn?: string[] };
  * One Automatic project's comparison: this computer with `home` seats, and,
  * when `there` is given, a Mac mini with those seats, each serving Opus and
  * Sonnet. With `onlyThere` the project needs a program only the Mac mini has.
+ * With `heldAfterCommit` the task is first committed to a computer, then that
+ * rule is saved on every home seat and the committed task compared again.
  */
 async function compare(
-  setup: { home: Seat[]; there?: Seat[]; onlyThere?: boolean },
+  setup: { home: Seat[]; there?: Seat[]; onlyThere?: boolean; heldAfterCommit?: AccountUseWhen },
   shape: WorkShape = { kind: "fix" },
 ) {
   const db = openInMemoryDatabase();
@@ -261,7 +263,14 @@ async function compare(
     ...(shape.override_model_id ? { shape } : {}),
   });
   try {
-    const answer = await placement.choose(task, site, task.title, shape);
+    const first = await placement.choose(task, site, task.title, shape);
+    let answer = first;
+    if (setup.heldAfterCommit) {
+      if (!first || !("computerId" in first))
+        throw new Error("the first comparison chose no computer");
+      for (const seat of setup.home) settings.setAccountUseWhen(seat.id, setup.heldAfterCommit);
+      answer = await placement.choose(task, site, task.title, shape);
+    }
     const notes = tasks
       .timeline(task.id)
       .flatMap((event) => (event.kind === "note" ? [event.text] : []));
@@ -332,6 +341,18 @@ describe("An Automatic task no computer takes only because of a limit", () => {
   it("says the Use when wait, not the named-model wait, for a model the captain named that the rule holds", async () => {
     const { answer } = await compare(
       { home: [{ id: "claude", rule: NIGHTS }] },
+      { kind: "fix", override_model_id: `${OPUS.provider}/${OPUS.id}` },
+    );
+    expect(waitOf(answer)?.limited).toEqual({ useWhenOnly: true, useWhenUntil: at(23) });
+    expect(waitOf(answer)?.namedUnserved).toBeUndefined();
+  });
+
+  // A task committed to this computer before a rule holds the model the
+  // captain named says the limit's wait on its retried start, never the
+  // named-model wait (docs/helper.md, "Automatic starts").
+  it("says the Use when wait for a named model on this computer once a rule holds it after commit", async () => {
+    const { answer } = await compare(
+      { home: [{ id: "claude" }], heldAfterCommit: NIGHTS },
       { kind: "fix", override_model_id: `${OPUS.provider}/${OPUS.id}` },
     );
     expect(waitOf(answer)?.limited).toEqual({ useWhenOnly: true, useWhenUntil: at(23) });

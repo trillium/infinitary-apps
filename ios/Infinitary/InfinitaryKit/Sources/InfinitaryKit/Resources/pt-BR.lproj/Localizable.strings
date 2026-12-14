@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "Ele só aceita trabalho e não pode controlar seu imediato.";
 "devicesUpdateApp" = "Atualizar app";
 "devicesUpdateAppNamed" = "Atualizar o app em %1$@";
+"devicesUpdateAskedHere" = "Atualizar %1$@ pede uma senha ou uma confirmação que só pode ser dada em %2$@. Atualize por lá.";
 "devicesUpdateLater" = "Atualizar mais tarde";
 "devicesUpdateLaterFailed" = "Não foi possível deixar a atualização para depois.";
 "devicesUpdateLaterNamed" = "Atualizar %1$@ mais tarde";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "Não foi possível ler o computador salvo neste celular. Tente de novo.";
 "phoneModelReadSavedUnlock" = "Não foi possível ler o computador salvo neste celular. Desbloqueie o celular e tente de novo.";
 "phoneModelRemovedShowingNext" = "%1$@ removeu este dispositivo. Mostrando seu próximo computador.";
+"phoneModelSharedListHeld" = "Esta versão não pode alterar a lista compartilhada de computadores. Atualize esta versão e tente de novo.";
 "phoneModelShowFailed" = "Não foi possível mudar para esse computador. Tente de novo.";
 "phoneNoticeDismiss" = "Dispensar";
 "phoneNoticeDismissHint" = "Dispensa este aviso";

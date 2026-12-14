@@ -57,7 +57,7 @@ With a silent, slow or failing tool, or a list naming no allowed account, the us
 The condition Only when my tool recommends it allows an account only while a fresh answer names it.
 A pick asks first, so with no tool, or a tool that gave no answer, it skips the account, saying `no tool is set` or `it gave no answer`, and a preference passes it as it passes the other conditions.
 The router asks the tool before it reads a start, reopen, move or review (`Router.prepare`, `AccountSelector.askConditioned`) for each provider with a conditioned account, as crew work for the task's project (a review asks for its builder's), so the gate and the pick read one answer.
-A computer that runs work's pool is built after the same ask (`PlacedAccounts.served`, and the facts read of Automatic placement, which names no task and so asks about every account there whatever its Use on), so the pool and the pick there read it too.
+A computer that runs work's pool is built after the same ask for the task being started (`PlacedAccounts.served`, and Automatic placement's pool for the task it compares, `AutomaticPlacement.withPool`), so the pool and the pick there read it too.
 Past that, every other read (serving, a hold, a running turn) passes the condition while the tool has no answer under 30 seconds old, and always passes it for a provider with one active account, which is never asked.
 A row's tag and Why this account read the last answer however old (`AccountSelector.ruleStates`), and Why this account adds the tool's outcome for the account's provider (`toolOutcomes` in `inf:accounts:use-when:read`).
 The setting reads in Settings as the Recommendation tool row (`RecommendationToolRow.tsx`): a select of None, An address or A command, the field, the Allow a plain http address switch, the line saying why a saved value is not used, and Save; Enter in a field saves, and every control is native, so each works from the keyboard.
@@ -74,6 +74,7 @@ Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when
 Only a model routing could take counts: one pinned in Settings, or one placed at the task's level or a level it falls back to (`fallbackRank`).
 So a rule that holds every such model makes the task wait even while a key serves models on no level, or only on a level the task never falls back to, and a held model on no such level never does.
 A computer that runs work already leaves held models out of its pool's levels, so every model there counts.
+An Automatic start compares every computer the same way: its pool on each computer that runs work is built for the task (`AutomaticPlacement.withPool`), and when a limit alone keeps the task from every computer that could otherwise take it, it says this wait too, with the soonest moment any such computer's rules allow it (`limitHold`; `docs/helper.md`, "Automatic starts").
 The task waits and says until when (`placementUseWhenWait`: a time of day today, a time of day and a day count up to a week away, else "a later day"); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
 When Use on also keeps models out, the Use on wait is the one said.

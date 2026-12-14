@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "Il prend seulement du travail et ne peut pas contrôler votre second.";
 "devicesUpdateApp" = "Mettre à jour l’app";
 "devicesUpdateAppNamed" = "Mettre à jour l’app sur %1$@";
+"devicesUpdateAskedHere" = "La mise à jour de %1$@ demande un mot de passe ou une confirmation qui ne peut être donné que sur %2$@. Mettez-le à jour là-bas.";
 "devicesUpdateLater" = "Mettre à jour plus tard";
 "devicesUpdateLaterFailed" = "Impossible de reporter la mise à jour.";
 "devicesUpdateLaterNamed" = "Mettre à jour %1$@ plus tard";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "Impossible de lire l’ordinateur enregistré sur ce téléphone. Réessayez.";
 "phoneModelReadSavedUnlock" = "Impossible de lire l’ordinateur enregistré sur ce téléphone. Déverrouillez votre téléphone et réessayez.";
 "phoneModelRemovedShowingNext" = "%1$@ a retiré cet appareil. Votre ordinateur suivant s’affiche.";
+"phoneModelSharedListHeld" = "Cette version ne peut pas modifier la liste partagée des ordinateurs. Mettez à jour cette version, puis réessayez.";
 "phoneModelShowFailed" = "Impossible de passer à cet ordinateur. Réessayez.";
 "phoneNoticeDismiss" = "Ignorer";
 "phoneNoticeDismissHint" = "Ignore cet avis";

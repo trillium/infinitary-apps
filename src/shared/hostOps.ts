@@ -40,6 +40,9 @@ import { TERMINAL_STEP_OP } from "./terminalStep.ts";
  * docs/automation.md, "Offering the screen"). A rule's run card answers
  * its rows with `answer-run-card` (`arg` = `send` or `decline` and the
  * rule's id, joined by a colon; docs/automation.md, "A run's card"). A
+ * computer's update card's Update it and Match run the update on the home
+ * with `update-computer` (`arg` = the computer's id; docs/devices.md, "From
+ * any view"). A
  * service's connect card answers with `connector-allow` or `connector-decline`
  * (`arg` = the service's name; docs/connector.md). `plan-queue`
  * and `keep-delivery` are retired: a card saved by an earlier version may
@@ -103,4 +106,5 @@ export const HOST_OPS = [
   "connector-decline",
   // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
   TERMINAL_STEP_OP,
+  "update-computer",
 ] as const;

@@ -2019,6 +2019,7 @@
     <string name="devicesTerminalWorkOnly">Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.</string>
     <string name="devicesUpdateApp">Cập nhật ứng dụng</string>
     <string name="devicesUpdateAppNamed">Cập nhật ứng dụng trên %1$s</string>
+    <string name="devicesUpdateAskedHere">Cập nhật %1$s cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên %2$s. Hãy cập nhật ở đó.</string>
     <string name="devicesUpdateLater">Cập nhật sau</string>
     <string name="devicesUpdateLaterFailed">Không thể bỏ qua đợt cập nhật này.</string>
     <string name="devicesUpdateLaterNamed">Cập nhật %1$s sau</string>
@@ -3559,6 +3560,7 @@
     <string name="phoneModelReadSavedRetry">Không thể đọc máy tính đã lưu trên điện thoại này. Hãy thử lại.</string>
     <string name="phoneModelReadSavedUnlock">Không thể đọc máy tính đã lưu trên điện thoại này. Hãy mở khóa điện thoại và thử lại.</string>
     <string name="phoneModelRemovedShowingNext">%1$s đã gỡ thiết bị này. Đang hiển thị máy tính tiếp theo của bạn.</string>
+    <string name="phoneModelSharedListHeld">Bản dựng này không thể thay đổi danh sách máy tính dùng chung. Hãy cập nhật bản dựng này rồi thử lại.</string>
     <string name="phoneModelShowFailed">Không thể chuyển sang máy tính đó. Hãy thử lại.</string>
     <string name="phoneNoticeDismiss">Bỏ qua</string>
     <string name="phoneNoticeDismissHint">Đóng thông báo này</string>

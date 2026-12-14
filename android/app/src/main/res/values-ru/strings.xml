@@ -2238,6 +2238,7 @@
     <string name="devicesTerminalWorkOnly">Он только берёт работу и не может управлять старпомом.</string>
     <string name="devicesUpdateApp">Обновить приложение</string>
     <string name="devicesUpdateAppNamed">Обновить приложение на устройстве %1$s</string>
+    <string name="devicesUpdateAskedHere">Для обновления %1$s нужен пароль или подтверждение, которые можно дать только на одном компьютере: %2$s. Обновите его там.</string>
     <string name="devicesUpdateLater">Обновить позже</string>
     <string name="devicesUpdateLaterFailed">Не удалось отменить обновление.</string>
     <string name="devicesUpdateLaterNamed">Обновить компьютер %1$s позже</string>
@@ -3922,6 +3923,7 @@
     <string name="phoneModelReadSavedRetry">Не удалось прочитать компьютер, сохранённый на этом телефоне. Повторите попытку.</string>
     <string name="phoneModelReadSavedUnlock">Не удалось прочитать компьютер, сохранённый на этом телефоне. Разблокируйте телефон и повторите попытку.</string>
     <string name="phoneModelRemovedShowingNext">Компьютер %1$s удалил это устройство. Показан ваш следующий компьютер.</string>
+    <string name="phoneModelSharedListHeld">Эта сборка не может изменить общий список компьютеров. Обновите эту сборку и повторите попытку.</string>
     <string name="phoneModelShowFailed">Не удалось переключиться на этот компьютер. Повторите попытку.</string>
     <string name="phoneNoticeDismiss">Закрыть</string>
     <string name="phoneNoticeDismissHint">Закрывает это уведомление</string>

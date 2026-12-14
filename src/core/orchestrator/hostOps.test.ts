@@ -10,6 +10,14 @@
  */
 
 import type { CardAction, HostEffect } from "@shared/cards";
+import {
+  type DeviceUpdateNudgeFacts,
+  deviceUpdateActions,
+  deviceUpdateBody,
+  deviceUpdateCardId,
+  deviceUpdateMeta,
+  deviceUpdateTitle,
+} from "@shared/deviceUpdateNudge";
 import { DROP_REVIEW_STALE, dropMissingRefusal } from "@shared/recordDrop";
 import { queueMissingRefusal, queueStartedBacklogRefusal } from "@shared/taskQueue";
 import { describe, expect, it, vi } from "vitest";
@@ -157,6 +165,40 @@ describe("the host's own operations, as HostOps runs them", () => {
     chosen.mockClear();
     expect(click("c-mint-none", "acct-gone")).toEqual({});
     expect(chosen).not.toHaveBeenCalled();
+  });
+
+  // FORK-182: a computer's update card pressed from any view runs that computer's update
+  // here, and the host's reply points a window at its row in Devices.
+  it("runs the update a computer's card's Update it names, and points a window at its row", () => {
+    const h = setup(fakeCrewmate());
+    const ran: string[] = [];
+    h.supervisor.hostOps.setUpdateComputer((deviceId) => {
+      ran.push(deviceId);
+      return true;
+    });
+    const facts: DeviceUpdateNudgeFacts = {
+      deviceId: "mac-mini",
+      name: "Mac mini",
+      other: { app: "0.1.20", takesWork: true, updateBy: "connection" },
+      homeApp: "0.1.21",
+    };
+    const actions = deviceUpdateActions(facts);
+    h.supervisor.cards.hostCards.raiseHostCard({
+      id: deviceUpdateCardId("mac-mini"),
+      title: deviceUpdateTitle(facts),
+      meta: deviceUpdateMeta(facts),
+      body: deviceUpdateBody(facts),
+      actions,
+    });
+    const press = actions.find((action) => action.default);
+    expect(press?.label).toBe("Update it");
+    const chosen = h.supervisor.cardActions.act(
+      deviceUpdateCardId("mac-mini"),
+      String(press?.id),
+      "chrome",
+    );
+    expect(ran).toEqual(["mac-mini"]);
+    expect(chosen.effect).toEqual({ kind: "open", target: "devices", item: "mac-mini" });
   });
 
   it("does nothing for a host card's click that names nothing, and says so when a Move or Start is refused", async () => {

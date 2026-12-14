@@ -17,10 +17,18 @@ public struct PhoneSSHKey: Sendable {
 
     public static func loadOrCreate() throws -> PhoneSSHKey {
         #if os(iOS)
-        var item: CFTypeRef?
-        let status = SecItemCopyMatching([kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service, kSecReturnData as String: true] as CFDictionary, &item)
-        if status == errSecSuccess, let data = item as? Data, let kind = data.first {
+        try loadOrCreate(in: SharedPasswordKeychain.sshKey(), enclave: SecureEnclave.isAvailable)
+        #else
+        // Package tests on macOS make their own keys and never touch a Mac's keychain.
+        // i18n-exempt: thrown only in package tests on macOS, never on a phone
+        throw PhoneError.refused("Phone keys can only be made on iOS.")
+        #endif
+    }
+
+    /// FORK-479: the store may be the shared group, which holds the one key the stable and the alpha both sign in with.
+    static func loadOrCreate(in keychain: some ApprovalKeychain, enclave: Bool) throws -> PhoneSSHKey {
+        let (status, item) = keychain.copy()
+        if status == errSecSuccess, let data = item, let kind = data.first {
             let bytes = data.dropFirst()
             switch kind {
             case 1: return PhoneSSHKey(NIOSSHPrivateKey(secureEnclaveP256Key: try SecureEnclave.P256.Signing.PrivateKey(dataRepresentation: bytes)))
@@ -31,24 +39,15 @@ public struct PhoneSSHKey: Sendable {
         guard status == errSecItemNotFound else { throw storageError() }
         let key: NIOSSHPrivateKey
         let data: Data
-        if SecureEnclave.isAvailable {
+        if enclave {
             let made = try SecureEnclave.P256.Signing.PrivateKey()
             key = NIOSSHPrivateKey(secureEnclaveP256Key: made); data = Data([1]) + made.dataRepresentation
         } else {
             let made = P256.Signing.PrivateKey()
             key = NIOSSHPrivateKey(p256Key: made); data = Data([0]) + made.rawRepresentation
         }
-        let stored = SecItemAdd([kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service, kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-            kSecAttrSynchronizable as String: false] as CFDictionary, nil)
-        guard stored == errSecSuccess else { throw storageError() }
+        guard keychain.add(data, accessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly) == errSecSuccess else { throw storageError() }
         return PhoneSSHKey(key)
-        #else
-        // Package tests on macOS make their own keys and never touch a Mac's keychain.
-        // i18n-exempt: thrown only in package tests on macOS, never on a phone
-        throw PhoneError.refused("Phone keys can only be made on iOS.")
-        #endif
     }
 
     private static func storageError() -> PhoneError {

@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.";
 "devicesUpdateApp" = "App aktualisieren";
 "devicesUpdateAppNamed" = "Die App auf %1$@ aktualisieren";
+"devicesUpdateAskedHere" = "Beim Aktualisieren von %1$@ wird ein Passwort oder eine Bestätigung verlangt, die nur auf %2$@ gegeben werden kann. Dort aktualisieren.";
 "devicesUpdateLater" = "Später aktualisieren";
 "devicesUpdateLaterFailed" = "Das Update konnte nicht abgebrochen werden.";
 "devicesUpdateLaterNamed" = "%1$@ später aktualisieren";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Versuch es erneut.";
 "phoneModelReadSavedUnlock" = "Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Entsperre dein Telefon und versuch es erneut.";
 "phoneModelRemovedShowingNext" = "%1$@ hat dieses Gerät entfernt. Dein nächster Computer wird angezeigt.";
+"phoneModelSharedListHeld" = "Dieser Build kann die gemeinsame Liste der Computer nicht ändern. Aktualisiere diesen Build und versuche es dann erneut.";
 "phoneModelShowFailed" = "Konnte nicht zu diesem Computer wechseln. Versuche es erneut.";
 "phoneNoticeDismiss" = "Ausblenden";
 "phoneNoticeDismissHint" = "Blendet diesen Hinweis aus";

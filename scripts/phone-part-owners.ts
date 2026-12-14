@@ -23,6 +23,15 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/SimulatorAlpha.entitlements",
     "ios/Infinitary/SimulatorAlphaNotifications.entitlements",
     "ios/Infinitary/SimulatorAlphaWidget.entitlements",
+    // The fork's stable variant and what it shares with the alpha: overlay, icon, entitlements.
+    "ios/Infinitary/Stable.xcconfig",
+    "ios/Infinitary/StableSimulator.xcconfig",
+    "ios/Infinitary/InfinitaryShared.entitlements",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Stable.appiconset/AppIcon-Stable.png",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Stable.appiconset/Contents.json",
+    "ios/Infinitary/SimulatorStable.entitlements",
+    "ios/Infinitary/SimulatorStableNotifications.entitlements",
+    "ios/Infinitary/SimulatorStableWidget.entitlements",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/Contents.json",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/LaunchBackground.colorset/Contents.json",
     "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt",
@@ -98,6 +107,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneModel.swift",
     // INF-5265: the kept computers every part's model restores.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneKeptMacs.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSharedKeychain.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSharedPlaces.swift",
     // Home's pages and the one-row bar every tab and sheet asks for (PhoneWorkspace.swift, PhoneStyle.swift).
     "ios/Infinitary/InfinitaryApp/PhonePages.swift",
     // The Apple Pencil watch and placement under every part's Home and message box (PhoneWorkspace.swift).

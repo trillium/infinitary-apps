@@ -12,6 +12,8 @@ import {
   type AccountSelectorOptions,
 } from "../routing/accountRouter";
 import type { PoolChoice } from "../routing/computerPool";
+import type { RoutingPool } from "../routing/router";
+import type { PiModelRef } from "../routing/routingEngine";
 import { type AccountFacts, readingNow } from "./accountFacts";
 
 /**
@@ -345,6 +347,47 @@ export function choiceThere(
     heldSpent: (account) => selector.heldOnlySpent(account.id, taskId),
     account: (provider, model) =>
       selector.crewAccount(provider, model, undefined, taskId, passed(provider, model)),
+  };
+}
+
+/**
+ * What one limit alone keeps from a task on a computer, beside the pool it
+ * routes among (`kept`), for its wait's words (`RouteResult.useOnOnly`,
+ * `useWhenOnly`): `leftOut`, the models of accounts its Use when rules
+ * would serve but whose Use on leaves the task's project out; `ruledOut`,
+ * those of accounts Use on allows but its rules skip; and `ruleUntil`, the
+ * moment those rules next allow it, when a clock alone decides that
+ * (`AccountSelector.ruleWaitUntil`). `poolOf` builds the computer's pool
+ * with the accounts a choice serves; work tied to no task reads only the
+ * accounts on All projects.
+ */
+export function limitsThere(
+  selector: AccountSelector,
+  taskId: string | undefined,
+  kept: readonly PiModelRef[],
+  poolOf: (choice: PoolChoice) => { available: PiModelRef[] } | null,
+): Pick<RoutingPool, "leftOut" | "ruledOut" | "ruleUntil"> {
+  const keys = new Set(kept.map((model) => `${model.provider}/${model.id}`));
+  const notKept = (model: PiModelRef) => !keys.has(`${model.provider}/${model.id}`);
+  const leftOut = (
+    poolOf({
+      serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
+      account: () => undefined,
+    })?.available ?? []
+  ).filter(notKept);
+  const project = selector.projectOf(taskId);
+  const ruledOut = (
+    poolOf({
+      serves: (account) => selector.serving(account.id) && selector.allows(account.id, project),
+      account: () => undefined,
+    })?.available ?? []
+  ).filter(notKept);
+  const until = ruledOut.length > 0 ? selector.ruleWaitUntil(taskId) : undefined;
+  return {
+    ...(leftOut.length > 0 ? { leftOut } : {}),
+    ...(ruledOut.length > 0
+      ? { ruledOut, ...(until !== undefined ? { ruleUntil: until } : {}) }
+      : {}),
   };
 }
 

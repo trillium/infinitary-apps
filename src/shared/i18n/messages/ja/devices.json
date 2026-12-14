@@ -295,6 +295,7 @@
   "devicesTerminalWorkOnly": "作業を引き受けるだけで、一等航海士は操作できません。",
   "devicesUpdateApp": "アプリをアップデート",
   "devicesUpdateAppNamed": "{device} のアプリをアップデート",
+  "devicesUpdateAskedHere": "{device} のアップデートにはパスワードか確認が必要で、{home}でしか答えられません。そこでアップデートしてください。",
   "devicesUpdateLater": "後でアップデート",
   "devicesUpdateLaterFailed": "アップデートを見送れませんでした。",
   "devicesUpdateLaterNamed": "{device} を後でアップデート",

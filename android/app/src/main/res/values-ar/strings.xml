@@ -2384,6 +2384,7 @@
     <string name="devicesTerminalWorkOnly">يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.</string>
     <string name="devicesUpdateApp">تحديث التطبيق</string>
     <string name="devicesUpdateAppNamed">تحديث التطبيق على %1$s</string>
+    <string name="devicesUpdateAskedHere">يطلب تحديث %1$s كلمة مرور أو تأكيدًا لا يمكن إعطاؤهما إلا على %2$s. حدّثه من هناك.</string>
     <string name="devicesUpdateLater">التحديث لاحقًا</string>
     <string name="devicesUpdateLaterFailed">تعذّر إلغاء التحديث.</string>
     <string name="devicesUpdateLaterNamed">تحديث %1$s لاحقًا</string>
@@ -4164,6 +4165,7 @@
     <string name="phoneModelReadSavedRetry">تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. حاول مجددًا.</string>
     <string name="phoneModelReadSavedUnlock">تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. افتح قفل هاتفك وحاول مجددًا.</string>
     <string name="phoneModelRemovedShowingNext">أزال %1$s هذا الجهاز. يُعرض الآن حاسوبك التالي.</string>
+    <string name="phoneModelSharedListHeld">لا يستطيع هذا الإصدار تغيير قائمة الحواسيب المشتركة. حدّث هذا الإصدار ثم حاول مرة أخرى.</string>
     <string name="phoneModelShowFailed">تعذّر الانتقال إلى ذلك الحاسوب. حاول مجددًا.</string>
     <string name="phoneNoticeDismiss">تجاهل</string>
     <string name="phoneNoticeDismissHint">يُخفي هذا الإشعار</string>

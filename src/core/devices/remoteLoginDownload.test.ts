@@ -50,6 +50,31 @@ vi.setConfig({ testTimeout: 15_000 });
 
 afterEach(closeEach);
 
+/**
+ * A folder holding a stand-in for GNU coreutils' mktemp, which nix-darwin or
+ * Homebrew's gnubin puts ahead of the Mac's own on the search path. GNU's
+ * refuses a template ending in fewer than three X's, as `-t firstmate` is to
+ * it, where the Mac's own reads `-t` as a prefix. Every other form the
+ * instructions use makes the same folder with either, so the Mac's own makes it.
+ */
+function gnuMktemp(): string {
+  const dir = scratchDir("infinitary-gnu-mktemp-");
+  writeFileSync(
+    join(dir, "mktemp"),
+    [
+      "#!/bin/sh",
+      'for T in "$@"; do :; done',
+      'case "$T" in "" | -* | *XXX) exec /usr/bin/mktemp "$@" ;; esac',
+      // GNU coreutils 9.11's own words for `mktemp -d -t firstmate`.
+      `echo "mktemp: too few X's in template '$T'" >&2`,
+      "exit 1",
+      "",
+    ].join("\n"),
+    { mode: 0o755 },
+  );
+  return dir;
+}
+
 // Accepted INF-322: Add and Update download on an older addressed Mac,
 // report real byte observations, and send the home bundle only on failure.
 // Its slowest cases add and update over SSH against a release of their own,
@@ -69,6 +94,8 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         backstopMs?: number;
         gate?: { when: "update" | "join"; ready: string; resume: string };
         connections?: Parameters<typeof home>[0]["connections"];
+        /** The search path the session there runs the instructions with, in place of its shell's. */
+        searchPath?: string;
       } = {},
     ) {
       const sshd = await server();
@@ -102,6 +129,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
           INFINITARY_LOCAL_CODESIGN_DIR: join(them.home, "unused-signing"),
           TMPDIR: them.home,
           CURL_CA_BUNDLE: release.cert,
+          ...(options.searchPath ? { PATH: options.searchPath } : {}),
         },
         downloads: release.downloads,
         programs: options.realVerifier ? {} : release.programs,
@@ -216,6 +244,46 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         await release.stop();
       }
     });
+    // On a Mac whose own mktemp comes first, as a stock or CI Mac's does, every other case
+    // runs with it, so only these catch a mktemp form GNU coreutils refuses in the instructions.
+    it.each([
+      ["its own copy", false],
+      ["the published zip", true],
+    ] as const)(
+      "adds and updates where the search path finds GNU coreutils' mktemp first, sending %s when the download fails",
+      async (_sent, fetchHere) => {
+        const { at, release, record, address } = await fixture(0, undefined, {
+          fetchHere,
+          searchPath: `${gnuMktemp()}:/usr/bin:/bin:/usr/sbin:/sbin`,
+        });
+        // The stand-in release keeps no zip where this Mac's own fetch looks for one.
+        const get = vi
+          .spyOn(PublishedBuilds.prototype, "get")
+          .mockResolvedValue({ path: release.zip, sha256: release.sha256 });
+        try {
+          const device = await addChecked(at.remote, address);
+          expect(at.sending()).toEqual([]);
+          at.said.splice(0);
+          await at.remote.update(device.id);
+          expect(at.sending()).toEqual([]);
+          expect(release.requests()).toBe(2);
+          release.mode("fail");
+          at.said.splice(0);
+          await at.remote.update(device.id);
+          expect(at.lines()).toContain(
+            remoteLoginWords.downloadFallback(deviceLabel(device), false),
+          );
+          expect(at.sending().at(-1)?.copy?.sent).toBeGreaterThan(128_000);
+          expect(at.said.at(-1)?.stage).toBe("done");
+          const started = readFileSync(record, "utf8");
+          expect(started.match(/started: work join --fetched /g)).toHaveLength(1);
+          expect(started.match(/started: work update --fetched /g)).toHaveLength(2);
+        } finally {
+          get.mockRestore();
+          await release.stop();
+        }
+      },
+    );
 
     it("reports bytes so far without inventing a total when release storage sends no size", async () => {
       const { at, release, address } = await fixture();

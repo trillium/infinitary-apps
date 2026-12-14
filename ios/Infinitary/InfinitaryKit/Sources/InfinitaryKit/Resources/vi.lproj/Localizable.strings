@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.";
 "devicesUpdateApp" = "Cập nhật ứng dụng";
 "devicesUpdateAppNamed" = "Cập nhật ứng dụng trên %1$@";
+"devicesUpdateAskedHere" = "Cập nhật %1$@ cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên %2$@. Hãy cập nhật ở đó.";
 "devicesUpdateLater" = "Cập nhật sau";
 "devicesUpdateLaterFailed" = "Không thể bỏ qua đợt cập nhật này.";
 "devicesUpdateLaterNamed" = "Cập nhật %1$@ sau";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "Không thể đọc máy tính đã lưu trên điện thoại này. Hãy thử lại.";
 "phoneModelReadSavedUnlock" = "Không thể đọc máy tính đã lưu trên điện thoại này. Hãy mở khóa điện thoại và thử lại.";
 "phoneModelRemovedShowingNext" = "%1$@ đã gỡ thiết bị này. Đang hiển thị máy tính tiếp theo của bạn.";
+"phoneModelSharedListHeld" = "Bản dựng này không thể thay đổi danh sách máy tính dùng chung. Hãy cập nhật bản dựng này rồi thử lại.";
 "phoneModelShowFailed" = "Không thể chuyển sang máy tính đó. Hãy thử lại.";
 "phoneNoticeDismiss" = "Bỏ qua";
 "phoneNoticeDismissHint" = "Đóng thông báo này";

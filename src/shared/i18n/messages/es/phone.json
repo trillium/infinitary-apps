@@ -278,6 +278,7 @@
   "phoneModelReadSavedRetry": "No se pudo leer la computadora guardada en este teléfono. Vuelve a intentarlo.",
   "phoneModelReadSavedUnlock": "No se pudo leer la computadora guardada en este teléfono. Desbloquea tu teléfono y vuelve a intentarlo.",
   "phoneModelRemovedShowingNext": "{computer} quitó este dispositivo. Se muestra tu siguiente computadora.",
+  "phoneModelSharedListHeld": "Esta versión no puede cambiar la lista compartida de computadoras. Actualiza esta versión y vuelve a intentarlo.",
   "phoneModelShowFailed": "No se pudo cambiar a esa computadora. Inténtalo de nuevo.",
   "phoneNoticeDismiss": "Descartar",
   "phoneNoticeDismissHint": "Descarta este aviso",

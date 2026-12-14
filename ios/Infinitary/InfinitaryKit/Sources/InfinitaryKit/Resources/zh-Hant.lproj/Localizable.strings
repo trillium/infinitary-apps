@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "它只接工作，無法控制你的大副。";
 "devicesUpdateApp" = "更新應用程式";
 "devicesUpdateAppNamed" = "更新 %1$@ 上的應用程式";
+"devicesUpdateAskedHere" = "更新 %1$@ 需要密碼或確認，只能在%2$@上提供。請在那裡更新。";
 "devicesUpdateLater" = "稍後更新";
 "devicesUpdateLaterFailed" = "無法延後此次更新。";
 "devicesUpdateLaterNamed" = "稍後更新 %1$@";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "無法讀取這支手機儲存的電腦。請再試一次。";
 "phoneModelReadSavedUnlock" = "無法讀取這支手機儲存的電腦。請解鎖手機後再試一次。";
 "phoneModelRemovedShowingNext" = "%1$@ 已移除這台裝置。正在顯示你的下一台電腦。";
+"phoneModelSharedListHeld" = "此版本無法變更共用的電腦清單。請更新此版本後再試一次。";
 "phoneModelShowFailed" = "無法切換到那台電腦。請再試一次。";
 "phoneNoticeDismiss" = "關閉";
 "phoneNoticeDismissHint" = "關閉這則通知";

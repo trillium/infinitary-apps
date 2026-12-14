@@ -295,6 +295,7 @@
   "devicesTerminalWorkOnly": "작업만 맡고 일등항해사는 조작할 수 없어요.",
   "devicesUpdateApp": "앱 업데이트",
   "devicesUpdateAppNamed": "{device}의 앱 업데이트",
+  "devicesUpdateAskedHere": "{device} 업데이트에 비밀번호나 확인이 필요한데, {home}에서만 답할 수 있어요. 거기서 업데이트하세요.",
   "devicesUpdateLater": "나중에 업데이트",
   "devicesUpdateLaterFailed": "업데이트를 미룰 수 없습니다.",
   "devicesUpdateLaterNamed": "{device}을(를) 나중에 업데이트",

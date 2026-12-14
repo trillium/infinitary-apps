@@ -2092,6 +2092,7 @@
     <string name="devicesTerminalWorkOnly">It takes work only and cannot control your first mate.</string>
     <string name="devicesUpdateApp">Update app</string>
     <string name="devicesUpdateAppNamed">Update the app on %1$s</string>
+    <string name="devicesUpdateAskedHere">Updating %1$s asks for a password or a confirmation that can only be given on %2$s. Update it there.</string>
     <string name="devicesUpdateLater">Update later</string>
     <string name="devicesUpdateLaterFailed">Could not let the update go.</string>
     <string name="devicesUpdateLaterNamed">Update %1$s later</string>
@@ -3680,6 +3681,7 @@
     <string name="phoneModelReadSavedRetry">Could not read this phone’s saved computer. Try again.</string>
     <string name="phoneModelReadSavedUnlock">Could not read this phone’s saved computer. Unlock your phone and try again.</string>
     <string name="phoneModelRemovedShowingNext">%1$s removed this device. Showing your next computer.</string>
+    <string name="phoneModelSharedListHeld">This build cannot change the shared list of computers. Update this build, then try again.</string>
     <string name="phoneModelShowFailed">Could not switch to that computer. Try again.</string>
     <string name="phoneNoticeDismiss">Dismiss</string>
     <string name="phoneNoticeDismissHint">Dismisses this notice</string>

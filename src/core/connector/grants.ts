@@ -95,6 +95,8 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   "connector-decline": "window",
   // A step's Run in Terminal runs its command on one of the captain's computers.
   [TERMINAL_STEP_OP]: "window",
+  // It updates a computer, which restarts its crew's work: the captain's own press.
+  "update-computer": "window",
 };
 
 /**

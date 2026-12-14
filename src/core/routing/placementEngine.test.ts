@@ -17,6 +17,7 @@ import {
   evaluatePlacement,
   floorHold,
   leftOutComputers,
+  limitHold,
   type PlacementCandidate,
   type PlacementReservation,
   resolvePlacementRequirements,
@@ -1090,5 +1091,116 @@ describe("signInHold when no computer took the task", () => {
 
   it("waits on no sign-in when the project answered unknown, as a slow host does", () => {
     expect(hold([{ ...thisMac, projectAccess: "unknown" }])).toBeUndefined();
+  });
+});
+
+// FORK-567: an Automatic task no computer takes only because a limit holds
+// every model it could take says that limit's wait, as a This computer start
+// says it (docs/use-when.md, "When nothing is allowed").
+describe("limitHold when no computer took the task", () => {
+  const requirements = resolvePlacementRequirements({
+    home: { system: "macos", chip: "arm64" },
+    workingCopy: true,
+  });
+  const evening = new Date(2026, 11, 14, 20, 0).getTime();
+  const night = new Date(2026, 11, 14, 23, 0).getTime();
+  const routed = thisMac.model;
+  if (!routed) throw new Error("thisMac routes a model");
+  const limited = (
+    computer: PlacementCandidate,
+    limit: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">,
+  ): PlacementCandidate => ({
+    ...computer,
+    model: {
+      ...routed,
+      result: { bucket: "high", rule: "R1a", ...limit },
+      preferenceRank: Number.POSITIVE_INFINITY,
+    },
+  });
+  const macMini: PlacementCandidate = {
+    ...thisMac,
+    computerId: "mac-mini",
+    physicalComputerId: "b".repeat(64),
+  };
+  const hold = (candidates: PlacementCandidate[]) => {
+    const decision = evaluatePlacement({ requirements, candidates, reservations: [] });
+    expect(decision.chosen).toBeUndefined();
+    return limitHold(decision.candidates);
+  };
+
+  it("names Use when, which ends by itself, before another computer's Use on", () => {
+    expect(
+      hold([
+        limited(thisMac, { useOnOnly: true }),
+        limited(macMini, { useWhenOnly: true, useWhenUntil: night }),
+      ]),
+    ).toEqual({ useWhenOnly: true, useWhenUntil: night });
+  });
+
+  it("names the Use on wait when Use on alone holds every computer", () => {
+    expect(
+      hold([limited(thisMac, { useOnOnly: true }), limited(macMini, { useOnOnly: true })]),
+    ).toEqual({ useOnOnly: true });
+  });
+
+  it("names no moment when one computer's rules name none", () => {
+    expect(
+      hold([
+        limited(thisMac, { useWhenOnly: true, useWhenUntil: evening }),
+        limited(macMini, { useWhenOnly: true }),
+      ]),
+    ).toEqual({ useWhenOnly: true });
+  });
+
+  it("is no limit wait while another computer waits only for room", () => {
+    const busyMini: PlacementCandidate = figured({
+      ...macMini,
+      resources:
+        thisMac.resources.status === "fresh"
+          ? {
+              ...thisMac.resources,
+              observation: {
+                ...thisMac.resources.observation,
+                cpu: { logicalCpus: 10, idleFraction: 0 },
+              },
+            }
+          : thisMac.resources,
+    });
+    expect(hold([limited(thisMac, { useWhenOnly: true, useWhenUntil: night }), busyMini])).toBe(
+      undefined,
+    );
+  });
+
+  it("is no limit wait while another computer waits only for the level it asked for", () => {
+    const spent: PlacementCandidate = {
+      ...macMini,
+      model: {
+        ...routed,
+        result: { ...routed.result, bucket: "premium", servedBucket: "medium" },
+        requiresReasoningWait: true,
+      },
+    };
+    expect(hold([limited(thisMac, { useWhenOnly: true, useWhenUntil: night }), spent])).toBe(
+      undefined,
+    );
+  });
+
+  it("is no limit wait when the computer the limit holds also lacks a program the task needs", () => {
+    const decision = evaluatePlacement({
+      requirements: resolvePlacementRequirements({
+        project: { tools: ["pdf-render"] },
+        home: { system: "macos", chip: "arm64" },
+        workingCopy: true,
+      }),
+      candidates: [
+        limited(
+          { ...thisMac, tools: { ...thisMac.tools, "pdf-render": "unavailable" } },
+          { useWhenOnly: true, useWhenUntil: night },
+        ),
+      ],
+      reservations: [],
+    });
+    expect(decision.candidates[0]?.rejections).toEqual(["tool-unavailable", "model-unavailable"]);
+    expect(limitHold(decision.candidates)).toBeUndefined();
   });
 });

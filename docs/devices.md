@@ -511,7 +511,7 @@ Only a home that reads the tap installs the package; one that reads none (below,
    When it does, the look also reads which one, by the pin of that first mate's key, and the id it gave that user, both public, from the grant the work mode keeps there (`JoinedHome`).
    A user that runs this first mate's work as a computer on the list is found again instead (below, "Finding the home again"); one this Mac removed is set up anew; another first mate's is asked about first (below, "Another first mate's Mac"), and one whose grant names no key is refused.
 2. "Preparing Infinitary for Mac mini.": Infinitary for that computer's system, got and checked first when it is not this app's own (below, "Infinitary for another system"); then a one-use link for a computer that reaches this Mac only through this Mac's own SSH connection, kept with the address and where the look found that Mac is (`invite`, `{ remoteLogin, via: "ssh", locality }`).
-   This Mac opens one SSH connection of its own for the setup (`SshMaster`, below, "Through the home's SSH"), whose own session runs that system's fixed bootstrap there: it makes a fresh folder only that user may enter under `/tmp`, for the join's private socket, and a temporary folder for the copy - on Linux in that user's own cache folder, since a shared `/tmp` may forbid running it - and says where both are.
+   This Mac opens one SSH connection of its own for the setup (`SshMaster`, below, "Through the home's SSH"), whose own session runs that system's fixed bootstrap there: it makes a fresh folder only that user may enter under `/tmp`, for the join's private socket, and a temporary folder for the copy - on a Mac with the Mac's own `/usr/bin/mktemp`, whatever mktemp its search path finds first; on Linux in that user's own cache folder, since a shared `/tmp` may forbid running it - and says where both are.
    This Mac forwards that socket to its own loopback listener over the connection's control socket, then sends the copy in a session of its own, with its own end, saying how much it sent so far (below, "How far the copy has gone"): a Mac home's own Infinitary as one gzipped tar (`packApp`, `src/core/devices/appArchive.ts`, the same archive `/firstmate` sends), or a file - a Mac's published zip, unpacked there with ditto, or a Linux AppImage - which that computer checks against its SHA-256 before it keeps it, refusing a copy that did not arrive whole.
    Once all of it arrived there, "Starting Infinitary on Mac mini.", and only then does the bootstrap get one typed line (`sshJoinSchema`, `src/shared/sshConnection.ts`), the link and the socket, and start the copy as `work join --fetched <app> --from-home` with that line on its input - never in its arguments, where that Mac's other users could read it.
    The join dials this Mac through that socket alone, joins, keeps the copy and sets itself to run in the background (`docs/helper.md`, "Started by the home").
@@ -689,7 +689,7 @@ For a computer that takes the package install order, it says that Update it asks
 For a computer that keeps no copy of its own, takes no package install order, and whose package's line is known, it also shows the one line that updates that package by hand (`packageLine`), as text; the Devices row holds the same line with Copy.
 For any other computer that keeps no copy of its own, it says that Devices updates Infinitary's Ubuntu package over Remote Login where that package runs on Ubuntu 24.04 or 26.04, which may ask for the password of its account there, and that otherwise Infinitary is updated there; for an older Linux computer that does not say, it names both the connection and that package route; for a Linux computer added by its address, it adds that installing Ubuntu's package may ask for the password of its account there.
 Those sentences, and the package refusal's lines, are saved facts each reader words in its own language (`docs/i18n.md`, "Saved facts"), on this card and on the first mate's offer for the same computer (`packageRouteSaid`).
-Its button is Update it, which opens Settings -> Devices with the update running (the `update` arrival), or Make the command for one too old to update from here.
+Its button is Update it, which runs the update from any view for a computer updated over the connection ("From any view", below), opens Settings -> Devices with the update running (the `update` arrival) for one that needs a password, a command or a package line there, or is Make the command for one too old to update from here.
 It is raised once per gap, with one feed line, and a reconnect that says the same raises nothing.
 Its answers carry the gap in their action ids (`update@<this>><that>`, `not-now@...`), so Not now and Update it hold across restarts for that gap only; this Mac or that computer changing version raises it again.
 A legacy dismissed resolution names no gap and preserves its saved hold for the known gap.
@@ -698,6 +698,20 @@ A refused update raises the card once more with the refusal in its body, and so 
 A later refusal replaces the last one whole, so the card says only the newest.
 It comes down by itself, with one feed line, when that computer runs this Mac's version, and while an update by itself is under way.
 The first mate's offer to update the same computer answers that the card is standing instead of making a second.
+
+### From any view
+
+Update it and Match carry the host op `update-computer` for a computer this Mac updates over the connection, so the iPhone, the iPad, Android and a browser's web view press them as they press any host op (`updatesOverConnection`, `src/shared/deviceUpdateNudge.ts`).
+Its argument is the computer's id.
+The click runs the update the app runs by itself (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
+A refusal raises the card again with what refused it, still carrying the op, so the next press is the phone's too.
+A click also passes the package fallback and the connection, so a joined Linux computer whose copy this connection cannot replace asks for a password or an update address on this computer instead of repeating that refusal.
+A question only this Mac can answer, a password, a changed host to confirm or an update address, raises it again as the form that opens Devices on the row (`askedHere`), saying that it is given on this computer, which a view that controls this Mac names by that Mac's own name.
+A computer that needs Remote Login, a command, a package line or an install there keeps the open effect from the start, as does one whose version is not an update over the connection.
+The op's answer is an open effect on Devices naming the computer (`item`), so a Mac window's click still lands on that row, where the update shows; a phone has no such page and ignores it.
+Not now is unchanged.
+A Mac view whose hello does not list the contract change `update-computer` gets the same buttons as the open effect that updates on arrival (`readsUpdateComputer`, `src/core/connection/taskAllow.ts`); a phone reads a host op it does not hold as a plain choice, so it gets the op whichever build it runs.
+The op belongs to the captain's own window (`HOST_OP_PLACE`): a connected service's grant never presses it.
 
 ### Updating the app open there
 
@@ -1510,7 +1524,7 @@ One that takes no work is still connected, so it reads "seen just now" and "no n
 
 ### Updating
 
-`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card:
+`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card, from any view (`update-computer`, above, "From any view"):
 
 A computer whose administrator policy, as it said it, keeps it on stable releases is sent no alpha: the update is refused before anything is sent, naming its organization, and the computer refuses one itself when a home that did not check sends it (`docs/managed-policy.md`, "The update channel").
 
@@ -1613,7 +1627,7 @@ Every route of `Computers.update` - over Remote Login, over the connection and M
 
 Add and Update first look up this computer's version in the published builds, where this computer reads them (`publishedBuildsFor`, above, "Infinitary for another system"), without downloading its zip here.
 This computer sends fixed shell instructions, the address and the published SHA-256 over its existing SSH path; an older Mac needs no new helper to read them.
-That Mac downloads the universal zip itself over HTTPS, checks its checksum and unpacks it in a private temporary folder.
+That Mac downloads the universal zip itself over HTTPS, checks its checksum and unpacks it in a private temporary folder, made with the Mac's own `/usr/bin/mktemp` whatever mktemp its search path finds first, as is the folder an update sent from this computer unpacks in.
 Before starting it, `codesign --verify --deep --strict -R` verifies its Developer ID signature against the release's accepted teams and app identifier in `packaging/release-identity.json` (`src/shared/releaseRequirement.ts`), also read by the release gate.
 A bad or wrong-publisher signature follows the same immediate counted-send fallback as a checksum mismatch.
 A Mac reached by its address but proven to be this Mac uses the local copy as before, without even looking up a public download.

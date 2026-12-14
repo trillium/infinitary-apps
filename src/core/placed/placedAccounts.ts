@@ -4,7 +4,7 @@ import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { catalogEntry } from "@shared/providers";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
-import { choiceThere, heldBySignIn } from "../computers/accountChoice";
+import { choiceThere, heldBySignIn, limitsThere } from "../computers/accountChoice";
 import type { QuotaCatalogModel } from "../quota/auth";
 import {
   actualComputerPool,
@@ -95,36 +95,13 @@ export class PlacedAccounts
     // so the models it offers and the pick on that computer read one answer.
     await selector.askConditioned(taskId);
     const pool = this.poolOf(machine, said, taskId);
-    // What Use on alone keeps from the task there, for its wait's words
-    // (`RouteResult.useOnOnly`): the models of accounts that serve but whose
-    // Use on leaves the task's project out. Work tied to no task reads only
-    // the accounts on All projects.
-    const kept = new Set(pool.available.map((model) => `${model.provider}/${model.id}`));
-    const notKept = (model: { provider: string; id: string }) =>
-      !kept.has(`${model.provider}/${model.id}`);
-    // Use on alone: the accounts its rules would serve, were Use on to allow.
-    const leftOut = this.poolOf(machine, said, taskId, undefined, {
-      serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
-      account: () => undefined,
-    }).available.filter(notKept);
-    // Use when alone: what Use on allows and the rules keep out.
-    const project0 = selector.projectOf(taskId);
-    const ruledOut = this.poolOf(machine, said, taskId, undefined, {
-      serves: (account) => selector.serving(account.id) && selector.allows(account.id, project0),
-      account: () => undefined,
-    }).available.filter(notKept);
     const project = selector.projectOf(taskId);
     return {
       ...pool,
-      ...(leftOut.length > 0 ? { leftOut } : {}),
-      ...(ruledOut.length > 0
-        ? {
-            ruledOut,
-            ...(selector.ruleWaitUntil(taskId) !== undefined
-              ? { ruleUntil: selector.ruleWaitUntil(taskId) as number }
-              : {}),
-          }
-        : {}),
+      // What a limit alone keeps from the task there, for its wait's words.
+      ...limitsThere(selector, taskId, pool.available, (choice) =>
+        this.poolOf(machine, said, taskId, undefined, choice),
+      ),
       passingOver: (passing) => this.poolOf(machine, said, taskId, passing),
       servesNow: (account, model) =>
         account !== undefined && selector.servesNow(account, model, project, taskId),

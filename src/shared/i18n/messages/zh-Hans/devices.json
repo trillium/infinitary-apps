@@ -295,6 +295,7 @@
   "devicesTerminalWorkOnly": "它只接工作，无法控制你的大副。",
   "devicesUpdateApp": "更新应用",
   "devicesUpdateAppNamed": "更新 {device} 上的应用",
+  "devicesUpdateAskedHere": "更新 {device} 需要密码或确认，只能在{home}上给出。请在那里更新。",
   "devicesUpdateLater": "稍后更新",
   "devicesUpdateLaterFailed": "无法推迟此次更新。",
   "devicesUpdateLaterNamed": "稍后更新 {device}",

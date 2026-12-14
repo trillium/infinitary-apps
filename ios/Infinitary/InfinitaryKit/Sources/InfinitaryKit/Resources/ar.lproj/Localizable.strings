@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.";
 "devicesUpdateApp" = "تحديث التطبيق";
 "devicesUpdateAppNamed" = "تحديث التطبيق على %1$@";
+"devicesUpdateAskedHere" = "يطلب تحديث %1$@ كلمة مرور أو تأكيدًا لا يمكن إعطاؤهما إلا على %2$@. حدّثه من هناك.";
 "devicesUpdateLater" = "التحديث لاحقًا";
 "devicesUpdateLaterFailed" = "تعذّر إلغاء التحديث.";
 "devicesUpdateLaterNamed" = "تحديث %1$@ لاحقًا";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. حاول مجددًا.";
 "phoneModelReadSavedUnlock" = "تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. افتح قفل هاتفك وحاول مجددًا.";
 "phoneModelRemovedShowingNext" = "أزال %1$@ هذا الجهاز. يُعرض الآن حاسوبك التالي.";
+"phoneModelSharedListHeld" = "لا يستطيع هذا الإصدار تغيير قائمة الحواسيب المشتركة. حدّث هذا الإصدار ثم حاول مرة أخرى.";
 "phoneModelShowFailed" = "تعذّر الانتقال إلى ذلك الحاسوب. حاول مجددًا.";
 "phoneNoticeDismiss" = "تجاهل";
 "phoneNoticeDismissHint" = "يُخفي هذا الإشعار";

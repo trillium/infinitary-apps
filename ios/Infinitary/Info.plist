@@ -37,4 +37,6 @@
 <key>InfinitaryBaseID</key><string>$(INF_BASE_ID)</string>
 <key>InfinitaryLinkScheme</key><string>$(INF_LINK_SCHEME)</string>
 <key>InfinitaryPushes</key><string>$(INF_PUSHES)</string>
+<key>InfinitarySharedGroup</key><string>$(INF_SHARED_GROUP)</string>
+<key>InfinitaryDeviceSuffix</key><string>$(INF_DEVICE_SUFFIX)</string>
 </dict></plist>

@@ -2165,6 +2165,7 @@
     <string name="devicesTerminalWorkOnly">Il prend seulement du travail et ne peut pas contrôler votre second.</string>
     <string name="devicesUpdateApp">Mettre à jour l’app</string>
     <string name="devicesUpdateAppNamed">Mettre à jour l’app sur %1$s</string>
+    <string name="devicesUpdateAskedHere">La mise à jour de %1$s demande un mot de passe ou une confirmation qui ne peut être donné que sur %2$s. Mettez-le à jour là-bas.</string>
     <string name="devicesUpdateLater">Mettre à jour plus tard</string>
     <string name="devicesUpdateLaterFailed">Impossible de reporter la mise à jour.</string>
     <string name="devicesUpdateLaterNamed">Mettre à jour %1$s plus tard</string>
@@ -3801,6 +3802,7 @@
     <string name="phoneModelReadSavedRetry">Impossible de lire l’ordinateur enregistré sur ce téléphone. Réessayez.</string>
     <string name="phoneModelReadSavedUnlock">Impossible de lire l’ordinateur enregistré sur ce téléphone. Déverrouillez votre téléphone et réessayez.</string>
     <string name="phoneModelRemovedShowingNext">%1$s a retiré cet appareil. Votre ordinateur suivant s’affiche.</string>
+    <string name="phoneModelSharedListHeld">Cette version ne peut pas modifier la liste partagée des ordinateurs. Mettez à jour cette version, puis réessayez.</string>
     <string name="phoneModelShowFailed">Impossible de passer à cet ordinateur. Réessayez.</string>
     <string name="phoneNoticeDismiss">Ignorer</string>
     <string name="phoneNoticeDismissHint">Ignore cet avis</string>

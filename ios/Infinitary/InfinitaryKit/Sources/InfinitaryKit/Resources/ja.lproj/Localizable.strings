@@ -1798,6 +1798,7 @@
 "devicesTerminalWorkOnly" = "作業を引き受けるだけで、一等航海士は操作できません。";
 "devicesUpdateApp" = "アプリをアップデート";
 "devicesUpdateAppNamed" = "%1$@ のアプリをアップデート";
+"devicesUpdateAskedHere" = "%1$@ のアップデートにはパスワードか確認が必要で、%2$@でしか答えられません。そこでアップデートしてください。";
 "devicesUpdateLater" = "後でアップデート";
 "devicesUpdateLaterFailed" = "アップデートを見送れませんでした。";
 "devicesUpdateLaterNamed" = "%1$@ を後でアップデート";
@@ -3194,6 +3195,7 @@
 "phoneModelReadSavedRetry" = "このスマートフォンに保存されたコンピューターを読み込めませんでした。もう一度お試しください。";
 "phoneModelReadSavedUnlock" = "このスマートフォンに保存されたコンピューターを読み込めませんでした。スマートフォンのロックを解除して、もう一度お試しください。";
 "phoneModelRemovedShowingNext" = "%1$@ がこのデバイスを削除しました。次のコンピューターを表示しています。";
+"phoneModelSharedListHeld" = "このビルドは共有されているコンピューターの一覧を変更できません。このビルドを更新してから、もう一度お試しください。";
 "phoneModelShowFailed" = "そのコンピューターに切り替えられませんでした。もう一度お試しください。";
 "phoneNoticeDismiss" = "閉じる";
 "phoneNoticeDismissHint" = "この通知を閉じます";

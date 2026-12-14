@@ -1876,6 +1876,7 @@ public enum PhoneMessages {
     public static func `devicesTerminalWorkOnly`() -> String { PhoneWords.format("devicesTerminalWorkOnly", []) }
     public static func `devicesUpdateApp`() -> String { PhoneWords.format("devicesUpdateApp", []) }
     public static func `devicesUpdateAppNamed`(`device`: String) -> String { PhoneWords.format("devicesUpdateAppNamed", [`device`]) }
+    public static func `devicesUpdateAskedHere`(`device`: String, `home`: String) -> String { PhoneWords.format("devicesUpdateAskedHere", [`device`, `home`]) }
     public static func `devicesUpdateLater`() -> String { PhoneWords.format("devicesUpdateLater", []) }
     public static func `devicesUpdateLaterFailed`() -> String { PhoneWords.format("devicesUpdateLaterFailed", []) }
     public static func `devicesUpdateLaterNamed`(`device`: String) -> String { PhoneWords.format("devicesUpdateLaterNamed", [`device`]) }
@@ -3320,6 +3321,7 @@ public enum PhoneMessages {
     public static func `phoneModelReadSavedRetry`() -> String { PhoneWords.format("phoneModelReadSavedRetry", []) }
     public static func `phoneModelReadSavedUnlock`() -> String { PhoneWords.format("phoneModelReadSavedUnlock", []) }
     public static func `phoneModelRemovedShowingNext`(`computer`: String) -> String { PhoneWords.format("phoneModelRemovedShowingNext", [`computer`]) }
+    public static func `phoneModelSharedListHeld`() -> String { PhoneWords.format("phoneModelSharedListHeld", []) }
     public static func `phoneModelShowFailed`() -> String { PhoneWords.format("phoneModelShowFailed", []) }
     public static func `phoneNoticeDismiss`() -> String { PhoneWords.format("phoneNoticeDismiss", []) }
     public static func `phoneNoticeDismissHint`() -> String { PhoneWords.format("phoneNoticeDismissHint", []) }
@@ -9545,6 +9547,7 @@ extension PhoneWords {
         "devicesTerminalWorkOnly": [],
         "devicesUpdateApp": [],
         "devicesUpdateAppNamed": ["device"],
+        "devicesUpdateAskedHere": ["device", "home"],
         "devicesUpdateLater": [],
         "devicesUpdateLaterFailed": [],
         "devicesUpdateLaterNamed": ["device"],
@@ -10989,6 +10992,7 @@ extension PhoneWords {
         "phoneModelReadSavedRetry": [],
         "phoneModelReadSavedUnlock": [],
         "phoneModelRemovedShowingNext": ["computer"],
+        "phoneModelSharedListHeld": [],
         "phoneModelShowFailed": [],
         "phoneNoticeDismiss": [],
         "phoneNoticeDismissHint": [],

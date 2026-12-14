@@ -2019,6 +2019,7 @@
     <string name="devicesTerminalWorkOnly">它只接工作，無法控制你的大副。</string>
     <string name="devicesUpdateApp">更新應用程式</string>
     <string name="devicesUpdateAppNamed">更新 %1$s 上的應用程式</string>
+    <string name="devicesUpdateAskedHere">更新 %1$s 需要密碼或確認，只能在%2$s上提供。請在那裡更新。</string>
     <string name="devicesUpdateLater">稍後更新</string>
     <string name="devicesUpdateLaterFailed">無法延後此次更新。</string>
     <string name="devicesUpdateLaterNamed">稍後更新 %1$s</string>
@@ -3559,6 +3560,7 @@
     <string name="phoneModelReadSavedRetry">無法讀取這支手機儲存的電腦。請再試一次。</string>
     <string name="phoneModelReadSavedUnlock">無法讀取這支手機儲存的電腦。請解鎖手機後再試一次。</string>
     <string name="phoneModelRemovedShowingNext">%1$s 已移除這台裝置。正在顯示你的下一台電腦。</string>
+    <string name="phoneModelSharedListHeld">此版本無法變更共用的電腦清單。請更新此版本後再試一次。</string>
     <string name="phoneModelShowFailed">無法切換到那台電腦。請再試一次。</string>
     <string name="phoneNoticeDismiss">關閉</string>
     <string name="phoneNoticeDismissHint">關閉這則通知</string>

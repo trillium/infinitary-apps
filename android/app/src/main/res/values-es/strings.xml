@@ -2165,6 +2165,7 @@
     <string name="devicesTerminalWorkOnly">Solo acepta trabajo y no puede controlar a tu primer oficial.</string>
     <string name="devicesUpdateApp">Actualizar app</string>
     <string name="devicesUpdateAppNamed">Actualizar la app en %1$s</string>
+    <string name="devicesUpdateAskedHere">Actualizar %1$s pide una contraseña o una confirmación que solo se puede dar en %2$s. Actualízalo allí.</string>
     <string name="devicesUpdateLater">Actualizar más tarde</string>
     <string name="devicesUpdateLaterFailed">No se pudo dejar la actualización para más tarde.</string>
     <string name="devicesUpdateLaterNamed">Actualizar %1$s más tarde</string>
@@ -3801,6 +3802,7 @@
     <string name="phoneModelReadSavedRetry">No se pudo leer la computadora guardada en este teléfono. Vuelve a intentarlo.</string>
     <string name="phoneModelReadSavedUnlock">No se pudo leer la computadora guardada en este teléfono. Desbloquea tu teléfono y vuelve a intentarlo.</string>
     <string name="phoneModelRemovedShowingNext">%1$s quitó este dispositivo. Se muestra tu siguiente computadora.</string>
+    <string name="phoneModelSharedListHeld">Esta versión no puede cambiar la lista compartida de computadoras. Actualiza esta versión y vuelve a intentarlo.</string>
     <string name="phoneModelShowFailed">No se pudo cambiar a esa computadora. Inténtalo de nuevo.</string>
     <string name="phoneNoticeDismiss">Descartar</string>
     <string name="phoneNoticeDismissHint">Descarta este aviso</string>

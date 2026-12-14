@@ -63,7 +63,7 @@ import { noModelHere, noModelThere, SpentStarts } from "./spentStarts";
 import { StartFailure, StartSettle, startFailureReason } from "./startSettle";
 import { StartsBehind } from "./startsBehind";
 import { computerLeftOutWake, namedModelWaitWake, systemWaitWake } from "./startWakes";
-import { heldForUseOn, heldWithNoModel } from "./useOnHold";
+import { heldForUseOn, heldWithNoModel, limitWaitFor } from "./useOnHold";
 import { withAttachmentsKept } from "./wakes";
 import {
   branchFromSource,
@@ -1307,11 +1307,21 @@ export class CrewStarts {
         if (moved()) return this.dispatchOnce(taskId, options);
         // A wait whose computers were compared says why; another keeps what was said.
         const waiting = choice && "wait" in choice ? choice : undefined;
+        // A limit alone says its own wait, as a This computer start says it.
+        const limit = waiting?.limited
+          ? limitWaitFor(this.core, record, waiting.limited, this.core.now())
+          : undefined;
         const wait =
+          limit ??
           waiting?.wait ??
           this.core.options.tasks.get(taskId)?.shape?.placement_wait ??
           UNCOMPARED_WAIT;
-        this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait.words);
+        this.core.options.tasks.placement.waitForPlacement(
+          taskId,
+          ignoreAsk,
+          wait.words,
+          wait.said,
+        );
         this.core.placement.sayAutomaticWait(record, wait);
         // No computer runs a system it requires, which no room or reading
         // changes: the first mate hears it at once, once (INF-720).

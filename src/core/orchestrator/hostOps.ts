@@ -280,6 +280,13 @@ export class HostOps {
     if (refusal) throw new Error(refusal.words);
   }
 
+  private updateComputer: ((deviceId: string) => boolean) | undefined;
+
+  /** The computers' update card answers its Update it and Match here (docs/devices.md, "From any view"). */
+  setUpdateComputer(run: (deviceId: string) => boolean): void {
+    this.updateComputer = run;
+  }
+
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
 
@@ -342,6 +349,12 @@ export class HostOps {
       case "answer-run-card":
         // Answered in `CardActions`, which holds the clicked card's offer.
         return {};
+      case "update-computer": {
+        if (!effect.arg) return {};
+        this.updateComputer?.(effect.arg);
+        // A Mac window opens Devices on the row, where the update shows; a phone has no such page and ignores it.
+        return { effect: { kind: "open", target: "devices", item: effect.arg } };
+      }
       case "confirm-required-action": {
         const [id] = (effect.arg ?? "").split(":");
         if (id && this.core.options.tasks.get(id)?.status === "open")

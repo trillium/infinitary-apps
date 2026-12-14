@@ -2092,6 +2092,7 @@
     <string name="devicesTerminalWorkOnly">Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.</string>
     <string name="devicesUpdateApp">App aktualisieren</string>
     <string name="devicesUpdateAppNamed">Die App auf %1$s aktualisieren</string>
+    <string name="devicesUpdateAskedHere">Beim Aktualisieren von %1$s wird ein Passwort oder eine Bestätigung verlangt, die nur auf %2$s gegeben werden kann. Dort aktualisieren.</string>
     <string name="devicesUpdateLater">Später aktualisieren</string>
     <string name="devicesUpdateLaterFailed">Das Update konnte nicht abgebrochen werden.</string>
     <string name="devicesUpdateLaterNamed">%1$s später aktualisieren</string>
@@ -3680,6 +3681,7 @@
     <string name="phoneModelReadSavedRetry">Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Versuch es erneut.</string>
     <string name="phoneModelReadSavedUnlock">Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Entsperre dein Telefon und versuch es erneut.</string>
     <string name="phoneModelRemovedShowingNext">%1$s hat dieses Gerät entfernt. Dein nächster Computer wird angezeigt.</string>
+    <string name="phoneModelSharedListHeld">Dieser Build kann die gemeinsame Liste der Computer nicht ändern. Aktualisiere diesen Build und versuche es dann erneut.</string>
     <string name="phoneModelShowFailed">Konnte nicht zu diesem Computer wechseln. Versuche es erneut.</string>
     <string name="phoneNoticeDismiss">Ausblenden</string>
     <string name="phoneNoticeDismissHint">Blendet diesen Hinweis aus</string>

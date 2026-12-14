@@ -301,6 +301,7 @@
   "devicesTerminalWorkOnly": "Ele só aceita trabalho e não pode controlar seu imediato.",
   "devicesUpdateApp": "Atualizar app",
   "devicesUpdateAppNamed": "Atualizar o app em {device}",
+  "devicesUpdateAskedHere": "Atualizar {device} pede uma senha ou uma confirmação que só pode ser dada em {home}. Atualize por lá.",
   "devicesUpdateLater": "Atualizar mais tarde",
   "devicesUpdateLaterFailed": "Não foi possível deixar a atualização para depois.",
   "devicesUpdateLaterNamed": "Atualizar {device} mais tarde",

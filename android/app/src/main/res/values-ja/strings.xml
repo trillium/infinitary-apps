@@ -2019,6 +2019,7 @@
     <string name="devicesTerminalWorkOnly">作業を引き受けるだけで、一等航海士は操作できません。</string>
     <string name="devicesUpdateApp">アプリをアップデート</string>
     <string name="devicesUpdateAppNamed">%1$s のアプリをアップデート</string>
+    <string name="devicesUpdateAskedHere">%1$s のアップデートにはパスワードか確認が必要で、%2$sでしか答えられません。そこでアップデートしてください。</string>
     <string name="devicesUpdateLater">後でアップデート</string>
     <string name="devicesUpdateLaterFailed">アップデートを見送れませんでした。</string>
     <string name="devicesUpdateLaterNamed">%1$s を後でアップデート</string>
@@ -3559,6 +3560,7 @@
     <string name="phoneModelReadSavedRetry">このスマートフォンに保存されたコンピューターを読み込めませんでした。もう一度お試しください。</string>
     <string name="phoneModelReadSavedUnlock">このスマートフォンに保存されたコンピューターを読み込めませんでした。スマートフォンのロックを解除して、もう一度お試しください。</string>
     <string name="phoneModelRemovedShowingNext">%1$s がこのデバイスを削除しました。次のコンピューターを表示しています。</string>
+    <string name="phoneModelSharedListHeld">このビルドは共有されているコンピューターの一覧を変更できません。このビルドを更新してから、もう一度お試しください。</string>
     <string name="phoneModelShowFailed">そのコンピューターに切り替えられませんでした。もう一度お試しください。</string>
     <string name="phoneNoticeDismiss">閉じる</string>
     <string name="phoneNoticeDismissHint">この通知を閉じます</string>

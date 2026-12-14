@@ -102,6 +102,10 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onCard",
   },
   close_card: { params: { card_id: "card-task-1-1", reason: "stale" }, callback: "onCloseCard" },
+  gather_cards: {
+    params: { card_ids: ["card-task-1-1", "card-task-1-2"], title: "Two cards for you" },
+    callback: "onGatherCards",
+  },
   file_followup: {
     params: { title: "Fix the flake", goal: "It passes", why: "It failed twice", blocks_me: true },
     callback: "onFollowup",

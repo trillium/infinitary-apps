@@ -102,9 +102,6 @@ struct AddressJoin: Equatable {
     /// them; nil in a build that shares nothing.
     @ObservationIgnored private let sharedPlaces: PhoneSharedPlaces?
     @ObservationIgnored private var copiedIntoShared = false
-    /// Why this build leaves the shared record of kept computers alone, or nil while it may change it. A build that sees a
-    /// record of a newer format keeps connecting where it can and refuses to join, forget or switch computers.
-    private(set) var keptHold: PhoneKeptMacsHold?
     private let loadIdentity: () throws -> PhoneIdentity
     private let readKept: () throws -> PhoneKeptMacsRead
     private let protectedDataAvailable: @MainActor () -> Bool
@@ -195,11 +192,10 @@ struct AddressJoin: Equatable {
             copyIntoSharedPlaces()
             let read: PhoneKeptMacs
             switch try readKept() {
-            case .usable(let list): read = list; keptHold = nil
-            case .held(let hold, let readable):
+            case .usable(let list): read = list
+            case .held(_, let readable):
                 // A record this build must leave: a newer format keeps connecting where it can. A record it cannot decode
                 // in a build that shares it is left too, where an unshared one is still forgotten as damaged.
-                keptHold = hold
                 if let readable { read = readable }
                 else if files.protectsRecord { problem = PhoneMessages.phoneModelSharedListHeld(); return false }
                 else { throw CocoaError(.fileReadCorruptFile) }
@@ -277,8 +273,8 @@ struct AddressJoin: Equatable {
     private func editable() throws -> PhoneKeptMacs {
         guard files.protectsRecord else { return kept }
         switch try files.load() {
-        case .usable(let list): keptHold = nil; return PhoneKeptMacs(shown: list.shown, others: list.others.filter(Self.usable))
-        case .held(let hold, _): keptHold = hold; throw PhoneKeptMacsHeld(hold: hold)
+        case .usable(let list): return PhoneKeptMacs(shown: list.shown, others: list.others.filter(Self.usable))
+        case .held(let hold, _): throw PhoneKeptMacsHeld(hold: hold)
         }
     }
 
@@ -629,8 +625,8 @@ struct AddressJoin: Equatable {
         guard files.protectsRecord, restored, !busy, protectedDataAvailable(), let read = try? readKept() else { return }
         let list: PhoneKeptMacs
         switch read {
-        case .usable(let found): list = found; keptHold = nil
-        case .held(let hold, let readable): keptHold = hold; guard let readable else { return }; list = readable
+        case .usable(let found): list = found
+        case .held(_, let readable): guard let readable else { return }; list = readable
         }
         let next = PhoneKeptMacs(shown: list.shown, others: list.others.filter(Self.usable))
         guard next != kept else { return }

@@ -59,7 +59,7 @@ A phone that saved one computer before has only `JoinedMac.json`, which is read 
 The Keychain identity survives relaunch, Leave and local Forget; it is never replaced because the network is unavailable.
 Protected identity and saved-Mac reads start on activation, not prewarm, and a failed read is retried on activation or joining with a visible explanation if it still fails.
 A saved-Mac read suggests unlocking only for `CocoaError(.fileReadNoPermission)` or unavailable protected data; other temporary read failures retain the record and offer another attempt.
-An invalid pin or invalid address discards only that computer and keeps the others; an undecodable record discards the kept computers; either way the phone retains its identity, explains the local reset and allows a fresh confirmed link.
+An invalid pin or invalid address discards only that computer and keeps the others; in a build that shares nothing, an undecodable record discards the kept computers (a sharing build leaves it as it is, "One shared place for the stable and the alpha"); either way the phone retains its identity, explains the local reset and allows a fresh confirmed link.
 
 ### The sample
 
@@ -1233,7 +1233,10 @@ One scan in either build joins both.
 `PhoneSharedPlaces.copyOwnIntoEmptyPlaces` and `SharedPasswordKeychain` run when a build that shares opens.
 Where a shared place is empty and the build has its own key or computers, they are copied there and the build's own copy stays; where the shared place is filled, it is used as it is and never merged.
 A copy never replaces a record the other build wrote first (`save(onlyIfAbsent:)`, a Keychain add that fails on a duplicate).
-A build whose own key was made before the group existed therefore keeps its pairing.
+A build whose own key was made before the group existed keeps its pairing only if it opens first after its update: it copies its key and computers into the empty shared places.
+The other build opens second and uses them.
+A build with no key of its own that opens first makes a fresh key in the empty shared group, which the alpha's home does not know, so the alpha's computers refuse it and are forgotten from the shared list.
+So after updating, open the build that already joined before the other.
 
 **The format number.**
 The shared `KeptMacs.json` carries `format`, 1 now and absent in a record written before it.

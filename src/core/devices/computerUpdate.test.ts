@@ -49,6 +49,7 @@ import { HomeRoute } from "../helper/route";
 import { updateHere } from "../helper/update";
 import { setAsidePath } from "../helper/updateTrial";
 import { helperWords } from "../helper/words";
+import { hostEnv } from "../hostEnv";
 import * as platform from "../platform";
 import type { DeviceUpdateEvent } from "./computers";
 import { DeviceUpdateNudge } from "./deviceUpdateNudge";
@@ -902,6 +903,44 @@ describe.runIf(process.platform === "darwin")(
       expect(at.said.some((event) => event.copy?.state === "sending")).toBe(false);
       expect(release.requests()).toBe(1);
       expect(leftovers(at.dataDir)).toEqual([]);
+    });
+
+    // The bug this guards: a Mac whose search path found GNU coreutils' stat before
+    // its own failed every download's count, so each update fell back to this Mac's copy.
+    it("downloads and counts its version itself when its search path finds GNU coreutils' stat first", async () => {
+      const release = await published();
+      const gnu = scratchDir("infinitary-gnu-stat-");
+      // As GNU coreutils' stat answers `stat -f %z FILE`: -f asks for the file system's
+      // status, and %z is read as a second file.
+      writeFileSync(
+        join(gnu, "stat"),
+        [
+          "#!/bin/sh",
+          `echo "stat: cannot read file system information for '%z': No such file or directory" >&2`,
+          `printf '  File: "%s"\\n    ID: 100000f0000001a Namelen: ?       Type: apfs\\n' "$3"`,
+          "exit 1",
+        ].join("\n"),
+        { mode: 0o755 },
+      );
+      vi.stubEnv("PATH", `${gnu}:${process.env.PATH ?? ""}`);
+      // The download's own environment finds it first; the Mac's stat answers 0.
+      expect(spawnSync("stat", ["-f", "%z", gnu], { env: hostEnv() }).status).toBe(1);
+      const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
+      const before = at.start({
+        appVersion: "0.1.20",
+        verifier: release.programs["/usr/bin/codesign"],
+      });
+      await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
+      const updating = at.computers.update(at.deviceId);
+      expect(await before.ended).toBe("updated");
+      at.start({ appVersion: HOME_APP });
+      await updating;
+      expect(at.kept()).toBe("the published copy");
+      expect(at.said.filter((event) => event.copy?.download).at(-1)?.copy?.download).toEqual({
+        received: release.size,
+        total: release.size,
+      });
+      expect(at.said.some((event) => event.copy?.state === "sending")).toBe(false);
     });
 
     it.each([

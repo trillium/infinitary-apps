@@ -31,8 +31,10 @@ export const MAC_DOWNLOAD = [
   "trap 'exit 6' HUP INT TERM PIPE",
   'F="$W/app.zip"; L=0; Q=0',
   '/usr/bin/curl -q -fsSL --no-buffer --max-filesize 2147483648 --proto "=https" --proto-redir "=https" --connect-timeout 15 -D "$W/headers" -o "$F" "$3" & P=$!',
+  // The Mac's own stat: GNU coreutils' stat, first on some Macs' search path, reads -f as the
+  // file system's status, so the count would fail and every download fall back.
   // Reset on each response: never use a redirect's Content-Length.
-  `count() { N="$(stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "infinitary:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
+  `count() { N="$(/usr/bin/stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "infinitary:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
   // Seconds with nothing moving, counted once a second; a heartbeat never resets them.
   `while kill -0 "$P" 2>/dev/null; do count; if [ "$N" -gt "$L" ]; then L=$N; Q=0; else Q=$((Q + 1)); fi; if [ -n "$4" ] && [ "$Q" -ge "$4" ]; then exit 6; fi; if [ -n "$5" ] && [ "$(date +%s)" -ge $(( $5 - \${Z:-0} / \${6:-2147483647} )) ]; then exit 6; fi; sleep 1; done`,
   'wait "$P"; E=$?; P=""',

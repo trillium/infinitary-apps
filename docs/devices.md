@@ -1608,7 +1608,7 @@ That Mac downloads the universal zip itself over HTTPS, checks its checksum and 
 Before starting it, `codesign --verify --deep --strict -R` verifies its Developer ID signature against the release's accepted teams and app identifier in `packaging/release-identity.json` (`src/shared/releaseRequirement.ts`), also read by the release gate.
 A bad or wrong-publisher signature follows the same immediate counted-send fallback as a checksum mismatch.
 A Mac reached by its address but proven to be this Mac uses the local copy as before, without even looking up a public download.
-Each second it reports received bytes and the final release response's Content-Length, if present, never a redirect's size.
+Each second it reports received bytes, read with the Mac's own `/usr/bin/stat` whatever stat its search path finds first, and the final release response's Content-Length, if present, never a redirect's size.
 Devices and one rewritten feed line say "Mac mini is downloading Infinitary… 200.6 MB of 401.1 MB", or "200.6 MB so far" without a known total.
 If fetching, checking or unpacking fails, this computer immediately sends its own copy, explains the fallback and counts bytes sent for Add and Update.
 The row clears the failed download count and returns to preparing while this computer gets the fallback build, before the sent count begins.

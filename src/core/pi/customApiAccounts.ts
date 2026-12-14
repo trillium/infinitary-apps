@@ -1168,8 +1168,10 @@ export class CustomApiAccountOwner {
    * opens. The turn's own signal ends only its wait, never the shared move.
    */
   private moveToNative(live: Live, modelId: string, signal?: AbortSignal): Promise<void> {
+    // A turn that arrives while the move runs waits for it: its /v1 proof no longer matches the native line.
+    if (live.moving) return waitFor(live.moving, signal);
     if (live.stored.ollama !== undefined || live.asked) return Promise.resolve();
-    live.moving ??= (async () => {
+    live.moving = (async () => {
       const stored = live.stored;
       const transport = createCustomApiTransport({
         ...this.candidate(stored, modelId),

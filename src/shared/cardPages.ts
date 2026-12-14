@@ -25,18 +25,9 @@ export const END_CARD_PAGE_OP = "end-card-page" as const;
 /** What the first mate's own gather names as the asking task. */
 export const CARD_PAGE_FIRSTMATE_ASKER = "firstmate";
 
-/** A page's id: short, public, and no part of the key. */
-export const CARD_PAGE_ID = /^pg-[0-9a-f]{12}$/;
-
 /** The id of the one host note that offers a page. */
 export function cardPageNoteId(pageId: string): string {
   return `card-page-${pageId}`;
-}
-
-/** The page whose note has this card id, if it is one. */
-export function cardPageOfNote(cardId: string): string | undefined {
-  const id = cardId.startsWith("card-page-") ? cardId.slice("card-page-".length) : "";
-  return CARD_PAGE_ID.test(id) ? id : undefined;
 }
 
 /** What `gather_cards` takes, from either runtime or a computer that runs work. */
@@ -46,10 +37,3 @@ export const gatherCardsInputSchema = z.object({
   why: z.string().max(CARD_PAGE_WHY_MAX).optional(),
 });
 export type GatherCardsInput = z.infer<typeof gatherCardsInputSchema>;
-
-/**
- * What the home answers a view that pressed Open the page: the address, for
- * this device's browser to open. Only that one answer carries the key.
- */
-export const cardPageOpenedSchema = z.object({ address: z.string().min(1).max(2048) });
-export type CardPageOpened = z.infer<typeof cardPageOpenedSchema>;

@@ -989,6 +989,7 @@
     <string name="cardPageNoteMeta">카드 페이지</string>
     <string name="cardPageNoteTitle">결정할 카드: %1$s</string>
     <string name="cardPageOpen">페이지 열기</string>
+    <string name="cardPageOpenRefused">이 기기에서는 페이지 주소를 열 수 없습니다.</string>
     <string name="cardPastMark">지난 카드</string>
     <string name="cardPastMeta">지난 카드</string>
     <plurals name="cardPastPictures">

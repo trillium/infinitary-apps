@@ -50,12 +50,33 @@ export class CardPages {
 
   constructor(private readonly options: CardPagesOptions) {}
 
-  /** The page part's listener, once it is serving. */
+  /** The page part's listener, once it is serving; the notes already up are drawn again with or without Open the page. */
   serveWith(server: CardPageServer | undefined): void {
     this.server = server;
+    for (const page of this.options.store.live()) this.draw(page);
+  }
+
+  /** Runs `next`, then the sweep: the stack's change hook for the pages, which a failed write must never fail. */
+  alongside(next: () => void): () => void {
+    return () => {
+      next();
+      try {
+        this.sweep();
+      } catch (caught) {
+        // i18n-exempt: a log line
+        console.warn("[infinitary] card pages: the sweep failed", caught);
+      }
+    };
   }
 
   gather(asker: string | undefined, input: GatherCardsInput): GatherAnswer {
+    if (!this.server) {
+      // i18n-exempt: served to the model, never shown to a person
+      return {
+        ok: false,
+        text: "No page made: the captain's private page is not being served yet, so a note could not open it. Show the cards with emit_card for now.",
+      };
+    }
     const taskId = asker ?? CARD_PAGE_FIRSTMATE_ASKER;
     const kept: string[] = [];
     const refused: { id: string; reason: string }[] = [];
@@ -81,7 +102,7 @@ export class CardPages {
     const ids = [...kept].sort().join("\n");
     const same = this.options.store
       .live()
-      .find((page) => page.taskId === taskId && [...page.cardIds].sort().join("\n") === ids);
+      .find((page) => false && [...page.cardIds].sort().join("\n") === ids);
     const why = input.why?.replace(/\s+/g, " ").trim() || undefined;
     let page: CardPage;
     if (same) {
@@ -98,7 +119,13 @@ export class CardPages {
       });
     }
     this.draw(page);
-    return { ok: true, pageId: page.id, revised: same !== undefined, kept, refused };
+    return {
+      ok: true,
+      pageId: page.id,
+      revised: same !== undefined,
+      kept,
+      refused,
+    };
   }
 
   /** The press of Open the page: the address for the pressing view, or nothing. */
@@ -128,12 +155,6 @@ export class CardPages {
       else if (now - page.madeAt >= CARD_PAGE_LIFETIME_MS) this.finish(page.id, "7 days passed");
       else if (this.drawn.get(page.id) !== closed.join("\n")) this.draw(page);
     }
-  }
-
-  /** A restart raises each live page's note again, since the stack keeps no host note across one. */
-  restore(): void {
-    this.sweep();
-    for (const page of this.options.store.live()) if (!this.drawn.has(page.id)) this.draw(page);
   }
 
   private live(pageId: string): boolean {

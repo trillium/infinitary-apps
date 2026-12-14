@@ -461,6 +461,7 @@
   "cardPageNoteMeta": "صفحة البطاقات",
   "cardPageNoteTitle": "بطاقات للبتّ فيها: {title}",
   "cardPageOpen": "افتح الصفحة",
+  "cardPageOpenRefused": "لا يستطيع هذا الجهاز فتح عنوان الصفحة.",
   "cardPastMark": "سابقة",
   "cardPastMeta": "بطاقة سابقة",
   "cardPastPictures": {

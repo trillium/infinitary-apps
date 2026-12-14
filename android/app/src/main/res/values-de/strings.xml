@@ -1036,6 +1036,7 @@
     <string name="cardPageNoteMeta">Kartenseite</string>
     <string name="cardPageNoteTitle">Karten zum Entscheiden: %1$s</string>
     <string name="cardPageOpen">Seite öffnen</string>
+    <string name="cardPageOpenRefused">Dieses Gerät kann die Adresse der Seite nicht öffnen.</string>
     <string name="cardPastMark">Früher</string>
     <string name="cardPastMeta">frühere Karte</string>
     <plurals name="cardPastPictures">

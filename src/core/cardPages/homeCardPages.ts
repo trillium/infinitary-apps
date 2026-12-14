@@ -30,8 +30,7 @@ export function startHomeCardPages(options: {
     end: (pageId) => pages.end(pageId),
     gather: (asker, input) => gatherAnswerText(pages.gather(asker, input)),
   });
-  supervisor.cards.onChange(() => pages.sweep());
-  pages.restore();
+  pages.sweep();
   options.ticker.register("card-pages", TICK_PERIOD_MS, () => pages.sweep());
   return pages;
 }

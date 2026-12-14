@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Page de cartes";
 "cardPageNoteTitle" = "Cartes à trancher : %1$@";
 "cardPageOpen" = "Ouvrir la page";
+"cardPageOpenRefused" = "Cet appareil ne peut pas ouvrir l’adresse de la page.";
 "cardPastMark" = "Passée";
 "cardPastMeta" = "carte passée";
 "cardPastSentLead" = "Envoyé avec votre choix :";

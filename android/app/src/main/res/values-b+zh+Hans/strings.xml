@@ -989,6 +989,7 @@
     <string name="cardPageNoteMeta">卡片页面</string>
     <string name="cardPageNoteTitle">待决定的卡片：%1$s</string>
     <string name="cardPageOpen">打开页面</string>
+    <string name="cardPageOpenRefused">此设备无法打开该页面的地址。</string>
     <string name="cardPastMark">过往</string>
     <string name="cardPastMeta">过往卡片</string>
     <plurals name="cardPastPictures">

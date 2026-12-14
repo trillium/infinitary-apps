@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Página de cartões";
 "cardPageNoteTitle" = "Cartões para decidir: %1$@";
 "cardPageOpen" = "Abrir a página";
+"cardPageOpenRefused" = "Este dispositivo não consegue abrir o endereço da página.";
 "cardPastMark" = "Anterior";
 "cardPastMeta" = "cartão anterior";
 "cardPastSentLead" = "Enviado com a sua escolha:";

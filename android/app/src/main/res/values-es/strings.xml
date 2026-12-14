@@ -1083,6 +1083,7 @@
     <string name="cardPageNoteMeta">Página de tarjetas</string>
     <string name="cardPageNoteTitle">Tarjetas por decidir: %1$s</string>
     <string name="cardPageOpen">Abrir la página</string>
+    <string name="cardPageOpenRefused">Este dispositivo no puede abrir la dirección de la página.</string>
     <string name="cardPastMark">Anterior</string>
     <string name="cardPastMeta">tarjeta anterior</string>
     <plurals name="cardPastPictures">

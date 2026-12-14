@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "カードページ";
 "cardPageNoteTitle" = "決めるカード: %1$@";
 "cardPageOpen" = "ページを開く";
+"cardPageOpenRefused" = "このデバイスではページのアドレスを開けません。";
 "cardPastMark" = "過去";
 "cardPastMeta" = "過去のカード";
 "cardPastSentLead" = "選択と一緒に送信：";

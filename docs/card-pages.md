@@ -25,12 +25,12 @@ Ending a page deletes its key, so an address that was shared stays dead.
 Its two buttons are host operations, `open-card-page` and `end-card-page`, whose argument is the page's id.
 The same task naming the same ids again revises the note's title and why in place and keeps its page and key.
 A card closing redraws the note once, from the card stack's change hook, so the closed marks follow.
-A restart raises each live page's note again.
+A restart keeps each live note, which the stack restores with its other cards, and sweeps the pages once.
 
 Open the page asks the home for the address at the press.
 `inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window hands it to this device's browser.
 Both operations are the window's alone for a connected program (`src/core/connector/grants.ts`).
-Until the page's own listener is serving (`CardPages.serveWith`), the note offers End the page alone.
+Until the page's own listener is serving (`CardPages.serveWith`), `gather_cards` is refused with a plain answer, so no note promises a page that cannot open; `serveWith` redraws every live note.
 A view that does not list the `card-pages` contract change gets the note with no buttons (`src/shared/contract-changes/card-pages.md`).
 
 ## When a page ends
@@ -46,3 +46,4 @@ The note's buttons are card buttons, so they take Tab and the card's keys like a
 
 No tool answer, card body, log, task record or agent context holds the key.
 `src/core/cardPages/cardPages.test.ts` reads a gathered page's tool answer and its note for the key.
+The window opens the address with this device's browser through the app's open-external handler, which logs a refused or failed open without the address and tells the person in words when the address is not one it opens.

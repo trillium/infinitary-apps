@@ -373,6 +373,7 @@
   "cardPageNoteMeta": "Card page",
   "cardPageNoteTitle": "Cards to decide: {title}",
   "cardPageOpen": "Open the page",
+  "cardPageOpenRefused": "This device cannot open the page’s address.",
   "cardPastMark": "Past",
   "cardPastMeta": "past card",
   "cardPastPictures": {

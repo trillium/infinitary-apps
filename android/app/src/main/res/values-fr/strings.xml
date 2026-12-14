@@ -1083,6 +1083,7 @@
     <string name="cardPageNoteMeta">Page de cartes</string>
     <string name="cardPageNoteTitle">Cartes à trancher : %1$s</string>
     <string name="cardPageOpen">Ouvrir la page</string>
+    <string name="cardPageOpenRefused">Cet appareil ne peut pas ouvrir l’adresse de la page.</string>
     <string name="cardPastMark">Passée</string>
     <string name="cardPastMeta">carte passée</string>
     <plurals name="cardPastPictures">

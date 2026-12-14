@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Card page";
 "cardPageNoteTitle" = "Cards to decide: %1$@";
 "cardPageOpen" = "Open the page";
+"cardPageOpenRefused" = "This device cannot open the page’s address.";
 "cardPastMark" = "Past";
 "cardPastMeta" = "past card";
 "cardPastSentLead" = "Sent with your choice:";

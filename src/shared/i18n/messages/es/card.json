@@ -395,6 +395,7 @@
   "cardPageNoteMeta": "Página de tarjetas",
   "cardPageNoteTitle": "Tarjetas por decidir: {title}",
   "cardPageOpen": "Abrir la página",
+  "cardPageOpenRefused": "Este dispositivo no puede abrir la dirección de la página.",
   "cardPastMark": "Anterior",
   "cardPastMeta": "tarjeta anterior",
   "cardPastPictures": {

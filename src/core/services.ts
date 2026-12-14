@@ -1115,7 +1115,7 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
+  const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({
@@ -1585,7 +1585,7 @@ export async function createServices(
     emit,
   });
   reconcileFirstRun = () => firstLaunch.reconcile();
-  onCardsChanged = () => firstLaunch.cardsChanged();
+  onCardsChanged = cardPages.alongside(() => firstLaunch.cardsChanged());
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
   eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));

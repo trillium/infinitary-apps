@@ -19,7 +19,7 @@ let raised: Raised[];
 let withdrawn: string[];
 let now: number;
 
-function make(): { pages: CardPages; store: CardPageStore } {
+function make(serving = true): { pages: CardPages; store: CardPageStore } {
   const store = new CardPageStore(dir);
   const pages = new CardPages({
     store,
@@ -28,6 +28,7 @@ function make(): { pages: CardPages; store: CardPageStore } {
     withdraw: (id) => withdrawn.push(id),
     now: () => now,
   });
+  if (serving) pages.serveWith({ address: (id, key) => `http://127.0.0.1:1/${id}/${key}` });
   return { pages, store };
 }
 
@@ -47,7 +48,6 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 describe("gather", () => {
   it("answers the page id and the kept and refused ids, and the key is nowhere in it, the note or the body", () => {
     const { pages, store } = make();
-    pages.serveWith({ address: (id, key) => `http://127.0.0.1:1/${id}#${key}` });
     const answer = pages.gather("task-1", {
       cardIds: ["card-a", "card-nope"],
       title: "Review",
@@ -135,21 +135,53 @@ describe("the tool's input", () => {
 });
 
 describe("the page's note", () => {
-  it("offers Open the page only once a listener serves, and the press answers with the address", () => {
+  it("is refused until a listener serves, and makes no note", () => {
+    const { pages, store } = make(false);
+    const answer = pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
+    expect(answer).toMatchObject({ ok: false });
+    expect(store.list()).toEqual([]);
+    expect(raised).toEqual([]);
+  });
+
+  it("offers both buttons while serving, and the press answers with the address", () => {
     const { pages } = make();
     const made = pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
     if (!made.ok) throw new Error(made.text);
-    expect(raised[0]?.actions?.map((action) => action.id)).toEqual(["end-card-page"]);
-    expect(pages.open(made.pageId)).toBeUndefined();
-    pages.serveWith({ address: (id, key) => `http://127.0.0.1:1/${id}/${key}` });
-    pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
-    expect(raised[1]?.actions?.map((action) => action.id)).toEqual([
+    expect(raised[0]?.actions?.map((action) => action.id)).toEqual([
       "open-card-page",
       "end-card-page",
     ]);
     expect(pages.open(made.pageId)).toMatch(
       new RegExp(`^http://127.0.0.1:1/${made.pageId}/[A-Za-z0-9_-]{32}$`),
     );
+  });
+
+  it("is drawn again without Open the page when the listener stops, and a press then answers nothing", () => {
+    const { pages } = make();
+    const made = pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
+    if (!made.ok) throw new Error(made.text);
+    pages.serveWith(undefined);
+    expect(raised.at(-1)?.actions?.map((action) => action.id)).toEqual(["end-card-page"]);
+    expect(pages.open(made.pageId)).toBeUndefined();
+    pages.serveWith({ address: () => "x" });
+    expect(raised.at(-1)?.actions?.map((action) => action.id)).toEqual([
+      "open-card-page",
+      "end-card-page",
+    ]);
+  });
+
+  it("is drawn with Open the page when a listener starts after the notes were raised at boot", () => {
+    const first = make();
+    first.pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
+    raised = [];
+    const again = make(false);
+    again.pages.sweep();
+    expect(raised[0]?.actions?.map((action) => action.id)).toEqual(["end-card-page"]);
+    again.pages.serveWith({ address: () => "x" });
+    expect(raised[1]?.actions?.map((action) => action.id)).toEqual([
+      "open-card-page",
+      "end-card-page",
+    ]);
   });
 });
 
@@ -191,12 +223,15 @@ describe("when a page ends", () => {
     expect(withdrawn).toHaveLength(1);
   });
 
-  it("raises each live page's note again after a restart", () => {
-    const first = make();
-    first.pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
-    raised = [];
-    const again = make();
-    again.pages.restore();
-    expect(raised).toHaveLength(1);
+  it("keeps a failed sweep from failing the stack's change hook", () => {
+    const { pages, store } = make();
+    pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
+    now += 7 * 24 * 60 * 60 * 1000;
+    store.end = () => {
+      throw new Error("disk full");
+    };
+    let ran = false;
+    expect(() => pages.alongside(() => (ran = true))()).not.toThrow();
+    expect(ran).toBe(true);
   });
 });

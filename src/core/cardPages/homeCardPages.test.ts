@@ -29,6 +29,7 @@ function started() {
     supervisor: h.supervisor,
     ticker: { now: () => 5_000, register: () => () => {} },
   });
+  pages.serveWith({ address: (id, key) => `http://127.0.0.1:9/p/${id}#${key}` });
   return { h, pages };
 }
 
@@ -51,20 +52,25 @@ describe("the pages' note on the card stack", () => {
     expect(h.supervisor.cards.get(cardPageNoteId(pageId))?.title).toContain("Review two");
   });
 
-  it("answers End the page by ending it and withdrawing the note", () => {
-    const { h } = started();
+  it("answers End the page by ending the page, so the same ids make a new one and the old address is dead", () => {
+    const { h, pages } = started();
     const text = h.supervisor.hostOps.gatherCards(undefined, {
       cardIds: ["card-a"],
       title: "Review",
     });
     const pageId = /pg-[0-9a-f]{12}/.exec(text)?.[0] as string;
     h.supervisor.cardActions.act(cardPageNoteId(pageId), "end-card-page", "chrome");
-    expect(h.supervisor.cards.get(cardPageNoteId(pageId))).toBeUndefined();
+    expect(pages.open(pageId)).toBeUndefined();
+    const again = h.supervisor.hostOps.gatherCards(undefined, {
+      cardIds: ["card-a"],
+      title: "Review",
+    });
+    expect(again).toContain("made");
+    expect(again).not.toContain(pageId);
   });
 
   it("answers Open the page with the address for the pressing view only once a listener serves", async () => {
-    const { h, pages } = started();
-    pages.serveWith({ address: (id, key) => `http://127.0.0.1:9/p/${id}#${key}` });
+    const { h } = started();
     const text = h.supervisor.hostOps.gatherCards("task-1", {
       cardIds: ["card-a"],
       title: "Review",

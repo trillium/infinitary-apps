@@ -845,6 +845,7 @@
   {"said":{"m":"cardPageNoteMeta"},"words":"Card page"},
   {"said":{"m":"cardPageNoteTitle","a":{"title":"‹title›"}},"words":"Cards to decide: ‹title›"},
   {"said":{"m":"cardPageOpen"},"words":"Open the page"},
+  {"said":{"m":"cardPageOpenRefused"},"words":"This device cannot open the page’s address."},
   {"said":{"m":"cardPastMark"},"words":"Past"},
   {"said":{"m":"cardPastMeta"},"words":"past card"},
   {"said":{"m":"cardPastPictures","a":{"count":0,"names":"‹names›"}},"words":"Pictures: ‹names›"},

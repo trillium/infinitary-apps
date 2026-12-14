@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "صفحة البطاقات";
 "cardPageNoteTitle" = "بطاقات للبتّ فيها: %1$@";
 "cardPageOpen" = "افتح الصفحة";
+"cardPageOpenRefused" = "لا يستطيع هذا الجهاز فتح عنوان الصفحة.";
 "cardPastMark" = "سابقة";
 "cardPastMeta" = "بطاقة سابقة";
 "cardPastSentLead" = "أُرسل مع اختيارك:";

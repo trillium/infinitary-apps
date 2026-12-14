@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Trang thẻ";
 "cardPageNoteTitle" = "Thẻ cần quyết định: %1$@";
 "cardPageOpen" = "Mở trang";
+"cardPageOpenRefused" = "Thiết bị này không mở được địa chỉ của trang.";
 "cardPastMark" = "Đã qua";
 "cardPastMeta" = "thẻ đã qua";
 "cardPastSentLead" = "Đã gửi cùng lựa chọn của bạn:";

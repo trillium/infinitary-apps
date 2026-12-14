@@ -351,6 +351,7 @@
   "cardPageNoteMeta": "カードページ",
   "cardPageNoteTitle": "決めるカード: {title}",
   "cardPageOpen": "ページを開く",
+  "cardPageOpenRefused": "このデバイスではページのアドレスを開けません。",
   "cardPastMark": "過去",
   "cardPastMeta": "過去のカード",
   "cardPastPictures": {

@@ -989,6 +989,7 @@
     <string name="cardPageNoteMeta">卡片頁面</string>
     <string name="cardPageNoteTitle">待決定的卡片：%1$s</string>
     <string name="cardPageOpen">開啟頁面</string>
+    <string name="cardPageOpenRefused">此裝置無法開啟該頁面的位址。</string>
     <string name="cardPastMark">過去</string>
     <string name="cardPastMeta">過去的卡片</string>
     <plurals name="cardPastPictures">

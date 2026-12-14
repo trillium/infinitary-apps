@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Kartenseite";
 "cardPageNoteTitle" = "Karten zum Entscheiden: %1$@";
 "cardPageOpen" = "Seite öffnen";
+"cardPageOpenRefused" = "Dieses Gerät kann die Adresse der Seite nicht öffnen.";
 "cardPastMark" = "Früher";
 "cardPastMeta" = "frühere Karte";
 "cardPastSentLead" = "Mit deiner Wahl gesendet:";

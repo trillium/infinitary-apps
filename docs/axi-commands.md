@@ -273,13 +273,13 @@ The operation boundary, backend requirements and current limitations are owned b
 
 ## The bridged crewmate app-tool commands
 
-Six commands (`src/core/axi/appToolRegistry.ts`, `src/core/axi/appToolCommands.ts`) bridge 22 of the 25 crewmate app tools onto the task channel (`AxiChannel.grantAppTools`, granted after `openReads.serve` and `serveAnswerFiles` on the home in `CrewSessions` and on computers that run work in `SessionHost`); the three unsafe-data-reader tools (`web_read`, `integrations`, `use_integration`) stay tools because a reader has no shell, and panel tools stay home-only.
+Six commands (`src/core/axi/appToolRegistry.ts`, `src/core/axi/appToolCommands.ts`) bridge 23 of the 26 crewmate app tools onto the task channel (`AxiChannel.grantAppTools`, granted after `openReads.serve` and `serveAnswerFiles` on the home in `CrewSessions` and on computers that run work in `SessionHost`); the three unsafe-data-reader tools (`web_read`, `integrations`, `use_integration`) stay tools because a reader has no shell, and panel tools stay home-only.
 Crewmates receive these as tools unless their runtime's switch serves them as commands ("The switch" below).
 
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |
 | `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`) |
-| `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
+| `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `gather` (`gather_cards`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
 | `infinitary-change-axi` | `prepare` (`prepare_change`), `open` (`open_change`), `check` (`check_change`), `merge-card` (`show_merge_card`) |
 | `infinitary-forge-axi` | `read` (`github_read`), `write` (`github_write`), `workflow` (`read_workflow`), `artifact` (`download_artifact`) |
 | `infinitary-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |

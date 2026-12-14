@@ -898,6 +898,7 @@ object PhoneMessages {
     fun `cardPageNoteMeta`(): String = PhoneWords.format("cardPageNoteMeta", listOf())
     fun `cardPageNoteTitle`(`title`: String): String = PhoneWords.format("cardPageNoteTitle", listOf(`title`))
     fun `cardPageOpen`(): String = PhoneWords.format("cardPageOpen", listOf())
+    fun `cardPageOpenRefused`(): String = PhoneWords.format("cardPageOpenRefused", listOf())
     fun `cardPastMark`(): String = PhoneWords.format("cardPastMark", listOf())
     fun `cardPastMeta`(): String = PhoneWords.format("cardPastMeta", listOf())
     fun `cardPastPictures`(`count`: Int, `names`: String): String = PhoneWords.format("cardPastPictures", listOf(`count`, `names`), count = `count`)

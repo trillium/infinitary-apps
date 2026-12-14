@@ -1506,7 +1506,7 @@ export function gatherCardsToolDescription(mode?: AppToolWordsMode): string {
     `Gather 1 to ${CARD_PAGE_MAX_CARDS} cards into one private page where the captain reviews and decides them together, in place of a long stack.`,
     `Name each card by its id, the one ${appTool("emit_card", mode)} returned or the tasks tool lists, with a title of at most ${CARD_PAGE_TITLE_MAX} characters and, if it helps, a one-line why.`,
     "The home checks every id: an unknown id is refused by name, and a closed card stays on the page, read-only.",
-    "The captain gets a note with Open the page and End the page; your answer holds the page's id and the kept and refused ids, never the page's address.",
+    "The captain gets a note listing the cards, with Open the page and End the page; until the page is being served the call is refused and you show the cards with emit_card instead. Your answer holds the page's id and the kept and refused ids, never the page's address.",
     "Naming the same ids again from the same task revises that note.",
     "The page ends when every card on it is closed, after 7 days, or when the captain ends it. Gathering decides nothing: every choice on a card stays the captain's.",
   ].join(" ");
@@ -1520,8 +1520,11 @@ export function gatherCardsToolFor(mode?: AppToolWordsMode) {
     label: "Gather cards",
     description: gatherCardsToolDescription(mode),
     parameters: Type.Object({
-      card_ids: Type.Array(Type.String(), { minItems: 1, maxItems: CARD_PAGE_MAX_CARDS }),
-      title: Type.String({ maxLength: CARD_PAGE_TITLE_MAX }),
+      card_ids: Type.Array(Type.String({ minLength: 1 }), {
+        minItems: 1,
+        maxItems: CARD_PAGE_MAX_CARDS,
+      }),
+      title: Type.String({ minLength: 1, maxLength: CARD_PAGE_TITLE_MAX }),
       why: Type.Optional(Type.String({ maxLength: CARD_PAGE_WHY_MAX })),
     }),
     bind: ({ onGatherCards }) =>

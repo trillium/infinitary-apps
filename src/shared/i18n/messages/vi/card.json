@@ -351,6 +351,7 @@
   "cardPageNoteMeta": "Trang thẻ",
   "cardPageNoteTitle": "Thẻ cần quyết định: {title}",
   "cardPageOpen": "Mở trang",
+  "cardPageOpenRefused": "Thiết bị này không mở được địa chỉ của trang.",
   "cardPastMark": "Đã qua",
   "cardPastMeta": "thẻ đã qua",
   "cardPastPictures": {

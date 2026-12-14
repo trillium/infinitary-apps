@@ -945,7 +945,7 @@ class PhoneSession(
         val HELLO_CHANGES = listOf(
             PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
-            PhoneContract.planStepsInBody,
+            PhoneContract.planStepsInBody, PhoneContract.cardPages,
         )
 
         /** 2, 4, 8 seconds and so on between failed rounds, each up to a quarter longer at random, never past `LONGEST_WAIT_MS`. */

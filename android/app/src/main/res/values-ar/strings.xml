@@ -1224,6 +1224,7 @@
     <string name="cardPageNoteMeta">صفحة البطاقات</string>
     <string name="cardPageNoteTitle">بطاقات للبتّ فيها: %1$s</string>
     <string name="cardPageOpen">افتح الصفحة</string>
+    <string name="cardPageOpenRefused">لا يستطيع هذا الجهاز فتح عنوان الصفحة.</string>
     <string name="cardPastMark">سابقة</string>
     <string name="cardPastMeta">بطاقة سابقة</string>
     <plurals name="cardPastPictures">

@@ -846,6 +846,7 @@
 "cardPageNoteMeta" = "Страница карточек";
 "cardPageNoteTitle" = "Карточки для решения: %1$@";
 "cardPageOpen" = "Открыть страницу";
+"cardPageOpenRefused" = "Это устройство не может открыть адрес страницы.";
 "cardPastMark" = "Прошлая";
 "cardPastMeta" = "прошлая карточка";
 "cardPastSentLead" = "Отправлено вместе с вашим выбором:";

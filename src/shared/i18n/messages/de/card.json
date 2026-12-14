@@ -373,6 +373,7 @@
   "cardPageNoteMeta": "Kartenseite",
   "cardPageNoteTitle": "Karten zum Entscheiden: {title}",
   "cardPageOpen": "Seite öffnen",
+  "cardPageOpenRefused": "Dieses Gerät kann die Adresse der Seite nicht öffnen.",
   "cardPastMark": "Früher",
   "cardPastMeta": "frühere Karte",
   "cardPastPictures": {

@@ -1036,6 +1036,7 @@
     <string name="cardPageNoteMeta">Card page</string>
     <string name="cardPageNoteTitle">Cards to decide: %1$s</string>
     <string name="cardPageOpen">Open the page</string>
+    <string name="cardPageOpenRefused">This device cannot open the page’s address.</string>
     <string name="cardPastMark">Past</string>
     <string name="cardPastMeta">past card</string>
     <plurals name="cardPastPictures">

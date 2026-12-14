@@ -19,4 +19,4 @@ It follows the task-key rule (`TaskKey.prompt.md`): one rule, one way of opening
   The Conversation and a card's thread link the key of a recorded task too, on the Mac, iPhone and iPad alike, and a tap or Enter opens that task's record as a key in a card body does; on the phone only the tasks its board lists link.
 - **Keyboard.**
   On the Mac each link is a Tab stop, and Enter opens it.
-  On an iPad with a keyboard a line that holds a link, a kept card's id, a listed task's key or a web address, is one stop: the Conversation rings the newest such line when it opens, Up and Down move between them, and Return opens it, or asks which when the line holds several.
+  On an iPad with a keyboard a line that holds a link, a kept card's id, a listed task's key or a web address, is one Tab stop, and Return opens it, or asks which when the line holds several.

@@ -4,7 +4,7 @@ import {
   isContextOverflow,
 } from "@earendil-works/pi-ai";
 import { customPiModel } from "./customApiModels";
-import { validateReply } from "./customApiPi";
+import { restoreUnknownUsage, validateReply } from "./customApiPi";
 import { CustomApiError } from "./customApiPolicy";
 import { type CustomGeneration, customPictures } from "./customApiProtocol";
 import type { CustomApiTransport, OllamaOperation } from "./customApiTransport";
@@ -14,7 +14,8 @@ import {
   ollamaVersionKeepsPrompt,
   prepareOllama,
 } from "./ollamaProfile";
-import { LOCAL_OUTPUT_TOKENS, OLLAMA_OUT_OF_ROOM, ollamaStream } from "./ollamaStream";
+import { LOCAL_OUTPUT_TOKENS, ollamaStream } from "./ollamaStream";
+import { reportedCounts, reportedCountsOf } from "./usagePresence";
 
 /**
  * A custom connection whose server answers as Ollama runs on Ollama's native
@@ -43,6 +44,8 @@ export function ollamaFetch(
   options: {
     context?: number;
     pictureBytes?: number;
+    /** The caller's cancel or bound, joined with each request's own. */
+    signal?: AbortSignal;
     remember?: (error: CustomApiError) => void;
   } = {},
 ): typeof fetch {
@@ -69,7 +72,9 @@ export function ollamaFetch(
       return await transport.request(
         operation,
         body,
-        init?.signal ?? undefined,
+        AbortSignal.any(
+          [init?.signal, options.signal].filter((part): part is AbortSignal => !!part),
+        ),
         options.context,
         options.pictureBytes,
       );
@@ -120,6 +125,8 @@ function refusal(error: unknown): CustomApiError {
   switch (error.issue) {
     case "old":
       return new CustomApiError("incompatible", undefined, ...none, "old");
+    case "info":
+      return new CustomApiError("incompatible", undefined, ...none, "info");
     case "window":
       return new CustomApiError("incompatible", undefined, ...none, "window");
     case "memory":
@@ -144,7 +151,10 @@ export async function prepareCustomOllama(
   signal?: AbortSignal,
 ): Promise<OllamaProfile> {
   try {
-    const profile = await prepareOllama({ ...PLACEHOLDER, model }, ollamaFetch(transport));
+    const profile = await prepareOllama(
+      { ...PLACEHOLDER, model },
+      ollamaFetch(transport, { signal }),
+    );
     // The server answered the version probe as Ollama, so a missing answer here is the server's.
     if (!profile) throw new CustomApiError("incompatible");
     return profile;
@@ -152,6 +162,27 @@ export async function prepareCustomOllama(
     if (signal?.aborted) throw new CustomApiError("cancelled");
     throw refusal(error);
   }
+}
+
+/**
+ * A line that reads no pictures sends none: Chat Completions writes these
+ * placeholders for them, and native chat keeps the same words.
+ */
+function withoutPictures(input: CustomGeneration): CustomGeneration["context"] {
+  if (input.readsPictures) return input.context;
+  return {
+    ...input.context,
+    messages: input.context.messages.map((message) => {
+      if (typeof message.content === "string") return message;
+      const note = `(${message.role === "toolResult" ? "tool image" : "image"} omitted: model does not support images)`;
+      return {
+        ...message,
+        content: message.content.map((part) =>
+          part.type === "image" ? { type: "text" as const, text: note } : part,
+        ),
+      } as typeof message;
+    }),
+  };
 }
 
 /** One generation on the native path, read the way `readCustomApiWithPi` reads a Pi reply. */
@@ -181,7 +212,7 @@ export async function readCustomApiWithOllama(
         refused ??= error;
       },
     }),
-  )(model, input.context, { maxTokens: output, signal, timeoutMs: PI_TIMEOUT_MS });
+  )(model, withoutPictures(input), { maxTokens: output, signal, timeoutMs: PI_TIMEOUT_MS });
   const events: AssistantMessageEvent[] = [];
   for await (const event of stream) events.push(event);
   const message = await stream.result();
@@ -191,8 +222,9 @@ export async function readCustomApiWithOllama(
   if (message.stopReason === "error" || message.stopReason === "pending") {
     // An oversized prompt is refused, never cut: the session compacts and retries on this.
     if (isContextOverflow(message)) throw new CustomApiError("context-limit");
-    if (message.errorMessage !== OLLAMA_OUT_OF_ROOM) throw new CustomApiError("malformed");
-    // The reply ended on its length limit: a length stop, as the Pi path reports it.
+    if (!/ran out of room for its answer/.test(message.errorMessage ?? ""))
+      throw new CustomApiError("malformed");
+    // ollamaStream ends a reply on its length limit with an error naming it: read it back: a length stop, as the Pi path reports it.
     message.stopReason = "length";
     delete message.errorMessage;
     const last = events.at(-1);
@@ -200,6 +232,13 @@ export async function readCustomApiWithOllama(
   }
   validateReply(message, input);
   transport.assertSafeOutput([message]);
+  // The ledger prices a reply from the line's rates; a count Ollama left out stays unknown, not free.
+  restoreUnknownUsage(
+    message.usage,
+    model,
+    (reportedCountsOf(message) ?? reportedCounts()).present,
+    message.stopReason === "length",
+  );
   for (const event of events) onEvent?.(event);
   return message;
 }

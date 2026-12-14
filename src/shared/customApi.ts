@@ -64,7 +64,7 @@ export type CustomApiFailureCategory = z.infer<typeof customApiFailureCategorySc
  * less than 65,536 tokens, `memory` no room in the server's graphics memory
  * for that window, `conflict` an existing alias set up differently.
  */
-export const customOllamaIssueSchema = z.enum(["old", "window", "memory", "conflict"]);
+export const customOllamaIssueSchema = z.enum(["old", "info", "window", "memory", "conflict"]);
 export type CustomOllamaIssue = z.infer<typeof customOllamaIssueSchema>;
 export const customProtocolSchema = z.enum([
   "openai-completions",

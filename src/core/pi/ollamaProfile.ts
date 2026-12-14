@@ -14,7 +14,7 @@ export type OllamaProfile = {
  * Why preparation refused a model, as a typed fact: the first mate's seat
  * shows the message, a custom connection's form words each issue itself.
  */
-export type OllamaIssue = "old" | "tools" | "window" | "conflict" | "memory" | "prepare";
+export type OllamaIssue = "old" | "info" | "tools" | "window" | "conflict" | "memory" | "prepare";
 export class OllamaSetupError extends Error {
   constructor(
     message: string,
@@ -127,7 +127,7 @@ export async function prepareOllama(
     ) {
       throw new OllamaSetupError(
         "The local model does not report enough information to set up safely. Update Ollama and try again.",
-        "old",
+        "info",
       );
     }
     // Earlier servers can ignore unknown flags. The native no-truncation

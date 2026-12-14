@@ -120,9 +120,11 @@ const OPERATIONS: readonly Operation[] = [
   "ollama/load",
   "ollama/chat",
 ];
+const NATIVE_ACCEPT = ["application/json", "application/x-ndjson"].join(", ");
 /**
  * Preparing a model on Ollama (creating its alias, loading it into memory)
- * takes longer than a connection check's request; only `ollama/chat` is bounded as a generation.
+ * takes longer than a connection check's request; only `ollama/chat` is bounded as a generation
+ * and the version probe as a listing.
  */
 const NATIVE_PREPARE_LIMITS: CustomApiReplyLimits = { totalMs: 120_000, replyBytes: MAX_BYTES };
 /** Anthropic's documented API version; the Messages request carries it, never the connection. */
@@ -284,7 +286,9 @@ export function createCustomApiTransport(
     const limits = native
       ? operation === "ollama/chat"
         ? generation
-        : NATIVE_PREPARE_LIMITS
+        : operation === "ollama/version"
+          ? LIST_LIMITS
+          : NATIVE_PREPARE_LIMITS
       : listing
         ? LIST_LIMITS
         : generation;
@@ -373,11 +377,7 @@ export function createCustomApiTransport(
               ...(opencodeSession && session && !listing
                 ? { [OPENCODE_SESSION_HEADER]: session }
                 : {}),
-              Accept: native
-                ? "application/json, application/x-ndjson"
-                : listing
-                  ? "application/json"
-                  : "text/event-stream",
+              Accept: native ? NATIVE_ACCEPT : listing ? "application/json" : "text/event-stream",
               ...(options.anthropic
                 ? {
                     "anthropic-version": ANTHROPIC_VERSION,
@@ -483,7 +483,7 @@ export function createCustomApiTransport(
               },
             });
             settled = true;
-            accept(new Response(responseBody, { status, headers: { "Content-Type": type } }));
+            accept(new Response(responseBody, { status, headers: { "Content-Type": type ?? "" } }));
           },
         );
         req.on("error", (error: NodeJS.ErrnoException) => {
@@ -508,9 +508,9 @@ export function createCustomApiTransport(
     session?: string,
   ): Promise<Response> {
     if (!token) return requestOnce(operation, body, signal, context, pictureBytes, session);
-    // Model info is optional: its refusal neither renews the token nor marks
-    // the token command broken, since the model list just took the same token.
-    if (operation === "model/info")
+    // Model info and the Ollama version probe are optional: their refusal neither renews the
+    // token nor marks the token command broken, since the model list just took the same token.
+    if (operation === "model/info" || operation === "ollama/version")
       return requestOnce(
         operation,
         body,

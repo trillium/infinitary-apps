@@ -275,6 +275,7 @@ accountsCustomApiNotSavedRow
 accountsCustomApiNothingAnswered	operation,where	
 accountsCustomApiNothingAnsweredV1	operation,where	
 accountsCustomApiOllamaConflict	model	
+accountsCustomApiOllamaInfo	model	
 accountsCustomApiOllamaMemory	model	
 accountsCustomApiOllamaOld		
 accountsCustomApiOllamaWindow	model	

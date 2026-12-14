@@ -17,9 +17,6 @@ import { rememberReportedCounts, reportedCounts } from "./usagePresence";
 
 export const LOCAL_OUTPUT_TOKENS = 8192;
 export const LOCAL_CONTEXT_RESERVE = LOCAL_OUTPUT_TOKENS + 4096;
-/** The stream's error when a reply ended on its length limit; a custom connection reads it back as that stop. */
-export const OLLAMA_OUT_OF_ROOM =
-  "The local model ran out of room for its answer. Try again or choose a different model.";
 
 export function localInputFits(context: Context, window: number): boolean {
   // It is an estimate, not a tokenizer. Native truncate:false is the backstop.
@@ -215,7 +212,10 @@ export function ollamaStream(
           throw new Error(
             "The local model connection ended before its answer was complete. Try again.",
           );
-        if (message.stopReason === "length") throw new Error(OLLAMA_OUT_OF_ROOM);
+        if (message.stopReason === "length")
+          throw new Error(
+            "The local model ran out of room for its answer. Try again or choose a different model.",
+          );
         for (const [kind, contentIndex] of textIndices) {
           const block = message.content[contentIndex];
           const content =

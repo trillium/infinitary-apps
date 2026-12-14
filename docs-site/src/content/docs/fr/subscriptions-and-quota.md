@@ -27,7 +27,7 @@ source:
   "#sign-in-again":
     "8db1c0aa66b73938"
   "#custom-api":
-    "2e1518e1d11daa32"
+    "93c75e5ae62ad7f5"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -292,6 +292,10 @@ Si votre organisation fait tourner son propre serveur d’IA, choisissez **API p
 Donnez-lui un nom, l’adresse du serveur, une clé si elle en demande une, et les modèles à utiliser.
 **Récupérer depuis le serveur** liste les modèles du serveur : tapez dans **Filtrer les modèles** pour réduire la liste, appuyez sur un modèle pour l’ajouter ou appuyez de nouveau pour le retirer, ou appuyez sur **Ajouter les N affichés** pour ajouter chaque modèle de chat que la liste affiche.
 Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sortie que le serveur indique. Quand sa liste de modèles n’en indique aucune, comme celle d’un serveur LiteLLM, Infinitary lit aussi une fois les informations de modèles de LiteLLM pour obtenir les tailles ; une taille que vous tapez l’emporte toujours.
+Sur un serveur Ollama, Enregistrer fixe lui-même les tailles : il prépare une fenêtre de 65 536 jetons pour chaque modèle, et une taille que vous saisissez ne la remplace pas.
+Enregistrer vérifie le modèle sur l'interface propre d'Ollama, qui garde un long prompt entier au lieu de le couper.
+Il crée pour cela dans votre Ollama un modèle à lui pour chacun, dont le nom commence par `fm3000-context-`, et vérifie qu'il tient dans votre mémoire graphique ; il ne modifie ni ne supprime jamais un modèle que vous avez créé.
+Un modèle entraîné pour moins de 65 536 jetons est refusé, tout comme un Ollama antérieur à 0.34.2 tant que vous ne l'avez pas mis à jour.
 Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonnement en indique dans le catalogue propose **Utiliser ces tailles**, qui remplit les deux pour que vous les modifiiez ; les limites de votre serveur peuvent être plus basses que celles du catalogue.
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.

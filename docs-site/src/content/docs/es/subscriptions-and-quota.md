@@ -27,7 +27,7 @@ source:
   "#sign-in-again":
     "8db1c0aa66b73938"
   "#custom-api":
-    "2e1518e1d11daa32"
+    "93c75e5ae62ad7f5"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -292,6 +292,10 @@ Si tu organización tiene su propio servidor de IA, elige **API personalizada** 
 Dale un nombre, la dirección del servidor, una clave si la necesita y los modelos que usar.
 **Obtener del servidor** muestra los modelos del servidor: escribe en **Filtrar modelos** para acotar la lista, pulsa un modelo para agregarlo o vuelve a pulsarlo para quitarlo, o pulsa **Agregar N mostrados** para agregar cada modelo de chat que muestra la lista.
 Cada modelo que agregas desde la lista toma los tamaños de contexto y de salida que indica el servidor. Cuando su lista de modelos no indica ninguno, como ocurre con un servidor LiteLLM, Infinitary también lee una vez la información de modelos de LiteLLM para obtener los tamaños; un tamaño que escribas siempre se mantiene.
+En un servidor Ollama, Guardar fija los tamaños por sí mismo: prepara una ventana de 65 536 tokens para cada modelo, y un tamaño que escribas no la sustituye.
+Guardar comprueba el modelo en la interfaz propia de Ollama, que conserva entero un prompt largo en lugar de cortarlo.
+Para ello crea en tu Ollama un modelo propio por cada uno, con un nombre que empieza por `fm3000-context-`, y comprueba que cabe en tu memoria gráfica; nunca cambia ni elimina un modelo que hayas creado.
+Se rechaza un modelo entrenado para menos de 65 536 tokens, y también un Ollama anterior a 0.34.2 hasta que lo actualices.
 Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamiento los indica en el catálogo ofrece **Usar estos tamaños**, que rellena ambos para que los cambies; los límites de tu servidor pueden ser menores que los del catálogo.
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.

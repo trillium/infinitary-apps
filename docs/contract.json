@@ -27256,6 +27256,7 @@
                                   "type": "string",
                                   "enum": [
                                     "old",
+                                    "info",
                                     "window",
                                     "memory",
                                     "conflict"
@@ -29521,6 +29522,7 @@
                       "type": "string",
                       "enum": [
                         "old",
+                        "info",
                         "window",
                         "memory",
                         "conflict"
@@ -29641,6 +29643,7 @@
                 "type": "string",
                 "enum": [
                   "old",
+                  "info",
                   "window",
                   "memory",
                   "conflict"
@@ -30144,6 +30147,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -30764,6 +30768,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -31279,6 +31284,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -44327,6 +44333,7 @@
                       "type": "string",
                       "enum": [
                         "old",
+                        "info",
                         "window",
                         "memory",
                         "conflict"
@@ -44447,6 +44454,7 @@
                 "type": "string",
                 "enum": [
                   "old",
+                  "info",
                   "window",
                   "memory",
                   "conflict"
@@ -45288,6 +45296,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -45804,6 +45813,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -46418,6 +46428,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -46931,6 +46942,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -48132,6 +48144,7 @@
                     "type": "string",
                     "enum": [
                       "old",
+                      "info",
                       "window",
                       "memory",
                       "conflict"
@@ -152638,6 +152651,7 @@
                             "type": "string",
                             "enum": [
                               "old",
+                              "info",
                               "window",
                               "memory",
                               "conflict"
@@ -172170,6 +172184,7 @@
                                   "type": "string",
                                   "enum": [
                                     "old",
+                                    "info",
                                     "window",
                                     "memory",
                                     "conflict"
@@ -174596,6 +174611,7 @@
                                   "type": "string",
                                   "enum": [
                                     "old",
+                                    "info",
                                     "window",
                                     "memory",
                                     "conflict"
@@ -179874,6 +179890,7 @@
                           "type": "string",
                           "enum": [
                             "old",
+                            "info",
                             "window",
                             "memory",
                             "conflict"
@@ -181873,6 +181890,7 @@
                         "type": "string",
                         "enum": [
                           "old",
+                          "info",
                           "window",
                           "memory",
                           "conflict"
@@ -181992,6 +182010,7 @@
                   "type": "string",
                   "enum": [
                     "old",
+                    "info",
                     "window",
                     "memory",
                     "conflict"
@@ -182489,6 +182508,7 @@
                     "type": "string",
                     "enum": [
                       "old",
+                      "info",
                       "window",
                       "memory",
                       "conflict"
@@ -183090,6 +183110,7 @@
                     "type": "string",
                     "enum": [
                       "old",
+                      "info",
                       "window",
                       "memory",
                       "conflict"
@@ -183598,6 +183619,7 @@
                     "type": "string",
                     "enum": [
                       "old",
+                      "info",
                       "window",
                       "memory",
                       "conflict"

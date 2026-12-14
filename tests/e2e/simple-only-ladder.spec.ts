@@ -45,7 +45,7 @@ let launched: LaunchedApp;
 let model: Awaited<ReturnType<typeof startMockProvider>>;
 let api: Awaited<ReturnType<typeof startCustomApiFixture>>;
 
-test.beforeAll(async () => {
+test.beforeEach(async () => {
   model = await startMockProvider({ scenarios: [simpleOnlySpawn(() => KEPT)] });
   api = await startCustomApiFixture(model.port, undefined, undefined, undefined, true);
   launched = await launchApp({
@@ -54,14 +54,14 @@ test.beforeAll(async () => {
   });
 });
 
-test.afterAll(async () => {
+test.afterEach(async () => {
   await launched.close();
   await api.close();
   await model.close();
 });
 
 /** Connects one custom API with both stand-in models, checked and resumed, through its own form. */
-async function connectBoth(page: Page): Promise<string> {
+async function connectBoth(page: Page): Promise<void> {
   await chooseWhereFirstMateLives(page, "here");
   await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
   const f = customApiForm(page);
@@ -96,7 +96,10 @@ async function connectBoth(page: Page): Promise<string> {
   await block.resume.click();
   await expect(block.firstmate(OTHER_ID)).toBeEnabled();
   await block.firstmate(OTHER_ID).click();
-  return account.id;
+  ACCOUNT = account.id;
+  const rows = await page.evaluate(() => window.infinitary.models.slots());
+  KEPT = `${rows.models.find((row) => row.id === KEPT_ID)?.provider}/${KEPT_ID}`;
+  OTHER = `${rows.models.find((row) => row.id === OTHER_ID)?.provider}/${OTHER_ID}`;
 }
 
 async function ask(page: Page, words: string) {
@@ -135,11 +138,7 @@ function decisions(taskId: string) {
 test("a Normal request that falls to Simple skips the Simple-only model and records why; a named one still reaches it", async () => {
   test.setTimeout(3 * 60_000);
   const { page } = launched;
-  const accountId = await connectBoth(page);
-  const rows = await page.evaluate(() => window.infinitary.models.slots());
-  KEPT = `${rows.models.find((row) => row.id === KEPT_ID)?.provider}/${KEPT_ID}`;
-  OTHER = `${rows.models.find((row) => row.id === OTHER_ID)?.provider}/${OTHER_ID}`;
-  ACCOUNT = accountId;
+  await connectBoth(page);
   await leaveSettings(page);
   // Both models serve Simple alone, so a Normal request has nothing at Normal or Hard.
   for (const key of [KEPT, OTHER]) {
@@ -168,8 +167,8 @@ test("the switch on the custom model's line keeps it at Simple from the keyboard
   test.setTimeout(3 * 60_000);
   const { page } = launched;
   const label = OTHER_ID;
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await connectBoth(page);
+  await page.evaluate((k) => window.infinitary.models.setSlotMembership(k, "low", true), OTHER);
   const line = customApiBlock(page, ACCOUNT).block.getByRole("switch", {
     name: m.settingsLevelsSimpleOnlyLabel({ model: label }),
     exact: true,

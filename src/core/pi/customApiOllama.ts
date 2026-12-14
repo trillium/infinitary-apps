@@ -1,0 +1,205 @@
+import {
+  type AssistantMessage,
+  type AssistantMessageEvent,
+  isContextOverflow,
+} from "@earendil-works/pi-ai";
+import { customPiModel } from "./customApiModels";
+import { validateReply } from "./customApiPi";
+import { CustomApiError } from "./customApiPolicy";
+import { type CustomGeneration, customPictures } from "./customApiProtocol";
+import type { CustomApiTransport, OllamaOperation } from "./customApiTransport";
+import {
+  type OllamaProfile,
+  OllamaSetupError,
+  ollamaVersionKeepsPrompt,
+  prepareOllama,
+} from "./ollamaProfile";
+import { LOCAL_OUTPUT_TOKENS, OLLAMA_OUT_OF_ROOM, ollamaStream } from "./ollamaStream";
+
+/**
+ * A custom connection whose server answers as Ollama runs on Ollama's native
+ * API (`ollamaProfile.ts`, `ollamaStream.ts`) through the connection's one
+ * guarded transport: the same approved destination, checked DNS answers,
+ * credential and bounds as every other request. Ollama's `/v1` route ignores
+ * the window and truncation controls; native chat sends `truncate:false` and
+ * `shift:false`, so an oversized prompt fails instead of being cut.
+ */
+
+/** The output a native line may ask for, as the first mate's seat caps it. */
+export const CUSTOM_OLLAMA_OUTPUT = LOCAL_OUTPUT_TOKENS;
+const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
+/** `prepareOllama` and `ollamaStream` build URLs from this; the adapter reads only the operation off their path. */
+const PLACEHOLDER = { baseUrl: "http://ollama.invalid/v1", apiKey: "" };
+
+/**
+ * A `fetch` over the transport for the two native modules. The URL they build
+ * only names the operation: the host is never read, so nothing can reach an
+ * address the connection did not approve. A status Ollama's own setup reads
+ * (a missing model, a server without the native API) comes back as a response,
+ * every other refusal as the transport's own error.
+ */
+export function ollamaFetch(
+  transport: CustomApiTransport,
+  options: {
+    context?: number;
+    pictureBytes?: number;
+    remember?: (error: CustomApiError) => void;
+  } = {},
+): typeof fetch {
+  return async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : String(input));
+    const name = url.pathname.split("/api/").at(-1) ?? "";
+    const method = (init?.method ?? "GET").toUpperCase();
+    const body = typeof init?.body === "string" ? init.body : undefined;
+    let operation: OllamaOperation;
+    if (name === "chat") {
+      let empty = false;
+      try {
+        const parsed = JSON.parse(body ?? "") as { messages?: unknown };
+        empty = Array.isArray(parsed.messages) && parsed.messages.length === 0;
+      } catch {
+        throw new CustomApiError("malformed");
+      }
+      operation = empty ? "ollama/load" : "ollama/chat";
+    } else if (["version", "tags", "ps", "show", "create"].includes(name)) {
+      operation = `ollama/${name}` as OllamaOperation;
+    } else if (name === "delete" && method === "DELETE") operation = "ollama/delete";
+    else throw new CustomApiError("address");
+    try {
+      return await transport.request(
+        operation,
+        body,
+        init?.signal ?? undefined,
+        options.context,
+        options.pictureBytes,
+      );
+    } catch (error) {
+      if (!(error instanceof CustomApiError)) throw error;
+      if (operation !== "ollama/chat") {
+        // The probe of a server without the native API: not found, not allowed, or not JSON.
+        if (operation === "ollama/version" && ["not-found", "malformed"].includes(error.category))
+          return new Response(null, { status: 404 });
+        if (error.status !== undefined && ["not-found", "server"].includes(error.category))
+          return new Response(null, { status: error.status });
+      }
+      options.remember?.(error);
+      throw error;
+    }
+  };
+}
+
+/**
+ * Whether the server answers as Ollama, and whether its version keeps a prompt
+ * whole. Nothing but a native version answer says so; any other reply, or none,
+ * leaves the connection on its Chat Completions path.
+ */
+export async function detectOllama(
+  transport: CustomApiTransport,
+  signal?: AbortSignal,
+): Promise<{ version: string; native: boolean } | undefined> {
+  let response: Response;
+  try {
+    response = await ollamaFetch(transport)(`${PLACEHOLDER.baseUrl}/api/version`, { signal });
+  } catch (error) {
+    if (signal?.aborted) throw new CustomApiError("cancelled");
+    if (error instanceof CustomApiError && error.category === "closed") throw error;
+    return undefined;
+  }
+  if (!response.ok) return undefined;
+  const identity = (await response.json().catch(() => ({}))) as { version?: unknown };
+  if (typeof identity.version !== "string" || !/^\d+\.\d+\.\d+/.test(identity.version))
+    return undefined;
+  return { version: identity.version, native: ollamaVersionKeepsPrompt(identity.version) };
+}
+
+/** What a refused model's issue is called on the wire; `tools` and `prepare` keep the existing words. */
+function refusal(error: unknown): CustomApiError {
+  if (error instanceof CustomApiError) return error;
+  if (!(error instanceof OllamaSetupError)) return new CustomApiError("server");
+  const none = [undefined, undefined, undefined, undefined, undefined, undefined] as const;
+  switch (error.issue) {
+    case "old":
+      return new CustomApiError("incompatible", undefined, ...none, "old");
+    case "window":
+      return new CustomApiError("incompatible", undefined, ...none, "window");
+    case "memory":
+      return new CustomApiError("incompatible", undefined, ...none, "memory");
+    case "conflict":
+      return new CustomApiError("incompatible", undefined, ...none, "conflict");
+    case "tools":
+      return new CustomApiError("incompatible");
+    case "prepare":
+      return new CustomApiError("server");
+  }
+}
+
+/**
+ * The model's app-owned context alias, ready and admitted by the server:
+ * the smaller of 65,536 and the model's trained window, resident in graphics
+ * memory. A conflicting alias is refused, never overwritten.
+ */
+export async function prepareCustomOllama(
+  transport: CustomApiTransport,
+  model: string,
+  signal?: AbortSignal,
+): Promise<OllamaProfile> {
+  try {
+    const profile = await prepareOllama({ ...PLACEHOLDER, model }, ollamaFetch(transport));
+    // The server answered the version probe as Ollama, so a missing answer here is the server's.
+    if (!profile) throw new CustomApiError("incompatible");
+    return profile;
+  } catch (error) {
+    if (signal?.aborted) throw new CustomApiError("cancelled");
+    throw refusal(error);
+  }
+}
+
+/** One generation on the native path, read the way `readCustomApiWithPi` reads a Pi reply. */
+export async function readCustomApiWithOllama(
+  transport: CustomApiTransport,
+  input: CustomGeneration & { ollama: OllamaProfile },
+  signal?: AbortSignal,
+  onEvent?: (event: AssistantMessageEvent) => void,
+  onSent?: (sent: { reasoning: boolean }) => void,
+): Promise<AssistantMessage> {
+  const output = Math.min(input.maxOutput ?? input.limits.output, input.limits.output);
+  let refused: CustomApiError | undefined;
+  const model = customPiModel(input);
+  const pictureBytes = customPictures(input).reduce(
+    (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
+    0,
+  );
+  // Native chat keeps the model's own thinking default and takes no level.
+  onSent?.({ reasoning: false });
+  const stream = ollamaStream(
+    { ...PLACEHOLDER, model: input.model },
+    input.ollama,
+    ollamaFetch(transport, {
+      context: input.limits.context,
+      pictureBytes,
+      remember: (error) => {
+        refused ??= error;
+      },
+    }),
+  )(model, input.context, { maxTokens: output, signal, timeoutMs: PI_TIMEOUT_MS });
+  const events: AssistantMessageEvent[] = [];
+  for await (const event of stream) events.push(event);
+  const message = await stream.result();
+  if (signal?.aborted) throw new CustomApiError("cancelled");
+  if (refused) throw refused;
+  if (message.stopReason === "aborted") throw new CustomApiError("cancelled");
+  if (message.stopReason === "error" || message.stopReason === "pending") {
+    // An oversized prompt is refused, never cut: the session compacts and retries on this.
+    if (isContextOverflow(message)) throw new CustomApiError("context-limit");
+    if (message.errorMessage !== OLLAMA_OUT_OF_ROOM) throw new CustomApiError("malformed");
+    // The reply ended on its length limit: a length stop, as the Pi path reports it.
+    message.stopReason = "length";
+    delete message.errorMessage;
+    const last = events.at(-1);
+    if (last?.type === "error") events.splice(-1, 1, { type: "done", reason: "length", message });
+  }
+  validateReply(message, input);
+  transport.assertSafeOutput([message]);
+  for (const event of events) onEvent?.(event);
+  return message;
+}

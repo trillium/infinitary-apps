@@ -3,6 +3,7 @@ import {
   CUSTOM_API_MAX_HEADERS,
   type CustomApiFailureCategory,
   type CustomCheckTimeout,
+  type CustomOllamaIssue,
 } from "@shared/customApi";
 import { neverReachable } from "../browser/addresses";
 
@@ -65,6 +66,8 @@ export class CustomApiError extends Error {
     readonly settingsRefused?: true,
     /** A check's level ran out of its own time: which level, and which of the levels checked. */
     readonly timedOutAt?: CustomCheckTimeout,
+    /** The server answers as Ollama and refused the model on its native path, for this reason. */
+    readonly ollama?: CustomOllamaIssue,
   ) {
     super(messages[category]);
     this.name = "CustomApiError";

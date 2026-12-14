@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { CustomApiError } from "./customApiPolicy";
 
 /** Only the selected endpoint is probed. No CLI, host credentials or server lifecycle. */
 export type LocalEndpoint = { baseUrl: string; model: string; apiKey: string };
@@ -8,6 +9,27 @@ export type OllamaProfile = {
   thinking: boolean;
   vision: boolean;
 };
+
+/**
+ * Why preparation refused a model, as a typed fact: the first mate's seat
+ * shows the message, a custom connection's form words each issue itself.
+ */
+export type OllamaIssue = "old" | "tools" | "window" | "conflict" | "memory" | "prepare";
+export class OllamaSetupError extends Error {
+  constructor(
+    message: string,
+    readonly issue: OllamaIssue,
+  ) {
+    super(message);
+    this.name = "OllamaSetupError";
+  }
+}
+
+/** The first Ollama whose native chat is verified to honor `truncate:false` and `shift:false`. */
+export function ollamaVersionKeepsPrompt(version: string): boolean {
+  const [major = 0, minor = 0, patch = 0] = version.split(/[.-]/).map(Number);
+  return !(major === 0 && (minor < 34 || (minor === 34 && patch < 2)));
+}
 
 type Show = {
   parameters?: string;
@@ -103,26 +125,29 @@ export async function prepareOllama(
       typeof trained !== "number" ||
       !Number.isSafeInteger(trained)
     ) {
-      throw new Error(
+      throw new OllamaSetupError(
         "The local model does not report enough information to set up safely. Update Ollama and try again.",
+        "old",
       );
     }
     // Earlier servers can ignore unknown flags. The native no-truncation
     // contract was verified on 0.34.2; never silently downgrade that boundary.
-    const [major = 0, minor = 0, patch = 0] = identity.version.split(/[.-]/).map(Number);
-    if (major === 0 && (minor < 34 || (minor === 34 && patch < 2))) {
-      throw new Error(
+    if (!ollamaVersionKeepsPrompt(identity.version)) {
+      throw new OllamaSetupError(
         "The local model needs Ollama 0.34.2 or newer so a long conversation cannot lose its instructions. Update Ollama and retry.",
+        "old",
       );
     }
     if (!base.capabilities?.includes("tools")) {
-      throw new Error(
+      throw new OllamaSetupError(
         "This local model cannot use the actions your first mate needs. Choose a model that supports tools.",
+        "tools",
       );
     }
     if (trained < OLLAMA_MIN_CONTEXT) {
-      throw new Error(
+      throw new OllamaSetupError(
         "This local model cannot hold your first mate's instructions and an answer. Choose a model with a larger context window.",
+        "window",
       );
     }
     const desired = Math.min(trained, OLLAMA_TARGET_CONTEXT);
@@ -154,8 +179,9 @@ export async function prepareOllama(
         );
         created = true;
       } else if (!existing.ok) {
-        throw new Error(
+        throw new OllamaSetupError(
           "Your first mate could not prepare the local model. Check that Ollama allows model creation and try again.",
+          "prepare",
         );
       }
       const configured = await json<Show>("show", { model: alias });
@@ -163,8 +189,9 @@ export async function prepareOllama(
         ollamaContext(configured.parameters) !== context ||
         sourceOf(configured) !== sourceOf(base)
       ) {
-        throw new Error(
+        throw new OllamaSetupError(
           "The local model's saved configuration does not match. Your first mate left it unchanged; choose another model or update Ollama.",
+          "conflict",
         );
       }
       try {
@@ -209,12 +236,15 @@ export async function prepareOllama(
         await request("delete", { model: alias }, PROBE_MS, "DELETE").catch(() => undefined);
       }
     }
-    throw new Error(
+    throw new OllamaSetupError(
       "The local model does not fit in the server's available graphics memory with enough room for your first mate. Close other models or choose a smaller model, then retry.",
+      "memory",
     );
   } catch (error) {
     // Native errors can contain the private alias or filesystem paths. Those
     // are implementation details, never the user's model name or instructions.
+    // A custom connection's own failure (a refused key, a cancelled request) keeps its category.
+    if (error instanceof CustomApiError || error instanceof OllamaSetupError) throw error;
     if (
       error instanceof Error &&
       /^(This local model|The local model|Your first mate could not prepare)/.test(error.message)

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { claudeModelName } from "../../src/core/claude/claudeModels";
+import { levelList } from "../../src/renderer/src/settings/levelDrops";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { STARTER_SLOTS } from "../../src/shared/modelSlots";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -16,7 +17,6 @@ import {
   openModelsBoard,
   setLevelInPanel,
 } from "./modelsBoard";
-import { levelList } from "../../src/renderer/src/settings/levelDrops";
 import { pressKey } from "./windowKeys";
 
 /**

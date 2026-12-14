@@ -1,7 +1,7 @@
 # A connected program limited to one project's cards
 
 - Status: kept (nothing in upstream main or release v0.8.18 limits a connected service to a project)
-- Commits: the commits titled feat(connector): limit a connected program to one project's cards and fix(connector): refuse a one-project client in a build from before the limit
+- Commits: `5867fe94f` `a3037c5fb`
 - Upstream change: none
 
 ## What

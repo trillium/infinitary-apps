@@ -16,6 +16,7 @@ import {
   openModelsBoard,
   setLevelInPanel,
 } from "./modelsBoard";
+import { levelList } from "../../src/renderer/src/settings/levelDrops";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -89,10 +90,16 @@ test("Simple work only keeps a model at Simple and says where to turn it off", a
 
     // Normal, Hard and Premium refuse it and name the place to turn it off.
     for (const level of ["medium", "high", "premium"] as const) {
-      await setLevelInPanel(panel, LABEL, level, true);
-      await expect(
-        app.page.getByText(m.settingsLevelsSimpleOnlyRefusal({ model: LABEL })),
-      ).toBeVisible();
+      // The check is aria-disabled, not removed: a press (and the keyboard) still reaches it and gets the reason beside it.
+      const box = panel.getByRole("checkbox", {
+        name: m.settingsLevelsPanelUseAt({ model: LABEL, level: levelList([level]) }),
+        exact: true,
+      });
+      await expect(box).toHaveAttribute("aria-disabled", "true");
+      await box.click({ force: true });
+      await expect(panel.getByRole("status")).toHaveText(
+        m.settingsLevelsSimpleOnlyRefusal({ model: LABEL }),
+      );
       await expect(modelPill(models, level, HAIKU)).toHaveCount(0);
     }
     const saved = await app.page.evaluate(() => window.infinitary.models.slots());

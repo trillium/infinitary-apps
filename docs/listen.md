@@ -27,7 +27,7 @@ Listen keeps its own folder, `<app data>/infinitary-listen`, which holds its kep
 
 The window shows one card at a time: a line with the card's place in the stack and its title, its figures, and the field the person's dictation types into.
 A figure is a `<figure>`, a drawing or picture outside one, or a tradeoff table the app draws as a chart, captioned with its question (`figuresOf`).
-A merge card's risk chart, which the main window's card chrome draws from the card's risk and never its body (`docs/card-authoring.md`, "The risk chart"), comes first, drawn from the same geometry (`riskRadarGeometry`) twice as large, with every axis named and the caption "How risky this change is".
+A merge card's risk chart, which the main window's card chrome draws from the card's risk and never its body (`docs/card-authoring.md`, "The risk chart"), comes first, drawn from the same geometry (`riskRadarGeometry`) with rings twice as large and labels the main window's size, with every axis named and the caption "How risky this change is".
 A figure folded in a `<details>` stays away, as the rest of what a card folds is for reading.
 The card's paragraphs, headings, questions and buttons are never drawn.
 A card with no figure shows the quiet line "This card has no charts."

@@ -386,10 +386,11 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
       await test.step("a key and a word bring the figures below the window into view", async () => {
         const figures = page.locator("[data-listen-figures]");
         const scrolled = () => figures.evaluate((element) => element.scrollTop);
-        // The plan card's three drawings stand taller than the window shows at once.
-        expect(
-          await figures.evaluate((element) => element.scrollHeight > element.clientHeight),
-        ).toBe(true);
+        // The plan card's three drawings, which arrive after its title, stand
+        // taller than the window shows at once.
+        await expect
+          .poll(() => figures.evaluate((element) => element.scrollHeight > element.clientHeight))
+          .toBe(true);
         expect(await scrolled()).toBe(0);
         await page.keyboard.press("ArrowDown");
         await expect.poll(scrolled).toBeGreaterThan(0);

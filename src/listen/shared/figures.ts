@@ -3,10 +3,14 @@ import type { RiskAssessment } from "@shared/cards";
 import { hasHook } from "@shared/codeNames";
 import { APP_FRAME_SCHEME } from "@shared/csp";
 import * as m from "@shared/i18n/messages.generated";
-import { RISK_LABELS, riskStep, riskTone } from "@shared/risk";
+import { RISK_DIMENSIONS, RISK_LABELS, riskStep, riskTone } from "@shared/risk";
 import { withTradeoffCharts } from "@shared/tradeoffChart";
 import { DomUtils, parseDocument } from "htmlparser2";
-import { radarPoint, riskRadarGeometry } from "../../renderer/src/design/cards/riskRadar";
+import {
+  RISK_CHART_HEIGHT,
+  radarPoint,
+  riskRadarGeometry,
+} from "../../renderer/src/design/cards/riskRadar";
 import { type AnyNode, type Element, isElement } from "./dom";
 
 /**
@@ -72,7 +76,11 @@ export function figuresOf(
   return { html: out.join("\n"), count: out.length };
 }
 
-/** How many times the main window's size Listen draws the risk chart, which has the window to itself. */
+/**
+ * How many times the main window's height Listen draws the risk chart, which
+ * has the window to itself. The rings grow and the labels keep the main
+ * window's size, which the geometry leaves room for at any height.
+ */
 const RISK_SCALE = 2;
 
 /**
@@ -82,7 +90,10 @@ const RISK_SCALE = 2;
  * keeps its name in view, and the figure says what it shows.
  */
 function riskFigure(risk: RiskAssessment): string {
-  const { cx, cy, radius, axes, width, height } = riskRadarGeometry();
+  const { cx, cy, radius, axes, width, height } = riskRadarGeometry(
+    RISK_DIMENSIONS,
+    RISK_CHART_HEIGHT * RISK_SCALE,
+  );
   const ring = (step: number) =>
     axes.map((axis) => radarPoint({ cx, cy }, (radius * step) / 3, axis.angle).join(",")).join(" ");
   const dots = axes.map((axis) => {
@@ -110,7 +121,7 @@ function riskFigure(risk: RiskAssessment): string {
         `<circle cx="${dot.at[0]}" cy="${dot.at[1]}" r="4" stroke-width="1.5" style="fill: var(--${riskTone(dot.level)}); stroke: var(--bg-0)"/>`,
     ),
   ];
-  return `<figure data-listen-risk><svg width="${width * RISK_SCALE}" height="${height * RISK_SCALE}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join("")}</svg><figcaption>${escapeText(m.listenRiskChart())}</figcaption></figure>`;
+  return `<figure data-listen-risk><svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join("")}</svg><figcaption>${escapeText(m.listenRiskChart())}</figcaption></figure>`;
 }
 
 function figureNodes(body: string): { nodes: Element[]; captions: Map<Element, string> } {

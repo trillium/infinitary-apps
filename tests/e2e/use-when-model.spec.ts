@@ -12,9 +12,9 @@ import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchSignedInClaude } from "./claudeAccount";
 import { launchClaudeCrew } from "./claudeCrew";
 import type { LaunchedApp } from "./launch";
-import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { writeMockClaudeClient } from "./mockClaudeClient";
-import { expandDock, nowRow, openGroup, recordCard, taskFact } from "./rails";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { expandDock, nowRow, openGroup, recordCard, reportLine, taskFact, taskKey } from "./rails";
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
@@ -214,9 +214,11 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     await expect(input).toBeEnabled({ timeout: 30_000 });
     await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await input.press("Enter");
-    const wait = page.getByText(
-      /Waiting: no model it could use is allowed to run this by its Use when rules until .*It starts by itself then/,
-    );
+    const key = await taskKey(page, title);
+    const wait = reportLine(page, key).filter({
+      hasText:
+        /Waiting: no model it could use is allowed to run this by its Use when rules until .*It starts by itself then/,
+    });
     await expect(wait).toBeVisible({ timeout: 30_000 });
 
     const allowed = `${CLAUDE.provider}/${CLAUDE.id}`;

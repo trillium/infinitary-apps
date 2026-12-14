@@ -1,7 +1,7 @@
 # Use when rules in the one account pick
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0b50cddef` `42e5102b0` `7af3f0527` `33ee72aa2` `263613ee9`
+- Commits: `0b50cddef` `42e5102b0` `7af3f0527` `33ee72aa2` `263613ee9` `8db3fcae9` `cc1a1cf61` `fdd9c1d8a`
 - Upstream change: none
 
 ## What
@@ -24,4 +24,5 @@ Upstream main e1938093d has no Recommendation tool either: none of its files (sr
 ## For the merge
 
 Keep. v0.8.18 builds the home's account selector inside `AccountSelectors` from `ownAccountFacts`, so the merge passes the Use when source to `AccountSelectors`, which hands it to every computer's selector, the home's included, and keeps `servesRules` and `ruleWaitUntil` on the router. It also took crew approval out of routing, so `approvalOnly` is gone beside the fork's `useWhenOnly`. The Prefer for an hour menu item stays hidden where upstream hides Prefer for a provider with one account.
-The Recommendation tool's Save, disabled while nothing changed, sits on the same Intelligence tab as a new account's name editor, so upstream's claude-access journey looks for the new account's Save inside its account row (`33ee72aa2`).
+The Recommendation tool's Save, disabled while nothing changed, sits on the same Intelligence tab as a new account's name editor, so upstream's claude-access journey presses the Save inside the new account's rename form, the form with the Account name field (`8db3fcae9`, taken by the merge in place of `33ee72aa2`'s search inside the account row).
+An Automatic task that no computer takes only because Use when or Use on holds its models says that wait, with when the rules next allow it (`cc1a1cf61`: `limitsThere` in src/core/computers/accountChoice.ts, `AutomaticWait.limited` in src/core/placed/automaticPlacement.ts, docs/helper.md, "Automatic starts"). Bringing it onto v0.8.18 keeps `limitsThere` beside upstream's `heldBySignIn`, and its test (src/core/placed/automaticPlacement.limits.test.ts) reads each computer's accounts through upstream's account facts and `AccountSelectors`. Fork main's `fdd9c1d8a` named the crew-actions wait first when the approval mode held an Automatic task; v0.8.18 has no approval mode in routing, so the merge reverses it whole, its release note and pictures included.

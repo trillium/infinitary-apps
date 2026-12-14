@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aab905de0a2400a1"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Un consentimiento que no marcaste se rechaza a ese programa y queda para tu prop
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
+Un programa con permiso para ejecutar los comandos de Infinitary ejecuta cualquier comando de la búsqueda de comandos en una pantalla que nombra, como lo haría pulsar la tecla del comando allí.
+Un comando que pulsa un botón de una tarjeta, como una opción numerada, solo se ejecuta para un programa que también puede responder tarjetas, y comprueba los mismos consentimientos que sus otras pulsaciones.
 
 Elige un proyecto en la fila **Limitar a un proyecto** para que el programa sea cliente de ese proyecto.
 Entonces ve y responde al instante cada tarjeta abierta de las tareas de ese proyecto, marcada **De** su nombre, y nada más; sus casillas de capacidades y consentimientos dan paso a una nota con el nombre del proyecto, y nunca se pulsa un consentimiento por él.

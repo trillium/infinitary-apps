@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "aab905de0a2400a1"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chư
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
+Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
+Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.
 
 Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
 Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.

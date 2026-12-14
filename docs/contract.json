@@ -179170,6 +179170,20 @@
                             },
                             "replace": {
                               "type": "string"
+                            },
+                            "scope": {
+                              "type": "string"
+                            },
+                            "file": {
+                              "anyOf": [
+                                {
+                                  "type": "boolean",
+                                  "const": true
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
                             }
                           },
                           "additionalProperties": false

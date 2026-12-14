@@ -80,6 +80,7 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
     const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
     const picture = evidence && test.info().repeatEachIndex === 0;
     if (picture) await regionShot(card, join(evidence, "secret-ask-file-waiting.png"));
+    // e2e-fixture: input -- Drop the credentials file the captain puts in the ask's own folder.
     writeFileSync(join(folder, "AuthKey_ABC123.p8"), `${KEY.value}\n`);
 
     const filled = card.locator('[data-secret-ask-filled="s1"]');

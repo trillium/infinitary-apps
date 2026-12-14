@@ -2903,6 +2903,7 @@
     <string name="panelChangeCrewGrouping">クルーのアニメーションをプロジェクトごとにまとめる</string>
     <string name="panelChangeCrewModelNames">クルーのモデル名を表示</string>
     <string name="panelChangeCrewReasoning">クルーの思考の深さ</string>
+    <string name="panelChangeCrewSimpleOnly">モデルの「簡単な作業のみ」設定</string>
     <string name="panelChangeCrewSlots">クルーのモデル</string>
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
     <string name="panelChangeCrewSpeed">クルーの速度</string>

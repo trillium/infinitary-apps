@@ -2592,6 +2592,7 @@
 "panelChangeCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";
 "panelChangeCrewModelNames" = "Mostrar los nombres de modelo de la tripulación";
 "panelChangeCrewReasoning" = "Cuánto piensa la tripulación";
+"panelChangeCrewSimpleOnly" = "El ajuste «Solo trabajo simple» de un modelo";
 "panelChangeCrewSlots" = "Los modelos de la tripulación";
 "panelChangeCrewSlotsReset" = "Restablecer los modelos de la tripulación";
 "panelChangeCrewSpeed" = "La velocidad de la tripulación";

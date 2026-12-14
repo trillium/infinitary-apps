@@ -2592,6 +2592,7 @@
 "panelChangeCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
 "panelChangeCrewModelNames" = "إظهار أسماء نماذج الطاقم";
 "panelChangeCrewReasoning" = "مدى تفكير الطاقم";
+"panelChangeCrewSimpleOnly" = "إعداد «أعمال بسيطة فقط» لنموذج";
 "panelChangeCrewSlots" = "نماذج الطاقم";
 "panelChangeCrewSlotsReset" = "إعادة ضبط نماذج الطاقم";
 "panelChangeCrewSpeed" = "سرعة الطاقم";

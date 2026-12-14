@@ -2903,6 +2903,7 @@
     <string name="panelChangeCrewGrouping">按项目分组船员动画</string>
     <string name="panelChangeCrewModelNames">显示船员的模型名称</string>
     <string name="panelChangeCrewReasoning">船员的思考深度</string>
+    <string name="panelChangeCrewSimpleOnly">模型的“仅限简单工作”设置</string>
     <string name="panelChangeCrewSlots">船员的模型</string>
     <string name="panelChangeCrewSlotsReset">重置船员的模型</string>
     <string name="panelChangeCrewSpeed">船员的速度</string>

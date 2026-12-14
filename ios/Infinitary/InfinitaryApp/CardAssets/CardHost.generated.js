@@ -79503,6 +79503,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How hard the crew thinks`;
   }
+  function panelChangeCrewSimpleOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعداد «أعمال بسيطة فقط» لنموذج`;
+      case "de":
+        return `Die Einstellung „Nur einfache Arbeit“ eines Modells`;
+      case "es":
+        return `El ajuste «Solo trabajo simple» de un modelo`;
+      case "fr":
+        return `Le réglage « Travail simple uniquement » d'un modèle`;
+      case "ja":
+        return `モデルの「簡単な作業のみ」設定`;
+      case "ko":
+        return `모델의 '간단한 작업만' 설정`;
+      case "pt-BR":
+        return `A configuração «Somente trabalho simples» de um modelo`;
+      case "ru":
+        return `Настройка «Только простая работа» для модели`;
+      case "vi":
+        return `Cài đặt «Chỉ việc đơn giản» của một mô hình`;
+      case "zh-Hans":
+        return `模型的“仅限简单工作”设置`;
+      case "zh-Hant":
+        return `模型的「僅限簡單工作」設定`;
+      case "en-XA":
+        return `[Å ɱöðéļ'š Šîɱþļé ŵöŕķ öñļý šéţţîñĝ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A model's Simple work only setting‬`;
+    }
+    return `A model's Simple work only setting`;
+  }
   function panelChangeCrewSlots() {
     switch (currentLanguage()) {
       case "ar":
@@ -207940,6 +207971,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewGrouping,
     panelChangeCrewModelNames,
     panelChangeCrewReasoning,
+    panelChangeCrewSimpleOnly,
     panelChangeCrewSlots,
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
@@ -213860,6 +213892,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewGrouping": [],
     "panelChangeCrewModelNames": [],
     "panelChangeCrewReasoning": [],
+    "panelChangeCrewSimpleOnly": [],
     "panelChangeCrewSlots": [],
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],

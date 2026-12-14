@@ -2592,6 +2592,7 @@
 "panelChangeCrewGrouping" = "Группировать анимацию экипажа по проектам";
 "panelChangeCrewModelNames" = "Показывать названия моделей экипажа";
 "panelChangeCrewReasoning" = "Глубина рассуждений экипажа";
+"panelChangeCrewSimpleOnly" = "Настройка «Только простая работа» для модели";
 "panelChangeCrewSlots" = "Модели экипажа";
 "panelChangeCrewSlotsReset" = "Сбросить модели экипажа";
 "panelChangeCrewSpeed" = "Скорость экипажа";

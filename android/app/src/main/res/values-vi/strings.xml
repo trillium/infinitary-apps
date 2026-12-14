@@ -2903,6 +2903,7 @@
     <string name="panelChangeCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn theo dự án</string>
     <string name="panelChangeCrewModelNames">Hiện tên mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewReasoning">Mức suy luận của thủy thủ đoàn</string>
+    <string name="panelChangeCrewSimpleOnly">Cài đặt «Chỉ việc đơn giản» của một mô hình</string>
     <string name="panelChangeCrewSlots">Các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSpeed">Tốc độ của thủy thủ đoàn</string>

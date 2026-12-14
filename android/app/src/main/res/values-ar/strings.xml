@@ -3418,6 +3418,7 @@
     <string name="panelChangeCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="panelChangeCrewModelNames">إظهار أسماء نماذج الطاقم</string>
     <string name="panelChangeCrewReasoning">مدى تفكير الطاقم</string>
+    <string name="panelChangeCrewSimpleOnly">إعداد «أعمال بسيطة فقط» لنموذج</string>
     <string name="panelChangeCrewSlots">نماذج الطاقم</string>
     <string name="panelChangeCrewSlotsReset">إعادة ضبط نماذج الطاقم</string>
     <string name="panelChangeCrewSpeed">سرعة الطاقم</string>

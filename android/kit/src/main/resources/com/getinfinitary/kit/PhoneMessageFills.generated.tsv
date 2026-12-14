@@ -2694,6 +2694,7 @@ panelChangeCostLimit
 panelChangeCrewGrouping		
 panelChangeCrewModelNames		
 panelChangeCrewReasoning		
+panelChangeCrewSimpleOnly		
 panelChangeCrewSlots		
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		

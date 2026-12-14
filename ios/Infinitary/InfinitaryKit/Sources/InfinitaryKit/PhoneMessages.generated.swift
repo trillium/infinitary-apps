@@ -2700,6 +2700,7 @@ public enum PhoneMessages {
     public static func `panelChangeCrewGrouping`() -> String { PhoneWords.format("panelChangeCrewGrouping", []) }
     public static func `panelChangeCrewModelNames`() -> String { PhoneWords.format("panelChangeCrewModelNames", []) }
     public static func `panelChangeCrewReasoning`() -> String { PhoneWords.format("panelChangeCrewReasoning", []) }
+    public static func `panelChangeCrewSimpleOnly`() -> String { PhoneWords.format("panelChangeCrewSimpleOnly", []) }
     public static func `panelChangeCrewSlots`() -> String { PhoneWords.format("panelChangeCrewSlots", []) }
     public static func `panelChangeCrewSlotsReset`() -> String { PhoneWords.format("panelChangeCrewSlotsReset", []) }
     public static func `panelChangeCrewSpeed`() -> String { PhoneWords.format("panelChangeCrewSpeed", []) }
@@ -9909,6 +9910,7 @@ extension PhoneWords {
         "panelChangeCrewGrouping": [],
         "panelChangeCrewModelNames": [],
         "panelChangeCrewReasoning": [],
+        "panelChangeCrewSimpleOnly": [],
         "panelChangeCrewSlots": [],
         "panelChangeCrewSlotsReset": [],
         "panelChangeCrewSpeed": [],

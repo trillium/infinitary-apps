@@ -2592,6 +2592,7 @@
 "panelChangeCrewGrouping" = "Grouper l’animation de l’équipage par projet";
 "panelChangeCrewModelNames" = "Afficher les noms de modèle de l’équipage";
 "panelChangeCrewReasoning" = "La réflexion de l’équipage";
+"panelChangeCrewSimpleOnly" = "Le réglage « Travail simple uniquement » d'un modèle";
 "panelChangeCrewSlots" = "Les modèles de l’équipage";
 "panelChangeCrewSlotsReset" = "Réinitialiser les modèles de l’équipage";
 "panelChangeCrewSpeed" = "La vitesse de l’équipage";

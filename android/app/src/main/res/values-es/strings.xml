@@ -3109,6 +3109,7 @@
     <string name="panelChangeCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>
     <string name="panelChangeCrewModelNames">Mostrar los nombres de modelo de la tripulación</string>
     <string name="panelChangeCrewReasoning">Cuánto piensa la tripulación</string>
+    <string name="panelChangeCrewSimpleOnly">El ajuste «Solo trabajo simple» de un modelo</string>
     <string name="panelChangeCrewSlots">Los modelos de la tripulación</string>
     <string name="panelChangeCrewSlotsReset">Restablecer los modelos de la tripulación</string>
     <string name="panelChangeCrewSpeed">La velocidad de la tripulación</string>

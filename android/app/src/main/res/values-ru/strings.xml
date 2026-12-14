@@ -3212,6 +3212,7 @@
     <string name="panelChangeCrewGrouping">Группировать анимацию экипажа по проектам</string>
     <string name="panelChangeCrewModelNames">Показывать названия моделей экипажа</string>
     <string name="panelChangeCrewReasoning">Глубина рассуждений экипажа</string>
+    <string name="panelChangeCrewSimpleOnly">Настройка «Только простая работа» для модели</string>
     <string name="panelChangeCrewSlots">Модели экипажа</string>
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
     <string name="panelChangeCrewSpeed">Скорость экипажа</string>

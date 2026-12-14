@@ -3109,6 +3109,7 @@
     <string name="panelChangeCrewGrouping">Grouper l’animation de l’équipage par projet</string>
     <string name="panelChangeCrewModelNames">Afficher les noms de modèle de l’équipage</string>
     <string name="panelChangeCrewReasoning">La réflexion de l’équipage</string>
+    <string name="panelChangeCrewSimpleOnly">Le réglage « Travail simple uniquement » d\'un modèle</string>
     <string name="panelChangeCrewSlots">Les modèles de l’équipage</string>
     <string name="panelChangeCrewSlotsReset">Réinitialiser les modèles de l’équipage</string>
     <string name="panelChangeCrewSpeed">La vitesse de l’équipage</string>

@@ -3006,6 +3006,7 @@
     <string name="panelChangeCrewGrouping">Crew-Animation nach Projekt gruppieren</string>
     <string name="panelChangeCrewModelNames">Modellnamen der Crew anzeigen</string>
     <string name="panelChangeCrewReasoning">Wie gründlich die Crew nachdenkt</string>
+    <string name="panelChangeCrewSimpleOnly">Die Einstellung „Nur einfache Arbeit“ eines Modells</string>
     <string name="panelChangeCrewSlots">Modelle der Crew</string>
     <string name="panelChangeCrewSlotsReset">Modelle der Crew zurücksetzen</string>
     <string name="panelChangeCrewSpeed">Tempo der Crew</string>

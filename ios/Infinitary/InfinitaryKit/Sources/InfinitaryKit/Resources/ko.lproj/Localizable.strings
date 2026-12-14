@@ -2592,6 +2592,7 @@
 "panelChangeCrewGrouping" = "크루 애니메이션을 프로젝트별로 묶기";
 "panelChangeCrewModelNames" = "크루의 모델 이름 표시";
 "panelChangeCrewReasoning" = "크루의 사고 수준";
+"panelChangeCrewSimpleOnly" = "모델의 '간단한 작업만' 설정";
 "panelChangeCrewSlots" = "크루의 모델";
 "panelChangeCrewSlotsReset" = "크루 모델 초기화";
 "panelChangeCrewSpeed" = "크루의 속도";

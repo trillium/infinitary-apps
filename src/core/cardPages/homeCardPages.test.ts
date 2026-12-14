@@ -61,4 +61,29 @@ describe("the pages' note on the card stack", () => {
     h.supervisor.cardActions.act(cardPageNoteId(pageId), "end-card-page", "chrome");
     expect(h.supervisor.cards.get(cardPageNoteId(pageId))).toBeUndefined();
   });
+
+  it("answers Open the page with the address for the pressing view only once a listener serves", async () => {
+    const { h, pages } = started();
+    pages.serveWith({ address: (id, key) => `http://127.0.0.1:9/p/${id}#${key}` });
+    const text = h.supervisor.hostOps.gatherCards("task-1", {
+      cardIds: ["card-a"],
+      title: "Review",
+    });
+    const pageId = /pg-[0-9a-f]{12}/.exec(text)?.[0] as string;
+    const pressed = h.supervisor.cardActions.act(
+      cardPageNoteId(pageId),
+      "open-card-page",
+      "chrome",
+    );
+    expect(pressed.effect).toMatchObject({
+      kind: "open",
+      target: "card-page",
+      cardPage: { address: expect.stringContaining(`/p/${pageId}#`) },
+    });
+    // The address rides the press's answer alone, never the note, the tool text or a later broadcast.
+    const key = (pressed.effect as { cardPage: { address: string } }).cardPage.address.split(
+      "#",
+    )[1] as string;
+    expect(JSON.stringify([text, h.cardBroadcasts])).not.toContain(key);
+  });
 });

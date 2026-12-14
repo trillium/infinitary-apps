@@ -540,19 +540,21 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
         : {}),
     },
     [
-      // i18n-exempt: a terminal command's help and refusals, never shown in the window
       // The cursor holds only an offset, so the next page repeats every filter the first one had.
       ...(answer.next
         ? [
             [
+              // i18n-exempt: a terminal command's help and refusals, never shown in the window
               `${C} search ${JSON.stringify(words)}`,
-              ...(kinds.length > 0 ? [`--kind ${kinds.join(",")}`] : []),
-              ...(state ? [`--state ${state}`] : []),
-              ...(flag("--project") ? [`--project ${flag("--project")}`] : []),
-              ...(since ? [`--since ${since}`] : []),
-              ...(until ? [`--until ${until}`] : []),
-              ...(limit ? [`--limit ${limit}`] : []),
-              `--cursor ${answer.next}`,
+              ...Object.entries({
+                "--kind": kinds.length > 0 ? kinds.join(",") : undefined,
+                "--state": state,
+                "--project": flag("--project"),
+                "--since": since,
+                "--until": until,
+                "--limit": limit,
+                "--cursor": answer.next,
+              }).flatMap(([name, value]) => (value === undefined ? [] : [`${name} ${value}`])),
             ].join(" "),
           ]
         : []),
